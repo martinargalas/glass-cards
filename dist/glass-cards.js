@@ -31976,7 +31976,7 @@ const Ft = 150, Tt = 240, tp = [
     }, 900);
   }
   updated(e) {
-    super.updated(e), requestAnimationFrame(() => this._paintUnder()), this._ensureHistory();
+    super.updated(e), !(!e.size && (this._sweep !== void 0 || this._dialDrag !== void 0)) && (requestAnimationFrame(() => this._paintUnder()), this._ensureHistory());
   }
   _graph() {
     const e = this._config;
@@ -32023,8 +32023,8 @@ const Ft = 150, Tt = 240, tp = [
     if (this._config?.layout !== "dial") return;
     const t = ++this._sweepRun, a = performance.now(), i = () => {
       if (t !== this._sweepRun) return;
-      const o = Math.min(1, (performance.now() - a - e) / 1200);
-      this._sweep = o <= 0 ? 0 : 1 - (1 - o) ** 3, this.requestUpdate(), o < 1 ? requestAnimationFrame(i) : this._sweep = void 0;
+      const o = Math.min(1, (performance.now() - a - e) / 1200), s = o <= 0 ? 0 : 1 - (1 - o) ** 3;
+      s !== this._sweep && (this._sweep = s, this.requestUpdate()), o < 1 ? requestAnimationFrame(i) : (this._sweep = void 0, this.requestUpdate());
     };
     i();
   }
@@ -48766,7 +48766,7 @@ const Ao = class Ao extends H {
     super.disconnectedCallback(), this._offEnter?.(), this._ro?.disconnect();
   }
   updated(e) {
-    super.updated?.(e), this._paintUnder(), this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0);
+    super.updated?.(e), !(e.size === 1 && e.has("_count")) && (this._paintUnder(), this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0));
   }
   /** Fades the picture to grey (switched off) or back to colour in 0.6 s – at once the first time. */
   _greyTo(e) {

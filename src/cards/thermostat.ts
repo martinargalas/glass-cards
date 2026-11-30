@@ -355,6 +355,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    // the dial sweeping up (or the handle following the finger): only the set point moved
+    if (!changed.size && (this._sweep !== undefined || this._dialDrag !== undefined)) return;
     requestAnimationFrame(() => this._paintUnder());
     this._ensureHistory();
   }
@@ -440,10 +442,10 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const tick = () => {
       if (run !== this._sweepRun) return;
       const x = Math.min(1, (performance.now() - t0 - delay) / 1200);
-      this._sweep = x <= 0 ? 0 : 1 - (1 - x) ** 3;
-      this.requestUpdate();
+      const k = x <= 0 ? 0 : 1 - (1 - x) ** 3;
+      if (k !== this._sweep) (this._sweep = k), this.requestUpdate();
       if (x < 1) requestAnimationFrame(tick);
-      else this._sweep = undefined;
+      else (this._sweep = undefined), this.requestUpdate();
     };
     tick();
   }

@@ -275,6 +275,9 @@ class GlassTile extends GlassElement<TileConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated?.(changed);
+    // only the counting-up number / level changed: nothing under the glass did (its fill lies
+    // above the glass) – no repaint, no style reads, every frame of the count
+    if (changed.size === 1 && changed.has("_count")) return;
     this._paintUnder();
     this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0);
   }
