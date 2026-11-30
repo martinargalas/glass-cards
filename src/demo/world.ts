@@ -70,6 +70,27 @@ const LIVE: Record<string, DemoState> = {
   // the weather now: what the forecast (demoForecast) starts with, by day or night
   "weather.home": [new Date().getHours() >= 7 && new Date().getHours() < 19 ? "partlycloudy" : "clear-night", { friendly_name: "Home", temperature: 14.6, temperature_unit: "°C", humidity: 64, pressure: 1016, pressure_unit: "hPa", wind_speed: 14, wind_speed_unit: "km/h", wind_bearing: 240, apparent_temperature: 13.2, cloud_coverage: 45, supported_features: 3 }],
   "sensor.heat_pump_outside_temperature": ["14.8", { unit_of_measurement: "°C", device_class: "temperature", state_class: "measurement", friendly_name: "Outside" }],
+  // an air conditioner (the dial thermostat's modes: cooling, heating, the fan alone)
+  // the device tiles' demo: an air purifier, a dishwasher mid-cycle, the living room's TV
+  "fan.air_purifier": ["on", { friendly_name: "Air purifier", percentage: 60, percentage_step: 10, preset_modes: ["auto", "sleep"], supported_features: 1 }],
+  "switch.dishwasher": ["on", { friendly_name: "Dishwasher", icon: "mdi:dishwasher" }],
+  "sensor.dishwasher_progress": ["62", { friendly_name: "Dishwasher progress", unit_of_measurement: "%" }],
+  "sensor.dishwasher_remaining": ["38", { friendly_name: "Dishwasher time left", unit_of_measurement: "min", device_class: "duration" }],
+  "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", volume_level: 0.18, source: "Netflix", supported_features: 21437 }],
+  "climate.living_room_ac": [
+    "cool",
+    {
+      friendly_name: "Air conditioner",
+      hvac_modes: ["off", "cool", "heat", "fan_only", "auto"],
+      hvac_action: "cooling",
+      current_temperature: 23.5,
+      temperature: 21,
+      min_temp: 16,
+      max_temp: 30,
+      target_temp_step: 0.5,
+      supported_features: 1 | 128 | 256,
+    },
+  ],
 };
 
 export const WORLD: Record<string, DemoState> = { ...HOME, ...LIVE };

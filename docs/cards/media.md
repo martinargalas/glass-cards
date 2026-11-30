@@ -332,6 +332,7 @@ Browsers only send media keys to a page that plays sound, so the tab plays a loo
 | `layout` | "card" \| "tile" \| "screen" | card (default), tile – one pill; screen – the whole screen (a kiosk's screensaver) |
 | `clock` | boolean | layout screen: the time and the date (default true) |
 | `show` | "all" \| "player" \| "library" | all (default): the player with its library; player: the player alone; library: the library alone, as a card of its own (beside the player, as in a pop-up's two sides) |
+| `volume_bar` | "row" \| "vertical" | the card's volume: a bar under the player (row, default) or a slim upright one at its right (vertical) – the card and its player layout only, not stacked on a phone |
 | `speakers` | boolean | the button of the speakers to group with the one shown (default true) |
 | `library` | boolean | show: all – the player's library (playlists, albums, artists in rows): open while nothing plays, a handle on top while it does (default true) |
 | `library_close` | number | opened while something plays: down again after this many seconds without a touch (default 8; 0 = stays) |
@@ -357,7 +358,10 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `art_glass` | "liquid" \| "dark-liquid" | the glass the cover's colours light: liquid (light) or dark-liquid; default by day and night (in a panel: by the panel) |
 | `fill_height` | boolean | the card as tall as the screen lets it: down to the dock (glass-dock, Bubble Card's buttons) |
 | `controls_glass` | material | the buttons and bars: real liquid glass over the blurred art (default liquid-gl; dark-liquid-gl at night) |
+| `volume_glass` | material | the upright volume bar's material (core/materials); default: liquid glass (WebGL) over the blurred cover, its frosted capsule on the card's plain colour |
+| `volume_color` | string | Colour of the volume (a tint of its material). |
 | `controls_color` | string | Colour of the controls (a tint of its material). |
+| `accent_color` | string | the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) |
 <!-- /options -->
 
 ---

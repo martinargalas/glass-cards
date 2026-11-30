@@ -57,3 +57,12 @@ export function roomToDock(el: Element, min = 320, gap = 16): number {
   }
   return Math.max(min, Math.round((bottom - top) / scale));
 }
+
+/** The docks at the screen's left / right edge (glass-dock side: left | right) under an element, through shadow roots. */
+export function findSideDocks(root: Element | ShadowRoot | undefined, depth = 4, out: Element[] = []): Element[] {
+  if (!root) return out;
+  for (const el of root.querySelectorAll("glass-dock[side]")) out.push(el);
+  if (depth)
+    for (const el of root.querySelectorAll("*")) if (el.shadowRoot) findSideDocks(el.shadowRoot, depth - 1, out);
+  return out;
+}

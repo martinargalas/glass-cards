@@ -178,6 +178,8 @@ While a recording plays, swipe the picture left for the one before it (older) or
 
 Parts can be turned off with `show_live`, `show_events`, `show_switcher`, `show_controls`, `show_detections` and `show_timeline`, e.g. for a card with only the recordings.
 
+With everything but the live picture off (`show_events`, `show_timeline`, `show_switcher` and `show_controls` false), the picture is the card: it reaches its edges and rounded corners and takes the height of its grid cell – a camera tile beside the others on a room's page.
+
 ## Look
 
 Every part has its material and colour in the Studio's **Appearance** tab: the recordings' column, the labels on the thumbnails, **Live** and the time on the picture, what the camera sees, the player, the camera switch, the controls and the time line; `alert_color` and `selected_color` colour the rings of alerts and of the recording playing.

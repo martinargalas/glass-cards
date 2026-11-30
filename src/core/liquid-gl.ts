@@ -46,6 +46,11 @@ export interface GlassParams {
   squircle: number;
   /** 0 = light (milky) glass, 1 = dark (smoky) glass for night. */
   dark: number;
+  /** The picture under the glass in shades of grey (0 = as it is, 1 = grey) and its brightness
+   *  (1 = as it is): a card greying its photo animates these with it (a filter on the photo
+   *  itself would be baked into its blurred copy – once per value). */
+  grey: number;
+  bright: number;
   /** A drop budding off the glass (CSS px from the element's top left): the body starts
    *  `shapeLeft` px in, the drop is a circle at blobX/blobY, radius blobR (0 = none), melted
    *  into the body over blobK px. Animated by the cards, never set by a theme. */
@@ -86,6 +91,8 @@ export const GLASS_DEFAULTS: Omit<GlassParams, "radius"> = {
   blur: 6,
   squircle: 0,
   dark: 0,
+  grey: 0,
+  bright: 1,
   contrast: 1,
   shapeLeft: 0,
   blobX: 0,
@@ -111,6 +118,7 @@ uniform vec4 u_bgRect;
 uniform float u_radius;
 uniform float u_px;   // one device pixel in CSS px (1 / devicePixelRatio)
 uniform float u_sq;
+uniform float u_grey, u_bright;
 uniform float u_edgeI, u_rimI, u_baseI, u_edgeD, u_rimD, u_baseD, u_corner, u_ripple, u_tint, u_disp, u_spec, u_rimL, u_rimW, u_dark, u_shade, u_tintA;
 uniform vec3 u_tintC;
 uniform vec4 u_blob;  // drop: centre (px from top left), radius (0 = none), melt
@@ -137,7 +145,11 @@ float sdShape(vec2 c, vec2 b, float r) {
   if (u_blob.z > 0.0) d = smin(d, length(c + b - u_blob.xy) - u_blob.z, u_blob.w);
   return d;
 }
-vec4 bg(vec2 uv) { return texture2D(u_bg, uv); }
+vec4 bg(vec2 uv) {
+  vec4 c = texture2D(u_bg, uv);
+  float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+  return vec4(mix(c.rgb, vec3(l), u_grey) * u_bright, c.a);
+}
 
 void main() {
   vec2 coord = v_uv;
@@ -340,6 +352,9 @@ export function canvasChanged(c: HTMLCanvasElement) {
   gens.set(c, (gens.get(c) ?? 0) + 1);
 }
 const gens = new WeakMap<HTMLCanvasElement, number>();
+const ids = new WeakMap<HTMLCanvasElement, number>();
+let nextId = 0;
+const canvasId = (c: HTMLCanvasElement) => ids.get(c) ?? (ids.set(c, ++nextId), nextId);
 
 function backdropOf(el: Element): Backdrop | undefined {
   if (el instanceof HTMLCanvasElement) {
@@ -378,7 +393,8 @@ function backdropOf(el: Element): Backdrop | undefined {
   const [px, py] = s.backgroundPosition.split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : NaN));
   const x = box.x + (Number.isNaN(px) ? 0.5 : px) * (box.width - w);
   const y = box.y + (Number.isNaN(py) ? 0.5 : py) * (box.height - h);
-  const filter = s.filter && s.filter !== "none" ? s.filter : undefined;
+  // data-lg-own-filter: the card greys the glass itself (--glass-liquid-grey / -bright), smoothly
+  const filter = s.filter && s.filter !== "none" && !(el as HTMLElement).dataset?.lgOwnFilter ? s.filter : undefined;
   return { url: m[1], rect: { x, y, w, h }, filter };
 }
 
@@ -508,7 +524,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_grey", "u_bright"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -565,12 +581,13 @@ class Renderer {
   private vthumb = document.createElement("canvas");
   private vthumbAt = 0;
   private vblank = false;
-  private frame(video: HTMLVideoElement | HTMLCanvasElement, _bgW: number, _blur: number): boolean {
+  private frame(video: HTMLVideoElement | HTMLCanvasElement, bgW: number, blur: number): boolean {
     const gl = this.gl!;
     const isVideo = video instanceof HTMLVideoElement;
     const sw = isVideo ? video.videoWidth : video.width;
     const sh = isVideo ? video.videoHeight : video.height;
-    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${gens.get(video) ?? 0}|${sw}x${sh}`;
+    // each canvas its own key: two cards' canvases of one size are two pictures, not one
+    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${canvasId(video)}.${gens.get(video) ?? 0}|${sw}x${sh}`;
     if (key !== this.vkey || !this.vtex) {
       // tiny: scaling a frame down this far blurs it as much as the glass wants, on the GPU –
       // no canvas filter (slow, on the CPU) with every frame
@@ -581,10 +598,25 @@ class Renderer {
       if (c.height !== h) c.height = h;
       const ctx = c.getContext("2d")!;
       try {
-        ctx.drawImage(video, 0, 0, w, h);
+        if (isVideo) ctx.drawImage(video, 0, 0, w, h);
+        else {
+          // a card's canvas (drawn once, not every frame): blurred as much as a photo under the
+          // glass is (texture()) – scaling down alone leaves a cut-out device sharp in the lens.
+          // Sharp first, the blur over it: the edges keep their colour instead of fading out
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(video, 0, 0, w, h);
+          const px = (blur * w) / Math.max(1, bgW);
+          if (px > 0.3) {
+            ctx.filter = `blur(${px}px)`;
+            ctx.drawImage(video, 0, 0, w, h);
+            ctx.filter = "none";
+          }
+        }
         // the colours behind (edge light, legibility) twice a second: reading pixels back is slow
         const now = performance.now();
-        if (!this.thumb || now - this.vthumbAt > 450) {
+        // a video: twice a second; a card's canvas: whenever it is uploaded (another card's, or
+        // repainted) – else its edge light and shading would follow the last canvas drawn
+        if (!this.thumb || !isVideo || now - this.vthumbAt > 450) {
           const t = this.vthumb;
           t.width = t.height = 48;
           const tc = t.getContext("2d", { willReadFrequently: true })!;
@@ -723,7 +755,8 @@ class Renderer {
     // styles – a page-wide style pass each) follow twice a second, not with every frame
     let shade: number;
     const last = this.styled.get(target);
-    if (bd.video && last && performance.now() - last.at < 500) shade = last.shade;
+    // (a card's canvas changes only when repainted – a switch flipped: at once, not half a second late)
+    if (bd.video instanceof HTMLVideoElement && last && performance.now() - last.at < 500) shade = last.shade;
     else {
       shade = this.contrast(target, this.edgeLight(target, r, bd.rect) ?? 0, p.contrast);
       this.styled.set(target, { at: performance.now(), shade });
@@ -762,6 +795,8 @@ class Renderer {
     set("u_rimW", p.rimWidth * k);
     set("u_dark", p.dark);
     set("u_sq", p.squircle);
+    set("u_grey", p.grey);
+    set("u_bright", p.bright);
     set("u_shL", p.shapeLeft * k);
     gl.uniform4f(this.loc.u_blob, p.blobX * k, p.blobY * k, p.blobR * k, p.blobK * k);
     set("u_shade", shade);

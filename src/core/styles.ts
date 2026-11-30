@@ -54,7 +54,7 @@ export const nightVars = unsafeCSS(`
        a fine top edge instead of a metal sheen */
     --glass-home-surface: rgba(29, 32, 39, 0.86);
     --glass-home-tile: rgba(44, 48, 57, 0.82);
-    --glass-home-border: rgba(255, 255, 255, 0.07);
+    --glass-home-border: rgba(255, 255, 255, 0.12);
     --glass-home-fill: linear-gradient(180deg, rgba(38, 42, 51, 0.84), rgba(26, 29, 36, 0.88));
     --glass-home-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 8px 22px rgba(0, 0, 0, 0.35);
     /* panels: smoky glass, a shade darker so they don't outshine the tiles */

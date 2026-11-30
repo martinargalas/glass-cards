@@ -157,10 +157,13 @@ async function callService(domain: string, service: string, data?: ServiceData, 
         switchTo(id, !isOn(s));
         break;
       case "turn_on":
-        switchTo(id, true, dom === "light" ? lightAttrs(d) : {});
+        // a player switched on is on (a TV), not playing yet; off is off – not paused
+        if (dom === "media_player") put(id, "on");
+        else switchTo(id, true, dom === "light" ? lightAttrs(d) : {});
         break;
       case "turn_off":
-        switchTo(id, false);
+        if (dom === "media_player") put(id, "off");
+        else switchTo(id, false);
         break;
       case "media_play":
         put(id, "playing");
@@ -190,6 +193,9 @@ async function callService(domain: string, service: string, data?: ServiceData, 
         break;
       case "set_cover_tilt_position":
         put(id, [s.state, { current_tilt_position: Number(d.tilt_position) }]);
+        break;
+      case "set_percentage":
+        put(id, [Number(d.percentage) > 0 ? "on" : "off", { percentage: Number(d.percentage) }]);
         break;
       case "set_temperature":
         put(id, [d.hvac_mode ?? s.state, { temperature: Number(d.temperature) }]);

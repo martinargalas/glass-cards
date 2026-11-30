@@ -31,6 +31,29 @@ items:
   - { icon: mdi:radiator, link: "#heating" }
 ```
 
+### At the side
+
+`side: left` (or `right`) stands the dock up as a column at the screen's edge, centred on it – for the general places of a dashboard, while a second dock at the bottom switches its rooms. The dashboard keeps room for it: its layout starts beside the dock. A button's `name` shows in a small tip beside it, and `break: true` starts a capsule of its own from that button.
+
+```yaml
+overlay:
+  - type: custom:glass-dock
+    side: left
+    items:
+      - { icon: mdi:home-variant-outline, name: Home, home: true }
+      - { icon: mdi:lightbulb-group-outline, name: Lights, link: "#lights" }
+      - { icon: mdi:lightning-bolt-outline, name: Energy, link: "#energy" }
+      - { icon: mdi:cctv, name: Security, link: "#security", break: true }   # a second capsule from here
+      - { icon: mdi:broom, name: Cleaning, link: "#cleaning" }
+  - type: custom:glass-dock
+    group: room
+    items:
+      - { icon: mdi:sofa-outline, name: Living room, id: living }
+      - { icon: mdi:bed-outline, name: Bedroom, id: bedroom }
+```
+
+When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part.
+
 ## Tips
 
 - `scroll: true` – full width, swiped sideways when the buttons don't fit (phones).
@@ -47,7 +70,10 @@ items:
 | `group` | string | the select group the buttons' `id`s pick in (core/select) |
 | `inline` | boolean | In a panel instead of floating |
 | `columns` | number | Columns |
-| `indicator` | "pill" \| "dot" | Open pop-up |
+| `indicator` | "pill" \| "light" \| "dot" | Open pop-up |
+| `labels` | boolean | the names beside the icons (at the bottom or inline; at the side they are tips) |
+| `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
+| `side` | "bottom" \| "left" \| "right" | at the screen's bottom (default), or a column at its left or right edge |
 | `align` | string | Alignment |
 | `bare` | boolean | Icons only (no capsule) |
 | `scroll` | boolean | Swipe sideways |

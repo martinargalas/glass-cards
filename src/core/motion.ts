@@ -1,0 +1,146 @@
+/**
+ * How a dashboard's cards come and go: on the dashboard's first showing they rise into
+ * place one after another (reading order: top to bottom, left to right), and when a page
+ * changes (a dock or tabs picking another one) the page's cards first sink away together
+ * and the new ones rise in. Small tiles land with a little tilt and spring; big cards
+ * just ease up. Web Animations only, transform and opacity – the layout never moves.
+ *
+ * Off with the system's reduced motion, in Dashboard Studio, and with the dashboard's
+ * `motion: false`.
+ */
+
+const reduced = () => {
+  try {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+};
+
+/** The dashboard's `motion` (default on). */
+let enabled = true;
+/** When the dashboard first showed: cards that render soon after join its entrance. */
+let introAt = 0;
+const INTRO_WINDOW = 2500;
+
+export function setMotion(on: boolean) {
+  enabled = on;
+}
+
+/** The dashboard is showing for the first time now. */
+export function startIntro() {
+  introAt = performance.now();
+}
+
+export function motionOn(): boolean {
+  return enabled && !reduced();
+}
+
+/** Within the dashboard's entrance: a card rendered now rises in with it. */
+export function inIntro(): boolean {
+  return motionOn() && introAt > 0 && performance.now() - introAt < INTRO_WINDOW;
+}
+
+/** Inside Dashboard Studio (its preview re-renders on every edit – nothing moves there). */
+export function inStudio(el: Element): boolean {
+  for (let n: Node | null = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) if ((n as Element).localName === "glass-studio") return true;
+  return false;
+}
+
+const EXPO_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
+const SPRING = "cubic-bezier(0.34, 1.35, 0.64, 1)";
+
+/** A small tile (a switch, a short row) rather than a big card. */
+const isTile = (el: HTMLElement) => el.offsetHeight > 0 && el.offsetHeight < 150;
+
+let queue: { el: HTMLElement; delay: number }[] = [];
+
+/** Cards whose numbers count up when they rise in (the entrance, a new page). */
+const watchers = new Map<HTMLElement, (delay: number) => void>();
+
+/**
+ * Calls `cb` (with the delay before the card starts rising, ms) whenever `card` comes in
+ * with the cards around it – the dashboard's entrance or a page change. Returns the undo.
+ */
+export function onEnter(card: HTMLElement, cb: (delay: number) => void): () => void {
+  watchers.set(card, cb);
+  return () => watchers.delete(card);
+}
+
+/** `node` is `el` or lies inside it (across shadow roots). */
+function within(node: Node, el: Element): boolean {
+  for (let n: Node | null = node; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) if (n === el) return true;
+  return false;
+}
+let flushing = false;
+
+/**
+ * Cards to rise in: gathered for a frame from every panel, then ordered as read and
+ * staggered as one sequence (a page's cards sit in several panels).
+ */
+export function enter(els: HTMLElement[], delay = 0) {
+  if (!motionOn() || !els.length) return;
+  for (const el of els) {
+    // hidden until its turn (no flash of the card in place before it rises)
+    el.style.opacity = "0";
+    queue.push({ el, delay });
+  }
+  if (flushing) return;
+  flushing = true;
+  requestAnimationFrame(() => {
+    flushing = false;
+    const items = queue.filter((q) => q.el.isConnected);
+    // gone before its turn: shown as it is when it comes back
+    for (const q of queue) if (!q.el.isConnected) q.el.style.removeProperty("opacity");
+    queue = [];
+    const pos = new Map(items.map((q) => [q.el, q.el.getBoundingClientRect()]));
+    // reading order; a row is anything starting within 24 px of the same height
+    items.sort((a, b) => {
+      const ra = pos.get(a.el)!;
+      const rb = pos.get(b.el)!;
+      return Math.abs(ra.top - rb.top) > 24 ? ra.top - rb.top : ra.left - rb.left;
+    });
+    const base = items.reduce((m, q) => Math.max(m, q.delay), 0);
+    let big = 0;
+    let small = 0;
+    for (const { el } of items) {
+      const tile = isTile(el);
+      const i = tile ? small++ : big++;
+      // tiles follow the big cards a moment later, as their own sequence
+      const start = base + (tile ? 120 + i * 70 : i * 60);
+      const frames = tile
+        ? [
+            { opacity: 0, transform: `translateY(30px) rotate(${i % 2 ? 1.6 : -1.6}deg) scale(0.96)` },
+            { opacity: 1, transform: "none" },
+          ]
+        : [
+            { opacity: 0, transform: "translateY(26px) scale(0.988)" },
+            { opacity: 1, transform: "none" },
+          ];
+      el.style.removeProperty("opacity");
+      el.animate(frames, { duration: tile ? 850 : 750, delay: start, easing: tile ? SPRING : EXPO_OUT, fill: "backwards" });
+      // its numbers count up again as it comes
+      for (const [card, cb] of watchers) if (within(card, el)) cb(start);
+    }
+  });
+}
+
+/**
+ * Cards leaving with their page: they sink away together, a hair apart. Resolves once gone,
+ * with a clean-up to call after the page re-rendered without them (they stay faded till then;
+ * cleared, a card coming back with its page is not still faded out).
+ */
+export function leave(els: HTMLElement[]): Promise<() => void> {
+  if (!motionOn() || !els.length) return Promise.resolve(() => {});
+  const step = Math.min(10, 60 / Math.max(1, els.length - 1));
+  const anims = els.map((el, i) =>
+    el.animate(
+      [
+        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: "translateY(8px) scale(0.985)" },
+      ],
+      { duration: 200, delay: i * step, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" },
+    ),
+  );
+  return Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => () => anims.forEach((a) => a.cancel()));
+}

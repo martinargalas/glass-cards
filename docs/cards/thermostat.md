@@ -28,6 +28,19 @@ graph_entities:
 active: { entity: binary_sensor.heating, state: "on" }   # when the icon lights
 ```
 
+### Dial
+
+`layout: dial` shows a climate as a dial: an arc from its lowest to its highest set point, coloured from cool blue to warm, with a knob on the set point – drag it along the arc to set the temperature. The set point is large in the middle, the room's temperature under it ("Now 23.5°"), the thermostat's switch in the corner. Under the dial, a button for each of its modes – Cooling, Heating, Airflow, Auto – the current one lit in its colour (a radiator with only heating shows none). When the dashboard opens, the set point sweeps up to its value from the lowest.
+
+```yaml
+type: custom:glass-thermostat
+entity: climate.living_room_ac
+layout: dial
+name: Air conditioner
+label: Living room      # under the name
+show_modes: true
+```
+
 ## Tips
 
 - `min_max: 24` – the highest and lowest of the last 24 h in the bar.
@@ -58,6 +71,9 @@ active: { entity: binary_sensor.heating, state: "on" }   # when the icon lights
 | `tap_action` | action | Tap |
 | `hold_action` | action | Hold |
 | `double_tap_action` | action | Double tap |
+| `layout` | "tile" \| "dial" | dial: a climate as a dial – an arc to drag the set point on, the room's temperature in the middle, its modes as buttons under it (default: the tile with the graph) |
+| `label` | string | dial: under the name (a room) |
+| `show_modes` | boolean | dial: false – no mode buttons |
 
 #### Look
 
@@ -69,6 +85,10 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `graph_color` | string | Graph colour |
 | `pill_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
 | `pill_color` | string | Colour of the bar (a tint of its material). |
+| `toggle_glass` | material | the dial's switch (core/materials); default: liquid glass (WebGL) |
+| `toggle_color` | string | Colour of the toggle (a tint of its material). |
+| `handle_glass` | material | the dial's handle while held (core/materials); default: liquid glass (WebGL) bending the arc |
+| `handle_color` | string | Colour of the handle (a tint of its material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
 | `icon_on_glass` | material | Material of the icon while on – see [Materials](../appearance.md#materials). |
 | `icon_background` | string |  |

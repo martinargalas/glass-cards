@@ -22,7 +22,7 @@ export interface HomeAssistant {
   user?: { id: string; name?: string; is_admin?: boolean };
   locale?: { language: string; number_format?: string; time_format?: string; first_weekday?: string };
   themes?: { darkMode?: boolean; themes?: Record<string, Record<string, any>> };
-  config?: { time_zone?: string; country?: string; unit_system?: { temperature?: string }; latitude?: number; longitude?: number };
+  config?: { time_zone?: string; location_name?: string; country?: string; unit_system?: { temperature?: string }; latitude?: number; longitude?: number };
   callService(domain: string, service: string, data?: Record<string, unknown>, target?: Record<string, unknown>): Promise<unknown>;
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
   callApi?<T>(method: "GET" | "POST" | "DELETE", path: string, data?: Record<string, unknown>): Promise<T>;

@@ -12,6 +12,7 @@ import { conditionEntities, usesScreen, usesSelect } from "../core/conditions";
 import { onAnySelected } from "../core/select";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
+import { enter, inIntro, inStudio, leave, motionOn } from "../core/motion";
 import { dragGridLine, dragResult, screenUnits, trackCss as tracks, trackList } from "../core/layout";
 import { PANEL_PARTS } from "../core/card-parts";
 
@@ -121,8 +122,43 @@ class GlassPanel extends GlassElement<PanelConfig> {
   /** A card shown by what is picked in a group: a tap elsewhere on the screen decides. */
   private _unsel?: () => void;
   private _onSelect = () => {
-    if ((this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) this.requestUpdate();
+    if (!(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
+    // another page: what leaves sinks away first, then the new cards rise in (core/motion)
+    const shown = this._shown;
+    if (!shown || !motionOn() || inStudio(this)) return this.requestUpdate();
+    const next = new Set(visibleChildren(this._children, this._hass));
+    const going = [...shown].filter((el) => !next.has(el) && el.isConnected);
+    const turn = ++this._turn;
+    const show = (cleanup?: () => void) => {
+      if (turn !== this._turn) return cleanup?.();
+      this._entering = true;
+      this.requestUpdate();
+      if (cleanup) this.updateComplete.then(cleanup);
+    };
+    if (!going.length) return show();
+    leave(going as HTMLElement[]).then(show);
   };
+  /** The children shown at the last render (motion: who came, who left). */
+  private _shown?: Set<ChildEl>;
+  /** The next render follows a page change: its new cards rise in. */
+  private _entering = false;
+  private _turn = 0;
+
+  /** What rises in for these children: the cards themselves – a transparent panel's own cards. */
+  movers(els: ChildEl[] = visibleChildren(this._children, this._hass)): HTMLElement[] {
+    return els.flatMap((el) => (el.localName === "glass-panel" && (el as unknown as GlassPanel)._bare ? (el as unknown as GlassPanel).movers() : [el as HTMLElement]));
+  }
+
+  /** The topmost panel in one of the dashboard's areas (not a pop-up's, not inside another panel). */
+  private _areaTop(): boolean {
+    if ((this.getRootNode() as ShadowRoot).host?.localName === "glass-panel") return false;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      const el = n as Element;
+      if (el.localName === "section" && el.classList?.contains("area")) return true;
+      if (el.localName === "glass-overlay-view" || el.localName === "bubble-card") return false;
+    }
+    return false;
+  }
 
   constructor() {
     super();
@@ -187,7 +223,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   }
 
   /** Whether this panel draws no glass – its own `glass: none` or none handed down. */
-  private get _bare() {
+  get _bare() {
     return this._config?.glass === "none" || this.getAttribute("glass") === "none";
   }
 
@@ -273,6 +309,16 @@ class GlassPanel extends GlassElement<PanelConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    // motion: the dashboard's entrance (the top panel of an area moves all its cards), and the
+    // cards of a new page
+    const vis = visibleChildren(this._children, this._hass);
+    if (!this._shown) {
+      if (vis.length && inIntro() && this._areaTop() && !inStudio(this)) enter(this.movers(vis));
+    } else if (this._entering) {
+      this._entering = false;
+      enter(this.movers(vis.filter((el) => !this._shown!.has(el))));
+    }
+    if (vis.length || this._shown) this._shown = new Set(vis);
     if (!this._masonryDone) {
       this._masonryDone = true;
       this._masonry();

@@ -230,6 +230,13 @@ export const RADAR_PARTS: PartDef[] = [
 
 export const PANEL_PARTS: PartDef[] = [text("title", ".title", "Title", "Text"), icon("title", ".title ha-icon", "Title icon", "Icons")];
 
+export const TILE_PARTS: PartDef[] = [
+  text("name", ".name", "Name", "Text"),
+  text("label", ".label, .state", "Label / state", "Text"),
+  text("value", ".val", "Bar value", "Text"),
+  icon("icon", ".disc ha-icon, .disc ha-state-icon, .bigicon ha-icon, .bigicon ha-state-icon", "Icon", "Icons", ".frame.on .disc ha-icon, .frame.on .disc ha-state-icon"),
+];
+
 export const DIVIDER_PARTS: PartDef[] = [text("head", ".head", "Heading", "Text"), icon("head", ".head ha-icon", "Heading icon", "Icons")];
 
 export const CAMERA_PARTS: PartDef[] = [

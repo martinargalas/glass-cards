@@ -25,8 +25,10 @@ import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { dashboardSpec } from "../editor/specs";
-import { preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
+import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
+import { findSideDocks } from "../core/dock-space";
+import { setMotion, startIntro } from "../core/motion";
 import { PRESETS, areaOrder, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { demoHass, onDemoChange } from "../demo/hass";
@@ -91,6 +93,11 @@ interface DashboardConfig extends BaseCardConfig {
   /** Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). */
   liquid?: Record<string, number>;
   time_tint?: boolean;
+  /** Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button,
+   *  a thermostat's mode, the tiles without a colour of their own */
+  accent?: string;
+  /** the accent wins over the cards' own colours (default false: a card's own colour first) */
+  accent_first?: boolean;
   preset?: Preset;
   grid?: { columns?: string; rows?: string; areas?: string | string[] };
   areas?: Record<string, BaseCardConfig[]>;
@@ -109,6 +116,8 @@ interface DashboardConfig extends BaseCardConfig {
   overlay_theme?: string;
   /** Run every card on the made-up demo home instead of this Home Assistant's devices (src/demo). */
   demo?: boolean;
+  /** Cards rise into place when the dashboard shows and when a page changes (default on). */
+  motion?: boolean;
 }
 
 /**
@@ -163,6 +172,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _areas: Record<string, ChildEl[]> = {};
   /** Editor preview: the overlay's bottom bar (no pop-ups), drawn at the bottom of the preview. */
   private _pvBar: ChildEl[] = [];
+  /** the preview's docks at the screen's left / right edge (glass-dock side: left | right) */
+  private _pvSide: ChildEl[] = [];
   /** Grid of the current mode: column / row tracks and area rows. */
   private _grid: { columns: string; rows: string; template: string[][]; rowIdx: number[]; rowCount: number; resizable: boolean } = {
     columns: "",
@@ -342,7 +353,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       console.warn("glass-cards: pop-ups need Bubble Card (HACS) – it is not installed, so they stay empty");
     }
     const noOverlay = this._preview && !this.studioOverlay;
-    this._pvBar = noOverlay ? area("preview-bar", (c.overlay ?? []).filter((x) => cardKind(x as any) !== "popup")) : [];
+    const sideDock = (x: any) => x?.type === "custom:glass-dock" && !x.inline && (x.side === "left" || x.side === "right");
+    this._pvBar = noOverlay ? area("preview-bar", (c.overlay ?? []).filter((x) => cardKind(x as any) !== "popup" && !sideDock(x))) : [];
+    this._pvSide = noOverlay ? area("preview-side", (c.overlay ?? []).filter(sideDock)) : [];
     this._areas.overlay = noOverlay ? [] : cached?.key === okey ? cached.els : [];
     this._overlayJob = undefined;
     if (!noOverlay && this._areas.overlay.length === 0 && (c.overlay?.length || srcs.length)) {
@@ -530,20 +543,41 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /** Distance of the floating dock's top edge from the bottom of the screen, if there is one. */
   private _dockTop?: number;
+  /**
+   * The room a side dock of the overlay will take, before it is there to measure: its button
+   * (52 px) and padding (7 px) both sides, its distance from the edge (10 px) and the gap to
+   * the cards (14 px) – the defaults; a themed size is measured a moment later.
+   */
+  private _sideReserve(c: DashboardConfig, side: "left" | "right"): number {
+    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side === side);
+    return has ? 52 + 2 * 7 + 10 + 14 : 0;
+  }
+
+  /** The room a floating glass-dock at the bottom will take before it is measured: 52 + 2 × 7 px and 6 px off the edge. */
+  private _bottomReserve(c: DashboardConfig): number | undefined {
+    if (typeof c.dock_space === "number") return undefined;
+    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side !== "left" && x.side !== "right");
+    return has ? 52 + 2 * 7 + 6 : undefined;
+  }
+
+  /** Room kept at the screen's left / right edge for a dock there. */
+  private _dockLeft = 0;
+  private _dockRight = 0;
 
   /** Tablet/desktop: end the layout at the dock's top edge, so it sits centred between screen top and dock. */
   private _measureDock() {
     const c = this._eff ?? this._config;
     let top: number | undefined;
     // preview: the dock drawn on the device's bottom edge, measured in the device's own px
-    const pvDock = this._preview && this.shadowRoot?.querySelector(".pv-bar glass-dock:not([inline])")?.shadowRoot?.querySelector(".dock");
+    // the dock element itself: its capsule may still be sliding in (a transform) at the entrance
+    const pvDock = this._preview && this.shadowRoot?.querySelector(".pv-bar glass-dock:not([inline]):not([side])");
     if (pvDock && this._mode !== "mobile" && typeof c?.dock_space !== "number") {
       const frame = this.shadowRoot!.querySelector(".pv-frame")!.getBoundingClientRect();
       const r = pvDock.getBoundingClientRect();
       if (r.height) top = Math.round((frame.bottom - r.top) / (this._zoom || 1));
     } else if (c && !this._preview && this._mode !== "mobile" && typeof c.dock_space !== "number") {
       const find = (n: Element | ShadowRoot, depth: number): Element | null => {
-        const hit = n.querySelector("glass-dock:not([inline])");
+        const hit = n.querySelector("glass-dock:not([inline]):not([side])");
         if (hit || !depth) return hit;
         for (const el of n.querySelectorAll("*")) {
           const r = el.shadowRoot && find(el.shadowRoot, depth - 1);
@@ -552,12 +586,32 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         return null;
       };
       const ov = this.shadowRoot?.querySelector(".overlay");
-      const bar = ov && find(ov, 3)?.shadowRoot?.querySelector(".dock");
+      const bar = ov && find(ov, 3);
       const r = bar?.getBoundingClientRect();
       if (r?.height) top = Math.round(window.innerHeight - r.top);
     }
-    if (top !== this._dockTop) {
+    // a dock at the screen's left / right edge: the layout starts beside it
+    let left = 0;
+    let right = 0;
+    if (c && this._mode !== "mobile") {
+      const frame = this._preview ? this.shadowRoot?.querySelector(".pv-frame")?.getBoundingClientRect() : undefined;
+      const z = this._preview ? this._zoom || 1 : 1;
+      const x0 = frame ? frame.left : 0;
+      const x1 = frame ? frame.right : window.innerWidth;
+      const docks = this._preview
+        ? [...(this.shadowRoot?.querySelectorAll(".pv-side glass-dock[side]") ?? [])]
+        : findSideDocks(this.shadowRoot?.querySelector(".overlay") ?? undefined);
+      for (const d of docks) {
+        const r = d.getBoundingClientRect();
+        if (!r.height) continue;
+        if (d.getAttribute("side") === "left") left = Math.max(left, Math.round((r.right - x0) / z) + 14);
+        else right = Math.max(right, Math.round((x1 - r.left) / z) + 14);
+      }
+    }
+    if (top !== this._dockTop || left !== this._dockLeft || right !== this._dockRight) {
       this._dockTop = top;
+      this._dockLeft = left;
+      this._dockRight = right;
       this.requestUpdate();
     }
   }
@@ -643,6 +697,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     settings.control_glass = c.control_glass ?? look?.control_glass;
     settings.sidebar = look?.sidebar;
     settings.bar_glass = look?.bar_glass;
+    settings.accent = accentColor(c.accent);
+    settings.accent_first = !!c.accent_first;
+    // the cards' CSS reads it as --glass-accent (inherited through their shadow roots)
+    if (settings.accent) this.style.setProperty("--glass-accent", settings.accent);
+    else this.style.removeProperty("--glass-accent");
     super.setConfig(config);
     this._syncDemo();
     // Editor typing sends a config per keystroke: rebuild once it settles.
@@ -658,10 +717,18 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       this._pending = window.setTimeout(() => this._build(this._modeFor(0)), this._areas.main || Object.keys(this._areas).length ? 40 : 0);
       return;
     }
+    // motion: the first showing is the entrance – the cards built now rise in (core/motion)
+    setMotion(config.motion !== false);
+    if (!this._introDone) {
+      this._introDone = true;
+      startIntro();
+    }
     this._build(this._modeFor(this.offsetWidth || window.innerWidth));
     // tint / tuning may have changed: repaint the WebGL glass once styles are applied
     requestAnimationFrame(() => requestAnimationFrame(() => scheduleAll()));
   }
+
+  private _introDone = false;
 
   /** Day / night for the cards inside (read by isDark); undefined until configured. */
   glassNight(): boolean | undefined {
@@ -761,7 +828,13 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (!this._config) return nothing;
     const c = this._eff ?? this._config;
     const mobile = this._mode === "mobile";
-    const docked = !mobile && this._dockTop != null;
+    // a dock at the bottom: its room from the start too (measured a moment later, see _sideReserve)
+    const dockTop = this._dockTop ?? this._bottomReserve(c);
+    const docked = !mobile && dockTop != null;
+    // a dock at the side: its room from the start (the overlay is built a moment later – the
+    // cards must not sit where it will slide in and then jump aside); measured once it is there
+    const dockL = this._dockLeft || this._sideReserve(c, "left");
+    const dockR = this._dockRight || this._sideReserve(c, "right");
     // looks without a sidebar material (liquid, frosted): the side column still gets
     // the sidebar's colours – white text, accent icons, monochrome weather
     const look = lookOf(c.look);
@@ -773,8 +846,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       `--gap:${c.gap ?? 22}px`,
       `--pad:${c.padding ?? (mobile ? "12px 14px 16px" : docked ? "30px 24px 14px" : "14px 24px 24px")}`,
       `--offset:${c.offset ?? "var(--auto-offset, var(--header-height, 56px))"}`,
-      `--dock:${docked ? this._dockTop : this._dock()}px`,
+      `--dock:${docked ? dockTop : this._dock()}px`,
       c.max_width ? `--max:${c.max_width}` : "",
+      !mobile && dockL ? `--dock-left:${dockL}px` : "",
+      !mobile && dockR ? `--dock-right:${dockR}px` : "",
     ].join(";");
     const g = this._grid;
     const tracks = [
@@ -789,7 +864,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const pv = this._preview
       ? `;width:${pvW}px;height:${this._mode === "mobile" ? "auto" : `calc(${pvH}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${pvW / 100}px;--glass-vh:${pvH / 100}px`
       : "";
-    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${c.fill_height === false || this._preview ? "" : "fill"}" style="${vars};${tracks}${pv}">
+    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${!mobile && dockL ? "dock-l" : ""} ${!mobile && dockR ? "dock-r" : ""} ${c.fill_height === false || this._preview ? "" : "fill"}" style="${vars};${tracks}${pv}">
       ${areaOrder(g.template).map((a) =>
         this._areas[a]?.length
           ? html`<section class="area ${a === "header" ? "header" : ""} ${side.includes(a) ? `side ${frosted ? "frosted" : ""}` : ""}" style="grid-area:${a}">${this._areas[a]}</section>`
@@ -813,7 +888,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         class="pv-frame ${bg ? "bg" : ""} ${phone ? "phone" : ""}"
         style="zoom:${this._zoom};height:${pvH}px;${bg}"
       >
-        ${phone ? html`<div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}<div class="pv-room"></div></div>` : dash}${this._pvBar.length
+        ${phone ? html`<div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}<div class="pv-room"></div></div>` : dash}${this._pvSide.length && !phone
+          ? html`<div class="pv-side">${this._pvSide}</div>`
+          : nothing}${this._pvBar.length
           ? html`<div class="pv-bar">${this._pvBar}</div>`
           : nothing}
       </div>
@@ -847,6 +924,23 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
       .dash {
         margin-bottom: calc(var(--dock, 0px) + env(safe-area-inset-bottom, 0px));
+      }
+      /* a dock at the screen's side: the layout starts beside it (the dock's width and its margin) */
+      .dash.dock-l {
+        padding-left: var(--dock-left);
+      }
+      .dash.dock-r {
+        padding-right: var(--dock-right);
+      }
+      /* the preview's side docks: on the device's edge, centred on it */
+      .pv-side {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .pv-side > * {
+        position: absolute !important;
+        pointer-events: auto;
       }
       .dash.fill {
         height: calc(100dvh - var(--offset) - var(--dock, 0px));

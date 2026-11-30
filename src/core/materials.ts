@@ -38,7 +38,33 @@ export const SHEEN = "radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0
 /** The style that tints a material with a colour (empty without one); it keeps the highlight. */
 export const matTint = (color?: string, percent = 55) => (color ? `--mat-tint:${tint(color, percent)};--mat-tinted:1;--mat-sheen:${SHEEN}` : "");
 
+/**
+ * A part with its own liquid glass (a card's `.liq` part – a tile's switch and bar, a
+ * thermostat's switch: a LiquidController of the card bends what lies under it) by its
+ * material: default and liquid-gl that glass, dark-liquid-gl its dark kind (`ldark`), any
+ * other material its CSS look (`own` – the card keeps its default look off it; the colour
+ * tints it).
+ */
+export function liqPart(m: Material | undefined, color?: string): { cls: string; style: string } {
+  if (!m || m === "liquid-gl") return { cls: "liq", style: "" };
+  if (m === "dark-liquid-gl") return { cls: "liq ldark", style: "" };
+  return { cls: `own mat-${m}`, style: matTint(color) };
+}
+
 export const materials = css`
+  /* dark liquid glass on a part with its own (liqPart): the shader's dark mode, white text;
+     dark frosting until the glass draws */
+  .liq.ldark {
+    --glass-liquid-dark: 1;
+    --glass-panel-tint: var(--glass-home-side-rgb, 22, 30, 46);
+    --glass-panel-tint-a: var(--glass-home-side-a, 0.45);
+    --g-text: #fff;
+    --g-text-2: rgba(235, 235, 245, 0.7);
+    color: #fff;
+  }
+  .liq.ldark:not(.lg-on) {
+    background: rgba(var(--glass-home-side-rgb, 22, 30, 46), 0.55) !important;
+  }
   canvas.lg {
     position: absolute;
     inset: 0;

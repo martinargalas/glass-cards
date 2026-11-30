@@ -40,6 +40,19 @@ Put it in a view of type **Panel (single card)** – it needs the whole screen. 
 
 `demo: true` runs every card inside on the made-up home of the [demo dashboard](../demo.md): invented devices, made-up history and forecast. Switching anything changes nothing in your home. Handy for trying a card before you have the device for it.
 
+### Motion
+
+When the dashboard opens, its cards rise into place one after another – top to bottom, left to right – and the docks slide in from their edge. When a page changes (a [dock](dock.md) or [tabs](tabs.md) picking another one), the page's cards sink away together and the new ones rise in. Small tiles land with a little tilt and spring, big cards just ease up. `motion: false` keeps everything still; it is also off by itself when the system asks for reduced motion, and in Dashboard Studio.
+
+## Accent colour
+
+`accent` colours the side dock's open button, a thermostat's mode buttons and the tiles that have no colour of their own: `teal` (#0f7f86), `blue` (#3563ea), `rust` (#c4501f), `green` (#2c7a47), `slate` (#56677f) or any CSS colour. A card's own colour comes first; with `accent_first: true` the accent wins over it.
+
+```yaml
+type: custom:glass-dashboard
+accent: teal
+```
+
 ## Tips
 
 - `overlay:` holds what floats over everything – the dock, notifications, Bubble Card pop-ups.
@@ -66,6 +79,8 @@ Put it in a view of type **Panel (single card)** – it needs the whole screen. 
 | `appearance` | "auto" \| "light" \| "dark" \| "sun" | Light / dark mode |
 | `wallpaper` | string | Wallpaper over the HA theme's; the night one in `dark: { wallpaper }`, switched with the appearance. |
 | `liquid` | map of number | Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). |
+| `accent` | string | Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button, a thermostat's mode, the tiles without a colour of their own |
+| `accent_first` | boolean | the accent wins over the cards' own colours (default false: a card's own colour first) |
 | `preset` | Preset |  |
 | `grid` | { columns?: string; rows?: string; areas?: string \| string[] } | Lines at values |
 | `areas` | Record<string, BaseCardConfig[]> |  |
@@ -77,6 +92,7 @@ Put it in a view of type **Panel (single card)** – it needs the whole screen. 
 | `overlay_source` | OverlaySource \| OverlaySource[] | Load pop-ups / navigation from another dashboard instead of listing them here. |
 | `overlay_theme` | string | HA theme whose variables the pop-ups get (their card_mod styles usually read theme variables), independent of the theme the user has selected. A name, or { light, dark } following the dashboard's appearance. |
 | `demo` | boolean | Run every card on the made-up demo home instead of this Home Assistant's devices (src/demo). |
+| `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |
 
 #### Look
 

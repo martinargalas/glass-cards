@@ -47,6 +47,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | --- | --- |
 | [Room](cards/room-card.md) | A room's photo or icon with buttons for its devices |
 | [Lights](cards/light.md) | Scenes and a brightness bar per light |
+| [Tile](cards/tile.md) | One device: a switch, its picture and a level bar; the tile takes its colour when on |
 | [Thermostat](cards/thermostat.md) | Room temperature with a soft graph and the set point |
 | [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
 | [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |

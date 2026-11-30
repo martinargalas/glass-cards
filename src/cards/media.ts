@@ -8,7 +8,7 @@ import { mediaSpec } from "../editor/specs";
 import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { LiquidController } from "../core/liquid";
-import { materials, type Material } from "../core/materials";
+import { liqPart, materials, type Material } from "../core/materials";
 import { searchBus, searchScope, lastSearch, type SearchDetail } from "../core/search-bus";
 import { matPart } from "./alarms";
 import { MEDIA_PARTS } from "../core/card-parts";
@@ -37,6 +37,8 @@ import { keyed } from "lit/directives/keyed.js";
  *   clock: true                           # layout screen: the time and date (default true)
  *   name: Kitchen                         # instead of the player's name
  *   art_background: true                  # the art blurred behind the glass (default true)
+ *   volume_bar: vertical                  # the volume upright at the player's right (default row)
+ *   accent_color: "#1c1c1e"               # the volume / progress fill in this colour, not the cover's
  *   speakers: true                        # the speakers drawer (players that can be grouped)
  *   library: true                         # the card (not the tile): the player's library in rows –
  *                                         #   open while nothing plays, down to a handle while it
@@ -188,6 +190,9 @@ interface MediaConfig extends BaseCardConfig {
    *  as a card of its own (beside the player, as in a pop-up's two sides) */
   show?: "all" | "player" | "library";
   art_background?: boolean;
+  /** the card's volume: a bar under the player (row, default) or a slim upright one at its right
+   *  (vertical) – the card and its player layout only, not stacked on a phone */
+  volume_bar?: "row" | "vertical";
   /** the glass the cover's colours light: liquid (light) or dark-liquid; default by day and night
    *  (in a panel: by the panel) */
   art_glass?: "liquid" | "dark-liquid";
@@ -220,7 +225,13 @@ interface MediaConfig extends BaseCardConfig {
   music_assistant_token?: string;
   /** the buttons and bars: real liquid glass over the blurred art (default liquid-gl; dark-liquid-gl at night) */
   controls_glass?: Material;
+  /** the upright volume bar's material (core/materials); default: liquid glass (WebGL) over the
+   *  blurred cover, its frosted capsule on the card's plain colour */
+  volume_glass?: Material;
+  volume_color?: string;
   controls_color?: string;
+  /** the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) */
+  accent_color?: string;
   /** the keyboard's media keys (play / pause, next, previous) play on this card's player – also with
    *  the window minimised or the card in a closed pop-up (default false) */
   media_keys?: boolean;
@@ -622,6 +633,10 @@ class GlassMedia extends GlassElement<MediaConfig> {
   constructor() {
     super();
     new LiquidController(this, ".frame");
+    // the upright volume bar over the blurred cover (art_background): liquid glass as the tiles'
+    // level, bending the cover. On the card's plain colour it keeps its frosted capsule – glass
+    // with nothing to bend is only a grey capsule
+    new LiquidController(this, ".vbar.liq", undefined, undefined, (el) => this.glassUnder(el));
     // touched: the media keys go to this card (with more than one card asking for them)
     this.addEventListener("pointerdown", () => mediaKeysTouch(this));
   }
@@ -1454,7 +1469,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
                   ? [a.media_title, a.media_artist].filter(Boolean).join(" · ")
                   : tr("Nothing playing");
           return html`<button class="prow ${id === main ? "in" : ""}" role="option" aria-selected=${id === main ? "true" : "false"} @click=${() => this._choose(id)}>
-            <i class="pic" style=${url ? `background-image:${cssUrl(url)}` : ""}
+            <i class="pic ${url && this._ytThumb(st) ? "yt" : ""}" style=${url ? `background-image:${cssUrl(url)}` : ""}
               >${url ? nothing : html`<ha-icon .icon=${icon}></ha-icon>`}${(() => {
                 const ai = this._appIcon(a.glass_app);
                 return ai ? html`<img class="appi" src=${ai} alt="" />` : nothing;
@@ -1578,6 +1593,13 @@ class GlassMedia extends GlassElement<MediaConfig> {
     return p && artReady(p) === "ok" ? p : undefined;
   }
 
+  /** YouTube's thumbnail (YouTube on TV's picture): a 16:9 frame inside black bars (4:3). Known by
+   *  YouTube's own address – HA's proxy of it (entity_picture_local) doesn't say. */
+  private _ytThumb(st?: HassEntity): boolean {
+    const a = st?.attributes ?? {};
+    return [a.entity_picture, a.entity_picture_local].some((p) => typeof p === "string" && /\/\/i\.ytimg\.com\/vi\/[^/]+\/(hq|sd)default\./.test(p));
+  }
+
   private _artRaw(st?: HassEntity): string | undefined {
     const p = (st?.attributes.entity_picture_local ?? st?.attributes.entity_picture) as string | undefined;
     // HA's own proxy (/api/media_player_proxy/…) is on the page's origin: the WebGL glass and
@@ -1659,7 +1681,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
       el.setPointerCapture(e.pointerId);
     } else if (!el.hasPointerCapture(e.pointerId)) return;
     const r = el.getBoundingClientRect();
-    const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    // an upright bar: full at the top
+    const f = Math.min(1, Math.max(0, el.dataset.axis === "y" ? 1 - (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width));
     // a tap glides to its place, a drag follows the finger
     if (e.type === "pointerdown") this._moved.delete(key);
     else if (e.type === "pointermove") this._moved.add(key);
@@ -1873,8 +1896,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
     // the TV's picture not square (a 16:9 frame, a 2:3 poster): whole, over a blur of itself
     const r = url ? (artRatio.get(url) ?? 1) : 1;
     // live TV with its channel's logo: the programme cut to the square, the logo over it
-    // YouTube's thumbnail: a 16:9 frame inside black bars (4:3) – the frame only
-    const yt = url && /\/\/i\.ytimg\.com\/vi\/[^/]+\/(hq|sd)default\./.test(url) ? "yt" : "";
+    // YouTube's thumbnail: a 16:9 frame inside black bars (4:3) – whole, on black
+    const yt = url && this._ytThumb(st) ? "yt" : "";
     // (cut to the square like a cover; anything else from the TV not square: whole, over a blur)
     const fit = yt || (url && st?.attributes.glass_tv && !st?.attributes.glass_logo && (r > 1.15 || r < 0.87) ? "fit" : "");
     return html`<div class="art ${cls} ${fit} ${url ? "" : "none"}" style=${url ? (fit === "fit" ? `--art:${cssUrl(url)}` : `background-image:${cssUrl(url)}`) : ""}>
@@ -2830,7 +2853,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         const app = tv ? this._appIcon(w.attributes.glass_app) : undefined;
         return html`<button class="joinbar" @click=${() => this._joinTo(st.entity_id, j.entity_id)} ?disabled=${busy}>
           ${art
-            ? html`<i class="jpic"><img src=${art} alt="" />${app ? html`<img class="appi" src=${app} alt="" />` : nothing}</i>`
+            ? html`<i class="jpic ${this._ytThumb(w) ? "yt" : ""}"><img src=${art} alt="" />${app ? html`<img class="appi" src=${app} alt="" />` : nothing}</i>`
             : html`<ha-icon icon=${tv ? "mdi:television" : "mdi:speaker-multiple"}></ha-icon>`}
           <span class="jt">
             <span class="jn">${tr("Playing in {name}", { name: this._groupName(j) })}</span>
@@ -3183,8 +3206,24 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const idle = !playing && !LOADED.has(st?.state ?? "");
     this._handleTpl = nothing;
     const below = this._below;
-    const sheet = below ? nothing : this._sheet(id, idle, vol !== undefined || speakers.length ? 12 + 42 : 12);
-    return html`<div class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${this._tone(st)}">
+    // the volume upright at the right, the speakers' button under it – no row below the player
+    const upright = this._config.volume_bar === "vertical" && !below && !this._fillH && !idle && (vol !== undefined || speakers.length > 0);
+    // its material: liquid glass where it has the blurred cover to bend, else its frosted capsule
+    const vglass = this._config.volume_glass ?? (this._config.art_background !== false && this._artUrl(st) ? "liquid-gl" : undefined);
+    const vm = vglass ? liqPart(vglass, this._config.volume_color) : { cls: "", style: "" };
+    const spkBtn = speakers.length
+      ? html`<button
+          class="spk ${ctl.cls} ${this._open ? "on" : ""}"
+          style=${ctl.style}
+          aria-expanded=${this._open ? "true" : "false"}
+          @click=${() => ((this._open = !this._open), this.requestUpdate())}
+        >
+          <ha-icon .icon=${"mdi:speaker-multiple"}></ha-icon>
+          ${grouped ? html`<span>+${grouped}</span>` : nothing}
+        </button>`
+      : nothing;
+    const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || speakers.length) ? 12 + 42 : 12);
+    return html`<div class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._tone(st)}">
       ${this._bg(st)} ${this._handleTpl}
       ${
         idle
@@ -3203,11 +3242,63 @@ class GlassMedia extends GlassElement<MediaConfig> {
                 ${this._progBar(st, id)}
                 <div class="ctrls">${this._ctrls(st, id)}                </div>
               </div>
+              ${
+                upright
+                  ? html`<div class="vcol">
+                      ${
+                        vol !== undefined
+                          ? html`<div
+                              class="vbar ${vm.cls} ${muted ? "muted" : ""} ${this._drag.has(`vol|${id}`) ? "dragging" : ""}"
+                              data-axis="y"
+                              role="slider"
+                              aria-orientation="vertical"
+                              aria-label=${tr("Volume")}
+                              aria-valuemin="0"
+                              aria-valuemax="100"
+                              aria-valuenow=${muted ? 0 : Math.round(vol * 100)}
+                              title=${muted ? tr("Muted") : `${Math.round(vol * 100)} %`}
+                              style="--pct:${muted ? 0 : Math.round(vol * 100)};${vm.style}"
+                              @pointerdown=${ev!.down}
+                              @pointermove=${ev!.move}
+                              @pointerup=${ev!.up}
+                              @pointercancel=${ev!.cancel}
+                            >
+                              <i class="vfill"></i>
+                              ${
+                                speakers.length
+                                  ? html`<button
+                                      class="vbtn ${this._open ? "on" : ""}"
+                                      aria-label=${tr("Speakers")}
+                                      aria-expanded=${this._open ? "true" : "false"}
+                                      @pointerdown=${(e: Event) => e.stopPropagation()}
+                                      @click=${(e: Event) => (e.stopPropagation(), haptic("light"), (this._open = !this._open), this.requestUpdate())}
+                                    >
+                                      <ha-icon .icon=${"mdi:speaker-multiple"}></ha-icon>
+                                    </button>`
+                                  : nothing
+                              }
+                              <span class="vnum">${muted ? "–" : Math.round(vol * 100)}</span>
+                              <button
+                                class="vbtn vmute ${muted ? "on" : ""}"
+                                aria-label=${muted || vol === 0 ? tr("Unmute") : tr("Mute")}
+                                @pointerdown=${(e: Event) => e.stopPropagation()}
+                                @click=${(e: Event) => (e.stopPropagation(), haptic("light"), this._mute(id, st!))}
+                              >
+                                <ha-icon
+                                  .icon=${muted || vol === 0 ? "mdi:volume-off" : vol < 0.34 ? "mdi:volume-low" : vol < 0.67 ? "mdi:volume-medium" : "mdi:volume-high"}
+                                ></ha-icon>
+                              </button>
+                            </div>`
+                          : spkBtn
+                      }
+                    </div>`
+                  : nothing
+              }
             </div>`
       }
       ${sheet}
       ${
-        vol !== undefined || speakers.length
+        !upright && (vol !== undefined || speakers.length)
           ? html`<div class="volrow">
               ${
                 vol !== undefined
@@ -3231,19 +3322,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
                     </div>`
                   : nothing
               }
-              ${
-                speakers.length
-                  ? html`<button
-                      class="spk ${ctl.cls} ${this._open ? "on" : ""}"
-                      style=${ctl.style}
-                      aria-expanded=${this._open ? "true" : "false"}
-                      @click=${() => ((this._open = !this._open), this.requestUpdate())}
-                    >
-                      <ha-icon .icon=${"mdi:speaker-multiple"}></ha-icon>
-                      ${grouped ? html`<span>+${grouped}</span>` : nothing}
-                    </button>`
-                  : nothing
-              }
+              ${spkBtn}
             </div>`
           : nothing
       }
@@ -3465,7 +3544,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const c = this._config;
     if (!c || !this._hass) return nothing;
     const st = this._shownState();
-    const accent = this._color ?? "var(--glass-media-accent, rgba(255, 255, 255, 0.9))";
+    const accent = c.accent_color || (this._color ?? "var(--glass-media-accent, rgba(255, 255, 255, 0.9))");
     // the art's own colour lights the switched-on buttons (none without art: they keep the text's colour)
     const on = this._color ? `;--art-c:${this._color}` : "";
     const body = c.layout === "tile" ? this._tile(st) : c.layout === "screen" ? this._screen(st) : c.show === "library" ? this._libCard(st) : this._card(st);
@@ -3671,11 +3750,13 @@ class GlassMedia extends GlassElement<MediaConfig> {
         inset: 0;
         background-size: contain;
       }
-      /* YouTube's 4:3 thumbnail: its 16:9 frame (black bars above and below) cut to the square –
-         the frame as tall as the square */
+      /* YouTube's 4:3 thumbnail as YouTube on TV gives it: whole, its black bars run on to the
+         square's edges – the video's frame never cut, no blur of its own around it */
       .art.yt {
-        background-size: 177.78% auto;
+        background-size: 100% auto;
         background-position: center;
+        background-color: #000;
+        background-repeat: no-repeat;
       }
       .art .chlogo {
         position: absolute;
@@ -3919,6 +4000,11 @@ class GlassMedia extends GlassElement<MediaConfig> {
         gap: 4px;
         max-width: 300px;
       }
+      /* the wide card: the buttons centred under the title and the progress */
+      .cardf .info .ctrls {
+        width: 100%;
+        margin-inline: auto;
+      }
       .cbtn {
         position: relative;
         flex: none;
@@ -4082,6 +4168,141 @@ class GlassMedia extends GlassElement<MediaConfig> {
         display: flex;
         gap: 8px;
         align-items: center;
+      }
+      /* volume_bar: vertical – the glass capsule of the tiles' level, upright: filled from the
+         bottom, the volume at its top, the round mute button at its foot (speakers' above it) */
+      .vcol {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 0;
+      }
+      .vbar {
+        position: relative;
+        isolation: isolate;
+        flex: 1 1 0;
+        min-height: 120px;
+        width: 44px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 4px 4px;
+        border-radius: 999px;
+        overflow: hidden;
+        color: var(--g-text);
+        cursor: ns-resize;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .vbar:not(.own) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      /* by night: smoked glass, not a white one on the dark card */
+      :host([dark]) .vbar:not(.own) {
+        background: color-mix(in srgb, #fff 10%, transparent);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+      :host([dark]) .vfill {
+        background: color-mix(in srgb, var(--art) 22%, color-mix(in srgb, #fff 16%, transparent));
+      }
+      :host([dark]) .vbtn {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      .vfill {
+        position: absolute;
+        inset: auto 0 0 0;
+        z-index: -1;
+        height: calc(var(--pct, 0) * 1%);
+        /* the tile's white fill – tinted with the accent so it shows on a light card too */
+        background: color-mix(in srgb, var(--art) 14%, color-mix(in srgb, #fff 30%, transparent));
+        transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        pointer-events: none;
+      }
+      .vbar.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .vbar canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
+      .vbar.dragging .vfill {
+        transition: none;
+      }
+      /* the number alone, centred whatever its digits (0 … 100) */
+      .vnum {
+        order: -1;
+        align-self: stretch;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      /* round buttons, as the tile's: the speakers' and the mute at the foot */
+      .vbtn {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        background: color-mix(in srgb, #fff 24%, transparent);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .vbtn.vmute {
+        margin-top: auto;
+      }
+      .vbtn.on {
+        background: color-mix(in srgb, var(--art) 22%, transparent);
+      }
+      .vbtn ha-icon {
+        --mdc-icon-size: 18px;
+        display: flex;
+      }
+      .vbtn:active {
+        transform: scale(0.92);
+      }
+      /* no row under the player: the cover as tall as the card, the rest beside it */
+      .frame.upright .top {
+        flex: 1;
+        min-height: 0;
+      }
+      .frame.upright .top .artbtn,
+      .frame.upright .top .artwrap {
+        height: 100%;
+      }
+      .frame.upright .top .art.square {
+        width: auto;
+        height: 100%;
+        max-width: 42cqw;
       }
       .lbar {
         position: relative;
@@ -4508,6 +4729,10 @@ class GlassMedia extends GlassElement<MediaConfig> {
         border-radius: 5px;
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
       }
+      /* YouTube's 4:3 thumbnail: the 16:9 frame fills the square, its black bars cut off */
+      .prow .pic.yt {
+        background-size: auto 133.33%;
+      }
       .prow .pic ha-icon {
         --mdc-icon-size: 22px;
         display: flex;
@@ -4795,6 +5020,12 @@ class GlassMedia extends GlassElement<MediaConfig> {
         position: relative;
         flex: none;
         display: flex;
+      }
+      /* YouTube's 4:3 thumbnail: grown till the 16:9 frame fills the circle, the circle clipped
+         back to its size (37.5 % × 4/3 = the 50 % radius) */
+      .joinbar .jpic.yt img:not(.appi) {
+        transform: scale(1.3333);
+        clip-path: circle(37.5%);
       }
       .joinbar .jpic img.appi {
         position: absolute;

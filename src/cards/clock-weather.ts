@@ -29,8 +29,11 @@ import { CLOCK_WEATHER_PARTS } from "../core/card-parts";
 interface ClockWeatherConfig extends BaseCardConfig {
   weather: string;
   temperature_entity?: string;
-  /** `compact`: one line with icon, condition and temperature – for phone headers. */
-  variant?: "full" | "compact";
+  /** `compact`: one line with icon, condition and temperature – for phone headers. `tile`: a wide
+   *  tile – the big icon, the temperature with tonight's low ("27° / 18°") and a caption under it. */
+  variant?: "full" | "compact" | "tile";
+  /** tile: the line under the temperature (default: "Temperature outside · <your home's name>") */
+  caption?: string;
   show_clock?: boolean;
   /** false = clock only (use with a separate glass-divider and a weather-only card). */
   show_weather?: boolean;
@@ -320,6 +323,8 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
   private _blocks(): { type: string; count: number }[] {
     const c = this._config;
     if (!c || c.show_weather === false || c.variant === "compact") return [];
+    // the tile: today's low from the daily forecast
+    if (c.variant === "tile") return [{ type: "daily", count: 1 }];
     if (c.hourly_forecast !== undefined || c.daily_forecast !== undefined) {
       const out: { type: string; count: number }[] = [];
       if (c.hourly_forecast) out.push({ type: "hourly", count: c.hourly_forecast });
@@ -603,6 +608,31 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
       </div>`;
   }
 
+  /** The wide tile: the big icon, "27° / 18°" (now / tonight's low), a caption; ⓘ opens the forecast. */
+  private _tile(hass: HomeAssistant, st: HassEntity | undefined, lang: string, h: ReturnType<typeof pressHandlers>) {
+    const c = this._config;
+    if (!st) return html`<div class="frame surface wtile"><span class="missing">${c.weather}?</span></div>`;
+    const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
+    const raw = tempSt && !isUnavailable(tempSt) ? Number(tempSt.state) : Number(st.attributes.temperature);
+    const nf = new Intl.NumberFormat(lang, { maximumFractionDigits: c.temperature_decimals ?? 0 });
+    const f = this._forecasts;
+    const daily = f?.daily ?? (f?.twice_daily ? toDaily(f.twice_daily) : f?.hourly ? toDaily(f.hourly) : undefined);
+    const low = daily?.[0]?.templow;
+    const caption = c.caption ?? `${tr("Temperature outside")}${hass.config?.location_name ? ` · ${hass.config.location_name}` : ""}`;
+    return html`${weatherDefs}${weather3dDefs}
+      <div class="frame surface wtile" role="button" tabindex="0" @pointerdown=${h.down} @pointerup=${h.up} @pointercancel=${h.cancel} @keydown=${h.key}>
+        <div class="w-icon ${c.animated_icons === false ? "" : "animated"}">${this._bigIcon(st.state, this._isNight(hass))}</div>
+        <div class="w-text">
+          <div class="w-temps">
+            <span class="w-now">${Number.isNaN(raw) ? "–" : nf.format(raw)}°</span>
+            ${low !== undefined ? html`<span class="w-low">/ ${nf.format(low)}°</span>` : nothing}
+          </div>
+          <span class="w-cap">${caption}</span>
+        </div>
+        <ha-icon class="w-info" icon="mdi:information-outline"></ha-icon>
+      </div>`;
+  }
+
   protected override render() {
     if (!this._config || !this._hass) return nothing;
     const hass = this._hass;
@@ -615,6 +645,7 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
       (kind: ActionKind) => runAction(this, hass, target, kind),
     );
     if (c.variant === "compact") return this._compact(hass, st, lang, h);
+    if (c.variant === "tile") return this._tile(hass, st, lang, h);
     const col = (v: string | undefined, name: string) => (v && v !== "none" ? `${name}:${cssColor(v)};` : "");
     const look =
       col(c.bar_color, "--glass-bar-mono") +
@@ -1015,6 +1046,69 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
       }
       .missing {
         opacity: 0.6;
+      }
+      /* ---- tile ---- */
+      .frame.wtile {
+        position: relative;
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        container-type: inline-size;
+        gap: clamp(10px, 4%, 24px);
+        padding: 14px 22px 14px 12px;
+        cursor: pointer;
+        outline: none;
+        color: var(--g-text);
+        overflow: hidden;
+      }
+      .w-icon {
+        flex: none;
+        height: min(118px, 92%);
+        aspect-ratio: 1;
+      }
+      .w-icon svg {
+        width: 100%;
+        height: 100%;
+      }
+      .w-text {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .w-temps {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .w-now {
+        font-size: clamp(40px, 13cqw, 60px);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .w-low {
+        font-size: clamp(16px, 4.5cqw, 22px);
+        font-weight: 500;
+        color: var(--g-text-2);
+      }
+      .w-cap {
+        font-size: 13px;
+        color: var(--g-text-2);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .w-info {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        --mdc-icon-size: 20px;
+        color: var(--g-text-2);
       }
       .compact {
         display: flex;

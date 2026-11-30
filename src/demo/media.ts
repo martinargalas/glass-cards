@@ -55,7 +55,7 @@ export const MEDIA_STATES: Record<string, DemoState> = {
       media_content_type: "music",
     },
   ],
-  "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", device_class: "tv", source: "Apple TV", source_list: ["Apple TV", "PS5", "Netflix", "YouTube"] }],
+  "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", device_class: "tv", source: "Apple TV", source_list: ["Apple TV", "PS5", "Netflix", "YouTube"], supported_features: 21437 }],
   "media_player.living_room_apple_tv": ["playing", { friendly_name: "Apple TV", supported_features: 21437, app_id: "com.google.ios.youtube", app_name: "YouTube", ...VIDEO }],
   "media_player.living_room_youtube": [
     "playing",

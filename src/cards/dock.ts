@@ -9,6 +9,7 @@ import { wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
+import { inIntro, inStudio } from "../core/motion";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -30,7 +31,10 @@ import { getSelected, onAnySelected, setDefault, setSelected } from "../core/sel
  *   scroll: true     # the full width, swiped sideways when the buttons don't fit (phones)
  *   items: [{ icon: mdi:home, home: true }, …]   # home: closes any pop-up, lit while none is open
  *   fade: true       # what scrolls under the dock fades into the wallpaper above it (or the fade's height, px)
- *   indicator: dot   # the open pop-up: pill (dark segment, default) or dot (a white dot below, as macOS's Dock)
+ *   indicator: dot   # the open pop-up: pill (dark segment, default), light (a white segment, dark icon)
+ *                    #   or dot (a white dot below, as macOS's Dock)
+ *   labels: true     # the buttons' names beside their icons (at the bottom; at the side they stay tips)
+ *   show_icons: false  # with labels: the names alone, no icons
  *
  * Pages without pop-ups: with `group`, a button with an `id` picks it in that group
  * (as glass-tabs does) and is lit while picked; cards show for it with the visibility
@@ -40,6 +44,14 @@ import { getSelected, onAnySelected, setDefault, setSelected } from "../core/sel
  *   items:
  *     - { icon: mdi:home, id: home }       # the first one is picked until another is
  *     - { icon: mdi:lightbulb-group, id: lights }
+ *
+ * At the screen's side instead of its bottom – a column of buttons, their names as tips:
+ *
+ *   side: left       # or right
+ *   items:
+ *     - { icon: mdi:home, name: Home, home: true }
+ *     - { icon: mdi:flash, name: Energy, link: "#energy" }
+ *     - { icon: mdi:shield-home, name: Security, link: "#security", break: true }   # a capsule of its own from here
  */
 interface DockItem {
   /** the dashboard itself: no pop-up open */
@@ -50,6 +62,8 @@ interface DockItem {
   link?: string;
   name?: string;
   tap_action?: ActionConfig;
+  /** a capsule of its own from this button on */
+  break?: boolean;
 }
 
 interface DockConfig extends BaseCardConfig {
@@ -58,7 +72,13 @@ interface DockConfig extends BaseCardConfig {
   group?: string;
   inline?: boolean;
   columns?: number;
-  indicator?: "pill" | "dot";
+  indicator?: "pill" | "light" | "dot";
+  /** the names beside the icons (at the bottom or inline; at the side they are tips) */
+  labels?: boolean;
+  /** with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) */
+  show_icons?: boolean;
+  /** at the screen's bottom (default), or a column at its left or right edge */
+  side?: "bottom" | "left" | "right";
   align?: string;
   bare?: boolean;
   scroll?: boolean;
@@ -98,10 +118,33 @@ class GlassDock extends GlassElement<DockConfig> {
     return [];
   }
 
+  /**
+   * The dashboard's entrance: the capsules slide in from their edge (the side's from the side,
+   * the bottom's from below) and the buttons pop up on them one after another.
+   */
+  protected override firstUpdated(changed: PropertyValues) {
+    super.firstUpdated?.(changed);
+    const c = this._config;
+    if (!c || c.inline || !inIntro() || inStudio(this) || (this.parentNode as Element | null)?.classList?.contains("pv-bar")) return;
+    const side = this._side();
+    const from = side === "left" ? "translateX(-40px)" : side === "right" ? "translateX(40px)" : "translateY(50px)";
+    const at = side ? 200 : 500;
+    this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, i) =>
+      nav.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 850, delay: at + i * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }),
+    );
+    this.shadowRoot?.querySelectorAll<HTMLElement>(".btn").forEach((b, i) =>
+      b.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: at + 150 + i * 40, easing: "cubic-bezier(0.34, 1.9, 0.64, 1)", fill: "backwards" }),
+    );
+  }
+
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     this.toggleAttribute("inline", !!this._config?.inline);
+    const side = this._side();
+    if (side) this.setAttribute("side", side);
+    else this.removeAttribute("side");
     this.toggleAttribute("dot", this._config?.indicator === "dot");
+    this.toggleAttribute("light", this._config?.indicator === "light");
     this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline);
     this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline);
     this._copyWallpaper();
@@ -112,43 +155,106 @@ class GlassDock extends GlassElement<DockConfig> {
     this._movePill();
   }
 
-  private _pillAt?: number;
+  /** left / right: a column at that edge (never inline – a panel's dock stays a row) */
+  private _side(): "left" | "right" | undefined {
+    const c = this._config;
+    return !c?.inline && (c?.side === "left" || c?.side === "right") ? c.side : undefined;
+  }
+
+  /** Where the highlight stood in each capsule: the button's index, -1 none. */
+  private _pillAt = new Map<number, number>();
 
   /**
-   * The highlight under the open pop-up's button: a drop of glass that, when another
-   * one opens, first stretches over to it and then lets go of the old one.
+   * The highlight under the open button, in each capsule. Moving to another button it
+   * divides like a cell: a drop of it swells out towards the new button, still joined
+   * to it by a neck that thins as it travels, and the old one shrinks away once they part
+   * (a gooey filter: the two blur into one while near). The dot only slides.
    */
   private _movePill() {
     const root = this.shadowRoot;
-    const pill = root?.querySelector<HTMLElement>(".pill");
-    if (!pill) return;
-    const btns = [...root!.querySelectorAll<HTMLElement>(".btn")];
-    const i = btns.findIndex((b) => b.classList.contains("on"));
-    if (i === this._pillAt) return;
-    const prev = this._pillAt;
-    this._pillAt = i;
-    if (i < 0) {
-      pill.classList.remove("show");
-      return;
-    }
-    const to = btns[i];
-    const place = (b: HTMLElement) => ({ left: `${b.offsetLeft}px`, top: `${b.offsetTop}px`, width: `${b.offsetWidth}px` });
-    Object.assign(pill.style, place(to));
-    const shown = pill.classList.contains("show");
-    pill.classList.add("show");
-    if (!shown || prev === undefined || prev < 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const from = btns[prev];
-    if (from.offsetTop !== to.offsetTop) return;
-    const a = Math.min(from.offsetLeft, to.offsetLeft);
-    const b = Math.max(from.offsetLeft + from.offsetWidth, to.offsetLeft + to.offsetWidth);
-    pill.animate(
-      [
-        { left: `${from.offsetLeft}px`, width: `${from.offsetWidth}px`, transform: "scaleY(1)" },
-        { left: `${to.offsetLeft < from.offsetLeft ? a : from.offsetLeft}px`, width: `${(to.offsetLeft < from.offsetLeft ? from.offsetLeft + from.offsetWidth : b) - (to.offsetLeft < from.offsetLeft ? a : from.offsetLeft)}px`, transform: "scaleY(0.82)", offset: 0.45 },
-        { left: `${to.offsetLeft}px`, width: `${to.offsetWidth}px`, transform: "scaleY(1)" },
-      ],
-      { duration: 520, easing: "cubic-bezier(0.34, 1.2, 0.64, 1)" },
-    );
+    if (!root) return;
+    root.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, n) => {
+      const pill = nav.querySelector<HTMLElement>(".pill");
+      const drop = nav.querySelector<HTMLElement>(".drop");
+      if (!pill) return;
+      const btns = [...nav.querySelectorAll<HTMLElement>(".btn")];
+      const i = btns.findIndex((b) => b.classList.contains("on"));
+      const prev = this._pillAt.get(n);
+      if (i === prev) return;
+      this._pillAt.set(n, i);
+      if (i < 0) {
+        pill.classList.remove("show");
+        return;
+      }
+      const to = btns[i];
+      const place = (b: HTMLElement) => ({ left: `${b.offsetLeft}px`, top: `${b.offsetTop}px`, width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px` });
+      const shown = pill.classList.contains("show");
+      if (!shown || prev === undefined || prev < 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        Object.assign(pill.style, place(to));
+        pill.classList.add("show");
+        return;
+      }
+      const from = btns[prev];
+      // the dot (and buttons on another row of an inline dock): a plain slide
+      if (this._config?.indicator === "dot" || !drop || (from.offsetTop !== to.offsetTop && from.offsetLeft !== to.offsetLeft)) {
+        const f = place(from);
+        Object.assign(pill.style, place(to));
+        pill.animate([{ left: f.left, top: f.top }, { left: pill.style.left, top: pill.style.top }], { duration: 420, easing: "cubic-bezier(0.34, 1.2, 0.64, 1)" });
+        return;
+      }
+      // the cell divides: the drop leaves the old highlight and travels to the new button…
+      const T = 640;
+      const dx = to.offsetLeft - from.offsetLeft;
+      const dy = to.offsetTop - from.offsetTop;
+      Object.assign(drop.style, place(from));
+      // the gooey filter keeps what is opaque enough: a see-through segment (the night's soft
+      // glass) would vanish in it, neck and all – so both go opaque in its colour and the layer
+      // takes the segment's see-through-ness instead
+      const goo = nav.querySelector<HTMLElement>(".goo");
+      // (a division still under way: its own colour first)
+      for (const el of [pill, drop]) (el.style.removeProperty("background-color"), el.style.removeProperty("box-shadow"));
+      const solid = opaque(getComputedStyle(pill).backgroundColor);
+      if (goo && solid) {
+        goo.style.opacity = String(solid.a);
+        for (const el of [pill, drop]) Object.assign(el.style, { backgroundColor: solid.rgb, boxShadow: "none" });
+      }
+      nav.classList.add("dividing");
+      drop.getAnimations().forEach((x) => x.cancel());
+      pill.getAnimations().forEach((x) => x.cancel());
+      // buttons of different widths (names beside the icons): the drop takes the new one's width on the way
+      const dw = to.offsetWidth - from.offsetWidth;
+      const mid = (k: number) => `${from.offsetWidth + dw * k}px`;
+      drop.animate(
+        [
+          { transform: "translate(0, 0) scale(0.9)", width: mid(0) },
+          { transform: `translate(${dx * 0.55}px, ${dy * 0.55}px) scale(0.82)`, width: mid(0.55), offset: 0.4 },
+          { transform: `translate(${dx}px, ${dy}px) scale(1)`, width: mid(1) },
+        ],
+        { duration: T, easing: "cubic-bezier(0.45, 0, 0.2, 1.25)", fill: "forwards" },
+      );
+      // …the old one holds on while they are joined, then lets go and shrinks away
+      Object.assign(pill.style, place(from));
+      const old = pill.animate(
+        [
+          { transform: "scale(1)", opacity: 1 },
+          { transform: "scale(0.94)", opacity: 1, offset: 0.3 },
+          { transform: "scale(0.25)", opacity: 0 },
+        ],
+        { duration: T * 0.85, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" },
+      );
+      old.finished
+        .then(() => new Promise((r) => setTimeout(r, T * 0.15)))
+        .then(() => {
+          if (this._pillAt.get(n) !== i) return;
+          Object.assign(pill.style, place(to));
+          pill.getAnimations().forEach((x) => x.cancel());
+          drop.getAnimations().forEach((x) => x.cancel());
+          nav.classList.remove("dividing");
+          goo?.style.removeProperty("opacity");
+          for (const el of [pill, drop]) (el.style.removeProperty("background-color"), el.style.removeProperty("box-shadow"));
+        })
+        .catch(() => {});
+    });
   }
 
   private _onNav = () => {
@@ -195,13 +301,19 @@ class GlassDock extends GlassElement<DockConfig> {
   private _align() {
     this._ro?.disconnect();
     const name = this._config?.align;
-    if (!name || this._config?.inline) return this.style.removeProperty("left");
+    if (!name || this._config?.inline) {
+      this.style.removeProperty("left");
+      this.style.removeProperty("top");
+      return;
+    }
     const root = this.getRootNode() as ShadowRoot;
     const area = root.host?.shadowRoot?.querySelector<HTMLElement>(`section.area[style*="grid-area:${name}"]`);
     if (!area) return void setTimeout(() => this.isConnected && this._align(), 500);
+    const side = this._side();
     const place = () => {
       const r = area.getBoundingClientRect();
-      if (r.width) this.style.left = `${r.left + r.width / 2}px`;
+      if (side && r.height) this.style.top = `${r.top + r.height / 2}px`;
+      else if (!side && r.width) this.style.left = `${r.left + r.width / 2}px`;
     };
     this._ro = new ResizeObserver(place);
     this._ro.observe(area);
@@ -233,25 +345,47 @@ class GlassDock extends GlassElement<DockConfig> {
   protected override render() {
     if (!this._config) return nothing;
     const c = this._config;
+    const side = this._side();
     const cols = c.inline ? Math.min(c.columns ?? 5, c.items!.length) : 0;
     const fadeH = typeof c.fade === "number" ? c.fade : 110;
     // in an editor preview the fade (a full-screen copy of the wallpaper) would cover the editor
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
-    return html`${c.fade && !c.inline && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock ${cols && c.items!.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${c.scroll && !c.inline ? "scroll" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}>
-      <i class="pill"></i>
-      ${this._config.items!.map((it) => {
-        const link = it.link ?? it.tap_action?.navigation_path;
-        const on =
-          c.group && it.id
-            ? this._picked === it.id
-            : it.home
-              ? !this._hash || this._hash === "#"
-              : !!link && link.startsWith("#") && link === this._hash;
-        return html`<button class="btn ${on ? "on" : ""}" title=${it.name ?? ""} aria-label=${it.name ?? link ?? it.icon} @click=${(ev: Event) => this._tap(it, ev)}>
-          <ha-icon .icon=${it.icon}></ha-icon>
-        </button>`;
-      })}
-    </nav>`;
+    // capsules: a new one from each button with break (inline: one panel)
+    const caps: DockItem[][] = [];
+    c.items!.forEach((it, i) => (i && it.break && !c.inline ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
+    const btn = (it: DockItem) => {
+      const link = it.link ?? it.tap_action?.navigation_path;
+      const on =
+        c.group && it.id
+          ? this._picked === it.id
+          : it.home
+            ? !this._hash || this._hash === "#"
+            : !!link && link.startsWith("#") && link === this._hash;
+      // at the side the name is a tip beside the button (the title would double it)
+      const lab = !!c.labels && !side && !!it.name;
+      return html`<button
+        class="btn ${on ? "on" : ""} ${lab ? "lab" : ""}"
+        title=${side ? "" : (it.name ?? "")}
+        data-tip=${side && it.name ? it.name : nothing}
+        aria-label=${it.name ?? link ?? it.icon}
+        @click=${(ev: Event) => this._tap(it, ev)}
+      >
+        ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
+        ${lab ? html`<span class="name">${it.name}</span>` : nothing}
+      </button>`;
+    };
+    return html`${c.fade && !c.inline && !side && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
+      (items) =>
+        html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${c.scroll && !c.inline && !side ? "scroll" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}>
+          <div class="goo"><i class="pill"></i><i class="drop"></i></div>
+          ${items.map(btn)}
+        </nav>`,
+    )}<svg class="defs" aria-hidden="true">
+        <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+          <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+        </filter>
+      </svg>`;
   }
 
   static override styles = [
@@ -265,10 +399,41 @@ class GlassDock extends GlassElement<DockConfig> {
         z-index: 5;
         display: block;
       }
+      /* more capsules (break): side by side, or one under another at the side */
+      :host {
+        gap: 12px;
+      }
+      :host(:not([inline])) {
+        display: flex;
+        align-items: center;
+      }
       :host([inline]) {
         position: static;
         transform: none;
         margin-top: auto;
+      }
+      /* side: a column at the screen's left or right edge, centred on it */
+      :host([side]) {
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        flex-direction: column;
+      }
+      :host([side="left"]) {
+        left: calc(var(--glass-dock-side, 10px) + env(safe-area-inset-left, 0px));
+      }
+      :host([side="right"]) {
+        left: auto;
+        right: calc(var(--glass-dock-side, 10px) + env(safe-area-inset-right, 0px));
+      }
+      .dock.col {
+        flex-direction: column;
+      }
+      .defs {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
       }
       .dock {
         position: relative;
@@ -283,7 +448,8 @@ class GlassDock extends GlassElement<DockConfig> {
         --glass-liquid-edge-intensity: 0.14;
         --glass-liquid-rim-intensity: 0.1;
         --glass-liquid-edge-distance: 0.2;
-        --glass-liquid-dispersion: 0.6;
+        /* a hint of colour at the rims, not a rainbow */
+        --glass-liquid-dispersion: 0.15;
         /* clear glass: little milk, a quiet highlight and rim */
         --glass-liquid-tint: 0.1;
         --glass-liquid-specular: 0.15;
@@ -295,9 +461,19 @@ class GlassDock extends GlassElement<DockConfig> {
           0 12px 32px rgba(0, 0, 0, 0.16),
           0 2px 6px rgba(0, 0, 0, 0.08);
       }
-      .pill {
+      /* the highlight's layer: gooey while it divides (the drop and the old one blur into one) */
+      .goo {
         position: absolute;
+        inset: 0;
         z-index: 0;
+        pointer-events: none;
+      }
+      .dock.dividing .goo {
+        filter: url(#dock-goo);
+      }
+      .pill,
+      .drop {
+        position: absolute;
         height: var(--dock-btn);
         border-radius: 999px;
         /* a dark selected segment, as the alarm's mode switch */
@@ -314,6 +490,51 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       .pill.show {
         opacity: 1;
+      }
+      .drop {
+        opacity: 0;
+        transition: none;
+        box-shadow: none;
+      }
+      .dock.dividing .drop {
+        opacity: 1;
+      }
+      /* side: the button's name in a small glass tip beside it, on hover (a mouse) or focus */
+      .btn[data-tip]::after {
+        content: attr(data-tip);
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 14px);
+        transform: translate(-4px, -50%);
+        padding: 6px 11px;
+        border-radius: 10px;
+        white-space: nowrap;
+        font: 500 13px/1.2 var(--g-font, inherit);
+        color: #fff;
+        background: rgba(30, 32, 38, 0.72);
+        -webkit-backdrop-filter: blur(12px) saturate(160%);
+        backdrop-filter: blur(12px) saturate(160%);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.18s,
+          transform 0.18s;
+      }
+      :host([side="right"]) .btn[data-tip]::after {
+        left: auto;
+        right: calc(100% + 14px);
+        transform: translate(4px, -50%);
+      }
+      @media (hover: hover) {
+        .btn[data-tip]:hover::after {
+          opacity: 1;
+          transform: translate(0, -50%);
+        }
+      }
+      .btn[data-tip]:focus-visible::after {
+        opacity: 1;
+        transform: translate(0, -50%);
       }
       :host([inline]) .dock {
         display: grid;
@@ -365,6 +586,10 @@ class GlassDock extends GlassElement<DockConfig> {
         margin-bottom: -8px;
         -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
         mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+      }
+      :host([scroll]) .dock {
+        flex: 1;
+        min-width: 0;
       }
       .dock.scroll::-webkit-scrollbar {
         display: none;
@@ -436,6 +661,55 @@ class GlassDock extends GlassElement<DockConfig> {
       .btn.on {
         color: #fff;
       }
+      /* at the side: the dashboard's accent under the open one, if it has one */
+      :host([side]) .pill,
+      :host([side]) .drop {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
+          var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
+      }
+      /* light: a white segment, the open one's icon and name dark */
+      :host([light]) .pill,
+      :host([light]) .drop {
+        background: var(--glass-dock-active-light, rgba(255, 255, 255, 0.94));
+        box-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.12),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
+      }
+      :host([light]) .btn.on {
+        color: var(--glass-dock-active-text, #1c1c1e);
+      }
+      :host([light]) .btn.on ha-icon {
+        filter: none;
+      }
+      /* by night the white segment would glare: a soft lit glass, the open one white */
+      :host([light][dark]) .pill,
+      :host([light][dark]) .drop {
+        background: var(--glass-dock-active-light-night, rgba(255, 255, 255, 0.2));
+        box-shadow:
+          0 2px 10px rgba(0, 0, 0, 0.2),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.3);
+      }
+      :host([light][dark]) .btn.on {
+        color: var(--glass-dock-active-text-night, #fff);
+      }
+      /* labels: the name beside the icon, the button as wide as both */
+      .btn.lab {
+        width: auto;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 20px 0 16px;
+        border-radius: 999px;
+      }
+      .btn.lab:not(:has(ha-icon)) {
+        padding: 0 22px;
+      }
+      .btn.lab .name {
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
       .btn:active {
         transform: scale(0.92);
       }
@@ -448,3 +722,10 @@ registerCard("glass-dock", GlassDock, {
   name: "Glass – dock",
   description: "Navigation buttons on one liquid glass capsule at the bottom.",
 });
+
+/** A CSS rgb()/rgba() colour as its opaque rgb() and its alpha. */
+function opaque(css: string): { rgb: string; a: number } | undefined {
+  const n = css.match(/[\d.]+/g)?.map(Number);
+  if (!n || n.length < 3) return undefined;
+  return { rgb: `rgb(${n[0]}, ${n[1]}, ${n[2]})`, a: n[3] ?? 1 };
+}

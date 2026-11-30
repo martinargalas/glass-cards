@@ -9,11 +9,15 @@ import { conditionEntities, evalCondition, type Condition } from "../core/condit
 import { cssColor, tint } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
-import { language } from "../core/settings";
+import { language, withAccent } from "../core/settings";
 import { LiquidController } from "../core/liquid";
-import { SHEEN, materials, matTint, type Material } from "../core/materials";
+import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { curveAt, fetchHistory, onSpans, resample, smoothPath, stateValue, type Point } from "../core/history";
 import { THERMOSTAT_PARTS } from "../core/card-parts";
+import { tr } from "../i18n";
+import { haptic } from "../core/actions";
+import { inIntro, onEnter } from "../core/motion";
+import { UnderCanvas, surfaceColor } from "../core/under-canvas";
 
 /**
  * Room temperature tile: the last hours as a soft graph, fading out at the
@@ -76,12 +80,46 @@ interface ThermostatConfig extends BaseCardConfig {
   double_tap_action?: ActionConfig;
   pill_glass?: Material;
   pill_color?: string;
+  /** the dial's switch (core/materials); default: liquid glass (WebGL) */
+  toggle_glass?: Material;
+  toggle_color?: string;
+  /** the dial's handle while held (core/materials); default: liquid glass (WebGL) bending the arc */
+  handle_glass?: Material;
+  handle_color?: string;
   icon_glass?: Material;
   icon_on_glass?: Material;
   icon_background?: string;
   buttons_glass?: Material;
   buttons_color?: string;
+  /** dial: a climate as a dial – an arc to drag the set point on, the room's temperature in
+   *  the middle, its modes as buttons under it (default: the tile with the graph) */
+  layout?: "tile" | "dial";
+  /** dial: under the name (a room) */
+  label?: string;
+  /** dial: false – no mode buttons */
+  show_modes?: boolean;
 }
+
+/** The dial's arc: 240°, open at the bottom. */
+const ARC_FROM = 150;
+const ARC_SPAN = 240;
+/** the arc's colours, cool blue to warm (the svg's gradient and the glass's picture of it) */
+const DIAL_STOPS: [number, string][] = [
+  [0, "#3a8fe0"],
+  [0.3, "#9fd3e6"],
+  [0.5, "#dcebc4"],
+  [0.7, "#f2e3b5"],
+  [1, "#f4c4a6"],
+];
+/** The modes' icons and colours on the dial (HA's hvac modes). */
+const MODE: Record<string, { icon: string; label: string; color: string }> = {
+  cool: { icon: "mdi:snowflake", label: "Cooling", color: "#2e9bd6" },
+  heat: { icon: "mdi:thermometer", label: "Heating", color: "#ff8a3d" },
+  heat_cool: { icon: "mdi:sun-snowflake-variant", label: "Heat / cool", color: "#7e6bd9" },
+  auto: { icon: "mdi:thermostat-auto", label: "Auto", color: "#34b37a" },
+  dry: { icon: "mdi:water-percent", label: "Dry", color: "#d9a42e" },
+  fan_only: { icon: "mdi:fan", label: "Airflow", color: "#3aa6a6" },
+};
 
 /** Steps across the graph; plenty for a smooth line on a tile. */
 const STEPS = 72;
@@ -100,6 +138,64 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   constructor() {
     super();
     new LiquidController(this, ".frame");
+    // the dial's switch: liquid glass over the card's own colour (painted into a hidden canvas)
+    this._glass = new LiquidController(this, ".dtoggle.liq", undefined, undefined, () => this._under.canvas);
+    // the dial's handle while held: a drop of liquid glass bending the arc under it
+    this._lensGlass = new LiquidController(this, ".lens.liq", undefined, undefined, () => this._under.canvas);
+  }
+  private _lensGlass: LiquidController;
+  private _lensRaf = 0;
+  /** The handle's glass drawn every frame for `ms` (it grows / shrinks, follows the finger). */
+  private _lensFrames(ms: number) {
+    cancelAnimationFrame(this._lensRaf);
+    const end = performance.now() + ms;
+    const tick = () => {
+      this._lensGlass.refresh();
+      if (performance.now() < end || this._dialDrag !== undefined) this._lensRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+  private _under = new UnderCanvas();
+  private _glass: LiquidController;
+  private _painted = "";
+  private _tinted = "";
+
+  /** The card's colour under the switch's glass – painted once per size / look. */
+  private _paintUnder() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".dialcard");
+    if (!frame) return;
+    const col = surfaceColor(frame);
+    const dial = frame.querySelector<SVGSVGElement>(".dial");
+    const off = frame.classList.contains("off");
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${dial?.clientWidth}|${off}`;
+    // the switch's tint (the mode's colour, on / off) is read when the glass draws: drawn again
+    // as soon as either changes – not left in the colour it had (another mode's, before the accent)
+    const tint = `${frame.style.getPropertyValue("--mode")}|${frame.classList.contains("off")}`;
+    if (key === this._painted) {
+      if (tint !== this._tinted) (this._tinted = tint), this._glass.refresh();
+      return;
+    }
+    this._painted = key;
+    this._tinted = tint;
+    // the arc too, where the dial shows it: the handle's glass bends it
+    const arc = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
+      const r = dial?.getBoundingClientRect();
+      if (!r?.width) return;
+      const s = (r.width / 200) * k;
+      const ox = (r.left - box.left) * k;
+      const oy = (r.top - box.top) * k;
+      const grad = g.createLinearGradient(ox, 0, ox + 200 * s, 0);
+      DIAL_STOPS.forEach(([at, col]) => grad.addColorStop(at, col));
+      g.globalAlpha = off ? 0.3 : 1;
+      g.strokeStyle = grad;
+      g.lineWidth = 9 * s;
+      g.lineCap = "round";
+      g.beginPath();
+      g.arc(ox + 100 * s, oy + 100 * s, 78 * s, (ARC_FROM * Math.PI) / 180, ((ARC_FROM + ARC_SPAN) * Math.PI) / 180);
+      g.stroke();
+      g.globalAlpha = 1;
+    };
+    if (this._under.paint(frame, [col], [], arc, 1)) (this._glass.refresh(), this._lensGlass.refresh());
   }
 
   private _series: Record<string, Point[]> = {};
@@ -203,13 +299,17 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     this._ensureHistory();
   }
 
+  private _offEnter?: () => void;
   override connectedCallback() {
     super.connectedCallback();
     this._ensureHistory();
+    // coming in with a new page (core/motion): the dial sweeps up again
+    this._offEnter = onEnter(this, (d) => this._sweepIn(d + 300));
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._offEnter?.();
     clearTimeout(this._sendTimer);
     clearTimeout(this._pendingTimer);
     clearTimeout(this._hitTimer);
@@ -255,6 +355,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    requestAnimationFrame(() => this._paintUnder());
     this._ensureHistory();
   }
 
@@ -320,10 +421,166 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     </div>`;
   }
 
+  /** dial: the set point while dragged (shown at once; sent when let go) */
+  private _dialDrag?: number;
+  /** dial: the entrance – the set point sweeps up from the lowest (0–1 of the way) */
+  private _sweep?: number;
+
+  protected override firstUpdated(changed: PropertyValues) {
+    super.firstUpdated?.(changed);
+    if (inIntro()) this._sweepIn(300);
+  }
+
+  private _sweepRun = 0;
+  /** dial: the set point sweeps up from the lowest (after `delay` ms) – the entrance, a new page */
+  private _sweepIn(delay: number) {
+    if (this._config?.layout !== "dial") return;
+    const run = ++this._sweepRun;
+    const t0 = performance.now();
+    const tick = () => {
+      if (run !== this._sweepRun) return;
+      const x = Math.min(1, (performance.now() - t0 - delay) / 1200);
+      this._sweep = x <= 0 ? 0 : 1 - (1 - x) ** 3;
+      this.requestUpdate();
+      if (x < 1) requestAnimationFrame(tick);
+      else this._sweep = undefined;
+    };
+    tick();
+  }
+
+  /** A point of the dial's arc: its angle (degrees, 0 = right, clockwise) on a circle of radius r around 100,100. */
+  private static _at(deg: number, r: number) {
+    const a = (deg * Math.PI) / 180;
+    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
+  }
+
+  /** Dragging along the arc: the angle to the centre picks the set point (snapped to the step). */
+  private _dialMove = (e: PointerEvent) => {
+    const st = this._hass?.states[this._config.entity];
+    if (!st) return;
+    const a = st.attributes;
+    const svgEl = e.currentTarget as SVGSVGElement;
+    const r = svgEl.getBoundingClientRect();
+    if (e.type === "pointerdown") {
+      svgEl.setPointerCapture(e.pointerId);
+      haptic("selection");
+    } else if (this._dialDrag === undefined) return;
+    if (e.type === "pointerup" || e.type === "pointercancel") {
+      const v = this._dialDrag;
+      this._dialDrag = undefined;
+      this._lensFrames(500);
+      if (e.type === "pointerup" && v !== undefined) {
+        this._pending = v;
+        this._hass!.callService("climate", "set_temperature", { entity_id: this._config.entity, temperature: v });
+        clearTimeout(this._pendingTimer);
+        this._pendingTimer = window.setTimeout(() => ((this._pending = undefined), this.requestUpdate()), 8000);
+      }
+      this.requestUpdate();
+      return;
+    }
+    let deg = (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
+    deg = (deg - ARC_FROM + 720) % 360;
+    // the gap at the bottom: the nearer end
+    if (deg > ARC_SPAN) deg = deg > ARC_SPAN + (360 - ARC_SPAN) / 2 ? 0 : ARC_SPAN;
+    const min = Number(a.min_temp ?? 7);
+    const max = Number(a.max_temp ?? 35);
+    const step = Number(a.target_temp_step ?? 0.5);
+    const v = Math.min(max, Math.max(min, Math.round((min + (deg / ARC_SPAN) * (max - min)) / step) * step));
+    if (v !== this._dialDrag) {
+      if (this._dialDrag !== undefined) haptic("selection");
+      else this._lensFrames(500);
+      this._dialDrag = v;
+      this.requestUpdate();
+    }
+  };
+
+  private _dial() {
+    const c = this._config;
+    const hass = this._hass!;
+    const st = hass.states[c.entity];
+    if (!st) return html`<div class="frame surface dialcard"><span class="dname">${c.entity}?</span></div>`;
+    const a = st.attributes;
+    const lang = language(hass);
+    const min = Number(a.min_temp ?? 7);
+    const max = Number(a.max_temp ?? 35);
+    const off = st.state === "off" || st.state === "unavailable";
+    const target = this._dialDrag ?? this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined);
+    const shown = target === undefined ? undefined : this._sweep !== undefined ? min + (target - min) * this._sweep : target;
+    const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
+    const now = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : Number(a.current_temperature);
+    const step = Number(a.target_temp_step ?? 0.5);
+    const dec = step < 1 ? 1 : 0;
+    const fmt = (v: number, d = dec) => new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    // the set point large: whole degrees without ".0" (21°), a half as 21.5°
+    const big = (v: number) => new Intl.NumberFormat(lang, { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(v);
+    const f = shown === undefined ? 0 : Math.min(1, Math.max(0, (shown - min) / (max - min)));
+    const R = 78;
+    const [sx, sy] = GlassThermostat._at(ARC_FROM, R);
+    const [ex, ey] = GlassThermostat._at(ARC_FROM + ARC_SPAN, R);
+    const [vx, vy] = GlassThermostat._at(ARC_FROM + ARC_SPAN * f, R);
+    const whole = `M ${sx} ${sy} A ${R} ${R} 0 1 1 ${ex} ${ey}`;
+    const mid = (min + max) / 2;
+    const [lx, ly] = GlassThermostat._at(ARC_FROM, R + 13);
+    const [rx, ry] = GlassThermostat._at(ARC_FROM + ARC_SPAN, R + 13);
+    const modes = ((a.hvac_modes ?? []) as string[]).filter((m) => m !== "off" && MODE[m]).slice(0, 4);
+    const name = c.name ?? a.friendly_name ?? c.entity;
+    const togM = liqPart(c.toggle_glass, c.toggle_color);
+    const lensM = liqPart(c.handle_glass, c.handle_color);
+    return html`<div class="frame surface dialcard ${off ? "off" : ""}" style="--mode:${withAccent(undefined, MODE[st.state]?.color ?? "#2e9bd6")}">
+      <div class="dhead">
+        <div class="dtxt">
+          <span class="dname">${name}</span>
+          ${c.label ? html`<span class="dlabel">${c.label}</span>` : nothing}
+        </div>
+        ${this._under.canvas}<button class="dtoggle ${togM.cls} ${off ? "" : "on"}" style=${togM.style} role="switch" aria-checked=${off ? "false" : "true"} aria-label=${name} @click=${() => (haptic("light"), this._toggle())} @transitionend=${() => this._glass.refresh()}><span class="io" aria-hidden="true">${off ? "O" : "I"}</span><i></i></button>
+      </div>
+      <div class="dialbox">
+        <div class="dw">
+        <svg
+          class="dial ${this._dialDrag !== undefined ? "dragging" : ""}"
+          viewBox="0 0 200 186"
+          @pointerdown=${this._dialMove}
+          @pointermove=${this._dialMove}
+          @pointerup=${this._dialMove}
+          @pointercancel=${this._dialMove}
+        >
+          <defs>
+            <linearGradient id="dial-grad" x1="0" y1="0" x2="1" y2="0">${DIAL_STOPS.map(([at, col]) => svg`<stop offset=${at} stop-color=${col} />`)}</linearGradient>
+          </defs>
+          <path class="arc" d=${whole} stroke="url(#dial-grad)" />
+          <circle class="inner" cx="100" cy="100" r="52" />
+          <text class="tick" x="100" y=${100 - R - 11} text-anchor="middle">${fmt(mid, 0)}°</text>
+          <text class="tick" x=${lx} y=${ly + 12} text-anchor="middle">${fmt(min, 0)}°</text>
+          <text class="tick" x=${rx} y=${ry + 12} text-anchor="middle">${fmt(max, 0)}°</text>
+          <text class="cap" x="100" y="80" text-anchor="middle">${off ? tr("Off") : tr("Set to")}</text>
+          <text class="big" x="100" y="116" text-anchor="middle">${shown === undefined ? "–" : this._sweep !== undefined ? fmt(Math.round(shown)) : big(shown)}°</text>
+          ${Number.isFinite(now) ? svg`<text class="now" x="100" y="133" text-anchor="middle">${tr("Now")} ${fmt(now, 1)}°</text>` : nothing}
+          ${shown !== undefined && !off ? svg`<circle class="knob" cx=${vx} cy=${vy} r="8" /><circle class="knobdot" cx=${vx} cy=${vy} r="4" />` : nothing}
+        </svg>
+        ${shown !== undefined && !off ? html`<i class="lens ${lensM.cls} ${this._dialDrag !== undefined ? "grab" : ""}" style="left:${vx / 2}%;top:${(vy / 186) * 100}%;${lensM.style ?? ""}" aria-hidden="true"><b></b></i>` : nothing}
+        </div>
+      </div>
+      ${c.show_modes !== false && modes.length > 1
+        ? html`<div class="dmodes">
+            ${modes.map(
+              (m) => html`<button
+                class="dmode ${st.state === m ? "cur" : ""}"
+                style="--m:${withAccent(undefined, MODE[m].color)}"
+                @click=${() => (haptic("selection"), hass.callService("climate", "set_hvac_mode", { entity_id: c.entity, hvac_mode: m }))}
+              >
+                <ha-icon .icon=${MODE[m].icon}></ha-icon><span>${tr(MODE[m].label)}</span>
+              </button>`,
+            )}
+          </div>`
+        : nothing}
+    </div>`;
+  }
+
   protected override render() {
     const c = this._config;
     const hass = this._hass;
     if (!c || !hass) return nothing;
+    if (c.layout === "dial" && this._isClimate) return this._dial();
     const st = hass.states[c.entity];
     const lang = language(hass);
     const fmt = new Intl.NumberFormat(lang, { minimumFractionDigits: c.precision ?? 1, maximumFractionDigits: c.precision ?? 1 });
@@ -463,6 +720,318 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         height: 100%;
         /* the tile adapts to its own width (two columns on a wide phone) */
         container: tstat / inline-size;
+      }
+      /* ---- dial ---- */
+      .dialcard {
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px;
+        color: var(--g-text);
+      }
+      .dhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .dtxt {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .dname {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .dlabel {
+        font-size: 12px;
+        color: var(--g-text-2);
+      }
+      .dtoggle {
+        position: relative;
+        flex: none;
+        width: 50px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dtoggle:not(.own) {
+        background: color-mix(in srgb, var(--g-text) 18%, transparent);
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+      }
+      .dtoggle.on:not(.own) {
+        background: var(--mode);
+      }
+      /* a material of its own (toggle_glass): on, the mode's colour through it */
+      .dtoggle.own.on {
+        --mat-tint: color-mix(in srgb, var(--mode) 80%, transparent);
+      }
+      /* liquid glass (WebGL over the card's colour): clear glass off, the mode's colour through it on */
+      .dtoggle.liq {
+        isolation: isolate;
+        overflow: hidden;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      /* drawn by WebGL: clear glass, on or off (the knob and I / O say which) – no colour under it,
+         which would only show at its anti-aliased rim as a dotted outline */
+      .dtoggle.liq.lg-on {
+        background: transparent;
+      }
+
+      .dtoggle canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
+      .dtoggle i {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+      /* I / O on the switch: I on the left while on, O on the right while off */
+      .dtoggle .io {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .dtoggle.on .io {
+        left: 10px;
+        color: rgba(255, 255, 255, 0.95);
+      }
+      .dtoggle:not(.on) .io {
+        right: 9px;
+        color: color-mix(in srgb, var(--g-text) 55%, transparent);
+      }
+      .dtoggle.on i {
+        transform: translateX(20px);
+      }
+      :host([dark]) .dtoggle i {
+        background: var(--glass-toggle-knob-night, #d4d4d8);
+      }
+      .dialbox {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* the dial sized by the room it has, both ways */
+        container-type: size;
+      }
+      /* the dial and its handle's glass */
+      .dw {
+        /* as wide as fits the box's width and height (the viewBox's 200 × 186), centred */
+        position: relative;
+        width: min(100cqw, 320px, calc(100cqh * 200 / 186));
+        aspect-ratio: 200 / 186;
+        flex: none;
+      }
+      .dial {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 200 / 186;
+        flex: none;
+        /* not the tile ring's svg rule (absolute over the whole card) */
+        position: static;
+        inset: auto;
+        touch-action: none;
+        cursor: grab;
+        overflow: visible;
+      }
+      .dial.dragging {
+        cursor: grabbing;
+      }
+      .dial path {
+        fill: none;
+        stroke-linecap: round;
+      }
+      /* the arc: cool blue to warm, all along it */
+      .dial .arc {
+        stroke-width: 9;
+        transition: opacity 0.3s ease;
+      }
+      .dialcard.off .arc {
+        opacity: 0.3;
+      }
+      /* the middle: a hairline ring, the set point large inside it */
+      .dial .inner {
+        fill: none;
+        stroke: color-mix(in srgb, var(--g-text) 14%, transparent);
+        stroke-width: 0.8;
+      }
+      .dial text {
+        fill: currentColor;
+        font-family: inherit;
+      }
+      .dial .tick {
+        font-size: 9px;
+        fill: var(--g-text-2);
+      }
+      .dial .cap {
+        font-size: 6.5px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        fill: var(--g-text-2);
+      }
+      .dial .big {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+      }
+      .dial .now {
+        font-size: 7.5px;
+        fill: var(--g-text-2);
+      }
+      .dial .knob {
+        fill: #fff;
+        stroke: color-mix(in srgb, var(--g-text) 12%, transparent);
+        stroke-width: 0.8;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+      }
+      .dial .knobdot {
+        fill: var(--mode);
+      }
+      .dial .knob,
+      .dial .knobdot {
+        transition: opacity 0.2s ease;
+      }
+      /* held: the white handle gives way to a drop of liquid glass that swells up over the
+         arc and bends it (the glass reads the arc painted under it), the mode's dot inside */
+      .dial.dragging .knob,
+      .dial.dragging .knobdot {
+        opacity: 0;
+      }
+      .lens {
+        position: absolute;
+        z-index: 1;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        margin: -11px 0 0 -11px;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        transition:
+          width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          margin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.2s ease;
+        /* clear, by night too: the arc's own colours through it */
+        --glass-liquid-dark: 0;
+        --glass-liquid-blur: 0;
+        --glass-liquid-tint: 0.06;
+        --glass-liquid-edge-intensity: 0.1;
+        --glass-liquid-edge-distance: 0.25;
+        --glass-liquid-rim-intensity: 0.05;
+        --glass-liquid-specular: 0.25;
+        --glass-liquid-rim-light: 0.3;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      }
+      .lens:not(.lg-on):not(.own) {
+        background: color-mix(in srgb, #fff 30%, transparent);
+        -webkit-backdrop-filter: blur(2px) saturate(170%);
+        backdrop-filter: blur(2px) saturate(170%);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+          0 3px 8px rgba(0, 0, 0, 0.16);
+      }
+      .lens.grab {
+        width: 36px;
+        height: 36px;
+        margin: -18px 0 0 -18px;
+        opacity: 1;
+        transition:
+          width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          margin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.12s ease;
+      }
+      .lens canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .lens b {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--mode);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+      }
+      .dmodes {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 10px;
+      }
+      .dmode {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 78px;
+        padding: 12px 6px;
+        border: 0;
+        border-radius: 18px;
+        cursor: pointer;
+        color: inherit;
+        font: 500 13px/1.1 inherit;
+        background: color-mix(in srgb, var(--g-text) 7%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transition:
+          background 0.3s ease,
+          color 0.3s ease,
+          transform 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dmode ha-icon {
+        --mdc-icon-size: 22px;
+        display: flex;
+      }
+      .dmode.cur {
+        color: #fff;
+        background: linear-gradient(170deg, color-mix(in srgb, var(--m) 88%, #fff 12%), var(--m));
+        box-shadow:
+          0 6px 16px color-mix(in srgb, var(--m) 35%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+      .dmode:active {
+        transform: scale(0.96);
       }
       /* inside a panel (no tile of its own) the panel's layout decides the height */
       :host([nested]:not([on-bare])) {

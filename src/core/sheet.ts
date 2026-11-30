@@ -36,6 +36,10 @@ export interface SheetOptions {
   glass?: GlassMode | "";
   /** a colour over its glass */
   tint?: string;
+  /** a panel coming in from the right edge (full height) instead of the dialog in the middle –
+   *  a device's own controls next to the dashboard; on a phone still the sheet from the bottom.
+   *  No buttons at the bottom unless `actions`: a × by its title, a tap beside it or Escape closes it */
+  side?: boolean;
 }
 
 /** The card's look the materials and texts draw from: copied onto the modal, which lives outside the card. */
@@ -86,7 +90,6 @@ export class GlassSheet extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    requestAnimationFrame(() => (this._open = true));
     window.addEventListener("keydown", this._onKey);
     window.addEventListener("resize", this._onResize);
   }
@@ -120,6 +123,9 @@ export class GlassSheet extends LitElement {
     } catch {
       d?.setAttribute("open", "");
     }
+    // opened once it lies in the top layer, drawn closed: it slides / grows in from there
+    // (opened sooner it would just appear in place)
+    requestAnimationFrame(() => requestAnimationFrame(() => (this._open = true)));
   }
 
   private _onKey = (e: KeyboardEvent) => {
@@ -137,6 +143,7 @@ export class GlassSheet extends LitElement {
   override render() {
     const o = this.opts;
     const phone = window.innerWidth < PHONE;
+    const side = !!o.side && !phone;
     // Escape: the dialog's cancel – closed with the animation
     // its own glass (as a card's): see-through ones (no blur, none) get a deeper scrim
     const g = o.glass || "";
@@ -147,15 +154,21 @@ export class GlassSheet extends LitElement {
     return html`<dialog class="top" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
       <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${() => this.close()}></div>
       <div
-        class="sheet ${phone ? "phone" : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
+        class="sheet ${phone ? "phone" : side ? "side" : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
         style="${this._look()};${o.accent ? `--accent:${o.accent};` : ""}${tintStyle}"
         tabindex="-1"
         autofocus
       >
         ${phone ? html`<i class="grip"></i>` : nothing}
-        ${o.title ? html`<div class="title">${o.title}</div>` : nothing}
+        ${side
+          ? html`<div class="title side-title"><span>${o.title ?? ""}</span><button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button></div>`
+          : o.title
+            ? html`<div class="title">${o.title}</div>`
+            : nothing}
         <div class="body" @scroll=${() => this._parts.refresh()}>${o.render()}</div>
-        <div class="actions">${o.actions ? o.actions() : html`<button class="primary" @click=${() => this.close()}>${tr("Done")}</button>`}</div>
+        ${o.side && !o.actions
+          ? nothing
+          : html`<div class="actions">${o.actions ? o.actions() : html`<button class="primary" @click=${() => this.close()}>${tr("Done")}</button>`}</div>`}
       </div>
     </dialog>`;
   }
@@ -257,6 +270,48 @@ export class GlassSheet extends LitElement {
       border-bottom: 0;
       transform: translateY(100%);
       transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    /* side: a panel coming in from the right edge, the whole height */
+    .sheet.side {
+      /* fixed to the screen's right edge (absolute in the dialog's grid it first stood in the
+         middle, so it seemed to come from there) */
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      left: auto;
+      margin: 0;
+      width: min(400px, calc(100vw - 24px));
+      padding: 18px 18px 18px;
+      border-radius: 30px;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .side-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 18px;
+    }
+    .side-title .x {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--band);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .sheet.side .body {
+      flex: 1;
+      min-height: 0;
+      /* reaching to the panel's edges: a glow or a shadow inside isn't cut off at the content's */
+      margin: 0 -18px;
+      padding: 6px 18px 4px;
     }
     .sheet.open {
       transform: none;

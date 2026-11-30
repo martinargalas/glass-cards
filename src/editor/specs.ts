@@ -1,8 +1,9 @@
+import { ACCENTS } from "../core/settings";
 import { PRESETS, knownPopups, trackList } from "../core/layout";
 import { t } from "./i18n";
 import { tr } from "../i18n";
 import { MATERIALS } from "../core/materials";
-import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS } from "../core/card-parts";
+import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS } from "../core/card-parts";
 import { ANIMATION_FIELD, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
@@ -652,7 +653,9 @@ export const clockWeatherSpec: EditorSpec = {
         select("variant", [
           ["full", "Full (clock, weather, forecast)"],
           ["compact", "Compact (icon and temperature)"],
+          ["tile", "Tile (big icon, temperature with tonight's low, a caption)"],
         ]),
+        ...(c.variant === "tile" ? [{ name: "caption", label: "Caption", helper: "Under the temperature – default: Temperature outside · your home's name", selector: { text: {} } }] : []),
       ],
     },
     {
@@ -912,6 +915,7 @@ export const dashboardSpec: EditorSpec = {
     gap: 22,
     appearance: "auto",
     time_tint: true,
+    motion: true,
     // shown on the sliders; keys mirror GLASS_DEFAULTS in core/liquid-gl.ts
     liquid: {
       edge_intensity: 0.06,
@@ -964,6 +968,35 @@ export const dashboardSpec: EditorSpec = {
             { name: "dock_space", selector: { number: { min: 0, max: 200, mode: "box", unit_of_measurement: "px" } } },
           ],
           summary: (c) => setCount(c, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 }),
+        },
+        {
+          key: "accent",
+          title: "Accent colour",
+          form: [
+            grid(
+              {
+                name: "accent",
+                label: "Accent colour",
+                helper: "The side dock's open button, a thermostat's mode, the tiles without a colour of their own. A name or any CSS colour (#0f7f86).",
+                selector: { select: { custom_value: true, mode: "dropdown", options: [{ value: "", label: t("None") }, ...ACCENTS.map(([v, hex]) => ({ value: v, label: `${t(v[0].toUpperCase() + v.slice(1))} (${hex})` }))] } },
+              },
+              { name: "accent_first", label: "Accent first", helper: "Over the cards' own colours (modes, tiles)", selector: { boolean: {} } },
+            ),
+          ],
+          summary: (c) => (c.accent ? String(c.accent) : t("None")),
+        },
+        {
+          key: "motion",
+          title: "Motion",
+          form: [
+            {
+              name: "motion",
+              label: "Cards rise into place",
+              helper: "When the dashboard opens and when a page changes (a dock or tabs picking another one). Off by itself with the system's reduced motion.",
+              selector: { boolean: {} },
+            },
+          ],
+          summary: (c) => t(c.motion === false ? "Off" : "On"),
         },
         {
           key: "demo",
@@ -1066,6 +1099,96 @@ export const dividerSpec: EditorSpec = {
       { name: "opacity", selector: { number: { min: 0, max: 1, step: 0.05, mode: "slider" } } },
       { name: "margin", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
     ),
+  ],
+};
+
+export const tileSpec: EditorSpec = {
+  parts: TILE_PARTS,
+  defaults: { size: "auto", show_toggle: true, show_bar: true, image_mode: "cutout", bar_style: "full", show_effects: true },
+  form: (c) => [
+    { name: "entity", selector: { entity: {} } },
+    grid({ name: "name", selector: { text: {} } }, { name: "label", label: "Under the name", selector: { text: {} } }),
+    {
+      ...select("size", [
+        ["auto", "By the picture: large with one, small without"],
+        ["large", "Large – the picture and a level bar"],
+        ["small", "Small – an icon and the name"],
+      ]),
+      label: "Size",
+    },
+    {
+      name: "image",
+      label: "Picture of the device",
+      helper: "URL, e.g. /local/devices/speaker.png. Cut out: a PNG with a transparent background and the device alone – one object, nothing around it, seen from the front.",
+      selector: { text: {} },
+    },
+    ...(c.image
+      ? [
+          {
+            ...select("image_mode", [
+              ["cutout", "Cut out – the device on the tile's colour, with a shadow"],
+              ["cover", "Whole – the photo over the tile, liquid glass over it"],
+            ]),
+            label: "Picture",
+          },
+          {
+            ...select("image_color", [
+              ["active", "In colour while on, grey while off"],
+              ["always", "Always in colour"],
+            ]),
+            label: "Picture's colour",
+          },
+        ]
+      : []),
+    grid({ name: "icon", selector: { icon: {} } }, { ...COLOR_FIELD("color"), label: "Colour when on", helper: "Default: the dashboard's accent, else by the device" }),
+    grid({ name: "show_toggle", label: "Switch in the corner", selector: { boolean: {} } }, { name: "show_bar", label: "Level bar", selector: { boolean: {} } }),
+    grid(
+      {
+        ...select("bar_style", [
+          ["full", "One bar with its round button"],
+          ["split", "Split – the bar and the button apart"],
+        ]),
+        label: "Bar",
+      },
+      { name: "show_effects", label: "Sound waves / air flow", selector: { boolean: {} } },
+    ),
+    { name: "value", label: "The bar shows", helper: "An entity whose state the bar shows instead of the level (e.g. the airflow)", selector: { entity: {} } },
+    ...(String(c.entity ?? "").startsWith("light.")
+      ? [
+          expandable("Panel", [
+            {
+              ...select("tap_opens", [
+                ["toggle", "Switches the light"],
+                ["panel", "Its panel from the right – brightness, temperature, colour, scenes"],
+              ]),
+              label: "A tap on the tile",
+              helper: "The round button (Settings) always opens the panel",
+            },
+            { name: "scenes", label: "Scenes in the panel", helper: "Scene entities, or { entity, name, icon / image }", selector: { object: {} } },
+          ]),
+        ]
+      : []),
+    // the parts' materials: in the card's Appearance (each part's group)
+    ...part(
+      "Bar",
+      grid(
+        { ...select("bar_glass", [["", "Default"], ...MATERIALS]), label: "Bar material", helper: "With its round button. Default: liquid glass (WebGL)" },
+        { ...COLOR_FIELD("bar_color"), label: "Bar colour", helper: "Tints a CSS material" },
+      ),
+    ),
+    ...part(
+      "Switch",
+      grid(
+        { ...select("toggle_glass", [["", "Default"], ...MATERIALS]), label: "Switch material", helper: "Default: liquid glass (WebGL)" },
+        { ...COLOR_FIELD("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" },
+      ),
+    ),
+    expandable("Cycle and battery", [
+      grid({ name: "progress", label: "Progress (%)", helper: "A dishwasher's or a washer's: a ring in the picture's place", selector: { entity: {} } }, { name: "remaining", label: "Time left", selector: { entity: {} } }),
+      grid({ name: "program", label: "Under the %", helper: "e.g. Eco 50°", selector: { text: {} } }, { name: "battery", label: "Battery", helper: "A vacuum's, when not its attribute", selector: { entity: {} } }),
+      { name: "pause_action", label: "Pause button", selector: { ui_action: {} } },
+    ]),
+    expandable("Actions", actionFields(c)),
   ],
 };
 
@@ -1841,7 +1964,7 @@ export const roomMapSpec: EditorSpec = {
 
 export const thermostatSpec: EditorSpec = {
   parts: THERMOSTAT_PARTS,
-  defaults: { hours: 24, graph: true, active_color: "orange", controls: "bottom", show_name: true },
+  defaults: { hours: 24, graph: true, active_color: "orange", controls: "bottom", show_name: true, layout: "tile", show_modes: true },
   form: (c) => [
     {
       custom: "section",
@@ -1861,6 +1984,17 @@ export const thermostatSpec: EditorSpec = {
       title: "Layout",
       open: true,
       schema: [
+        ...(String(c.entity ?? "").startsWith("climate.")
+          ? [
+              select("layout", [
+                ["tile", "A tile with the graph"],
+                ["dial", "A dial – drag the set point on its arc, the modes under it"],
+              ]),
+              ...(c.layout === "dial"
+                ? [grid({ name: "label", label: "Under the name", selector: { text: {} } }, { name: "show_modes", label: "Mode buttons", selector: { boolean: {} } })]
+                : []),
+            ]
+          : []),
         grid(
           {
             ...select("controls", [
@@ -1916,6 +2050,18 @@ export const thermostatSpec: EditorSpec = {
       title: "Look",
       schema: [
         GLASS_FIELD,
+        ...(c.layout === "dial"
+          ? [
+              ...part("Switch", grid({ ...select("toggle_glass", [["", "Default"], ...MATERIALS]), label: "Switch material", helper: "Default: liquid glass (WebGL)" }, { ...COLOR_FIELD("toggle_color"), label: "Switch colour" })),
+              ...part(
+                "Handle",
+                grid(
+                  { ...select("handle_glass", [["", "Default"], ...MATERIALS]), label: "Handle material", helper: "While held. Default: liquid glass (WebGL)" },
+                  { ...COLOR_FIELD("handle_color"), label: "Handle colour", helper: "Tints a CSS material" },
+                ),
+              ),
+            ]
+          : []),
         ...part("Bar", grid({ ...select("pill_glass", [["", "Default"], ...MATERIALS]), label: "Bar (pill) material" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour" })),
         ...part("Icon", grid({ ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: "Icon material when off" }, { ...select("icon_on_glass", [["", "Default"], ...MATERIALS]), label: "Icon material when on" })),
         ...part("Icon", { ...COLOR_FIELD("icon_background"), label: "Icon background" }),
@@ -2148,7 +2294,26 @@ export const mediaSpec: EditorSpec = {
             grid(
               { ...select("controls_glass", [["", "Default"], ...MATERIALS]), label: "Buttons and bars material", helper: "Default: liquid glass (WebGL) over the blurred cover; dark at night" },
               { ...COLOR_FIELD("controls_color"), label: "Buttons colour" },
+              { ...COLOR_FIELD("accent_color"), label: "Bars' fill colour", helper: "Default: the cover's colour" },
             ),
+            ...(screen || c.layout === "tile"
+              ? []
+              : [
+                  { ...select("volume_bar", [["row", "Under the player"], ["vertical", "Upright at the right"]]), label: "Volume bar", helper: "Upright: not on a phone, where the card stacks" },
+                  ...(c.volume_bar === "vertical"
+                    ? part(
+                        "Volume bar",
+                        grid(
+                          {
+                            ...select("volume_glass", [["", "Default"], ...MATERIALS]),
+                            label: "Volume bar material",
+                            helper: "Default: liquid glass (WebGL) over the blurred cover, frosted on the card's colour",
+                          },
+                          { ...COLOR_FIELD("volume_color"), label: "Volume bar colour" },
+                        ),
+                      )
+                    : []),
+                ]),
           ),
         ],
       },
@@ -3214,15 +3379,28 @@ export const dockSpec: EditorSpec = {
   noGlass: true,
   credits: [BUBBLE],
   parts: DOCK_PARTS,
-  defaults: { indicator: "pill", inline: false, bare: false, scroll: false, fade: false },
+  defaults: { indicator: "pill", show_icons: true, inline: false, bare: false, scroll: false, fade: false, side: "bottom" },
   form: [
-    grid(
-      select("indicator", [
-        ["pill", "Dark segment under the open one"],
-        ["dot", "White dot under the open one"],
+    {
+      ...select("side", [
+        ["bottom", "At the bottom"],
+        ["left", "A column at the left edge"],
+        ["right", "A column at the right edge"],
       ]),
+      label: "Where",
+    },
+    grid(
+      {
+        ...select("indicator", [
+          ["pill", "Dark segment under the open one"],
+          ["light", "White segment under the open one"],
+          ["dot", "White dot under the open one"],
+        ]),
+        label: "The open one",
+      },
       { name: "bare", selector: { boolean: {} } },
     ),
+    grid({ name: "labels", label: "Names beside the icons", selector: { boolean: {} } }, { name: "show_icons", label: "Icons (with names)", selector: { boolean: {} } }),
     grid({ name: "fade", selector: { boolean: {} } }, { name: "scroll", selector: { boolean: {} } }),
     grid({ name: "inline", selector: { boolean: {} } }, { name: "columns", selector: { number: { min: 1, max: 12, mode: "box" } } }),
     expandable("Advanced", [{ name: "group", label: "Page group (buttons with an id pick in it)", selector: { text: {} } }, { name: "align", selector: { text: {} } }, YAML("styles")]),
@@ -3237,6 +3415,7 @@ export const dockSpec: EditorSpec = {
         grid({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
         grid(POPUP_LINK("link"), { name: "home", selector: { boolean: {} } }),
         { name: "id", label: "Page id (with the dock's page group)", selector: { text: {} } },
+        { name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } },
         expandable("Actions", actionFields(i, ["tap_action"])),
       ],
     },

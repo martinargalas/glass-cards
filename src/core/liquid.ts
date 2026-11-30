@@ -98,7 +98,7 @@ function inFastPreview(el: Element): boolean {
 }
 
 /** Parts of a card in a WebGL material (core/materials: liquid-gl, dark-liquid-gl). */
-const PART_GL_ANY = ".mat-liquid-gl, .mat-dark-liquid-gl";
+const PART_GL_ANY = ".mat-liquid-gl, .mat-dark-liquid-gl, .liq";
 /**
  * The ones that get the glass: not while lit or picked (their colour shows then), and not a
  * field (an input can't hold the canvas).

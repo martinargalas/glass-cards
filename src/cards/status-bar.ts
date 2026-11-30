@@ -119,6 +119,7 @@ interface StatusBarConfig extends BaseCardConfig {
   pack_animation?: boolean;
   gap?: number;
   align?: "start" | "center" | "end";
+  /** chips: their height in px (default 36) – the text and icon grow with it */
   size?: number;
   layout?: "chips" | "list" | "pills" | "figures";
   /** Pills: an attribute of each item's entity on the right (times are shown relative). */
@@ -582,9 +583,10 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: var(--glass-chip-padding, 0 14px 0 10px);
+        padding: var(--glass-chip-padding, 0 calc(var(--chip) * 0.39) 0 calc(var(--chip) * 0.28));
         flex: none;
-        font-size: 12.5px;
+        /* text and icon grow with the chip (size): 36 px as before, 42 px a header's chip */
+        font-size: calc(var(--chip) * 0.347);
         font-weight: 600;
         letter-spacing: 0.01em;
         text-shadow: var(--g-text-shadow);
@@ -604,6 +606,9 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         :host([control-glass="liquid"]) .chip:not(.active):hover {
           background: var(--glass-liquid-pill-hover, linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14)));
         }
+      }
+      .chip ha-icon {
+        --mdc-icon-size: calc(var(--chip) * 0.472);
       }
       .chip.icon-only {
         width: var(--chip);

@@ -58,7 +58,7 @@ A `select` / `input_select` item with `dropdown: true` becomes a drop-down of it
 | `pack_animation` | boolean | pack: chips glide to their new place (default true) |
 | `gap` | number | Gap |
 | `align` | "start" \| "center" \| "end" | Alignment |
-| `size` | number | Size |
+| `size` | number | chips: their height in px (default 36) – the text and icon grow with it |
 | `layout` | "chips" \| "list" \| "pills" \| "figures" | Layout |
 | `detail` | string | Pills: an attribute of each item's entity on the right (times are shown relative). |
 | `columns` | number | Columns |

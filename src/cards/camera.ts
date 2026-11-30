@@ -1588,6 +1588,12 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const vars = `${h ? `height:${h};` : ""}${c.alert_color ? `--cam-alert:${cssColor(c.alert_color)};` : ""}${c.selected_color ? `--cam-cur:${cssColor(c.selected_color)};` : ""}`;
     const list = this._list(cur);
     const onlyList = stage === nothing;
+    // the live picture alone (no recordings, time line, switch or controls): it is the card –
+    // to its edges and corners, as tall as the card's cell (or by its aspect ratio)
+    const tl = this._timeline(cur);
+    const swc = this._switcher(cur);
+    if (!onlyList && list === nothing && tl === nothing && swc === nothing && !ctl && under === nothing && !this._play)
+      return html`<div class="frame surface feed ${h ? "fixed" : ""}" style=${vars}>${stage}</div>`;
     if (this._wide && list !== nothing && !onlyList)
       return html`<div class="frame surface side ${h ? "fixed" : ""}" style="grid-template-columns:${c.list_width ?? "minmax(320px, 0.36fr)"} minmax(0, 1fr);${vars}">
         ${list}
@@ -1718,6 +1724,19 @@ class GlassCamera extends GlassElement<CameraConfig> {
       }
       .stacked.only-list .list .scroll {
         padding: 0;
+      }
+
+      /* the live picture alone: the whole card, to its edges (height: the cell's, else the ratio's) */
+      .frame.feed {
+        display: block;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+      .frame.feed .stage {
+        height: 100%;
+        border-radius: inherit;
+        box-shadow: none;
       }
 
       /* ---- the picture ---- */

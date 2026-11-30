@@ -18,9 +18,34 @@ export interface GlassSettings {
   mode: "mobile" | "tablet" | "desktop";
   /** Day / night as glass-dashboard decided it (its `appearance`, e.g. by the sun); undefined = HA's dark mode. */
   dark?: boolean;
+  /** The dashboard's accent colour (CSS colour), undefined = none. */
+  accent?: string;
+  /** The accent wins over the cards' own colours (a thermostat's modes, a tile's colour). */
+  accent_first?: boolean;
 }
 
 export const settings: GlassSettings = { glass: "auto", mode: "tablet" };
+
+/** The accent colours offered (any CSS colour works too). */
+export const ACCENTS: [string, string][] = [
+  ["teal", "#0f7f86"],
+  ["blue", "#3563ea"],
+  ["rust", "#c4501f"],
+  ["green", "#2c7a47"],
+  ["slate", "#56677f"],
+];
+
+/** An accent's name (teal, blue…) or any CSS colour → the colour. */
+export const accentColor = (a?: string) => (a ? (ACCENTS.find(([n]) => n === a)?.[1] ?? a) : undefined);
+
+/**
+ * A card's colour with the dashboard's accent: the card's own unless the accent comes
+ * first (`accent_first`); without one of its own, the accent; else the fallback.
+ */
+export function withAccent(own: string | undefined, fallback?: string): string | undefined {
+  if (settings.accent && settings.accent_first) return settings.accent;
+  return own ?? settings.accent ?? fallback;
+}
 
 /** Night for the cards: the dashboard's appearance when there is one, else HA's dark mode. */
 export function isDark(hass?: HomeAssistant, el?: Element): boolean {
