@@ -260,6 +260,14 @@ export const selectable = css`
  * Nested surfaces never blur: the container behind them already did.
  */
 export const surface = css`
+  /* a bar's empty track (a slider's, the minimal thermostat's, the volume's): the text's colour this
+     faint – Apple's systemFill for thin shapes (≈ 12 % of the ink by day, stronger by night) */
+  :host {
+    --g-track: var(--glass-track-a, 12%);
+  }
+  :host([dark]) {
+    --g-track: var(--glass-track-a-night, 17%);
+  }
   /* a card that has no tile of its own, given its own glass (GlassElement.tile) */
   .surface.own-glass {
     padding: var(--glass-tile-padding, 14px);

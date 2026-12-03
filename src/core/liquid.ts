@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
+import { asleep } from "./pages";
 import { GLASS_DEFAULTS, blurredBackdrop, getRenderer, registerJob, setFramesMode, webglAvailable, type GlassParams } from "./liquid-gl";
 
 /**
@@ -124,6 +125,24 @@ function cssRgba(color: string): [number, number, number, number] | undefined {
   return [r, g, b, m[3] ?? 1];
 }
 
+/** Glass to draw in the coming frames: a few each frame (~6 ms), the rest in the next ones. */
+const pending = new Set<() => void>();
+let pumping = 0;
+function soon(render: () => void) {
+  pending.add(render);
+  pumping ||= requestAnimationFrame(pump);
+}
+function pump() {
+  pumping = 0;
+  const t0 = performance.now();
+  for (const render of pending) {
+    pending.delete(render);
+    render();
+    if (performance.now() - t0 > 6) break;
+  }
+  if (pending.size) pumping = requestAnimationFrame(pump);
+}
+
 export class LiquidController implements ReactiveController {
   private ro?: ResizeObserver;
   private svg?: SVGSVGElement;
@@ -179,6 +198,11 @@ export class LiquidController implements ReactiveController {
   hostUpdated() {
     const root = this.host.shadowRoot;
     if (!root) return;
+    // a card off the page (another room's, kept while hidden) still updates with the states:
+    // no glass for it now – it is drawn when the card is back (hostConnected)
+    if (!this.host.isConnected) return;
+    // on a page not shown (a paged panel): drawn when its page shows (the panel updates it then)
+    if (asleep(this.host)) return;
     if (this.light) {
       this.updateFake(root);
       return;
@@ -270,13 +294,19 @@ export class LiquidController implements ReactiveController {
   private retry?: number;
   private pcache = new WeakMap<HTMLElement, { p: GlassParams; at: number }>();
 
-  private renderGl = () => {
+  /**
+   * `moved` (only scrolled): the glass drawn anew where it now lies over the wallpaper (the
+   * docks, the panels) – not glass over a card's own picture (its bar, its switch over its photo
+   * or canvas), which moves with the card: every card's parts each frame would hold up the rest.
+   */
+  private renderGl = (moved = false) => {
     const r = getRenderer();
     if (!r) return;
     const now = performance.now();
     for (const [el, canvas] of this.canvases) {
       const under = this.under?.(el) ?? undefined;
       if (this.under && !under) continue;
+      if (moved && under && under.getRootNode() === this.host.shadowRoot) continue;
       let c = this.pcache.get(el);
       if (!this.frames || !c || now - c.at > 1000) this.pcache.set(el, (c = { p: this.params(el), at: now }));
       if (r.render(el, canvas, c.p, under)) {
@@ -321,9 +351,13 @@ export class LiquidController implements ReactiveController {
       }
     }
     this.ro ??= new ResizeObserver(() => this.renderGl());
+    let added = false;
     for (const el of targets) {
       let canvas = this.canvases.get(el);
-      if (!canvas || !canvas.isConnected) {
+      if (!canvas || canvas.parentNode !== el) {
+        added = true;
+        // never two: one left behind (its element rebuilt around it) goes first
+        el.querySelectorAll(":scope > canvas.lg").forEach((c) => c.remove());
         // the canvas lies under the element's content: it needs a box (and a stacking context) to sit in
         const cs = getComputedStyle(el);
         if (cs.position === "static") el.style.position = "relative";
@@ -337,10 +371,21 @@ export class LiquidController implements ReactiveController {
       }
     }
     this.unregister ??= registerJob(this.renderGl);
+    if (added) {
+      // a page's cards come in together: their glass drawn a few per frame (core/liquid's
+      // queue), not all of it in the frame they show in – they are still fading in meanwhile
+      soon(this.renderGl);
+      // layout settles after fonts / sibling cards load; render once more then
+      clearTimeout(this.settle);
+      this.settle = window.setTimeout(() => soon(this.renderGl), 600);
+      return;
+    }
+    // the same parts as before: drawn now (a switch tapped shows at once) – but not while the
+    // card only counts a number up (its glassQuiet), where every frame would draw all its
+    // glass anew for nothing under it that changed
+    if ((this.host as { glassQuiet?: boolean }).glassQuiet) return;
+    pending.delete(this.renderGl);
     this.renderGl();
-    // layout settles after fonts / sibling cards load; render once more then
-    clearTimeout(this.settle);
-    this.settle = window.setTimeout(this.renderGl, 600);
   }
 
   /* ── Light glass path ───────────────────────────────────────────────────── */
@@ -443,6 +488,7 @@ export class LiquidController implements ReactiveController {
     this.unregister?.();
     this.unregister = undefined;
     clearTimeout(this.settle);
+    pending.delete(this.renderGl);
     for (const [el, canvas] of this.canvases) {
       canvas.remove();
       el.classList.remove("lg-on");

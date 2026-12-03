@@ -42,6 +42,27 @@ cards:
   - type: custom:glass-alarms
 ```
 
+## Pages
+
+`pages: true` fits the panel to the screen of a tablet (a Nest Hub Max, an iPad on the wall): only as many rows of cards as fit under the header, the rest on the next pages. It is counted on each screen itself – a phone or a big monitor gets its own number of pages; in Glass Studio, the device picked for the preview. A page breaks only between rows that no card spans; a card can start one of its own with `view_layout: { page_break: true }` (Studio: ⋮ → **Start a new page here**).
+
+The pages turn from the menu: a tap on the room picked in a dock with a `group` (at the bottom or the side) shows the next page, the dots under it pick one. A swipe up / down on the cards and the mouse wheel turn them too. Without such a menu the panel shows its own dots at its right edge (`page_dots`). Another room starts at its first page.
+
+Only the page shown works: the other pages' cards are neither drawn nor laid out – no glass rendered, a camera doesn't stream until its page shows. A page turns in one short move, its glass drawn once it has arrived.
+
+```yaml
+type: custom:glass-panel
+layout: grid
+column_widths: 2.8 1 1 1 1
+row_heights: 230px 250px 150px 230px auto
+pages: true
+pages_avoid_dock: false   # true: no card under the bottom dock
+pages_off: [bedroom]      # rooms (select-group ids) that keep scrolling
+cards: [...]
+```
+
+Pages are for tablets and computers: on a phone the panel keeps scrolling. In Studio's structure the cards of each room are grouped under it – a tap on a room shows it in the preview – and the room shown under its pages.
+
 ## Tips
 
 - `glass: none` – an invisible panel, just for arranging.
@@ -80,6 +101,10 @@ cards:
 | `height` | string | Height |
 | `role` | "panel" \| "sidebar" | A top-level surface wherever the panel sits (e.g. inside a pop-up layout): `panel` takes the look's panel glass, `sidebar` the look's side-column material (Apple Home: dark liquid). |
 | `bar` | boolean | The material of the liquid glass bars (thermostat, light, period bar) instead of a tile. |
+| `pages` | boolean | Pages: only as many rows of cards as fit the screen, the rest on the next pages – turned from a menu (a tap on the picked room again, its dots), by a swipe up / down or the wheel. |
+| `page_dots` | boolean | pages: the panel's own dots at its right edge – default: only while no menu shows the pages |
+| `pages_avoid_dock` | boolean | pages: the dock at the screen's bottom keeps its room – no card under it |
+| `pages_off` | list | pages: picks of a select group (the dock's room ids) where the panel keeps scrolling as one long page |
 
 #### Look
 

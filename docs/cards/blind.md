@@ -43,6 +43,18 @@ The cards bring their own icons for blinds, drawn with three slats so they stay 
 | `glass:slats-half` | half open |
 | `glass:slats-open` | flat open |
 
+
+### Standing up
+
+`layout: vertical` stands the bars up, for a tall narrow tile (one column, two rows), as the player's volume: the position bar fills from the top as the blind comes down (full = closed; a gate's from the bottom as far as it is open), the narrower slats bar from the bottom as open as they are – the number on each, a round button at the foot showing the state (the blind's goes all the way up or down, or stops it while it moves; the slats' opens or shuts them). Drag either. The fill takes the dashboard's accent – the dock's active colour – unless `active_color` or `fill_color` is set; the number and the button over it turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it). `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
+
+```yaml
+type: custom:glass-blind
+entity: cover.bedroom_blind
+layout: vertical
+name: Blinds
+```
+
 ## Kinds
 
 `kind` says what the cover is. Left out (or `auto`), the card goes by the entity: a gate, garage door, door, window or damper (its device class) is a gate; a cover with tilting slats – or with your own `tilts` – a blind; anything else a roller.
@@ -73,6 +85,20 @@ A cover that can only open and close – no position, as most gates – gets a b
 - The quick choices make way for a **stop** button (when the cover can stop).
 - A cover that doesn't report *opening* / *closing* counts as moving from a tap until it reaches the position sent.
 
+### A desk
+
+A standing desk's height (`number.desk_height`, cm) on the vertical layout: the bar fills from the bottom as high as the desk stands, the height on it, and `positions` – in the number's own units – are the places it stops at: a short line across the bar each, the bar holds there as you drag past, the name under the card's title while it stands there, and the round button takes it on to the next one.
+
+```yaml
+type: custom:glass-blind
+entity: number.desk_height
+name: Desk
+layout: vertical
+positions:
+  - { name: Sitting, value: 72 }
+  - { name: Standing, value: 112 }
+```
+
 ## Tips
 
 - Tap the button at the start of the position bar to go all the way up or down (a gate: open or closed) – or to stop it while it moves. With that, `show_positions: false` drops the quick positions from the bar.
@@ -89,6 +115,7 @@ A cover that can only open and close – no position, as most gates – gets a b
 | Option | Type | What it does |
 | --- | --- | --- |
 | `entity` **required** | string | Entity |
+| `layout` | "bars" \| "vertical" | bars (default): the position and slats bars side by side under the title; vertical: a tall narrow tile – the position bar and the slats bar standing up, the blind coming down the first |
 | `kind` | "auto" \| "blind" \| "roller" \| "gate" | what it is: a blind with tilting slats, a roller (no tilt), a gate / garage door / window; auto = by the entity |
 | `name` | string | Name |
 | `icon` | string | Icon |
@@ -103,6 +130,7 @@ A cover that can only open and close – no position, as most gates – gets a b
 | `show_title` | boolean | the title above the bars: the icon, name and state (default shown) – off, and with no pause button either, the card is just its bars |
 | `show_icon` | boolean | the blind's button on the position bar (default shown) |
 | `show_bar_text` | boolean | the state and percentage on the position bar (default shown) – off, they go under the name; a very narrow tile drops them from the bar itself |
+| `color` | string | layout: vertical – the card's own colour, a gradient lighter at the top (default none: the card's glass) |
 
 #### Look
 
@@ -129,6 +157,9 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `fill_color` | string | Colour of the fill (a tint of its material). |
 | `fill_style` | "fade" \| "solid" \| "glow" \| "none" |  |
 | `fill_strength` | number | Fill strength (%) |
+| `fill_ink` | "auto" \| "light" \| "dark" | layout: vertical – the text and icons over the bars' fill: auto (dark or white, whichever reads better on it), light or dark |
+| `buttons_glass` | material | layout: vertical – the round buttons at the bars' foot: their material and a tint over it |
+| `buttons_color` | string | Colour of the buttons (a tint of its material). |
 <!-- /options -->
 
 ---

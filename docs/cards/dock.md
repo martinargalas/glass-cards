@@ -54,12 +54,16 @@ overlay:
 
 When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part.
 
+With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
+
 ## Tips
 
 - `scroll: true` – full width, swiped sideways when the buttons don't fit (phones).
 - `fade: true` – what scrolls under the dock dissolves into the wallpaper.
+- `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
 - `bare: true` – icons only, no capsule.
 - `inline: true` – in a panel instead of floating (e.g. in the side column), `columns` per row.
+- The buttons that aren't open take their colour from the wallpaper behind each of them – dark over a light part, white over a dark one – and follow it as the page scrolls. A colour of your own: `--glass-dock-icon` in the dashboard's or the theme's styles (`--glass-dock-ink-dark` / `--glass-dock-ink-light` tune the two automatic ones).
 
 ## Options
 
@@ -78,6 +82,7 @@ When another button lights up, the dark highlight divides like a cell: a drop of
 | `bare` | boolean | Icons only (no capsule) |
 | `scroll` | boolean | Swipe sideways |
 | `fade` | boolean \| number | Fade content above the dock |
+| `collapse` | number | Bottom dock: seconds untouched before it shrinks to the open button (tap opens it) |
 
 <!-- /options -->
 

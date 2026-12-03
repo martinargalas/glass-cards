@@ -9,6 +9,8 @@ import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { LiquidController } from "../core/liquid";
 import { liqPart, materials, type Material } from "../core/materials";
+import { UnderCanvas, surfaceColor, luminance } from "../core/under-canvas";
+import { cssColor } from "../core/colors";
 import { searchBus, searchScope, lastSearch, type SearchDetail } from "../core/search-bus";
 import { matPart } from "./alarms";
 import { MEDIA_PARTS } from "../core/card-parts";
@@ -16,6 +18,7 @@ import { Visualizer, VIZ_STYLES, type VizStyle } from "../core/visualizer";
 import { maCommand, maImage, maPlayerProviders } from "../core/ma-api";
 import { roomToDock } from "../core/dock-space";
 import { KIND_LABEL, kindIcon, kindOfDevice, kindOfProvider, type PlayerKind } from "../core/player-kinds";
+import { callService as callAnyway, freshState, online } from "../core/offline-call";
 import { mediaKeysOff, mediaKeysOn, mediaKeysTouch, mediaKeysUpdate } from "../core/media-keys";
 import { hour12, language } from "../core/settings";
 import { keyed } from "lit/directives/keyed.js";
@@ -229,6 +232,9 @@ interface MediaConfig extends BaseCardConfig {
    *  blurred cover, its frosted capsule on the card's plain colour */
   volume_glass?: Material;
   volume_color?: string;
+  /** the round buttons on the upright volume bar (mute, speakers); default: frosted glass, as the minimal thermostat's ▲ / ▼ */
+  volume_buttons_glass?: Material;
+  volume_buttons_color?: string;
   controls_color?: string;
   /** the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) */
   accent_color?: string;
@@ -636,9 +642,25 @@ class GlassMedia extends GlassElement<MediaConfig> {
     // the upright volume bar over the blurred cover (art_background): liquid glass as the tiles'
     // level, bending the cover. On the card's plain colour it keeps its frosted capsule – glass
     // with nothing to bend is only a grey capsule
-    new LiquidController(this, ".vbar.liq", undefined, undefined, (el) => this.glassUnder(el));
+    // on the card's own colour (no cover behind): the WebGL glass bends that colour, painted into a hidden canvas
+    this._vglass = new LiquidController(this, ".vbar.liq, .vbar .vbtn.liq", undefined, undefined, (el) => this.glassUnder(el) ?? this._under.canvas);
     // touched: the media keys go to this card (with more than one card asking for them)
     this.addEventListener("pointerdown", () => mediaKeysTouch(this));
+  }
+
+  private _vglass: LiquidController;
+  private _under = new UnderCanvas();
+  private _painted = "";
+
+  /** The upright volume bar's liquid glass with no cover behind it: the card's colour under it, painted once per size / look. */
+  private _paintUnder() {
+    const frame = this.renderRoot.querySelector<HTMLElement>(".frame.upright");
+    if (!frame || frame.querySelector(".bg") || !frame.querySelector(".vbar.liq, .vbar .vbtn.liq")) return;
+    const col = surfaceColor(frame);
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}`;
+    if (key === this._painted) return;
+    this._painted = key;
+    if (this._under.paint(frame, [col], [], undefined, 1)) this._vglass.refresh();
   }
 
   /** The WebGL glass of the buttons and bars bends the blurred art behind them. */
@@ -1321,6 +1343,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
   /** Whether the library shows in this card: as its sheet, or alone (show: library). */
   /** A narrow card (a phone): the sheet's rows drawn as the library card's (bigger covers). */
   private _narrow = false;
+  /** Too narrow (320 px or less) for an upright volume bar beside the player: the bar under it. */
+  private _stacks = false;
   private _ro?: ResizeObserver;
   /** show: all with its library below the player (not a sheet over it). */
   private get _below() {
@@ -1539,7 +1563,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
     steadyBus.addEventListener("check", this._onViz);
     this._ro ??= new ResizeObserver(() => {
       const n = this.clientWidth > 0 && this.clientWidth < 600;
-      if (n !== this._narrow) ((this._narrow = n), this.requestUpdate());
+      // too narrow for the cover, the player and an upright volume side by side
+      const s = this.clientWidth > 0 && this.clientWidth <= 320;
+      if (n !== this._narrow || s !== this._stacks) ((this._narrow = n), (this._stacks = s), this.requestUpdate());
     });
     this._ro.observe(this);
     window.addEventListener("resize", this._onFill);
@@ -1651,7 +1677,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
   private _call(service: string, data: Record<string, unknown> = {}, id = this._main()) {
     if (id === this._main() && QUEUE_CALLS.has(service)) id = this._queueVia(id) ?? id;
     if (service === "media_previous_track" || service === "media_next_track") for (const p of [this._main(), id]) skipAt.set(p, Date.now());
-    this._hass?.callService("media_player", service, {
+    // through the websocket, or over REST while the frontend has closed it (a media key on a hidden page)
+    void callAnyway(this._hass, "media_player", service, {
       entity_id: id,
       ...data,
     });
@@ -1858,7 +1885,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         // MA still says it plays (it hasn't seen the speaker stop): a play would do nothing there –
         // a seek to where it was paused starts its stream again
         if (this.stateOf(twin)?.state === "playing") {
-          this._hass?.callService("media_player", "media_seek", {
+          void callAnyway(this._hass, "media_player", "media_seek", {
             entity_id: twin,
             seek_position: Math.floor(pos),
           });
@@ -3207,10 +3234,17 @@ class GlassMedia extends GlassElement<MediaConfig> {
     this._handleTpl = nothing;
     const below = this._below;
     // the volume upright at the right, the speakers' button under it – no row below the player
-    const upright = this._config.volume_bar === "vertical" && !below && !this._fillH && !idle && (vol !== undefined || speakers.length > 0);
+    const upright = this._config.volume_bar === "vertical" && !below && !this._stacks && !this._fillH && !idle && (vol !== undefined || speakers.length > 0);
     // its material: liquid glass where it has the blurred cover to bend, else its frosted capsule
     const vglass = this._config.volume_glass ?? (this._config.art_background !== false && this._artUrl(st) ? "liquid-gl" : undefined);
     const vm = vglass ? liqPart(vglass, this._config.volume_color) : { cls: "", style: "" };
+    // its round buttons: frosted glass by default (as the minimal thermostat's ▲ / ▼), or their own material
+    const vbg = this._config.volume_buttons_glass ?? (this._config.volume_buttons_color ? "frosted" : undefined);
+    const vbm = vbg ? liqPart(vbg, this._config.volume_buttons_color) : { cls: "", style: "" };
+    // the level in the bars' fill colour (accent_color), else the text's colour – by night not a near
+    // black one (a day's charcoal): on the dark card it would vanish, the text's light colour instead
+    const acc = this._config.accent_color ? cssColor(this._config.accent_color) : undefined;
+    const vfc = acc && !(this.nightNow() && (luminance(this, acc) ?? 1) < 0.03) ? `;--vfc:${acc}` : "";
     const spkBtn = speakers.length
       ? html`<button
           class="spk ${ctl.cls} ${this._open ? "on" : ""}"
@@ -3224,7 +3258,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       : nothing;
     const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || speakers.length) ? 12 + 42 : 12);
     return html`<div class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._tone(st)}">
-      ${this._bg(st)} ${this._handleTpl}
+      ${this._bg(st)} ${this._handleTpl} ${upright ? this._under.canvas : nothing}
       ${
         idle
           ? this._idleTop(st)
@@ -3257,7 +3291,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
                               aria-valuemax="100"
                               aria-valuenow=${muted ? 0 : Math.round(vol * 100)}
                               title=${muted ? tr("Muted") : `${Math.round(vol * 100)} %`}
-                              style="--pct:${muted ? 0 : Math.round(vol * 100)};${vm.style}"
+                              style="--pct:${muted ? 0 : Math.round(vol * 100)};${vm.style}${vfc}"
                               @pointerdown=${ev!.down}
                               @pointermove=${ev!.move}
                               @pointerup=${ev!.up}
@@ -3267,7 +3301,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
                               ${
                                 speakers.length
                                   ? html`<button
-                                      class="vbtn ${this._open ? "on" : ""}"
+                                      class="vbtn ${vbm.cls} ${this._open ? "on" : ""}"
+                                      style=${vbm.style}
                                       aria-label=${tr("Speakers")}
                                       aria-expanded=${this._open ? "true" : "false"}
                                       @pointerdown=${(e: Event) => e.stopPropagation()}
@@ -3279,7 +3314,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
                               }
                               <span class="vnum">${muted ? "–" : Math.round(vol * 100)}</span>
                               <button
-                                class="vbtn vmute ${muted ? "on" : ""}"
+                                class="vbtn vmute ${vbm.cls} ${muted ? "on" : ""}"
+                                style=${vbm.style}
                                 aria-label=${muted || vol === 0 ? tr("Unmute") : tr("Mute")}
                                 @pointerdown=${(e: Event) => e.stopPropagation()}
                                 @click=${(e: Event) => (e.stopPropagation(), haptic("light"), this._mute(id, st!))}
@@ -3417,6 +3453,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
+    this._volInk();
+    this._paintUnder();
     const f = this.renderRoot.querySelector<HTMLElement>(".frame.cardf");
     if (f) {
       if (f.classList.contains("rest")) f.style.minHeight = this._fullH ? `${this._fullH}px` : "";
@@ -3492,6 +3530,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /** A media key pressed: on the shown player, as the card's own buttons do it (through its queue). */
   mediaKeyAction(action: "play" | "pause" | "next" | "previous" | "seek", position?: number) {
+    // the page hidden long enough that Home Assistant's frontend closed its connection: what the player
+    // does now asked from the server, the key sent over REST (it reconnects only when the page shows)
+    if (!online(this._hass)) return void this._offlineKey(action, position);
     const st = this._shownState();
     if (!st) return;
     // play / pause: always a switch. The page keeps its silence playing for the keys, so the browser may
@@ -3504,6 +3545,19 @@ class GlassMedia extends GlassElement<MediaConfig> {
       this._call("media_seek", { seek_position: Math.round(position) });
     }
     this.requestUpdate();
+  }
+
+  /** A media key with the websocket closed: the player's state from the server, the call over REST. */
+  private async _offlineKey(action: "play" | "pause" | "next" | "previous" | "seek", position?: number) {
+    const id = this._main();
+    if (action === "next") return this._call("media_next_track");
+    if (action === "previous") return this._call("media_previous_track");
+    if (action === "seek") return position === undefined ? undefined : this._call("media_seek", { seek_position: Math.round(position) });
+    const st = await freshState(this._hass, id);
+    if (!st) return;
+    if (st.state === "playing") this._call(supports(st, F.PAUSE) ? "media_pause" : "media_stop");
+    else if (st.state === "off" && supports(st, F.TURN_ON)) this._call("turn_on");
+    else this._call("media_play");
   }
 
   /** A card in a closed pop-up may not get Home Assistant's changes: the page's current state. */
@@ -3529,6 +3583,24 @@ class GlassMedia extends GlassElement<MediaConfig> {
     f.style.setProperty("--pr", `${b.right - a.right}px`);
     f.style.setProperty("--pb", `${b.bottom - a.bottom}px`);
     if (!was) (this.setAttribute("in-panel", ""), this.requestUpdate());
+  }
+
+  /**
+   * The upright volume bar: the number and the buttons the level reaches are drawn on its fill
+   * (the text's colour) – in the other ink there, white on a dark fill, dark on a white one.
+   */
+  private _volInk() {
+    const vb = this.renderRoot.querySelector<HTMLElement>(".vbar:not(.own)");
+    if (!vb) return;
+    const H = vb.clientHeight;
+    const pct = parseFloat(vb.style.getPropertyValue("--pct")) || 0;
+    const top = H * (1 - pct / 100);
+    const n = getComputedStyle(vb).color.match(/[\d.]+/g)?.map(Number) ?? [];
+    // color(srgb r g b) is 0–1, rgb() 0–255
+    const k = n.length && Math.max(n[0], n[1], n[2]) <= 1 ? 255 : 1;
+    const light = (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) * k > 140;
+    vb.style.setProperty("--vink", light ? "#1c1c1e" : "#fff");
+    vb.querySelectorAll<HTMLElement>(".vnum, .vbtn").forEach((el) => el.classList.toggle("on-fill", el.offsetTop + el.offsetHeight / 2 > top));
   }
 
   protected override willUpdate(changed: Map<string, unknown>) {
@@ -4216,10 +4288,31 @@ class GlassMedia extends GlassElement<MediaConfig> {
           inset 0 1px 0 rgba(255, 255, 255, 0.16),
           0 1px 3px rgba(0, 0, 0, 0.2);
       }
-      :host([dark]) .vfill {
-        background: color-mix(in srgb, var(--art) 22%, color-mix(in srgb, #fff 16%, transparent));
+      /* as the elapsed time's bar: the track the text's colour faint, the level in it strong (dark
+         by day, white by night or over the art); what the level covers (the number, the buttons)
+         turns to the other ink (--vink, set by the card) */
+      .vbar:not(.own):not(.lg-on) {
+        background: color-mix(in srgb, var(--g-text) var(--g-track, 12%), transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
       }
-      :host([dark]) .vbtn {
+      /* the level as the minimal thermostat's: its colour (accent_color, else the text's), a touch lighter at the top */
+      .vbar:not(.own) .vfill {
+        background:
+          radial-gradient(140% 60% at 20% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 70%),
+          linear-gradient(170deg, color-mix(in srgb, var(--vfc, color-mix(in srgb, var(--g-text) 82%, transparent)) 84%, #fff 16%), var(--vfc, color-mix(in srgb, var(--g-text) 82%, transparent)));
+      }
+      .vbar:not(.own) .on-fill {
+        color: var(--vink, #fff);
+      }
+      .vnum,
+      .vbtn {
+        transition:
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+      :host([dark]) .vbtn:not(.own):not(.liq) {
         background: color-mix(in srgb, #fff 12%, transparent);
       }
       .vfill {
@@ -4270,17 +4363,45 @@ class GlassMedia extends GlassElement<MediaConfig> {
         display: grid;
         place-items: center;
         color: inherit;
-        background: color-mix(in srgb, #fff 24%, transparent);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.35),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.2);
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
+      }
+      /* default: frosted glass, as the minimal thermostat's ▲ / ▼ – the level, and its edge where it passes, blurred in it */
+      .vbtn:not(.own):not(.liq) {
+        background: color-mix(in srgb, #fff 28%, transparent);
+        -webkit-backdrop-filter: blur(7px) saturate(150%);
+        backdrop-filter: blur(7px) saturate(150%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+      /* liquid glass (volume_buttons_glass: liquid-gl): frosted until the WebGL glass draws */
+      .vbtn.liq {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .vbtn.liq:not(.lg-on) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      .vbtn.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      .vbtn canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
       }
       .vbtn.vmute {
         margin-top: auto;
       }
-      .vbtn.on {
+      .vbtn.on:not(.own):not(.liq) {
         background: color-mix(in srgb, var(--art) 22%, transparent);
       }
       .vbtn ha-icon {
@@ -4295,14 +4416,43 @@ class GlassMedia extends GlassElement<MediaConfig> {
         flex: 1;
         min-height: 0;
       }
-      .frame.upright .top .artbtn,
+      /* the cover square, as tall as the row – the card's height when it has one; without one (a
+         masonry dashboard) as wide as the card allows, the text beside it */
+      /* side by side at any width it is shown at (narrower than a phone's stacking too) */
+      .frame.upright .top {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      /* the lines as wide as the column (a long title drifts inside it, not past it) */
+      .frame.upright .txt {
+        align-items: stretch;
+        text-align: start;
+      }
+      .frame.upright .top .artbtn {
+        aspect-ratio: 1;
+        min-width: clamp(96px, 24cqw, 180px);
+        max-width: 42cqw;
+      }
       .frame.upright .top .artwrap {
-        height: 100%;
+        width: 100%;
+        align-items: center;
+      }
+      /* not much wider than a phone: a smaller cover, then no shuffle and repeat – the controls keep their room */
+      @container mediatile (max-width: 560px) {
+        .frame.upright .top .artbtn {
+          min-width: clamp(72px, 22cqw, 110px);
+          max-width: 34cqw;
+        }
+      }
+      @container mediatile (max-width: 520px) {
+        .frame.upright .ctrls .cbtn.small {
+          display: none;
+        }
       }
       .frame.upright .top .art.square {
-        width: auto;
-        height: 100%;
-        max-width: 42cqw;
+        width: 100%;
+        height: auto;
+        align-self: center;
       }
       .lbar {
         position: relative;
@@ -4531,8 +4681,10 @@ class GlassMedia extends GlassElement<MediaConfig> {
       :host([show="player"]) .cardf .volrow {
         margin-top: auto;
       }
-      :host([show="player"]) .art.square {
-        width: min(100%, 380px);
+      @container mediatile (max-width: 420px) {
+        :host([show="player"]) .art.square {
+          width: min(100%, 380px);
+        }
       }
 
       /* show: library – the library as a card of its own, filling the room it gets */

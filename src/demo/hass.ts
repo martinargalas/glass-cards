@@ -105,6 +105,21 @@ function travel(id: string, target: number) {
     }, 250),
   );
 }
+/** A standing desk on its way: ~4 cm a second, its height reported as it goes. */
+function deskTravel(id: string, target: number) {
+  clearInterval(travels.get(id));
+  let at = parseFloat(states[id].state);
+  if (!Number.isFinite(at) || Math.abs(at - target) < 0.5) return put(id, String(target));
+  travels.set(
+    id,
+    window.setInterval(() => {
+      at = target > at ? Math.min(target, at + 1) : Math.max(target, at - 1);
+      if (at === target) halt(id);
+      put(id, String(at));
+      changed();
+    }, 250),
+  );
+}
 function halt(id: string) {
   clearInterval(travels.get(id));
   travels.delete(id);
@@ -210,7 +225,9 @@ async function callService(domain: string, service: string, data?: ServiceData, 
         put(id, [String(d.operation_mode), {}]);
         break;
       case "set_value":
-        put(id, String(d.value));
+        // a desk's height (a number in cm): on its way, a few cm a second, as a real one
+        if (s.attributes.unit_of_measurement === "cm" && id.includes("desk")) deskTravel(id, Number(d.value));
+        else put(id, String(d.value));
         break;
       case "increment":
       case "decrement": {
@@ -276,9 +293,60 @@ async function callService(domain: string, service: string, data?: ServiceData, 
       default:
         WORLD_EFFECTS[`${domain}.${service}`]?.(d);
     }
+    // the purifier's airflow follows its speed (none while off)
+    if (id === "fan.air_purifier" || id === "fan.bedroom_purifier") airflow();
+    if (id === "switch.gaming_pc") pcPower();
+    // a switch the world follows (an espresso machine switched on heats up)
+    if (dom === "switch" && states[id]?.state !== s.state) WORLD_EFFECTS[`${id}=${states[id].state}`]?.(d);
   }
   if (!list.length) WORLD_EFFECTS[`${domain}.${service}`]?.(d);
   changed();
+}
+
+/** The demo PC's power draw: a boot spike, then an idle desktop wandering 90–160 W while on; nothing while off. */
+let pcTimer: number | undefined;
+function pcPower() {
+  const id = "sensor.gaming_pc_power";
+  clearInterval(pcTimer);
+  if (!states[id]) return;
+  const net = (on: boolean) => {
+    if (states["sensor.gaming_pc_download"]) put("sensor.gaming_pc_download", on ? (0.4 + Math.random() * 6).toFixed(1) : "0");
+    if (states["sensor.gaming_pc_upload"]) put("sensor.gaming_pc_upload", on ? (0.1 + Math.random() * 1.2).toFixed(1) : "0");
+  };
+  if (states["switch.gaming_pc"]?.state !== "on") return (net(false), put(id, "0"));
+  put(id, "212");
+  net(true);
+  pcTimer = window.setInterval(() => {
+    if (states["switch.gaming_pc"]?.state !== "on") return (clearInterval(pcTimer), net(false), put(id, "0"), changed());
+    put(id, String(Math.round(90 + Math.random() * 70)));
+    net(true);
+    changed();
+  }, 3000);
+}
+
+/** The Mac mini's network: a few MB/s wandering every 3 s (the PC's follows its power – pcPower). */
+let netTimer: number | undefined;
+function networkTicker() {
+  if (netTimer !== undefined) return;
+  if (states["switch.gaming_pc"]?.state === "on") pcPower();
+  netTimer = window.setInterval(() => {
+    if (states["sensor.mac_mini_download"]) put("sensor.mac_mini_download", (6 + Math.random() * 16).toFixed(1));
+    if (states["sensor.mac_mini_upload"]) put("sensor.mac_mini_upload", (1.2 + Math.random() * 4).toFixed(1));
+    changed();
+  }, 3000);
+}
+
+/** The demo purifiers' airflow (m³/h): up to 300 at full speed, nothing while off. */
+function airflow() {
+  for (const [fan, sensor] of [
+    ["fan.air_purifier", "sensor.air_purifier_airflow"],
+    ["fan.bedroom_purifier", "sensor.bedroom_purifier_airflow"],
+  ]) {
+    const f = states[fan];
+    if (!f || !states[sensor]) continue;
+    const on = f.state === "on";
+    put(sensor, String(on ? Math.round((3 * Number(f.attributes.percentage ?? 0)) / 10) * 10 : 0));
+  }
 }
 
 /**
@@ -286,7 +354,10 @@ async function callService(domain: string, service: string, data?: ServiceData, 
  * the lights and closes the blinds) – world.ts keeps them, so this file stays generic.
  */
 const WORLD_EFFECTS: Record<string, (data: Attrs) => void> = Object.fromEntries(
-  Object.entries(EFFECTS).map(([k, fn]) => [k, (data: Attrs) => fn({ set: put, get: (id: string) => states[id], data })]),
+  Object.entries(EFFECTS).map(([k, fn]) => [
+    k,
+    (data: Attrs) => fn({ set: put, get: (id: string) => states[id], data, later: (ms: number, then: () => void) => window.setTimeout(() => (then(), changed()), ms) }),
+  ]),
 );
 
 /**
@@ -382,6 +453,7 @@ const forecastSubs = new Set<() => void>();
  * the states, services, history, forecast and calendars are the demo home's.
  */
 export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo: { action: typeof runAction } } {
+  networkTicker();
   const lang = base?.locale?.language ?? base?.language ?? navigator.language?.slice(0, 2) ?? "en";
   // the demo home's entities; anything else a dashboard names (a real alarm, cameras) is Home
   // Assistant's own – a demo dashboard can mix in real devices

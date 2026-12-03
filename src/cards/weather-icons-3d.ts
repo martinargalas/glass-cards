@@ -27,10 +27,10 @@ export const weather3dDefs = svg`<svg width="0" height="0" style="position:absol
       <circle cx="30" cy="54" r="15"/><circle cx="48" cy="42" r="20"/><circle cx="67" cy="52" r="15"/>
       <rect x="16" y="50" width="66" height="20" rx="10"/></g></mask>
     <radialGradient id="wr-moon" cx="38%" cy="34%" r="75%">
-      <stop offset="0" stop-color="#fffef6"/><stop offset=".6" stop-color="#eceee6"/><stop offset="1" stop-color="#b9bfcf"/>
+      <stop offset="0" stop-color="#f6f5ee"/><stop offset=".55" stop-color="#dcddd6"/><stop offset="1" stop-color="#9aa0ac"/>
     </radialGradient>
     <radialGradient id="wr-moon-halo">
-      <stop offset="0" stop-color="#dfe8ff" stop-opacity=".45"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#e6ebf5" stop-opacity=".28"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="wr-cloud" gradientUnits="userSpaceOnUse" cx="38" cy="34" r="52">
       <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f6f8fc"/>
@@ -178,13 +178,22 @@ const sun = (t = "") => svg`<g transform=${t}>
   <ellipse cx="50" cy="38" rx="17" ry="10" fill="url(#gs-gloss)" opacity=".75"/>
 </g>`;
 
-/** Night: a glossy blue glass orb with a glow. */
+/** Night: the moon as it looks – a pale grey disc lit from the upper left, its darker seas and a
+ *  few craters, the far edge in shade, a soft silver halo round it. */
 const moon = (t = "") => svg`<g transform=${t}>
-  <circle cx="50" cy="50" r="38" fill="url(#gs-orb-glow)"/>
+  <circle cx="50" cy="50" r="36" fill="url(#wr-moon-halo)"/>
   <g class="moon">
-    <circle cx="50" cy="50" r="24" fill="url(#gs-orb)"/>
-    <ellipse cx="50" cy="37" rx="16" ry="9" fill="url(#gs-gloss)" opacity=".7"/>
-    <circle cx="40" cy="60" r="4" fill="#bfe9ff" opacity=".18"/>
+    <circle cx="50" cy="50" r="23" fill="url(#wr-moon)"/>
+    <g fill="#9aa1ad" opacity=".38" filter="url(#wr-edge)">
+      <path d="M38 40c3-4 9-5 12-2 2 3-1 6-5 7-4 1-9-1-7-5z"/>
+      <path d="M52 47c4-2 9 0 10 4 1 4-3 6-7 6-3 0-6-2-6-5 0-2 1-4 3-5z"/>
+      <path d="M41 55c2-2 6-2 7 1 1 3-1 5-4 5-3 0-5-3-3-6z"/>
+      <ellipse cx="58" cy="37" rx="4" ry="3"/>
+    </g>
+    <g fill="none" stroke="#8d94a1" stroke-width=".7" opacity=".45">
+      <circle cx="45" cy="64" r="2.4"/><circle cx="63" cy="60" r="1.6"/><circle cx="35" cy="47" r="1.4"/><circle cx="55" cy="30" r="1.2"/>
+    </g>
+    <circle cx="50" cy="50" r="23" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/>
   </g>
 </g>`;
 

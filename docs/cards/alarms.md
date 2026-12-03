@@ -103,10 +103,13 @@ Every part – the list, the highlighted days, the switches, **+**, the settings
 | `title` | string | Title – Empty = none, only + |
 | `skip_calendars` | string[] | days off: calendars whose all-day events the alarms skip – public holidays (the Holiday integration), your holidays… |
 | `players` | string[] | the speakers offered (default: every media player) |
+| `only_players` | string[] | only the alarms that ring on one of these speakers (a bedroom's card: its own alarms) – default all |
 | `sounds` | { name: string; url: string }[] | sounds offered beside the cards' own melody: { name, url } |
 | `minute_step` | number | the wheels' minutes: every 1 (default), 5, 10, 15 or 30 |
 | `layout` | "list" \| "carousel" | list: every alarm under each other (default); carousel: one at a time, the others a swipe away |
 | `show_next` | boolean | when the soonest alarm rings, above the list – "Alarm in 3 days" (default shown) |
+| `next_place` | "below" \| "head" | where it says so: centred under the title (default), or as the heading, on the + button's row, aligned left |
+| `tap_opens_panel` | boolean | a tap on the card – not on its + or an alarm – opens the alarms in the side panel from the right |
 
 #### Look
 

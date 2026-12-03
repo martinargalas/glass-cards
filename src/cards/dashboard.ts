@@ -133,6 +133,28 @@ class GlassOverlayView extends HTMLElement {
 }
 if (!customElements.get("glass-overlay-view")) customElements.define("glass-overlay-view", GlassOverlayView);
 
+/**
+ * Bubble Card pop-ups (from 768 px): beside the side docks (and HA's sidebar), not under them – a
+ * wide one from the dock's edge right to the screen's other edge, a narrower one (its
+ * `width_desktop`) centred in that room. The menu at the screen's edge stays in sight and to hand. The docks' room comes from the overlay's
+ * --glass-pop-l / --glass-pop-r (the dashboard measures the docks).
+ */
+let popSheet: CSSStyleSheet | undefined;
+function popupSheet() {
+  if (popSheet) return popSheet;
+  popSheet = new CSSStyleSheet();
+  popSheet.replaceSync(`@media (min-width: 768px) {
+    .bubble-pop-up.is-standalone-pop-up:not(.editor):not(.popup-mode-centered):not(.popup-mode-adaptive-dialog) {
+      --glass-pop-start: max(var(--bubble-pop-up-content-inline-start, 0px), var(--glass-pop-l, 0px));
+      --glass-pop-w: min(var(--desktop-width, 540px), calc(100vw - var(--glass-pop-start) - var(--glass-pop-r, 0px)));
+      min-width: var(--glass-pop-w) !important;
+      max-width: var(--glass-pop-w) !important;
+      inset-inline-start: calc(var(--glass-pop-start) + (100vw - var(--glass-pop-start) - var(--glass-pop-r, 0px) - var(--glass-pop-w)) / 2) !important;
+    }
+  }`);
+  return popSheet;
+}
+
 class GlassDashboard extends GlassElement<DashboardConfig> {
   /** HA's own hass; with `demo` the cards get the demo home's built on it. */
   private _realHass?: HomeAssistant;
@@ -489,6 +511,32 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
   }
 
+  /** The pop-ups keep clear of the side docks (see popupSheet). */
+  private _fitPopups() {
+    const ov = this.shadowRoot?.querySelector<HTMLElement>(".overlay");
+    if (!ov) return;
+    const side = this._mode !== "mobile";
+    // the docks' room is counted from the dashboard's edges; the pop-ups' from the screen's
+    const v = this._preview ? { l: 0, r: 0 } : this._view;
+    ov.style.setProperty("--glass-pop-l", `${side && this._dockLeft ? v.l + this._dockLeft : 0}px`);
+    ov.style.setProperty("--glass-pop-r", `${side && this._dockRight ? v.r + this._dockRight : 0}px`);
+    // Bubble Card's pop-ups sit inside the overlay's cards (their stacks, their own wrappers)
+    const sheet = popupSheet();
+    const walk = (root: Element | ShadowRoot, depth: number) => {
+      for (const el of root.querySelectorAll("*")) {
+        if (el.localName === "bubble-card" && el.shadowRoot && !el.shadowRoot.adoptedStyleSheets.includes(sheet))
+          el.shadowRoot.adoptedStyleSheets = [...el.shadowRoot.adoptedStyleSheets, sheet];
+        if (el.shadowRoot && depth < 6) walk(el.shadowRoot, depth + 1);
+      }
+    };
+    walk(ov, 0);
+  }
+
+  /** A pop-up opened (its hash): Bubble builds it now – fit it too. */
+  private _onPopHash = () => {
+    for (const ms of [0, 150, 600]) setTimeout(() => this.isConnected && this._fitPopups(), ms);
+  };
+
   /**
    * Variables of `overlay_theme` (and its light/dark mode) set on the overlay one
    * by one – a single style attribute would be cut short by the first value the
@@ -516,6 +564,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
     this._applyOverlayTheme();
+    this._fitPopups();
     // preview: the dock may have changed – the layout follows at once, not on the next tick
     if (this._preview) requestAnimationFrame(() => this._measureDock());
   }
@@ -563,6 +612,26 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   /** Room kept at the screen's left / right edge for a dock there. */
   private _dockLeft = 0;
   private _dockRight = 0;
+  /** What lies beside the dashboard on the screen (HA's sidebar): the floating docks keep within it. */
+  private _view = { l: 0, r: 0 };
+
+  /** --glass-view-l / -r: the screen's room left and right of the dashboard (the docks are fixed to the screen). */
+  private _measureView() {
+    let l = 0;
+    let r = 0;
+    if (!this._preview) {
+      const b = this.getBoundingClientRect();
+      if (b.width) {
+        l = Math.max(0, Math.round(b.left));
+        r = Math.max(0, Math.round(document.documentElement.clientWidth - b.right));
+      }
+    }
+    if (l === this._view.l && r === this._view.r) return;
+    this._view = { l, r };
+    this.style.setProperty("--glass-view-l", `${l}px`);
+    this.style.setProperty("--glass-view-r", `${r}px`);
+    this._fitPopups();
+  }
 
   /** Tablet/desktop: end the layout at the dock's top edge, so it sits centred between screen top and dock. */
   private _measureDock() {
@@ -594,10 +663,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     let left = 0;
     let right = 0;
     if (c && this._mode !== "mobile") {
-      const frame = this._preview ? this.shadowRoot?.querySelector(".pv-frame")?.getBoundingClientRect() : undefined;
+      // the preview's device frame, else the dashboard's own box (HA's sidebar takes the screen's left)
+      const frame = this._preview ? this.shadowRoot?.querySelector(".pv-frame")?.getBoundingClientRect() : this.getBoundingClientRect();
       const z = this._preview ? this._zoom || 1 : 1;
-      const x0 = frame ? frame.left : 0;
-      const x1 = frame ? frame.right : window.innerWidth;
+      const x0 = frame?.width ? frame.left : 0;
+      const x1 = frame?.width ? frame.right : window.innerWidth;
       const docks = this._preview
         ? [...(this.shadowRoot?.querySelectorAll(".pv-side glass-dock[side]") ?? [])]
         : findSideDocks(this.shadowRoot?.querySelector(".overlay") ?? undefined);
@@ -744,7 +814,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _night(hass?: HomeAssistant): boolean {
     if (this._preview && this.previewDark !== undefined) return this.previewDark;
     // the config as set: `dark:` never says when it is night
-    const a = (this._rawConfig ?? this._config)?.appearance ?? "auto";
+    // ?appearance=light|dark|sun|auto in the page's address over it (try a look on one device, e.g. by day at night)
+    const q = new URLSearchParams(location.search).get("appearance");
+    const a = q && ["auto", "light", "dark", "sun"].includes(q) ? q : ((this._rawConfig ?? this._config)?.appearance ?? "auto");
     return a === "dark" || (a === "auto" && !!hass?.themes?.darkMode) || (a === "sun" && hass?.states["sun.sun"]?.state === "below_horizon");
   }
 
@@ -757,6 +829,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override connectedCallback() {
     super.connectedCallback();
+    window.addEventListener("hashchange", this._onPopHash);
+    window.addEventListener("location-changed", this._onPopHash);
     this._syncDemo();
     if (!this._preview && this._inEditor()) {
       this._preview = true;
@@ -776,6 +850,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         else this._fitZoom();
         return;
       }
+      // HA's sidebar opened / closed: the docks move with the dashboard at once
+      this._measureView();
+      this._measureDock();
       const mode = this._modeFor(e.contentRect.width);
       if (mode !== this._mode) this._build(mode);
     });
@@ -802,6 +879,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const tick = () => {
       measure();
       editing();
+      this._measureView();
       this._measureDock();
     };
     tick();
@@ -810,6 +888,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    window.removeEventListener("hashchange", this._onPopHash);
+    window.removeEventListener("location-changed", this._onPopHash);
     this._demoUnsub?.();
     this._demoUnsub = undefined;
     window.removeEventListener("glass-preview-mode", this._onPreviewMode);
@@ -862,9 +942,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // preview: the device's screen; --glass-vw / --glass-vh stand in for vw / vh in card sizes
     const { w: pvW, h: pvH } = previewSize(this._mode);
     const pv = this._preview
-      ? `;width:${pvW}px;height:${this._mode === "mobile" ? "auto" : `calc(${pvH}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${pvW / 100}px;--glass-vh:${pvH / 100}px`
+      ? `;width:${pvW}px;height:${this._mode === "mobile" || c.fill_height === false ? "auto" : `calc(${pvH}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${pvW / 100}px;--glass-vh:${pvH / 100}px`
       : "";
-    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${!mobile && dockL ? "dock-l" : ""} ${!mobile && dockR ? "dock-r" : ""} ${c.fill_height === false || this._preview ? "" : "fill"}" style="${vars};${tracks}${pv}">
+    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${!mobile && dockL ? "dock-l" : ""} ${!mobile && dockR ? "dock-r" : ""} ${c.fill_height === false || this._preview ? "" : "fill"} ${this._preview && c.fill_height === false ? "grows" : ""}" style="${vars};${tracks}${pv}">
       ${areaOrder(g.template).map((a) =>
         this._areas[a]?.length
           ? html`<section class="area ${a === "header" ? "header" : ""} ${side.includes(a) ? `side ${frosted ? "frosted" : ""}` : ""}" style="grid-area:${a}">${this._areas[a]}</section>`

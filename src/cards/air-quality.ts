@@ -1,5 +1,5 @@
 import { locale, tr } from "../i18n";
-import { css, html, nothing, type PropertyValues } from "lit";
+import { LitElement, css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -8,10 +8,13 @@ import { airQualitySpec } from "../editor/specs";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { photoMask } from "./room-card";
+import { openSheet, type SheetHandle } from "../core/sheet";
+import { UnderCanvas, surfaceColor } from "../core/under-canvas";
+import { haptic } from "../core/actions";
 import { airScene, airSceneStyles } from "./air-scene";
 import { isDark } from "../core/settings";
 import { cssColor } from "../core/colors";
-import { materials, matTint, type Material } from "../core/materials";
+import { liqPart, materials, matTint, type Material } from "../core/materials";
 import { AIR_QUALITY_PARTS } from "../core/card-parts";
 
 /**
@@ -74,6 +77,14 @@ interface AirQualityConfig extends BaseCardConfig {
   level_style?: "dot" | "tile" | "none";
   level_colors?: string[];
   /** Own levels for the index (see Limits). */
+  /** tiles (default): the index's picture and a tile per pollutant; bar: one low card – the
+   *  value large and a liquid glass bar that fills (and colours) as the air gets worse – CO₂ in a room */
+  layout?: "tiles" | "bar";
+  /** layout bar: the icon in its middle; default by the sensor (CO₂ a molecule) */
+  icon?: string;
+  /** layout bar: the bar's material and colour */
+  bar_glass?: Material;
+  bar_color?: string;
   limits?: Limits;
 }
 
@@ -115,10 +126,23 @@ const PHOTOS = [
 ];
 
 /** The five upper bounds from a config value; anything unusable falls back to the EPA steps. */
-function limitsOf(l: Limits | undefined): number[] {
+function limitsOf(l: Limits | undefined, def: number[] = BANDS.slice(0, 5).map((b) => b.max)): number[] {
   const list = (Array.isArray(l) ? l : String(l ?? "").split(/[,;\s]+/)).map((x) => parseFloat(String(x).replace(",", "."))).filter((x) => !Number.isNaN(x));
-  return list.length === 5 ? list : BANDS.slice(0, 5).map((b) => b.max);
+  return list.length === 5 ? list : def;
 }
+
+/** CO₂ in a room (ppm): fresh up to 800, fine to 1000, stale from 1400 – air it –, poor from 2000. */
+const CO2_LIMITS = [800, 1000, 1400, 2000, 5000];
+const CO2_WORDS = ["co2.fresh", "co2.good", "co2.stale", "co2.poor", "co2.verypoor", "co2.hazard"];
+/** The bar's scale, clean to worst: the levels' colours. */
+const SCALE = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"];
+
+/** VOC in a room (ppb, as the German UBA's steps): fine up to 220, raised to 660, high from 2200. */
+const VOC_LIMITS = [220, 660, 1430, 2200, 5500];
+const isVoc = (st: HassEntity | undefined) =>
+  !!st && (st.attributes.device_class === "volatile_organic_compounds_parts" || (st.attributes.unit_of_measurement === "ppb" && /voc|volatile/i.test(st.entity_id)));
+const isCo2 = (st: HassEntity | undefined) =>
+  !!st && (st.attributes.device_class === "carbon_dioxide" || (st.attributes.unit_of_measurement === "ppm" && /co2|carbon_dioxide/i.test(st.entity_id)));
 const bandOf = (v: number, l?: Limits) => {
   const i = limitsOf(l).findIndex((m) => v <= m);
   return BANDS[i < 0 ? BANDS.length - 1 : i];
@@ -134,6 +158,8 @@ const KNOWN: [RegExp, string][] = [
   [/sulph?ur_?dioxide|\bso2\b/i, "SO₂"],
   [/carbon_?monoxide|\bco\b/i, "CO"],
   [/ozone|\bo3\b/i, "O₃"],
+  [/volatile|\bvoc\b|_voc/i, "VOC"],
+  [/carbon_?dioxide|co2/i, "CO₂"],
 ];
 
 
@@ -172,6 +198,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    if (this._config?.layout === "bar") requestAnimationFrame(() => this._paintScale());
     const wrap = this.shadowRoot?.querySelector<HTMLElement>(".photo-wrap");
     if (!wrap) return;
     this._photoRo ??= new ResizeObserver(() => this._applyPhotoMask());
@@ -182,11 +209,114 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this._photoRo?.disconnect();
+    this._barRo?.disconnect();
+    this._barRo = undefined;
+    this._painted = "";
   }
 
   constructor() {
     super();
     new LiquidController(this, ".frame");
+    this._barGlass = new LiquidController(this, ".aqbar.liq", undefined, undefined, () => this._under.canvas);
+  }
+
+  private _barGlass: LiquidController;
+  /** layout bar: what the bar's liquid glass bends – the card's colour and the whole scale under it */
+  private _under = new UnderCanvas();
+  private _painted = "";
+  private _barRo?: ResizeObserver;
+
+  /** The scale under the bar: clean green → the worst red, bright as far as the air is, faint after. */
+  private _paintScale() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".barcard");
+    const bar = frame?.querySelector<HTMLElement>(".aqbar");
+    if (!frame || !bar) return;
+    if (!this._barRo) {
+      this._barRo = new ResizeObserver(() => this._paintScale());
+      this._barRo.observe(frame);
+    }
+    const pct = parseFloat(bar.style.getPropertyValue("--pct")) || 0;
+    const col = surfaceColor(frame);
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${bar.offsetLeft},${bar.offsetTop},${bar.offsetWidth}|${pct}|${col}|${this.nightNow()}`;
+    if (key === this._painted) return;
+    this._painted = key;
+    // the scale in its own colours up to the value; past it faint over the card's colour
+    const night = this.nightNow();
+    const rgbs = SCALE.map((x) => {
+      const n = parseInt(x.slice(1), 16);
+      return [n >> 16, (n >> 8) & 255, n & 255];
+    });
+    // the card's own colour past the value (as a tile's bar over its colour), the scale faint in it
+    const m = col.match(/[\d.]+/g)?.map(Number) ?? [];
+    // by night the card's own dark colour (surfaceColor lays its half-clear night glass over white – a white ground
+    // under the bar's glass, read as milk)
+    const nb = getComputedStyle(frame).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
+    const ground = night ? (nb.length >= 3 && nb[0] + nb[1] + nb[2] < 300 ? nb.slice(0, 3) : [24, 26, 32]) : m.length >= 3 ? m.slice(0, 3) : [255, 255, 255];
+    // by night clear glass (no smoke, no milk) over the scale drawn softly on the dark ground: what is drawn is
+    // what shows – the reached part a soft glow, past it dimmer
+    const FAINT = night ? 0.3 : 0.4;
+    const FULL = night ? 0.78 : 1;
+    const DIM = 0.86;
+    const stops = rgbs.map((c) => `rgb(${c.join(",")})`);
+    /** The colour the bar shows at f (0–1): the scale there, faint past the value. */
+    const at = (f: number) => {
+      const t = Math.min(1, Math.max(0, f)) * (rgbs.length - 1);
+      const i = Math.min(rgbs.length - 2, Math.floor(t));
+      const c = rgbs[i].map((v, j) => v + (rgbs[i + 1][j] - v) * (t - i));
+      const a = f * 100 <= pct ? FULL : FAINT;
+      return c.map((v, j) => v * a + ground[j] * (1 - a));
+    };
+    // the words and the button in the ink of what is under them (dark on the light scale, white on the dark)
+    const br = bar.getBoundingClientRect();
+    const lum = (c: number[]) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    const inkOf = (el: Element | null) => {
+      if (!el || !br.width) return;
+      const r = el.getBoundingClientRect();
+      const c = at((r.left + r.width / 2 - br.left) / br.width);
+      (el as HTMLElement).style.color = lum(c) > 0.55 ? "#1c1c1e" : "#fff";
+    };
+    inkOf(bar.querySelector(".aqval"));
+    inkOf(bar.querySelector(".abtn"));
+    // the marker by night always light: on the dark glass the scale under it is never bright enough for dark ink
+    const mark = bar.querySelector<HTMLElement>(".aqmark");
+    if (night && mark) mark.style.color = "rgba(255, 255, 255, 0.92)";
+    else inkOf(mark);
+    const draw = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
+      const r = bar.getBoundingClientRect();
+      const x = (r.left - box.left) * k;
+      const y = (r.top - box.top) * k;
+      const w = r.width * k;
+      const h = r.height * k;
+      // by night all round the bar its ground opaque: the glass's edge bends in what lies just past it, and the
+      // card's half-clear colour would read there as a white glint at the top and bottom
+      if (night) {
+        g.fillStyle = `rgb(${ground.join(",")})`;
+        g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+      }
+      const grad = g.createLinearGradient(x, 0, x + w, 0);
+      stops.forEach((c, i) => grad.addColorStop(i / (stops.length - 1), c));
+      // by day a soft grey all round the bar: the glass's edge bends in what lies just past it, and the white card
+      // there glared as a glowing band above and below the colours – the band stays, only dimmer
+      if (!night) {
+        g.fillStyle = `rgb(${ground.map((v) => v * DIM).join(",")})`;
+        g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+      }
+      g.save();
+      g.beginPath();
+      g.roundRect(x, y, w, h, h / 2);
+      g.clip();
+      // the whole scale shows, what the air has reached at full strength
+      g.fillStyle = `rgb(${ground.join(",")})`;
+      g.fillRect(x, y, w, h);
+      g.fillStyle = grad;
+      g.globalAlpha = FAINT;
+      g.fillRect(x, y, w, h);
+      g.globalAlpha = FULL;
+      g.fillRect(x, y, (w * pct) / 100, h);
+      g.globalAlpha = 1;
+      g.restore();
+    };
+    if (this._under.paint(frame, [night ? `rgb(${ground.join(",")})` : col], [], draw, 1)) this._barGlass.refresh();
   }
 
   protected override validateConfig(c: AirQualityConfig) {
@@ -238,7 +368,10 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
 
   private _meta(p: Pollutant, st: HassEntity | undefined) {
     const k = KNOWN.find(([re]) => re.test(p.entity) || re.test(st?.attributes.friendly_name ?? ""));
-    return { name: p.name ?? k?.[1] ?? st?.attributes.friendly_name ?? p.entity };
+    // a room's humidity or temperature beside them: by its kind, not the room's long name
+    const dc = st?.attributes.device_class;
+    const kind = dc === "humidity" ? tr("Humidity") : dc === "temperature" ? tr("Temperature") : undefined;
+    return { name: p.name ?? k?.[1] ?? kind ?? st?.attributes.friendly_name ?? p.entity };
   }
 
   protected override render() {
@@ -263,6 +396,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     const hero = mat(c.hero_glass, c.hero_color, "frosted");
     const tile = mat(c.tiles_glass, c.tiles_color, "liquid");
     const lvl = `lv-${c.level_style ?? "dot"}`;
+    if (c.layout === "bar") return this._bar(st, v, ok, tone);
     return html`<div class="frame surface">
       ${c.title ? html`<div class="title">${c.title}</div>` : nothing}
       <div class="aq"><div class="aq-in">
@@ -297,6 +431,75 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     </div>`;
   }
 
+  /** A sensor's level on its own scale: a room's CO₂, your limits, a known pollutant on the index's
+   *  steps – undefined for what has none (humidity, temperature). */
+  static levelOf(st: HassEntity | undefined, limits?: Limits): { i: number; frac: number } | undefined {
+    const v = parseFloat(st?.state ?? "");
+    if (!st || Number.isNaN(v)) return undefined;
+    const co2 = isCo2(st);
+    const known = co2 || limits !== undefined || st.attributes.device_class === "aqi" || KNOWN.some(([re]) => re.test(st.entity_id));
+    if (!known) return undefined;
+    const lim = limitsOf(limits, co2 ? CO2_LIMITS : isVoc(st) ? VOC_LIMITS : undefined);
+    const f = lim.findIndex((m) => v <= m);
+    const lo = co2 ? 400 : 0;
+    const hi = lim[3] * 1.25;
+    return { i: f < 0 ? 5 : f, frac: Math.min(1, Math.max(0.03, (v - lo) / (hi - lo))) };
+  }
+
+  /** layout bar: a tile – the name and the level's word under it, an icon in the level's colour, and
+   *  a liquid glass bar that fills (green → the level's colour) as the air gets worse, the value on
+   *  it; its round button opens the rest in the side panel. Nothing more on the card. */
+  private _bar(st: HassEntity, v: number, ok: boolean, tone: (b: Band) => string) {
+    const c = this._config;
+    const co2 = isCo2(st);
+    const lv = GlassAirQuality.levelOf(st, c.limits) ?? { i: 0, frac: 0.03 };
+    const band = BANDS[lv.i];
+    const word = ok ? tr(co2 ? CO2_WORDS[lv.i] : band.en) : tr("Unavailable");
+    const unit = st.attributes.unit_of_measurement ?? "";
+    const m = liqPart(c.bar_glass ?? "liquid-gl", c.bar_color);
+    const pct = ok ? Math.round(lv.frac * 1000) / 10 : 0;
+    const icon = c.icon ?? (co2 ? "mdi:molecule-co2" : "mdi:air-filter");
+    return html`<div class="frame surface barcard" style="--c:${ok ? tone(band) : "#8e8e93"}" @click=${this._openDetails}>
+      ${this._under.canvas}
+      <div class="bhead">
+        <span class="name">${c.name ?? tr("Air quality")}</span>
+        <span class="lvl">${word}</span>
+      </div>
+      <div class="bpic"><span class="bdisc"><ha-icon .icon=${icon}></ha-icon></span></div>
+      <div class="aqbar ${m.cls}" style="--pct:${pct};${m.style}" role="meter" aria-valuenow=${ok ? v : 0} aria-label=${word}>
+        <i class="aqmark"></i>
+        <span class="aqval">${ok ? Math.round(v).toLocaleString(locale()) : "–"}${unit ? html`<small> ${unit}</small>` : nothing}</span>
+        <button class="abtn" aria-label=${tr("Details")} @click=${this._openDetails}><ha-icon icon="mdi:information-outline"></ha-icon></button>
+      </div>
+    </div>`;
+  }
+
+  private _details?: { sheet: SheetHandle; el: GlassAirDetails };
+
+  /** The side panel: every sensor of the air – the index and the pollutants, each with its level. */
+  private _openDetails = (e: Event) => {
+    e.stopPropagation();
+    const c = this._config;
+    if (!c || !this._hass) return;
+    haptic("light");
+    const el = document.createElement("glass-air-details") as GlassAirDetails;
+    el.hass = this._hass;
+    el.items = [{ entity: c.entity, limits: c.limits }, ...(this._list.length ? this._list : this._pollutants())];
+    const sheet = openSheet({
+      title: c.name ?? tr("Air quality"),
+      side: true,
+      host: this,
+      dark: this.nightNow(),
+      render: () => html`${el}`,
+      onClose: () => (this._details = undefined),
+    });
+    this._details = { sheet, el };
+  };
+
+  protected override forwardHass(hass: HomeAssistant) {
+    if (this._details) this._details.el.hass = hass;
+  }
+
   static override styles = [
     GlassElement.styles,
     surface,
@@ -325,6 +528,172 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
       :host([nested]:not([own-tile])) .frame::before,
       :host([nested]:not([own-tile])) .frame::after {
         display: none;
+      }
+      /* ── layout bar: a tile – name and level on top, an icon, the liquid glass bar at its foot ── */
+      .barcard {
+        position: relative;
+        isolation: isolate;
+        gap: 0;
+        padding: 18px;
+        min-height: 150px;
+        height: 100%;
+        box-sizing: border-box;
+        cursor: pointer;
+        container: aqcard / size;
+      }
+      /* a low card: no room for the icon – the bar and the words only */
+      @container aqcard (max-height: 120px) {
+        .bpic {
+          visibility: hidden;
+        }
+      }
+      .bhead {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .barcard .name {
+        position: static;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .barcard .lvl {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        font-size: 12px;
+        color: var(--g-text-2);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .barcard .dot {
+        flex: none;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 6px color-mix(in srgb, var(--c) 70%, transparent);
+      }
+      /* the icon as big as the room the card leaves it (a low card: smaller, none under 24px) */
+      .bpic {
+        flex: 1;
+        min-height: 10px;
+        padding: 6px 0;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .bdisc {
+        display: grid;
+        place-items: center;
+        height: 100%;
+        max-height: 56px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 16%, transparent);
+        --mdc-icon-size: min(28px, 60cqh);
+        container-type: size;
+        transition: color 0.6s ease, background 0.6s ease;
+      }
+      .aqbar {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: var(--glass-room-bar-height, 48px);
+        padding: 0 6px 0 16px;
+        /* the glass as any bar's (its milk and rim), only not deepened over the bright scale */
+        --glass-liquid-contrast: 0;
+        box-sizing: border-box;
+        border-radius: 999px;
+        color: var(--g-text);
+      }
+      /* by night clear liquid glass over the scale: no smoke, no milk, no deepening – the edge bends it, the rim
+         takes its colours (as glass over a lit picture) */
+      :host([dark]) .aqbar.liq {
+        --glass-liquid-dark: 0;
+        --glass-liquid-tint: 0;
+        --glass-liquid-contrast: 0;
+        --glass-panel-tint-a: 0;
+        --glass-liquid-rim-light: 0.3;
+      }
+      .aqbar:not(.liq):not(.own) {
+        background: color-mix(in srgb, var(--g-text) var(--g-track, 12%), transparent);
+      }
+      /* until the WebGL glass draws (or without it): the scale itself, faint past the value */
+      .aqbar.liq:not(.lg-on) {
+        background:
+          linear-gradient(90deg, transparent calc(var(--pct, 0) * 1%), color-mix(in srgb, #fff 36%, transparent) calc(var(--pct, 0) * 1%)),
+          linear-gradient(90deg, #34c759, #a8d84e, #ffcc00, #ff9500, #ff3b30);
+      }
+      /* where the air is now on the scale: a hairline across the bar fading to both ends (as a desk's
+         saved place), in the ink of the scale under it */
+      .aqmark {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: clamp(18px, calc(var(--pct, 0) * 1%), calc(100% - 18px));
+        width: 1.5px;
+        margin-left: -0.75px;
+        border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, currentColor 0%, color-mix(in srgb, currentColor 60%, transparent) 45%, transparent 100%);
+        pointer-events: none;
+      }
+      .aqbar canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
+      .aqval {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .aqval small {
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.75;
+      }
+      .abtn {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        cursor: pointer;
+        background: color-mix(in srgb, #fff 24%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        --mdc-icon-size: 18px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .abtn:active {
+        transform: scale(0.92);
       }
       .title {
         font-size: 15px;
@@ -571,6 +940,101 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     materials,
   ];
 }
+
+/** The air's side panel: each sensor in a row – its name, value, level word and a thin bar. */
+class GlassAirDetails extends LitElement {
+  static override properties = { hass: { attribute: false }, items: { attribute: false } };
+  declare hass?: HomeAssistant;
+  declare items: Pollutant[];
+
+  constructor() {
+    super();
+    this.items = [];
+  }
+
+  protected override render() {
+    const hass = this.hass;
+    if (!hass) return nothing;
+    return html`${this.items.map((p) => {
+      const st = hass.states[p.entity];
+      if (!st) return nothing;
+      const v = parseFloat(st.state);
+      const unit = st.attributes.unit_of_measurement ?? "";
+      const lv = GlassAirQuality.levelOf(st, p.limits);
+      const band = lv ? BANDS[lv.i] : undefined;
+      const k = KNOWN.find(([re]) => re.test(p.entity));
+      const dc = st.attributes.device_class;
+      const name = p.name ?? (isCo2(st) ? "CO₂" : k?.[1]) ?? (dc === "humidity" ? tr("Humidity") : dc === "temperature" ? tr("Temperature") : st.attributes.friendly_name ?? p.entity);
+      const word = lv ? tr(isCo2(st) ? CO2_WORDS[lv.i] : band!.en) : "";
+      return html`<div class="row" style="--c:${band?.color ?? "currentColor"}">
+        <div class="top">
+          <span class="n">${name}</span>
+          <span class="v">${Number.isNaN(v) ? (hass.formatEntityState?.(st) ?? st.state) : (Math.round(v * 10) / 10).toLocaleString(locale())}${unit && !Number.isNaN(v) ? html`<small> ${unit}</small>` : nothing}</span>
+        </div>
+        ${lv
+          ? html`<div class="w"><i></i>${word}</div>
+              <div class="track"><i style="width:${Math.round(lv.frac * 1000) / 10}%"></i></div>`
+          : nothing}
+      </div>`;
+    })}`;
+  }
+
+  static override styles = css`
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 4px 2px;
+    }
+    .top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .n {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .v {
+      font-size: 20px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .v small {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+    .w {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 12px;
+      opacity: 0.75;
+    }
+    .w i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c);
+    }
+    .track {
+      margin-top: 8px;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+    .track i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #34c759, var(--c));
+    }
+  `;
+}
+if (!customElements.get("glass-air-details")) customElements.define("glass-air-details", GlassAirDetails);
 
 registerCard("glass-air-quality", GlassAirQuality, {
   name: "Glass – air quality",

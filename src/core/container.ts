@@ -43,9 +43,9 @@ export function configForMode(cfg: BaseCardConfig, mode: Mode): BaseCardConfig |
  * to drop its own background inside a glass panel. Adopted style sheets survive the
  * card rebuilding its shadow DOM with innerHTML.
  */
-function adoptShadowCss(holder: HTMLElement, css: string) {
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(css);
+export function adoptShadowCss(holder: HTMLElement, css: string | CSSStyleSheet) {
+  const sheet = typeof css === "string" ? new CSSStyleSheet() : css;
+  if (typeof css === "string") sheet.replaceSync(css);
   let tries = 0;
   const attach = () => {
     // our cards are the element itself; others sit in a display:contents holder

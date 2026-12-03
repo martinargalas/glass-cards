@@ -414,6 +414,7 @@ export const NEW_CARDS: [string, string, string, string][] = [
   ["custom:glass-light", "Lights", "mdi:lightbulb-group-outline", "Scenes and a brightness bar per light"],
   ["custom:glass-blind", "Blind", "mdi:blinds-horizontal", "Position and tilt of a blind, roller or gate"],
   ["custom:glass-thermostat", "Thermostat", "mdi:thermostat", "Room temperature, set point and its history"],
+  ["custom:glass-timer", "Timer", "mdi:timer-outline", "Kitchen timers on a dial – drag to the minutes, presets, pause"],
   ["custom:glass-heat-pump", "Heat pump", "mdi:heat-pump-outline", "Heat flow, heating mode, hot water and the curve"],
   ["custom:glass-appliance", "Appliances", "mdi:washing-machine", "Vacuums, mowers and washers with their controls"],
   ["custom:glass-room-map", "Room map", "mdi:robot-vacuum", "A robot's map: clean or mow just the picked rooms"],

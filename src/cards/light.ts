@@ -1,3 +1,4 @@
+import type { PropertyValues } from "lit";
 import { tr } from "../i18n";
 import { css, html, nothing } from "lit";
 import { assetUrl } from "../core/liquid-gl";
@@ -8,11 +9,14 @@ import { makeEditor } from "../editor/editor";
 import { lightSpec } from "../editor/specs";
 import { cssColor, tint } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
-import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
+import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { language } from "../core/settings";
 import { LiquidController } from "../core/liquid";
-import { SHEEN, materials, matTint, type Material } from "../core/materials";
+import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
+import { UnderCanvas, surfaceColor } from "../core/under-canvas";
 import { LIGHT_PARTS } from "../core/card-parts";
+import { openSheet, type SheetHandle } from "../core/sheet";
+import "../core/light-panel";
 
 /**
  * Room lights tile, a sibling of the thermostat: the room's name, its scenes as
@@ -44,10 +48,13 @@ import { LIGHT_PARTS } from "../core/card-parts";
  *       name: Relax
  *       image: /local/scenes/relax.png      # or icon:
  *   active_color: yellow                    # the lit bulb (default)
+ *   drawers: always                         # drawers open while off too: the card never grows
+ *   drawers: panel                          # no drawers: a button on each bar opens its settings from the right
  *
  *   own materials of the parts (core/materials); a colour alone tints the default glass:
- *   pill_glass / pill_color         the bar of each light
- *   icon_glass / icon_on_glass      the bulb's button off / on (on keeps its halo)
+ *   pill_glass / pill_color         the bar of each light (default: flat, as the minimal thermostat's bar)
+ *   icon_glass / icon_on_glass      the bulb's button off / on (off default: frosted; on keeps its halo)
+ *   settings_glass / settings_color the settings button on a bar (drawers: panel; default frosted)
  *   icon_background                 its backing in every state (none = material only)
  *   icons: { icon: {…}, icon_on: {…} }  the bulb symbol while off / on (core/card-parts)
  *   modes_glass / modes_color       the picked one of brightness / temperature / colour
@@ -67,6 +74,8 @@ interface LightItem {
   /** With a scene as `entity`: the scene that switches it off; together they act as one switch. */
   off_scene?: string;
   presets?: string;
+  /** Warm / neutral / cool white as chips under the bar, also while it dims (a light with white temperature). */
+  temperatures?: boolean;
   preset_options?: (string | { option: string; name?: string; icon?: string })[];
   hold_action?: ActionConfig;
 }
@@ -86,6 +95,11 @@ interface LightConfig extends BaseCardConfig {
   active_color?: string;
   show_name?: boolean;
   layout?: "bars" | "buttons";
+  /** bars: the card as tall as its place – the last light's drawer grows down to the card's foot */
+  fill_height?: boolean;
+  /** the drawers under the bars: while the light is on (default), always (the card keeps its height), or panel – none: a button on each
+   *  bar opens the light's whole settings (brightness, temperature, colour, its scenes) in the side panel */
+  drawers?: "lit" | "always" | "panel";
   pill_glass?: Material;
   pill_color?: string;
   icon_glass?: Material;
@@ -99,6 +113,9 @@ interface LightConfig extends BaseCardConfig {
   scenes_color?: string;
   tray_glass?: Material;
   tray_color?: string;
+  /** drawers: panel – the settings button on each bar */
+  settings_glass?: Material;
+  settings_color?: string;
   /** the brightness fill in the bar: the light's own colour (default) or the card's colour when on */
   fill_source?: "light" | "accent";
   fill_color?: string;
@@ -113,6 +130,10 @@ const has = (v?: string) => !!v && v !== "none";
 function part(m: Material | undefined, color: string | undefined, def: Material) {
   const use = m ?? (has(color) ? def : undefined);
   return use ? { cls: `mat mat-${use}`, style: matTint(color) } : undefined;
+}
+/** As part(), liquid glass drawn by WebGL (liquid-gl / dark-liquid-gl) bending the card's colour. */
+function glPart(m: Material | undefined, color: string | undefined, def: Material) {
+  return m === "liquid-gl" || m === "dark-liquid-gl" ? liqPart(m, color) : part(m, color, def);
 }
 
 /** Brightness in % (0 when off), or undefined for lights / switches without dimming. */
@@ -139,6 +160,8 @@ function modesOf(st: HassEntity | undefined): Mode[] {
 }
 const kelvinRange = (st: HassEntity) => [Number(st.attributes.min_color_temp_kelvin) || 2000, Number(st.attributes.max_color_temp_kelvin) || 6500] as const;
 /** Quick colour temperatures and colours. */
+/** The temperatures' colours: warm, neutral, cool white. */
+const TEMP_DOTS = ["#ffb35c", "#fff4e0", "#cfe2ff"];
 const TEMPS: [number, string][] = [
   [2700, "Warm"],
   [4000, "Neutral"],
@@ -161,6 +184,22 @@ class GlassLight extends GlassElement<LightConfig> {
   constructor() {
     super();
     new LiquidController(this, ".frame");
+    // the bars and their round buttons of liquid glass (liquid-gl): the WebGL glass over the card's colour, painted into a hidden canvas
+    this._glass = new LiquidController(this, ".lbar.liq, .btn.liq, .tune.liq", undefined, undefined, () => this._under.canvas);
+  }
+  private _glass: LiquidController;
+  private _under = new UnderCanvas();
+  private _painted = "";
+
+  /** The card's colour under the parts' liquid glass, painted once per size / look. */
+  private _paintUnder() {
+    const frame = this.renderRoot.querySelector<HTMLElement>(".frame");
+    if (!frame || !frame.querySelector(".liq")) return;
+    const col = surfaceColor(frame);
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}`;
+    if (key === this._painted) return;
+    this._painted = key;
+    if (this._under.paint(frame, [col], [], undefined, 1)) this._glass.refresh();
   }
 
   private _lights: LightItem[] = [];
@@ -193,8 +232,56 @@ class GlassLight extends GlassElement<LightConfig> {
     }
   }
 
+  private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
+
+  /** drawers: panel – the light's whole settings from the right (core/light-panel), kept in step with the states. */
+  private _openPanel(l: LightItem, name: string) {
+    const hass = this._hass;
+    if (!hass) return;
+    haptic("light");
+    const scenes = (l.scenes ?? []).map((x) => (typeof x === "string" ? { entity: x } : x));
+    const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: l.entity, scenes }) as HTMLElement & { hass?: HomeAssistant };
+    const sheet = openSheet({
+      title: name,
+      side: true,
+      host: this,
+      dark: this.nightNow(),
+      render: () => html`${card}`,
+      onClose: () => (this._panel = undefined),
+    });
+    this._panel = { sheet, card };
+  }
+
+  protected override forwardHass(hass: HomeAssistant) {
+    if (this._panel) this._panel.card.hass = hass;
+  }
+
+  /** fit: the lights closer together, then smaller, until all of them fit the card's height (a grid row lower than they need). */
+  private _fitRo?: ResizeObserver;
+  private _fit = () => {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
+    if (!frame || !frame.clientHeight || this._config?.layout === "buttons") return this.removeAttribute("fit");
+    let level = 0;
+    this.removeAttribute("fit");
+    while (frame.scrollHeight > frame.clientHeight + 1 && level < 3) this.setAttribute("fit", String(++level));
+  };
+
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    this._paintUnder();
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
+    if (frame && !this._fitRo) {
+      this._fitRo = new ResizeObserver(() => requestAnimationFrame(this._fit));
+      this._fitRo.observe(frame);
+    }
+    if (changed.has("_config" as any)) requestAnimationFrame(this._fit);
+  }
+
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._fitRo?.disconnect();
+    this._fitRo = undefined;
+    this._panel?.sheet.close();
     for (const t of this._sendTimer.values()) clearTimeout(t);
     for (const t of this._modeTimer.values()) clearTimeout(t);
   }
@@ -284,7 +371,9 @@ class GlassLight extends GlassElement<LightConfig> {
     const st = hass.states[l.entity];
     const on = this._isOn(l, st);
     const dim = brightnessOf(st);
-    const modes = modesOf(st);
+    // the temperatures as chips under the bar: no temperature mode on it as well – the chips set it
+    const tempChips = !!l.temperatures && modesOf(st).includes("t");
+    const modes = modesOf(st).filter((m) => !(tempChips && m === "t"));
     const mode: Mode = modes.includes(this._mode.get(l.entity) as Mode) ? this._mode.get(l.entity)! : "b";
     const drag = this._drag.get(`${l.entity}|${mode}`);
     const color = this._config.active_color ?? "yellow";
@@ -353,7 +442,7 @@ class GlassLight extends GlassElement<LightConfig> {
       quick = seg(
         TEMPS.map(([kv, en], i) => {
           const kk = Math.min(hi, Math.max(lo, kv));
-          return { cur: isTemp && Math.abs(k - kk) <= 250, dot: ["#ffb35c", "#fff4e0", "#cfe2ff"][i], label: tr(en), act: () => turnOn({ color_temp_kelvin: kk }) };
+          return { cur: isTemp && Math.abs(k - kk) <= 250, dot: TEMP_DOTS[i], label: tr(en), act: () => turnOn({ color_temp_kelvin: kk }) };
         }),
       );
     } else if (mode === "c") {
@@ -389,9 +478,32 @@ class GlassLight extends GlassElement<LightConfig> {
         )
       : nothing;
     const scenes = this._sceneRow(l.scenes, hass, on ? st : undefined);
+    // temperatures: warm / neutral / cool as labelled chips under the brightness bar
+    let temps: unknown = nothing;
+    if (tempChips && st) {
+      const [lo, hi] = kelvinRange(st);
+      const k = Number(st.attributes.color_temp_kelvin);
+      const isTemp = on && st.attributes.color_mode === "color_temp";
+      temps = html`<div class="tchips">
+        ${TEMPS.map(([kv, en], i) => {
+          const kk = Math.min(hi, Math.max(lo, kv));
+          const cur = isTemp && Math.abs(k - kk) <= 250;
+          return html`<button
+            class="tchip ${cur ? `cur ${presetMat?.cls ?? ""}` : ""}"
+            style="--c:${TEMP_DOTS[i]};${cur && presetMat ? presetMat.style : ""}"
+            aria-pressed=${cur ? "true" : "false"}
+            aria-label=${tr(en)}
+            title=${tr(en)}
+            @click=${() => (haptic("light"), turnOn({ color_temp_kelvin: kk }))}
+          >
+            <i class="tdot"></i><span>${tr(en)}</span>
+          </button>`;
+        })}
+      </div>`;
+    }
     // one row under the bar, for what the bar sets: scenes (and presets) with brightness, the quick temperatures / colours otherwise
-    const row = mode === "b" ? html`${presetSeg}${scenes}` : quick;
-    const hasTray = mode === "b" ? presetSeg !== nothing || scenes !== nothing : quick !== nothing;
+    const row = mode === "b" ? html`${temps}${presetSeg}${scenes}` : quick;
+    const hasTray = mode === "b" ? temps !== nothing || presetSeg !== nothing || scenes !== nothing : quick !== nothing;
     // what the bar sets: on the bar, or (a narrow tile) in a row of its own under it
     const modesBar = (where: "in" | "out") =>
       modes.length > 1 && on
@@ -411,12 +523,13 @@ class GlassLight extends GlassElement<LightConfig> {
         : nothing;
     const c = this._config;
     const icon = this._icon(on);
-    const pill = part(c.pill_glass, c.pill_color, "frosted");
+    const pill = glPart(c.pill_glass, c.pill_color, "flat");
+    const tune = glPart(c.settings_glass, c.settings_color, "frosted");
     const tray = part(c.tray_glass, c.tray_color, "flat");
     const modeMat = part(c.modes_glass, c.modes_color, "dark");
     return html`<div class="light">
       <div
-        class="lbar ${pill ? pill.cls : "control"} ${on ? "on" : ""} ${dim === undefined ? "switch" : ""} mode-${mode} fill-${c.fill_style ?? "fade"}"
+        class="lbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} ${dim === undefined ? "switch" : ""} mode-${mode} fill-${c.fill_style ?? "fade"}"
         style="${pill ? `${pill.style};` : ""}--fill:${fillColor};--fill-a:${c.fill_strength ?? 34};--pos:${pos};--pct:${Math.round(pos * 100)}"
         @click=${dim === undefined ? () => this._switch(l) : nothing}
       >
@@ -447,10 +560,24 @@ class GlassLight extends GlassElement<LightConfig> {
           <span class="lname">${name}</span>
           <span class="lstate">${state}</span>
         </div>
-        ${modesBar("in")}
+        ${c.drawers === "panel"
+          ? html`<button
+              class="tune ${tune ? tune.cls : ""}"
+              style=${tune?.style ?? ""}
+              aria-label=${tr("Settings")}
+              title=${tr("Settings")}
+              @pointerdown=${(e: Event) => e.stopPropagation()}
+              @click=${(e: Event) => (e.stopPropagation(), this._openPanel(l, name))}
+            >
+              <ha-icon icon="mdi:tune-variant"></ha-icon>
+            </button>`
+          : modesBar("in")}
       </div>
-      ${on && (hasTray || modes.length > 1)
-        ? html`<div class="tray ${hasTray ? "" : "modes-only"} ${tray?.cls ?? ""}" style=${tray?.style ?? ""}>${modesBar("out")}${hasTray ? row : nothing}</div>`
+      ${c.drawers === "panel"
+        ? nothing
+        : // the temperatures stay while it's off too (a tap lights it in that white): else the card empties
+          (on && (hasTray || modes.length > 1)) || (!on && hasTray && (c.drawers === "always" || temps !== nothing))
+        ? html`<div class="tray ${hasTray ? "" : "modes-only"} ${on ? "" : "unlit"} ${tray?.cls ?? ""}" style=${tray?.style ?? ""}>${modesBar("out")}${hasTray ? row : nothing}</div>`
         : nothing}
     </div>`;
   }
@@ -470,6 +597,11 @@ class GlassLight extends GlassElement<LightConfig> {
     const bg = c.icon_background === "none" ? "transparent" : ownBg ? tint(c.icon_background) : undefined;
     // off and on each with its own material (icon_glass / icon_on_glass); unset → the control glass
     const m = on ? c.icon_on_glass : c.icon_glass;
+    // off, liquid glass drawn by WebGL (it bends the card's colour)
+    if (!on && (m === "liquid-gl" || m === "dark-liquid-gl"))
+      return { cls: liqPart(m).cls, style: `${sym ? `color:${sym};` : ""}--glow:${accent}` };
+    // off, by default: frosted glass, as the minimal thermostat's ▲ / ▼
+    if (!m && !on && !ownBg) return { cls: "frost", style: `${sym ? `--fg:${sym};` : ""}--glow:${accent}` };
     if (m)
       return {
         cls: `mat mat-${m} ${lit ? "on" : ""} ${on ? "glow" : ""}`,
@@ -545,7 +677,8 @@ class GlassLight extends GlassElement<LightConfig> {
     const hass = this._hass;
     if (!c || !hass) return nothing;
     const cs = language(hass).startsWith("cs");
-    return html`<div class="frame surface">
+    return html`<div class="frame surface ${c.fill_height && c.layout !== "buttons" ? "tall" : ""}">
+      ${this._under.canvas}
       ${c.name && c.show_name !== false
         ? html`<div class="title">${c.icon ? html`<ha-icon class="ricon" .icon=${c.icon}></ha-icon>` : nothing}<span class="name">${c.name}</span></div>`
         : nothing}
@@ -774,6 +907,23 @@ class GlassLight extends GlassElement<LightConfig> {
         align-items: center;
         gap: 5px;
       }
+      /* fit: lower than the lights need – closer together, then smaller buttons */
+      :host([fit]) .frame {
+        gap: 6px;
+      }
+      :host([fit]) .lights {
+        gap: 5px;
+      }
+      :host([fit]) .light + .light {
+        padding-top: 5px;
+      }
+      :host([fit="2"]) .frame {
+        --btn: min(var(--glass-light-button-size, 42px), 36px);
+      }
+      :host([fit="3"]) .frame {
+        --btn: min(var(--glass-light-button-size, 42px), 32px);
+        padding-top: 9px;
+      }
       /* the lights from the top, so the first ones line up across tiles; a line between them */
       .lights {
         display: flex;
@@ -901,6 +1051,93 @@ class GlassLight extends GlassElement<LightConfig> {
       .lbar.switch {
         cursor: pointer;
       }
+      /* drawers: panel – the light's settings from the right */
+      /* as big as the bulb's button, as far from the bar's end as it from the other */
+      .tune {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        flex: none;
+        width: var(--btn);
+        height: var(--btn);
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        color: var(--g-text);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        --mdc-icon-size: calc(var(--btn) * 0.45);
+        transition: transform 0.15s ease;
+      }
+      .tune:active {
+        transform: scale(0.92);
+      }
+      .tune.mat {
+        border-radius: 50%;
+      }
+      /* the bar by default: flat, as the minimal thermostat's – the track the text's colour faint */
+      .lbar.plain {
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--g-text) var(--g-track, 12%), transparent);
+      }
+      /* the bulb's button off and the settings button by default: frosted glass, as the minimal thermostat's ▲ / ▼ */
+      .btn.frost,
+      .tune:not(.mat):not(.liq) {
+        background: color-mix(in srgb, #fff 28%, transparent);
+        -webkit-backdrop-filter: blur(7px) saturate(150%);
+        backdrop-filter: blur(7px) saturate(150%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+      .btn.frost,
+      .btn.liq {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 50%;
+        color: var(--fg, var(--g-text));
+        transition:
+          background 0.3s ease,
+          transform 0.18s ease;
+      }
+      .btn.frost:active,
+      .btn.liq:active {
+        transform: scale(0.94);
+      }
+      :host([dark]) .btn.frost,
+      :host([dark]) .tune:not(.mat):not(.liq) {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      /* liquid glass (pill_glass / icon_glass / settings_glass: liquid-gl): the card's colour bent in it, frosted until it draws */
+      .lbar.liq {
+        border-radius: 999px;
+      }
+      .lbar.liq:not(.lg-on),
+      .btn.liq:not(.lg-on),
+      .tune.liq:not(.lg-on) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      .lbar.lg-on,
+      .btn.lg-on,
+      .tune.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      .lbar canvas.lg,
+      .btn canvas.lg,
+      .tune canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
       .btn {
         flex: none;
         width: var(--btn);
@@ -1000,6 +1237,16 @@ class GlassLight extends GlassElement<LightConfig> {
       .tray:not(.mat) {
         background: var(--glass-seg-bg, color-mix(in srgb, var(--g-text) 7%, transparent));
         box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+      }
+      /* under a flat bar (the default): the drawer is no tray of its own – the bar's 7 % and the
+         drawer's would run together; its buttons stand under the bar on the card */
+      .lbar.plain + .tray:not(.mat) {
+        margin-top: 0;
+        padding: 2px 0 0;
+        background: none;
+        box-shadow: none;
+        -webkit-mask: none;
+        mask: none;
       }
       /* own materials (pill_glass, icon_glass, scenes_glass): the shape the control glass would give */
       .lbar.mat,
@@ -1111,6 +1358,79 @@ class GlassLight extends GlassElement<LightConfig> {
           0 0 0 2px var(--glass-seg-ring, #fff),
           0 0 0 3.5px var(--c),
           0 2px 6px rgba(0, 0, 0, 0.18);
+      }
+      /* temperatures: labelled chips across, a dot of each white; the current one lifted with a ring */
+      /* fill_height: the lights take the card's height, the last one's drawer grows, its row in the middle */
+      .frame.tall .lights,
+      .frame.tall .light:last-child {
+        flex: 1;
+        min-height: 0;
+      }
+      .frame.tall .light:last-child .tray {
+        flex: 1;
+        justify-content: center;
+      }
+      .tchips {
+        display: flex;
+        gap: 8px;
+        padding: 0 4px;
+      }
+      .tchip {
+        flex: 1;
+        min-width: 0;
+        /* as big as the bar's button makes it: 36 px by the default one, bigger with a bigger bar */
+        height: max(36px, calc(var(--btn) * 0.8));
+        padding: 0 10px;
+        border: 0;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font: inherit;
+        font-size: max(13px, calc(var(--btn) * 0.24));
+        font-weight: 500;
+        color: var(--g-text-2);
+        background: color-mix(in srgb, var(--g-text) 8%, transparent);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          box-shadow 0.25s ease,
+          transform 0.15s ease;
+      }
+      .tchip:active {
+        transform: scale(0.96);
+      }
+      .tchip span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* a narrow tile: the chips' dots alone, their words don't fit */
+      @container lighttile (max-width: 330px) {
+        .tchip {
+          padding: 0;
+        }
+        .tchip span {
+          display: none;
+        }
+      }
+      .tdot {
+        flex: none;
+        width: max(12px, calc(var(--btn) * 0.22));
+        height: max(12px, calc(var(--btn) * 0.22));
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+      }
+      .tchip.cur {
+        color: var(--g-text);
+      }
+      .tchip.cur:not(.mat) {
+        background: color-mix(in srgb, var(--g-text) 6%, transparent);
+        box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--g-text) 70%, transparent);
       }
       /* colour swatches; the current one gets a ring */
       .swatches {

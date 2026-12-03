@@ -1,20 +1,26 @@
-import { tr } from "../i18n";
+import { locale, tr } from "../i18n";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
-import { registerCard } from "../core/registry";
+import { createCard, registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { tileSpec } from "../editor/specs";
 import { LiquidController } from "../core/liquid";
+import { watchWidth } from "../core/width";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { cssColor } from "../core/colors";
 import { withAccent } from "../core/settings";
 import { inIntro, onEnter } from "../core/motion";
 import { TILE_PARTS } from "../core/card-parts";
-import { UnderCanvas, surfaceColor, resolveColor } from "../core/under-canvas";
+import { UnderCanvas, surfaceColor, darkInk } from "../core/under-canvas";
 import { materials, liqPart as partMat, type Material } from "../core/materials";
+import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { openSheet, type SheetHandle } from "../core/sheet";
 import "../core/light-panel";
+import "./program-panel";
+import "./espresso-panel";
+import { espresso, espressoStatus, type EspressoStatus } from "../core/espresso";
+import { HC_ACTIVE, alertsOf, choiceName, clockOf, homeConnect, programName, stateWord } from "../core/home-connect";
 
 /**
  * One device on a tile of its own: its name, a switch, and – the large tile – a photo of
@@ -42,48 +48,78 @@ import "../core/light-panel";
  *   climate, water heater (a fridge, an oven)   − / + the temperature
  *   progress: sensor.dishwasher_progress        a ring with the cycle's %, the time left
  *     remaining: sensor.dishwasher_remaining    (minutes or a time), pause_action for its button
+ *   binary_sensor, sensor                       read only: a tap opens its dialog (a fridge's door:
+ *     stats: [sensor.fridge_temp, sensor.freezer_temp]   coloured while open, its temperatures big)
  */
 interface TileConfig extends BaseCardConfig {
   entity?: string;
   name?: string;
   /** under the name (a room, a model); default: none */
   label?: string;
+  /** under the name: the device's state (Running, Open, Cleaning…) – where no label is given */
+  show_state?: boolean;
+  /** the bar's saved places – a desk's sitting and standing height: a mark on the bar each, a
+   *  capsule above it that takes the device there; value in the entity's units (a number's cm, else %) */
+  presets?: { name: string; value: number; icon?: string }[];
+  /** on the bar: the word – All good / Problem / Offline – and its dot in the round button's place, read from this entity (a
+   *  server's or a computer's health: binary_sensor problem / connectivity, or a sensor saying ok…) */
+  status?: string;
+  /** the status disc's icon (default a server) */
+  status_icon?: string;
+  /** the large tile without a picture: readings in its place, big (a fridge's and its freezer's temperature) */
+  stats?: (string | { entity: string; name?: string; icon?: string })[];
   icon?: string;
   /** a picture of the device (a transparent PNG) – makes the tile large */
   image?: string;
+  /** a cut-out picture larger (or smaller) than it fits: 1.25 = a quarter larger (it may reach under the name and the bar) */
+  image_scale?: number;
   /** large: the picture and a level bar; small: an icon and the name; auto: by the picture */
   size?: "auto" | "large" | "small";
   /** the tile's colour when on (default: by the device – amber lights, green speakers…) */
   color?: string;
+  /** text and icons on its colour (on) and over a whole photo: auto (default – white or dark, whichever stands out), light, dark */
+  ink?: "auto" | "light" | "dark";
   /** an entity whose state the bar shows instead of the device's level */
   value?: string;
   /** false: no level bar on the large tile */
   show_bar?: boolean;
   /** false: no switch in the corner */
   show_toggle?: boolean;
-  /** the bar's round button; default: the device's dialog */
-  button?: { icon?: string; tap_action?: ActionConfig } | false;
+  /** the bar's round button; default: the device's dialog (a speaker's or a fan's: its power) – play_pause: a speaker's play / pause */
+  button?: { icon?: string; tap_action?: ActionConfig; play_pause?: boolean } | false;
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;
   /** active (default): the picture greyscale while the device is off, in colour while on; always: in colour */
   image_color?: "active" | "always";
+  /** active: the tile in its colour while the device is on, the card's surface while off; always: in its colour off too, the device resting (default on a large tile with its cut-out picture) */
+  tile_color?: "active" | "always";
   /** the picture: cutout – a transparent PNG of the device on the tile's colour (default); cover – a photo over the whole tile */
   image_mode?: "cutout" | "cover";
+  /** image_mode: cover – the part of the photo kept where the tile cuts it (CSS background-position, default center: "30% 40%", "left") */
+  image_position?: string;
   /** the bar whole, or split: its text in one glass capsule, its round button in another (as a room card's) */
   bar_style?: "full" | "split";
-  /** false: no sound waves / air flow over the picture while it runs */
+  /** the animation over the picture while it runs: auto (default – sound waves on a speaker, air on a fan, dust streaks
+   *  under a vacuum while it cleans), none, waves, air, steam (round a coffee maker), dust, edge (a light running
+   *  along the device's outline – a computer at work; a cut-out picture only) */
+  effect?: "auto" | "none" | "waves" | "air" | "steam" | "dust" | "edge";
+  /** old: false = effect: none */
   show_effects?: boolean;
   /** where on a whole photo (cover) the device stands, for its waves / air: "78% 55%" (default the middle) */
   effect_position?: string;
-  /** a cycle's progress in % (a dishwasher, a washing machine): a ring instead of the picture */
+  /** a run's progress in % (any device whose run is followed): a ring in the picture's place and the bar filling */
   progress?: string;
+  /** how the progress shows: the bar only (default – the picture stays), the ring only (in the picture's place), both */
+  progress_style?: "both" | "ring" | "bar";
   /** its time left: minutes, or the time it ends */
   remaining?: string;
   /** under the ring's % (e.g. Eco 50°); default: the state */
   program?: string;
-  /** the round button while a cycle runs; default: the device's dialog */
+  /** the round button while a cycle runs; default: pause_entity toggled, else the device's dialog */
   pause_action?: ActionConfig;
+  /** on while the cycle is paused (a binary sensor, an input_boolean – the button toggles one it can); a device whose state is "paused" needs none */
+  pause_entity?: string;
   /** a vacuum's battery when not an attribute of it */
   battery?: string;
   /** the bar's (and its round button's) material (core/materials); default: liquid glass (WebGL) */
@@ -93,15 +129,43 @@ interface TileConfig extends BaseCardConfig {
   /** the switch's material; default: liquid glass (WebGL) */
   toggle_glass?: Material;
   toggle_color?: string;
+  /** the bar's round button(s) (core/materials); default: in the bar as it is – on its own (split) the bar's material */
+  button_glass?: Material;
+  button_color?: string;
+  /** the ring's disc; default over a whole photo the bar's material, else none */
+  ring_glass?: Material;
+  ring_color?: string;
+  /** the ring's arc; default the dashboard's accent (with its light gradient) */
+  ring_arc_color?: string;
+  /** the small tile's icon disc; default: a faint round fill */
+  icon_glass?: Material;
+  icon_color?: string;
   /** a light's scenes in its panel: entities, or { entity, name, icon / image } */
   scenes?: (string | { entity: string; name?: string; icon?: string; image?: string })[];
   /** a light: a tap switches it (default), or opens its panel from the right too – its round button (Settings) always opens the panel */
   tap_opens?: "toggle" | "panel";
+  /** a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) */
+  panel?: BaseCardConfig;
+  /** the side panel's title (default: the tile's name) */
+  panel_title?: string;
+  /** a Home Connect appliance (a Bosch / Siemens dishwasher): any of its entities or the prefix they share – the tile
+   *  shows only what matters (its state, the ring and the time left while it runs), its round button opens the rest:
+   *  programs, options, start and stop (custom:glass-program-panel) */
+  home_connect?: string;
+  /** a La Marzocco espresso machine (Linea Micra / Mini, GS3): its power switch or the prefix its entities share – the
+   *  tile shows its switch and whether it heats, is ready or pulls a shot (a ring or the bar: heating, the shot's
+   *  seconds); its panel the rest: temperature, steam, prebrew, backflush (custom:glass-espresso-panel) */
+  la_marzocco?: string;
+  /** la_marzocco: the shot's target in seconds – the ring full (default 30) */
+  shot_time?: number;
 }
 
 
 /** States that count as off (the tile without its colour). */
 const OFF = new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home"]);
+
+/** Kinds that only report: no switch, a tap opens the dialog. */
+const READ_ONLY = new Set(["binary_sensor", "sensor", "number", "input_number"]);
 
 /** The device's colour when on, by its kind. */
 const COLOR: Record<string, string> = {
@@ -117,6 +181,25 @@ const COLOR: Record<string, string> = {
 };
 
 /** What the bar's level is, per kind: read it (0–1), the icon, set it. */
+/** A number's range: min, max and step (attributes), a sane default when it gives none. */
+const numRange = (st?: HassEntity) => {
+  const min = Number(st?.attributes.min ?? 0);
+  const max = Number(st?.attributes.max ?? 100);
+  return { min, max: max > min ? max : min + 1, step: Number(st?.attributes.step ?? 1) || 1 };
+};
+const numFrac = (st: HassEntity) => {
+  const v = Number(st.state);
+  if (!Number.isFinite(v)) return undefined;
+  const r = numRange(st);
+  return Math.min(1, Math.max(0, (v - r.min) / (r.max - r.min)));
+};
+const numAt = (st: HassEntity | undefined, f: number) => {
+  const r = numRange(st);
+  const v = Math.round((r.min + f * (r.max - r.min)) / r.step) * r.step;
+  return Math.round(Math.min(r.max, Math.max(r.min, v)) * 1000) / 1000;
+};
+const isNum = (id?: string) => domainOf(id) === "number" || domainOf(id) === "input_number";
+
 interface Level {
   icon: string;
   get(st: HassEntity): number | undefined;
@@ -134,15 +217,43 @@ const LEVEL: Record<string, Level> = {
     set: (h, id, f) => h.callService("media_player", "volume_set", { entity_id: id, volume_level: Math.round(f * 100) / 100 }),
   },
   fan: {
-    icon: "mdi:fan",
+    icon: "mdi:weather-windy",
     get: (st) => (st.attributes.percentage === undefined || st.attributes.percentage === null ? undefined : Number(st.attributes.percentage) / 100),
     set: (h, id, f) => h.callService("fan", "set_percentage", { entity_id: id, percentage: Math.round(f * 100) }),
+  },
+  // a number (a desk's height): its place between min and max, set in its own steps
+  number: {
+    icon: "mdi:arrow-expand-vertical",
+    get: (st) => numFrac(st),
+    set: (h, id, f) => h.callService(domainOf(id), "set_value", { entity_id: id, value: numAt(h.states[id], f) }),
+  },
+  input_number: {
+    icon: "mdi:arrow-expand-vertical",
+    get: (st) => numFrac(st),
+    set: (h, id, f) => h.callService(domainOf(id), "set_value", { entity_id: id, value: numAt(h.states[id], f) }),
   },
   cover: {
     icon: "mdi:arrow-up-down",
     get: (st) => (st.attributes.current_position === undefined ? undefined : Number(st.attributes.current_position) / 100),
     set: (h, id, f) => h.callService("cover", "set_cover_position", { entity_id: id, position: Math.round(f * 100) }),
   },
+};
+
+/** where a picture shows on its card now (its transform too), whole px */
+const pxRect = (el: Element | null | undefined, card: Element) => {
+  const r = el?.getBoundingClientRect();
+  if (!r) return "";
+  const c = card.getBoundingClientRect();
+  // a card scaled as it rises in: the same picture
+  const k = c.width ? 100 / c.width : 1;
+  return `${Math.round((r.left - c.left) * k)},${Math.round((r.top - c.top) * k)},${Math.round(r.width * k)}`;
+};
+
+/** A blind's slats: how open they stand (0 shut … 1 open), set by set_cover_tilt_position. */
+const TILT: Level = {
+  icon: "mdi:angle-acute",
+  get: (st) => (st.attributes.current_tilt_position === undefined || st.attributes.current_tilt_position === null ? undefined : Number(st.attributes.current_tilt_position) / 100),
+  set: (h, id, f) => h.callService("cover", "set_cover_tilt_position", { entity_id: id, tilt_position: Math.round(f * 100) }),
 };
 
 const domainOf = (id?: string) => (id ?? "").split(".")[0];
@@ -157,28 +268,6 @@ const playsOnly = (st?: HassEntity) =>
  */
 const isOn = (st?: HassEntity) => !!st && (playsOnly(st) ? st.state === "playing" : !OFF.has(st.state));
 
-/**
- * Dark text on this colour? The one of white and dark (#1c1c1e) that stands out more on it
- * (WCAG contrast): white on a deep teal or blue, dark on a light green, amber or yellow.
- */
-const inks = new Map<string, boolean>();
-function darkInk(el: HTMLElement, css: string): boolean {
-  let v = inks.get(css);
-  if (v !== undefined) return v;
-  const rgb = resolveColor(el, css) ?? "";
-  const hex = rgb.match(/^#([\da-f]{3}|[\da-f]{6})\b/i)?.[1];
-  const n = hex
-    ? (hex.length === 3 ? [...hex].map((h) => h + h) : [hex.slice(0, 2), hex.slice(2, 4), hex.slice(4, 6)]).map((h) => parseInt(h, 16))
-    : rgb.match(/[\d.]+/g)?.map(Number);
-  if (!n || n.length < 3) return false;
-  const unit = rgb.startsWith("color(") ? 1 : 255;
-  const lin = (x: number) => ((x /= unit) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
-  const L = 0.2126 * lin(n[0]) + 0.7152 * lin(n[1]) + 0.0722 * lin(n[2]);
-  // contrast with white (1.05 / (L + .05)) against contrast with #1c1c1e (L ≈ .012)
-  v = 1.05 / (L + 0.05) < (L + 0.05) / 0.062;
-  inks.set(css, v);
-  return v;
-}
 
 /** How light a photo is (0–1) at its top (under the name) and round a point (the device): the text and the waves over it go dark on a light one. */
 interface PicTone {
@@ -186,6 +275,76 @@ interface PicTone {
   at: number;
 }
 const tones = new Map<string, Promise<PicTone | undefined>>();
+/** The animated angle of the light along a device's edge (a custom property that can transition / animate). */
+try {
+  (CSS as any).registerProperty?.({ name: "--edge-a", syntax: "<angle>", inherits: false, initialValue: "0deg" });
+} catch {
+  /* already registered (a second copy of the cards) */
+}
+
+/** A device's outline as a mask (a data URL): the solid part of its cut-out picture (faint halo and stray pixels
+ *  left out), a ring `px` thick inside its edge – fitted as the picture is (contain) in a w × h box. */
+const edgeMasks = new Map<string, string>();
+function edgeMask(img: HTMLImageElement, w: number, h: number): string | undefined {
+  // drawn at twice the size: a one-pixel ring is half a CSS pixel
+  const dpr = 2;
+  const W = Math.round(w * dpr), H = Math.round(h * dpr);
+  const key = `${img.currentSrc}|${W}x${H}`;
+  const known = edgeMasks.get(key);
+  if (known) return known;
+  if (!img.naturalWidth || !W || !H) return undefined;
+  const cv = document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  if (!cx) return undefined;
+  const k = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+  const dw = img.naturalWidth * k, dh = img.naturalHeight * k;
+  cx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  let px: ImageData;
+  try {
+    px = cx.getImageData(0, 0, W, H);
+  } catch {
+    return undefined; // a picture from another site without CORS: no outline
+  }
+  const n = W * H;
+  const solid = new Uint8Array(n);
+  for (let i = 0; i < n; i++) solid[i] = px.data[i * 4 + 3] >= 128 ? 1 : 0;
+  // erode / dilate by one pixel (a 3×3 neighbourhood)
+  const morph = (src: Uint8Array, keep: 0 | 1) => {
+    const out = new Uint8Array(n);
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        let v = src[i];
+        if (v !== keep) {
+          out[i] = v;
+          continue;
+        }
+        for (let dy = -1; dy <= 1 && v === keep; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx, yy = y + dy;
+            const o = xx < 0 || yy < 0 || xx >= W || yy >= H ? 0 : src[yy * W + xx];
+            if (o !== keep) {
+              v = o;
+              break;
+            }
+          }
+        out[i] = v;
+      }
+    return out;
+  };
+  // opened (a speck or a hair-thin stray line gone), then the ring: solid, but next to the outside
+  const clean = morph(morph(solid, 1), 0);
+  const inner = morph(clean, 1);
+  const out = cx.createImageData(W, H);
+  for (let i = 0; i < n; i++) if (clean[i] && !inner[i]) out.data[i * 4 + 3] = 255;
+  cx.putImageData(out, 0, 0);
+  const url = cv.toDataURL("image/png");
+  edgeMasks.set(key, url);
+  return url;
+}
+
 function picTone(url: string, pos = "50% 50%"): Promise<PicTone | undefined> {
   const key = `${url}|${pos}`;
   let p = tones.get(key);
@@ -228,7 +387,9 @@ function picTone(url: string, pos = "50% 50%"): Promise<PicTone | undefined> {
 
 class GlassTile extends GlassElement<TileConfig> {
   static override parts = TILE_PARTS;
-  static override properties = { ...GlassElement.properties, _drag: { state: true }, _count: { state: true } };
+  static override properties = { ...GlassElement.properties, _drag: { state: true }, _count: { state: true }, _tilt: { state: true } };
+  /** a blind's bar sets its slats' tilt instead of how far it is down (its round button switches) */
+  declare _tilt?: boolean;
   /** the level while the bar is dragged (0–1), shown at once; sent when let go */
   declare _drag?: number;
   /** the dashboard's entrance: the level counts up to its value (0–1 of the way) */
@@ -249,11 +410,22 @@ class GlassTile extends GlassElement<TileConfig> {
       // a whole photo: the glass reads it (and its filter – greyscale while off) itself
       if (this._cover) return this._glass.refresh();
       const on = frame.classList.contains("on");
+      const img = frame.querySelector<HTMLImageElement>(".pic img");
+      // the light along its edge: laid exactly over the picture (it sizes itself by the photo)
+      const edge = frame.querySelector<HTMLElement>(".pic .edge");
+      const mask = edge && img?.complete ? edgeMask(img, img.offsetWidth, img.offsetHeight) : undefined;
+      if (edge && img && mask)
+        edge.setAttribute("style", `left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px;--edge-mask:url("${mask}");visibility:visible`);
+      // the same picture as last time (a card updating for something else): nothing to paint
+      const key = `${frame.offsetWidth}x${frame.offsetHeight}|${on}|${this._color}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${img?.currentSrc}|${img?.complete}|${pxRect(img, frame)}`;
+      if (key === this._painted) return;
+      this._painted = key;
       const cols = on ? [`color-mix(in srgb, ${this._color} 86%, #fff 14%)`, this._color] : [surfaceColor(frame)];
-      if (this._under.paint(frame, cols, [frame.querySelector<HTMLImageElement>(".pic img")])) this._glass.refresh();
+      if (this._under.paint(frame, cols, [img])) this._glass.refresh();
     });
   };
   private _color = "";
+  private _painted = "";
   private _ink = false;
   /** the state shown before Home Assistant confirms a tap on the switch */
   private _opt?: { on: boolean; from: string };
@@ -264,13 +436,18 @@ class GlassTile extends GlassElement<TileConfig> {
     // coming in with a new page (core/motion): the numbers count up again
     this._offEnter = onEnter(this, (d) => this._countUp(d + 250));
     this._ro = new ResizeObserver(() => this._paintUnder());
+    this._unwidth = watchWidth(this, { narrow: 190, tiny: 130 });
     this._ro.observe(this);
   }
+
+  /** How wide the card is (core/width): narrow ≤ 190 px – a large tile's bar drops its words; tiny ≤ 130 px – its switch goes too, a small tile's state text gives way to its switch. */
+  private _unwidth?: () => void;
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     this._offEnter?.();
     this._ro?.disconnect();
+    this._unwidth?.();
   }
 
   protected override updated(changed: PropertyValues) {
@@ -278,9 +455,15 @@ class GlassTile extends GlassElement<TileConfig> {
     // only the counting-up number / level changed: nothing under the glass did (its fill lies
     // above the glass) – no repaint, no style reads, every frame of the count
     if (changed.size === 1 && changed.has("_count")) return;
+    // an espresso machine heating up or pulling a shot: its ring and its words move with the clock
+    const lm = this._lm();
+    clearTimeout(this._tick);
+    if (lm && (lm.phase === "heating" || lm.phase === "brewing")) this._tick = window.setTimeout(() => this.requestUpdate(), 1000);
     this._paintUnder();
     this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0);
   }
+
+  private _tick?: number;
 
   /** How grey the picture is now (0 colour … 1 grey; -1 before the first showing). */
   private _gk = -1;
@@ -321,6 +504,33 @@ class GlassTile extends GlassElement<TileConfig> {
       this._paintUnder();
     }
   }
+  /** A cycle paused: its pause_entity on, or the device's state "paused". */
+  private _paused(st?: HassEntity): boolean {
+    const p = this._config.pause_entity;
+    return (!!p && this._hass?.states[p]?.state === "on") || st?.state === "paused" || (!!this._config.home_connect && st?.state === "pause");
+  }
+
+  /** The cycle's round button: off – it starts; running – pause (pause_action, else pause_entity toggled, else its dialog); paused – resume. */
+  private _cycleBtn(e: Event, on: boolean) {
+    const c = this._config;
+    const hass = this._hass;
+    if (!hass) return;
+    haptic("light");
+    if (c.home_connect) return this._openPanel();
+    if (!on) return this._toggle();
+    if (c.pause_action) return void runAction(this, hass, { entity: c.entity, tap_action: c.pause_action }, "tap", e.currentTarget as HTMLElement);
+    const p = c.pause_entity;
+    if (p && ["input_boolean", "switch"].includes(domainOf(p))) return void hass.callService(domainOf(p), "toggle", { entity_id: p });
+    runAction(this, hass, { entity: c.entity, tap_action: { action: "more-info" } }, "tap", e.currentTarget as HTMLElement);
+  }
+
+  /** How bright the photo shows: dimmed while greyed (off) – its text and waves follow it. */
+  private _picBright(): number {
+    const c = this._config;
+    if (!c.image || c.image_color === "always" || (this._opt ? this._opt.on : this._isOn(this._st))) return 1;
+    const b = parseFloat(getComputedStyle(this).getPropertyValue("--glass-tile-image-off"));
+    return Number.isNaN(b) ? (this.hasAttribute("dark") ? 0.6 : 0.9) : b;
+  }
   /** a whole photo's lightness: dark text / waves over a light one */
   private _tone?: PicTone;
   private _toneOf?: string;
@@ -332,7 +542,7 @@ class GlassTile extends GlassElement<TileConfig> {
     // the switch, the bar and its button: liquid glass over the photo – or over the tile's own
     // colour and the device standing on it, painted into a hidden canvas (core/under-canvas)
     const under = (el: HTMLElement) => el.closest(".frame")?.querySelector(".cover") ?? this._under.canvas;
-    this._glass = new LiquidController(this, ".bar.liq, .bbtn.solo.liq, .toggle.liq", undefined, undefined, under);
+    this._glass = new LiquidController(this, ".bar.liq, .bbtn.liq, .toggle.liq, .rdisc.liq, .disc.liq", undefined, undefined, under);
   }
 
   static getConfigElement() {
@@ -344,8 +554,75 @@ class GlassTile extends GlassElement<TileConfig> {
     return { entity: id ?? "" };
   }
 
+  /** home_connect / la_marzocco: the appliance's entities filled in where the config left them out */
+  protected override validateConfig(c: TileConfig): TileConfig {
+    if (c.la_marzocco) {
+      const m = espresso(this._hass, c.la_marzocco);
+      return {
+        entity: m.power,
+        show_state: true,
+        tap_opens: "panel",
+        icon: "mdi:coffee-maker-outline",
+        effect: "steam",
+        ...c,
+        panel: c.panel ?? { type: "custom:glass-espresso-panel", la_marzocco: c.la_marzocco },
+      };
+    }
+    if (!c.home_connect) return c;
+    const hc = homeConnect(this._hass, c.home_connect);
+    return {
+      entity: hc.state,
+      progress: hc.progress,
+      remaining: hc.finish,
+      show_toggle: false,
+      show_state: true,
+      tap_opens: "panel",
+      icon: hc.kind === "coffee" ? "mdi:coffee-maker-outline" : hc.kind === "dishwasher" ? "mdi:dishwasher" : undefined,
+      // steam round a coffee machine while it makes one; nothing round a dishwasher
+      effect: hc.kind === "coffee" ? "steam" : "none",
+      ...c,
+      panel: c.panel ?? { type: "custom:glass-program-panel", home_connect: c.home_connect },
+    };
+  }
+
+  /** the registry came (or changed): the appliance's entities found by what they are */
+  protected override hassChanged(hass: HomeAssistant) {
+    const raw = this._rawConfig as TileConfig | undefined;
+    if (raw?.la_marzocco && !raw.entity && espresso(hass, raw.la_marzocco).power !== this._config.entity) return this.setConfig(raw);
+    if (!raw?.home_connect) return;
+    const hc = homeConnect(hass, raw.home_connect);
+    // its entities found by the registry, or what it is known only now (its programs came): the defaults again
+    if ((!raw.entity && hc.state !== this._config.entity) || hc.kind !== this._hcKind) {
+      this._hcKind = hc.kind;
+      this.setConfig(raw);
+    }
+  }
+
+  private _hcKind?: string;
+
+  /** Home Connect: the appliance's other entities */
+  private get _hc() {
+    return this._config.home_connect ? homeConnect(this._hass, this._config.home_connect) : undefined;
+  }
+
+  /** on: a device switched on; a Home Connect dishwasher while a program is on its way, a coffee machine while awake */
+  private _isOn(st?: HassEntity): boolean {
+    if (!this._config.home_connect) return isOn(st);
+    if (!st) return false;
+    return this._hc!.kind === "coffee" ? !["inactive", "off", "unavailable", "unknown"].includes(st.state) : HC_ACTIVE.has(st.state);
+  }
+
+  /** a Home Connect program on its way: the ring in the picture's place */
+  private _hcRunning(st?: HassEntity): boolean {
+    return !!st && HC_ACTIVE.has(st.state) && (this._hc!.kind !== "coffee" || st.state !== "finished");
+  }
+
   protected watchedEntities(c: TileConfig) {
-    return [c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.battery ?? ""];
+    const hc = c.home_connect ? homeConnect(this._hass, c.home_connect) : undefined;
+    const lm = c.la_marzocco ? espresso(this._hass, c.la_marzocco) : undefined;
+    return [
+      ...(hc ? [hc.door, hc.selected, hc.active, hc.remote, ...hc.alerts] : []),
+      ...(lm ? [lm.water, lm.brewing, lm.backflush, lm.shot, lm.coffeeReady, lm.temp] : []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity))];
   }
 
   private get _cover(): boolean {
@@ -382,6 +659,10 @@ class GlassTile extends GlassElement<TileConfig> {
     if (inIntro()) this._countUp(250);
   }
 
+  /** Counting up: only the number and the level change – the glass is not drawn anew (core/liquid). */
+  get glassQuiet() {
+    return this._count !== undefined;
+  }
   private _countRun = 0;
   /** The level and the number count up from nothing (after `delay` ms) – a large tile's. */
   private _countUp(delay: number) {
@@ -406,7 +687,7 @@ class GlassTile extends GlassElement<TileConfig> {
     if (!id) return;
     haptic("light");
     const st = this._st;
-    const on = this._opt ? this._opt.on : isOn(st);
+    const on = this._opt ? this._opt.on : this._isOn(st);
     const d = domainOf(id);
     // shown switched at once (the switch, the colour, the glass over it) – Home Assistant's
     // answer comes a moment later and takes over; none within 4 s: back to what it says
@@ -426,15 +707,18 @@ class GlassTile extends GlassElement<TileConfig> {
     () => this._target(),
     (kind: ActionKind, el: HTMLElement) => {
       // a tap opens a light's panel, or switches the device (both sizes) – unless the tile was given its own tap_action
+      // a sensor (a fridge's door) switches nothing: its dialog
+      if (kind === "tap" && !this._config.tap_action && this._config.tap_opens === "panel" && this._hasPanel()) return this._openPanel();
+      if (kind === "tap" && !this._config.tap_action && READ_ONLY.has(domainOf(this._config.entity))) return runAction(this, this._hass, { entity: this._config.entity, tap_action: { action: "more-info" } }, "tap", el);
       if (kind === "tap" && !this._config.tap_action) return this._hasPanel() && this._config.tap_opens === "panel" ? this._openPanel() : this._toggle();
       runAction(this, this._hass, this._target(), kind, el);
     },
   );
 
-  /** A panel to open: a light's own controls (brightness, temperature, colour, its scenes). */
+  /** A panel to open: a card of the tile's own (`panel`), or a light's controls (brightness, temperature, colour, its scenes). */
   private _hasPanel() {
     const c = this._config;
-    return domainOf(c.entity) === "light";
+    return !!c.panel || domainOf(c.entity) === "light";
   }
 
   private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
@@ -447,9 +731,20 @@ class GlassTile extends GlassElement<TileConfig> {
     haptic("light");
     const st = this._st;
     const name = c.name ?? st?.attributes.friendly_name ?? c.entity;
-    const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: c.entity, scenes: c.scenes ?? [] }) as HTMLElement & { hass?: HomeAssistant };
+    // the tile's own card (a speaker's alarms, say), or a light's controls
+    const card = (
+      c.panel ? createCard(c.panel, hass) : Object.assign(document.createElement("glass-light-panel"), { hass, entity: c.entity, scenes: c.scenes ?? [] })
+    ) as HTMLElement & { hass?: HomeAssistant };
+    // a card of ours in it: no glass of its own – the panel is its glass – and the panel's ink
+    // (dark by day, white by night), unless it has its own glass
+    if (c.panel && card.localName.startsWith("glass-") && !c.panel.glass) {
+      card.setAttribute("glass-inherited", "");
+      card.setAttribute("glass", "none");
+      card.style.setProperty("--g-text", "inherit");
+      card.style.setProperty("--g-text-2", "inherit");
+    }
     const sheet = openSheet({
-      title: name,
+      title: c.panel_title ?? name,
       side: true,
       host: this,
       dark: this.nightNow(),
@@ -473,10 +768,16 @@ class GlassTile extends GlassElement<TileConfig> {
   /** Dragging the bar: the level follows the finger; sent once, when let go. */
   private _slide = (e: PointerEvent) => {
     const bar = e.currentTarget as HTMLElement;
-    const lv = LEVEL[domainOf(this._config.entity)];
+    const lv = this._lv();
     if (!lv || !this._hass) return;
     const r = bar.getBoundingClientRect();
-    const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    let f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    // near a saved place (presets): it holds there, with a tick
+    const near = this._presetFs().find((p) => Math.abs(p.f - f) < 0.03);
+    if (near) {
+      if (this._drag !== near.f && e.type === "pointermove") haptic("selection");
+      f = near.f;
+    }
     e.stopPropagation();
     if (e.type === "pointerdown") {
       bar.setPointerCapture(e.pointerId);
@@ -523,14 +824,102 @@ class GlassTile extends GlassElement<TileConfig> {
     return min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`;
   }
 
+  /** An espresso machine's bar: heating – when it is hot; ready – its temperature; a shot – its seconds. */
+  private _lmFoot(wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
+    const c = this._config;
+    const hass = this._hass!;
+    const m = espresso(hass, c.la_marzocco!);
+    const lm = this._lm()!;
+    const t = Number(hass.states[m.temp]?.state);
+    const deg = Number.isFinite(t) ? `${t.toLocaleString(locale(), { maximumFractionDigits: 1 })} °C` : "";
+    const at = lm.readyAt ? new Date(lm.readyAt).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) : "";
+    // the bar alone: how far it got too; the ring shown: the bar says only what the ring does not
+    const solo = this._pStyle === "bar";
+    const ready = at ? tr("Ready at {0}").replace("{0}", at) : lm.word;
+    const [icon, text] =
+      lm.phase === "brewing"
+        ? solo || !deg
+          ? ["mdi:timer-outline", `${lm.word} · ${Math.round(lm.secs ?? 0)} s`]
+          : ["mdi:thermometer", deg]
+        : lm.phase === "heating"
+          ? ["mdi:thermometer-chevron-up", solo ? `${Math.round(lm.pct)} % · ${ready}` : ready]
+          : lm.phase === "ready"
+            ? ["mdi:coffee", deg || lm.word]
+            : lm.phase === "water"
+              ? ["mdi:alert-circle-outline", lm.word]
+              : lm.phase === "backflush"
+                ? ["mdi:water-sync", lm.word]
+                : ["mdi:power-sleep", lm.phase === "off" && deg ? deg : lm.word];
+    const run = lm.phase === "heating" || lm.phase === "brewing";
+    const btn = c.button === false ? nothing : this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
+    return wrap(html`<ha-icon class="bicon" icon=${icon}></ha-icon><span class="val">${text}</span>`, btn, run && this._pStyle !== "ring" ? (lm.pct / 100) * (this._count ?? 1) : undefined);
+  }
+
+  /** A Home Connect appliance's bar: while it runs the time left and when it ends; else the program it would start (or why not). */
+  private _hcFoot(st: HassEntity | undefined, on: boolean, wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
+    const c = this._config;
+    const hass = this._hass!;
+    const hc = this._hc!;
+    const s = st?.state;
+    const left = this._left();
+    const at = clockOf(hass.states[hc.finish], locale());
+    const door = hass.states[hc.door]?.state === "open";
+    const sel = hass.states[hc.active]?.state && !["unknown", "unavailable"].includes(hass.states[hc.active].state) ? hass.states[hc.active] : hass.states[hc.selected];
+    const prog = c.program ?? programName(hass, sel);
+    const coffee = hc.kind === "coffee";
+    const devIcon = coffee ? "mdi:coffee" : hc.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline";
+    // what wants a hand (Water tank empty): first, while nothing runs
+    const alerts = alertsOf(hass, hc).filter((a) => a.urgent);
+    const pct = this._hcRunning(st) ? Math.max(0, Math.min(100, Number(hass.states[c.progress ?? ""]?.state) || 0)) : 0;
+    // the bar alone: how far it got too (the % first); the ring shown (its % and the program): the bar says the rest
+    const solo = this._pStyle === "bar";
+    const word = stateWord(hass, st, hc.kind);
+    const [icon, text] =
+      alerts.length && s !== "run"
+        ? ["mdi:alert-circle-outline", alerts[0].name + (alerts.length > 1 ? ` +${alerts.length - 1}` : "")]
+        : coffee && s === "run"
+          ? [devIcon, solo ? `${prog || word} · ${Math.round(pct)} %` : (this._stateShown && this._drinkText()) || word]
+          : s === "run" && left
+        ? ["mdi:timer-outline", solo ? `${Math.round(pct)} % · ${tr("{0} left").replace("{0}", left)}` : tr("{0} left").replace("{0}", left) + (at ? ` · ${at}` : "")]
+        : s === "run" && solo
+          ? ["mdi:timer-outline", `${Math.round(pct)} % · ${word}`]
+        : s === "delayedstart"
+          ? ["mdi:clock-start", at ? `${stateWord(hass, st, hc.kind)} · ${at}` : stateWord(hass, st, hc.kind)]
+          : s === "pause" || s === "finished" || s === "actionrequired" || s === "error" || s === "aborting" || s === "run"
+            ? [s === "pause" ? "mdi:pause-circle-outline" : s === "finished" ? "mdi:check-circle-outline" : s === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", stateWord(hass, st, hc.kind)]
+            : door
+              ? ["mdi:door-open", tr("Door open")]
+              : prog && s !== "inactive"
+                ? [devIcon, prog]
+                : [devIcon, stateWord(hass, st, hc.kind)];
+    const btn = c.button === false ? nothing : this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
+    return wrap(
+      html`<ha-icon class="bicon" icon=${icon}></ha-icon><span class="val">${text}</span>`,
+      btn,
+      this._hcRunning(st) && this._pStyle !== "ring" ? (pct / 100) * (this._count ?? 1) : undefined,
+    );
+  }
+
+  /** a coffee machine's drink as it makes it: its strength, temperature, size (Strong · 92 °C · 40 ml) */
+  private _drinkText(): string {
+    const hass = this._hass!;
+    const hc = this._hc!;
+    const live = (id: string) => hass.states[id] && !["unknown", "unavailable"].includes(hass.states[id].state);
+    const choices = hc.choices.filter(live).map((id) => choiceName(hass, hass.states[id], hass.states[id].state));
+    const amounts = hc.amounts.filter(live).map((id) => `${hass.states[id].state} ${hass.states[id].attributes.unit_of_measurement ?? ""}`.trim());
+    return [...choices, ...amounts].slice(0, 3).join(" · ");
+  }
+
   /** The round button at the bar's end (or on its own, split). */
   private _roundBtn(icon: string, label: string, act: (e: Event) => void, solo: boolean, live = false) {
-    const m = partMat(this._config.bar_glass, this._config.bar_color);
+    const c = this._config;
+    // on its own (split): its material, else the bar's; in the bar: only a material picked for it
+    const m = solo ? partMat(c.button_glass ?? c.bar_glass, c.button_glass ? c.button_color : c.bar_color) : c.button_glass ? partMat(c.button_glass, c.button_color) : undefined;
     // live: it works in Dashboard Studio's preview too (where a click picks the card) – a light's panel to try
     return html`<button
-      class="bbtn ${solo ? `solo ${m.cls}` : ""}"
+      class="bbtn ${solo ? "solo" : ""} ${m?.cls ?? ""}"
       ?data-studio-live=${live}
-      style=${solo ? m.style : ""}
+      style=${m?.style ?? ""}
       aria-label=${label}
       title=${label}
       @pointerdown=${(e: Event) => e.stopPropagation()}
@@ -548,16 +937,19 @@ class GlassTile extends GlassElement<TileConfig> {
     const d = domainOf(c.entity);
     const split = c.bar_style === "split";
     const m = partMat(c.bar_glass, c.bar_color);
-    const wrap = (inner: unknown, btn: unknown) =>
-      split
+    // fill: how far it got (0–1) – a cycle's progress filling the bar as a level does
+    const wrap = (inner: unknown, btn: unknown, fill?: number) => {
+      const st2 = (fill === undefined ? "" : `--f:${fill};`) + m.style;
+      const fi = fill === undefined ? nothing : html`<i class="fill"></i>`;
+      return split
         ? html`<div class="foot">
-            <div class="bar ${m.cls}" style=${m.style} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>${inner}</div>
+            <div class="bar ${m.cls}" style=${st2} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>${fi}${inner}</div>
             ${btn}
           </div>`
-        : html`<div class="bar ${m.cls}" style=${m.style} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>
-            ${inner}${btn}
+        : html`<div class="bar ${m.cls}" style=${st2} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>
+            ${fi}${inner}${btn}
           </div>`;
-    const more = (e: Event) => runAction(this, hass, { entity: c.entity, tap_action: c.button && c.button.tap_action ? c.button.tap_action : { action: "more-info" } }, "tap", e.currentTarget as HTMLElement);
+    };
     if (st && (d === "climate" || d === "water_heater") && !c.value) {
       const t = st.attributes.temperature ?? st.attributes.target_temperature;
       const unit = hass.config?.unit_system?.temperature ?? "°C";
@@ -567,11 +959,25 @@ class GlassTile extends GlassElement<TileConfig> {
         ${this._roundBtn("mdi:plus", tr("Warmer"), (e) => this._nudge(st, 1, e), false)}
       </div>`;
     }
+    if (c.la_marzocco) return this._lmFoot(wrap, split);
+    if (c.home_connect) return this._hcFoot(st, on, wrap, split);
     if (c.progress) {
       const left = this._left();
-      const running = on;
-      const btn = c.button === false ? nothing : this._roundBtn(running ? "mdi:pause" : "mdi:play", running ? tr("Pause") : tr("Resume"), (e) => (c.pause_action ? runAction(this, hass, { entity: c.entity, tap_action: c.pause_action }, "tap", e.currentTarget as HTMLElement) : more(e)), split);
-      return wrap(html`<ha-icon class="bicon" icon="mdi:timer-outline"></ha-icon><span class="val">${running && left ? tr("{0} left").replace("{0}", left) : running ? (st ? hass.formatEntityState?.(st) : "") : tr("Ready")}</span>`, btn);
+      const paused = on && this._paused(st);
+      const running = on && !paused;
+      const btn =
+        c.button === false
+          ? nothing
+          : this._roundBtn(running ? "mdi:pause" : "mdi:play", running ? tr("Pause") : paused ? tr("Resume") : tr("Turn on"), (e) => this._cycleBtn(e, on), split);
+      const pct = on ? Math.max(0, Math.min(100, Number(hass.states[c.progress]?.state) || 0)) : 0;
+      // the bar alone: how far it got too (the % first); the ring shown: its % is there, not twice
+      const now = paused ? tr("Paused") : running && left ? tr("{0} left").replace("{0}", left) : running ? ((st ? hass.formatEntityState?.(st) : "") ?? "") : tr("Ready");
+      const text = on && this._pStyle === "bar" ? `${Math.round(pct)} % · ${now}` : now;
+      return wrap(
+        html`<ha-icon class="bicon" icon=${paused ? "mdi:pause-circle-outline" : "mdi:timer-outline"}></ha-icon><span class="val">${text}</span>`,
+        btn,
+        this._pStyle === "ring" ? undefined : (pct / 100) * (this._count ?? 1),
+      );
     }
     if (st && d === "vacuum" && !c.value) {
       const bs = c.battery ? hass.states[c.battery] : undefined;
@@ -580,18 +986,60 @@ class GlassTile extends GlassElement<TileConfig> {
       const btn = c.button === false ? nothing : this._roundBtn(cleaning ? "mdi:home-import-outline" : "mdi:play", cleaning ? tr("Back to its dock") : tr("Start cleaning"), () => hass.callService("vacuum", cleaning ? "return_to_base" : "start", { entity_id: c.entity }), split);
       return wrap(
         html`<ha-icon class="bicon" .icon=${Number.isFinite(lvl) ? `mdi:battery${lvl >= 95 ? "" : `-${Math.max(10, Math.round(lvl / 10) * 10)}`}` : "mdi:battery-unknown"}></ha-icon>
-          <span class="val">${Number.isFinite(lvl) ? `${Math.round(lvl)} %` : ""}</span><span class="vstate">${hass.formatEntityState?.(st) ?? st.state}</span>`,
+          <span class="val">${Number.isFinite(lvl) ? `${Math.round(lvl)} %` : ""}</span>${
+            // its state under the name already (show_state): not twice
+            c.show_state ? nothing : html`<span class="vstate">${hass.formatEntityState?.(st) ?? st.state}</span>`
+          }`,
         btn,
       );
     }
     return this._bar(st, on);
   }
 
+  /** What the bar sets: the level by the domain – a blind's slats while its tilt is picked. */
+  private _lv(): Level | undefined {
+    const d = domainOf(this._config.entity);
+    return d === "cover" && this._tilt ? TILT : LEVEL[d];
+  }
+
+  /** A blind whose slats tilt (it reports their tilt). */
+  private _tilts(st?: HassEntity) {
+    return domainOf(this._config.entity) === "cover" && st?.attributes.current_tilt_position !== undefined;
+  }
+
+  /** The saved places (presets) as places on the bar (0–1): a number's in its units, else %. */
+  private _presetFs(): { name: string; icon?: string; f: number }[] {
+    const c = this._config;
+    if (!c.presets?.length || !this._lv() || this._tilt) return [];
+    const st = this._st;
+    return c.presets
+      .filter((p) => p && Number.isFinite(Number(p.value)))
+      .map((p) => {
+        const v = Number(p.value);
+        const f = isNum(c.entity) ? (v - numRange(st).min) / (numRange(st).max - numRange(st).min) : v / 100;
+        return { name: p.name, icon: p.icon, f: Math.min(1, Math.max(0, f)) };
+      });
+  }
+
+  /** A saved place picked: the bar goes there at once, the device follows. */
+  private _goPreset(e: Event, f: number) {
+    e.stopPropagation();
+    const lv = this._lv();
+    if (!lv || !this._hass || !this._config.entity) return;
+    haptic("light");
+    lv.set(this._hass, this._config.entity, f);
+    this._drag = f;
+    window.setTimeout(() => {
+      if (this._drag === f) this._drag = undefined;
+    }, 1500);
+  }
+
   private _bar(st: HassEntity | undefined, on: boolean) {
     const c = this._config;
     const hass = this._hass!;
     const split = c.bar_style === "split";
-    const lv = LEVEL[domainOf(c.entity)];
+    const lv = this._lv();
+    const blind = domainOf(c.entity) === "cover";
     const valSt = c.value ? hass.states[c.value] : undefined;
     const level = st && lv && !valSt ? lv.get(st) : undefined;
     const f = this._drag ?? (level === undefined ? undefined : level * (this._count ?? 1));
@@ -601,23 +1049,51 @@ class GlassTile extends GlassElement<TileConfig> {
       const n = Number(valSt.state);
       const unit = valSt.attributes.unit_of_measurement ?? "";
       text = Number.isFinite(n) ? `${Math.round(n * (this._count ?? 1) * 10) / 10}${unit ? ` ${unit}` : ""}` : (hass.formatEntityState?.(valSt) ?? valSt.state);
-    } else if (f !== undefined) text = `${Math.round(f * 100)} %`;
+    } else if (f !== undefined && isNum(c.entity)) {
+      const unit = st?.attributes.unit_of_measurement ?? "";
+      text = `${numAt(st, f).toLocaleString(locale())}${unit ? ` ${unit}` : ""}`;
+    } else if (f !== undefined)
+      text = blind ? (this._tilt ? tr("Slats {0} %") : tr("{0} % open")).replace("{0}", String(Math.round(f * 100))) : `${Math.round(f * 100)} %`;
     else text = st ? (hass.formatEntityState?.(st) ?? st.state) : "";
     const icon = valSt ? (valSt.attributes.icon ?? "mdi:information-outline") : (lv?.icon ?? "mdi:information-outline");
     const btn = c.button === false ? undefined : c.button;
     // a speaker's or a fan's button switches it (as Hovira's power button); the rest open its dialog
-    const power = !btn?.tap_action && (domainOf(c.entity) === "media_player" || domainOf(c.entity) === "fan");
+    // (unless it opens a card of its own in the side panel: `panel`)
+    const power = !btn?.tap_action && !c.panel && (domainOf(c.entity) === "media_player" || domainOf(c.entity) === "fan");
     const btnTarget = { entity: c.entity, tap_action: btn?.tap_action ?? { action: "more-info" } };
     const sliding = f !== undefined && !valSt && !!lv;
+    // a blind's button: its slats' tilt and back (one that tilts), else open / close
+    const blindBtn = blind && !btn?.tap_action && !c.panel;
+    // a speaker's play / pause (button.play_pause): what it does now
+    const playing = st?.state === "playing";
+    const playBtn = !!btn?.play_pause && !btn.tap_action && domainOf(c.entity) === "media_player";
+    // a plain on / off (a switch: no level, no value, no panel, no button of its own): the bar
+    // shows the device's own icon (not an "info" one) and its button switches it
+    const plain = !valSt && !lv && !blind && !power && !playBtn && !c.panel && !btn;
     const round =
       c.button === false
         ? nothing
-        : this._roundBtn(
+        : playBtn
+          ? this._roundBtn(btn?.icon ?? (playing ? "mdi:pause" : "mdi:play"), playing ? tr("Pause") : tr("Play"), () => (haptic("light"), hass.callService("media_player", "media_play_pause", { entity_id: c.entity })), split)
+          : blindBtn
+          ? this._tilts(st)
+            ? this._roundBtn(btn?.icon ?? (this._tilt ? "mdi:arrow-up-down" : "mdi:angle-acute"), this._tilt ? tr("Position") : tr("Slats"), () => (haptic("selection"), (this._tilt = !this._tilt)), split)
+            : this._roundBtn(btn?.icon ?? (on ? "mdi:chevron-down" : "mdi:chevron-up"), on ? tr("Close") : tr("Open"), () => this._toggle(), split)
+          : plain
+          ? this._roundBtn("mdi:power", tr("Power"), () => this._toggle(), split)
+          : this._roundBtn(
             btn?.icon ?? (power && playsOnly(st) ? (on ? "mdi:pause" : "mdi:play") : power ? "mdi:power" : on || this._hasPanel() ? "mdi:tune-variant" : "mdi:power"),
             power && playsOnly(st) ? (on ? tr("Pause") : tr("Play")) : power ? tr("Power") : this._hasPanel() && !btn?.tap_action ? tr("Settings") : tr("More"), (e) => (power ? this._toggle() : !btn?.tap_action && this._hasPanel() ? this._openPanel() : runAction(this, hass, btnTarget, "tap", e.currentTarget as HTMLElement)), split, !btn?.tap_action && this._hasPanel());
+    // status: the health's word on the bar (where it has no level or value of its own), its dot in
+    // the round button's place
+    const health = c.status ? this._status() : undefined;
     const m = partMat(c.bar_glass, c.bar_color);
+    // saved places: a mark on the bar each, a capsule above it; the one it stands at named in the bar
+    const presets = sliding ? this._presetFs() : [];
+    const at = f === undefined ? undefined : presets.find((p) => Math.abs(p.f - f) < 0.015);
+    if (at) text = `${at.name} · ${text}`;
     const bar = html`<div
-      class="bar ${m.cls} ${sliding ? "slide" : ""} ${this._drag !== undefined ? "dragging" : ""}"
+      class="bar ${m.cls} ${sliding ? "slide" : ""} ${health ? "st" : ""} ${this._drag !== undefined ? "dragging" : ""}"
       style=${(f !== undefined && !valSt ? `--f:${f};` : "") + m.style}
       @pointerdown=${sliding ? this._slide : (e: Event) => e.stopPropagation()}
       @pointermove=${sliding ? this._slide : nothing}
@@ -626,42 +1102,247 @@ class GlassTile extends GlassElement<TileConfig> {
       @click=${(e: Event) => e.stopPropagation()}
     >
       ${sliding ? html`<i class="fill"></i>` : nothing}
-      <ha-icon class="bicon" .icon=${icon}></ha-icon>
+      ${presets.map((p) => html`<i class="pmark" style="--p:${p.f}"></i>`)}
+      ${plain
+        ? c.icon
+          ? html`<ha-icon class="bicon" .icon=${c.icon}></ha-icon>`
+          : st
+            ? html`<ha-state-icon class="bicon" .hass=${hass} .stateObj=${st}></ha-state-icon>`
+            : nothing
+        : html`<ha-icon class="bicon" .icon=${icon}></ha-icon>`}
       <span class="val">${text}</span>
-      ${split ? nothing : round}
+      ${split ? nothing : health ? this._statusDot(health) : round}
     </div>`;
-    return split ? html`<div class="foot">${bar}${round}</div>` : bar;
+    const chips = presets.length
+      ? html`<div class="presets">
+          ${presets.map(
+            (p) => html`<button class="preset ${m.cls} ${at === p ? "at" : ""}" style=${m.style} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => this._goPreset(e, p.f)}>
+              ${p.icon ? html`<ha-icon .icon=${p.icon}></ha-icon>` : nothing}${p.name}
+            </button>`,
+          )}
+        </div>`
+      : nothing;
+    return html`${chips}${split ? html`<div class="foot">${bar}${health ? this._statusDot(health) : round}</div>` : bar}`;
+  }
+
+  /**
+   * A blind's picture: a window with the blind as far down as it is (the sky above it), its slats
+   * shut or open by their tilt – and as dragged, while the bar is dragged.
+   */
+  private _window(st: HassEntity | undefined) {
+    const a = st?.attributes ?? {};
+    const pos0 = a.current_position === undefined || a.current_position === null ? (st?.state === "closed" ? 0 : 1) : Number(a.current_position) / 100;
+    const tilt0 = a.current_tilt_position === undefined || a.current_tilt_position === null ? 0 : Number(a.current_tilt_position) / 100;
+    const dragging = this._drag !== undefined;
+    const pos = dragging && !this._tilt ? this._drag! : pos0;
+    const tilt = dragging && this._tilt ? this._drag! : tilt0;
+    return html`<div class="pic window ${dragging ? "dragging" : ""}" aria-hidden="true">
+      <div class="win" style="--down:${1 - pos};--tilt:${tilt}">
+        <i class="sky"></i>
+        <div class="blind">${Array.from({ length: 16 }, () => html`<i></i>`)}</div>
+        <i class="sill"></i>
+      </div>
+    </div>`;
   }
 
   /** The picture's place: a cycle's ring, the device's cut-out picture or its icon – with its waves. */
   private _pic(st: HassEntity | undefined, on: boolean, icon: unknown) {
     const c = this._config;
     const d = domainOf(c.entity);
-    const fx = c.show_effects !== false && on;
-    const waves = fx && d === "media_player" && st?.state === "playing";
-    const air = fx && d === "fan";
-    if (c.progress) {
-      const ps = this._hass?.states[c.progress];
-      const pct = on ? Math.max(0, Math.min(100, Number(ps?.state) || 0)) : 0;
+    // the effect: picked, or by the device (auto) – a speaker's waves while it plays, a fan's air while on
+    const eff =
+      c.effect && c.effect !== "auto" ? c.effect : c.show_effects === false ? "none" : d === "media_player" ? "waves" : d === "fan" ? "air" : d === "vacuum" ? "dust" : "none";
+    const waves = on && eff === "waves" && (d !== "media_player" || st?.state === "playing");
+    const air = on && eff === "air";
+    // steam curling up round it while it runs
+    const steam = (c.la_marzocco ? this._lm()?.phase === "brewing" : c.home_connect ? st?.state === "run" : on) && eff === "steam";
+    // short streaks along the floor, sweeping out from under it – a vacuum only while it cleans
+    const dust = eff === "dust" && (d === "vacuum" ? st?.state === "cleaning" : on);
+    // a light running round the device's outline: its picture's own edge (its alpha), lit in one place at a time
+    const edge = on && eff === "edge" && !!c.image && !this._cover;
+    const lm = this._lm();
+    if ((c.progress || lm) && this._pStyle !== "bar" && (lm ? this._prog(st, on).running : !c.home_connect || this._hcRunning(st))) {
+      const ps = this._hass?.states[c.progress ?? ""];
+      const pct = lm ? lm.pct : on ? Math.max(0, Math.min(100, Number(ps?.state) || 0)) : 0;
       const R = 38;
       const L = 2 * Math.PI * R;
-      return html`<div class="pic ring">
-        <svg viewBox="0 0 92 92" aria-hidden="true">
+      // the state under the name already: the ring says only the % (and the program), not the state twice
+      const said = this._stateShown;
+      const ring = html`<svg viewBox="0 0 92 92" aria-hidden="true">
+          <defs>
+            <!-- the accent as the side dock's open button has it: lighter at the top (the arc is turned a quarter: its x runs up) -->
+            <linearGradient id="racc" x1="1" y1="0" x2="0" y2="0"><stop class="s1" offset="0"></stop><stop class="s2" offset="1"></stop></linearGradient>
+          </defs>
           <circle cx="46" cy="46" r=${R} class="rtrack"></circle>
           <circle cx="46" cy="46" r=${R} class="rarc" style="stroke-dasharray:${L};stroke-dashoffset:${L * (1 - (pct * (this._count ?? 1)) / 100)}" transform="rotate(-90 46 46)"></circle>
         </svg>
-        <span class="rin"><b>${Math.round(pct * (this._count ?? 1))}%</b><small>${on ? (c.program ?? (st ? this._hass?.formatEntityState?.(st) : "")) : tr("Paused")}</small></span>
+        <span class="rin"><b>${lm?.phase === "brewing" ? `${Math.round(lm.secs ?? 0)} s` : `${Math.round(pct * (this._count ?? 1))}%`}</b><small>${lm ? (said ? "" : lm.word) : !on ? tr("Off") : this._paused(st) ? tr("Paused") : c.home_connect ? (c.program ?? (programName(this._hass, this._hass?.states[this._hc!.active]) || (said ? "" : stateWord(this._hass, st, this._hc!.kind)))) : (c.program ?? (said || !st ? "" : this._hass?.formatEntityState?.(st)))}</small></span>`;
+      // over a whole photo: the ring on a disc of liquid glass (as the bar and the switch over it) – legible
+      const m = partMat(c.ring_glass ?? c.bar_glass, c.ring_glass ? c.ring_color : c.bar_color);
+      // its own ink by the photo round it: a light spot – a whiter disc, dark text; a dark one – a darker disc, white text
+      const rInk = this._cover ? ((this._tone?.at ?? 0.7) * this._picBright() > 0.5 ? "ink-d" : "ink-l") : "";
+      // its arc's own colour (else the dashboard's accent)
+      const arc = c.ring_arc_color ? cssColor(c.ring_arc_color) : undefined;
+      // a disc: over a whole photo always, elsewhere when a material is picked for it
+      const disc = this._cover || !!c.ring_glass;
+      return html`<div class="pic ring ${arc ? "arc" : ""}" style=${arc ? `--ring-arc:${arc}` : ""}>
+        ${disc ? html`<div class="rdisc ${rInk} ${m.cls}" style=${m.style}>${ring}</div>` : ring}
       </div>`;
     }
     // round the device: the middle of the cut-out picture, or where it stands on a whole photo
     const at = this._cover && c.effect_position ? c.effect_position.trim().split(/\s+/) : undefined;
     const pos = at ? `--fx-x:${at[0]};--fx-y:${at[1] ?? "50%"}` : "";
-    const fxDark = this._cover ? (this._tone?.at ?? 0) > 0.62 : !on || this._ink;
+    const fxDark = this._cover ? (this._tone?.at ?? 0) * this._picBright() > 0.62 : !on || this._ink;
     const cut = !!c.image && !this._cover;
-    return html`<div class="pic ${fxDark ? "fx-dark" : ""} ${cut ? "cut" : ""}" style=${pos}>
+    if (d === "cover" && !c.image) return this._window(st);
+    if (c.stats?.length && !c.image) return this._stats();
+    const sc = cut && Number(c.image_scale) > 0 ? `--img-scale:${Number(c.image_scale)};` : "";
+    // each tile its own moment for the light (not two computers flashing together)
+    const ed = edge ? `--edge-delay:${-([...(c.entity ?? "")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % 80) / 10}s;` : "";
+    return html`<div class="pic ${fxDark ? "fx-dark" : ""} ${cut ? "cut" : ""} ${edge ? "lit" : ""}" style=${sc + ed + pos}>
       ${waves ? html`<span class="waves" aria-hidden="true"><i></i><i></i><i></i></span>` : nothing}
       ${air ? html`<span class="air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>` : nothing}
+      ${steam
+        ? html`<svg class="steam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="steamfade" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-opacity="0"></stop>
+                <stop offset="0.45" stop-opacity="1"></stop>
+                <stop offset="1" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <path d="M13 72 C 9 64, 16 58, 12 50 S 9 40, 12 34"></path>
+            <path d="M6 58 C 2 52, 9 46, 5 38 S 3 30, 6 24"></path>
+            <path d="M87 66 C 91 58, 84 52, 88 44 S 91 36, 88 30"></path>
+            <path d="M94 76 C 97 70, 91 66, 94 60 S 96 54, 94 50"></path>
+          </svg>`
+        : nothing}
+      ${dust ? html`<span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>` : nothing}
+      ${edge ? html`<span class="edge" aria-hidden="true"><i></i></span>` : nothing}
       ${cut ? html`<img src=${c.image} alt="" draggable="false" @load=${this._paintUnder} />` : this._cover ? nothing : html`<span class="bigicon">${icon}</span>`}
+    </div>`;
+  }
+
+  /** the state written under the name (not a label, not a health word in its place) */
+  private get _stateShown(): boolean {
+    const c = this._config;
+    return !c.label && !c.status && !!c.show_state;
+  }
+
+  /** how a run's progress shows: the bar (default), the ring, both */
+  private get _pStyle(): "both" | "ring" | "bar" {
+    return this._config.progress_style ?? "bar";
+  }
+
+  /** a La Marzocco's doing now */
+  private _lm(): EspressoStatus | undefined {
+    const c = this._config;
+    return c.la_marzocco ? espressoStatus(this._hass, espresso(this._hass, c.la_marzocco), c.shot_time ?? 30) : undefined;
+  }
+
+  /** A run followed (progress): whether it runs now and how far it got (0–100). */
+  private _prog(st: HassEntity | undefined, on: boolean): { running: boolean; pct: number } {
+    const c = this._config;
+    const lm = this._lm();
+    if (lm) return { running: lm.phase === "heating" || lm.phase === "brewing", pct: lm.pct };
+    if (!c.progress) return { running: false, pct: 0 };
+    const running = c.home_connect ? this._hcRunning(st) : on;
+    const pct = running ? Math.max(0, Math.min(100, Number(this._hass?.states[c.progress]?.state) || 0)) : 0;
+    return { running, pct };
+  }
+
+  /** The small tile's icon on its disc: a material picked (icon_glass), else a faint round fill. */
+  private _disc(icon: unknown) {
+    const c = this._config;
+    const m = c.icon_glass || (c.icon_color && c.icon_color !== "none") ? partMat(c.icon_glass ?? "frosted", c.icon_color) : undefined;
+    return html`<span class="disc ${m?.cls ?? ""}" style=${m?.style ?? ""}>${icon}</span>`;
+  }
+
+
+  /** The state under the name: a cycle running or not (its switch says only on / off), else as Home Assistant words it. */
+  private _stateText(st: HassEntity, on: boolean, off: boolean) {
+    if (off) return tr("Unavailable");
+    const lm = this._lm();
+    if (lm) return lm.word;
+    if (this._config.home_connect) return this._hass?.states[this._hc!.door]?.state === "open" && !on ? tr("Door open") : stateWord(this._hass, st, this._hc!.kind);
+    if (this._config.progress) return !on ? tr("Off") : this._paused(this._st) ? tr("Paused") : tr("Running");
+    return this._hass?.formatEntityState?.(st) ?? st.state;
+  }
+
+  /** A device's health under its name (`status`): a dot in its colour and the word. */
+  private _status(): { h: ReturnType<typeof GlassTile.health>; word: string } {
+    const st = this._hass?.states[this._config.status!];
+    const h = GlassTile.health(st);
+    const word = h === "ok" ? tr("Running") : h === "problem" ? tr("Problem") : h === "warning" ? tr("Warning") : h === "offline" ? tr("Off") : (this._hass?.formatEntityState?.(st!) ?? st!.state);
+    return { h, word };
+  }
+
+  /** The status in the round button's place: a glass disc with the health's dot. */
+  private _statusDot(h: { h: string; word: string }) {
+    const icon = h.h === "problem" || h.h === "warning" ? "mdi:alert-outline" : (this._config.status_icon ?? "mdi:server");
+    // with a panel of its own the disc is its button too: the device's details
+    if (this._hasPanel() && !(this._config.button && this._config.button.tap_action))
+      return html`<button
+        class="sbadge status ${h.h}"
+        aria-label=${`${h.word} · ${tr("Settings")}`}
+        title=${h.word}
+        @pointerdown=${(e: Event) => e.stopPropagation()}
+        @pointerup=${(e: Event) => e.stopPropagation()}
+        @click=${(e: Event) => (e.stopPropagation(), this._openPanel())}
+      ><ha-icon .icon=${icon}></ha-icon></button>`;
+    return html`<span class="sbadge status ${h.h}" role="img" aria-label=${h.word} title=${h.word}><ha-icon .icon=${icon}></ha-icon></span>`;
+  }
+
+  /** ok / warning / problem / offline – or "other" (a state of its own, shown as it is). */
+  static health(st: HassEntity | undefined): "ok" | "warning" | "problem" | "offline" | "other" {
+    if (!st || st.state === "unavailable" || st.state === "unknown") return "offline";
+    const s = st.state.toLowerCase();
+    if (st.entity_id.startsWith("binary_sensor.")) {
+      const dc = st.attributes.device_class;
+      if (dc === "problem" || dc === "safety" || dc === "tamper") return s === "on" ? "problem" : "ok";
+      return s === "on" ? "ok" : "offline";
+    }
+    if (["ok", "on", "online", "home", "connected", "running", "healthy", "good", "up"].includes(s)) return "ok";
+    if (["warning", "warn", "degraded", "high", "busy", "update", "attention"].includes(s)) return "warning";
+    if (["problem", "error", "critical", "failed", "fault", "alarm"].includes(s)) return "problem";
+    if (["off", "offline", "not_home", "disconnected", "down", "stopped"].includes(s)) return "offline";
+    return "other";
+  }
+
+  /** The small tile's corner: a sensor's state (a fridge's door: Closed), else on / off. */
+  private _smallState(st: HassEntity | undefined, on: boolean, off: boolean) {
+    const c = this._config;
+    const hass = this._hass!;
+    if (off) return tr("Unavailable");
+    const lm = this._lm();
+    if (lm) return lm.phase === "brewing" ? `${Math.round(lm.secs ?? 0)} s` : lm.phase === "heating" && lm.readyAt ? `${Math.max(1, Math.ceil((lm.readyAt - Date.now()) / 60000))} min` : lm.word;
+    // a run followed: how far it got in words – the time left, else its % (paused, or the appliance's state at rest)
+    if (c.progress) {
+      const p = this._prog(st, on);
+      if (p.running && this._paused(st)) return tr("Paused");
+      if (p.running) return this._left() || `${Math.round(p.pct)} %`;
+      if (c.home_connect && st) return stateWord(hass, st, this._hc!.kind);
+    }
+    if (st && READ_ONLY.has(domainOf(c.entity))) return hass.formatEntityState?.(st) ?? st.state;
+    return on ? tr("On") : tr("Off");
+  }
+
+  /** Readings in the picture's place: each big, its name under it (a fridge 4 °C, its freezer −18 °C). */
+  private _stats(small = false) {
+    const hass = this._hass!;
+    return html`<div class="${small ? "sstats" : "pic stats"}">
+      ${(this._config.stats ?? []).map((x) => {
+        const it = typeof x === "string" ? { entity: x } : x;
+        const s = hass.states[it.entity];
+        const n = Number(s?.state);
+        const unit = s?.attributes.unit_of_measurement ?? "";
+        const val = !s ? "–" : Number.isFinite(n) ? `${small ? Math.round(n) : Math.round(n * 10) / 10}`.replace("-", "−") : (hass.formatEntityState?.(s) ?? s.state);
+        const name = it.name ?? s?.attributes.friendly_name ?? it.entity;
+        return html`<div class="stat">
+          <b>${val}<small>${Number.isFinite(n) ? (small && String(unit).startsWith("°") ? "°" : unit) : ""}</small></b>
+          <span>${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : nothing}${name}</span>
+        </div>`;
+      })}
     </div>`;
   }
 
@@ -672,40 +1353,34 @@ class GlassTile extends GlassElement<TileConfig> {
     const st = this._st;
     // a switch just tapped: as tapped until Home Assistant's state changes
     if (this._opt && st?.state !== this._opt.from) this._opt = undefined;
-    const on = this._opt ? this._opt.on : isOn(st);
+    const on = this._opt ? this._opt.on : this._isOn(st);
     const off = !st || st.state === "unavailable";
+    // in its colour: while on – or always (tile_color; a large tile's cut-out device by default), off too (not while unavailable)
+    const tileColor = c.tile_color ?? (this._large() && c.image && !this._cover ? "always" : "active");
+    const lit = on || (tileColor === "always" && !off);
     const large = this._large();
     this._syncTone();
     // its own colour, else the dashboard's accent, else the device's (accent_first: the accent always)
     const color = cssColor(withAccent(c.color, COLOR[domainOf(c.entity)] ?? "blue")!);
     this._color = color ?? "";
     // dark text on a light colour (amber, light green), white on a deep one
-    this._ink = on && !(large && this._cover) && !!color && darkInk(this, color);
+    const ink = c.ink ?? "auto";
+    this._ink = lit && !(large && this._cover) && (ink === "auto" ? !!color && darkInk(this, color) : ink === "dark");
+    // over a whole photo: dark text on a light one (its top's brightness), or as set
+    const picLight = large && this._cover && (ink === "auto" ? (this._tone?.top ?? 0) * this._picBright() > 0.62 : ink === "dark");
     const name = c.name ?? st?.attributes.friendly_name ?? c.entity ?? "";
     const togM = partMat(c.toggle_glass, c.toggle_color);
     const toggle =
-      c.show_toggle === false
+      c.show_toggle === false || READ_ONLY.has(domainOf(c.entity))
         ? nothing
-        : html`<button
-            class="toggle ${togM.cls} ${on ? "on" : ""}"
-            style=${togM.style}
-            role="switch"
-            aria-checked=${on ? "true" : "false"}
-            aria-label=${name}
-            ?disabled=${off}
-            @pointerdown=${(e: Event) => e.stopPropagation()}
-            @pointerup=${(e: Event) => e.stopPropagation()}
-            @click=${(e: Event) => this._toggle(e)}
-          >
-            <span class="io" aria-hidden="true">${on ? "I" : "O"}</span><i></i>
-          </button>`;
+        : glassSwitch({ on, mat: togM, label: name, disabled: off, clear: true, extra: "toggle", onClick: (e) => this._toggle(e), onSettled: () => this._glass.refresh() });
     const icon = c.icon
       ? html`<ha-icon .icon=${c.icon}></ha-icon>`
       : st
         ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>`
         : html`<ha-icon icon="mdi:help-circle-outline"></ha-icon>`;
     return html`<div
-      class="frame surface ${large ? "large" : "small"} ${on ? "on" : ""} ${off ? "unavailable" : ""} ${large && this._cover ? "covered" : ""} ${large && this._cover && (this._tone?.top ?? 0) > 0.62 ? "pic-light" : ""} ${this._ink ? "ink-dark" : ""} ${large && c.image && !on && c.image_color !== "always" ? "grey" : ""}"
+      class="frame surface ${large ? "large" : "small"} ${lit ? "on" : ""} ${off ? "unavailable" : ""} ${large && this._cover ? "covered" : ""} ${picLight ? "pic-light" : ""} ${this._ink ? "ink-dark" : ""} ${large && c.image && !lit && c.image_color !== "always" ? "grey" : ""} ${lit && !on ? "rest" : ""}"
       style="--on:${color}"
       role="button"
       tabindex="0"
@@ -720,22 +1395,22 @@ class GlassTile extends GlassElement<TileConfig> {
     >
       ${this._under.canvas}
       <i class="tint"></i>
-      ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${c.image}')"></div><i class="shade"></i>` : nothing}
+      ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${c.image}');${c.image_position ? `background-position:${c.image_position}` : ""}"></div><i class="shade"></i>` : nothing}
       ${large
         ? html`<div class="head">
               <div class="txt">
                 <span class="name">${name}</span>
-                ${c.label ? html`<span class="label">${c.label}</span>` : nothing}
+                ${!c.label && c.status ? html`<span class="label">${this._status().word}</span>` : c.label ? html`<span class="label">${c.label}</span>` : c.show_state && st ? html`<span class="label">${this._stateText(st, on, off)}</span>` : nothing}
               </div>
               ${toggle}
             </div>
             ${this._pic(st, on, icon)}
             ${c.show_bar === false ? nothing : this._foot(st, on)}`
         : html`<div class="head">
-              <span class="state">${off ? tr("Unavailable") : on ? tr("On") : tr("Off")}</span>
+              <span class="state">${this._smallState(st, on, off)}</span>
               ${toggle}
             </div>
-            <span class="disc">${icon}</span>
+            ${c.stats?.length ? this._stats(true) : this._disc(icon)}
             <span class="name">${name}</span>`}
     </div>`;
   }
@@ -743,7 +1418,15 @@ class GlassTile extends GlassElement<TileConfig> {
   static override styles = [
     GlassElement.styles,
     materials,
+    glassSwitchStyles,
     css`
+      /* the switch on: the tile's colour through it over a photo or off; on its own colour a dark track, as Hovira's */
+      .frame {
+        --gsw-on: var(--on);
+      }
+      .frame.on:not(.covered) {
+        --gsw-on: rgb(20, 22, 28);
+      }
       :host {
         display: block;
         height: 100%;
@@ -824,54 +1507,62 @@ class GlassTile extends GlassElement<TileConfig> {
         font-size: 12px;
         color: var(--g-text-2);
       }
+      /* status: in the round button's place, as a room card's device: running – a blue disc with its
+         icon white, a warning yellow, a problem red (the room card's colours), off – the plain glass disc */
+      .sbadge {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        --mdc-icon-size: 18px;
+        background: color-mix(in srgb, #fff 24%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      button.sbadge {
+        color: inherit;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button.sbadge:active {
+        transform: scale(0.94);
+      }
+      .sbadge ha-icon {
+        display: flex;
+      }
+      .sbadge.ok,
+      .sbadge.warning,
+      .sbadge.problem {
+        color: #fff;
+        background:
+          radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.35), transparent 60%),
+          var(--sb);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          0 2px 8px color-mix(in srgb, var(--sb) 45%, transparent);
+      }
+      .sbadge.ok {
+        --sb: var(--glass-status-ok, var(--glass-color-blue, #0a84ff));
+      }
+      .sbadge.warning {
+        --sb: var(--glass-status-warning, var(--glass-color-yellow, #febc2e));
+      }
+      .sbadge.problem {
+        --sb: var(--glass-status-problem, var(--glass-color-red, #ff5f57));
+      }
+      .sbadge.offline ha-icon,
+      .sbadge.other ha-icon {
+        opacity: 0.6;
+      }
       .frame.small .state {
         font-size: 15px;
         font-weight: 600;
         color: inherit;
-      }
-      /* the switch: a dark track as Hovira's, a white knob; lit by the device's colour off the tile */
-      .toggle {
-        position: relative;
-        flex: none;
-        width: 50px;
-        height: 30px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: background 0.3s ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .toggle:not(.own) {
-        background: color-mix(in srgb, var(--g-text) 18%, transparent);
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
-      }
-      .toggle.on:not(.own) {
-        background: rgba(20, 22, 28, 0.82);
-      }
-      /* a material of its own (toggle_glass): on, the device's colour through it (dark on the coloured tile) */
-      .toggle.own.on {
-        --mat-tint: color-mix(in srgb, var(--on) 70%, transparent);
-      }
-      .frame.on:not(.covered) .toggle.own.on {
-        --mat-tint: rgba(20, 22, 28, 0.55);
-      }
-      .toggle:disabled {
-        cursor: default;
-      }
-      .toggle i {
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-        transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
-      }
-      .toggle.on i {
-        transform: translateX(20px);
       }
       /* by night the glass of the bar and its button goes smoky (darker than the tile's colour):
          its text and icons white, whatever the tile's own text (dark on a light colour by day) */
@@ -880,10 +1571,6 @@ class GlassTile extends GlassElement<TileConfig> {
         --g-text: #fff;
         --g-text-2: rgba(255, 255, 255, 0.78);
         color: #fff;
-      }
-      /* by night a softer knob: light grey, not glaring white */
-      :host([dark]) .toggle i {
-        background: var(--glass-toggle-knob-night, #d4d4d8);
       }
       /* the large tile: the device's photo, breathing while it runs */
       .pic {
@@ -896,6 +1583,8 @@ class GlassTile extends GlassElement<TileConfig> {
         pointer-events: none;
       }
       .pic img {
+        /* image_scale: its own property, apart from the transform it rests / breathes with */
+        scale: var(--img-scale, 1);
         max-width: 78%;
         max-height: 100%;
         min-height: 0;
@@ -906,8 +1595,21 @@ class GlassTile extends GlassElement<TileConfig> {
         z-index: 1;
         transition: transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
       }
-      .frame.on .pic img {
+      .frame.on:not(.rest) .pic img {
         animation: breathe 6s ease-in-out infinite;
+      }
+      /* off in its colour (tile_color: always): the colour stays, the device rests – a little
+         smaller (it settles with a bounce), paler and with a shorter shadow, not breathing */
+      .frame.large .pic img {
+        transition:
+          transform 0.6s cubic-bezier(0.34, 1.4, 0.64, 1),
+          opacity 0.4s ease,
+          filter 0.4s ease;
+      }
+      .frame.large.rest .pic img {
+        opacity: var(--glass-tile-image-rest, 0.7);
+        transform: scale(0.96);
+        filter: saturate(0.6) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
       }
       /* wholly grey as a room card's photo (not the night theme's half grey for rooms), by night darker */
       :host {
@@ -928,6 +1630,65 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .frame.large .pic img {
         filter: var(--gf) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.06));
+      }
+      /* a blind: a window, the blind down as far as it is, its slats as tilted */
+      .pic.window {
+        align-items: stretch;
+        justify-content: stretch;
+        padding: 2px 0 4px;
+      }
+      .win {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--glass-tile-window-frame, color-mix(in srgb, #fff 55%, transparent));
+        box-shadow:
+          inset 0 0 0 3px var(--glass-tile-window-frame, color-mix(in srgb, #fff 55%, transparent)),
+          0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .win .sky {
+        position: absolute;
+        inset: 3px;
+        border-radius: 9px;
+        background: var(--glass-tile-window-sky, linear-gradient(180deg, #a9cdea, #cfe4f3));
+      }
+      :host([dark]) .win .sky {
+        background: var(--glass-tile-window-sky-night, linear-gradient(180deg, #1d2840, #36466a));
+      }
+      /* the blind: from the top as far down as it is; its slats stack at its foot */
+      .blind {
+        position: absolute;
+        inset: 3px 3px auto;
+        height: calc((100% - 6px) * var(--down));
+        border-radius: 9px 9px 2px 2px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border-bottom: 3px solid var(--glass-tile-blind-rail, #6b4a26);
+        transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      /* a slat: shut (tilt 0) fills its row, open it narrows to a thin edge and the sky shows */
+      .blind i {
+        flex: none;
+        height: calc((var(--slat-h, 9px)));
+        display: flex;
+        align-items: center;
+      }
+      .blind i::before {
+        content: "";
+        width: 100%;
+        height: calc(100% * (1 - var(--tilt) * 0.72));
+        background: linear-gradient(180deg, var(--glass-tile-blind, #c08a4e), var(--glass-tile-blind-shade, #9b6c38));
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+        transition: height 0.45s ease;
+      }
+      .pic.window.dragging .blind,
+      .pic.window.dragging .blind i::before {
+        transition: none;
       }
       .bigicon {
         display: grid;
@@ -972,6 +1733,13 @@ class GlassTile extends GlassElement<TileConfig> {
           inset 0 0 0 1px rgba(255, 255, 255, 0.28),
           inset 0 1px 0 rgba(255, 255, 255, 0.4);
       }
+      /* on the card's own light surface (off, no photo) the glass goes only a little grey: fully
+         shaded (for white text over a bright picture) it stood out of a light dashboard */
+      .frame:not(.on):not(.covered) .bar,
+      .frame:not(.on):not(.covered) .bbtn.liq,
+      .frame:not(.on):not(.covered) .disc {
+        --glass-liquid-contrast: 0.4;
+      }
       .bar.lg-on {
         background: color-mix(in srgb, #fff 12%, transparent);
         -webkit-backdrop-filter: none !important;
@@ -1000,6 +1768,59 @@ class GlassTile extends GlassElement<TileConfig> {
       .bar.dragging .fill {
         transition: none;
       }
+      /* saved places (presets): a short line on the bar each, capsules above it */
+      .pmark {
+        position: absolute;
+        z-index: -1;
+        left: calc(var(--p) * 100%);
+        top: 30%;
+        bottom: 30%;
+        width: 2px;
+        margin-left: -1px;
+        border-radius: 1px;
+        background: currentColor;
+        opacity: 0.35;
+        pointer-events: none;
+      }
+      .presets {
+        flex: none;
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 2;
+      }
+      .preset {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 28px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: inherit;
+        cursor: pointer;
+        --mdc-icon-size: 15px;
+      }
+      .preset:not(.own) {
+        background: color-mix(in srgb, #fff 22%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+      }
+      .preset.at {
+        box-shadow: inset 0 0 0 1.5px currentColor;
+      }
+      .preset:active {
+        transform: scale(0.96);
+      }
       .bicon {
         --mdc-icon-size: 18px;
         display: flex;
@@ -1024,10 +1845,12 @@ class GlassTile extends GlassElement<TileConfig> {
         display: grid;
         place-items: center;
         color: inherit;
-        background: color-mix(in srgb, #fff 24%, transparent);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
+      }
+      .bbtn:not(.own):not(.liq) {
+        background: color-mix(in srgb, #fff 24%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
       .bbtn ha-icon {
         --mdc-icon-size: 18px;
@@ -1035,6 +1858,50 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .bbtn:active {
         transform: scale(0.92);
+      }
+      /* a narrow tile: the bar keeps its icon (as wide as the button, no disc) and its button – and drops
+         its words (the level still shows as the fill); both whole, never cut by the capsule */
+      /* the button keeps its place: as far from the bar's right edge as from its top and bottom; the bar as tall */
+      :host([narrow]) .bar {
+        padding: 0 6px 0 8px;
+        gap: 4px;
+        justify-content: space-between;
+      }
+      :host([narrow]) .bar .val:not(.mid) {
+        display: none;
+      }
+      /* with a health disc the value stays (the disc tells what the device is), the icon steps back */
+      :host([narrow]) .bar.st .val:not(.mid) {
+        display: block;
+        padding-left: 6px;
+      }
+      :host([narrow]) .bar.st > .bicon {
+        display: none !important;
+      }
+      :host([narrow]) .bar > .bicon {
+        flex: none;
+        width: 28px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+      }
+      :host([narrow]) .frame.large {
+        padding: 12px;
+      }
+      /* very narrow: less edge, and the switch steps back – the name keeps the head (a tap on the card still opens it) */
+      :host([tiny]) .frame.large {
+        padding: 10px;
+      }
+      :host([tiny]) .frame.large .head .toggle {
+        display: none;
+      }
+      /* narrower still: a thermostat bar's − value + a little smaller */
+      :host([tiny]) .bar.temp .val.mid {
+        font-size: 12px;
+      }
+      :host([tiny]) .bar.temp .bbtn {
+        width: 30px;
+        height: 30px;
       }
       /* a cut-out device: as big as the tile allows, reaching behind its bar and switch (they stay over it) */
       .frame.large .pic.cut {
@@ -1117,7 +1984,21 @@ class GlassTile extends GlassElement<TileConfig> {
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
       }
-      .toggle canvas.lg,
+      /* a round button in the bar with a material of its own (button_glass) */
+      .bbtn:not(.solo).liq,
+      .bbtn:not(.solo).own {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .bbtn:not(.solo).liq:not(.lg-on) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      .bbtn:not(.solo).lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
       .bbtn canvas.lg {
         position: absolute;
         inset: 0;
@@ -1126,36 +2007,6 @@ class GlassTile extends GlassElement<TileConfig> {
         border-radius: inherit;
         z-index: -2;
         pointer-events: none;
-      }
-      /* the switch of liquid glass (over a photo): clear glass off, the colour through it on */
-      .toggle.liq {
-        isolation: isolate;
-        overflow: hidden;
-        background: color-mix(in srgb, #fff 22%, transparent);
-        -webkit-backdrop-filter: blur(12px) saturate(160%);
-        backdrop-filter: blur(12px) saturate(160%);
-        box-shadow:
-          inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      }
-      .toggle.liq.lg-on {
-        background: color-mix(in srgb, #fff 8%, transparent);
-        -webkit-backdrop-filter: none !important;
-        backdrop-filter: none !important;
-      }
-      .toggle.liq.on {
-        background: color-mix(in srgb, var(--on) 62%, transparent);
-      }
-      /* on the tile's own colour: a dark track through the glass, as Hovira's */
-      .frame.on:not(.covered) .toggle.liq.on {
-        background: rgba(20, 22, 28, 0.62);
-      }
-      /* drawn by WebGL: clear glass, on or off (the knob and I / O say which) – no colour under it,
-         which would only show at its anti-aliased rim as a dotted outline */
-      .toggle.liq.lg-on,
-      .toggle.liq.on.lg-on,
-      .frame.on:not(.covered) .toggle.liq.on.lg-on {
-        background: transparent;
       }
 
       /* − / + the temperature: the number between the two round buttons */
@@ -1179,10 +2030,76 @@ class GlassTile extends GlassElement<TileConfig> {
       /* a cycle: a ring with its % in the picture's place */
       .pic.ring {
         position: relative;
+        /* the ring as big as the room the tile leaves it – its text sized by the ring, so it always fits inside */
+        container-type: size;
+        /* a narrow tile: the ring takes more of its width (up to 110 px) – else it would shrink out of sight */
+        --rs: min(100cqh, max(46cqw, min(80cqw, 110px)), 180px);
+      }
+      /* readings in the picture's place: side by side, big */
+      .pic.stats {
+        gap: clamp(14px, 8%, 32px);
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+      }
+      .stat b {
+        font-size: clamp(24px, 3.2vw, 34px);
+        font-weight: 600;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .stat b small {
+        font-size: 0.5em;
+        font-weight: 500;
+        margin-left: 2px;
+        color: var(--g-text-2);
+      }
+      /* the small tile: its readings in its icon's place, side by side – each its icon over its value */
+      .sstats {
+        margin-top: auto;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+      }
+      .sstats .stat {
+        gap: 5px;
+      }
+      .sstats .stat span {
+        order: -1;
+        --mdc-icon-size: 16px;
+      }
+      .sstats .stat b {
+        font-size: 24px;
+      }
+      .sstats .stat b small {
+        font-size: 0.75em;
+        margin-left: 0;
+        color: inherit;
+      }
+      .sstats .stat span {
+        font-size: 11px;
+      }
+      .stat span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        color: var(--g-text-2);
+        white-space: nowrap;
+        --mdc-icon-size: 14px;
+      }
+      /* up into the head's free middle (the name left, the switch right): a bigger ring */
+      .frame.large .pic.ring {
+        margin-top: -40px;
       }
       .pic.ring svg {
-        width: min(124px, 100%);
-        max-height: 100%;
+        width: var(--rs);
+        height: auto;
         aspect-ratio: 1;
       }
       .rtrack,
@@ -1201,6 +2118,82 @@ class GlassTile extends GlassElement<TileConfig> {
       .frame.on .rarc {
         stroke: currentColor;
       }
+      /* the arc in the dashboard's accent (as the side dock's open button: a light gradient over it) –
+         over a whole photo and on the plain glass; on the tile's own colour it stays white */
+      .rarc,
+      .frame.on .rdisc .rarc {
+        stroke: url(#racc);
+      }
+      .s1 {
+        stop-color: color-mix(in srgb, var(--ring-arc, var(--glass-accent, var(--on))) 80%, #fff);
+      }
+      .s2 {
+        stop-color: var(--ring-arc, var(--glass-accent, var(--on)));
+      }
+      /* its own arc colour: on the tile's colour too */
+      .frame.on .pic.ring.arc .rarc {
+        stroke: url(#racc);
+      }
+      /* the disc's text: dark on a light spot of the photo, white on a dark one – over a milkier glass */
+      .rdisc.ink-d {
+        color: #1c1c1e;
+        --g-text-2: rgba(28, 28, 30, 0.72);
+      }
+      .rdisc.ink-l {
+        color: #fff;
+        --g-text-2: rgba(255, 255, 255, 0.88);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+      /* the tint over the disc's glass (the liquid glass is drawn over its background) */
+      .rdisc.ink-d:not(.own)::before,
+      .rdisc.ink-l:not(.own)::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      .rdisc.ink-d:not(.own)::before {
+        background: color-mix(in srgb, #fff 46%, transparent);
+      }
+      .rdisc.ink-l:not(.own)::before {
+        background: rgba(22, 22, 26, 0.4);
+      }
+      .rdisc .rtrack {
+        stroke: color-mix(in srgb, currentColor 14%, transparent);
+      }
+      /* the ring's glass disc over a whole photo: as big as the ring, the ring and its text in it */
+      .rdisc {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      .rdisc:not(.own) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+      .rdisc.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .rdisc canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
       .rin {
         position: absolute;
         inset: 0;
@@ -1211,12 +2204,17 @@ class GlassTile extends GlassElement<TileConfig> {
         gap: 2px;
       }
       .rin b {
-        font-size: 22px;
+        font-size: clamp(14px, calc(var(--rs) * 0.22), 34px);
+        line-height: 1.05;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
       .rin small {
-        font-size: 11px;
+        font-size: clamp(9px, calc(var(--rs) * 0.095), 13px);
+        max-width: calc(var(--rs) * 0.62);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         color: var(--g-text-2);
       }
       /* sound waves behind a playing speaker (whole rings), air rising round a running fan –
@@ -1326,27 +2324,213 @@ class GlassTile extends GlassElement<TileConfig> {
       .frame.covered.pic-light .shade {
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 34%);
       }
-      /* the switch says I / O: I on the left while on, O on the right while off */
-      .toggle .io {
+      /* steam: thin wisps curling up round the machine – each its own length and pace, fading at both ends;
+         white, grey over a light photo */
+      .steam {
         position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 11px;
-        font-weight: 700;
-        line-height: 1;
+        left: var(--fx-x, 50%);
+        top: var(--fx-y, 50%);
+        width: min(100%, 240px);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
         pointer-events: none;
+        z-index: 0;
+        overflow: visible;
+        --steam: rgba(255, 255, 255, 0.9);
       }
-      .toggle.on .io {
-        left: 10px;
-        color: rgba(255, 255, 255, 0.95);
+      /* grey only over a light photo; round a cut-out machine on the tile's colour it stays white */
+      .pic.fx-dark:not(.cut) .steam {
+        --steam: rgba(110, 110, 116, 0.6);
       }
-      .toggle:not(.on) .io {
-        right: 9px;
-        color: color-mix(in srgb, var(--g-text) 55%, transparent);
+      .steam stop {
+        stop-color: var(--steam);
+      }
+      .steam path {
+        fill: none;
+        stroke: url(#steamfade);
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+        animation: steam 4.6s ease-in-out infinite;
+      }
+      .steam path:nth-of-type(2) {
+        animation-duration: 5.4s;
+        animation-delay: 1.8s;
+      }
+      .steam path:nth-of-type(3) {
+        animation-duration: 4.2s;
+        animation-delay: 0.9s;
+      }
+      .steam path:nth-of-type(4) {
+        animation-duration: 5s;
+        animation-delay: 2.7s;
+      }
+      @keyframes steam {
+        0% {
+          transform: translateY(18%) scaleY(0.6) skewX(0deg);
+          opacity: 0;
+        }
+        35% {
+          opacity: 1;
+        }
+        70% {
+          transform: translateY(-20%) scaleY(1) skewX(-6deg);
+        }
+        100% {
+          transform: translateY(-40%) scaleY(1.1) skewX(5deg);
+          opacity: 0;
+        }
+      }
+      /* dust: short streaks by the robot's base (the floor, low in its picture), sweeping out to both sides –
+         each its own height and pace */
+      .dust {
+        position: absolute;
+        left: var(--fx-x, 50%);
+        top: var(--fx-y, 50%);
+        width: min(100%, 240px);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 0;
+        --dust: rgba(255, 255, 255, 0.95);
+      }
+      .pic.fx-dark:not(.cut) .dust {
+        --dust: rgba(110, 110, 116, 0.6);
+      }
+      .dust i {
+        position: absolute;
+        width: 12%;
+        height: 1.6px;
+        border-radius: 1px;
+        opacity: 0;
+        animation: dust-l 2.4s ease-out infinite;
+      }
+      .dust i:nth-child(-n + 3) {
+        right: 79%;
+        background: linear-gradient(to left, var(--dust), transparent);
+      }
+      .dust i:nth-child(n + 4) {
+        left: 81%;
+        background: linear-gradient(to right, var(--dust), transparent);
+        animation-name: dust-r;
+      }
+      .dust i:nth-child(1) {
+        top: 61%;
+      }
+      .dust i:nth-child(2) {
+        top: 66%;
+        width: 8%;
+        animation-delay: 0.9s;
+        animation-duration: 2.8s;
+      }
+      .dust i:nth-child(3) {
+        top: 71%;
+        animation-delay: 1.6s;
+      }
+      .dust i:nth-child(4) {
+        top: 63%;
+        animation-delay: 0.5s;
+        animation-duration: 2.7s;
+      }
+      .dust i:nth-child(5) {
+        top: 68%;
+        width: 8%;
+        animation-delay: 1.3s;
+      }
+      .dust i:nth-child(6) {
+        top: 72%;
+        animation-delay: 2s;
+        animation-duration: 2.6s;
+      }
+      @keyframes dust-l {
+        0% {
+          transform: translateX(40%);
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(-70%);
+          opacity: 0;
+        }
+      }
+      @keyframes dust-r {
+        0% {
+          transform: translateX(-40%);
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(70%);
+          opacity: 0;
+        }
+      }
+      /* edge: a silver light running along the device's outline – a still mask of its outline (edgeMask, laid over
+         the picture by _paintUnder), a turning light behind it; hidden till laid (else a moment out of place) */
+      .pic .edge {
+        scale: var(--img-scale, 1);
+        position: absolute;
+        visibility: hidden;
+        z-index: 2;
+        pointer-events: none;
+        mix-blend-mode: plus-lighter;
+        /* silver, a small glow (round the masked line: on the wrapper) */
+        filter: drop-shadow(0 0 1.5px rgba(214, 222, 232, 0.7));
+      }
+      .frame.on:not(.rest) .pic .edge {
+        animation: breathe 6s ease-in-out infinite;
+      }
+      .pic .edge i {
+        position: absolute;
+        inset: 0;
+        -webkit-mask: var(--edge-mask) center / 100% 100% no-repeat;
+        mask: var(--edge-mask) center / 100% 100% no-repeat;
+        background: conic-gradient(from var(--edge-a), transparent 0deg 280deg, rgba(201, 210, 220, 0.5) 345deg, #eef2f6 360deg);
+        opacity: 0;
+        animation: edge 8s infinite;
+        animation-delay: var(--edge-delay, 0s);
+      }
+      /* the light over the bar's glass too (the picture's own layer lies under it) */
+      .frame.large .pic.cut.lit {
+        z-index: auto;
+      }
+      .frame.large .pic.cut.lit img {
+        z-index: 0;
+      }
+      /* now and then: one quick run round (about a second), then a long rest */
+      @keyframes edge {
+        0% {
+          --edge-a: -40deg;
+          opacity: 0;
+          animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+        }
+        2% {
+          opacity: 1;
+        }
+        13% {
+          opacity: 1;
+        }
+        15% {
+          --edge-a: 320deg;
+          opacity: 0;
+        }
+        100% {
+          --edge-a: 320deg;
+          opacity: 0;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
+        .pic .edge i,
+        .dust i,
         .waves i,
-        .air i {
+        .air i,
+        .steam svg {
           animation: none;
         }
       }
@@ -1357,6 +2541,19 @@ class GlassTile extends GlassElement<TileConfig> {
         padding: 14px;
         gap: 6px;
       }
+      /* a tiny small tile: its switch stays, the state's word gives way; its readings smaller */
+      :host([tiny]) .frame.small {
+        padding: 10px;
+      }
+      :host([tiny]) .frame.small .head .state {
+        display: none;
+      }
+      :host([tiny]) .frame.small .head {
+        justify-content: flex-end;
+      }
+      :host([tiny]) .sstats .stat b {
+        font-size: min(24px, calc(var(--card-w, 200px) * 0.19));
+      }
       .disc {
         align-self: center;
         display: grid;
@@ -1365,21 +2562,47 @@ class GlassTile extends GlassElement<TileConfig> {
         height: 46px;
         margin-top: auto;
         border-radius: 50%;
-        background: color-mix(in srgb, var(--g-text) 10%, transparent);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
         --mdc-icon-size: 24px;
         transition:
           background 0.35s ease,
           transform 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);
       }
-      .frame.on .disc {
+      .disc:not(.own):not(.liq) {
+        background: color-mix(in srgb, var(--g-text) 10%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+      .frame.on .disc:not(.own):not(.liq) {
         background: color-mix(in srgb, #fff 26%, transparent);
       }
-      .frame.on.ink-dark .disc {
+      .frame.on.ink-dark .disc:not(.own):not(.liq) {
         background: color-mix(in srgb, #fff 34%, transparent);
       }
       .frame.on .disc {
         transform: scale(1.06);
+      }
+      /* the icon's disc with a material of its own (icon_glass) */
+      .disc.liq,
+      .disc.own {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .disc.liq:not(.lg-on) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      .disc.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      .disc canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
       }
       .frame.small .name {
         align-self: center;

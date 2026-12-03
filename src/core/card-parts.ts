@@ -19,6 +19,7 @@ export const LIGHT_PARTS: PartDef[] = [
   icon("modes", ".mode ha-icon", "Mode icons", "Modes", ".mode.cur ha-icon"),
   icon("presets", ".segb ha-icon", "Preset icons", "Presets", ".segb.cur ha-icon"),
   icon("scenes", ".sbtn ha-icon", "Scene icons", "Scenes", ".sbtn.cur ha-icon"),
+  icon("settings", ".tune ha-icon", "Settings button icon", "Bars"),
 ];
 
 export const BLIND_PARTS: PartDef[] = [
@@ -56,13 +57,28 @@ export const ALARM_RING_PARTS: PartDef[] = [
 ];
 
 export const THERMOSTAT_PARTS: PartDef[] = [
-  text("name", ".name", "Name", "Text"),
+  text("name", ".name, .dname", "Name", "Text"),
+  text("label", ".dlabel", "Under the name", "Text"),
   text("value", ".val, .val small", "Temperature", "Text"),
   text("hilo", ".hilo", "Min / max", "Text"),
   text("inline", ".ival, .ival small", "Value on the name's line", "Text"),
   text("setpoint", ".sp", "Setpoint", "− / + buttons"),
+  text("number", ".sbig, .dial .big", "Big number", "Text"),
+  text("dial_cap", ".dial .cap", "Set to / Off", "Dial"),
+  text("dial_now", ".dial .now", "Current temperature", "Dial"),
+  text("dial_scale", ".dial .tick", "Scale", "Dial"),
   icon("icon", BTN_ICON, "Icon", "Icon", on(".frame.on")),
   icon("steps", ".set ha-icon", "− / + icons", "− / + buttons"),
+  icon("arrows", ".sbtn ha-icon", "▲ / ▼ icons", "▲ / ▼ buttons"),
+  text("modes", ".dmode span", "Mode names", "Mode buttons", ".dmode.cur span"),
+  icon("mode_icons", ".dmode ha-icon", "Mode icons", "Mode buttons", ".dmode.cur ha-icon"),
+];
+
+export const TIMER_PARTS: PartDef[] = [
+  text("name", ".name", "Name", "Text"),
+  text("chips", ".chip", "Timer chips", "Text"),
+  text("buttons", ".tb span, .tb b", "Button labels", "Buttons"),
+  icon("buttons", ".tb ha-icon", "Button icons", "Buttons"),
 ];
 
 export const ROOM_PARTS: PartDef[] = [
@@ -217,6 +233,7 @@ export const AIR_QUALITY_PARTS: PartDef[] = [
   text("label", ".label", "Pollutant name", "Text"),
   text("value", ".val", "Pollutant value", "Text"),
   text("level", ".lvl", "Level", "Text"),
+  text("unit", ".unit", "Unit", "Text"),
 ];
 
 /** the map and its controls show once the frames are loaded: always offered */
@@ -233,8 +250,14 @@ export const PANEL_PARTS: PartDef[] = [text("title", ".title", "Title", "Text"),
 export const TILE_PARTS: PartDef[] = [
   text("name", ".name", "Name", "Text"),
   text("label", ".label, .state", "Label / state", "Text"),
-  text("value", ".val", "Bar value", "Text"),
+  text("value", ".val, .vstate", "Bar value", "Text"),
+  text("stats", ".stat b", "Readings", "Text"),
+  text("stat_names", ".stat span", "Readings' names", "Text"),
+  text("ring", ".rin b", "Progress %", "Ring"),
+  text("ring_sub", ".rin small", "Under the %", "Ring"),
   icon("icon", ".disc ha-icon, .disc ha-state-icon, .bigicon ha-icon, .bigicon ha-state-icon", "Icon", "Icons", ".frame.on .disc ha-icon, .frame.on .disc ha-state-icon"),
+  icon("bar_icon", ".bicon", "Bar icon", "Bar"),
+  icon("button", ".bbtn ha-icon", "Round button icon", "Round button"),
 ];
 
 export const DIVIDER_PARTS: PartDef[] = [text("head", ".head", "Heading", "Text"), icon("head", ".head ha-icon", "Heading icon", "Icons")];
@@ -278,7 +301,8 @@ export const MEDIA_PARTS: PartDef[] = [
   text("title", ".title", "Title", "Text"),
   text("sub", ".sub", "Artist", "Text"),
   text("times", ".times", "Times", "Text"),
-  text("volume", ".vval, .sname", "Volume", "Volume"),
+  text("volume", ".vval, .sname, .vnum", "Volume", "Volume"),
+  icon("volume_buttons", ".vbar .vbtn ha-icon", "Volume bar buttons", "Volume"),
   icon("buttons", ".cbtn:not(.main) ha-icon", "Button icons", "Buttons", ".cbtn.on ha-icon"),
   icon("play", ".cbtn.main ha-icon", "Play icon", "Buttons"),
 ];

@@ -22,6 +22,18 @@ pollutants:                       # optional – default: the other sensors of t
 
 Values are read on the US EPA AQI scale (0–500), which the WAQI integration and most others report. Your own limits for a sensor in µg/m³: `limits: [15, 25, 37.5, 50, 75]` (WHO / EU steps for PM2.5).
 
+### A room's air: the bar
+
+```yaml
+type: custom:glass-air-quality
+entity: sensor.office_co2
+name: Air
+layout: bar
+pollutants: [sensor.office_voc, sensor.office_humidity]   # optional: shown in the side panel
+```
+
+A tile, as clean as the others: the name and the level in a word with its dot, an icon in the level's colour, and a liquid glass bar at its foot that fills – green at its start, the level's colour at its end – as the air gets worse, the value on it. Nothing more on the card: a tap (or the bar's round button) opens the side panel with every sensor of the air – the index and the pollutants (`pollutants`, else the device's others), each with its value, level and a thin bar. A CO₂ sensor (ppm) is read on a room's scale – fresh up to 800, fine to 1000, stale from 1400 (*air it*), poor from 2000 –, VOC in ppb on the UBA's (220 / 660 / 2200); anything else on the index's steps, or your `limits`. `bar_glass` / `bar_color` give the bar another material, `icon` another icon.
+
 ## Tips
 
 - `images: [...]` – your own six pictures, one per level; `image: …` – one for all.

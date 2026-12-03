@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { asleep } from "../core/pages";
 import { roomToDock } from "../core/dock-space";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
@@ -1020,7 +1021,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const ratio = (c.aspect_ratio ?? "16/9").replace(":", "/");
     const det = this._detections();
     const ctl = c.show_controls !== false && c.controls === "overlay" ? this._ctl[cur] : undefined;
-    const showLive = c.show_live !== false;
+    // on a page not shown (a paged panel): no stream until its page shows
+    const showLive = c.show_live !== false && !asleep(this);
     if (!showLive && !p) return nothing;
     const badge = matPart(c.badge_glass, c.badge_color, "dark");
     const seen = matPart(c.seen_glass, c.seen_color, "dark");

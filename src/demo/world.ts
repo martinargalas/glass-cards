@@ -33,6 +33,89 @@ const blindAt = (name: string, position: number, tilt: number): DemoState => [
   { friendly_name: name, current_position: position, current_tilt_position: tilt, device_class: "blind", supported_features: 255 },
 ];
 
+/** A Home Connect dishwasher's programs and how long each runs (min). */
+const HC_PROGRAMS: [string, number][] = [
+  ["eco_50", 225],
+  ["auto_2", 140],
+  ["intensiv_70", 155],
+  ["quick_45", 29],
+  ["glas_40", 110],
+  ["night_wash", 225],
+  ["pre_rinse", 15],
+];
+const HC_OPT = (k: string) => `dishcare_dishwasher_program_${k}`;
+const HC_DISHWASHER: Record<string, DemoState> = {
+  "sensor.dishwasher_operation_state": ["run", { friendly_name: "Dishwasher Operation state", device_class: "enum", icon: "mdi:dishwasher", options: ["inactive", "ready", "delayedstart", "run", "pause", "actionrequired", "finished", "error", "aborting"] }],
+  "sensor.dishwasher_program_progress": ["62", { friendly_name: "Dishwasher Program progress", unit_of_measurement: "%" }],
+  "sensor.dishwasher_program_finish_time": [iso(84), { friendly_name: "Dishwasher Program finish time", device_class: "timestamp" }],
+  "sensor.dishwasher_door": ["closed", { friendly_name: "Dishwasher Door", device_class: "enum", options: ["closed", "locked", "open"] }],
+  "select.dishwasher_selected_program": [HC_OPT("eco_50"), { friendly_name: "Dishwasher Selected program", options: HC_PROGRAMS.map(([k]) => HC_OPT(k)) }],
+  "select.dishwasher_active_program": [HC_OPT("eco_50"), { friendly_name: "Dishwasher Active program", options: HC_PROGRAMS.map(([k]) => HC_OPT(k)) }],
+  "switch.dishwasher_power": ["on", { friendly_name: "Dishwasher Power" }],
+  "button.dishwasher_stop_program": ["unknown", { friendly_name: "Dishwasher Stop program" }],
+  "button.dishwasher_pause_program": ["unknown", { friendly_name: "Dishwasher Pause program" }],
+  "button.dishwasher_resume_program": ["unknown", { friendly_name: "Dishwasher Resume program" }],
+  "binary_sensor.dishwasher_remote_start": ["on", { friendly_name: "Dishwasher Remote start" }],
+  "switch.dishwasher_vario_speed": ["off", { friendly_name: "Dishwasher Speed+" }],
+  "switch.dishwasher_extra_dry": ["on", { friendly_name: "Dishwasher Extra dry" }],
+  "switch.dishwasher_half_load": ["off", { friendly_name: "Dishwasher Half load" }],
+  "switch.dishwasher_hygiene": ["off", { friendly_name: "Dishwasher Hygiene" }],
+};
+
+/** A Home Connect coffee machine's drinks (Siemens EQ / Bosch VeroCafe) and how long each takes (s). */
+const HC_DRINKS: [string, number][] = [
+  ["beverage_ristretto", 22],
+  ["beverage_espresso", 26],
+  ["beverage_espresso_doppio", 34],
+  ["beverage_coffee", 40],
+  ["beverage_cappuccino", 48],
+  ["beverage_latte_macchiato", 55],
+  ["beverage_caffe_latte", 50],
+  ["coffee_world_americano", 45],
+  ["coffee_world_flat_white", 48],
+  ["beverage_hot_water", 20],
+];
+const HC_DRINK = (k: string) => `consumer_products_coffee_maker_program_${k}`;
+const HC_ENUM = (t: string, v: string) => `consumer_products_coffee_maker_enum_type_${t}_${v}`;
+const HC_COFFEE: Record<string, DemoState> = {
+  "sensor.coffee_maker_operation_state": ["ready", { friendly_name: "Coffee maker Operation state", device_class: "enum", icon: "mdi:coffee-maker", options: ["inactive", "ready", "run", "actionrequired", "finished", "error", "aborting"] }],
+  "sensor.coffee_maker_program_progress": ["unknown", { friendly_name: "Coffee maker Program progress", unit_of_measurement: "%" }],
+  "select.coffee_maker_selected_program": [HC_DRINK("beverage_cappuccino"), { friendly_name: "Coffee maker Selected program", options: HC_DRINKS.map(([k]) => HC_DRINK(k)) }],
+  "select.coffee_maker_active_program": ["unknown", { friendly_name: "Coffee maker Active program", options: HC_DRINKS.map(([k]) => HC_DRINK(k)) }],
+  "switch.coffee_maker_power": ["on", { friendly_name: "Coffee maker Power" }],
+  "button.coffee_maker_stop_program": ["unknown", { friendly_name: "Coffee maker Stop program" }],
+  "binary_sensor.coffee_maker_remote_start": ["on", { friendly_name: "Coffee maker Remote start" }],
+  "select.coffee_maker_bean_amount": [HC_ENUM("bean_amount", "strong"), { friendly_name: "Coffee maker Bean amount", options: ["mild", "normal", "strong", "very_strong", "extra_strong"].map((v) => HC_ENUM("bean_amount", v)) }],
+  "select.coffee_maker_coffee_temperature": [HC_ENUM("coffee_temperature", "92_c"), { friendly_name: "Coffee maker Coffee temperature", options: ["90_c", "92_c", "94_c", "96_c"].map((v) => HC_ENUM("coffee_temperature", v)) }],
+  "number.coffee_maker_fill_quantity": ["180", { friendly_name: "Coffee maker Fill quantity", unit_of_measurement: "ml", min: 60, max: 400, step: 20, mode: "box" }],
+  "sensor.coffee_maker_water_tank_empty": ["off", { friendly_name: "Coffee maker Water tank empty", device_class: "enum", options: ["confirmed", "off", "present"] }],
+  "sensor.coffee_maker_drip_tray_full": ["off", { friendly_name: "Coffee maker Drip tray full", device_class: "enum", options: ["confirmed", "off", "present"] }],
+  "sensor.coffee_maker_bean_container_empty": ["off", { friendly_name: "Coffee maker Bean container empty", device_class: "enum", options: ["confirmed", "off", "present"] }],
+  "sensor.coffee_maker_descaling_in_20_cups": ["present", { friendly_name: "Coffee maker Descaling in 20 cups", device_class: "enum", options: ["confirmed", "off", "present"] }],
+  "sensor.coffee_maker_coffee_counter": ["1284", { friendly_name: "Coffee maker Coffees", state_class: "total_increasing" }],
+  "sensor.coffee_maker_espresso_counter": ["736", { friendly_name: "Coffee maker Espressos", state_class: "total_increasing" }],
+  "sensor.coffee_maker_coffee_and_milk_counter": ["412", { friendly_name: "Coffee maker Coffee & milk", state_class: "total_increasing" }],
+};
+
+/** A La Marzocco Linea Mini (the lever machine on the counter), as the integration names it: warm and ready. */
+const LM_ESPRESSO: Record<string, DemoState> = {
+  "switch.linea_mini": ["on", { friendly_name: "Linea Mini", icon: "mdi:coffee-maker" }],
+  "switch.linea_mini_steam_boiler": ["on", { friendly_name: "Linea Mini Steam boiler" }],
+  "number.linea_mini_coffee_target_temperature": ["93.5", { friendly_name: "Linea Mini Coffee target temperature", unit_of_measurement: "°C", min: 85, max: 104, step: 0.1 }],
+  "select.linea_mini_steam_level": ["2", { friendly_name: "Linea Mini Steam level", options: ["1", "2", "3"] }],
+  "select.linea_mini_prebrew_infusion_mode": ["prebrew", { friendly_name: "Linea Mini Prebrew/-infusion mode", options: ["disabled", "prebrew", "preinfusion"] }],
+  "binary_sensor.linea_mini_water_tank_empty": ["off", { friendly_name: "Linea Mini Water tank empty", device_class: "problem" }],
+  "binary_sensor.linea_mini_brewing_active": ["off", { friendly_name: "Linea Mini Brewing active", device_class: "running" }],
+  "binary_sensor.linea_mini_backflush_active": ["off", { friendly_name: "Linea Mini Backflush active", device_class: "running" }],
+  "sensor.linea_mini_shot_timer": ["27", { friendly_name: "Linea Mini Shot timer", unit_of_measurement: "s", device_class: "duration" }],
+  "sensor.linea_mini_coffee_boiler_ready_time": ["unknown", { friendly_name: "Linea Mini Coffee boiler ready time", device_class: "timestamp" }],
+  "sensor.linea_mini_steam_boiler_ready_time": ["unknown", { friendly_name: "Linea Mini Steam boiler ready time", device_class: "timestamp" }],
+  "sensor.linea_mini_last_cleaning_time": [iso(-3 * 24 * 60), { friendly_name: "Linea Mini Last cleaning time", device_class: "timestamp" }],
+  "sensor.linea_mini_total_coffees_made": ["2318", { friendly_name: "Linea Mini Total coffees made", state_class: "total_increasing" }],
+  "sensor.linea_mini_total_flushes_made": ["164", { friendly_name: "Linea Mini Total flushes made", state_class: "total_increasing" }],
+  "button.linea_mini_start_backflush": ["unknown", { friendly_name: "Linea Mini Start backflush" }],
+};
+
 const LIVE: Record<string, DemoState> = {
   "person.alex": ["home", { friendly_name: "Alex", entity_picture: avatar("A", "#7aa7ff", "#5161d6") }],
   "person.sam": ["Work", { friendly_name: "Sam", entity_picture: avatar("S", "#ffb37a", "#e0617d") }],
@@ -73,10 +156,82 @@ const LIVE: Record<string, DemoState> = {
   // an air conditioner (the dial thermostat's modes: cooling, heating, the fan alone)
   // the device tiles' demo: an air purifier, a dishwasher mid-cycle, the living room's TV
   "fan.air_purifier": ["on", { friendly_name: "Air purifier", percentage: 60, percentage_step: 10, preset_modes: ["auto", "sleep"], supported_features: 1 }],
+  "sensor.air_purifier_airflow": ["180", { friendly_name: "Air purifier airflow", unit_of_measurement: "m³/h", icon: "mdi:weather-windy", state_class: "measurement" }],
   "switch.dishwasher": ["on", { friendly_name: "Dishwasher", icon: "mdi:dishwasher" }],
   "sensor.dishwasher_progress": ["62", { friendly_name: "Dishwasher progress", unit_of_measurement: "%" }],
+  "input_boolean.dishwasher_paused": ["off", { friendly_name: "Dishwasher paused" }],
   "sensor.dishwasher_remaining": ["38", { friendly_name: "Dishwasher time left", unit_of_measurement: "min", device_class: "duration" }],
+  // a Home Connect dishwasher (Bosch / Siemens) as the integration names it: the tile's home_connect, its program panel
+  ...HC_DISHWASHER,
+  // a Home Connect coffee machine: drinks, strength, temperature, size, what wants a hand, how many it made
+  ...HC_COFFEE,
+  // a La Marzocco Linea Mini: heats when switched on, pulls a shot from its panel's demo
+  ...LM_ESPRESSO,
+  // the kitchen: an oven preheating, the fridge (its door, its and its freezer's temperature), the coffee maker
+  "sensor.vacuum_battery": ["100", { unit_of_measurement: "%", device_class: "battery", friendly_name: "Vacuum battery" }],
+  "switch.oven": ["on", { friendly_name: "Oven", icon: "mdi:stove" }],
+  "sensor.oven_progress": ["35", { friendly_name: "Oven progress", unit_of_measurement: "%" }],
+  "input_boolean.oven_paused": ["off", { friendly_name: "Oven paused" }],
+  "sensor.oven_remaining": ["26", { friendly_name: "Oven time left", unit_of_measurement: "min", device_class: "duration" }],
+  "binary_sensor.fridge_door": ["off", { friendly_name: "Fridge door", device_class: "door" }],
+  "sensor.fridge_temperature": ["4", { friendly_name: "Fridge", unit_of_measurement: "°C", device_class: "temperature" }],
+  "sensor.freezer_temperature": ["-18", { friendly_name: "Freezer", unit_of_measurement: "°C", device_class: "temperature" }],
+  // the living room's lamps: a floor lamp by the armchair, a pair of lamps by the sofa
+  "light.floor_lamp": ["on", { friendly_name: "Floor lamp", brightness: 170, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "light.sofa_lamps": ["off", { friendly_name: "Sofa lamps", color_mode: null, supported_color_modes: ["brightness"] }],
   "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", volume_level: 0.18, source: "Netflix", supported_features: 21437 }],
+  // the bedroom: a smart display on the nightstand (its alarms), a TV on the wall, the bedside lamps (one group),
+  // a reading lamp, a ceiling fan, a night light and a purifier
+  // the first alarm rings in the bedroom (its speaker): named as when, not as the kids' room
+  "input_text.glass_alarm_1_name": ["Weekdays", { friendly_name: "Weekdays name", max: 255, min: 0, mode: "text" }],
+  "media_player.bedroom_display": ["on", { friendly_name: "Bedroom tablet", volume_level: 0.3, supported_features: 21437 }],
+  "media_player.bedroom_tv": ["on", { friendly_name: "Bedroom TV", volume_level: 0.12, source: "YouTube", supported_features: 21437 }],
+  "light.bedside_lamps": ["on", { friendly_name: "Bedside lamps", brightness: 89, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2000, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "light.reading_lamp": ["on", { friendly_name: "Reading lamp", brightness: 160, color_mode: "brightness", supported_color_modes: ["brightness"] }],
+  "light.night_light": ["off", { friendly_name: "Night light", color_mode: null, supported_color_modes: ["brightness"] }],
+  "light.dining": ["on", { friendly_name: "Dining light", brightness: 150, color_mode: "color_temp", color_temp_kelvin: 2900, min_color_temp_kelvin: 2000, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "fan.ceiling_fan": ["off", { friendly_name: "Ceiling fan", percentage: 0, percentage_step: 25, supported_features: 1 }],
+  "fan.bedroom_purifier": ["on", { friendly_name: "Bedroom purifier", percentage: 30, percentage_step: 10, preset_modes: ["auto", "sleep"], preset_mode: "sleep", supported_features: 1 | 8 }],
+  "sensor.bedroom_purifier_airflow": ["90", { friendly_name: "Bedroom purifier airflow", unit_of_measurement: "m³/h", icon: "mdi:weather-windy" }],
+  // the office (Pracovna): a radiator, three lights, the air, a Mac mini server, a gaming PC and a desk
+  "climate.office_radiator": [
+    "heat",
+    {
+      friendly_name: "Office",
+      hvac_modes: ["off", "heat"],
+      hvac_action: "heating",
+      current_temperature: 22.4,
+      temperature: 22.5,
+      min_temp: 5,
+      max_temp: 30,
+      target_temp_step: 0.5,
+      supported_features: 1 | 128 | 256,
+    },
+  ],
+  "light.office_ceiling": ["off", { friendly_name: "Ceiling", color_mode: null, min_color_temp_kelvin: 2700, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "light.desk_lamp": ["on", { friendly_name: "Desk lamp", brightness: 210, color_mode: "color_temp", color_temp_kelvin: 4300, min_color_temp_kelvin: 2700, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "light.office_led": ["on", { friendly_name: "LED strip", brightness: 120, color_mode: "hs", hs_color: [232, 62], supported_color_modes: ["hs", "color_temp"], min_color_temp_kelvin: 2700, max_color_temp_kelvin: 6500 }],
+  "sensor.office_co2": ["1080", { friendly_name: "Office CO₂", unit_of_measurement: "ppm", device_class: "carbon_dioxide", state_class: "measurement" }],
+  "sensor.office_humidity": ["46", { friendly_name: "Office humidity", unit_of_measurement: "%", device_class: "humidity", state_class: "measurement" }],
+  "sensor.office_voc": ["180", { friendly_name: "Office VOC", unit_of_measurement: "ppb", device_class: "volatile_organic_compounds_parts", state_class: "measurement" }],
+  "binary_sensor.mac_mini": ["on", { friendly_name: "Mac mini", device_class: "connectivity" }],
+  "binary_sensor.mac_mini_problem": ["off", { friendly_name: "Mac mini problem", device_class: "problem" }],
+  "sensor.mac_mini_health": ["ok", { friendly_name: "Mac mini health", icon: "mdi:heart-pulse" }],
+  "sensor.mac_mini_memory": ["61", { friendly_name: "Mac mini memory", unit_of_measurement: "%", icon: "mdi:memory", state_class: "measurement" }],
+  "sensor.mac_mini_disk": ["48", { friendly_name: "Mac mini disk", unit_of_measurement: "%", icon: "mdi:harddisk", state_class: "measurement" }],
+  "sensor.mac_mini_temperature": ["46", { friendly_name: "Mac mini temperature", unit_of_measurement: "°C", device_class: "temperature", state_class: "measurement" }],
+  "sensor.mac_mini_uptime": ["12", { friendly_name: "Mac mini uptime", unit_of_measurement: "d", icon: "mdi:clock-outline" }],
+  "sensor.gaming_pc_energy_today": ["1.8", { friendly_name: "PC energy today", unit_of_measurement: "kWh", device_class: "energy", state_class: "total_increasing" }],
+  "sensor.gaming_pc_last_on": ["Yesterday 23:40", { friendly_name: "PC last on", icon: "mdi:history" }],
+  "sensor.mac_mini_download": ["12.4", { friendly_name: "Mac mini download", unit_of_measurement: "MB/s", device_class: "data_rate", state_class: "measurement" }],
+  "sensor.mac_mini_upload": ["3.1", { friendly_name: "Mac mini upload", unit_of_measurement: "MB/s", device_class: "data_rate", state_class: "measurement" }],
+  "sensor.gaming_pc_download": ["3.2", { friendly_name: "PC download", unit_of_measurement: "MB/s", device_class: "data_rate", state_class: "measurement" }],
+  "sensor.gaming_pc_upload": ["0.6", { friendly_name: "PC upload", unit_of_measurement: "MB/s", device_class: "data_rate", state_class: "measurement" }],
+  "sensor.mac_mini_cpu": ["12", { friendly_name: "Mac mini CPU", unit_of_measurement: "%", icon: "mdi:cpu-64-bit", state_class: "measurement" }],
+  "sensor.gaming_pc_power": ["128", { friendly_name: "PC power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
+  "switch.gaming_pc": ["on", { friendly_name: "Gaming PC", icon: "mdi:desktop-tower" }],
+  "binary_sensor.gaming_pc": ["on", { friendly_name: "Gaming PC online", device_class: "connectivity" }],
+  "number.desk_height": ["72", { friendly_name: "Desk height", min: 62, max: 127, step: 1, mode: "slider", unit_of_measurement: "cm", icon: "mdi:desk" }],
   "climate.living_room_ac": [
     "cool",
     {
@@ -100,7 +255,13 @@ export const WORLD: Record<string, DemoState> = { ...HOME, ...LIVE };
   if (Array.isArray(fam)) WORLD["calendar.family"] = [fam[0], { ...fam[1], supported_features: 7 }];
 }
 
-type Ctx = { set: (id: string, s: DemoState) => void; get: (id: string) => HassEntity | undefined; data: Record<string, any> };
+type Ctx = {
+  set: (id: string, s: DemoState) => void;
+  get: (id: string) => HassEntity | undefined;
+  data: Record<string, any>;
+  /** a change a while later (a coffee being made) */
+  later: (ms: number, then: () => void) => void;
+};
 
 const lights = (ctx: Ctx, list: [string, number][]) => {
   for (const [id, b] of list) ctx.set(id, b ? ["on", { brightness: b }] : ["off", { brightness: null }]);
@@ -136,6 +297,74 @@ export const EFFECTS: Record<string, (ctx: Ctx) => void> = {
   ...blind("office", "cover.office"),
   ...blind("kids", "cover.kids_room"),
   ...blind("bedroom", "cover.balcony"),
+  // the Home Connect dishwasher: a program started (its active program picked), paused, resumed, stopped
+  ...Object.fromEntries(
+    HC_PROGRAMS.map(([k, min]) => [
+      `select.dishwasher_active_program=${HC_OPT(k)}`,
+      (ctx: Ctx) => {
+        ctx.set("select.dishwasher_selected_program", HC_OPT(k));
+        ctx.set("sensor.dishwasher_operation_state", "run");
+        ctx.set("sensor.dishwasher_program_progress", "0");
+        ctx.set("sensor.dishwasher_program_finish_time", iso(min));
+        ctx.set("sensor.dishwasher_door", "locked");
+      },
+    ]),
+  ),
+  // the coffee machine makes the drink picked: a short run, its progress, then ready again
+  ...Object.fromEntries(
+    HC_DRINKS.map(([k, secs]) => [
+      `select.coffee_maker_active_program=${HC_DRINK(k)}`,
+      (ctx: Ctx) => {
+        const set = (state: string, pct: string) => (ctx.set("sensor.coffee_maker_operation_state", state), ctx.set("sensor.coffee_maker_program_progress", pct));
+        set("run", "0");
+        const counter = /milk|cappuccino|latte|flat_white/.test(k) ? "coffee_and_milk_counter" : /espresso|ristretto/.test(k) ? "espresso_counter" : /coffee|americano/.test(k) ? "coffee_counter" : "";
+        for (let i = 1; i <= 4; i++) ctx.later((secs * 1000 * i) / 5, () => ctx.get("sensor.coffee_maker_operation_state")?.state === "run" && set("run", String(i * 20)));
+        ctx.later(secs * 1000, () => {
+          if (ctx.get("sensor.coffee_maker_operation_state")?.state !== "run") return;
+          set("ready", "unknown");
+          ctx.set("select.coffee_maker_active_program", "unknown");
+          if (counter) ctx.set(`sensor.coffee_maker_${counter}`, String(Number(ctx.get(`sensor.coffee_maker_${counter}`)?.state) + 1));
+        });
+      },
+    ]),
+  ),
+  // the espresso machine switched on: its boilers hot in a minute and a half (the demo's quick morning)
+  "switch.linea_mini=on": (ctx) => {
+    ctx.set("sensor.linea_mini_coffee_boiler_ready_time", iso(1.5));
+    ctx.set("sensor.linea_mini_steam_boiler_ready_time", iso(2));
+    ctx.later(90000, () => ctx.set("sensor.linea_mini_coffee_boiler_ready_time", "unknown"));
+    ctx.later(120000, () => ctx.set("sensor.linea_mini_steam_boiler_ready_time", "unknown"));
+  },
+  "switch.linea_mini=off": (ctx) => {
+    ctx.set("sensor.linea_mini_coffee_boiler_ready_time", "unknown");
+    ctx.set("sensor.linea_mini_steam_boiler_ready_time", "unknown");
+  },
+  "button.press": (ctx) => {
+    const id = String(ctx.data.entity_id ?? "");
+    const set = (s: string) => ctx.set("sensor.dishwasher_operation_state", s);
+    if (id === "button.linea_mini_start_backflush") {
+      ctx.set("binary_sensor.linea_mini_backflush_active", "on");
+      ctx.later(20000, () => {
+        ctx.set("binary_sensor.linea_mini_backflush_active", "off");
+        ctx.set("sensor.linea_mini_last_cleaning_time", iso(0));
+        ctx.set("sensor.linea_mini_total_flushes_made", String(Number(ctx.get("sensor.linea_mini_total_flushes_made")?.state) + 1));
+      });
+      return;
+    }
+    if (id === "button.dishwasher_pause_program") set("pause");
+    else if (id === "button.dishwasher_resume_program") set("run");
+    else if (id === "button.coffee_maker_stop_program") {
+      ctx.set("sensor.coffee_maker_operation_state", "ready");
+      ctx.set("sensor.coffee_maker_program_progress", "unknown");
+      ctx.set("select.coffee_maker_active_program", "unknown");
+    } else if (id === "button.dishwasher_stop_program") {
+      set("ready");
+      ctx.set("select.dishwasher_active_program", "unknown");
+      ctx.set("sensor.dishwasher_program_progress", "unknown");
+      ctx.set("sensor.dishwasher_program_finish_time", "unknown");
+      ctx.set("sensor.dishwasher_door", "closed");
+    }
+  },
   "select.kitchen_led_preset=Lights off": kitchenPreset(false, false),
   "select.kitchen_led_preset=Upper light": kitchenPreset(true, false),
   "select.kitchen_led_preset=Lower light": kitchenPreset(false, true),
@@ -210,6 +439,26 @@ export function demoHistory(id: string, now: HassEntity, start: number, end: num
       back[i] = left;
     }
     times.forEach((t, i) => out.push({ s: Math.max(0, value - back[i]).toFixed(2), lu: t / 1000 }));
+    out.push({ s: now.state, lu: end / 1000 });
+    return out;
+  }
+  // a server's CPU: a calm 6–20 %, now and then a job (backups at night, builds by day) up to 60–80 %
+  if (id === "sensor.mac_mini_cpu") {
+    for (let t = start, i = 0; t < end; t += step, i++) {
+      const h = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+      const job = (h >= 2 && h < 2.7) || (h >= 10.3 && h < 10.8) || (h >= 15.5 && h < 16) ? 45 + noise(id, i) * 30 : 0;
+      out.push({ s: String(Math.round(6 + noise(id, i) * 14 + job)), lu: t / 1000 });
+    }
+    out.push({ s: now.state, lu: end / 1000 });
+    return out;
+  }
+  // the PC: off most of the day, an evening's gaming (300–420 W), a little desktop work at noon
+  if (id === "sensor.gaming_pc_power") {
+    for (let t = start, i = 0; t < end; t += step, i++) {
+      const h = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+      const v = h >= 19.5 && h < 23.6 ? 300 + noise(id, i) * 120 : h >= 12 && h < 13.5 ? 95 + noise(id, i) * 50 : 0;
+      out.push({ s: String(Math.round(v)), lu: t / 1000 });
+    }
     out.push({ s: now.state, lu: end / 1000 });
     return out;
   }

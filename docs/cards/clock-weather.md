@@ -33,7 +33,7 @@ now_style: line            # the weather now on one line
 
 ### Tile
 
-`variant: tile` is a wide tile for a room's page: the big weather icon on the left, the temperature now beside it with tonight's low (`15° / 12°`), and a caption under it – "Temperature outside · your home's name" unless you write your own `caption`. The ⓘ in the corner, and a tap anywhere, open the forecast.
+`variant: tile` is a wide tile for a room's page: the big weather icon on the left, the temperature now beside it with tonight's low (`15° / 12°`), and a caption under it – "Temperature outside" unless you write your own `caption`. The ⓘ in the corner, and a tap anywhere, open the forecast.
 
 ```yaml
 type: custom:glass-clock-weather
@@ -55,7 +55,7 @@ icon_style: realistic
 | `weather` **required** | string | Weather |
 | `temperature_entity` | string | Temperature sensor |
 | `variant` | "full" \| "compact" \| "tile" | `compact`: one line with icon, condition and temperature – for phone headers. `tile`: a wide tile – the big icon, the temperature with tonight's low ("27° / 18°") and a caption under it. |
-| `caption` | string | tile: the line under the temperature (default: "Temperature outside · <your home's name>") |
+| `caption` | string | tile: the line under the temperature (default: "Temperature outside") |
 | `show_clock` | boolean | Clock |
 | `show_weather` | boolean | false = clock only (use with a separate glass-divider and a weather-only card). |
 | `show_seconds` | boolean | Seconds |

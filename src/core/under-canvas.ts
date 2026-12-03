@@ -42,7 +42,8 @@ export class UnderCanvas {
     const c = this.canvas;
     if (c.width !== w) c.width = w;
     if (c.height !== h) c.height = h;
-    const g = c.getContext("2d");
+    // on the CPU: the glass reads it back (its colours) and uploads it – from a GPU canvas each waits for the GPU
+    const g = c.getContext("2d", { willReadFrequently: true });
     if (!g) return false;
     g.clearRect(0, 0, w, h);
     const cols = colors.map((x) => resolveColor(frame, x)).filter(Boolean) as string[];
@@ -98,4 +99,33 @@ export function surfaceColor(el: HTMLElement): string {
   const a = n[3] ?? 1;
   const mix = (x: number) => Math.round(x * a + 255 * (1 - a));
   return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
+
+/** A colour's relative luminance (WCAG: 0 black … 1 white); undefined when it can't be read. */
+export function luminance(el: HTMLElement, css: string): number | undefined {
+  const rgb = resolveColor(el, css) ?? "";
+  const hex = rgb.match(/^#([\da-f]{3}|[\da-f]{6})\b/i)?.[1];
+  const n = hex
+    ? (hex.length === 3 ? [...hex].map((h) => h + h) : [hex.slice(0, 2), hex.slice(2, 4), hex.slice(4, 6)]).map((h) => parseInt(h, 16))
+    : rgb.match(/[\d.]+/g)?.map(Number);
+  if (!n || n.length < 3) return undefined;
+  const unit = rgb.startsWith("color(") ? 1 : 255;
+  const lin = (x: number) => ((x /= unit) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(n[0]) + 0.7152 * lin(n[1]) + 0.0722 * lin(n[2]);
+}
+
+/**
+ * Dark text on this colour? The one of white and dark (#1c1c1e) that stands out more on it
+ * (WCAG contrast): white on a deep teal or blue, dark on a light green, amber or yellow.
+ */
+const inks = new Map<string, boolean>();
+export function darkInk(el: HTMLElement, css: string): boolean {
+  let v = inks.get(css);
+  if (v !== undefined) return v;
+  const L = luminance(el, css);
+  if (L === undefined) return false;
+  // contrast with white (1.05 / (L + .05)) against contrast with #1c1c1e (L ≈ .012)
+  v = 1.05 / (L + 0.05) < (L + 0.05) / 0.062;
+  inks.set(css, v);
+  return v;
 }

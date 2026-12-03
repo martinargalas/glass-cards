@@ -1,5 +1,5 @@
-import { tr } from "../i18n";
-import { css, html, nothing, svg } from "lit";
+import { locale, tr } from "../i18n";
+import { css, html, nothing, svg, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
@@ -7,9 +7,11 @@ import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { blindSpec, defaultTilts } from "../editor/specs";
 import { haptic } from "../core/actions";
+import { watchWidth } from "../core/width";
 import { control, liquidBar, surface } from "../core/styles";
 import { cssColor, tint } from "../core/colors";
-import { SHEEN, materials, matTint, type Material } from "../core/materials";
+import { UnderCanvas, darkInk, surfaceColor } from "../core/under-canvas";
+import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { BLIND_PARTS } from "../core/card-parts";
 import { blindPath, slatsPath, tiltDeg } from "../core/glass-icons";
 
@@ -59,12 +61,15 @@ interface Choice {
   value?: number;
 }
 
-type Kind = "blind" | "roller" | "gate";
+type Kind = "blind" | "roller" | "gate" | "desk";
 
 interface BlindConfig extends BaseCardConfig {
   entity: string;
+  /** bars (default): the position and slats bars side by side under the title; vertical: a tall
+   *  narrow tile – the position bar and the slats bar standing up, the blind coming down the first */
+  layout?: "bars" | "vertical";
   /** what it is: a blind with tilting slats, a roller (no tilt), a gate / garage door / window; auto = by the entity */
-  kind?: "auto" | "blind" | "roller" | "gate";
+  kind?: "auto" | "blind" | "roller" | "gate" | "desk";
   name?: string;
   icon?: string;
   pause?: string;
@@ -106,6 +111,13 @@ interface BlindConfig extends BaseCardConfig {
   fill_color?: string;
   fill_style?: "fade" | "solid" | "glow" | "none";
   fill_strength?: number;
+  /** layout: vertical – the card's own colour, a gradient lighter at the top (default none: the card's glass) */
+  color?: string;
+  /** layout: vertical – the text and icons over the bars' fill: auto (dark or white, whichever reads better on it), light or dark */
+  fill_ink?: "auto" | "light" | "dark";
+  /** layout: vertical – the round buttons at the bars' foot: their material and a tint over it */
+  buttons_glass?: Material;
+  buttons_color?: string;
 }
 
 type Bar = "pos" | "tilt";
@@ -142,6 +154,23 @@ class GlassBlind extends GlassElement<BlindConfig> {
     super();
     // the card's own glass (glass: liquid / light): the WebGL glass over it, as every card's
     new LiquidController(this, ".frame");
+    // layout: vertical – bars and round buttons of liquid glass (as the minimal thermostat's): the WebGL
+    // glass over the card's colour, painted into a hidden canvas
+    this._glass = new LiquidController(this, ".vbar.liq, .vbtn.liq", undefined, undefined, () => this._under.canvas);
+  }
+  private _glass: LiquidController;
+  private _under = new UnderCanvas();
+  private _painted = "";
+
+  /** layout: vertical – the card's colour under the bars' and buttons' liquid glass, painted once per size / look. */
+  private _paintUnder() {
+    const frame = this.renderRoot.querySelector<HTMLElement>(".frame.vert");
+    if (!frame || !frame.querySelector(".liq")) return;
+    const col = surfaceColor(frame);
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}`;
+    if (key === this._painted) return void this._glass.refresh();
+    this._painted = key;
+    if (this._under.paint(frame, [col], [], undefined, 1)) this._glass.refresh();
   }
 
   static override parts = BLIND_PARTS;
@@ -160,6 +189,52 @@ class GlassBlind extends GlassElement<BlindConfig> {
   private _sent = new Map<Bar, { v: number; until: number }>();
   private _tick?: number;
 
+  /** A desk on its way: a number has no opening / closing – its height changing tells it (1 up, −1 down). */
+  private _deskDir = 0;
+  private _deskLast?: number;
+  private _deskTo?: number;
+
+  protected override willUpdate(changed: PropertyValues) {
+    super.willUpdate(changed);
+    if (this._kind() !== "desk" || !this._config?.entity) return;
+    const v = parseFloat(this._hass?.states[this._config.entity]?.state ?? "");
+    if (!Number.isFinite(v)) return;
+    if (this._deskLast !== undefined && v !== this._deskLast) {
+      this._deskDir = v > this._deskLast ? 1 : -1;
+      clearTimeout(this._deskTo);
+      // still a while after the last change: it has stopped
+      this._deskTo = window.setTimeout(() => ((this._deskDir = 0), this.requestUpdate()), 1500);
+    }
+    this._deskLast = v;
+  }
+
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    if (this._config?.layout === "vertical") (this._ink(), this._paintUnder());
+  }
+
+  /**
+   * layout: vertical – the number and the button a bar's level reaches are drawn on its fill: in
+   * the other ink there, as the player's volume – dark on a white fill, white on a dark one.
+   */
+  private _ink() {
+    for (const vb of this.renderRoot.querySelectorAll<HTMLElement>(".vbar")) {
+      const pct = parseFloat(vb.style.getPropertyValue("--pct")) || 0;
+      // the position bar fills from the top (the blind coming down), the slats' from the bottom
+      const down = vb.classList.contains("pos") && !vb.classList.contains("gate");
+      const edge = vb.clientHeight * (down ? pct / 100 : 1 - pct / 100);
+      const covered = (el: HTMLElement) => (down ? el.offsetTop + el.offsetHeight / 2 < edge : el.offsetTop + el.offsetHeight / 2 > edge);
+      const fill = vb.querySelector<HTMLElement>(".vfill");
+      // the ink on the fill: fill_ink, else the one that stands out more on the fill's colour (WCAG)
+      const want = this._config.fill_ink;
+      // its colour: the white level on a coloured card, else --fill (under the gradient's sheen)
+      const col = vb.closest(".toned") ? "#fff" : fill ? getComputedStyle(fill).getPropertyValue("--fill").trim() : "";
+      const dark = want === "dark" ? true : want === "light" ? false : !!fill && !!col && darkInk(fill, col);
+      vb.style.setProperty("--vink", dark ? "#1c1c1e" : "#fff");
+      vb.querySelectorAll<HTMLElement>(".vnum, .vbtn, .vdet").forEach((el) => el.classList.toggle("on-fill", covered(el)));
+    }
+  }
+
   protected override validateConfig(c: BlindConfig) {
     if (!c.entity) throw new Error("Set `entity` (a cover)");
     return c;
@@ -169,14 +244,19 @@ class GlassBlind extends GlassElement<BlindConfig> {
     return [c.entity, c.pause ?? ""];
   }
 
+  private _unwidth?: () => void;
+
   override connectedCallback() {
     super.connectedCallback();
+    // its width (core/width): tiny – a standing-up card too narrow for two bars keeps the position's alone
+    this._unwidth = watchWidth(this, { tiny: 100 });
     // the pause ring counts down by the minute
     this._tick = window.setInterval(() => this._config?.pause && this.requestUpdate(), 30000);
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._unwidth?.();
     clearInterval(this._tick);
   }
 
@@ -184,6 +264,8 @@ class GlassBlind extends GlassElement<BlindConfig> {
   private _kind(): Kind {
     const c = this._config;
     if (c.kind && c.kind !== "auto") return c.kind;
+    // a number (a desk's height, number / input_number): up and down in its own units
+    if (/^(input_)?number\./.test(c.entity ?? "")) return "desk";
     const a = this._hass?.states[c.entity]?.attributes ?? {};
     if (GATES.includes(a.device_class)) return "gate";
     const f = a.supported_features;
@@ -194,6 +276,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   /** A cover feature; an entity without supported_features is taken to have it. */
   private _can(feature: number, attr?: string): boolean {
+    if (this._kind() === "desk") return feature === SET_POSITION;
     const a = this._hass?.states[this._config.entity]?.attributes ?? {};
     if (typeof a.supported_features === "number") return (a.supported_features & feature) !== 0;
     return attr ? a[attr] !== undefined : true;
@@ -201,11 +284,40 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   private _value(bar: Bar): number | undefined {
     const st = this._hass?.states[this._config.entity];
+    if (this._kind() === "desk") {
+      if (bar !== "pos") return undefined;
+      const v = Number(st?.state);
+      const r = this._range();
+      return Number.isFinite(v) ? Math.round(Math.min(100, Math.max(0, ((v - r.min) / (r.max - r.min)) * 100)) * 10) / 10 : undefined;
+    }
     const raw = bar === "pos" ? st?.attributes.current_position : st?.attributes.current_tilt_position;
     // only open / closed: up or down all the way
     if (bar === "pos" && raw === undefined) return st?.state === "open" ? 100 : st?.state === "closed" ? 0 : undefined;
     const v = Number(raw);
     return Number.isFinite(v) ? v : undefined;
+  }
+
+  /** A desk's range: the number's min, max and step. */
+  private _range() {
+    const a = this._hass?.states[this._config.entity]?.attributes ?? {};
+    const min = Number(a.min ?? 0);
+    const max = Number(a.max ?? 100);
+    return { min, max: max > min ? max : min + 1, step: Number(a.step ?? 1) || 1 };
+  }
+  /** A desk: its value at a place of its range (0–100) and back. */
+  private _deskAt(pct: number) {
+    const r = this._range();
+    const v = Math.round((r.min + (pct / 100) * (r.max - r.min)) / r.step) * r.step;
+    return Math.round(Math.min(r.max, Math.max(r.min, v)) * 1000) / 1000;
+  }
+  private _deskPct(v: number) {
+    const r = this._range();
+    return Math.min(100, Math.max(0, ((v - r.min) / (r.max - r.min)) * 100));
+  }
+  /** A desk's saved places (positions, in its units) on its range, 0–100. */
+  private _detents(): { c: Choice; pct: number }[] {
+    if (this._kind() !== "desk") return [];
+    return (this._config.positions ?? []).filter((p) => typeof p.value === "number").map((p) => ({ c: p, pct: this._deskPct(p.value!) }));
   }
 
   /** On its way: as the cover says, or towards a position sent and not reached yet. */
@@ -222,6 +334,12 @@ class GlassBlind extends GlassElement<BlindConfig> {
   private _move(position: number) {
     const id = this._config.entity;
     this._sent.set("pos", { v: position, until: Date.now() + 90000 });
+    if (this._kind() === "desk") {
+      const d = (id ?? "").split(".")[0];
+      this._hass?.callService(d, "set_value", { entity_id: id, value: this._deskAt(position) });
+      this.requestUpdate();
+      return;
+    }
     if (this._can(SET_POSITION, "current_position")) this._hass?.callService("cover", "set_cover_position", { entity_id: id, position });
     else this._hass?.callService("cover", position >= 50 ? "open_cover" : "close_cover", { entity_id: id });
     this.requestUpdate();
@@ -230,12 +348,21 @@ class GlassBlind extends GlassElement<BlindConfig> {
   /** Up or down (a gate: open or closed), the end the cover is not at; is it at the open end now? */
   private _atOpenEnd() {
     const pos = this._value("pos") ?? 0;
-    return this._kind() === "gate" ? pos > 1 : pos >= 99;
+    const k = this._kind();
+    return k === "gate" || k === "desk" ? pos > 1 : pos >= 99;
   }
 
   /** The button on the bar: stop while it moves, else all the way to the other end. */
   private _iconTap() {
     if (this._motion() && this._can(STOP)) return this._stop();
+    const dets = this._detents();
+    if (dets.length) {
+      // a desk: on to its next saved place (sitting → standing → sitting)
+      const pos = this._value("pos") ?? 0;
+      const at = dets.findIndex((d) => Math.abs(d.pct - pos) <= 1.5);
+      haptic("light");
+      return this._move(dets[(at + 1) % dets.length].pct);
+    }
     haptic("light");
     this._move(this._atOpenEnd() ? 0 : 100);
   }
@@ -255,7 +382,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
       return;
     }
     if (c.value === undefined) return;
-    if (bar === "pos") return this._move(c.value);
+    if (bar === "pos") return this._move(this._kind() === "desk" ? this._deskPct(c.value) : c.value);
     this._sent.set(bar, { v: c.value, until: Date.now() + 90000 });
     this._hass?.callService("cover", "set_cover_tilt_position", { entity_id: id, tilt_position: c.value });
     this.requestUpdate();
@@ -274,7 +401,17 @@ class GlassBlind extends GlassElement<BlindConfig> {
   private _slide(bar: Bar, e: PointerEvent) {
     const el = e.currentTarget as HTMLElement;
     const r = el.getBoundingClientRect();
-    const v = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    // standing up (layout: vertical): the position bar from the top, as the blind comes down; the slats from the bottom
+    const y = (e.clientY - r.top) / r.height;
+    const up = this._kind() === "gate" || this._kind() === "desk";
+    const raw = this._config.layout === "vertical" ? (bar === "pos" && !up ? y : 1 - y) : (e.clientX - r.left) / r.width;
+    let v = Math.min(1, Math.max(0, raw));
+    // a desk's saved place: the bar holds there as it passes, with a tick
+    const near = bar === "pos" ? this._detents().find((d) => Math.abs(d.pct / 100 - v) < 0.04) : undefined;
+    if (near) {
+      if (e.type === "pointermove" && this._drag?.v !== near.pct / 100) haptic("selection");
+      v = near.pct / 100;
+    }
     if (e.type === "pointerdown") {
       el.setPointerCapture(e.pointerId);
       this._drag = { bar, v };
@@ -287,7 +424,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
     }
     this._drag = undefined;
     if (e.type === "pointercancel") return;
-    const pct = Math.round(this._fromBar(bar, v) * 100);
+    const pct = Math.round(this._fromBar(bar, v) * 1000) / 10;
     haptic("light");
     if (bar === "pos") return this._move(pct);
     this._sent.set(bar, { v: pct, until: Date.now() + 90000 });
@@ -296,7 +433,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   /** The value at a point of a bar (0–1): a blind's position bar fills as far as it is down (100 − position), a gate's as far as it is open. */
   private _fromBar(bar: Bar, v: number) {
-    return bar === "pos" && this._kind() !== "gate" ? 1 - v : v;
+    return bar === "pos" && this._kind() !== "gate" && this._kind() !== "desk" ? 1 - v : v;
   }
 
   /** What a value shows now: dragged, sent (until the blind reports it) or reported. */
@@ -304,7 +441,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
     const real = this._value(bar);
     const sent = this._sent.get(bar);
     if (sent && (Date.now() > sent.until || (real !== undefined && Math.abs(real - sent.v) <= 2))) this._sent.delete(bar);
-    if (this._drag?.bar === bar) return Math.round(this._fromBar(bar, this._drag.v) * 100);
+    if (this._drag?.bar === bar) return Math.round(this._fromBar(bar, this._drag.v) * 1000) / 10;
     // the position: always where the blind is – where it is going shows as the target (_target)
     if (bar === "pos" && real !== undefined) return real;
     return this._sent.get(bar)?.v ?? real;
@@ -323,7 +460,9 @@ class GlassBlind extends GlassElement<BlindConfig> {
     const st = hass.states[c.entity];
     if (!st) return html`<div class="frame surface"><span class="name">${c.entity}?</span></div>`;
     const kind = this._kind();
-    const gate = kind === "gate";
+    const desk = kind === "desk";
+    // a desk fills from the bottom as a gate does: as high as it stands
+    const gate = kind === "gate" || desk;
     const motion = this._motion();
     const onColor = c.active_color ?? "orange";
     const left = this._pauseLeft();
@@ -403,6 +542,144 @@ class GlassBlind extends GlassElement<BlindConfig> {
     const icon = this._icon(lit, onColor);
     const gateIcon = GATE_ICONS[st.attributes.device_class] ?? ["glass:blind", "glass:blind-open"];
     const slide = (bar: Bar) => (e: PointerEvent) => this._slide(bar, e);
+    const frameStyle = `--c-on:${cssColor(onColor) ?? "transparent"};--fill:${has(c.fill_color) ? cssColor(c.fill_color) : "var(--c-on)"};--c-pause:${cssColor(c.pause_color ?? onColor) ?? "transparent"}`;
+    const pauseBtn =
+      c.pause && !c.hide_pause
+        ? html`<button
+            class="round pause mat-${c.pause_glass ?? "dark"} ${left !== undefined ? "on" : ""}"
+            style=${matTint(c.pause_button_color)}
+            title=${left !== undefined
+              ? tr("Automation paused for {n} more min – tap to resume", { n: Math.ceil((left * (c.pause_duration ?? 3600)) / 60) })
+              : tr("Pause the automation")}
+            @click=${() => (haptic("light"), hass.callService("switch", "toggle", { entity_id: c.pause }))}
+          >
+            ${left !== undefined
+              ? svg`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle cx="18" cy="18" r=${R} class="track"></circle>
+                  <circle cx="18" cy="18" r=${R} class="left" stroke-dasharray="${C * left} ${C}"></circle>
+                </svg>`
+              : nothing}
+            <ha-icon icon=${left !== undefined ? "mdi:play" : "mdi:pause"}></ha-icon>
+          </button>`
+        : nothing;
+    // layout: vertical – the bars standing up as the player's volume: filled from the bottom (the
+    // blind as far as it is open, the slats as open as they are), the number at the top, a round
+    // button at the foot; the card in its own colour
+    if (c.layout === "vertical") {
+      const showTilt = drawer && c.slats !== "none";
+      const tiltIdle = !down && this._drag?.bar !== "tilt";
+      const words = pos === undefined ? "–" : pos >= 99 ? tr("cover.is_open") : pos <= 1 ? tr("cover.is_closed") : tr("Partially open");
+      // a desk: its saved place by name (Sitting), else its height
+      const dets = this._detents();
+      const unit = st.attributes.unit_of_measurement ?? "";
+      const deskVal = pos === undefined ? "–" : this._deskAt(pos).toLocaleString(locale());
+      const atDet = pos === undefined ? undefined : dets.find((d) => Math.abs(d.pct - pos) <= 1.5);
+      const sub = desk ? (this._deskDir ? tr(this._deskDir > 0 ? "Raising" : "Lowering") : (atDet?.c.name ?? `${deskVal}${unit ? ` ${unit}` : ""}`)) : motion && motionText ? motionText : pctOnly && slider && pos !== undefined ? `${pos}` : words;
+      const tone = has(c.color) ? c.color : undefined;
+      const ink = !!tone && darkInk(this, cssColor(tone) ?? tone);
+      // liquid glass drawn by WebGL (as the minimal thermostat's bar and ▲ / ▼); the rest CSS materials
+      const vpart = (m: Material | undefined, color: string | undefined, def: Material) => (m === "liquid-gl" || m === "dark-liquid-gl" ? liqPart(m, color) : part(m, color, def));
+      const btns = vpart(c.buttons_glass, c.buttons_color, "frosted");
+      const vbarM = vpart(c.bar_glass, c.bar_color, "frosted");
+      const vslatsM = vpart(c.slats_glass, c.slats_color, "flat");
+      const stopPress = (e: Event) => e.stopPropagation();
+      const tiltTap = () => this._choose("tilt", { value: (tilt ?? 0) >= 50 ? 0 : 100 });
+      // the level in the dashboard's accent (the dock's active colour) unless a colour is set
+      const vfill = has(c.fill_color) ? cssColor(c.fill_color) : c.active_color ? cssColor(c.active_color) : `var(--glass-accent, ${cssColor(onColor)})`;
+      return html`<div
+        class="frame surface vert ${tone ? "toned" : ""} ${ink ? "ink-dark" : ""}"
+        style="${frameStyle};--fill:${vfill};${tone ? `--tone:${cssColor(tone)}` : ""}"
+      >
+        ${tone ? html`<i class="tone"></i>` : nothing}${this._under.canvas}
+        ${c.show_title === false && !pauseBtn
+          ? nothing
+          : html`<div class="title ${c.show_title === false ? "bare" : ""}">
+              ${c.show_title === false
+                ? nothing
+                : html`<span class="tt">
+                    <span class="name">${c.name ?? st.attributes.friendly_name ?? c.entity}</span>
+                    <span class="sub">${sub}</span>
+                  </span>`}
+              ${pauseBtn}
+            </div>`}
+        <div class="vbars ${showTilt ? "" : "solo"}">
+          <div
+            class="vbar pos ${gate ? "gate" : ""} ${showTilt ? "" : "solo"} ${vbarM ? vbarM.cls : ""} ${slider ? "" : "fixed"} ${this._drag?.bar === "pos" ? "drag" : ""}"
+            style="${vbarM ? `${vbarM.style};` : ""}--pct:${amount}"
+            role=${slider ? "slider" : "group"}
+            aria-orientation="vertical"
+            aria-label=${tr("Position")}
+            aria-valuenow=${slider ? amount : nothing}
+            @pointerdown=${slider ? slide("pos") : nothing}
+            @pointermove=${slider ? slide("pos") : nothing}
+            @pointerup=${slider ? slide("pos") : nothing}
+            @pointercancel=${slider ? slide("pos") : nothing}
+          >
+            <i class="vfill"></i>
+            ${dets.map(
+              (d) => html`<button
+                class="vdet ${atDet === d ? "at" : ""}"
+                style="--at:${d.pct}"
+                title=${d.c.name ?? ""}
+                aria-label=${d.c.name ?? ""}
+                @pointerdown=${stopPress}
+                @click=${(e: Event) => (e.stopPropagation(), this._choose("pos", d.c))}
+              >
+                ${d.c.icon ? html`<ha-icon .icon=${d.c.icon}></ha-icon>` : nothing}<i class="vhandle"></i>
+              </button>`,
+            )}
+            <span class="vnum">${pos === undefined ? "–" : desk ? deskVal : slider ? Math.round(amount) : ""}</span>
+            ${c.show_icon === false
+              ? nothing
+              : html`<button
+                  class="vbtn ${btns ? btns.cls : ""} ${motion ? "moving" : ""}"
+                  style=${btns ? btns.style : ""}
+                  title=${motion && canStop ? tr("Stop") : this._atOpenEnd() ? (gate ? tr("Close") : tr("Down")) : gate ? tr("cover.open") : tr("Up")}
+                  aria-label=${motion && canStop ? tr("Stop") : this._atOpenEnd() ? (gate ? tr("Close") : tr("Down")) : gate ? tr("cover.open") : tr("Up")}
+                  @pointerdown=${stopPress}
+                  @click=${(e: Event) => (e.stopPropagation(), this._iconTap())}
+                >
+                  ${motion && canStop
+                    ? html`<ha-icon .icon=${"mdi:stop"}></ha-icon>`
+                    : desk
+                      ? html`<ha-icon .icon=${c.icon ?? "mdi:desk"}></ha-icon>`
+                    : gate
+                      ? html`<ha-icon .icon=${gateIcon[(pos ?? 0) > 1 || motion ? 1 : 0]}></ha-icon>`
+                      : html`<ha-icon .icon=${amount >= 99 ? "mdi:blinds-horizontal-closed" : "mdi:blinds-horizontal"}></ha-icon>`}
+                </button>`}
+          </div>
+          ${showTilt
+            ? html`<div
+                class="vbar tilt ${vslatsM ? vslatsM.cls : ""} ${this._drag?.bar === "tilt" ? "drag" : ""} ${tiltIdle ? "idle" : ""}"
+                style="${vslatsM ? `${vslatsM.style};` : ""}--pct:${tiltIdle ? 0 : (tilt ?? 0)}"
+                role="slider"
+                aria-orientation="vertical"
+                aria-label=${tr("Slats")}
+                aria-valuenow=${tilt ?? 0}
+                title=${`${tr("Slats")} · ${tiltText}`}
+                @pointerdown=${slide("tilt")}
+                @pointermove=${slide("tilt")}
+                @pointerup=${slide("tilt")}
+                @pointercancel=${slide("tilt")}
+              >
+                <i class="vfill"></i>
+                <span class="vnum">${tilt === undefined || tiltIdle ? "–" : tilt}</span>
+                <button
+                  class="vbtn ${btns ? btns.cls : ""}"
+                  style=${btns ? btns.style : ""}
+                  title=${tr("Slats")}
+                  aria-label=${tr("Slats")}
+                  ?disabled=${tiltIdle}
+                  @pointerdown=${stopPress}
+                  @click=${(e: Event) => (e.stopPropagation(), tiltTap())}
+                >
+                  ${slats(tiltDeg(tiltIdle || (tilt ?? 0) > 10 ? 100 : 0))}
+                </button>
+              </div>`
+            : nothing}
+        </div>
+      </div>`;
+    }
     return html`<div class="frame surface" style="--c-on:${cssColor(onColor) ?? "transparent"};--fill:${has(c.fill_color) ? cssColor(c.fill_color) : "var(--c-on)"};--c-pause:${cssColor(c.pause_color ?? onColor) ?? "transparent"}">
       ${c.show_title === false && !(c.pause && !c.hide_pause)
         ? nothing
@@ -1082,6 +1359,272 @@ class GlassBlind extends GlassElement<BlindConfig> {
       .round.side.cur {
         color: #1c1c1e;
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
+      }
+      /* layout: vertical – a tall narrow tile, the bars standing up as the player's volume */
+      .frame.vert {
+        gap: 12px;
+        padding: 14px 12px 12px;
+      }
+      .frame.vert .title {
+        min-height: 0;
+        align-items: flex-start;
+      }
+      .frame.vert .sub {
+        font-size: 13px;
+      }
+      /* its colour: the tile's gradient, a touch lighter at the top */
+      .tone {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+          radial-gradient(120% 90% at 20% 0%, color-mix(in srgb, #fff 18%, transparent), transparent 60%),
+          linear-gradient(165deg, color-mix(in srgb, var(--tone) 86%, #fff 14%), var(--tone));
+      }
+      :host .frame.surface.vert.toned {
+        --g-text: #fff;
+        --g-text-2: rgba(255, 255, 255, 0.82);
+        color: #fff;
+      }
+      :host .frame.surface.vert.toned.ink-dark {
+        --g-text: #1c1c1e;
+        --g-text-2: rgba(28, 28, 30, 0.66);
+        color: #1c1c1e;
+      }
+      .vbars {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        gap: 8px;
+        /* the round buttons as big as the slats' bar leaves them, 6 px round them (as the minimal
+           thermostat's ▲ / ▼ in its bar); the position bar's the same size, as high – both as far from
+           the bottom as the slats' one from its sides */
+        container-type: inline-size;
+        /* the slats' bar: its 1 of 2.5 parts of what the gap and the bars' side padding leave, plus its padding */
+        --vt: calc((100cqw - 24px) / 2.5 + 8px);
+        --vb: clamp(24px, calc(var(--vt) - 12px), 56px);
+        --vi: calc((var(--vt) - var(--vb)) / 2);
+      }
+      .vbar {
+        position: relative;
+        isolation: isolate;
+        z-index: 1;
+        min-height: 0;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 4px 0;
+        border-radius: var(--glass-blind-vbar-radius, 22px);
+        overflow: hidden;
+        color: var(--g-text);
+        cursor: ns-resize;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .vbar.pos {
+        flex: 1.5;
+      }
+      /* the slats' bar: fully round ends, as the minimal thermostat's bar; its round button as far
+         from the bottom as from the sides (by the bar's width) */
+      .vbar.tilt {
+        flex: 1;
+        border-radius: var(--glass-blind-slats-radius, 999px);
+      }
+      :host([tiny]) .vbar.tilt {
+        display: none;
+      }
+      :host([tiny]) .frame.vert {
+        padding: 12px 10px 10px;
+      }
+      .vbar.fixed {
+        cursor: default;
+      }
+      /* as the volume: the track the text's colour faint, the level in it strong; what the level
+         covers (the number, the buttons) turns to the other ink (--vink, set after each render) */
+      .vbar:not(.mat):not(.liq) {
+        background: color-mix(in srgb, var(--g-text) var(--g-track, 12%), transparent);
+      }
+      /* liquid glass (bar_glass / slats_glass / buttons_glass: liquid-gl): the card's colour bent in it, frosted until it draws */
+      .vbar.liq:not(.lg-on),
+      .vbtn.liq:not(.lg-on) {
+        background: color-mix(in srgb, #fff 26%, transparent);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        backdrop-filter: blur(14px) saturate(160%);
+      }
+      .vbar.lg-on,
+      .vbtn.lg-on {
+        background: color-mix(in srgb, #fff 12%, transparent);
+      }
+      .vbtn.liq {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .vbar canvas.lg,
+      .vbtn canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -2;
+        pointer-events: none;
+      }
+      .vfill {
+        position: absolute;
+        inset: auto 0 0 0;
+        z-index: -1;
+        height: calc(var(--pct, 0) * 1%);
+        /* the level in its colour, a touch lighter at the top – as a coloured tile */
+        background:
+          radial-gradient(140% 60% at 20% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 70%),
+          linear-gradient(170deg, color-mix(in srgb, var(--fill, #ff9500) 84%, #fff 16%), var(--fill, #ff9500));
+        transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        pointer-events: none;
+      }
+      /* the position: the blind coming down from the top (a gate fills from the bottom, as far as it is open) */
+      .vbar.pos:not(.gate) .vfill {
+        inset: 0 0 auto 0;
+      }
+      /* one bar alone (a desk, a roller blind): a whole capsule, round at both ends */
+      .vbar.solo {
+        border-radius: 999px;
+      }
+      /* one bar alone: as wide as a blind's slats bar (not the whole card), its button as big as theirs */
+      .vbars.solo {
+        justify-content: center;
+        --vt: min(100cqw, var(--glass-blind-bar-width, 52px));
+        --vb: clamp(24px, calc(var(--vt) - 12px), 56px);
+      }
+      .vbars.solo .vbar.pos {
+        flex: none;
+        width: var(--vt);
+      }
+      /* a desk's saved places: a handle across the bar at its height (its icon over it, if it has one), in
+         the ink of what is under it (the fill or the track) – a tap takes it there, a drag holds there as it passes */
+      .vdet {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--at) * 1%);
+        margin-bottom: -9px;
+        padding: 0 0 8px;
+        border: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        color: inherit;
+        background: none;
+        opacity: 0.6;
+        cursor: pointer;
+        --mdc-icon-size: 16px;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      }
+      .vdet ha-icon {
+        display: flex;
+      }
+      /* a hairline across the bar, fading out to both sides – a thin, wide ellipse */
+      .vhandle {
+        align-self: stretch;
+        height: 1.5px;
+        border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, currentColor 0%, color-mix(in srgb, currentColor 60%, transparent) 45%, transparent 100%);
+      }
+      .vdet.on-fill {
+        color: var(--vink, #fff);
+      }
+      /* where it stands: whole, the others quieter */
+      .vdet.at {
+        opacity: 1;
+      }
+      .vdet:active {
+        transform: scale(0.9);
+      }
+      /* on the card's colour: a white level in a white track, as a slider over a photo */
+      .frame.toned .vbar:not(.mat):not(.liq) {
+        background: color-mix(in srgb, #fff 24%, transparent);
+      }
+      .frame.toned .vfill {
+        background: rgba(255, 255, 255, 0.9);
+      }
+      .vbar.drag .vfill {
+        transition: none;
+      }
+      .vbar .on-fill {
+        color: var(--vink, #fff);
+      }
+      .vnum {
+        align-self: stretch;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+      .vbtn {
+        flex: none;
+        margin-top: auto;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+          color 0.2s ease,
+          background 0.2s ease,
+          transform 0.15s ease;
+      }
+      /* as far from the bottom as the slats' button from its bar's sides */
+      .vbar .vbtn {
+        width: var(--vb, 36px);
+        height: var(--vb, 36px);
+        margin-bottom: max(4px, var(--vi, 4px));
+      }
+      .vbar .vbtn ha-icon {
+        --mdc-icon-size: calc(var(--vb, 36px) * 0.52);
+      }
+      .vbar .vbtn .glyph {
+        width: calc(var(--vb, 36px) * 0.52);
+        height: calc(var(--vb, 36px) * 0.52);
+      }
+      /* default: frosted glass, as the minimal thermostat's ▲ / ▼ – the fill's colour, and its edge where it passes, blurred in it */
+      .vbtn:not(.mat):not(.liq) {
+        background: color-mix(in srgb, #fff 28%, transparent);
+        -webkit-backdrop-filter: blur(7px) saturate(150%);
+        backdrop-filter: blur(7px) saturate(150%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.4),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      }
+      .vbtn:active {
+        transform: scale(0.92);
+      }
+      .vbtn:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      .vbtn ha-icon {
+        --mdc-icon-size: 20px;
+        display: flex;
+      }
+      .vbtn .glyph {
+        width: 20px;
+        height: 20px;
       }
     `,
     // last: an element's material wins over its rules above

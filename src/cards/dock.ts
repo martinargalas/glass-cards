@@ -5,10 +5,11 @@ import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { dockSpec } from "../editor/specs";
 import { LiquidController } from "../core/liquid";
-import { wallpaperElement } from "../core/liquid-gl";
+import { lightnessBehind, registerJob, wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
+import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio } from "../core/motion";
 
 /**
@@ -83,11 +84,15 @@ interface DockConfig extends BaseCardConfig {
   bare?: boolean;
   scroll?: boolean;
   fade?: boolean | number;
+  /** at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again */
+  collapse?: number;
 }
 
 class GlassDock extends GlassElement<DockConfig> {
   static override parts = DOCK_PARTS;
-  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true } };
+  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true } };
+  declare _mini: boolean;
+  private _miniTimer?: number;
   declare _hash: string;
   declare _picked?: string;
   private _unsel?: () => void;
@@ -95,6 +100,7 @@ class GlassDock extends GlassElement<DockConfig> {
   constructor() {
     super();
     this._hash = location.hash;
+    this._mini = false;
     new LiquidController(this, ".dock:not(.bare)", undefined, undefined, () => wallpaperElement());
   }
 
@@ -147,12 +153,23 @@ class GlassDock extends GlassElement<DockConfig> {
     this.toggleAttribute("light", this._config?.indicator === "light");
     this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline);
     this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline);
+    if (changed.has("_config" as any)) this._arm();
+    if (changed.has("_mini" as any) && changed.get("_mini" as any) !== undefined) {
+      this.toggleAttribute("mini", this._mini);
+      // the highlight set again under the button where it now stands; the capsule eases into its new size
+      this._pillAt.clear();
+      this.shadowRoot
+        ?.querySelectorAll<HTMLElement>("nav.dock")
+        .forEach((nav) => nav.animate([{ opacity: 0.4, transform: "scale(0.92)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.34, 1.4, 0.64, 1)" }));
+    }
     this._copyWallpaper();
     // the open one in view
     if ((changed.has("_hash" as any) || changed.has("_picked" as any)) && this._config?.scroll)
       this.shadowRoot?.querySelector<HTMLElement>(".btn.on")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
     if (changed.has("_config" as any) || !this._ro) this._align();
     this._movePill();
+    this._inkAuto = !getComputedStyle(this).getPropertyValue("--glass-dock-icon").trim();
+    this._ink();
   }
 
   /** left / right: a column at that edge (never inline – a panel's dock stays a row) */
@@ -257,6 +274,29 @@ class GlassDock extends GlassElement<DockConfig> {
     });
   }
 
+  /** collapse: a bottom dock on the dashboard (not at the side, in a panel or an editor's preview). */
+  private _collapses() {
+    const c = this._config;
+    const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
+    return !!c && Number(c.collapse) > 0 && !c.inline && !this._side() && !preview && !inStudio(this);
+  }
+
+  /** Shrinks again after `collapse` seconds untouched. */
+  private _arm() {
+    clearTimeout(this._miniTimer);
+    if (!this._collapses()) return void (this._mini = false);
+    this._miniTimer = window.setTimeout(() => this.isConnected && (this._mini = true), Number(this._config.collapse) * 1000);
+  }
+
+  /** Where the dock's top lies at rest (shrunk, with collapse) – a paged panel keeps its cards above it. */
+  restTop(): number | undefined {
+    const nav = this.shadowRoot?.querySelector<HTMLElement>(".dock");
+    const r = nav?.getBoundingClientRect();
+    if (!r?.height) return undefined;
+    if (!this._collapses() || this._mini) return r.top;
+    return r.bottom - MINI_H;
+  }
+
   private _onNav = () => {
     this._hash = location.hash;
   };
@@ -266,14 +306,51 @@ class GlassDock extends GlassElement<DockConfig> {
     this._picked = g ? getSelected(g) : undefined;
   };
 
+  /** The buttons' colour follows the wallpaper (no --glass-dock-icon of the dashboard's / theme's). */
+  private _inkAuto = false;
+  private _offInk?: () => void;
+  /**
+   * The buttons that aren't open: dark over a light wallpaper, white over a dark one – all of a
+   * capsule's together (by what lies behind the whole capsule), followed as the page scrolls,
+   * the colour fading over (CSS).
+   */
+  private _ink = () => {
+    const root = this.shadowRoot;
+    if (!root) return;
+    // by night the glass darkens what it bends: a lighter wallpaper still reads as dark
+    const k = this.hasAttribute("dark") ? 0.55 : 1;
+    root.querySelectorAll<HTMLElement>(".dock:not(.bare)").forEach((nav) => {
+      if (!this._inkAuto) return nav.removeAttribute("data-ink");
+      const raw = lightnessBehind(nav, undefined, 24);
+      if (raw === undefined) return;
+      const L = raw * k;
+      // a step either side, so it doesn't flip to and fro while scrolling over the edge
+      const ink = (nav.dataset.ink === "dark" ? L > INK_DARK - 0.04 : L > INK_DARK + 0.04) ? "dark" : "light";
+      if (nav.dataset.ink !== ink) nav.dataset.ink = ink;
+    });
+  };
+
   override connectedCallback() {
     super.connectedCallback();
+    this._offInk = registerJob(this._ink);
     window.addEventListener("location-changed", this._onNav);
     window.addEventListener("popstate", this._onNav);
     window.addEventListener("hashchange", this._onNav);
     this._unsel = onAnySelected(this._onPick);
     this._onPick();
+    this._arm();
+    // a dock that picks rooms shows a paged panel's pages at the room picked (and turns them)
+    if (this._config?.group) {
+      // after the dashboard placed it (a preview's bar): its dashboard's pages
+      requestAnimationFrame(() => {
+        if (!this.isConnected || this._unindicate) return;
+        this._unindicate = claimIndicator(pageScope(this));
+      });
+      this._unpages = onPages((sc) => sc === pageScope(this) && this.requestUpdate());
+    }
   }
+  private _unindicate?: () => void;
+  private _unpages?: () => void;
 
   private _ro?: ResizeObserver;
   private _fadeTimer?: number;
@@ -322,17 +399,31 @@ class GlassDock extends GlassElement<DockConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._offInk?.();
     this._ro?.disconnect();
     clearTimeout(this._fadeTimer);
     window.removeEventListener("location-changed", this._onNav);
     window.removeEventListener("popstate", this._onNav);
     window.removeEventListener("hashchange", this._onNav);
     this._unsel?.();
+    clearTimeout(this._miniTimer);
+    this._unindicate?.();
+    this._unpages?.();
+    this._unindicate = this._unpages = undefined;
   }
 
   private _tap(it: DockItem, ev: Event) {
+    // shrunk: the tap opens it (and nothing else)
+    if (this._mini) {
+      this._mini = false;
+      this._arm();
+      return;
+    }
+    this._arm();
     const g = this._config?.group;
     if (g && it.id && !it.tap_action) {
+      // the room picked, tapped again: its next page (a paged panel's)
+      if (this._picked === it.id && pages(pageScope(this)).count > 1) return nextPage(pageScope(this));
       setSelected(g, it.id);
       return;
     }
@@ -353,6 +444,13 @@ class GlassDock extends GlassElement<DockConfig> {
     // capsules: a new one from each button with break (inline: one panel)
     const caps: DockItem[][] = [];
     c.items!.forEach((it, i) => (i && it.break && !c.inline ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
+    const pg = pages(pageScope(this));
+    // shrunk: the open button stays (none open: the first)
+    const isOn = (it: DockItem) => {
+      const link = it.link ?? it.tap_action?.navigation_path;
+      return c.group && it.id ? this._picked === it.id : it.home ? !this._hash || this._hash === "#" : !!link && link.startsWith("#") && link === this._hash;
+    };
+    const keep = Math.max(0, c.items!.findIndex(isOn));
     const btn = (it: DockItem) => {
       const link = it.link ?? it.tap_action?.navigation_path;
       const on =
@@ -364,7 +462,7 @@ class GlassDock extends GlassElement<DockConfig> {
       // at the side the name is a tip beside the button (the title would double it)
       const lab = !!c.labels && !side && !!it.name;
       return html`<button
-        class="btn ${on ? "on" : ""} ${lab ? "lab" : ""}"
+        class="btn ${on ? "on" : ""} ${lab ? "lab" : ""} ${c.items!.indexOf(it) === keep ? "keep" : ""}"
         title=${side ? "" : (it.name ?? "")}
         data-tip=${side && it.name ? it.name : nothing}
         aria-label=${it.name ?? link ?? it.icon}
@@ -372,6 +470,14 @@ class GlassDock extends GlassElement<DockConfig> {
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
         ${lab ? html`<span class="name">${it.name}</span>` : nothing}
+        ${on && c.group && it.id && pg.count > 1
+          ? html`<span class="pdots" aria-hidden="true"
+              >${Array.from(
+                { length: pg.count },
+                (_, i) => html`<i class=${i === pg.current ? "on" : ""} @click=${(e: Event) => (e.stopPropagation(), goPage(pageScope(this), i))}></i>`,
+              )}</span
+            >`
+          : nothing}
       </button>`;
     };
     return html`${c.fade && !c.inline && !side && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
@@ -391,9 +497,11 @@ class GlassDock extends GlassElement<DockConfig> {
   static override styles = [
     GlassElement.styles,
     css`
+      /* fixed to the screen, but within the dashboard's own box (--glass-view-l / -r: what HA's sidebar
+         and anything else beside it take – set by glass-dashboard) */
       :host {
         position: fixed;
-        left: 50%;
+        left: calc(50% + (var(--glass-view-l, 0px) - var(--glass-view-r, 0px)) / 2);
         bottom: calc(var(--glass-dock-bottom, 6px) + env(safe-area-inset-bottom, 0px));
         transform: translateX(-50%);
         z-index: 5;
@@ -420,11 +528,11 @@ class GlassDock extends GlassElement<DockConfig> {
         flex-direction: column;
       }
       :host([side="left"]) {
-        left: calc(var(--glass-dock-side, 10px) + env(safe-area-inset-left, 0px));
+        left: calc(var(--glass-view-l, 0px) + var(--glass-dock-side, 10px) + env(safe-area-inset-left, 0px));
       }
       :host([side="right"]) {
         left: auto;
-        right: calc(var(--glass-dock-side, 10px) + env(safe-area-inset-right, 0px));
+        right: calc(var(--glass-view-r, 0px) + var(--glass-dock-side, 10px) + env(safe-area-inset-right, 0px));
       }
       .dock.col {
         flex-direction: column;
@@ -549,8 +657,8 @@ class GlassDock extends GlassElement<DockConfig> {
       /* scroll: across the whole width, swiped sideways; the ends fade out to show there is more */
       /* fade: no transform on the host (it would trap the fixed wallpaper copy); centred by flex instead */
       :host([fade]) {
-        left: 0;
-        right: 0;
+        left: var(--glass-view-l, 0px);
+        right: var(--glass-view-r, 0px);
         transform: none;
         display: flex;
         justify-content: center;
@@ -561,7 +669,7 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       .fade {
         position: fixed;
-        inset: 0;
+        inset: 0 var(--glass-view-r, 0px) 0 var(--glass-view-l, 0px);
         z-index: -1;
         pointer-events: none;
         background-size: cover;
@@ -570,8 +678,8 @@ class GlassDock extends GlassElement<DockConfig> {
         mask-image: linear-gradient(to bottom, transparent calc(100% - var(--fade-h)), #000 calc(100% - var(--fade-h) * 0.35));
       }
       :host([scroll]) {
-        left: 0;
-        right: 0;
+        left: var(--glass-view-l, 0px);
+        right: var(--glass-view-r, 0px);
         transform: none;
       }
       .dock.scroll {
@@ -632,7 +740,20 @@ class GlassDock extends GlassElement<DockConfig> {
         color: var(--glass-dock-icon, #fff);
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
-        transition: transform 0.15s;
+        transition:
+          transform 0.15s,
+          color 0.4s ease;
+      }
+      /* no colour of its own (--glass-dock-icon): the buttons not open as the wallpaper behind the
+         capsule – dark over a light one, white over a dark one, all fading over together */
+      .dock[data-ink="dark"] .btn:not(.on) {
+        color: var(--glass-dock-ink-dark, rgba(28, 28, 30, 0.78));
+      }
+      .dock[data-ink="dark"] .btn:not(.on) ha-icon {
+        filter: none;
+      }
+      .dock[data-ink="light"] .btn:not(.on) {
+        color: var(--glass-dock-ink-light, rgba(255, 255, 255, 0.94));
       }
       .btn ha-icon {
         --mdc-icon-size: 25px;
@@ -694,6 +815,42 @@ class GlassDock extends GlassElement<DockConfig> {
         color: var(--glass-dock-active-text-night, #fff);
       }
       /* labels: the name beside the icon, the button as wide as both */
+      /* the room picked, with a paged panel: its pages as dots under the name (beside the button at the side) */
+      .pdots {
+        position: absolute;
+        left: 50%;
+        bottom: 3px;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 3px;
+        pointer-events: auto;
+      }
+      .pdots i {
+        width: 4px;
+        height: 4px;
+        border-radius: 2px;
+        background: currentColor;
+        opacity: 0.35;
+        transition:
+          width 0.25s ease,
+          opacity 0.25s ease;
+      }
+      .pdots i.on {
+        width: 10px;
+        opacity: 0.9;
+      }
+      :host([side]) .pdots {
+        left: auto;
+        right: 2px;
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        flex-direction: column;
+      }
+      :host([side]) .pdots i.on {
+        width: 4px;
+        height: 10px;
+      }
       .btn.lab {
         width: auto;
         display: flex;
@@ -713,6 +870,29 @@ class GlassDock extends GlassElement<DockConfig> {
       .btn:active {
         transform: scale(0.92);
       }
+      /* collapse: shrunk to the open button – smaller, its name and pages still there */
+      :host([mini]) .btn:not(.keep) {
+        display: none;
+      }
+      :host([mini]) .dock {
+        --dock-btn: var(--glass-dock-mini-button, 38px);
+        padding: var(--glass-dock-mini-padding, 4px);
+      }
+      :host([mini]) .btn ha-icon {
+        --mdc-icon-size: 20px;
+      }
+      :host([mini]) .btn.lab {
+        padding: 0 16px 0 13px;
+      }
+      :host([mini]) .btn.lab:not(:has(ha-icon)) {
+        padding: 0 18px;
+      }
+      :host([mini]) .btn.lab .name {
+        font-size: 13.5px;
+      }
+      :host([mini]) .pdots {
+        bottom: 2px;
+      }
     `,
   ];
 }
@@ -722,6 +902,12 @@ registerCard("glass-dock", GlassDock, {
   name: "Glass – dock",
   description: "Navigation buttons on one liquid glass capsule at the bottom.",
 });
+
+/** A shrunk dock's height (its button and padding). */
+const MINI_H = 46;
+
+/** Lightness of the wallpaper behind a capsule above which its buttons turn dark. */
+const INK_DARK = 0.6;
 
 /** A CSS rgb()/rgba() colour as its opaque rgb() and its alpha. */
 function opaque(css: string): { rgb: string; a: number } | undefined {

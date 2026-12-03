@@ -578,25 +578,48 @@ class Renderer {
   private vtex?: WebGLTexture;
   private vkey = "";
   private vcanvas = document.createElement("canvas");
+  /** a card's canvas, scaled down and blurred (on the CPU) */
+  private ccanvas = document.createElement("canvas");
+  /** a card's canvas scaled down: its blur */
+  private bcanvas = document.createElement("canvas");
   private vthumb = document.createElement("canvas");
   private vthumbAt = 0;
   private vblank = false;
+  /** cards' canvases under glass (core/under-canvas): texture and colours per picture and blur */
+  private ctex = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray }>();
   private frame(video: HTMLVideoElement | HTMLCanvasElement, bgW: number, blur: number): boolean {
     const gl = this.gl!;
     const isVideo = video instanceof HTMLVideoElement;
     const sw = isVideo ? video.videoWidth : video.width;
     const sh = isVideo ? video.videoHeight : video.height;
+    // the picture's width here (tiny: scaling a frame down this far blurs it as much as the glass
+    // wants, on the GPU) and the blur over it in its px – in half px steps: a card scaling in (its
+    // entrance) is a few % smaller each frame, and every one of those would be a new picture
+    const w = Math.min(160, sw);
+    const h = Math.max(1, Math.round((w * sh) / Math.max(1, sw)));
+    const px = Math.round(((blur * w) / Math.max(1, bgW)) * 2) / 2;
     // each canvas its own key: two cards' canvases of one size are two pictures, not one
-    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${canvasId(video)}.${gens.get(video) ?? 0}|${sw}x${sh}`;
-    if (key !== this.vkey || !this.vtex) {
-      // tiny: scaling a frame down this far blurs it as much as the glass wants, on the GPU –
-      // no canvas filter (slow, on the CPU) with every frame
-      const w = Math.min(160, sw);
-      const h = Math.max(1, Math.round((w * sh) / sw));
-      const c = this.vcanvas;
+    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${canvasId(video)}.${gens.get(video) ?? 0}|${sw}x${sh}|${px}`;
+    // a card's canvas: kept with its own texture and colours – a page of cards drawn one after
+    // another doesn't scale, blur and read each one back again (reading pixels back is slow)
+    if (!isVideo) {
+      const hit = this.ctex.get(key);
+      if (hit) {
+        // most recently used last (the oldest go first)
+        this.ctex.delete(key);
+        this.ctex.set(key, hit);
+        gl.bindTexture(gl.TEXTURE_2D, hit.tex);
+        this.thumb = hit.thumb;
+        return true;
+      }
+    }
+    if (!isVideo || key !== this.vkey || !this.vtex) {
+      // a card's canvas on the CPU throughout (its own drawn there too – core/under-canvas): reading
+      // its colours back and uploading it waits for no GPU (10–30 ms each from a GPU canvas)
+      const c = isVideo ? this.vcanvas : this.ccanvas;
       if (c.width !== w) c.width = w;
       if (c.height !== h) c.height = h;
-      const ctx = c.getContext("2d")!;
+      const ctx = c.getContext("2d", isVideo ? undefined : { willReadFrequently: true })!;
       try {
         if (isVideo) ctx.drawImage(video, 0, 0, w, h);
         else {
@@ -605,11 +628,20 @@ class Renderer {
           // Sharp first, the blur over it: the edges keep their colour instead of fading out
           ctx.clearRect(0, 0, w, h);
           ctx.drawImage(video, 0, 0, w, h);
-          const px = (blur * w) / Math.max(1, bgW);
           if (px > 0.3) {
-            ctx.filter = `blur(${px}px)`;
-            ctx.drawImage(video, 0, 0, w, h);
-            ctx.filter = "none";
+            // the blur by scaling: down to a few px per blur radius and back up, smoothed – a
+            // canvas filter blur costs 10+ ms each (a card's switch coming in held up its frame)
+            const t = this.bcanvas;
+            const tw = Math.max(2, Math.round(w / (px * 1.6)));
+            const th = Math.max(2, Math.round(h / (px * 1.6)));
+            if (t.width !== tw) t.width = tw;
+            if (t.height !== th) t.height = th;
+            const tg = t.getContext("2d", { willReadFrequently: true })!;
+            tg.imageSmoothingQuality = "high";
+            tg.clearRect(0, 0, tw, th);
+            tg.drawImage(video, 0, 0, tw, th);
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(t, 0, 0, w, h);
           }
         }
         // the colours behind (edge light, legibility) twice a second: reading pixels back is slow
@@ -634,15 +666,28 @@ class Renderer {
       } catch {
         return false; // a picture from another origin: it can't be read
       }
-      this.vtex ??= gl.createTexture()!;
-      gl.bindTexture(gl.TEXTURE_2D, this.vtex);
+      let tex: WebGLTexture;
+      if (isVideo) tex = this.vtex ??= gl.createTexture()!;
+      else {
+        tex = gl.createTexture()!;
+        this.ctex.set(key, { tex, thumb: this.thumb! });
+        // the cards' parts on the screen (a few dozen): the longest unused let go – a canvas
+        // repainted (a picture fading to grey) leaves its old pictures to go this way
+        if (this.ctex.size > 64) {
+          const [oc, oe] = this.ctex.entries().next().value!;
+          gl.deleteTexture(oe.tex);
+          this.ctex.delete(oc);
+        }
+      }
+      gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      this.vkey = key;
+      // (the shared slot holds a video's frame only: a canvas's texture is its own)
+      if (isVideo) this.vkey = key;
     } else gl.bindTexture(gl.TEXTURE_2D, this.vtex);
     return true;
   }
@@ -828,27 +873,66 @@ export const webglAvailable = (() => {
   }
 })();
 
+/**
+ * How light the picture behind `el` is where it lies (0 dark … 1 light): the wallpaper (or
+ * `under`'s picture) as the glass bends it – for text over the glass that follows it as the
+ * page scrolls. Undefined until the picture is loaded, or over a video.
+ */
+export function lightnessBehind(el: Element, under?: Element, pad = 0): number | undefined {
+  const bd = under && under !== wallpaperElement() ? backdropOf(under) : backdropFor(el);
+  if (!bd || bd.video) return undefined;
+  const entry = images.get(bd.url);
+  if (!entry?.img.naturalWidth) return undefined;
+  const d = thumbOf(entry.img, bd.filter);
+  const b = el.getBoundingClientRect();
+  if (!b.width || !b.height || !bd.rect.w || !bd.rect.h) return undefined;
+  // `pad` px around it too: the glass blurs in what lies near
+  const r = { left: b.left - pad, right: b.right + pad, top: b.top - pad, bottom: b.bottom + pad };
+  const x0 = Math.max(0, Math.floor(((r.left - bd.rect.x) / bd.rect.w) * 48));
+  const x1 = Math.min(47, Math.ceil(((r.right - bd.rect.x) / bd.rect.w) * 48));
+  const y0 = Math.max(0, Math.floor(((r.top - bd.rect.y) / bd.rect.h) * 48));
+  const y1 = Math.min(47, Math.ceil(((r.bottom - bd.rect.y) / bd.rect.h) * 48));
+  let L = 0, n = 0;
+  for (let y = y0; y <= y1; y++)
+    for (let x = x0; x <= x1; x++) {
+      const i = (y * 48 + x) * 4;
+      L += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      n++;
+    }
+  return n ? L / (n * 255) : undefined;
+}
+
 /* ── global re-render scheduling (resize, scroll, wallpaper load) ─────────── */
-const jobs = new Set<() => void>();
+/** A job is told `moved` when only a scroll ran since: things moved, nothing was resized or loaded. */
+const jobs = new Set<(moved: boolean) => void>();
 let frame = 0;
-export function scheduleAll() {
+let full = false;
+function schedule() {
   if (frame) return;
   frame = requestAnimationFrame(() => {
     frame = 0;
-    jobs.forEach((j) => j());
+    const moved = !full;
+    full = false;
+    jobs.forEach((j) => j(moved));
   });
 }
-export function registerJob(job: () => void) {
+/** Everything drawn anew (a resize, a picture loaded). */
+export function scheduleAll() {
+  full = true;
+  schedule();
+}
+const onScroll = () => schedule();
+export function registerJob(job: (moved: boolean) => void) {
   if (!jobs.size) {
     window.addEventListener("resize", scheduleAll, { passive: true });
-    window.addEventListener("scroll", scheduleAll, { passive: true, capture: true });
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
   }
   jobs.add(job);
   return () => {
     jobs.delete(job);
     if (!jobs.size) {
       window.removeEventListener("resize", scheduleAll);
-      window.removeEventListener("scroll", scheduleAll, { capture: true });
+      window.removeEventListener("scroll", onScroll, { capture: true });
     }
   };
 }

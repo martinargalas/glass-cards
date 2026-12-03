@@ -22,6 +22,12 @@ const en: Dict = {
   "{n} pop-ups": { one: "{n} pop-up", other: "{n} pop-ups" },
   // keys that are not their own English wording
   "Good late morning": "Good morning",
+  "co2.fresh": "Fresh",
+  "co2.good": "Good",
+  "co2.stale": "Stale – air it",
+  "co2.poor": "Poor",
+  "co2.verypoor": "Very poor",
+  "co2.hazard": "Hazardous",
   "compass.N": "N",
   "compass.E": "E",
   "compass.S": "S",

@@ -32,7 +32,7 @@ interface ClockWeatherConfig extends BaseCardConfig {
   /** `compact`: one line with icon, condition and temperature – for phone headers. `tile`: a wide
    *  tile – the big icon, the temperature with tonight's low ("27° / 18°") and a caption under it. */
   variant?: "full" | "compact" | "tile";
-  /** tile: the line under the temperature (default: "Temperature outside · <your home's name>") */
+  /** tile: the line under the temperature (default: "Temperature outside") */
   caption?: string;
   show_clock?: boolean;
   /** false = clock only (use with a separate glass-divider and a weather-only card). */
@@ -618,7 +618,7 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
     const f = this._forecasts;
     const daily = f?.daily ?? (f?.twice_daily ? toDaily(f.twice_daily) : f?.hourly ? toDaily(f.hourly) : undefined);
     const low = daily?.[0]?.templow;
-    const caption = c.caption ?? `${tr("Temperature outside")}${hass.config?.location_name ? ` · ${hass.config.location_name}` : ""}`;
+    const caption = c.caption ?? tr("Temperature outside");
     return html`${weatherDefs}${weather3dDefs}
       <div class="frame surface wtile" role="button" tabindex="0" @pointerdown=${h.down} @pointerup=${h.up} @pointercancel=${h.cancel} @keydown=${h.key}>
         <div class="w-icon ${c.animated_icons === false ? "" : "animated"}">${this._bigIcon(st.state, this._isNight(hass))}</div>
@@ -820,9 +820,9 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         color: var(--gt-condition-color, var(--g-text-2));
       }
       .temp {
-        font-family: var(--gt-temperature-font, inherit);
+        font-family: var(--gt-temperature-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
         font-size: var(--gt-temperature-size, var(--glass-weather-temp-size, clamp(40px, 18cqi, 76px)));
-        font-weight: var(--gt-temperature-weight, var(--glass-weather-temp-weight, 400));
+        font-weight: var(--gt-temperature-weight, var(--glass-weather-temp-weight, 300));
         font-style: var(--gt-temperature-style, normal);
         color: var(--gt-temperature-color, inherit);
         line-height: 1;
@@ -916,6 +916,10 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         display: block;
         width: 100%;
         height: 100%;
+      }
+      .t,
+      .hilo {
+        font-family: var(--gt-temperature-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
       }
       .t {
         text-align: right;
@@ -1086,14 +1090,17 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         white-space: nowrap;
       }
       .w-now {
+        /* the thermostat's light, rounded numerals (SF Rounded on Apple devices) */
+        font-family: var(--gt-temperature-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
         font-size: clamp(40px, 13cqw, 60px);
-        font-weight: 600;
+        font-weight: var(--gt-temperature-weight, 300);
         letter-spacing: -0.04em;
         line-height: 1;
       }
       .w-low {
+        font-family: var(--gt-temperature-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
         font-size: clamp(16px, 4.5cqw, 22px);
-        font-weight: 500;
+        font-weight: 400;
         color: var(--g-text-2);
       }
       .w-cap {
@@ -1131,6 +1138,7 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         line-height: 1.1;
       }
       .c-temp {
+        font-family: var(--gt-temperature-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
         font-size: var(--glass-weather-temp-size, 26px);
         font-weight: var(--glass-weather-temp-weight, 400);
         letter-spacing: -0.01em;

@@ -48,6 +48,8 @@ const LOOK_VARS = [
   // the dashboard's liquid glass settings (the shader reads them from the element it draws)
   ...Object.keys(GLASS_DEFAULTS).map((k) => `--glass-liquid-${k.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase())}`),
   "--glass-corner-shape",
+  // the dashboard's accent (the dock's active item): charts, rings and switches in the panel
+  "--glass-accent",
   "--glass-control-bg", "--glass-control-shadow", "--mat-dark-text", "--mat-liquid-bg", "--mat-home-text", "--mat-home-bg", "--glass-blur-scale", "--glass-font"];
 
 /** A phone: the sheet comes from the bottom edge. */
@@ -133,6 +135,10 @@ export class GlassSheet extends LitElement {
   };
 
 
+  /** When it opened: the click of the tap that opened it (a pointerup opens it, its click lands on the scrim a moment later) does not close it. */
+  private _bornAt = performance.now();
+  private _scrimClick = () => performance.now() - this._bornAt > 400 && this.close();
+
   close() {
     if (!this.isConnected) return;
     this._open = false;
@@ -152,7 +158,7 @@ export class GlassSheet extends LitElement {
     const tint = o.tint ? this._rgb(o.tint) : undefined;
     const tintStyle = tint ? `--glass-panel-tint:${tint};--glass-panel-tint-a:0.35;--sheet-tint:rgba(${tint}, 0.3);` : "";
     return html`<dialog class="top" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
-      <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${() => this.close()}></div>
+      <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${this._scrimClick}></div>
       <div
         class="sheet ${phone ? "phone" : side ? "side" : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
         style="${this._look()};${o.accent ? `--accent:${o.accent};` : ""}${tintStyle}"

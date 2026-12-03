@@ -49,6 +49,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Lights](cards/light.md) | Scenes and a brightness bar per light |
 | [Tile](cards/tile.md) | One device: a switch, its picture and a level bar; the tile takes its colour when on |
 | [Thermostat](cards/thermostat.md) | Room temperature with a soft graph and the set point |
+| [Timer](cards/timer.md) | Kitchen timers on a dial – drag to the minutes, presets, pause, +1 min |
 | [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
 | [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |
 | [Alarm ringing](cards/alarm-ring.md) | The alarm when it rings: Snooze and slide to stop, over the dashboard or in a pop-up, on a morning or a night photo under liquid glass |

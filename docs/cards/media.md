@@ -360,6 +360,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `controls_glass` | material | the buttons and bars: real liquid glass over the blurred art (default liquid-gl; dark-liquid-gl at night) |
 | `volume_glass` | material | the upright volume bar's material (core/materials); default: liquid glass (WebGL) over the blurred cover, its frosted capsule on the card's plain colour |
 | `volume_color` | string | Colour of the volume (a tint of its material). |
+| `volume_buttons_glass` | material | The round buttons on the upright volume bar (mute, speakers); default frosted glass, as the minimal thermostat's ▲ / ▼. |
+| `volume_buttons_color` | string | Colour of those buttons (a tint of their material). |
 | `controls_color` | string | Colour of the controls (a tint of its material). |
 | `accent_color` | string | the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) |
 <!-- /options -->

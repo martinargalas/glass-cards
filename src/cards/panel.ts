@@ -7,9 +7,10 @@ import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { panelSpec } from "../editor/specs";
 import { gridGrips, selectable, sideDayVars, sideFrostedVars, sideMonoVars, sideVars, surface } from "../core/styles";
-import { buildChildren, forward, visibleChildren, type ChildEl, type Mode } from "../core/container";
+import { buildChildren, cardSource, forward, visibleChildren, type ChildEl, type Mode } from "../core/container";
+import { announcePages, hasIndicator, onPageGo, onPages, pageScope } from "../core/pages";
 import { conditionEntities, usesScreen, usesSelect } from "../core/conditions";
-import { onAnySelected } from "../core/select";
+import { getSelected, onAnySelected } from "../core/select";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn } from "../core/motion";
@@ -87,6 +88,18 @@ interface PanelConfig extends BaseCardConfig {
   role?: "panel" | "sidebar";
   /** The material of the liquid glass bars (thermostat, light, period bar) instead of a tile. */
   bar?: boolean;
+  /**
+   * Pages: only as many rows of cards as fit the screen (under the header, down to the dashboard's
+   * bottom), the rest on the next pages – turned from a menu (a tap on the picked room again, its
+   * dots), by a swipe up / down or the wheel. A page breaks only between rows no card spans.
+   */
+  pages?: boolean;
+  /** pages: the panel's own dots at its right edge – default: only while no menu shows the pages */
+  page_dots?: boolean | "true" | "false";
+  /** pages: the dock at the screen's bottom keeps its room – no card under it */
+  pages_avoid_dock?: boolean;
+  /** pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling */
+  pages_off?: string[];
 }
 
 class GlassPanel extends GlassElement<PanelConfig> {
@@ -123,6 +136,9 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _unsel?: () => void;
   private _onSelect = () => {
     if (!(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
+    // another room: its first page – and a paged panel shown from its top (the room before may have scrolled the screen)
+    this._page = 0;
+    if (this._config?.pages) this._toTop = true;
     // another page: what leaves sinks away first, then the new cards rise in (core/motion)
     const shown = this._shown;
     if (!shown || !motionOn() || inStudio(this)) return this.requestUpdate();
@@ -290,8 +306,271 @@ class GlassPanel extends GlassElement<PanelConfig> {
     }
   }
 
+  /* ── pages ─────────────────────────────────────────────────────────────── */
+
+  /** Where each page starts (layout px from the body's top) – one page: [0]. */
+  private _starts: number[] = [0];
+  private _page = 0;
+  /** The body's height while paged (what the screen has room for). */
+  private _pageH = 0;
+  private _pagesRo?: ResizeObserver;
+  private _unpages?: () => void;
+  private _ungo?: () => void;
+  private _laying = false;
+  private _scope?: object;
+  private _toTop = false;
+
+  /** The screen scrolled back to its top: what scrolls round the panel (the window, HA's view). */
+  private _scrollTop() {
+    for (let n: Node | null = this; n; ) {
+      if (n instanceof HTMLElement && n.scrollTop > 0) n.scrollTop = 0;
+      n = n.parentNode ?? (n as ShadowRoot).host ?? null;
+      if (n instanceof ShadowRoot) n = n.host;
+    }
+    if (window.scrollY > 0) window.scrollTo({ top: 0 });
+  }
+
+  private get _paged() {
+    // tablets and computers: a phone keeps scrolling
+    return !!this._config?.pages && (this._config.layout ?? "column") !== "row" && this._mode !== "mobile" && !this._pickedOff();
+  }
+
+  /** A pick of pages_off is what the panel shows now (a group its cards' visibility looks at). */
+  private _pickedOff() {
+    const off = this._config?.pages_off;
+    if (!off?.length) return false;
+    const groups = new Set<string>();
+    const walk = (c: any) => {
+      if (!c || typeof c !== "object") return;
+      if (Array.isArray(c)) return c.forEach(walk);
+      if (c.condition === "select" && c.group) groups.add(c.group);
+      for (const k of ["and", "or", "not", "conditions"]) walk(c[k]);
+    };
+    for (const card of this._config.cards ?? []) walk((card as { visibility?: unknown }).visibility);
+    return [...groups].some((g) => {
+      const id = getSelected(g);
+      return id !== undefined && off.includes(id);
+    });
+  }
+
+  /** The dashboard's screen around the panel (its `.dash`: under the header, above a bottom dock) – the box pages fit. */
+  private _screenBox(): { bottom: number; pad: number } | undefined {
+    const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
+    if (!body) return undefined;
+    let pad = 0;
+    // padding and borders below the body, up to the dashboard's screen (layout px)
+    for (let n: Node | null = body.parentNode; n; ) {
+      if (n instanceof ShadowRoot) {
+        n = n.host;
+        continue;
+      }
+      const el = n as HTMLElement;
+      if (!el.getBoundingClientRect) break;
+      const cs = getComputedStyle(el);
+      pad += (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      if (el.classList?.contains("dash")) {
+        const r = el.getBoundingClientRect();
+        const k = el.offsetHeight ? r.height / el.offsetHeight : 1;
+        // Studio: the previewed device's screen is the dash; on a screen, the window (a dash
+        // without fill_height grows with its cards)
+        // a preview of a dashboard that grows with its cards (fill_height: false): the device's
+        // screen ends where its frame does, the dock over the cards as on the screen
+        const frame = el.classList.contains("grows") ? el.closest(".pv-frame")?.getBoundingClientRect() : undefined;
+        const bottom = frame ? frame.bottom : inStudio(this) || el.classList.contains("fill") ? r.bottom : window.innerHeight;
+        return { bottom: bottom / k, pad };
+      }
+      if (el.localName === "glass-overlay-view" || el.localName === "bubble-card" || el.localName === "hui-view") break;
+      n = el.parentNode;
+    }
+    return { bottom: window.innerHeight, pad: 16 };
+  }
+
+  /** A bottom dock's top on this screen (layout px), for pages_avoid_dock. */
+  private _dockTop(): number | undefined {
+    const find = (root: Document | ShadowRoot, depth: number): HTMLElement | undefined => {
+      for (const el of root.querySelectorAll<HTMLElement>("*")) {
+        if (el.localName === "glass-dock" && !el.hasAttribute("side") && !el.hasAttribute("inline")) return el;
+        if (el.shadowRoot && depth < 6) {
+          const f = find(el.shadowRoot, depth + 1);
+          if (f) return f;
+        }
+      }
+      return undefined;
+    };
+    const dock = find(document, 0) as (HTMLElement & { restTop?: () => number | undefined }) | undefined;
+    // a dock that shrinks when left alone: where it rests (not where it is while open)
+    const rest = dock?.restTop?.();
+    if (rest !== undefined) return rest;
+    const r = dock?.shadowRoot?.querySelector(".dock")?.getBoundingClientRect();
+    return r && r.height ? r.top : undefined;
+  }
+
+  /** Measures the rows and where the pages break; shows the page picked. */
+  private _layPages = () => {
+    const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
+    if (!body || !this._paged) return;
+    const r = body.getBoundingClientRect();
+    const k = body.offsetHeight ? r.height / body.offsetHeight : 1;
+    const box = this._screenBox();
+    if (!box) return;
+    let bottom = box.bottom - box.pad;
+    if (this._config.pages_avoid_dock) {
+      const t = this._dockTop();
+      if (t !== undefined) bottom = Math.min(bottom, t / k - 10);
+    }
+    // a scaled preview (Studio) draws each 1px border as a whole screen pixel – a few layout px
+    // more each: as much slack back, so its pages break where the device's do
+    const slack = k < 0.95 ? Math.min(12, Math.round(3 * (1 / k - 1))) : 0;
+    const avail = Math.max(120, Math.floor(bottom - r.top / k) + slack);
+    const gap = this._config.gap ?? 16;
+    const kids = visibleChildren(this._children, this._hass).filter((el) => el.isConnected && el.offsetHeight);
+    const boxes = kids.map((el) => ({
+      el,
+      top: el.offsetTop,
+      bottom: el.offsetTop + el.offsetHeight,
+      brk: !!(cardSource.get(el)?.view_layout as { page_break?: boolean } | undefined)?.page_break,
+    }));
+    // a page may begin where a row begins and no card reaches across
+    const cand = [...new Set(boxes.map((b) => b.top))].filter((t) => t > 0 && !boxes.some((b) => b.top < t && b.bottom > t + 1)).sort((a, b) => a - b);
+    const starts = [0];
+    let s = 0;
+    let best: number | undefined;
+    for (const t of cand) {
+      const forced = boxes.some((b) => b.brk && b.top === t);
+      if (t - gap - s > avail) {
+        if (best !== undefined && best > s) {
+          starts.push(best);
+          s = best;
+        }
+        best = undefined;
+        // still too much from the new start: break here too (a row taller than the screen)
+        if (t - gap - s > avail) {
+          starts.push(t);
+          s = t;
+          continue;
+        }
+      }
+      if (forced && t > s) {
+        starts.push(t);
+        s = t;
+        best = undefined;
+        continue;
+      }
+      best = t;
+    }
+    const end = Math.max(0, ...boxes.map((b) => b.bottom));
+    if (end - s > avail && best !== undefined && best > s) starts.push(best);
+    const page = Math.min(this._page, starts.length - 1);
+    // as tall as its tallest page, not down to the screen's bottom: no empty band under the cards
+    const tallest = Math.max(
+      0,
+      ...starts.map((from, i) => {
+        const to = starts[i + 1] ?? Infinity;
+        return Math.max(0, ...boxes.filter((b) => b.top >= from && b.top < to).map((b) => b.bottom - from));
+      }),
+    );
+    const h = tallest > 0 ? Math.min(avail, Math.ceil(tallest)) : avail;
+    // a scaled preview rounds a px either way from one layout to the next: not a change
+    const grew = Math.abs(h - this._pageH) > 2;
+    const changed = JSON.stringify(starts) !== JSON.stringify(this._starts) || grew || page !== this._page;
+    this._starts = starts;
+    if (grew) this._pageH = h;
+    this._page = page;
+    this._showPage(kids);
+    // the rooms' cards differ: told again with another room laid out, even with as many pages
+    announcePages(pageScope(this), starts.length, page, this._layoutKey(kids));
+    if (changed) this.requestUpdate();
+  };
+
+  /** Which cards make the pages (by their place in the panel) and where they break: another room's differ. */
+  private _layoutKey(kids: ChildEl[]) {
+    return `${this._starts.join(",")}|${kids.map((el) => this._children.indexOf(el)).join(",")}`;
+  }
+
+  /** The page's cards shown and awake; the others hidden (their place kept) and asleep. */
+  private _showPage(kids = visibleChildren(this._children, this._hass)) {
+    const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
+    if (!body) return;
+    const from = this._starts[this._page] ?? 0;
+    const to = this._starts[this._page + 1] ?? Infinity;
+    for (const el of kids) {
+      const off = el.offsetTop < from || el.offsetTop >= to;
+      if (off !== el.hasAttribute("glass-offpage")) {
+        el.toggleAttribute("glass-offpage", off);
+        // asleep: its camera stops streaming; woken: its glass is drawn, its camera streams again
+        (el as { requestUpdate?: () => void }).requestUpdate?.();
+      }
+    }
+    if (body.scrollTop !== from) body.scrollTop = from;
+  }
+
+  private _turning = false;
+  /** Turns to page `i`: the cards shown sink away, the page's rise in (core/motion) – no glass drawn while it moves. */
+  private _go = (i: number) => {
+    if (!this._paged || i === this._page || i < 0 || i >= this._starts.length || this._turning) return;
+    const going = this.movers(visibleChildren(this._children, this._hass).filter((el) => !el.hasAttribute("glass-offpage")));
+    const show = () => {
+      this._page = i;
+      this._showPage();
+      announcePages(pageScope(this), this._starts.length, i, this._layoutKey(visibleChildren(this._children, this._hass)));
+      this.requestUpdate();
+      if (motionOn() && !inStudio(this)) enter(this.movers(visibleChildren(this._children, this._hass).filter((el) => !el.hasAttribute("glass-offpage"))));
+    };
+    if (!motionOn() || inStudio(this)) return show();
+    this._turning = true;
+    leave(going as HTMLElement[]).then((cleanup) => {
+      this._turning = false;
+      show();
+      this.updateComplete.then(cleanup);
+    });
+  };
+
+  /** A swipe up / down on the cards, the wheel: the next / previous page. */
+  private _swipe?: { x: number; y: number; t: number };
+  private _onDown = (e: PointerEvent) => {
+    if (this._paged && this._starts.length > 1) this._swipe = { x: e.clientX, y: e.clientY, t: performance.now() };
+  };
+  private _onUp = (e: PointerEvent) => {
+    const s = this._swipe;
+    this._swipe = undefined;
+    if (!s || performance.now() - s.t > 700) return;
+    const dx = e.clientX - s.x;
+    const dy = e.clientY - s.y;
+    if (Math.abs(dy) < 60 || Math.abs(dy) < 2 * Math.abs(dx)) return;
+    this._go(this._page + (dy < 0 ? 1 : -1));
+  };
+  private _wheelAt = 0;
+  private _onWheel = (e: WheelEvent) => {
+    if (!this._paged || this._starts.length < 2 || Math.abs(e.deltaY) < 20 || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const next = this._page + (e.deltaY > 0 ? 1 : -1);
+    if (next < 0 || next >= this._starts.length) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now - this._wheelAt < 600) return;
+    this._wheelAt = now;
+    this._go(next);
+  };
+
+  private _pageDots() {
+    const n = this._starts.length;
+    if (!this._paged || n < 2) return nothing;
+    const d = this._config.page_dots as boolean | string | undefined; // the editor's drop-down stores "true" / "false"
+    const own = d === undefined || d === "" ? !hasIndicator(pageScope(this)) : d === true || d === "true";
+    if (!own) return nothing;
+    return html`<div class="pdots" role="tablist">
+      ${this._starts.map(
+        (_, i) => html`<button class=${i === this._page ? "on" : ""} role="tab" aria-selected=${i === this._page ? "true" : "false"} aria-label=${`${tr("Page")} ${i + 1}`} @click=${() => this._go(i)}></button>`,
+      )}
+    </div>`;
+  }
+
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._pagesRo?.disconnect();
+    this._unpages?.();
+    this._ungo?.();
+    // gone from its dashboard: no pages left there (the scope found while it was in it)
+    if (this._paged && this._scope) announcePages(this._scope, 1, 0);
     window.removeEventListener("resize", this._onResize);
     this._unsel?.();
     this._flexRo?.disconnect();
@@ -303,8 +582,21 @@ class GlassPanel extends GlassElement<PanelConfig> {
     super.connectedCallback();
     window.addEventListener("resize", this._onResize);
     this._unsel = onAnySelected(this._onSelect);
+    this._unpages = onPages((sc) => this._paged && sc === pageScope(this) && this.requestUpdate());
+    this._ungo = onPageGo(() => pageScope(this), this._go);
+    this._scope = pageScope(this);
     this._studio = this._inStudio();
     if (this.hasUpdated) this._masonry();
+  }
+
+  /** Cards of other authors inside (Mushroom, arr-stack…) read the text colour as an RGB triplet
+   *  (HA's --rgb-primary-text-color): the panel's text, day or night – only while there is one. */
+  private _foreignInk() {
+    const el = this.shadowRoot?.querySelector<HTMLElement>(".panel.surface:not(.transparent)");
+    if (!el || !this._children.some((c) => !c.tagName.startsWith("GLASS-"))) return;
+    const m = getComputedStyle(el).color.match(/\d+(\.\d+)?/g);
+    const rgb = m && m.length >= 3 ? `${m[0]}, ${m[1]}, ${m[2]}` : "";
+    if (rgb && el.style.getPropertyValue("--rgb-primary-text-color") !== rgb) el.style.setProperty("--rgb-primary-text-color", rgb);
   }
 
   protected override updated(changed: PropertyValues) {
@@ -319,9 +611,44 @@ class GlassPanel extends GlassElement<PanelConfig> {
       enter(this.movers(vis.filter((el) => !this._shown!.has(el))));
     }
     if (vis.length || this._shown) this._shown = new Set(vis);
+    this._foreignInk();
     if (!this._masonryDone) {
       this._masonryDone = true;
       this._masonry();
+    }
+    if (this._toTop && this._paged) {
+      this._toTop = false;
+      this._scrollTop();
+    }
+    if (this._paged) {
+      if (!this._pagesRo) {
+        this._pagesRo = new ResizeObserver(() => {
+          if (this._laying) return;
+          this._laying = true;
+          requestAnimationFrame(() => ((this._laying = false), this._layPages()));
+        });
+        const body = this.shadowRoot?.querySelector(".body");
+        if (body) this._pagesRo.observe(body);
+        this._pagesRo.observe(document.documentElement);
+      }
+      // after the frame (never inside this update: a new height renders again – no loop of updates)
+      if (!this._laying) {
+        this._laying = true;
+        requestAnimationFrame(() => ((this._laying = false), this._layPages()));
+      }
+    } else if (this._pagesRo) {
+      this._pagesRo.disconnect();
+      this._pagesRo = undefined;
+      for (const el of this._children) {
+        if (!el.hasAttribute("glass-offpage")) continue;
+        el.removeAttribute("glass-offpage");
+        (el as { requestUpdate?: () => void }).requestUpdate?.();
+      }
+      const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
+      if (body) body.scrollTop = 0;
+      this._starts = [0];
+      this._pageH = 0;
+      announcePages(pageScope(this), 1, 0);
     }
     // the dashboard sets our glass attribute after the children were built:
     // keep their on-bare flag in step with what the panel really is
@@ -520,13 +847,18 @@ class GlassPanel extends GlassElement<PanelConfig> {
       ${c.collapsible && !this._isOpen
         ? nothing
         : html`<div
-        class="body ${c.scroll && layout === "row" ? "scroll" : ""} ${layout !== "grid" && !c.scroll && c.height && this._children.length === 1 ? "lone" : ""}"
-        style="${body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
+        class="body ${c.scroll && layout === "row" ? "scroll" : ""} ${layout !== "grid" && !c.scroll && c.height && this._children.length === 1 ? "lone" : ""} ${this._paged ? "paged" : ""}"
+        @pointerdown=${this._onDown}
+        @pointerup=${this._onUp}
+        @wheel=${this._onWheel}
+        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
       >
         ${this._children.length || !this._inEditor()
           ? visibleChildren(this._children, this._hass)
-          : html`<div class="empty">${tr("Empty panel – add a card")}</div>`}${this._grips()}${this._flexGrips()}
-      </div>`}
+          : html`<div class="empty">${tr("Empty panel – add a card")}</div>`}${this._grips()}${this._flexGrips()}${this._paged && this._starts.length > 1
+            ? html`<i class="pspace" style="top:${this._starts[this._starts.length - 1] + this._pageH}px"></i>`
+            : nothing}
+      </div>`}${this._pageDots()}
     </div>`;
   }
 
@@ -635,6 +967,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
         ${sideMonoVars}
       }
       .panel {
+        position: relative;
         height: 100%;
         border-radius: var(--g-radius-lg);
         display: flex;
@@ -644,6 +977,24 @@ class GlassPanel extends GlassElement<PanelConfig> {
         /* other cards inside (charts, …) take the panel's text colours */
         --primary-text-color: var(--g-text);
         --secondary-text-color: var(--g-text-2);
+      }
+      /* the panel is their glass: other authors' cards (Mushroom, arr-stack…) inside draw no card of
+         their own over it – no background, border, shadow or blur; a transparent panel (only a
+         layout) leaves them theirs */
+      .panel.surface:not(.transparent) {
+        color: var(--g-text);
+        --ha-card-background: transparent;
+        --ha-card-border-width: 0;
+        --ha-card-box-shadow: none;
+        --ha-card-backdrop-filter: none;
+        --arr-background: transparent;
+        --arr-border: 0;
+        --arr-blur: none;
+        --arr-shine: 0;
+        --arr-panel-shadow: none;
+        --arr-text-rgb: var(--rgb-primary-text-color);
+        --arr-fill-rgb: var(--rgb-primary-text-color);
+        --arr-line-rgb: var(--rgb-primary-text-color);
       }
       /* bar material: as the liquid glass bars (core/styles.ts liquidBar), night via --glass-bar */
       :host([glass]) .panel.surface.barglass {
@@ -698,6 +1049,52 @@ class GlassPanel extends GlassElement<PanelConfig> {
       .body {
         flex: 1;
         min-height: 0;
+      }
+      /* pages: the screen's height, the page's rows scrolled into it; the other pages' cards
+         keep their place but are neither drawn nor laid out (they sleep) */
+      .body.paged {
+        position: relative;
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+      /* the last page can scroll to the top too: the room under it */
+      .pspace {
+        position: absolute;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
+      }
+      .body.paged > [glass-offpage] {
+        visibility: hidden;
+        content-visibility: hidden;
+        pointer-events: none;
+      }
+      .pdots {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 3;
+      }
+      .pdots button {
+        all: unset;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        cursor: pointer;
+        background: color-mix(in srgb, var(--g-text) 28%, transparent);
+        transition:
+          background 0.2s ease,
+          height 0.25s ease;
+      }
+      .pdots button.on {
+        height: 18px;
+        border-radius: 4px;
+        background: var(--g-text);
       }
       /* a line / column of one card given a height: the card takes all of it (its own
          view_layout grow / basis, set inline, still wins) */

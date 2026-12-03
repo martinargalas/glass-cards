@@ -13,6 +13,8 @@ import { dashboardSpec } from "./specs";
 import { editorLangPref, setEditorLang, t } from "./i18n";
 import { LANGS, syncLang } from "../i18n";
 import { demoHass, onDemoChange } from "../demo/hass";
+import { getSelected, onAnySelected, setSelected } from "../core/select";
+import { goPage, onPages, pageScope } from "../core/pages";
 
 /**
  * Dashboard Studio: the dashboard editor on the whole screen, laid out like Home
@@ -33,6 +35,14 @@ type EditorEl = HTMLElement & { setConfig(c: Cfg): void; hass?: HomeAssistant; l
 const BASE_AREAS = ["header", "top", "left", "main", "right"];
 
 const get = (o: any, p: Path) => p.reduce((x, k) => (x == null ? undefined : x[k]), o);
+
+/** A card shown for what is picked in a group (`visibility: condition: select` – a room of a dock): its group and id. */
+function roomOf(c: Cfg | undefined): { group: string; id: string } | undefined {
+  const v = c?.visibility;
+  const conds = Array.isArray(v) ? v : v ? [v] : [];
+  const s = conds.find((x: any) => x?.condition === "select" && x.group && x.id !== undefined);
+  return s ? { group: String(s.group), id: String(Array.isArray(s.id) ? s.id[0] : s.id) } : undefined;
+}
 const same = (a: Path, b: Path) => a.length === b.length && a.every((k, i) => k === b[i]);
 const within = (p: Path, root: Path) => p.length >= root.length && root.every((k, i) => p[i] === k);
 
@@ -119,6 +129,7 @@ export class GlassStudio extends LitElement {
     _host: { state: true },
     _dashList: { state: true },
     _notice: { state: true },
+    _pageAsk: { state: true },
     _busy: { state: true },
     _demoOffer: { state: true },
     _resizing: { state: true },
@@ -200,6 +211,8 @@ export class GlassStudio extends LitElement {
   private _demoChecked = false;
   /** A message over the preview: saved, a conflict, an error. */
   declare _notice?: { text: string; kind: "ok" | "warn" | "error" };
+  /** A card added to a paged panel landed on the next page: fit it on the page it was added to, or leave it. */
+  declare _pageAsk?: { list: Path; card: Cfg; page: number; rows?: string; text: string };
   declare _busy: boolean;
   /**
    * Pop-up dashboards opened for editing live in the config under `__sources` (by url_path),
@@ -646,6 +659,98 @@ export class GlassStudio extends LitElement {
     arr!.splice(at, 0, card);
     this._set(root);
     this._sel = [...list, at];
+    this._checkPage(list, card, at);
+  }
+
+  /** The preview's paged panel that shows `list`. */
+  private _pagedPanel(list: Cfg[]): any {
+    const root = this._dash?.shadowRoot;
+    if (!root) return undefined;
+    let hit: any;
+    const json = JSON.stringify(list);
+    const walk = (r: ShadowRoot | Element, d: number) => {
+      for (const el of r.querySelectorAll<HTMLElement>("*")) {
+        if (hit) return;
+        if (el.localName === "glass-panel" && (el as any)._paged && ((el as any)._config?.cards === list || JSON.stringify((el as any)._config?.cards) === json)) hit = el;
+        if (el.shadowRoot && d < 8) walk(el.shadowRoot, d + 1);
+      }
+    };
+    walk(root, 0);
+    return hit;
+  }
+
+  /**
+   * A card added to a paged panel: on the page of the card before it? If it went on to the next
+   * page, ask – fit it on that page (its rows a little lower) or leave it on the next one.
+   */
+  private _checkPage(list: Path, card: Cfg, at: number) {
+    this._pageAsk = undefined;
+    setTimeout(() => {
+      const cards = get(this._config, list) as Cfg[] | undefined;
+      if (!Array.isArray(cards) || !cards.includes(card)) return;
+      const p = this._pagedPanel(cards);
+      const starts: number[] | undefined = p?._starts;
+      if (!p || !starts) return;
+      const pageOf = (top: number) => {
+        let pg = 0;
+        while (pg + 1 < starts.length && top >= starts[pg + 1]) pg++;
+        return pg;
+      };
+      const elOf = (c: Cfg) => (p._children as HTMLElement[]).find((el) => cardSource.get(el) === c && el.isConnected && el.offsetHeight);
+      const mine = elOf(card);
+      // the card before it in the same room (shown now): where the user put it
+      const before = cards
+        .slice(0, cards.indexOf(card))
+        .reverse()
+        .map(elOf)
+        .find(Boolean);
+      if (!mine || !before) return;
+      const want = pageOf(before.offsetTop);
+      const got = pageOf(mine.offsetTop);
+      if (got <= want) return;
+      this._pageAsk = { list, card, page: want, rows: this._fitRows(p, want, mine), text: `${t("The card didn't fit on page")} ${want + 1} – ${t("it is on page")} ${got + 1}.` };
+    }, 700);
+  }
+
+  /** Row heights that fit the page's rows and the card's row on the page (px rows scaled down, at most by 40 %). */
+  private _fitRows(p: any, page: number, card: HTMLElement): string | undefined {
+    const body = p.shadowRoot?.querySelector(".body") as HTMLElement | null;
+    if (!body) return undefined;
+    const tracks = getComputedStyle(body).gridTemplateRows.split(/\s+/).map((v) => parseFloat(v) || 0);
+    const gap = p._config?.gap ?? 16;
+    const tops: number[] = [];
+    let y = 0;
+    for (const h of tracks) {
+      tops.push(y);
+      y += h + gap;
+    }
+    const rowAt = (top: number) => tops.findIndex((t0, i) => top >= t0 - 1 && top < (tops[i + 1] ?? Infinity) - 1);
+    const from = rowAt(p._starts[page]);
+    const to = rowAt(card.offsetTop + card.offsetHeight - 1);
+    if (from < 0 || to < from) return undefined;
+    const own = trackList(p._config?.row_heights).map(String);
+    const isPx = (i: number) => /^\d*\.?\d+px$/.test(own[i] ?? "");
+    let px = 0;
+    let fixed = 0;
+    for (let i = from; i <= to; i++) (isPx(i) ? (px += tracks[i]) : (fixed += tracks[i]));
+    const room = p._pageH - fixed - (to - from) * gap;
+    const f = room / px;
+    if (!px || f >= 1 || f < 0.6) return undefined;
+    const next = tracks.map((h, i) => own[i] ?? `${Math.round(h)}px`);
+    for (let i = from; i <= to; i++) if (isPx(i)) next[i] = `${Math.floor(tracks[i] * f)}px`;
+    // only as many tracks as were set (the rest stay automatic)
+    return next.slice(0, Math.max(own.length, to + 1)).join(" ");
+  }
+
+  /** Fits the added card on its page: the panel's rows there a little lower. */
+  private _fitPage() {
+    const a = this._pageAsk;
+    this._pageAsk = undefined;
+    if (!a?.rows) return;
+    const path = a.list.slice(0, -1);
+    const panel = get(this._config, path) as Cfg | undefined;
+    if (!panel) return;
+    this._set(this._with(path, { ...panel, row_heights: a.rows }));
   }
 
   /* ── preview ───────────────────────────────────────────────────────────── */
@@ -1218,6 +1323,7 @@ export class GlassStudio extends LitElement {
       const pop = this._popOfSel(this._sel);
       if (pop && pop !== this._popOpen) this._showPopup(pop);
       else if (!pop && this._popOpen && this._sel.length) this._closePopup();
+      this._showRoomOf(this._sel);
       this._revealSel();
     } else requestAnimationFrame(() => this._placeSelBox());
     this._fitAddPop();
@@ -1269,6 +1375,27 @@ export class GlassStudio extends LitElement {
       },
       ...(clip ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => paste(list, i + 1) }] : []),
       ...(clip && k ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => paste([...path, k.key]) }] : []),
+      // in a paged panel: this card starts a page of its own (or not any more)
+      ...((() => {
+        const parent = get(this._config, list.slice(0, -1)) as Cfg | undefined;
+        return parent && (configForMode(parent as any, preview.mode) as Cfg | null)?.pages;
+      })()
+        ? [
+            {
+              icon: "mdi:format-page-break",
+              label: card.view_layout?.page_break ? "Don't start a new page here" : "Start a new page here",
+              run: () => {
+                const vl = { ...(card.view_layout ?? {}) };
+                if (vl.page_break) delete vl.page_break;
+                else vl.page_break = true;
+                const next = { ...card };
+                if (Object.keys(vl).length) next.view_layout = vl;
+                else delete next.view_layout;
+                this._set(this._with(path, next));
+              },
+            },
+          ]
+        : []),
       { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: remove, danger: true },
     ];
   }
@@ -1736,9 +1863,124 @@ export class GlassStudio extends LitElement {
     this._autoScroll(undefined);
   };
 
+  /** The rooms a dock (or tabs) of the dashboard picks in `group`: their names and icons, in its order. */
+  private _roomNames(group: string): { id: string; name: string; icon?: string }[] {
+    const out: { id: string; name: string; icon?: string }[] = [];
+    const walk = (o: any) => {
+      if (!o || typeof o !== "object") return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (o.group === group && Array.isArray(o.items))
+        for (const it of o.items) if (it?.id !== undefined && !out.some((r) => r.id === String(it.id))) out.push({ id: String(it.id), name: it.name ?? String(it.id), icon: it.icon });
+      Object.values(o).forEach(walk);
+    };
+    walk(this._config);
+    return out;
+  }
+
+  /** The preview's paged panel showing `list` (its cards): which page each card is on – the room shown only. */
+  private _pgCache = new WeakMap<Cfg[], Map<Cfg, number> | null>();
+  private _pagesOf(list: Cfg[]): Map<Cfg, number> | undefined {
+    const hit = this._pgCache.get(list);
+    if (hit !== undefined) return hit ?? undefined;
+    const res = this._pagesFound(list);
+    this._pgCache.set(list, res ?? null);
+    return res;
+  }
+  private _pagesFound(list: Cfg[]): Map<Cfg, number> | undefined {
+    const root = this._dash?.shadowRoot;
+    if (!root) return undefined;
+    const panels: any[] = [];
+    const walk = (r: ShadowRoot | Element, d: number) => {
+      for (const el of r.querySelectorAll<HTMLElement>("*")) {
+        if (el.localName === "glass-panel" && (el as any)._paged) panels.push(el);
+        if (el.shadowRoot && d < 8) walk(el.shadowRoot, d + 1);
+      }
+    };
+    walk(root, 0);
+    const json = JSON.stringify(list);
+    const p = panels.find((x) => x._config?.cards === list || JSON.stringify(x._config?.cards) === json);
+    const starts: number[] | undefined = p?._starts;
+    if (!p || !starts || starts.length < 2) return undefined;
+    const out = new Map<Cfg, number>();
+    const used = new Set<Cfg>();
+    for (const el of p._children as HTMLElement[]) {
+      if (!el.isConnected || !el.offsetHeight) continue;
+      const raw = cardSource.get(el) as Cfg | undefined;
+      const rj = raw && JSON.stringify(raw);
+      const c = list.find((x) => !used.has(x) && (x === raw || JSON.stringify(x) === rj));
+      if (!c) continue;
+      used.add(c);
+      let page = 0;
+      while (page + 1 < starts.length && el.offsetTop >= starts[page + 1]) page++;
+      out.set(c, page);
+    }
+    return out;
+  }
+
+  /** A picked card of another room (or page): the preview switches to it. */
+  private _showRoomOf(path: Path) {
+    for (let i = path.length; i > 0; i--) {
+      const r = roomOf(get(this._config, path.slice(0, i)) as Cfg | undefined);
+      if (r && getSelected(r.group) !== r.id) setSelected(r.group, r.id);
+    }
+    // its page, once the room is laid out
+    const card = get(this._config, path) as Cfg | undefined;
+    const list = get(this._config, path.slice(0, -1)) as Cfg[] | undefined;
+    if (!card || !Array.isArray(list)) return;
+    setTimeout(() => {
+      // laid out anew since (a card just added): not what was found before
+      this._pgCache = new WeakMap();
+      const page = this._pagesOf(list)?.get(card);
+      if (page !== undefined && this._dash) goPage(pageScope(this._dash), page);
+    }, 650);
+  }
+
   private _tree() {
-    const nodes = (list: Cfg[], path: Path, depth: number, only?: (c: Cfg) => boolean): unknown[] =>
-      list.map((c, i) => {
+    const nodes = (list: Cfg[], path: Path, depth: number, only?: (c: Cfg) => boolean): unknown[] => {
+      // cards shown by a dock's room (visibility: select): grouped by room – and by page in the room shown
+      const rooms = list.map((c) => roomOf(c));
+      const group = rooms.find(Boolean)?.group;
+      if (!only && group && rooms.filter((r) => r?.group === group).length >= 2) {
+        const names = this._roomNames(group);
+        const ids = [...new Set(rooms.filter((r) => r?.group === group).map((r) => r!.id))].sort((a, b) => {
+          const ia = names.findIndex((n) => n.id === a);
+          const ib = names.findIndex((n) => n.id === b);
+          return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+        });
+        const shown = getSelected(group) ?? names[0]?.id;
+        const pages = this._pagesOf(list);
+        const rest = list.filter((_, i) => rooms[i]?.group !== group);
+        return [
+          ...ids.map((id) => {
+            const meta = names.find((n) => n.id === id);
+            const items = list.filter((_, i) => rooms[i]?.group === group && rooms[i]!.id === id);
+            const key = `${JSON.stringify(path)}#${group}:${id}`;
+            const on = id === shown;
+            const byPage = on && pages ? [...new Set(items.map((c) => pages.get(c) ?? 0))].sort((a, b) => a - b) : [];
+            return html`<div class="branch room">
+              <div class="node group ${on ? "shown" : ""}" style="--depth:${depth}" @click=${() => setSelected(group, id)} title=${t("Show it in the preview")}>
+                ${this._twisty(key)}
+                <ha-icon .icon=${meta?.icon ?? "mdi:door"}></ha-icon>
+                <span class="label"><b>${meta?.name ?? id}</b><small>${items.length} ${t(items.length === 1 ? "card" : "cards")}</small></span>
+                ${on ? html`<span class="badge">${t("Shown")}</span>` : nothing}
+              </div>
+              ${this._isOpen(key)
+                ? byPage.length > 1
+                  ? byPage.map(
+                      (pg) => html`<div class="node group page" style="--depth:${depth + 1}" @click=${() => this._dash && goPage(pageScope(this._dash), pg)}>
+                          <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
+                          <span class="label"><b>${t("Page")} ${pg + 1}</b></span>
+                        </div>
+                        ${nodes(list, path, depth + 2, (c) => items.includes(c) && (pages!.get(c) ?? 0) === pg)}`,
+                    )
+                  : nodes(list, path, depth + 1, (c) => items.includes(c))
+                : nothing}
+            </div>`;
+          }),
+          ...(rest.length ? nodes(list, path, depth, (c) => rest.includes(c)) : []),
+        ];
+      }
+      return list.map((c, i) => {
         if (only && !only(c)) return nothing;
         const p = [...path, i];
         const d = describeCard(c);
@@ -1751,6 +1993,7 @@ export class GlassStudio extends LitElement {
           ${k && this._isOpen(fold!) ? nodes(k.list, [...p, k.key], depth + 1) : nothing}
         </div>`;
       });
+    };
     return html`<div class="tree">
       ${this._row(t("Dashboard"), t("Layout, look, sizes"), "mdi:view-dashboard-outline", [], 0)}
       ${this._areas().map((a) => {
@@ -3201,8 +3444,14 @@ export class GlassStudio extends LitElement {
     window.addEventListener("keyup", this._onSpace, true);
     window.addEventListener("blur", this._onBlur);
     window.addEventListener("glass-preview-dark", this._onPreviewDark);
+    // the rooms and pages in the tree follow what the preview shows
+    const again = () => ((this._pgCache = new WeakMap()), this.requestUpdate());
+    this._unRooms = onAnySelected(again);
+    this._unPages = onPages(again);
     this._syncDemo();
   }
+  private _unRooms?: () => void;
+  private _unPages?: () => void;
 
   override disconnectedCallback() {
     super.disconnectedCallback();
@@ -3216,6 +3465,8 @@ export class GlassStudio extends LitElement {
     window.removeEventListener("keyup", this._onSpace, true);
     window.removeEventListener("blur", this._onBlur);
     window.removeEventListener("glass-preview-dark", this._onPreviewDark);
+    this._unRooms?.();
+    this._unPages?.();
     this._autoScroll(undefined);
     this._syncDemo();
   }
@@ -3346,6 +3597,22 @@ export class GlassStudio extends LitElement {
             <ha-icon .icon=${this._notice.kind === "ok" ? "mdi:check-circle-outline" : this._notice.kind === "warn" ? "mdi:information-outline" : "mdi:alert-circle-outline"}></ha-icon>
             <span>${this._notice.text}</span>
             <button class="icon small" title=${t("Close")} @click=${() => (this._notice = undefined)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
+          </div>`
+        : nothing}
+      ${this._pageAsk
+        ? html`<div class="notice warn">
+            <ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
+            <span
+              >${this._pageAsk.text}<small
+                >${this._pageAsk.rows
+                  ? `${t("Fitting it makes the panel's rows lower")} (${this._pageAsk.rows}) – ${t("in every room of the panel.")}`
+                  : t("Lower rows wouldn't make room for it on that page.")}</small
+              ></span
+            >
+            ${this._pageAsk.rows
+              ? html`<button class="done" @click=${() => this._fitPage()}>${t("Fit it on page")} ${this._pageAsk.page + 1}</button>`
+              : nothing}
+            <button class="quiet" @click=${() => (this._pageAsk = undefined)}>${t("Leave it on the next page")}</button>
           </div>`
         : nothing}
       ${this._demoBars()}
@@ -4241,6 +4508,19 @@ export class GlassStudio extends LitElement {
     /* over the row's right end, so they take no room from the label while hidden */
     .node {
       position: relative;
+    }
+    /* a dock's room (and its pages) in the tree: a heading, not a card */
+    .node.group {
+      cursor: pointer;
+    }
+    .node.group b {
+      font-weight: 600;
+    }
+    .node.group.page {
+      opacity: 0.75;
+    }
+    .node.group.page b {
+      font-weight: 500;
     }
     .node .rowtools {
       position: absolute;

@@ -1,5 +1,5 @@
 import { tr } from "../i18n";
-import { css, html, nothing } from "lit";
+import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
@@ -9,11 +9,13 @@ import { alarmsSpec } from "../editor/specs";
 import { haptic } from "../core/actions";
 import { surface } from "../core/styles";
 import { cssColor } from "../core/colors";
-import { materials, matTint, type Material } from "../core/materials";
+import { liqPart, materials, matTint, type Material } from "../core/materials";
+import { UnderCanvas, surfaceColor, resolveColor } from "../core/under-canvas";
+import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { ALARMS_PARTS } from "../core/card-parts";
 import { isDark, language } from "../core/settings";
 import { openAlarmEditor, readDraft, type Draft } from "../core/alarm-editor";
-import type { SheetHandle } from "../core/sheet";
+import { openSheet, type SheetHandle } from "../core/sheet";
 import {
   clockParts,
   dayName,
@@ -67,6 +69,8 @@ interface AlarmsConfig extends BaseCardConfig {
   skip_calendars?: string[];
   /** the speakers offered (default: every media player) */
   players?: string[];
+  /** only the alarms that ring on one of these speakers (a bedroom's card: its own alarms) – default all */
+  only_players?: string[];
   /** sounds offered beside the cards' own melody: { name, url } */
   sounds?: { name: string; url: string }[];
   /** the wheels' minutes: every 1 (default), 5, 10, 15 or 30 */
@@ -77,6 +81,10 @@ interface AlarmsConfig extends BaseCardConfig {
   layout?: "list" | "carousel";
   /** when the soonest alarm rings, above the list – "Alarm in 3 days" (default shown) */
   show_next?: boolean;
+  /** where it says so: centred under the title (default), or as the heading, on the + button's row, aligned left */
+  next_place?: "below" | "head";
+  /** a tap on the card – not on its + or an alarm – opens the alarms in the side panel from the right */
+  tap_opens_panel?: boolean;
   /** the + button: its material (default a faint tint) and a tint over it */
   add_glass?: Material;
   add_color?: string;
@@ -130,6 +138,38 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     super();
     // glass: liquid – the real liquid glass over the card (WebGL / SVG lens), as the other cards
     new LiquidController(this, ".frame");
+    // the alarms' switches: liquid glass over the card – its colour and the list's, painted into a hidden canvas
+    this._glass = new LiquidController(this, ".sw.liq", undefined, undefined, () => this._under.canvas);
+  }
+
+  private _glass: LiquidController;
+  private _under = new UnderCanvas();
+  private _painted = "";
+
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    requestAnimationFrame(() => this._paintUnder());
+  }
+
+  /** What the switches' glass bends: the card's colour, the list's faint band over it – painted once per size / look. */
+  private _paintUnder() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
+    if (!frame || !frame.querySelector(".sw.liq")) return;
+    const col = surfaceColor(frame);
+    const list = frame.querySelector<HTMLElement>(".list, .slides");
+    const band = list ? getComputedStyle(list).backgroundColor : "";
+    const lr = list?.getBoundingClientRect();
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${band}|${lr ? `${lr.top}|${lr.height}` : ""}`;
+    if (key === this._painted) return;
+    this._painted = key;
+    const extra = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
+      if (!lr || !band) return;
+      g.fillStyle = resolveColor(frame, band) ?? band;
+      g.beginPath();
+      g.roundRect((lr.left - box.left) * k, (lr.top - box.top) * k, lr.width * k, lr.height * k, 22 * k);
+      g.fill();
+    };
+    if (this._under.paint(frame, [col], [], extra)) this._glass.refresh();
   }
 
   private _sheet?: SheetHandle;
@@ -153,7 +193,39 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       this.requestUpdate();
     }
     this._sheet?.update();
+    if (this._panel) this._panel.card.hass = hass;
     void updateBlueprint(hass);
+  }
+
+  private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
+  /** The card whose side panel this list lies in: it opens the alarm editor (the panel closes as the editor opens – only one window at a time – and would take an editor of its own card with it). */
+  private _owner?: GlassAlarms;
+
+  /** tap_opens_panel: a tap on the card, off its + and its alarms, opens them in the side panel. */
+  private _cardTap(e: Event) {
+    const c = this._config;
+    if (!c?.tap_opens_panel || !this._hass || this._panel) return;
+    const hit = e.composedPath().some((el) => el instanceof HTMLElement && el.matches(".add, .alarm, .gsw, .dots, .empty"));
+    if (hit) return;
+    haptic("light");
+    // the same alarms, as a list under the soonest one; no glass of its own – the panel is its glass – and the panel's ink
+    const card = document.createElement("glass-alarms") as GlassAlarms;
+    card.setConfig({ ...c, tap_opens_panel: false, next_place: "below", layout: "list", title: undefined, view_layout: undefined } as AlarmsConfig);
+    card.setAttribute("glass-inherited", "");
+    card.setAttribute("glass", "none");
+    card.style.setProperty("--g-text", "inherit");
+    card.style.setProperty("--g-text-2", "inherit");
+    card.hass = this._hass;
+    card._owner = this;
+    const sheet = openSheet({
+      title: c.title || tr("Alarms"),
+      side: true,
+      host: this,
+      dark: this.nightNow(),
+      render: () => html`${card}`,
+      onClose: () => (this._panel = undefined),
+    });
+    this._panel = { sheet, card };
   }
   private _key = "";
 
@@ -166,6 +238,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     super.disconnectedCallback();
     clearInterval(this._tick);
     this._sheet?.close();
+    this._panel?.sheet.close();
   }
 
   /** Every alarm created in the cards (glass_alarm_<n>), in order. */
@@ -212,7 +285,8 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     };
   }
 
-  private _edit(a: AlarmHelpers & { created?: number }) {
+  private _edit(a: AlarmHelpers & { created?: number }): void {
+    if (this._owner) return void this._owner._edit(a);
     const hass = this._hass;
     if (!hass) return;
     haptic("light");
@@ -228,7 +302,8 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
   }
 
   /** + : a new alarm in the editor; Done creates its helpers and automation. */
-  private _add() {
+  private _add(): void {
+    if (this._owner) return void this._owner._add();
     const hass = this._hass;
     if (!hass || this._busy) return;
     haptic("light");
@@ -284,45 +359,65 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     if (!c || !hass) return nothing;
     const admin = !!hass.user?.is_admin;
     const hol = daysOff(hass, c.skip_calendars, () => this.requestUpdate());
-    const rows: Row[] = this._alarms().map((a) => {
-      const on = this._on(a);
-      const t = timeOf(hass, a.entity);
-      const days = a.days ? parseDays(hass.states[a.days]?.state) : new Set(WEEK);
-      const skipping = !!hol && (!a.skip_holidays || hass.states[a.skip_holidays]?.state === "on");
-      // the next ring as if it were on: a switched-off once alarm still shows its date
-      const next = nextRing(t, true, days, skipping ? hol : undefined);
-      return { a, on, t, days, next: on ? next : undefined, date: next?.at, skipped: on ? next?.skipped?.name : undefined, dayOff: on ? next?.dayOff : undefined };
-    });
+    const only = c.only_players?.length ? new Set(c.only_players) : undefined;
+    const mine = (a: AlarmHelpers) => !only || (!!a.player && readDraft(hass, a).players.some((p) => only.has(p)));
+    const rows: Row[] = this._alarms()
+      .filter(mine)
+      .map((a) => {
+        const on = this._on(a);
+        const t = timeOf(hass, a.entity);
+        const days = a.days ? parseDays(hass.states[a.days]?.state) : new Set(WEEK);
+        const skipping = !!hol && (!a.skip_holidays || hass.states[a.skip_holidays]?.state === "on");
+        // the next ring as if it were on: a switched-off once alarm still shows its date
+        const next = nextRing(t, true, days, skipping ? hol : undefined);
+        return { a, on, t, days, next: on ? next : undefined, date: next?.at, skipped: on ? next?.skipped?.name : undefined, dayOff: on ? next?.dayOff : undefined };
+      });
     const top = this._soonest(rows);
     const carousel = c.layout === "carousel" && rows.length > 1;
     const addMat = matPart(c.add_glass, c.add_color, "flat");
     const listMat = matPart(c.list_glass, c.list_color, "flat");
     const add = admin
-      ? html`<button class="add ${addMat?.cls ?? ""}" style=${addMat?.style ?? ""} title=${tr("New alarm")} aria-label=${tr("New alarm")} @click=${() => this._add()}><ha-icon .icon=${"mdi:plus"}></ha-icon></button>`
+      ? html`<button class="add ${addMat?.cls ?? ""}" style=${addMat?.style ?? ""} title=${tr("New alarm")} aria-label=${tr("New alarm")} @click=${() => this._add()}>
+          <ha-icon .icon=${"mdi:plus"}></ha-icon>
+        </button>`
       : nothing;
     const on = cssColor(c.active_color ?? "blue") ?? "transparent";
-    const vars = `--c-on:${on};--c-sw:${(has(c.switch_color) && cssColor(c.switch_color)) || on};--c-days:${(has(c.days_color) && cssColor(c.days_color)) || on}`;
-    return html`<div class="frame surface ${carousel ? "carousel" : ""}" style=${vars}>
-      <div class="head">
-        ${c.title ? html`<span class="title">${c.title}</span>` : html`<span class="title"></span>`}
-        ${add}
-      </div>
-      ${c.show_next === false
-        ? nothing
-        : html`<div class="soon">
-            <div class="soon-head">${top.head}</div>
-            <!-- always there, empty or not: switching alarms off never changes the card's height -->
-            <div class="soon-sub">${top.sub || "\u00a0"}</div>
-          </div>`}
-      ${rows.length
-        ? carousel
-          ? html`<div class="slides ${listMat?.cls ?? ""}" style=${listMat?.style ?? ""} @scroll=${(e: Event) => this._onSlide(e)}>${rows.map((r) => html`<div class="slide">${this._row(r)}</div>`)}</div>
-              <div class="dots">${rows.map((_, i) => html`<i class=${i === this._slide ? "cur" : ""} @click=${() => this._goSlide(i)}></i>`)}</div>`
-          : html`<div class="list ${listMat?.cls ?? ""}" style=${listMat?.style ?? ""}>${rows.map((r) => this._row(r))}</div>`
-        : html`<div class="empty">
-            <ha-icon .icon=${"mdi:alarm-plus"}></ha-icon>
-            <span>${admin ? tr("Add an alarm with +") : tr("No alarms yet")}</span>
-          </div>`}
+    const vars = `--c-on:${on};--c-sw:${(has(c.switch_color) && cssColor(c.switch_color)) || `var(--glass-accent, ${on})`};--c-days:${(has(c.days_color) && cssColor(c.days_color)) || on}`;
+    return html`<div class="frame surface ${carousel ? "carousel" : ""} ${c.tap_opens_panel ? "taps" : ""}" style=${vars} @click=${(e: Event) => this._cardTap(e)}>
+      ${this._under.canvas}
+      ${
+        c.show_next !== false && c.next_place === "head"
+          ? html`<div class="head soon-in">
+              <div class="soon left">
+                <div class="soon-head">${top.head}</div>
+                <div class="soon-sub">${top.sub || "\u00a0"}</div>
+              </div>
+              ${add}
+            </div>`
+          : html`<div class="head">${c.title ? html`<span class="title">${c.title}</span>` : html`<span class="title"></span>`} ${add}</div>`
+      }
+      ${
+        c.show_next === false || c.next_place === "head"
+          ? nothing
+          : html`<div class="soon">
+              <div class="soon-head">${top.head}</div>
+              <!-- always there, empty or not: switching alarms off never changes the card's height -->
+              <div class="soon-sub">${top.sub || "\u00a0"}</div>
+            </div>`
+      }
+      ${
+        rows.length
+          ? carousel
+            ? html`<div class="slides ${listMat?.cls ?? ""}" style=${listMat?.style ?? ""} @scroll=${(e: Event) => this._onSlide(e)}>
+                  ${rows.map((r) => html`<div class="slide">${this._row(r)}</div>`)}
+                </div>
+                <div class="dots">${rows.map((_, i) => html`<i class=${i === this._slide ? "cur" : ""} @click=${() => this._goSlide(i)}></i>`)}</div>`
+            : html`<div class="list ${listMat?.cls ?? ""}" style=${listMat?.style ?? ""}>${rows.map((r) => this._row(r))}</div>`
+          : html`<div class="empty">
+              <ha-icon .icon=${"mdi:alarm-plus"}></ha-icon>
+              <span>${admin ? tr("Add an alarm with +") : tr("No alarms yet")}</span>
+            </div>`
+      }
     </div>`;
   }
 
@@ -335,32 +430,45 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     const d = a.player || a.sound ? readDraft(hass, a) : undefined;
     const where = a.player ? (d!.players.length ? d!.players.map((id) => hass.states[id]?.attributes.friendly_name ?? id).join(", ") : tr("No speaker")) : "";
     const lang = language(hass);
-    return html`<div class="alarm ${on ? "on" : ""} ${name ? "" : "noname"}" role="button" tabindex="0" @click=${() => this._edit(a)} @keydown=${(e: KeyboardEvent) => e.key === "Enter" && this._edit(a)}>
+    return html`<div
+      class="alarm ${on ? "on" : ""} ${name ? "" : "noname"}"
+      role="button"
+      tabindex="0"
+      @click=${() => this._edit(a)}
+      @keydown=${(e: KeyboardEvent) => e.key === "Enter" && this._edit(a)}
+    >
       <div class="txt">
         ${name ? html`<div class="aname">${name}</div>` : nothing}
         <div class="clock"><span class="time">${clock.time}</span>${clock.ap ? html`<span class="ap">${clock.ap}</span>` : nothing}</div>
         <div class="when">
-          ${days
-            ? html`<span class="week" aria-label=${repeatText(hass, days)}
-                >${weekOrder(hass).map((x) => html`<b class=${days.has(x) ? "lit" : ""} title=${dayName(hass, x, "long")}>${dayName(hass, x, "narrow")}</b>`)}</span
-              >`
-            : html`<span class="date">${r.date ? new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "numeric" }).format(r.date) : tr("Once")}</span>`}
-          ${r.skipped || r.dayOff
-            ? html`<span class="skip" title=${r.skipped ? tr("{name} skipped", { name: r.skipped }) : tr("{name}: rings as on a weekend", { name: r.dayOff! })}><ha-icon .icon=${"mdi:calendar-star"}></ha-icon></span>`
-            : nothing}
+          ${
+            days
+              ? html`<span class="week" aria-label=${repeatText(hass, days)}
+                  >${weekOrder(hass).map((x) => html`<b class=${days.has(x) ? "lit" : ""} title=${dayName(hass, x, "long")}>${dayName(hass, x, "narrow")}</b>`)}</span
+                >`
+              : html`<span class="date">${r.date ? new Intl.DateTimeFormat(lang, { weekday: "short", day: "numeric", month: "numeric" }).format(r.date) : tr("Once")}</span>`
+          }
+          ${
+            r.skipped || r.dayOff
+              ? html`<span class="skip" title=${r.skipped ? tr("{name} skipped", { name: r.skipped }) : tr("{name}: rings as on a weekend", { name: r.dayOff! })}
+                  ><ha-icon .icon=${"mdi:calendar-star"}></ha-icon
+                ></span>`
+              : nothing
+          }
         </div>
-        ${where
-          ? html`<div class="where"><ha-icon .icon=${"mdi:speaker"}></ha-icon><span>${where}${a.sound ? ` · ${soundName(d!.sound)}` : ""}</span></div>`
-          : nothing}
+        ${where ? html`<div class="where"><ha-icon .icon=${"mdi:speaker"}></ha-icon><span>${where}${a.sound ? ` · ${soundName(d!.sound)}` : ""}</span></div>` : nothing}
       </div>
-      ${a.switch
-        ? html`<button class="sw ${on ? "on" : ""} ${this._swMat?.cls ?? ""}" style=${this._swMat?.style ?? ""} role="switch" aria-checked=${on} aria-label=${on ? tr("Turn off") : tr("Turn on")} @click=${(e: Event) => this._toggle(a, e)}></button>`
-        : nothing}
+      ${
+        a.switch
+          ? glassSwitch({ on, mat: this._swMat, label: on ? tr("Turn off") : tr("Turn on"), extra: "sw", onClick: (e) => this._toggle(a, e), onSettled: () => this._glass.refresh() })
+          : nothing
+      }
     </div>`;
   }
 
-  private get _swMat() {
-    return matPart(this._config.switch_glass, undefined, "flat");
+  /** The switch: liquid glass as the other cards' switches (default), or its own material. */
+  private get _swMat(): { cls: string; style: string } {
+    return liqPart(this._config.switch_glass, this._config.switch_color);
   }
 
   /** The carousel: the alarm in view, by the scroll. */
@@ -381,7 +489,16 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
   static override styles = [
     GlassElement.styles,
     surface,
+    glassSwitchStyles,
     css`
+      /* tap_opens_panel: the card opens its alarms from the right */
+      .frame.taps {
+        cursor: pointer;
+      }
+      /* the switches on: switch_color, else the dashboard's accent, else the alarms' colour */
+      .frame {
+        --gsw-on: var(--c-sw);
+      }
       :host {
         display: block;
         min-width: 0;
@@ -439,6 +556,24 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       .soon {
         text-align: center;
         padding: 0 8px 6px;
+      }
+      /* next_place: head – the soonest alarm as the heading, beside the + button */
+      .head.soon-in {
+        align-items: flex-start;
+        margin-bottom: 6px;
+        padding: 2px 2px 0 6px;
+      }
+      .soon.left {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        padding: 0;
+      }
+      .soon.left .soon-head {
+        font-size: clamp(18px, 6cqi, 24px);
+      }
+      .soon.left .soon-sub {
+        margin-top: 2px;
       }
       /* one line each, whatever they say: the card keeps its height when alarms go off */
       .soon-head,
@@ -580,45 +715,13 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
         /* the speaker glyph sits inset in its box: back to the line the name, time and days start on */
         margin-left: -3px;
       }
-      .sw {
-        position: relative;
-        flex: none;
-        width: 50px;
-        height: 30px;
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--g-text) 18%, transparent);
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-        transition: background 0.2s ease;
-      }
-      .sw::after {
-        content: "";
-        position: absolute;
-        top: 3px;
-        left: 3px;
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-        transition: transform 0.2s ease;
-      }
-      .sw.on {
-        background: var(--c-sw);
-      }
       /* own materials: the shape stays */
-      .add.mat,
-      .sw.mat {
+      .add.mat {
         border-radius: 999px;
       }
       .list.mat,
       .slides.mat {
         border-radius: 22px;
-      }
-      .sw.on::after {
-        transform: translateX(20px);
       }
       /* layout: carousel – one alarm at a time, the others a swipe away */
       .slides {
@@ -701,12 +804,18 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
           width: 42px;
           height: 26px;
         }
-        .sw::after {
+        .sw i {
           width: 20px;
           height: 20px;
         }
-        .sw.on::after {
+        .sw.on i {
           transform: translateX(16px);
+        }
+        .sw.on .io {
+          left: 8px;
+        }
+        .sw:not(.on) .io {
+          right: 7px;
         }
         .soon-head {
           font-size: 18px;

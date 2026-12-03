@@ -71,4 +71,6 @@ export interface ChildLayout {
   shadow_css?: string;
   /** A tap anywhere on the card picks `id` in `group` – panel cards show for it (visibility `condition: select`). */
   select?: { group: string; id: string };
+  /** In a paged panel (pages: true): this card starts a new page. */
+  page_break?: boolean;
 }
