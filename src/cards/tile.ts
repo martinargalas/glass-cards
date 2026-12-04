@@ -682,7 +682,7 @@ class GlassTile extends GlassElement<TileConfig> {
   /** A panel to open: a card of the tile's own (`panel`), or a light's controls (brightness, temperature, colour, its scenes). */
   /** the sidebar's lists set on the tile: a device panel of them (unless a card of its own is set) */
   protected override validateConfig(c: TileConfig): TileConfig {
-    const keys = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"] as const;
+    const keys = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers", "footer"] as const;
     // a row of a template without its entity yet doesn't count
     const real = (x: unknown) => typeof x === "string" || !!(x as { entity?: string })?.entity || !!(x as { action?: unknown })?.action;
     const cards = (c as { sidebar_cards?: BaseCardConfig[] }).sidebar_cards ?? [];
@@ -702,6 +702,11 @@ class GlassTile extends GlassElement<TileConfig> {
   }
 
   private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
+
+  /** open-sidebar / the URL's #panel_id: its panel. */
+  override showSidebar() {
+    if (this._hasPanel()) this._openPanel();
+  }
 
   /** Opens the panel from the right: the light's whole settings (core/light-panel), kept in step with the states. */
   private _openPanel() {
@@ -745,7 +750,7 @@ class GlassTile extends GlassElement<TileConfig> {
       dark: this.nightNow(),
       accent: this._color || undefined,
       render: () => html`${card}`,
-      onClose: () => (this._panel = undefined),
+      onClose: () => ((this._panel = undefined), this.sidebarClosed()),
     });
     this._panel = { sheet, card };
   }

@@ -39,6 +39,7 @@ import "./cards/media";
 import "./cards/period-bar";
 import "./cards/chart";
 import "./cards/popup-header";
+import "./cards/popup";
 import "./cards/appliance";
 import "./cards/tabs";
 import "./cards/room-map";

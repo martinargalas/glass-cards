@@ -2,7 +2,7 @@
 
 `custom:glass-dock`
 
-An icon bar floating at the bottom, on one capsule of liquid glass – like the macOS Dock. Its buttons switch the dashboard's pages, or open Bubble Card pop-ups by their `#link`. The current one is lit.
+An icon bar floating at the bottom, on one capsule of liquid glass – like the macOS Dock. Its buttons switch the dashboard's pages, or open pop-ups by their `#link` – [glass pop-ups](popup.md) or Bubble Card's. The current one is lit.
 
 ![Dock](../images/cards/dock.webp)
 
@@ -58,11 +58,11 @@ With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the ro
 
 ## Tips
 
-- `scroll: true` – full width, swiped sideways when the buttons don't fit (phones).
-- `fade: true` – what scrolls under the dock dissolves into the wallpaper.
+- `scroll: true` – full width, swiped sideways when the buttons don't fit (phones). Only at the bottom.
+- `fade: true` – what scrolls under the dock dissolves into the wallpaper. Only at the bottom.
 - `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
 - `bare: true` – icons only, no capsule.
-- `inline: true` – in a panel instead of floating (e.g. in the side column), `columns` per row.
+- `inline: true` (or `side: inline`, as the editor writes it) – in a panel instead of floating (e.g. in the side column), `columns` per row.
 - The buttons that aren't open take their colour from the wallpaper behind each of them – dark over a light part, white over a dark one – and follow it as the page scrolls. A colour of your own: `--glass-dock-icon` in the dashboard's or the theme's styles (`--glass-dock-ink-dark` / `--glass-dock-ink-light` tune the two automatic ones).
 
 ## Options
@@ -77,7 +77,7 @@ With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the ro
 | `indicator` | "pill" \| "light" \| "dot" | Open pop-up |
 | `labels` | boolean | the names beside the icons (at the bottom or inline; at the side they are tips) |
 | `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
-| `side` | "bottom" \| "left" \| "right" | at the screen's bottom (default), or a column at its left or right edge |
+| `side` | "bottom" \| "left" \| "right" \| "inline" | at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) |
 | `align` | string | Alignment |
 | `bare` | boolean | Icons only (no capsule) |
 | `scroll` | boolean | Swipe sideways |

@@ -37,10 +37,38 @@ export interface SheetOptions {
   /** its own glass, as a card's background (liquid – the WebGL glass, dark-liquid, frosted, light,
    *  flat, solid, home, none); empty = its own dark or light glass */
   glass?: GlassMode | "";
+  /** its own glass (no glass picked): how much of its dark / light colour shows, 0–100 (74 / 80),
+   *  and how much it blurs what is behind it, px (30) – 0 and a blur: only the page, blurred */
+  opacity?: number;
+  blur?: number;
   /** a colour over its glass: a CSS colour, or a panel's tint ({ color: [r, g, b] | "#rrggbb", strength 0–100 }) */
   tint?: string | { color?: number[] | string; strength?: number };
   /** side: from the left edge instead of the right */
   left?: boolean;
+  /* a side panel's window (a card's sidebar – core/card-sidebar SidebarWindow) */
+  /** false: no title bar (its title and ×) */
+  header?: boolean;
+  /** false: the title without its × */
+  closeButton?: boolean;
+  /** false: the title scrolls away with the content */
+  headerSticky?: boolean;
+  /** CSS lengths: its width (400px), its distance from the screen's edges (12px), its corners (30px) */
+  width?: string;
+  inset?: string;
+  radius?: string;
+  /** auto: as tall as its content, at `position` (top | center | bottom); default the whole height */
+  height?: "full" | "auto";
+  position?: "top" | "center" | "bottom";
+  /** on a phone: bottom (the sheet from the bottom, default) | side | full (the whole screen) */
+  phoneMode?: "bottom" | "side" | "full";
+  /** behind it: dim (default) | blur | none – none and push leave the page usable */
+  scrim?: "dim" | "blur" | "none";
+  /** false: a tap beside it doesn't close it (with scrim none / push only true closes it) */
+  closeOutside?: boolean;
+  /** the dashboard moves aside for it (glass-sheet-push on window) */
+  push?: boolean;
+  /** closes after this many seconds untouched */
+  autoClose?: number;
   /** a panel coming in from the right edge (full height) instead of the dialog in the middle –
    *  a device's own controls next to the dashboard; on a phone still the sheet from the bottom.
    *  No buttons at the bottom unless `actions`: a × by its title, a tap beside it or Escape closes it */
@@ -50,6 +78,17 @@ export interface SheetOptions {
   inline?: boolean;
   /** a phone's sheet from the bottom (true) or not (false), whatever the window's width */
   phone?: boolean;
+  /** a pop-up (glass-popup): a panel from the bottom edge, `width` wide in the middle (the whole width on a phone),
+   *  from `top` down – its title bar as a side panel's */
+  popup?: boolean;
+  /** a pop-up's distance from the screen's top (a CSS length; 0 = from the top) */
+  top?: string;
+  /** drawn in this element (a dashboard's overlay) instead of the page's top layer: what is over it there – a dock –
+   *  stays over it, and it takes the room the dashboard keeps for its docks (--glass-pop-l / -r / -b) */
+  within?: HTMLElement;
+  /** within a dashboard, a tablet's or a computer's: over the dashboard's own box (its areas – beside its
+   *  docks, within its top and side edges), not the width and top distance it is given */
+  fit?: boolean;
 }
 
 /** The card's look the materials and texts draw from: copied onto the modal, which lives outside the card. */
@@ -78,6 +117,45 @@ export class GlassSheet extends LitElement {
   constructor() {
     super();
     this._open = false;
+    // a card inside closes it (action close-sidebar, a pop-up header's ×): handled here, not further
+    this.addEventListener("glass-sheet-close", (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      this.close();
+    });
+    // auto_close: any touch inside starts the count again
+    for (const t of ["pointerdown", "keydown", "wheel", "input"]) this.addEventListener(t, () => this._armAutoClose(), { passive: true });
+  }
+
+  /** The page stays usable beside it: no scrim to catch the taps, a non-modal dialog. */
+  private get _free() {
+    const o = this.opts;
+    return !o.inline && !!o.side && (o.scrim === "none" || !!o.push);
+  }
+
+  private _autoTimer?: number;
+  private _armAutoClose() {
+    clearTimeout(this._autoTimer);
+    const s = this.opts?.autoClose;
+    if (s && !this.opts.inline && this.isConnected) this._autoTimer = window.setTimeout(() => this.close(), s * 1000);
+  }
+
+  /** With the page usable: a tap outside closes it only when asked to (close_outside: true). */
+  private _onOutside = (e: PointerEvent) => {
+    if (!this._free || this.opts.closeOutside !== true || performance.now() - this._bornAt < 400) return;
+    const sheet = this.renderRoot.querySelector(".sheet");
+    if (sheet && !e.composedPath().includes(sheet)) this.close();
+  };
+
+  /** push: tells the dashboard how much room to leave on which side (0: none). */
+  private _push(on: boolean) {
+    const o = this.opts;
+    if (!o.push || o.inline || !o.side || window.innerWidth < PHONE) return;
+    const sheet = this.renderRoot.querySelector<HTMLElement>(".sheet");
+    // where it comes to rest (its layout, not where it slides from now): its width and the gap on both sides
+    const inset = sheet ? parseFloat(getComputedStyle(sheet).getPropertyValue(o.left ? "left" : "right")) || 0 : 0;
+    const size = on && sheet ? Math.round(sheet.offsetWidth + 2 * inset) : 0;
+    window.dispatchEvent(new CustomEvent("glass-sheet-push", { detail: { side: o.left ? "left" : "right", size } }));
   }
 
   /** The host carries the glass as a card does: the surface styles and LiquidController read it. */
@@ -89,6 +167,8 @@ export class GlassSheet extends LitElement {
     this.setAttribute("standalone", "");
     this.toggleAttribute("dark", this.opts.dark !== false);
     this.toggleAttribute("inline", !!this.opts.inline);
+    this.toggleAttribute("within", !!this.opts.within);
+    this.toggleAttribute("fit", !!this.opts.within && !!this.opts.fit);
   }
 
   /** A colour as "r, g, b" (the shader's tint). */
@@ -105,12 +185,15 @@ export class GlassSheet extends LitElement {
     super.connectedCallback();
     window.addEventListener("keydown", this._onKey);
     window.addEventListener("resize", this._onResize);
+    window.addEventListener("pointerdown", this._onOutside, true);
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener("keydown", this._onKey);
     window.removeEventListener("resize", this._onResize);
+    window.removeEventListener("pointerdown", this._onOutside, true);
+    clearTimeout(this._autoTimer);
   }
 
   private _onResize = () => this.requestUpdate();
@@ -132,35 +215,61 @@ export class GlassSheet extends LitElement {
     // the top layer: nothing on the page – a dock at the bottom edge either – can cover it
     const d = this.renderRoot.querySelector("dialog");
     try {
-      if (!this.opts.inline) d?.showModal();
+      // the page usable beside it: a non-modal dialog (no top-layer trap)
+      // within a dashboard: not in the top layer – its docks stay over it
+      if (this.opts.within) d?.setAttribute("open", "");
+      else if (!this.opts.inline) {
+        if (this._free) d?.show();
+        else d?.showModal();
+      }
     } catch {
       d?.setAttribute("open", "");
     }
     // opened once it lies in the top layer, drawn closed: it slides / grows in from there
     // (opened sooner it would just appear in place)
-    requestAnimationFrame(() => requestAnimationFrame(() => (this._open = true)));
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        this._open = true;
+        this._push(true);
+        this._armAutoClose();
+      }),
+    );
   }
 
   private _onKey = (e: KeyboardEvent) => {
+    // a non-modal one has no dialog cancel: Escape closes it here
+    if (e.key === "Escape" && (this._free || this.opts.within)) return this.close();
     if (e.key === "Enter" && this.opts.onEnter && !(e.composedPath()[0] instanceof HTMLInputElement)) this.opts.onEnter();
   };
 
 
   /** When it opened: the click of the tap that opened it (a pointerup opens it, its click lands on the scrim a moment later) does not close it. */
   private _bornAt = performance.now();
-  private _scrimClick = () => performance.now() - this._bornAt > 400 && this.close();
+  private _scrimClick = () => this.opts.closeOutside !== false && performance.now() - this._bornAt > 400 && this.close();
 
   close() {
     if (!this.isConnected) return;
+    if (this._open) this._push(false);
+    clearTimeout(this._autoTimer);
     this._open = false;
     this.opts.onClose?.();
-    setTimeout(() => this.remove(), 240);
+    if (this.opts.popup && ![...openSheets].some((s) => s !== this && s.opts.popup && s._open)) lockPage(false);
+    setTimeout(() => (this.remove(), openSheets.delete(this)), 240);
   }
 
   override render() {
     const o = this.opts;
-    const phone = o.phone ?? window.innerWidth < PHONE;
-    const side = !!o.side && !phone;
+    const narrow = o.phone ?? window.innerWidth < PHONE;
+    const pop = !!o.popup;
+    // a phone: the sheet from the bottom, unless the side panel stays one there (phone: side / full)
+    const phone = !pop && narrow && !(o.side && (o.phoneMode === "side" || o.phoneMode === "full"));
+    const side = !!o.side && !phone && !pop;
+    const full = side && narrow && o.phoneMode === "full";
+    const auto = side && !full && o.height === "auto";
+    const geo = [o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
+    const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
+    const head = (side || pop) && o.header !== false ? html`<div class="title side-title">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span>${close}</div>` : nothing;
+    const sticky = o.headerSticky !== false;
     // Escape: the dialog's cancel – closed with the animation
     // its own glass (as a card's): see-through ones (no blur, none) get a deeper scrim
     const g = o.glass || "";
@@ -171,25 +280,29 @@ export class GlassSheet extends LitElement {
     const ta = pt ? pt.a : 0.35;
     const tintStyle = tint ? `--glass-panel-tint:${tint};--glass-panel-tint-a:${ta};--sheet-tint:rgba(${tint}, ${pt ? ta : 0.3});` : "";
     const sheet = html`<div
-        class="sheet ${phone ? "phone" : side ? `side${o.left ? " left" : ""}` : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
-        style="${this._look()};${o.accent ? `--accent:${o.accent};` : ""}${tintStyle}"
+        class="sheet ${pop ? `pop${narrow ? " narrow" : ""}` : phone ? "phone" : side ? `side${o.left ? " left" : ""}${full ? " full" : ""}${auto ? ` auto at-${o.position ?? "center"}` : ""}` : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
+        style="${this._look()};${o.accent ? `--accent:${o.accent};` : ""}${tintStyle}${geo}"
         tabindex="-1"
         autofocus
       >
         ${phone ? html`<i class="grip"></i>` : nothing}
-        ${side
-          ? html`<div class="title side-title">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span><button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button></div>`
-          : o.title
+        ${side || pop
+          ? sticky
+            ? head
+            : nothing
+          : o.title && o.header !== false
             ? html`<div class="title">${o.title}</div>`
             : nothing}
-        <div class="body" @scroll=${() => this._parts.refresh()}>${o.render()}</div>
-        ${o.side && !o.actions
+        <div class="body" @scroll=${() => this._parts.refresh()}>${(side || pop) && !sticky ? head : nothing}${o.render()}</div>
+        ${(o.side || pop) && !o.actions
           ? nothing
           : html`<div class="actions">${o.actions ? o.actions() : html`<button class="primary" @click=${() => this.close()}>${tr("Done")}</button>`}</div>`}
       </div>`;
     if (o.inline) return sheet;
-    return html`<dialog class="top" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
-      <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${this._scrimClick}></div>
+    return html`<dialog class="top ${this._free ? "free" : ""}" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
+      ${this._free
+        ? nothing
+        : html`<div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""} ${o.scrim === "blur" ? "blur" : ""} ${o.scrim === "none" ? "clear" : ""}" @click=${this._scrimClick}></div>`}
       ${sheet}
     </dialog>`;
   }
@@ -215,7 +328,17 @@ export class GlassSheet extends LitElement {
     }
     :host([inline]) .sheet.side {
       position: absolute;
-      width: min(400px, calc(100% - 24px));
+      width: min(var(--sb-w, 400px), calc(100% - 2 * var(--sb-inset, 12px)));
+    }
+    :host([inline]) .sheet.side.full {
+      width: 100%;
+    }
+    /* the page usable beside it: only the window takes the pointer */
+    dialog.top.free {
+      pointer-events: none;
+    }
+    dialog.top.free .sheet {
+      pointer-events: auto;
     }
     :host([inline]) .sheet.phone {
       max-height: 78%;
@@ -267,10 +390,10 @@ export class GlassSheet extends LitElement {
     }
     /* its own glass (no glass picked): dark, light by day */
     .sheet:not(.surface) {
-      background: rgba(36, 36, 40, 0.74);
+      background: rgba(36, 36, 40, var(--sheet-a, 0.74));
       border: 1px solid rgba(255, 255, 255, 0.16);
-      -webkit-backdrop-filter: blur(30px) saturate(170%);
-      backdrop-filter: blur(30px) saturate(170%);
+      -webkit-backdrop-filter: blur(var(--sheet-blur, 30px)) saturate(170%);
+      backdrop-filter: blur(var(--sheet-blur, 30px)) saturate(170%);
       box-shadow:
         0 24px 60px rgba(0, 0, 0, 0.35),
         inset 0 1px 1px rgba(255, 255, 255, 0.18);
@@ -283,7 +406,7 @@ export class GlassSheet extends LitElement {
     }
     /* its own glass by day (no material picked): light */
     .sheet.light:not(.surface) {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, var(--sheet-a, 0.8));
       border-color: rgba(255, 255, 255, 0.7);
     }
     /* a tablet: a dialog in the middle */
@@ -316,24 +439,146 @@ export class GlassSheet extends LitElement {
       /* fixed to the screen's right edge (absolute in the dialog's grid it first stood in the
          middle, so it seemed to come from there) */
       position: fixed;
-      top: 12px;
-      right: 12px;
-      bottom: 12px;
+      top: var(--sb-inset, 12px);
+      right: var(--sb-inset, 12px);
+      bottom: var(--sb-inset, 12px);
       left: auto;
       margin: 0;
-      width: min(400px, calc(100vw - 24px));
+      width: min(var(--sb-w, 400px), calc(100vw - 2 * var(--sb-inset, 12px)));
       padding: 18px 18px 18px;
-      border-radius: 30px;
-      transform: translateX(calc(100% + 24px));
+      border-radius: var(--sb-r, 30px);
+      transform: translateX(calc(100% + 2 * var(--sb-inset, 12px) + 12px));
       transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
     .sheet.side.left {
       right: auto;
-      left: 12px;
-      transform: translateX(calc(-100% - 24px));
+      left: var(--sb-inset, 12px);
+      transform: translateX(calc(-100% - 2 * var(--sb-inset, 12px) - 12px));
+    }
+    /* as tall as its content, at the top, in the middle or at the bottom of the screen */
+    .sheet.side.auto {
+      height: fit-content;
+      max-height: calc(100% - 2 * var(--sb-inset, 12px));
+    }
+    .sheet.side.auto.at-top {
+      margin: 0 0 auto;
+    }
+    .sheet.side.auto.at-center {
+      margin: auto 0;
+    }
+    .sheet.side.auto.at-bottom {
+      margin: auto 0 0;
+    }
+    /* a phone: the whole screen */
+    .sheet.side.full {
+      inset: 0;
+      width: 100%;
+      border-radius: 0;
+      padding-top: calc(18px + env(safe-area-inset-top));
+      padding-bottom: calc(18px + env(safe-area-inset-bottom));
+    }
+    .sheet.side.surface {
+      border-radius: var(--sb-r, 30px);
+    }
+    .sheet.side.full.surface {
+      border-radius: 0;
+    }
+    /* scrim: blur – the page behind blurred as well as dimmed */
+    .scrim.blur.open {
+      background: rgba(0, 0, 0, 0.2);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
     .sheet.side.left.open {
       transform: none;
+    }
+    /* scrim none on a modal one (a pop-up): nothing dims, a tap beside it still closes it */
+    .scrim.clear.open {
+      background: transparent;
+    }
+    /* a pop-up: from the bottom edge, in the middle, from its top distance down */
+    .sheet.pop {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      top: max(0px, var(--pop-top, 0px));
+      width: min(var(--sb-w, 540px), 100vw);
+      margin: 0;
+      padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+      border-radius: var(--sb-r, 30px) var(--sb-r, 30px) 0 0;
+      border-bottom: 0;
+      transform: translate(-50%, 100%);
+      transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .sheet.pop.surface {
+      border-radius: var(--sb-r, 30px) var(--sb-r, 30px) 0 0;
+    }
+    .sheet.pop.narrow {
+      width: 100vw;
+      top: max(env(safe-area-inset-top), var(--pop-top, 0px));
+    }
+    .sheet.pop.open {
+      transform: translate(-50%, 0);
+    }
+    /* within a dashboard: under its docks (z-index 5), beside its side docks, its content clear of the bottom one */
+    :host([within]) dialog.top {
+      z-index: 4;
+    }
+    :host([within]) .sheet.pop:not(.narrow) {
+      --pop-room: calc(100vw - var(--glass-pop-l, 0px) - var(--glass-pop-r, 0px));
+      left: calc(var(--glass-pop-l, 0px) + var(--pop-room) / 2);
+      width: min(var(--sb-w, 540px), var(--pop-room));
+    }
+    /* its bottom edge the dashboard's (--glass-pop-b: above the screen's), its lower corners rounded then too */
+    :host([within]) .sheet.pop {
+      --pop-b: var(--glass-pop-b, 0px);
+      bottom: var(--pop-b);
+      border-bottom-left-radius: min(var(--sb-r, 30px), calc(var(--pop-b) * 100));
+      border-bottom-right-radius: min(var(--sb-r, 30px), calc(var(--pop-b) * 100));
+      transform: translate(-50%, calc(100% + var(--pop-b)));
+    }
+    /* a pop-up scrolls without a scroll bar (a phone's, a tablet's – as Bubble Card's) */
+    .sheet.pop .body {
+      scrollbar-width: none;
+    }
+    .sheet.pop .body::-webkit-scrollbar {
+      display: none;
+    }
+    :host([within]) .sheet.pop.open {
+      transform: translate(-50%, 0);
+    }
+    /* fit: over the dashboard's box (--glass-area-t / -l / -r / -b: its distance from the screen's edges) */
+    :host([fit]) .sheet.pop:not(.narrow) {
+      top: var(--glass-area-t, 0px);
+      left: var(--glass-area-l, 0px);
+      bottom: var(--glass-area-b, 0px);
+      width: auto;
+      right: var(--glass-area-r, 0px);
+      /* the dashboard's panel's corners and edge (its own radius still wins) */
+      border-radius: var(--sb-r, var(--glass-area-radius, 30px));
+      --pop-pad: var(--glass-area-pad, 18px);
+      padding: var(--pop-pad);
+      transform: translateY(calc(100% + var(--glass-area-b, 0px) + 20px));
+    }
+    :host([fit]) .sheet.pop:not(.narrow) .body {
+      margin: 0 calc(-1 * var(--pop-pad));
+      padding: 0 var(--pop-pad);
+    }
+    :host([fit]) .sheet.pop.open:not(.narrow) {
+      transform: none;
+    }
+    /* a phone's: the whole screen, its content fading out over the bottom dock (and able to scroll above it) */
+    :host([within]) .sheet.pop.narrow {
+      padding-bottom: 0;
+    }
+    :host([within]) .sheet.pop.narrow .body {
+      padding-bottom: calc(18px + env(safe-area-inset-bottom) + var(--glass-pop-fade, 0px));
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
+      mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
+    }
+    :host([inline]) .sheet.pop {
+      position: absolute;
+      width: min(var(--sb-w, 540px), 100%);
     }
     .side-title {
       display: flex;
@@ -363,7 +608,8 @@ export class GlassSheet extends LitElement {
       font-size: 13px;
       line-height: 1;
     }
-    .sheet.side .body {
+    .sheet.side .body,
+    .sheet.pop .body {
       flex: 1;
       min-height: 0;
       /* reaching to the panel's edges: a glow or a shadow inside isn't cut off at the content's */
@@ -769,11 +1015,31 @@ export interface SheetHandle {
   readonly open: boolean;
 }
 
+/** The windows open now – in the page's body, or within a dashboard (its shadow root, out of document's reach). */
+const openSheets = new Set<GlassSheet>();
+export const anySheetOpen = () => [...openSheets].some((s) => s.isConnected);
+
+/** A pop-up open: the page under it doesn't scroll (nor shows its scroll bar), as with Bubble Card's. */
+let pageOverflow: string | undefined;
+function lockPage(on: boolean) {
+  const root = document.documentElement;
+  if (on && pageOverflow === undefined) {
+    pageOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+  } else if (!on && pageOverflow !== undefined) {
+    root.style.overflow = pageOverflow;
+    pageOverflow = undefined;
+  }
+}
+
 export function openSheet(opts: SheetOptions): SheetHandle {
   document.querySelectorAll("glass-sheet").forEach((s) => (s as GlassSheet).close());
+  for (const s of openSheets) s.close();
   const el = document.createElement("glass-sheet") as GlassSheet;
   el.opts = opts;
-  document.body.appendChild(el);
+  openSheets.add(el);
+  if (opts.popup) lockPage(true);
+  (opts.within?.isConnected ? opts.within : document.body).appendChild(el);
   return {
     update: () => el.requestUpdate(),
     close: () => el.close(),

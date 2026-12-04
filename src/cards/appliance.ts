@@ -156,7 +156,7 @@ const APPLIANCE_ONLY = [
   "picked_glass", "picked_color", "fill_color", "fill_style", "fill_strength", "icon_on_glass", "icon_background", "tray_glass", "tray_color",
   "buttons_glass", "buttons_color", "current_glass", "current_color", "fonts", "icons",
   // a machine's slots and its panel's extras
-  "air_quality", "filter", "brewing", "ready_at", "temperature", "target", "shot", "door", "alerts", "counters", "pills", "charts", "meters", "switches", "selects", "numbers", "buttons",
+  "air_quality", "filter", "brewing", "ready_at", "temperature", "target", "shot", "door", "alerts", "counters", "pills", "charts", "meters", "switches", "selects", "numbers", "buttons", "footer",
 ];
 /** An element's own material (a colour alone tints the default one). */
 function part(m: Material | undefined, color: string | undefined, def: Material) {
@@ -625,6 +625,12 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   private _sheetCard?: HTMLElement & { hass?: HomeAssistant };
 
   /** A machine's panel from the right (its programs, its temperature…). */
+  /** open-sidebar / the URL's #panel_id: the machine's panel. */
+  override showSidebar() {
+    const m = this._machine;
+    if (m) this._openPanel(m);
+  }
+
   private _openPanel(m: Machine) {
     const c = this._config;
     const hass = this._hass;
@@ -646,7 +652,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
       host: this,
       dark: this.nightNow(),
       render: () => html`${card}`,
-      onClose: () => (this._sheetCard = undefined),
+      onClose: () => ((this._sheetCard = undefined), this.sidebarClosed()),
     });
   }
 

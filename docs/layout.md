@@ -118,8 +118,10 @@ The picked page is remembered per browser tab. Any card in a panel can listen to
 
 ## Pop-ups
 
-With [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos), the dashboard's `overlay` holds
-pop-ups that open over everything by their `#link` (a dock button, a room card's tap, a menu).
+The dashboard's `overlay` holds pop-ups that open over everything by their `#link` (a dock button,
+a room card's tap, a menu): [glass pop-ups](cards/popup.md), which need nothing else, or the pop-ups
+of [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos), if you
+prefer them – both work, side by side too.
 Keep them on a separate, hidden dashboard and load them with `overlay_source` to share them
 between a tablet and a phone dashboard. Dashboard Studio creates, previews and edits them – see
 [Dashboard Studio → Pop-ups](studio.md#pop-ups).

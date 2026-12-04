@@ -8,8 +8,8 @@ import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
 import { partsCss, type PartDef } from "./parts";
 import { nightConfig } from "./night";
-import { openSheet, type SheetHandle } from "./sheet";
-import { sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
+import { anySheetOpen, openSheet, type SheetHandle } from "./sheet";
+import { sidebarId, sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
 
 /** { color: [r,g,b] | "#rrggbb", strength: 0–100 } → CSS values; strength 100 ≈ 60 % color. */
 function tintVars(t: any): { rgb: string; a: string } | undefined {
@@ -23,6 +23,33 @@ function tintVars(t: any): { rgb: string; a: string } | undefined {
   if (!rgb || rgb.some((x) => Number.isNaN(x))) return undefined;
   const strength = Math.min(100, Math.max(0, Number(t.strength ?? 30)));
   return { rgb: rgb.join(", "), a: String((strength / 100) * 0.6) };
+}
+
+/** The cards on the page that may open a sidebar: open-sidebar and the URL's #id find theirs here. */
+const sidebarCards = new Set<GlassElement>();
+
+/** Opens the sidebar with this id (a card's `sidebar.id`, an appliance's or a tile's panel_id): one in view first. */
+export function openSidebarById(id: string): boolean {
+  const want = String(id).replace(/^#/, "");
+  const all = [...sidebarCards].filter((el) => el.isConnected && sidebarId(el._config as Record<string, unknown>) === want);
+  const el = all.find((e) => e.getClientRects().length) ?? all[0];
+  if (!el) return false;
+  el.showSidebar(true);
+  return true;
+}
+
+if (typeof window !== "undefined") {
+  // action: open-sidebar (core/actions)
+  window.addEventListener("glass-open-sidebar", (e) => openSidebarById(String((e as CustomEvent<{ id: string }>).detail?.id ?? "")));
+  // the URL's #id, as Bubble Card's pop-ups: a link, or HA's navigate (a dock's link: history, no hashchange)
+  let last = "";
+  const byHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h && h !== last) openSidebarById(h);
+    last = h;
+  };
+  window.addEventListener("hashchange", byHash);
+  window.addEventListener("location-changed", () => setTimeout(byHash, 0));
 }
 
 /**
@@ -187,6 +214,14 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 
   override connectedCallback() {
     super.connectedCallback();
+    sidebarCards.add(this);
+    // the page opened with its #id: its sidebar opens once the card is there
+    const h = typeof location !== "undefined" ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (h)
+      setTimeout(() => {
+        const id = sidebarId(this._config as Record<string, unknown>);
+        if (id === h && !document.querySelector("glass-sheet") && !anySheetOpen() && this.getClientRects().length) this.showSidebar(true);
+      }, 300);
     for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.addEventListener(t, this._sbGesture, { capture: true });
     // outside a glass dashboard / panel (HA's own dashboards, the card editor): the card
     // sets the dashboard's day / night look itself (core/styles dayVars, nightVars)
@@ -196,9 +231,11 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    sidebarCards.delete(this);
     window.removeEventListener("glass-lang", this._onLang);
     for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.removeEventListener(t, this._sbGesture, { capture: true });
-    this._sbSheet?.close();
+    // gone for good (not just moved – a dashboard laying its cards out anew, a sidebar's push): its sidebar closes
+    setTimeout(() => !this.isConnected && this._sbSheet?.close(), 1000);
   }
 
   /* ── its own sidebar, opened by a gesture over it ─────────────────────── */
@@ -333,6 +370,21 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 
   private _sbSheet?: SheetHandle;
 
+  /** Opens its sidebar from outside (open-sidebar, the URL's #id): an appliance's and a tile's open their panel. */
+  showSidebar(_byId = false): void {
+    this.openSidebar();
+  }
+
+  /** Opened by the URL's #id: closing it takes the #id away (it opens again with the same link). */
+  protected sidebarClosed(): void {
+    const id = sidebarId(this._config as Record<string, unknown>);
+    if (id && decodeURIComponent(location.hash.slice(1)) === id) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+      // what follows the address (a dock lighting the open pop-up's button) hears it, as from HA's navigate
+      window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: true } }));
+    }
+  }
+
   /** Opens its sidebar: what it shows by itself (`own`), then its rows and cards (`sidebar`). An appliance, a tile: their own (they override it). */
   openSidebar(own = this.ownSidebar()): void {
     const c = this._config as BaseCardConfig & { sidebar?: CardSidebar; sidebar_title?: string; name?: string; title?: string };
@@ -359,7 +411,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
       host: this,
       dark: this.nightNow(),
       render: () => html`${el}`,
-      onClose: () => ((this._sbCard = undefined), (this._sbSheet = undefined)),
+      onClose: () => ((this._sbCard = undefined), (this._sbSheet = undefined), this.sidebarClosed()),
     });
   }
 

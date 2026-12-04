@@ -30,6 +30,7 @@ import { configForMode } from "../core/container";
 import "./color-field";
 import { createCard } from "../core/registry";
 import { sidebarPanel, type CardSidebar } from "../core/card-sidebar";
+import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookClip } from "./look-clip";
 import "../core/light-panel";
 
 /**
@@ -185,6 +186,14 @@ function loadConditionsEditor(): Promise<unknown> {
   return conditionsEditor;
 }
 
+/** Where a dock is: its words and its icon (cards/dock: `inline`, `side`). */
+export function dockPlace(c: Record<string, any>): [string, string] {
+  if (c.inline || c.side === "inline") return ["In a panel", "mdi:dock-window"];
+  if (c.side === "left") return ["At the left of the screen", "mdi:dock-left"];
+  if (c.side === "right") return ["At the right of the screen", "mdi:dock-right"];
+  return ["At the bottom of the screen", "mdi:dock-bottom"];
+}
+
 export function describeCard(c: Record<string, any>): { title: string; sub: string; icon: string; badges: string[] } {
   const on = Array.isArray(c.visible_on) ? (c.visible_on as string[]) : undefined;
   // desktop goes with the tablet; only a card limited to the desktop says so
@@ -200,7 +209,7 @@ export function describeCard(c: Record<string, any>): { title: string; sub: stri
     const when = conditionText(c.conditions);
     return { ...inner, sub: [when && `${t("Only ")}${when}`, inner.sub].filter(Boolean).join(" · "), badges: [...badges, ...inner.badges] };
   }
-  const popup = findCard(c, (x) => x.type === "custom:bubble-card" && x.card_type === "pop-up");
+  const popup = findCard(c, (x) => (x.type === "custom:bubble-card" && x.card_type === "pop-up") || x.type === "custom:glass-popup");
   if (popup) {
     return {
       title: `${t("Pop-up")}: ${popup.name ?? popup.hash ?? t("untitled")}`,
@@ -217,6 +226,11 @@ export function describeCard(c: Record<string, any>): { title: string; sub: stri
     return { title: t("Bottom navigation bar"), sub: names.length ? names.join(", ") : t("Buttons open pop-ups"), icon: "mdi:dock-bottom", badges };
   }
   const type = String(c.type ?? "");
+  // a dock: where it is (at the bottom, at a side of the screen, in a panel)
+  if (type === "custom:glass-dock") {
+    const [where, icon] = dockPlace(c);
+    return { title: c.name ?? t("Dock"), sub: t(where), icon, badges };
+  }
   if (type.startsWith("custom:glass-")) {
     const meta = window.customCards?.find((m) => m.type === type.slice(7));
     const name = (meta?.name ?? type.slice(7)).replace(/^Glass – /, "");
@@ -521,6 +535,42 @@ const isSet = (x: Schema, data: Record<string, any> | undefined): boolean =>
   Array.isArray(x.schema)
     ? x.schema.some((y: Schema) => isSet(y, x.name ? data?.[x.name] : data))
     : !!x.name && data?.[x.name] !== undefined && data?.[x.name] !== "";
+
+/** The levels of a panel or dashboard as look fields: what copying and pasting their look takes. */
+function levelLook(): Schema[] {
+  return [
+    GLASS_FIELD,
+    { name: "glass_tint", tint: true },
+    TILE_GLASS_FIELD,
+    { name: "tile_tint", tint: true },
+    CONTROL_GLASS_FIELD,
+    { name: "control_tint", tint: true },
+    { ...GLASS_FIELD, name: "bar_glass" },
+    { name: "bar_tint", tint: true },
+  ];
+}
+
+/** A copied look on a whole card: a card's by name (what both have), a part's on every part by role. */
+export function pasteCardLook(c: Record<string, any>, look: Schema[], cl: LookClip): Record<string, any> {
+  if (cl.kind === "card") return pasteLook(c, look, cl.items, true);
+  let next = c;
+  for (const [, fields] of groupLook(look)) next = pasteLook(next, fields, cl.items);
+  return next;
+}
+
+/** A card's Appearance fields as its editor shows them (Glass Studio copies and pastes a card's look with them). */
+export function lookSchemaFor(card: Record<string, any> | undefined, hass?: HomeAssistant): Schema[] | undefined {
+  const tag = String(card?.type ?? "").replace("custom:", "");
+  if (!tag.startsWith("glass-")) return undefined;
+  const cls = customElements.get(tag) as unknown as { getConfigElement?: () => HTMLElement } | undefined;
+  const spec = (cls?.getConfigElement?.() as GlassCardEditor | undefined)?.spec;
+  if (!spec) return undefined;
+  if (spec.tabs?.length) return spec.tabs.some((tb) => tb.glassGroups) ? levelLook() : undefined;
+  const form = typeof spec.form === "function" ? spec.form(card ?? {}, hass) : spec.form;
+  const { look } = splitForm(form, spec.parts);
+  const hasGlass = (sc: Schema[]): boolean => sc.some((x) => x.name === "glass" || (Array.isArray(x.schema) && hasGlass(x.schema)));
+  return spec.noGlass || hasGlass(look) ? look : [GLASS_FIELD, ...look];
+}
 
 export function stubFor(type: string, hass?: HomeAssistant): Record<string, any> {
   if (type === "markdown") return { type, content: "Change `type:` in this card's YAML to any card you like." };
@@ -1750,7 +1800,10 @@ export class GlassCardEditor extends LitElement {
         .filter(Boolean)
         .join(" · ");
       const strength = (name: string) => ({ name, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } });
+      // copy / paste the level's look: its glass and colour (a part's material and colour too)
+      const lvl: Schema[] = [{ name: gk, selector: { select: { options: types(inherit, only, ctl) } } }, { name: tk, tint: true }];
       return html`<ha-expansion-panel outlined class="group" .header=${t(title)} .secondary=${summary}>
+        ${lookButtons(t(title), lvl, c, (items) => this._emit(pasteLook(this._config!, lvl, items)))}
         <div class="list-hint">${t(hint)}</div>
         ${this._form(
           {
@@ -1864,10 +1917,30 @@ export class GlassCardEditor extends LitElement {
   }
 
   /** A card's Appearance: one group per part (the card, its bar, its icon…), each with its material and colours. */
+  /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
+  private _lookCard(look: Schema[]) {
+    const c = this._config!;
+    const cl = getLookClip();
+    const name = cardName(String(c.type ?? "").replace("custom:glass-", ""));
+    const paste = () => cl && this._emit(pasteCardLook(c, look, cl));
+    // only when it changes something (another kind of card may have none of the copied fields)
+    const can = !!cl && JSON.stringify(pasteCardLook(c, look, cl)) !== JSON.stringify(c);
+    return html`<div class="lookcard">
+      <button class="look" title=${t("Materials, colours, fonts and icons of every part – no entities")} @click=${() => setLookClip({ kind: "card", title: name, items: copyLook(look, c) })}>
+        <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${t("Copy card look")}
+      </button>
+      <button class="look" ?disabled=${!can} title=${cl ? `${t("Copied")}: ${cl.title}` : t("Copy a look first – of a card or of one of its parts")} @click=${paste}>
+        <ha-icon .icon=${"mdi:content-paste"}></ha-icon>${t(cl?.kind === "part" ? "Paste on every part" : "Paste look")}
+      </button>
+      ${cl ? html`<span class="lookclip-what">${cl.title}</span>` : nothing}
+    </div>`;
+  }
+
   private _lookGroups(look: Schema[], cfg: Record<string, any> | undefined = this._config, form?: (fields: Schema[]) => unknown) {
     return groupLook(look).map(([title, fields]) => {
       const set = fields.some((f) => isSet(f, cfg));
       return html`<ha-expansion-panel outlined class="group" .header=${t(title)} .secondary=${t(set ? "Set" : "Automatic – from the panel / dashboard")}>
+        ${lookButtons(t(title), fields, cfg, (items) => this._emit(pasteLook(this._config!, fields, items)))}
         <div class="grp">${form ? form(fields) : this._blocks(fields)}</div>
       </ha-expansion-panel>`;
     });
@@ -2285,12 +2358,14 @@ export class GlassCardEditor extends LitElement {
     super.connectedCallback();
     window.addEventListener("glass-lang", this._onLang);
     window.addEventListener("glass-clipboard", this._onLang);
+    window.addEventListener("glass-look-clipboard", this._onLang);
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener("glass-lang", this._onLang);
     window.removeEventListener("glass-clipboard", this._onLang);
+    window.removeEventListener("glass-look-clipboard", this._onLang);
   }
 
   /** Inside the large editor (through any shadow roots). */
@@ -2655,7 +2730,7 @@ export class GlassCardEditor extends LitElement {
       const cardTabs: [string, string, () => unknown][] = [
         ["Settings", "mdi:tune-variant", () => settings],
         ...(look.length || this.spec.tuning
-          ? ([["Appearance", "mdi:palette-outline", () => html`${this._standalone()} ${this._dayNight()} ${this._lookGroups(look)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : nothing}`]] as [string, string, () => unknown][])
+          ? ([["Appearance", "mdi:palette-outline", () => html`${this._standalone()} ${this._dayNight()} ${this._lookCard(look)} ${this._lookGroups(look)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : nothing}`]] as [string, string, () => unknown][])
           : []),
         ...(adv.length ? ([["Advanced", "mdi:code-braces", () => form(adv)]] as [string, string, () => unknown][]) : []),
         ...(this._hasCredits() ? ([["Credits", "mdi:heart-outline", () => this._credits()]] as [string, string, () => unknown][]) : []),
@@ -2752,7 +2827,8 @@ export class GlassCardEditor extends LitElement {
       </div>`;
   }
 
-  static override styles = css`
+  static override styles = [
+    css`
     :host {
       display: block;
     }
@@ -3655,7 +3731,9 @@ export class GlassCardEditor extends LitElement {
       font: inherit;
       font-weight: 500;
     }
-  `;
+  `,
+    lookClipStyles,
+  ];
 }
 
 export function move<T>(list: T[], from: number, to: number): T[] {

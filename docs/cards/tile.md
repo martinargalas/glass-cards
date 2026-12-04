@@ -79,14 +79,9 @@ switches: [switch.mac_mini_fan]
 
 Each item is an entity, or `{ entity, name, icon }`. `panel_title` names the sidebar; `tap_opens: panel` makes a tap on a large tile open it too.
 
-The sidebar is a panel of one column – its parts one under another: `panel_order` sets them top to bottom
-(`top` – the light's controls or the tile's own card, `switches`, `buttons`, `pills`, `selects`, `counters`,
-`charts`, `meters`, `cards`), `panel_gap` the px between them, `panel_padding`, `panel_align`, `panel_justify`,
-and `panel_icon` an icon by its title. `panel_side: left` brings it in from the left edge (default right). Its
-look, as a panel's levels: `panel_glass` / `panel_glass_tint` the window, `panel_tile_glass` / `panel_tile_tint`
-its cards and the boxes of its groups and graphs, `panel_control_glass` / `panel_control_tint` its buttons,
-chips, values, switches and − / +. Glass: liquid | dark-liquid | frosted | light | flat | solid | home | none;
-a tint is `{ color: [r, g, b], strength: 0–100 }`.
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; the appliance
+and the tile write it at the top level with `panel_` in front (`panel_side`, `panel_width`, `panel_id`…).
 
 Besides rows, the sidebar takes whole cards – any glass, Home Assistant or HACS card, picked by category as on the dashboard (“+” → *Or a card*). They go in `sidebar_cards`, under the rows:
 

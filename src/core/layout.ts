@@ -74,10 +74,13 @@ function findCard(c: any, pred: (c: any) => boolean, depth = 0): any {
 /** Pop-ups seen on this page (local overlays and loaded sources), by hash – for link pickers and the editor. */
 export const knownPopups = new Map<string, { name?: string; icon?: string; source: string }>();
 
-/** A card's Bubble pop-up: its hash, name and icon. */
+/** A pop-up card: Bubble Card's (`card_type: pop-up`) or Glass Cards' own (glass-popup). */
+const isPopup = (x: any) => (x.type === "custom:bubble-card" && x.card_type === "pop-up") || x.type === "custom:glass-popup";
+
+/** A card's pop-up (Bubble's or a glass-popup): its hash, name and icon. */
 export function popupOf(c: Record<string, any>): { hash: string; name?: string; icon?: string; card: Record<string, any> } | undefined {
-  const p = findCard(c, (x) => x.type === "custom:bubble-card" && x.card_type === "pop-up");
-  return p?.hash ? { hash: String(p.hash), name: p.name, icon: p.icon, card: p } : undefined;
+  const p = findCard(c, isPopup);
+  return p?.hash ? { hash: `#${String(p.hash).replace(/^#/, "")}`, name: p.name, icon: p.icon, card: p } : undefined;
 }
 
 export function rememberPopups(cards: Record<string, any>[] | undefined, source: string) {
@@ -93,7 +96,7 @@ export function rememberPopups(cards: Record<string, any>[] | undefined, source:
 }
 
 export function cardKind(c: Record<string, any>): "nav" | "popup" | "other" {
-  if (findCard(c, (x) => x.type === "custom:bubble-card" && x.card_type === "pop-up")) return "popup";
+  if (findCard(c, isPopup)) return "popup";
   if (findCard(c, (x) => x.type === "custom:bubble-card" && x.card_type === "horizontal-buttons-stack")) return "nav";
   return "other";
 }
@@ -268,4 +271,9 @@ export function dragGridLine(e: PointerEvent, axis: "columns" | "rows", k: numbe
 export function dragResult(px: number[]): string[] {
   const big = px.indexOf(Math.max(...px));
   return px.map((v, i) => (i === big ? "1" : `${Math.round(v)}px`));
+}
+
+/** A Bubble Card pop-up somewhere in this card (it needs Bubble Card installed). */
+export function bubblePopupIn(c: Record<string, any>): boolean {
+  return !!findCard(c, (x) => x.type === "custom:bubble-card");
 }

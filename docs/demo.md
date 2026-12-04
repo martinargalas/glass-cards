@@ -26,12 +26,12 @@ It adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass dem
 
 ### Cards the demo uses besides the glass ones
 
-The dashboard itself needs only Glass Cards. Its pop-ups use what the author's do – install them
-from the Marketplace for the full demo; without them those parts show an error card:
+The dashboard and its pop-ups need only Glass Cards – the pop-ups are [glass pop-ups](cards/popup.md).
+A few things inside them use other cards – install them from the Marketplace for the full demo;
+without them those parts show an error card:
 
 | Card | By | In the demo |
 | --- | --- | --- |
-| [Bubble Card](https://github.com/Clooos/Bubble-Card) | [Clooos](https://github.com/Clooos) | Every pop-up – the pop-ups are Bubble Card's |
 | [apexcharts-card](https://github.com/RomRider/apexcharts-card) | [RomRider](https://github.com/RomRider) | The energy charts |
 | [layout-card](https://github.com/thomasloven/lovelace-layout-card) | [Thomas Lovén](https://github.com/thomasloven) | The full-screen camera pop-ups |
 | [solar-arc-card](https://github.com/martinargalas/ha-solar-arc-card) | the author of Glass Cards | The sun and solar production in the energy pop-up |

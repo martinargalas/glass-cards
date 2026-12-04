@@ -51,16 +51,9 @@ sidebar:
       entity: sensor.living_room_air_quality
 ```
 
-The sidebar is a panel of one column – its parts one under another. In `sidebar`, `order` sets them
-top to bottom (`top` – what the card shows by itself, `switches`, `buttons`, `pills`, `selects`,
-`counters`, `charts`, `meters`, `cards`; the rest follow in that order), `gap` the px between them,
-`padding`, `align` (stretch | start | center | end), `justify`, and `icon` an icon by its title.
-
-`side: left` brings it in from the left edge (default right – e.g. with the dock on the right). Its look
-is set as a panel's levels: `glass` / `glass_tint` the window itself, `tile_glass` / `tile_tint` the cards
-in it and the boxes of its groups and graphs, `control_glass` / `control_tint` its buttons, chips, values,
-switches and − / + (and the controls of its cards). Glass: liquid | dark-liquid | frosted | light | flat |
-solid | home | none; a tint is `{ color: [r, g, b], strength: 0–100 }`.
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
+goes in `sidebar:`.
 
 The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
 

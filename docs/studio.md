@@ -91,30 +91,46 @@ On a touch screen, move it with a finger as any page.
 | Duplicate | ⌘D / Ctrl+D |
 | Copy, Cut, Paste after | ⌘C, ⌘X, ⌘V |
 | Paste into (a panel) | |
+| Copy card look, Paste look | |
 | Remove | Del |
 
 Copy and paste work between dashboards too – copy in one, open the other, paste.
+
+**Copy card look** takes the card's materials, colours, fonts and icons – no entities, no texts – and
+**Paste look** puts them on another card. See [Copying a look](appearance.md#copying-a-look).
 
 ## Settings of a card
 
 Glass cards have their settings in tabs:
 
-- **Content** – what it shows: entities, names, what a tap does.
+- **Settings** – what it shows: entities, names, what a tap does, its size.
 - **Appearance** – the material and colour of each part, fonts and icons, and the **night**
   look: switch to *At night* and whatever you change is used only at night.
-- **Placement** – size in the grid, **Shown on** (phone / tablet / computer) and when it shows
-  (visibility conditions).
+- **Advanced** – the card's rarely changed options (only on cards that have some).
 - **Credits** – only for a card that needs or wraps another card or integration (Bubble Card,
   apexcharts-card, WebRTC Camera).
 
+Above the tabs, **Placement** sets **Shown on** (phone / tablet / computer) and when the card shows
+(visibility conditions).
+
 Other cards (Home Assistant's, from the Marketplace) get Home Assistant's own editor here, or their YAML.
+
+## A card's sidebar
+
+Cards that open a [sidebar](sidebar.md) show *Edit the sidebar* in their settings and a *Sidebar*
+branch under them in the tree. A chevron folds it away. Picking it opens the sidebar over the preview,
+where it opens on the dashboard, and you edit it like the dashboard: hover, click, drag, “+” at a row's
+edge. The inspector has the same tabs: **Settings** (Content, Window, Size, Layout, Behaviour),
+**Appearance** (the window, cards and groups, buttons and chips) and **Advanced** (padding, alignment,
+distance from the edges, corners). The whole page: [Sidebar](sidebar.md).
 
 ## Pop-ups
 
-With [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos) installed, the structure has a
-**Pop-ups** section:
+The structure has a **Pop-ups** section:
 
-- **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`.
+- **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`. With
+  [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos) installed
+  it is Bubble Card's, otherwise a [glass pop-up](cards/popup.md).
 - Click a pop-up to see it opened over the preview; **Close the pop-up preview** goes back.
 - A click on a dock button in the preview (the side dock, the bottom bar) shows where it leads:
   the pop-up it opens (picked, its settings on the right), the dashboard itself (home), or the
@@ -123,7 +139,7 @@ With [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://gi
   and a phone dashboard sharing the same windows).
 - Pop-ups no button opens are marked *unused*.
 
-No Bubble Card? Use [pages](layout.md#pages-without-pop-ups) instead.
+Without pop-ups at all, [pages](layout.md#pages-without-pop-ups) switch what a panel shows.
 
 ## YAML
 

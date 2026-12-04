@@ -25,7 +25,7 @@ import { inIntro, inStudio, reducedMotion } from "../core/motion";
  *
  * The button of the open pop-up (its hash) is highlighted.
  *
- *   inline: true     # in a panel (the side column) instead of floating at the bottom
+ *   inline: true     # in a panel (the side column) instead of floating at the bottom (or side: inline)
  *   columns: 5       # inline: buttons per row; more rows make one rounded panel
  *   align: main      # floating: centred under this dashboard area instead of the screen
  *   bare: true       # icons only, no glass capsule
@@ -78,8 +78,8 @@ interface DockConfig extends BaseCardConfig {
   labels?: boolean;
   /** with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) */
   show_icons?: boolean;
-  /** at the screen's bottom (default), or a column at its left or right edge */
-  side?: "bottom" | "left" | "right";
+  /** at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) */
+  side?: "bottom" | "left" | "right" | "inline";
   align?: string;
   bare?: boolean;
   scroll?: boolean;
@@ -114,7 +114,9 @@ class GlassDock extends GlassElement<DockConfig> {
 
   protected override validateConfig(c: DockConfig) {
     if (!Array.isArray(c.items) || !c.items.length) throw new Error("`items` must list at least one button");
-    const first = c.group ? c.items.find((it) => it.id)?.id : undefined;
+    // `side: inline` is the editor's way of saying `inline: true`
+    if (c.side === "inline") c = { ...c, side: undefined, inline: true };
+    const first = c.group ? c.items?.find((it) => it.id)?.id : undefined;
     if (c.group && first) setDefault(c.group, first);
     this._picked = c.group ? getSelected(c.group) : undefined;
     return c;
@@ -151,8 +153,9 @@ class GlassDock extends GlassElement<DockConfig> {
     else this.removeAttribute("side");
     this.toggleAttribute("dot", this._config?.indicator === "dot");
     this.toggleAttribute("light", this._config?.indicator === "light");
-    this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline);
-    this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline);
+    // scroll and fade belong to a dock at the bottom: at a side (or in a panel) they would stretch it across the screen
+    this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline && !side);
+    this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline && !side);
     if (changed.has("_config" as any)) this._arm();
     if (changed.has("_mini" as any) && changed.get("_mini" as any) !== undefined) {
       this.toggleAttribute("mini", this._mini);
@@ -420,6 +423,8 @@ class GlassDock extends GlassElement<DockConfig> {
       return;
     }
     this._arm();
+    // a floating dock's button: an open glass pop-up closes (cards/popup) – unless the button is its own
+    if (!this.hasAttribute("inline")) window.dispatchEvent(new CustomEvent("glass-dock-tap", { detail: { link: it.tap_action ? (it.tap_action as { navigation_path?: string }).navigation_path : it.link } }));
     const g = this._config?.group;
     if (g && it.id && !it.tap_action) {
       // the room picked, tapped again: its next page (a paged panel's)

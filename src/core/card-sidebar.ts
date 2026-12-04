@@ -26,6 +26,26 @@ import type { Material } from "./materials";
  *     tile_tint: { color: [255, 255, 255], strength: 20 }
  *     control_glass: frosted       # … its buttons, chips, pills, switches and ± (and the controls of its cards)
  *     control_tint: { color: [124, 140, 240], strength: 40 }
+ *     id: living                   # open it from anywhere: action open-sidebar (sidebar: living) or the URL's #living
+ *     header: false                # no title bar (its title and ×) – a header card of your own on top instead
+ *     close_button: false          # the title without its ×
+ *     header_sticky: false         # the title scrolls away with the content (default: it stays)
+ *     width: 480                   # px (or any CSS length, e.g. 30vw); default 400
+ *     height: auto                 # full (the whole height, default) | auto (as tall as its content)
+ *     position: center             # with height auto: top | center | bottom
+ *     inset: 16                    # its distance from the screen's edges (px, default 12)
+ *     radius: 24                   # its corners (px, default 30)
+ *     phone: full                  # on a phone: bottom (a sheet from the bottom, default) | side | full
+ *     scrim: blur                  # behind it: dim (default) | blur | none (the dashboard stays usable)
+ *     close_outside: false         # a tap beside it doesn't close it
+ *     push: true                   # the dashboard moves aside for it instead of lying under it
+ *     auto_close: 30               # closes after this many seconds untouched (a wall tablet)
+ *     footer:                      # buttons at the bottom that stay in view (as the buttons rows; an appliance's
+ *       - entity: script.good_night  #   and a tile's `footer` at the card's top level)
+ *         close: true                # pressed: the sidebar closes too
+ *       - name: Kitchen
+ *         icon: mdi:silverware-fork-knife
+ *         open_sidebar: kitchen      # opens another sidebar (its id)
  *
  * It is a panel of one column: one part under another. An appliance's and a tile's keep the same at the card's
  * top level as panel_title, panel_icon, panel_order, panel_gap, panel_padding, panel_align, panel_justify,
@@ -54,6 +74,21 @@ export interface CardSidebar {
   tile_tint?: Tint;
   control_glass?: GlassMode;
   control_tint?: Tint;
+  id?: string;
+  header?: boolean;
+  close_button?: boolean;
+  header_sticky?: boolean;
+  width?: number | string;
+  height?: "full" | "auto";
+  position?: "top" | "center" | "bottom";
+  inset?: number | string;
+  radius?: number;
+  phone?: "bottom" | "side" | "full";
+  scrim?: "dim" | "blur" | "none";
+  close_outside?: boolean;
+  push?: boolean;
+  auto_close?: number;
+  footer?: unknown[];
   [list: string]: unknown;
 }
 
@@ -63,6 +98,34 @@ export const SIDEBAR_PARTS = ["top", "switches", "buttons", "pills", "selects", 
 
 /** How a sidebar lays out its parts (glass-device-panel's order / gap / padding / align / justify). */
 export const SIDEBAR_LAYOUT = ["order", "gap", "padding", "align", "justify", "tile_glass", "tile_tint", "control_glass", "control_tint"] as const;
+
+/** The window's own keys (of a card's `sidebar`; an appliance's and a tile's with panel_). */
+export const SIDEBAR_WINDOW = [
+  "side", "glass", "glass_tint", "id", "header", "close_button", "header_sticky", "width", "height", "position", "inset", "radius",
+  "phone", "scrim", "close_outside", "push", "auto_close",
+] as const;
+
+/** How the sidebar's window is drawn and behaves (glass-sheet's options for a side panel). */
+export interface SidebarWindow {
+  left?: boolean;
+  glass?: GlassMode;
+  tint?: Tint;
+  header?: boolean;
+  closeButton?: boolean;
+  headerSticky?: boolean;
+  width?: string;
+  height?: "full" | "auto";
+  position?: "top" | "center" | "bottom";
+  inset?: string;
+  radius?: string;
+  phoneMode?: "bottom" | "side" | "full";
+  scrim?: "dim" | "blur" | "none";
+  closeOutside?: boolean;
+  push?: boolean;
+  autoClose?: number;
+}
+
+const len = (v: unknown) => (v === undefined || v === null || v === "" ? undefined : typeof v === "number" || /^\d*\.?\d+$/.test(String(v).trim()) ? `${String(v).trim()}px` : String(v));
 
 /** A tint as CSS: "r, g, b" and the alpha (strength 100 ≈ 0.6). */
 export function tintRgb(t: unknown): { rgb: string; a: number } | undefined {
@@ -83,10 +146,38 @@ export function glassMaterial(g: GlassMode): Material {
 }
 
 /** The sidebar's window: the edge it comes from, its glass and the colour over it (a card's `sidebar`, an appliance's panel_*). */
-export function sidebarWindow(c: Record<string, unknown> | undefined, prefix = ""): { left?: boolean; glass?: GlassMode; tint?: Tint } {
-  const g = c?.[prefix + "glass"] as GlassMode | undefined;
-  const tint = c?.[prefix + "glass_tint"] as Tint | undefined;
-  return { left: c?.[prefix + "side"] === "left" || undefined, glass: g || undefined, tint: tintRgb(tint) ? tint : undefined };
+export function sidebarWindow(c: Record<string, unknown> | undefined, prefix = ""): SidebarWindow {
+  const v = (k: string) => c?.[prefix + k];
+  const g = v("glass") as GlassMode | undefined;
+  const tint = v("glass_tint") as Tint | undefined;
+  const out: SidebarWindow = {
+    left: v("side") === "left" || undefined,
+    glass: g || undefined,
+    tint: tintRgb(tint) ? tint : undefined,
+    header: v("header") === false ? false : undefined,
+    closeButton: v("close_button") === false ? false : undefined,
+    headerSticky: v("header_sticky") === false ? false : undefined,
+    width: len(v("width")),
+    height: v("height") === "auto" ? "auto" : undefined,
+    position: (["top", "center", "bottom"] as const).find((x) => x === v("position")),
+    inset: len(v("inset")),
+    radius: len(v("radius")),
+    phoneMode: (["side", "full"] as const).find((x) => x === v("phone")),
+    scrim: (["blur", "none"] as const).find((x) => x === v("scrim")),
+    closeOutside: v("close_outside") === false ? false : undefined,
+    push: v("push") === true || undefined,
+    autoClose: Number(v("auto_close")) > 0 ? Number(v("auto_close")) : undefined,
+  };
+  for (const k of Object.keys(out) as (keyof SidebarWindow)[]) if (out[k] === undefined) delete out[k];
+  return out;
+}
+
+/** Its id (`sidebar.id`, an appliance's or a tile's panel_id): open-sidebar and the URL's #id open it. */
+export function sidebarId(c: Record<string, unknown> | undefined): string | undefined {
+  const sb = c?.sidebar as Record<string, unknown> | undefined;
+  // a glass-popup: its #hash
+  const id = (sb && typeof sb === "object" ? sb.id : undefined) ?? c?.panel_id ?? (c?.type === "custom:glass-popup" ? c.hash : undefined);
+  return id ? String(id).replace(/^#/, "") : undefined;
 }
 
 /** A sidebar's layout keys: of a card's `sidebar` (prefix ""), of an appliance or a tile (prefix "panel_"). */
@@ -107,7 +198,7 @@ export function withLayout(panel: BaseCardConfig, lay: Record<string, unknown>):
 }
 
 /** the simple rows a sidebar holds (glass-device-panel's lists) */
-export const SIDEBAR_ROWS = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters"] as const;
+export const SIDEBAR_ROWS = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "footer"] as const;
 
 /** What a card's sidebar shows: a device panel of its rows, its cards under them (nothing in it: none). */
 export function sidebarPanel(sb?: CardSidebar): BaseCardConfig | undefined {

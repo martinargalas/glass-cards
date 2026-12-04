@@ -335,7 +335,7 @@ const isOnNow = (st?: HassEntity) => !!st && !["off", "standby", "unavailable", 
  * readings in pills, the program to pick, the target − / +, the counters – and anything more the card lists
  * (pills, charts, meters, switches, buttons, selects, numbers).
  */
-const SIDEBAR_LISTS = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"];
+const SIDEBAR_LISTS = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers", "footer"];
 
 /**
  * What a machine's sidebar shows: its own panel – and what the card adds (pills, charts…) under a panel of an

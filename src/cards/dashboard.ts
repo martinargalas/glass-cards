@@ -29,7 +29,7 @@ import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
 import { setMotion, startIntro } from "../core/motion";
-import { PRESETS, areaOrder, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
+import { PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { demoHass, onDemoChange } from "../demo/hass";
 
@@ -374,7 +374,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const okey = `${mode}|${g}|${JSON.stringify(c.overlay ?? null)}|${JSON.stringify(srcs)}`;
     const cached = this._cache.get("overlay");
     rememberPopups(c.overlay as Record<string, any>[] | undefined, "overlay");
-    if (!customElements.get("bubble-card") && (srcs.length || (c.overlay ?? []).some((x) => cardKind(x as any) === "popup")) && !warnedBubble) {
+    if (!customElements.get("bubble-card") && (c.overlay ?? []).some((x) => bubblePopupIn(x as any)) && !warnedBubble) {
       warnedBubble = true;
       console.warn("glass-cards: pop-ups need Bubble Card (HACS) – it is not installed, so they stay empty");
     }
@@ -524,6 +524,22 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const v = this._preview ? { l: 0, r: 0 } : this._view;
     ov.style.setProperty("--glass-pop-l", `${side && this._dockLeft ? v.l + this._dockLeft : 0}px`);
     ov.style.setProperty("--glass-pop-r", `${side && this._dockRight ? v.r + this._dockRight : 0}px`);
+    // a glass pop-up's bottom edge: the dashboard's (its areas'), the bottom dock staying over it; on a phone
+    // the screen's, its content fading out where the bottom dock is (and scrolling clear of it)
+    ov.style.setProperty("--glass-pop-b", `${this._preview || !side ? 0 : this._areasRoom()}px`);
+    // a glass pop-up with `fit: dashboard`: the dashboard's box (its areas), its distance from the screen's edges
+    const box = this._preview || !side ? undefined : this._areasBox();
+    for (const [k, v] of Object.entries(box ?? { t: 0, l: 0, r: 0, b: 0 })) ov.style.setProperty(`--glass-area-${k}`, `${v}px`);
+    // …its corners and its edge (the panel filling it: its rounding, the room inside it) – the pop-up the same
+    const shell = box ? this._areaShell() : undefined;
+    if (shell) {
+      ov.style.setProperty("--glass-area-radius", shell.radius);
+      ov.style.setProperty("--glass-area-pad", shell.pad);
+    } else {
+      ov.style.removeProperty("--glass-area-radius");
+      ov.style.removeProperty("--glass-area-pad");
+    }
+    ov.style.setProperty("--glass-pop-fade", `${this._preview || side ? 0 : this._bottomDockRoom(ov)}px`);
     // Bubble Card's pop-ups sit inside the overlay's cards (their stacks, their own wrappers)
     const sheet = popupSheet();
     const walk = (root: Element | ShadowRoot, depth: number) => {
@@ -534,6 +550,70 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
     };
     walk(ov, 0);
+  }
+
+  /** The dashboard's areas together: how far from the screen's edges (top, left, right, bottom) – within the screen. */
+  private _areasBox(): { t: number; l: number; r: number; b: number } | undefined {
+    let t = Infinity, l = Infinity, r = -Infinity, b = -Infinity;
+    for (const a of this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? []) {
+      if (a.closest(".overlay")) continue;
+      const x = a.getBoundingClientRect();
+      if (!x.height || !x.width) continue;
+      t = Math.min(t, x.top);
+      l = Math.min(l, x.left);
+      r = Math.max(r, x.right);
+      b = Math.max(b, x.bottom);
+    }
+    if (t === Infinity) return undefined;
+    const W = document.documentElement.clientWidth;
+    const H = window.innerHeight;
+    const px = (n: number) => Math.max(0, Math.round(n));
+    return { t: px(t), l: px(l), r: px(W - r), b: px(H - b) };
+  }
+
+  /** The glass filling the dashboard's (first) area – a panel around its cards: its corners and the room inside it. */
+  private _areaShell(): { radius: string; pad: string } | undefined {
+    const a = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? [])].find((x) => !x.closest(".overlay"));
+    const card = a?.firstElementChild as HTMLElement | null;
+    const ar = a?.getBoundingClientRect();
+    if (!card || !ar?.width) return undefined;
+    for (const el of [card, ...(card.shadowRoot?.querySelectorAll<HTMLElement>("*") ?? [])].slice(0, 12)) {
+      const r = el.getBoundingClientRect();
+      if (r.width < ar.width - 2 || r.height < ar.height - 2) continue;
+      const cs = getComputedStyle(el);
+      const radius = parseFloat(cs.borderTopLeftRadius);
+      // its padding (the pop-up has its own 1px rim, as the panel)
+      const pad = parseFloat(cs.paddingTop);
+      if (radius > 0 && pad > 0) return { radius: `${radius}px`, pad: `${pad}px` };
+    }
+    return undefined;
+  }
+
+  /** How far above the screen's bottom the dashboard's areas end (0: at the edge, or none). */
+  private _areasRoom(): number {
+    let bottom = 0;
+    for (const a of this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? []) {
+      if (a.closest(".overlay")) continue;
+      const r = a.getBoundingClientRect();
+      if (r.height) bottom = Math.max(bottom, r.bottom);
+    }
+    return bottom ? Math.max(0, Math.round(window.innerHeight - bottom)) : 0;
+  }
+
+  /** How high from the screen's bottom the floating bottom dock reaches, with a little air (0: none). */
+  private _bottomDockRoom(ov: HTMLElement): number {
+    if (this._dockTop) return this._dockTop + 8;
+    const find = (n: Element | ShadowRoot, depth: number): Element | null => {
+      const hit = n.querySelector("glass-dock:not([inline]):not([side])");
+      if (hit || !depth) return hit;
+      for (const el of n.querySelectorAll("*")) {
+        const r = el.shadowRoot && find(el.shadowRoot, depth - 1);
+        if (r) return r;
+      }
+      return null;
+    };
+    const r = find(ov, 3)?.getBoundingClientRect();
+    return r?.height ? Math.round(window.innerHeight - r.top) + 8 : 0;
   }
 
   /** A pop-up opened (its hash): Bubble builds it now – fit it too. */
@@ -609,7 +689,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   /** The room a floating glass-dock at the bottom will take before it is measured: 52 + 2 × 7 px and 6 px off the edge. */
   private _bottomReserve(c: DashboardConfig): number | undefined {
     if (typeof c.dock_space === "number") return undefined;
-    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side !== "left" && x.side !== "right");
+    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side !== "inline" && x.side !== "left" && x.side !== "right");
     return has ? 52 + 2 * 7 + 6 : undefined;
   }
 
@@ -831,8 +911,24 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (this._overlayJob && !this._overlayBusy) this._scheduleOverlay();
   }
 
+  /** A sidebar with push: the dashboard slides aside for it, as it is (a narrower one would lay its cards out anew –
+   *  the card whose sidebar it is might be gone). */
+  private _onPush = (e: Event) => {
+    if (this._preview) return;
+    const d = (e as CustomEvent<{ side: "left" | "right"; size: number }>).detail;
+    this.style.transition = "translate 0.34s cubic-bezier(0.2, 0.9, 0.3, 1)";
+    // only as far as the sidebar would cover it (HA's own sidebar may already keep it off that edge)
+    const r = this.getBoundingClientRect();
+    const t = parseFloat(this.style.translate) || 0;
+    const left = r.left - t;
+    const right = r.right - t;
+    const by = !d.size ? 0 : d.side === "left" ? Math.max(0, d.size - left) : -Math.max(0, right - (window.innerWidth - d.size));
+    this.style.translate = by ? `${Math.round(by)}px 0` : "";
+  };
+
   override connectedCallback() {
     super.connectedCallback();
+    window.addEventListener("glass-sheet-push", this._onPush);
     window.addEventListener("hashchange", this._onPopHash);
     window.addEventListener("location-changed", this._onPopHash);
     this._syncDemo();
@@ -892,6 +988,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    window.removeEventListener("glass-sheet-push", this._onPush);
     window.removeEventListener("hashchange", this._onPopHash);
     window.removeEventListener("location-changed", this._onPopHash);
     this._demoUnsub?.();

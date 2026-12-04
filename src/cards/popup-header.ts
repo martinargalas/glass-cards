@@ -19,7 +19,7 @@ import { sendSearch } from "../core/search-bus";
 /**
  * Header for a pop-up whose own header is hidden (Bubble Card `show_header: false`):
  * a liquid glass bar with the icon and name, any cards in the middle (e.g. a period
- * bar) and a round close button next to it. Closing removes the pop-up's #hash.
+ * bar) and a round close button next to it. Closing removes the pop-up's #hash (in a card's sidebar: closes the sidebar).
  *
  *   type: custom:glass-popup-header
  *   name: Energie
@@ -194,6 +194,10 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
   private _close() {
     haptic();
     if (this._q) this._search("");
+    // in a card's sidebar: the sidebar closes (it takes the event)
+    const inSheet = new CustomEvent("glass-sheet-close", { bubbles: true, composed: true, cancelable: true });
+    this.dispatchEvent(inSheet);
+    if (inSheet.defaultPrevented) return;
     if (!location.hash) return;
     history.replaceState(history.state, "", location.href.split("#")[0]);
     window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: true } }));
@@ -651,7 +655,6 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
 }
 
 registerCard("glass-popup-header", GlassPopupHeader, {
-  requires: "Bubble Card",
   name: "Glass – pop-up header",
   description: "Header for a pop-up with its own header hidden: icon, name, cards in the middle and a close button.",
 });

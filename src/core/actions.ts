@@ -42,6 +42,16 @@ export function runAction(host: HTMLElement, hass: HomeAssistant | undefined, ta
   const action = target[`${kind}_action`];
   if (!hasAction(action)) return;
   haptic(kind === "hold" ? "medium" : "light");
+  // a card's sidebar: closed from inside it (the sheet handles it), opened by its id from anywhere
+  if (action!.action === "close-sidebar") {
+    host.dispatchEvent(new CustomEvent("glass-sheet-close", { bubbles: true, composed: true, cancelable: true }));
+    return;
+  }
+  if (action!.action === "open-sidebar") {
+    const id = (action as { sidebar?: string }).sidebar;
+    if (id) window.dispatchEvent(new CustomEvent("glass-open-sidebar", { detail: { id } }));
+    return;
+  }
   if (action!.action === "menu") {
     if (hass) openMenu(host, hass, action!, target.entity, anchor);
     return;

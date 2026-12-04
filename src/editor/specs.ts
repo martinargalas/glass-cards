@@ -58,12 +58,12 @@ const APEXCHARTS: Credit = {
   note: "Draws the chart; this card sets its span for the period and its look.",
 };
 const BUBBLE: Credit = {
-  kind: "requires",
+  kind: "wraps",
   name: "Bubble Card",
   url: "https://github.com/Clooos/Bubble-Card",
   author: "Clooos",
   author_url: "https://github.com/Clooos",
-  note: "The pop-ups are Bubble Card's; the glass cards place and open them.",
+  note: "Its pop-ups, for those who prefer them to glass pop-ups: the dashboard places and opens them.",
 };
 const LIQUID_GLASS_JS: Credit = {
   kind: "inspired",
@@ -1192,6 +1192,21 @@ export const PANEL_LISTS: ListSpec[] = [
       { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
       grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "action", label: "Action", selector: { ui_action: {} } },
+      grid({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } }),
+    ],
+  },
+  {
+    name: "footer",
+    title: "Footer",
+    icon: "mdi:dock-bottom",
+    hint: "Buttons that stay at the bottom",
+    label: panelLabel("Button"),
+    create: () => ({ entity: "" }),
+    item: () => [
+      { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
+      grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      { name: "action", label: "Action", selector: { ui_action: {} } },
+      grid({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } }),
     ],
   },
   { name: "selects", title: "Choices", icon: "mdi:format-list-bulleted", hint: "A mode or program as chips", label: panelLabel("Choice"), create: () => ({ entity: "" }), item: panelItem(["select", "input_select"]) },
@@ -2007,8 +2022,81 @@ export const chartSpec: EditorSpec = {
   ],
 };
 
+/** glass-popup (cards/popup): its #hash, its window, its cards. */
+export const popupSpec: EditorSpec = {
+  defaults: { fit: "width", header: true, close_button: true, header_sticky: true, scrim: "dim", close_outside: true, gap: 14 },
+  cards: [{ name: "cards", title: "In the pop-up", hint: "Its cards, one under another." }],
+  form: (c) => [
+    {
+      custom: "section",
+      key: "popup",
+      title: "Pop-up",
+      secondary: c.hash ?? "",
+      open: true,
+      schema: [
+        { name: "hash", label: "Hash", helper: "A link, a dock's button or navigate to it opens it, e.g. #lights", selector: { text: {} } },
+        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      ],
+    },
+    {
+      custom: "section",
+      key: "window",
+      title: "Window",
+      schema: [
+        {
+          ...select("fit", [
+            ["width", "Its width, from the top"],
+            ["dashboard", "Over the dashboard (beside its docks)"],
+          ]),
+          label: "Size",
+        },
+        ...(c.fit === "dashboard"
+          ? []
+          : [
+              grid(
+                { name: "width", label: "Width", helper: "On a tablet or computer (540px); a phone's whole width", selector: { text: {} } },
+                { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } },
+              ),
+            ]),
+        grid({ name: "header", label: "Title bar", selector: { boolean: {} } }, ...(c.header === false ? [] : [{ name: "close_button", label: "Close button", selector: { boolean: {} } }])),
+        { name: "gap", label: "Between the cards", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "behaviour",
+      title: "Behaviour",
+      schema: [
+        {
+          ...select("scrim", [
+            ["dim", "Dimmed"],
+            ["blur", "Blurred"],
+            ["none", "Nothing"],
+          ]),
+          label: "Behind it",
+        },
+        { name: "close_outside", label: "A tap beside it closes it", selector: { boolean: {} } },
+        { name: "auto_close", label: "Close after (s)", helper: "Left alone this long; empty = never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
+      ],
+    },
+    { custom: "section", key: "look", title: "Look", schema: part(
+        "Window",
+        { ...GLASS_FIELD, helper: "Empty: the window's own dark or light glass" },
+        TINT_FIELD("glass_tint", "Glass color"),
+        // its own glass only: how much of its colour, how much blur – 0 % shows the page behind, blurred
+        ...(c.glass
+          ? []
+          : [
+              { name: "background_opacity", label: "Glass color strength", helper: "0 %: only the page behind it, blurred. Empty: 80 % by day, 74 % by night", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } },
+              { name: "background_blur", label: "Blur behind", helper: "Empty: 30 px", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "px" } } },
+            ]),
+      ),
+    },
+    { custom: "section", key: "advanced", title: "Advanced", schema: [{ name: "radius", label: "Corners", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }, YAML("styles")] },
+  ],
+};
+
 export const popupHeaderSpec: EditorSpec = {
-  credits: [BUBBLE],
   parts: POPUP_HEADER_PARTS,
   defaults: { close: true },
   form: (c) => [
@@ -4047,51 +4135,120 @@ export const valueGridSpec: EditorSpec = {
 
 export const dockSpec: EditorSpec = {
   noGlass: true,
-  credits: [BUBBLE],
   parts: DOCK_PARTS,
-  defaults: { indicator: "pill", show_icons: true, inline: false, bare: false, scroll: false, fade: false, side: "bottom" },
-  form: [
-    {
-      ...select("side", [
-        ["bottom", "At the bottom"],
-        ["left", "A column at the left edge"],
-        ["right", "A column at the right edge"],
-      ]),
-      label: "Where",
-    },
-    grid(
+  defaults: { indicator: "pill", show_icons: true, bare: false, scroll: false, fade: false, side: "bottom" },
+  // an old `inline: true` is the fourth place: `side: inline` (cards/dock takes both)
+  normalize: (c) => (c.inline && c.side !== "inline" ? { ...c, side: "inline" } : c),
+  adjust: (next) => {
+    const { inline: _old, ...rest } = next;
+    return rest;
+  },
+  // only what applies where it is: at a side the names are tips and nothing scrolls under it,
+  // in a panel it neither floats, shrinks nor fades
+  form: (c) => {
+    const where = c.inline || c.side === "inline" ? "inline" : c.side === "left" || c.side === "right" ? c.side : "bottom";
+    const bottom = where === "bottom";
+    const PLACES: [string, string][] = [
+      ["bottom", "At the bottom of the screen"],
+      ["left", "A column at the left edge"],
+      ["right", "A column at the right edge"],
+      ["inline", "In a panel"],
+    ];
+    const n = (c.items ?? []).length;
+    return [
       {
-        ...select("indicator", [
-          ["pill", "Dark segment under the open one"],
-          ["light", "White segment under the open one"],
-          ["dot", "White dot under the open one"],
-        ]),
-        label: "The open one",
+        custom: "section",
+        key: "place",
+        title: "Position",
+        secondary: PLACES.find(([k]) => k === where)?.[1] ?? "",
+        open: true,
+        schema: [
+          { ...select("side", PLACES), label: "Where" },
+          ...(where === "inline" ? [{ name: "columns", label: "Buttons per row", helper: "More buttons make more rows in one rounded panel", selector: { number: { min: 1, max: 12, mode: "box" } } }] : []),
+          ...(bottom
+            ? [
+                {
+                  name: "collapse",
+                  label: "Shrink after (s)",
+                  helper: "Left alone this long, it shrinks to the open button – its name and pages stay; a tap opens it again. Empty = never",
+                  selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "s" } },
+                },
+              ]
+            : []),
+        ],
       },
-      { name: "bare", selector: { boolean: {} } },
-    ),
-    grid({ name: "labels", label: "Names beside the icons", selector: { boolean: {} } }, { name: "show_icons", label: "Icons (with names)", selector: { boolean: {} } }),
-    grid({ name: "fade", selector: { boolean: {} } }, { name: "scroll", selector: { boolean: {} } }),
-    {
-      name: "collapse",
-      label: "Shrink after (s)",
-      helper: "At the bottom: left alone this long, it shrinks to the open button – its name and pages stay; a tap opens it again. Empty = never",
-      selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "s" } },
-    },
-    grid({ name: "inline", selector: { boolean: {} } }, { name: "columns", selector: { number: { min: 1, max: 12, mode: "box" } } }),
-    expandable("Advanced", [{ name: "group", label: "Page group (buttons with an id pick in it)", selector: { text: {} } }, { name: "align", selector: { text: {} } }, YAML("styles")]),
-  ],
+      { custom: "section", key: "buttons", title: "Buttons", secondary: `${n}`, open: true, schema: [{ custom: "list", list: "items" }] },
+      ...(bottom
+        ? [
+            {
+              custom: "section",
+              key: "scrolling",
+              title: "Scrolling",
+              secondary: c.fade || c.scroll ? "" : "Optional",
+              schema: [
+                { name: "fade", label: "Fade what scrolls under it", helper: "The page fades into the wallpaper above the dock", selector: { boolean: {} } },
+                { name: "scroll", label: "Swipe sideways when the buttons don't fit", helper: "The full width – for phones", selector: { boolean: {} } },
+              ],
+            },
+          ]
+        : []),
+      {
+        custom: "section",
+        key: "pages",
+        title: "Pages without pop-ups",
+        secondary: c.group ? String(c.group) : "Optional",
+        schema: [
+          { custom: "hint", text: "Buttons with a page id pick it in this group; cards show for it with the condition “select”." },
+          { name: "group", label: "Page group", selector: { text: {} } },
+        ],
+      },
+      {
+        custom: "section",
+        key: "look",
+        title: "Look",
+        schema: part(
+          "Dock",
+          {
+            ...select("indicator", [
+              ["pill", "Dark segment under the open one"],
+              ["light", "White segment under the open one"],
+              ["dot", "White dot under the open one"],
+            ]),
+            label: "The open one",
+          },
+          { name: "bare", label: "Icons only, no glass capsule", selector: { boolean: {} } },
+          // at a side the names are tips
+          ...(where === "left" || where === "right"
+            ? []
+            : [
+                { name: "labels", label: "Names beside the icons", selector: { boolean: {} } },
+                ...(c.labels ? [{ name: "show_icons", label: "Icons with the names", selector: { boolean: {} } }] : []),
+              ]),
+        ),
+      },
+      {
+        custom: "section",
+        key: "advanced",
+        title: "Advanced",
+        schema: [
+          ...(where === "inline" ? [] : [{ name: "align", label: "Centred under the area", helper: "A dashboard area's name (e.g. main); empty = the screen", selector: { text: {} } }]),
+          YAML("styles"),
+        ],
+      },
+    ];
+  },
   lists: [
     {
       name: "items",
       title: "Buttons",
       label: (i) => i.name ?? i.id ?? i.link ?? i.icon ?? "Button",
       create: () => ({ icon: "mdi:circle-outline", link: "#" }),
-      item: (i) => [
+      item: (i, p) => [
         grid({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
         grid(POPUP_LINK("link"), { name: "home", selector: { boolean: {} } }),
-        { name: "id", label: "Page id (with the dock's page group)", selector: { text: {} } },
-        { name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } },
+        // a page id only means something with the dock's page group; a capsule of its own not in a panel
+        ...(p?.group ? [{ name: "id", label: "Page id", selector: { text: {} } }] : []),
+        ...(p?.inline || p?.side === "inline" ? [] : [{ name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } }]),
         expandable("Actions", actionFields(i, ["tap_action"])),
       ],
     },

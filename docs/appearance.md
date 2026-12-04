@@ -76,6 +76,26 @@ icons:
   icon_on: { color: white }      # the same icon while on
 ```
 
+## Copying a look
+
+Each group in a card's **Appearance** (the bar, the icon, the buttons, a text…) has two small
+buttons in its header: **Copy look** and **Paste look**. Copy the bar of one card, paste it on the
+switch of another – in another card, on another dashboard or in another browser tab; the look stays
+copied until you copy another.
+
+- A part's look is matched by what each field is, not by its name: its material goes to the other
+  part's material, its colour to the colour, sizes to sizes. When the other part has more materials,
+  they all get the last one. Texts and icons only go to texts and icons.
+- At the top of **Appearance**, **Copy card look** copies the whole card – every material, colour,
+  font and icon, never its entities or texts. **Paste look** puts it on a card of the same kind, or on
+  what another kind of card has of it. With one part copied, the button is **Paste on every part**:
+  one material and colour for the whole card.
+- The glass levels of a panel, the dashboard and a sidebar (*This panel*, *Cards inside*, *The
+  window*…) have the same two buttons; a part's material and colour paste onto a level and back.
+- In [Glass Studio](studio.md) the card's **⋮** menu has *Copy card look* and *Paste look* too.
+
+Pasting is one change: in Glass Studio **Undo** takes it back.
+
 ## Day and night
 
 Dashboard settings → **Appearance → Day and night**:

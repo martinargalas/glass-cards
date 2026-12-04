@@ -1,4 +1,4 @@
-# Glass Cards – the demo dashboard's pop-ups (Bubble Card), one section each.
+# Glass Cards – the demo dashboard's pop-ups (glass-popup, no Bubble Card needed), one section each.
 # The demo dashboard loads them with overlay_source.
 title: Glass demo – pop-ups
 views:
@@ -9,93 +9,16 @@ views:
     sections:
       - type: grid
         cards:
-          - type: heading
-            heading: Navigation
-          - type: custom:bubble-card
-            card_type: horizontal-buttons-stack
-            width_desktop: 620px
-            auto_order: false
-            is_sidebar_hidden: true
-            highlight_current_view: true
-            hide_gradient: true
-            styles: |2-
-              
-               .lights > .bubble-background-color, .blinds > .bubble-background-color, .media > .bubble-background-color, .movies > .bubble-background-color, .weather > .bubble-background-color, .energy > .bubble-background-color, .heating > .bubble-background-color, .security > .bubble-background-color, .cleaning > .bubble-background-color, .more > .bubble-background-color {
-                background: var(--button-card-background) !important;
-                border: 1px solid var(--button-card-border) !important;
-                box-shadow:
-                  0 10px 25px var(--button-card-shadow) !important,
-                  inset 0 1px 1px var(--button-card-inset-shadow) !important;
-                backdrop-filter: blur(35px) saturate(100%) !important;
-                -webkit-backdrop-filter: blur(35px) saturate(100%) !important;
-              }
-               .lights > .bubble-background, .blinds > .bubble-background, .media > .bubble-background, .movies > .bubble-background, .weather > .bubble-background, .energy > .bubble-background, .heating > .bubble-background, .security > .bubble-background, .cleaning > .bubble-background, .more > .bubble-background {
-                background: rgba(0,0,0,0) !important;
-              }
-              /* ikony */ .lights > .bubble-icon, .blinds > .bubble-icon, .media > .bubble-icon, .movies > .bubble-icon, .weather > .bubble-icon, .energy > .bubble-icon, .heating > .bubble-icon, .security > .bubble-icon, .cleaning > .bubble-icon, .more > .bubble-icon {
-                color: var(--button-card-icon) !important;
-                filter: drop-shadow(0 2px 6px var(--button-card-icon-shadow)) !important;
-                transition: color 0.3s ease !important;
-              }
-               .lights > .bubble-name, .blinds > .bubble-name, .media > .bubble-name, .movies > .bubble-name, .weather > .bubble-name, .energy > .bubble-name, .heating > .bubble-name, .security > .bubble-name, .cleaning > .bubble-name, .more > .bubble-name {
-                color: var(--button-card-name) !important;
-              }
-               .bubble-button.highlight > .bubble-icon {
-                color: var(--button-card-icon-active) !important;
-                filter: drop-shadow(0 4px 4px var(--button-card-icon-shadow)) !important;
-                animation: pulse 1.4s infinite alternate !important;
-              }
-               .bubble-button.highlight > .bubble-background-color {
-                background: linear-gradient(
-                  120deg,
-                  var(--button-card-before-gradient-start),
-                  var(--button-card-before-gradient-mid) 30%,
-                  var(--button-card-before-gradient-end) 60%
-                ) !important;
-                box-shadow:
-                  0 10px 25px var(--button-card-shadow) !important,
-                  inset 0 1px 1px var(--button-card-inset-shadow) !important;
-              }
-            grid_options:
-              columns: full
-            1_link: "#lights"
-            1_name: ""
-            1_icon: mdi:lightbulb-group
-            2_link: "#blinds"
-            2_name: ""
-            2_icon: mdi:blinds-horizontal
-            3_link: "#weather"
-            3_name: ""
-            3_icon: mdi:weather-partly-cloudy
-            4_link: "#energy"
-            4_name: ""
-            4_icon: mdi:solar-power-variant
-            5_link: "#heating"
-            5_name: ""
-            5_icon: mdi:radiator
-            6_link: "#security"
-            6_name: ""
-            6_icon: mdi:cctv
-            7_link: "#cleaning"
-            7_name: ""
-            7_icon: mdi:broom
-            8_link: "#more"
-            8_name: ""
-            8_icon: mdi:dots-horizontal-circle-outline
-      - type: grid
-        cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#heating"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 60
             icon: mdi:radiator
             name: Room heating
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Room heating
@@ -106,7 +29,7 @@ views:
                 gap: 22
                 padding: 0 6px
                 align: stretch
-                height: 624px
+                height: "100%"
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
@@ -236,21 +159,19 @@ views:
                         view_layout:
                           span: 2
                         min_max: 24
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#lights"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 60
             icon: mdi:lightbulb-group
             name: Lights
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Lights
@@ -296,7 +217,7 @@ views:
                 gap: 22
                 padding: 0 6px
                 align: stretch
-                height: 624px
+                height: "100%"
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
@@ -583,19 +504,17 @@ views:
                         equal_rows: false
                         masonry: true
                     justify: start
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#blinds"
-            margin_top_desktop: -7%
-            width_desktop: 1120px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1120px
+            auto_close: 60
+            scrim: none
             icon: mdi:blinds-horizontal
             name: Blinds
             cards:
@@ -758,21 +677,19 @@ views:
                         view_layout:
                           align: start
                     align: start
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#cleaning"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 60
             icon: mdi:broom
             name: Cleaning
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Cleaning
@@ -808,7 +725,7 @@ views:
                 gap: 22
                 padding: 0 6px
                 align: stretch
-                height: 628px
+                height: "100%"
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
@@ -978,21 +895,19 @@ views:
                         view_layout:
                           grow: 1
                         satellite: false
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#weather"
-            margin_top_desktop: -7%
-            width_desktop: 1080px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1080px
+            auto_close: 60
             icon: mdi:weather-partly-cloudy
             name: Weather
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Weather
@@ -1003,7 +918,7 @@ views:
                 gap: 16
                 padding: 0
                 align: stretch
-                height: 624px
+                height: "100%"
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
@@ -1019,7 +934,7 @@ views:
                         show_date: false
                         show_condition: true
                         daily_forecast: 5
-                        hourly_forecast: 5
+                        hourly_forecast: 4
                         details:
                           - humidity
                           - pressure
@@ -1065,21 +980,19 @@ views:
                           - sensor.air_quality_index_pm10
                           - sensor.air_quality_index_pm2_5
                           - sensor.air_quality_index_sulphur_dioxide
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#media"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 120000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 120
             icon: mdi:music-note
             name: Music
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Music
@@ -1093,7 +1006,7 @@ views:
                 gap: 16
                 padding: 0
                 align: stretch
-                height: 624px
+                height: "100%"
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
@@ -1142,21 +1055,19 @@ views:
                     view_layout:
                       grow: 1
                       basis: 0px
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#energy"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 50
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 1280px
+            auto_close: 60
             icon: mdi:solar-power-variant
             name: Energy
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-panel
                 glass: none
@@ -1539,21 +1450,19 @@ views:
                     view_layout:
                       height: auto
                     height: 628px
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#security"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 50
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 1280px
+            auto_close: 60
             icon: mdi:cctv
             name: Security
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Security
@@ -1654,21 +1563,19 @@ views:
                           "Off": "Off"
                           B&W Night Vision: Black and white
                           Color Night Vision: Colour
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#more"
-            margin_top_desktop: -7%
-            width_desktop: 1080px
-            bg_blur: 50
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 1080px
+            auto_close: 60
             icon: mdi:dots-horizontal-circle-outline
             name: More
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: More
@@ -1769,25 +1676,19 @@ views:
                             color: blue
                           - entity: calendar.utilities
                             color: orange
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#security_front"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 60
             icon: mdi:cctv
             name: Security
-            hide_backdrop: true
-            trigger:
-              - condition: state
-                entity: input_boolean.bubble_stream_front
-                state: on
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Security
@@ -1804,25 +1705,19 @@ views:
                     image: glass:demo/camera-front.jpg
                     view_layout:
                       grid-area: security_stream_front
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#security_garden"
-            margin_top_desktop: -7%
-            width_desktop: 1280px
-            bg_blur: 90
-            bg_opacity: 0
-            is_sidebar_hidden: true
-            auto_close: 60000
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 90
+            width: 1280px
+            auto_close: 60
             icon: mdi:cctv
             name: Security
-            hide_backdrop: true
-            trigger:
-              - condition: state
-                entity: input_boolean.bubble_stream_garden
-                state: on
+            scrim: none
             cards:
               - type: custom:glass-popup-header
                 name: Security
@@ -1839,7 +1734,7 @@ views:
                     image: glass:demo/camera-garden.jpg
                     view_layout:
                       grid-area: security_stream_garden
-            show_header: false
+            header: false
   - title: Mobile
     path: mobile
     type: sections
@@ -1847,93 +1742,15 @@ views:
     sections:
       - type: grid
         cards:
-          - type: heading
-            heading: Navigation
-          - type: custom:bubble-card
-            card_type: horizontal-buttons-stack
-            width_desktop: 620px
-            auto_order: false
-            is_sidebar_hidden: true
-            highlight_current_view: true
-            hide_gradient: true
-            styles: |2-
-              
-               .lights > .bubble-background-color, .blinds > .bubble-background-color, .media > .bubble-background-color, .movies > .bubble-background-color, .weather > .bubble-background-color, .energy > .bubble-background-color, .heating > .bubble-background-color, .security > .bubble-background-color, .cleaning > .bubble-background-color, .more > .bubble-background-color {
-                background: var(--button-card-background) !important;
-                border: 1px solid var(--button-card-border) !important;
-                box-shadow:
-                  0 10px 25px var(--button-card-shadow) !important,
-                  inset 0 1px 1px var(--button-card-inset-shadow) !important;
-                backdrop-filter: blur(35px) saturate(100%) !important;
-                -webkit-backdrop-filter: blur(35px) saturate(100%) !important;
-              }
-               .lights > .bubble-background, .blinds > .bubble-background, .media > .bubble-background, .movies > .bubble-background, .weather > .bubble-background, .energy > .bubble-background, .heating > .bubble-background, .security > .bubble-background, .cleaning > .bubble-background, .more > .bubble-background {
-                background: rgba(0,0,0,0) !important;
-              }
-              /* ikony */ .lights > .bubble-icon, .blinds > .bubble-icon, .media > .bubble-icon, .movies > .bubble-icon, .weather > .bubble-icon, .energy > .bubble-icon, .heating > .bubble-icon, .security > .bubble-icon, .cleaning > .bubble-icon, .more > .bubble-icon {
-                color: var(--button-card-icon) !important;
-                filter: drop-shadow(0 2px 6px var(--button-card-icon-shadow)) !important;
-                transition: color 0.3s ease !important;
-              }
-               .lights > .bubble-name, .blinds > .bubble-name, .media > .bubble-name, .movies > .bubble-name, .weather > .bubble-name, .energy > .bubble-name, .heating > .bubble-name, .security > .bubble-name, .cleaning > .bubble-name, .more > .bubble-name {
-                color: var(--button-card-name) !important;
-              }
-               .bubble-button.highlight > .bubble-icon {
-                color: var(--button-card-icon-active) !important;
-                filter: drop-shadow(0 4px 4px var(--button-card-icon-shadow)) !important;
-                animation: pulse 1.4s infinite alternate !important;
-              }
-               .bubble-button.highlight > .bubble-background-color {
-                background: linear-gradient(
-                  120deg,
-                  var(--button-card-before-gradient-start),
-                  var(--button-card-before-gradient-mid) 30%,
-                  var(--button-card-before-gradient-end) 60%
-                ) !important;
-                box-shadow:
-                  0 10px 25px var(--button-card-shadow) !important,
-                  inset 0 1px 1px var(--button-card-inset-shadow) !important;
-              }
-            grid_options:
-              columns: full
-            1_link: "#lights"
-            1_name: ""
-            1_icon: mdi:lightbulb-group
-            2_link: "#blinds"
-            2_name: ""
-            2_icon: mdi:blinds-horizontal
-            3_link: "#weather"
-            3_name: ""
-            3_icon: mdi:weather-partly-cloudy
-            4_link: "#energy"
-            4_name: ""
-            4_icon: mdi:solar-power-variant
-            5_link: "#heating"
-            5_name: ""
-            5_icon: mdi:radiator
-            6_link: "#security"
-            6_name: ""
-            6_icon: mdi:cctv
-            7_link: "#cleaning"
-            7_name: ""
-            7_icon: mdi:broom
-            8_link: "#more"
-            8_name: ""
-            8_icon: mdi:dots-horizontal-circle-outline
-      - type: grid
-        cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#heating"
-            width_desktop: 340px
-            margin: 8px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            is_sidebar_hidden: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
             icon: mdi:radiator
             name: Room heating
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-panel
                 glass: none
@@ -2079,23 +1896,18 @@ views:
                         min_max: 24
                         compact: true
                     min_column_width: 180
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#lights"
-            width_desktop: 340px
-            margin: 8px
-            margin_top_mobile: -56px
-            bg_color: rgba(var(--color-background-black),1)
-            bg_blur: 50
-            bg_opacity: 0
-            is_sidebar_hidden: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
             icon: mdi:lightbulb-group
-            margin_top_desktop: -35px
             name: Lights
-            hide_backdrop: true
+            scrim: none
             cards:
               - type: custom:glass-panel
                 glass: none
@@ -2431,21 +2243,17 @@ views:
                         masonry: true
                         min_column_width: 180
                     justify: start
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#blinds"
-            width_desktop: 340px
-            margin: 8px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
-            is_sidebar_hidden: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:blinds-horizontal
-            margin_top_desktop: -35px
             name: Blinds
             cards:
               - type: custom:glass-panel
@@ -2605,19 +2413,17 @@ views:
                           align: start
                     columns: 2
                     equal_rows: true
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#cleaning"
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:broom
-            margin_top_desktop: -35px
             name: Cleaning
             cards:
               - type: custom:glass-panel
@@ -2818,20 +2624,17 @@ views:
                         view_layout:
                           grow: 1
                         satellite: false
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#weather"
-            margin: 8px
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:weather-partly-cloudy
-            margin_top_desktop: -35px
             name: Weather
             cards:
               - type: custom:glass-panel
@@ -2900,20 +2703,17 @@ views:
                           - sensor.air_quality_index_pm10
                           - sensor.air_quality_index_pm2_5
                           - sensor.air_quality_index_sulphur_dioxide
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#media"
-            margin: 8px
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:music-note
-            margin_top_desktop: -35px
             name: Music
             cards:
               - type: custom:glass-panel
@@ -2950,20 +2750,17 @@ views:
                     fill_height: true
                     view_layout:
                       height: auto
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#energy"
-            margin: 8px
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:solar-power-variant
-            margin_top_desktop: -35px
             name: Energy
             cards:
               - type: custom:glass-panel
@@ -3331,19 +3128,17 @@ views:
                           update_interval: 1h
                         height: 170
                     bar: true
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#security"
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:cctv
-            margin_top_desktop: -35px
             name: Security
             cards:
               - type: custom:glass-panel
@@ -3470,19 +3265,17 @@ views:
                                   "Off": "Off"
                                   B&W Night Vision: Black and white
                                   Color Night Vision: Colour
-            show_header: false
+            header: false
       - type: grid
         cards:
-          - type: custom:bubble-card
-            card_type: pop-up
+          - type: custom:glass-popup
             hash: "#more"
-            width_desktop: 340px
-            margin_top_mobile: -56px
-            bg_blur: 50
-            bg_opacity: 0
-            hide_backdrop: true
+            fit: dashboard
+            background_opacity: 0
+            background_blur: 50
+            width: 340px
+            scrim: none
             icon: mdi:dots-horizontal-circle-outline
-            margin_top_desktop: -35px
             name: More
             cards:
               - type: custom:glass-panel
@@ -3596,4 +3389,4 @@ views:
                             color: orange
                         view_layout:
                           height: auto
-            show_header: false
+            header: false

@@ -43,11 +43,18 @@ interface MeterItem extends Item {
   max?: number;
 }
 interface ButtonItem extends Partial<Item> {
-  /** an action instead of an entity to press: { action: perform-action, perform_action, target, data } */
-  action?: { action?: string; perform_action?: string; service?: string; target?: Record<string, unknown>; data?: Record<string, unknown> };
+  /** an action instead of an entity to press: { action: perform-action, perform_action, target, data } –
+   *  or the sidebar's own: close-sidebar, open-sidebar (sidebar: its id) */
+  action?: { action?: string; perform_action?: string; service?: string; target?: Record<string, unknown>; data?: Record<string, unknown>; sidebar?: string };
+  /** pressed: the sidebar closes too */
+  close?: boolean;
+  /** pressed: the sidebar with this id opens (core/card-sidebar) */
+  open_sidebar?: string;
 }
 interface DevicePanelConfig extends BaseCardConfig {
   buttons?: (string | ButtonItem)[];
+  /** buttons at the bottom of the sidebar that stay in view */
+  footer?: (string | ButtonItem)[];
   selects?: (string | Item)[];
   numbers?: (string | Item)[];
   counters?: (string | Item)[];
@@ -129,6 +136,8 @@ class GlassDevicePanel extends LitElement {
     set("padding", c.padding ? String(c.padding) : undefined);
     set("align-items", c.align && c.align !== "stretch" ? (c.align === "start" || c.align === "end" ? `flex-${c.align}` : c.align) : undefined);
     set("justify-content", c.justify && c.justify !== "start" ? (c.justify === "end" ? "flex-end" : c.justify) : undefined);
+    // a footer: the panel fills the sidebar's height, so the footer sits at its bottom
+    set("flex-grow", (c.footer ?? []).length ? "1" : undefined);
     // the colours over its cards' and its controls' glass, as a panel's tile_tint / control_tint
     for (const [key, level] of [["tile_tint", "tile"], ["control_tint", "control"]] as const) {
       const t = tintRgb(c[key]);
@@ -330,6 +339,14 @@ class GlassDevicePanel extends LitElement {
   /** a button: an entity pressed (button, script, scene, automation) or an action performed */
   private _press(x: ButtonItem) {
     haptic("light");
+    this._run(x);
+    // then the sidebar: another one opened (it closes this one), or this one closed
+    const open = x.open_sidebar ?? (x.action?.action === "open-sidebar" ? x.action.sidebar : undefined);
+    if (open) window.dispatchEvent(new CustomEvent("glass-open-sidebar", { detail: { id: open } }));
+    else if (x.close || x.action?.action === "close-sidebar") this.dispatchEvent(new CustomEvent("glass-sheet-close", { bubbles: true, composed: true, cancelable: true }));
+  }
+
+  private _run(x: ButtonItem) {
     const h = this.hass!;
     const a = x.action;
     const svc = a?.perform_action ?? a?.service;
@@ -419,7 +436,7 @@ class GlassDevicePanel extends LitElement {
     const c = this._c;
     // a row of a template no entity was found for (Glass Studio lists it to pick one): not shown – but in the studio
     const studio = !!this.studio;
-    const has = (x: { entity?: string; action?: unknown }) => !!x.entity || !!x.action;
+    const has = (x: { entity?: string; action?: unknown; open_sidebar?: string; close?: boolean }) => !!x.entity || !!x.action || !!x.open_sidebar || !!x.close;
     type R<T> = { x: T; i: number };
     const rows = <T extends { entity?: string }>(list: unknown[] | undefined, map: (x: never) => T, buttons = false): R<T>[] =>
       (list ?? []).map((x, i) => ({ x: map(x as never), i })).filter((o) => studio || has(o.x as { entity?: string; action?: unknown }) || (buttons && has(o.x)));
@@ -428,6 +445,7 @@ class GlassDevicePanel extends LitElement {
     const meters = rows(c.meters, (x: string | MeterItem) => item<MeterItem>(x));
     const switches = rows(c.switches, (x: string | Item) => item<Item>(x));
     const buttons = rows(c.buttons, (x: string | ButtonItem) => (typeof x === "string" ? { entity: x } : x) as ButtonItem, true);
+    const footer = rows(c.footer, (x: string | ButtonItem) => (typeof x === "string" ? { entity: x } : x) as ButtonItem, true);
     const selects = rows(c.selects, (x: string | Item) => item<Item>(x));
     const numbers = rows(c.numbers, (x: string | Item) => item<Item>(x));
     const counters = rows(c.counters, (x: string | Item) => item<Item>(x));
@@ -457,7 +475,7 @@ class GlassDevicePanel extends LitElement {
     const w = <T extends { entity?: string; icon?: string; name?: string }>(list: string, o: R<T>, draw: (x: T) => unknown) => {
       if (!studio) return draw(o.x);
       const key = `${list}:${o.i}`;
-      const missing = !o.x.entity && !(o.x as { action?: unknown }).action;
+      const missing = !has(o.x as { entity?: string; action?: unknown });
       return html`<div class="srow ${this.selected === key ? "sel" : ""}" data-row=${key}>
         ${missing
           ? html`<div class="missing">${o.x.icon ? html`<ha-icon .icon=${o.x.icon}></ha-icon>` : nothing}<b>${o.x.name ?? ""}</b><span>${tr("Not found – pick its entity")}</span></div>`
@@ -488,7 +506,9 @@ class GlassDevicePanel extends LitElement {
           : nothing,
     };
     const order = [...(c.order ?? []).filter((k) => k in parts), ...SIDEBAR_PARTS.filter((k) => !(c.order ?? []).includes(k))];
-    return html`${[...new Set(order)].map((k) => parts[k]())}`;
+    // the footer: always last, at the bottom of the sidebar, in view while the rest scrolls
+    const foot = footer.length ? html`<div class="btns foot" data-group=${g("footer")}>${footer.map((o) => w("footer", o, (x) => this._button(x)))}</div>` : nothing;
+    return html`${[...new Set(order)].map((k) => parts[k]())}${foot}`;
   }
 
   static override styles = [
@@ -662,6 +682,18 @@ class GlassDevicePanel extends LitElement {
         border: 0;
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
+      }
+      /* the footer: at the bottom of the sidebar, in view over what scrolls under it */
+      .foot {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin-top: auto;
+        padding: 10px 0 2px;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        -webkit-mask-image: linear-gradient(transparent, #000 10px);
+        mask-image: linear-gradient(transparent, #000 10px);
       }
       .btn {
         display: flex;

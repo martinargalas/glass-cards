@@ -23,6 +23,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
 | [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
 | [Actions and conditions](actions-and-conditions.md) | What a tap does, menus, and the rules that colour, animate or hide things |
+| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 
 ## The cards
 
@@ -78,7 +79,8 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Panel](cards/panel.md) | A glass frame that arranges cards in a row, column or grid |
 | [Tabs](cards/tabs.md) | A switch that picks which cards of a panel show |
 | [Dock](cards/dock.md) | The icon bar at the bottom that opens pages or pop-ups |
-| [Pop-up header](cards/popup-header.md) | A glass header for Bubble Card pop-ups |
+| [Pop-up](cards/popup.md) | A pop-up opened by its #hash – no Bubble Card needed |
+| [Pop-up header](cards/popup-header.md) | A glass header for a pop-up (glass or Bubble Card's) |
 | [Divider](cards/divider.md) | A rounded line, or a small heading |
 
 ## Guides
