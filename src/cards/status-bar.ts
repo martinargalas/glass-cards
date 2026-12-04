@@ -16,6 +16,7 @@ import { hour12, language } from "../core/settings";
 import { fetchHistory, resample, smoothPath, stateValue, type Point } from "../core/history";
 import { SHEEN, materials, matTint, type Material } from "../core/materials";
 import { STATUS_PARTS } from "../core/card-parts";
+import { reducedMotion } from "../core/motion";
 
 /** "just now", "5 min ago", "today 18:12", "yesterday 7:30", "3/10" – when something last happened. */
 function whenText(iso: string | undefined, hass: HomeAssistant, lang: string): string {
@@ -138,6 +139,8 @@ interface StatusBarConfig extends BaseCardConfig {
 }
 
 class GlassStatusBar extends GlassElement<StatusBarConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = STATUS_PARTS;
   static override properties = { ...GlassElement.properties, _menu: { state: true } };
   /** The pill whose drop-down is open. */
@@ -228,7 +231,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
    * they were to their new place; a new chip has its own entrance animation.
    */
   private _glide(kids: HTMLElement[]) {
-    const still = this._config?.pack_animation === false || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = this._config?.pack_animation === false || reducedMotion();
     for (const k of kids) {
       const now = { x: k.offsetLeft, y: k.offsetTop };
       const was = this._packPos.get(k);

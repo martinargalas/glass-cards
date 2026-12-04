@@ -1,7 +1,7 @@
 import { tr } from "../i18n";
 import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
-import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
+import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { roomSpec } from "../editor/specs";
@@ -13,8 +13,11 @@ import { pressHandlers, runAction, withDefaults, type ActionKind, type ActionTar
 import { LiquidController } from "../core/liquid";
 import { assetUrl, wallpaperElement } from "../core/liquid-gl";
 import { previewNight, settings } from "../core/settings";
-import { isSmartThingsJob, washerEntities, washerPhase, type WasherSource } from "../core/washer";
+import { washerEntities } from "../core/washer";
+import { DEFAULT_COLOR, autoAnimation, isActive, washerOf, type RoomEntityConfig } from "../core/entity-button";
+export type { RoomEntityConfig } from "../core/entity-button";
 import { ROOM_PARTS } from "../core/card-parts";
+import { reducedMotion } from "../core/motion";
 
 /**
  * Room tile: room icon + a row of entity buttons.
@@ -60,29 +63,6 @@ import { ROOM_PARTS } from "../core/card-parts";
  *         - { state: running, color: blue }
  *         - { state: unhealthy, color: orange, animation: pulse }
  */
-export interface RoomEntityConfig extends ActionTarget {
-  entity: string;
-  name?: string;
-  icon?: string;
-  icon_active?: string;
-  state_icons?: Record<string, string>;
-  active_states?: string[];
-  active?: Condition;
-  /** a washer (or dryer): lit while it runs – true, or its machine / power / states as in glass-appliance */
-  washer?: boolean | Omit<WasherSource, "entity">;
-  active_color?: string;
-  color?: string;
-  animation?: string | Record<string, string>;
-  badge?: string;
-  badge_color?: string;
-  label?: string;
-  rules?: Rule[];
-  visible?: Condition;
-  /** a media player's cover art instead of its icon while it plays (default for `contextual` players) */
-  artwork?: boolean;
-  /** one button for several lights: the status counts those of them that are on */
-  count?: string[];
-}
 
 interface RoomConfig extends BaseCardConfig {
   name?: string;
@@ -132,53 +112,6 @@ interface RoomConfig extends BaseCardConfig {
   double_tap_action?: ActionConfig;
 }
 
-const ON = ["on"];
-const DEFAULT_ACTIVE: Record<string, string[]> = {
-  light: ON,
-  switch: ON,
-  input_boolean: ON,
-  fan: ON,
-  binary_sensor: ON,
-  siren: ON,
-  humidifier: ON,
-  remote: ON,
-  automation: ON,
-  media_player: ["playing", "paused", "on", "buffering"],
-  cover: ["open", "opening", "closing"],
-  lock: ["unlocked", "open"],
-  vacuum: ["cleaning", "returning"],
-  lawn_mower: ["mowing"],
-  person: ["home"],
-  device_tracker: ["home"],
-  alarm_control_panel: ["armed_home", "armed_away", "armed_night", "triggered"],
-};
-
-const DEFAULT_COLOR: Record<string, string> = { light: "yellow", binary_sensor: "red", lock: "red", alarm_control_panel: "red" };
-
-/** a washer's source, if this button is one */
-function washerOf(e: RoomEntityConfig): WasherSource | undefined {
-  if (e.washer === false || (!e.washer && !isSmartThingsJob(e.entity))) return undefined;
-  return { ...(typeof e.washer === "object" ? e.washer : {}), entity: e.entity };
-}
-
-function isActive(e: RoomEntityConfig, st: HassEntity | undefined, hass: HomeAssistant): boolean {
-  if (!st) return false;
-  if (e.active) return evalCondition(e.active, hass, e.entity);
-  // a SmartThings washer: lit while it runs, as in the appliance card
-  const washer = washerOf(e);
-  if (washer) return washerPhase(hass, washer) === "run";
-  const domain = e.entity.split(".")[0];
-  if (e.active_states) return e.active_states.includes(st.state);
-  if (domain === "climate") return st.state !== "off";
-  return (DEFAULT_ACTIVE[domain] ?? []).includes(st.state);
-}
-
-/** Things that move get a hint of motion unless the user says otherwise. */
-function autoAnimation(st: HassEntity | undefined): string | undefined {
-  if (!st) return undefined;
-  if (st.state === "opening" || st.state === "closing") return "blink";
-  return undefined;
-}
 
 /**
  * Soft mask for the room photo: opaque inside, fading to transparent over `fade`
@@ -221,6 +154,8 @@ export function photoMask(w: number, h: number, r: number, fade: number): string
 }
 
 class GlassRoomCard extends GlassElement<RoomConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = ROOM_PARTS;
   private _photoRo?: ResizeObserver;
   /** image-background: how many button rows fit the tile (when it can't grow) and the page shown. */
@@ -361,7 +296,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   }
 
   private _animateWidths() {
-    if (!this._widths.size || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!this._widths.size || reducedMotion()) return;
     for (const [el, n] of this._ctxCount) {
       if (!el.isConnected) continue;
       const now = el.querySelectorAll(".slot.ctx").length;

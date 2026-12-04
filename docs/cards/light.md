@@ -63,6 +63,39 @@ A light's drawer (its scenes, presets, quick temperatures) opens while it is on,
 
 - Scenes can show a picture: `image: /local/scenes/relax.png` instead of an icon.
 
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+The sidebar is a panel of one column – its parts one under another. In `sidebar`, `order` sets them
+top to bottom (`top` – what the card shows by itself, `switches`, `buttons`, `pills`, `selects`,
+`counters`, `charts`, `meters`, `cards`; the rest follow in that order), `gap` the px between them,
+`padding`, `align` (stretch | start | center | end), `justify`, and `icon` an icon by its title.
+
+`side: left` brings it in from the left edge (default right – e.g. with the dock on the right). Its look
+is set as a panel's levels: `glass` / `glass_tint` the window itself, `tile_glass` / `tile_tint` the cards
+in it and the boxes of its groups and graphs, `control_glass` / `control_tint` its buttons, chips, values,
+switches and − / + (and the controls of its cards). Glass: liquid | dark-liquid | frosted | light | flat |
+solid | home | none; a tint is `{ color: [r, g, b], strength: 0–100 }`.
+
+The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+
+With `drawers: panel` the card's own sidebar (a light's settings, from its settings button) is the same one: the rows and cards of `sidebar` come under the light's settings. `own: false` in `sidebar` leaves the card's own part out: only the rows and cards are shown.
+
 ## Options
 
 <!-- options -->
@@ -84,9 +117,9 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | --- | --- | --- |
 | `active_color` | string | Color when on |
 | `fill_height` | boolean | bars: the card as tall as its place – the last light's drawer grows down to the card's foot |
-| `pill_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). Default: flat, as the minimal thermostat's bar; `liquid-gl` draws WebGL glass over the card's colour. |
+| `pill_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
 | `pill_color` | string | Colour of the bar (a tint of its material). |
-| `icon_glass` | material | Material of the icon while off – see [Materials](../appearance.md#materials). Default: frosted glass. |
+| `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
 | `icon_on_glass` | material | Material of the icon while on – see [Materials](../appearance.md#materials). |
 | `icon_background` | string |  |
 | `modes_glass` | material | Material of the picked mode – see [Materials](../appearance.md#materials). |
@@ -97,8 +130,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `scenes_color` | string | Colour of the scene buttons (a tint of its material). |
 | `tray_glass` | material | Material of the drawer under a bar – see [Materials](../appearance.md#materials). |
 | `tray_color` | string | Colour of the drawer under a bar (a tint of its material). |
-| `settings_glass` | material | `drawers: panel` – material of the settings button on each bar (default frosted, as big as the bulb's button). |
-| `settings_color` | string | Colour of the settings button (a tint of its material). |
+| `settings_glass` | material | drawers: panel – the settings button on each bar |
+| `settings_color` | string | Colour of the settings (a tint of its material). |
 | `fill_source` | "light" \| "accent" | the brightness fill in the bar: the light's own colour (default) or the card's colour when on |
 | `fill_color` | string | Colour of the fill (a tint of its material). |
 | `fill_style` | "fade" \| "solid" \| "glow" \| "none" | fade (default, stronger on the left), solid, glow (bright edge at the value), none |

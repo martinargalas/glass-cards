@@ -8,6 +8,8 @@ import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
 import { partsCss, type PartDef } from "./parts";
 import { nightConfig } from "./night";
+import { openSheet, type SheetHandle } from "./sheet";
+import { sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
 
 /** { color: [r,g,b] | "#rrggbb", strength: 0–100 } → CSS values; strength 100 ≈ 60 % color. */
 function tintVars(t: any): { rgb: string; a: string } | undefined {
@@ -50,6 +52,17 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   /** A card with no tile of its own (a header, a divider, a bar…): with its own `glass` set,
    *  its content goes on one – the field does what it says on every card. */
   static wrapTile = false;
+
+  /*
+   * Its own sidebar (core/card-sidebar): a card that can open one says so, with the gestures it takes and
+   * where on it they count – anywhere (no zone), or only on its parts matching `sidebarZone` (a named one of
+   * `sidebarZones`, picked by `sidebar_zone`); never on those matching `sidebarSkip` (its switches, say).
+   */
+  static sidebarCapable = false;
+  static sidebarGestures: SidebarGesture[] = ["tap", "double_tap", "hold"];
+  static sidebarZone?: string;
+  static sidebarZones?: Record<string, string>;
+  static sidebarSkip?: string;
 
   constructor() {
     super();
@@ -98,6 +111,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     const first = !this._hass;
     syncLang(hass);
     this._hass = hass;
+    if (this._sbCard) this._sbCard.hass = hass;
     this.forwardHass(hass);
     if (first || this._hassChanged(hass)) {
       this.requestUpdate();
@@ -173,6 +187,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 
   override connectedCallback() {
     super.connectedCallback();
+    for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.addEventListener(t, this._sbGesture, { capture: true });
     // outside a glass dashboard / panel (HA's own dashboards, the card editor): the card
     // sets the dashboard's day / night look itself (core/styles dayVars, nightVars)
     this.toggleAttribute("standalone", !this._insideGlass());
@@ -182,6 +197,170 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   override disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener("glass-lang", this._onLang);
+    for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.removeEventListener(t, this._sbGesture, { capture: true });
+    this._sbSheet?.close();
+  }
+
+  /* ── its own sidebar, opened by a gesture over it ─────────────────────── */
+
+  /** the gesture that opens its sidebar (`sidebar_opens`), if it takes it */
+  protected sidebarGesture(): SidebarGesture | undefined {
+    const cls = this.constructor as typeof GlassElement;
+    const k = (this._config as { sidebar_opens?: SidebarGesture } | undefined)?.sidebar_opens;
+    return cls.sidebarCapable && k && cls.sidebarGestures.includes(k) ? k : undefined;
+  }
+
+  /** The pointer is where the gesture counts: in its zone (if it has one), not on a part it skips. */
+  private _sbWhere(e: Event): boolean {
+    const cls = this.constructor as typeof GlassElement;
+    const named = (this._config as { sidebar_zone?: string } | undefined)?.sidebar_zone;
+    const zone = (named && cls.sidebarZones?.[named]) || cls.sidebarZone;
+    const skip = ["input", "textarea", "select", "ha-textfield", cls.sidebarSkip].filter(Boolean).join(",");
+    let inZone = !zone;
+    for (const n of e.composedPath()) {
+      if (n === this) break;
+      if (!(n instanceof Element)) continue;
+      if (n.matches(skip)) return false;
+      if (zone && n.matches(zone)) inZone = true;
+    }
+    return inZone;
+  }
+
+  private _sbPress?: { x: number; y: number; t: number; target: EventTarget | null; timer?: number; fired?: boolean };
+  private _sbTap?: { t: number; x: number; y: number };
+  private _sbSwallow = false;
+
+  /** What the card itself started on the press (its own hold, say) is called off: the sidebar has it. */
+  private _sbCancelInner(target: EventTarget | null) {
+    this.sidebarWillOpen();
+    target?.dispatchEvent(new PointerEvent("pointercancel", { bubbles: true, composed: true }));
+  }
+
+  private _sbGesture = (e: Event) => {
+    const kind = this.sidebarGesture();
+    if (!kind) return;
+    const pe = e as PointerEvent;
+    const stop = () => {
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      e.preventDefault();
+    };
+    const far = (p: { x: number; y: number }) => Math.abs(pe.clientX - p.x) > 10 || Math.abs(pe.clientY - p.y) > 10;
+    switch (e.type) {
+      case "pointerdown": {
+        this._sbSwallow = false;
+        if (pe.button !== 0 || !this._sbWhere(e)) {
+          this._sbPress = undefined;
+          return;
+        }
+        const p: NonNullable<typeof this._sbPress> = { x: pe.clientX, y: pe.clientY, t: performance.now(), target: e.composedPath()[0] ?? null };
+        this._sbPress = p;
+        if (kind === "hold")
+          p.timer = window.setTimeout(() => {
+            p.fired = true;
+            this._sbCancelInner(p.target);
+            this.openSidebar();
+          }, 450);
+        return;
+      }
+      case "pointermove": {
+        const p = this._sbPress;
+        if (p && !p.fired && far(p)) {
+          clearTimeout(p.timer);
+          this._sbPress = undefined;
+        }
+        return;
+      }
+      case "pointercancel":
+        if (this._sbPress && !this._sbPress.fired) clearTimeout(this._sbPress.timer);
+        return;
+      case "pointerup": {
+        const p = this._sbPress;
+        this._sbPress = undefined;
+        if (!p) return;
+        clearTimeout(p.timer);
+        if (p.fired) {
+          stop();
+          this._sbSwallow = true;
+          return;
+        }
+        if (far(p)) return;
+        const now = performance.now();
+        if (kind === "tap" && now - p.t < 450) {
+          stop();
+          this._sbSwallow = true;
+          this._sbCancelInner(p.target);
+          this.openSidebar();
+        } else if (kind === "double_tap") {
+          const last = this._sbTap;
+          if (last && now - last.t < 320 && Math.abs(pe.clientX - last.x) < 24 && Math.abs(pe.clientY - last.y) < 24) {
+            this._sbTap = undefined;
+            stop();
+            this._sbSwallow = true;
+            this._sbCancelInner(p.target);
+            this.openSidebar();
+          } else this._sbTap = { t: now, x: pe.clientX, y: pe.clientY };
+        }
+        return;
+      }
+      case "click":
+        if (this._sbSwallow) {
+          this._sbSwallow = false;
+          stop();
+        }
+        return;
+      case "contextmenu":
+        if (kind === "hold" && this._sbWhere(e)) e.preventDefault();
+        return;
+    }
+  };
+
+  /** the card shown in its open sidebar (kept in step with the states) */
+  private _sbCard?: HTMLElement & { hass?: HomeAssistant };
+
+  /** The sidebar takes the gesture: what the card began on the press (a slider dragged, say) is dropped. */
+  protected sidebarWillOpen(): void {}
+
+  /** The card has a sidebar of its own with this config (its details, a light's settings, its alarms) – Glass Studio shows it. */
+  static hasOwnSidebar(_c: Record<string, unknown>): boolean {
+    return false;
+  }
+
+  /** What its own sidebar shows by itself (made anew each time); the rows / cards of `sidebar` come under it. */
+  ownSidebar(_arg?: unknown): { title?: string; el: HTMLElement & { hass?: HomeAssistant } } | undefined {
+    return undefined;
+  }
+
+  private _sbSheet?: SheetHandle;
+
+  /** Opens its sidebar: what it shows by itself (`own`), then its rows and cards (`sidebar`). An appliance, a tile: their own (they override it). */
+  openSidebar(own = this.ownSidebar()): void {
+    const c = this._config as BaseCardConfig & { sidebar?: CardSidebar; sidebar_title?: string; name?: string; title?: string };
+    // its own part hidden (`sidebar: { own: false }`): only the rows and cards added
+    if (c?.sidebar?.own === false) own = undefined;
+    const panel = sidebarPanel(c?.sidebar) ?? (own ? ({ type: "custom:glass-device-panel", ...sidebarLayout(c?.sidebar) } as BaseCardConfig) : undefined);
+    if (!panel) return;
+    this._sbSheet?.close();
+    const el = document.createElement("glass-device-panel") as HTMLElement & { hass?: HomeAssistant; setConfig(c: BaseCardConfig): void };
+    el.setAttribute("glass-inherited", "");
+    el.setAttribute("glass", "none");
+    el.style.setProperty("--g-text", "inherit");
+    el.style.setProperty("--g-text-2", "inherit");
+    el.setConfig(panel);
+    (el as unknown as { topEl?: HTMLElement }).topEl = own?.el;
+    el.hass = this._hass;
+    this._sbCard = el;
+    const name = c.sidebar_title ?? c.sidebar?.title ?? own?.title ?? c.name ?? c.title ?? (c.entity ? this._hass?.states[c.entity]?.attributes.friendly_name : undefined) ?? "";
+    this._sbSheet = openSheet({
+      title: String(name),
+      icon: c.sidebar?.icon,
+      side: true,
+      ...sidebarWindow(c?.sidebar),
+      host: this,
+      dark: this.nightNow(),
+      render: () => html`${el}`,
+      onClose: () => ((this._sbCard = undefined), (this._sbSheet = undefined)),
+    });
   }
 
   private _insideGlass(): boolean {

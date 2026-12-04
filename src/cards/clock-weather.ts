@@ -172,6 +172,8 @@ const DETAIL_ICONS: Record<string, string> = {
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
 class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = CLOCK_WEATHER_PARTS;
   static getConfigElement() {
     return makeEditor(clockWeatherSpec);

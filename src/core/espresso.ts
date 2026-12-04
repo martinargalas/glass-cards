@@ -28,11 +28,13 @@ export interface Espresso {
   lastClean: string;
   /** sensor: how many it made */
   counters: string[];
+  /** sensor: the boiler's temperature now – warming up while short of the target (a machine without a ready time) */
+  current?: string;
   /** button: a backflush now */
   flush: string;
 }
 
-const KEYS: Record<Exclude<keyof Espresso, "counters">, [string, string[], string]> = {
+const KEYS: Record<Exclude<keyof Espresso, "counters" | "current">, [string, string[], string]> = {
   power: ["switch", ["main"], ""],
   steam: ["switch", ["steam_boiler_enable", "steam_boiler"], "steam_boiler"],
   temp: ["number", ["coffee_temp", "coffee_target_temperature"], "coffee_target_temperature"],
@@ -99,7 +101,7 @@ export function espressoStatus(hass: HomeAssistant | undefined, m: Espresso, tar
   const p = S(m.power);
   if (!p || p.state === "unavailable") return { phase: "unavailable", pct: 0, word: tr("Unavailable") };
   if (S(m.backflush)?.state === "on") return { phase: "backflush", pct: 0, word: tr("Backflush") };
-  if (p.state !== "on") return { phase: "off", pct: 0, word: tr("Standby") };
+  if (p.state === "off" || p.state === "standby" || (p.entity_id.startsWith("binary_sensor.") && p.state !== "on")) return { phase: "off", pct: 0, word: tr("Standby") };
   if (S(m.water)?.state === "on") return { phase: "water", pct: 0, word: tr("Water tank empty") };
   if (S(m.brewing)?.state === "on") {
     const secs = Number(S(m.shot)?.state);
@@ -112,6 +114,13 @@ export function espressoStatus(hass: HomeAssistant | undefined, m: Espresso, tar
     const from = Date.parse(r!.last_changed);
     const pct = at > from ? Math.max(0, Math.min(99, ((Date.now() - from) / (at - from)) * 100)) : 0;
     return { phase: "heating", pct, readyAt: at, word: tr("Warming up") };
+  }
+  // no ready time: the boiler's temperature against its target – warming up while 1.5 °C short
+  const cur = Number(S(m.current ?? "")?.state);
+  const goal = Number(S(m.temp)?.state);
+  if (Number.isFinite(cur) && Number.isFinite(goal) && cur < goal - 1.5) {
+    const pct = Math.max(0, Math.min(99, ((cur - 20) / Math.max(1, goal - 20)) * 100));
+    return { phase: "heating", pct, word: tr("Warming up") };
   }
   return { phase: "ready", pct: 0, word: tr("Ready") };
 }

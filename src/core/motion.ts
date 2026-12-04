@@ -9,13 +9,60 @@
  * `motion: false`.
  */
 
-const reduced = () => {
+/** Dashboard Studio's "Animations" switched off: everything holds still, as with reduced motion. */
+let still = false;
+
+/** The system asks for reduced motion, or Studio switched animations off. */
+export function reducedMotion(): boolean {
+  if (still) return true;
   try {
     return matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch {
     return false;
   }
-};
+}
+const reduced = reducedMotion;
+
+let stillSheet: CSSStyleSheet | undefined;
+/** Studio's "Animations" switch. Off: no motion in code, and `stillTree` stops CSS ones. */
+export function setStill(on: boolean) {
+  still = on;
+}
+
+/**
+ * Stops CSS animations and transitions in a tree, shadow roots included (a shared sheet
+ * adopted by each); `false` takes it out again. Shadow roots born later need another call.
+ */
+export function stillTree(root: Element | ShadowRoot, on: boolean) {
+  if (!stillSheet) {
+    stillSheet = new CSSStyleSheet();
+    stillSheet.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }");
+  }
+  const sheet = stillSheet;
+  const visit = (r: ShadowRoot) => {
+    const has = r.adoptedStyleSheets.includes(sheet);
+    if (on && !has) r.adoptedStyleSheets = [...r.adoptedStyleSheets, sheet];
+    else if (!on && has) r.adoptedStyleSheets = r.adoptedStyleSheets.filter((x) => x !== sheet);
+  };
+  const walk = (n: Element | ShadowRoot) => {
+    if (n instanceof ShadowRoot) visit(n);
+    for (const el of Array.from(n.querySelectorAll("*"))) {
+      if (on)
+        for (const a of el.getAnimations()) {
+          try {
+            a.finish();
+          } catch {
+            a.cancel(); // endless
+          }
+        }
+      if (el.shadowRoot) walk(el.shadowRoot);
+    }
+  };
+  if (root instanceof Element) {
+    if (root.shadowRoot) walk(root.shadowRoot);
+    walk(root);
+  } else walk(root);
+}
 
 /** The dashboard's `motion` (default on). */
 let enabled = true;

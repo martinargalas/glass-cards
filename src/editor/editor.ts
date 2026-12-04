@@ -28,6 +28,9 @@ import { LANGS, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
 import { configForMode } from "../core/container";
 import "./color-field";
+import { createCard } from "../core/registry";
+import { sidebarPanel, type CardSidebar } from "../core/card-sidebar";
+import "../core/light-panel";
 
 /**
  * Generic visual editor built on HA's own <ha-form>, so it looks and behaves like
@@ -49,6 +52,9 @@ export interface ListSpec {
   item: (item: Record<string, any>, parent?: Record<string, any>) => Schema[];
   label: (item: Record<string, any>, index: number) => string;
   create: () => Record<string, any>;
+  /** In a `picks` block: the icon and the line under the title of its choice. */
+  icon?: string;
+  hint?: string;
   /** Values the card uses when a key is missing; shown in the form, never written. */
   defaults?: Record<string, any>;
   /** What the card shows while the config has no such list (its built-in items): listed so
@@ -240,7 +246,10 @@ export interface TuningSpec {
 export interface EditorSpec {
   /** The settings; a function of the config shows only what applies (e.g. per layout). Besides
    *  ha-form fields it takes `custom:` blocks – see GlassCardEditor._blocks. */
-  form: Schema[] | ((c: Record<string, any>) => Schema[]);
+  form: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant) => Schema[]);
+  /** The config as the form shows it: what the card works out on its own written in (an appliance's kind,
+   *  the entity a machine of old was named by) – saved with the next change. */
+  normalize?: (c: Record<string, any>, hass: HomeAssistant) => Record<string, any>;
   /** The card's texts and icons (core/card-parts): their fields go to its Appearance. */
   parts?: PartDef[];
   tuning?: TuningSpec;
@@ -249,6 +258,9 @@ export interface EditorSpec {
   cards?: CardListSpec[];
   /** Optional tabs; each shows part of the form plus named lists / card lists / tuning. */
   tabs?: TabSpec[];
+  /** The sections of its form that shape the sidebar it opens by itself (Air's sensors, a light's scenes): shown
+   *  when that part of its sidebar is picked in Glass Studio. */
+  sidebarSections?: string[];
   /** Show the "Preview as: mobile / tablet / desktop" switch (dashboard). */
   previewSwitch?: boolean;
   /** Dashboard: look presets above the glass groups (panels inherit instead). */
@@ -272,17 +284,17 @@ export interface Credit {
   note?: string;
 }
 
+/** What the Credits tab names: only what the card needs to work (an idea it took from another card isn't shown). */
 const CREDIT_KINDS: [Credit["kind"], string][] = [
   ["wraps", "Wraps"],
   ["requires", "Requires"],
-  ["inspired", "Inspired by"],
 ];
 
 export interface TabSpec {
   id: string;
   label: string;
   icon: string;
-  form?: Schema[] | ((c: Record<string, any>) => Schema[]);
+  form?: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant) => Schema[]);
   lists?: string[];
   cards?: string[];
   tuning?: boolean;
@@ -307,7 +319,7 @@ export interface SectionSpec {
   title: string;
   /** Open until closed once. */
   open?: boolean;
-  form?: Schema[] | ((c: Record<string, any>) => Schema[]);
+  form?: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant) => Schema[]);
   blocks?: SectionBlock[];
   /** Set by day only (e.g. when it is night): at night it says so instead. */
   day?: boolean;
@@ -972,6 +984,16 @@ export function setClip(next: typeof clip) {
 /** The card being dragged: rows of the same editor (any of its lists) take it. */
 let drag: { editor: GlassCardEditor; key: string; i: number; card: Record<string, any>; remove: () => void } | undefined;
 
+/** normalize() once per config: the same object back while the config is unchanged */
+const normalCache = new WeakMap<object, Record<string, any>>();
+function normalized(c: Record<string, any>, hass: HomeAssistant, fn: NonNullable<EditorSpec["normalize"]>) {
+  const hit = normalCache.get(c);
+  if (hit) return hit;
+  const out = fn(c, hass);
+  normalCache.set(c, out);
+  return out;
+}
+
 export class GlassCardEditor extends LitElement {
   static override properties = { hass: { attribute: false }, lovelace: { attribute: false }, _cfg: { state: true }, _open: { state: true } };
   declare hass?: HomeAssistant;
@@ -983,7 +1005,8 @@ export class GlassCardEditor extends LitElement {
   /** The config being edited: at night (the Appearance tab's day / night switch) the night look,
    *  `dark:` merged in – what is changed then goes to `dark:` (see _emit). */
   get _config(): Record<string, any> | undefined {
-    return this._open?.night === 1 && this._cfg ? nightConfig(this._cfg, true) : this._cfg;
+    const c = this._open?.night === 1 && this._cfg ? nightConfig(this._cfg, true) : this._cfg;
+    return c && this.spec?.normalize && this.hass ? normalized(c, this.hass, this.spec.normalize) : c;
   }
   set _config(v: Record<string, any> | undefined) {
     this._cfg = v;
@@ -991,6 +1014,10 @@ export class GlassCardEditor extends LitElement {
   spec!: EditorSpec;
   /** Shown inside a dashboard area that lists the panel's cards itself: no card tab. */
   noCards = false;
+  /** Glass Studio: the card sits in a sidebar – no Sidebar section of its own (no sidebar in a sidebar) */
+  inSidebar = false;
+  /** Glass Studio: these sections of the form first and open (what shapes the card's own sidebar, picked there). */
+  firstSections?: string[];
 
   constructor() {
     super();
@@ -1067,8 +1094,12 @@ export class GlassCardEditor extends LitElement {
   private _list(
     spec: ListSpec,
     src?: { items: Record<string, any>[]; set: (next: Record<string, any>[]) => void; id: string; title?: string; parent?: Record<string, any> },
+    noAdd = false,
   ): TemplateResult {
-    const items: Record<string, any>[] = src ? src.items : (this._config?.[spec.name] ?? spec.initial?.(this._config ?? {}) ?? []);
+    // an item written as a bare entity id (`selects: [select.x]`) edits as { entity }
+    const items: Record<string, any>[] = (src ? src.items : (this._config?.[spec.name] ?? spec.initial?.(this._config ?? {}) ?? [])).map((x: unknown) =>
+      typeof x === "string" ? { entity: x } : (x as Record<string, any>),
+    );
     const set = src ? src.set : (next: Record<string, any>[]) => this._emit({ ...this._config, [spec.name]: next });
     const okey = src?.id ?? spec.name;
     const open = this._open[okey] ?? -1;
@@ -1079,6 +1110,7 @@ export class GlassCardEditor extends LitElement {
           <div class="item-head" @click=${() => (this._open = { ...this._open, [okey]: open === i ? -1 : i })}>
             ${item.icon && typeof item.icon === "string" && /^(mdi|glass):/.test(item.icon) ? html`<ha-icon .icon=${item.icon}></ha-icon>` : nothing}
             <span class="item-label">${spec.label(item, i)}</span>
+            ${"entity" in spec.create() && !item.entity && !item.action ? html`<span class="item-miss" title=${t("not found, pick its entity")}>${t("Not found")}</span>` : nothing}
             <span class="tools" @click=${(e: Event) => e.stopPropagation()}>
               <button title=${t("Up")} ?disabled=${i === 0} @click=${() => set(move(items, i, i - 1))}>▲</button>
               <button title=${t("Down")} ?disabled=${i === items.length - 1} @click=${() => set(move(items, i, i + 1))}>▼</button>
@@ -1099,16 +1131,45 @@ export class GlassCardEditor extends LitElement {
             : nothing}
         </div>`,
       )}
-      <button
-        class="add"
-        @click=${() => {
-          set([...items, spec.create()]);
-          this._open = { ...this._open, [okey]: items.length };
-        }}
-      >
-        ${t("+ Add")}
-      </button>
+      ${noAdd
+        ? nothing
+        : html`<button
+            class="add"
+            @click=${() => {
+              set([...items, spec.create()]);
+              this._open = { ...this._open, [okey]: items.length };
+            }}
+          >
+            ${t("+ Add")}
+          </button>`}
     </div>`;
+  }
+
+  /** Several lists behind one "add" button: the ones with items as lists, the add opens a choice of what to add. */
+  private _picks(s: Schema) {
+    const lists = (s.lists as string[]).map((n) => this.spec.lists?.find((x) => x.name === n)).filter((x): x is ListSpec => !!x);
+    const key = `picks:${(s.lists as string[]).join(",")}`;
+    const choosing = !!this._open[key];
+    const items = (l: ListSpec): unknown[] => this._config?.[l.name] ?? [];
+    return html`${lists.filter((l) => items(l).length).map((l) => this._list(l, undefined, true))}
+      ${choosing
+        ? html`<div class="picks">
+            ${lists.map(
+              (l) => html`<button
+                class="pick"
+                @click=${() => {
+                  const cur = items(l);
+                  this._open = { ...this._open, [key]: 0, [l.name]: cur.length };
+                  this._emit({ ...this._config, [l.name]: [...cur, l.create()] });
+                }}
+              >
+                ${l.icon ? html`<ha-icon .icon=${l.icon}></ha-icon>` : nothing}
+                <span><b>${t(l.title)}</b>${l.hint ? html`<small>${t(l.hint)}</small>` : nothing}</span>
+              </button>`,
+            )}
+          </div>`
+        : nothing}
+      <button class="add" @click=${() => (this._open = { ...this._open, [key]: choosing ? 0 : 1 })}>${t(choosing ? "Cancel" : String(s.add ?? "+ Add"))}</button>`;
   }
 
   /** List `spec` kept in an item of another list – `at` = [that list's key, item index]. */
@@ -2334,6 +2395,9 @@ export class GlassCardEditor extends LitElement {
    *   { custom: "list", list }  – one of the spec's `lists`, here instead of at the top
    *   { custom: "list", list, at: [key, i], title } – that list kept in item i of list `key`
    *   { custom: "hint", text }  – a line of explanation
+   *   { custom: "picks", lists, add } – several lists behind one "add" button: only those with items show
+   *   { custom: "sidebar", card?, light? } – what the card's sidebar shows now, live (a card's config, or a light's settings), behind a toggle
+   *   { custom: "action", text, icon?, run(config, hass) } – a button that changes the config at once
    */
   private _blocks(schema: Schema[]): unknown[] {
     const out: unknown[] = [];
@@ -2342,12 +2406,15 @@ export class GlassCardEditor extends LitElement {
       if (run.length) out.push(this._specForm(run));
       run = [];
     };
+    const studio = this._inStudio();
     for (const s of schema) {
       if (!s.custom) {
         run.push(s);
         continue;
       }
       flush();
+      // in Glass Studio a sidebar is edited over the preview: here only the way there
+      if (studio && s.sidebar) continue;
       if (s.custom === "section") {
         const key = `sec:${s.key}`;
         // as left: in this editor, else as last time in this browser (per kind of card)
@@ -2372,11 +2439,94 @@ export class GlassCardEditor extends LitElement {
       else if (s.custom === "list") {
         const l = this.spec.lists?.find((x) => x.name === s.list);
         if (l) out.push(s.at ? this._listAt(l, s.at, s.title) : this._list(l));
-      } else if (s.custom === "hint") out.push(html`<div class="list-hint">${t(s.text)}</div>`);
+      } else if (s.custom === "picks") out.push(this._picks(s));
+      else if (s.custom === "hint") out.push(html`<div class="list-hint">${t(s.text)}</div>`);
+      else if (s.custom === "sidebar") out.push(this._sidebarPreview(s));
+      else if (s.custom === "action")
+        out.push(
+          html`<button class="add act" @click=${() => this._emit((s.run as (c: Record<string, any>, h?: HomeAssistant) => Record<string, any>)(this._config ?? {}, this.hass))}>
+            ${s.icon ? html`<ha-icon .icon=${s.icon}></ha-icon>` : nothing}${t(s.text)}
+          </button>`,
+        );
       else if (s.custom === "size") out.push(this._sizeForm());
     }
     flush();
     return out;
+  }
+
+  /**
+   * The Sidebar section of a glass card that can open one (GlassElement.sidebarCapable): a tap, a double tap
+   * or a hold opens it (only what the card offers – the media player's speaker button only a tap), where on
+   * the card (the room card: anywhere or only its buttons), and what it shows. Not the tile / appliance:
+   * their sidebar has its own section.
+   */
+  private _cardSidebarSection(): Schema | undefined {
+    const c = this._config ?? {};
+    const tag = String(c.type ?? "").replace(/^custom:/, "");
+    if (this.inSidebar || !tag.startsWith("glass-") || tag === "glass-tile" || tag === "glass-appliance") return undefined;
+    const cls = customElements.get(tag) as unknown as { sidebarCapable?: boolean; sidebarGestures?: string[]; sidebarZones?: Record<string, string>; sidebarZone?: string } | undefined;
+    if (!cls?.sidebarCapable) return undefined;
+    const labels: Record<string, string> = { tap: "Tap", double_tap: "Double tap", hold: "Press and hold" };
+    const gestures = cls.sidebarGestures ?? ["tap", "double_tap", "hold"];
+    const opens = c.sidebar_opens as string | undefined;
+    const zones = cls.sidebarZones ? Object.keys(cls.sidebarZones) : [];
+    const zoneLabels: Record<string, string> = { card: "Anywhere on the card", buttons: "Only its buttons" };
+    return {
+      custom: "section",
+      key: "card-sidebar",
+      title: "Sidebar",
+      secondary: opens ? labels[opens] ?? "" : "Optional",
+      schema: [
+        {
+          custom: "hint",
+          text: cls.sidebarZone && !zones.length ? "Opens a sidebar of your own with a tap on the speaker button." : "Opens a sidebar of your own: rows of entities, or any card.",
+        },
+        {
+          name: "sidebar_opens",
+          label: "Opens the sidebar",
+          helper: "It takes the gesture over from the card's own action",
+          selector: { select: { mode: "dropdown", options: [{ value: "", label: "Never" }, ...gestures.map((g) => ({ value: g, label: labels[g] ?? g }))] } },
+        },
+        ...(zones.length && opens
+          ? [{ name: "sidebar_zone", label: "Where on the card", selector: { select: { mode: "dropdown", options: [{ value: "", label: "Anywhere on the card" }, ...zones.map((z) => ({ value: z, label: zoneLabels[z] ?? z }))] } } }]
+          : []),
+        ...(opens ? [{ name: "sidebar_title", label: "Sidebar title", selector: { text: {} } }, { custom: "sidebar", card: sidebarPanel(c.sidebar as CardSidebar | undefined) }] : []),
+      ],
+    } as Schema;
+  }
+
+  /** The sidebar's card, made once per its config (re-made when it changes). */
+  private _sbPrev?: { key: string; el: HTMLElement & { hass?: HomeAssistant } };
+
+  /** What the sidebar shows now – the card itself, live, as it opens from the right. */
+  private _sidebarPreview(s: Schema) {
+    // Glass Studio: the sidebar opens over the preview, its rows picked and changed there
+    if (this._inStudio())
+      return html`<button class="add act" @click=${() => this.dispatchEvent(new CustomEvent("glass-edit-sidebar", { bubbles: true, composed: true }))}>
+        <ha-icon .icon=${"mdi:dock-right"}></ha-icon>${t("Edit the sidebar")}
+      </button>`;
+    const light = s.light as { entity: string; scenes?: unknown[] } | undefined;
+    const card = s.card as Record<string, unknown> | undefined;
+    if (!card && !light) return html`<div class="sb-prev empty">${t("Nothing in it yet – add something below.")}</div>`;
+    const shown = !!this._open["sb-prev"];
+    const toggle = html`<button class="sb-prev-toggle" @click=${() => (this._open = { ...this._open, "sb-prev": shown ? 0 : 1 })}>
+      <ha-icon .icon=${shown ? "mdi:eye-off-outline" : "mdi:eye-outline"}></ha-icon>${t(shown ? "Hide the preview" : "Show how it looks")}
+    </button>`;
+    if (!shown) return toggle;
+    const key = JSON.stringify(card ?? light);
+    if (this._sbPrev?.key !== key) {
+      let el: HTMLElement & { hass?: HomeAssistant };
+      if (card) {
+        el = createCard(card as never, this.hass) as typeof el;
+        if (el.localName.startsWith("glass-")) {
+          el.setAttribute("glass-inherited", "");
+          el.setAttribute("glass", "none");
+        }
+      } else el = Object.assign(document.createElement("glass-light-panel"), { entity: light!.entity, scenes: light!.scenes ?? [] }) as typeof el;
+      this._sbPrev = { key, el };
+    }
+    this._sbPrev.el.hass = this.hass;
+    return html`${toggle}<div class="sb-prev"><div class="sb-prev-title">${t("In the sidebar now")}</div><div class="sb-prev-body">${this._sbPrev.el}</div></div>`;
   }
 
   /** Width / height being typed in the Size section, not saved yet. */
@@ -2384,6 +2534,8 @@ export class GlassCardEditor extends LitElement {
 
   /** The card's own width / height inside a panel or column (view_layout), as a section. */
   private _sizeForm() {
+    // a card inside a sidebar: the sidebar lays it out (one column), no size of its own
+    if (this.inSidebar) return nothing;
     const c = this._config ?? {};
     // its own key (see CardSize in core/container): HA's card editor would put view_layout back
     const vl = (c.view_layout ?? {}) as Record<string, any>;
@@ -2471,10 +2623,19 @@ export class GlassCardEditor extends LitElement {
 
   private _body() {
     const form = (schema: Schema[]) => this._blocks(schema);
-    const specForm = typeof this.spec.form === "function" ? this.spec.form(this._config ?? {}) : this.spec.form;
+    let ownForm = typeof this.spec.form === "function" ? this.spec.form(this._config ?? {}, this.hass) : this.spec.form;
+    const first = this.firstSections;
+    if (first?.length) {
+      const hit = (x: Schema) => x.custom === "section" && first.includes(x.key as string);
+      ownForm = [...ownForm.filter(hit).map((x) => ({ ...x, open: true })), ...ownForm.filter((x) => !hit(x))];
+    }
+    // a glass card that can open a sidebar of its own (core/card-sidebar): how it opens, and what is in it
+    const sbSection = this._cardSidebarSection();
+    const specForm = sbSection ? [...ownForm, sbSection] : ownForm;
     // lists the form places itself are not repeated at the top
     const placed = new Set<string>();
-    const walk = (sc: Schema[]) => sc.forEach((x) => (x.custom === "list" ? placed.add(x.list) : x.schema && walk(x.schema)));
+    const walk = (sc: Schema[]) =>
+      sc.forEach((x) => (x.custom === "list" ? placed.add(x.list) : x.custom === "picks" ? (x.lists as string[]).forEach((n) => placed.add(n)) : x.schema && walk(x.schema)));
     walk(specForm);
     // a form that is a function places its lists itself (some only for some layouts)
     const topLists = typeof this.spec.form === "function" ? [] : (this.spec.lists ?? []).filter((l) => !placed.has(l.name));
@@ -2497,7 +2658,7 @@ export class GlassCardEditor extends LitElement {
           ? ([["Appearance", "mdi:palette-outline", () => html`${this._standalone()} ${this._dayNight()} ${this._lookGroups(look)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : nothing}`]] as [string, string, () => unknown][])
           : []),
         ...(adv.length ? ([["Advanced", "mdi:code-braces", () => form(adv)]] as [string, string, () => unknown][]) : []),
-        ...([["Credits", "mdi:heart-outline", () => this._credits()]] as [string, string, () => unknown][]),
+        ...(this._hasCredits() ? ([["Credits", "mdi:heart-outline", () => this._credits()]] as [string, string, () => unknown][]) : []),
       ];
       if (cardTabs.length === 1) return settings;
       const at = Math.min(this._open.tab ?? 0, cardTabs.length - 1);
@@ -2515,9 +2676,8 @@ export class GlassCardEditor extends LitElement {
         </div>
         ${cardTabs[at][2]()}`;
     }
-    // the credits close the tabs, as on a card
-    // every card: what it is built on, and where to support the project
-    tabs = [...tabs, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }];
+    // the credits close the tabs, as on a card – only where it needs another card or integration
+    if (this._hasCredits()) tabs = [...tabs, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }];
     const current = tabs[this._open.tab ?? 0] ?? tabs[0];
     // the large editor has its own device switch in its top bar
     const inStudio = !!this.closest("glass-studio") || (this.getRootNode() as ShadowRoot).host?.localName === "glass-studio";
@@ -2559,14 +2719,19 @@ export class GlassCardEditor extends LitElement {
         )}
       </div>
       ${current.dayNight ? this._dayNight() : nothing} ${(current.sections ?? []).filter((s) => !s.requires || customElements.get(s.requires) || s.keep?.(this._config ?? {})).map((s) => this._section(s))}
-      ${form(typeof current.form === "function" ? current.form(this._config ?? {}) : (current.form ?? []))} ${current.glassGroups ? this._glassGroups() : nothing} ${current.layout ? this._layout() : nothing} ${current.popups ? this._popups() : nothing} ${current.id === "credits" ? this._credits() : nothing}
+      ${form(typeof current.form === "function" ? current.form(this._config ?? {}, this.hass) : (current.form ?? []))} ${current.glassGroups ? this._glassGroups() : nothing} ${current.layout ? this._layout() : nothing} ${current.popups ? this._popups() : nothing} ${current.id === "credits" ? this._credits() : nothing}
       ${current.tuning && this.spec.tuning ? this._tuning(this.spec.tuning) : nothing}
       ${(this.spec.lists ?? []).filter((l) => current.lists?.includes(l.name)).map((l) => this._list(l))}
       ${this.noCards ? nothing : (this.spec.cards ?? []).filter((l) => current.cards?.includes(l.name)).map((l) => this._cardList(l))}
     `;
   }
 
-  /** The "Credits" tab: what the card wraps, needs and took its idea from, each with its author. */
+  /** A Credits tab: only for a card that wraps or needs another card or integration. */
+  private _hasCredits() {
+    return (this.spec.credits ?? []).some((c) => CREDIT_KINDS.some(([k]) => k === c.kind));
+  }
+
+  /** The "Credits" tab: what the card wraps and needs, each with its author. */
   private _credits() {
     const link = (url: string, text: string) => html`<a href=${url} target="_blank" rel="noreferrer">${text}</a>`;
     return html`${CREDIT_KINDS.map(([kind, title]) => {
@@ -2581,7 +2746,6 @@ export class GlassCardEditor extends LitElement {
             )}`
         : nothing;
     })}
-      ${(this.spec.credits ?? []).length ? nothing : html`<div class="credit-note">${t("This card is built on nothing but Home Assistant.")}</div>`}
       <div class="support">
         <span><b>${t("Like glass cards?")}</b><small>${t("A coffee keeps them growing.")}</small></span>
         <a href=${SUPPORT_URL} target="_blank" rel="noreferrer"><img src=${SUPPORT_BUTTON} alt="Buy Me a Coffee" /></a>
@@ -2642,6 +2806,41 @@ export class GlassCardEditor extends LitElement {
     .list-title {
       font-weight: 500;
       margin-bottom: 8px;
+    }
+    .picks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pick {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      border-radius: 12px;
+      background: none;
+      color: var(--primary-text-color);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .pick:hover {
+      background: var(--secondary-background-color, rgba(0, 0, 0, 0.04));
+    }
+    .pick ha-icon {
+      color: var(--primary-color);
+      flex: none;
+    }
+    .pick span {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pick small {
+      color: var(--secondary-text-color);
+      font-size: 12px;
     }
     .menu-edit {
       margin-top: 12px;
@@ -2843,8 +3042,13 @@ export class GlassCardEditor extends LitElement {
     /* a section's content (custom: "section") */
     .sec {
       display: grid;
+      /* one column as wide as the section: a picker's own min width must not push it past the edge */
+      grid-template-columns: minmax(0, 1fr);
       gap: 8px;
       padding: 4px 12px 14px;
+    }
+    .sec > * {
+      min-width: 0;
     }
     .sec > .list {
       margin-top: 4px;
@@ -3231,6 +3435,53 @@ export class GlassCardEditor extends LitElement {
       background: color-mix(in srgb, var(--primary-color) 12%, transparent);
       font-weight: 600;
     }
+    .sb-prev {
+      border: 1px solid var(--divider-color);
+      border-radius: 14px;
+      padding: 10px 12px 12px;
+      margin: 0 0 12px;
+      --g-text: var(--primary-text-color);
+      --g-text-2: var(--secondary-text-color);
+      color: var(--primary-text-color);
+      max-height: 460px;
+      overflow: auto;
+    }
+    .sb-prev-toggle,
+    .add.act {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sb-prev-toggle {
+      border: 0;
+      background: none;
+      color: var(--primary-color);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 0 10px;
+    }
+    .sb-prev-toggle ha-icon,
+    .add.act ha-icon {
+      --mdc-icon-size: 18px;
+    }
+    .sb-prev.empty {
+      color: var(--secondary-text-color);
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+    }
+    .sb-prev-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--secondary-text-color);
+      margin-bottom: 8px;
+    }
+    .sb-prev-body {
+      pointer-events: none;
+    }
     .list-hint {
       font-size: 12.5px;
       color: var(--secondary-text-color);
@@ -3259,7 +3510,18 @@ export class GlassCardEditor extends LitElement {
       color: var(--secondary-text-color);
       flex: none;
     }
+    .item-miss {
+      flex: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--warning-color, #c77700);
+      background: color-mix(in srgb, var(--warning-color, #ffa600) 16%, transparent);
+    }
     .item-label {
+      flex: 1;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;

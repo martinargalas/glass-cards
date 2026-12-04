@@ -174,6 +174,8 @@ const PHASES: Record<string, string> = {
 };
 
 class GlassHeatPump extends GlassElement<HeatPumpConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   constructor() {
     super();
     // the card's own glass (glass: liquid / light): the WebGL glass over it, as every card's

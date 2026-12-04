@@ -15,7 +15,6 @@ import { LiquidController } from "../core/liquid";
 import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { UnderCanvas, surfaceColor } from "../core/under-canvas";
 import { LIGHT_PARTS } from "../core/card-parts";
-import { openSheet, type SheetHandle } from "../core/sheet";
 import "../core/light-panel";
 
 /**
@@ -171,6 +170,8 @@ const HUES = [0, 30, 330, 280, 220, 130];
 const MODE_ICON: Record<Mode, string> = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" };
 
 class GlassLight extends GlassElement<LightConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = LIGHT_PARTS;
   static getConfigElement() {
     return makeEditor(lightSpec);
@@ -232,28 +233,27 @@ class GlassLight extends GlassElement<LightConfig> {
     }
   }
 
-  private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
-
-  /** drawers: panel – the light's whole settings from the right (core/light-panel), kept in step with the states. */
-  private _openPanel(l: LightItem, name: string) {
-    const hass = this._hass;
-    if (!hass) return;
-    haptic("light");
-    const scenes = (l.scenes ?? []).map((x) => (typeof x === "string" ? { entity: x } : x));
-    const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: l.entity, scenes }) as HTMLElement & { hass?: HomeAssistant };
-    const sheet = openSheet({
-      title: name,
-      side: true,
-      host: this,
-      dark: this.nightNow(),
-      render: () => html`${card}`,
-      onClose: () => (this._panel = undefined),
-    });
-    this._panel = { sheet, card };
+  static override hasOwnSidebar(c: Record<string, unknown>) {
+    return c.drawers === "panel";
   }
 
-  protected override forwardHass(hass: HomeAssistant) {
-    if (this._panel) this._panel.card.hass = hass;
+  /** drawers: panel – its sidebar shows a light's whole settings (core/light-panel; the first light's, unless one is given), the rows of `sidebar` under them. */
+  override ownSidebar(arg?: unknown) {
+    const hass = this._hass;
+    const c = this._config;
+    const at = arg as { l: LightItem; name: string } | undefined;
+    const l = at?.l ?? this._lights?.[0];
+    if (!hass || !c || c.drawers !== "panel" || !l) return undefined;
+    const scenes = (l.scenes ?? []).map((x) => (typeof x === "string" ? { entity: x } : x));
+    const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: l.entity, scenes }) as HTMLElement & { hass?: HomeAssistant };
+    return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: card };
+  }
+
+  /** drawers: panel – the light's whole settings from the right, kept in step with the states. */
+  private _openPanel(l: LightItem, name: string) {
+    if (!this._hass) return;
+    haptic("light");
+    this.openSidebar(this.ownSidebar({ l, name }));
   }
 
   /** fit: the lights closer together, then smaller, until all of them fit the card's height (a grid row lower than they need). */
@@ -281,7 +281,6 @@ class GlassLight extends GlassElement<LightConfig> {
     super.disconnectedCallback();
     this._fitRo?.disconnect();
     this._fitRo = undefined;
-    this._panel?.sheet.close();
     for (const t of this._sendTimer.values()) clearTimeout(t);
     for (const t of this._modeTimer.values()) clearTimeout(t);
   }
@@ -364,7 +363,15 @@ class GlassLight extends GlassElement<LightConfig> {
       this._drag.delete(key);
       if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
       this.requestUpdate();
-    } else if (!this._sendTimer.has(key)) this._sendTimer.set(key, window.setTimeout(send, 300));
+    } else if (e.type !== "pointerdown" && !this._sendTimer.has(key)) this._sendTimer.set(key, window.setTimeout(send, 300));
+  }
+
+  /** Its sidebar opened by the tap / hold: a bar pressed is let go without a change. */
+  protected override sidebarWillOpen() {
+    for (const t of this._sendTimer.values()) clearTimeout(t);
+    this._sendTimer.clear();
+    this._drag.clear();
+    this.requestUpdate();
   }
 
   private _bar(l: LightItem, hass: HomeAssistant, cs: boolean) {

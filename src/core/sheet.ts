@@ -5,6 +5,7 @@ import { surface, tokens } from "./styles";
 import { LiquidController, PART_GL } from "./liquid";
 import { GLASS_DEFAULTS, wallpaperElement } from "./liquid-gl";
 import type { GlassMode } from "./types";
+import { tintRgb } from "./card-sidebar";
 
 /**
  * A modal over the dashboard: on a phone a sheet from the bottom edge, on a tablet or a
@@ -21,6 +22,8 @@ import type { GlassMode } from "./types";
  */
 export interface SheetOptions {
   title?: string;
+  /** an icon by the title (a side panel's) */
+  icon?: string;
   dark?: boolean;
   accent?: string;
   render: () => TemplateResult | typeof nothing;
@@ -34,12 +37,19 @@ export interface SheetOptions {
   /** its own glass, as a card's background (liquid – the WebGL glass, dark-liquid, frosted, light,
    *  flat, solid, home, none); empty = its own dark or light glass */
   glass?: GlassMode | "";
-  /** a colour over its glass */
-  tint?: string;
+  /** a colour over its glass: a CSS colour, or a panel's tint ({ color: [r, g, b] | "#rrggbb", strength 0–100 }) */
+  tint?: string | { color?: number[] | string; strength?: number };
+  /** side: from the left edge instead of the right */
+  left?: boolean;
   /** a panel coming in from the right edge (full height) instead of the dialog in the middle –
    *  a device's own controls next to the dashboard; on a phone still the sheet from the bottom.
    *  No buttons at the bottom unless `actions`: a × by its title, a tap beside it or Escape closes it */
   side?: boolean;
+  /** drawn inside its parent element (which it fills, with no scrim) instead of over the whole page –
+   *  the dashboard's sidebar as Glass Studio shows it over its preview */
+  inline?: boolean;
+  /** a phone's sheet from the bottom (true) or not (false), whatever the window's width */
+  phone?: boolean;
 }
 
 /** The card's look the materials and texts draw from: copied onto the modal, which lives outside the card. */
@@ -78,6 +88,7 @@ export class GlassSheet extends LitElement {
     // not inside a dashboard: its own day / night colours
     this.setAttribute("standalone", "");
     this.toggleAttribute("dark", this.opts.dark !== false);
+    this.toggleAttribute("inline", !!this.opts.inline);
   }
 
   /** A colour as "r, g, b" (the shader's tint). */
@@ -121,7 +132,7 @@ export class GlassSheet extends LitElement {
     // the top layer: nothing on the page – a dock at the bottom edge either – can cover it
     const d = this.renderRoot.querySelector("dialog");
     try {
-      d?.showModal();
+      if (!this.opts.inline) d?.showModal();
     } catch {
       d?.setAttribute("open", "");
     }
@@ -148,26 +159,26 @@ export class GlassSheet extends LitElement {
 
   override render() {
     const o = this.opts;
-    const phone = window.innerWidth < PHONE;
+    const phone = o.phone ?? window.innerWidth < PHONE;
     const side = !!o.side && !phone;
     // Escape: the dialog's cancel – closed with the animation
     // its own glass (as a card's): see-through ones (no blur, none) get a deeper scrim
     const g = o.glass || "";
     const day = o.dark === false;
     const deep = g === "flat" || g === "none";
-    const tint = o.tint ? this._rgb(o.tint) : undefined;
-    const tintStyle = tint ? `--glass-panel-tint:${tint};--glass-panel-tint-a:0.35;--sheet-tint:rgba(${tint}, 0.3);` : "";
-    return html`<dialog class="top" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
-      <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${this._scrimClick}></div>
-      <div
-        class="sheet ${phone ? "phone" : side ? "side" : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
+    const pt = o.tint && typeof o.tint === "object" ? tintRgb(o.tint) : undefined;
+    const tint = pt ? pt.rgb : typeof o.tint === "string" ? this._rgb(o.tint) : undefined;
+    const ta = pt ? pt.a : 0.35;
+    const tintStyle = tint ? `--glass-panel-tint:${tint};--glass-panel-tint-a:${ta};--sheet-tint:rgba(${tint}, ${pt ? ta : 0.3});` : "";
+    const sheet = html`<div
+        class="sheet ${phone ? "phone" : side ? `side${o.left ? " left" : ""}` : "dialog"} ${this._open ? "open" : ""} ${g ? `surface glass-${g}` : day ? "light" : ""} ${tint ? "tinted" : ""}"
         style="${this._look()};${o.accent ? `--accent:${o.accent};` : ""}${tintStyle}"
         tabindex="-1"
         autofocus
       >
         ${phone ? html`<i class="grip"></i>` : nothing}
         ${side
-          ? html`<div class="title side-title"><span>${o.title ?? ""}</span><button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button></div>`
+          ? html`<div class="title side-title">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span><button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button></div>`
           : o.title
             ? html`<div class="title">${o.title}</div>`
             : nothing}
@@ -175,7 +186,11 @@ export class GlassSheet extends LitElement {
         ${o.side && !o.actions
           ? nothing
           : html`<div class="actions">${o.actions ? o.actions() : html`<button class="primary" @click=${() => this.close()}>${tr("Done")}</button>`}</div>`}
-      </div>
+      </div>`;
+    if (o.inline) return sheet;
+    return html`<dialog class="top" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
+      <div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""}" @click=${this._scrimClick}></div>
+      ${sheet}
     </dialog>`;
   }
 
@@ -185,6 +200,25 @@ export class GlassSheet extends LitElement {
     css`
     :host {
       font-family: var(--glass-font, var(--paper-font-body1_-_font-family, Roboto, system-ui, sans-serif));
+    }
+    /* inline: inside its parent, which it fills; only the sheet takes the pointer */
+    :host([inline]) {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: block;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    :host([inline]) .sheet {
+      pointer-events: auto;
+    }
+    :host([inline]) .sheet.side {
+      position: absolute;
+      width: min(400px, calc(100% - 24px));
+    }
+    :host([inline]) .sheet.phone {
+      max-height: 78%;
     }
     /* the whole screen, in the top layer; the scrim does the dimming */
     dialog.top {
@@ -293,6 +327,14 @@ export class GlassSheet extends LitElement {
       transform: translateX(calc(100% + 24px));
       transition: transform 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
     }
+    .sheet.side.left {
+      right: auto;
+      left: 12px;
+      transform: translateX(calc(-100% - 24px));
+    }
+    .sheet.side.left.open {
+      transform: none;
+    }
     .side-title {
       display: flex;
       align-items: center;
@@ -300,6 +342,15 @@ export class GlassSheet extends LitElement {
       gap: 12px;
       text-align: left;
       font-size: 18px;
+    }
+    .side-title .ti {
+      --mdc-icon-size: 20px;
+      margin-right: -4px;
+      flex: none;
+    }
+    .side-title > span {
+      flex: 1;
+      min-width: 0;
     }
     .side-title .x {
       flex: none;

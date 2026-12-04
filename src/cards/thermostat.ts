@@ -141,6 +141,8 @@ const MODE: Record<string, { icon: string; label: string; color: string }> = {
 const STEPS = 72;
 
 class GlassThermostat extends GlassElement<ThermostatConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = THERMOSTAT_PARTS;
   static getConfigElement() {
     return makeEditor(thermostatSpec);

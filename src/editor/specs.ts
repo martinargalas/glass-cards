@@ -3,8 +3,11 @@ import { PRESETS, knownPopups, trackList } from "../core/layout";
 import { t } from "./i18n";
 import { tr } from "../i18n";
 import { MATERIALS } from "../core/materials";
+import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
+import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
+import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
 import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
-import { ANIMATION_FIELD, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type Schema, foreignCards, hasDock } from "./editor";
+import { ANIMATION_FIELD, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
   ["start", "Left / top"],
@@ -1147,10 +1150,164 @@ export const dividerSpec: EditorSpec = {
   ],
 };
 
+/** what a machine's side panel (glass-device-panel) can have more: each a list of entities with a form */
+const panelItem = (domain?: string[], more: Schema[] = []) => () => [
+  { name: "entity", selector: { entity: domain ? { domain } : {} } },
+  grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+  ...more,
+];
+const panelLabel = (fallback: string) => (x: Record<string, any>) => x.name || shortId(x.entity) || fallback;
+export const PANEL_LISTS: ListSpec[] = [
+  { name: "pills", title: "Values", icon: "mdi:numeric", hint: "A reading in a pill", label: panelLabel("Value"), create: () => ({ entity: "" }), item: panelItem() },
+  {
+    name: "charts",
+    title: "Graphs",
+    icon: "mdi:chart-line",
+    hint: "A sensor's last hours",
+    label: panelLabel("Graph"),
+    create: () => ({ entity: "", hours: 24 }),
+    item: panelItem(["sensor"], [
+      grid({ name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box" } } }, { ...COLOR_FIELD("color"), label: "Colour" }),
+      grid({ name: "min", label: "Floor", selector: { number: { mode: "box" } } }, { name: "max", label: "Top", selector: { number: { mode: "box" } } }),
+    ]),
+  },
+  {
+    name: "meters",
+    title: "Gauges",
+    icon: "mdi:gauge",
+    hint: "A level that fills up",
+    label: panelLabel("Gauge"),
+    create: () => ({ entity: "", max: 100 }),
+    item: panelItem(["sensor"], [{ name: "max", label: "Full at", selector: { number: { mode: "box" } } }]),
+  },
+  { name: "switches", title: "Switches", icon: "mdi:toggle-switch-outline", hint: "On / off", label: panelLabel("Switch"), create: () => ({ entity: "" }), item: panelItem(["switch", "input_boolean", "light", "fan"]) },
+  {
+    name: "buttons",
+    title: "Buttons",
+    icon: "mdi:gesture-tap-button",
+    hint: "Press once – a script, a scene",
+    label: panelLabel("Button"),
+    create: () => ({ entity: "" }),
+    item: () => [
+      { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
+      grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      { name: "action", label: "Action", selector: { ui_action: {} } },
+    ],
+  },
+  { name: "selects", title: "Choices", icon: "mdi:format-list-bulleted", hint: "A mode or program as chips", label: panelLabel("Choice"), create: () => ({ entity: "" }), item: panelItem(["select", "input_select"]) },
+  { name: "numbers", title: "Numbers", icon: "mdi:plus-minus-variant", hint: "A setting with − / +", label: panelLabel("Number"), create: () => ({ entity: "" }), item: panelItem(["number", "input_number"]) },
+];
+
+/** a Home Connect appliance's programs, their options and start: one row of its sidebar */
+export const PROGRAMS_LIST: ListSpec = {
+  name: "programs",
+  title: "Programs",
+  icon: "mdi:format-list-checks",
+  hint: "The appliance's programs, their options and start",
+  label: (x) => x.name || "Programs",
+  create: () => ({ name: "Programs" }),
+  item: () => [grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })],
+};
+
+const KINDS: [string, string][] = [
+  ["coffee", "Coffee machine"],
+  ["dishwasher", "Dishwasher"],
+  ["washer", "Washer"],
+  ["dryer", "Dryer"],
+  ["vacuum", "Vacuum"],
+  ["mower", "Mower"],
+  ["computer", "Computer"],
+  ["purifier", "Air purifier"],
+  ["speaker", "Speaker"],
+];
+
+/** a tile's saved places on the bar (a desk's heights) and a light's scenes in its panel: lists with a form */
+const TILE_LISTS: ListSpec[] = [
+  {
+    name: "bar_buttons",
+    title: "Buttons on the bar",
+    label: (e) => e.name ?? shortId(e.entity) ?? "Entity",
+    create: () => ({ entity: "" }),
+    // as a room card's buttons – without what only a room has (a washer's run, a count of lights, a label under it)
+    item: (e) => roomButton(e).filter((x) => !["washer", "count", "label"].includes(String((x as { name?: string }).name))),
+  },
+  {
+    name: "presets",
+    title: "Saved positions",
+    label: (x) => x.name || String(x.value ?? "") || "Position",
+    create: () => ({ name: "", value: 0 }),
+    item: () => [
+      grid({ name: "name", selector: { text: {} } }, { name: "value", label: "Value", helper: "In the device's units (cm, %…)", selector: { number: { mode: "box", step: 0.1 } } }),
+      { name: "icon", selector: { icon: {} } },
+    ],
+  },
+  {
+    name: "scenes",
+    title: "Scenes",
+    label: (x) => x.name || shortId(x.entity) || "Scene",
+    create: () => ({ entity: "" }),
+    item: () => [
+      { name: "entity", selector: { entity: { domain: "scene" } } },
+      grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      { name: "image", label: "Picture", helper: "Instead of the icon: an image URL", selector: { text: {} } },
+    ],
+  },
+];
+
+/** a tile's sizes and an appliance's views, as pictures (the room card's layouts) */
+const TILE_SIZES = [
+  { group: "Tile", value: "large", label: "Picture – a picture and a bar", rows: [["n", "n"], ["p", "p"], ["s", "b"]] },
+  { group: "Tile", value: "small", label: "Compact – an icon, the name and its value", rows: [["p", "n", "n"], ["s", "s", "s"]] },
+];
+const APPLIANCE_VIEWS = [
+  { group: "Shown as", value: "bar", label: "Bar – a bar of glass, its drawer under it", rows: [["p", "n", "n", "b"]] },
+  { group: "Shown as", value: "tile", label: "Tile – its picture and a bar", rows: [["n", "n"], ["p", "p"], ["s", "b"]] },
+];
+
+const SIDEBAR_LISTS = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"];
+/** a large tile with its bar: the round button is there */
+const hasRound = (c: Record<string, any>) => {
+  const d = String(c.entity ?? "").split(".")[0];
+  return (c.size === "large" || (c.size !== "small" && !!c.image)) && c.show_bar !== false && d !== "climate" && d !== "water_heater";
+};
+/** the round button as the card does it, written in: what is set, else what fits the device (core/round-job) */
+function concreteButton(c: Record<string, any>, hass: { states: Record<string, any> } | undefined, o: { panel?: boolean; machine?: boolean; own?: string } = {}) {
+  if (c.button !== undefined && c.button !== "auto") return c;
+  if (!hasRound(c) || !c.entity) return c;
+  const panel = !!o.panel || !!c.panel || SIDEBAR_LISTS.some((k) => (c[k] ?? []).length) || String(c.entity).startsWith("light.");
+  return { ...c, button: o.own ?? autoRound(c, hass?.states[c.entity], { panel, machine: o.machine }) };
+}
+/** what a tile's sidebar shows now: its own card, a machine's (an appliance's), its lists, or a light's settings */
+function sidebarCard(c: Record<string, any>): { card?: Record<string, unknown>; light?: { entity: string; scenes?: unknown[] } } {
+  if (c.panel) return { card: c.panel };
+  if (c.__sidebar) return { card: c.__sidebar };
+  const lists = SIDEBAR_LISTS.filter((k) => (c[k] ?? []).length);
+  if (lists.length) return { card: { type: "custom:glass-device-panel", ...Object.fromEntries(lists.map((k) => [k, c[k]])) } };
+  if (String(c.entity ?? "").startsWith("light.")) return { light: { entity: c.entity, scenes: c.scenes } };
+  return {};
+}
+const ROUND_LABELS: Record<RoundJob, string> = {
+  sidebar: "Sidebar",
+  power: "Power",
+  play_pause: "Play / pause",
+  run: "Pause / resume",
+  clean: "Start / back to the dock",
+  open_close: "Open / close",
+  slats: "Position / slats",
+  dialog: "Device details",
+  action: "My own action",
+  none: "None",
+};
+
 export const tileSpec: EditorSpec = {
+  // a kind picked on a plain tile: it becomes glass-appliance (view: tile) – its look stays, the kind's slots come
+  adjust: (next) => (next.kind && String(next.type).endsWith("glass-tile") ? { ...next, type: "custom:glass-appliance", view: "tile" } : next),
   parts: TILE_PARTS,
-  defaults: { size: "auto", ink: "auto", show_toggle: true, show_bar: true, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar" },
-  form: (c) => {
+  lists: [...TILE_LISTS, ...PANEL_LISTS],
+  defaults: { size: "auto", ink: "auto", show_toggle: true, show_bar: true, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar", tap_opens: "toggle" },
+  // the round button shown as the card does it – the one it has, not "automatic"
+  normalize: (c, hass) => concreteButton(c, hass),
+  form: (c, hass) => {
     const d = String(c.entity ?? "").split(".")[0];
     // what the tile is: large (a picture and a bar) or small (an icon and the name)
     const large = c.size === "large" || (c.size !== "small" && !!c.image);
@@ -1159,202 +1316,225 @@ export const tileSpec: EditorSpec = {
     const climate = d === "climate" || d === "water_heater";
     const bar = large && c.show_bar !== false;
     // the bar's round button: none on a thermostat (its − / + instead) or when switched off
-    const button = bar && !climate && c.button !== false;
+    const button = bar && !climate && c.button !== false && c.button !== "none";
     const toggle = !readOnly && c.show_toggle !== false;
-    // a progress: the ring in the picture's place, the bar filling, or both
-    // a run followed: a progress sensor, a Home Connect appliance, a La Marzocco – shown in the bar unless asked otherwise
-    const prog = !!c.progress || !!c.home_connect || !!c.la_marzocco;
+    // glass-appliance (view: tile) hands its own Device section (__device) and its panel's lists (__sidebar);
+    // a machine's run (progress, time left, battery) is in its slots (__machine)
+    const inAppliance = !!c.__appliance;
+    const machineRun = !!c.__machine;
+    const prog = !!c.progress || machineRun;
     const pStyle = c.progress_style ?? "bar";
     const ring = large && prog && pStyle !== "bar";
     const mat = (key: string, label: string, def = "Default") => ({ ...select(key, [["", def], ...MATERIALS]), label });
+    const section = (key: string, title: string, schema: Schema[], open = false, secondary?: string) => ({ custom: "section", key, title, open, ...(secondary ? { secondary } : {}), schema });
+    const btnKind = typeof c.button === "object" && c.button ? (c.button.play_pause ? "play_pause" : "action") : c.button === false ? "none" : (c.button ?? "auto");
+    const btnCount = (c.bar_buttons ?? []).length;
+    const imgName = c.image ? String(c.image).split("/").pop()!.split("?")[0] : "";
+    const sizeNow = large ? "large" : "small";
     return [
-      { name: "entity", selector: { entity: {} } },
-      ...(large || c.home_connect || c.la_marzocco
+      // what it is: its entity, a kind (an appliance), its name and icon – as a room card's "Room"
+      section(
+        "device",
+        "Device",
+        [
+          ...(inAppliance ? (c.__device as Schema[]) : [
+            { name: "entity", selector: { entity: {} } },
+            { ...select("kind", [["", "None – a plain tile"], ...KINDS]), label: "Appliance", helper: "A coffee machine, a dishwasher, a computer…: what it has and a side panel of its own follow" },
+          ]),
+          grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          ...(inAppliance ? ((c.__slots as Schema[]) ?? []) : []),
+        ],
+        true,
+      ),
+      // how it looks: pictures to pick from (an appliance's bar or tile, a tile's size), then the bar's form – as a room card's "Layout"
+      section(
+        "layout",
+        "Layout",
+        [
+          ...((c.__layout as Schema[]) ?? []),
+          { custom: "tiles", name: "size", default: sizeNow, options: TILE_SIZES },
+          ...(large && !climate
+            ? [
+                grid(
+                  { ...select("bar_style", [["full", "One bar"], ["split", "Bar and button apart"]]), label: "Bar" },
+                  { name: "show_bar", label: "Show the bar", selector: { boolean: {} } },
+                ),
+              ]
+            : []),
+          ...(readOnly ? [] : [{ name: "show_toggle", label: "On / off switch", helper: "In the top right corner", selector: { boolean: {} } }]),
+        ],
+        true,
+        (inAppliance ? `${t(c.view === "tile" ? "Tile" : "Bar")} · ` : "") + t(large ? "Picture" : "Compact"),
+      ),
+      // the bar's buttons: its round one and any of your own – as a room card's "Buttons"
+      ...(bar && !climate
         ? [
-            {
-              name: "home_connect",
-              label: "Home Connect appliance",
-              helper: "A Bosch / Siemens dishwasher or coffee machine: the prefix its entities share (dishwasher) or any of them – the tile shows only what matters, the rest in its panel",
-              selector: { text: {} },
-            },
-            {
-              name: "la_marzocco",
-              label: "La Marzocco espresso machine",
-              helper: "A Linea Micra / Mini or GS3: its power switch or the prefix its entities share – heating, ready and the shot on the tile, temperature, steam and backflush in its panel",
-              selector: { text: {} },
-            },
+            section(
+              "buttons",
+              "Buttons",
+              [
+                {
+                  ...select(
+                    "button",
+                    [...new Set([...roundJobs(c, c.entity ? hass?.states[c.entity] : undefined, machineRun), btnKind as RoundJob])].filter((j) => j !== ("auto" as RoundJob)).map((j) => [j, ROUND_LABELS[j] ?? j] as [string, string]),
+                  ),
+                  label: "Round button",
+                  helper: "At the bar's end",
+                },
+                ...(btnKind === "action" ? [grid({ name: "button_icon", label: "Button icon", selector: { icon: {} } }, {}), { name: "button_action", label: "Button action", selector: { ui_action: {} } }] : []),
+                ...(c.progress && !machineRun && button ? [{ name: "pause_action", label: "Round button while running", helper: "Default: toggles the pause entity", selector: { ui_action: {} } }] : []),
+                { custom: "list", list: "bar_buttons" },
+              ],
+              true,
+              btnCount ? `${btnCount} + 1` : "",
+            ),
           ]
         : []),
-      grid({ name: "name", selector: { text: {} } }, large ? { name: "label", label: "Text under the name", selector: { text: {} } } : { name: "icon", selector: { icon: {} } }),
-      ...(large && !c.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : []),
-      ...(large
-        ? [{ name: "status", label: "Health on the bar", helper: "A dot in the button's place and All good / Problem / Offline – e.g. a server's problem or connectivity sensor", selector: { entity: {} } }]
-        : []),
-      ...(large ? [{ custom: "hint", text: "Saved places on the bar (a desk's heights): presets in YAML – name and value in the entity's units." }, YAML("presets")] : []),
-      {
-        ...select("size", [
-          ["auto", "Automatic – large with a picture, small without"],
-          ["large", "Large – a picture and a bar"],
-          ["small", "Small – an icon and the name"],
-        ]),
-        label: "Size",
-      },
-      ...(c.image
-        ? []
-        : [
-            {
-              name: "stats",
-              label: "Values instead of the picture",
-              helper: large ? "Entities shown big where the picture would be (e.g. two temperatures)" : "Entities shown where the icon would be",
-              selector: { entity: { multiple: true } },
-            },
-          ]),
+      // its picture (or values in its place) – as a room card's "Photo"
       ...(c.size === "small"
         ? []
         : [
-            {
-              name: "image",
-              label: "Picture",
-              helper: "Image URL, e.g. /local/devices/my-device.png. For a cut-out picture use a PNG with a transparent background and only the device, seen from the front.",
-              selector: { text: {} },
-            },
+            section(
+              "photo",
+              "Photo",
+              [
+                { name: "image", label: "Picture", helper: "Image URL, e.g. /local/devices/my-device.png – for a cut-out a PNG with a transparent background, the device seen from the front", selector: { text: {} } },
+                ...(large && c.image
+                  ? [
+                      {
+                        ...select("image_mode", [
+                          ["cutout", "Cut out – the device on the tile's colour, with a shadow"],
+                          ["cover", "Full photo – fills the tile, glass over it"],
+                        ]),
+                        label: "Picture style",
+                      },
+                      ...(cover ? [{ name: "image_position", label: "Photo focus", helper: "The part of the photo kept visible: center (default), left, 30% 40%…", selector: { text: {} } }] : []),
+                      ...(!cover ? [{ name: "image_scale", label: "Picture size", helper: "1 = as it fits; 1.2 = a fifth larger", selector: { number: { min: 0.5, max: 2, step: 0.05, mode: "box" } } }] : []),
+                      {
+                        ...select("image_color", [
+                          ["active", "Coloured when on, grey when off"],
+                          ["always", "Always coloured"],
+                        ]),
+                        label: "Picture colour",
+                      },
+                    ]
+                  : []),
+                ...(c.image
+                  ? []
+                  : [
+                      {
+                        name: "stats",
+                        label: "Values instead of the picture",
+                        helper: large ? "Entities shown big where the picture would be (e.g. two temperatures)" : "Entities shown where the icon would be",
+                        selector: { entity: { multiple: true } },
+                      },
+                    ]),
+              ],
+              !!c.image,
+              imgName || "Instead of the icon",
+            ),
           ]),
-      ...(large && c.image
-        ? [
-            {
-              ...select("image_mode", [
-                ["cutout", "Cut out – the device on the tile's colour, with a shadow"],
-                ["cover", "Full photo – fills the tile, glass over it"],
-              ]),
-              label: "Picture style",
-            },
-            ...(cover ? [{ name: "image_position", label: "Photo focus", helper: "The part of the photo kept visible: center (default), left, 30% 40%…", selector: { text: {} } }] : []),
-            {
-              ...select("image_color", [
-                ["active", "Coloured when on, grey when off"],
-                ["always", "Always coloured"],
-              ]),
-              label: "Picture colour",
-            },
-            ...(!cover ? [{ name: "image_scale", label: "Picture size", helper: "1 = as it fits; 1.2 = a fifth larger (it may reach under the name and the bar)", selector: { number: { min: 0.5, max: 2, step: 0.05, mode: "box" } } }] : []),
-          ]
-        : []),
-      large ? grid({ name: "icon", selector: { icon: {} } }, { ...COLOR_FIELD("color"), label: "Colour when on", helper: "Default: the dashboard's accent, else by the device type" }) : { ...COLOR_FIELD("color"), label: "Colour when on", helper: "Default: the dashboard's accent, else by the device type" },
-      ...(cover
-        ? []
-        : [
-            {
-              ...select("tile_color", [
-                ["active", "Coloured when on, the card's surface when off"],
-                ["always", "Always coloured"],
-              ]),
-              label: "Tile colour",
-              helper: "Default: always coloured on a large tile with a picture – when off, the picture only fades, shrinks a little and stops moving",
-            },
-          ]),
-      {
-        ...select("ink", [
-          ["auto", "Automatic – by the colour or the photo"],
-          ["light", "Light"],
-          ["dark", "Dark"],
-        ]),
-        label: "Text and icon colour",
-        helper: cover ? "Over the photo" : "On the tile's colour (when on)",
-      },
-      ...(readOnly ? [] : [{ name: "show_toggle", label: "On / off switch", helper: "In the top right corner – a very narrow large tile leaves it out", selector: { boolean: {} } }]),
-      ...(large
-        ? [
-            {
-              ...select("effect", [
-                ["auto", "Automatic – by the device type"],
-                ["none", "None"],
-                ["waves", "Sound waves"],
-                ["air", "Air flow"],
-                ["steam", "Steam"],
-                ["dust", "Dust streaks"],
-                ["edge", "Light along the edge"],
-              ]),
-              label: "Animation while running",
-              helper: c.effect && c.effect !== "auto" ? undefined : "Automatic: sound waves on a media player while playing, air flow on a fan, dust streaks under a vacuum while it cleans",
-            },
-            ...(cover && c.effect !== "none" ? [{ name: "effect_position", label: "Animation position", helper: "Where the device stands on the photo: 78% 55%… (default: the middle)", selector: { text: {} } }] : []),
-            expandable("Progress", [
-              { name: "progress", label: "Progress (%)", helper: "A sensor with the percent done – for any device whose run you want to follow", selector: { entity: {} } },
-              ...(prog
-                ? [
-                    {
-                      ...select("progress_style", [
-                        ["bar", "Bar only – the picture stays"],
-                        ["ring", "Ring only – in place of the picture"],
-                        ["both", "Ring and bar"],
-                      ]),
-                      label: "Show progress as",
-                      helper: "The bar alone says the % too; with the ring the bar keeps the rest (time left, when it ends)",
-                    },
-                  ]
-                : []),
-              ...(c.progress || c.home_connect
-                ? [
-                    grid(
+      // the words: under the name and on the bar – as a room card's "Status line"
+      section(
+        "status",
+        "Status line",
+        [
+          ...(large ? [{ name: "label", label: "Text under the name", selector: { text: {} } }] : []),
+          ...(large && !c.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : []),
+          ...(bar
+            ? [
+                ...(prog && pStyle !== "ring" ? [] : [{ name: "value", label: "The bar shows", helper: climate ? "Another entity instead of the set temperature" : "Another entity instead of the device's own level", selector: { entity: {} } }]),
+                ...(machineRun ? [] : [{ name: "progress", label: "Progress (%)", helper: "A sensor with the percent done – to follow a run", selector: { entity: {} } }]),
+                ...(prog
+                  ? [
+                      {
+                        ...select("progress_style", [
+                          ["bar", "In the bar – the picture stays"],
+                          ["ring", "A ring in place of the picture"],
+                          ["both", "Ring and bar"],
+                        ]),
+                        label: "Show progress",
+                      },
+                    ]
+                  : []),
+                ...(c.progress && !machineRun
+                  ? [
                       { name: "remaining", label: "Time left", helper: "A sensor with the time left or the end time", selector: { entity: {} } },
                       { name: "program", label: "Text under the %", helper: "Default: the device's state", selector: { text: {} } },
-                    ),
-                    { name: "pause_entity", label: "Paused when on", helper: "An entity that is on while the run is paused – a switch or an input_boolean the round button toggles itself", selector: { entity: {} } },
-                    ...(button ? [{ name: "pause_action", label: "Round button while running", helper: "Default: toggles the pause entity, else opens the device's dialog", selector: { ui_action: {} } }] : []),
-                  ]
-                : []),
+                      { name: "pause_entity", label: "Paused when on", helper: "A switch or input_boolean that is on while paused – the round button toggles it", selector: { entity: {} } },
+                    ]
+                  : []),
+                ...(d === "vacuum" && !machineRun ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : []),
+                // the status light of old: a bar button does it now (a problem sensor, lit in its colour)
+                ...(c.status && !machineRun
+                  ? [
+                      { name: "status", label: "Status light", helper: "A problem or connectivity sensor – a dot with All good / Problem / Offline in the button's place", selector: { entity: {} } },
+                      { name: "status_icon", label: "Status icon", selector: { icon: {} } },
+                    ]
+                  : []),
+                // saved places only where the bar slides (a desk's height, a blind's position)
+                ...(!inAppliance && !machineRun && ["light", "media_player", "fan", "number", "input_number", "cover"].includes(d) ? [{ custom: "list", list: "presets" }] : []),
+              ]
+            : []),
+        ],
+      ),
+      // its colours and motion
+      section("look", "Colours and motion", [
+        { ...COLOR_FIELD("color"), label: "Colour when on", helper: "Default: the dashboard's accent, else by the device type" },
+        ...(cover
+          ? []
+          : [
+              {
+                ...select("tile_color", [
+                  ["active", "Coloured when on, the card's surface when off"],
+                  ["always", "Always coloured"],
+                ]),
+                label: "Tile colour",
+              },
             ]),
-            expandable("Bar", [
-              { name: "show_bar", label: "Show the bar", selector: { boolean: {} } },
-              ...(bar
-                ? [
-                    ...(climate
-                      ? []
-                      : [
-                          {
-                            ...select("bar_style", [
-                              ["full", "One bar with the round button inside"],
-                              ["split", "The bar and the button apart"],
-                            ]),
-                            label: "Bar style",
-                          },
-                        ]),
-                    ...(prog && pStyle !== "ring"
-                      ? []
-                      : [{ name: "value", label: "The bar shows", helper: climate ? "Another entity to show instead of the set temperature" : "Another entity to show instead of the device's own level", selector: { entity: {} } }]),
-                    ...(climate
-                      ? []
-                      : [
-                          {
-                            name: "button",
-                            label: "Round button",
-                            helper: "{ icon, tap_action } – your own button; { play_pause: true } – play / pause; false – none. Default: by the device type – its power, else its dialog",
-                            selector: { object: {} },
-                          },
-                        ]),
-                    ...(d === "vacuum" ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : []),
-                  ]
-                : []),
-            ]),
-          ]
-        : []),
-      expandable("Panel", [
-        { name: "panel", label: "A card in the panel", helper: "Any card, opened from the right – e.g. { type: custom:glass-alarms }. A light has its own panel without it", selector: { object: {} } },
-        ...(d === "light" || c.panel
+        {
+          ...select("ink", [
+            ["auto", "Automatic – by the colour or the photo"],
+            ["light", "Light"],
+            ["dark", "Dark"],
+          ]),
+          label: "Text and icon colour",
+        },
+        ...(large
           ? [
               {
-                ...select("tap_opens", [
-                  ["toggle", d === "light" ? "Switches the light" : "Switches it"],
-                  ["panel", d === "light" && !c.panel ? "Its panel from the right – brightness, temperature, colour, scenes" : "Its panel from the right"],
+                ...select("effect", [
+                  ["auto", "Automatic – by the device type"],
+                  ["none", "None"],
+                  ["waves", "Sound waves"],
+                  ["air", "Air flow"],
+                  ["steam", "Steam"],
+                  ["dust", "Dust streaks"],
+                  ["edge", "Light along the edge"],
                 ]),
-                label: "A tap on the tile",
-                helper: button ? "The round button always opens the panel" : "Without a round button only this opens the panel",
+                label: "Animation while running",
               },
-              ...(d === "light" && !c.panel ? [{ name: "scenes", label: "Scenes in the panel", helper: "Scene entities, or { entity, name, icon / image }", selector: { object: {} } }] : []),
-              { name: "panel_title", label: "Panel title", helper: "Default: the tile's name", selector: { text: {} } },
+              ...(cover && c.effect !== "none" ? [{ name: "effect_position", label: "Animation position", helper: "Where the device stands on the photo: 78% 55%… (default: the middle)", selector: { text: {} } }] : []),
             ]
           : []),
       ]),
+      // the sidebar from the right: what is in it; it opens by itself (the round button, a small tile's tap)
+      section(
+        "sidebar",
+        "Sidebar",
+        [
+          ...((c.__sidebarHead as Schema[] | undefined) ?? [{ custom: "hint", text: c.panel ? "Shows a card of your own – change it in the code editor ({})." : "Opens a sidebar with additional information." }]),
+          ...(d === "light" && !inAppliance && !c.panel ? [{ custom: "list", list: "scenes" }] : []),
+          ...(c.panel || d === "light" ? [] : [{ custom: "picks", lists: [...(c.programs ? ["programs"] : []), ...PANEL_LISTS.map((l) => l.name)], add: "+ Add to the sidebar", sidebar: true }]),
+          ...((c.__sidebarTail as Schema[] | undefined) ?? []),
+          { custom: "sidebar", ...sidebarCard(c) },
+          ...(large ? [{ ...select("tap_opens", [["toggle", d === "light" ? "Switches the light" : "Switches it"], ["panel", "Opens the sidebar too"]]), label: "A tap on the tile" }] : []),
+          { name: "panel_title", label: "Sidebar title", helper: "Default: the name", selector: { text: {} } },
+        ],
+        false,
+        "Optional",
+      ),
+      section("actions", "Actions", actionFields(c)),
       // the parts' materials: in the card's Appearance (each part's group; the card's glass the editor adds)
       ...(bar ? part("Bar", grid({ ...mat("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...COLOR_FIELD("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : []),
       ...(bar && (button || climate)
@@ -1378,7 +1558,6 @@ export const tileSpec: EditorSpec = {
         : []),
       ...(!large && !c.stats?.length ? part("Icon", grid(mat("icon_glass", "Icon disc material", "Default (faint)"), { ...COLOR_FIELD("icon_color"), label: "Icon disc colour" })) : []),
       ...(toggle ? part("Switch", grid({ ...mat("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...COLOR_FIELD("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []),
-      expandable("Actions", actionFields(c)),
     ];
   },
 };
@@ -1642,6 +1821,7 @@ export const radarSpec: EditorSpec = {
 };
 
 export const airQualitySpec: EditorSpec = {
+  sidebarSections: ["sensor", "pollutants", "limits"],
   parts: AIR_QUALITY_PARTS,
   defaults: { image_color: "active", image_fade: true, edge_fade: true, name_backdrop: true, level_style: "dot" },
   form: (c) => [
@@ -1900,55 +2080,108 @@ export const popupHeaderSpec: EditorSpec = {
 };
 
 export const applianceSpec: EditorSpec = {
-  defaults: { active_color: "orange", fill_style: "fade", fill_strength: 34 },
-  form: (c) => {
+  // the tile view shows the tile's own defaults (its bar on, its button automatic…)
+  defaults: { ...tileSpec.defaults, active_color: "orange", fill_style: "fade", fill_strength: 34, tap_opens: "panel" },
+  lists: [...PANEL_LISTS, PROGRAMS_LIST, ...TILE_LISTS],
+  // what the card works out shown as set: its kind, and the entity a machine of old was named by (la_marzocco /
+  // home_connect – they stay in the docs, not in the form)
+  normalize: (c, hass) => {
+    const out = { ...c };
+    if (c.la_marzocco || c.home_connect) {
+      const m = machineOf(hass, c as MachineConfig);
+      if (m?.entity) {
+        out.entity = c.entity ?? m.entity;
+        out.kind = c.kind ?? (c.la_marzocco ? "coffee" : /coffee/.test(m.icon ?? "") ? "coffee" : "dishwasher");
+        delete out.la_marzocco;
+        delete out.home_connect;
+      }
+    }
+    const e = String(out.entity ?? "");
+    if (!out.kind) out.kind = e.startsWith("lawn_mower.") ? "mower" : e.startsWith("vacuum.") ? "vacuum" : knownIntegration(hass, out as MachineConfig).la_marzocco ? "coffee" : knownIntegration(hass, out as MachineConfig).home_connect ? "dishwasher" : out.kind;
+    // its sidebar laid out from its kind's template, each row filled from the device's entities (core/sidebar-template)
+    if (!out.panel && out.sidebar !== "lists" && (SIDEBAR_TEMPLATES[out.kind] || knownIntegration(hass, out as MachineConfig).home_connect)) {
+      Object.assign(out, fillSidebar(hass, out as MachineConfig), { sidebar: "lists" });
+    }
+    if (out.view !== "tile") return out;
+    // the tile's round button as it is: a machine's (its sidebar), a speaker's (play / pause), else the device's
+    const m = machineOf(hass, out as MachineConfig);
+    const panel = !!m && Object.keys(m.panel).some((k) => k !== "type");
+    const button = concreteButton({ size: "large", ...out }, hass, { panel, machine: !!m && !m.plain, own: m?.plain ? (m.tile?.button as string | undefined) : undefined }).button;
+    return button === undefined ? out : { ...out, button };
+  },
+  form: (c, hass) => {
     const e = String(c.entity ?? "");
     const kind = c.kind ?? (e.startsWith("lawn_mower.") ? "mower" : e.startsWith("vacuum.") ? "vacuum" : "washer");
     const sensor = (name: string, label: string, domain: string | string[] = "sensor") => ({ name, label, selector: { entity: { domain } } });
+    const many = (name: string, label: string, helper: string, domain?: string | string[]) => ({ name, label, helper, selector: { entity: { multiple: true, ...(domain ? { domain } : {}) } } });
+    // a machine whose integration we know: its other entities found from the one picked
+    const known = hass ? knownIntegration(hass, c as MachineConfig) : { la_marzocco: c.la_marzocco, home_connect: c.home_connect };
+    const machine = !!known.la_marzocco || !!known.home_connect;
+    // a kind put together from slots (any integration): what it has – an empty slot just isn't shown
+    const built = !machine && ["coffee", "dishwasher", "dryer", "computer", "purifier", "speaker"].includes(kind);
+    // the tile draws these itself (their bar, their state): the machine only gives them a panel
+    const plain = ["computer", "purifier", "speaker"].includes(kind);
     const action = (name: string, label: string, helper: string) => ({ name, label, helper, selector: { ui_action: {} } });
-    return [
-    {
-      custom: "section",
-      key: "appliance",
-      title: "Appliance",
-      open: true,
-      schema: [
-        { name: "entity", selector: { entity: { domain: ["vacuum", "lawn_mower", "sensor", "binary_sensor", "switch"] } } },
-        grid(
-          {
-            ...select("kind", [
-              ["", "From the entity"],
-              ["vacuum", "Vacuum"],
-              ["mower", "Mower"],
-              ["washer", "Washer"],
-            ]),
-            label: "Kind",
-          },
-          { name: "name", selector: { text: {} } },
-        ),
-        { name: "icon", selector: { icon: {} } },
+    const kindSel = {
+      ...select("kind", [
+        ["", "From the entity"],
+        ["coffee", "Coffee machine"],
+        ["dishwasher", "Dishwasher"],
+        ["washer", "Washer"],
+        ["dryer", "Dryer"],
+        ["vacuum", "Vacuum"],
+        ["mower", "Mower"],
+        ["computer", "Computer"],
+        ["purifier", "Air purifier"],
+        ["speaker", "Speaker"],
+      ]),
+      label: "Appliance",
+      helper: "Lays out its sidebar from a template: the device's entities that fit are filled in",
+    };
+    // the integrations we know for this kind: one field finds the rest
+    const k = c.kind ?? "";
+    // its two views as pictures, in its Layout (the room card's way)
+    const views = { custom: "tiles", name: "view", default: "bar", options: APPLIANCE_VIEWS };
+    const head = [
+      kindSel,
+      ...(k === "coffee" ? [{ name: "shot_time", label: "Shot target (s)", helper: "The ring full at this many seconds (default 30)", selector: { number: { min: 10, max: 90, mode: "box" } } }] : []),
+    ];
+    const entityLabel: Record<string, string> = { coffee: "Power", dishwasher: "Status", dryer: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker" };
+    const entity = [
+      { name: "entity", ...(entityLabel[kind] ? { label: entityLabel[kind] } : {}), selector: { entity: {} } },
+      ...(machine ? [{ custom: "hint", text: "Its other entities are found from this one." }] : []),
+    ];
+    const slots: Record<string, Schema[]> = {
+      coffee: [
+        { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
+        grid(sensor("brewing", "Brewing", ["binary_sensor", "switch"]), sensor("shot", "Shot timer")),
+        grid(sensor("temperature", "Boiler temperature"), sensor("target", "Target temperature", ["number", "input_number", "sensor"])),
+        sensor("ready_at", "Ready at"),
+        many("alerts", "Alerts", "Water tank, beans, drip tray: on while it wants a hand – the first one stops it", "binary_sensor"),
+        { ...sensor("program", "Drink", ["select", "input_select", "sensor"]) },
+        many("counters", "Counters", "How many it made", "sensor"),
       ],
-    },
-    {
-      custom: "section",
-      key: "status",
-      title: "Status",
-      schema:
-        kind === "washer"
-          ? [
-              grid(sensor("machine", "Machine state"), sensor("remaining", "Time left")),
-              grid(sensor("completion", "Ends at"), sensor("power", "Power", ["switch", "binary_sensor", "sensor"])),
-            ]
-          : [
-              grid(sensor("battery", "Battery"), sensor("progress", "Progress")),
-              sensor("charging", "Charging", ["binary_sensor", "sensor"]),
-              ...(kind === "vacuum" ? [YAML("room_names")] : []),
-            ],
-    },
-    ...(kind === "washer"
-      ? []
-      : [
-          {
+      dishwasher: [
+        { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
+        grid(sensor("progress", "Progress"), sensor("remaining", "Time left")),
+        grid(sensor("completion", "Ends at"), sensor("program", "Program", ["sensor", "select"])),
+        grid(sensor("door", "Door", ["binary_sensor", "sensor"]), sensor("power", "Power", ["switch", "binary_sensor", "sensor"])),
+        many("alerts", "Alerts", "Rinse aid, salt, a fault: on while it wants a hand", "binary_sensor"),
+      ],
+      computer: [
+        { custom: "hint", text: "Its health and one reading on the bar; graphs and more in its sidebar." },
+        grid(sensor("status", "Health", ["sensor", "binary_sensor"]), sensor("value", "Reading")),
+      ],
+    };
+    slots.dryer = slots.dishwasher;
+    slots.purifier = [
+      { custom: "hint", text: "Its modes and speed come from the fan itself; fill in what it measures." },
+      grid(sensor("air_quality", "Air quality"), sensor("filter", "Filter life")),
+      many("alerts", "Alerts", "Filter to change, a fault: on while it wants a hand", "binary_sensor"),
+    ];
+    slots.speaker = [];
+    const robot = kind === "mower" || kind === "vacuum";
+    const controls = {
             custom: "section",
             key: "controls",
             title: "Controls",
@@ -1971,8 +2204,83 @@ export const applianceSpec: EditorSpec = {
                       ],
                     },
                   ],
-          },
-        ]),
+          };
+    const robotSlots: Schema[] = [
+      grid(sensor("battery", "Battery"), sensor("progress", "Progress")),
+      grid(sensor("charging", "Charging", ["binary_sensor", "sensor"]), sensor("remaining", "Time left")),
+      many("alerts", "Alerts", kind === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor"),
+    ];
+    // the sidebar of a machine in a bar: its lists (the bar's drawer opens it)
+    // the sidebar now: a card of its own, else the machine's (its slots, an integration's panel) with what is added
+    const mm = hass ? machineOf(hass, c as MachineConfig) : undefined;
+    const own = (c.panel ?? (mm ? sidebarOf(mm, c) : undefined)) as Record<string, unknown> | undefined;
+    // laid out from its kind's template: said so, and a button to fill the empty rows again from the device
+    const kindName = (KINDS.find(([v]) => v === kind)?.[1]) ?? "";
+    const templated = c.sidebar === "lists" && !c.panel;
+    const sbHead: Schema[] = templated
+      ? [{ custom: "hint", text: t("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", t(kindName || "Appliance")) }]
+      : [{ custom: "hint", text: "Opens a sidebar with additional information." }];
+    const sbTail: Schema[] = templated ? [{ custom: "action", sidebar: true, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (x: Record<string, any>, h?: unknown) => refillSidebar(h as never, x as never) }] : [];
+    const sidebar = {
+      custom: "section",
+      key: "sidebar",
+      title: "Sidebar",
+      secondary: "Optional",
+      schema: [
+        ...sbHead,
+        { custom: "picks", lists: [...(c.programs ? ["programs"] : []), ...PANEL_LISTS.map((l) => l.name)], add: "+ Add to the sidebar", sidebar: true },
+        ...sbTail,
+        { custom: "sidebar", card: own },
+      ],
+    };
+    // what it has (a kind's slots): in the Device section, under its entity
+    const has = built && !((kind === "computer" || kind === "speaker") && c.view === "tile") ? slots[kind] : robot && c.view === "tile" ? robotSlots : [];
+    // view: tile – the tile's own sections (Card, Colours, Bar, Sidebar, Actions) after the Device
+    if (c.view === "tile") {
+      const tile = (tileSpec.form as (c: Record<string, any>, h?: unknown) => Schema[])({
+        ...c,
+        __sidebar: own,
+        __sidebarHead: c.panel ? undefined : sbHead,
+        __sidebarTail: sbTail,
+        __appliance: true,
+        __machine: machine || (built && !plain) || robot,
+        __machineOwn: built || machine || robot,
+        __device: [...head, ...entity],
+        __slots: has,
+        __layout: [views],
+      }, hass);
+      // a robot's own buttons right after the bar's
+      const keys = tile.map((x) => (x as { key?: string }).key);
+      const at = (keys.includes("buttons") ? keys.indexOf("buttons") : keys.indexOf("layout")) + 1;
+      return robot ? [...tile.slice(0, at), controls, ...tile.slice(at)] : tile;
+    }
+    return [
+    {
+      custom: "section",
+      key: "appliance",
+      title: "Device",
+      open: true,
+      schema: [
+        ...head,
+        ...entity,
+        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        ...has,
+        // a washer / a robot in a bar: its sensors
+        ...(built || machine ? [] : (kind === "washer"
+          ? [
+              grid(sensor("machine", "Machine state"), sensor("remaining", "Time left")),
+              grid(sensor("completion", "Ends at"), sensor("power", "Power", ["switch", "binary_sensor", "sensor"])),
+            ]
+          : [
+              grid(sensor("battery", "Battery"), sensor("progress", "Progress")),
+              sensor("charging", "Charging", ["binary_sensor", "sensor"]),
+              ...(kind === "vacuum" ? [YAML("room_names")] : []),
+            ])),
+      ],
+    },
+    { custom: "section", key: "layout", title: "Layout", secondary: "Bar", open: true, schema: [views] },
+    ...(built || machine ? [sidebar] : []),
+    ...(robot ? [controls] : []),
     {
       custom: "section",
       key: "picking",
@@ -2030,7 +2338,7 @@ export const applianceSpec: EditorSpec = {
       key: "advanced",
       title: "Advanced",
       schema: [
-        ...(kind === "washer"
+        ...(["washer", "dishwasher", "dryer"].includes(kind)
           ? [
               { custom: "hint", text: "An integration whose states aren't known: the states that mean each phase. A power sensor as the entity: running above this many W." },
               { name: "run_states", label: "Running states", selector: { text: { multiple: true } } },
@@ -2044,7 +2352,7 @@ export const applianceSpec: EditorSpec = {
         YAML("styles"),
       ],
     },
-  ];
+  ].filter((x) => !(machine || built) || !["status", "controls"].includes((x as { key?: string }).key ?? ""));
   },
 
 };
@@ -2655,6 +2963,7 @@ export const mediaSpec: EditorSpec = {
 };
 
 export const lightSpec: EditorSpec = {
+  sidebarSections: ["lights", "scenes"],
   parts: LIGHT_PARTS,
   defaults: { active_color: "yellow", show_name: true, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light" },
   form: (c) => [
@@ -3173,6 +3482,7 @@ export const alarmRingSpec: EditorSpec = {
 };
 
 export const alarmsSpec: EditorSpec = {
+  sidebarSections: ["alarms", "holidays", "sound"],
   parts: ALARMS_PARTS,
   defaults: { show_next: true, next_place: "below", layout: "list" },
   form: (c) => [

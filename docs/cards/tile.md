@@ -2,7 +2,7 @@
 
 `custom:glass-tile`
 
-One device on a tile of its own. The large tile shows the device's name, a switch in the corner, a picture of the device that breathes while it runs, and a bar of liquid glass with its level – the light's brightness, the speaker's volume, the fan's speed – that you set by dragging along it. The small tile is an icon in a glass circle with the name under it. A tap on either switches the device. Switched on, the glass takes the device's colour.
+One device on a tile of its own. The large tile shows the device's name, a switch in the corner, a picture of the device that breathes while it runs, and a bar of liquid glass with its level – the light's brightness, the speaker's volume, the fan's speed – that you set by dragging along it. The compact tile is an icon in a glass circle with the name under it and, in its corner, its one value – what the large tile's bar says (the purifier's 150 m³/h, the lamp's 60 %, the time a cycle has left). A tap on either switches the device. Switched on, the glass takes the device's colour.
 
 **Good for:** a room's page – the speaker, the purifier, the lamp, a few switches beside the bigger cards.
 
@@ -32,7 +32,17 @@ icon: mdi:coffee-maker-outline
 | Cover | position | position |
 | anything else | its state | – |
 
-`value: sensor.purifier_airflow` shows another entity on the bar instead (e.g. 150 m³/h). The round button at the bar's end opens the device's dialog; `button: { icon: mdi:timer-outline, tap_action: … }` gives it another job, `button: false` leaves it out.
+`value: sensor.purifier_airflow` shows another entity on the bar instead (e.g. 150 m³/h). The round button at the bar's end does what `button` says: `sidebar`, `power`, `play_pause` (a speaker), `run` (a cycle's pause / resume), `clean` (a robot's start / back to its dock), `open_close` or `slats` (a blind), `dialog` (the device's own), `action` (with `button_icon` and `button_action`) or `none`. Left out, it is what fits the device – the sidebar if the tile has one, a speaker's play / pause, a blind's open / close, a switch's power, else the dialog – and Glass Studio writes that in, so the settings show the button the tile really has.
+
+More buttons go on the bar with `bar_buttons` – each an entity as a room card's buttons: its icon (`icon_active` while on, `state_icons`), lit in its colour while on (`active_color`, `active_states`), a `badge`, an `animation`, its own `tap_action` / `hold_action`. A problem sensor lit orange, a light, a scene. As many show as fit; a narrow tile keeps its icon and one button – the round one, else the first of these.
+
+```yaml
+bar_buttons:
+  - light.living_room_lamp
+  - { entity: binary_sensor.purifier_filter, icon: mdi:air-filter, active_color: orange }
+```
+
+In Glass Studio the tile's settings follow the room card's: **Device**, **Layout** (picture or compact – and an appliance's bar or tile – as pictures), **Buttons**, **Photo**, **Status line**, then its colours, its sidebar and its actions.
 
 ## The picture
 
@@ -42,6 +52,49 @@ icon: mdi:coffee-maker-outline
 Either picture turns grey (and a touch dimmer) while the device is off, as a room card's photo with nothing on; `image_color: always` keeps it in colour.
 
 Without a picture the tile shows the device's icon on its colour: its own `color`, else the dashboard's `accent`, else one by the device.
+
+## The sidebar
+
+Anything the tile has more – readings, graphs, switches, buttons – goes in its sidebar, which opens from the right edge (on a phone a sheet from the bottom). Add the parts and it is there, nothing to connect: a large tile opens it with the round button at the bar's end, a small one with a tap. In Glass Studio *Edit the sidebar* (or the **Sidebar** branch under the tile in the tree) opens it over the preview, edited the way the dashboard is – click a row or a group of rows to change it, drag rows to reorder them, “+” at a row's edge opens the choice of what to add there (an empty sidebar: *+ Add to the sidebar*):
+
+| Part | Option | What it shows |
+| --- | --- | --- |
+| Values | `pills` | a reading in a pill |
+| Graphs | `charts` | a sensor's last hours (`hours`, `color`, `min` / `max`) |
+| Gauges | `meters` | a level that fills up (`max`) |
+| Switches | `switches` | on / off |
+| Buttons | `buttons` | one press – a button, a script, a scene, or an `action` |
+| Choices | `selects` | a select's options as chips |
+| Numbers | `numbers` | a number with − / + |
+
+```yaml
+type: custom:glass-tile
+entity: switch.mac_mini
+size: large
+image: /local/devices/mac-mini.png
+pills: [sensor.mac_mini_cpu, sensor.mac_mini_memory]
+charts: [{ entity: sensor.mac_mini_power, hours: 12 }]
+switches: [switch.mac_mini_fan]
+```
+
+Each item is an entity, or `{ entity, name, icon }`. `panel_title` names the sidebar; `tap_opens: panel` makes a tap on a large tile open it too.
+
+The sidebar is a panel of one column – its parts one under another: `panel_order` sets them top to bottom
+(`top` – the light's controls or the tile's own card, `switches`, `buttons`, `pills`, `selects`, `counters`,
+`charts`, `meters`, `cards`), `panel_gap` the px between them, `panel_padding`, `panel_align`, `panel_justify`,
+and `panel_icon` an icon by its title. `panel_side: left` brings it in from the left edge (default right). Its
+look, as a panel's levels: `panel_glass` / `panel_glass_tint` the window, `panel_tile_glass` / `panel_tile_tint`
+its cards and the boxes of its groups and graphs, `panel_control_glass` / `panel_control_tint` its buttons,
+chips, values, switches and − / +. Glass: liquid | dark-liquid | frosted | light | flat | solid | home | none;
+a tint is `{ color: [r, g, b], strength: 0–100 }`.
+
+Besides rows, the sidebar takes whole cards – any glass, Home Assistant or HACS card, picked by category as on the dashboard (“+” → *Or a card*). They go in `sidebar_cards`, under the rows:
+
+```yaml
+sidebar_cards:
+  - type: custom:glass-air-quality
+    entity: sensor.living_room_air_quality
+```
 
 ## A light's panel
 
@@ -127,45 +180,7 @@ presets:
 
 The small tile shows its `stats` in its corner instead of On / Off (a fridge: 4° · −18°), a sensor its state.
 
-### A Home Connect dishwasher
-
-A Bosch / Siemens / Neff dishwasher from the Home Connect integration takes one line: `home_connect` – the prefix its entities share (`dishwasher`) or any of them. The tile keeps only what matters: its state under the name (*Ready*, *Washing*, *Finished*, *Door open*), while a program runs the bar fills and says how far and how long (*42 % · 1 h 24 min left*) – with the ring (`progress_style: ring`) the % and the program in the ring, the time left and when it ends on the bar (*1 h 24 min left · 16:43*); at rest the program it would start. The rest is in its panel (the round button, or a tap anywhere): the state, progress, time left, end and door in pills, the programs to pick from, the program's options (Extra dry, Speed+…), and Start – or Pause / Resume and Stop (a second tap within a few seconds stops it). Start needs remote start allowed on the appliance; the panel says so when it is not.
-
-```yaml
-type: custom:glass-tile
-home_connect: dishwasher
-name: Dishwasher
-image: /local/kitchen.jpg
-image_mode: cover
-```
-
-With Home Assistant's entity registry the tile finds the appliance's entities by what they are, whatever they were renamed to. Any option set on the tile wins (`program`, `panel`, `tap_opens`…); the panel on its own is `type: custom:glass-program-panel` with `home_connect` (`programs:` keeps only some, `chip_glass`, `button_glass`, `toggle_glass` their materials).
-
-### A Home Connect coffee machine
-
-A Siemens EQ / Bosch VeroCafe the same way: `home_connect: coffee_maker`. The tile shows the machine with its state (*Ready*, *Making*, *Standby*) and on the bar the drink it would make (*Cappuccino*) – or what wants a hand first (*Water tank empty*, *Drip tray full*, *Beans empty*). While it makes one, steam curls round it and the bar fills (*Making · Espresso*). Its panel: the drinks, the strength and the temperature as capsules, the size − / +, Make, and how many it made (Coffees, Espressos…); reminders for later (*Descale in 20 cups*) wait there too.
-
-```yaml
-type: custom:glass-tile
-home_connect: coffee_maker
-name: Coffee maker
-image: /local/devices/coffee-machine.png
-```
-
-A Home Connect tile works out what the appliance is from its programs; a coffee machine gets `effect: steam` by default.
-
-### A La Marzocco espresso machine
-
-A lever machine on the counter – a Linea Mini, Linea Micra or GS3 from the La Marzocco integration – with `la_marzocco`: its power switch or the prefix its entities share. The tile keeps its switch; under the name *Standby*, *Warming up*, *Ready*, *Brewing*; while it warms up the bar fills towards the moment the boiler is hot and says when (*Ready at 7:42*), while a shot runs it counts its seconds against `shot_time` (default 30) and steam curls round the machine. The ring in the picture's place too only when asked: `progress_style: ring` or `both`. At rest the bar shows the boiler's temperature. Its panel: the power and the steam boiler, when the boilers are hot, the coffee temperature − / +, the steam level, prebrew / preinfusion, a backflush (a second tap starts it) and how many coffees it made.
-
-```yaml
-type: custom:glass-tile
-la_marzocco: linea_mini
-name: Linea Mini
-image: /local/devices/linea-mini.png
-```
-
-Every appliance tile – a Home Connect one, a La Marzocco – works large and small, its progress as `progress_style` says: `bar` (default – the picture stays, its steam too; the bar fills and says the % with the rest, *42 % · 1 h 24 min left*), `ring` (the ring with the % in the picture's place; the bar keeps only what the ring does not say – the time left, when it ends) or `both`. The small tile says how far it got in words (*1 h 24 min*, *40 %*, *18 s*).
+Appliances – a coffee machine, dishwasher, washer, dryer, vacuum, mower, computer, air purifier or speaker, from Home Connect, La Marzocco or any integration – are an [Appliance](appliance.md) with `view: tile`: the same tile, told what the machine is doing, with a side panel of its own. In Glass Studio pick the tile's *Appliance* and it becomes one, its look kept.
 
 A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: custom:glass-room-map, entity: vacuum.robot, map: image.robot_rooms_map }`.
 
@@ -186,40 +201,49 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `label` | string | under the name (a room, a model); default: none |
 | `show_state` | boolean | under the name: the device's state (Running, Open, Cleaning…) – where no label is given |
 | `presets` | { name: string; value: number; icon?: string }[] | the bar's saved places – a desk's sitting and standing height: a mark on the bar each, a capsule above it that takes the device there; value in the entity's units (a number's cm, else %) |
-| `status` | string | the health: Running / Problem / Off under the name, a disc as a room card's device in the round button's place – All good / Problem / Offline – read from this entity (a server's or a computer's health: binary_sensor problem / connectivity, or a sensor saying ok…) |
+| `status` | string | on the bar: the word – All good / Problem / Offline – and its dot in the round button's place, read from this entity (a server's or a computer's health: binary_sensor problem / connectivity, or a sensor saying ok…) |
+| `status_icon` | string | the status disc's icon (default a server) |
 | `stats` | (string \| { entity: string; name?: string; icon?: string })[] | the large tile without a picture: readings in its place, big (a fridge's and its freezer's temperature) |
 | `icon` | string | Icon |
 | `image` | string | a picture of the device (a transparent PNG) – makes the tile large |
-| `size` | "auto" \| "large" \| "small" | large: the picture and a level bar; small: an icon and the name; auto: by the picture |
+| `image_scale` | number | a cut-out picture larger (or smaller) than it fits: 1.25 = a quarter larger (it may reach under the name and the bar) |
+| `size` | "auto" \| "large" \| "small" | large: the picture and a level bar; small (compact): an icon, the name and its one value; auto: by the picture |
 | `color` | string | the tile's colour when on (default: by the device – amber lights, green speakers…) |
 | `ink` | "auto" \| "light" \| "dark" | text and icons on its colour (on) and over a whole photo: auto (default – white or dark, whichever stands out), light, dark |
 | `value` | string | an entity whose state the bar shows instead of the device's level |
 | `show_bar` | boolean | false: no level bar on the large tile |
 | `show_toggle` | boolean | false: no switch in the corner |
-| `button` | { icon?: string; tap_action?: action; play_pause?: boolean } \| false | the bar's round button; default: the device's dialog (a speaker's or a fan's: its power) – play_pause: a speaker's play / pause |
+| `button` | { icon?: string; tap_action?: action; play_pause?: boolean } \| false \| "auto" \| RoundJob | the bar's round button: sidebar, power, play_pause, run (a cycle's pause / resume), clean (a robot), open_close / slats (a blind), dialog, action (button_icon + button_action), none; left out (auto): what fits the device |
+| `button_icon` | string | button: action – its icon and what it does |
+| `button_action` | action | Button action |
 | `tap_action` | action | Tap |
 | `hold_action` | action | Hold |
 | `double_tap_action` | action | Double tap |
 | `image_mode` | "cutout" \| "cover" | the picture: cutout – a transparent PNG of the device on the tile's colour (default); cover – a photo over the whole tile |
 | `image_position` | string | image_mode: cover – the part of the photo kept where the tile cuts it (CSS background-position, default center: "30% 40%", "left") |
 | `bar_style` | "full" \| "split" | the bar whole, or split: its text in one glass capsule, its round button in another (as a room card's) |
-| `effect` | "auto" \| "none" \| "waves" \| "air" | the animation over the picture while it runs: auto (default) – sound waves on a speaker (while it plays), air on a fan; or picked for any device |
-| `show_effects` | boolean | old: false = `effect: none` |
+| `effect` | "auto" \| "none" \| "waves" \| "air" \| "steam" \| "dust" \| "edge" | the animation over the picture while it runs: auto (default – sound waves on a speaker, air on a fan, dust streaks under a vacuum while it cleans), none, waves, air, steam (round a coffee maker), dust, edge (a light running along the device's outline – a computer at work; a cut-out picture only) |
+| `show_effects` | boolean | old: false = effect: none |
 | `effect_position` | string | where on a whole photo (cover) the device stands, for its waves / air: "78% 55%" (default the middle) |
-| `progress` | string | a run's progress in % (any device whose run you follow): the bar filling (`progress_style` – a ring in the picture's place instead or too) |
-| `progress_style` | string | `bar` (default: the bar fills and says the % too, the picture stays), `ring` (the ring only – the bar keeps what the ring does not say, no fill), `both` |
+| `progress` | string | a run's progress in % (any device whose run is followed): a ring in the picture's place and the bar filling |
+| `progress_style` | "both" \| "ring" \| "bar" | how the progress shows: the bar only (default – the picture stays), the ring only (in the picture's place), both |
 | `remaining` | string | its time left: minutes, or the time it ends |
 | `program` | string | under the ring's % (e.g. Eco 50°); default: the state |
-| `pause_entity` | string | on while the cycle is paused (binary sensor / input_boolean): the ring and bar say Paused, the button resumes; a device whose state is `paused` needs none |
-| `pause_action` | action | the round button while a cycle runs; default: `pause_entity` toggled (an input_boolean or switch), else the device's dialog. Off, the button switches the device on |
+| `pause_action` | action | the round button while a cycle runs; default: pause_entity toggled, else the device's dialog |
+| `pause_entity` | string | on while the cycle is paused (a binary sensor, an input_boolean – the button toggles one it can); a device whose state is "paused" needs none |
 | `battery` | string | a vacuum's battery when not an attribute of it |
 | `scenes` | (string \| { entity: string; name?: string; icon?: string; image?: string })[] | a light's scenes in its panel: entities, or { entity, name, icon / image } |
-| `tap_opens` | "toggle" \| "panel" | a light or a tile with a `panel`: a tap switches it (default), or opens its panel from the right – the round button always opens it (without one, only this does) |
+| `tap_opens` | "toggle" \| "panel" | a large tile with a sidebar: a tap switches it (default) or opens the sidebar too – a small tile with one opens it on a tap |
 | `panel` | BaseCardConfig | a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) |
 | `panel_title` | string | the side panel's title (default: the tile's name) |
-| `home_connect` | string | a Home Connect appliance (a Bosch / Siemens dishwasher or coffee machine): the prefix its entities share or any of them – the tile shows only what matters, the rest in its panel (custom:glass-program-panel) |
-| `la_marzocco` | string | a La Marzocco espresso machine (Linea Mini / Micra, GS3): its power switch or the prefix its entities share – heating, ready and the shot on the tile, the rest in its panel (custom:glass-espresso-panel) |
-| `shot_time` | number | la_marzocco: the shot's target in seconds – the ring full (default 30) |
+| `bar_buttons` | RoomEntityConfig[] | buttons on the bar, before its round button – each an entity as a room card's (icon, colour when on, its states, badge, actions); a narrow tile shows as many as fit |
+| `pills` | unknown[] | what its sidebar shows (glass-device-panel's lists) – set any and the round button opens it; a small tile on a tap |
+| `charts` | unknown[] |  |
+| `meters` | unknown[] |  |
+| `switches` | unknown[] |  |
+| `buttons` | unknown[] | Buttons (name, icon, tap_action) |
+| `selects` | unknown[] |  |
+| `numbers` | unknown[] |  |
 
 #### Look
 
@@ -228,20 +252,18 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | Option | Type | What it does |
 | --- | --- | --- |
 | `image_color` | "active" \| "always" | active (default): the picture greyscale while the device is off, in colour while on; always: in colour |
-| `tile_color` | "active" \| "always" | active: the tile in its colour while the device is on, the card's surface while off; always: in its colour off too – the device's picture rests (smaller, paler, still). Default: always on a large tile with a cut-out picture, else active |
+| `tile_color` | "active" \| "always" | active: the tile in its colour while the device is on, the card's surface while off; always: in its colour off too, the device resting (default on a large tile with its cut-out picture) |
 | `bar_glass` | material | the bar's (and its round button's) material (core/materials); default: liquid glass (WebGL) |
 | `bar_color` | string | tints a CSS material of the bar |
 | `toggle_glass` | material | the switch's material; default: liquid glass (WebGL) |
 | `toggle_color` | string | Colour of the toggle (a tint of its material). |
-| `button_glass` | material | the bar's round button(s) – a thermostat's − / + too; default: a light fill in the bar, on its own (split) the bar's material |
-| `button_color` | string | Colour of the round button (a tint of its material). |
-| `ring_glass` | material | the ring's disc; default over a whole photo the bar's material, elsewhere none (picking one adds the disc) |
-| `ring_color` | string | Colour of the ring's disc (a tint of its material). |
-| `ring_arc_color` | string | the ring's arc; default the dashboard's accent with a light gradient |
+| `button_glass` | material | the bar's round button(s) (core/materials); default: in the bar as it is – on its own (split) the bar's material |
+| `button_color` | string | Colour of the button (a tint of its material). |
+| `ring_glass` | material | the ring's disc; default over a whole photo the bar's material, else none |
+| `ring_color` | string | Colour of the ring (a tint of its material). |
+| `ring_arc_color` | string | the ring's arc; default the dashboard's accent (with its light gradient) |
 | `icon_glass` | material | the small tile's icon disc; default: a faint round fill |
-| `icon_color` | string | Colour of the icon disc (a tint of its material). |
-
-The editor shows only what the tile uses: a small tile has no bar, picture or cycle settings; a whole photo (cover) its part and where the device stands; a thermostat no round button; the time left and the pause button only with a progress; the battery only on a vacuum.
+| `icon_color` | string | Icon color |
 <!-- /options -->
 
 ---

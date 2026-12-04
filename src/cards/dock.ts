@@ -10,7 +10,7 @@ import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
-import { inIntro, inStudio } from "../core/motion";
+import { inIntro, inStudio, reducedMotion } from "../core/motion";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -206,7 +206,7 @@ class GlassDock extends GlassElement<DockConfig> {
       const to = btns[i];
       const place = (b: HTMLElement) => ({ left: `${b.offsetLeft}px`, top: `${b.offsetTop}px`, width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px` });
       const shown = pill.classList.contains("show");
-      if (!shown || prev === undefined || prev < 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!shown || prev === undefined || prev < 0 || reducedMotion()) {
         Object.assign(pill.style, place(to));
         pill.classList.add("show");
         return;
@@ -466,6 +466,7 @@ class GlassDock extends GlassElement<DockConfig> {
         title=${side ? "" : (it.name ?? "")}
         data-tip=${side && it.name ? it.name : nothing}
         aria-label=${it.name ?? link ?? it.icon}
+        data-i=${c.items!.indexOf(it)}
         @click=${(ev: Event) => this._tap(it, ev)}
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}

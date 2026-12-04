@@ -15,7 +15,7 @@ import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { ALARMS_PARTS } from "../core/card-parts";
 import { isDark, language } from "../core/settings";
 import { openAlarmEditor, readDraft, type Draft } from "../core/alarm-editor";
-import { openSheet, type SheetHandle } from "../core/sheet";
+import { type SheetHandle } from "../core/sheet";
 import {
   clockParts,
   dayName,
@@ -125,6 +125,10 @@ interface Row {
 }
 
 class GlassAlarms extends GlassElement<AlarmsConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
+  /** its switches and its "+" do what they do: the sidebar opens from the rest of it */
+  static override sidebarSkip = ".sw, .add";
   static override parts = ALARMS_PARTS;
   static getConfigElement() {
     return makeEditor(alarmsSpec);
@@ -193,21 +197,30 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       this.requestUpdate();
     }
     this._sheet?.update();
-    if (this._panel) this._panel.card.hass = hass;
     void updateBlueprint(hass);
   }
 
-  private _panel?: { sheet: SheetHandle; card: HTMLElement & { hass?: HomeAssistant } };
   /** The card whose side panel this list lies in: it opens the alarm editor (the panel closes as the editor opens – only one window at a time – and would take an editor of its own card with it). */
   private _owner?: GlassAlarms;
 
   /** tap_opens_panel: a tap on the card, off its + and its alarms, opens them in the side panel. */
   private _cardTap(e: Event) {
     const c = this._config;
-    if (!c?.tap_opens_panel || !this._hass || this._panel) return;
+    if (!c?.tap_opens_panel || !this._hass) return;
     const hit = e.composedPath().some((el) => el instanceof HTMLElement && el.matches(".add, .alarm, .gsw, .dots, .empty"));
     if (hit) return;
     haptic("light");
+    this.openSidebar();
+  }
+
+  static override hasOwnSidebar(c: Record<string, unknown>) {
+    return !!c.tap_opens_panel;
+  }
+
+  /** tap_opens_panel: its sidebar shows its alarms (the rows of `sidebar` under them). */
+  override ownSidebar() {
+    const c = this._config;
+    if (!c?.tap_opens_panel || !this._hass) return undefined;
     // the same alarms, as a list under the soonest one; no glass of its own – the panel is its glass – and the panel's ink
     const card = document.createElement("glass-alarms") as GlassAlarms;
     card.setConfig({ ...c, tap_opens_panel: false, next_place: "below", layout: "list", title: undefined, view_layout: undefined } as AlarmsConfig);
@@ -217,15 +230,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     card.style.setProperty("--g-text-2", "inherit");
     card.hass = this._hass;
     card._owner = this;
-    const sheet = openSheet({
-      title: c.title || tr("Alarms"),
-      side: true,
-      host: this,
-      dark: this.nightNow(),
-      render: () => html`${card}`,
-      onClose: () => (this._panel = undefined),
-    });
-    this._panel = { sheet, card };
+    return { title: c.title || tr("Alarms"), el: card };
   }
   private _key = "";
 
@@ -238,7 +243,6 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     super.disconnectedCallback();
     clearInterval(this._tick);
     this._sheet?.close();
-    this._panel?.sheet.close();
   }
 
   /** Every alarm created in the cards (glass_alarm_<n>), in order. */

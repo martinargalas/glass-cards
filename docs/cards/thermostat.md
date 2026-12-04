@@ -59,6 +59,37 @@ layout: stepper
 - `smoothing: 0` … `6` – from every bump to a calm curve.
 - `compact: true` – a low tile for long lists on phones.
 
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+The sidebar is a panel of one column – its parts one under another. In `sidebar`, `order` sets them
+top to bottom (`top` – what the card shows by itself, `switches`, `buttons`, `pills`, `selects`,
+`counters`, `charts`, `meters`, `cards`; the rest follow in that order), `gap` the px between them,
+`padding`, `align` (stretch | start | center | end), `justify`, and `icon` an icon by its title.
+
+`side: left` brings it in from the left edge (default right – e.g. with the dock on the right). Its look
+is set as a panel's levels: `glass` / `glass_tint` the window itself, `tile_glass` / `tile_tint` the cards
+in it and the boxes of its groups and graphs, `control_glass` / `control_tint` its buttons, chips, values,
+switches and − / + (and the controls of its cards). Glass: liquid | dark-liquid | frosted | light | flat |
+solid | home | none; a tint is `{ color: [r, g, b], strength: 0–100 }`.
+
+The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+
 ## Options
 
 <!-- options -->
@@ -68,18 +99,18 @@ layout: stepper
 | `temperature_entity` | string | Temperature sensor |
 | `name` | string | Name |
 | `icon` | string | Icon |
-| `hours` | number | Graph – hours |
-| `graph` | boolean | Graph |
-| `graph_entities` | entity list | More in the graph (numbers: line, on/off: shaded) |
+| `hours` | number | Graph period |
+| `graph` | boolean | Show the graph |
+| `graph_entities` | entity list | More entities in the graph – Numbers as a line, on / off as shaded areas (e.g. when the heating ran) |
 | `active` | condition | On when (condition, YAML) |
 | `precision` | number | Decimal places |
 | `min_range` | number | Smallest temperature span the graph shows, so a steady room isn't drawn as a mountain range. |
-| `smoothing` | number | Graph – smoothing |
+| `smoothing` | number | Smoothing – 0 = the raw values |
 | `controls` | "bottom" \| "top" | Where the bar with the icon and set point sits on a tile: bottom (default, like a room card with a photo) or top. |
 | `compact` | boolean | A low tile for long lists (phones): the graph behind the name instead of above the bar. |
 | `inline_value` | boolean | A sensor (no set point): the value on the name's line, no icon – the graph right under them. |
-| `show_name` | boolean | Show name (every layout) |
-| `show_toggle` | boolean | dial / stepper: the on / off switch in the corner (default true); a stepper without it has its bar over the card's whole height |
+| `show_name` | boolean | Show name |
+| `show_toggle` | boolean | dial / stepper: the on / off switch in the corner (default true); without it a stepper's bar stands the card's whole height |
 | `min_max` | boolean \| number | Highest and lowest value in the bar (↑ 12,4° ↓ 3,1°): true = over the graph's hours, a number = over that many hours. |
 | `tap_action` | action | Tap |
 | `hold_action` | action | Hold |
@@ -87,7 +118,7 @@ layout: stepper
 | `layout` | "tile" \| "dial" \| "stepper" | dial: a climate as a dial – an arc to drag the set point on, the room's temperature in the middle, its modes as buttons under it (default: the tile with the graph); stepper: a low card (one row) – one number large, the room's temperature; ▲ / ▼ beside it bring the set point in (the room's temperature slides out), step it (its digits roll), and a few seconds later the room's temperature comes back |
 | `label` | string | dial: under the name (a room) |
 | `show_modes` | boolean | dial: false – no mode buttons |
-| `modes` | list | dial: which mode buttons and in what order (`cool`, `heat`, `heat_cool`, `auto`, `dry`, `fan_only`); default the thermostat's own, up to 4 – fewer buttons are wider |
+| `modes` | string[] | dial: which mode buttons and in what order (hvac modes, e.g. [cool, heat, fan_only]); default the thermostat's own, up to 4 – fewer buttons are wider |
 
 #### Look
 
@@ -103,15 +134,13 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `toggle_color` | string | Colour of the toggle (a tint of its material). |
 | `handle_glass` | material | the dial's handle while held (core/materials); default: liquid glass (WebGL) bending the arc |
 | `handle_color` | string | Colour of the handle (a tint of its material). |
-| `modes_glass` | material | dial: the mode buttons' material – the current mode stays in its colour; default: a faint fill |
-| `modes_color` | string | dial: colour of the mode buttons (a tint of their material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
 | `icon_on_glass` | material | Material of the icon while on – see [Materials](../appearance.md#materials). |
 | `icon_background` | string |  |
 | `buttons_glass` | material | Material of the buttons – see [Materials](../appearance.md#materials). |
 | `buttons_color` | string | Colour of the buttons (a tint of its material). |
-
-The editor shows only what the chosen layout uses: the graph, the icon, the controls' place, "Value and active state" and the actions belong to the tile; the dial adds its handle and mode buttons, the minimal layout its bar and ▲ / ▼. The switch's material is offered only while the switch is shown. The dial's "Set to", its current temperature and its scale have their own font, size and colour (Appearance → Dial).
+| `modes_glass` | material | dial: the mode buttons' material (core/materials) – the current mode stays in its colour |
+| `modes_color` | string | Colour of the picked mode (a tint of its material). |
 <!-- /options -->
 
 ---

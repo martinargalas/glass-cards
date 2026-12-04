@@ -207,6 +207,8 @@ const LIVE = new Set<GlassSecurity>();
 const PENDING = new Map<string, { mode?: ArmMode; at: number; code?: string }>();
 
 class GlassSecurity extends GlassElement<SecurityConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = SECURITY_PARTS;
   static override properties = {
     ...GlassElement.properties,

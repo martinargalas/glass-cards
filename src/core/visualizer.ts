@@ -1,3 +1,4 @@
+import { reducedMotion } from "./motion";
 /**
  * A visualizer in place of a cover: the cover's own colours moving to the music.
  *
@@ -203,7 +204,6 @@ export class Visualizer {
   private visible = true;
   private ro: ResizeObserver;
   private io: IntersectionObserver;
-  private calm = matchMedia("(prefers-reduced-motion: reduce)");
 
   constructor(private cv: HTMLCanvasElement) {
     this.ctx = cv.getContext("2d")!;
@@ -379,7 +379,7 @@ export class Visualizer {
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
     const playing = this.track.playing;
-    const slow = this.calm.matches ? 0.35 : 1;
+    const slow = reducedMotion() ? 0.35 : 1;
     const t = this.now();
     if (playing) this.sim(t);
     else {
@@ -465,7 +465,7 @@ export class Visualizer {
         ring(th, r, wd, bs, sx, sy, (j === 0 ? 0.95 : 1 - j * 0.09) * Math.min(1, part * 1.4) * (0.7 + 0.3 * this.energy));
       }
       // a strong beat throws a block out of a tall spoke
-      if (this.track.playing && !this.calm.matches && this.kick > 0.55 && this.lastKick <= 0.55 && v > 0.55 && hash(k + t * 13.7) > 0.86) {
+      if (this.track.playing && !reducedMotion() && this.kick > 0.55 && this.lastKick <= 0.55 && v > 0.55 && hash(k + t * 13.7) > 0.86) {
         this.flying.push({
           th,
           r: r0 + push + full * (bs + gap),

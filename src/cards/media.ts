@@ -1,3 +1,4 @@
+import type { SidebarGesture } from "../core/card-sidebar";
 import { tr } from "../i18n";
 import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
@@ -22,6 +23,7 @@ import { callService as callAnyway, freshState, online } from "../core/offline-c
 import { mediaKeysOff, mediaKeysOn, mediaKeysTouch, mediaKeysUpdate } from "../core/media-keys";
 import { hour12, language } from "../core/settings";
 import { keyed } from "lit/directives/keyed.js";
+import { reducedMotion } from "../core/motion";
 
 /**
  * A media player in glass: the album art as the tile's light (blurred behind the glass, its
@@ -623,6 +625,11 @@ const fmt = (s: number) => {
 };
 
 class GlassMedia extends GlassElement<MediaConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
+  /** the speaker button: a tap opens the sidebar instead of the speakers' list */
+  static override sidebarGestures: SidebarGesture[] = ["tap"];
+  static override sidebarZone = ".spk";
   static override parts = MEDIA_PARTS;
   static getConfigElement() {
     return makeEditor(mediaSpec);
@@ -3478,7 +3485,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
    * drifts again (the title, the artist, a player's name) – its indent moves, so the element stays.
    */
   private _marquee() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (reducedMotion()) return;
     for (const el of this.renderRoot.querySelectorAll<HTMLElement>(".mqi")) {
       const box = el.parentElement;
       // the player's name after what plays (a tap picks another player): it stays put

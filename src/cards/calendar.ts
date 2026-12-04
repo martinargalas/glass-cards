@@ -87,6 +87,8 @@ const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
 class GlassCalendar extends GlassElement<CalendarConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   constructor() {
     super();
     // the card's own glass (glass: liquid / light): the WebGL glass over it, as every card's

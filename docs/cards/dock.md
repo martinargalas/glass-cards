@@ -82,7 +82,7 @@ With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the ro
 | `bare` | boolean | Icons only (no capsule) |
 | `scroll` | boolean | Swipe sideways |
 | `fade` | boolean \| number | Fade content above the dock |
-| `collapse` | number | Bottom dock: seconds untouched before it shrinks to the open button (tap opens it) |
+| `collapse` | number | at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again |
 
 <!-- /options -->
 

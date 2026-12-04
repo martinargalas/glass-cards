@@ -44,6 +44,8 @@ interface DateHeaderConfig extends BaseCardConfig {
 }
 
 class GlassDateHeader extends GlassElement<DateHeaderConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override wrapTile = true;
   static override parts = DATE_HEADER_PARTS;
   static getConfigElement() {

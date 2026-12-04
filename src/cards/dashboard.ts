@@ -248,7 +248,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return !inStudio && !!document.querySelector("home-assistant")?.shadowRoot?.querySelector("dialog.glass-studio-dialog");
   }
   /** Preview: the phone's content scrolled – the WebGL glass follows. */
-  private _onPvScroll = () => scheduleAll();
+  private _onPvScroll = () => {
+    scheduleAll();
+    // the studio's outlines follow the cards
+    this.dispatchEvent(new CustomEvent("glass-preview-scroll"));
+  };
   /** Preview: the width it has to fit in. */
   private _fitWidth = 0;
   /** Preview: scale the device-sized layout down to the width it has. */
@@ -963,12 +967,17 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
     // the device's screen: a phone's content scrolls under the dock at the bottom edge; a tablet's
     // layout ends at the dock's top edge, as on the screen (the space measured in _measureDock)
+    // a tablet's screen scrolls too when its cards run past it (fill_height: false, tall cards); what the
+    // studio draws over it (a sidebar, a pop-up) sits on the screen above the dock, not on the cards
     const phone = this._mode === "mobile";
+    const dockPx = docked ? dockTop : this._dock();
     return html`<div
         class="pv-frame ${bg ? "bg" : ""} ${phone ? "phone" : ""}"
         style="zoom:${this._zoom};height:${pvH}px;${bg}"
       >
-        ${phone ? html`<div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}<div class="pv-room"></div></div>` : dash}${this._pvSide.length && !phone
+        <div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}${phone ? html`<div class="pv-room"></div>` : nothing}</div>${phone
+          ? nothing
+          : html`<div class="pv-screen" style="height:calc(100% - ${dockPx}px)"></div>`}${this._pvSide.length && !phone
           ? html`<div class="pv-side">${this._pvSide}</div>`
           : nothing}${this._pvBar.length
           ? html`<div class="pv-bar">${this._pvBar}</div>`
@@ -1100,6 +1109,20 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
       .pv-scroll::-webkit-scrollbar {
         display: none;
+      }
+      .pv-frame:not(.phone) .pv-scroll {
+        overflow-x: hidden;
+      }
+      /* the tablet's screen above the dock: the studio's sidebar and pop-ups, still while the cards scroll */
+      .pv-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+      }
+      .pv-screen > :not(glass-sheet) {
+        pointer-events: auto;
       }
       /* room below the last cards for the dock, as on the phone */
       .pv-room {

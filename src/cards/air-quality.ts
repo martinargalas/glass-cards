@@ -8,7 +8,6 @@ import { airQualitySpec } from "../editor/specs";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { photoMask } from "./room-card";
-import { openSheet, type SheetHandle } from "../core/sheet";
 import { UnderCanvas, surfaceColor } from "../core/under-canvas";
 import { haptic } from "../core/actions";
 import { airScene, airSceneStyles } from "./air-scene";
@@ -164,6 +163,8 @@ const KNOWN: [RegExp, string][] = [
 
 
 class GlassAirQuality extends GlassElement<AirQualityConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = AIR_QUALITY_PARTS;
   static getConfigElement() {
     return makeEditor(airQualitySpec);
@@ -474,31 +475,25 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     </div>`;
   }
 
-  private _details?: { sheet: SheetHandle; el: GlassAirDetails };
+  static override hasOwnSidebar() {
+    return true;
+  }
 
-  /** The side panel: every sensor of the air – the index and the pollutants, each with its level. */
-  private _openDetails = (e: Event) => {
-    e.stopPropagation();
+  /** Its sidebar: every sensor of the air – the index and the pollutants, each with its level (the rows of `sidebar` under it). */
+  override ownSidebar() {
     const c = this._config;
-    if (!c || !this._hass) return;
-    haptic("light");
+    if (!c || !this._hass) return undefined;
     const el = document.createElement("glass-air-details") as GlassAirDetails;
     el.hass = this._hass;
     el.items = [{ entity: c.entity, limits: c.limits }, ...(this._list.length ? this._list : this._pollutants())];
-    const sheet = openSheet({
-      title: c.name ?? tr("Air quality"),
-      side: true,
-      host: this,
-      dark: this.nightNow(),
-      render: () => html`${el}`,
-      onClose: () => (this._details = undefined),
-    });
-    this._details = { sheet, el };
-  };
-
-  protected override forwardHass(hass: HomeAssistant) {
-    if (this._details) this._details.el.hass = hass;
+    return { title: c.name ?? tr("Air quality"), el };
   }
+
+  private _openDetails = (e: Event) => {
+    e.stopPropagation();
+    haptic("light");
+    this.openSidebar();
+  };
 
   static override styles = [
     GlassElement.styles,

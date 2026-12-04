@@ -8,7 +8,7 @@ import { tileSpec } from "../editor/specs";
 import { LiquidController } from "../core/liquid";
 import { watchWidth } from "../core/width";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
-import { cssColor } from "../core/colors";
+import { cssColor, tint } from "../core/colors";
 import { withAccent } from "../core/settings";
 import { inIntro, onEnter } from "../core/motion";
 import { TILE_PARTS } from "../core/card-parts";
@@ -17,10 +17,12 @@ import { materials, liqPart as partMat, type Material } from "../core/materials"
 import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { openSheet, type SheetHandle } from "../core/sheet";
 import "../core/light-panel";
-import "./program-panel";
-import "./espresso-panel";
-import { espresso, espressoStatus, type EspressoStatus } from "../core/espresso";
-import { HC_ACTIVE, alertsOf, choiceName, clockOf, homeConnect, programName, stateWord } from "../core/home-connect";
+import { leftOf, type Machine, type MachineView } from "../core/machines";
+import { DEFAULT_COLOR, autoAnimation, isActive, type RoomEntityConfig } from "../core/entity-button";
+import { applyRules, evalCondition } from "../core/conditions";
+import { autoRound, playsOnly, type RoundJob } from "../core/round-job";
+import { animations, animationOf } from "../core/styles";
+import { sidebarLayout, sidebarWindow, withLayout } from "../core/card-sidebar";
 
 /**
  * One device on a tile of its own: its name, a switch, and – the large tile – a photo of
@@ -73,7 +75,7 @@ interface TileConfig extends BaseCardConfig {
   image?: string;
   /** a cut-out picture larger (or smaller) than it fits: 1.25 = a quarter larger (it may reach under the name and the bar) */
   image_scale?: number;
-  /** large: the picture and a level bar; small: an icon and the name; auto: by the picture */
+  /** large: the picture and a level bar; small (compact): an icon, the name and its one value; auto: by the picture */
   size?: "auto" | "large" | "small";
   /** the tile's colour when on (default: by the device – amber lights, green speakers…) */
   color?: string;
@@ -85,8 +87,11 @@ interface TileConfig extends BaseCardConfig {
   show_bar?: boolean;
   /** false: no switch in the corner */
   show_toggle?: boolean;
-  /** the bar's round button; default: the device's dialog (a speaker's or a fan's: its power) – play_pause: a speaker's play / pause */
-  button?: { icon?: string; tap_action?: ActionConfig; play_pause?: boolean } | false;
+  /** the bar's round button: sidebar, power, play_pause, run (a cycle's pause / resume), clean (a robot), open_close / slats (a blind), dialog, action (button_icon + button_action), none; left out (auto): what fits the device */
+  button?: { icon?: string; tap_action?: ActionConfig; play_pause?: boolean } | false | "auto" | RoundJob;
+  /** button: action – its icon and what it does */
+  button_icon?: string;
+  button_action?: ActionConfig;
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;
@@ -142,22 +147,24 @@ interface TileConfig extends BaseCardConfig {
   icon_color?: string;
   /** a light's scenes in its panel: entities, or { entity, name, icon / image } */
   scenes?: (string | { entity: string; name?: string; icon?: string; image?: string })[];
-  /** a light: a tap switches it (default), or opens its panel from the right too – its round button (Settings) always opens the panel */
+  /** a large tile with a sidebar: a tap switches it (default) or opens the sidebar too – a small tile with one opens it on a tap */
   tap_opens?: "toggle" | "panel";
   /** a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) */
   panel?: BaseCardConfig;
   /** the side panel's title (default: the tile's name) */
   panel_title?: string;
-  /** a Home Connect appliance (a Bosch / Siemens dishwasher): any of its entities or the prefix they share – the tile
-   *  shows only what matters (its state, the ring and the time left while it runs), its round button opens the rest:
-   *  programs, options, start and stop (custom:glass-program-panel) */
-  home_connect?: string;
-  /** a La Marzocco espresso machine (Linea Micra / Mini, GS3): its power switch or the prefix its entities share – the
-   *  tile shows its switch and whether it heats, is ready or pulls a shot (a ring or the bar: heating, the shot's
-   *  seconds); its panel the rest: temperature, steam, prebrew, backflush (custom:glass-espresso-panel) */
-  la_marzocco?: string;
-  /** la_marzocco: the shot's target in seconds – the ring full (default 30) */
-  shot_time?: number;
+  /** an icon by the sidebar's title */
+  panel_icon?: string;
+  /** buttons on the bar, before its round button – each an entity as a room card's (icon, colour when on, its states, badge, actions); a narrow tile shows as many as fit */
+  bar_buttons?: RoomEntityConfig[];
+  /** what its sidebar shows (glass-device-panel's lists) – set any and the round button opens it; a small tile on a tap */
+  pills?: unknown[];
+  charts?: unknown[];
+  meters?: unknown[];
+  switches?: unknown[];
+  buttons?: unknown[];
+  selects?: unknown[];
+  numbers?: unknown[];
 }
 
 
@@ -258,9 +265,6 @@ const TILT: Level = {
 
 const domainOf = (id?: string) => (id ?? "").split(".")[0];
 
-/** A player that can't be switched off (a Sonos, most speakers): its switch plays and pauses. */
-const playsOnly = (st?: HassEntity) =>
-  !!st && domainOf(st.entity_id) === "media_player" && st.attributes.supported_features !== undefined && !(Number(st.attributes.supported_features) & 256);
 
 /**
  * On (the tile coloured, the switch on): a speaker that only plays and pauses while it plays –
@@ -455,10 +459,9 @@ class GlassTile extends GlassElement<TileConfig> {
     // only the counting-up number / level changed: nothing under the glass did (its fill lies
     // above the glass) – no repaint, no style reads, every frame of the count
     if (changed.size === 1 && changed.has("_count")) return;
-    // an espresso machine heating up or pulling a shot: its ring and its words move with the clock
-    const lm = this._lm();
+    // a machine whose words move with the clock (an espresso machine heating up, pulling a shot)
     clearTimeout(this._tick);
-    if (lm && (lm.phase === "heating" || lm.phase === "brewing")) this._tick = window.setTimeout(() => this.requestUpdate(), 1000);
+    if (this._mv()?.tick) this._tick = window.setTimeout(() => this.requestUpdate(), 1000);
     this._paintUnder();
     this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0);
   }
@@ -507,7 +510,7 @@ class GlassTile extends GlassElement<TileConfig> {
   /** A cycle paused: its pause_entity on, or the device's state "paused". */
   private _paused(st?: HassEntity): boolean {
     const p = this._config.pause_entity;
-    return (!!p && this._hass?.states[p]?.state === "on") || st?.state === "paused" || (!!this._config.home_connect && st?.state === "pause");
+    return (!!p && this._hass?.states[p]?.state === "on") || st?.state === "paused" || !!this._mv()?.paused;
   }
 
   /** The cycle's round button: off – it starts; running – pause (pause_action, else pause_entity toggled, else its dialog); paused – resume. */
@@ -516,7 +519,7 @@ class GlassTile extends GlassElement<TileConfig> {
     const hass = this._hass;
     if (!hass) return;
     haptic("light");
-    if (c.home_connect) return this._openPanel();
+    if (this.machine) return this._openPanel();
     if (!on) return this._toggle();
     if (c.pause_action) return void runAction(this, hass, { entity: c.entity, tap_action: c.pause_action }, "tap", e.currentTarget as HTMLElement);
     const p = c.pause_entity;
@@ -554,75 +557,36 @@ class GlassTile extends GlassElement<TileConfig> {
     return { entity: id ?? "" };
   }
 
-  /** home_connect / la_marzocco: the appliance's entities filled in where the config left them out */
-  protected override validateConfig(c: TileConfig): TileConfig {
-    if (c.la_marzocco) {
-      const m = espresso(this._hass, c.la_marzocco);
-      return {
-        entity: m.power,
-        show_state: true,
-        tap_opens: "panel",
-        icon: "mdi:coffee-maker-outline",
-        effect: "steam",
-        ...c,
-        panel: c.panel ?? { type: "custom:glass-espresso-panel", la_marzocco: c.la_marzocco },
-      };
-    }
-    if (!c.home_connect) return c;
-    const hc = homeConnect(this._hass, c.home_connect);
-    return {
-      entity: hc.state,
-      progress: hc.progress,
-      remaining: hc.finish,
-      show_toggle: false,
-      show_state: true,
-      tap_opens: "panel",
-      icon: hc.kind === "coffee" ? "mdi:coffee-maker-outline" : hc.kind === "dishwasher" ? "mdi:dishwasher" : undefined,
-      // steam round a coffee machine while it makes one; nothing round a dishwasher
-      effect: hc.kind === "coffee" ? "steam" : "none",
-      ...c,
-      panel: c.panel ?? { type: "custom:glass-program-panel", home_connect: c.home_connect },
-    };
+  /**
+   * A machine's brain (core/machines), handed over by glass-appliance (`view: tile`): what it does, in the tile's
+   * words – set before the config. The tile itself knows no machines.
+   */
+  machine?: Machine;
+
+  /** what the machine says now – in the words for how the tile shows its progress */
+  /** the round button as set: none (false), play / pause, an action of its own, else the device's default (undefined) */
+  private get _btn(): { icon?: string; tap_action?: ActionConfig; play_pause?: boolean } | false | undefined {
+    const b = this._config?.button;
+    if (b === false || b === "none") return false;
+    if (b === "play_pause") return { play_pause: true };
+    if (b === "action" || this._config?.button_action) return { icon: this._config?.button_icon, tap_action: this._config?.button_action };
+    return typeof b === "object" ? b : undefined;
   }
 
-  /** the registry came (or changed): the appliance's entities found by what they are */
-  protected override hassChanged(hass: HomeAssistant) {
-    const raw = this._rawConfig as TileConfig | undefined;
-    if (raw?.la_marzocco && !raw.entity && espresso(hass, raw.la_marzocco).power !== this._config.entity) return this.setConfig(raw);
-    if (!raw?.home_connect) return;
-    const hc = homeConnect(hass, raw.home_connect);
-    // its entities found by the registry, or what it is known only now (its programs came): the defaults again
-    if ((!raw.entity && hc.state !== this._config.entity) || hc.kind !== this._hcKind) {
-      this._hcKind = hc.kind;
-      this.setConfig(raw);
-    }
+  private _mv(): MachineView | undefined {
+    return this.machine && this._hass ? this.machine.view(this._hass, { solo: this._pStyle === "bar", said: this._stateShown }) : undefined;
   }
 
-  private _hcKind?: string;
-
-  /** Home Connect: the appliance's other entities */
-  private get _hc() {
-    return this._config.home_connect ? homeConnect(this._hass, this._config.home_connect) : undefined;
-  }
-
-  /** on: a device switched on; a Home Connect dishwasher while a program is on its way, a coffee machine while awake */
+  /** on: a device switched on; a machine as it says (a dishwasher while a program is on its way, a coffee machine while awake) */
   private _isOn(st?: HassEntity): boolean {
-    if (!this._config.home_connect) return isOn(st);
-    if (!st) return false;
-    return this._hc!.kind === "coffee" ? !["inactive", "off", "unavailable", "unknown"].includes(st.state) : HC_ACTIVE.has(st.state);
-  }
-
-  /** a Home Connect program on its way: the ring in the picture's place */
-  private _hcRunning(st?: HassEntity): boolean {
-    return !!st && HC_ACTIVE.has(st.state) && (this._hc!.kind !== "coffee" || st.state !== "finished");
+    const mv = this._mv();
+    return mv ? mv.on : isOn(st);
   }
 
   protected watchedEntities(c: TileConfig) {
-    const hc = c.home_connect ? homeConnect(this._hass, c.home_connect) : undefined;
-    const lm = c.la_marzocco ? espresso(this._hass, c.la_marzocco) : undefined;
     return [
-      ...(hc ? [hc.door, hc.selected, hc.active, hc.remote, ...hc.alerts] : []),
-      ...(lm ? [lm.water, lm.brewing, lm.backflush, lm.shot, lm.coffeeReady, lm.temp] : []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity))];
+      ...(this.machine?.watch ?? []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity)),
+      ...(c.bar_buttons ?? []).map((b) => (typeof b === "string" ? b : b.entity))];
   }
 
   private get _cover(): boolean {
@@ -716,6 +680,22 @@ class GlassTile extends GlassElement<TileConfig> {
   );
 
   /** A panel to open: a card of the tile's own (`panel`), or a light's controls (brightness, temperature, colour, its scenes). */
+  /** the sidebar's lists set on the tile: a device panel of them (unless a card of its own is set) */
+  protected override validateConfig(c: TileConfig): TileConfig {
+    const keys = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"] as const;
+    // a row of a template without its entity yet doesn't count
+    const real = (x: unknown) => typeof x === "string" || !!(x as { entity?: string })?.entity || !!(x as { action?: unknown })?.action;
+    const cards = (c as { sidebar_cards?: BaseCardConfig[] }).sidebar_cards ?? [];
+    if (!keys.some((k) => ((c[k] as unknown[] | undefined) ?? []).some(real)) && !cards.length) return c;
+    // a card of its own: the rows under it
+    const panel: Record<string, unknown> = { type: "custom:glass-device-panel", ...(c.panel ? { card: c.panel } : {}) };
+    for (const k of keys) if ((c[k] as unknown[] | undefined)?.length) panel[k] = c[k];
+    if (cards.length) panel.cards = cards;
+    // a small tile has no round button: a tap opens it
+    const small = c.size === "small" || (c.size !== "large" && !c.image);
+    return { ...c, panel: panel as BaseCardConfig, ...(small && !c.tap_opens ? { tap_opens: "panel" as const } : {}) };
+  }
+
   private _hasPanel() {
     const c = this._config;
     return !!c.panel || domainOf(c.entity) === "light";
@@ -731,13 +711,26 @@ class GlassTile extends GlassElement<TileConfig> {
     haptic("light");
     const st = this._st;
     const name = c.name ?? st?.attributes.friendly_name ?? c.entity;
+    // laid out and dressed as a panel (panel_order, panel_gap…, panel_tile_glass, panel_control_glass – core/card-sidebar)
+    const lay = sidebarLayout(c as unknown as Record<string, unknown>, "panel_");
+    const own = !!Object.keys(lay).length;
     // the tile's own card (a speaker's alarms, say), or a light's controls
-    const card = (
-      c.panel ? createCard(c.panel, hass) : Object.assign(document.createElement("glass-light-panel"), { hass, entity: c.entity, scenes: c.scenes ?? [] })
+    let card = (
+      c.panel
+        ? createCard(own ? withLayout(c.panel, lay) : c.panel, hass)
+        : Object.assign(document.createElement("glass-light-panel"), { hass, entity: c.entity, scenes: c.scenes ?? [] })
     ) as HTMLElement & { hass?: HomeAssistant };
+    // a light's controls in a panel of one column: they on top, as a card's own part
+    if (own && !c.panel) {
+      const dp = document.createElement("glass-device-panel") as HTMLElement & { hass?: HomeAssistant; topEl?: HTMLElement; setConfig(x: BaseCardConfig): void };
+      dp.setConfig({ type: "custom:glass-device-panel", ...lay } as BaseCardConfig);
+      dp.topEl = card;
+      dp.hass = hass;
+      card = dp;
+    }
     // a card of ours in it: no glass of its own – the panel is its glass – and the panel's ink
     // (dark by day, white by night), unless it has its own glass
-    if (c.panel && card.localName.startsWith("glass-") && !c.panel.glass) {
+    if ((c.panel || own) && card.localName.startsWith("glass-") && !c.panel?.glass) {
       card.setAttribute("glass-inherited", "");
       card.setAttribute("glass", "none");
       card.style.setProperty("--g-text", "inherit");
@@ -745,7 +738,9 @@ class GlassTile extends GlassElement<TileConfig> {
     }
     const sheet = openSheet({
       title: c.panel_title ?? name,
+      icon: c.panel_icon,
       side: true,
+      ...sidebarWindow(c as unknown as Record<string, unknown>, "panel_"),
       host: this,
       dark: this.nightNow(),
       accent: this._color || undefined,
@@ -811,103 +806,110 @@ class GlassTile extends GlassElement<TileConfig> {
 
   /** A cycle's time left from a minutes or a timestamp sensor; "" without one. */
   private _left(): string {
-    const r = this._config.remaining ? this._hass?.states[this._config.remaining] : undefined;
-    if (!r || r.state === "unknown" || r.state === "unavailable") return "";
-    let min = Number(r.state);
-    if (!Number.isFinite(min)) {
-      const at = Date.parse(r.state);
-      if (!Number.isFinite(at)) return r.state;
-      min = Math.max(0, Math.round((at - Date.now()) / 60000));
-    } else if (/^h/.test(r.attributes.unit_of_measurement ?? "")) min *= 60;
-    else if (/^s/.test(r.attributes.unit_of_measurement ?? "")) min /= 60;
-    min = Math.round(min);
-    return min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`;
+    return leftOf(this._config.remaining ? this._hass?.states[this._config.remaining] : undefined);
   }
 
-  /** An espresso machine's bar: heating – when it is hot; ready – its temperature; a shot – its seconds. */
-  private _lmFoot(wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
-    const c = this._config;
-    const hass = this._hass!;
-    const m = espresso(hass, c.la_marzocco!);
-    const lm = this._lm()!;
-    const t = Number(hass.states[m.temp]?.state);
-    const deg = Number.isFinite(t) ? `${t.toLocaleString(locale(), { maximumFractionDigits: 1 })} °C` : "";
-    const at = lm.readyAt ? new Date(lm.readyAt).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) : "";
-    // the bar alone: how far it got too; the ring shown: the bar says only what the ring does not
-    const solo = this._pStyle === "bar";
-    const ready = at ? tr("Ready at {0}").replace("{0}", at) : lm.word;
-    const [icon, text] =
-      lm.phase === "brewing"
-        ? solo || !deg
-          ? ["mdi:timer-outline", `${lm.word} · ${Math.round(lm.secs ?? 0)} s`]
-          : ["mdi:thermometer", deg]
-        : lm.phase === "heating"
-          ? ["mdi:thermometer-chevron-up", solo ? `${Math.round(lm.pct)} % · ${ready}` : ready]
-          : lm.phase === "ready"
-            ? ["mdi:coffee", deg || lm.word]
-            : lm.phase === "water"
-              ? ["mdi:alert-circle-outline", lm.word]
-              : lm.phase === "backflush"
-                ? ["mdi:water-sync", lm.word]
-                : ["mdi:power-sleep", lm.phase === "off" && deg ? deg : lm.word];
-    const run = lm.phase === "heating" || lm.phase === "brewing";
-    const btn = c.button === false ? nothing : this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
-    return wrap(html`<ha-icon class="bicon" icon=${icon}></ha-icon><span class="val">${text}</span>`, btn, run && this._pStyle !== "ring" ? (lm.pct / 100) * (this._count ?? 1) : undefined);
-  }
-
-  /** A Home Connect appliance's bar: while it runs the time left and when it ends; else the program it would start (or why not). */
-  private _hcFoot(st: HassEntity | undefined, on: boolean, wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
-    const c = this._config;
-    const hass = this._hass!;
-    const hc = this._hc!;
-    const s = st?.state;
-    const left = this._left();
-    const at = clockOf(hass.states[hc.finish], locale());
-    const door = hass.states[hc.door]?.state === "open";
-    const sel = hass.states[hc.active]?.state && !["unknown", "unavailable"].includes(hass.states[hc.active].state) ? hass.states[hc.active] : hass.states[hc.selected];
-    const prog = c.program ?? programName(hass, sel);
-    const coffee = hc.kind === "coffee";
-    const devIcon = coffee ? "mdi:coffee" : hc.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline";
-    // what wants a hand (Water tank empty): first, while nothing runs
-    const alerts = alertsOf(hass, hc).filter((a) => a.urgent);
-    const pct = this._hcRunning(st) ? Math.max(0, Math.min(100, Number(hass.states[c.progress ?? ""]?.state) || 0)) : 0;
-    // the bar alone: how far it got too (the % first); the ring shown (its % and the program): the bar says the rest
-    const solo = this._pStyle === "bar";
-    const word = stateWord(hass, st, hc.kind);
-    const [icon, text] =
-      alerts.length && s !== "run"
-        ? ["mdi:alert-circle-outline", alerts[0].name + (alerts.length > 1 ? ` +${alerts.length - 1}` : "")]
-        : coffee && s === "run"
-          ? [devIcon, solo ? `${prog || word} · ${Math.round(pct)} %` : (this._stateShown && this._drinkText()) || word]
-          : s === "run" && left
-        ? ["mdi:timer-outline", solo ? `${Math.round(pct)} % · ${tr("{0} left").replace("{0}", left)}` : tr("{0} left").replace("{0}", left) + (at ? ` · ${at}` : "")]
-        : s === "run" && solo
-          ? ["mdi:timer-outline", `${Math.round(pct)} % · ${word}`]
-        : s === "delayedstart"
-          ? ["mdi:clock-start", at ? `${stateWord(hass, st, hc.kind)} · ${at}` : stateWord(hass, st, hc.kind)]
-          : s === "pause" || s === "finished" || s === "actionrequired" || s === "error" || s === "aborting" || s === "run"
-            ? [s === "pause" ? "mdi:pause-circle-outline" : s === "finished" ? "mdi:check-circle-outline" : s === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", stateWord(hass, st, hc.kind)]
-            : door
-              ? ["mdi:door-open", tr("Door open")]
-              : prog && s !== "inactive"
-                ? [devIcon, prog]
-                : [devIcon, stateWord(hass, st, hc.kind)];
-    const btn = c.button === false ? nothing : this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
+  /** A machine's bar: what it says (the time left, when it is hot, the drink it makes), filling while it runs. */
+  private _machineFoot(mv: MachineView, wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
+    const btn = this._jobBtn(this._job(this._hasPanel() ? "sidebar" : "none"), split, this._st);
     return wrap(
-      html`<ha-icon class="bicon" icon=${icon}></ha-icon><span class="val">${text}</span>`,
+      html`<ha-icon class="bicon" icon=${mv.bar.icon}></ha-icon><span class="val">${mv.bar.text}</span>`,
       btn,
-      this._hcRunning(st) && this._pStyle !== "ring" ? (pct / 100) * (this._count ?? 1) : undefined,
+      mv.running && this._pStyle !== "ring" ? (mv.pct / 100) * (this._count ?? 1) : undefined,
     );
   }
 
-  /** a coffee machine's drink as it makes it: its strength, temperature, size (Strong · 92 °C · 40 ml) */
-  private _drinkText(): string {
+  /**
+   * The bar's own buttons (bar_buttons): each an entity as a room card's – lit in its colour while on, its icon
+   * by state, its badge, its actions. In one row that hides what doesn't fit: a narrow tile keeps the first ones.
+   */
+  private _barBtns() {
+    const list = (this._config.bar_buttons ?? []).map((b) => (typeof b === "string" ? { entity: b } : b)).filter((b) => b?.entity);
+    const hass = this._hass;
+    if (!list.length || !hass) return nothing;
+    return html`<span class="ebtns">${list.map((cfg) => {
+      if (!evalCondition(cfg.visible, hass, cfg.entity)) return nothing;
+      const st = hass.states[cfg.entity];
+      const active = isActive(cfg, st, hass);
+      const base: RoomEntityConfig = {
+        ...cfg,
+        color: cfg.color ?? (active ? (cfg.active_color ?? DEFAULT_COLOR[domainOf(cfg.entity)] ?? "var(--glass-accent, #7c8cf0)") : undefined),
+        icon: (active && cfg.icon_active) || (st && cfg.state_icons?.[st.state]) || cfg.icon,
+        animation: cfg.animation ?? autoAnimation(st),
+      };
+      const e = applyRules(base, cfg.rules, hass, cfg.entity);
+      const anim = animationOf(e.animation);
+      const fill = tint(e.color);
+      const target = withDefaults(e);
+      const h = pressHandlers(
+        () => target,
+        (kind: ActionKind, el: HTMLElement) => runAction(this, hass, target, kind, el),
+      );
+      const name = e.name ?? st?.attributes.friendly_name ?? e.entity;
+      return html`<span
+        class="bbtn ebtn ${fill ? "lit" : ""} ${anim.cls} ${st ? "" : "missing"}"
+        role="button"
+        tabindex="0"
+        title=${name}
+        aria-label=${name}
+        aria-pressed=${active ? "true" : "false"}
+        style="${fill ? `--bg:${fill};` : ""}${anim.glow ? `--glow:${cssColor(anim.glow)};` : `--glow:${cssColor(e.color) ?? "#fff"};`}"
+        @pointerdown=${(ev: PointerEvent) => (ev.stopPropagation(), h.down(ev))}
+        @pointermove=${h.move}
+        @pointerup=${(ev: PointerEvent) => (ev.stopPropagation(), h.up(ev))}
+        @pointercancel=${h.cancel}
+        @keydown=${h.key}
+        @contextmenu=${h.context}
+        @click=${(ev: Event) => ev.stopPropagation()}
+        >${e.icon
+          ? html`<ha-icon .icon=${e.icon}></ha-icon>`
+          : st
+            ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>`
+            : html`<ha-icon icon="mdi:help-circle-outline"></ha-icon>`}${e.badge
+          ? html`<span class="ebadge" style="--badge:${cssColor(e.badge_color ?? "red")}">${e.badge.startsWith("mdi:") ? html`<ha-icon .icon=${e.badge}></ha-icon>` : e.badge}</span>`
+          : nothing}</span
+      >`;
+    })}</span>`;
+  }
+
+  /** The round button's job: as set (button), else `def` – what this bar does by itself. */
+  private _job(def: RoundJob): RoundJob {
+    const c = this._config;
+    const b = c.button;
+    if (b === false || b === "none") return "none";
+    if (typeof b === "object" && b) return b.play_pause ? "play_pause" : "action";
+    if (b === "action" || c.button_action) return "action";
+    if (typeof b === "string" && b !== "auto") return b as RoundJob;
+    return def;
+  }
+
+  /** The round button for a job any bar can do: the sidebar, power, play / pause, the device's dialog, an action. */
+  private _jobBtn(job: RoundJob, split: boolean, st?: HassEntity): unknown {
+    const c = this._config;
     const hass = this._hass!;
-    const hc = this._hc!;
-    const live = (id: string) => hass.states[id] && !["unknown", "unavailable"].includes(hass.states[id].state);
-    const choices = hc.choices.filter(live).map((id) => choiceName(hass, hass.states[id], hass.states[id].state));
-    const amounts = hc.amounts.filter(live).map((id) => `${hass.states[id].state} ${hass.states[id].attributes.unit_of_measurement ?? ""}`.trim());
-    return [...choices, ...amounts].slice(0, 3).join(" · ");
+    const on = isOn(st);
+    const own = this._btn || undefined;
+    switch (job) {
+      case "none":
+        return nothing;
+      case "sidebar":
+        if (this._hasPanel()) return this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
+        return this._jobBtn("dialog", split, st);
+      case "power":
+        return this._roundBtn(playsOnly(st) ? (on ? "mdi:pause" : "mdi:play") : "mdi:power", playsOnly(st) ? (on ? tr("Pause") : tr("Play")) : tr("Power"), () => this._toggle(), split);
+      case "play_pause": {
+        if (domainOf(c.entity) !== "media_player") return this._jobBtn("power", split, st);
+        const playing = st?.state === "playing";
+        return this._roundBtn(own?.icon ?? (playing ? "mdi:pause" : "mdi:play"), playing ? tr("Pause") : tr("Play"), () => (haptic("light"), hass.callService("media_player", "media_play_pause", { entity_id: c.entity })), split);
+      }
+      case "action": {
+        const target = { entity: c.entity, tap_action: own?.tap_action ?? c.button_action ?? { action: "more-info" } };
+        return this._roundBtn(own?.icon ?? c.button_icon ?? "mdi:gesture-tap", tr("More"), (e) => runAction(this, hass, target, "tap", e.currentTarget as HTMLElement), split);
+      }
+      default:
+        // the dialog – and a job that isn't this bar's (a cycle's pause on a lamp)
+        return this._roundBtn("mdi:dots-horizontal", tr("More"), (e) => runAction(this, hass, { entity: c.entity, tap_action: { action: "more-info" } }, "tap", e.currentTarget as HTMLElement), split);
+    }
   }
 
   /** The round button at the bar's end (or on its own, split). */
@@ -943,11 +945,11 @@ class GlassTile extends GlassElement<TileConfig> {
       const fi = fill === undefined ? nothing : html`<i class="fill"></i>`;
       return split
         ? html`<div class="foot">
-            <div class="bar ${m.cls}" style=${st2} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>${fi}${inner}</div>
+            <div class="bar ${m.cls}" style=${st2} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>${fi}${inner}${this._barBtns()}</div>
             ${btn}
           </div>`
         : html`<div class="bar ${m.cls}" style=${st2} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>
-            ${fi}${inner}${btn}
+            ${fi}${inner}${this._barBtns()}${btn}
           </div>`;
     };
     if (st && (d === "climate" || d === "water_heater") && !c.value) {
@@ -959,16 +961,14 @@ class GlassTile extends GlassElement<TileConfig> {
         ${this._roundBtn("mdi:plus", tr("Warmer"), (e) => this._nudge(st, 1, e), false)}
       </div>`;
     }
-    if (c.la_marzocco) return this._lmFoot(wrap, split);
-    if (c.home_connect) return this._hcFoot(st, on, wrap, split);
+    const mv = this._mv();
+    if (mv) return this._machineFoot(mv, wrap, split);
     if (c.progress) {
       const left = this._left();
       const paused = on && this._paused(st);
       const running = on && !paused;
-      const btn =
-        c.button === false
-          ? nothing
-          : this._roundBtn(running ? "mdi:pause" : "mdi:play", running ? tr("Pause") : paused ? tr("Resume") : tr("Turn on"), (e) => this._cycleBtn(e, on), split);
+      const job = this._job("run");
+      const btn = job === "run" ? this._roundBtn(running ? "mdi:pause" : "mdi:play", running ? tr("Pause") : paused ? tr("Resume") : tr("Turn on"), (e) => this._cycleBtn(e, on), split) : this._jobBtn(job, split, st);
       const pct = on ? Math.max(0, Math.min(100, Number(hass.states[c.progress]?.state) || 0)) : 0;
       // the bar alone: how far it got too (the % first); the ring shown: its % is there, not twice
       const now = paused ? tr("Paused") : running && left ? tr("{0} left").replace("{0}", left) : running ? ((st ? hass.formatEntityState?.(st) : "") ?? "") : tr("Ready");
@@ -983,7 +983,11 @@ class GlassTile extends GlassElement<TileConfig> {
       const bs = c.battery ? hass.states[c.battery] : undefined;
       const lvl = bs ? Number(bs.state) : Number(st.attributes.battery_level);
       const cleaning = st.state === "cleaning";
-      const btn = c.button === false ? nothing : this._roundBtn(cleaning ? "mdi:home-import-outline" : "mdi:play", cleaning ? tr("Back to its dock") : tr("Start cleaning"), () => hass.callService("vacuum", cleaning ? "return_to_base" : "start", { entity_id: c.entity }), split);
+      const job = this._job("clean");
+      const btn =
+        job === "clean"
+          ? this._roundBtn(cleaning ? "mdi:home-import-outline" : "mdi:play", cleaning ? tr("Back to its dock") : tr("Start cleaning"), () => hass.callService("vacuum", cleaning ? "return_to_base" : "start", { entity_id: c.entity }), split)
+          : this._jobBtn(job, split, st);
       return wrap(
         html`<ha-icon class="bicon" .icon=${Number.isFinite(lvl) ? `mdi:battery${lvl >= 95 ? "" : `-${Math.max(10, Math.round(lvl / 10) * 10)}`}` : "mdi:battery-unknown"}></ha-icon>
           <span class="val">${Number.isFinite(lvl) ? `${Math.round(lvl)} %` : ""}</span>${
@@ -1056,34 +1060,17 @@ class GlassTile extends GlassElement<TileConfig> {
       text = blind ? (this._tilt ? tr("Slats {0} %") : tr("{0} % open")).replace("{0}", String(Math.round(f * 100))) : `${Math.round(f * 100)} %`;
     else text = st ? (hass.formatEntityState?.(st) ?? st.state) : "";
     const icon = valSt ? (valSt.attributes.icon ?? "mdi:information-outline") : (lv?.icon ?? "mdi:information-outline");
-    const btn = c.button === false ? undefined : c.button;
-    // a speaker's or a fan's button switches it (as Hovira's power button); the rest open its dialog
-    // (unless it opens a card of its own in the side panel: `panel`)
-    const power = !btn?.tap_action && !c.panel && (domainOf(c.entity) === "media_player" || domainOf(c.entity) === "fan");
-    const btnTarget = { entity: c.entity, tap_action: btn?.tap_action ?? { action: "more-info" } };
     const sliding = f !== undefined && !valSt && !!lv;
-    // a blind's button: its slats' tilt and back (one that tilts), else open / close
-    const blindBtn = blind && !btn?.tap_action && !c.panel;
-    // a speaker's play / pause (button.play_pause): what it does now
-    const playing = st?.state === "playing";
-    const playBtn = !!btn?.play_pause && !btn.tap_action && domainOf(c.entity) === "media_player";
-    // a plain on / off (a switch: no level, no value, no panel, no button of its own): the bar
-    // shows the device's own icon (not an "info" one) and its button switches it
-    const plain = !valSt && !lv && !blind && !power && !playBtn && !c.panel && !btn;
+    // the round button: as set, else what fits the device (autoRound – Glass Studio shows the same)
+    const job = this._job(autoRound(c, st, { panel: this._hasPanel() }));
+    // a plain on / off (a switch: no level, no value): the bar shows the device's own icon, not an "info" one
+    const plain = !valSt && !lv && !blind && job === "power" && domainOf(c.entity) !== "media_player" && domainOf(c.entity) !== "fan";
     const round =
-      c.button === false
-        ? nothing
-        : playBtn
-          ? this._roundBtn(btn?.icon ?? (playing ? "mdi:pause" : "mdi:play"), playing ? tr("Pause") : tr("Play"), () => (haptic("light"), hass.callService("media_player", "media_play_pause", { entity_id: c.entity })), split)
-          : blindBtn
-          ? this._tilts(st)
-            ? this._roundBtn(btn?.icon ?? (this._tilt ? "mdi:arrow-up-down" : "mdi:angle-acute"), this._tilt ? tr("Position") : tr("Slats"), () => (haptic("selection"), (this._tilt = !this._tilt)), split)
-            : this._roundBtn(btn?.icon ?? (on ? "mdi:chevron-down" : "mdi:chevron-up"), on ? tr("Close") : tr("Open"), () => this._toggle(), split)
-          : plain
-          ? this._roundBtn("mdi:power", tr("Power"), () => this._toggle(), split)
-          : this._roundBtn(
-            btn?.icon ?? (power && playsOnly(st) ? (on ? "mdi:pause" : "mdi:play") : power ? "mdi:power" : on || this._hasPanel() ? "mdi:tune-variant" : "mdi:power"),
-            power && playsOnly(st) ? (on ? tr("Pause") : tr("Play")) : power ? tr("Power") : this._hasPanel() && !btn?.tap_action ? tr("Settings") : tr("More"), (e) => (power ? this._toggle() : !btn?.tap_action && this._hasPanel() ? this._openPanel() : runAction(this, hass, btnTarget, "tap", e.currentTarget as HTMLElement)), split, !btn?.tap_action && this._hasPanel());
+      job === "slats" && this._tilts(st)
+        ? this._roundBtn(this._tilt ? "mdi:arrow-up-down" : "mdi:angle-acute", this._tilt ? tr("Position") : tr("Slats"), () => (haptic("selection"), (this._tilt = !this._tilt)), split)
+        : (job === "open_close" || job === "slats") && blind
+          ? this._roundBtn(on ? "mdi:chevron-down" : "mdi:chevron-up", on ? tr("Close") : tr("Open"), () => this._toggle(), split)
+          : this._jobBtn(job, split, st);
     // status: the health's word on the bar (where it has no level or value of its own), its dot in
     // the round button's place
     const health = c.status ? this._status() : undefined;
@@ -1111,7 +1098,7 @@ class GlassTile extends GlassElement<TileConfig> {
             : nothing
         : html`<ha-icon class="bicon" .icon=${icon}></ha-icon>`}
       <span class="val">${text}</span>
-      ${split ? nothing : health ? this._statusDot(health) : round}
+      ${this._barBtns()}${split ? nothing : health ? this._statusDot(health) : round}
     </div>`;
     const chips = presets.length
       ? html`<div class="presets">
@@ -1155,15 +1142,15 @@ class GlassTile extends GlassElement<TileConfig> {
     const waves = on && eff === "waves" && (d !== "media_player" || st?.state === "playing");
     const air = on && eff === "air";
     // steam curling up round it while it runs
-    const steam = (c.la_marzocco ? this._lm()?.phase === "brewing" : c.home_connect ? st?.state === "run" : on) && eff === "steam";
+    const mv = this._mv();
+    const steam = (mv ? mv.steam : on) && eff === "steam";
     // short streaks along the floor, sweeping out from under it – a vacuum only while it cleans
     const dust = eff === "dust" && (d === "vacuum" ? st?.state === "cleaning" : on);
     // a light running round the device's outline: its picture's own edge (its alpha), lit in one place at a time
     const edge = on && eff === "edge" && !!c.image && !this._cover;
-    const lm = this._lm();
-    if ((c.progress || lm) && this._pStyle !== "bar" && (lm ? this._prog(st, on).running : !c.home_connect || this._hcRunning(st))) {
+    if ((c.progress || mv) && this._pStyle !== "bar" && (mv ? mv.running : true)) {
       const ps = this._hass?.states[c.progress ?? ""];
-      const pct = lm ? lm.pct : on ? Math.max(0, Math.min(100, Number(ps?.state) || 0)) : 0;
+      const pct = mv ? mv.pct : on ? Math.max(0, Math.min(100, Number(ps?.state) || 0)) : 0;
       const R = 38;
       const L = 2 * Math.PI * R;
       // the state under the name already: the ring says only the % (and the program), not the state twice
@@ -1176,7 +1163,7 @@ class GlassTile extends GlassElement<TileConfig> {
           <circle cx="46" cy="46" r=${R} class="rtrack"></circle>
           <circle cx="46" cy="46" r=${R} class="rarc" style="stroke-dasharray:${L};stroke-dashoffset:${L * (1 - (pct * (this._count ?? 1)) / 100)}" transform="rotate(-90 46 46)"></circle>
         </svg>
-        <span class="rin"><b>${lm?.phase === "brewing" ? `${Math.round(lm.secs ?? 0)} s` : `${Math.round(pct * (this._count ?? 1))}%`}</b><small>${lm ? (said ? "" : lm.word) : !on ? tr("Off") : this._paused(st) ? tr("Paused") : c.home_connect ? (c.program ?? (programName(this._hass, this._hass?.states[this._hc!.active]) || (said ? "" : stateWord(this._hass, st, this._hc!.kind)))) : (c.program ?? (said || !st ? "" : this._hass?.formatEntityState?.(st)))}</small></span>`;
+        <span class="rin"><b>${mv?.ring.big ?? `${Math.round(pct * (this._count ?? 1))}%`}</b><small>${mv ? mv.ring.small : !on ? tr("Off") : this._paused(st) ? tr("Paused") : (c.program ?? (said || !st ? "" : this._hass?.formatEntityState?.(st)))}</small></span>`;
       // over a whole photo: the ring on a disc of liquid glass (as the bar and the switch over it) – legible
       const m = partMat(c.ring_glass ?? c.bar_glass, c.ring_glass ? c.ring_color : c.bar_color);
       // its own ink by the photo round it: a light spot – a whiter disc, dark text; a dark one – a darker disc, white text
@@ -1234,21 +1221,14 @@ class GlassTile extends GlassElement<TileConfig> {
     return this._config.progress_style ?? "bar";
   }
 
-  /** a La Marzocco's doing now */
-  private _lm(): EspressoStatus | undefined {
-    const c = this._config;
-    return c.la_marzocco ? espressoStatus(this._hass, espresso(this._hass, c.la_marzocco), c.shot_time ?? 30) : undefined;
-  }
-
   /** A run followed (progress): whether it runs now and how far it got (0–100). */
   private _prog(st: HassEntity | undefined, on: boolean): { running: boolean; pct: number } {
     const c = this._config;
-    const lm = this._lm();
-    if (lm) return { running: lm.phase === "heating" || lm.phase === "brewing", pct: lm.pct };
+    const mv = this._mv();
+    if (mv) return { running: mv.running, pct: mv.pct };
     if (!c.progress) return { running: false, pct: 0 };
-    const running = c.home_connect ? this._hcRunning(st) : on;
-    const pct = running ? Math.max(0, Math.min(100, Number(this._hass?.states[c.progress]?.state) || 0)) : 0;
-    return { running, pct };
+    const pct = on ? Math.max(0, Math.min(100, Number(this._hass?.states[c.progress]?.state) || 0)) : 0;
+    return { running: on, pct };
   }
 
   /** The small tile's icon on its disc: a material picked (icon_glass), else a faint round fill. */
@@ -1262,9 +1242,8 @@ class GlassTile extends GlassElement<TileConfig> {
   /** The state under the name: a cycle running or not (its switch says only on / off), else as Home Assistant words it. */
   private _stateText(st: HassEntity, on: boolean, off: boolean) {
     if (off) return tr("Unavailable");
-    const lm = this._lm();
-    if (lm) return lm.word;
-    if (this._config.home_connect) return this._hass?.states[this._hc!.door]?.state === "open" && !on ? tr("Door open") : stateWord(this._hass, st, this._hc!.kind);
+    const mv = this._mv();
+    if (mv) return mv.state;
     if (this._config.progress) return !on ? tr("Off") : this._paused(this._st) ? tr("Paused") : tr("Running");
     return this._hass?.formatEntityState?.(st) ?? st.state;
   }
@@ -1281,7 +1260,7 @@ class GlassTile extends GlassElement<TileConfig> {
   private _statusDot(h: { h: string; word: string }) {
     const icon = h.h === "problem" || h.h === "warning" ? "mdi:alert-outline" : (this._config.status_icon ?? "mdi:server");
     // with a panel of its own the disc is its button too: the device's details
-    if (this._hasPanel() && !(this._config.button && this._config.button.tap_action))
+    if (this._hasPanel() && !(this._btn && this._btn.tap_action))
       return html`<button
         class="sbadge status ${h.h}"
         aria-label=${`${h.word} · ${tr("Settings")}`}
@@ -1314,16 +1293,21 @@ class GlassTile extends GlassElement<TileConfig> {
     const c = this._config;
     const hass = this._hass!;
     if (off) return tr("Unavailable");
-    const lm = this._lm();
-    if (lm) return lm.phase === "brewing" ? `${Math.round(lm.secs ?? 0)} s` : lm.phase === "heating" && lm.readyAt ? `${Math.max(1, Math.ceil((lm.readyAt - Date.now()) / 60000))} min` : lm.word;
+    const mv = this._mv();
+    if (mv) return mv.small;
     // a run followed: how far it got in words – the time left, else its % (paused, or the appliance's state at rest)
     if (c.progress) {
       const p = this._prog(st, on);
       if (p.running && this._paused(st)) return tr("Paused");
       if (p.running) return this._left() || `${Math.round(p.pct)} %`;
-      if (c.home_connect && st) return stateWord(hass, st, this._hc!.kind);
     }
     if (st && READ_ONLY.has(domainOf(c.entity))) return hass.formatEntityState?.(st) ?? st.state;
+    // what the large tile's bar says: its value (a purifier's air), else its level (a lamp's 60 %, a blind's 30 %)
+    const val = c.value ? hass.states[c.value] : undefined;
+    if (val) return hass.formatEntityState?.(val) ?? val.state;
+    const lv = st && on ? LEVEL[domainOf(c.entity)]?.get(st) : undefined;
+    if (lv !== undefined && domainOf(c.entity) !== "number" && domainOf(c.entity) !== "input_number") return `${Math.round(lv * 100)} %`;
+    if (st && on && (domainOf(c.entity) === "number" || domainOf(c.entity) === "input_number")) return hass.formatEntityState?.(st) ?? st.state;
     return on ? tr("On") : tr("Off");
   }
 
@@ -1419,6 +1403,7 @@ class GlassTile extends GlassElement<TileConfig> {
     GlassElement.styles,
     materials,
     glassSwitchStyles,
+    animations,
     css`
       /* the switch on: the tile's colour through it over a photo or off; on its own colour a dark track, as Hovira's */
       .frame {
@@ -1858,6 +1843,61 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .bbtn:active {
         transform: scale(0.92);
+      }
+      /* the bar's own buttons (bar_buttons): one row as tall as a button – what doesn't fit wraps out of
+         sight, so a narrow tile keeps the first ones; the words give way first (down to a few letters) */
+      .ebtns {
+        flex: 0 1 auto;
+        min-width: 0;
+        height: 36px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px;
+        overflow: hidden;
+      }
+      .bar:has(.ebtns) .val:not(.mid) {
+        min-width: 3.5em;
+      }
+      /* a narrow tile: its icon and one button – the round one, else the first of the bar's own */
+      :host([narrow]) .ebtns > :not(:first-child),
+      :host([narrow]) .bar:has(> .bbtn:not(.ebtn), > .sbadge) .ebtns,
+      :host([narrow]) .foot:has(> .bbtn, > .sbadge) .ebtns {
+        display: none;
+      }
+      .ebtn {
+        position: relative;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .ebtn.lit {
+        background: var(--bg) !important;
+        color: #fff;
+      }
+      .ebtn.missing {
+        opacity: 0.45;
+      }
+      .ebtn ha-state-icon {
+        --mdc-icon-size: 18px;
+        display: flex;
+      }
+      .ebadge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-width: 14px;
+        height: 14px;
+        padding: 0 3px;
+        border-radius: 7px;
+        background: var(--badge);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        line-height: 14px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .ebadge ha-icon {
+        --mdc-icon-size: 10px;
       }
       /* a narrow tile: the bar keeps its icon (as wide as the button, no disc) and its button – and drops
          its words (the level still shows as the fill); both whole, never cut by the capsule */

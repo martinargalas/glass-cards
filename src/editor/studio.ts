@@ -9,12 +9,20 @@ import { addStarterDashboard } from "./starter";
 import { addDemoDashboard, backup, checkDemos, DEMO_LATEST_URL, DEMO_URL, DEMO_VERSION, deleteDemo, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
   foreignNotice, describeCard, getClip, makeEditor, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown } from "./editor";
-import { dashboardSpec } from "./specs";
+import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
+import { tSchema } from "./i18n";
+import { machineOf, sidebarOf, type MachineConfig } from "../core/machines";
+import { SIDEBAR_TEMPLATES, deviceEntities, fillSidebar, refillSidebar } from "../core/sidebar-template";
+import "../cards/device-panel";
+import { SIDEBAR_PARTS, sidebarLayout, sidebarWindow, withLayout } from "../core/card-sidebar";
+import type { SheetOptions } from "../core/sheet";
+import "../core/sheet";
 import { editorLangPref, setEditorLang, t } from "./i18n";
 import { LANGS, syncLang } from "../i18n";
 import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
+import { setStill, stillTree } from "../core/motion";
 
 /**
  * Dashboard Studio: the dashboard editor on the whole screen, laid out like Home
@@ -45,6 +53,20 @@ function roomOf(c: Cfg | undefined): { group: string; id: string } | undefined {
 }
 const same = (a: Path, b: Path) => a.length === b.length && a.every((k, i) => k === b[i]);
 const within = (p: Path, root: Path) => p.length >= root.length && root.every((k, i) => p[i] === k);
+/** a card's sidebar rows, in the order its sidebar shows them */
+const SB_LISTS = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards"];
+/** the sidebar's lists of whole cards (a glass card's own sidebar: "cards"; an appliance's, a tile's: "sidebar_cards") */
+const SB_CARDS = ["cards", "sidebar_cards"];
+/** the dashboard's sidebar (core/sheet), shown inline over the preview */
+type StudioSheet = HTMLElement & { opts: SheetOptions; close(): void; requestUpdate(): void };
+/** the sidebar's lists whose rows sit side by side (and wrap) */
+const SB_ACROSS = ["pills", "buttons", "counters"];
+/** the lists one group (panel) of the sidebar shows together: named by its first */
+const SB_GROUP: Record<string, string[]> = { selects: ["selects", "numbers"] };
+/** the part of a sidebar a list's rows are drawn in (core/card-sidebar SIDEBAR_PARTS) */
+const partOfList = (l: string) => (l === "numbers" ? "selects" : SB_CARDS.includes(l) ? "cards" : l === "programs" ? "top" : l);
+const sbGroupLists = (list: string, c: Cfg) => (SB_GROUP[list] ?? [list]).filter((l) => l === list || (c[l] ?? []).length);
+const KIND_NAMES: Record<string, string> = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 
 /** A card's children: `cards: [...]` (panels, stacks, grids) or `card: {...}` (conditional). */
 function kids(c: Cfg): { key: string; list: Cfg[] } | undefined {
@@ -106,6 +128,7 @@ function savedSizes(): Partial<Record<"mobile" | "tablet", { w: number; h: numbe
 
 export class GlassStudio extends LitElement {
   static override properties = {
+    studioTheme: { type: String, reflect: true, attribute: "studio-theme" },
     _config: { state: true },
     _sel: { state: true },
     _hover: { state: true },
@@ -114,6 +137,8 @@ export class GlassStudio extends LitElement {
     _pdrag: { state: true },
     _target: { state: true },
     _fast: { state: true },
+    _anim: { state: true },
+    _sbTab: { state: true },
     _pvZoom: { state: true },
     _pvBg: { state: true },
     _pvDark: { state: true },
@@ -143,6 +168,7 @@ export class GlassStudio extends LitElement {
     _hideTree: { state: true },
     _collapsed: { state: true },
     _selBox: { state: true },
+    _cover: { state: true },
     _menu: { state: true },
     _hideInspector: { state: true },
     _wide: { state: true },
@@ -164,6 +190,11 @@ export class GlassStudio extends LitElement {
   private _zoomPick?: number;
   /** Performance: the preview without blur (glass is the slowest part to draw). */
   declare _fast: boolean;
+  /** Animations in the preview (off: everything holds still, as with reduced motion). */
+  declare _anim: boolean;
+  /** the sidebar's settings: the tab open (what is in it, layout, appearance), as a card's editor */
+  declare _sbTab: number;
+  private _stillTimer?: number;
   /** The wallpaper behind the preview. */
   declare _pvBg: boolean;
   /** Preview by day / by night; undefined = as the appearance setting says. */
@@ -236,6 +267,9 @@ export class GlassStudio extends LitElement {
       this._collapsed = new Set();
     }
     this._fast = localStorage.getItem("glass-studio-fast") !== "0";
+    this._anim = localStorage.getItem("glass-studio-anim") !== "0";
+    // light / dark of the studio itself (not of the dashboard previewed): as Home Assistant, or set here
+    this.studioTheme = localStorage.getItem("glass-studio-theme") ?? "";
     this._pvBg = localStorage.getItem("glass-studio-bg") !== "0";
     this._hideTree = false;
     this._hideInspector = false;
@@ -757,6 +791,8 @@ export class GlassStudio extends LitElement {
 
   /** Cards under the pointer, innermost first, each with where its config sits. */
   private _cards(e: Event): { el: Element; path: Path }[] {
+    // over a card's sidebar (open over the preview): its rows and groups, picked and moved the same way
+    if (this._sideOpen && e.composedPath().some((n) => (n as Element).classList?.contains("glass-studio-side"))) return this._sbHits(e);
     const out: { el: Element; path: Path }[] = [];
     for (const n of e.composedPath()) {
       if (n === this._dash) break;
@@ -783,7 +819,8 @@ export class GlassStudio extends LitElement {
 
   private _rect(el: Element) {
     // third-party cards sit in a display:contents holder
-    const box = el.firstElementChild && !(el as HTMLElement).shadowRoot ? el.firstElementChild : el;
+    const own = (el as HTMLElement).dataset?.row !== undefined || (el as HTMLElement).dataset?.group !== undefined || el.classList.contains("sheet");
+    const box = !own && el.firstElementChild && !(el as HTMLElement).shadowRoot ? el.firstElementChild : el;
     return box.getBoundingClientRect();
   }
 
@@ -817,6 +854,7 @@ export class GlassStudio extends LitElement {
     const from = this._press!.path;
     const name = (p: Path) => describeCard(get(this._config, p) as Cfg);
     const title = (p: Path) => {
+      if (this._sbCardOf(p)) return this._sbLabel(p);
       const d = name(p);
       return d.sub && d.title === t("Room") ? d.sub : d.sub ? `${d.title} ${d.sub}` : d.title;
     };
@@ -824,6 +862,8 @@ export class GlassStudio extends LitElement {
     for (const { el, path } of this._cards(e)) {
       // over the dragged card itself (or inside it): it stays where it is
       if (within(path, from)) return undefined;
+      // a sidebar's row: only among the rows of its own list
+      if (this._sbCardOf(from)) return this._sbTargetAt(e, from, el, path) ?? undefined;
       const r = this._rect(el);
       const node = get(this._config, path) as Cfg;
       const k = kids(node);
@@ -839,7 +879,7 @@ export class GlassStudio extends LitElement {
       const fy = (e.clientY - r.top) / r.height;
       // the other axis' outer quarter of a card (not in a grid, which wraps by itself):
       // a new row / column with the two cards
-      if (!k && layout !== "grid") {
+      if (!k && layout !== "grid" && !this._sbCardOf(path)) {
         const side = across ? (fy < 0.25 ? "before" : fy > 0.75 ? "after" : "") : fx < 0.25 ? "before" : fx > 0.75 ? "after" : "";
         if (side) {
           const after = side === "after";
@@ -861,6 +901,7 @@ export class GlassStudio extends LitElement {
         : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
       return { list, i: after ? i + 1 : i, line, anchor: node, after, label: `${t(after ? "After" : "Before")} ${title(path)}` };
     }
+    if (this._sbCardOf(from)) return undefined;
     // the empty part of an area: at its end
     const a = this._areaAt(e);
     if (a) {
@@ -965,6 +1006,28 @@ export class GlassStudio extends LitElement {
   };
 
   private _onPreviewClick = (e: Event) => {
+    // a card's sidebar open over the preview: a click picks its row (its close, its add)
+    const cp = e.composedPath() as HTMLElement[];
+    const card = this._sideOpen;
+    if (card && cp.some((n) => n.classList?.contains("glass-studio-side")) && !this._sbHits(e).length) {
+      e.stopPropagation();
+      e.preventDefault();
+      if (e.type !== "click" || this._dragged) return;
+      if (this._addAt || this._del) {
+        this._addAt = undefined;
+        this._del = undefined;
+        return;
+      }
+      // its "+ Add to the sidebar": the add modal, as a "+" opens it
+      const add = cp.find((n) => n.classList?.contains("side-add"));
+      if (add) {
+        const b = this._box(add.getBoundingClientRect())!;
+        this._addAt = { list: [...card, "pills"], i: -1, x: b.x + b.w / 2, y: b.y + b.h };
+        return;
+      }
+      this._sel = cp.some((n) => n.localName === "button" && n.classList?.contains("x")) ? this._sbOwner(card) : [...card, "__sidebar"];
+      return;
+    }
     // the lines between the layout's columns / rows: the dashboard drags them itself
     if (e.composedPath().some((n) => (n as Element).classList?.contains("grid-grip") || (n as Element).classList?.contains("flex-grip"))) return;
     // a card's own control meant for the editor (data-studio-live, e.g. Alarm ringing's Try it): it works here
@@ -1000,7 +1063,52 @@ export class GlassStudio extends LitElement {
     if (hit) this._sel = hit.path;
     // the pop-up's own background: the pop-up itself
     else if (this._popAt && e.composedPath().some((n) => (n as Element).classList?.contains("glass-studio-pop"))) this._sel = this._popAt;
+    // a button of a dock (the left one, the bottom bar): picked, and where it leads shown too
+    this._dockNav(e);
   };
+
+  /** The studio's own light / dark: as Home Assistant → light → dark (kept in this browser). */
+  declare studioTheme: string;
+  private _cycleTheme() {
+    this.studioTheme = this.studioTheme === "" ? "light" : this.studioTheme === "light" ? "dark" : "";
+    localStorage.setItem("glass-studio-theme", this.studioTheme);
+  }
+
+  /**
+   * A click on a dock's button in the preview: the studio shows where it leads – the pop-up it opens
+   * (drawn by the studio), the dashboard itself (home), a room / page of a grouped dock – without
+   * leaving the studio (a link to another dashboard is not followed: the edits would be lost).
+   */
+  private _dockNav(e: Event) {
+    const cp = e.composedPath() as HTMLElement[];
+    const btn = cp.find((n) => n.dataset?.i !== undefined && n.localName === "button");
+    const dock = btn && (cp.find((n) => n.localName === "glass-dock") as (HTMLElement & { _config?: Cfg; _tap?: (it: Cfg, ev: Event) => void; _hash?: string }) | undefined);
+    if (!btn || !dock?._config) return;
+    const it = (dock._config.items as Cfg[] | undefined)?.[Number(btn.dataset.i)];
+    if (!it) return;
+    const c = dock._config;
+    // a grouped dock (rooms): its own pick – nothing leaves the page
+    if (c.group && it.id && !it.tap_action) return dock._tap?.(it, e);
+    const link = String(it.link ?? (it.tap_action?.action === "navigate" ? it.tap_action.navigation_path : "") ?? "");
+    const shown = (h: string | undefined) => {
+      dock._hash = h ?? "";
+      (dock as unknown as { requestUpdate: () => void }).requestUpdate();
+    };
+    if (it.home || link === "#" || (!link && !it.tap_action)) {
+      this._closePopup();
+      if (this._dash) goPage(pageScope(this._dash), 0);
+      return shown("");
+    }
+    if (link.startsWith("#") && (this._popPath(link) || this._srcPops?.some((s) => s.items.some((p) => p.hash === link)))) {
+      // the pop-up picked (its settings on the right), shown over the preview; one only shown (from a
+      // dashboard not edited here): the dock stays picked, the pop-up open
+      const at = this._popPath(link);
+      if (at) this._sel = at;
+      else this._selShown = this._sel;
+      this._showPopup(link);
+      shown(link);
+    }
+  }
 
   /** While dragging near the edge of something that scrolls (the phone's room strip, the stage): scroll it. */
   private _scroll?: { el: Element; dx: number; dy: number; raf: number };
@@ -1065,6 +1173,7 @@ export class GlassStudio extends LitElement {
     let root: Element | ShadowRoot | undefined;
     let layout = "column";
     const top = cards[0];
+    if (top && this._sbCardOf(top.path)) return this._sbGapAt(e, top);
     if (top) {
       const node = get(this._config, top.path) as Cfg;
       const k = kids(node);
@@ -1198,6 +1307,12 @@ export class GlassStudio extends LitElement {
       return;
     }
     if (p && !(e.buttons & 1)) this._press = undefined;
+    // on the way up to the buttons of a small thing (drawn above it): it stays the hovered one
+    const hv = this._hover;
+    if (hv && hv.h < 56 && this._hoverPath) {
+      const at = this._box(new DOMRect(e.clientX, e.clientY, 0, 0))!;
+      if (at.x >= Math.min(hv.x, hv.x + hv.w - 80) && at.x <= hv.x + hv.w + 4 && at.y >= this._toolsTop(hv) - 4 && at.y <= hv.y + 2) return;
+    }
     const hit = this._cards(e)[0];
     this._hover = hit ? this._box(this._rect(hit.el)) : undefined;
     this._hoverPath = hit?.path;
@@ -1226,9 +1341,16 @@ export class GlassStudio extends LitElement {
       // its own layer: what it draws on top (an open pop-up) stays under the studio's outlines and "+"
       this._dash!.style.isolation = "isolate";
       (this._dash as any).gridGrips = true;
+      if (!this._anim) this._applyAnim();
       this._dash!.addEventListener("glass-grid-resize", (e) => this._gridResize((e as CustomEvent).detail));
       this._dash!.addEventListener("glass-panel-resize", (e) => this._panelResize((e as CustomEvent).detail));
       this._dash!.addEventListener("glass-card-resize", (e) => this._cardResize((e as CustomEvent).detail));
+      // the device's screen scrolled (a phone, a tall tablet layout): the outlines follow its cards
+      this._dash!.addEventListener("glass-preview-scroll", () => {
+        this._hover = undefined;
+        this._plus = undefined;
+        requestAnimationFrame(() => this._placeSelBox());
+      });
       this._dash!.addEventListener("glass-preview-zoom", (e) => {
         const z = (e as CustomEvent).detail.zoom as number;
         if (Math.abs(z - this._pvZoom) > 0.001) this._pvZoom = z;
@@ -1304,6 +1426,8 @@ export class GlassStudio extends LitElement {
       if (flipped) LiquidController.refreshPreview();
       this._dash!.setConfig(this._main());
       if (reopen) requestAnimationFrame(() => this._popOpen === reopen && this._showPopup(reopen));
+      const side = this._sideOpen;
+      if (side) requestAnimationFrame(() => this._sideOpen === side && this._showSidebar(side));
     } catch (err) {
       console.warn("glass-studio: preview", err);
     }
@@ -1323,9 +1447,16 @@ export class GlassStudio extends LitElement {
       const pop = this._popOfSel(this._sel);
       if (pop && pop !== this._popOpen) this._showPopup(pop);
       else if (!pop && this._popOpen && this._sel.length) this._closePopup();
+      // a card's sidebar or one of its rows: the sidebar open over the preview
+      const side = this._sbCardOf(this._sel);
+      if (side) this._showSidebar(side);
+      else if (this._sideOpen) this._closeSidebar();
       this._showRoomOf(this._sel);
       this._revealSel();
+      // the YAML open: on the picked card's
+      if (this._wide && this._wide !== "card" && this._yamlScopes().card) this._wide = "card";
     } else requestAnimationFrame(() => this._placeSelBox());
+    if (this._sideOpen) requestAnimationFrame(() => this._sbTheme());
     this._fitAddPop();
     void this._loadSources();
     if (this._dashEditor && (this._dashEditor as any)._studioCfg !== this._main()) {
@@ -1343,6 +1474,40 @@ export class GlassStudio extends LitElement {
 
   /** What one can do with the card at `path` (also the keyboard shortcuts). */
   private _actions(path: Path): { icon: string; label: string; key?: string; run: () => void; disabled?: boolean; danger?: boolean }[] {
+    const side = this._sbCardOf(path);
+    if (side && path[path.length - 1] === "__panel") {
+      const add = { icon: "mdi:plus", label: "Add a row", run: () => this._sbAddBelowTop(side) };
+      return [...this._sbPartMoves(side, path), ...this._actionsTop(side, add)];
+    }
+    if (side && path[path.length - 1] !== "__sidebar" && typeof path[path.length - 1] !== "number") {
+      const list = String(path[path.length - 1]);
+      return [
+        ...this._sbPartMoves(side, path),
+        { icon: "mdi:plus", label: "Add a row", run: () => this._sbAddAt(path, ((get(this._config, path) ?? []) as unknown[]).length) },
+        { icon: "mdi:delete-outline", label: "Remove", key: "Del", danger: true, run: () => this._sbRemoveGroup(side, list) },
+      ];
+    }
+    return this._actionsRest(path, side);
+  }
+
+  /** The menu of a sidebar's own part on top: a new row under it, removed / hidden where it can be. */
+  private _actionsTop(side: Path, add: { icon: string; label: string; run: () => void }): { icon: string; label: string; key?: string; run: () => void; disabled?: boolean; danger?: boolean }[] {
+    if ((get(this._config, side) as Cfg | undefined)?.panel) return [add, { icon: "mdi:delete-outline", label: "Remove", key: "Del", danger: true, run: () => this._sbRemoveGroup(side, "__panel") }];
+    // a glass card's own part (Air's details, a light's settings): hidden, the rows under it stay
+    if (this._sbOwnTop(side)) return [add, { icon: "mdi:delete-outline", label: "Remove", key: "Del", danger: true, run: () => this._sbSetOwn(side, false) }];
+    return [add];
+  }
+
+  /** A sidebar's row or card (moved along its own list), else a card of the dashboard. */
+  private _actionsRest(path: Path, side: Path | undefined) {
+    if (side && path[path.length - 1] !== "__sidebar") {
+      const keep = new Set(["Move up", "Move down", "Duplicate", "Remove"]);
+      return this._cardActions(path).filter((a) => keep.has(a.label));
+    }
+    return this._cardActions(path);
+  }
+
+  private _cardActions(path: Path): { icon: string; label: string; key?: string; run: () => void; disabled?: boolean; danger?: boolean }[] {
     const card = get(this._config, path) as Cfg | undefined;
     if (!card || typeof path[path.length - 1] !== "number") return [];
     const list = path.slice(0, -1);
@@ -1449,11 +1614,18 @@ export class GlassStudio extends LitElement {
   /** The picked card's element in the preview. */
   private _selEl(): Element | undefined {
     if (!this._sel.length || !this._dash?.shadowRoot) return undefined;
+    if (this._sbCardOf(this._sel)) return this._sbEl(this._sel);
+    return this._elOf(this._sel);
+  }
+
+  /** A card's element in the preview, by its path. */
+  private _elOf(path: Path): Element | undefined {
+    if (!path.length || !this._dash?.shadowRoot) return undefined;
     const walk = (root: ShadowRoot | Element): Element | undefined => {
       for (const el of root.querySelectorAll("*")) {
         if (cardSource.has(el)) {
           const p = this._find(cardSource.get(el) as Cfg, el);
-          if (p && same(p, this._sel)) return el;
+          if (p && same(p, path)) return el;
         }
         if (el.shadowRoot) {
           const hit = walk(el.shadowRoot);
@@ -1470,14 +1642,29 @@ export class GlassStudio extends LitElement {
     const sel = this._sel;
     if (sel.length && this._collapsed?.size) {
       const next = new Set(this._collapsed);
-      for (let i = 1; i < sel.length; i++) next.delete(JSON.stringify(sel.slice(0, i)));
+      for (let i = 1; i < sel.length; i++) {
+        next.delete(JSON.stringify(sel.slice(0, i)));
+        // a card of a dock's room: the room's branch in the tree too
+        if (typeof sel[i] === "number") {
+          const r = roomOf(get(this._config, sel.slice(0, i + 1)) as Cfg | undefined);
+          if (r) next.delete(`${JSON.stringify(sel.slice(0, i))}#${r.group}:${r.id}`);
+        }
+      }
       if (sel[0] === "overlay") ["bar", "pops"].forEach((k) => next.delete(k));
       if (next.size !== this._collapsed.size) this._collapsed = next;
     }
     requestAnimationFrame(() => {
       const key = JSON.stringify(sel);
       const near: ScrollIntoViewOptions = { block: "nearest", inline: "nearest" };
-      [...this.renderRoot.querySelectorAll<HTMLElement>(".left .node[data-path]")].find((n) => n.dataset.path === key)?.scrollIntoView(near);
+      // the tree: the pick in its middle when it is out of sight (at the very edge it is easy to miss)
+      const node = [...this.renderRoot.querySelectorAll<HTMLElement>(".left .node[data-path], .left .node[data-sbpath]")].find((n) => (n.dataset.path ?? n.dataset.sbpath) === key);
+      const pane = node?.closest<HTMLElement>(".left");
+      if (node && pane) {
+        // whichever box scrolls the tree (the pane, or the dialog around it on a small screen)
+        const r = node.getBoundingClientRect();
+        const v = pane.getBoundingClientRect();
+        if (r.top < Math.max(v.top, 0) || r.bottom > Math.min(v.bottom, window.innerHeight)) node.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+      }
       if (this._wire) [...this.renderRoot.querySelectorAll<HTMLElement>(".wire [data-path]")].find((n) => n.dataset.path === key)?.scrollIntoView(near);
       else this._selEl()?.scrollIntoView(near);
       this._placeSelBox();
@@ -1489,6 +1676,36 @@ export class GlassStudio extends LitElement {
     const b = el ? this._box(this._rect(el)) : undefined;
     const cur = this._selBox;
     if (!b ? cur : !cur || Math.abs(b.x - cur.x) > 0.5 || Math.abs(b.y - cur.y) > 0.5 || Math.abs(b.w - cur.w) > 0.5 || Math.abs(b.h - cur.h) > 0.5) this._selBox = b;
+    this._placeCover();
+  }
+
+  /** The open sidebar's surface (stage coordinates): the dashboard's outlines and "+" stay under it. */
+  declare _cover?: { x: number; y: number; w: number; h: number };
+  private _placeCover() {
+    const el = this._sideOpen && !this._wire ? this._sbEl([...this._sideOpen, "__sidebar"]) : undefined;
+    const b = el ? this._box(el.getBoundingClientRect()) : undefined;
+    const cur = this._cover;
+    if (!b ? cur : !cur || Math.abs(b.x - cur.x) > 0.5 || Math.abs(b.y - cur.y) > 0.5 || Math.abs(b.w - cur.w) > 0.5 || Math.abs(b.h - cur.h) > 0.5) this._cover = b;
+  }
+
+  /** A path in a sidebar (its rows, groups, cards – or the sidebar itself). */
+  private _inSide(p: Path | undefined): boolean {
+    return !!p && (!!this._sbCardOf(p) || !!this._sbCardOf([...p, 0]) || p.includes("sidebar") || p.includes("sidebar_cards"));
+  }
+
+  /** A dashboard point (the "+") under the open sidebar. */
+  private _coverHides(x: number, y: number, path: Path): boolean {
+    const c = this._cover;
+    return !!c && !this._inSide(path) && x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h;
+  }
+
+  /** A dashboard outline at `b` with the open sidebar cut out of it. */
+  private _underCover(b: { x: number; y: number; w: number; h: number }, path: Path | undefined): string {
+    const c = this._cover;
+    if (!c || this._inSide(path)) return "";
+    const l = c.x - b.x, t = c.y - b.y, r = l + c.w, btm = t + c.h;
+    if (r <= 0 || btm <= 0 || l >= b.w || t >= b.h) return "";
+    return `clip-path:path(evenodd,"M-8 -8H${b.w + 8}V${b.h + 8}H-8Z M${l} ${t}H${r}V${btm}H${l}Z");`;
   }
 
   /* ── render ────────────────────────────────────────────────────────────── */
@@ -1987,10 +2204,14 @@ export class GlassStudio extends LitElement {
         const k = kids(c);
         // the dashed frame only when dropping into the panel itself, not next to one of its cards
         const into = this._drop?.into && k && same(this._drop.list, [...p, k.key]) ? "into" : "";
-        const fold = k ? JSON.stringify(p) : undefined;
+        // its sidebar rolls up with it too: only the card in the tree, its sidebar under the chevron
+        const sb = this._sbTree(c, p, depth + 1);
+        const fold = k || sb !== nothing ? JSON.stringify(p) : undefined;
+        const open = !fold || this._isOpen(fold);
         return html`<div class="branch ${into}">
           ${this._row(c.name ? String(c.name) : d.title, c.name ? d.title : d.sub, d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
-          ${k && this._isOpen(fold!) ? nodes(k.list, [...p, k.key], depth + 1) : nothing}
+          ${k && open ? nodes(k.list, [...p, k.key], depth + 1) : nothing}
+          ${open ? sb : nothing}
         </div>`;
       });
     };
@@ -2025,6 +2246,14 @@ export class GlassStudio extends LitElement {
   declare _srcPops: { label: string; url: string; dashboard: string; src: OverlaySource; editable: boolean; items: { hash: string; name?: string; icon?: string; card: Cfg }[] }[];
   /** The pop-up shown in the preview. */
   declare _popOpen?: string;
+  /** The card whose sidebar is open over the preview (its path). */
+  private _sideOpen?: Path;
+  /** The sidebar's rows in the preview (glass-device-panel in studio mode). */
+  private _sidePanel?: HTMLElement & { hass?: HomeAssistant; studio?: boolean; selected?: string; setConfig(c: Cfg): void };
+  /** A sidebar row dragged in the tree: its card, list and index. */
+  private _sbDrag?: { card: Path; list: string; i: number };
+  /** The "add a row" choices shown in the sidebar's settings. */
+  declare _sbAdd?: boolean;
   /** The "close the pop-up preview" button: just above the pop-up's top edge. */
   declare _popTop?: number;
   declare _newPop: string;
@@ -2129,7 +2358,8 @@ export class GlassStudio extends LitElement {
     const card = (at ? get(this._config, at) : undefined) ?? this._srcPops?.flatMap((s) => s.items).find((p) => p.hash === hash)?.card;
     const phone = preview.mode === "mobile";
     // on a phone over its screen (the page scrolls under it), else over the dashboard
-    const dash = (this._dash as any)?.shadowRoot?.querySelector(phone ? ".pv-frame.phone, .dash" : ".dash") as HTMLElement | undefined;
+    const root = (this._dash as any)?.shadowRoot as ShadowRoot | undefined;
+    const dash = (root?.querySelector(phone ? ".pv-frame.phone" : ".pv-screen") ?? root?.querySelector(".dash")) as HTMLElement | undefined;
     if (!card || !dash) return;
     const info = popupOf(card)!;
     const p = info.card;
@@ -2255,6 +2485,987 @@ export class GlassStudio extends LitElement {
     this._popAt = undefined;
     this._popEls = [];
     (this._dash as any)?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((n: Element) => n.remove());
+  }
+
+  /* ── a card's sidebar (glass-appliance, glass-tile): its rows, edited over the preview ── */
+
+  /** "Edit the sidebar" in a card's settings: its sidebar picked (open over the preview). */
+  private _onEditSidebar = (e: Event) => {
+    e.stopPropagation();
+    const holder = this._sbCardOf(this._sel) ?? this._sbHolderOf(this._sel);
+    if (holder) this._sel = [...holder, "__sidebar"];
+  };
+
+  /** The card a node belongs to when it is that card's sidebar ([…card, "__sidebar"]) or one of its rows ([…card, "pills", 2]). */
+  /**
+   * Where the node's sidebar rows live (its "holder") when it is a sidebar ([…holder, "__sidebar"]) or one of its rows
+   * ([…holder, "pills", 2]): an appliance / a tile itself, another glass card's `sidebar` ([…card, "sidebar"]).
+   */
+  private _sbCardOf(sel: Path): Path | undefined {
+    if (sel[sel.length - 1] === "__sidebar" || sel[sel.length - 1] === "__panel") return this._sbHolderOk(sel.slice(0, -1)) ? sel.slice(0, -1) : undefined;
+    // a group of its rows (a panel of them in the sidebar): […card, "switches"]
+    if (sel.length >= 2 && SB_LISTS.includes(String(sel[sel.length - 1]))) return this._sbHolderOk(sel.slice(0, -1)) ? sel.slice(0, -1) : undefined;
+    if (sel.length < 3 || typeof sel[sel.length - 1] !== "number" || !SB_LISTS.includes(String(sel[sel.length - 2]))) return undefined;
+    const card = sel.slice(0, -2);
+    return this._sbHolderOk(card) ? card : undefined;
+  }
+
+  /** An appliance or a tile: the rows of its sidebar on the card itself. */
+  private _sbCapable(c: Cfg | undefined): boolean {
+    return !!c && !Array.isArray(c) && /glass-(appliance|tile)$/.test(String(c.type ?? ""));
+  }
+
+  /** A glass card that opens a sidebar of its own (`sidebar_opens`, its content in `sidebar`). */
+  private _sbGeneric(c: Cfg | undefined): boolean {
+    if (!c || Array.isArray(c) || this._sbCapable(c)) return false;
+    const cls = customElements.get(String(c.type ?? "").replace(/^custom:/, "")) as unknown as { sidebarCapable?: boolean } | undefined;
+    return !!cls?.sidebarCapable;
+  }
+
+  /** A path that holds a sidebar's rows. */
+  private _sbHolderOk(h: Path): boolean {
+    if (this._sbCapable(get(this._config, h) as Cfg | undefined)) return true;
+    return h[h.length - 1] === "sidebar" && this._sbGeneric(get(this._config, h.slice(0, -1)) as Cfg | undefined);
+  }
+
+  /** Where a card's sidebar rows live (none: it has no sidebar). */
+  /** The add modal over the sidebar, open on its cards (glass, Home Assistant, HACS – as on the dashboard). */
+  private _sbAddCard(holder: Path) {
+    this._showSidebar(holder);
+    const sheet = this._sbEl([...holder, "__sidebar"]);
+    const b = sheet ? this._box(sheet.getBoundingClientRect()) : undefined;
+    this._addAt = { list: [...holder, this._sbCardsKey(holder)], i: -1, x: b ? b.x + b.w / 2 : 400, y: b ? b.y + 80 : 200 };
+  }
+
+  private _sbHolderOf(card: Path): Path | undefined {
+    const c = get(this._config, card) as Cfg | undefined;
+    if (this._sbCapable(c)) return card;
+    return this._sbGeneric(c) ? [...card, "sidebar"] : undefined;
+  }
+
+  /** The card a sidebar's holder belongs to. */
+  private _sbOwner(h: Path): Path {
+    return h[h.length - 1] === "sidebar" && this._sbGeneric(get(this._config, h.slice(0, -1)) as Cfg | undefined) ? h.slice(0, -1) : h;
+  }
+
+  /** What its list of whole cards is called: a glass card's own sidebar "cards", an appliance's / a tile's "sidebar_cards". */
+  private _sbCardsKey(h: Path): string {
+    return same(this._sbOwner(h), h) ? "sidebar_cards" : "cards";
+  }
+
+  /** A row the template had and no entity was found for (whole cards never are). */
+  private _sbMissing(list: string, row: Cfg): boolean {
+    return !SB_CARDS.includes(list) && !row.entity && !row.action && !row.home_connect;
+  }
+
+  /** A row's icon. */
+  private _sbIcon(list: string, row: Cfg): string {
+    if (SB_CARDS.includes(list)) return describeCard(row).icon;
+    return row.icon ?? [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === list)?.icon ?? "mdi:circle-small";
+  }
+
+  /** Its rows: [list, index, row] in the order the sidebar shows them. */
+  private _sbRows(c: Cfg): { list: string; i: number; row: Cfg }[] {
+    const out: { list: string; i: number; row: Cfg }[] = [];
+    for (const l of SB_LISTS) ((c[l] ?? []) as unknown[]).forEach((x, i) => out.push({ list: l, i, row: typeof x === "string" ? { entity: x } : (x as Cfg) }));
+    return out;
+  }
+
+  /** The kind's template not laid out yet (a card written by hand): offered in its sidebar's settings. */
+  private _sbTemplate(c: Cfg): boolean {
+    return String(c.type).endsWith("glass-appliance") && c.sidebar !== "lists" && !!SIDEBAR_TEMPLATES[c.kind ?? ""];
+  }
+
+  /**
+   * What the sidebar shows, as the dashboard shows it – and what its card on top is picked as: a card of its own or
+   * the appliance's own sidebar ("__panel", one block), a Home Connect appliance's programs ("programs:0"); the rows
+   * the card adds under it, each to pick.
+   */
+  private _sbConfig(c: Cfg): { config: Cfg; top: string } {
+    const r = this._sbConfigBase(c);
+    // laid out as the dashboard lays it out: its order, gap, padding, alignment
+    return { ...r, config: withLayout(r.config as never, sidebarLayout(c, c.type ? "panel_" : "")) as Cfg };
+  }
+  private _sbConfigBase(c: Cfg): { config: Cfg; top: string } {
+    const lists: Cfg = {};
+    for (const l of SB_LISTS) if ((c[l] ?? []).length && l !== "programs" && !SB_CARDS.includes(l)) lists[l] = c[l];
+    const kids = [...(c.cards ?? []), ...(c.sidebar_cards ?? [])];
+    if (kids.length) lists.cards = kids;
+    const dp = "custom:glass-device-panel";
+    if (c.panel) return { config: { type: dp, card: c.panel, ...lists }, top: "__panel" };
+    const appliance = String(c.type).endsWith("glass-appliance");
+    if (appliance && c.sidebar === "lists") {
+      const m = machineOf(this._cardHass, c as MachineConfig);
+      if (m) return { config: { ...(sidebarOf(m, c) as Cfg), ...(kids.length ? { cards: kids } : {}) }, top: "programs:0" };
+    }
+    if (appliance) {
+      // its own sidebar without the rows the card adds (those come under it, to pick)
+      const own: Cfg = { ...c };
+      for (const l of SB_LISTS) delete own[l];
+      delete own.sidebar_cards;
+      const m = machineOf(this._cardHass, own as MachineConfig);
+      if (m) return { config: { type: dp, card: sidebarOf(m, own), ...lists }, top: "__panel" };
+    }
+    return { config: { type: dp, ...lists }, top: "programs:0" };
+  }
+
+  /** Where a sidebar's own keys sit: a glass card's in its `sidebar` (plain), an appliance's / a tile's on the card ("panel_"). */
+  private _sbPre(holder: Path): string {
+    return holder[holder.length - 1] === "sidebar" ? "" : "panel_";
+  }
+
+  /** Its parts top to bottom, as it shows them (its `order`, the rest after in their usual order). */
+  private _sbOrder(holder: Path): string[] {
+    const c = (get(this._config, holder) as Cfg | undefined) ?? {};
+    const o = ((c[`${this._sbPre(holder)}order`] as string[] | undefined) ?? []).filter((k) => (SIDEBAR_PARTS as readonly string[]).includes(k));
+    return [...new Set([...o, ...SIDEBAR_PARTS])];
+  }
+
+  /** The parts a sidebar shows, in its order: what the card shows by itself, each group of rows, its cards. */
+  private _sbParts(holder: Path): { part: string; path: Path; label: string; sub: string; icon: string }[] {
+    const c = (get(this._config, holder) as Cfg | undefined) ?? {};
+    const out: { part: string; path: Path; label: string; sub: string; icon: string }[] = [];
+    const n = (l: string) => ((c[l] ?? []) as unknown[]).length;
+    const rows = (k: number) => `${k} ${t(k === 1 ? "row" : "rows")}`;
+    for (const part of this._sbOrder(holder)) {
+      if (part === "top") {
+        if (this._sbHasTop(c) || this._sbOwnTop(holder))
+          out.push({ part, path: [...holder, "__panel"], label: this._sbLabel([...holder, "__panel"]), sub: t(c.panel ? "A card of its own" : this._sbOwnTop(holder) ? "What the card shows by itself" : "What the appliance shows by itself"), icon: c.panel ? describeCard(c.panel).icon : "mdi:dock-right" });
+        else if (this._sbConfigBase(c).top === "programs:0" && n("programs")) out.push({ part, path: [...holder, "programs", 0], label: this._sbLabel([...holder, "programs", 0]), sub: t(PROGRAMS_LIST.title), icon: PROGRAMS_LIST.icon ?? "mdi:play-box-outline" });
+      } else if (part === "cards") {
+        const key = this._sbCardsKey(holder);
+        if (n(key)) out.push({ part, path: [...holder, key, 0], label: t("Cards"), sub: `${n(key)} ${t(n(key) === 1 ? "card" : "cards")}`, icon: "mdi:card-multiple-outline" });
+      } else {
+        const list = part === "selects" && !n("selects") ? "numbers" : part;
+        const k = part === "selects" ? n("selects") + n("numbers") : n(list);
+        const spec = PANEL_LISTS.find((l) => l.name === list);
+        if (k) out.push({ part, path: [...holder, list], label: this._sbLabel([...holder, list]), sub: rows(k), icon: spec?.icon ?? "mdi:view-agenda-outline" });
+      }
+    }
+    return out;
+  }
+
+  /** A sidebar's own keys written (an empty value: the key removed; a glass card's `sidebar` left with nothing: gone). */
+  private _sbSetKeys(holder: Path, patch: Cfg) {
+    const sb: Cfg = { ...((get(this._config, holder) as Cfg | undefined) ?? {}) };
+    for (const [k, v] of Object.entries(patch)) {
+      if (v === undefined || v === "" || v === null || (Array.isArray(v) && !v.length)) delete sb[k];
+      else sb[k] = v;
+    }
+    this._set(this._with(holder, Object.keys(sb).length || this._sbPre(holder) ? sb : undefined));
+  }
+
+  /** A part of the sidebar one place up / down (the parts it shows, in its `order`). */
+  private _sbMovePart(holder: Path, part: string, by: number) {
+    const shown = this._sbParts(holder).map((x) => x.part);
+    const i = shown.indexOf(part);
+    const j = i + by;
+    if (i < 0 || j < 0 || j >= shown.length) return;
+    [shown[i], shown[j]] = [shown[j], shown[i]];
+    this._sbSetKeys(holder, { [`${this._sbPre(holder)}order`]: shown });
+  }
+
+  /** The "Move up / down" of a sidebar's part (its own part, a group of rows) in the menus. */
+  private _sbPartMoves(holder: Path, path: Path) {
+    const parts = this._sbParts(holder);
+    const i = parts.findIndex((x) => same(x.path, path) || (x.part === "selects" && same([...holder, "selects"], path)) || (x.part === "selects" && same([...holder, "numbers"], path)));
+    if (i < 0 || parts.length < 2) return [];
+    const part = parts[i].part;
+    return [
+      { icon: "mdi:arrow-up", label: "Move up", run: () => this._sbMovePart(holder, part, -1), disabled: i === 0 },
+      { icon: "mdi:arrow-down", label: "Move down", run: () => this._sbMovePart(holder, part, 1), disabled: i === parts.length - 1 },
+    ];
+  }
+
+  /** The appliance's own sidebar is shown on top (a card of its own, or its machine's). */
+  /** A glass card with a sidebar of its own (Air's details, Lights' settings, Alarms' list): shown on top, the rows under it – as on the dashboard. */
+  private _sbOwnTop(holder: Path | undefined): boolean {
+    return this._sbOwnable(holder) && (get(this._config, holder!) as Cfg | undefined)?.own !== false;
+  }
+
+  /** The card has a sidebar of its own (shown, or hidden with `own: false`). */
+  private _sbOwnable(holder: Path | undefined): boolean {
+    if (!holder || holder[holder.length - 1] !== "sidebar") return false;
+    const oc = get(this._config, holder.slice(0, -1)) as Cfg | undefined;
+    const cls = oc && (customElements.get(String(oc.type ?? "").replace(/^custom:/, "")) as unknown as { hasOwnSidebar?: (c: Cfg) => boolean } | undefined);
+    return !!cls?.hasOwnSidebar?.(oc!);
+  }
+
+  /** The card's own part of its sidebar shown or hidden (`own: false`); the rows under it stay. */
+  private _sbSetOwn(holder: Path, show: boolean) {
+    const sb: Cfg = { ...((get(this._config, holder) as Cfg | undefined) ?? {}) };
+    if (show) delete sb.own;
+    else sb.own = false;
+    // nothing else in it: no sidebar key left behind
+    this._set(this._with(holder, Object.keys(sb).length ? sb : undefined));
+    this._sel = [...holder, "__sidebar"];
+  }
+
+  /** The add chooser for a new row under the part on top (as its "+"). */
+  private _sbAddBelowTop(holder: Path) {
+    const el = this._sbEl([...holder, "__panel"]);
+    const r = el ? this._rect(el) : undefined;
+    const b = r ? this._box(new DOMRect(r.left + r.width / 2, r.bottom + 4, 0, 0)) : undefined;
+    this._addAt = { list: [...holder, "pills"], i: -1, x: b?.x ?? 400, y: b?.y ?? 200 };
+  }
+
+  /** What that sidebar shows by itself: made by the card in the preview (else by one made for it), kept while its config stays. */
+  private _sideOwn?: { key: string; el?: HTMLElement; title?: string };
+  private _sbOwnPart(owner: Path): { el?: HTMLElement; title?: string } {
+    const oc = get(this._config, owner) as Cfg | undefined;
+    const key = JSON.stringify([owner, oc]);
+    if (this._sideOwn?.key === key) return this._sideOwn;
+    type Own = { ownSidebar?: () => { title?: string; el: HTMLElement } | undefined };
+    let card = this._elOf(owner) as (Element & Own) | undefined;
+    if (!card?.ownSidebar && oc) {
+      card = document.createElement(String(oc.type ?? "").replace(/^custom:/, "")) as unknown as Element & Own & { setConfig(c: Cfg): void; hass?: unknown };
+      (card as unknown as { setConfig(c: Cfg): void }).setConfig(oc);
+      (card as unknown as { hass?: unknown }).hass = this._cardHass;
+    }
+    const own = card?.ownSidebar?.();
+    this._sideOwn = { key, el: own?.el, title: own?.title };
+    return this._sideOwn;
+  }
+
+  private _sbHasTop(c: Cfg): boolean {
+    return !!c.panel || (String(c.type).endsWith("glass-appliance") && c.sidebar !== "lists" && !!machineOf(this._cardHass, c as MachineConfig));
+  }
+
+  private _sbItemKey(sel: Path): string | undefined {
+    return typeof sel[sel.length - 1] === "number" ? `${sel[sel.length - 2]}:${sel[sel.length - 1]}` : undefined;
+  }
+
+  /*
+   * The open sidebar's rows and groups take part in the preview's editing like cards: _cards() returns them,
+   * so the hover, the outline of the pick, the trash and "⋮" buttons, the "+" and dragging are the dashboard's own.
+   */
+
+  /** The open sidebar's rows / groups under the pointer, innermost first. */
+  private _sbHits(e: Event): { el: Element; path: Path }[] {
+    const side = this._sideOpen;
+    const out: { el: Element; path: Path }[] = [];
+    if (!side) return out;
+    for (const n of e.composedPath()) {
+      if (!(n instanceof HTMLElement)) continue;
+      if (n.classList.contains("glass-studio-side")) break;
+      if (n.dataset.row === "__panel") out.push({ el: n, path: [...side, "__panel"] });
+      else if (n.dataset.row) {
+        const [list, i] = n.dataset.row.split(":");
+        out.push({ el: n, path: [...side, list, Number(i)] });
+      } else if (n.dataset.group) out.push({ el: n, path: [...side, n.dataset.group] });
+    }
+    return out;
+  }
+
+  /** The element of a sidebar's row, group or the sidebar itself. */
+  private _sbEl(sel: Path): Element | undefined {
+    const sheet = (this._dash as any)?.shadowRoot?.querySelector("glass-sheet.glass-studio-side") as HTMLElement | undefined;
+    const last = sel[sel.length - 1];
+    if (!sheet || last === "__sidebar") return sheet?.shadowRoot?.querySelector(".sheet") ?? sheet;
+    const root = this._sidePanel?.shadowRoot;
+    if (!root) return undefined;
+    if (last === "__panel") return root.querySelector(`[data-row="__panel"]`) ?? undefined;
+    if (typeof last === "number") return root.querySelector(`[data-row="${sel[sel.length - 2]}:${last}"]`) ?? undefined;
+    return root.querySelector(`[data-group="${last}"]`) ?? root.querySelector(`[data-row^="${last}:"]`)?.parentElement ?? undefined;
+  }
+
+  /** A row's / group's name, for labels. */
+  private _sbLabel(path: Path): string {
+    const last = path[path.length - 1];
+    if (last === "__panel") {
+      const c = get(this._config, path.slice(0, -1)) as Cfg | undefined;
+      if (c?.panel) return describeCard(c.panel).title;
+      // a glass card's own (Air's details, a light's settings): what it calls it
+      return (this._sbOwnTop(path.slice(0, -1)) && this._sbOwnPart(path.slice(0, -2)).title) || t("Its own sidebar");
+    }
+    const listName = String(typeof last === "number" ? path[path.length - 2] : last);
+    const spec = [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === listName);
+    if (typeof last !== "number") return t(spec?.title ?? (SB_CARDS.includes(listName) ? "Cards" : listName));
+    const raw = get(this._config, path) as Cfg | string | undefined;
+    if (SB_CARDS.includes(listName) && raw && typeof raw === "object") return String(raw.name ?? raw.title ?? describeCard(raw).title);
+    const row: Cfg = typeof raw === "string" ? { entity: raw } : (raw ?? {});
+    return String(row.name ?? (row.entity ? this._cardHass?.states[row.entity]?.attributes.friendly_name ?? row.entity : t(spec?.title ?? listName)));
+  }
+
+  /** The rows of a sidebar's list as they show: their boxes, by index. */
+  private _sbRects(list: Path): (DOMRect | undefined)[] {
+    const root = this._sidePanel?.shadowRoot;
+    const n = ((get(this._config, list) ?? []) as unknown[]).length;
+    const name = String(list[list.length - 1]);
+    return [...Array(n).keys()].map((i) => {
+      const el = root?.querySelector(`[data-row="${name}:${i}"]`);
+      return el ? el.getBoundingClientRect() : undefined;
+    });
+  }
+
+  /** The "+" in a sidebar: at a row's edge along its list, or in the gaps of a group. */
+  private _sbGapAt(e: PointerEvent, top: { el: Element; path: Path }): GlassStudio["_plus"] {
+    const last = top.path[top.path.length - 1];
+    // under the part on top: a new row (of any kind) – the way into a sidebar with no rows yet
+    if (last === "__panel") {
+      const r = this._rect(top.el);
+      if (e.clientY < r.bottom - Math.min(16, r.height / 4)) return undefined;
+      const b = this._box(new DOMRect(r.left + r.width / 2, r.bottom + 4, 0, 0))!;
+      return { list: [...top.path.slice(0, -1), "pills"], i: -1, x: b.x, y: b.y };
+    }
+    if (typeof last !== "number") {
+      const list = top.path;
+      return this._gapPlus(e, list, this._sbRects(list), SB_ACROSS.includes(String(last)) ? "grid" : "column", () => this._rect(top.el));
+    }
+    const r = this._rect(top.el);
+    const across = this._parentLayout(top.path) === "row";
+    const EDGE = Math.min(16, (across ? r.width : r.height) / 3);
+    const g = this._edgeAt(e, top, r);
+    // across its list's axis there is no new row / column in a sidebar
+    if (!g || g.group) return undefined;
+    const near = across ? e.clientX < r.left + EDGE || e.clientX > r.right - EDGE : e.clientY < r.top + EDGE || e.clientY > r.bottom - EDGE;
+    return near ? g : undefined;
+  }
+
+  /** Where a dragged sidebar row would go: before / after a row of its own list (null: not over the sidebar). */
+  private _sbTargetAt(e: PointerEvent, from: Path, el: Element, path: Path): GlassStudio["_target"] | null {
+    if (!this._sbCardOf(path)) return null;
+    const list = from.slice(0, -1);
+    const last = path[path.length - 1];
+    // a group: between its rows (its own list only)
+    if (typeof last !== "number") {
+      if (!same(path, list)) return undefined;
+      const g = this._gapPlus(e, list, this._sbRects(list), SB_ACROSS.includes(String(last)) ? "grid" : "column", () => this._rect(el));
+      if (!g) return undefined;
+      const r = this._rect(el);
+      const b = this._box(r)!;
+      const line = SB_ACROSS.includes(String(last)) ? { x: g.x - 2, y: g.y - 12, w: 4, h: 24 } : { x: b.x, y: g.y - 2, w: b.w, h: 4 };
+      return { list, i: g.i, line, label: `${t("Into")} ${this._sbLabel(path)}` };
+    }
+    if (!same(path.slice(0, -1), list)) return undefined;
+    const r = this._rect(el);
+    const across = this._parentLayout(path) === "row";
+    const after = across ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5;
+    const line = across ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+    return { list, i: after ? last + 1 : last, line, label: `${t(after ? "After" : "Before")} ${this._sbLabel(path)}` };
+  }
+
+  /** A group of the sidebar removed: every list it shows. */
+  private _sbRemoveGroup(card: Path, group: string) {
+    const c = (get(this._config, card) as Cfg | undefined) ?? {};
+    const next: Cfg = { ...c };
+    // its own card: the appliance's own sidebar again
+    if (group === "__panel") {
+      delete next.panel;
+      this._set(this._with(card, next));
+      this._sel = [...card, "__sidebar"];
+      return;
+    }
+    for (const l of sbGroupLists(group, c)) delete next[l];
+    if (String(c.type).endsWith("glass-appliance")) next.sidebar = "lists";
+    this._set(this._with(card, next));
+    this._sel = [...card, "__sidebar"];
+  }
+
+  /** A new row of a sidebar's list at `i`, picked. */
+  private _sbAddAt(list: Path, i: number) {
+    const card = this._sbCardOf(list)!;
+    const name = String(list[list.length - 1]);
+    const spec = [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === name);
+    const items = [...((get(this._config, list) ?? []) as Cfg[])];
+    items.splice(i, 0, spec ? spec.create() : { entity: "" });
+    this._plus = undefined;
+    this._sbSet(card, name, items, [...list, i]);
+  }
+
+  /** The hover's buttons: inside its top edge, above it when it is too small to hold them. */
+  private _toolsTop(b: { y: number; h: number }) {
+    return b.h < 56 ? b.y - 34 : b.y + 8;
+  }
+
+  /** The right edge of a dashboard card's "⋮" and trash: left of the open sidebar when it covers them (none: no room left). */
+  private _toolsRight(b: { x: number; y: number; w: number; h: number }, path: Path | undefined): number | undefined {
+    const right = b.x + b.w;
+    if (!this._coverHides(right - 40, this._toolsTop(b) + 16, path ?? []) && !this._coverHides(right - 76, this._toolsTop(b) + 16, path ?? [])) return right;
+    const left = this._cover!.x - 4;
+    return left - 80 >= b.x ? left : undefined;
+  }
+
+  /** The add modal in a sidebar: what kind of row – one of the list the "+" sits in goes right there, another at the end of its own. */
+  private _sbChoices(at: NonNullable<GlassStudio["_addAt"]>) {
+    const card = this._sbCardOf([...at.list, 0])!;
+    const here = at.i >= 0 ? String(at.list[at.list.length - 1]) : "";
+    const c = (get(this._config, card) as Cfg | undefined) ?? {};
+    const key = this._sbCardsKey(card);
+    const addCard = (cfg: Cfg) => {
+      this._addAt = undefined;
+      this._plus = undefined;
+      const items = [...((c[key] ?? []) as Cfg[])];
+      const i = here === key ? at.i : items.length;
+      items.splice(i, 0, cfg);
+      this._sbSet(card, key, items, [...card, key, i]);
+    };
+    if (SB_CARDS.includes(here)) return html`${this._choices((cfg) => addCard(cfg as Cfg))}`;
+    const lists = [...PANEL_LISTS].sort((a, b) => (a.name === here ? -1 : b.name === here ? 1 : 0));
+    return html`<div class="sbpicks">
+      ${lists.map(
+        (l) => html`<button
+          class="sbpick"
+          @click=${() => {
+            this._addAt = undefined;
+            this._plus = undefined;
+            this._sbAddAt([...card, l.name], l.name === here ? at.i : ((c[l.name] ?? []) as unknown[]).length);
+          }}
+        >
+          <ha-icon .icon=${l.icon ?? "mdi:plus"}></ha-icon><b>${t(l.title)}</b><small>${l.hint ? t(l.hint) : ""}</small>
+        </button>`,
+      )}
+    </div>
+    <div class="pane-title sub">${t("Or a card")}</div>
+    ${this._choices((cfg) => addCard(cfg as Cfg))}`;
+  }
+
+  /**
+   * The card's sidebar over the preview: the dashboard's own (glass-sheet, inline in the preview) – from the right,
+   * on a phone from the bottom, by day or by night as the preview – its rows to pick, move and add as cards.
+   */
+  private _showSidebar(cardPath: Path) {
+    const owner = this._sbOwner(cardPath);
+    const oc = get(this._config, owner) as Cfg | undefined;
+    const c = oc ? ((get(this._config, cardPath) as Cfg | undefined) ?? {}) : undefined;
+    const phone = preview.mode === "mobile";
+    const root = (this._dash as any)?.shadowRoot as ShadowRoot | undefined;
+    const dash = (root?.querySelector(phone ? ".pv-frame.phone" : ".pv-screen") ?? root?.querySelector(".dash")) as HTMLElement | undefined;
+    if (!c || !dash) return;
+    if (this._popOpen) this._closePopup();
+    const ownTop = this._sbOwnTop(cardPath);
+    const own = ownTop ? this._sbOwnPart(owner) : undefined;
+    const pre = this._sbPre(cardPath);
+    const title = String(c[`${pre}title`] ?? (pre ? undefined : oc!.sidebar_title) ?? own?.title ?? oc!.name ?? oc!.title ?? this._cardHass?.states[oc!.entity]?.attributes.friendly_name ?? t("Sidebar"));
+    const icon = c[`${pre}icon`] as string | undefined;
+    let sheet = dash.querySelector<StudioSheet>(":scope > glass-sheet.glass-studio-side");
+    if (!sheet || !same(this._sideOpen ?? [], cardPath)) {
+      sheet?.remove();
+      const panel = document.createElement("glass-device-panel") as NonNullable<GlassStudio["_sidePanel"]>;
+      panel.studio = true;
+      // as the card opens it: no glass of its own – the sheet is its glass – and the sheet's ink
+      panel.setAttribute("glass-inherited", "");
+      panel.setAttribute("glass", "none");
+      panel.style.setProperty("--g-text", "inherit");
+      panel.style.setProperty("--g-text-2", "inherit");
+      this._sidePanel = panel;
+      sheet = document.createElement("glass-sheet") as StudioSheet;
+      sheet.className = "glass-studio-side";
+      sheet.opts = {
+        inline: true,
+        side: true,
+        // an empty sidebar: the one way in (with rows, a "+" at their edges adds)
+        render: () => {
+          const now = this._sideOpen && ((get(this._config, this._sideOpen) as Cfg | undefined) ?? {});
+          const empty = !!now && !this._sbRows(now).length && !this._sbHasTop(now) && !this._sbOwnTop(this._sideOpen);
+          return html`${panel}${empty
+            ? html`<button
+                class="side-add"
+                style="width:100%;padding:12px;border-radius:18px;border:1.5px dashed color-mix(in srgb,currentColor 30%,transparent);background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer"
+              >
+                ${t("+ Add to the sidebar")}
+              </button>`
+            : nothing}`;
+        },
+      };
+      if (getComputedStyle(dash).position === "static") dash.style.position = "relative";
+      dash.appendChild(sheet);
+    }
+    const fresh = !sheet.opts.title;
+    Object.assign(sheet.opts, { title, icon, phone, dark: this._sbDark(), host: this._elOf(owner), left: undefined, glass: undefined, tint: undefined, ...sidebarWindow(c, pre) });
+    // the pick's outline once it has slid in
+    if (fresh) setTimeout(() => this._placeSelBox(), 420);
+    sheet.requestUpdate();
+    const panel = this._sidePanel!;
+    panel.hass = this._cardHass;
+    panel.selected = this._sbItemKey(this._sel);
+    const sb = this._sbConfig(c);
+    (panel as unknown as { topKey?: string }).topKey = own?.el ? "__panel" : sb.top;
+    (panel as unknown as { topEl?: HTMLElement }).topEl = own?.el;
+    (panel as unknown as { cardsKey?: string }).cardsKey = this._sbCardsKey(cardPath);
+    panel.setConfig(sb.config);
+    (panel as unknown as { requestUpdate(): void }).requestUpdate();
+    this._sideOpen = cardPath;
+  }
+
+  /** Night in the preview (its day / night switch, else the dashboard's own). */
+  private _sbDark(): boolean {
+    return this._pvDark ?? !!(this._dash as any)?.hasAttribute?.("dark");
+  }
+
+  /** The open sidebar follows the preview's day / night. */
+  private _sbTheme() {
+    const sheet = (this._dash as any)?.shadowRoot?.querySelector("glass-sheet.glass-studio-side") as StudioSheet | undefined;
+    if (!sheet || sheet.opts.dark === this._sbDark()) return;
+    sheet.opts.dark = this._sbDark();
+    sheet.requestUpdate();
+    (this._sidePanel as unknown as { requestUpdate?(): void })?.requestUpdate?.();
+  }
+
+  private _closeSidebar() {
+    this._sideOpen = undefined;
+    this._sidePanel = undefined;
+    this._sideOwn = undefined;
+    this._cover = undefined;
+    (this._dash as any)?.shadowRoot?.querySelectorAll("glass-sheet.glass-studio-side").forEach((n: StudioSheet) => n.close());
+  }
+
+  /** Writes the card's row at `list`/`i` (undefined removes it); the pick follows. */
+  private _sbSet(card: Path, list: string, rows: Cfg[], pick?: Path) {
+    const c = (get(this._config, card) as Cfg | undefined) ?? {};
+    const next: Cfg = { ...c, [list]: rows };
+    if (!rows.length) delete next[list];
+    // an appliance's rows are its whole sidebar from now on
+    if (String(c.type).endsWith("glass-appliance")) next.sidebar = "lists";
+    this._set(this._with(card, next));
+    if (pick) this._sel = pick;
+  }
+
+  /** The tree's "Sidebar" branch under a card: its rows, picked, reordered by dragging, removed. */
+  private _sbTree(card: Cfg, cardPath: Path, depth: number) {
+    const p = this._sbHolderOf(cardPath);
+    if (!p) return nothing;
+    const c = (get(this._config, p) as Cfg | undefined) ?? {};
+    const ownTop = this._sbOwnTop(p);
+    if (!same(p, cardPath) && !card.sidebar_opens && !this._sbRows(c).length && !this._sbOwnable(p)) return nothing;
+    const rows = this._sbRows(c);
+    const appliance = String(c.type).endsWith("glass-appliance");
+    const top = this._sbHasTop(c) || ownTop;
+    if (same(p, cardPath) && !rows.length && !top && !(appliance && this._sbTemplate(c))) return nothing;
+    const key = `sb:${JSON.stringify(p)}`;
+    const inside = !!this._sbCardOf(this._sel) && within(this._sel, p);
+    const open = inside || !!this._collapsed?.has(key);
+    const missing = rows.filter((r) => this._sbMissing(r.list, r.row)).length;
+    const sbPath = [...p, "__sidebar"];
+    return html`<div class="branch sb">
+      <div class="node ${same(this._sel, sbPath) ? "on" : ""}" style="--depth:${depth}" data-sbpath=${JSON.stringify(sbPath)} @click=${() => (this._sel = sbPath)}>
+        <button
+          class="tw"
+          title=${t(open ? "Collapse" : "Expand")}
+          @click=${(e: Event) => {
+            e.stopPropagation();
+            this._toggle(key);
+          }}
+        >
+          <ha-icon .icon=${open ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
+        </button>
+        <ha-icon .icon=${"mdi:dock-right"}></ha-icon>
+        <span class="label"><b>${t("Sidebar")}</b><small>${top && !rows.length ? this._sbLabel([...p, "__panel"]) : `${rows.length} ${t(rows.length === 1 ? "row" : "rows")}`}</small></span>
+        ${missing ? html`<span class="badge warn">${missing} ${t("not found")}</span>` : nothing}
+      </div>
+      ${open
+        ? this._sbTreeSeq(p, rows, top).map((x) => {
+            if (x === "top")
+              return html`<div class="node sbrow ${same(this._sel, [...p, "__panel"]) ? "on" : ""}" style="--depth:${depth + 1}" data-sbpath=${JSON.stringify([...p, "__panel"])} @click=${() => (this._sel = [...p, "__panel"])}>
+                <span class="tw"></span>
+                <ha-icon .icon=${c.panel ? describeCard(c.panel).icon : "mdi:dock-right"}></ha-icon>
+                <span class="label"><b>${this._sbLabel([...p, "__panel"])}</b><small>${t(c.panel ? "A card of its own" : ownTop ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
+              </div>`;
+            const { list, i, row } = x;
+            const rp = [...p, list, i];
+            const miss = this._sbMissing(list, row);
+            const spec = [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === list);
+            const drop = this._sbDrag && same(this._sbDrag.card, p) && this._sbDrag.list === list;
+            return html`<div
+              class="node sbrow ${same(this._sel, rp) ? "on" : ""}"
+              style="--depth:${depth + 1}"
+              data-sbpath=${JSON.stringify(rp)}
+              draggable="true"
+              @click=${() => (this._sel = rp)}
+              @dragstart=${(e: DragEvent) => {
+                this._sbDrag = { card: p, list, i };
+                e.dataTransfer?.setData("text/plain", "");
+              }}
+              @dragend=${() => (this._sbDrag = undefined)}
+              @dragover=${(e: DragEvent) => drop && e.preventDefault()}
+              @drop=${(e: DragEvent) => {
+                e.preventDefault();
+                const d = this._sbDrag;
+                this._sbDrag = undefined;
+                if (!d || !drop || d.i === i) return;
+                const items = [...((c[list] ?? []) as Cfg[])];
+                const [moved] = items.splice(d.i, 1);
+                items.splice(i, 0, moved);
+                this._sbSet(p, list, items, [...p, list, i]);
+              }}
+            >
+              <span class="tw"></span>
+              <ha-icon .icon=${this._sbIcon(list, row)}></ha-icon>
+              <span class="label"><b>${this._sbLabel(rp)}</b><small>${t(spec?.title ?? (SB_CARDS.includes(list) ? "Card" : list))}</small></span>
+              ${miss ? html`<span class="badge warn">${t("Not found")}</span>` : nothing}
+              <span class="rowtools">
+                <button class="menubtn" title=${t("Up")} ?disabled=${i === 0} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+                <button class="menubtn" title=${t("Down")} ?disabled=${i === (c[list] ?? []).length - 1} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+                <button class="menubtn warn" title=${t("Remove")} @click=${(e: Event) => (e.stopPropagation(), this._sbRemove(p, list, i))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+              </span>
+            </div>`;
+          })
+        : nothing}
+    </div>`;
+  }
+
+  /** What can be added to a sidebar: a group of rows of each kind, or a card. */
+  private _sbPicks(card: Path, c: Cfg) {
+    return html`<div class="sbpicks">
+      ${PANEL_LISTS.map(
+        (l) => html`<button
+          class="sbpick"
+          @click=${() => {
+            const items = [...((c[l.name] ?? []) as Cfg[]), l.create()];
+            this._sbSet(card, l.name, items, [...card, l.name, items.length - 1]);
+          }}
+        >
+          <ha-icon .icon=${l.icon ?? "mdi:plus"}></ha-icon><b>${t(l.title)}</b><small>${l.hint ? t(l.hint) : ""}</small>
+        </button>`,
+      )}
+      <button class="sbpick" @click=${() => this._sbAddCard(card)}>
+        <ha-icon .icon=${"mdi:card-plus-outline"}></ha-icon><b>${t("Card")}</b><small>${t("Any card – glass, Home Assistant or HACS")}</small>
+      </button>
+    </div>`;
+  }
+
+  /**
+   * The sidebar as a panel, in sections as a panel's settings: what is in it (picked, moved, removed, added),
+   * its window (title, icon, the edge it comes from), its layout (one column) and its appearance (the levels of
+   * glass: the window, its cards and wells, its controls). `extra`: what goes on top of "What is in it" (a template).
+   */
+  private _sbPartsView(holder: Path, sel: Path, extra: unknown = nothing) {
+    const parts = this._sbParts(holder);
+    const pre = this._sbPre(holder);
+    const c = (get(this._config, holder) as Cfg | undefined) ?? {};
+    const removable = (x: { part: string; path: Path }) =>
+      x.part === "top" ? this._actions(x.path).some((a) => a.danger) : x.part !== "cards";
+    const remove = (x: { part: string; path: Path }) => {
+      if (x.part === "top") this._actions(x.path).find((a) => a.danger)?.run();
+      else this._sbRemoveGroup(holder, String(x.path[x.path.length - 1]));
+    };
+    const opt = (l: string[][]) => l.map(([value, label]) => ({ value, label: t(label) }));
+    // one ha-form over some of the keys (prefixed for an appliance): what changed is written
+    const form = (keys: string[], schema: unknown[], defaults: Cfg = {}) => {
+      const data: Cfg = { ...defaults };
+      for (const k of keys) if (c[pre + k] !== undefined) data[k] = c[pre + k];
+      return html`<ha-form
+        .hass=${this._cardHass}
+        .data=${data}
+        .schema=${tSchema(schema as never)}
+        .computeLabel=${(x: Cfg) => (x.label ? t(String(x.label)) : "")}
+        .computeHelper=${(x: Cfg) => (x.helper ? t(String(x.helper)) : "")}
+        @value-changed=${(e: CustomEvent) => {
+          e.stopPropagation();
+          const v = e.detail.value as Cfg;
+          const patch: Cfg = {};
+          for (const k of keys) if (JSON.stringify(v[k]) !== JSON.stringify(data[k])) patch[pre + k] = v[k] === "" || v[k] === defaults[k] ? undefined : v[k];
+          if (Object.keys(patch).length) this._sbSetKeys(holder, patch);
+        }}
+      ></ha-form>`;
+    };
+    const section = (title: string, icon: string, summary: string, body: unknown, open = false) =>
+      html`<ha-expansion-panel outlined class="sbsec" .header=${t(title)} .secondary=${summary} ?expanded=${open}>
+        <ha-icon slot="leading-icon" .icon=${icon}></ha-icon>
+        <div class="sbsec-body">${body}</div>
+      </ha-expansion-panel>`;
+    // the glass of a level, as a panel's: a kind and a colour over it
+    const GLASS = [
+      ["liquid", "Liquid glass (WebGL)"],
+      ["dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"],
+      ["frosted", "Frosted glass"],
+      ["light", "Light glass (no live blur)"],
+      ["flat", "No blur"],
+      ["solid", "Solid (fastest)"],
+      ["home", "Home (Apple Home look)"],
+      ["none", "None (no glass)"],
+    ];
+    const levels: [string, string, string, string, string][] = [
+      ["glass", "glass_tint", "The window", "The sidebar's own glass, behind everything in it.", "Its own glass"],
+      ["tile_glass", "tile_tint", "Cards and groups", "The cards in it and the boxes around groups of rows and graphs.", "On the window"],
+      ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"],
+    ];
+    const glassName = (v: unknown, none: string) => t(GLASS.find(([k]) => k === v)?.[1] ?? none);
+    const level = ([gk, tk, title, hint, none]: [string, string, string, string, string]) => {
+      const tint = c[pre + tk] as { color?: number[]; strength?: number } | undefined;
+      const summary = [glassName(c[pre + gk], none), tint?.color ? `${t("color")} ${tint.strength ?? 30} %` : ""].filter(Boolean).join(" · ");
+      const data: Cfg = { type: c[pre + gk] ?? "", color: tint?.color, strength: tint?.strength ?? 30 };
+      return html`<ha-expansion-panel outlined class="sblevel" .header=${t(title)} .secondary=${summary}>
+        <div class="hint">${t(hint)}</div>
+        <ha-form
+          .hass=${this._cardHass}
+          .data=${data}
+          .schema=${tSchema([
+            { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: t(none) }, ...opt(GLASS)] } } },
+            {
+              type: "grid",
+              name: "",
+              schema: [
+                { name: "color", label: "Colour", selector: { color_rgb: {} } },
+                { name: "strength", label: "Strength", selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } },
+              ],
+            },
+          ] as never)}
+          .computeLabel=${(x: Cfg) => (x.label ? t(String(x.label)) : "")}
+          @value-changed=${(e: CustomEvent) => {
+            e.stopPropagation();
+            const v = e.detail.value as Cfg;
+            this._sbSetKeys(holder, {
+              [pre + gk]: v.type || undefined,
+              [pre + tk]: Array.isArray(v.color) && Number(v.strength) > 0 ? { color: v.color, strength: Number(v.strength) } : undefined,
+            });
+          }}
+        ></ha-form>
+        ${tint?.color ? html`<button class="link" @click=${() => this._sbSetKeys(holder, { [pre + tk]: undefined })}>${t("Remove color")}</button>` : nothing}
+      </ha-expansion-panel>`;
+    };
+    const ALIGN = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]];
+    const JUSTIFY = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]];
+    const gap = c[pre + "gap"];
+    const side = c[pre + "side"] === "left" ? "left" : "right";
+    const content = html`${extra}
+      ${parts.length
+        ? html`<div class="sbparts">
+            ${parts.map(
+              (x, i) => html`<div class="sbpart ${same(sel, x.path) ? "on" : ""}" @click=${() => (this._sel = x.path)}>
+                <ha-icon .icon=${x.icon}></ha-icon>
+                <span class="label"><b>${x.label}</b><small>${x.sub}</small></span>
+                <button class="menubtn" title=${t("Up")} ?disabled=${i === 0} @click=${(e: Event) => (e.stopPropagation(), this._sbMovePart(holder, x.part, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+                <button class="menubtn" title=${t("Down")} ?disabled=${i === parts.length - 1} @click=${(e: Event) => (e.stopPropagation(), this._sbMovePart(holder, x.part, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+                ${removable(x)
+                  ? html`<button class="menubtn warn" title=${t("Remove")} @click=${(e: Event) => (e.stopPropagation(), remove(x))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>`
+                  : html`<span class="menubtn-sp"></span>`}
+              </div>`,
+            )}
+          </div>`
+        : html`<div class="hint">${t("Nothing in it yet.")}</div>`}
+      ${this._sbOwnable(holder) && !this._sbOwnTop(holder)
+        ? html`<button class="link" @click=${() => this._sbSetOwn(holder, true)}>
+            <ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${t("Show what the card shows by itself")}
+          </button>`
+        : nothing}
+      <div class="pane-title sub">${t("+ Add to the sidebar")}</div>
+      ${this._sbPicks(holder, c)}`;
+    // tabs as every card's editor: Settings (what is in it, its window, the gap), Appearance (the levels of glass),
+    // Advanced (padding and alignment, rarely changed)
+    const tabs: [string, string, () => unknown][] = [
+      [
+        "Settings",
+        "mdi:tune-variant",
+        () => html`${section("What is in it", "mdi:format-list-bulleted", `${parts.length} ${t(parts.length === 1 ? "part" : "parts")}`, content, true)}
+          ${section(
+            "Window",
+            "mdi:dock-window",
+            [c[pre + "title"] ? String(c[pre + "title"]) : "", t(side === "left" ? "From the left" : "From the right")].filter(Boolean).join(" · "),
+            form(["title", "icon", "side"], [
+              { type: "grid", name: "", schema: [{ name: "title", label: "Title", helper: "Empty: the card's name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }] },
+              { name: "side", label: "Comes in from", selector: { select: { mode: "box", options: opt([["right", "The right edge"], ["left", "The left edge"]]) } } },
+            ], { side: "right" }),
+          )}
+          ${section(
+            "Layout",
+            "mdi:view-agenda-outline",
+            `${t("One column")} · ${gap ?? 14} px`,
+            html`<div class="hint">${t("A column: one part under another.")}</div>
+              ${form(["gap"], [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }])}`,
+          )}`,
+      ],
+      ["Appearance", "mdi:palette-outline", () => html`${levels.map(level)}`],
+      [
+        "Advanced",
+        "mdi:code-braces",
+        () => html`<div class="hint">${t("How its parts sit in the column: the space around them, their width and where they gather.")}</div>
+          ${form(["padding", "align", "justify"], [
+            { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
+            { type: "grid", name: "", schema: [{ name: "align", label: "Align", selector: { select: { mode: "dropdown", options: opt(ALIGN) } } }, { name: "justify", label: "Justify", selector: { select: { mode: "dropdown", options: opt(JUSTIFY) } } }] },
+          ])}`,
+      ],
+    ];
+    const at = Math.min(this._sbTab ?? 0, tabs.length - 1);
+    return html`<div class="sbtabs" role="tablist">
+        ${tabs.map(
+          ([name, icon], i) => html`<button role="tab" class="sbtab ${i === at ? "on" : ""}" aria-selected=${i === at ? "true" : "false"} @click=${() => (this._sbTab = i)}>
+            <ha-icon .icon=${icon}></ha-icon><span>${t(name)}</span>
+          </button>`,
+        )}
+      </div>
+      ${tabs[at][2]()}`;
+  }
+
+  /** The sidebar's tree in its order: its own part ("top") where it shows, each list's rows where their part does. */
+  private _sbTreeSeq<R extends { list: string }>(holder: Path, rows: R[], top: boolean): ("top" | R)[] {
+    const out: ("top" | R)[] = [];
+    for (const part of this._sbOrder(holder)) {
+      if (part === "top" && top) out.push("top");
+      out.push(...rows.filter((r) => partOfList(r.list) === part));
+    }
+    return out;
+  }
+
+  private _sbMove(card: Path, list: string, i: number, by: number) {
+    const items = [...((get(this._config, [...card, list]) ?? []) as Cfg[])];
+    const j = i + by;
+    if (j < 0 || j >= items.length) return;
+    [items[i], items[j]] = [items[j], items[i]];
+    this._sbSet(card, list, items, [...card, list, j]);
+  }
+
+  private _sbRemove(card: Path, list: string, i: number) {
+    const items = ((get(this._config, [...card, list]) ?? []) as Cfg[]).filter((_, k) => k !== i);
+    this._sbSet(card, list, items, [...card, "__sidebar"]);
+  }
+
+  /** The settings of the sidebar (what it is, adding a row, the template) or of one of its rows. */
+  private _sbInspector(sel: Path) {
+    const card = this._sbCardOf(sel)!;
+    const c = (get(this._config, card) as Cfg | undefined) ?? {};
+    const kind = String(c.kind ?? "");
+    const back = html`<button class="link" @click=${() => (this._sel = this._sbOwner(card))}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${t("Back to the card")}</button>`;
+    if (sel[sel.length - 1] === "__sidebar") {
+      const rows = this._sbRows(c);
+      const missing = rows.filter((r) => !r.row.entity && !r.row.action && !r.row.home_connect).length;
+      const kindName = KIND_NAMES[kind];
+      const left = c[this._sbPre(card) + "side"] === "left";
+      return html`<div class="pane-title"><ha-icon .icon=${left ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${t("Sidebar")}</span><span class="grow"></span></div>
+        ${back}
+        <div class="hint">
+          ${kindName && c.sidebar === "lists"
+            ? t("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", t(kindName))
+            : t("A panel the card opens at the side. Click a part in the preview to change it.")}
+        </div>
+        ${this._sbPartsView(
+          card,
+          sel,
+          html`${this._sbTemplate(c)
+            ? html`<button class="done sbwide" @click=${() => this._set(this._with(card, { ...c, ...fillSidebar(this._cardHass, c as MachineConfig), sidebar: "lists" }))}>
+                <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${t("Lay it out from the template")}
+              </button>`
+            : nothing}
+          ${missing && SIDEBAR_TEMPLATES[kind]
+            ? html`<button class="link" @click=${() => this._set(this._with(card, refillSidebar(this._cardHass, c as MachineConfig)))}>
+                <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${t("Fill in again from the device")}
+              </button>`
+            : nothing}`,
+        )}`;
+    }
+    // on top: a card of its own (changed in the code editor), or what the appliance shows by itself
+    if (sel[sel.length - 1] === "__panel") {
+      return html`<div class="pane-title">
+          <ha-icon .icon=${c.panel ? describeCard(c.panel).icon : "mdi:dock-right"}></ha-icon><span>${this._sbLabel(sel)}</span>
+          <span class="grow"></span>
+          ${c.panel
+            ? html`<button class="menubtn warn" title=${t("Remove")} @click=${() => this._sbRemoveGroup(card, "__panel")}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>`
+            : this._sbOwnTop(card)
+              ? html`<button class="menubtn warn" title=${t("Remove")} @click=${() => this._sbSetOwn(card, false)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>`
+              : nothing}
+        </div>
+        <button class="link" @click=${() => (this._sel = [...card, "__sidebar"])}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${t("Sidebar")}</button>
+        <div class="hint">
+          ${c.panel
+            ? t("Shows a card of your own – its settings below.")
+            : this._sbOwnTop(card)
+              ? t("What the card shows by itself, as on the dashboard. Rows and cards you add come under it.")
+              : t("What the appliance shows by itself, from its entities. Rows you add come under it.")}
+        </div>
+        ${!c.panel && this._sbTemplate(c)
+          ? html`<div class="hint">${t("Laid out from the template instead, every row is yours to change, move or delete.")}</div>
+              <button class="done sbwide" @click=${() => this._set(this._with(card, { ...c, ...fillSidebar(this._cardHass, c as MachineConfig), sidebar: "lists" }))}>
+                <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${t("Lay it out from the template")}
+              </button>`
+          : nothing}
+        ${c.panel
+          ? this._ownSidebarEditor([...card, "panel"])
+          : this._sbOwnTop(card)
+            ? this._ownSidebarEditor(card.slice(0, -1))
+            : this._sbHasTop(c)
+              ? this._ownSidebarEditor(card)
+              : nothing}`;
+    }
+    // a group of rows (a panel of them): its rows to pick, a new one, all of it removed
+    if (typeof sel[sel.length - 1] !== "number") {
+      const group = String(sel[sel.length - 1]);
+      const lists = sbGroupLists(group, c);
+      const specOf = (l: string) => [...PANEL_LISTS, PROGRAMS_LIST].find((x) => x.name === l);
+      const head = specOf(group);
+      return html`<div class="pane-title">
+          <ha-icon .icon=${head?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${lists.map((l) => t(specOf(l)?.title ?? l)).join(" · ")}</span>
+          <span class="grow"></span>
+          <button class="menubtn warn" title=${t("Remove")} @click=${() => this._sbRemoveGroup(card, group)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+        </div>
+        <button class="link" @click=${() => (this._sel = [...card, "__sidebar"])}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${t("Sidebar")}</button>
+        ${lists.map((list) => {
+          const spec = specOf(list);
+          const rows = this._sbRows(c).filter((r) => r.list === list);
+          return html`${lists.length > 1 ? html`<div class="pane-title sub">${t(spec?.title ?? list)}</div>` : nothing}
+            ${spec?.hint ? html`<div class="hint">${t(spec.hint)}</div>` : nothing}
+            <div class="sbgroup">
+              ${rows.map(
+                (r) => html`<button class="sbgrow" @click=${() => (this._sel = [...card, list, r.i])}>
+                  <ha-icon .icon=${r.row.icon ?? spec?.icon ?? "mdi:circle-small"}></ha-icon><span>${this._sbLabel([...card, list, r.i])}</span>
+                  ${!r.row.entity && !r.row.action && !r.row.home_connect ? html`<span class="badge warn">${t("Not found")}</span>` : nothing}
+                </button>`,
+              )}
+            </div>
+            <button class="link" @click=${() => this._sbAddAt([...card, list], rows.length)}><ha-icon .icon=${"mdi:plus"}></ha-icon> ${t("Add a row")}</button>`;
+        })}`;
+    }
+    const list = String(sel[sel.length - 2]);
+    const i = sel[sel.length - 1] as number;
+    const items = (c[list] ?? []) as unknown[];
+    const raw = items[i];
+    if (raw === undefined) return html`${back}`;
+    const row: Cfg = typeof raw === "string" ? { entity: raw } : (raw as Cfg);
+    const spec = [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === list);
+    const schema = spec ? spec.item(row) : [];
+    const domains = (schema.find((s) => s.name === "entity")?.selector?.entity?.domain as string[] | undefined) ?? undefined;
+    const missing = !row.entity && !row.action && !row.home_connect;
+    // the device's entities that fit this row: one click to take one
+    const hass = this._cardHass;
+    const taken = new Set(this._sbRows(c).map((r) => r.row.entity).filter(Boolean));
+    const near = list === "programs" ? [] : deviceEntities(hass, c.entity).filter((id) => (!domains || domains.includes(id.split(".")[0])) && id !== row.entity && !taken.has(id)).slice(0, 12);
+    const setRow = (v: Cfg) => {
+      const next = [...items] as Cfg[];
+      next[i] = v;
+      this._sbSet(card, list, next);
+    };
+    return html`<div class="pane-title">
+        <ha-icon .icon=${row.icon ?? spec?.icon ?? "mdi:circle-small"}></ha-icon><span>${row.name ?? t(spec?.title ?? list)}</span>
+        <span class="grow"></span>
+        <button class="menubtn" title=${t("Up")} ?disabled=${i === 0} @click=${() => this._sbMove(card, list, i, -1)}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+        <button class="menubtn" title=${t("Down")} ?disabled=${i === items.length - 1} @click=${() => this._sbMove(card, list, i, 1)}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+        <button
+          class="menubtn"
+          title=${t("Duplicate")}
+          @click=${() => {
+            const next = [...items] as Cfg[];
+            next.splice(i + 1, 0, structuredClone(row));
+            this._sbSet(card, list, next, [...card, list, i + 1]);
+          }}
+        >
+          <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
+        </button>
+        <button class="menubtn warn" title=${t("Remove")} @click=${() => this._sbRemove(card, list, i)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+      </div>
+      <button class="link" @click=${() => (this._sel = [...card, "__sidebar"])}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${t("Sidebar")} · ${t(spec?.title ?? list)}</button>
+      ${missing ? html`<div class="hint warn">${t("Not found on the device – pick its entity, or delete the row.")}</div>` : nothing}
+      ${near.length
+        ? html`<div class="pane-title sub">${t("On this device")}</div>
+            <div class="sbnear">
+              ${near.map(
+                (id) => html`<button class="sbchip" title=${id} @click=${() => setRow({ ...row, entity: id })}>
+                  ${hass?.states[id]?.attributes.friendly_name ?? id}
+                </button>`,
+              )}
+            </div>`
+        : nothing}
+      <ha-form
+        .hass=${hass}
+        .data=${row}
+        .schema=${tSchema(schema)}
+        .computeLabel=${(s: Cfg) => s.label ?? t(String(s.name).charAt(0).toUpperCase() + String(s.name).slice(1))}
+        .computeHelper=${(s: Cfg) => s.helper}
+        @value-changed=${(e: CustomEvent) => {
+          e.stopPropagation();
+          const v = { ...e.detail.value };
+          for (const k of Object.keys(v)) if (v[k] === "" || v[k] === undefined) delete v[k];
+          setRow(list === "programs" ? { ...v, home_connect: row.home_connect } : { entity: "", ...v });
+        }}
+      ></ha-form>`;
   }
 
   private _createPopup(list: Path) {
@@ -2398,6 +3609,7 @@ export class GlassStudio extends LitElement {
 
   /** How the container of a card lays it out: "grid", "row" or "column" (an area is a column). */
   private _parentLayout(path: Path): "grid" | "row" | "column" {
+    if (this._sbCardOf(path) && typeof path[path.length - 1] === "number") return SB_ACROSS.includes(String(path[path.length - 2])) ? "row" : "column";
     if (path[path.length - 2] !== "cards") return "column";
     const parent = get(this._config, path.slice(0, -2)) as Cfg | undefined;
     if (!parent || Array.isArray(parent)) return "column";
@@ -2583,6 +3795,9 @@ export class GlassStudio extends LitElement {
   }
 
   private _wireView() {
+    // a card's sidebar picked (or one of its rows): its rows and groups, as a pop-up's cards are drawn
+    const side = this._sbCardOf(this._sel);
+    if (side) return this._sbWire(side);
     // an open pop-up: its cards, as the dashboard's areas are drawn
     if (this._popOpen) {
       const at = this._popAt;
@@ -2623,6 +3838,106 @@ export class GlassStudio extends LitElement {
       ${overlay ? html`<div class="wire wire-overlay" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>${area("overlay")}</div>` : nothing}`;
   }
 
+  /**
+   * Schematic of a card's sidebar: its groups (a panel of rows) and rows as boxes – picked, moved, removed
+   * and added with the schematic's own tools, as cards are.
+   */
+  private _sbWire(card: Path) {
+    const c = (get(this._config, card) as Cfg | undefined) ?? {};
+    const oc = (get(this._config, this._sbOwner(card)) as Cfg | undefined) ?? {};
+    const rows = this._sbRows(c);
+    const box = (list: string, i: number, row: Cfg) => {
+      const path = [...card, list, i];
+      const spec = [...PANEL_LISTS, PROGRAMS_LIST].find((l) => l.name === list);
+      const name = this._sbLabel(path);
+      const miss = this._sbMissing(list, row);
+      return html`<div
+        class="wbox wcard ${same(path, this._sel) ? "on" : ""} ${this._wdrag && same(this._wdrag.path, path) ? "dragging" : ""}"
+        data-path=${JSON.stringify(path)}
+        @pointerdown=${(e: PointerEvent) => this._wirePress(e, path, name)}
+        @click=${(e: Event) => (e.stopPropagation(), !this._dragged && (this._sel = path))}
+      >
+        <ha-icon .icon=${this._sbIcon(list, row)}></ha-icon>
+        <span class="wname"><b>${name}</b><small>${t(spec?.title ?? (SB_CARDS.includes(list) ? "Card" : list))}</small></span>
+        ${miss ? html`<span class="badge warn">${t("Not found")}</span>` : nothing}
+        ${this._wireTools(path, name)}
+      </div>`;
+    };
+    // as the sidebar shows them: a group per list (choices and numbers together), graphs on their own
+    const groups: { group?: string; lists: string[] }[] = [];
+    for (const l of SB_LISTS) {
+      if (!(c[l] ?? []).length) continue;
+      if (l === "numbers" && (c.selects ?? []).length) continue;
+      groups.push(l === "charts" || l === "programs" || SB_CARDS.includes(l) ? { lists: [l] } : { group: l, lists: sbGroupLists(l, c) });
+    }
+    // in its order (its own part stays first here)
+    const ord = this._sbOrder(card);
+    groups.sort((a, b) => ord.indexOf(partOfList(a.lists[0])) - ord.indexOf(partOfList(b.lists[0])));
+    const title = String(c[`${this._sbPre(card)}title`] ?? oc.name ?? oc.title ?? this._cardHass?.states[oc.entity]?.attributes.friendly_name ?? "");
+    return html`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
+      <section class="warea" data-path=${JSON.stringify([...card, "__sidebar"])} data-layout="column">
+        <div class="wlabel">${t("Sidebar")}${title ? `: ${title}` : ""}</div>
+        ${this._sbHasTop(c) || this._sbOwnTop(card)
+          ? html`<div
+              class="wbox wcard ${same([...card, "__panel"], this._sel) ? "on" : ""}"
+              data-path=${JSON.stringify([...card, "__panel"])}
+              @click=${(e: Event) => (e.stopPropagation(), (this._sel = [...card, "__panel"]))}
+            >
+              <ha-icon .icon=${c.panel ? describeCard(c.panel).icon : "mdi:dock-right"}></ha-icon>
+              <span class="wname"><b>${this._sbLabel([...card, "__panel"])}</b><small>${t(c.panel ? "A card of its own" : this._sbOwnTop(card) ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
+              ${c.panel ? this._wireTools([...card, "__panel"], this._sbLabel([...card, "__panel"])) : nothing}
+            </div>`
+          : nothing}
+        ${groups.map(({ group, lists }) => {
+          const items = rows.filter((r) => lists.includes(r.list));
+          if (!group) return items.map((r) => box(r.list, r.i, r.row));
+          const path = [...card, group];
+          const across = SB_ACROSS.includes(group);
+          const name = this._sbLabel(path);
+          return html`<div
+            class="wbox wpanel ${same(path, this._sel) ? "on" : ""}"
+            data-path=${JSON.stringify(path)}
+            data-layout=${across ? "grid" : "column"}
+            @click=${(e: Event) => (e.stopPropagation(), !this._dragged && (this._sel = path))}
+          >
+            <div class="whead"><ha-icon .icon=${"mdi:view-agenda-outline"}></ha-icon>${lists.map((l) => this._sbLabel([...card, l])).join(" · ")}${this._wireTools(path, name)}</div>
+            <div class="wbody" style=${across ? "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" : "display:flex;flex-direction:column"}>
+              ${items.map((r) => box(r.list, r.i, r.row))} ${this._wireAdd([...card, group], ((c[group] ?? []) as unknown[]).length)}
+            </div>
+          </div>`;
+        })}
+        ${this._wireAdd([...card, "pills"], -1)}
+      </section>
+    </div>`;
+  }
+
+  /** A schematic box pressed: dragging it may start. */
+  private _wirePress(e: PointerEvent, path: Path, label: string) {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    const el = e.currentTarget as HTMLElement;
+    const r = el.getBoundingClientRect();
+    this._wpress = { path, label, x: e.clientX, y: e.clientY, el, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+  }
+
+  /** A schematic box's "⋮" and trash. */
+  private _wireTools(path: Path, label: string) {
+    return html`<span class="wtools">
+      ${this._menuBtn(path, "plain")}
+      <button
+        title=${t("Remove")}
+        @pointerdown=${(e: Event) => e.stopPropagation()}
+        @click=${(e: Event) => {
+          e.stopPropagation();
+          const b = this._box((e.currentTarget as HTMLElement).getBoundingClientRect())!;
+          this._del = { path, x: b.x + 20, y: b.y + 30, label };
+        }}
+      >
+        <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
+      </button>
+    </span>`;
+  }
+
   /** Schematic: the "+" for the pointer – between the boxes of an area / panel, or on a card's edge. */
   private _wireGapAt(e: PointerEvent): typeof this._plus {
     const el = e
@@ -2630,6 +3945,22 @@ export class GlassStudio extends LitElement {
       .find((n) => n instanceof HTMLElement && n.dataset?.path && this.renderRoot.contains(n) && !n.classList.contains("wclone")) as HTMLElement | undefined;
     if (!el) return undefined;
     const path = JSON.parse(el.dataset.path!) as Path;
+    // a sidebar's: between the rows of a group, at a row's edge along its list (no new row / column)
+    if (this._sbCardOf(path) || path[path.length - 1] === "__sidebar") {
+      const last = path[path.length - 1];
+      if (last === "__sidebar" || last === "__panel") return undefined;
+      if (typeof last !== "number") {
+        const rects: (DOMRect | undefined)[] = [];
+        for (const b of el.querySelectorAll<HTMLElement>("[data-path]")) {
+          const p = JSON.parse(b.dataset.path!) as Path;
+          if (p[p.length - 2] === last && !b.classList.contains("wclone")) rects[p[p.length - 1] as number] = b.getBoundingClientRect();
+        }
+        rects.length = ((get(this._config, path) ?? []) as unknown[]).length;
+        return this._gapPlus(e, path, rects, SB_ACROSS.includes(String(last)) ? "grid" : "column", () => el.getBoundingClientRect());
+      }
+      const g = this._edgeAt(e, { el, path }, el.getBoundingClientRect());
+      return g && !g.group ? g : undefined;
+    }
     const isArea = el.classList.contains("warea");
     const node = isArea ? undefined : (get(this._config, path) as Cfg);
     const k = node && kids(node);
@@ -2693,6 +4024,22 @@ export class GlassStudio extends LitElement {
     if (!el || within(JSON.parse(el.dataset.path!), from)) return undefined;
     const path = JSON.parse(el.dataset.path!) as Path;
     const r = el.getBoundingClientRect();
+    if (this._sbCardOf(from)) {
+      const list = from.slice(0, -1);
+      const last = path[path.length - 1];
+      if (typeof last !== "number") {
+        const card = list.slice(0, -1);
+        const name = String(list[list.length - 1]);
+        const group = name === "numbers" && ((get(this._config, [...card, "selects"]) ?? []) as unknown[]).length ? "selects" : name;
+        if (!same(path, [...card, group])) return undefined;
+        return { list, i: ((get(this._config, list) ?? []) as unknown[]).length, into: this._box(r), label: `${t("Into")} ${this._sbLabel(path)}` };
+      }
+      if (!same(path.slice(0, -1), list)) return undefined;
+      const across = this._parentLayout(path) === "row";
+      const after = across ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
+      const line = across ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+      return { list, i: after ? last + 1 : last, line, label: `${t(after ? "After" : "Before")} ${this._sbLabel(path)}` };
+    }
     const isArea = el.classList.contains("warea");
     const node = isArea ? undefined : (get(this._config, path) as Cfg);
     const k = node && kids(node);
@@ -2853,7 +4200,15 @@ export class GlassStudio extends LitElement {
 
   /** What the YAML editor can show for the picked node: the card itself and the panel it is in. */
   private _yamlScopes(): { card?: Path; panel?: Path } {
-    const sel = this._sel;
+    let sel = this._sel;
+    // in a sidebar: its card on top (an appliance's `panel`), a row as it is – the rest is its card's
+    const side = this._sbCardOf(sel);
+    if (side) {
+      const last = sel[sel.length - 1];
+      const hc = get(this._config, side) as Cfg | undefined;
+      const row = typeof last === "number" ? get(this._config, sel) : undefined;
+      sel = last === "__panel" && hc?.panel ? [...side, "panel"] : row && typeof row === "object" ? sel : this._sbOwner(side);
+    }
     const node = sel.length ? get(this._config, sel) : undefined;
     const card = node && typeof node === "object" && !Array.isArray(node) ? sel : undefined;
     let panel: Path | undefined;
@@ -2883,7 +4238,8 @@ export class GlassStudio extends LitElement {
     const apply = (v: unknown) => {
       clearTimeout(this._yamlTimer);
       this._yamlTimer = window.setTimeout(() => {
-        if (!v || typeof v !== "object" || Array.isArray(v) || (path.length && !(v as Cfg).type)) return void (this._yamlErr = true);
+        // a card keeps its type; a sidebar's row has none
+        if (!v || typeof v !== "object" || Array.isArray(v) || (path.length && !(v as Cfg).type && (node as Cfg)?.type)) return void (this._yamlErr = true);
         this._yamlShown = JSON.stringify(v);
         this._set(path.length ? this._with(path, v as Cfg) : __sources ? { ...(v as Cfg), __sources } : (v as Cfg));
       }, 350);
@@ -2941,6 +4297,8 @@ export class GlassStudio extends LitElement {
         ${this._dashEditor}`;
     }
     this._dashEditor = undefined;
+    // a whole card in a sidebar: its settings as any card's
+    if (this._sbCardOf(sel) && !(typeof sel[sel.length - 1] === "number" && SB_CARDS.includes(String(sel[sel.length - 2])))) return this._sbInspector(sel);
     const node = get(this._config, sel);
     // an area: its cards and adding one
     if (Array.isArray(node) || node === undefined) {
@@ -3436,6 +4794,7 @@ export class GlassStudio extends LitElement {
   override connectedCallback() {
     super.connectedCallback();
     window.addEventListener("glass-clipboard", this._onClip);
+    this.addEventListener("glass-edit-sidebar", this._onEditSidebar);
     window.addEventListener("glass-lang", this._onLang);
     window.addEventListener("pointermove", this._onWinMove);
     window.addEventListener("pointerup", this._onWinUp);
@@ -3453,8 +4812,39 @@ export class GlassStudio extends LitElement {
   private _unRooms?: () => void;
   private _unPages?: () => void;
 
+  /** Shift + the wheel: the stage scrolls sideways (a preview wider than the stage), whatever is under the pointer. */
+  private _wheelSideways = {
+    handleEvent: (e: WheelEvent) => {
+      if (!e.shiftKey || e.ctrlKey || e.metaKey) return;
+      const stage = e.currentTarget as HTMLElement;
+      if (stage.scrollWidth <= stage.clientWidth) return;
+      // a mouse wheel gives deltaY (macOS may already turn it into deltaX)
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!d) return;
+      e.preventDefault();
+      stage.scrollLeft += e.deltaMode === 1 ? d * 16 : d;
+    },
+    passive: false,
+  };
+
+  /**
+   * Animations on or off in the preview: off holds code-driven motion (entrances, visualizer,
+   * dock…) and stops CSS animations and transitions in every shadow root of the preview –
+   * swept again every second for cards rendered since.
+   */
+  private _applyAnim() {
+    const off = this.isConnected && !this._anim;
+    setStill(off);
+    clearInterval(this._stillTimer);
+    this._stillTimer = undefined;
+    const root = this._dash;
+    if (root) stillTree(root, off);
+    if (off) this._stillTimer = window.setInterval(() => this._dash && stillTree(this._dash, true), 1000);
+  }
+
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._applyAnim();
     window.removeEventListener("glass-clipboard", this._onClip);
     window.removeEventListener("glass-lang", this._onLang);
     window.removeEventListener("pointermove", this._onWinMove);
@@ -3501,6 +4891,44 @@ export class GlassStudio extends LitElement {
 
   /** Outside HA's card dialog its card editor isn't loaded: a glass card's own editor instead. */
   private _own?: { type: string; el: EditorEl };
+
+  /** The settings of a glass card that shape its own sidebar (Air's sensors, a light's scenes), for that part of it. */
+  private _ownSb?: { type: string; el: EditorEl; owner: Path };
+  private _ownSidebarEditor(owner: Path) {
+    const card = get(this._config, owner) as Cfg | undefined;
+    const tag = String(card?.type ?? "").replace(/^custom:/, "");
+    const cls = customElements.get(tag) as unknown as { getConfigElement?: () => EditorEl } | undefined;
+    if (!card || !cls?.getConfigElement) return nothing;
+    if (this._ownSb?.type !== tag) {
+      const el = cls.getConfigElement();
+      el.addEventListener("config-changed", (e: Event) => {
+        e.stopPropagation();
+        const c = (e as CustomEvent).detail?.config;
+        const at = this._ownSb!.owner;
+        const cur = get(this._config, at) as Cfg | undefined;
+        if (c && cur && JSON.stringify(c) !== JSON.stringify(cur)) this._set(this._with(at, { type: cur.type, ...c }));
+      });
+      this._ownSb = { type: tag, el, owner };
+    }
+    this._ownSb.owner = owner;
+    // the card's whole editor, as on the dashboard – what shapes this part of its sidebar first and open
+    const el = this._ownSb.el as EditorEl & { spec?: { sidebarSections?: string[] }; firstSections?: string[]; inSidebar?: boolean; requestUpdate?: () => void };
+    const first = el.spec?.sidebarSections ?? [];
+    if (el.firstSections !== first) el.firstSections = first;
+    // a card of its own in the sidebar (an appliance's `panel`): no sidebar of its own to offer
+    const inSb = owner[owner.length - 1] === "panel";
+    if (el.inSidebar !== inSb) {
+      el.inSidebar = inSb;
+      el.requestUpdate?.();
+    }
+    el.hass = this._cardHass;
+    el.lovelace = this.lovelace;
+    if ((el as any)._studioCfg !== card) {
+      (el as any)._studioCfg = card;
+      el.setConfig(card);
+    }
+    return html`<div class="pane-title sub">${t("The card's settings")}</div>${el}`;
+  }
   private _ownEditor(card: Cfg, sel: Path) {
     const tag = String(card.type ?? "").replace(/^custom:/, "");
     const cls = customElements.get(tag) as unknown as { getConfigElement?: () => EditorEl } | undefined;
@@ -3518,11 +4946,16 @@ export class GlassStudio extends LitElement {
     const el = this._own.el;
     el.hass = this._cardHass;
     el.lovelace = this.lovelace;
+    // a card inside a sidebar opens no sidebar of its own
+    const inSidebar = sel.includes("sidebar_cards") || sel.some((p, i) => p === "sidebar" && sel[i + 1] === "cards");
+    if ((el as any).inSidebar !== inSidebar) {
+      (el as any).inSidebar = inSidebar;
+      (el as any).requestUpdate?.();
+    }
     if ((el as any)._studioCfg !== card) {
       (el as any)._studioCfg = card;
       el.setConfig(card);
     }
-    void sel;
     return el;
   }
 
@@ -3548,6 +4981,13 @@ export class GlassStudio extends LitElement {
           <button class=${this._wire ? "on" : ""} @click=${() => this._setWire(true)}><ha-icon .icon=${"mdi:view-quilt-outline"}></ha-icon>${t("Schematic")}</button>
         </span>
         <span class="grow"></span>
+        <button
+          class="icon"
+          title=${t(this.studioTheme === "dark" ? "Studio: dark" : this.studioTheme === "light" ? "Studio: light" : "Studio: as Home Assistant")}
+          @click=${() => this._cycleTheme()}
+        >
+          <ha-icon .icon=${this.studioTheme === "dark" ? "mdi:weather-night" : this.studioTheme === "light" ? "mdi:white-balance-sunny" : "mdi:theme-light-dark"}></ha-icon>
+        </button>
         <label class="lang" title=${t("Language of the studio – the cards follow your HA profile")}>
           <ha-icon .icon=${"mdi:translate"}></ha-icon>
           <select @change=${(e: Event) => setEditorLang((e.target as HTMLSelectElement).value)}>
@@ -3648,6 +5088,7 @@ export class GlassStudio extends LitElement {
           @pointerenter=${() => ((this._overStage = true), this._panCheck())}
           @pointerleave=${() => (this._overStage = false)}
           @scroll=${() => this._panCheck()}
+          @wheel=${this._wheelSideways}
         >
           ${this._wire ? nothing : html`<div class="stage-bar">
           ${this._sizeBar()}
@@ -3679,6 +5120,21 @@ export class GlassStudio extends LitElement {
                 }}
               />${t("Background")}
             </label>
+            <label class="fast" title=${t("Off: the preview holds still – no animations or transitions")}>
+              <input
+                type="checkbox"
+                .checked=${this._anim}
+                @change=${(e: Event) => {
+                  this._anim = (e.target as HTMLInputElement).checked;
+                  try {
+                    localStorage.setItem("glass-studio-anim", this._anim ? "1" : "0");
+                  } catch {
+                    /* private mode */
+                  }
+                  this._applyAnim();
+                }}
+              />${t("Animations")}
+            </label>
             <button
               class="icon ${this._pvDark === undefined ? "" : "on"}"
               title=${t(this._pvDark === undefined ? "Day / night: by the appearance setting" : this._pvDark ? "Preview at night" : "Preview by day")}
@@ -3690,30 +5146,30 @@ export class GlassStudio extends LitElement {
           <div class="stage-inner"></div>
           ${this._wire ? this._wireView() : nothing}
           ${this._selBox && !this._wire
-            ? html`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px"></div>`
+            ? html`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px;${this._underCover(this._selBox, this._sel)}"></div>`
             : nothing}
-          ${this._hover ? html`<div class="hover" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px"></div>` : nothing}
+          ${this._hover ? html`<div class="hover" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px;${this._underCover(this._hover, this._hoverPath)}"></div>` : nothing}
           ${this._target?.into ? html`<div class="into" style="left:${this._target.into.x}px;top:${this._target.into.y}px;width:${this._target.into.w}px;height:${this._target.into.h}px"></div>` : nothing}
           ${this._target?.line ? html`<div class="line" style="left:${this._target.line.x}px;top:${this._target.line.y}px;width:${this._target.line.w}px;height:${this._target.line.h}px"></div>` : nothing}
-          ${this._hover && this._hoverPath && !this._pdrag && !this._del
+          ${this._hover && this._hoverPath && !this._pdrag && !this._del && this._toolsRight(this._hover, this._hoverPath) !== undefined && this._actions(this._hoverPath).some((a) => a.danger)
             ? html`<button
                 class="trash"
-                style="left:${this._hover.x + this._hover.w - 40}px;top:${this._hover.y + 8}px"
+                style="left:${this._toolsRight(this._hover, this._hoverPath)! - 40}px;top:${this._toolsTop(this._hover)}px"
                 title=${t("Remove")}
                 @click=${() => {
                   const path = this._hoverPath!;
                   const c = get(this._config, path) as Cfg;
-                  const d = describeCard(c);
-                  this._del = { path, x: this._hover!.x + this._hover!.w - 20, y: this._hover!.y + 44, label: c.name ? String(c.name) : d.title };
+                  const label = this._sbCardOf(path) ? this._sbLabel(path) : c.name ? String(c.name) : describeCard(c).title;
+                  this._del = { path, x: this._toolsRight(this._hover!, path)! - 20, y: this._toolsTop(this._hover!) + 36, label };
                 }}
               >
                 <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
               </button>
-              <span class="pvmenu" style="left:${this._hover.x + this._hover.w - 76}px;top:${this._hover.y + 8}px">${this._menuBtn(this._hoverPath)}</span>`
+              <span class="pvmenu" style="left:${this._toolsRight(this._hover, this._hoverPath)! - 76}px;top:${this._toolsTop(this._hover)}px">${this._menuBtn(this._hoverPath)}</span>`
             : nothing}
           ${this._del
-            ? html`<div class="confirm" style="left:${this._del.x}px;top:${this._del.y}px">
-                <div>${t("Remove the card")} <b>${this._del.label}</b>?</div>
+            ? html`<div class="confirm" style="left:${Math.max(this._del.x, ((this.renderRoot.querySelector(".stage") as HTMLElement | null)?.scrollLeft ?? 0) + 276)}px;top:${this._del.y}px">
+                <div>${t(this._sbCardOf(this._del.path) ? (typeof this._del.path[this._del.path.length - 1] === "number" ? "Remove the row" : "Remove the group") : "Remove the card")} <b>${this._del.label}</b>?</div>
                 <div class="confirm-row">
                   <button class="link" @click=${() => (this._del = undefined)}>${t("Cancel")}</button>
                   <button
@@ -3723,8 +5179,10 @@ export class GlassStudio extends LitElement {
                       this._del = undefined;
                       this._hover = undefined;
                       this._hoverPath = undefined;
-                      this._set(this._with(path, undefined));
-                      if (within(this._sel, path)) this._sel = path.slice(0, -1);
+                      const side = this._sbCardOf(path);
+                      if (side && typeof path[path.length - 1] !== "number") this._sbRemoveGroup(side, String(path[path.length - 1]));
+                      else this._set(this._with(path, undefined));
+                      if (within(this._sel, path)) this._sel = side && typeof path[path.length - 1] !== "number" ? [...side, "__sidebar"] : path.slice(0, -1);
                     }}
                   >
                     ${t("Remove")}
@@ -3732,11 +5190,11 @@ export class GlassStudio extends LitElement {
                 </div>
               </div>`
             : nothing}
-          ${this._plus && !this._pdrag
+          ${this._plus && !this._pdrag && !this._coverHides(this._plus.x, this._plus.y, this._plus.list)
             ? html`<button
                 class="plus"
                 style="left:${this._plus.x}px;top:${this._plus.y}px"
-                title=${t(this._plus.group ? (this._plus.group.layout === "row" ? "Add a card beside (new row)" : "Add a card above / below (new column)") : this._plus.below ? "Add a card below" : "Add a card here")}
+                title=${t(this._sbCardOf([...this._plus.list, 0]) ? "Add a row here" : this._plus.group ? (this._plus.group.layout === "row" ? "Add a card beside (new row)" : "Add a card above / below (new column)") : this._plus.below ? "Add a card below" : "Add a card here")}
                 @click=${() => (this._addAt = this._plus)}
               >
                 <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -3745,17 +5203,19 @@ export class GlassStudio extends LitElement {
           ${this._addAt
             ? html`<div class="add-pop" style="left:${this._addAt.x}px;top:${this._addAt.y + 22}px" @pointerdown=${(e: Event) => e.stopPropagation()}>
                 <div class="add-head">
-                  <b>${t("Add a card here")}</b>
+                  <b>${t(this._sbCardOf([...this._addAt.list, 0]) ? (this._addAt.i < 0 ? "+ Add to the sidebar" : "Add a row here") : "Add a card here")}</b>
                   <button class="icon" title=${t("Close")} @click=${() => (this._addAt = undefined)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
                 </div>
-                ${this._paste(this._addAt.list, this._addAt.i)}
+                ${this._sbCardOf([...this._addAt.list, 0])
+                  ? this._sbChoices(this._addAt)
+                  : html`${this._paste(this._addAt.list, this._addAt.i)}
                 ${this._choices((card) => {
                   const at = this._addAt!;
                   this._addAt = undefined;
                   this._plus = undefined;
                   if (at.group) this._groupAdd(at.group, card);
                   else this._insert(at.list, card, at.i);
-                })}
+                })}`}
               </div>`
             : nothing}
           ${this._pdrag ? html`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : nothing}
@@ -3785,6 +5245,179 @@ export class GlassStudio extends LitElement {
   }
 
   static override styles = css`
+    /* the studio's own light / dark (studioTheme): Home Assistant's colours set anew for all inside it –
+       its panes, the card editors, HA's fields. The dashboard previewed keeps its own day / night. */
+    :host([studio-theme="dark"]) {
+      color-scheme: dark;
+      --primary-background-color: #111318;
+      --secondary-background-color: #1b1e25;
+      --card-background-color: #1c1f26;
+      --ha-card-background: #1c1f26;
+      --app-header-background-color: #181b21;
+      --app-header-text-color: #e6e8ec;
+      --sidebar-background-color: #181b21;
+      --primary-text-color: #e6e8ec;
+      --secondary-text-color: #9aa1ad;
+      --disabled-text-color: #6b717c;
+      --text-primary-color: #fff;
+      --divider-color: rgba(255, 255, 255, 0.12);
+      --outline-color: rgba(255, 255, 255, 0.18);
+      --clear-background-color: #111318;
+      --input-fill-color: #23272f;
+      --input-ink-color: #e6e8ec;
+      --input-label-ink-color: #9aa1ad;
+      --input-idle-line-color: rgba(255, 255, 255, 0.3);
+      --input-hover-line-color: rgba(255, 255, 255, 0.5);
+      --input-disabled-fill-color: #1b1e25;
+      --input-dropdown-icon-color: #9aa1ad;
+      --code-editor-background-color: #15171c;
+      --codemirror-keyword: #c792ea;
+      --codemirror-string: #c3e88d;
+      --codemirror-number: #f78c6c;
+      --codemirror-property: #82aaff;
+      --codemirror-comment: #6b717c;
+      --mdc-theme-surface: #1c1f26;
+      --mdc-theme-background: #111318;
+      --mdc-theme-on-surface: #e6e8ec;
+      --mdc-theme-text-primary-on-background: #e6e8ec;
+      --mdc-theme-text-secondary-on-background: #9aa1ad;
+      --mdc-text-field-fill-color: #23272f;
+      --mdc-text-field-ink-color: #e6e8ec;
+      --mdc-text-field-label-ink-color: #9aa1ad;
+      --mdc-text-field-idle-line-color: rgba(255, 255, 255, 0.3);
+      --mdc-text-field-hover-line-color: rgba(255, 255, 255, 0.5);
+      --mdc-text-field-disabled-fill-color: #1b1e25;
+      --mdc-select-fill-color: #23272f;
+      --mdc-select-ink-color: #e6e8ec;
+      --mdc-select-label-ink-color: #9aa1ad;
+      --mdc-select-idle-line-color: rgba(255, 255, 255, 0.3);
+      --mdc-select-dropdown-icon-color: #9aa1ad;
+      --mdc-checkbox-unchecked-color: #9aa1ad;
+      --mdc-radio-unchecked-color: #9aa1ad;
+      --mdc-ripple-color: #fff;
+      --mdc-dialog-content-ink-color: #e6e8ec;
+      --ha-color-fill-neutral-quiet-resting: #23272f;
+      --ha-color-border-neutral-quiet: rgba(255, 255, 255, 0.18);
+      --ha-color-text-primary: #e6e8ec;
+      --ha-color-text-secondary: #9aa1ad;
+      --ha-color-surface-default: #1c1f26;
+      --ha-color-surface-low: #15171c;
+      --switch-unchecked-button-color: #9aa1ad;
+      --switch-unchecked-track-color: #6b717c;
+      --ha-color-form-background: #23272f;
+      --ha-color-form-background-hover: #2a2f38;
+      --ha-color-form-background-disabled: #1b1e25;
+      --ha-color-fill-neutral-quiet-hover: #2a2f38;
+      --ha-color-fill-neutral-quiet-active: #23272f;
+      --ha-color-fill-neutral-normal-resting: #2a2f38;
+      --ha-color-fill-neutral-normal-hover: #343a45;
+      --ha-color-fill-neutral-normal-active: #2a2f38;
+      --ha-color-border-neutral-normal: rgba(255, 255, 255, 0.3);
+      --ha-color-on-neutral-quiet: #9aa1ad;
+      --ha-color-on-neutral-normal: #c0c5cd;
+      --ha-color-surface-lower: #111318;
+      --ha-color-on-surface-default: #e6e8ec;
+      /* HA's warning / error / success boxes (an unknown entity in a picker): dark fills, light ink */
+      --ha-color-fill-warning-quiet-resting: #3a2a14;
+      --ha-color-fill-warning-quiet-hover: #45321a;
+      --ha-color-fill-warning-normal-resting: #4a3418;
+      --ha-color-on-warning-quiet: #ffb15c;
+      --ha-color-on-warning-normal: #ffc285;
+      --ha-color-fill-danger-quiet-resting: #3b1d20;
+      --ha-color-fill-danger-quiet-hover: #472328;
+      --ha-color-fill-danger-normal-resting: #4a2226;
+      --ha-color-on-danger-quiet: #ff8a94;
+      --ha-color-on-danger-normal: #ffa3ab;
+      --ha-color-fill-success-quiet-resting: #16301f;
+      --ha-color-on-success-quiet: #6fd68e;
+      --ha-color-on-success-normal: #8fe3a7;
+      --ha-color-fill-primary-quiet-resting: #1a2a3f;
+      --ha-color-on-primary-quiet: #8ab8ff;
+      --wa-color-brand-fill-quiet: #1d3a4a;
+      --wa-color-neutral-fill-quiet: #2a2f38;
+      --wa-color-neutral-fill-normal: #343a45;
+      --wa-color-neutral-border-quiet: rgba(255, 255, 255, 0.12);
+      --wa-color-neutral-border-normal: rgba(255, 255, 255, 0.3);
+      --wa-color-neutral-on-quiet: #9aa1ad;
+      --wa-color-neutral-on-normal: #c0c5cd;
+      --wa-color-text-quiet: #9aa1ad;
+      --wa-color-text-normal: #e6e8ec;
+      --wa-color-surface-default: #1c1f26;
+      --wa-color-surface-raised: #23272f;
+      --wa-color-surface-border: rgba(255, 255, 255, 0.12);
+      --wa-form-control-background-color: #1c1f26;
+      --wa-form-control-border-color: rgba(255, 255, 255, 0.15);
+      --wa-form-control-value-color: #e6e8ec;
+      --wa-form-control-placeholder-color: #9aa1ad;
+      --state-icon-color: #9aa1ad;
+    }
+    :host([studio-theme="light"]) {
+      /* HA's warning / error boxes as by day, with HA itself at night too */
+      --ha-color-fill-warning-quiet-resting: #fff0e4;
+      --ha-color-fill-warning-normal-resting: #ffe0c8;
+      --ha-color-on-warning-quiet: #c94e00;
+      --ha-color-on-warning-normal: #9d3800;
+      --ha-color-fill-danger-quiet-resting: #fff0ef;
+      --ha-color-on-danger-quiet: #dc3146;
+      color-scheme: light;
+      --primary-background-color: #f5f5f5;
+      --secondary-background-color: #e5e5e5;
+      --card-background-color: #fff;
+      --ha-card-background: #fff;
+      --app-header-background-color: #fff;
+      --app-header-text-color: #212121;
+      --sidebar-background-color: #fff;
+      --primary-text-color: #212121;
+      --secondary-text-color: #727272;
+      --disabled-text-color: #bdbdbd;
+      --divider-color: rgba(0, 0, 0, 0.12);
+      --outline-color: rgba(0, 0, 0, 0.18);
+      --clear-background-color: #fff;
+      --input-fill-color: #f5f5f5;
+      --input-ink-color: #212121;
+      --input-label-ink-color: #727272;
+      --code-editor-background-color: #fafafa;
+      --mdc-theme-surface: #fff;
+      --mdc-theme-background: #f5f5f5;
+      --mdc-theme-on-surface: #212121;
+      --mdc-theme-text-primary-on-background: #212121;
+      --mdc-text-field-fill-color: #f5f5f5;
+      --mdc-text-field-ink-color: #212121;
+      --mdc-text-field-label-ink-color: #727272;
+      --mdc-select-fill-color: #f5f5f5;
+      --mdc-select-ink-color: #212121;
+      --mdc-select-label-ink-color: #727272;
+      --ha-color-text-primary: #212121;
+      --ha-color-text-secondary: #727272;
+      --ha-color-surface-default: #fff;
+      --ha-color-form-background: #f3f3f3;
+      --ha-color-form-background-hover: #e6e6e6;
+      --ha-color-form-background-disabled: #ccc;
+      --ha-color-fill-neutral-quiet-resting: #f3f3f3;
+      --ha-color-fill-neutral-quiet-hover: #e6e6e6;
+      --ha-color-fill-neutral-normal-resting: #e6e6e6;
+      --ha-color-border-neutral-quiet: #e6e6e6;
+      --ha-color-on-neutral-quiet: #7a7a7a;
+      --ha-color-on-neutral-normal: #5e5e5e;
+      --ha-color-surface-low: #f3f3f3;
+      --ha-color-surface-lower: #e6e6e6;
+      --ha-color-on-surface-default: #141414;
+      --wa-color-brand-fill-quiet: #dff3fc;
+      --wa-color-neutral-fill-quiet: #e6e6e6;
+      --wa-color-neutral-fill-normal: #e6e6e6;
+      --wa-color-neutral-border-quiet: #e6e6e6;
+      --wa-color-neutral-on-quiet: #7a7a7a;
+      --wa-color-neutral-on-normal: #5e5e5e;
+      --wa-color-text-quiet: #5e5e5e;
+      --wa-color-text-normal: #141414;
+      --wa-color-surface-default: #fff;
+      --wa-color-surface-raised: #fff;
+      --wa-color-surface-border: #e6e6e6;
+      --wa-form-control-background-color: #fff;
+      --wa-form-control-border-color: #e6e6e6;
+      --wa-form-control-value-color: #141414;
+      --wa-form-control-placeholder-color: #5e5e5e;
+    }
     :host {
       position: fixed;
       inset: 0;
@@ -4172,6 +5805,9 @@ export class GlassStudio extends LitElement {
     .stage-bar .grow {
       flex: 1;
     }
+    .stage-bar .fast {
+      margin: 0 2px;
+    }
     .stage-inner {
       max-width: 100%;
       margin: 0 auto;
@@ -4522,6 +6158,158 @@ export class GlassStudio extends LitElement {
     .node.group.page b {
       font-weight: 500;
     }
+    /* a card's sidebar in the tree: its rows under it */
+    .node .badge.warn {
+      color: var(--warning-color, #c77700);
+      background: color-mix(in srgb, var(--warning-color, #ffa600) 16%, transparent);
+    }
+    .node.sbrow:hover .rowtools {
+      display: flex;
+    }
+    .hint.warn {
+      color: var(--warning-color, #c77700);
+    }
+    .pane-title.sub {
+      font-size: 13px;
+      margin-top: 14px;
+    }
+    /* the sidebar's settings: sections as a panel's (what is in it, window, layout, appearance) */
+    .sbsec {
+      display: block;
+      margin: 10px 0 0;
+      --expansion-panel-summary-padding: 0 12px;
+      --ha-card-border-radius: 12px;
+    }
+    .sbsec ha-icon[slot="leading-icon"] {
+      --mdc-icon-size: 20px;
+      color: var(--secondary-text-color);
+    }
+    .sbsec-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 0 8px;
+    }
+    .sbsec-body > .pane-title.sub {
+      margin-top: 8px;
+    }
+    .sblevel {
+      display: block;
+      margin: 0 0 10px;
+      --expansion-panel-summary-padding: 0 12px;
+    }
+    /* the sidebar's tabs, as a card's editor's */
+    .sbtabs {
+      display: flex;
+      gap: 4px;
+      margin: 12px 0 14px;
+      border-bottom: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      overflow-x: auto;
+    }
+    .sbtab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: none;
+      color: var(--secondary-text-color);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sbtab ha-icon {
+      --mdc-icon-size: 18px;
+    }
+    .sbtab.on {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+    .sblevel .hint {
+      margin: 4px 0 8px;
+    }
+    .sbwide {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .sbgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .sbgrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--divider-color);
+      border-radius: 10px;
+      background: none;
+      color: var(--primary-text-color);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sbgrow span:first-of-type {
+      flex: 1;
+    }
+    .sbgrow:hover {
+      background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    }
+    .sbpicks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .sbpick {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 8px;
+      align-items: center;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--divider-color);
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .sbpick:hover {
+      border-color: var(--primary-color);
+    }
+    .sbpick small {
+      grid-column: 1 / -1;
+      opacity: 0.65;
+      font-size: 11.5px;
+    }
+    .sbnear {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .sbchip {
+      border: 1px solid var(--divider-color);
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .sbchip:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
     .node .rowtools {
       position: absolute;
       right: 4px;
@@ -4556,6 +6344,37 @@ export class GlassStudio extends LitElement {
     .menubtn.warn:hover {
       background: rgba(219, 68, 55, 0.12);
       color: var(--error-color, #db4437);
+    }
+    .sbparts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 6px 0 4px;
+    }
+    .sbpart {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--outline-color);
+      cursor: pointer;
+    }
+    .sbpart.on {
+      border-color: var(--primary-color);
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+    }
+    .sbpart .label {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .sbpart .label small {
+      opacity: 0.65;
+    }
+    .sbpart .menubtn-sp {
+      width: 28px;
     }
     .pvmenu {
       position: absolute;
@@ -4898,6 +6717,31 @@ export class GlassStudio extends LitElement {
     }
     .pane-title .del {
       color: var(--error-color, #db4437);
+    }
+    /* the YAML pane's card / panel / dashboard switch: text buttons, shortened when the pane is narrow */
+    .pane-title .seg {
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: 13px;
+    }
+    .pane-title .seg button {
+      display: block;
+      width: auto;
+      height: auto;
+      min-width: 0;
+      max-width: 140px;
+      padding: 5px 12px;
+      border-radius: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pane-title .seg button.on {
+      background: var(--primary-color);
+      color: var(--text-primary-color, #fff);
+    }
+    .pane-title .seg button:disabled {
+      opacity: 0.4;
     }
     .hint {
       color: var(--secondary-text-color);

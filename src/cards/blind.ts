@@ -150,6 +150,8 @@ const blindGlyph = (pos: number) => svg`<svg class="glyph" viewBox="0 0 24 24" a
 const slats = (deg: number) => svg`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${slatsPath(deg)}></path></svg>`;
 
 class GlassBlind extends GlassElement<BlindConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   constructor() {
     super();
     // the card's own glass (glass: liquid / light): the WebGL glass over it, as every card's

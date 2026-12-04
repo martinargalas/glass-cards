@@ -158,6 +158,8 @@ const val = (st?: HassEntity) =>
     : undefined;
 
 class GlassNow extends GlassElement<NowConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = NOW_PARTS;
   constructor() {
     super();

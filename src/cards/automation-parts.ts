@@ -509,6 +509,8 @@ const SHADE: Record<string, string> = {
 };
 
 class GlassSunShading extends GlassElement<SunShadingConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override wrapTile = true;
   static override parts = AUTOMATION_PARTS;
   static getConfigElement() {

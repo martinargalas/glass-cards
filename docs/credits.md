@@ -1,8 +1,9 @@
 # Credits
 
 Glass Cards are built on other people's work, and the demo and this site use more of it.
-What isn't Glass Cards' own is listed here, with the people who made it. Each card that
-uses one of these also shows it in its editor, in the **Credits** tab.
+What isn't Glass Cards' own is listed here, with the people who made it. A card that needs
+or wraps one of these (Bubble Card, apexcharts-card, WebRTC Camera) also names it in its
+editor, in the **Credits** tab; the ideas taken from other cards are listed here only.
 
 ## Cards by others
 

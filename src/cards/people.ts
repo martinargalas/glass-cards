@@ -58,6 +58,8 @@ function batteryIcon(level: number, charging: boolean): string {
 }
 
 class GlassPeople extends GlassElement<PeopleConfig> {
+  /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
+  static override sidebarCapable = true;
   static override parts = PEOPLE_PARTS;
   constructor() {
     super();

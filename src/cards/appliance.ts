@@ -3,7 +3,12 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
-import { registerCard } from "../core/registry";
+import { createCard, registerCard } from "../core/registry";
+import { openSheet } from "../core/sheet";
+import { machineOf, panelWithLists, sidebarOf, sidebarShows, type Machine, type MachineConfig } from "../core/machines";
+// a machine's side panels (its programs, its espresso settings)
+import "./program-panel";
+import "./espresso-panel";
 import { makeEditor } from "../editor/editor";
 import { applianceSpec } from "../editor/specs";
 import { control, liquidBar, surface } from "../core/styles";
@@ -14,6 +19,7 @@ import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from 
 import { isDark } from "../core/settings";
 import { getSelected, onSelected, setDefault, setSelected } from "../core/select";
 import { WASHER_STAGES, stageName, washerEntities, washerPhase, washerState, type WasherPhase } from "../core/washer";
+import { sidebarWindow } from "../core/card-sidebar";
 
 /**
  * An appliance as a light bar: a liquid glass bar (icon, name and state with
@@ -63,6 +69,7 @@ interface Stage {
 }
 
 interface ApplianceItem {
+  /** required – unless the machine is named by `home_connect` / `la_marzocco` */
   entity: string;
   /** washer: the states that mean each phase, for an integration whose states aren't known (see core/washer) */
   run_states?: string[];
@@ -70,8 +77,8 @@ interface ApplianceItem {
   done_states?: string[];
   /** washer: a power sensor as `entity` – running above this many W (default 5) */
   run_above?: number;
-  /** default: from the entity's domain (vacuum, lawn_mower, else a washer) */
-  kind?: "vacuum" | "mower" | "washer";
+  /** default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots */
+  kind?: "vacuum" | "mower" | "washer" | "coffee" | "dishwasher" | "dryer" | "computer" | "purifier" | "speaker";
   name?: string;
   icon?: string;
   battery?: string;
@@ -96,7 +103,24 @@ interface ApplianceItem {
   hold_action?: ActionConfig;
 }
 
-interface ApplianceConfig extends BaseCardConfig, ApplianceItem {
+interface ApplianceConfig extends BaseCardConfig, ApplianceItem, Omit<MachineConfig, keyof ApplianceItem> {
+  /** how it looks: bar (default – a bar of glass, its drawer under it) or tile (a tile with its picture and a side
+   *  panel; the tile's own look options – size, image, effect, progress_style… – apply) */
+  view?: "bar" | "tile";
+  /** a Home Connect appliance (a Bosch / Siemens / Neff dishwasher or coffee machine): the prefix its entities share or
+   *  any of them – the rest is found; its panel: custom:glass-program-panel */
+  home_connect?: string;
+  /** a La Marzocco espresso machine (Linea Mini / Micra, GS3): its power switch or the prefix its entities share – its
+   *  panel: custom:glass-espresso-panel */
+  la_marzocco?: string;
+  /** la_marzocco: the shot's target in seconds – the bar (or the ring) full (default 30) */
+  shot_time?: number;
+  /** lists: the sidebar is exactly its lists (pills, switches, numbers…) – Glass Studio lays them out from the kind's template, each row filled from the device's entities; left out: the kind's own sidebar */
+  sidebar?: "lists";
+  /** sidebar: lists – a Home Connect appliance's programs, their options and start, on top (`home_connect`: any of its entities) */
+  programs?: { name?: string; icon?: string; home_connect: string }[];
+  /** view tile: anything else a glass-tile takes (size, image, image_mode, effect, progress_style, panel…) */
+  [tileOption: string]: unknown;
   select_group?: string;
   /** its `select` is the group's pick until one is tapped */
   picked_first?: boolean;
@@ -124,6 +148,16 @@ interface ApplianceConfig extends BaseCardConfig, ApplianceItem {
 }
 
 const has = (v?: string) => !!v && v !== "none";
+
+/** the appliance's own options – not handed to its tile (view: tile) */
+const APPLIANCE_ONLY = [
+  "view", "home_connect", "la_marzocco", "shot_time", "kind", "charging", "machine", "power", "completion", "stages", "start", "pause", "resume",
+  "stop", "nudge", "select", "select_group", "picked_first", "room_names", "run_states", "pause_states", "done_states", "run_above", "active_color",
+  "picked_glass", "picked_color", "fill_color", "fill_style", "fill_strength", "icon_on_glass", "icon_background", "tray_glass", "tray_color",
+  "buttons_glass", "buttons_color", "current_glass", "current_color", "fonts", "icons",
+  // a machine's slots and its panel's extras
+  "air_quality", "filter", "brewing", "ready_at", "temperature", "target", "shot", "door", "alerts", "counters", "pills", "charts", "meters", "switches", "selects", "numbers", "buttons",
+];
 /** An element's own material (a colour alone tints the default one). */
 function part(m: Material | undefined, color: string | undefined, def: Material) {
   const use = m ?? (has(color) ? def : undefined);
@@ -174,12 +208,34 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   }
 
   protected override validateConfig(c: ApplianceConfig) {
-    if (!c.entity) throw new Error("`entity` is required");
+    if (!c.entity && !c.home_connect && !c.la_marzocco) throw new Error("`entity` is required");
     return c;
+  }
+
+  /** the machine it is (Home Connect, La Marzocco): its brain, for the bar and the tile alike */
+  private get _machine(): Machine | undefined {
+    return machineOf(this._hass, this._config);
+  }
+
+  /** the registry came: the machine's entities found by what they are – watched anew */
+  private _machineKey?: string;
+  protected override hassChanged(hass: HomeAssistant) {
+    const c = this._config;
+    if (!c) return;
+    const m = machineOf(hass, c);
+    if (!m?.known) return;
+    const key = JSON.stringify([m?.entity, m?.watch, m?.icon]);
+    if (this._machineKey !== undefined && key !== this._machineKey) this.setConfig(this._rawConfig!);
+    this._machineKey = key;
   }
 
   protected watchedEntities(c: ApplianceConfig) {
     const out = new Set<string>();
+    const m = machineOf(this._hass, c);
+    if (m) {
+      for (const id of [m.entity, ...m.watch]) if (id) out.add(id);
+      if (m.known) return out;
+    }
     for (const id of [c.entity, c.battery, c.progress, c.charging, c.machine, c.remaining, this._completionId(c)]) if (id) out.add(id);
     if (this._type(c) === "washer") washerEntities(c).forEach((id) => out.add(id));
     return out;
@@ -201,7 +257,8 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   }
 
   private _type(it: ApplianceItem): "vacuum" | "mower" | "washer" {
-    if (it.kind) return it.kind;
+    if (it.kind === "vacuum" || it.kind === "mower") return it.kind;
+    if (it.kind) return "washer";
     const d = it.entity.split(".")[0];
     return d === "lawn_mower" ? "mower" : d === "vacuum" ? "vacuum" : "washer";
   }
@@ -512,8 +569,120 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     const c = this._config;
     const hass = this._hass;
     if (!c || !hass) return nothing;
+    if (c.view === "tile") return this._tileView(c, hass);
     this.toggleAttribute("dark", isDark(this._hass, this));
-    return html`<div class="list ${this.tile}">${this._item(c, hass)}</div>`;
+    // a robot keeps its own bar (its drawer: mow, pause, nudge); a washer too
+    const m = this._machine;
+    const robot = this._type(c) !== "washer";
+    return html`<div class="list ${this.tile}">${m && !robot ? this._machineItem(c, m, hass) : this._item(c, hass)}</div>`;
+  }
+
+  /** view: tile – a glass-tile of its own, told what the machine does; the tile draws it */
+  private _tile?: HTMLElement & { hass?: HomeAssistant; machine?: Machine; setConfig(c: unknown): void };
+  private _tileCfg?: string;
+  private _tileView(c: ApplianceConfig, hass: HomeAssistant) {
+    const m = this._machine;
+    const rest: Record<string, unknown> = { ...c };
+    for (const k of APPLIANCE_ONLY) delete rest[k];
+    // a machine's run is its own (its progress, time left): the tile gets none of a plain device's
+    if (m && !m.plain) for (const k of ["progress", "remaining", "battery", "program"]) delete rest[k];
+    const cfg: Record<string, unknown> = {
+      ...(m?.tile ?? {}),
+      ...rest,
+      type: "custom:glass-tile",
+      entity: m?.entity ?? c.entity,
+      icon: c.icon ?? m?.icon,
+      // a purifier: the air it measures on the bar, unless the card says otherwise
+      ...(m?.plain && !c.value && c.air_quality ? { value: c.air_quality } : {}),
+      effect: c.effect ?? m?.effect,
+      ...(m
+        ? {
+            show_state: c.show_state ?? true,
+            show_toggle: c.show_toggle ?? m.toggle,
+            // a panel with nothing in it (a speaker without sources) isn't offered
+            ...(c.panel || sidebarShows(sidebarOf(m, c as Record<string, unknown>)) ? { tap_opens: c.tap_opens ?? "panel", panel: c.panel ? panelWithLists(c.panel as BaseCardConfig, c as Record<string, unknown>) : sidebarOf(m, c as Record<string, unknown>), panel_title: c.panel_title, panel_icon: c.panel_icon } : {}),
+          }
+        : {}),
+    };
+    for (const k of Object.keys(cfg)) if (cfg[k] === undefined) delete cfg[k];
+    const key = JSON.stringify(cfg);
+    if (!this._tile) this._tile = document.createElement("glass-tile") as NonNullable<typeof this._tile>;
+    // a computer: the tile draws its status and readings on its own
+    this._tile.machine = m?.plain ? undefined : m;
+    if (key !== this._tileCfg) {
+      this._tileCfg = key;
+      this._tile.setConfig(cfg);
+    }
+    this._tile.hass = hass;
+    return html`${this._tile}`;
+  }
+
+  protected override forwardHass(hass: HomeAssistant) {
+    if (this._tile && this._config?.view === "tile") this._tile.hass = hass;
+    if (this._sheetCard) this._sheetCard.hass = hass;
+  }
+
+  private _sheetCard?: HTMLElement & { hass?: HomeAssistant };
+
+  /** A machine's panel from the right (its programs, its temperature…). */
+  private _openPanel(m: Machine) {
+    const c = this._config;
+    const hass = this._hass;
+    if (!hass) return;
+    haptic("light");
+    const card = createCard(c.panel ? panelWithLists(c.panel as BaseCardConfig, c as Record<string, unknown>) : sidebarOf(m, c as Record<string, unknown>), hass) as HTMLElement & { hass?: HomeAssistant };
+    if (card.localName.startsWith("glass-")) {
+      card.setAttribute("glass-inherited", "");
+      card.setAttribute("glass", "none");
+      card.style.setProperty("--g-text", "inherit");
+      card.style.setProperty("--g-text-2", "inherit");
+    }
+    this._sheetCard = card;
+    openSheet({
+      title: (c.panel_title as string | undefined) ?? c.name ?? hass.states[m.entity]?.attributes.friendly_name ?? "",
+      icon: c.panel_icon as string | undefined,
+      side: true,
+      ...sidebarWindow(c as Record<string, unknown>, "panel_"),
+      host: this,
+      dark: this.nightNow(),
+      render: () => html`${card}`,
+      onClose: () => (this._sheetCard = undefined),
+    });
+  }
+
+  /** A machine as a bar: its state and what it does now, filling while it runs; the drawer opens its panel. */
+  private _machineItem(c: ApplianceConfig, m: Machine, hass: HomeAssistant) {
+    const st = hass.states[m.entity];
+    const mv = m.view(hass, { solo: true, said: true });
+    const color = c.active_color ?? "orange";
+    const name = c.name ?? st?.attributes.friendly_name ?? m.entity;
+    const bar = part(c.bar_glass, c.bar_color, "frosted");
+    const icon = this._icon(mv.running, color);
+    const tray = part(c.tray_glass, c.tray_color, "flat");
+    const pct = mv.running ? mv.pct : NaN;
+    return html`<div class="item">
+      <div
+        class="lbar ${bar ? bar.cls : "control"} ${mv.running ? "on" : ""} fill-${c.fill_style ?? "fade"}"
+        style="${bar ? `${bar.style};` : ""}--fill:${cssColor(has(c.fill_color) ? c.fill_color! : color)};--fill-a:${c.fill_strength ?? 34};--pct:${Number.isFinite(pct) ? Math.round(pct) : 0}"
+      >
+        ${Number.isFinite(pct) ? html`<i class="fill"></i>` : nothing}
+        <div class="btn ${icon.cls}" role="button" style=${icon.style} @click=${() => this._openPanel(m)}>
+          <ha-icon .icon=${c.icon ?? m.icon ?? "mdi:power"}></ha-icon>
+        </div>
+        <div class="words">
+          <span class="lname">${name}</span>
+          <span class="lstate">${mv.state === mv.bar.text ? mv.state : `${mv.state} · ${mv.bar.text}`}</span>
+        </div>
+      </div>
+      <div class="tray ${tray?.cls ?? ""}" style=${tray?.style ?? ""}>
+        <div class="seg">
+          ${m.toggle && st
+            ? this._btn(st.state === "on" ? "mdi:power" : "mdi:power-off", st.state === "on" ? tr("Turn off") : tr("Turn on"), () => this._call("homeassistant", st.state === "on" ? "turn_off" : "turn_on", m.entity), st.state === "on")
+            : nothing}
+          ${this._btn("mdi:tune-variant", tr("Settings"), () => this._openPanel(m))}
+        </div>
+      </div>
+    </div>`;
   }
 
   override getCardSize() {

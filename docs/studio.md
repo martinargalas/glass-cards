@@ -37,6 +37,7 @@ and saves straight to Home Assistant.
 | --- | --- |
 | **Phone / Tablet** | Which layout the preview shows |
 | **Preview / Schematic** | The real cards, or a wireframe of the grid where you drag column widths and row heights |
+| Light / dark | The studio's own colours: as Home Assistant, light or dark (kept in this browser). The dashboard keeps its own day / night. |
 | Language | The studio's own language – the cards keep your profile's |
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
@@ -103,7 +104,8 @@ Glass cards have their settings in tabs:
   look: switch to *At night* and whatever you change is used only at night.
 - **Placement** – size in the grid, **Shown on** (phone / tablet / computer) and when it shows
   (visibility conditions).
-- **Credits** – for cards built on other people's work.
+- **Credits** – only for a card that needs or wraps another card or integration (Bubble Card,
+  apexcharts-card, WebRTC Camera).
 
 Other cards (Home Assistant's, from the Marketplace) get Home Assistant's own editor here, or their YAML.
 
@@ -114,6 +116,9 @@ With [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://gi
 
 - **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`.
 - Click a pop-up to see it opened over the preview; **Close the pop-up preview** goes back.
+- A click on a dock button in the preview (the side dock, the bottom bar) shows where it leads:
+  the pop-up it opens (picked, its settings on the right), the dashboard itself (home), or the
+  room of a grouped dock. A link to another dashboard is not followed – your edits would be lost.
 - **Pop-ups from another dashboard** keeps them in one place for several dashboards (a tablet
   and a phone dashboard sharing the same windows).
 - Pop-ups no button opens are marked *unused*.
