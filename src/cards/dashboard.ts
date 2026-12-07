@@ -2,19 +2,41 @@ import { checkDemosOnce } from "../editor/store";
 import { scheduleAll, setWallpaper, wallpaperUrl } from "../core/liquid-gl";
 
 /** The wallpaper last shown: put back as soon as the page loads, before the dashboard
- *  knows day from night – so a reload at night doesn't flash the bright day picture. */
+ *  knows day from night – so a reload at night doesn't flash the bright day picture.
+ *  Saved with the view it was shown on: browser storage is shared by every dashboard,
+ *  so a bare URL would repaint the last glass dashboard's picture on all of them. */
 const WALLPAPER_KEY = "glass-wallpaper";
 (() => {
-  let url: string | null = null;
+  let raw: string | null = null;
   try {
-    url = localStorage.getItem(WALLPAPER_KEY);
+    raw = localStorage.getItem(WALLPAPER_KEY);
   } catch {
     return;
   }
-  if (!url) return;
+  if (!raw) return;
+  let stored: { url: string; path: string } | null = null;
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (value && typeof value === "object") {
+      const { url, path } = value as { url?: unknown; path?: unknown };
+      if (typeof url === "string" && typeof path === "string") stored = { url, path };
+    }
+  } catch {
+    // an older version stored the bare URL: drop it, it belongs to no view
+  }
+  if (!stored) {
+    try {
+      localStorage.removeItem(WALLPAPER_KEY);
+    } catch {
+      /* private mode */
+    }
+    return;
+  }
+  if (stored.path !== location.pathname) return;
+  const { url } = stored;
   const until = Date.now() + 10000;
   const tick = () => {
-    if (!setWallpaper(url!) && Date.now() < until) requestAnimationFrame(tick);
+    if (!setWallpaper(url) && Date.now() < until) requestAnimationFrame(tick);
   };
   tick();
 })();
@@ -801,7 +823,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (setWallpaper(url)) {
       this._wallpaper = url;
       try {
-        url ? localStorage.setItem(WALLPAPER_KEY, url) : localStorage.removeItem(WALLPAPER_KEY);
+        url
+          ? localStorage.setItem(WALLPAPER_KEY, JSON.stringify({ url, path: location.pathname }))
+          : localStorage.removeItem(WALLPAPER_KEY);
       } catch {
         /* private mode: no head start next time */
       }
