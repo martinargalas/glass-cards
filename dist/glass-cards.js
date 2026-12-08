@@ -70537,7 +70537,7 @@ const Xl = class Xl extends Ze {
           </select>` : f}
       ${this.hass?.user?.is_admin ? u`<span class="demo-wrap">
             <button class="quiet" title=${$("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => this._demoPick = !this._demoPick}>
-              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>${$("Demo dashboard")}
+              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${$("Demo dashboard")}</span>
             </button>
             ${this._demoPick ? u`<div class="demo-pick" @pointerdown=${(a) => a.stopPropagation()}>
                   <div class="hint">${$("A made-up home – nothing it does reaches your devices. Two ways to lay it out:")}</div>
@@ -70552,7 +70552,7 @@ const Xl = class Xl extends Ze {
                 </div>` : f}
           </span>
           <button class="quiet" title=${$("A Glass dashboard from your own areas: their lights, blinds and temperatures")} ?disabled=${this._busy} @click=${() => void this._addStarter()}>
-            <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon>${$("From your rooms")}
+            <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon><span class="lbl">${$("From your rooms")}</span>
           </button>` : f}
     </span>`;
   }
@@ -71374,6 +71374,7 @@ Xl.properties = {
     }
     .bar {
       position: relative;
+      container: studio-bar / inline-size;
     }
     .bar-confirm {
       position: absolute;
@@ -71467,7 +71468,21 @@ Xl.properties = {
       min-width: 0;
       --mdc-icon-size: 20px;
     }
+    /* its buttons never wrap onto the next ones: on a narrow bar just their icons (the title says what) */
+    .host .quiet {
+      flex: none;
+      white-space: nowrap;
+    }
+    @container studio-bar (max-width: 1880px) {
+      .host .quiet .lbl {
+        display: none;
+      }
+      .host .quiet {
+        padding: 8px;
+      }
+    }
     .host select {
+      min-width: 90px;
       max-width: 240px;
       font: inherit;
       font-weight: 600;

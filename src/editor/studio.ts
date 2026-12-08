@@ -5082,7 +5082,7 @@ export class GlassStudio extends LitElement {
       ${this.hass?.user?.is_admin
         ? html`<span class="demo-wrap">
             <button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => (this._demoPick = !this._demoPick)}>
-              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>${t("Demo dashboard")}
+              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${t("Demo dashboard")}</span>
             </button>
             ${this._demoPick
               ? html`<div class="demo-pick" @pointerdown=${(e: Event) => e.stopPropagation()}>
@@ -5099,7 +5099,7 @@ export class GlassStudio extends LitElement {
               : nothing}
           </span>
           <button class="quiet" title=${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")} ?disabled=${this._busy} @click=${() => void this._addStarter()}>
-            <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon>${t("From your rooms")}
+            <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon><span class="lbl">${t("From your rooms")}</span>
           </button>`
         : nothing}
     </span>`;
@@ -6099,6 +6099,7 @@ export class GlassStudio extends LitElement {
     }
     .bar {
       position: relative;
+      container: studio-bar / inline-size;
     }
     .bar-confirm {
       position: absolute;
@@ -6192,7 +6193,21 @@ export class GlassStudio extends LitElement {
       min-width: 0;
       --mdc-icon-size: 20px;
     }
+    /* its buttons never wrap onto the next ones: on a narrow bar just their icons (the title says what) */
+    .host .quiet {
+      flex: none;
+      white-space: nowrap;
+    }
+    @container studio-bar (max-width: 1880px) {
+      .host .quiet .lbl {
+        display: none;
+      }
+      .host .quiet {
+        padding: 8px;
+      }
+    }
     .host select {
+      min-width: 90px;
       max-width: 240px;
       font: inherit;
       font-weight: 600;
