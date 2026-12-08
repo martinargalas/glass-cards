@@ -29,12 +29,21 @@ never touches the other.
 
 1. Open Dashboard Studio: add `?glass-studio` to the address of any Home Assistant page, e.g.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
-2. Click **Demo dashboard** in the top bar and pick a layout: **Classic** or **By room**.
+2. Click **Demo dashboard** in the top bar.
 
-The dashboard appears in the sidebar as **Glass demo** (or **Glass demo – rooms**) and opens in
-Dashboard Studio. Picking the same layout again later just opens it – your changes are kept.
-On a fresh install the Studio's start screen offers both too, and an administrator who hasn't
-added the rooms layout yet is told about it once, above the preview (**Show it** / **Not now**).
+The first time it adds both layouts: **Glass demo – rooms** in the sidebar (it opens in Dashboard
+Studio) and **Glass demo** – all the rooms together on one page – beside it, hidden from the sidebar.
+Dashboard Studio says so and offers **Show in the sidebar**; you also find it in
+*Settings → Dashboards*. Later **Demo dashboard** lets you pick **Classic** or **By room** and just
+opens it – your changes are kept.
+
+After an install, the bell gets a notification **Glass Cards are installed** with
+**Install the demo dashboard →** – the same, without Dashboard Studio ([Install → Your first Glass dashboard](install.md#your-first-glass-dashboard)).
+An administrator without a demo who opens Dashboard Studio is offered the rooms layout above the
+preview (**Show it** / **Not now** – *Not now* asks again with a newer demo).
+
+**Already have the classic demo?** The rooms layout is added beside it once, hidden from the
+sidebar, and Dashboard Studio tells you (**Show in the sidebar**). Delete it and it stays deleted.
 
 > You need to be an administrator to add a dashboard.
 
@@ -126,7 +135,7 @@ replace the entities card by card.
 
 ## A new version of the demo
 
-New versions of Glass Cards often bring a new demo, with the newest cards on it. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below. What happens to yours depends on whether you changed it:
+New versions of Glass Cards often bring a new demo, with the newest cards on it. **A demo you changed is never written over** – not the classic one, not the rooms one, not their pop-ups. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below. What happens to yours depends on whether you changed it:
 
 - **You didn't change it:** it's brought up to date the next time an administrator opens it. The old one is kept in the browser, and **Undo the last save** in Dashboard Studio puts it back.
 - **You changed it:** it stays exactly as it is. Dashboard Studio shows *A new demo dashboard is available* with what's new, and offers:

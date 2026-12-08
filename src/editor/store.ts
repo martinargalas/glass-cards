@@ -136,8 +136,9 @@ async function dashboards(hass: WS) {
   return hass.callWS<{ id: string; url_path: string; title?: string }[]>({ type: "lovelace/dashboards/list" });
 }
 
-/** A demo written to `url` (and its pop-ups beside it) – over what is there, kept first. */
-async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(url)) {
+/** A demo written to `url` (and its pop-ups beside it) – over what is there, kept first. A new one
+ *  shows in the sidebar unless `sidebar` is false (in Settings → Dashboards then). */
+async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(url), sidebar = true) {
   const list = await dashboards(hass);
   const pops = popupsOf(url);
   const dash = { ...renamed(structuredClone(d.dash), DEMO_POPUPS_URL, pops), title };
@@ -151,7 +152,7 @@ async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(ur
       const old = await loadConfig(hass, u).catch(() => undefined);
       if (old?.views?.length) await backup(u, old);
     } else
-      await hass.callWS({ type: "lovelace/dashboards/create", url_path: u, title: side ? title : `${title} – pop-ups`, icon: side ? (d.kind === "rooms" ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline") : "mdi:window-restore", show_in_sidebar: side, require_admin: false, mode: "storage" });
+      await hass.callWS({ type: "lovelace/dashboards/create", url_path: u, title: side ? title : `${title} – pop-ups`, icon: side ? (d.kind === "rooms" ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline") : "mdi:window-restore", show_in_sidebar: side && sidebar, require_admin: false, mode: "storage" });
     await saveConfig(hass, u, stamped(cfg, d));
   }
 }
@@ -160,7 +161,7 @@ async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(ur
  * A demo dashboard (src/demo) as a dashboard of its own: created once, then only
  * opened – what the user changed in it is never overwritten.
  */
-export async function addDemoDashboard(hass: WS, kind: DemoKind = "classic"): Promise<string> {
+export async function addDemoDashboard(hass: WS, kind: DemoKind = "classic", sidebar = true): Promise<string> {
   const d = DEMOS[kind];
   const list = await dashboards(hass);
   if (list.some((x) => x.url_path === d.url)) {
@@ -172,8 +173,64 @@ export async function addDemoDashboard(hass: WS, kind: DemoKind = "classic"): Pr
     }
     return d.url;
   }
-  await writeDemo(hass, d, d.url);
+  await writeDemo(hass, d, d.url, d.title, sidebar);
   return d.url;
+}
+
+/* The rooms layout came after the classic one. What an administrator was told about it is kept in
+ * their user data in HA (not in a dashboard, which the studio may have open; not in the browser,
+ * so another device doesn't ask again): `added` once the cards added it (deleted, it stays gone),
+ * `later` the rooms demo's version they said "Not now" to (asked again with a newer one). */
+const ROOMS_KEY = "glass-rooms-demo";
+type RoomsSeen = { added?: boolean; later?: string };
+async function roomsSeen(hass: WS): Promise<RoomsSeen> {
+  const r = await hass.callWS<{ value?: RoomsSeen | null }>({ type: "frontend/get_user_data", key: ROOMS_KEY }).catch(() => undefined);
+  return r?.value ?? {};
+}
+async function setRoomsSeen(hass: WS, v: RoomsSeen) {
+  await hass.callWS({ type: "frontend/set_user_data", key: ROOMS_KEY, value: { ...(await roomsSeen(hass)), ...v } }).catch(() => undefined);
+}
+
+/**
+ * The demo home for someone without one: `kind` (the rooms layout, as the cards offer it) in the
+ * sidebar, the other layout beside it hidden – in Settings → Dashboards for whoever wants it.
+ * Returns where the shown one is and the hidden one, if it was added now.
+ */
+export async function addDemos(hass: WS, kind: DemoKind = "rooms"): Promise<{ url: string; also?: DemoDef }> {
+  const other = DEMOS[kind === "rooms" ? "classic" : "rooms"];
+  const had = (await dashboards(hass)).some((x) => x.url_path === other.url);
+  const url = await addDemoDashboard(hass, kind);
+  if (!had) await addDemoDashboard(hass, other.kind, false);
+  await setRoomsSeen(hass, { added: true });
+  return { url, also: had ? undefined : other };
+}
+
+/**
+ * Someone with the classic demo gets the rooms layout beside it once, hidden from the sidebar.
+ * True if it was added now (for the studio to say so). Deleted later, it isn't added again.
+ */
+export async function roomsForClassic(hass: WS): Promise<boolean> {
+  const list = await dashboards(hass);
+  if (!list.some((x) => x.url_path === DEMOS.classic.url)) return false;
+  if ((await roomsSeen(hass)).added) return false;
+  const has = list.some((x) => x.url_path === DEMOS.rooms.url);
+  if (!has) await addDemoDashboard(hass, "rooms", false);
+  await setRoomsSeen(hass, { added: true });
+  return !has;
+}
+
+/** Offer the rooms demo? Only to someone with no demo at all who hasn't said "Not now" to this version. */
+export async function offerRooms(hass: WS): Promise<boolean> {
+  const list = await dashboards(hass);
+  if (list.some((x) => x.url_path === DEMOS.classic.url || x.url_path === DEMOS.rooms.url)) return false;
+  return (await roomsSeen(hass)).later !== DEMOS.rooms.version;
+}
+export const roomsLater = (hass: WS) => setRoomsSeen(hass, { later: DEMOS.rooms.version });
+
+/** A dashboard shown in the sidebar (a hidden demo the user wants to see there). */
+export async function showInSidebar(hass: WS, url: string) {
+  const d = (await dashboards(hass)).find((x) => x.url_path === url);
+  if (d) await hass.callWS({ type: "lovelace/dashboards/update", dashboard_id: d.id, show_in_sidebar: true });
 }
 
 /** A demo dashboard in HA: is it older than the cards' demo, did the user change it. */

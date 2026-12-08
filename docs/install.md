@@ -47,15 +47,25 @@ You can do without both: the dock can switch **pages** instead of opening pop-up
 
 ## Your first Glass dashboard
 
-After the install, reload the page. If you're an administrator, a bar at the bottom offers the
-**demo home**: every card on a made-up home – a tour of everything Glass Cards can do, which
-never touches your devices. It appears in the sidebar as **Glass demo**
-([the demo dashboard](demo.md)), and it's yours to change: open it in Dashboard Studio, swap in
-your own devices and keep what you like.
+1. After the install, **reload the browser** (or the app).
+2. Open **one of your dashboards** – any, *Map* works too. Not the built-in **Overview** of a
+   new Home Assistant: it doesn't load custom cards, so Glass Cards can't start there.
+3. If you're an administrator, the **bell** (notifications) gets **Glass Cards are installed**.
+   It stays there, on every page, until you close it.
+4. Click **Install the demo dashboard →**. The demo home appears in the sidebar as
+   **Glass demo – rooms** and opens in Glass Studio: every card on a made-up home – a tour of
+   everything Glass Cards can do, which never touches your devices. Beside it, hidden from the
+   sidebar, comes **Glass demo** (all the rooms together on one page) – Glass Studio offers
+   **Show in the sidebar**; it's also in *Settings → Dashboards*. See [the demo dashboard](demo.md).
 
-Nothing is created until you click. The bar asks once per install – **No, thanks** hides it,
-and it doesn't come while you have a Glass dashboard. To see it any time, add `?glass-setup` to
-the address of a dashboard.
+Nothing is created until you click. The notification comes once – closed without a click, it
+doesn't come back (updates included), and not at all while you have a Glass dashboard. To get it
+again, add `?glass-setup` to the address of a dashboard.
+
+**Glass Studio** – where you build dashboards – opens with `?glass-studio` at the end of a
+dashboard's address, e.g. `http://homeassistant.local:8123/map?glass-studio`. The notification
+has a link to it too. The first time it opens, it says what it is and links to the guides,
+training and videos on [the website](https://glass.argalas.org/docs/studio).
 
 ### A dashboard from your own rooms
 

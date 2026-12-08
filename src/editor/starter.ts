@@ -5,12 +5,12 @@
  * one pop-up as an example: the weather.
  *
  * Dashboard Studio adds it on request ("From your rooms"). After an install an admin is offered
- * the demo home instead, once, in a bar at the bottom of the page – it always shows the cards at
+ * the demo home instead, once, in a Home Assistant notification – it always shows the cards at
  * their best, whatever state the home's areas are in. Nothing is created without a click.
  */
 
 import { syncLang, tr } from "../i18n";
-import { addDemoDashboard, saveConfig } from "./store";
+import { addDemos, saveConfig } from "./store";
 
 type Hass = {
   callWS<T>(m: Record<string, unknown>): Promise<T>;
@@ -364,101 +364,69 @@ function navigate(path: string) {
   window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
 }
 
-/** When the cards' files were put in place (the bundle's Last-Modified): a reinstall changes it. */
-async function installStamp(): Promise<string> {
-  const bundle = import.meta.url.split("?")[0];
-  return fetch(bundle, { method: "HEAD", cache: "no-store" })
-    .then((r) => r.headers.get("last-modified") ?? "")
-    .catch(() => "");
-}
-
 /**
- * Once per admin and install, the first time Glass Cards load: a bar offering the demo home.
- * Not shown while a Glass dashboard is there, nor again after an answer – until the cards are
- * installed anew (kept in HA's user data with the files' date, so another device doesn't ask
- * either). `?glass-setup` in the address shows it any time.
+ * Once per admin, the first time Glass Cards load on one of their dashboards: a Home Assistant
+ * notification (the bell – on every page, the built-in Overview too) offering the demo home, with
+ * a link that installs it and one that opens Dashboard Studio. Not when a Glass dashboard is there
+ * already, and never again once made (closed without a click, it stays closed – updates included).
+ * `?glass-setup` in the address makes it again.
  */
 export async function offerStarter() {
   let hass: Hass | undefined;
   for (let i = 0; i < 40 && !(hass = haHass())?.user; i++) await new Promise((r) => setTimeout(r, 500));
   if (!hass?.user?.is_admin) return;
-  const install = await installStamp();
-  const remember = () => hass!.callWS({ type: "frontend/set_user_data", key: SEEN, value: { at: new Date().toISOString(), install } }).catch(() => undefined);
   if (!new URLSearchParams(location.search).has("glass-setup")) {
     const [seen, list] = await Promise.all([
-      hass.callWS<{ value?: { install?: string } | null }>({ type: "frontend/get_user_data", key: SEEN }).catch(() => undefined),
+      hass.callWS<{ value?: unknown }>({ type: "frontend/get_user_data", key: SEEN }).catch(() => undefined),
       hass.callWS<any[]>({ type: "lovelace/dashboards/list" }).catch(() => undefined),
     ]);
     if (!seen || !list) return;
+    // offered before (the notification, or the bar of older versions)
+    if (seen.value) return;
     // someone with a Glass dashboard uses Glass Cards already: nothing to offer
     if (list.some((d) => /glass/i.test(`${d.url_path} ${d.title ?? ""}`))) return;
-    // answered for these very files
-    if (seen.value && seen.value.install === install) return;
   }
   syncLang(hass as any);
-  showBar(hass, remember);
+  // the links lead back here: a dashboard, where Glass Cards run
+  const here = location.pathname;
+  const message = [
+    tr("If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices."),
+    "",
+    `**[${tr("Install the demo dashboard")} →](${here}?${INSTALL})**`,
+    "",
+    `[${tr("Open Glass Studio")}](${here}?glass-studio)`,
+  ].join("\n");
+  await (hass as any).callService?.("persistent_notification", "create", { notification_id: NOTE, title: tr("Glass Cards are installed"), message }).catch(() => undefined);
+  await hass.callWS({ type: "frontend/set_user_data", key: SEEN, value: { notified: new Date().toISOString() } }).catch(() => undefined);
 }
 
-function showBar(hass: Hass, remember: () => Promise<unknown>) {
-  const host = document.createElement("glass-starter-offer");
-  const root = host.attachShadow({ mode: "open" });
-  root.innerHTML = `
-    <style>
-      :host { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 9; width: min(600px, calc(100vw - 32px)); }
-      .bar { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 24px;
-        background: color-mix(in srgb, var(--card-background-color, #1c1c1e) 82%, transparent); color: var(--primary-text-color, #fff);
-        backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
-        border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 12px 40px rgba(0,0,0,0.28); font: 14px/1.4 var(--paper-font-body1_-_font-family, system-ui, sans-serif); }
-      .head { display: flex; align-items: start; gap: 12px; }
-      .text { flex: 1; }
-      b { display: block; font-weight: 600; margin-bottom: 2px; }
-      .choices { display: grid; gap: 8px; }
-      button { border: 0; font: inherit; cursor: pointer; color: inherit; }
-      .pick { text-align: left; border-radius: 16px; padding: 12px 14px; background: rgba(127,127,127,0.16); }
-      .pick:hover { background: rgba(127,127,127,0.26); }
-      .pick strong { display: block; font-weight: 600; }
-      .pick span { display: block; opacity: 0.72; font-size: 13px; margin-top: 2px; }
-      .pick.main { background: var(--primary-color, #0a84ff); color: var(--text-primary-color, #fff); }
-      .pick.main span { opacity: 0.85; }
-      .no { border-radius: 999px; padding: 6px 12px; background: none; opacity: 0.7; font-weight: 600; flex: none; }
-      .no:hover { opacity: 1; }
-      button[disabled] { opacity: 0.6; cursor: default; }
-    </style>
-    <div class="bar" role="dialog">
-      <div class="head"><div class="text"><b></b><span class="msg"></span></div><button class="no"></button></div>
-      <div class="choices">
-        <button class="pick main"><strong></strong><span></span></button>
-        <button class="pick"><strong></strong><span></span></button>
-      </div>
-    </div>`;
-  const title = root.querySelector("b")!;
-  const text = root.querySelector<HTMLElement>(".msg")!;
-  const no = root.querySelector<HTMLButtonElement>(".no")!;
-  const picks = [...root.querySelectorAll<HTMLButtonElement>(".pick")];
-  title.textContent = tr("Glass Cards are installed");
-  text.textContent = tr("Want to see what they can do?");
-  picks[0].querySelector("strong")!.textContent = tr("Create the demo home");
-  picks[0].querySelector("span")!.textContent = tr("Every card on a made-up home – a tour of everything Glass Cards can do. Then make it yours in Dashboard Studio: swap in your own devices, keep what you like.");
-  picks[1].querySelector("strong")!.textContent = tr("The demo home – rooms layout");
-  picks[1].querySelector("span")!.textContent = tr("The same home laid out by room: a dock at the side opens the pop-ups, the dock at the bottom picks the room.");
-  no.textContent = tr("No, thanks");
-  no.onclick = () => {
-    void remember();
-    host.remove();
-  };
-  picks.forEach((b, i) => {
-    b.onclick = async () => {
-      for (const x of [...picks, no]) x.disabled = true;
-      try {
-        const url = await addDemoDashboard(hass, i === 1 ? "rooms" : "classic");
-        await remember();
-        host.remove();
-        navigate(`/${url}/0`);
-      } catch (e: any) {
-        for (const x of [...picks, no]) x.disabled = false;
-        text.textContent = `${tr("The dashboard could not be created:")} ${e?.message ?? e}`;
-      }
-    };
-  });
-  document.body.appendChild(host);
+const NOTE = "glass_cards_demo";
+const INSTALL = "glass-demo=install";
+/** The hidden demo added along (the studio tells about it once it's open). */
+export const ALSO_KEY = "glass-demo-also";
+
+/** The notification's link: the demo home installed, then opened in Dashboard Studio. */
+async function installFromUrl() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("glass-demo") !== "install") return;
+  q.delete("glass-demo");
+  history.replaceState(history.state, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
+  let hass: Hass | undefined;
+  for (let i = 0; i < 40 && !(hass = haHass())?.user; i++) await new Promise((r) => setTimeout(r, 500));
+  if (!hass?.user?.is_admin) return;
+  syncLang(hass as any);
+  try {
+    const { url, also } = await addDemos(hass, "rooms");
+    await (hass as any).callService?.("persistent_notification", "dismiss", { notification_id: NOTE }).catch(() => undefined);
+    if (also) sessionStorage.setItem(ALSO_KEY, also.url);
+    navigate(`/${url}/0?glass-studio=${url}`);
+  } catch (e: any) {
+    await (hass as any).callService?.("persistent_notification", "create", {
+      notification_id: NOTE,
+      title: tr("Glass Cards are installed"),
+      message: `${tr("The dashboard could not be created:")} ${e?.message ?? e}`,
+    });
+  }
 }
+installFromUrl();
+window.addEventListener("location-changed", () => setTimeout(installFromUrl, 0));

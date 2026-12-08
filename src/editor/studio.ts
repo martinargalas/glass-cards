@@ -7,7 +7,8 @@ import { popupBody, popupMenu } from "../cards/popup";
 import { language, preview, previewSize, setPreviewMode } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
-import { addDemoDashboard, backup, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { ALSO_KEY } from "./starter";
+import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
   foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
@@ -112,6 +113,10 @@ const DEVICES: { name: string; w: number; h: number }[] = [
   { name: "Computer (Full HD)", w: 1920, h: 1080 },
 ];
 const SIZE_KEY = "glass-studio-size";
+/** HA user data: the studio's welcome was read */
+const WELCOME_KEY = "glass-studio-welcome";
+/** the website's pages on the studio: guides, training, videos */
+const STUDIO_DOCS = "https://glass.argalas.org/docs/studio";
 /** Widths of the structure / settings panels, as the user dragged them. */
 const PANES_KEY = "glass-studio-panes";
 /** The preview's scale as picked (none = fit the width). */
@@ -180,6 +185,8 @@ export class GlassStudio extends LitElement {
     _busy: { state: true },
     _demoOffer: { state: true },
     _roomsOffer: { state: true },
+    _hiddenDemo: { state: true },
+    _welcome: { state: true },
     _resizing: { state: true },
     _popOpen: { state: true },
     _popTop: { state: true },
@@ -265,6 +272,10 @@ export class GlassStudio extends LitElement {
   declare _demoOffer?: DemoState[];
   /** the rooms layout of the demo, offered once to an administrator who hasn't added it */
   declare _roomsOffer?: boolean;
+  /** a demo the cards added hidden from the sidebar: told once (beside the classic demo, or along with the rooms one) */
+  /** the first time someone opens the studio: what it is, and where to learn it */
+  declare _welcome?: boolean;
+  declare _hiddenDemo?: { url: string; why: "added" | "also" };
   private _demoChecked = false;
   /** A message over the preview: saved, a conflict, an error. */
   declare _notice?: { text: string; kind: "ok" | "warn" | "error" };
@@ -5084,7 +5095,8 @@ export class GlassStudio extends LitElement {
         : nothing}
       ${this.hass?.user?.is_admin
         ? html`<span class="demo-wrap">
-            <button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => (this._demoPick = !this._demoPick)}>
+            <button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() =>
+                this._dashList?.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url) ? (this._demoPick = !this._demoPick) : void this._addDemo("rooms")}>
               <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${t("Demo dashboard")}</span>
             </button>
             ${this._demoPick
@@ -5135,17 +5147,28 @@ export class GlassStudio extends LitElement {
   private async _checkDemo() {
     const res = await checkDemos(this.hass as any, this._editedUrl()).catch(() => undefined);
     if (!res) return;
-    // the rooms layout came later and hides in the Demo dashboard menu: told about once
-    let seen = false;
-    try {
-      seen = localStorage.getItem("glass-rooms-demo-offer") === "1";
-    } catch {
-      /* private mode */
-    }
-    if (!seen) {
-      const list = await listDashboards(this.hass as any).catch(() => undefined);
-      this._roomsOffer = !!list && !list.some((x) => x.url === DEMOS.rooms.url);
-    }
+    // the first time here: a welcome (kept in HA's user data – once per person, not per device)
+    void this.hass
+      ?.callWS<{ value?: unknown }>({ type: "frontend/get_user_data", key: WELCOME_KEY })
+      .then((r) => (this._welcome = !r?.value))
+      .catch(() => undefined);
+    // installed from the notification's link: the hidden one added along is told about here
+    const also = (() => {
+      try {
+        const v = sessionStorage.getItem(ALSO_KEY);
+        sessionStorage.removeItem(ALSO_KEY);
+        return v;
+      } catch {
+        return null;
+      }
+    })();
+    if (also) this._hiddenDemo = { url: also, why: "also" };
+    // the rooms layout came later: beside a classic demo it is added (hidden) once; with no demo, offered
+    const h = this.hass as any;
+    if (await roomsForClassic(h).catch(() => false)) {
+      this._dashList = await listDashboards(h).catch(() => this._dashList);
+      this._hiddenDemo = { url: DEMOS.rooms.url, why: "added" };
+    } else this._roomsOffer = await offerRooms(h).catch(() => false);
     if (res.updated.length) {
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       if (this.standalone && res.updated.includes(this._host?.url ?? "") && !this._dirty) await this.openDashboard(this._host!.url);
@@ -5218,13 +5241,29 @@ export class GlassStudio extends LitElement {
     }
   }
 
-  /** The rooms offer answered (added or "Not now"): not shown again in this browser. */
-  private _roomsSeen() {
+  /** The welcome read: not shown again. */
+  private _welcomeSeen() {
+    this._welcome = false;
+    void this.hass?.callWS({ type: "frontend/set_user_data", key: WELCOME_KEY, value: { at: new Date().toISOString() } }).catch(() => undefined);
+  }
+
+  /** "Not now" to the rooms demo: asked again with a newer one. */
+  private _roomsNotNow() {
     this._roomsOffer = false;
+    void roomsLater(this.hass as any);
+  }
+
+  /** The hidden demo shown in the sidebar too. */
+  private async _showHidden(url: string) {
+    this._busy = true;
     try {
-      localStorage.setItem("glass-rooms-demo-offer", "1");
-    } catch {
-      /* private mode */
+      await showInSidebar(this.hass as any, url);
+      this._hiddenDemo = undefined;
+      this._notice = { kind: "ok", text: t("“{name}” is in the sidebar now.", { name: demoTitle(url) }) };
+    } catch (e: any) {
+      this._notice = { kind: "error", text: `${e?.message ?? e}` };
+    } finally {
+      this._busy = false;
     }
   }
 
@@ -5268,11 +5307,37 @@ export class GlassStudio extends LitElement {
             <span
               >${t("New: the demo home in a rooms layout.")}<small>${t("A dock at the side opens the pop-ups, the dock at the bottom picks the room. It opens beside your dashboards.")}</small></span
             >
-            <button class="done" ?disabled=${this._busy} @click=${() => (this._roomsSeen(), void this._addDemo("rooms"))}>${t("Show it")}</button>
-            <button class="quiet" @click=${() => this._roomsSeen()}>${t("Not now")}</button>
+            <button class="done" ?disabled=${this._busy} @click=${() => ((this._roomsOffer = false), void this._addDemo("rooms"))}>${t("Show it")}</button>
+            <button class="quiet" @click=${() => this._roomsNotNow()}>${t("Not now")}</button>
           </div>`
         : nothing;
-    return html`${offers}${rooms}${onLatest}`;
+    const hd = this._hiddenDemo;
+    const hidden = hd
+      ? html`<div class="notice demo">
+          <ha-icon .icon=${hd.url === DEMOS.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
+          <span
+            >${hd.why === "added" ? t("New: the demo home by room, added beside your demo.") : t("Also added: “{name}” – all the rooms together on one page.", { name: demoTitle(hd.url) })}<small
+              >${t("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
+            ></span
+          >
+          ${this.standalone ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => ((this._hiddenDemo = undefined), void this.openDashboard(hd.url))}>${t("Open it")}</button>` : nothing}
+          <button class="done" ?disabled=${this._busy} @click=${() => void this._showHidden(hd.url)}>${t("Show in the sidebar")}</button>
+          <button class="quiet" @click=${() => (this._hiddenDemo = undefined)}>${t("OK")}</button>
+        </div>`
+      : nothing;
+    const welcome = this._welcome
+      ? html`<div class="notice demo">
+          <ha-icon .icon=${"mdi:hand-wave-outline"}></ha-icon>
+          <span
+            >${t("Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
+              >${t("Guides, training and videos are on the Glass Cards website.")}</small
+            ></span
+          >
+          <a class="quiet" href=${STUDIO_DOCS} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${t("Learn more")}</a>
+          <button class="done" @click=${() => this._welcomeSeen()}>${t("OK")}</button>
+        </div>`
+      : nothing;
+    return html`${welcome}${offers}${hidden}${rooms}${onLatest}`;
   }
 
   /** Adds the demo dashboard to HA (once) and opens it here. */
@@ -5280,10 +5345,14 @@ export class GlassStudio extends LitElement {
     this._demoPick = false;
     this._busy = true;
     try {
-      const url = await addDemoDashboard(this.hass as any, kind);
+      // no demo yet: this one, and the other layout beside it hidden; else just this one
+      const none = !this._dashList?.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url);
+      const { url, also } = none ? await addDemos(this.hass as any, kind) : { url: await addDemoDashboard(this.hass as any, kind), also: undefined };
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
+      this._roomsOffer = false;
+      if (also) this._hiddenDemo = { url: also.url, why: "also" };
       this._notice = {
         kind: "ok",
         text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: DEMOS[kind].title }),
@@ -5526,14 +5595,14 @@ export class GlassStudio extends LitElement {
         ${this.standalone ? this._hostBar() : html`<span class="title">Dashboard Studio</span>`}
         <span class="seg">
           ${modes.map(
-            ([m, icon]) => html`<button class=${preview.mode === m ? "on" : ""} @click=${() => this._device(m)}>
-              <ha-icon .icon=${icon}></ha-icon>${t(MODE_NAMES[m])}
+            ([m, icon]) => html`<button class=${preview.mode === m ? "on" : ""} title=${t(MODE_NAMES[m])} @click=${() => this._device(m)}>
+              <ha-icon .icon=${icon}></ha-icon><span class="lbl">${t(MODE_NAMES[m])}</span>
             </button>`,
           )}
         </span>
         <span class="seg">
-          <button class=${this._wire ? "" : "on"} @click=${() => this._setWire(false)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon>${t("Preview")}</button>
-          <button class=${this._wire ? "on" : ""} @click=${() => this._setWire(true)}><ha-icon .icon=${"mdi:view-quilt-outline"}></ha-icon>${t("Schematic")}</button>
+          <button class=${this._wire ? "" : "on"} title=${t("Preview")} @click=${() => this._setWire(false)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon><span class="lbl">${t("Preview")}</span></button>
+          <button class=${this._wire ? "on" : ""} title=${t("Schematic")} @click=${() => this._setWire(true)}><ha-icon .icon=${"mdi:view-quilt-outline"}></ha-icon><span class="lbl">${t("Schematic")}</span></button>
         </span>
         <span class="grow"></span>
         <button
@@ -6078,6 +6147,29 @@ export class GlassStudio extends LitElement {
       font-size: 14px;
       cursor: pointer;
     }
+    /* a narrow bar (a Nest Hub, a laptop): the switches as icons (their titles say what), the
+       language as its icon (the select still over it, unseen), no support pill */
+    @container studio-bar (max-width: 1560px) {
+      .bar .seg .lbl {
+        display: none;
+      }
+      .bar .seg button {
+        padding: 6px 10px;
+      }
+      .lang {
+        position: relative;
+        margin-right: 0;
+        padding: 8px;
+      }
+      .lang select {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      .coffee {
+        display: none;
+      }
+    }
     .size {
       display: inline-flex;
       align-items: center;
@@ -6132,6 +6224,10 @@ export class GlassStudio extends LitElement {
       border-radius: 999px;
       font-weight: 500;
       --mdc-icon-size: 18px;
+    }
+    a.quiet {
+      color: inherit;
+      text-decoration: none;
     }
     .quiet:hover {
       background: rgba(127, 127, 127, 0.14);
@@ -6229,7 +6325,8 @@ export class GlassStudio extends LitElement {
       display: flex;
       align-items: center;
       gap: 8px;
-      min-width: 0;
+      /* its own width: squeezed, its buttons would slide under the ones beside it */
+      flex: none;
       --mdc-icon-size: 20px;
     }
     /* its buttons never wrap onto the next ones: on a narrow bar just their icons (the title says what) */

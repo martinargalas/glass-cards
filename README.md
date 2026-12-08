@@ -56,15 +56,17 @@ the browser. (An older Home Assistant with HACS: ⋮ → *Custom repositories*, 
 **By hand:** copy the `dist` folder of the [latest release](https://github.com/martinargalas/glass-cards/releases/latest) into `config/www/glass-cards/` and add
 the resource `/local/glass-cards/glass-cards.js` (JavaScript module).
 
-After the install, reload: an administrator is offered the demo home – every card on a made-up
-home ([Install → Your first Glass dashboard](docs/install.md#your-first-glass-dashboard)).
+**Then:** reload the browser and open **any of your dashboards** (not the built-in *Overview* –
+Home Assistant doesn't load custom cards there; *Map* works too). The bell gets a notification
+**Glass Cards are installed** → **Install the demo dashboard** – every card on a made-up home
+([Install → Your first Glass dashboard](docs/install.md#your-first-glass-dashboard)).
 
 Details: [Install](docs/install.md).
 
 ## Quick start
 
-1. Open any Home Assistant page with `?glass-studio` at the end of the address.
-2. Click **Demo dashboard** – the author's own dashboard, pop-ups and all, on a made-up home, appears in the sidebar.
+1. Open one of your dashboards with `?glass-studio` at the end of the address – Glass Studio opens.
+2. Click **Demo dashboard** – the demo home, pop-ups and all, on a made-up home, appears in the sidebar.
 3. Look around, then [build your own](docs/first-dashboard.md).
 
 ```yaml
