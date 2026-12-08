@@ -15,6 +15,7 @@ import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind, type P
 import { onSelected } from "../core/select";
 import { language } from "../core/settings";
 import { reducedMotion } from "../core/motion";
+import { setPageHashes } from "../core/popup-hashes";
 
 /**
  * A pop-up of its own – no Bubble Card needed. It waits, unseen, wherever it is (the dashboard's
@@ -172,7 +173,10 @@ class GlassPopup extends GlassElement<PopupConfig> {
 
   protected override validateConfig(c: PopupConfig) {
     if (!c.hash || !String(c.hash).replace(/^#/, "")) throw new Error("`hash` is required, e.g. \"#lights\"");
-    return { ...c, hash: `#${String(c.hash).replace(/^#/, "")}` };
+    const own = `#${String(c.hash).replace(/^#/, "")}`;
+    // a dock's button for it stays lit on its pages' own addresses (core/popup-hashes)
+    setPageHashes(own, (c.pages ?? []).map((p, i) => hashOf(p.hash) ?? (i === 0 ? own : `${own}-${i + 1}`)));
+    return { ...c, hash: own };
   }
 
   protected watchedEntities() {

@@ -12,6 +12,7 @@ import { getSelected, onAnySelected, setDefault, setSelected } from "../core/sel
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
 import { dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
+import { popupOfHash } from "../core/popup-hashes";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -208,7 +209,20 @@ class GlassDock extends GlassElement<DockConfig> {
   private _movePill() {
     const root = this.shadowRoot;
     if (!root) return;
-    root.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, n) => {
+    const navs = [...root.querySelectorAll<HTMLElement>("nav.dock")];
+    // the open button moved from one capsule to another (side docks with a break): the highlight leaves
+    // the one and flies over into the other – not just fading out there and in here
+    const onIn = (nav: HTMLElement) => [...nav.querySelectorAll<HTMLElement>(".btn")].findIndex((b) => b.classList.contains("on"));
+    const left = navs.findIndex((nav, n) => (this._pillAt.get(n) ?? -1) >= 0 && onIn(nav) < 0);
+    const came = navs.findIndex((nav, n) => this._pillAt.get(n) === -1 && onIn(nav) >= 0);
+    if (left >= 0 && came >= 0 && !reducedMotion() && this._config?.indicator !== "dot") {
+      const from = navs[left].querySelectorAll<HTMLElement>(".btn")[this._pillAt.get(left)!];
+      this._pillAt.set(left, -1);
+      this._pillAt.set(came, onIn(navs[came]));
+      this._flyPill(navs[left], from, navs[came], navs[came].querySelectorAll<HTMLElement>(".btn")[onIn(navs[came])]);
+      return;
+    }
+    navs.forEach((nav, n) => {
       const pill = nav.querySelector<HTMLElement>(".pill");
       const drop = nav.querySelector<HTMLElement>(".drop");
       if (!pill) return;
@@ -290,6 +304,46 @@ class GlassDock extends GlassElement<DockConfig> {
         })
         .catch(() => {});
     });
+  }
+
+  /**
+   * The highlight from a button in one capsule to one in another: the old one shrinks away while a
+   * drop of it travels across the gap to the new button and swells into the highlight there.
+   */
+  private _flyPill(fromNav: HTMLElement, from: HTMLElement, toNav: HTMLElement, to: HTMLElement) {
+    const old = fromNav.querySelector<HTMLElement>(".pill");
+    const pill = toNav.querySelector<HTMLElement>(".pill");
+    if (!old || !pill) return;
+    const T = 640;
+    const place = (b: HTMLElement) => ({ left: `${b.offsetLeft}px`, top: `${b.offsetTop}px`, width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px` });
+    // where the old button lies, seen from the new capsule
+    const a = from.getBoundingClientRect();
+    const b = to.getBoundingClientRect();
+    const dx = a.left - b.left;
+    const dy = a.top - b.top;
+    const dw = from.offsetWidth - to.offsetWidth;
+    for (const p of [old, pill]) p.getAnimations().forEach((x) => x.cancel());
+    // the old one lets go and shrinks away, a little towards where it goes
+    old.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: `translate(${-dx * 0.08}px, ${-dy * 0.08}px) scale(0.9)`, opacity: 1, offset: 0.25 },
+        { transform: `translate(${-dx * 0.2}px, ${-dy * 0.2}px) scale(0.25)`, opacity: 0 },
+      ],
+      { duration: T * 0.7, easing: "cubic-bezier(0.5, 0, 0.75, 0)" },
+    );
+    old.classList.remove("show");
+    // the new one travels over as a drop and swells into place
+    Object.assign(pill.style, place(to));
+    pill.classList.add("show");
+    pill.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(0.9)`, width: `${to.offsetWidth + dw}px`, opacity: 0.9 },
+        { transform: `translate(${dx * 0.45}px, ${dy * 0.45}px) scale(0.72)`, width: `${to.offsetWidth + dw * 0.45}px`, opacity: 1, offset: 0.45 },
+        { transform: "none", width: `${to.offsetWidth}px`, opacity: 1 },
+      ],
+      { duration: T, easing: "cubic-bezier(0.45, 0, 0.2, 1.25)" },
+    );
   }
 
   /** collapse: a bottom dock on the dashboard (not at the side, in a panel or an editor's preview). */
@@ -564,7 +618,7 @@ class GlassDock extends GlassElement<DockConfig> {
     // shrunk: the open button stays (none open: the first)
     const isOn = (it: DockItem) => {
       const link = it.link ?? it.tap_action?.navigation_path;
-      return c.group && it.id ? this._picked === it.id : it.home ? !this._hash || this._hash === "#" : !!link && link.startsWith("#") && link === this._hash;
+      return c.group && it.id ? this._picked === it.id : it.home ? !this._hash || this._hash === "#" : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
     };
     const keep = Math.max(0, c.items!.findIndex(isOn));
     const btn = (it: DockItem) => {
@@ -574,7 +628,7 @@ class GlassDock extends GlassElement<DockConfig> {
           ? this._picked === it.id
           : it.home
             ? !this._hash || this._hash === "#"
-            : !!link && link.startsWith("#") && link === this._hash;
+            : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
       // at the side the name is a tip beside the button (the title would double it)
       const lab = !!c.labels && !side && !!it.name;
       return html`<button
