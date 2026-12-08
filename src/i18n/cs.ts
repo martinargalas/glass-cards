@@ -3451,4 +3451,13 @@ export const cs: Dict = {
   "Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Vítejte v Glass Studiu – kompletním editoru dashboardů. Vytvářejte a upravujte dashboardy bez znalosti YAML.",
   "Guides, training and videos are on the Glass Cards website.": "Návody, školení a videa najdete na webu Glass Cards.",
   "Learn more": "Zjistit víc",
+  "The demo by room": "Demo po místnostech",
+  "The demo home laid out by room: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Click to add it.": "Demo domácnost rozložená po místnostech: dock na boku otevírá pop-upy, dock dole vybírá místnost. Kliknutím ji přidáte.",
+  "Weekly heating schedules for your thermostats and radiator valves – drag the hours with a finger.": "Týdenní rozvrhy topení pro termostaty a hlavice – hodiny posouváte prstem.",
+  "A few sensors' last hours, one at a time, with tabs to switch between them.": "Posledních pár hodin několika senzorů, vždy jeden, přepínání záložkami.",
+  "Day, Week, Month, Year": "Den, týden, měsíc, rok",
+  "Pick a period and the figures, charts and headings follow it – made for energy.": "Vyberte období a čísla, grafy i nadpisy se podle něj změní – stavěné pro energii.",
+  "Pop-ups without Bubble Card": "Pop-upy bez Bubble Card",
+  "Glass pop-ups of their own, with a menu at the bottom and pages – Bubble Card is optional now.": "Vlastní glass pop-upy s menu dole a stránkami – Bubble Card už není potřeba.",
+  "Click one to read more.": "Kliknutím zjistíte víc.",
 };

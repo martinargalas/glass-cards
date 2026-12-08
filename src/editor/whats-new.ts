@@ -13,7 +13,9 @@ const SEEN = "glass-cards-version";
 const DOCS = "https://glass.argalas.org/docs/cards/";
 
 /** The news of each version: what an update brings, newest last. */
-const NEWS: { version: string; items: { name: string; text: string; doc: string; icon: string }[] }[] = [
+/* `doc`: a card's page in the docs (`tile`), or another page of the docs (`/periods`); `install`:
+ * the item installs the demo dashboard here instead (the notification's link, see starter.ts). */
+const NEWS: { version: string; items: { name: string; text: string; doc?: string; install?: boolean; icon: string }[] }[] = [
   {
     version: "1.11.7",
     items: [
@@ -28,6 +30,41 @@ const NEWS: { version: string; items: { name: string; text: string; doc: string;
         text: "Made for Music Assistant: the cover lights the glass, your library and a search, speakers to group – and a screensaver.",
         doc: "media",
         icon: "mdi:music",
+      },
+    ],
+  },
+  {
+    version: "1.11.12",
+    items: [
+      {
+        name: "The demo by room",
+        text: "The demo home laid out by room: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Click to add it.",
+        install: true,
+        icon: "mdi:view-dashboard-variant-outline",
+      },
+      {
+        name: "Schedule",
+        text: "Weekly heating schedules for your thermostats and radiator valves – drag the hours with a finger.",
+        doc: "schedule",
+        icon: "mdi:calendar-clock",
+      },
+      {
+        name: "Graph",
+        text: "A few sensors' last hours, one at a time, with tabs to switch between them.",
+        doc: "graph",
+        icon: "mdi:chart-bell-curve-cumulative",
+      },
+      {
+        name: "Day, Week, Month, Year",
+        text: "Pick a period and the figures, charts and headings follow it – made for energy.",
+        doc: "/periods",
+        icon: "mdi:calendar-range",
+      },
+      {
+        name: "Pop-ups without Bubble Card",
+        text: "Glass pop-ups of their own, with a menu at the bottom and pages – Bubble Card is optional now.",
+        doc: "popup",
+        icon: "mdi:window-restore",
       },
     ],
   },
@@ -90,14 +127,14 @@ function showBar(version: string, items: (typeof NEWS)[number]["items"], remembe
     </style>
     <div class="bar" role="dialog" aria-label="${esc(tr("What's new in Glass Cards"))}">
       <div class="head">
-        <div class="text"><b>${esc(tr("New in Glass Cards {version}").replace("{version}", version))}</b><span>${esc(tr("Add them in Dashboard Studio, or with Add card in Home Assistant."))}</span></div>
+        <div class="text"><b>${esc(tr("New in Glass Cards {version}").replace("{version}", version))}</b><span>${esc(tr("Click one to read more."))}</span></div>
         <button class="close" aria-label="${esc(tr("Close"))}">✕</button>
       </div>
       <div class="items">
         ${items
           .map(
             (it) =>
-              `<a class="item" href="${DOCS}${it.doc}" target="_blank" rel="noopener"><ha-icon icon="${it.icon}"></ha-icon><span><strong>${esc(tr(it.name))}</strong><small>${esc(tr(it.text))}</small></span></a>`,
+              `<a class="item" ${it.install ? `href="${esc(location.pathname)}?glass-demo=install"` : `href="${it.doc?.startsWith("/") ? DOCS.replace(/cards\/$/, "") + it.doc.slice(1) : DOCS + it.doc}" target="_blank" rel="noopener"`}><ha-icon icon="${it.icon}"></ha-icon><span><strong>${esc(tr(it.name))}</strong><small>${esc(tr(it.text))}</small></span></a>`,
           )
           .join("")}
       </div>
@@ -109,5 +146,7 @@ function showBar(version: string, items: (typeof NEWS)[number]["items"], remembe
   };
   root.querySelector(".close")!.addEventListener("click", done);
   root.querySelector(".ok")!.addEventListener("click", done);
+  // an item read (or the demo installed from it): seen
+  root.querySelectorAll("a.item").forEach((a) => a.addEventListener("click", () => (a.getAttribute("href")?.includes("glass-demo=install") ? done() : void remember())));
   document.body.appendChild(host);
 }

@@ -3451,4 +3451,13 @@ export const de: Dict = {
   "Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Willkommen im Glass Studio – einem vollständigen Dashboard-Editor. Erstellen und bearbeiten Sie Dashboards ohne YAML-Kenntnisse.",
   "Guides, training and videos are on the Glass Cards website.": "Anleitungen, Schulungen und Videos finden Sie auf der Glass-Cards-Website.",
   "Learn more": "Mehr erfahren",
+  "The demo by room": "Die Demo nach Räumen",
+  "The demo home laid out by room: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Click to add it.": "Das Demo-Zuhause nach Räumen: ein Dock an der Seite öffnet die Pop-ups, das Dock unten wählt den Raum. Klicken, um es hinzuzufügen.",
+  "Weekly heating schedules for your thermostats and radiator valves – drag the hours with a finger.": "Wöchentliche Heizpläne für Thermostate und Heizkörperventile – die Stunden mit dem Finger ziehen.",
+  "A few sensors' last hours, one at a time, with tabs to switch between them.": "Die letzten Stunden einiger Sensoren, einer nach dem anderen, mit Tabs zum Umschalten.",
+  "Day, Week, Month, Year": "Tag, Woche, Monat, Jahr",
+  "Pick a period and the figures, charts and headings follow it – made for energy.": "Wählen Sie einen Zeitraum, und Zahlen, Diagramme und Überschriften folgen ihm – gemacht für Energie.",
+  "Pop-ups without Bubble Card": "Pop-ups ohne Bubble Card",
+  "Glass pop-ups of their own, with a menu at the bottom and pages – Bubble Card is optional now.": "Eigene Glass-Pop-ups mit Menü unten und Seiten – Bubble Card ist jetzt optional.",
+  "Click one to read more.": "Klicken Sie, um mehr zu erfahren.",
 };
