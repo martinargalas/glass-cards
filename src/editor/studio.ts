@@ -179,6 +179,7 @@ export class GlassStudio extends LitElement {
     _pageAsk: { state: true },
     _busy: { state: true },
     _demoOffer: { state: true },
+    _roomsOffer: { state: true },
     _resizing: { state: true },
     _popOpen: { state: true },
     _popTop: { state: true },
@@ -262,6 +263,8 @@ export class GlassStudio extends LitElement {
   declare _dashList?: DashInfo[];
   /** demos in HA older than the cards' and changed by the user: the newest offered beside them */
   declare _demoOffer?: DemoState[];
+  /** the rooms layout of the demo, offered once to an administrator who hasn't added it */
+  declare _roomsOffer?: boolean;
   private _demoChecked = false;
   /** A message over the preview: saved, a conflict, an error. */
   declare _notice?: { text: string; kind: "ok" | "warn" | "error" };
@@ -5086,15 +5089,16 @@ export class GlassStudio extends LitElement {
             </button>
             ${this._demoPick
               ? html`<div class="demo-pick" @pointerdown=${(e: Event) => e.stopPropagation()}>
-                  <div class="hint">${t("A made-up home – nothing it does reaches your devices. Two ways to lay it out:")}</div>
+                  <div class="hint">${t("A made-up home – nothing it does reaches your devices.")}</div>
                   <button class="add-item" @click=${() => void this._addDemo("classic")}>
                     <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
-                    <span><b>${t("Glass demo")}</b><small>${t("A dock at the bottom opens the pop-ups; room cards on the page")}</small></span>
+                    <span><b>${t("Classic")}</b><small>${t("Room cards, a dock at the bottom")}</small></span>
                   </button>
                   <button class="add-item" @click=${() => void this._addDemo("rooms")}>
                     <ha-icon .icon=${"mdi:view-dashboard-variant-outline"}></ha-icon>
-                    <span><b>${t("Glass demo – rooms")}</b><small>${t("A dock at the side opens the pop-ups; the dock at the bottom picks the room")}</small></span>
+                    <span><b>${t("By room")}</b><small>${t("A dock at the side, rooms at the bottom")}</small></span>
                   </button>
+                  <div class="hint">${t("Each comes with a hidden “– pop-ups” dashboard: its pop-ups and your changes to them live there – keep it.")}</div>
                 </div>`
               : nothing}
           </span>
@@ -5131,6 +5135,17 @@ export class GlassStudio extends LitElement {
   private async _checkDemo() {
     const res = await checkDemos(this.hass as any, this._editedUrl()).catch(() => undefined);
     if (!res) return;
+    // the rooms layout came later and hides in the Demo dashboard menu: told about once
+    let seen = false;
+    try {
+      seen = localStorage.getItem("glass-rooms-demo-offer") === "1";
+    } catch {
+      /* private mode */
+    }
+    if (!seen) {
+      const list = await listDashboards(this.hass as any).catch(() => undefined);
+      this._roomsOffer = !!list && !list.some((x) => x.url === DEMOS.rooms.url);
+    }
     if (res.updated.length) {
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       if (this.standalone && res.updated.includes(this._host?.url ?? "") && !this._dirty) await this.openDashboard(this._host!.url);
@@ -5203,6 +5218,16 @@ export class GlassStudio extends LitElement {
     }
   }
 
+  /** The rooms offer answered (added or "Not now"): not shown again in this browser. */
+  private _roomsSeen() {
+    this._roomsOffer = false;
+    try {
+      localStorage.setItem("glass-rooms-demo-offer", "1");
+    } catch {
+      /* private mode */
+    }
+  }
+
   /** Under the bar: a newer demo for a changed one; on the newest demo, what it is. */
   private _demoBars() {
     const offers = (this._demoOffer ?? []).map((d) => {
@@ -5236,7 +5261,18 @@ export class GlassStudio extends LitElement {
             ${this.standalone ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._deleteLatest()}>${t("Delete this demo")}</button>` : nothing}
           </div>`
         : nothing;
-    return html`${offers}${onLatest}`;
+    const rooms =
+      this._roomsOffer && !this._demoOffer?.length
+        ? html`<div class="notice demo">
+            <ha-icon .icon=${"mdi:view-dashboard-variant-outline"}></ha-icon>
+            <span
+              >${t("New: the demo home in a rooms layout.")}<small>${t("A dock at the side opens the pop-ups, the dock at the bottom picks the room. It opens beside your dashboards.")}</small></span
+            >
+            <button class="done" ?disabled=${this._busy} @click=${() => (this._roomsSeen(), void this._addDemo("rooms"))}>${t("Show it")}</button>
+            <button class="quiet" @click=${() => this._roomsSeen()}>${t("Not now")}</button>
+          </div>`
+        : nothing;
+    return html`${offers}${rooms}${onLatest}`;
   }
 
   /** Adds the demo dashboard to HA (once) and opens it here. */
@@ -5248,7 +5284,10 @@ export class GlassStudio extends LitElement {
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
-      this._notice = { kind: "ok", text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home.", { name: DEMOS[kind].title }) };
+      this._notice = {
+        kind: "ok",
+        text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: DEMOS[kind].title }),
+      };
     } catch (e: any) {
       this._busy = false;
       this._notice = { kind: "error", text: `${t("The demo dashboard could not be added:")} ${e?.message ?? e}` };
@@ -6207,8 +6246,8 @@ export class GlassStudio extends LitElement {
       }
     }
     .host select {
-      min-width: 90px;
-      max-width: 240px;
+      min-width: 120px;
+      max-width: 200px;
       font: inherit;
       font-weight: 600;
       padding: 4px 6px;
@@ -7050,7 +7089,7 @@ export class GlassStudio extends LitElement {
       top: calc(100% + 6px);
       left: 0;
       z-index: 20;
-      width: 320px;
+      width: 250px;
       display: flex;
       flex-direction: column;
       gap: 2px;

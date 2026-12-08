@@ -19,6 +19,7 @@ The same made-up home comes laid out two ways – pick one, or add both:
 | Pop-ups open from | a dock at the bottom | a dock at the side |
 | Rooms | room cards on the page | the dock at the bottom picks the room; the page shows its devices |
 | Pages | one | three: Home, Number (big figures), Climate |
+| Day and night | by the sun | by the sun – its own night wallpaper |
 | Feels like | a wall panel with photos of the rooms | a device dashboard: speakers, purifiers, the coffee machine, the heat pump in pictures |
 
 They are two different approaches, so they live side by side as two dashboards – changing one
@@ -28,17 +29,22 @@ never touches the other.
 
 1. Open Dashboard Studio: add `?glass-studio` to the address of any Home Assistant page, e.g.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
-2. Click **Demo dashboard** in the top bar and pick a layout: **Classic** or **Rooms**.
+2. Click **Demo dashboard** in the top bar and pick a layout: **Classic** or **By room**.
 
 The dashboard appears in the sidebar as **Glass demo** (or **Glass demo – rooms**) and opens in
 Dashboard Studio. Picking the same layout again later just opens it – your changes are kept.
-On a fresh install the Studio's start screen offers both too.
+On a fresh install the Studio's start screen offers both too, and an administrator who hasn't
+added the rooms layout yet is told about it once, above the preview (**Show it** / **Not now**).
 
 > You need to be an administrator to add a dashboard.
 
 Each layout adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
 (the pop-up windows live there, as Glass Cards keeps them – see [Layout → Pop-ups](layout.md#pop-ups)).
 The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**.
+
+> **Keep the pop-ups dashboard.** It is hidden from the sidebar but listed in *Settings → Dashboards*.
+> The demo's pop-ups – and what you change in them – live there. Deleted by mistake? Pick the same
+> layout under **Demo dashboard** again: it comes back.
 
 **What it adds to your Home Assistant's files:** nothing beyond the Glass Cards download itself.
 The demo's pictures – the rooms, cameras, wallpapers and the small device pictures of the rooms

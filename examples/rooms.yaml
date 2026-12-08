@@ -11,7 +11,7 @@ views:
         fill_height: false
         demo: true
         look: apple-home
-        appearance: dark
+        appearance: sun
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
@@ -1019,7 +1019,7 @@ views:
         fill_height: false
         demo: true
         look: apple-home
-        appearance: dark
+        appearance: sun
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
@@ -1108,7 +1108,7 @@ views:
         fill_height: false
         demo: true
         look: apple-home
-        appearance: dark
+        appearance: sun
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
