@@ -2,7 +2,7 @@
 
 `custom:glass-period-bar`
 
-One bar of liquid glass for moving through time in charts: ‹ › step back and forth, “now” jumps to the current period, and a drop-down picks day, week, month or year. Charts follow it.
+One bar of liquid glass for moving through time in charts: ‹ › step back and forth, “now” jumps to the current period, and a drop-down picks day, week, month or year. Charts, status bar values and headings follow it – how to set them up: [Day, Week, Month, Year](../periods.md).
 
 ![Period bar](../images/cards/period-bar.webp)
 
@@ -28,6 +28,13 @@ current_entity: input_boolean.chart_now         # optional: on with "now"
 - `group: water` – a second, independent bar on the same screen.
 - `compact: true` on phones; `parts: [now]` – only some of it (e.g. in a pop-up header).
 
+## In a pop-up's header
+
+- `parts` sets the order too: `[kind, nav, now]` puts the kinds first, at the start, the rest at the end.
+- `segmented: true` shows the kinds side by side in a track of their own; the lit one moves to another as a cell divides (as the dock's highlight).
+- `center: true` puts ‹ the period › in the middle of the [pop-up header](popup-header.md) it sits in (else its own middle), "now" and the kinds at the right end.
+- `accent: true` – the arrows, the drop-down and the lit kind filled with the dashboard's accent; "now" a ring of it instead – faint while it is now, strong with a glow while another period is shown.
+
 ## Options
 
 <!-- options -->
@@ -36,10 +43,15 @@ current_entity: input_boolean.chart_now         # optional: on with "now"
 | `periods` | PeriodKind[] | Periods to choose from |
 | `label_entity` | string | Period name |
 | `current_entity` | string | On while showing now |
-| `now_label` | string | Now button text |
-| `compact` | boolean | Compact (phones) |
-| `spread` | boolean | Now left, kind right, period centred |
+| `now_label` | string | Now button text – Default: Now |
+| `compact` | boolean | Compact – Smaller controls – on a phone |
+| `spread` | boolean | Spread – Now at the left edge, the kind at the right, ‹ the period › between |
+| `center` | boolean | Centred in the header – ‹ the period › in the middle of the pop-up header it sits in |
 | `parts` | ("now" \| "nav" \| "kind")[] | Parts shown (empty = all) |
+| `segmented` | boolean | the kinds side by side, the current one lit, instead of the drop-down (a few of them: day / week / month) |
+| `accent` | boolean | "now", the arrows and the kind in the accent colour (the dock's), a touch lighter at the top |
+| `animate_kind` | boolean | segmented: the light divides into the kind picked (default on) |
+| `animate_menu` | boolean | the drop-down pops in (default on) |
 
 #### Look
 

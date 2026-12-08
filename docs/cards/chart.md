@@ -21,6 +21,8 @@ card:
       statistics: { type: change }
 ```
 
+How a chart, values and headings follow one period together: [Day, Week, Month, Year](../periods.md).
+
 Needs [apexcharts-card](https://github.com/RomRider/apexcharts-card) by [RomRider](https://github.com/RomRider) from the Marketplace. The data stay apexcharts-card's – `series`, `group_by`, `data_generator`… Each period can have its own data:
 
 ```yaml
@@ -51,6 +53,8 @@ What a series leaves out follows the period: `statistics.period`, `group_by.dura
 | `gradient` | boolean | Gradient |
 | `glow` | boolean | Glow |
 | `zero_line` | boolean | Line at zero |
+| `legend` | boolean |  |
+| `animate` | boolean | the columns grow in (default true) |
 | `day` | map of unknown | Day |
 | `week` | map of unknown | Week |
 | `month` | map of unknown | Month |

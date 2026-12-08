@@ -23,6 +23,18 @@ export function reducedMotion(): boolean {
 }
 const reduced = reducedMotion;
 
+/**
+ * Whether an element may move: not with reduced motion or Studio's switch off, and not inside a card
+ * whose `animations: false` holds it still (its host carries `still`, through shadow roots and containers).
+ */
+export function canMove(el?: Element | null): boolean {
+  if (reducedMotion()) return false;
+  for (let n: Node | null | undefined = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+    if ((n as Element).hasAttribute?.("still")) return false;
+  }
+  return true;
+}
+
 let stillSheet: CSSStyleSheet | undefined;
 /** Studio's "Animations" switch. Off: no motion in code, and `stillTree` stops CSS ones. */
 export function setStill(on: boolean) {

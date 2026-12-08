@@ -89,6 +89,7 @@ Pages are for tablets and computers: on a phone the panel keeps scrolling. In St
 | `rows` | number | Rows |
 | `column_widths` | string \| (string \| number)[] | grid: own column widths, e.g. "2 1" (shares), "60% 40%", "300px 1" – the number of columns follows. |
 | `row_heights` | string \| (string \| number)[] | grid: own row heights, as column_widths. |
+| `row_height` | number \| string | grid: every row this tall (px or CSS; after the ones row_heights sets) – with `scroll`, the rows past the panel's height scroll up and down inside it. |
 | `gap` | number | Gap (px) |
 | `padding` | number \| string | Margin |
 | `align` | string | Alignment |

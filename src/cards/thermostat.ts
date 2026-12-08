@@ -11,15 +11,18 @@ import { control, liquidBar, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { language, withAccent } from "../core/settings";
 import { LiquidController } from "../core/liquid";
+import { setGlassShape } from "../core/liquid-gl";
+import { fieldShape, glassFont, glassTextField, glassTextWidth, meltField, refitField, rollField, type TextField, type TextLook } from "../core/glass-text";
 import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
-import { curveAt, fetchHistory, onSpans, resample, smoothPath, stateValue, type Point } from "../core/history";
+import { curveAt, fetchAttrHistory, fetchHistory, onSpans, resample, smoothPath, stateValue, type Point } from "../core/history";
 import { THERMOSTAT_PARTS } from "../core/card-parts";
 import { tr } from "../i18n";
 import { haptic } from "../core/actions";
-import { inIntro, onEnter } from "../core/motion";
-import { UnderCanvas, surfaceColor, darkInk } from "../core/under-canvas";
+import { canMove, inIntro, onEnter } from "../core/motion";
+import { UnderCanvas, surfaceColor, darkInk, resolveColor } from "../core/under-canvas";
 import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { watchWidth } from "../core/width";
+import { deviceKindName, deviceSidebar } from "../core/device-sidebar";
 
 /**
  * Room temperature tile: the last hours as a soft graph, fading out at the
@@ -87,28 +90,97 @@ interface ThermostatConfig extends BaseCardConfig {
   /** the dial's switch (core/materials); default: liquid glass (WebGL) */
   toggle_glass?: Material;
   toggle_color?: string;
-  /** the dial's handle while held (core/materials); default: liquid glass (WebGL) bending the arc */
+  /** the dial's knob (core/materials); default: liquid glass (WebGL) bending the scale under it */
   handle_glass?: Material;
   handle_color?: string;
+  /** the dial's set point (core/materials): liquid glass (WebGL) – rods of glass bent into the digits – or plain text */
+  number_glass?: Material;
+  /** the glass set point's figures: the bundled SF Pro Rounded (default), or the card's own – one even rod all along */
+  number_digits?: "font" | "even";
+  /** the set point's font: rounded – SF Pro Rounded (bundled), default; classic – the system's (SF Pro, Segoe UI, Roboto) */
+  number_font?: "rounded" | "classic";
+  /** the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none */
+  number_unit?: "unit" | "degree" | "none";
+  /** the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) */
+  number_decimals?: "auto" | "fixed";
+  /** the glass number: optical spacing (default) or tabular (each digit as wide) */
+  number_spacing?: "optical" | "tabular";
+  /** where the card's colour comes from (dial and stepper): accent – the dashboard's, else the mode's (default); mode – the mode's own */
+  color_source?: "accent" | "mode";
+  /** dial and stepper: the soft glow of the card's colour; default on */
+  glow?: boolean;
+  /** the modes' own colours (dial and stepper; default: cool blue, heat orange, …) */
+  cool_color?: string;
+  heat_color?: string;
+  heat_cool_color?: string;
+  auto_color?: string;
+  dry_color?: string;
+  fan_only_color?: string;
+  /** dial: the band, its ticks, the ticks still to go (default: the card's colour) and the room's tick */
+  dial_band_color?: string;
+  dial_tick_color?: string;
+  dial_way_color?: string;
+  dial_now_color?: string;
+  /** dial: the band's edges catching the light; default on */
+  dial_rims?: boolean;
+  /** dial: how much the knob's glass magnifies (1 – not at all … 2.5); default 1.55 */
+  handle_zoom?: number;
+  /** stepper: the bar's fill (default: the card's colour) and ▲ / ▼'s icons */
+  pill_fill_color?: string;
+  up_icon?: string;
+  down_icon?: string;
+  /** dial and stepper: the entrance (the number counting up, the scale turning in / the bar filling); default on */
+  animate_entrance?: boolean;
+  /** a number set by hand: rolls over as an odometer (default), or none – it just changes */
+  animate_set?: "roll" | "none";
+  /** the room's temperature changing: melt – the glass flows into the next (default; plain text rolls); roll; none */
+  animate_now?: "melt" | "roll" | "none";
+  /** seconds the set point stays after it is set (and saved), then the room's temperature comes back; default 2.5 (stepper 1.7) */
+  hold_time?: number;
+  /** three dots while it's on its way, then "Saved"; default on */
+  show_saving?: boolean;
+  /** a tick of the phone's haptics on each step; default on */
+  haptics?: boolean;
   icon_glass?: Material;
   icon_on_glass?: Material;
   icon_background?: string;
   buttons_glass?: Material;
   buttons_color?: string;
-  /** dial: a climate as a dial – an arc to drag the set point on, the room's temperature in
-   *  the middle, its modes as buttons under it (default: the tile with the graph);
+  /** dial: a climate as a dial – a large ring whose scale turns under a fixed glass knob (drag, flick,
+   *  wheel, keys), the set point large at the top left, its modes in a drop-down (default: the tile with the graph);
    *  stepper: a low card (one row) – one number large, the room's temperature; ▲ / ▼ beside it
    *  bring the set point in (the room's temperature slides out), step it (its digits roll), and
-   *  a few seconds later the room's temperature comes back */
-  layout?: "tile" | "dial" | "stepper";
+   *  a few seconds later the room's temperature comes back; room: a room's card – the room's temperature
+   *  large with the humidity beside it, the day's graph, a divider, then the target with − / + */
+  layout?: "tile" | "dial" | "stepper" | "room";
+  /** room: what the thermostat is, before what it does ("Air conditioner · Cooling") */
+  device_name?: string;
+  /** room: the humidity at the top right – a sensor (default: the climate's current_humidity); show_humidity: false hides it */
+  humidity_entity?: string;
+  show_humidity?: boolean;
+  /** room: the line between the graph and the target – line (default), fade, groove, glass or none */
+  divider?: "line" | "fade" | "groove" | "glass" | "none";
+  /** room: its thickness in px (default 1, glass 4) */
+  divider_thickness?: number;
+  /** room: the glass line's material (core/materials) and the line's colour */
+  divider_glass?: Material;
+  divider_color?: string;
+  /** room: a link under the target ("Air conditioner settings →") and what it does (default with device_kind: its sidebar) */
+  link_name?: string;
+  link_action?: ActionConfig;
+  /** the machine behind it – heat_pump or aircon: its own sidebar (the link, `sidebar_opens`), laid out from the kind's
+   *  template and filled from the device's entities (core/sidebar-template); the same as its appliance tile's */
+  device_kind?: "heat_pump" | "aircon";
+  /** device_kind: the device's entity to find the rest by (default: the card's entity) */
+  device_entity?: string;
   /** dial: under the name (a room) */
   label?: string;
-  /** dial: false – no mode buttons */
+  /** dial: false – no mode pill */
   show_modes?: boolean;
-  /** dial: which mode buttons and in what order (hvac modes, e.g. [cool, heat, fan_only]); default the
-   *  thermostat's own, up to 4 – fewer buttons are wider */
+  /** dial: which modes the drop-down offers and in what order (hvac modes, e.g. [cool, heat, fan_only]);
+   *  default the thermostat's own */
   modes?: string[];
-  /** dial: the mode buttons' material (core/materials) – the current mode stays in its colour */
+  /** dial: the mode pill's material (core/materials); default: liquid glass (WebGL) */
   modes_glass?: Material;
   modes_color?: string;
 }
@@ -116,17 +188,51 @@ interface ThermostatConfig extends BaseCardConfig {
 /** stepper: the swap – the old number out (0.2 s), then the new one in (0.26 s): never both at once. */
 const SWAP_MS = 480;
 
-/** The dial's arc: 240°, open at the bottom. */
-const ARC_FROM = 150;
-const ARC_SPAN = 240;
-/** the arc's colours, cool blue to warm (the svg's gradient and the glass's picture of it) */
-const DIAL_STOPS: [number, string][] = [
-  [0, "#3a8fe0"],
-  [0.3, "#9fd3e6"],
-  [0.5, "#dcebc4"],
-  [0.7, "#f2e3b5"],
-  [1, "#f4c4a6"],
-];
+/**
+ * The dial: a large ring whose centre lies in the card's lower right – its upper left part shows,
+ * a recessed band with a scale of ticks. The knob stays where it is, on the left; the scale turns
+ * under it, as a wheel without end: what is under the knob is the set point. All in the card's own
+ * pixels (w × h).
+ */
+interface DialGeo {
+  cx: number;
+  cy: number;
+  R: number;
+  band: number;
+  /** the band's showing part (degrees, 0 = right, clockwise – up is 270): where the card cuts it */
+  a0: number;
+  a1: number;
+  /** the knob's angle */
+  ak: number;
+  /** degrees of the ring per degree of temperature */
+  per: number;
+}
+function dialGeo(w: number, h: number, tx = 0, ty = 0): DialGeo {
+  // a wide band: the knob lies within it
+  const bandOf = (r: number) => Math.max(22, Math.min(58, r * 0.24));
+  // the centre near the right edge: the ring rises at the right, little of it towards the highest shows
+  const at = (r: number) => [w - r * 0.12, h - r * 0.28];
+  // as big as the card allows – yet clear of the number at the top left (its block ends at tx, ty):
+  // a small or narrow card has a smaller ring, not one over the number
+  let R = Math.max(56, Math.min(w * 0.64, h * 0.5));
+  const clear = (r: number) => {
+    const [x, y] = at(r);
+    return Math.hypot(x - Math.min(x, tx), y - Math.min(y, ty)) >= r + bandOf(r) / 2 + 6;
+  };
+  for (let i = 0; i < 60 && R > 56 && (tx || ty) && !clear(R); i++) R = Math.max(56, R * 0.97);
+  const band = bandOf(R);
+  const [cx, cy] = at(R);
+  // where the band's middle leaves the card: the bottom edge (left), the right edge (top)
+  const bottom = 180 - (Math.asin(Math.max(-1, Math.min(1, (h - cy) / R))) * 180) / Math.PI;
+  const right = 360 - (Math.acos(Math.max(-1, Math.min(1, (w - cx) / R))) * 180) / Math.PI;
+  // a tick about every 11 px along the band (a step of 0.5°)
+  const per = 2 * ((11 / R) * 180) / Math.PI;
+  return { cx, cy, R, band, a0: bottom, a1: right, ak: bottom + (right - bottom) * 0.3, per };
+}
+const rad = (deg: number) => (deg * Math.PI) / 180;
+/** A point at `deg` on a circle of radius r around the dial's centre. */
+const dialAt = (g: DialGeo, deg: number, r = g.R): [number, number] => [g.cx + r * Math.cos(rad(deg)), g.cy + r * Math.sin(rad(deg))];
+
 /** The modes' icons and colours on the dial (HA's hvac modes). */
 const MODE: Record<string, { icon: string; label: string; color: string }> = {
   cool: { icon: "mdi:snowflake", label: "Cooling", color: "#2e9bd6" },
@@ -157,10 +263,237 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     super();
     new LiquidController(this, ".frame");
     // the dial's switch: liquid glass over the card's own colour (painted into a hidden canvas)
-    this._glass = new LiquidController(this, ".dtoggle.liq, .svbar.liq, .sbtn.liq, .dmode.liq", undefined, undefined, () => this._under.canvas);
+    this._glass = new LiquidController(this, ".dtoggle.liq, .svbar.liq, .sbtn.liq, .dmode.liq, .rset.liq", undefined, undefined, () => this._under.canvas);
     // the dial's handle while held: a drop of liquid glass bending the arc under it
     this._lensGlass = new LiquidController(this, ".lens.liq", undefined, undefined, () => this._under.canvas);
+    // the dial's set point in glass: its digits a shape of their own (core/glass-text)
+    this._numGlass = new LiquidController(this, ".dnum.liq", undefined, undefined, () => this._under.canvas);
   }
+  private _numGlass: LiquidController;
+  private _supTimer = 0;
+  private _unitAfterSweep = false;
+  /** dial: the set point shows (instead of the room's temperature) till then */
+  private _dialSetUntil = 0;
+  private _dialSetTimer?: number;
+  private _numKey = "";
+  /**
+   * The set point's digits as the glass's shape: drawn thin, grown round (rods, whatever the font),
+   * where CSS lays the text out. Done again only when the text or its size changes.
+   */
+  private _numShape() {
+    const el = this.shadowRoot?.querySelector<HTMLElement>(".dnum.liq");
+    if (!el) return;
+    const text = el.textContent?.trim() ?? "";
+    const cs = getComputedStyle(el);
+    const size0 = parseFloat(cs.fontSize) || 80;
+    const key = `${text}|${size0}|${el.offsetHeight}|${this.hasAttribute("dark")}|${this._config.number_digits ?? ""}|${this._numWeight()}|${this._config.number_font ?? ""}|${this._config.number_spacing ?? ""}`;
+    // the unit (°C) comes only once the number has settled: not while the entrance counts it up
+    // – and when the entrance ends, it comes in with the number's last step (not after it)
+    const unitEl = el.nextElementSibling as HTMLElement | null;
+    const afterSweep = this._unitAfterSweep && this._sweep === undefined;
+    if (afterSweep) this._unitAfterSweep = false;
+    if (unitEl) {
+      if (this._sweep !== undefined) (unitEl.classList.add("wait"), clearTimeout(this._supTimer), (this._supTimer = 0), (this._unitAfterSweep = true));
+      else if (unitEl.classList.contains("wait") && !this._supTimer)
+        this._supTimer = window.setTimeout(() => ((this._supTimer = 0), unitEl.classList.remove("wait")), afterSweep || !canMove(this) ? 0 : GlassThermostat.MORPH_MS + 320);
+    }
+    if (key === this._numKey) return;
+    this._numKey = key;
+    // the stepper's number: as big as its CSS says, unless the glass's figures (bolder than the text's) and the unit don't fit beside the bar
+    const sb = el.parentElement;
+    const fit = !!sb?.classList.contains("sglass");
+    if (fit) sb!.style.fontSize = "";
+    const size = parseFloat(cs.fontSize) || 80;
+    // the font (1.7 MB) fetched only when it is used: the card's own digits need none
+    const even = this._config.number_digits === "even";
+    const classic = this._config.number_font === "classic";
+    const font = !even && !classic ? glassFont(() => ((this._numKey = ""), this._numShape())) : undefined;
+    const look: TextLook = {
+      // SF Pro Rounded once it has loaded (shipped beside the bundle); the card's own glass digits till
+      // then; classic: the system's font, as the plain text has it
+      family: font ?? (classic && !even ? GlassThermostat.CLASSIC_FONT : cs.fontFamily),
+      // the bundled SF Pro Rounded (default), or the card's own digits (one even rod all along) when
+      // asked – and till the font has loaded
+      digits: even || (!classic && !font),
+      size,
+      letterSpacing: parseFloat(cs.letterSpacing) || 0,
+      lineHeight: parseFloat(cs.lineHeight) || size * 0.95,
+      weight: this._numWeight() || parseFloat(cs.getPropertyValue("--gt-glass-weight")) || 700,
+      padX: parseFloat(cs.paddingLeft) || 0,
+      padY: parseFloat(cs.paddingTop) || 0,
+      optical: this._config.number_spacing !== "tabular",
+    };
+    if (fit) {
+      const box = sb!.parentElement!;
+      const deg = el.nextElementSibling as HTMLElement | null;
+      const avail = box.clientWidth - (parseFloat(getComputedStyle(box).paddingRight) || 0) - (deg?.offsetWidth ?? 0) - 4;
+      // as wide as the widest number of as many digits, with a decimal (20.9 turning 21 stays the same size)
+      const sample = text.replace(/\d/g, "0");
+      const need = glassTextWidth(/[.,]/.test(sample) ? sample : `${sample}.0`, look) + 2 * look.padX;
+      // …and no taller than its row leaves it (a low card: under the name)
+      const availH = box.clientHeight - (parseFloat(getComputedStyle(box).paddingTop) || 0) - (parseFloat(getComputedStyle(box).paddingBottom) || 0);
+      const r = Math.min(avail > 0 ? avail / need : 1, availH > 0 ? availH / look.lineHeight : 1);
+      if (r < 1) {
+        sb!.style.fontSize = `${(size * r).toFixed(2)}px`;
+        look.size *= r;
+        look.lineHeight *= r;
+        look.letterSpacing *= r;
+        look.padX *= r;
+        look.padY *= r;
+      }
+    }
+    // the glass takes a hint of the accent (by day it has little else to show on a white card)
+    const acc = resolveColor(el, "var(--glass-accent, #5fb3a6)");
+    const rgb = acc?.match(/[\d.]+/g)?.slice(0, 3);
+    if (rgb) {
+      el.style.setProperty("--glass-panel-tint", rgb.join(", "));
+      el.style.setProperty("--glass-panel-tint-a", this.hasAttribute("dark") ? "0.1" : "0.22");
+    }
+    // laid out as wide as the glass draws it (its own digits, not the font's); while one number turns
+    // into the next, as wide as the wider – the digits stay where they are, only ° slides
+    const toW = glassTextWidth(text, look);
+    const sig = `${look.family}|${look.size}|${look.weight}|${look.lineHeight}|${this.hasAttribute("dark")}|${look.digits}|${look.optical}`;
+    const m = this._numM;
+    // the room's temperature changing by itself (never quickly): the glass melts from one number into
+    // the next; anything set by hand rolls over as an odometer
+    const nowShown = el.dataset.now === "1";
+    // how it changes (config): by hand – roll or not; by itself (the room's temperature) – melt, roll or not
+    const nowAnim = this._config.animate_now ?? "melt";
+    const still = !!m && (nowShown && m.now ? nowAnim === "none" : this._config.animate_set === "none");
+    const morph = !!m && !still && m.sig === sig && this._sweep === undefined && !!canMove(this);
+    // (not the entrance's last step: that rolls, the unit coming in with it)
+    const melt = morph && nowAnim === "melt" && !afterSweep && nowShown && m!.now && this._spinV === undefined && this._dialDrag === undefined && this._pending === undefined;
+    // where the shape and ° are now (mid-way, if a morph is under way)
+    const e = m ? (m.melt ? (x: number) => x : GlassThermostat._ease)(Math.min(1, (performance.now() - m.t0) / m.ms)) : 1;
+    const nowW = m ? m.fromW + (m.toW - m.fromW) * e : toW;
+    // the box as wide as the widest number of the same pattern (its digits all the widest one): a
+    // number that keeps its count of digits never resizes it – the melt ends where it ends, no jolt
+    // (the text starts at the box's left; ° sits right after the number, pulled in by toW − boxW)
+    const digitW = Math.max(...[..."0123456789"].map((d) => glassTextWidth(d, look)));
+    // (with a decimal always: 25.1 melting into 25 keeps the box – the stepper's number stands at its right)
+    const pat = /[.,]/.test(text) ? text : `${text}.0`;
+    const patW = Math.max(toW, glassTextWidth(pat.replace(/\d/g, ""), look) + (pat.match(/\d/g)?.length ?? 0) * digitW);
+    const boxW = morph ? Math.max(nowW, patW, m!.boxW) : patW;
+    el.style.width = `${Math.ceil(boxW)}px`;
+    const to = glassTextField(text, look, el.offsetWidth, el.offsetHeight);
+    if (!to) return;
+    const was = m && morph ? refitField(e >= 1 ? m.to : (m.melt ? meltField(m.from, m.to, e, m.moving) : rollField(m.from, m.to, e, m.dir, m.moving)), to.w, to.h) : undefined;
+    cancelAnimationFrame(this._numRaf);
+    const sup = el.nextElementSibling as HTMLElement | null;
+    // the unit (°C) waits out of sight while the number changes – counting in, turning, rolling – and
+    // shows once it has settled, where it ends up (not sliding along as the number's width changes)
+    // (melting – the room's temperature, slowly – it stays, sliding along if the number grows or shrinks)
+    if (sup && m && m.text !== text && !melt) {
+      sup.classList.add("wait");
+      clearTimeout(this._supTimer);
+      this._supTimer = this._sweep !== undefined ? 0 : window.setTimeout(() => ((this._supTimer = 0), sup.classList.remove("wait")), afterSweep || !canMove(this) ? 0 : (morph ? (melt ? GlassThermostat.MELT_MS : GlassThermostat.MORPH_MS) : 0) + 320);
+    }
+    if (!was) {
+      this._numM = { from: to, to, t0: 0, fromW: toW, toW, boxW: patW, sig, dir: 1, text, moving: new Uint8Array(to.w), changed: new Set<number>(), melt: false, ms: GlassThermostat.MORPH_MS, now: nowShown };
+      if (sup) sup.style.transform = boxW - toW > 0.5 ? `translateX(${(toW - Math.ceil(boxW)).toFixed(2)}px)` : "";
+      setGlassShape(el, fieldShape(to, `${text}|${to.w}x${to.h}|${sig}`));
+      this._numGlass.refresh();
+      return;
+    }
+    // each digit that changes rolls over on its own, as the stepper's (one that stays the same doesn't
+    // move); quick taps pick up from wherever the last roll had got to – fast at first, settling slowly
+    // up: the new number rises from below; down: it comes down from above
+    const num = (x: string) => parseFloat(x.replace(",", ".").replace("−", "-"));
+    const dir: 1 | -1 = num(text) < num(m!.text) ? -1 : 1;
+    // the places whose digit changes (and those still on their way from the last change): only they move
+    const changed = new Set<number>(e < 1 ? m!.changed : []);
+    const old = [...m!.text];
+    const neu = [...text];
+    for (let i = 0; i < Math.max(old.length, neu.length); i++) if (old[i] !== neu[i]) changed.add(i);
+    const moving = new Uint8Array(to.w);
+    const edge = (i: number) => (look.padX + (i ? glassTextWidth(neu.slice(0, i).join(""), look) : 0)) * to.scale;
+    for (const i of changed) {
+      const xa = i >= neu.length ? edge(neu.length) : edge(i);
+      const xb = i >= neu.length - 1 ? to.w : edge(i + 1);
+      for (let x = Math.max(0, Math.floor(xa)); x < Math.min(to.w, Math.ceil(xb)); x++) moving[x] = 1;
+    }
+    const cur = { from: was, to, t0: performance.now(), fromW: nowW, toW, boxW: Math.ceil(boxW), patW, sig, dir, text, moving, changed, melt, ms: melt ? GlassThermostat.MELT_MS : GlassThermostat.MORPH_MS, now: nowShown };
+    this._numM = cur;
+    let n = 0;
+    const frame = () => {
+      if (this._numM !== cur) return;
+      const x = Math.min(1, (performance.now() - cur.t0) / cur.ms);
+      // melting: an even pace (meltField eases it); rolling: quick at first, a slow settle
+      const k = cur.melt ? x : GlassThermostat._ease(x);
+      setGlassShape(el, fieldShape((cur.melt ? meltField(cur.from, cur.to, k, cur.moving) : rollField(cur.from, cur.to, k, cur.dir, cur.moving)), `m${++n}|${text}|${to.w}x${to.h}`));
+      // the unit follows the number's visible edge: in the melt (meltField's smoothstep) a part going
+      // away is gone a little before half-way, a new one shows a little after – the edge moves
+      // between about a fifth and four fifths of it, sooner when it shrinks, later when it grows
+      if (sup && cur.melt) {
+        const s = k * k * (3 - 2 * k);
+        const u = Math.min(1, Math.max(0, (s - (cur.toW < cur.fromW ? 0.15 : 0.35)) / 0.5));
+        sup.style.transform = `translateX(${(cur.fromW + (cur.toW - cur.fromW) * u * u * (3 - 2 * u) - cur.boxW).toFixed(2)}px)`;
+      }
+      if (sup && !cur.melt) sup.style.transform = cur.boxW - cur.toW > 0.5 ? `translateX(${(cur.toW - cur.boxW).toFixed(2)}px)` : "";
+      this._numGlass.refresh();
+      if (k < 1) this._numRaf = requestAnimationFrame(frame);
+      else if (cur.boxW > Math.ceil(cur.patW) + 0.5) {
+        // done: the box back to its pattern's width (only when the count of digits changed – the
+        // unit then waits out of sight anyway)
+        this._numKey = "";
+        this._numM = { ...cur, from: cur.to, fromW: cur.toW, boxW: cur.patW, t0: 0 };
+        el.style.width = `${Math.ceil(cur.patW)}px`;
+        const fin = glassTextField(text, look, el.offsetWidth, el.offsetHeight);
+        if (fin) ((this._numM.to = this._numM.from = fin), setGlassShape(el, fieldShape(fin, `${text}|${fin.w}x${fin.h}|${sig}`)));
+        if (sup) sup.style.transform = cur.patW - cur.toW > 0.5 ? `translateX(${(cur.toW - Math.ceil(cur.patW)).toFixed(2)}px)` : "";
+        this._numKey = key;
+        this._numGlass.refresh();
+      }
+    };
+    frame();
+  }
+  /** A mode's colour: its own (config), else the built-in one – the dashboard's accent first unless `color_source: mode`. */
+  private _modeColor(mode: string | undefined) {
+    const own = mode ? cssColor((this._config as unknown as Record<string, string | undefined>)[`${mode}_color`]) : undefined;
+    const base = own ?? (mode ? MODE[mode]?.color : undefined) ?? "#2e9bd6";
+    return this._config.color_source === "mode" ? base : withAccent(undefined, base);
+  }
+  private _haptic(kind: Parameters<typeof haptic>[0]) {
+    if (this._config.haptics !== false) haptic(kind);
+  }
+  /** how long the set point stays once set, ms */
+  private _holdMs() {
+    const s = Number(this._config.hold_time);
+    return this._config.hold_time !== undefined && Number.isFinite(s) && s >= 0 ? s * 1000 : this._config.layout === "stepper" ? 1700 : 2500;
+  }
+  /** the big number's unit as the config has it: °C / °F, °, or none */
+  private _unitText(unit: string) {
+    // room: a plain ° by default (23,5°) – the unit is in the target's line
+    const u = this._config.number_unit ?? (this._config.layout === "room" ? "degree" : undefined);
+    return u === "none" ? "" : u === "degree" ? "°" : unit;
+  }
+  /** the glass number's weight: the big number's font weight (Appearance), 100–900 – none set: 0 */
+  private _numWeight() {
+    const w = Number((this._config as { fonts?: Record<string, { weight?: string | number }> }).fonts?.number?.weight);
+    return w >= 100 && w <= 900 ? w : 0;
+  }
+  /** the number's classic font: the system's own (SF Pro, Segoe UI, Roboto) */
+  static CLASSIC_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  /** the set point's font and weight as the config sets them (plain text; the glass reads them in _numShape) */
+  private _numStyle() {
+    const c = this._config;
+    return c.number_font === "classic" ? `font-family:${GlassThermostat.CLASSIC_FONT};` : "";
+  }
+  /** the picture under the knob's glass, canvas px per CSS px: the glass magnifies it, so finer than the screen */
+  static _underK(frame: HTMLElement) {
+    // at most ~2 million canvas px: it is painted again every frame the scale turns
+    const area = Math.max(1, frame.offsetWidth * frame.offsetHeight);
+    return Math.max(1, Math.min(3, (window.devicePixelRatio || 1) * 1.5, Math.sqrt(2e6 / area)));
+  }
+  /** a digit rolling over (as the stepper's, an odometer): how long, and its pace (quick at first, a slow settle) */
+  static readonly MORPH_MS = 420;
+  /** the room's temperature melting into the next: slow, it changes by itself */
+  static readonly MELT_MS = 1400;
+  static _ease(t: number) {
+    return 1 - Math.pow(1 - t, 4);
+  }
+  private _numRaf = 0;
+  private _numM?: { from: TextField; to: TextField; t0: number; fromW: number; toW: number; boxW: number; patW?: number; sig: string; dir: 1 | -1; text: string; moving: Uint8Array; changed: Set<number>; melt: boolean; ms: number; now: boolean };
   private _lensGlass: LiquidController;
   private _lensRaf = 0;
   /** The handle's glass drawn every frame for `ms` (it grows / shrinks, follows the finger). */
@@ -169,7 +502,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const end = performance.now() + ms;
     const tick = () => {
       this._lensGlass.refresh();
-      if (performance.now() < end || this._dialDrag !== undefined) this._lensRaf = requestAnimationFrame(tick);
+      if (performance.now() < end || this._dialDrag !== undefined || this._spinV !== undefined) this._lensRaf = requestAnimationFrame(tick);
     };
     tick();
   }
@@ -198,13 +531,12 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".dialcard");
     if (!frame) return;
     const col = surfaceColor(frame);
-    const dial = frame.querySelector<SVGSVGElement>(".dial");
     const off = frame.classList.contains("off");
     // the low layout's glow, as strong as it shows (working: 0.7, the target showing: 1)
     const sglow = frame.querySelector<HTMLElement>(".sglow");
-    const glowA = !sglow || off ? 0 : frame.classList.contains("setting") ? 1 : frame.classList.contains("working") ? 0.7 : 0;
+    const glowA = !sglow || off || frame.classList.contains("noglow") ? 0 : frame.classList.contains("setting") ? 1 : frame.classList.contains("working") ? 0.7 : 0;
     const glowCol = glowA ? frame.style.getPropertyValue("--glow") : "";
-    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${dial?.clientWidth}|${off}|${glowA}|${glowCol}`;
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${this._dialPaint?.key ?? ""}|${this._dialPaint?.rot ?? ""}|${off}|${glowA}|${glowCol}|${frame.getAttribute("style") ?? ""}`;
     // the switch's tint (the mode's colour, on / off) is read when the glass draws: drawn again
     // as soon as either changes – not left in the colour it had (another mode's, before the accent)
     const tint = `${frame.style.getPropertyValue("--mode")}|${frame.classList.contains("off")}`;
@@ -214,23 +546,42 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     }
     this._painted = key;
     this._tinted = tint;
-    // the arc too, where the dial shows it: the handle's glass bends it
+    // the dial's band and scale too, as the svg shows them: the knob's glass bends them
+    const dial = frame.querySelector<SVGSVGElement>("svg.dial");
     const arc = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
-      const r = dial?.getBoundingClientRect();
-      if (!r?.width) return;
-      const s = (r.width / 200) * k;
-      const ox = (r.left - box.left) * k;
-      const oy = (r.top - box.top) * k;
-      const grad = g.createLinearGradient(ox, 0, ox + 200 * s, 0);
-      DIAL_STOPS.forEach(([at, col]) => grad.addColorStop(at, col));
-      g.globalAlpha = off ? 0.3 : 1;
-      g.strokeStyle = grad;
-      g.lineWidth = 9 * s;
-      g.lineCap = "round";
+      const d = this._dialPaint;
+      if (!dial || !d) return;
+      const geo = d.geo;
+      // each colour resolved once per look (a probe in the page each): not every frame, nor every tick
+      const look = `${col}|${off}|${this.hasAttribute("dark")}|${frame.getAttribute("style") ?? ""}`;
+      if (look !== this._inksKey) ((this._inksKey = look), this._inks.clear());
+      const inks = this._inks;
+      const ink = (v: string) => inks.get(v) ?? (inks.set(v, resolveColor(frame, `var(${v})`) ?? "transparent"), inks.get(v)!);
+      g.save();
+      g.scale(k, k);
+      g.globalAlpha = off ? 0.45 : 1;
+      g.lineCap = "butt";
+      g.strokeStyle = ink("--dband-solid");
+      g.lineWidth = geo.band;
       g.beginPath();
-      g.arc(ox + 100 * s, oy + 100 * s, 78 * s, (ARC_FROM * Math.PI) / 180, ((ARC_FROM + ARC_SPAN) * Math.PI) / 180);
+      g.arc(geo.cx, geo.cy, geo.R, rad(geo.a0 - 40), rad(geo.a1 + 40));
       g.stroke();
-      g.globalAlpha = 1;
+      g.lineCap = "round";
+      for (const t of d.ticks) {
+        const at = t.a + d.rot;
+        // only what the card shows
+        if (at < geo.a0 - 6 || at > geo.a1 + 6) continue;
+        const [x0, y0] = dialAt(geo, at, geo.R - t.len);
+        const [x1, y1] = dialAt(geo, at, geo.R + t.len);
+        g.strokeStyle = ink(t.ink);
+        g.globalAlpha = (off ? 0.45 : 1) * t.o;
+        g.lineWidth = t.wide;
+        g.beginPath();
+        g.moveTo(x0, y0);
+        g.lineTo(x1, y1);
+        g.stroke();
+      }
+      g.restore();
     };
     // the glow under the glass too, the ellipse as it shows: the bar's WebGL glass refracts it
     const glow = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
@@ -257,7 +608,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       g.restore();
     };
     const extra = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => (arc(g, box, k), glow(g, box, k));
-    if (this._under.paint(frame, [col], [], extra, 1)) (this._glass.refresh(), this._lensGlass.refresh());
+    // the scale turning: only the knob's glass lies over it (the switch and the mode pill don't)
+    if (this._under.paint(frame, [col], [], extra, GlassThermostat._underK(frame))) (this._spinV === undefined && this._glass.refresh(), this._lensGlass.refresh());
   }
 
   private _series: Record<string, Point[]> = {};
@@ -276,7 +628,19 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     if (!e.composedPath().includes(this)) this._untrack();
   };
 
+  /** The graph's marker: when it is – today its time, yesterday so, else the weekday. */
+  private _when(t: number, lang: string) {
+    const d = new Date(t);
+    const time = new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" }).format(d);
+    const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const ago = Math.round((day(new Date()) - day(d)) / 86400000);
+    return ago <= 0 ? time : ago === 1 ? `${tr("Yesterday")} ${time}` : `${new Intl.DateTimeFormat(lang, { weekday: "short" }).format(d)} ${time}`;
+  }
+  /** let be a while, the marker goes (the card back to now) */
+  private _idle = 0;
   private _track(e: PointerEvent) {
+    clearTimeout(this._idle);
+    this._idle = window.setTimeout(() => this._untrack(), 4000);
     document.addEventListener("pointerdown", this._outside, true);
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     if (!r.width) return;
@@ -287,6 +651,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   }
 
   private _untrack() {
+    clearTimeout(this._idle);
     document.removeEventListener("pointerdown", this._outside, true);
     if (this._hover === undefined) return;
     this._hover = undefined;
@@ -317,7 +682,9 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   private get _lineEntity(): string | undefined {
     const c = this._config;
     if (c.temperature_entity) return c.temperature_entity;
-    return this._isClimate ? undefined : c.entity;
+    // room: a climate's own room temperature over the day (its current_temperature attribute)
+    if (this._isClimate) return c.layout === "room" ? `${c.entity}#current_temperature` : undefined;
+    return c.entity;
   }
 
   private _ids(): string[] {
@@ -334,8 +701,18 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const ids = this._ids();
     if (!ids.length) return;
     this._loading = true;
-    fetchHistory(hass, ids, this._config.hours ?? 24)
-      .then((res) => {
+    const hours = this._config.hours ?? 24;
+    const attrs = ids.filter((id) => id.includes("#"));
+    Promise.all([
+      fetchHistory(
+        hass,
+        ids.filter((id) => !id.includes("#")),
+        hours,
+      ),
+      ...attrs.map((k) => fetchAttrHistory(hass, k.split("#")[0], k.split("#")[1], hours)),
+    ])
+      .then(([res, ...more]) => {
+        attrs.forEach((k, i) => (res[k] = more[i]));
         this._series = res;
         this._fetchedAt = Date.now();
         this.requestUpdate();
@@ -346,10 +723,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   protected override hassChanged(hass: HomeAssistant) {
     // live: the newest state of each drawn entity joins its series
     for (const id of this._ids()) {
-      const st = hass.states[id];
+      const [eid, attr] = id.split("#");
+      const st = hass.states[eid];
       const s = this._series[id];
       if (!st || !s) continue;
-      const v = stateValue(st.state);
+      const v = attr ? Number(st.attributes[attr]) : stateValue(st.state);
       const t = Date.parse(st.last_updated);
       if (!Number.isNaN(v) && (!s.length || s[s.length - 1].t < t)) s.push({ t, v });
     }
@@ -360,6 +738,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         this._pending = undefined;
         // stepper: the thermostat took it – "Saved", then the room's temperature comes back
         if (this._spMode === "set") this._saved();
+        // dial: "Saved" for a moment, then the room's temperature comes back
+        if (this._config.layout === "dial") {
+          this._savedAt = Date.now();
+          this._dialSetUntil = this._savedAt + this._holdMs();
+        }
       }
     }
     this._ensureHistory();
@@ -367,12 +750,20 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   private _offEnter?: () => void;
   private _unwidth?: () => void;
+  private _unheight?: ResizeObserver;
 
   override connectedCallback() {
     super.connectedCallback();
     this._ensureHistory();
     // its width (core/width): narrow – the mode buttons' names go, the big number shrinks to fit beside its bar
     this._unwidth = watchWidth(this, { narrow: 240 });
+    // its height (room): a low cell of a grid – the bar alone at the bottom, the target's words left out. A card that a
+    // column sizes by its content is as tall as that, so it never shrinks itself into it.
+    this._unheight = new ResizeObserver(() => {
+      const h = this.getBoundingClientRect().height;
+      if (h) (this.toggleAttribute("short", h <= 250), this.toggleAttribute("low", h <= 180));
+    });
+    this._unheight.observe(this);
     // coming in with a new page (core/motion): the dial sweeps up again
     this._offEnter = onEnter(this, (d) => this._sweepIn(d + 300));
   }
@@ -381,13 +772,17 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     super.disconnectedCallback();
     this._offEnter?.();
     this._unwidth?.();
+    this._unheight?.disconnect();
     clearTimeout(this._sendTimer);
     clearTimeout(this._pendingTimer);
     clearTimeout(this._hitTimer);
     clearTimeout(this._swapTimer);
+    clearTimeout(this._dialSetTimer);
     clearTimeout(this._backTimer);
     clearTimeout(this._stepTimer);
     this._untrack();
+    this._stepRo?.disconnect();
+    this._stepRo = undefined;
   }
 
   /** The room icon switches the thermostat: off ↔ heat (or its first mode that isn't off). */
@@ -430,12 +825,16 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     // the dial sweeping up (or the handle following the finger): only the set point moved
-    if (!changed.size && (this._sweep !== undefined || this._dialDrag !== undefined)) {
+    if (!changed.size && (this._sweep !== undefined || this._dialDrag !== undefined || this._spinV !== undefined)) {
+      // the scale turning: the picture under the knob's glass turns with it
+      if (this._spinV !== undefined || (this._sweep !== undefined && this._config.layout === "dial")) (this._paintUnder(), this._numShape());
       // the stepper's bar filling up: the buttons it reaches take the other ink as it does
-      if (this._sweep !== undefined && this._config.layout === "stepper") this._stepInk();
+      if (this._sweep !== undefined && this._config.layout === "stepper") (this._stepInk(), this._numShape());
       return;
     }
-    requestAnimationFrame(() => (this._paintUnder(), this._stepInk()));
+    this._watchDial();
+    this._watchStepper();
+    requestAnimationFrame(() => (this._paintUnder(), this._stepInk(), this._numShape()));
     this._ensureHistory();
   }
 
@@ -524,6 +923,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   private _sweepIn(delay: number) {
     const l = this._config?.layout;
     if (l !== "dial" && l !== "stepper") return;
+    // (no entrance with reduced motion – nor in Glass Studio with its animations off)
+    if (this._config.animate_entrance === false || !canMove(this)) return;
     const run = ++this._sweepRun;
     const t0 = performance.now();
     const tick = () => {
@@ -559,51 +960,366 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     return MODE[st.state] ? tr(MODE[st.state].label) : "";
   }
 
-  /** A point of the dial's arc: its angle (degrees, 0 = right, clockwise) on a circle of radius r around 100,100. */
-  private static _at(deg: number, r: number) {
-    const a = (deg * Math.PI) / 180;
-    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
+  /** dial: the card's size (px) – the ring is laid out in it */
+  private _dw = 0;
+  private _dh = 0;
+  /** dial: where the number's block ends (the ring keeps clear of it) – measured with the card's size */
+  private _dtx = 0;
+  private _dty = 0;
+  private _dialRo?: ResizeObserver;
+  /** dial: what the svg shows, for the picture under the knob's glass (the same band and ticks) */
+  private _dialPaint?: { geo: DialGeo; ticks: { a: number; len: number; wide: number; ink: string; o: number }[]; ref: number; rot: number; key: string };
+  /** the dial's colours for the picture under the glass, resolved once per look */
+  private _inks = new Map<string, string>();
+  private _inksKey = "";
+  /** dial: the modes' drop-down open */
+  private _modesOpen = false;
+  private _closeModes = (e: Event) => {
+    if (e.composedPath().some((n) => (n as Element).classList?.contains?.("dfoot"))) return;
+    this._modesOpen = false;
+    document.removeEventListener("pointerdown", this._closeModes, true);
+    this.requestUpdate();
+  };
+  private _toggleModes() {
+    this._modesOpen = !this._modesOpen;
+    if (this._modesOpen) document.addEventListener("pointerdown", this._closeModes, true);
+    else document.removeEventListener("pointerdown", this._closeModes, true);
+    this.requestUpdate();
   }
 
-  /** Dragging along the arc: the angle to the centre picks the set point (snapped to the step). */
+  /** dial: the card's size, watched – the ring follows it. */
+  /** stepper: its size as attributes – low (the bar the card's whole height, beside the switch), tight (a narrower bar) */
+  private _stepRo?: ResizeObserver;
+  /** the switch left out: the card too low (stepper) or too small (dial) for it */
+  private _noSwitch = false;
+  private _watchStepper() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".dialcard.stepper");
+    if (!frame) {
+      this._stepRo?.disconnect();
+      this._stepRo = undefined;
+      this.removeAttribute("low");
+      this.removeAttribute("tight");
+      return;
+    }
+    if (this._stepRo) return;
+    this._stepRo = new ResizeObserver(() => {
+      const h = frame.clientHeight;
+      const w = frame.clientWidth;
+      if (!h || !w) return;
+      this.toggleAttribute("tight", w < 230);
+      // the bar is never shorter than its two buttons with the same gap all round them (left, right,
+      // top, bottom and between): where it would be under the switch, the switch goes and the bar
+      // stands the card's whole height
+      const bar = frame.querySelector<HTMLElement>(".svbar");
+      const btn = frame.querySelector<HTMLElement>(".sbtn");
+      const cs = getComputedStyle(frame);
+      const bw = parseFloat(cs.getPropertyValue("--sbar")) || bar?.offsetWidth || 48;
+      const bb = parseFloat(cs.getPropertyValue("--sbtn")) || btn?.offsetWidth || 36;
+      const need = 2 * bb + 1.5 * (bw - bb);
+      const pad = parseFloat(cs.getPropertyValue("--sp")) || 18;
+      const top = parseFloat(cs.getPropertyValue("--stop")) || 62;
+      // low: the number under the name (no room beside it), the padding a little less
+      this.toggleAttribute("low", h < 140);
+      const noSw = h < top + pad + need;
+      if (noSw !== this._noSwitch) ((this._noSwitch = noSw), this.requestUpdate());
+      // the number fits itself again into what's left of it
+      this._numKey = "";
+      requestAnimationFrame(() => this._numShape());
+    });
+    this._stepRo.observe(frame);
+  }
+
+  private _watchDial() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".dialcard.ring");
+    if (!frame) {
+      this._dialRo?.disconnect();
+      this._dialRo = undefined;
+      return;
+    }
+    if (this._dialRo) return;
+    this._dialRo = new ResizeObserver(() => {
+      const w = Math.round(frame.clientWidth);
+      const h = Math.round(frame.clientHeight);
+      // the number's block: as tall as it is, as wide as the widest number ("00.0°C") – not the one
+      // showing, so the ring doesn't move as the number changes
+      const val = frame.querySelector<HTMLElement>(".dval");
+      const big = frame.querySelector<HTMLElement>(".dbig");
+      const fs = big ? parseFloat(getComputedStyle(big).fontSize) || 0 : 0;
+      const tx = Math.round((parseFloat(getComputedStyle(frame).paddingLeft) || 0) + fs * 2.35);
+      const ty = val ? Math.round(val.offsetTop + val.offsetHeight) : 0;
+      // a small card: the switch goes (it would leave the name a few letters) – the scale still sets it
+      const noSw = w < 200;
+      if (noSw !== this._noSwitch) ((this._noSwitch = noSw), this.requestUpdate());
+      if (w === this._dw && h === this._dh && tx === this._dtx && ty === this._dty) return;
+      this._dw = w;
+      this._dh = h;
+      this._dtx = tx;
+      this._dty = ty;
+      this.requestUpdate();
+    });
+    this._dialRo.observe(frame);
+  }
+
+  /** dial: the value under the knob while the scale turns (dragged, coasting, settling) */
+  private _spinV?: number;
+  private _spinFrom?: { a: number; v: number; total: number; last: number; start?: number; t0: number; moved: number };
+  private _spinSamples: { t: number; a: number }[] = [];
+  private _spinRaf = 0;
+
+  /** The angle (degrees) of a pointer to the ring's centre. */
+  private _angle(e: PointerEvent, svgEl: SVGSVGElement, geo: DialGeo) {
+    const r = svgEl.getBoundingClientRect();
+    // the card's own pixels (it may be drawn scaled: a pop-up growing in, a preview)
+    const k = r.width / this._dw || 1;
+    return (Math.atan2((e.clientY - r.top) / k - geo.cy, (e.clientX - r.left) / k - geo.cx) * 180) / Math.PI;
+  }
+
+  private _bounds() {
+    const a = this._hass?.states[this._config.entity]?.attributes ?? {};
+    return { min: Number(a.min_temp ?? 7), max: Number(a.max_temp ?? 35), step: Number(a.target_temp_step ?? 0.5) };
+  }
+
+  /** The scale turned to `v` (the value under the knob): drawn, a tick passing the knob felt. */
+  private _spinTo(v: number) {
+    const { min, max, step } = this._bounds();
+    const was = this._spinV;
+    // past the ends the wheel holds back (a little give, then no further)
+    const soft = (x: number) => (x < min ? min - Math.min(1, (min - x) * 0.25) : x > max ? max + Math.min(1, (x - max) * 0.25) : x);
+    this._spinV = soft(v);
+    const sameStep = was !== undefined && Math.round(was / step) === Math.round(this._spinV / step);
+    if (was !== undefined && !sameStep) this._haptic("selection");
+    // within a step only the scale turns: its rotation set here, the picture under the knob painted
+    // again – the card is rendered anew only when another step comes under the knob
+    const p = this._dialPaint;
+    const g = this.shadowRoot?.querySelector<SVGGElement>("svg.dial .ticks");
+    if (sameStep && p && g) {
+      p.rot = -(this._spinV - p.ref) * p.geo.per;
+      g.setAttribute("transform", `rotate(${p.rot} ${p.geo.cx} ${p.geo.cy})`);
+      this._paintUnder();
+      return;
+    }
+    this.requestUpdate();
+  }
+
+  /** Let go: the scale coasts on (as fast as it was turned), slows down, settles on a step – then the set point is sent. */
+  private _coast(vel: number) {
+    cancelAnimationFrame(this._spinRaf);
+    this._nudgeTo = undefined;
+    const { min, max, step } = this._bounds();
+    let v = this._spinV ?? min;
+    let t0 = performance.now();
+    const settle = () => {
+      const to = Math.min(max, Math.max(min, Math.round(v / step) * step));
+      const from = v;
+      const s0 = performance.now();
+      const ease = () => {
+        const x = !canMove(this) ? 1 : Math.min(1, (performance.now() - s0) / 260);
+        const k = 1 - (1 - x) ** 3;
+        this._spinTo(from + (to - from) * k);
+        if (x < 1) this._spinRaf = requestAnimationFrame(ease);
+        else this._commit(to);
+      };
+      ease();
+    };
+    const run = () => {
+      const now = performance.now();
+      const dt = Math.min(48, now - t0);
+      t0 = now;
+      v += vel * dt;
+      vel *= Math.pow(0.93, dt / 16);
+      if (v < min || v > max) vel *= 0.6;
+      this._spinTo(v);
+      if (Math.abs(vel) > 0.0008) this._spinRaf = requestAnimationFrame(run);
+      else settle();
+    };
+    if (Math.abs(vel) > 0.002 && !!canMove(this)) run();
+    else settle();
+  }
+
+  /** A tap on the scale: it turns (eased, a touch of overshoot) until the tapped step is under the knob, then sends it. */
+  private _glide(target: number) {
+    cancelAnimationFrame(this._spinRaf);
+    this._nudgeTo = undefined;
+    const { min, max, step } = this._bounds();
+    const to = Math.min(max, Math.max(min, Math.round(target / step) * step));
+    const from = this._spinV ?? to;
+    const T = Math.min(700, 320 + Math.abs(to - from) * 60);
+    const s0 = performance.now();
+    // ease out with a small overshoot (back), as a wheel given a push that settles in its notch
+    const back = (x: number) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
+    const run = () => {
+      const x = !canMove(this) ? 1 : Math.min(1, (performance.now() - s0) / T);
+      this._spinTo(from + (to - from) * back(x));
+      if (x < 1) this._spinRaf = requestAnimationFrame(run);
+      else this._commit(to);
+    };
+    run();
+  }
+
+  /** The scale has settled on `v`: the set point it sends. */
+  private _commit(v: number) {
+    const was = this._spinFrom?.start;
+    this._spinV = undefined;
+    this._spinFrom = undefined;
+    this._lensFrames(500);
+    if (v !== was) {
+      this._pending = v;
+      this._hass!.callService("climate", "set_temperature", { entity_id: this._config.entity, temperature: v });
+      clearTimeout(this._pendingTimer);
+      this._pendingTimer = window.setTimeout(() => ((this._pending = undefined), this.requestUpdate()), 8000);
+    }
+    this.requestUpdate();
+  }
+
+  /** Turning the scale: dragged round its centre, the value under the knob follows (a wheel without end). */
   private _dialMove = (e: PointerEvent) => {
     const st = this._hass?.states[this._config.entity];
-    if (!st) return;
-    const a = st.attributes;
-    const svgEl = e.currentTarget as SVGSVGElement;
-    const r = svgEl.getBoundingClientRect();
+    if (!st || !this._dw) return;
+    const el = e.currentTarget as SVGElement;
+    const svgEl = el.ownerSVGElement ?? (el as SVGSVGElement);
+    const geo = dialGeo(this._dw, this._dh, this._dtx, this._dty);
+    const ang = this._angle(e, svgEl, geo);
     if (e.type === "pointerdown") {
-      svgEl.setPointerCapture(e.pointerId);
-      haptic("selection");
-    } else if (this._dialDrag === undefined) return;
-    if (e.type === "pointerup" || e.type === "pointercancel") {
-      const v = this._dialDrag;
-      this._dialDrag = undefined;
-      this._lensFrames(500);
-      if (e.type === "pointerup" && v !== undefined) {
-        this._pending = v;
-        this._hass!.callService("climate", "set_temperature", { entity_id: this._config.entity, temperature: v });
-        clearTimeout(this._pendingTimer);
-        this._pendingTimer = window.setTimeout(() => ((this._pending = undefined), this.requestUpdate()), 8000);
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {
+        /* a pointer already gone */
       }
+      cancelAnimationFrame(this._spinRaf);
+      const a = st.attributes;
+      const cur = this._spinV ?? this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : (this._bounds().min + this._bounds().max) / 2);
+      this._spinFrom = { a: ang, v: cur, total: 0, last: ang, t0: performance.now(), moved: 0, start: this._spinFrom?.start ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined) };
+      this._spinSamples = [{ t: performance.now(), a: 0 }];
+      this._haptic("selection");
+      this._spinTo(cur);
+      this._lensFrames(500);
+      return;
+    }
+    const f = this._spinFrom;
+    if (!f) return;
+    if (e.type === "pointercancel") {
+      cancelAnimationFrame(this._spinRaf);
+      this._spinV = undefined;
+      this._spinFrom = undefined;
+      this._lensFrames(400);
       this.requestUpdate();
       return;
     }
-    let deg = (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI;
-    deg = (deg - ARC_FROM + 720) % 360;
-    // the gap at the bottom: the nearer end
-    if (deg > ARC_SPAN) deg = deg > ARC_SPAN + (360 - ARC_SPAN) / 2 ? 0 : ARC_SPAN;
-    const min = Number(a.min_temp ?? 7);
-    const max = Number(a.max_temp ?? 35);
-    const step = Number(a.target_temp_step ?? 0.5);
-    const v = Math.min(max, Math.max(min, Math.round((min + (deg / ARC_SPAN) * (max - min)) / step) * step));
-    if (v !== this._dialDrag) {
-      if (this._dialDrag !== undefined) haptic("selection");
-      else this._lensFrames(500);
-      this._dialDrag = v;
-      this.requestUpdate();
+    if (e.type === "pointermove") {
+      let d = ang - f.last;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      f.last = ang;
+      f.total += d;
+      f.moved = Math.max(f.moved, Math.abs(f.total));
+      const t = performance.now();
+      this._spinSamples.push({ t, a: f.total });
+      while (this._spinSamples.length > 2 && t - this._spinSamples[0].t > 120) this._spinSamples.shift();
+      // the scale follows the finger: turned clockwise, lower values come under the knob
+      this._spinTo(f.v - f.total / geo.per);
+      return;
     }
+    // a tap (barely moved, short): the tick tapped turns round to the knob
+    if (f.moved < 1.5 && performance.now() - f.t0 < 400) {
+      // the tap's angle from the knob's, the short way round (atan2 gives −180…180, the knob may sit past 180)
+      const d = ((((ang - geo.ak) % 360) + 540) % 360) - 180;
+      const tapped = f.v + d / geo.per;
+      this._glide(tapped);
+      return;
+    }
+    // let go: as fast as it was turning (degrees of temperature a millisecond), on it coasts
+    const sm = this._spinSamples;
+    const first = sm[0];
+    const last = sm[sm.length - 1];
+    const dt = last && first ? last.t - first.t : 0;
+    const vel = dt > 8 && performance.now() - last.t < 80 ? -(last.a - first.a) / dt / geo.per : 0;
+    this._coast(vel);
   };
+
+  /** dial: the wheel and the arrow keys step the set point (sent once they stop, as − / +). */
+  // the wheel over the whole card turns the scale – the dashboard under it stays put. A trackpad's
+  // many small deltas are summed: a step for each notch's worth, not one for every event
+  private _wheelAcc = 0;
+  private _wheelAt = 0;
+  private _dialWheel = (e: WheelEvent) => {
+    const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : -e.deltaX;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!d) return;
+    const t = performance.now();
+    if (t - this._wheelAt > 250) this._wheelAcc = 0;
+    this._wheelAt = t;
+    // a mouse wheel's notch (lines, pages, or a big jump of pixels at once): one step each
+    if (e.deltaMode !== 0 || Math.abs(d) >= 50) {
+      this._wheelAcc = 0;
+      this._wheelAt = t;
+      this._nudge(d < 0 ? 1 : -1);
+      return;
+    }
+    this._wheelAcc += d;
+    // a step for every 24 px – a mouse wheel's notch is one at least (the first is taken at once), what
+    // is left over carried on to the next
+    const N = 24;
+    const first = Math.abs(this._wheelAcc) >= 4 && !this._wheelStepped;
+    if (Math.abs(this._wheelAcc) < N && !first) return;
+    const steps = Math.max(1, Math.floor(Math.abs(this._wheelAcc) / N));
+    const dir = this._wheelAcc < 0 ? 1 : -1;
+    this._wheelAcc = first && Math.abs(this._wheelAcc) < N ? 0 : this._wheelAcc % N;
+    this._wheelStepped = true;
+    clearTimeout(this._wheelIdle);
+    this._wheelIdle = window.setTimeout(() => (this._wheelStepped = false), 250);
+    this._nudge(dir, Math.min(steps, 3));
+  };
+  private _wheelStepped = false;
+  private _wheelIdle = 0;
+  /** where the steps under way are heading (a quick run of them each adds on to it, none lost) */
+  private _nudgeTo?: number;
+  /** A finger turning the scale: the page doesn't scroll along with it. */
+  private _dialTouch = (e: TouchEvent) => {
+    if (this._spinFrom && e.cancelable) e.preventDefault();
+  };
+  private _dialKey = (e: KeyboardEvent) => {
+    const up = e.key === "ArrowUp" || e.key === "ArrowRight";
+    const down = e.key === "ArrowDown" || e.key === "ArrowLeft";
+    if (!up && !down) return;
+    e.preventDefault();
+    this._nudge(up ? 1 : -1);
+  };
+  /** A step up or down (the wheel, the keys): the scale turns by it; sent once they stop. */
+  private _nudge(dir: 1 | -1, n = 1) {
+    const st = this._hass?.states[this._config.entity];
+    if (!st || this._spinFrom) return;
+    const { min, max, step } = this._bounds();
+    const t = st.attributes.temperature;
+    const shown = this._spinV ?? this._pending ?? (t !== undefined && t !== null ? Number(t) : (min + max) / 2);
+    const base = this._nudgeTo ?? Math.round(shown / step) * step;
+    const to = Math.min(max, Math.max(min, base + dir * n * step));
+    this._nudgeTo = to;
+    cancelAnimationFrame(this._spinRaf);
+    const from = shown;
+    const s0 = performance.now();
+    this._lensFrames(400);
+    const ease = () => {
+      const x = !canMove(this) ? 1 : Math.min(1, (performance.now() - s0) / 200);
+      this._spinTo(from + (to - from) * (1 - (1 - x) ** 3));
+      if (x < 1) {
+        this._spinRaf = requestAnimationFrame(ease);
+        return;
+      }
+      this._nudgeTo = undefined;
+      this._spinV = undefined;
+      this._pending = to;
+      this.requestUpdate();
+      clearTimeout(this._sendTimer);
+      clearTimeout(this._pendingTimer);
+      this._sendTimer = window.setTimeout(() => {
+        this._sendTimer = undefined;
+        this._hass?.callService("climate", "set_temperature", { entity_id: this._config.entity, temperature: to });
+        this._pendingTimer = window.setTimeout(() => ((this._pending = undefined), this.requestUpdate()), 8000);
+      }, 700);
+    };
+    ease();
+  }
 
   /** stepper: the set point last shown, the one it rolled from, which way, and each roll's key */
   private _shownSp?: string;
@@ -613,6 +1329,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   /** The characters of a number, each that changed rolling – the old one out, the new one in, stacked one over the other in a window one digit tall (an odometer): up from below, down from above. */
   private _roll(text: string, value: number | undefined) {
+    if (!canMove(this)) return ((this._shownSp = text), (this._fromSp = undefined), text);
     if (text !== this._shownSp) {
       if (this._shownSp !== undefined) {
         const was = parseFloat(this._shownSp.replace(",", "."));
@@ -652,6 +1369,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   /** The number changes what it shows: the old one slides out, the new one in – no digits rolling. */
   private _swap(oldText: string, newText: string, toSet: boolean) {
+    if (!canMove(this)) return ((this._shownSp = newText), (this._fromSp = undefined));
     this._swapOld = oldText;
     this._swapToSet = toSet;
     this._swapKey++;
@@ -664,7 +1382,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
 
   /** ▲ / ▼: the set point comes in first (the room's temperature leaves), then it steps – and a few seconds later the room's temperature comes back. */
   private _arrow(dir: 1 | -1, nowText: string, spText: string) {
-    haptic("selection");
+    this._haptic("selection");
     clearTimeout(this._backTimer);
     if (this._spMode === "now") {
       this._spMode = "set";
@@ -683,8 +1401,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   private _saved() {
     this._savedAt = Date.now();
     clearTimeout(this._backTimer);
-    this._backTimer = window.setTimeout(() => this._goBack(), 1700);
-    window.setTimeout(() => this.requestUpdate(), 1700);
+    this._backTimer = window.setTimeout(() => this._goBack(), this._holdMs());
+    window.setTimeout(() => this.requestUpdate(), this._holdMs());
   }
 
   /** The set point slides out, the room's temperature comes back. */
@@ -701,7 +1419,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const a = hass.states[c.entity]?.attributes ?? {};
     const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
     const now = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : Number(a.current_temperature);
-    return Number.isFinite(now) ? new Intl.NumberFormat(language(hass), { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(now) : "–";
+    return Number.isFinite(now) ? new Intl.NumberFormat(language(hass), { minimumFractionDigits: c.number_decimals === "fixed" ? 1 : 0, maximumFractionDigits: 1 }).format(now) : "–";
   }
 
   /** stepper: one row – the name and the switch, one number large (the room's temperature; the set point while ▲ / ▼ set it), ▲ / ▼ beside it. */
@@ -727,12 +1445,13 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const value = setting ? target : parseFloat(nowText.replace(",", "."));
     const action = a.hvac_action as string | undefined;
     const doing = GlassThermostat._doing(st, off);
-    const saved = setting && this._savedAt > 0 && Date.now() - this._savedAt < 1700;
-    const saving = setting && !saved && (this._pending !== undefined || this._stepTimer !== undefined);
-    const sub = saved ? tr("Saved") : setting ? tr("Target temperature") : (c.label ?? (doing ? `${tr("Now")} · ${doing}` : tr("Now")));
+    const showSaving = c.show_saving !== false;
+    const saved = showSaving && setting && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs();
+    const saving = showSaving && setting && !saved && (this._pending !== undefined || this._stepTimer !== undefined);
+    const sub = saved ? tr("Saved") : setting ? tr("Target temperature") : (c.label ?? doing);
     const working = !off && (action === "heating" || action === "cooling");
     // the glow behind the number: the accent (the dashboard's, else the mode's colour)
-    const glow = withAccent(undefined, MODE[st.state]?.color ?? "#2e9bd6");
+    const glow = this._modeColor(st.state);
     const name = c.name ?? a.friendly_name ?? c.entity;
     const togM = liqPart(c.toggle_glass, c.toggle_color);
     // the bar with ▲ / ▼: as the player's volume (a vertical blind's bars) – a faint track, the set
@@ -758,14 +1477,19 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         ?disabled=${off || (dir > 0 ? atMax : atMin)}
         @click=${() => this._arrow(dir, nowText, spText)}
       >
-        <ha-icon .icon=${dir > 0 ? "mdi:chevron-up" : "mdi:chevron-down"}></ha-icon>
+        <ha-icon .icon=${dir > 0 ? (c.up_icon ?? "mdi:chevron-up") : (c.down_icon ?? "mdi:chevron-down")}></ha-icon>
       </button>`;
     const swapCls = this._swapToSet ? "to-set" : "to-now";
+    // the unit as Home Assistant has it set (°C or °F), as the dial's
+    const unit = this._unitText(String(hass.config?.unit_system?.temperature ?? "°C"));
+    const deg = (cls: string) => (unit ? html`<span class=${cls}>${unit}</span>` : nothing);
+    // the number in glass (WebGL; opt-in here): its digits roll in the glass, not as text
+    const numGlass = c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
     // counting in: the number it ends on stands at once after the count – no digit rolling from what showed before
     if (sw !== undefined) ((this._shownSp = text), (this._fromSp = undefined));
     return html`<div
-      class="frame surface dialcard stepper ${c.show_toggle === false ? "no-toggle" : ""} ${off ? "off" : ""} ${setting ? "setting" : ""} ${working ? "working" : ""}"
-      style="--mode:${withAccent(undefined, MODE[st.state]?.color ?? "#2e9bd6")};--glow:${glow}"
+      class="frame surface dialcard stepper ${c.glow === false ? "noglow" : ""} ${c.show_toggle === false || this._noSwitch ? "no-toggle" : ""} ${off ? "off" : ""} ${setting ? "setting" : ""} ${working ? "working" : ""}"
+      style="--mode:${glow};--glow:${glow}"
     >
       ${this._under.canvas}
       <div class="dhead">
@@ -773,26 +1497,219 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
           ${c.show_name === false ? nothing : html`<span class="dname">${name}</span>`}
           ${keyed(sub, html`<span class="dlabel ssub">${sub}${saving ? html`<i class="dots" aria-hidden="true"><b></b><b></b><b></b></i>` : nothing}</span>`)}
         </div>
-        ${c.show_toggle === false ? nothing : glassSwitch({ on: !off, mat: togM, label: name, extra: "dtoggle", onClick: () => (haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
+        ${c.show_toggle === false || this._noSwitch ? nothing : glassSwitch({ on: !off, mat: togM, label: name, extra: "dtoggle", onClick: () => (this._haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
       </div>
       <i class="sglow" aria-hidden="true"></i>
       <div class="snum" aria-live="polite">
-        ${this._swapOld !== undefined ? keyed(`o${this._swapKey}`, html`<span class="sbig sout ${swapCls}" aria-hidden="true">${this._swapOld}<span class="deg">°</span></span>`) : nothing}
-        ${keyed(
+        ${numGlass
+          ? html`<span class="sbig sglass" style=${this._numStyle()}
+              ><span class="dnum liq" data-now=${setting ? "0" : "1"}
+                >${sw !== undefined && value !== undefined && Number.isFinite(value) && !off ? GlassThermostat._count(Math.max(min, value - 5), value, sw, text, lang, 1, 0) : text}</span
+              >${deg("deg wait")}</span
+            >`
+          : nothing}
+        ${numGlass
+          ? nothing
+          : this._swapOld !== undefined
+            ? keyed(`o${this._swapKey}`, html`<span class="sbig sout ${swapCls}" style=${this._numStyle()} aria-hidden="true">${this._swapOld}${deg("deg")}</span>`)
+            : nothing}
+        ${numGlass ? nothing : keyed(
           `n${this._swapKey}`,
-          html`<span class="sbig ${this._swapOld !== undefined ? `sin ${swapCls}` : ""}"
+          html`<span class="sbig ${this._swapOld !== undefined ? `sin ${swapCls}` : ""}" style=${this._numStyle()}
             >${
               sw !== undefined && value !== undefined && Number.isFinite(value) && !off
                 ? html`<span class="scount">${GlassThermostat._count(Math.max(min, value - 5), value, sw, text, lang, 1, 0)}</span>`
-                : this._roll(text, value)
-            }<span class="deg">°</span></span
+                : (setting ? c.animate_set === "none" : c.animate_now === "none")
+                  ? text
+                  : this._roll(text, value)
+            }${deg("deg")}</span
           >`,
         )}
       </div>
-      <div class="svbar ${barM?.cls ?? ""} ${sw !== undefined ? "sweep" : ""}" style="${barM ? `${barM.style};` : ""}--pct:${pct}">
+      <div class="svbar ${barM?.cls ?? ""} ${sw !== undefined ? "sweep" : ""}" style="${barM ? `${barM.style};` : ""}--pct:${pct};${cssColor(c.pill_fill_color) ? `--glow:${cssColor(c.pill_fill_color)};` : ""}">
         <i class="svfill" aria-hidden="true"></i>
         ${arrow(1)}${arrow(-1)}
       </div>
+    </div>`;
+  }
+
+  /** room: a room's climate at a glance – the name and what its thermostat does, the switch; the room's
+   *  temperature large with the humidity beside it; the day's graph; a line; the target with − / + and
+   *  how far the room is from it; a link to the device's settings. */
+  /** device_kind: the machine's sidebar – its kind's rows, each filled from the device (the appliance tile's same) */
+  override ownSidebar() {
+    const c = this._config;
+    const hass = this._hass;
+    if (!c?.device_kind || !hass) return undefined;
+    const cfg = deviceSidebar(hass, c.device_kind, c.device_entity ?? c.entity) as unknown as Record<string, unknown>;
+    const el = document.createElement("glass-device-panel") as HTMLElement & { hass?: HomeAssistant; setConfig(c: BaseCardConfig): void };
+    el.setAttribute("glass-inherited", "");
+    el.setAttribute("glass", "none");
+    el.style.setProperty("--g-text", "inherit");
+    el.style.setProperty("--g-text-2", "inherit");
+    el.setConfig(cfg as BaseCardConfig);
+    el.hass = hass;
+    return { title: c.device_name ?? deviceKindName(c.device_kind), el };
+  }
+
+  private _room() {
+    const c = this._config;
+    const hass = this._hass!;
+    const st = hass.states[c.entity];
+    if (!st) return html`<div class="frame surface dialcard room"><span class="dname">${c.entity}?</span></div>`;
+    const a = st.attributes;
+    const lang = language(hass);
+    const off = st.state === "off" || st.state === "unavailable";
+    const step = Number(a.target_temp_step ?? 0.5);
+    const dec = step < 1 ? 1 : 0;
+    // the target as it is: 21°, 21,5° (no ",0")
+    const fmt = (v: number, d = dec, min = 0) => new Intl.NumberFormat(lang, { minimumFractionDigits: min, maximumFractionDigits: d }).format(v);
+    const target = this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined);
+    const graph = this._graph();
+    // a finger on the graph: the room's temperature then, in place of now's (back to now once let be)
+    const past = this._hoverInfo;
+    const realText = this._nowText();
+    const nowText = past ? fmt(past.v, 1, 1) : realText;
+    // (how far from the target: always now's)
+    const now = parseFloat(realText.replace(",", "."));
+    const name = c.name ?? a.friendly_name ?? c.entity;
+    const doing = GlassThermostat._doing(st, off);
+    const sub = [c.device_name, doing].filter(Boolean).join(" · ");
+    const glow = this._modeColor(st.state);
+    const togM = liqPart(c.toggle_glass, c.toggle_color);
+    const unit = this._unitText(String(hass.config?.unit_system?.temperature ?? "°C"));
+    // the humidity: its sensor, else the climate's own
+    const humSt = c.humidity_entity ? hass.states[c.humidity_entity] : undefined;
+    const hum = c.show_humidity === false ? NaN : c.humidity_entity ? parseFloat(humSt?.state ?? "") : Number(a.current_humidity);
+    // how far the room is from the target: within half a step it's there
+    const diff = Number.isFinite(now) && target !== undefined && !off ? now - target : undefined;
+    const gap =
+      diff === undefined
+        ? off
+          ? tr("Off")
+          : ""
+        : Math.abs(diff) < step / 2
+          ? tr("At the target")
+          : tr(diff > 0 ? "{n} above target" : "{n} below target", { n: `${fmt(Math.abs(diff), 1)}°` });
+    const btnM = c.buttons_glass || (c.buttons_color && c.buttons_color !== "none") ? liqPart(c.buttons_glass ?? "frosted", c.buttons_color) : undefined;
+    const div = c.divider ?? "line";
+    const divM = div === "glass" ? liqPart(c.divider_glass ?? "frosted", c.divider_color) : undefined;
+    const thick = c.divider_thickness ?? (div === "glass" ? 4 : 1);
+    const divColor = div !== "glass" ? cssColor(c.divider_color) : undefined;
+    const link = c.link_action ?? (c.device_kind ? ("sidebar" as const) : undefined);
+    const linkName = c.link_name ?? (c.device_kind && !c.link_action ? tr(c.device_kind === "heat_pump" ? "Heat pump" : "Air conditioner") : undefined);
+    const working = !off && (a.hvac_action === "heating" || a.hvac_action === "cooling");
+    return html`<div class="frame surface dialcard room ${off ? "off" : ""} ${working ? "working" : ""}" style="--mode:${glow};--glow:${glow}">
+      ${this._under.canvas}
+      <div class="dhead">
+        <div class="dtxt">
+          ${c.show_name === false ? nothing : html`<span class="dname">${name}</span>`}
+          ${past ? html`<span class="dlabel rwhen">${this._when(past.t, lang)}</span>` : sub ? html`<span class="dlabel">${sub}</span>` : nothing}
+        </div>
+        ${c.show_toggle === false ? nothing : glassSwitch({ on: !off, mat: togM, label: name, extra: "dtoggle", onClick: () => (this._haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
+      </div>
+      <div class="rnow">
+        <span class="rbig" style=${this._numStyle()} aria-live="polite"
+          >${c.animate_now === "none" ? nowText : this._roll(nowText, past ? past.v : Number.isFinite(now) ? now : undefined)}${unit ? html`<span class="deg">${unit}</span>` : nothing}</span
+        >
+        ${Number.isFinite(hum)
+          ? html`<span class="rhum"><span class="rk">${tr("Humidity")}</span><span class="rv">${fmt(hum, 0)} %</span></span>`
+          : nothing}
+      </div>
+      ${graph}
+      ${div === "none"
+        ? nothing
+        : html`<i
+            class="rdiv rdiv-${div} ${divM?.cls ?? ""}"
+            style="--rdiv:${thick}px;${divM?.style ?? ""}${divColor ? `--rdiv-color:${divColor};` : ""}"
+            aria-hidden="true"
+          ></i>`}
+      <div class="rfoot">
+        <div class="rtxt">${gap ? html`<span class="rgap">${gap}</span>` : nothing}</div>
+        <div class="set rset ${off ? "off" : ""} ${btnM?.cls ?? ""}" style=${btnM?.style ?? ""}>
+          <button class=${this._hit === -1 ? "hit" : ""} aria-label=${tr("Colder")} ?disabled=${off} @click=${() => this._step(-1)}><ha-icon icon="mdi:minus"></ha-icon></button>
+          ${keyed(this._pending, html`<span class="sp ${this._pending !== undefined ? "pending" : ""}">${target === undefined ? "–" : `${fmt(target)}°`}</span>`)}
+          <button class="plus ${this._hit === 1 ? "hit" : ""}" aria-label=${tr("Warmer")} ?disabled=${off} @click=${() => this._step(1)}><ha-icon icon="mdi:plus"></ha-icon></button>
+        </div>
+      </div>
+      ${link && linkName
+        ? html`<button
+            class="rlink"
+            @click=${(e: Event) => {
+              e.stopPropagation();
+              this._haptic("selection");
+              if (link === "sidebar") this.openSidebar();
+              else runAction(this, hass, { entity: c.entity, tap_action: link }, "tap");
+            }}
+          >
+            ${linkName}<ha-icon icon="mdi:arrow-right"></ha-icon>
+          </button>`
+        : nothing}
+    </div>`;
+  }
+
+  /** How a reading stands, by its kind (CO₂, humidity, VOC, PM2.5) – the words under the name. */
+  static _level(dc: string | undefined, unit: string | undefined, v: number): string | undefined {
+    const by = (lim: number[], words: string[]) => words[lim.findIndex((l) => v < l)] ?? words[words.length - 1];
+    if (dc === "carbon_dioxide") return tr(by([800, 1200, 2000], ["Good", "Elevated", "High", "Very high"]));
+    if (dc === "humidity") return tr(by([30, 61, 71], ["Too dry", "Comfortable", "Humid", "Too humid"]));
+    if (dc === "volatile_organic_compounds_parts" || (dc === "volatile_organic_compounds" && unit === "ppb")) return tr(by([220, 660, 2200], ["Good", "Elevated", "High", "Very high"]));
+    if (dc === "pm25") return tr(by([12.1, 35.5, 55.5], ["Good", "Elevated", "High", "Very high"]));
+    return undefined;
+  }
+
+  /**
+   * room, a sensor (CO₂, humidity, the outside temperature): the room card without its set point –
+   * the name, how the reading stands, the reading large, its day as a graph in the accent colour,
+   * the day's highest / lowest under it.
+   */
+  private _roomSensor() {
+    const c = this._config;
+    const hass = this._hass!;
+    const st = hass.states[c.entity];
+    if (!st) return html`<div class="frame surface dialcard room"><span class="dname">${c.entity}?</span></div>`;
+    const a = st.attributes;
+    const lang = language(hass);
+    const v = parseFloat(st.state);
+    const ok = Number.isFinite(v);
+    const unitRaw = String(a.unit_of_measurement ?? "");
+    const prec = c.precision ?? (ok && Math.abs(v) >= 100 ? 0 : 1);
+    const fmt = (x: number) => new Intl.NumberFormat(lang, { minimumFractionDigits: 0, maximumFractionDigits: prec }).format(x);
+    const graph = this._graph();
+    const past = this._hoverInfo;
+    const nowText = past ? fmt(past.v) : ok ? fmt(v) : "–";
+    const name = c.name ?? a.friendly_name ?? c.entity;
+    const sub = [c.device_name, ok ? GlassThermostat._level(a.device_class as string | undefined, unitRaw, v) : tr("Unavailable")].filter(Boolean).join(" · ");
+    const deg = /^°/.test(unitRaw);
+    const unit = deg ? this._unitText(unitRaw) : unitRaw;
+    const glow = withAccent(undefined, "#2e9bd6");
+    // highest / lowest over the graph's hours, from the recorded values
+    const pts = this._series[c.entity] ?? [];
+    const from = Date.now() - (c.hours ?? 24) * 3600 * 1000;
+    const vals = pts.filter((p, i) => p.t >= from || pts[i + 1]?.t > from).map((p) => p.v);
+    const hilo = c.min_max !== false && vals.length ? { hi: Math.max(...vals), lo: Math.min(...vals) } : undefined;
+    return html`<div class="frame surface dialcard room sensor" style="--mode:${glow};--glow:${glow}">
+      <div class="dhead">
+        <div class="dtxt">
+          ${c.show_name === false ? nothing : html`<span class="dname">${name}</span>`}
+          ${past ? html`<span class="dlabel rwhen">${this._when(past.t, lang)}</span>` : sub ? html`<span class="dlabel">${sub}</span>` : nothing}
+        </div>
+      </div>
+      <div class="rnow">
+        <span class="rbig" style=${this._numStyle()} aria-live="polite"
+          >${c.animate_now === "none" ? nowText : this._roll(nowText, past ? past.v : ok ? v : undefined)}${unit
+            ? deg
+              ? html`<span class="deg">${unit}</span>`
+              : html`<span class="runit">${unit}</span>`
+            : nothing}</span
+        >
+      </div>
+      ${graph}
+      ${hilo
+        ? html`<div class="rfoot rmm">
+            <span><ha-icon icon="mdi:arrow-up"></ha-icon>${fmt(hilo.hi)}</span><span><ha-icon icon="mdi:arrow-down"></ha-icon>${fmt(hilo.lo)}</span>
+          </div>`
+        : nothing}
     </div>`;
   }
 
@@ -800,85 +1717,223 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const c = this._config;
     const hass = this._hass!;
     const st = hass.states[c.entity];
-    if (!st) return html`<div class="frame surface dialcard"><span class="dname">${c.entity}?</span></div>`;
+    if (!st) return html`<div class="frame surface dialcard ring"><span class="dname">${c.entity}?</span></div>`;
     const a = st.attributes;
     const lang = language(hass);
     const min = Number(a.min_temp ?? 7);
     const max = Number(a.max_temp ?? 35);
     const off = st.state === "off" || st.state === "unavailable";
-    const target = this._dialDrag ?? this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined);
+    const step = Number(a.target_temp_step ?? 0.5);
+    // turning: the step under the knob
+    const spun = this._spinV !== undefined ? Math.min(max, Math.max(min, Math.round(this._spinV / step) * step)) : undefined;
+    const target = spun ?? this._dialDrag ?? this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined);
     const shown = target === undefined ? undefined : this._sweep !== undefined ? min + (target - min) * this._sweep : target;
     const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
     const now = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : Number(a.current_temperature);
-    const step = Number(a.target_temp_step ?? 0.5);
     const dec = step < 1 ? 1 : 0;
     const fmt = (v: number, d = dec) => new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
-    // the set point large: whole degrees without ".0" (21°), a half as 21.5°
-    const big = (v: number) => new Intl.NumberFormat(lang, { minimumFractionDigits: 0, maximumFractionDigits: dec }).format(v);
-    const f = shown === undefined ? 0 : Math.min(1, Math.max(0, (shown - min) / (max - min)));
-    const R = 78;
-    const [sx, sy] = GlassThermostat._at(ARC_FROM, R);
-    const [ex, ey] = GlassThermostat._at(ARC_FROM + ARC_SPAN, R);
-    const [vx, vy] = GlassThermostat._at(ARC_FROM + ARC_SPAN * f, R);
-    const whole = `M ${sx} ${sy} A ${R} ${R} 0 1 1 ${ex} ${ey}`;
-    const mid = (min + max) / 2;
-    const [lx, ly] = GlassThermostat._at(ARC_FROM, R + 13);
-    const [rx, ry] = GlassThermostat._at(ARC_FROM + ARC_SPAN, R + 13);
+    // the set point large: whole degrees without ".0" (21), a half as 21.5
+    const fixed = c.number_decimals === "fixed" ? Math.max(dec, 1) : undefined;
+    const big = (v: number) => new Intl.NumberFormat(lang, { minimumFractionDigits: fixed ?? 0, maximumFractionDigits: fixed ?? dec }).format(v);
+    const unit = String(hass.config?.unit_system?.temperature ?? "°C");
     const has = (a.hvac_modes ?? []) as string[];
-    const modes = (c.modes?.length ? c.modes.filter((m) => has.includes(m)) : has).filter((m) => m !== "off" && MODE[m]).slice(0, 4);
+    const modes = (c.modes?.length ? c.modes.filter((m) => has.includes(m)) : has).filter((m) => m !== "off" && MODE[m]);
     const name = c.name ?? a.friendly_name ?? c.entity;
     const togM = liqPart(c.toggle_glass, c.toggle_color);
     const lensM = liqPart(c.handle_glass, c.handle_color);
-    const modeM = c.modes_glass || (c.modes_color && c.modes_color !== "none") ? liqPart(c.modes_glass ?? "frosted", c.modes_color) : undefined;
-    return html`<div class="frame surface dialcard ${off ? "off" : ""}" style="--mode:${withAccent(undefined, MODE[st.state]?.color ?? "#2e9bd6")}">
-      <div class="dhead">
-        <div class="dtxt">${c.show_name === false ? nothing : html`<span class="dname">${name}</span>`} ${(c.label ?? GlassThermostat._doing(st, off)) ? html`<span class="dlabel">${c.label ?? GlassThermostat._doing(st, off)}</span>` : nothing}</div>
-        ${this._under.canvas}${c.show_toggle === false ? nothing : glassSwitch({ on: !off, mat: togM, label: name, extra: "dtoggle", onClick: () => (haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
-      </div>
-      <div class="dialbox">
-        <div class="dw">
-            <svg
-            class="dial ${this._dialDrag !== undefined ? "dragging" : ""}"
-            viewBox="0 0 200 186"
-            @pointerdown=${this._dialMove}
-            @pointermove=${this._dialMove}
-            @pointerup=${this._dialMove}
-            @pointercancel=${this._dialMove}
-          >
-            <defs>
-              <linearGradient id="dial-grad" x1="0" y1="0" x2="1" y2="0">${DIAL_STOPS.map(([at, col]) => svg`<stop offset=${at} stop-color=${col} />`)}</linearGradient>
-            </defs>
-            <path class="arc" d=${whole} stroke="url(#dial-grad)" />
-            <circle class="inner" cx="100" cy="100" r="52" />
-            <text class="tick" x="100" y=${100 - R - 11} text-anchor="middle">${fmt(mid, 0)}°</text>
-            <text class="tick" x=${lx} y=${ly + 12} text-anchor="middle">${fmt(min, 0)}°</text>
-            <text class="tick" x=${rx} y=${ry + 12} text-anchor="middle">${fmt(max, 0)}°</text>
-            <text class="cap" x="100" y="80" text-anchor="middle">${off ? tr("Off") : tr("Set to")}</text>
-            <text class="big" x="100" y="116" text-anchor="middle">
-              ${shown === undefined ? "–" : this._sweep !== undefined ? GlassThermostat._count(min, target!, this._sweep, big(target!), lang, 1, 0) : big(shown)}°
-            </text>
-            ${Number.isFinite(now) ? svg`<text class="now" x="100" y="133" text-anchor="middle">${tr("Now")} ${fmt(now, 1)}°</text>` : nothing}
-            ${shown !== undefined && !off ? svg`<circle class="knob" cx=${vx} cy=${vy} r="8" /><circle class="knobdot" cx=${vx} cy=${vy} r="4" />` : nothing}
-          </svg>
-          ${shown !== undefined && !off ? html`<i class="lens ${lensM.cls} ${this._dialDrag !== undefined ? "grab" : ""}" style="left:${vx / 2}%;top:${(vy / 186) * 100}%;${lensM.style ?? ""}" aria-hidden="true"><b></b></i>` : nothing}
-        </div>
-      </div>
-      ${
-        c.show_modes !== false && modes.length > 1
-          ? html`<div class="dmodes">
-              ${modes.map(
-                (m) =>
-                  html`<button
-                    class="dmode ${st.state === m ? "cur" : (modeM?.cls ?? "")}"
-                    style="--m:${withAccent(undefined, MODE[m].color)};${st.state === m ? "" : (modeM?.style ?? "")}"
-                    @click=${() => (haptic("selection"), hass.callService("climate", "set_hvac_mode", { entity_id: c.entity, hvac_mode: m }))}
-                  >
-                    <ha-icon .icon=${MODE[m].icon}></ha-icon><span>${tr(MODE[m].label)}</span>
-                  </button>`,
-              )}
-            </div>`
-          : nothing
+    // the number: glass (WebGL) or plain text – a CSS material has nothing to show on letters
+    const numGlass = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
+    const modeM = liqPart(c.modes_glass, c.modes_color);
+    // the big number: the room's temperature – the set point while it is being set (turned, dragged,
+    // scrolled, sent) and a moment after, as the stepper's
+    const active = this._spinV !== undefined || this._dialDrag !== undefined || this._pending !== undefined;
+    if (active) this._dialSetUntil = Date.now() + this._holdMs();
+    const setting = active || Date.now() < this._dialSetUntil || !Number.isFinite(now);
+    if (!active && setting && Number.isFinite(now)) {
+      clearTimeout(this._dialSetTimer);
+      this._dialSetTimer = window.setTimeout(() => this.requestUpdate(), this._dialSetUntil - Date.now() + 20);
+    }
+    const doing = GlassThermostat._doing(st, off);
+    // as the stepper's: Target temperature (three dots while it's on its way), Saved once the thermostat took it, then back
+    const showSaving = c.show_saving !== false;
+    const saved = showSaving && setting && !active && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs();
+    const saving = showSaving && active && (this._pending !== undefined || this._sendTimer !== undefined);
+    const label = c.label ?? (saved ? tr("Saved") : setting ? tr("Target temperature") : doing);
+
+    // the ring, laid out in the card's pixels (measured: the first frame draws without it)
+    const w = this._dw;
+    const h = this._dh;
+    const geo = w && h ? dialGeo(w, h, this._dtx, this._dty) : undefined;
+    let ring: unknown = nothing;
+    let knob: unknown = nothing;
+    if (geo) {
+      // the value under the knob, as the scale stands now (between steps while it turns)
+      const under = this._spinV ?? shown ?? (min + max) / 2;
+      // each tick at its own angle (from the lowest); the scale turns as a whole (one rotation)
+      const ref = min;
+      const rot = -(under - ref) * geo.per;
+      const set = shown === undefined ? undefined : Math.round(shown / step) * step;
+      const lo = Number.isFinite(now) && set !== undefined ? Math.min(now, set) : Infinity;
+      const hi = Number.isFinite(now) && set !== undefined ? Math.max(now, set) : -Infinity;
+      const nowTick = Number.isFinite(now) ? Math.round(now / 0.5) * 0.5 : undefined;
+      // a wheel without end: past the lowest and the highest the ticks go on, faint
+      const each = 0.5;
+      const extra = Math.ceil((geo.a1 - geo.a0) / geo.per);
+      const ticks: { a: number; len: number; wide: number; ink: string; o: number }[] = [];
+      for (let v = Math.floor((min - extra) / each) * each; v <= max + extra + 1e-9; v += each) {
+        const tv = Math.round(v * 10) / 10;
+        const inside = tv >= min - 1e-6 && tv <= max + 1e-6;
+        // whole degrees a little longer than the halves between them – nothing else to learn
+        const whole = Math.abs(tv - Math.round(tv)) < 1e-9;
+        const isNow = inside && nowTick !== undefined && Math.abs(tv - nowTick) < 1e-6;
+        const lit = inside && !off && tv >= lo - 1e-6 && tv <= hi + 1e-6;
+        // the set point: the longest – under the knob, its glass makes it big. Its ink is the range's
+        // (accent), unless it is where the room is now: then the room's own (dark) line, made big
+        const isSet = inside && set !== undefined && Math.abs(tv - set) < 1e-6;
+        const len = geo.band * (isSet ? 0.36 : isNow ? 0.3 : whole ? 0.2 : 0.12);
+        const wide = isSet || isNow ? 3.5 : 2;
+        ticks.push({ a: geo.ak + (tv - ref) * geo.per, len, wide, ink: isNow ? "--dnow" : isSet ? "--dset" : lit ? "--dlit" : "--dtick", o: inside ? 1 : 0.35 });
       }
+      this._dialPaint = { geo, ticks, ref, rot, key: `${w}x${h}|${set}|${now}|${off}` };
+      const arcPath = (r: number, from: number, to: number) => {
+        const [x0, y0] = dialAt(geo, from, r);
+        const [x1, y1] = dialAt(geo, to, r);
+        return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`;
+      };
+      const far0 = geo.a0 - 20;
+      const far1 = geo.a1 + 20;
+      ring = svg`
+        <path class="band" d=${arcPath(geo.R, far0, far1)} style="stroke-width:${geo.band}px" />
+        <defs>
+          <!-- the band's edges catch the light: bright where they face it, fading as they turn away -->
+          <linearGradient id="rimOut" gradientUnits="userSpaceOnUse" x1=${geo.cx - geo.R * 0.6} y1=${geo.cy - geo.R * 0.9} x2=${geo.cx + geo.R * 0.2} y2=${geo.cy + geo.R * 0.1}>
+            <stop offset="0" stop-color="var(--drim-hi)" />
+            <stop offset="0.55" stop-color="var(--drim)" />
+            <stop offset="1" stop-color="var(--drim-lo)" />
+          </linearGradient>
+          <linearGradient id="rimIn" gradientUnits="userSpaceOnUse" x1=${geo.cx + geo.R * 0.5} y1=${geo.cy - geo.R * 0.9} x2=${geo.cx - geo.R * 0.6} y2=${geo.cy + geo.R * 0.3}>
+            <stop offset="0" stop-color="var(--drim-hi)" />
+            <stop offset="0.6" stop-color="var(--drim)" />
+            <stop offset="1" stop-color="var(--drim-lo)" />
+          </linearGradient>
+        </defs>
+        <path class="rim" d=${arcPath(geo.R - geo.band / 2, far0, far1)} style="stroke:url(#rimIn)" />
+        <path class="rim" d=${arcPath(geo.R + geo.band / 2, far0, far1)} style="stroke:url(#rimOut)" />
+        <g class="ticks" transform="rotate(${rot} ${geo.cx} ${geo.cy})">
+          ${ticks.map((t) => {
+            const [x0, y0] = dialAt(geo, t.a, geo.R - t.len);
+            const [x1, y1] = dialAt(geo, t.a, geo.R + t.len);
+            return svg`<line class="tk" x1=${x0} y1=${y0} x2=${x1} y2=${y1} style="stroke:var(${t.ink});stroke-width:${t.wide}px;opacity:${t.o}" />`;
+          })}
+        </g>
+        <path
+          class="hit"
+          d=${arcPath(geo.R, geo.a0 - 6, geo.a1 + 6)}
+          style="stroke-width:${geo.band * 2.6}px"
+          @pointerdown=${this._dialMove}
+          @pointermove=${this._dialMove}
+          @pointerup=${this._dialMove}
+          @pointercancel=${this._dialMove}
+          @touchmove=${this._dialTouch}
+        />`;
+      if (shown !== undefined) {
+        const [kx, ky] = dialAt(geo, geo.ak);
+        const size = Math.round(geo.band * (this._spinV !== undefined ? 0.9 : 0.78));
+        knob = html`<i
+          class="lens ${lensM.cls} ${this._spinV !== undefined ? "grab" : ""} ${off ? "dim" : ""}"
+          style="left:${kx}px;top:${ky}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;--deg:${geo.ak - 270}deg;${lensM.style ?? ""};${Number(c.handle_zoom) > 0 ? `--glass-liquid-lens:${Math.min(2.5, Math.max(1, Number(c.handle_zoom)))};` : ""}"
+          aria-hidden="true"
+          ><b></b
+        ></i>`;
+      }
+    } else this._dialPaint = undefined;
+
+    const cur = MODE[st.state];
+    // the card's colour (the mode's, or the dashboard's accent) and the dial's own colours, if set
+    const dialInks = (
+      [
+        ["--dband", c.dial_band_color],
+        ["--dband-solid", c.dial_band_color],
+        ["--dtick", c.dial_tick_color],
+        ["--dlit", c.dial_way_color],
+        ["--dnow", c.dial_now_color],
+      ] as [string, string | undefined][]
+    )
+      .map(([k, v]) => (cssColor(v) ? `${k}:${cssColor(v)};` : ""))
+      .join("");
+    return html`<div
+      class="frame surface dialcard ring ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""}"
+      style="--mode:${this._modeColor(st.state)};${dialInks}"
+      @wheel=${this._dialWheel}
+    >
+      <i class="dtint" aria-hidden="true"></i>
+      ${this._under.canvas}
+      <svg
+        class="dial ${this._spinV !== undefined ? "dragging" : ""}"
+        viewBox="0 0 ${w || 1} ${h || 1}"
+        tabindex="0"
+        role="slider"
+        aria-label=${name}
+        aria-valuemin=${min}
+        aria-valuemax=${max}
+        aria-valuenow=${target ?? ""}
+        @keydown=${this._dialKey}
+      >
+        ${ring}
+      </svg>
+      ${knob}
+      <div class="dhead">
+        <div class="dtxt">${c.show_name === false ? nothing : html`<span class="dname">${name}</span>`} ${label
+            ? keyed(label, html`<span class="dlabel ssub">${label}${saving ? html`<i class="dots" aria-hidden="true"><b></b><b></b><b></b></i>` : nothing}</span>`)
+            : nothing}</div>
+        ${c.show_toggle === false || this._noSwitch ? nothing : glassSwitch({ on: !off, mat: togM, label: name, extra: "dtoggle", onClick: () => (this._haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
+      </div>
+      <div class="dval">
+        <span class="dbig" style=${this._numStyle()}
+          ><span class="dnum ${numGlass ? "liq" : ""}" data-now=${setting ? "0" : "1"}
+            >${
+              !setting
+                ? this._sweep !== undefined
+                  ? GlassThermostat._count(Math.max(min, now - 5), now, this._sweep, big(now), lang, 1, 0)
+                  : big(now)
+                : shown === undefined
+                  ? "–"
+                  : this._sweep !== undefined
+                    ? GlassThermostat._count(min, target!, this._sweep, big(target!), lang, 1, 0)
+                    : big(shown)
+            }</span
+          >${this._unitText(unit) ? html`<sup class=${numGlass ? "wait" : ""}>${this._unitText(unit)}</sup>` : nothing}</span
+        >
+        ${setting
+          ? Number.isFinite(now)
+            ? html`<span class="dnow">${tr("Now")} ${fmt(now, 1)}°</span>`
+            : nothing
+          : target !== undefined
+            ? html`<span class="dnow">${tr("Set to")} ${big(target)}°</span>`
+            : nothing}
+      </div>
+      ${c.show_modes !== false && modes.length > 1
+        ? html`<div class="dfoot">
+            ${this._modesOpen
+              ? html`<div class="dmenu" role="listbox">
+                  ${modes.map(
+                    (m) =>
+                      html`<button
+                        role="option"
+                        aria-selected=${st.state === m ? "true" : "false"}
+                        class="dopt ${st.state === m ? "cur" : ""}"
+                        @click=${() => (this._haptic("selection"), (this._modesOpen = false), document.removeEventListener("pointerdown", this._closeModes, true), hass.callService("climate", "set_hvac_mode", { entity_id: c.entity, hvac_mode: m }), this.requestUpdate())}
+                      >
+                        <ha-icon .icon=${MODE[m].icon}></ha-icon><span>${tr(MODE[m].label)}</span>${st.state === m ? html`<ha-icon class="chk" icon="mdi:check"></ha-icon>` : nothing}
+                      </button>`,
+                  )}
+                </div>`
+              : nothing}
+            <button class="dmode ${modeM.cls}" style=${modeM.style ?? ""} aria-haspopup="listbox" aria-expanded=${this._modesOpen ? "true" : "false"} @click=${() => (this._haptic("selection"), this._toggleModes())}>
+              <ha-icon .icon=${cur?.icon ?? "mdi:power"}></ha-icon><span>${cur ? tr(cur.label) : tr("Off")}</span><ha-icon class="chev" icon=${this._modesOpen ? "mdi:chevron-down" : "mdi:chevron-up"}></ha-icon>
+            </button>
+          </div>`
+        : nothing}
     </div>`;
   }
 
@@ -888,6 +1943,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     if (!c || !hass) return nothing;
     if (c.layout === "dial" && this._isClimate) return this._dial();
     if (c.layout === "stepper" && this._isClimate) return this._stepper();
+    if (c.layout === "room") return this._isClimate ? this._room() : this._roomSensor();
     const st = hass.states[c.entity];
     const lang = language(hass);
     const fmt = new Intl.NumberFormat(lang, { minimumFractionDigits: c.precision ?? 1, maximumFractionDigits: c.precision ?? 1 });
@@ -1049,6 +2105,314 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       .frame {
         --gsw-on: var(--mode);
       }
+      /* ---- room ---- */
+      .frame.room {
+        gap: 0;
+        padding: 18px 18px 14px;
+      }
+      .room .dhead {
+        position: relative;
+        z-index: 2;
+      }
+      .rnow {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .rbig {
+        display: inline-flex;
+        align-items: flex-start;
+        font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
+        font-size: max(34px, min(52px, calc(var(--card-w, 400px) / 6.2)));
+        font-weight: var(--gt-number-weight, 500);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+      }
+      .room.off .rbig {
+        opacity: 0.45;
+      }
+      /* off: its graph grey too (the room's day still readable, not in the mode's colour) */
+      .room .graph {
+        transition: color 0.3s ease, opacity 0.3s ease;
+      }
+      .room.off .graph {
+        color: var(--g-text-2);
+        opacity: 0.55;
+      }
+      .rbig .deg {
+        font-size: 0.5em;
+        margin-top: 0.08em;
+        margin-left: 0.04em;
+        font-weight: 400;
+        opacity: 0.6;
+      }
+      .rbig .runit {
+        align-self: flex-end;
+        font-size: 0.32em;
+        margin: 0 0 0.3em 0.3em;
+        font-weight: 500;
+        letter-spacing: 0;
+        opacity: 0.6;
+      }
+      /* room, a sensor: the day's highest / lowest under the graph (no set point) */
+      .room .rfoot.rmm {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        /* as tall as a room's bar: the graphs end where theirs do */
+        min-height: var(--glass-room-bar-height, 48px);
+        padding: 0 6px;
+        gap: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--g-text-2);
+        --mdc-icon-size: 13px;
+      }
+      .room .rmm span {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .room.sensor .graph {
+        margin-bottom: 4px;
+      }
+      .rhum {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        padding-top: 4px;
+      }
+      .rk {
+        font-size: 12px;
+        color: var(--g-text-2);
+      }
+      .rv {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      /* the graph: the room's day in the card's colour, edge to edge */
+      .room .graph {
+        margin: 4px -18px 0;
+        color: var(--glass-graph-color, var(--mode));
+        min-height: var(--glass-graph-min-height, 48px);
+      }
+      /* the line under the graph */
+      .rdiv {
+        display: block;
+        flex: none;
+        height: var(--rdiv);
+        margin: 10px 0 12px;
+        border-radius: 999px;
+      }
+      .rdiv-line {
+        background: var(--rdiv-color, color-mix(in srgb, var(--g-text) 16%, transparent));
+      }
+      .rdiv-fade {
+        background: linear-gradient(90deg, transparent, var(--rdiv-color, color-mix(in srgb, var(--g-text) 18%, transparent)) 18%, var(--rdiv-color, color-mix(in srgb, var(--g-text) 18%, transparent)) 82%, transparent);
+      }
+      /* a groove pressed into the card: dark above, light below */
+      .rdiv-groove {
+        height: calc(var(--rdiv) + 1px);
+        background: none;
+        box-shadow:
+          inset 0 1px 0 var(--rdiv-color, color-mix(in srgb, var(--g-text) 16%, transparent)),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+      }
+      .rdiv-glass {
+        position: relative;
+      }
+      .rfoot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .rtxt {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .rgap {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+        color: var(--g-text-2);
+      }
+      /* − value +: a quiet pill, + in the card's colour */
+      /* − value +: the same space between the buttons as round them, top, bottom and at the ends */
+      .room .rset {
+        --rp: 6px;
+        height: var(--glass-room-bar-height, 48px);
+        box-sizing: border-box;
+        padding: var(--rp);
+        gap: var(--rp);
+      }
+      .room .rset:not(.own):not(.liq) {
+        color: var(--g-text);
+        background: color-mix(in srgb, var(--g-text) 7%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--g-text) 6%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      /* one bar height with the room and appliance cards: the buttons fill it but for the inset */
+      .room .rset button {
+        width: calc(var(--glass-room-bar-height, 48px) - 2 * var(--rp));
+        height: calc(var(--glass-room-bar-height, 48px) - 2 * var(--rp));
+        /* always round: never squeezed into an oval by a narrow bar */
+        flex: none;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        corner-shape: round;
+      }
+      .room .rset button.plus:not(:disabled) {
+        color: #fff;
+        background: var(--mode);
+      }
+      .room .rset button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .rlink {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: color-mix(in srgb, var(--mode) 75%, var(--g-text));
+        cursor: pointer;
+      }
+      .rlink ha-icon {
+        --mdc-icon-size: 16px;
+        display: flex;
+      }
+      /* narrow (two or three columns on a phone): the target over − / +, which spans the card */
+      @container tstat (max-width: 300px) {
+        .frame.room {
+          padding: 14px 14px 12px;
+        }
+        .room .graph {
+          margin: 4px -14px 0;
+          min-height: var(--glass-graph-min-height, 16px);
+        }
+        .rfoot {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .room .rset {
+          justify-content: space-between;
+        }
+        .room .rset .sp {
+          flex: 1;
+          min-width: 0;
+          text-align: center;
+        }
+        .rlink {
+          font-size: 12px;
+        }
+      }
+      /* very narrow: the humidity under the temperature, the − / + a little smaller */
+      @container tstat (max-width: 200px) {
+        .frame.room {
+          padding: 12px 10px 10px;
+        }
+        .room .graph {
+          margin: 4px -10px 0;
+        }
+        /* no room for the switch beside the name: the switch goes, the name stays */
+        .room .dtoggle {
+          display: none;
+        }
+        .rnow {
+          flex-direction: column;
+          gap: 2px;
+        }
+        .rhum {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 4px;
+          padding-top: 0;
+        }
+        .rv {
+          font-size: 13px;
+        }
+        .rk,
+        .rgap {
+          font-size: 11px;
+        }
+        .rset .sp {
+          font-size: 13px;
+        }
+      }
+      /* a low cell (core: the host's height): the bar holds the target, its words go; the divider closer */
+      :host([short]) .rtxt {
+        display: none;
+      }
+      :host([short]) .room .rset .sp {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-align: center;
+      }
+      :host([short]) .rdiv {
+        margin: 6px 0 8px;
+      }
+      /* low and wide (a landscape cell, as an appliance tile beside it): the graph across the
+         whole card under the room's temperature (the number over its top), no divider – the
+         name, the number on the graph, the bar */
+      @container tstat (min-width: 200px) {
+        :host([short]) .frame.room {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr) auto auto;
+        }
+        :host([short]) .room .rnow {
+          grid-column: 1;
+          grid-row: 2;
+          align-self: start;
+          position: relative;
+          z-index: 1;
+        }
+        :host([short]) .room .graph {
+          grid-column: 1;
+          grid-row: 2;
+          align-self: end;
+          height: 62%;
+          min-height: 0;
+          margin: 0 -14px 8px;
+        }
+        :host([short]) .room .rdiv {
+          display: none;
+        }
+      }
+      :host([short]) .rlink {
+        margin-top: 8px;
+      }
+      /* lower still (a third row's strip, ~150 px): a sensor's graph goes – the name, the number, its day's highest / lowest */
+      :host([low]) .room.sensor .graph {
+        display: none;
+      }
+      :host([low]) .room.sensor .rfoot.rmm {
+        min-height: 0;
+        margin-top: auto;
+      }
       /* ---- dial ---- */
       .dialcard {
         height: 100%;
@@ -1087,105 +2451,221 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         font-size: 12px;
         color: var(--g-text-2);
       }
-      .dialbox {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        /* the dial sized by the room it has, both ways */
-        container-type: size;
+      /* the time the graph's marker is at, in a small pill of the card's colour (the number above is then's) */
+      .dlabel.rwhen {
+        align-self: flex-start;
+        margin-top: 2px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--g-text);
+        background: color-mix(in srgb, var(--mode) 22%, transparent);
       }
-      /* the dial and its handle's glass */
-      .dw {
-        /* as wide as fits the box's width and height (the viewBox's 200 × 186), centred */
+      /* the ring: the card's own colours for it, by day and by night (the same layout) */
+      .dialcard.ring {
+        --mode: var(--glass-accent, #2e9bd6);
+        --dband: color-mix(in srgb, var(--g-text) 11%, transparent);
+        --dband-solid: color-mix(in srgb, var(--g-text) 11%, #f2f2f4);
+        --drim: color-mix(in srgb, var(--g-text) 13%, transparent);
+        --drim-hi: rgba(255, 255, 255, 0.95);
+        --drim-lo: color-mix(in srgb, var(--g-text) 6%, transparent);
+        --dtick: color-mix(in srgb, var(--g-text) 30%, transparent);
+        --dlit: var(--mode);
+        --dset: var(--mode);
+        --dnow: color-mix(in srgb, var(--g-text) 82%, transparent);
         position: relative;
-        width: min(100cqw, 320px, calc(100cqh * 200 / 186));
-        aspect-ratio: 200 / 186;
-        flex: none;
+        overflow: hidden;
+        isolation: isolate;
       }
+      :host([dark]) .dialcard.ring {
+        --dband: rgba(0, 0, 0, 0.26);
+        --dband-solid: #1d222b;
+        --drim: rgba(255, 255, 255, 0.16);
+        --drim-hi: rgba(255, 255, 255, 0.55);
+        --drim-lo: rgba(255, 255, 255, 0.05);
+        --dtick: rgba(255, 255, 255, 0.28);
+        /* the accent is deep by night: lifted, so the ticks still show it on the dark band */
+        --dlit: color-mix(in srgb, var(--mode) 62%, #fff);
+        --dset: color-mix(in srgb, var(--mode) 62%, #fff);
+        --dnow: #fff;
+      }
+      /* a soft breath of the accent from where the ring comes from */
+      .dtint {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(130% 100% at 100% 100%, color-mix(in srgb, var(--mode) 30%, transparent), color-mix(in srgb, var(--mode) 8%, transparent) 55%, transparent 80%);
+        transition: opacity 0.4s ease;
+      }
+      /* no glow (config) */
+      .noglow .dtint,
+      .noglow .sglow {
+        display: none;
+      }
+      .norim .dial .rim {
+        display: none;
+      }
+      .dialcard.off .dtint {
+        opacity: 0.35;
+      }
+      .dhead,
+      .dval,
+      .dfoot {
+        position: relative;
+        z-index: 2;
+      }
+      /* the ring over the whole card, under the words */
       .dial {
-        display: block;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: auto;
-        aspect-ratio: 200 / 186;
-        flex: none;
-        /* not the tile ring's svg rule (absolute over the whole card) */
-        position: static;
-        inset: auto;
-        touch-action: none;
-        cursor: grab;
+        height: 100%;
+        z-index: 1;
         overflow: visible;
-      }
-      .dial.dragging {
-        cursor: grabbing;
+        pointer-events: none;
+        outline: none;
       }
       .dial path {
         fill: none;
-        stroke-linecap: round;
       }
-      /* the arc: cool blue to warm, all along it */
-      .dial .arc {
-        stroke-width: 9;
+      .dial .band {
+        stroke: var(--dband);
         transition: opacity 0.3s ease;
       }
-      .dialcard.off .arc {
-        opacity: 0.3;
+      .dial .rim {
+        stroke: var(--drim);
+        stroke-width: 1.25px;
       }
-      /* the middle: a hairline ring, the set point large inside it */
-      .dial .inner {
-        fill: none;
-        stroke: color-mix(in srgb, var(--g-text) 14%, transparent);
-        stroke-width: 0.8;
+      .dial .tk {
+        stroke-linecap: round;
+        transition: stroke 0.25s ease;
       }
-      .dial text {
-        fill: currentColor;
-        font-family: inherit;
+      .dialcard.off .dial .band,
+      .dialcard.off .dial .tk {
+        opacity: 0.45;
       }
-      .dial .tick {
-        font-size: 9px;
-        /* its colour (a part's colour can set it): the text's fill follows it */
-        color: var(--g-text-2);
+      .dial .hit {
+        stroke: transparent;
+        pointer-events: stroke;
+        touch-action: none;
+        cursor: grab;
       }
-      .dial .cap {
-        font-size: 6.5px;
-        font-weight: 500;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        /* its colour (a part's colour can set it): the text's fill follows it */
-        color: var(--g-text-2);
+      .dial.dragging .hit {
+        cursor: grabbing;
       }
-      .dial .big {
+      .dial:focus-visible .band {
+        stroke: color-mix(in srgb, var(--mode) 22%, var(--dband));
+      }
+      /* the set point large, top left; the room's temperature under it */
+      .dval {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: 4px;
+        pointer-events: none;
+      }
+      .dbig {
         font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
-        font-size: 40px;
+        /* as big as the card allows: by its smaller side, and never wider than it ("22.8°C" ≈ 2.6em) */
+        font-size: var(--gt-number-size, clamp(28px, min(30cqmin, (100cqw - 36px) / 2.6), 104px));
         font-weight: var(--gt-number-weight, 300);
-        letter-spacing: -0.05em;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        /* the unit stays beside the number, never under it */
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
+      }
+      /* a low card: the line under the number goes (the ring needs the room) */
+      @container (max-height: 230px) {
+        .dnow {
+          display: none;
+        }
+      }
+      /* a small card (a tile of its own): the mode pill would lie over the knob – it goes; the wheel, the
+         keys and a drag on the scale still set it */
+      @container (max-height: 215px) and (max-width: 260px) {
+        .dfoot {
+          display: none;
+        }
+      }
+      /* the digits in glass: room round them for the rods' round ends (the glass draws over it), the
+         text itself hidden once the glass shows */
+      .dnum {
+        display: inline-block;
+        padding: 0.08em 0.07em;
+        margin: -0.08em -0.07em;
+        /* the glass digits keep their own spacing */
+        letter-spacing: 0;
+        white-space: nowrap;
+        box-sizing: content-box;
+        --gt-glass-font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+        --glass-liquid-blur: 0;
+        --glass-liquid-tint: 0.5;
+        --glass-liquid-dispersion: 0.5;
+        --glass-liquid-specular: 0.9;
+        --glass-liquid-rim-light: 1;
+        --glass-liquid-rim-width: 1;
+        --glass-liquid-bend: 7;
+      }
+      .dnum.lg-on {
+        color: transparent;
+        text-shadow: none;
+      }
+      /* the stepper's number in glass: the glass casts its own shadow */
+      .sbig.sglass .dnum {
+        text-shadow: none;
+      }
+      /* the glass draws its own digits: the text under it only holds the place */
+      .dnum.liq {
+        font-weight: 600;
+        overflow: hidden;
+      }
+      /* by night the edge mirrors light on the dark (by day dark and light by turns, on the white) */
+      :host([dark]) .dnum {
+        --glass-liquid-dark: 1;
+      }
+      .dnum canvas.lg {
+        border-radius: 0;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.13));
+      }
+      /* the unit waiting while the glass number changes: gone at once, back softly once it has settled */
+      .dbig sup,
+      .sbig .deg {
+        transition: opacity 0.35s ease;
+      }
+      .dbig sup.wait,
+      .sbig .deg.wait {
+        opacity: 0 !important;
+        transition: none;
+      }
+      .dbig sup {
+        /* inline-block: it can slide (a transform) as the glass number grows or shrinks */
+        display: inline-block;
+        font-size: 0.3em;
+        font-weight: 500;
+        letter-spacing: 0;
+        vertical-align: top;
+        position: relative;
+        top: 0.35em;
+        margin-left: 0.08em;
+        color: var(--g-text-2);
+      }
+      .dialcard.off .dbig {
+        opacity: 0.4;
+      }
+      .dnow {
+        font-size: 13px;
+        color: var(--g-text-2);
         font-variant-numeric: tabular-nums;
       }
-      .dial .now {
-        font-size: 7.5px;
-        /* its colour (a part's colour can set it): the text's fill follows it */
-        color: var(--g-text-2);
+      .dialcard.ring {
+        container-type: size;
       }
-      .dial .knob {
-        fill: #fff;
-        stroke: color-mix(in srgb, var(--g-text) 12%, transparent);
-        stroke-width: 0.8;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-      }
-      .dial .knobdot {
-        fill: var(--mode);
-      }
-      .dial .knob,
-      .dial .knobdot {
-        transition: opacity 0.2s ease;
-      }
-      /* held: the white handle gives way to a drop of liquid glass that swells up over the
-         arc and bends it (the glass reads the arc painted under it), the mode's dot inside */
-      .dial.dragging .knob,
-      .dial.dragging .knobdot {
-        opacity: 0;
-      }
+      /* the knob: a bead of liquid glass on the band, bending the scale under it; a line in it points along the ring */
       .lens {
         position: absolute;
         z-index: 1;
@@ -1193,46 +2673,65 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         overflow: hidden;
         display: grid;
         place-items: center;
-        width: 22px;
-        height: 22px;
-        margin: -11px 0 0 -11px;
         border-radius: 50%;
         pointer-events: none;
-        opacity: 0;
         transition:
-          width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          margin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          opacity 0.2s ease;
-        /* clear, by night too: the arc's own colours through it */
+          width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          height 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          margin 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.3s ease;
+        /* a bead of clear glass, by night too: the scale under it pulled in towards its middle (a lens,
+           magnifying) – no milk, no gloss of its own: what is under it, and a fine rim catching the light */
         --glass-liquid-dark: 0;
         --glass-liquid-blur: 0;
-        --glass-liquid-tint: 0.06;
-        --glass-liquid-edge-intensity: 0.1;
+        --glass-liquid-tint: 0;
+        --glass-liquid-lens: 1.55;
+        --glass-liquid-edge-intensity: 0.06;
         --glass-liquid-edge-distance: 0.25;
-        --glass-liquid-rim-intensity: 0.05;
-        --glass-liquid-specular: 0.25;
-        --glass-liquid-rim-light: 0.3;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+        --glass-liquid-rim-intensity: 0.03;
+        /* a touch only: the thin accent tick under it keeps its colour together */
+        --glass-liquid-dispersion: 0.12;
+        --glass-liquid-specular: 0.35;
+        --glass-liquid-rim-light: 0;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      }
+      /* its rim: a fine line, lighter than what is under it (white, see-through: it takes its colour),
+         brightest where it faces the light and at the bottom where light comes back through; a little
+         shade just inside the top, where the bead's wall turns away */
+      .lens::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: inherit;
+        pointer-events: none;
+        padding: 1.25px;
+        background: conic-gradient(
+          from 200deg,
+          rgba(255, 255, 255, 0.75),
+          rgba(255, 255, 255, 0.25) 25%,
+          rgba(255, 255, 255, 0.55) 45%,
+          rgba(255, 255, 255, 0.85) 62%,
+          rgba(255, 255, 255, 0.3) 85%,
+          rgba(255, 255, 255, 0.75)
+        );
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.12);
+      }
+      .lens.dim {
+        opacity: 0.5;
       }
       .lens:not(.lg-on):not(.own) {
-        background: color-mix(in srgb, #fff 30%, transparent);
+        background: color-mix(in srgb, #fff 34%, transparent);
         -webkit-backdrop-filter: blur(2px) saturate(170%);
         backdrop-filter: blur(2px) saturate(170%);
         box-shadow:
-          inset 0 0 0 1px rgba(255, 255, 255, 0.5),
-          0 3px 8px rgba(0, 0, 0, 0.16);
-      }
-      .lens.grab {
-        width: 36px;
-        height: 36px;
-        margin: -18px 0 0 -18px;
-        opacity: 1;
-        transition:
-          width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          height 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          margin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-          opacity 0.12s ease;
+          inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+          0 4px 10px rgba(0, 0, 0, 0.18);
       }
       .lens canvas.lg {
         position: absolute;
@@ -1244,11 +2743,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         pointer-events: none;
       }
       .lens b {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--mode);
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+        display: none;
       }
       /* ── stepper: one row – one number large in the card's middle (the room's / the set point),
             a glow of what it does behind it, ▲ / ▼ at the ends of a vertical liquid glass bar ── */
@@ -1256,7 +2751,15 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
          switch's right edge and the bar's on one line, 18px in, as a tile's */
       .frame.stepper {
         position: relative;
-        padding: 18px;
+        /* the bar, its buttons, the gap round them (the same on every side and between them) */
+        --sbar: var(--glass-room-bar-height, 48px);
+        --sbtn: 36px;
+        --sgap: calc((var(--sbar) - var(--sbtn)) / 2);
+        --sp: 18px;
+        --stop: 62px;
+        padding: var(--sp);
+        /* no lower than the bar's two buttons with their gaps (the switch goes before that) */
+        min-height: var(--glass-thermostat-min-height, calc(2 * var(--sp) + 2 * var(--sbtn) + 3 * var(--sgap)));
       }
       .stepper .dhead {
         position: relative;
@@ -1272,6 +2775,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       }
       .stepper.setting .ssub {
         color: var(--glow);
+        font-weight: 600;
+      }
+      /* the dial while it is being set (and Saved): the line over the number in the accent */
+      .ring.setting .ssub {
+        color: var(--dset, var(--mode));
         font-weight: 600;
       }
       @keyframes sub-in {
@@ -1380,8 +2888,10 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       }
       .sbig .deg {
         font-weight: 400;
-        font-size: 0.55em;
-        margin-top: 0.12em;
+        font-size: 0.42em;
+        margin-top: 0.2em;
+        margin-left: 0.06em;
+        letter-spacing: 0;
         opacity: 0.55;
       }
       /* the swap: the old number leaves (0.2 s) and only then the new one comes (0.26 s) –
@@ -1428,10 +2938,10 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       .svbar {
         position: absolute;
         z-index: 2;
-        right: 18px;
-        top: 62px;
-        bottom: 18px;
-        width: var(--glass-room-bar-height, 48px);
+        right: var(--sp);
+        top: var(--stop);
+        bottom: var(--sp);
+        width: var(--sbar);
         isolation: isolate;
         overflow: hidden;
         border-radius: 999px;
@@ -1439,16 +2949,33 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
-        padding: 6px 0;
+        padding: var(--sgap) 0;
         box-sizing: border-box;
         color: var(--g-text);
       }
       /* no switch above it: the bar stands the card's whole height, the name keeps clear of it */
       .stepper.no-toggle .svbar {
-        top: 18px;
+        top: var(--sp);
       }
       .stepper.no-toggle .dhead {
-        padding-right: calc(var(--glass-room-bar-height, 48px) + 10px);
+        padding-right: calc(var(--sbar) + 10px);
+      }
+      /* a low card (two rows): the padding a little less, the number under the name */
+      :host([low]) .frame.stepper {
+        --sp: 15px;
+      }
+      :host([low]) .stepper .snum {
+        top: 36px;
+        bottom: 4px;
+      }
+      /* a narrow card: a narrower bar, the number closer to it – it keeps its size */
+      :host([tight]) .frame.stepper {
+        --sbar: var(--glass-room-bar-height, 40px);
+        --sbtn: 30px;
+      }
+      :host([tight]) .stepper .snum {
+        right: 58px;
+        padding-right: 8px;
       }
       .svbar:not(.liq):not(.own) {
         background: color-mix(in srgb, var(--g-text) var(--g-track, 12%), transparent);
@@ -1503,8 +3030,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         isolation: isolate;
         overflow: hidden;
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--sbtn, 36px);
+        height: var(--sbtn, 36px);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -1608,63 +3135,101 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
           animation: none;
         }
       }
-      .dmodes {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: 1fr;
-        gap: 10px;
+      /* the mode: one pill at the bottom right, its choices in a drop-down above it */
+      .dfoot {
+        margin-top: auto;
+        align-self: flex-end;
+        position: relative;
       }
       .dmode {
         display: flex;
-        flex-direction: column;
         align-items: center;
-        justify-content: center;
-        gap: 6px;
-        min-height: 78px;
-        padding: 12px 6px;
+        gap: 8px;
+        height: 44px;
+        padding: 0 14px 0 16px;
         border: 0;
-        border-radius: 18px;
+        border-radius: 999px;
         cursor: pointer;
         color: inherit;
-        font: 500 13px/1.1 inherit;
+        font: 600 14px/1 inherit;
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        transition:
-          background 0.3s ease,
-          color 0.3s ease,
-          transform 0.15s ease;
+        transition: transform 0.15s ease;
         -webkit-tap-highlight-color: transparent;
       }
-      /* no material picked: a faint fill (modes_glass sets another; the current mode is in its colour) */
-      .dmode:not(.own):not(.liq):not(.cur) {
-        background: color-mix(in srgb, var(--g-text) 7%, transparent);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      }
       .dmode ha-icon {
-        --mdc-icon-size: 22px;
+        --mdc-icon-size: 18px;
         display: flex;
       }
-      /* a narrow card: the modes by their icons alone */
-      :host([narrow]) .dmodes {
-        gap: 6px;
+      .dmode .chev {
+        --mdc-icon-size: 18px;
+        opacity: 0.6;
       }
-      :host([narrow]) .dmode {
-        min-height: 48px;
-        padding: 8px 2px;
+      .dmode:active {
+        transform: scale(0.96);
       }
       :host([narrow]) .dmode span {
         display: none;
       }
-      .dmode.cur {
-        color: #fff;
-        background: linear-gradient(170deg, color-mix(in srgb, var(--m) 88%, #fff 12%), var(--m));
+      .dmenu {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 8px);
+        min-width: 180px;
+        padding: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-radius: 20px;
+        background: color-mix(in srgb, var(--glass-home-day, #fbfaf8) 92%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        backdrop-filter: blur(24px) saturate(160%);
         box-shadow:
-          0 6px 16px color-mix(in srgb, var(--m) 35%, transparent),
-          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+          0 12px 30px rgba(0, 0, 0, 0.18),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.7);
+        animation: dmenu-in 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+        transform-origin: bottom right;
       }
-      .dmode:active {
-        transform: scale(0.96);
+      :host([dark]) .dmenu {
+        background: rgba(30, 34, 42, 0.92);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.4),
+          inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+      }
+      @keyframes dmenu-in {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(6px);
+        }
+      }
+      .dopt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 40px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 14px;
+        background: none;
+        color: inherit;
+        font: 500 14px/1 inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .dopt ha-icon {
+        --mdc-icon-size: 18px;
+        display: flex;
+      }
+      .dopt .chk {
+        margin-left: auto;
+        color: var(--mode);
+      }
+      .dopt.cur {
+        background: color-mix(in srgb, var(--mode) 14%, transparent);
+      }
+      .dopt:hover:not(.cur) {
+        background: color-mix(in srgb, var(--g-text) 6%, transparent);
       }
       /* inside a panel (no tile of its own) the panel's layout decides the height */
       :host([nested]:not([on-bare])) {

@@ -12,7 +12,7 @@ YAML is there for when you want to copy, share or fine-tune.
 ## Start here
 
 1. [Install Glass Cards](install.md) – from the Marketplace or by hand, in a minute.
-2. [Try the demo dashboard](demo.md) – a made-up home with every card on it. Nothing it does reaches your devices.
+2. [Try the demo dashboard](demo.md) – a made-up home with every card on it, in two layouts (classic or by room). Nothing it does reaches your devices.
 3. [Build your first dashboard](first-dashboard.md) – in Dashboard Studio, step by step.
 
 ## Learn the parts
@@ -23,6 +23,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
 | [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
 | [Actions and conditions](actions-and-conditions.md) | What a tap does, menus, and the rules that colour, animate or hide things |
+| [Day, Week, Month, Year](periods.md) | Values, charts and headings that follow the period picked – energy pages step by step |
 | [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 
 ## The cards
@@ -64,8 +65,10 @@ YAML is there for when you want to copy, share or fine-tune.
 | --- | --- |
 | [Heat pump](cards/heat-pump.md) | The heat flowing from outside to the house and the hot water tank |
 | [Air quality](cards/air-quality.md) | The air quality index with a picture of the level and every pollutant |
+| [Graph](cards/graph.md) | A few sensors' last hours, one at a time – their names as tabs |
+| [Schedule](cards/schedule.md) | A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system |
 | [Radar](cards/radar.md) | Satellite clouds and rain radar, animated over the last hour |
-| [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward, for charts |
+| [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward – charts and values follow it ([how](periods.md)) |
 | [Chart](cards/chart.md) | apexcharts-card in the glass look, following the period bar |
 | [Automation switch](cards/automation.md) | An automation on or off, and for how long |
 | [Sun and shading](cards/sun-shading.md) | The sun over a compass with your windows and the shading decision |

@@ -68,6 +68,8 @@ interface PanelConfig extends BaseCardConfig {
   column_widths?: string | (string | number)[];
   /** grid: own row heights, as column_widths. */
   row_heights?: string | (string | number)[];
+  /** grid: every row this tall (px or CSS; after the ones row_heights sets) – with `scroll`, the rows past the panel's height scroll up and down inside it. */
+  row_height?: number | string;
   gap?: number;
   padding?: number | string;
   align?: string;
@@ -823,10 +825,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
     const equal = masonry ? false : er === undefined || er === "" ? this._mode !== "mobile" : er === true || er === "true";
     // a grid of same-height rows shares out the height it is given; rows by content, a line or a
     // column are as tall as their cards
-    this.toggleAttribute("grid", layout === "grid" && equal && !trackList(c.row_heights).length);
+    const rowH = c.row_height === undefined || c.row_height === "" ? undefined : typeof c.row_height === "number" ? `${c.row_height}px` : screenUnits(c.row_height);
+    this.toggleAttribute("grid", layout === "grid" && equal && !trackList(c.row_heights).length && !rowH);
     const body =
       layout === "grid"
-        ? `display:grid;grid-template-columns:${tracks(c.column_widths) ?? (c.min_column_width ? `repeat(auto-fill,minmax(min(100%,${c.min_column_width}px),1fr))` : `repeat(${c.columns ?? 3},minmax(0,1fr))`)};${masonry ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${c.gap ?? 16}px;` : tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : c.rows ? `grid-template-rows:repeat(${c.rows},${equal ? "minmax(0,1fr)" : "auto"});${equal ? "" : "align-content:start;"}` : equal ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${equal ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}`
+        ? `display:grid;grid-template-columns:${tracks(c.column_widths) ?? (c.min_column_width ? `repeat(auto-fill,minmax(min(100%,${c.min_column_width}px),1fr))` : `repeat(${c.columns ?? 3},minmax(0,1fr))`)};${masonry ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${c.gap ?? 16}px;` : rowH ? `${tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : ""}grid-auto-rows:${rowH};align-content:start;` : tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : c.rows ? `grid-template-rows:repeat(${c.rows},${equal ? "minmax(0,1fr)" : "auto"});${equal ? "" : "align-content:start;"}` : equal ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${equal ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}`
         : `display:flex;flex-direction:${layout};${c.wrap ? "flex-wrap:wrap;" : ""}`;
     // own `glass: none` or none inherited from the dashboard
     const bare = this._bare;
@@ -847,7 +850,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
       ${c.collapsible && !this._isOpen
         ? nothing
         : html`<div
-        class="body ${c.scroll && layout === "row" ? "scroll" : ""} ${layout !== "grid" && !c.scroll && c.height && this._children.length === 1 ? "lone" : ""} ${this._paged ? "paged" : ""}"
+        class="body ${c.scroll && layout === "row" ? "scroll" : ""} ${c.scroll && layout === "grid" ? "vscroll" : ""} ${layout !== "grid" && !c.scroll && c.height && this._children.length === 1 ? "lone" : ""} ${this._paged ? "paged" : ""}"
         @pointerdown=${this._onDown}
         @pointerup=${this._onUp}
         @wheel=${this._onWheel}
@@ -903,6 +906,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
         position: absolute;
         z-index: 4;
         touch-action: none;
+        display: var(--glass-grips, block);
       }
       .flex-grip.col {
         width: 12px;
@@ -1037,6 +1041,22 @@ class GlassPanel extends GlassElement<PanelConfig> {
         /* room for the cards' shadows inside the clipping box */
         padding: 4px 0 10px;
         margin: -4px 0 -10px;
+      }
+      /* scroll, a grid: its rows past the panel's height scroll up and down inside it – the page
+         and what holds the panel (a pop-up) stay put */
+      .body.vscroll {
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        /* room for the cards' shadows inside the clipping box */
+        padding: 4px 6px 10px;
+        margin: -4px -6px -10px;
+      }
+      .body.vscroll::-webkit-scrollbar {
+        display: none;
       }
       .body.scroll::-webkit-scrollbar {
         display: none;

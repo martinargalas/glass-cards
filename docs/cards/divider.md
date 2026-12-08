@@ -22,12 +22,14 @@ line: false           # just the heading
 | Option | Type | What it does |
 | --- | --- | --- |
 | `name` | string | Name |
+| `secondary` | string \| Partial<Record<PeriodKind, string>> | a quieter line under the name ("Each hour, kWh") |
+| `period` | PeriodSource | the period bar whose period {period} in `secondary` names (its group / helpers) |
 | `icon` | string | Icon |
-| `line` | boolean | Line |
-| `width` | string \| number | Length |
-| `thickness` | number | Weight |
+| `line` | boolean | Line – Off: only the heading |
+| `width` | string \| number | Length – e.g. 92% or 120px |
+| `thickness` | number | Thickness |
 | `opacity` | number | Opacity |
-| `margin` | number | Margin |
+| `margin` | number | Space above and below – On top of the panel's gap |
 
 <!-- /options -->
 

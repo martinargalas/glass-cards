@@ -8,6 +8,7 @@ const SHIPPED = [
   "dunes-day", "dunes-night", "sea-day",
   "steel-waves-day", "steel-waves-night", "grey-waves-day", "grey-waves-night",
   "pastel-waves-day", "pastel-waves-night",
+  "room-brown-day", "room-brown-night",
 ];
 const from = new URL("../wallpapers/", import.meta.url);
 const to = new URL("../dist/", import.meta.url);

@@ -180,11 +180,10 @@ const LIVE: Record<string, DemoState> = {
   "light.floor_lamp": ["on", { friendly_name: "Floor lamp", brightness: 170, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
   "light.sofa_lamps": ["off", { friendly_name: "Sofa lamps", color_mode: null, supported_color_modes: ["brightness"] }],
   "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", volume_level: 0.18, source: "Netflix", supported_features: 21437 }],
-  // the bedroom: a smart display on the nightstand (its alarms), a TV on the wall, the bedside lamps (one group),
+  // the bedroom: a smart display on the nightstand (its alarms; a speaker in media.ts), a TV on the wall, the bedside lamps (one group),
   // a reading lamp, a ceiling fan, a night light and a purifier
   // the first alarm rings in the bedroom (its speaker): named as when, not as the kids' room
   "input_text.glass_alarm_1_name": ["Weekdays", { friendly_name: "Weekdays name", max: 255, min: 0, mode: "text" }],
-  "media_player.bedroom_display": ["on", { friendly_name: "Bedroom tablet", volume_level: 0.3, supported_features: 21437 }],
   "media_player.bedroom_tv": ["on", { friendly_name: "Bedroom TV", volume_level: 0.12, source: "YouTube", supported_features: 21437 }],
   "light.bedside_lamps": ["on", { friendly_name: "Bedside lamps", brightness: 89, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2000, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
   "light.reading_lamp": ["on", { friendly_name: "Reading lamp", brightness: 160, color_mode: "brightness", supported_color_modes: ["brightness"] }],
@@ -214,6 +213,8 @@ const LIVE: Record<string, DemoState> = {
   "sensor.office_co2": ["1080", { friendly_name: "Office CO₂", unit_of_measurement: "ppm", device_class: "carbon_dioxide", state_class: "measurement" }],
   "sensor.office_humidity": ["46", { friendly_name: "Office humidity", unit_of_measurement: "%", device_class: "humidity", state_class: "measurement" }],
   "sensor.office_voc": ["180", { friendly_name: "Office VOC", unit_of_measurement: "ppb", device_class: "volatile_organic_compounds_parts", state_class: "measurement" }],
+  "sensor.living_room_pm2_5": ["9", { friendly_name: "Living room PM2.5", unit_of_measurement: "µg/m³", device_class: "pm25", state_class: "measurement" }],
+  "sensor.bedroom_pm2_5": ["21", { friendly_name: "Bedroom PM2.5", unit_of_measurement: "µg/m³", device_class: "pm25", state_class: "measurement" }],
   "binary_sensor.mac_mini": ["on", { friendly_name: "Mac mini", device_class: "connectivity" }],
   "binary_sensor.mac_mini_problem": ["off", { friendly_name: "Mac mini problem", device_class: "problem" }],
   "sensor.mac_mini_health": ["ok", { friendly_name: "Mac mini health", icon: "mdi:heart-pulse" }],
@@ -239,16 +240,69 @@ const LIVE: Record<string, DemoState> = {
       hvac_modes: ["off", "cool", "heat", "fan_only", "auto"],
       hvac_action: "cooling",
       current_temperature: 23.5,
+      current_humidity: 48,
       temperature: 21,
       min_temp: 16,
       max_temp: 30,
       target_temp_step: 0.5,
-      supported_features: 1 | 128 | 256,
+      // a Tuya-like split unit: its fan's speeds, its louvres
+      fan_modes: ["low", "mid", "high", "auto"],
+      fan_mode: "auto",
+      swing_modes: ["off", "vertical"],
+      swing_mode: "vertical",
+      supported_features: 1 | 8 | 32 | 128 | 256,
     },
   ],
+  "switch.living_room_ac_sleep": ["off", { friendly_name: "Air conditioner sleep", icon: "mdi:sleep" }],
+  "switch.living_room_ac_turbo": ["off", { friendly_name: "Air conditioner turbo", icon: "mdi:rocket-launch-outline" }],
+  "switch.living_room_ac_display": ["on", { friendly_name: "Air conditioner display", icon: "mdi:led-on" }],
+  "sensor.living_room_ac_power": ["640", { friendly_name: "Air conditioner power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
 };
 
-export const WORLD: Record<string, DemoState> = { ...HOME, ...LIVE };
+/**
+ * The rooms layout's energy: an inverter (power now, lifetime meters), the grid, a battery and
+ * each room's meter. Lifetime meters count up thousands of kWh – DAILY says what a day adds, so a
+ * period's value ("used this week") is a real-looking number.
+ */
+const kw = (name: string, v: string, unit = "W") => [v, { friendly_name: name, unit_of_measurement: unit, device_class: unit === "W" ? "power" : "energy", state_class: unit === "W" ? "measurement" : "total_increasing" }] as DemoState;
+const ROOMS_ENERGY: Record<string, DemoState> = {
+  "sensor.inverter_pv_power": kw("Solar power", "3200"),
+  "sensor.inverter_house_consumption": kw("House consumption", "1450"),
+  "sensor.inverter_load_l1": kw("Phase 1", "520"),
+  "sensor.inverter_load_l2": kw("Phase 2", "410"),
+  "sensor.inverter_load_l3": kw("Phase 3", "520"),
+  "sensor.home_grid_power": kw("Grid power", "950"),
+  "sensor.home_grid_import_power": kw("Grid import", "0"),
+  "sensor.home_grid_export_power": kw("Grid export", "950"),
+  "sensor.home_battery_power": kw("Battery power", "800"),
+  "sensor.home_battery_charge_power": kw("Battery charging", "800"),
+  "sensor.home_battery_discharge_power": kw("Battery discharging", "0"),
+  "sensor.inverter_total_load": kw("Total load", "27574.7", "kWh"),
+  "sensor.inverter_meter_total_energy_import": kw("Energy from the grid", "18441.6", "kWh"),
+  "sensor.inverter_meter_total_energy_export": kw("Energy to the grid", "16892.8", "kWh"),
+  "sensor.inverter_total_pv_generation": kw("Solar generation", "29596.0", "kWh"),
+  "sensor.home_battery_discharged": kw("Battery discharged", "9.2", "kWh"),
+  "sensor.home_kitchen_energy": kw("Kitchen energy", "8272.4", "kWh"),
+  "sensor.home_living_room_energy": kw("Living room energy", "5120.8", "kWh"),
+  "sensor.home_office_energy": kw("Office energy", "3904.1", "kWh"),
+  "sensor.home_bedroom_energy": kw("Bedroom energy", "1688.3", "kWh"),
+  "timer.kitchen": ["idle", { friendly_name: "Kitchen", duration: "0:10:00", remaining: "0:10:00", editable: true }],
+  "timer.eggs": ["idle", { friendly_name: "Eggs", duration: "0:07:00", remaining: "0:07:00", editable: true }],
+};
+/** What a lifetime meter adds in a day (kWh) – its statistics grow by this, not by its total. */
+export const DAILY: Record<string, number> = {
+  "sensor.inverter_total_load": 14,
+  "sensor.inverter_meter_total_energy_import": 6,
+  "sensor.inverter_meter_total_energy_export": 9,
+  "sensor.inverter_total_pv_generation": 18,
+  "sensor.home_battery_discharged": 4,
+  "sensor.home_kitchen_energy": 3.2,
+  "sensor.home_living_room_energy": 2.4,
+  "sensor.home_office_energy": 1.9,
+  "sensor.home_bedroom_energy": 0.8,
+};
+
+export const WORLD: Record<string, DemoState> = { ...HOME, ...LIVE, ...ROOMS_ENERGY };
 // the family calendar a local one (add, change, delete), utilities as Google's (add, delete)
 {
   const fam = WORLD["calendar.family"];
@@ -462,13 +516,36 @@ export function demoHistory(id: string, now: HassEntity, start: number, end: num
     out.push({ s: now.state, lu: end / 1000 });
     return out;
   }
+  // each sensor a day of its own (not one curve for all): its own warmest hour, a second wave, how far it
+  // swings, and a room's heating coming on in the morning and the evening at its own times – drifting
+  // noise on top; the day ends at the value it has now
+  const k = (n: number) => noise(id, -1 - n);
+  const peak = 7 + k(0) * 10;
+  const wave2 = (k(1) - 0.3) * 0.8;
+  const room = !outside && id.includes("temperature");
+  const swing = outside ? 3 + k(2) * 2.5 : room ? 0.4 + k(2) * 0.9 : Math.abs(value) * (0.08 + k(2) * 0.14);
+  const bumps = room
+    ? [
+        { at: 5.5 + k(3) * 2.5, w: 0.8 + k(4), a: 0.4 + k(5) * 0.9 },
+        { at: 16.5 + k(6) * 3.5, w: 1 + k(7) * 1.5, a: 0.3 + k(8) * 0.8 },
+      ]
+    : [];
+  const shape = (t: number) => {
+    const h = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+    let y = Math.sin(((h - peak + 6) / 24) * Math.PI * 2) + wave2 * Math.sin(((h - peak * 1.7) / 12) * Math.PI * 2);
+    for (const b of bumps) {
+      const d = Math.min(Math.abs(h - b.at), 24 - Math.abs(h - b.at));
+      y += b.a * Math.exp(-((d / b.w) ** 2));
+    }
+    return y;
+  };
+  const atEnd = shape(end);
+  let drift = 0;
   for (let t = start, i = 0; t < end; t += step, i++) {
-    const hour = new Date(t).getHours() + new Date(t).getMinutes() / 60;
     let s: string;
     if (numeric) {
-      const day = Math.sin(((hour - 9) / 24) * Math.PI * 2);
-      const swing = outside ? 4 : id.includes("temperature") ? 0.7 : Math.abs(value) * 0.15;
-      const v = value + day * swing + (noise(id, i) - 0.5) * swing * 0.4 - Math.sin(((new Date(end).getHours() - 9) / 24) * Math.PI * 2) * swing;
+      drift = drift * 0.85 + (noise(id, i) - 0.5) * 0.35;
+      const v = value + (shape(t) - atEnd) * swing + drift * swing;
       s = v.toFixed(1);
     } else s = noise(id, Math.floor(i / 6)) > 0.6 ? "on" : "off";
     out.push({ s, lu: t / 1000 });
@@ -483,13 +560,14 @@ export function demoHistory(id: string, now: HassEntity, start: number, end: num
  */
 export function demoStatistics(id: string, now: HassEntity, start: number, end: number, period: string) {
   const step = { "5minute": 300000, hour: 3600000, day: 86400000, week: 7 * 86400000, month: 30 * 86400000 }[period] ?? 3600000;
-  const value = Math.abs(parseFloat(now.state)) || 1;
+  // a lifetime meter grows by its day's kWh (DAILY); anything else by its value now
+  const value = DAILY[id] ?? (Math.abs(parseFloat(now.state)) || 1);
   const out: { start: number; end: number; mean: number; min: number; max: number; sum: number; state: number; change: number }[] = [];
   let sum = 0;
   for (let t = start, i = 0; t < end; t += step, i++) {
     const hour = new Date(t).getHours();
     const day = step < 86400000 ? Math.max(0, Math.sin(((hour - 6) / 24) * Math.PI * 2)) : 1;
-    const change = (value / (step < 86400000 ? 24 : 1)) * (0.4 + noise(id, i) * 0.9) * (id.includes("pv") || id.includes("generation") ? day : 1);
+    const change = (value / (step < 86400000 ? 24 : 1)) * (0.4 + noise(id, i) * 0.9) * (/pv|generation|export/.test(id) ? day : 1);
     sum += change;
     out.push({ start: t, end: t + step, mean: change, min: change * 0.7, max: change * 1.3, sum, state: sum, change });
   }

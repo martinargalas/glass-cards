@@ -63,10 +63,9 @@ export const THERMOSTAT_PARTS: PartDef[] = [
   text("hilo", ".hilo", "Min / max", "Text"),
   text("inline", ".ival, .ival small", "Value on the name's line", "Text"),
   text("setpoint", ".sp", "Setpoint", "− / + buttons"),
-  text("number", ".sbig, .dial .big", "Big number", "Text"),
-  text("dial_cap", ".dial .cap", "Set to / Off", "Dial"),
-  text("dial_now", ".dial .now", "Current temperature", "Dial"),
-  text("dial_scale", ".dial .tick", "Scale", "Dial"),
+  text("number", ".sbig, .dbig", "Big number", "Number"),
+  text("unit", ".dbig sup, .sbig .deg", "Unit (°C)", "Number"),
+  text("dial_now", ".dnow", "Under the number", "Text"),
   icon("icon", BTN_ICON, "Icon", "Icon", on(".frame.on")),
   icon("steps", ".set ha-icon", "− / + icons", "− / + buttons"),
   icon("arrows", ".sbtn ha-icon", "▲ / ▼ icons", "▲ / ▼ buttons"),
@@ -258,6 +257,23 @@ export const TILE_PARTS: PartDef[] = [
   icon("icon", ".disc ha-icon, .disc ha-state-icon, .bigicon ha-icon, .bigicon ha-state-icon", "Icon", "Icons", ".frame.on .disc ha-icon, .frame.on .disc ha-state-icon"),
   icon("bar_icon", ".bicon", "Bar icon", "Bar"),
   icon("button", ".bbtn ha-icon", "Round button icon", "Round button"),
+];
+
+export const GRAPH_PARTS: PartDef[] = [
+  text("name", ".name", "Name", "Heading"),
+  text("sub", ".sub", "Value and time", "Heading"),
+  text("tab", ".tab", "Tabs", "Tabs"),
+  text("axis", ".axis", "Time axis", "Graph"),
+];
+
+export const SCHEDULE_PARTS: PartDef[] = [
+  text("name", ".name", "Name", "Heading"),
+  text("sub", ".sub", "Now", "Heading"),
+  text("tab", ".tab", "Tabs", "Tabs"),
+  text("day", ".day", "Days", "Week"),
+  text("hours", ".hl", "Hours", "Week"),
+  text("run", ".run", "Blocks", "Week"),
+  text("foot", ".foot", "Thermostats and note", "Footer"),
 ];
 
 export const DIVIDER_PARTS: PartDef[] = [text("head", ".head", "Heading", "Text"), icon("head", ".head ha-icon", "Heading icon", "Icons")];

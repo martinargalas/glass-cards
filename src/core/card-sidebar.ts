@@ -190,6 +190,34 @@ export function sidebarLayout(c: Record<string, unknown> | undefined, prefix = "
   return out;
 }
 
+/**
+ * A sidebar's (and a glass pop-up's) column as CSS: the gap between its parts, its padding, how they
+ * align and gather, and the colours over its cards' and controls' glass (tile_tint / control_tint).
+ * Empty values remove what was set before.
+ */
+export function columnStyle(c: Record<string, unknown>): Record<string, string | undefined> {
+  const gap = c.gap;
+  const align = c.align as string | undefined;
+  const justify = c.justify as string | undefined;
+  const out: Record<string, string | undefined> = {
+    gap: typeof gap === "number" ? `${gap}px` : gap ? String(gap) : undefined,
+    padding: c.padding ? String(c.padding) : undefined,
+    "align-items": align && align !== "stretch" ? (align === "start" || align === "end" ? `flex-${align}` : align) : undefined,
+    "justify-content": justify && justify !== "start" ? (justify === "end" ? "flex-end" : justify) : undefined,
+  };
+  for (const [key, level] of [["tile_tint", "tile"], ["control_tint", "control"]] as const) {
+    const t = tintRgb(c[key]);
+    out[`--glass-${level}-tint`] = t?.rgb;
+    out[`--glass-${level}-tint-a`] = t ? String(t.a) : undefined;
+  }
+  return out;
+}
+
+/** columnStyle on an element: set, or removed when empty. */
+export function setColumnStyle(el: HTMLElement, c: Record<string, unknown>) {
+  for (const [k, v] of Object.entries(columnStyle(c))) v ? el.style.setProperty(k, v) : el.style.removeProperty(k);
+}
+
 /** A sidebar's panel with its layout: a glass-device-panel gets the keys, any other card goes on top of one. */
 export function withLayout(panel: BaseCardConfig, lay: Record<string, unknown>): BaseCardConfig {
   if (!Object.keys(lay).length) return panel;

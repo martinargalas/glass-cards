@@ -94,7 +94,53 @@ export const SIDEBAR_TEMPLATES: Record<string, Row[]> = {
     r("numbers", "Speed", "mdi:fan", ["fan", "number"], { main: true, match: /speed|level/ }),
   ],
   speaker: [r("selects", "Source", "mdi:import", ["media_player", "select"], { main: true, match: /source|input/ })],
+  // a heat pump (Viessmann's names, which most makes share in English): what it heats with, its hot water, its health
+  heat_pump: [
+    r("selects", "Heating", "mdi:radiator", ["climate"], { main: true, extra: { attribute: "hvac_mode" } }),
+    r("selects", "Program", "mdi:calendar-clock", ["climate"], { main: true, extra: { attribute: "preset_mode" } }),
+    r("pills", "Outside", "mdi:thermometer", ["sensor"], { cls: ["temperature"], match: /outside|outdoor|ambient/ }),
+    r("pills", "Flow", "mdi:thermometer-chevron-up", ["sensor"], { match: /(^|\s)supply_temperature|flow_temp|leaving_water|outlet_water/ }),
+    r("pills", "Return", "mdi:thermometer-chevron-down", ["sensor"], { match: /return_temp|return_water|inlet_water/ }),
+    r("pills", "Hot water", "mdi:water-boiler", ["sensor"], { match: /dhw_storage|dhw.*temp|hot_water.*temp|tank_temp/ }),
+    r("pills", "Compressor", "mdi:heat-pump-outline", ["binary_sensor", "sensor"], { match: /compressor(?!_(hours|starts|phase))/ }),
+    r("pills", "Energy today", "mdi:lightning-bolt", ["sensor"], { cls: ["energy"], match: /consumption_today|power_consumption_today|energy_today|today|daily/ }),
+    r("pills", "SPF", "mdi:gauge", ["sensor"], { match: /spf_total|(^|\s)spf|(^|_)cop(_|$|\s)|performance_factor/ }),
+    r("selects", "Hot water mode", "mdi:water-boiler", ["select", "water_heater"], { match: /dhw.*mode|dhw_operating|hot_water.*mode/, extra: { attribute: "operation_mode" } }),
+    r("numbers", "Hot water", "mdi:water-thermometer", ["number", "water_heater"], { match: /(^|\s)dhw_temperature|dhw_target|hot_water.*target|domestic_hot_water/ }),
+    r("numbers", "Comfort", "mdi:sofa-outline", ["number", "input_number"], { match: /comfort.*temp|comfort_heating/ }),
+    r("numbers", "Normal", "mdi:home-thermometer-outline", ["number", "input_number"], { match: /normal.*temp/ }),
+    r("numbers", "Reduced", "mdi:weather-night", ["number", "input_number"], { match: /reduced.*temp|eco.*temp/ }),
+    r("numbers", "Curve shift", "mdi:arrow-up-down", ["number"], { match: /curve_shift|heating_curve_shift/ }),
+    r("numbers", "Curve slope", "mdi:chart-line-variant", ["number"], { match: /curve_slope|heating_curve_slope/ }),
+    r("buttons", "Hot water now", "mdi:water-plus", ["button", "script"], { match: /(^|\s)activate_onetime|one_time_charge_on|dhw_boost|hot_water_boost/ }),
+  ],
+  // an air conditioner: a climate's own modes (any make), and the switches its integration adds (Tuya's, Midea's…)
+  aircon: [
+    r("pills", "Room", "mdi:home-thermometer-outline", ["climate"], { main: true, extra: { attribute: "current_temperature" } }),
+    r("pills", "Humidity", "mdi:water-percent", ["climate"], { main: true, extra: { attribute: "current_humidity" } }),
+    r("pills", "Outside", "mdi:thermometer", ["sensor"], { cls: ["temperature"], match: /outside|outdoor|ambient/ }),
+    r("pills", "Power", "mdi:lightning-bolt", ["sensor"], { cls: ["power"], match: /power/ }),
+    r("numbers", "Target", "mdi:thermometer", ["climate"], { main: true }),
+    r("selects", "Mode", "mdi:thermostat", ["climate"], { main: true, extra: { attribute: "hvac_mode" } }),
+    r("selects", "Fan", "mdi:fan", ["climate"], { main: true, extra: { attribute: "fan_mode" } }),
+    r("selects", "Swing", "mdi:arrow-oscillating", ["climate"], { main: true, extra: { attribute: "swing_mode" } }),
+    r("selects", "Preset", "mdi:tune-variant", ["climate"], { main: true, extra: { attribute: "preset_mode" } }),
+    r("switches", "Sleep", "mdi:sleep", ["switch"], { match: /sleep/ }),
+    r("switches", "Turbo", "mdi:rocket-launch-outline", ["switch"], { match: /turbo|boost|strong|powerful/ }),
+    r("switches", "Display", "mdi:led-on", ["switch", "light"], { match: /display|screen|led|panel_light/ }),
+  ],
 };
+
+/** the attribute a climate's row reads must be there (a climate without swing: no swing row) */
+const ATTR_LIST: Record<string, string> = { hvac_mode: "hvac_modes", fan_mode: "fan_modes", swing_mode: "swing_modes", preset_mode: "preset_modes", operation_mode: "operation_list" };
+function attrThere(hass: HomeAssistant, id: string, row: Row): boolean {
+  const attr = row.extra?.attribute as string | undefined;
+  const dom = id.split(".")[0];
+  if (!attr || !["climate", "water_heater"].includes(dom)) return true;
+  const a = hass.states[id]?.attributes ?? {};
+  const list = ATTR_LIST[attr];
+  return list ? Array.isArray(a[list]) && (a[list] as unknown[]).length > 1 : a[attr] !== undefined && a[attr] !== null;
+}
 
 type Reg = Record<string, { device_id?: string; translation_key?: string; hidden?: boolean; entity_category?: string | null }>;
 const regOf = (hass?: HomeAssistant) => (hass as unknown as { entities?: Reg } | undefined)?.entities;
@@ -106,7 +152,7 @@ export function deviceEntities(hass: HomeAssistant | undefined, id: string | und
   const dev = reg?.[id]?.device_id;
   if (reg && dev) return Object.entries(reg).filter(([, e]) => e.device_id === dev && !e.hidden).map(([k]) => k);
   // no registry (a demo): the ids that start alike – switch.linea_mini → *.linea_mini…
-  const prefix = id.split(".")[1]?.replace(/_(operation_state|machine_state|state|power|main)$/, "");
+  const prefix = id.split(".")[1]?.replace(/_(operation_state|machine_state|state|power|main|heating)$/, "");
   if (!prefix) return [id];
   return Object.keys(hass.states).filter((k) => k === id || k.split(".")[1]?.startsWith(prefix));
 }
@@ -146,7 +192,8 @@ export function fillSidebar(hass: HomeAssistant | undefined, c: MachineConfig & 
   const taken = new Set<string>();
   const seen = new Set<string>();
   for (const row of rows) {
-    const id = hass ? find(hass, c, row, pool, taken, esp) : "";
+    let id = hass ? find(hass, c, row, pool, taken, esp) : "";
+    if (id && hass && !attrThere(hass, id, row)) id = "";
     // the card's own entity may serve more rows (a fan: its power, its mode, its speed)
     if (id && id !== c.entity) taken.add(id);
     add(row.list, { entity: id, name: tr(row.name), icon: row.icon, ...(row.extra ?? {}) });

@@ -4,6 +4,9 @@ import type { BaseCardConfig, HassEntity, HomeAssistant } from "./types";
 import { HC_ACTIVE, alertsOf, choiceName, clockOf, homeConnect, programName, stateWord } from "./home-connect";
 import { espresso, espressoStatus, type Espresso } from "./espresso";
 import { washerPhase } from "./washer";
+import { deviceSidebar, type DeviceKind } from "./device-sidebar";
+import { deviceEntities } from "./sidebar-template";
+import { heatPumpRoles } from "../cards/heat-pump";
 
 /**
  * A machine's brain for a tile's look: what a Home Connect appliance or a La Marzocco espresso machine is doing,
@@ -157,6 +160,7 @@ export function machineOf(hass: HomeAssistant | undefined, cfg: MachineConfig): 
   if (c.kind === "computer") return computerMachine(c);
   if (c.kind === "purifier") return purifierMachine(c);
   if (c.kind === "speaker") return speakerMachine(c);
+  if (c.kind === "heat_pump" || c.kind === "aircon") return climateMachine(hass, c, c.kind);
   if (c.kind === "mower" || c.kind === "vacuum" || /^(lawn_mower|vacuum)\./.test(c.entity)) return robotMachine(hass, c);
   return undefined;
 }
@@ -617,6 +621,53 @@ function speakerMachine(c: MachineConfig): Machine {
         state: word,
         small: vol || word,
         bar: { icon: st?.state === "playing" ? "mdi:music" : "mdi:speaker", text: (st?.state === "playing" && what) || vol || word },
+        ring: { small: "" },
+        steam: false,
+        tick: false,
+      };
+    },
+  };
+}
+
+/**
+ * A heat pump or an air conditioner (a climate): the machine, beside the rooms' thermostats – what it does under
+ * its name, the bar says the outside (a heat pump) or the room and its target (an air conditioner). Its sidebar is
+ * the one a room's thermostat opens with `device_kind` (core/device-sidebar).
+ */
+function climateMachine(hass: HomeAssistant | undefined, c: MachineConfig, kind: DeviceKind): Machine {
+  const id = c.entity!;
+  const outside = kind === "heat_pump" && hass ? heatPumpRoles(deviceEntities(hass, id)).outside : undefined;
+  return {
+    plain: true,
+    entity: id,
+    icon: kind === "heat_pump" ? "mdi:heat-pump-outline" : "mdi:air-conditioner",
+    effect: kind === "aircon" ? "air" : "none",
+    toggle: true,
+    panel: hass ? deviceSidebar(hass, kind, id) : ({ type: "custom:glass-device-panel" } as BaseCardConfig),
+    watch: [id, outside ?? "", ...(c.alerts ?? [])],
+    view(hass) {
+      const st = hass.states[id];
+      const a = st?.attributes ?? {};
+      const on = !!st && !["off", "unavailable", "unknown"].includes(st.state);
+      const fmtAttr = (k: string) =>
+        a[k] === undefined || a[k] === null ? "" : ((hass as unknown as { formatEntityAttributeValue?: (s: unknown, k: string) => string }).formatEntityAttributeValue?.(st, k) ?? String(a[k]));
+      const word = st ? (hass.formatEntityState?.(st) ?? st.state) : tr("Unavailable");
+      // what it does (Heating, Cooling, Idle), its program beside it
+      const doing = on ? [fmtAttr("hvac_action") || word, kind === "heat_pump" ? fmtAttr("preset_mode") : fmtAttr("fan_mode")].filter(Boolean).join(" · ") : word;
+      const deg = (v: unknown) => (typeof v === "number" ? `${v.toLocaleString(locale(), { maximumFractionDigits: 1 })}°` : "");
+      const out = outside ? hass.states[outside] : undefined;
+      const outTxt = out && Number.isFinite(Number(out.state)) ? `${tr("Outside")} ${deg(Number(out.state))}` : "";
+      const roomTxt = [deg(a.current_temperature), on && typeof a.temperature === "number" ? `→ ${deg(a.temperature)}` : ""].filter(Boolean).join(" ");
+      const text = kind === "heat_pump" ? outTxt || roomTxt || word : roomTxt || word;
+      const alert = lit(hass, c.alerts);
+      return {
+        on,
+        running: on && ["heating", "cooling", "drying", "fan"].includes(String(a.hvac_action)),
+        paused: false,
+        pct: 0,
+        state: doing,
+        small: deg(a.current_temperature) || word,
+        bar: alert ? { icon: "mdi:alert-circle-outline", text: name(hass, alert, c.name) } : { icon: kind === "heat_pump" ? "mdi:thermometer" : "mdi:home-thermometer-outline", text },
         ring: { small: "" },
         steam: false,
         tick: false,

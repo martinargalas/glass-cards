@@ -6,6 +6,8 @@ import { css, unsafeCSS } from "lit";
  * dashboards, the card editor) sets them itself – [standalone] – so it looks the same there.
  */
 export const dayVars = unsafeCSS(`
+    /* --glass-home-day (unset): the home panels' colour by day only – a dashboard or pop-up may warm
+       it in its styles; by night --glass-home-surface (nightVars) takes over */
     --glass-room-bg: linear-gradient(rgba(246, 246, 248, 0.8), rgba(246, 246, 248, 0.8));
     --glass-room-fg: #1c1c1e;
     --glass-room-fg-2: rgba(60, 60, 67, 0.68);
@@ -592,7 +594,7 @@ export const surface = css`
     border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35)) !important;
     /* as an image layer, so the tint rules (background-color) cannot wipe it;
        --glass-home-fill may replace the flat colour with a gradient (metal at night) */
-    background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8)))) !important;
+    background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))))) !important;
     box-shadow: var(--glass-home-shadow, 0 4px 16px rgba(0, 0, 0, 0.1)) !important;
     -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%)) !important;
     backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%)) !important;
@@ -646,7 +648,7 @@ export const surface = css`
       linear-gradient(rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0)), rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0))),
       var(
         --glass-home-on-panel,
-        var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8))))
+        var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8)))))
       ) !important;
   }
   :host([glass="home"]) .surface::before,
@@ -898,7 +900,7 @@ export const control = css`
     display: none;
   }
   :host([control-glass="home"]) .control.glass {
-    background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8)))) !important;
+    background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))))) !important;
     color: var(--glass-home-text, #1c1c1e);
     -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
     backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
@@ -1064,6 +1066,8 @@ export const gridGrips = css`
         position: absolute;
         z-index: 4;
         touch-action: none;
+        /* none under the studio's open pop-up: only the pop-up's own layout is dragged then */
+        display: var(--glass-grips, block);
       }
       .grid-grip.col {
         top: 0;

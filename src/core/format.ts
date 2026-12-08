@@ -1,12 +1,15 @@
 import type { HassEntity, HomeAssistant } from "./types";
 import { language } from "./settings";
+import { statValue, type StatSpec } from "./statistics";
 
 export type FormatKind = "state" | "number" | "power" | "energy" | "data_rate" | "duration" | "none";
 
 export interface ValueOptions {
   entity?: string;
   entities?: string[];
-  aggregate?: "sum" | "min" | "max" | "avg";
+  /** several entities: sum (default) | min | max | avg – or, in their order, diff (the first less the
+   *  others), ratio (the first as % of the second), rest (what of the second the first leaves, %) */
+  aggregate?: "sum" | "min" | "max" | "avg" | "diff" | "ratio" | "rest";
   attribute?: string;
   format?: FormatKind;
   precision?: number;
@@ -15,6 +18,8 @@ export interface ValueOptions {
   scale?: number;
   text?: string;
   name?: string;
+  /** from Home Assistant's statistics instead of the state: how much it went up today, this month… (core/statistics) */
+  statistic?: StatSpec;
 }
 
 const UNAVAILABLE = new Set(["unavailable", "unknown"]);
@@ -89,12 +94,16 @@ export function computeValue(hass: HomeAssistant, o: ValueOptions): FormattedVal
   if (!ids.length) return { value: "", unit: "", number: NaN, available: true };
   if (objs.every(isUnavailable)) return { value: "", unit: "", number: NaN, available: false };
 
-  const raw = objs.map((st) => (st ? (o.attribute ? attrOf(st, o.attribute) : st.state) : undefined));
+  // a statistic: its value for each entity (none yet: still coming)
+  const raw = o.statistic
+    ? ids.map((id) => statValue(hass, id, o.statistic!))
+    : objs.map((st) => (st ? (o.attribute ? attrOf(st, o.attribute) : st.state) : undefined));
+  if (o.statistic && raw.every((v) => v === undefined)) return { value: "–", unit: "", number: NaN, available: true };
   const nums = raw.map(Number).filter((n) => !Number.isNaN(n));
   const first = objs.find((s) => s) as HassEntity;
   const srcUnit: string | undefined = o.attribute ? undefined : first.attributes.unit_of_measurement;
 
-  const kind: FormatKind = o.format ?? (o.attribute || ids.length > 1 ? "number" : "state");
+  const kind: FormatKind = o.format ?? (o.attribute || o.statistic || ids.length > 1 ? "number" : "state");
   if (kind === "none") return { value: "", unit: "", number: nums[0] ?? NaN, available: true };
 
   if (kind === "state") {
@@ -112,7 +121,21 @@ export function computeValue(hass: HomeAssistant, o: ValueOptions): FormattedVal
 
   if (!nums.length) return { value: String(raw[0] ?? ""), unit: "", number: NaN, available: true };
   let n: number;
+  // in their order (a missing one counts as 0 – a statistic for a period with nothing yet)
+  const at = raw.map((v) => (v === undefined || v === null || Number.isNaN(Number(v)) ? 0 : Number(v)));
+  const share = o.aggregate === "ratio" || o.aggregate === "rest";
   switch (o.aggregate ?? "sum") {
+    case "diff":
+      n = at.slice(1).reduce((a, b) => a - b, at[0] ?? 0);
+      break;
+    case "ratio":
+    case "rest": {
+      const r = at[1] ? (at[0] / at[1]) * 100 : NaN;
+      n = o.aggregate === "rest" ? 100 - r : r;
+      if (Number.isNaN(n)) return { value: "–", unit: "", number: NaN, available: true };
+      n = Math.max(0, Math.min(100, n));
+      break;
+    }
     case "min":
       n = Math.min(...nums);
       break;
@@ -141,7 +164,7 @@ export function computeValue(hass: HomeAssistant, o: ValueOptions): FormattedVal
       available: true,
     };
   }
-  return { value: numberFormatter(hass, lang, o.precision).format(n), unit: o.unit ?? srcUnit ?? "", number: n, available: true };
+  return { value: numberFormatter(hass, lang, o.precision ?? (share ? 0 : undefined)).format(n), unit: o.unit ?? (share ? "%" : (srcUnit ?? "")), number: n, available: true };
 }
 
 /**

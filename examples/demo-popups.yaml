@@ -553,8 +553,8 @@ views:
                 cards:
                   - type: custom:glass-panel
                     role: sidebar
-                    gap: 20
-                    padding: 22
+                    gap: 10
+                    padding: 16
                     view_layout:
                       grow: 0
                       shrink: 0
@@ -933,7 +933,7 @@ views:
                         show_clock: false
                         show_date: false
                         show_condition: true
-                        daily_forecast: 5
+                        daily_forecast: 4
                         hourly_forecast: 4
                         details:
                           - humidity
@@ -1072,9 +1072,9 @@ views:
               - type: custom:glass-panel
                 glass: none
                 layout: column
-                gap: 8
+                gap: 10
                 padding: 0 6px
-                height: 700px
+                height: "100%"
                 cards:
                   - type: custom:glass-popup-header
                     name: Energy
@@ -1096,7 +1096,7 @@ views:
                     cards:
                       - type: custom:glass-panel
                         role: sidebar
-                        gap: 30
+                        gap: 20
                         padding: 18
                         view_layout:
                           grow: 0
@@ -1209,7 +1209,7 @@ views:
                               entity: sensor.energy_virtual_batery_day
                               hours: 24
                             styles:
-                              --glass-graph-height: 44px
+                              --glass-graph-height: 36px
                         justify: start
                       - type: custom:glass-panel
                         layout: column
@@ -1448,8 +1448,9 @@ views:
                           grow: 1
                           basis: 0px
                     view_layout:
-                      height: auto
-                    height: 628px
+                      grow: 1
+                      shrink: 1
+                      basis: 0px
             header: false
       - type: grid
         cards:
@@ -1504,7 +1505,7 @@ views:
               - type: custom:glass-camera
                 layout: side
                 list_glass: dark-liquid-gl
-                height: 628px
+                height: "100%"
                 player_glass: liquid-gl
                 badge_glass: liquid-gl
                 show_timeline: true

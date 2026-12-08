@@ -46,6 +46,8 @@ export interface BaseCardConfig {
   view_layout?: Record<string, any>;
   /** The night look: any of the settings again, used while it is dark (core/night). */
   dark?: Record<string, any>;
+  /** false: the card holds still – none of its animations or transitions (each card's own switches pick some) */
+  animations?: boolean;
   [key: string]: any;
 }
 
@@ -56,6 +58,8 @@ export interface ChildLayout {
   basis?: string;
   align?: "start" | "center" | "end" | "stretch";
   span?: number;
+  /** grid: the column it starts in (1 = the first) – a card that should begin a new row. */
+  column?: number;
   row_span?: number;
   /** Own height, e.g. `auto` for a panel that should only be as tall as its content in a column. */
   height?: string;

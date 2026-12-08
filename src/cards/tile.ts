@@ -6,6 +6,7 @@ import { createCard, registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { tileSpec } from "../editor/specs";
 import { LiquidController } from "../core/liquid";
+import { assetUrl } from "../core/liquid-gl";
 import { watchWidth } from "../core/width";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { cssColor, tint } from "../core/colors";
@@ -13,6 +14,7 @@ import { withAccent } from "../core/settings";
 import { inIntro, onEnter } from "../core/motion";
 import { TILE_PARTS } from "../core/card-parts";
 import { UnderCanvas, surfaceColor, darkInk } from "../core/under-canvas";
+import { airLevel, scaleAt } from "../core/air-scale";
 import { materials, liqPart as partMat, type Material } from "../core/materials";
 import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { openSheet, type SheetHandle } from "../core/sheet";
@@ -83,6 +85,9 @@ interface TileConfig extends BaseCardConfig {
   ink?: "auto" | "light" | "dark";
   /** an entity whose state the bar shows instead of the device's level */
   value?: string;
+  /** air: the bar shows the value's air on its scale (CO₂, VOC, PM, AQI) – green to red under the
+   *  glass, bright as far as the air is, faint after – a purifier's room */
+  value_scale?: "air";
   /** false: no level bar on the large tile */
   show_bar?: boolean;
   /** false: no switch in the corner */
@@ -421,13 +426,51 @@ class GlassTile extends GlassElement<TileConfig> {
       if (edge && img && mask)
         edge.setAttribute("style", `left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px;--edge-mask:url("${mask}");visibility:visible`);
       // the same picture as last time (a card updating for something else): nothing to paint
-      const key = `${frame.offsetWidth}x${frame.offsetHeight}|${on}|${this._color}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${img?.currentSrc}|${img?.complete}|${pxRect(img, frame)}`;
+      const airbar = frame.querySelector<HTMLElement>(".bar.airbar");
+      const pct = airbar ? parseFloat(airbar.style.getPropertyValue("--pct")) || 0 : -1;
+      const key = `${frame.offsetWidth}x${frame.offsetHeight}|${on}|${this._color}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${img?.currentSrc}|${img?.complete}|${pxRect(img, frame)}|${pct}|${airbar ? pxRect(airbar, frame) : ""}`;
       if (key === this._painted) return;
       this._painted = key;
       const cols = on ? [`color-mix(in srgb, ${this._color} 86%, #fff 14%)`, this._color] : [surfaceColor(frame)];
-      if (this._under.paint(frame, cols, [img])) this._glass.refresh();
+      if (this._under.paint(frame, cols, [img], airbar ? this._airScale(airbar, pct) : undefined)) this._glass.refresh();
     });
   };
+  /**
+   * value_scale air: the scale under the bar's glass – green → red, at full strength as far as the
+   * air is, faint after –, and the bar's words and marker in the ink of what lies under them.
+   */
+  private _airScale(bar: HTMLElement, pct: number) {
+    const night = this.hasAttribute("dark");
+    const FAINT = night ? 0.4 : 0.6;
+    const FULL = night ? 0.8 : 1;
+    const lum = (c: number[]) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+    const br = bar.getBoundingClientRect();
+    // the words over the reached part: dark on its light colours by day
+    for (const el of bar.querySelectorAll<HTMLElement>(".val, .aqmark")) {
+      const r = el.getBoundingClientRect();
+      const f = br.width ? (r.left + r.width / 2 - br.left) / br.width : 0;
+      el.style.color = night ? (el.classList.contains("aqmark") ? "rgba(255, 255, 255, 0.92)" : "") : f * 100 <= pct && lum(scaleAt(f)) > 0.55 ? "#1c1c1e" : "";
+    }
+    return (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
+      const r = bar.getBoundingClientRect();
+      const x = (r.left - box.left) * k;
+      const y = (r.top - box.top) * k;
+      const w = r.width * k;
+      const h = r.height * k;
+      const grad = g.createLinearGradient(x, 0, x + w, 0);
+      for (let i = 0; i <= 8; i++) grad.addColorStop(i / 8, `rgb(${scaleAt(i / 8).join(",")})`);
+      g.save();
+      g.beginPath();
+      g.roundRect(x, y, w, h, h / 2);
+      g.clip();
+      g.fillStyle = grad;
+      g.globalAlpha = FAINT;
+      g.fillRect(x, y, w, h);
+      g.globalAlpha = FULL;
+      g.fillRect(x, y, (w * pct) / 100, h);
+      g.restore();
+    };
+  }
   private _color = "";
   private _painted = "";
   private _ink = false;
@@ -601,7 +644,7 @@ class GlassTile extends GlassElement<TileConfig> {
     this._toneOf = key;
     this._tone = undefined;
     if (!key) return;
-    picTone(c.image!, c.effect_position).then((t) => {
+    picTone(assetUrl(c.image)!, c.effect_position).then((t) => {
       if (this._toneOf !== key) return;
       this._tone = t;
       this.requestUpdate();
@@ -1080,13 +1123,15 @@ class GlassTile extends GlassElement<TileConfig> {
     // the round button's place
     const health = c.status ? this._status() : undefined;
     const m = partMat(c.bar_glass, c.bar_color);
+    // value_scale air: the value's air on its scale under the glass (painted in _paintUnder)
+    const air = c.value_scale === "air" && valSt ? airLevel(valSt) : undefined;
     // saved places: a mark on the bar each, a capsule above it; the one it stands at named in the bar
     const presets = sliding ? this._presetFs() : [];
     const at = f === undefined ? undefined : presets.find((p) => Math.abs(p.f - f) < 0.015);
     if (at) text = `${at.name} · ${text}`;
     const bar = html`<div
-      class="bar ${m.cls} ${sliding ? "slide" : ""} ${health ? "st" : ""} ${this._drag !== undefined ? "dragging" : ""}"
-      style=${(f !== undefined && !valSt ? `--f:${f};` : "") + m.style}
+      class="bar ${m.cls} ${sliding ? "slide" : ""} ${health ? "st" : ""} ${this._drag !== undefined ? "dragging" : ""} ${air ? "airbar" : ""}"
+      style=${(f !== undefined && !valSt ? `--f:${f};` : "") + (air ? `--pct:${Math.round(air.frac * 1000) / 10};` : "") + m.style}
       @pointerdown=${sliding ? this._slide : (e: Event) => e.stopPropagation()}
       @pointermove=${sliding ? this._slide : nothing}
       @pointerup=${sliding ? this._slide : (e: Event) => e.stopPropagation()}
@@ -1094,6 +1139,7 @@ class GlassTile extends GlassElement<TileConfig> {
       @click=${(e: Event) => e.stopPropagation()}
     >
       ${sliding ? html`<i class="fill"></i>` : nothing}
+      ${air ? html`<i class="aqmark"></i>` : nothing}
       ${presets.map((p) => html`<i class="pmark" style="--p:${p.f}"></i>`)}
       ${plain
         ? c.icon
@@ -1101,7 +1147,9 @@ class GlassTile extends GlassElement<TileConfig> {
           : st
             ? html`<ha-state-icon class="bicon" .hass=${hass} .stateObj=${st}></ha-state-icon>`
             : nothing
-        : html`<ha-icon class="bicon" .icon=${icon}></ha-icon>`}
+        : air
+          ? nothing
+          : html`<ha-icon class="bicon" .icon=${icon}></ha-icon>`}
       <span class="val">${text}</span>
       ${this._barBtns()}${split ? nothing : health ? this._statusDot(health) : round}
     </div>`;
@@ -1211,7 +1259,7 @@ class GlassTile extends GlassElement<TileConfig> {
         : nothing}
       ${dust ? html`<span class="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>` : nothing}
       ${edge ? html`<span class="edge" aria-hidden="true"><i></i></span>` : nothing}
-      ${cut ? html`<img src=${c.image} alt="" draggable="false" @load=${this._paintUnder} />` : this._cover ? nothing : html`<span class="bigicon">${icon}</span>`}
+      ${cut ? html`<img src=${assetUrl(c.image)} alt="" draggable="false" @load=${this._paintUnder} />` : this._cover ? nothing : html`<span class="bigicon">${icon}</span>`}
     </div>`;
   }
 
@@ -1384,7 +1432,7 @@ class GlassTile extends GlassElement<TileConfig> {
     >
       ${this._under.canvas}
       <i class="tint"></i>
-      ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${c.image}');${c.image_position ? `background-position:${c.image_position}` : ""}"></div><i class="shade"></i>` : nothing}
+      ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${assetUrl(c.image)}');${c.image_position ? `background-position:${c.image_position}` : ""}"></div><i class="shade"></i>` : nothing}
       ${large
         ? html`<div class="head">
               <div class="txt">
@@ -1815,6 +1863,32 @@ class GlassTile extends GlassElement<TileConfig> {
         --mdc-icon-size: 18px;
         display: flex;
       }
+      /* value_scale air: the glass as the air quality card's bar – not deepened over the bright scale;
+         by night clear (no smoke, no milk), the edge bends it */
+      .bar.airbar {
+        padding-left: 16px;
+        --glass-liquid-contrast: 0;
+      }
+      :host([dark]) .bar.airbar.liq {
+        --glass-liquid-dark: 0;
+        --glass-liquid-tint: 0;
+        --glass-liquid-contrast: 0;
+        --glass-panel-tint-a: 0;
+        --glass-liquid-rim-light: 0.3;
+      }
+      /* where the air is on the scale: a hairline across the bar fading to both ends, in the ink of
+         the scale under it (as the air quality card's) */
+      .bar.airbar .aqmark {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: clamp(18px, calc(var(--pct, 0) * 1%), calc(100% - 18px));
+        width: 1.5px;
+        margin-left: -0.75px;
+        border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, currentColor 0%, color-mix(in srgb, currentColor 60%, transparent) 45%, transparent 100%);
+        pointer-events: none;
+      }
       .val {
         flex: 1;
         min-width: 0;
@@ -1948,6 +2022,10 @@ class GlassTile extends GlassElement<TileConfig> {
         width: 30px;
         height: 30px;
       }
+      /* … and as far from the ends as from the top and bottom (30 px in the 48 px bar) */
+      :host([tiny]) .bar.temp {
+        padding: 0 9px;
+      }
       /* a cut-out device: as big as the tile allows, reaching behind its bar and switch (they stay over it) */
       .frame.large .pic.cut {
         position: absolute;
@@ -2054,9 +2132,10 @@ class GlassTile extends GlassElement<TileConfig> {
         pointer-events: none;
       }
 
-      /* − / + the temperature: the number between the two round buttons */
+      /* − / + the temperature: the number between the two round buttons – as far from the bar's
+         ends as from its top and bottom (a 36 px button in the 48 px bar: 6 px all round) */
       .bar.temp {
-        padding: 0 4px;
+        padding: 0 6px;
       }
       .val.mid {
         display: flex;

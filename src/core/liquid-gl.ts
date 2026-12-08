@@ -1,3 +1,4 @@
+import { RANGE, type GlassShape } from "./glass-text";
 /**
  * WebGL liquid glass.
  *
@@ -35,6 +36,11 @@ export interface GlassParams {
   baseDistance: number;
   cornerBoost: number;
   ripple: number;
+  /** A lens (a round bead): what is under it magnified this many times towards its middle (1 = off).
+   *  The thermostat's knob. */
+  lens: number;
+  /** A shaped glass (a number): how far its rods bend what is behind them (px at the edge). */
+  bend: number;
   tint: number;
   dispersion: number;
   specular: number;
@@ -55,6 +61,18 @@ export interface GlassParams {
    *  `shapeLeft` px in, the drop is a circle at blobX/blobY, radius blobR (0 = none), melted
    *  into the body over blobK px. Animated by the cards, never set by a theme. */
   shapeLeft: number;
+  /** Glass that touches its neighbours (a schedule's blocks): the body ends `shapeRight` px before
+   *  the right edge, and where a neighbour's glass follows (neckLeft / neckRight: its width to this
+   *  one's, 1 as wide; 0 none) the two melt
+   *  over neckK px across the air between them – a neck as between two drops parting. Each draws
+   *  its half, up to its own edge (the middle of the air): the halves meet. */
+  shapeRight: number;
+  neckLeft: number;
+  neckRight: number;
+  neckK: number;
+  /** The melt at the right neck, when it differs from the left's (0: neckK) – one end dragged, the
+   *  other kept as it was. */
+  neckKRight: number;
   blobX: number;
   blobY: number;
   blobR: number;
@@ -83,6 +101,8 @@ export const GLASS_DEFAULTS: Omit<GlassParams, "radius"> = {
   baseDistance: 0.1,
   cornerBoost: 0.03,
   ripple: 0,
+  lens: 1,
+  bend: 6,
   tint: 0.3,
   dispersion: 0.45,
   specular: 0.3,
@@ -95,6 +115,11 @@ export const GLASS_DEFAULTS: Omit<GlassParams, "radius"> = {
   bright: 1,
   contrast: 1,
   shapeLeft: 0,
+  shapeRight: 0,
+  neckLeft: 0,
+  neckRight: 0,
+  neckK: 0,
+  neckKRight: 0,
   blobX: 0,
   blobY: 0,
   blobR: 0,
@@ -119,10 +144,17 @@ uniform float u_radius;
 uniform float u_px;   // one device pixel in CSS px (1 / devicePixelRatio)
 uniform float u_sq;
 uniform float u_grey, u_bright;
+uniform float u_lens;
 uniform float u_edgeI, u_rimI, u_baseI, u_edgeD, u_rimD, u_baseD, u_corner, u_ripple, u_tint, u_disp, u_spec, u_rimL, u_rimW, u_dark, u_shade, u_tintA;
 uniform vec3 u_tintC;
 uniform vec4 u_blob;  // drop: centre (px from top left), radius (0 = none), melt
 uniform float u_shL;  // body starts this many px from the left
+uniform float u_neckKR; // the right neck's melt (px)
+uniform vec4 u_neck;  // body ends this many px before the right; a neighbour's glass left, right (1); their melt (px)
+// a shape of its own (core/glass-text: a number in glass): its distance field instead of the rounded rect
+uniform sampler2D u_shape;
+uniform float u_useShape, u_morph, u_tube, u_bend, u_k;
+uniform vec2 u_shapeTex;  // one texel, in UV
 varying vec2 v_uv;
 
 float sdRoundRect(vec2 p, vec2 b, float r) {
@@ -139,9 +171,25 @@ float smin(float a, float b, float k) {
 }
 // the glass's outline: the body (from u_shL on), with a drop melted into it while one buds off
 float sdShape(vec2 c, vec2 b, float r) {
-  if (u_blob.z <= 0.0 && u_shL <= 0.0) return sdRoundRect(c, b, r);
-  vec2 bb = vec2(b.x - u_shL * 0.5, b.y);
-  float d = sdRoundRect(c - vec2(u_shL * 0.5, 0.0), bb, min(r, min(bb.x, bb.y)));
+  // (an end past the box, < 0: the glass runs on into the next one's, its round out of sight)
+  if (u_blob.z <= 0.0 && u_shL == 0.0 && u_neck.x == 0.0) return sdRoundRect(c, b, r);
+  vec2 bb = vec2(max(0.5, b.x - (u_shL + u_neck.x) * 0.5), b.y);
+  float rr = min(r, min(bb.x, bb.y));
+  float d = sdRoundRect(c - vec2((u_shL - u_neck.x) * 0.5, 0.0), bb, rr);
+  // the neighbours' glass just past the air (as tall as this one, as wide as theirs: u_neck.y / .z
+  // their cell's width to this one's), melted into this – a neck between the two, as between drops
+  // parting; both halves of it drawn from the same two shapes, so they meet
+  if (u_neck.w > 0.0 || u_neckKR > 0.0) {
+    float ins = (u_shL + u_neck.x) * 0.5;
+    if (u_neck.y > 0.0) {
+      vec2 nb = vec2(max(1.0, u_neck.y * b.x - ins), b.y);
+      d = smin(d, sdRoundRect(c + vec2(b.x + u_shL + nb.x, 0.0), nb, min(r, min(nb.x, nb.y))), max(u_neck.w, 1e-3));
+    }
+    if (u_neck.z > 0.0) {
+      vec2 nb = vec2(max(1.0, u_neck.z * b.x - ins), b.y);
+      d = smin(d, sdRoundRect(c - vec2(b.x + u_neck.x + nb.x, 0.0), nb, min(r, min(nb.x, nb.y))), max(u_neckKR, 1e-3));
+    }
+  }
   if (u_blob.z > 0.0) d = smin(d, length(c + b - u_blob.xy) - u_blob.z, u_blob.w);
   return d;
 }
@@ -150,10 +198,93 @@ vec4 bg(vec2 uv) {
   float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
   return vec4(mix(c.rgb, vec3(l), u_grey) * u_bright, c.a);
 }
+// the shape's distance (screen px, − inside)
+float shapeSd(vec2 uv) {
+  vec4 t = texture2D(u_shape, uv);
+  return (t.r - 0.502) * (255.0 / 127.0) * ${RANGE.toFixed(1)} * u_k;
+}
+
+// what the glass's edge mirrors: a room's light – brighter above (a ceiling, windows top left and
+// right), a little bounce from below – broken up by the things in it as the place along the page changes
+float envAt(vec2 dir, vec2 pos) {
+  float a = atan(dir.y, dir.x);
+  float up = smoothstep(0.3, -1.0, dir.y);
+  float w1 = pow(max(dot(dir, normalize(vec2(-0.6, -0.8))), 0.0), 8.0);
+  float w2 = pow(max(dot(dir, normalize(vec2(0.92, -0.38))), 0.0), 16.0) * 0.75;
+  float w3 = pow(max(dot(dir, normalize(vec2(-0.25, 0.97))), 0.0), 18.0) * 0.4;
+  float things = 0.5 + 0.5 * sin(pos.x * 0.043 + pos.y * 0.021 + a * 2.0) * sin(pos.y * 0.057 - pos.x * 0.017 + a);
+  return clamp(0.12 + 0.3 * up + 0.95 * w1 + w2 + w3, 0.0, 1.4) * mix(0.45, 1.2, things);
+}
+
+// glass rods bent into a shape (a number): each stroke a round tube – it bends what is behind it
+// across, catches the light on its top, a bright line all along its edge, a darker one where it
+// turns from the light
+void glassShape(vec2 coord, vec2 p) {
+  float sd = shapeSd(coord);
+  float mask = 1.0 - smoothstep(-u_px, u_px, sd);
+  if (mask <= 0.0) discard;
+  vec2 uv = (u_origin + p - u_bgRect.xy) / u_bgRect.zw;
+  // the slope over two texels each way: smooth over the field's 8-bit steps
+  vec2 e = u_shapeTex * 2.0;
+  vec2 g = vec2(
+    shapeSd(coord + vec2(e.x, 0.0)) - shapeSd(coord - vec2(e.x, 0.0)),
+    shapeSd(coord + vec2(0.0, e.y)) - shapeSd(coord - vec2(0.0, e.y)));
+  vec2 sn = g / max(length(g), 1e-4);                  // outwards
+  float d = max(-sd, 0.0);
+  float x = clamp(1.0 - d / max(u_tube * texture2D(u_shape, coord).g, 0.5), 0.0, 1.0); // 1 at the edge, 0 along the stroke's spine
+  float h = sqrt(max(1.0 - x * x, 0.0));
+  vec3 N = normalize(vec3(sn * x, max(h, 0.08)));
+  // a rod lens: what lies beside the stroke shows in it, more so towards its edge
+  vec2 refr = -sn * x * x * u_bend * u_k / u_bgRect.zw;
+  vec3 col = vec3(
+    bg(uv + refr * (1.0 + u_disp)).r,
+    bg(uv + refr).g,
+    bg(uv + refr * (1.0 - u_disp)).b);
+  vec3 behind = col;
+  float lit = dot(sn, normalize(vec2(-0.55, -0.83)));   // the edge facing the light: 1, away: −1
+  // the body: nearly clear – what is behind, a breath lighter where the rod is thick
+  col = mix(col, vec3(1.0), mix(0.03, 0.04, u_dark) * h);
+  col = mix(col, u_tintC, u_tintA * h);
+  // the edge is all of it: the wall turns from the eye and mirrors the room (Fresnel) – windows, a
+  // ceiling, the floor – each bit of it as its own direction and place sees them, never one colour
+  vec2 pos = u_origin + p;
+  float fres = pow(x, 8.0);
+  // the light it mirrors takes the hue of what is round it (and the glass's own), never a neutral grey
+  vec3 hue = mix(behind, u_tintC, u_tintA * 2.0);
+  vec3 tintL = min(hue * 1.15 + 0.42, vec3(1.0));
+  // by night the room mirrored shows as light on the dark; by day, on a white card, its dark parts
+  // are what show: the edge mirrors dark and light by turns
+  float mirrored = envAt(sn, pos);
+  vec3 dayRefl = mix(hue * 0.72, tintL, smoothstep(0.2, 0.7, mirrored));
+  // by day only where the room is dark does it show dark – patches, never a line all round
+  // (strongest where it mirrors something clearly dark or clearly light, faint in between)
+  float dayA = 0.45 * (0.35 + 1.3 * abs(mirrored - 0.5));
+  col = mix(col, mix(dayRefl, tintL, u_dark), clamp(u_rimL * fres * mix(dayA, mirrored * 0.95, u_dark), 0.0, 1.0));
+  // just inside the bright wall, a fine dark line: the edge seen through the glass
+  float dline = smoothstep(0.72, 0.8, x) * (1.0 - smoothstep(0.84, 0.92, x));
+  col *= 1.0 - dline * 0.08 * u_rimL;
+  // the outermost lip: crisp, as bright as what it mirrors
+  float lip = 1.0 - smoothstep(u_rimW * 0.3, u_rimW * 0.7 + u_px, d);
+  float e2 = envAt(sn, pos + 13.0);
+  vec3 lipDay = mix(hue * 0.75, vec3(1.0), smoothstep(0.3, 0.8, e2));
+  col = mix(col, mix(lipDay, tintL, u_dark), clamp(u_rimL * lip * mix(0.2 + 0.5 * abs(e2 - 0.5) * 2.0, 0.35 + 0.65 * e2, u_dark), 0.0, 1.0));
+  // the light's own gleam on the rod: a fine line along each stroke on its lit side, turning round its
+  // ends – what tells a round glass rod from a flat cut-out
+  float gleam = pow(max(dot(N, normalize(vec3(-0.45, -0.65, 0.62))), 0.0), 36.0);
+  col = mix(col, vec3(1.0), clamp(u_spec * mix(0.45, 0.6, u_dark) * gleam, 0.0, 1.0));
+  // light through the rod, gathered on its far side (opposite the light)
+  float caustic = smoothstep(0.25, 0.55, x) * (1.0 - smoothstep(0.6, 0.8, x)) * max(-lit, 0.0);
+  col = mix(col, vec3(1.0), clamp(u_spec * 0.35 * caustic, 0.0, 1.0));
+  gl_FragColor = vec4(min(col, vec3(1.0)) * mask, mask);
+}
 
 void main() {
   vec2 coord = v_uv;
   vec2 p = coord * u_size;
+  if (u_useShape > 0.5) {
+    glassShape(coord, p);
+    return;
+  }
   vec2 b = u_size * 0.5;
   vec2 c = p - b;
   float r = min(u_radius, min(b.x, b.y));
@@ -186,6 +317,14 @@ void main() {
   // the offsets are in picture UV: as many px across as down (a tall picture – a phone – would
   // bend twice as far down as across, and a round button would look taller than wide)
   refr *= sqrt(u_bgRect.z * u_bgRect.w) / u_bgRect.zw;
+  // a lens: each pixel shows what lies nearer the middle (magnified), more so towards the rim as a
+  // bead bends it – its own px, in picture UV
+  if (u_lens > 1.0) {
+    vec2 off = coord - 0.5;
+    float rr = clamp(length(off) * 2.0, 0.0, 1.0);
+    float m = u_lens * (1.0 + 0.35 * rr * rr);
+    refr -= off * u_size * (1.0 - 1.0 / m) / u_bgRect.zw;
+  }
 
   // chromatic dispersion: red bends a little more, blue a little less
   vec3 col = vec3(
@@ -493,6 +632,8 @@ class Renderer {
   /** 48×48 copy of the current picture for averaging colours under an element. */
   private thumb?: Uint8ClampedArray;
   private loc: Record<string, WebGLUniformLocation | null> = {};
+  /** each shaped glass's field on the GPU, and which one it is */
+  private shapeTex = new WeakMap<HTMLElement, { tex: WebGLTexture; key: string }>();
 
   constructor() {
     this.gl = this.canvas.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
@@ -524,7 +665,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_grey", "u_bright"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_neck", "u_neckKR", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -586,7 +727,7 @@ class Renderer {
   private vthumbAt = 0;
   private vblank = false;
   /** cards' canvases under glass (core/under-canvas): texture and colours per picture and blur */
-  private ctex = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray }>();
+  private ctex = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray; big?: boolean }>();
   private frame(video: HTMLVideoElement | HTMLCanvasElement, bgW: number, blur: number): boolean {
     const gl = this.gl!;
     const isVideo = video instanceof HTMLVideoElement;
@@ -595,7 +736,9 @@ class Renderer {
     // the picture's width here (tiny: scaling a frame down this far blurs it as much as the glass
     // wants, on the GPU) and the blur over it in its px – in half px steps: a card scaling in (its
     // entrance) is a few % smaller each frame, and every one of those would be a new picture
-    const w = Math.min(160, sw);
+    // clear glass (no blur – a lens, a number in glass) shows what is under it sharp: the picture at
+    // up to 1024 px across, not scaled down
+    const w = Math.min(!isVideo && blur <= 0 ? 1024 : 160, sw);
     const h = Math.max(1, Math.round((w * sh) / Math.max(1, sw)));
     const px = Math.round(((blur * w) / Math.max(1, bgW)) * 2) / 2;
     // each canvas its own key: two cards' canvases of one size are two pictures, not one
@@ -670,11 +813,17 @@ class Renderer {
       if (isVideo) tex = this.vtex ??= gl.createTexture()!;
       else {
         tex = gl.createTexture()!;
-        this.ctex.set(key, { tex, thumb: this.thumb! });
+        this.ctex.set(key, { tex, thumb: this.thumb!, big: w > 160 });
         // the cards' parts on the screen (a few dozen): the longest unused let go – a canvas
-        // repainted (a picture fading to grey) leaves its old pictures to go this way
-        if (this.ctex.size > 64) {
-          const [oc, oe] = this.ctex.entries().next().value!;
+        // repainted (a picture fading to grey) leaves its old pictures to go this way; of the sharp
+        // (big) ones only a few are kept – a scale turning paints a new one every frame
+        let big = 0;
+        for (const v of this.ctex.values()) if (v.big) big++;
+        for (const [oc, oe] of this.ctex) {
+          if (this.ctex.size <= 64 && big <= 4) break;
+          if (this.ctex.size <= 64 && !oe.big) continue;
+          if (oc === key) continue;
+          if (oe.big) big--;
           gl.deleteTexture(oe.tex);
           this.ctex.delete(oc);
         }
@@ -831,6 +980,7 @@ class Renderer {
     set("u_baseD", p.baseDistance);
     set("u_corner", p.cornerBoost * bend);
     set("u_ripple", p.ripple);
+    set("u_lens", p.lens ?? 1);
     set("u_tint", p.tint);
     // the colour fringe is the same px as on a panel, but a smooth wallpaper hides it where a
     // detailed photo shows every edge as a rainbow – a third of it over a picture
@@ -843,11 +993,43 @@ class Renderer {
     set("u_grey", p.grey);
     set("u_bright", p.bright);
     set("u_shL", p.shapeLeft * k);
+    gl.uniform4f(this.loc.u_neck, p.shapeRight * k, p.neckLeft, p.neckRight, p.neckK * k);
+    gl.uniform1f(this.loc.u_neckKR, (p.neckKRight || p.neckK) * k);
     gl.uniform4f(this.loc.u_blob, p.blobX * k, p.blobY * k, p.blobR * k, p.blobK * k);
     set("u_shade", shade);
     set("u_tintA", p.tintA ?? 0);
     gl.uniform3f(this.loc.u_tintC, (p.tintR ?? 255) / 255, (p.tintG ?? 255) / 255, (p.tintB ?? 255) / 255);
     set("u_px", 1 / dpr);
+    // a shape of its own (a number in glass): its field on unit 1, uploaded when it changed
+    const sh = shapes.get(target);
+    set("u_useShape", sh ? 1 : 0);
+    gl.uniform1i(this.loc.u_shape, 1);
+    if (sh) {
+      gl.activeTexture(gl.TEXTURE1);
+      const own = this.shapeTex.get(target);
+      if (!own || own.key !== sh.key) {
+        const tex = own?.tex ?? gl.createTexture()!;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, sh.w, sh.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, sh.data);
+        // the pictures' uploads as before
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+        this.shapeTex.set(target, { tex, key: sh.key });
+      } else gl.bindTexture(gl.TEXTURE_2D, own.tex);
+      gl.activeTexture(gl.TEXTURE0);
+      set("u_morph", sh.morph ?? 0);
+      set("u_tube", sh.tube * k);
+      set("u_bend", p.bend ?? 0);
+      set("u_k", k);
+      gl.uniform2f(this.loc.u_shapeTex, 1 / sh.w, 1 / sh.h);
+    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (out.width !== W) out.width = W;
     if (out.height !== H) out.height = H;
@@ -857,6 +1039,13 @@ class Renderer {
     ctx.drawImage(this.canvas, 0, this.canvas.height - H, W, H, 0, 0, W, H);
     return true;
   }
+}
+
+/** Glass shaped as something of its own (core/glass-text): set on the element, read when it draws. */
+const shapes = new WeakMap<HTMLElement, GlassShape & { morph?: number }>();
+export function setGlassShape(el: HTMLElement, shape: (GlassShape & { morph?: number }) | undefined) {
+  if (shape) shapes.set(el, shape);
+  else shapes.delete(el);
 }
 
 let renderer: Renderer | undefined;

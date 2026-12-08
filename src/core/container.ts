@@ -121,6 +121,7 @@ export function placeChild(el: HTMLElement, layout: ChildLayout | undefined) {
   if (layout.basis) s.flexBasis = layout.basis;
   if (layout.align) s.alignSelf = layout.align;
   if (layout.span) s.gridColumn = `span ${layout.span}`;
+  if (layout.column) s.gridColumn = `${layout.column} / span ${layout.span ?? 1}`;
   if (layout.row_span) s.gridRow = `span ${layout.row_span}`;
   if (layout.order !== undefined) s.order = String(layout.order);
   // a bare number is px

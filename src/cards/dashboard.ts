@@ -537,6 +537,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
   }
 
+  private _headerRo?: ResizeObserver;
+  private _headerSeen?: HTMLElement;
+
   /** The pop-ups keep clear of the side docks (see popupSheet). */
   private _fitPopups() {
     const ov = this.shadowRoot?.querySelector<HTMLElement>(".overlay");
@@ -552,14 +555,35 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // a glass pop-up with `fit: dashboard`: the dashboard's box (its areas), its distance from the screen's edges
     const box = this._preview || !side ? undefined : this._areasBox();
     for (const [k, v] of Object.entries(box ?? { t: 0, l: 0, r: 0, b: 0 })) ov.style.setProperty(`--glass-area-${k}`, `${v}px`);
-    // …its corners and its edge (the panel filling it: its rounding, the room inside it) – the pop-up the same
     const shell = box ? this._areaShell() : undefined;
+    // …and the page under it ends where it does: a page running past the screen doesn't hang out below it
+    const dash = this.shadowRoot?.querySelector<HTMLElement>(".dash");
+    // (nor above it, scrolled down) – cut to the pop-up's box, its corners rounded as the pop-up's
+    const cuts = ["t", "r", "b", "l"].map((k) => `--glass-cut-${k}`);
+    if (dash && box) {
+      const dr = dash.getBoundingClientRect();
+      const W = document.documentElement.clientWidth;
+      const cut = { t: box.t - dr.top, r: dr.right - (W - box.r), b: dr.bottom - (window.innerHeight - box.b), l: box.l - dr.left };
+      for (const [k, v] of Object.entries(cut)) dash.style.setProperty(`--glass-cut-${k}`, `${Math.round(v)}px`);
+      dash.style.setProperty("--glass-cut-radius", shell?.radius ?? "30px");
+    } else for (const k of [...cuts, "--glass-cut-radius"]) dash?.style.removeProperty(k);
+    // …its corners and its edge (the panel filling it: its rounding, the room inside it) – the pop-up the same
     if (shell) {
       ov.style.setProperty("--glass-area-radius", shell.radius);
       ov.style.setProperty("--glass-area-pad", shell.pad);
     } else {
       ov.style.removeProperty("--glass-area-radius");
       ov.style.removeProperty("--glass-area-pad");
+    }
+    // …and its header's height: a pop-up's header (glass-popup-header) the same, by day and by night
+    if (shell?.header) ov.style.setProperty("--glass-popup-header-h", shell.header);
+    else ov.style.removeProperty("--glass-popup-header-h");
+    // (measured again when it changes – it settles a moment after the page is built)
+    if (shell?.headerEl !== this._headerSeen) {
+      this._headerRo ??= new ResizeObserver(() => requestAnimationFrame(() => this.isConnected && this._fitPopups()));
+      this._headerRo.disconnect();
+      this._headerSeen = shell?.headerEl;
+      if (this._headerSeen) this._headerRo.observe(this._headerSeen, { box: "border-box" });
     }
     ov.style.setProperty("--glass-pop-fade", `${this._preview || side ? 0 : this._bottomDockRoom(ov)}px`);
     // Bubble Card's pop-ups sit inside the overlay's cards (their stacks, their own wrappers)
@@ -589,12 +613,23 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (t === Infinity) return undefined;
     const W = document.documentElement.clientWidth;
     const H = window.innerHeight;
+    // a page taller than the screen (fill_height: false, its cards running past it): the box a page that
+    // fits the screen has – from the layout's top (scrolled or not) down to its bottom dock
+    const dash = this.shadowRoot?.querySelector<HTMLElement>(".dash");
+    if (dash) {
+      const cs = getComputedStyle(dash);
+      const top = dash.getBoundingClientRect().top + (document.scrollingElement?.scrollTop ?? 0);
+      t = Math.max(t, top + parseFloat(cs.paddingTop));
+      const end = H - parseFloat(cs.marginBottom) - parseFloat(cs.paddingBottom);
+      // (a page that fits: down to where its areas end – a little under the bottom dock, as the page's own glass)
+      b = dash.classList.contains("fill") ? Math.min(b, end) : b <= H ? Math.max(b, end) : end;
+    }
     const px = (n: number) => Math.max(0, Math.round(n));
     return { t: px(t), l: px(l), r: px(W - r), b: px(H - b) };
   }
 
   /** The glass filling the dashboard's (first) area – a panel around its cards: its corners and the room inside it. */
-  private _areaShell(): { radius: string; pad: string } | undefined {
+  private _areaShell(): { radius: string; pad: string; header?: string; headerEl?: HTMLElement } | undefined {
     const a = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? [])].find((x) => !x.closest(".overlay"));
     const card = a?.firstElementChild as HTMLElement | null;
     const ar = a?.getBoundingClientRect();
@@ -606,7 +641,13 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       const radius = parseFloat(cs.borderTopLeftRadius);
       // its padding (the pop-up has its own 1px rim, as the panel)
       const pad = parseFloat(cs.paddingTop);
-      if (radius > 0 && pad > 0) return { radius: `${radius}px`, pad: `${pad}px` };
+      if (!(radius > 0 && pad > 0)) continue;
+      // its first row, a bar across it (the header of a dashboard like the demo's): a pop-up's header as tall
+      const first = (el.querySelector(".body") ?? el).firstElementChild as HTMLElement | null;
+      const fr = first?.getBoundingClientRect();
+      const fh = first?.offsetHeight ?? 0; // its layout height: not the moment of an entrance animation (a transform)
+      const header = fr && fh >= 36 && fh <= 110 && fr.width >= (ar.width - 2 * pad) * 0.9 ? `${fh}px` : undefined;
+      return { radius: `${radius}px`, pad: `${pad}px`, header, headerEl: header ? (first as HTMLElement) : undefined };
     }
     return undefined;
   }
@@ -1012,6 +1053,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._headerRo?.disconnect();
+    this._headerSeen = undefined;
     window.removeEventListener("glass-sheet-push", this._onPush);
     window.removeEventListener("hashchange", this._onPopHash);
     window.removeEventListener("location-changed", this._onPopHash);
@@ -1154,6 +1197,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
       .dash.fill {
         height: calc(100dvh - var(--offset) - var(--dock, 0px));
+      }
+      /* a glass pop-up over the dashboard's box (fit: dashboard): nothing of the page below it */
+      .dash:has(~ .overlay > glass-sheet[fit]) {
+        clip-path: inset(var(--glass-cut-t, 0px) var(--glass-cut-r, 0px) var(--glass-cut-b, 0px) var(--glass-cut-l, 0px) round var(--glass-cut-radius, 30px));
       }
       .dash.mobile {
         align-content: start;

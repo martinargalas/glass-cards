@@ -9,6 +9,7 @@ import { mediaSpec } from "../editor/specs";
 import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { LiquidController } from "../core/liquid";
+import { assetUrl } from "../core/liquid-gl";
 import { liqPart, materials, type Material } from "../core/materials";
 import { UnderCanvas, surfaceColor, luminance } from "../core/under-canvas";
 import { cssColor } from "../core/colors";
@@ -24,6 +25,8 @@ import { mediaKeysOff, mediaKeysOn, mediaKeysTouch, mediaKeysUpdate } from "../c
 import { hour12, language } from "../core/settings";
 import { keyed } from "lit/directives/keyed.js";
 import { reducedMotion } from "../core/motion";
+import "./media-speakers";
+import type { GlassMediaSpeakers, SpeakerMode, SpeakerRow } from "./media-speakers";
 
 /**
  * A media player in glass: the album art as the tile's light (blurred behind the glass, its
@@ -203,6 +206,16 @@ interface MediaConfig extends BaseCardConfig {
   art_glass?: "liquid" | "dark-liquid";
   /** the button of the speakers to group with the one shown (default true) */
   speakers?: boolean;
+  /** where the players to pick from (a tap on the player's name) and the speakers to group show: the
+   *  card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a
+   *  list over the card (menu) */
+  speaker_panel?: "sidebar" | "menu";
+  /** each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) –
+   *  and its name there */
+  speaker_images?: { entity: string; image?: string; name?: string }[];
+  /** the sidebar's speaker tiles: their material and colour (default: a faint tint of the text) */
+  speakers_glass?: Material;
+  speakers_color?: string;
   /** show: all – the player's library (playlists, albums, artists in rows): open while nothing plays,
    *  a handle on top while it does (default true) */
   library?: boolean;
@@ -1181,9 +1194,14 @@ class GlassMedia extends GlassElement<MediaConfig> {
   }
   private _pickOpen = false;
 
+  /** A tap on the player's name opens something: the players to pick from, or the speakers' sidebar (its switch to grouping is always there). */
+  private _canPick() {
+    return this._ids.length > 1 || (this._sbSpeakers() && this._config?.speakers !== false);
+  }
+
   /** The player's name – with more than one player, a tap on it lists them to pick from. */
   private _who(name: string, cls = "") {
-    if (this._ids.length < 2) return html`<span class=${cls}><span class="mqi">${name}</span></span>`;
+    if (!this._canPick()) return html`<span class=${cls}><span class="mqi">${name}</span></span>`;
     return html`<button
       class="who ${cls}"
       aria-haspopup="listbox"
@@ -1191,6 +1209,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       @pointerdown=${(e: Event) => e.stopPropagation()}
       @click=${(e: Event) => {
         e.stopPropagation();
+        if (this._sbSpeakers()) return this._openSpeakers("play");
         haptic("selection");
         this._pickOpen = !this._pickOpen;
         this._open = false;
@@ -1476,6 +1495,140 @@ class GlassMedia extends GlassElement<MediaConfig> {
         .then(() => this.requestUpdate()),
     );
     return undefined;
+  }
+
+  /* ── the speakers in the card's sidebar (media-speakers) ─────────────── */
+
+  /** The players to pick from and the speakers to group show in the sidebar (speaker_panel), not over the card. */
+  private _sbSpeakers() {
+    return this._config?.speaker_panel !== "menu";
+  }
+
+  static override hasOwnSidebar(c: Record<string, unknown>) {
+    return c.speaker_panel !== "menu";
+  }
+
+  /** the speakers' sidebar while it is open (it renders anew with the card) */
+  private _spkEl?: GlassMediaSpeakers;
+
+  /** Its sidebar: the speakers – the players to pick from (`play`) or to group with the shown one (`group`). */
+  override ownSidebar(arg?: unknown) {
+    if (!this._config || !this._hass || !this._sbSpeakers()) return undefined;
+    const el = document.createElement("glass-media-speakers") as GlassMediaSpeakers;
+    const modes = this.speakerModes();
+    el.mode = arg === "group" || arg === "play" ? arg : (modes[0] ?? "play");
+    el.owner = this;
+    el.hass = this._hass;
+    this._spkEl = el;
+    return { title: tr("Speakers"), el };
+  }
+
+  /** Opens the speakers' sidebar on one of its views. */
+  private _openSpeakers(mode: SpeakerMode) {
+    haptic("light");
+    this._pickOpen = false;
+    this._open = false;
+    this.openSidebar(this.ownSidebar(mode));
+  }
+
+  /** The sidebar's views: the players, and grouping – always there (it says when there is nothing to group), unless `speakers: false`. */
+  speakerModes(): SpeakerMode[] {
+    return this._config?.speakers === false ? ["play"] : ["play", "group"];
+  }
+
+  /** Grouping with nothing to group: why. */
+  speakerGroupNote(): string | undefined {
+    const main = this._main();
+    const name = this._spkConf(main)?.name || (this.stateOf(main)?.attributes.friendly_name ?? main);
+    if (!supports(this.stateOf(main), F.GROUPING)) return tr("{name} can't play together with other speakers", { name });
+    if (this._groupIds(main).length < 2) return tr("No speaker to play together with {name} – only speakers of the same kind group (Sonos with Sonos, Music Assistant's with Music Assistant's)", { name });
+    return undefined;
+  }
+
+  /** The speakers to group with the shown one: the card's own players that group first, then the others of its kind –
+   *  one per name (the card's own wins). */
+  private _groupIds(main: string): string[] {
+    const hass = this._hass;
+    if (!hass) return [main];
+    // the card's own players that can join it: they group and are of its kind (Sonos with Sonos, Music Assistant's with its own)
+    const ents = (hass as unknown as { entities?: Record<string, { platform?: string }> }).entities;
+    const kind = (id: string) => ents?.[id]?.platform;
+    const m = hass.states[main];
+    const own = this._ids.filter(
+      (id) => id !== main && supports(hass.states[id], F.GROUPING) && hass.states[id]?.state !== "unavailable" && kind(id) === kind(main) && isMA(hass.states[id]) === isMA(m),
+    );
+    const seen = new Set<string>();
+    return [main, ...own, ...this._speakerIds()].filter((id) => {
+      const n = String(hass.states[id]?.attributes.friendly_name ?? id);
+      if (seen.has(id) || seen.has(`n|${n}`)) return false;
+      seen.add(id);
+      seen.add(`n|${n}`);
+      return true;
+    });
+  }
+
+  /** a speaker's own photo and name (speaker_images) */
+  private _spkConf(id: string) {
+    return this._config?.speaker_images?.find((s) => s?.entity === id);
+  }
+
+  speakerRows(mode: SpeakerMode): SpeakerRow[] {
+    const hass = this._hass;
+    if (!hass) return [];
+    const main = this._main();
+    const members: string[] = this.stateOf(main)?.attributes.group_members ?? [];
+    const ids = mode === "play" ? this._ids : this._groupIds(main);
+    return ids.map((id) => {
+      // a soundbar on the TV: what plays there (its picture, title), not its "TV Audio"
+      const inGroup = id !== main && this._inGroup(main, id, members);
+      // a speaker playing along with the shown one plays what it plays (not its own "TV Audio")
+      const st = inGroup && LOADED.has(hass.states[id]?.state ?? "") ? this._shownState(main) : this._tvSet(id) ? this._shownState(id) : hass.states[id];
+      const a = st?.attributes ?? {};
+      const loaded = !!st && LOADED.has(st.state) && !!a.media_title;
+      const own = this._spkConf(id);
+      const what =
+        !st || st.state === "unavailable"
+          ? tr("Unavailable")
+          : st.state === "off"
+            ? tr("Off")
+            : loaded
+              ? [a.media_title, a.media_artist].filter(Boolean).join(" · ")
+              : tr("Nothing playing");
+      return {
+        id,
+        name: own?.name || (hass.states[id]?.attributes.friendly_name ?? id),
+        image: assetUrl(own?.image) || undefined,
+        icon: a.device_class === "tv" ? "mdi:television" : a.device_class === "receiver" ? "mdi:audio-video" : "mdi:speaker",
+        what,
+        art: loaded ? this._artUrl(st) : undefined,
+        playing: st?.state === "playing",
+        on: mode === "play" ? id === main : id === main || inGroup,
+        main: id === main,
+        vol: this._volume(id),
+        unavailable: !st || st.state === "unavailable",
+      };
+    });
+  }
+
+  /** A player picked in the sidebar: the card shows it, the sidebar closes. */
+  pickSpeaker(id: string) {
+    this._choose(id);
+    this.closeSidebar();
+  }
+
+  groupSpeaker(id: string) {
+    const main = this._main();
+    if (id === main) return;
+    const members: string[] = this.stateOf(main)?.attributes.group_members ?? [];
+    this._toggleGroup(main, id, this._inGroup(main, id, members));
+  }
+
+  speakerVolume(id: string) {
+    return this._volEvents(id);
+  }
+
+  speakerTile() {
+    return matPart(this._config?.speakers_glass, this._config?.speakers_color, "frosted") ?? { cls: "", style: "" };
   }
 
   /** The card's players to pick from: each with its art (or icon), name and what it does. */
@@ -3007,7 +3160,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     return html`<div class="libwrap ${open ? "open" : ""}" style="--below:${below}px">
       <div class="sheet ${this._narrow || this._fillH ? "libf" : ""}" @touchstart=${passive(keep)} @touchmove=${passive(keep)} @wheel=${passive(keep)} @pointerdown=${keep}>
         ${
-          this._ids.length > 1 && !this._stack.length
+          this._canPick() && !this._stack.length
             ? html`<div class="sheet-who">${this._who(this._config.name ?? this.stateOf(main)?.attributes.friendly_name ?? main)}</div>`
             : nothing
         }
@@ -3232,6 +3385,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
     // muted shows an empty bar – unless it is being dragged (that unmutes it)
     const muted = this._isMuted(st) && !this._drag.has(`vol|${id}`) && !this._pending.has(id);
     const speakers = this._config.speakers === false ? [] : this._speakerIds().filter((s) => s !== id);
+    // the speakers' sidebar opens from the player's name – no speakers button of its own
+    const sbModes: SpeakerMode[] = ["group"];
+    const hasSpk = !this._sbSpeakers() && speakers.length > 0;
     const members: string[] = st?.attributes.group_members ?? [];
     const grouped = speakers.filter((m) => this._inGroup(id, m, members)).length;
     const playing = this._isPlaying(st);
@@ -3241,7 +3397,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     this._handleTpl = nothing;
     const below = this._below;
     // the volume upright at the right, the speakers' button under it – no row below the player
-    const upright = this._config.volume_bar === "vertical" && !below && !this._stacks && !this._fillH && !idle && (vol !== undefined || speakers.length > 0);
+    const upright = this._config.volume_bar === "vertical" && !below && !this._stacks && !this._fillH && !idle && (vol !== undefined || hasSpk);
     // its material: liquid glass where it has the blurred cover to bend, else its frosted capsule
     const vglass = this._config.volume_glass ?? (this._config.art_background !== false && this._artUrl(st) ? "liquid-gl" : undefined);
     const vm = vglass ? liqPart(vglass, this._config.volume_color) : { cls: "", style: "" };
@@ -3252,18 +3408,18 @@ class GlassMedia extends GlassElement<MediaConfig> {
     // black one (a day's charcoal): on the dark card it would vanish, the text's light colour instead
     const acc = this._config.accent_color ? cssColor(this._config.accent_color) : undefined;
     const vfc = acc && !(this.nightNow() && (luminance(this, acc) ?? 1) < 0.03) ? `;--vfc:${acc}` : "";
-    const spkBtn = speakers.length
+    const spkBtn = hasSpk
       ? html`<button
           class="spk ${ctl.cls} ${this._open ? "on" : ""}"
           style=${ctl.style}
           aria-expanded=${this._open ? "true" : "false"}
-          @click=${() => ((this._open = !this._open), this.requestUpdate())}
+          @click=${() => (this._sbSpeakers() ? this._openSpeakers(sbModes.includes("group") ? "group" : "play") : ((this._open = !this._open), this.requestUpdate()))}
         >
           <ha-icon .icon=${"mdi:speaker-multiple"}></ha-icon>
           ${grouped ? html`<span>+${grouped}</span>` : nothing}
         </button>`
       : nothing;
-    const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || speakers.length) ? 12 + 42 : 12);
+    const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || hasSpk) ? 12 + 42 : 12);
     return html`<div class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._tone(st)}">
       ${this._bg(st)} ${this._handleTpl} ${upright ? this._under.canvas : nothing}
       ${
@@ -3273,9 +3429,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
               ${this._artArea(st, t1)}
               <div class="info">
                 <div class="txt">
-                  ${this._ids.length > 1 && by === undefined ? this._who(t1, "title") : html`<span class="title"><span class="mqi">${t1}</span></span>`}
+                  ${this._canPick() && by === undefined ? this._who(t1, "title") : html`<span class="title"><span class="mqi">${t1}</span></span>`}
                   ${
-                    this._ids.length > 1 && by !== undefined
+                    this._canPick() && by !== undefined
                       ? html`<span class="sub subw">${by ? html`<span class="by">${by} ·</span>` : nothing}${this._who(pname)}</span>`
                       : html`<span class="sub"><span class="mqi">${t2}</span></span>`
                   }
@@ -3306,14 +3462,14 @@ class GlassMedia extends GlassElement<MediaConfig> {
                             >
                               <i class="vfill"></i>
                               ${
-                                speakers.length
+                                hasSpk
                                   ? html`<button
                                       class="vbtn ${vbm.cls} ${this._open ? "on" : ""}"
                                       style=${vbm.style}
                                       aria-label=${tr("Speakers")}
                                       aria-expanded=${this._open ? "true" : "false"}
                                       @pointerdown=${(e: Event) => e.stopPropagation()}
-                                      @click=${(e: Event) => (e.stopPropagation(), haptic("light"), (this._open = !this._open), this.requestUpdate())}
+                                      @click=${(e: Event) => (e.stopPropagation(), this._sbSpeakers() ? this._openSpeakers(sbModes.includes("group") ? "group" : "play") : (haptic("light"), (this._open = !this._open), this.requestUpdate()))}
                                     >
                                       <ha-icon .icon=${"mdi:speaker-multiple"}></ha-icon>
                                     </button>`
@@ -3341,7 +3497,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       }
       ${sheet}
       ${
-        !upright && (vol !== undefined || speakers.length)
+        !upright && (vol !== undefined || hasSpk)
           ? html`<div class="volrow">
               ${
                 vol !== undefined
@@ -3462,6 +3618,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
     super.updated(changed);
     this._volInk();
     this._paintUnder();
+    // the speakers' sidebar follows the card (a volume dragged, a speaker ticked)
+    if (this._spkEl?.isConnected) this._spkEl.requestUpdate();
     const f = this.renderRoot.querySelector<HTMLElement>(".frame.cardf");
     if (f) {
       if (f.classList.contains("rest")) f.style.minHeight = this._fullH ? `${this._fullH}px` : "";

@@ -130,7 +130,12 @@ The structure has a **Pop-ups** section:
 
 - **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`. With
   [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos) installed
-  it is Bubble Card's, otherwise a [glass pop-up](cards/popup.md).
+  it is Bubble Card's, otherwise a [glass pop-up](cards/popup.md). Pages, the bottom menu and a
+  card's controls in the header are the glass pop-up's own – see
+  [Glass pop-up or Bubble Card's?](cards/popup.md#glass-pop-up-or-bubble-cards)
+- A glass pop-up with pages: each page is a branch of the tree (*Shown* on the one in the preview);
+  a click on a page or one of its cards shows that page. A click on the pop-up's dock (its bottom
+  menu) picks the pop-up with *Bottom menu* open.
 - Click a pop-up to see it opened over the preview; **Close the pop-up preview** goes back.
 - A click on a dock button in the preview (the side dock, the bottom bar) shows where it leads:
   the pop-up it opens (picked, its settings on the right), the dashboard itself (home), or the
@@ -138,6 +143,10 @@ The structure has a **Pop-ups** section:
 - **Pop-ups from another dashboard** keeps them in one place for several dashboards (a tablet
   and a phone dashboard sharing the same windows).
 - Pop-ups no button opens are marked *unused*.
+- Over a dock in the preview (left, right or at the bottom) the **+** sits after its last button:
+  it adds a page – a new pop-up and its button in the dock – or a button for a pop-up there is
+  that the dock has no button for yet. On a dock of rooms (one with a `group`) it adds a room. A dock
+  has no "+" around it for cards.
 
 Without pop-ups at all, [pages](layout.md#pages-without-pop-ups) switch what a panel shows.
 

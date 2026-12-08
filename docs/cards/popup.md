@@ -50,10 +50,89 @@ cards:
   - …
 ```
 
+## The bottom menu
+
+While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's own menu in place of the rooms – within thumb's reach. The rooms come back when it closes. One setting, `bottom_menu`, says what it shows (in Glass Studio: the pop-up's **Bottom menu** section):
+
+| `bottom_menu` | The dock shows | Also set |
+|---|---|---|
+| `off` | nothing of its own – the dock as it is | – |
+| `pages` | its `pages` (each with its own cards), switched in place | `pages` |
+| `periods` | Day, Week, Month, Year – picked for the cards of one period group (a [period bar](period-bar.md), charts, figures – [how they follow it](../periods.md)) | `periods`, `period_group` (optional) |
+| `popups` | other pop-ups – a tap opens that one, the open one lit (a theme: heating, schedule, air) | `menu_popups`, the same list in each of them |
+
+Left out: `pages` when it has pages, else `off`.
+
+```yaml
+type: custom:glass-popup
+hash: "#energy"
+bottom_menu: periods
+period_group: energy                     # the period bar's group
+periods: [day, week, month, year]        # default
+cards:
+  - type: custom:glass-popup-header
+    cards:
+      - type: custom:glass-period-bar
+        group: energy
+        parts: [now, nav]                 # the kinds are the dock's now
+        center: true
+```
+
+```yaml
+type: custom:glass-popup
+hash: "#heating"
+bottom_menu: popups
+menu_popups:                             # the same in #schedule and #air
+  - { name: Heating, hash: "#heating" }
+  - { name: Schedule, hash: "#schedule" }
+  - { name: Air, hash: "#air" }
+```
+
+The older `dock: { group, periods }` and `dock: { pages: [...] }` still work; Glass Studio writes them as `bottom_menu` with the next change.
+
+## Glass pop-up or Bubble Card's?
+
+Both work on a glass dashboard, and the cards inside them are the same. Some things are the glass
+pop-up's own, though – they need its window (`custom:glass-popup`) and do nothing in a Bubble Card
+pop-up:
+
+| | Glass pop-up | Bubble Card pop-up |
+| --- | :---: | :---: |
+| Any cards inside, edited in [Glass Studio](../studio.md#pop-ups) | ✓ | ✓ |
+| [Pop-up header](popup-header.md) – icon, name, buttons, close | ✓ | ✓ (with `show_header: false`) |
+| A [period bar](period-bar.md) in it, and values, charts and headings [following the period](../periods.md) | ✓ | ✓ |
+| Opening from a dock button, a link or an action (`#hash`) | ✓ | ✓ |
+| [Pages](#options) (`pages`) – one window, several pages of cards | ✓ | – |
+| [The bottom menu](#the-bottom-menu) – its pages, Day · Week · Month · Year or other pop-ups in the dock | ✓ | – |
+| A card's controls in the header – e.g. the [schedule's](schedule.md) tabs, undo and settings (in Bubble Card's they stay on the card) | ✓ | – |
+| `fit: dashboard` – over the dashboard's own box, beside its docks | ✓ | – |
+| Its window's glass, material and colour as the rest of Glass Cards ([materials](../appearance.md)) | ✓ | Bubble Card's own background, blur and opacity |
+| In Glass Studio: its pages as branches of the tree, the dock's click opening *Bottom menu* | ✓ | – |
+| Bubble Card's own extras in its header (its buttons, sub-buttons, sliders) | – | ✓ |
+
+With Bubble Card the period bar still drives the cards – it just sits in the header or in the
+pop-up itself instead of the dock. Moving to a glass pop-up: Glass Studio's **New pop-up** makes one
+(when Bubble Card isn't installed); copy the cards into its `cards`.
+
 ## Costs nothing until it opens
 
 A closed pop-up is an empty element: its cards are made when it opens and dropped when it closes, and
 only an open one follows the states of the house.
+
+## In Glass Studio
+
+Its settings are laid out as a [sidebar's](../sidebar.md): **Settings** – the cards in it, *Window*
+(hash, title, icon, title bar), *Pages*, *Bottom menu* (what the dock shows while it is open), *Size*
+(its width, or over the dashboard), *Layout* (the gap), *Behaviour*; **Appearance** – the window, its cards and groups, its buttons and chips, each a glass
+and a colour (copy / paste their look as anywhere else); **Advanced** – padding, align, justify,
+corners. The preview draws it as the dashboard does (over the dashboard's box with `fit: dashboard`),
+and a click on one of its cards picks that card. Its bottom menu is lent to the preview's dock: pick a page
+there to edit that page's cards, a period to see its charts for it, another pop-up to open it. A click
+on the dock itself picks the pop-up with *Bottom menu* (and *Pages*) open – the dock's items are set
+there, not in the dashboard's dock.
+
+In the tree a pop-up with pages shows each page as a branch of its own (*Shown* on the one in the
+preview): its cards are there all the time, a click on a page – or on a card of it – shows that page.
 
 ## Options
 
@@ -69,12 +148,23 @@ only an open one follows the states of the house.
 | `header` | boolean | The title bar (default `true`) |
 | `close_button` | boolean | The × in the title bar (default `true`) |
 | `header_sticky` | boolean | `false`: the title scrolls away with the content |
-| `gap` | number | Between its cards, px (`14`) |
+| `gap` | number | Between its cards, px (`14`: a glass dashboard's between its header and its cards; a `glass-popup-header` on top has no room of its own under it then) |
+| `padding` | string | Around its cards, e.g. `0 4px` |
+| `align` | string | Its cards across the column: `stretch` (default), `start`, `center`, `end` |
+| `justify` | string | Along it: `start` (default), `center`, `end`, `space-between`, `space-evenly` |
 | `glass` | string | Its own glass (liquid, frosted, light, solid…); empty: the window's dark or light glass |
 | `glass_tint` | object | A colour over its glass: `{ color: [r, g, b], strength: 30 }` |
+| `tile_glass` / `tile_tint` | string / object | Its cards' glass and colour (empty: each card as it is) |
+| `control_glass` / `control_tint` | string / object | Its cards' buttons, chips, values, switches and − / + |
 | `background_opacity` | number | Without `glass`: how much of the window's own colour shows, 0–100 (80 by day, 74 by night). `0` with a blur shows only the page behind it, blurred – Bubble Card's `bg_opacity` |
 | `background_blur` | number | Without `glass`: how much it blurs the page behind it, px (30) – Bubble Card's `bg_blur` |
 | `scrim` | string | Behind it: `dim` (default), `blur` or `none` |
 | `close_outside` | boolean | A tap beside it closes it (default `true`) |
 | `auto_close` | number | Closes after this many seconds untouched |
 | `radius` | number | Its top corners, px (`30`) |
+| `pages` | list | Its pages in one window: `{ name, hash?, auto_close?, cards }` – `cards` stay on top of each, the page's own below |
+| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods` or `popups` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
+| `periods` | list | `bottom_menu: periods`: the kinds, of `day`, `week`, `month`, `year` (all four) |
+| `period_group` | string | `bottom_menu: periods`: the period group its cards follow (the default group) |
+| `menu_popups` | list | `bottom_menu: popups`: `{ name, hash }` of each pop-up in the menu |
+| `dock` | object | Older form of the bottom menu: `{ group, periods }` or `{ pages }` – still read |

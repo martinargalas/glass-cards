@@ -1,4 +1,5 @@
 import { syncLang } from "../i18n";
+import { stillTree } from "./motion";
 import { LitElement, html, nothing, type CSSResultGroup, type PropertyValues } from "lit";
 import type { BaseCardConfig, GlassMode, HassEntity, HomeAssistant } from "./types";
 import { resolveGlass, isDark, language, settings } from "./settings";
@@ -31,7 +32,7 @@ const sidebarCards = new Set<GlassElement>();
 /** Opens the sidebar with this id (a card's `sidebar.id`, an appliance's or a tile's panel_id): one in view first. */
 export function openSidebarById(id: string): boolean {
   const want = String(id).replace(/^#/, "");
-  const all = [...sidebarCards].filter((el) => el.isConnected && sidebarId(el._config as Record<string, unknown>) === want);
+  const all = [...sidebarCards].filter((el) => el.isConnected && (sidebarId(el._config as Record<string, unknown>) === want || el.sidebarAliases().includes(want)));
   const el = all.find((e) => e.getClientRects().length) ?? all[0];
   if (!el) return false;
   el.showSidebar(true);
@@ -220,7 +221,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     if (h)
       setTimeout(() => {
         const id = sidebarId(this._config as Record<string, unknown>);
-        if (id === h && !document.querySelector("glass-sheet") && !anySheetOpen() && this.getClientRects().length) this.showSidebar(true);
+        if ((id === h || this.sidebarAliases().includes(h)) && !document.querySelector("glass-sheet") && !anySheetOpen() && this.getClientRects().length) this.showSidebar(true);
       }, 300);
     for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.addEventListener(t, this._sbGesture, { capture: true });
     // outside a glass dashboard / panel (HA's own dashboards, the card editor): the card
@@ -370,6 +371,16 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 
   private _sbSheet?: SheetHandle;
 
+  /** Closes its sidebar, if open (a speaker picked in it, say). */
+  closeSidebar(): void {
+    this._sbSheet?.close();
+  }
+
+  /** Other ids that open its sidebar too (a pop-up's pages: their #hash). */
+  sidebarAliases(): string[] {
+    return [];
+  }
+
   /** Opens its sidebar from outside (open-sidebar, the URL's #id): an appliance's and a tile's open their panel. */
   showSidebar(_byId = false): void {
     this.openSidebar();
@@ -445,6 +456,12 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     this.applyStyleOverrides();
+    // animations: false – the card holds still (CSS here, code through canMove())
+    const still = this._config?.animations === false;
+    if (still || this.hasAttribute("still")) {
+      this.toggleAttribute("still", still);
+      if (this.shadowRoot) stillTree(this.shadowRoot, still);
+    }
     this.applyParts();
     // room bars inherit bar_glass / bar_tint from a panel or the dashboard: a change there
     // re-renders the cards below (they aren't rebuilt when only the container changed)

@@ -7,7 +7,7 @@ import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { statusBarSpec } from "../editor/specs";
 import { applyRules, conditionEntities, evalCondition, ruleEntities, type Condition, type Rule } from "../core/conditions";
-import { displayText, isUnavailable, type ValueOptions } from "../core/format";
+import { computeValue, displayText, isUnavailable, type ValueOptions } from "../core/format";
 import { cssColor, tint } from "../core/colors";
 import { animations, animationOf, control, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
@@ -16,7 +16,9 @@ import { hour12, language } from "../core/settings";
 import { fetchHistory, resample, smoothPath, stateValue, type Point } from "../core/history";
 import { SHEEN, materials, matTint, type Material } from "../core/materials";
 import { STATUS_PARTS } from "../core/card-parts";
-import { reducedMotion } from "../core/motion";
+import { canMove } from "../core/motion";
+import { STAT_EVENT } from "../core/statistics";
+import { onAnySelected } from "../core/select";
 
 /** "just now", "5 min ago", "today 18:12", "yesterday 7:30", "3/10" – when something last happened. */
 function whenText(iso: string | undefined, hass: HomeAssistant, lang: string): string {
@@ -82,6 +84,21 @@ function whenText(iso: string | undefined, hass: HomeAssistant, lang: string): s
  *       entity: sensor.battery_month
  *       secondary: { entity: sensor.price_month }
  *   graph: { entity: sensor.battery_day, hours: 24, color: orange }   # a soft line under them
+ *   ring: { entities: [sensor.pv_today, sensor.export_today], aggregate: rest, name: used at home }
+ *                            # a ring over them: a share 0–100 (or `max`), its value and name inside
+ *
+ *   layout: tiles     # figures on tiles of their own: the item's colour on the glass, its icon and
+ *                     #   name over a large value, `secondary` under it (a page's key numbers)
+ *   tile_glass: frosted      # the tiles' material
+ *
+ *   layout: bars      # a row each: the name, a bar as long as its share of the largest (or `max`),
+ *                     #   the value and `secondary` – where the energy went, by room or by source
+ *   bar_glass: flat          # the bars' track
+ *   sort: true               # bars: the largest first;  top: 3 – only the largest three
+ *   other: { entity: sensor.total_energy, statistic: { period: month }, name: Other }
+ *                            # bars: a last row – the total less the rows shown (with `secondary: { scale: 6.5,
+ *                            #   unit: Kč }`: that times a price)
+ *   inline: true             # figures: a row each, the name left and the value right, a hairline between
  */
 export interface ChipConfig extends ValueOptions {
   icon?: string;
@@ -100,8 +117,10 @@ export interface ChipConfig extends ValueOptions {
   dropdown?: boolean;
   /** Pills drop-down: display names of the options (also used as the pill's text). */
   option_names?: Record<string, string>;
-  /** Figures: a second, smaller value under the main one. */
+  /** Figures, tiles, bars: a second, smaller value under (beside) the main one. */
   secondary?: ValueOptions;
+  /** Bars: the value a full bar stands for (default: the largest of them). */
+  max?: number;
 }
 
 interface GraphConfig {
@@ -109,6 +128,23 @@ interface GraphConfig {
   hours?: number;
   color?: string;
   smoothing?: number;
+}
+
+interface RingConfig extends ValueOptions {
+  /** the value a full ring stands for (100) */
+  max?: number;
+  color?: string;
+  /** its size, px (116) */
+  size?: number;
+  /** px it reaches up over what is above it (a heading beside it) */
+  lift?: number;
+}
+
+interface OtherConfig extends ValueOptions {
+  icon?: string;
+  color?: string;
+  /** its second value: the rest times `scale` (a price), in `unit` with `precision` – or a value of its own */
+  secondary?: ValueOptions;
 }
 
 interface StatusBarConfig extends BaseCardConfig {
@@ -122,7 +158,21 @@ interface StatusBarConfig extends BaseCardConfig {
   align?: "start" | "center" | "end";
   /** chips: their height in px (default 36) – the text and icon grow with it */
   size?: number;
-  layout?: "chips" | "list" | "pills" | "figures";
+  layout?: "chips" | "list" | "pills" | "figures" | "tiles" | "bars";
+  /** tiles: their material (frosted) */
+  tile_glass?: Material;
+  /** bars: their track's material (flat) */
+  bar_glass?: Material;
+  /** a ring over the items: a share, its value and name inside */
+  ring?: RingConfig;
+  /** bars: the largest first */
+  sort?: boolean;
+  /** bars: only the largest this many (sorted) */
+  top?: number;
+  /** bars: a last row, the total (its value options) less the rows shown */
+  other?: OtherConfig;
+  /** figures: a row each – the name left, the value right */
+  inline?: boolean;
   /** Pills: an attribute of each item's entity on the right (times are shown relative). */
   detail?: string;
   columns?: number;
@@ -136,6 +186,10 @@ interface StatusBarConfig extends BaseCardConfig {
   icon_on_glass?: Material;
   /** A soft history line under the items (figures). */
   graph?: GraphConfig;
+  /** figures, tiles, bars, ring: the numbers count up when it shows (default on) */
+  animate_count?: boolean;
+  /** bars and ring: they grow to a new value (default on) */
+  animate_bars?: boolean;
 }
 
 class GlassStatusBar extends GlassElement<StatusBarConfig> {
@@ -155,6 +209,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
   private _packWatched = new WeakSet<Element>();
 
   protected override updated(changed: PropertyValues) {
+    this.toggleAttribute("no-grow", this._config?.animate_bars === false);
     super.updated(changed);
     this._pack();
   }
@@ -231,7 +286,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
    * they were to their new place; a new chip has its own entrance animation.
    */
   private _glide(kids: HTMLElement[]) {
-    const still = this._config?.pack_animation === false || reducedMotion();
+    const still = this._config?.pack_animation === false || !canMove(this);
     for (const k of kids) {
       const now = { x: k.offsetLeft, y: k.offsetTop };
       const was = this._packPos.get(k);
@@ -285,6 +340,9 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       ruleEntities(it.rules, it.entity, out);
     }
     if (c.graph?.entity) out.add(c.graph.entity);
+    if (c.ring?.entity) out.add(c.ring.entity);
+    c.ring?.entities?.forEach((e) => out.add(e));
+    if (c.other?.entity) out.add(c.other.entity);
     return out;
   }
 
@@ -356,7 +414,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
 
     // {changed}: when the entity last changed, as "před 5 min" / "dnes 12:41" (e.g. when a camera last saw a dog)
     const changed = c.text?.includes("{changed}") ? whenText(st?.last_changed, hass, language(hass)) || "–" : "";
-    const t = displayText(hass, changed ? { ...c, text: c.text!.replace("{changed}", changed) } : c);
+    const t = displayText(hass, this._k(changed ? { ...c, text: c.text!.replace("{changed}", changed) } : c));
     const isDot = c.icon === "dot";
     const icon = isDot ? undefined : (c.icon ?? st?.attributes.icon);
     const anim = animationOf(c.animation);
@@ -436,8 +494,40 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       </div>`;
     }
 
+    if (this._config.layout === "tiles") {
+      const sub = c.secondary ? displayText(hass, this._k(c.secondary)) : undefined;
+      // as an appliance's tile: its colour, a touch lighter at the top (tile_glass: a material of its own instead)
+      const mat = this._config.tile_glass;
+      const col = cssColor(c.color) ?? "var(--glass-accent, #7c8cf0)";
+      return html`<div
+        class="ktile ${mat ? `mat mat-${mat}` : "lit"} ${anim.cls}"
+        style="${mat ? matTint(c.color, 80) : `--on:${col}`}${anim.glow ? `;--glow:${cssColor(anim.glow)}` : ""}"
+        role="button"
+        tabindex="0"
+        data-i=${index}
+        @pointerdown=${h.down}
+        @pointermove=${h.move}
+        @pointerup=${h.up}
+        @pointercancel=${h.cancel}
+        @keydown=${h.key}
+        @contextmenu=${h.context}
+      >
+        <span class="khead">
+          ${icon && !isDot ? html`<ha-icon .icon=${icon} style=${c.icon_color ? `color:${cssColor(c.icon_color)}` : ""}></ha-icon>` : nothing}
+          ${c.name ? html`<span>${c.name}</span>` : nothing}
+        </span>
+        <span class="kval">${t.text || "–"}</span>
+        ${sub?.text ? html`<span class="ksub">${sub.text}</span>` : nothing}
+      </div>`;
+    }
+
+    if (this._config.layout === "bars") {
+      const sub = c.secondary ? displayText(hass, this._k(c.secondary)) : undefined;
+      return this._barRow(index, h, icon && !isDot ? icon : undefined, accent, c.name ?? "", t.number, t.text, sub?.text, c.max);
+    }
+
     if (this._config.layout === "figures") {
-      const sub = c.secondary ? displayText(hass, c.secondary) : undefined;
+      const sub = c.secondary ? displayText(hass, this._k(c.secondary)) : undefined;
       return html`<div
         class="fig"
         role="button"
@@ -501,6 +591,111 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     </div>`;
   }
 
+  /* ── counting up: tiles, figures, bars and the ring rise from nothing as it opens and as another period is picked ── */
+  /** 0 → 1 while counting up (undefined: as they are) */
+  private _count?: number;
+  private _countRun = 0;
+  private _counts = () => {
+    const l = this._config?.layout;
+    return l === "tiles" || l === "figures" || l === "bars" || !!this._config?.ring;
+  };
+  /** A value's options as it is now, counting up: scaled by how far it got. */
+  private _k<T extends ValueOptions>(o: T): T {
+    const k = this._count;
+    return k === undefined || k >= 1 ? o : { ...o, scale: (o.scale ?? 1) * k };
+  }
+  private _countUp(delay = 0) {
+    if (!this._counts() || !canMove(this) || this._config?.animate_count === false) return;
+    const run = ++this._countRun;
+    const t0 = performance.now();
+    const T = 900;
+    const tick = () => {
+      if (run !== this._countRun || !this.isConnected) return;
+      const x = Math.min(1, (performance.now() - t0 - delay) / T);
+      this._count = x <= 0 ? 0 : 1 - (1 - x) ** 3;
+      this.requestUpdate();
+      if (x < 1) requestAnimationFrame(tick);
+      else this._count = undefined;
+    };
+    tick();
+  }
+
+  private _barMax = 0;
+  private _barSub = false;
+
+  /** A bar's row: its name, a bar of its share of the largest (or `max`), the value and the second one. */
+  private _barRow(index: number, h: ReturnType<typeof pressHandlers> | undefined, icon: string | undefined, accent: string | undefined, name: string, n: number, text: string, sub: string | undefined, max?: number, cls = "") {
+    const top = max ?? this._barMax;
+    const share = top > 0 && Number.isFinite(n) ? Math.max(0, Math.min(1, Math.abs(n) / top)) : 0;
+    const mat = this._config.bar_glass ?? "flat";
+    return html`<div
+      class="brow ${cls}"
+      role=${h ? "button" : nothing}
+      tabindex=${h ? "0" : nothing}
+      data-i=${index}
+      @pointerdown=${h?.down ?? nothing}
+      @pointermove=${h?.move ?? nothing}
+      @pointerup=${h?.up ?? nothing}
+      @pointercancel=${h?.cancel ?? nothing}
+      @keydown=${h?.key ?? nothing}
+      @contextmenu=${h?.context ?? nothing}
+    >
+      <span class="bname">${icon ? html`<ha-icon .icon=${icon} style=${accent ? `color:${accent}` : ""}></ha-icon>` : nothing}${name}</span>
+      <span class="btrack mat mat-${mat}"><i style="width:${(share * 100).toFixed(1)}%${accent ? `;--bar:${accent}` : ""}"></i></span>
+      <span class="bval">${text || "–"}</span>
+      ${this._barSub ? html`<span class="bsub">${sub ?? ""}</span>` : nothing}
+    </div>`;
+  }
+
+  /** Bars: which rows show (sorted, the top few) and the "other" row – the total less them. */
+  private _bars() {
+    const c = this._config;
+    const hass = this._hass!;
+    const nums = c.items.map((it) => {
+      const n = displayText(hass, it).number;
+      return Number.isFinite(n) ? Math.abs(n) : 0;
+    });
+    let order = c.items.map((_it, i) => i);
+    if (c.sort || c.top) order.sort((a, b) => nums[b] - nums[a]);
+    if (c.top) order = order.slice(0, Math.max(0, Math.round(c.top)));
+    let other: { n: number; text: string; sub?: string; full?: number } | undefined;
+    if (c.other) {
+      const total = computeValue(hass, c.other);
+      if (Number.isFinite(total.number)) {
+        const n = Math.max(0, Math.abs(total.number) - order.reduce((a, i) => a + nums[i], 0));
+        const fmt = (v: number, p = 1) => new Intl.NumberFormat(language(hass), { minimumFractionDigits: p, maximumFractionDigits: p }).format(v);
+        const unit = c.other.unit ?? total.unit;
+        const s2 = c.other.secondary;
+        const sub = s2 && !s2.entity && !s2.entities ? `${fmt(n * (s2.scale ?? 1), s2.precision ?? 0)}${s2.unit ? ` ${s2.unit}` : ""}` : s2 ? displayText(hass, s2).text : undefined;
+        // counting up: the rest's numbers with the others' (its bar grows against the full scale)
+        const k = this._count ?? 1;
+        const sub2 = s2 && !s2.entity && !s2.entities ? `${fmt(n * k * (s2.scale ?? 1), s2.precision ?? 0)}${s2.unit ? ` ${s2.unit}` : ""}` : sub;
+        other = { n: n * k, text: `${fmt(n * k, c.other.precision ?? 1)}${unit ? ` ${unit}` : ""}`, sub: sub2, full: n };
+      }
+    }
+    this._barMax = Math.max(0, ...order.map((i) => nums[i]), other?.full ?? other?.n ?? 0);
+    this._barSub = c.items.some((i) => i.secondary) || !!c.other?.secondary;
+    return { order, other };
+  }
+
+  /** The ring over the items: a share of `max` (100), its value and name inside. */
+  private _ring() {
+    const r = this._config.ring;
+    if (!r || !this._hass) return nothing;
+    const t = displayText(this._hass, this._k(r));
+    const frac = Number.isFinite(t.number) ? Math.max(0, Math.min(1, t.number / (r.max ?? 100))) : 0;
+    const color = cssColor(r.color);
+    const R = 42;
+    const len = 2 * Math.PI * R;
+    return html`<div class="ring" style="${color ? `--ring:${color};` : ""}${r.size ? `--glass-ring-size:${r.size}px;` : ""}${r.lift ? `margin-top:${-Math.abs(r.lift)}px` : ""}">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="rtrack" cx="50" cy="50" r=${R}></circle>
+        <circle class="rfill" cx="50" cy="50" r=${R} style="stroke-dasharray:${(frac * len).toFixed(2)} ${len.toFixed(2)}"></circle>
+      </svg>
+      <span class="rtext"><span class="rval">${t.text || "–"}</span>${r.name ? html`<span class="rname">${r.name}</span>` : nothing}</span>
+    </div>`;
+  }
+
   /** The pill's detail on the right (`detail:` attribute), a timestamp as relative time. */
   private _detail(st: { attributes: Record<string, any> } | undefined) {
     const key = this._config.detail;
@@ -516,13 +711,29 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
   private _tick?: number;
   override connectedCallback() {
     super.connectedCallback();
-    this._tick = window.setInterval(() => (this._config?.detail || this._config?.items.some((i) => i.text?.includes("{changed}") || i.rules?.some((r) => String(r.text ?? "").includes("{changed}")))) && this.requestUpdate(), 60000);
+    this._tick = window.setInterval(() => (this._config?.detail || this._stats() || this._config?.items.some((i) => i.text?.includes("{changed}") || i.rules?.some((r) => String(r.text ?? "").includes("{changed}")))) && this.requestUpdate(), 60000);
     this._ensureHistory();
+    // values from statistics: drawn again when they come, and when a period bar picks another period
+    window.addEventListener(STAT_EVENT, this._onStats);
+    this._unsel = onAnySelected(this._onPicked);
+    // shown anew (a pop-up opening): counting up from nothing
+    this._countUp(120);
   }
+
+  private _unsel?: () => void;
+  private _stats = () => !!(this._config?.ring?.statistic || this._config?.other?.statistic || this._config?.items.some((i) => i.statistic || i.secondary?.statistic));
+  private _onStats = () => this._stats() && this.requestUpdate();
+  /** another period picked: the new numbers count up */
+  private _onPicked = () => {
+    this._onStats();
+    if (this._stats()) this._countUp();
+  };
 
   override disconnectedCallback() {
     super.disconnectedCallback();
     clearInterval(this._tick);
+    window.removeEventListener(STAT_EVENT, this._onStats);
+    this._unsel?.();
     this._openMenu(undefined);
     this._packRo?.disconnect();
     this._packRo = undefined;
@@ -537,8 +748,20 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     const look = c.pill_height ? `;--glass-pill-height:${c.pill_height}px` : "";
     // its own glass: the items on a tile (GlassElement.tile)
     const tiled = (body: unknown) => (this.tile ? html`<div class=${this.tile}>${body}</div>` : body);
-    if (c.layout === "list" || c.layout === "pills" || c.layout === "figures")
-      return tiled(html`<div class="${c.layout}" style="--cols:${c.columns ?? (c.layout === "list" ? 1 : c.layout === "pills" ? 2 : c.items.length)}${c.gap !== undefined ? `;gap:${c.gap}px` : ""}${look}">
+    if (c.layout === "bars") {
+      const { order, other } = this._bars();
+      const o = c.other;
+      return tiled(html`<div class="bars" style=${c.gap !== undefined ? `gap:${c.gap}px 16px` : ""}>
+        ${repeat(
+          order,
+          (i) => i,
+          (i) => this._chip(c.items[i], i),
+        )}
+        ${other && o ? this._barRow(-1, undefined, o.icon, cssColor(o.color), o.name ?? tr("Other"), other.n, other.text, other.sub, undefined, "other") : nothing}
+      </div>`);
+    }
+    if (c.layout === "list" || c.layout === "pills" || c.layout === "figures" || c.layout === "tiles")
+      return tiled(html`${this._ring()}<div class="${c.layout} ${c.inline ? "inline" : ""}" style="--cols:${c.columns ?? (c.layout === "list" ? 1 : c.layout === "pills" ? 2 : c.items.length)}${c.gap !== undefined ? `;gap:${c.gap}px` : ""}${look}">
           ${repeat(
             c.items,
             (_it, i) => i,
@@ -888,6 +1111,196 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
+      /* tiles: a page's key numbers, each on its colour */
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+        gap: 12px;
+      }
+      .ktile {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        padding: 12px 14px;
+        border-radius: var(--glass-tile-radius, 22px);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* the tile in its colour, a touch lighter at the top – as a vertical blind's level */
+      .ktile.lit {
+        background:
+          radial-gradient(140% 60% at 20% 0%, color-mix(in srgb, #fff 10%, transparent), transparent 70%),
+          linear-gradient(170deg, color-mix(in srgb, var(--on) 92%, #fff 8%), var(--on));
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .khead {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .khead ha-icon {
+        --mdc-icon-size: 16px;
+      }
+      .kval {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ksub {
+        margin-top: auto;
+        padding-top: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* bars: where it went – the name, a bar of its share, the value */
+      .bars {
+        display: grid;
+        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content auto;
+        align-items: center;
+        gap: 12px 16px;
+      }
+      .brow {
+        display: contents;
+        cursor: pointer;
+      }
+      .bname {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .bname ha-icon {
+        --mdc-icon-size: 16px;
+      }
+      .btrack {
+        position: relative;
+        height: var(--glass-bar-height, 10px);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .btrack.mat-flat {
+        background: color-mix(in srgb, var(--g-text, currentColor) 12%, transparent);
+      }
+      .btrack i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        border-radius: inherit;
+        background: var(--bar, var(--glass-accent, #0a84ff));
+        transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .bval,
+      .bsub {
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .bsub {
+        font-weight: 500;
+        color: var(--g-text-2);
+        min-width: 52px;
+      }
+      /* the rest: quieter, its bar in the text colour */
+      .brow.other .bname {
+        font-weight: 500;
+        color: var(--g-text-2);
+      }
+      .brow.other .btrack i {
+        background: var(--bar, color-mix(in srgb, var(--g-text, #fff) 70%, transparent));
+      }
+      /* figures inline: a row each, the name left and the value right, a hairline between */
+      .figures.inline {
+        gap: 0 22px;
+      }
+      .figures.inline .fig {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 0;
+        border-top: 1px solid color-mix(in srgb, var(--g-text, #fff) 12%, transparent);
+      }
+      /* a big value never cut: the name gives way (wraps), and the value gets smaller in a narrow row */
+      .figures.inline .fig {
+        container-type: inline-size;
+      }
+      .figures.inline .fname {
+        font-size: 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .figures.inline .fval {
+        flex-shrink: 0;
+        overflow: visible;
+        font-size: clamp(11px, 8.6cqi, 14px);
+      }
+      /* the ring over them: a share, its value and name inside */
+      .ring {
+        position: relative;
+        width: var(--glass-ring-size, 116px);
+        aspect-ratio: 1;
+        margin: 0 auto 12px;
+      }
+      .ring svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .ring circle {
+        fill: none;
+        stroke-width: 9;
+        stroke-linecap: round;
+      }
+      .rtrack {
+        stroke: color-mix(in srgb, var(--g-text, currentColor) 14%, transparent);
+      }
+      .rfill {
+        stroke: var(--ring, var(--glass-accent, #ff9f0a));
+        transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      :host([no-grow]) :is(.btrack i, .rfill) {
+        transition: none;
+      }
+      .rtext {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .rval {
+        font-size: calc(var(--glass-ring-size, 116px) * 0.19);
+        line-height: 1.1;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .rname {
+        max-width: 62%;
+        font-size: max(10px, calc(var(--glass-ring-size, 116px) * 0.095));
+        line-height: 1.15;
+        font-weight: 500;
+        color: var(--g-text-2);
+      }
       /* the graph under them: edge to edge, fading out at the sides (as on the thermostat) */
       .graph {
         position: relative;
@@ -942,6 +1355,18 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
           0 1px 2px rgba(0, 0, 0, 0.1),
           0 4px 12px rgba(0, 0, 0, 0.12) !important;
         border: 0 !important;
+      }
+      /* Apple Home: figures, bars and the ring in the tile's text colours, as its pills */
+      :host([control-glass="home"]) :is(.figures, .bars, .ring) {
+        --g-text: var(--glass-home-text, #1c1c1e);
+        --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+        color: var(--g-text);
+        text-shadow: none;
+      }
+      /* the tiles' own colour under white text */
+      .ktile {
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
       }
       /* Apple Home: same chip, only the colours change (see core/styles.ts) */
       :host([control-glass="home"]) .chip {

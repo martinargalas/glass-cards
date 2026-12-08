@@ -171,7 +171,7 @@ While a recording plays, swipe the picture left for the one before it (older) or
 - `layout` – `auto` (by the card's width), `side` (recordings on the left) or `stacked` (picture on top, as on a phone).
 - `list_width` – the recordings' column beside the picture, default as a dashboard's side column: `minmax(320px, 0.36fr)`.
 - `list_columns` – thumbnails in a row; default as many as fit.
-- `height` – `fill` reaches down to the dock or the screen's bottom; or any CSS height such as `640px`. The recordings fill it and scroll. Empty: as tall as the picture.
+- `height` – `fill` reaches down to the dock or the screen's bottom; or any CSS height such as `640px`. The recordings fill it and scroll. With `fill` or `100%` (a cell's or a pop-up's whole height) the picture beside the recordings grows into the room too. Empty: as tall as the picture. With `glass: none` the recordings and the picture side by side reach the card's edges.
 - `aspect_ratio` (`16/9`, `4/3`, `1/1`, `9/16` for a doorbell) and `fit` (`cover` crops the edges, `contain` shows the whole picture).
 - `badge_position` – the corner for **Live** and a recording's time: `top-left`, `top-right`, `bottom-left`, `bottom-right`.
 - `sticky: false` – on a phone, lets the picture scroll away with the recordings.

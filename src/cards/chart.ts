@@ -8,6 +8,7 @@ import { chartSpec } from "../editor/specs";
 import { onSelected } from "../core/select";
 import { partsCss } from "../core/parts";
 import { cssColor } from "../core/colors";
+import { reducedMotion } from "../core/motion";
 import { CHART_PARTS } from "../core/card-parts";
 import type { FontSpec } from "../core/typography";
 import { periodEnd, periodGroup, periodStart, readPeriod, usesHelpers, type Period, type PeriodKind, type PeriodSource } from "../core/period";
@@ -49,9 +50,11 @@ import { periodEnd, periodGroup, periodStart, readPeriod, usesHelpers, type Peri
  *   height: 214          # px
  *   values: true         # value labels on the left;  time: false – time labels under the chart
  *   grid: false          # horizontal lines at the values
- *   column_width: 62     # % of a column's slot;  radius: 5 – px, the columns' round ends
+ *   column_width: 62     # % of a column's slot (default 62, a month's 31 days 86);  radius: 5 – px, the columns' round ends
  *   gradient: true       # to a lighter shade;  glow: true – a soft glow around the columns
  *   zero_line: true      # a line at zero
+ *   legend: true         # the series' names over the chart, each with its colour's dot
+ *   animate: false       # the columns don't grow in (they do as it opens and as another period comes)
  */
 interface ChartConfig extends BaseCardConfig, PeriodSource {
   card: BaseCardConfig;
@@ -67,6 +70,9 @@ interface ChartConfig extends BaseCardConfig, PeriodSource {
   gradient?: boolean;
   glow?: boolean;
   zero_line?: boolean;
+  legend?: boolean;
+  /** the columns grow in (default true) */
+  animate?: boolean;
   day?: Record<string, unknown>;
   week?: Record<string, unknown>;
   month?: Record<string, unknown>;
@@ -90,7 +96,9 @@ function span(p: Period, now = new Date()) {
   const end = periodEnd(p, now);
   const days = Math.round((end.getTime() - start.getTime()) / 864e5);
   const startOf: Record<PeriodKind, string> = { day: "day", week: "isoWeek", month: "month", year: "year" };
-  const out: Record<string, unknown> = { graph_span: `${days}d`, span: { start: startOf[p.kind] } };
+  // the axis exactly the period: apexcharts pads a column chart's time axis by columns of its own
+  // reckoning (a month's first days crowded into the middle, its columns thin)
+  const out: Record<string, unknown> = { graph_span: `${days}d`, span: { start: startOf[p.kind] }, apex_config: { xaxis: { min: start.getTime(), max: end.getTime() } } };
   if (p.offset < 0) {
     const back = periodStart({ ...p, offset: 0 }, now).getTime() - start.getTime();
     (out.span as Record<string, string>).offset = `-${Math.round(back / 36e5)}h`;
@@ -107,7 +115,7 @@ const GRAIN: Record<PeriodKind, [string, string, string]> = {
 };
 
 /** The series' grain and the tooltip's format for the kind, where the config has none. */
-function grain(cfg: Record<string, unknown>, kind: PeriodKind): Record<string, unknown> {
+function grain(cfg: Record<string, unknown>, kind: PeriodKind, p?: Period): Record<string, unknown> {
   const [duration, period, format] = GRAIN[kind];
   const series = Array.isArray(cfg.series)
     ? cfg.series.map((x) => {
@@ -117,6 +125,25 @@ function grain(cfg: Record<string, unknown>, kind: PeriodKind): Record<string, u
         return x;
       })
     : cfg.series;
+  // columns: apexcharts sizes them (and pads the axis) by the time their data spans – a month's first
+  // days only, crowded in the middle and thin. A line with no values at the period's two ends (unseen,
+  // not in the legend or the tooltip) makes it reckon with the whole period.
+  if (p && Array.isArray(series) && series.length && series.every((x) => isMap(x) && x.type === "column")) {
+    const a = periodStart(p).getTime();
+    const b = periodEnd(p).getTime();
+    const first = series[0] as Record<string, unknown>;
+    series.push({
+      entity: first.entity,
+      name: "glassspan",
+      type: "line",
+      color: "#00000000",
+      stroke_width: 0,
+      data_generator: `return [[${a}, null], [${b}, null]];`,
+      show: { in_legend: false, legend_value: false, in_header: false },
+    });
+    const real = series.map((_, i) => i).slice(0, -1);
+    cfg = merge(cfg, { apex_config: { tooltip: { enabledOnSeries: real } } });
+  }
   return merge({ ...cfg, series }, { apex_config: merge({ tooltip: { x: { format } } }, isMap(cfg.apex_config) ? cfg.apex_config : {}) });
 }
 
@@ -133,7 +160,7 @@ const hex = (c: number[]) => `#${c.map((v) => Math.round(v).toString(16).padStar
 const lighter = (c: number[]) => hex(c.map((v) => v + (255 - v) * 0.25));
 
 /** The glass look as apexcharts settings, under the chart's own. */
-function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLElement): Record<string, unknown> {
+function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLElement, kind?: PeriodKind): Record<string, unknown> {
   // HA's colour names (light-blue, primary…) as the other cards take them; apexcharts wants a plain colour
   const base = rgb(cssColor(c.color) ?? "var(--glass-chart-color, #ff9f0a)", host) ?? [255, 159, 10];
   const series = (Array.isArray(cfg.series) ? cfg.series : []).map((x) => {
@@ -148,6 +175,11 @@ function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLEleme
     chart: {
       background: "transparent",
       toolbar: { show: false },
+      // the columns grow in as it opens and as another period comes (animate: false – still)
+      animations:
+        c.animate === false || reducedMotion()
+          ? { enabled: false }
+          : { enabled: true, easing: "easeout", speed: 700, animateGradually: { enabled: true, delay: 25 }, dynamicAnimation: { enabled: true, speed: 450 } },
       ...(c.height ? { height: Number(c.height) } : {}),
       dropShadow: { enabled: c.glow !== false, top: 0, left: 0, blur: 4, color: hex(colors[0] ?? base), opacity: 0.2 },
       // the line at zero reaches the outer columns' edges (apex ends it where the plot ends)
@@ -162,10 +194,12 @@ function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLEleme
     ...(c.values === false ? { yaxis: { labels: { show: false } } } : {}),
     // lines at the values: as faint as the zero line (their colour from CSS)
     grid: c.grid ? { show: true, strokeDashArray: 0, xaxis: { lines: { show: false } }, yaxis: { lines: { show: true } } } : { show: false },
-    legend: { show: false },
+    legend: c.legend
+      ? { show: true, showForSingleSeries: true, position: "top", horizontalAlign: "left", fontSize: "12px", fontWeight: 600, offsetY: 0, markers: { size: 5, shape: "circle", strokeWidth: 0 }, itemMargin: { horizontal: 8, vertical: 0 } }
+      : { show: false },
     tooltip: { enabled: true, shared: true, followCursor: true },
     ...(columns ? { stroke: { width: 0 } } : {}),
-    plotOptions: { bar: { borderRadius: Number(c.radius ?? 5), borderRadiusApplication: "end", columnWidth: `${Number(c.column_width ?? 62)}%`, borderRadiusWhenStacked: "all" } },
+    plotOptions: { bar: { borderRadius: Number(c.radius ?? 5), borderRadiusApplication: "end", columnWidth: `${Number(c.column_width ?? (kind === "month" ? 86 : 62))}%`, borderRadiusWhenStacked: "all" } },
     ...(zero ? { annotations: { yaxis: [{ y: 0, borderColor: "transparent", borderWidth: 1, strokeDashArray: 0 }] } } : {}),
   };
   return merge({ header: { show: false }, series }, { ...cfg, series, apex_config: merge(apex, isMap(cfg.apex_config) ? cfg.apex_config : {}) });
@@ -198,9 +232,12 @@ const ZERO_EVAL = "EVAL:(chart) => window.glassChartZeroLine && window.glassChar
 /** Inside apexcharts' shadow root: no card, the glass font and text colours (currentColor is the
  *  text around the chart), the zero line, a glass tooltip. */
 const APEX_CSS = `
+.apexcharts-legend-series[seriesname="glassspan"] { display: none !important; }
 ha-card { background: none !important; border: 0 !important; box-shadow: none !important; color: inherit !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .apexcharts-text, .apexcharts-tooltip, .apexcharts-tooltip-title { font-family: var(--g-font) !important; }
+.apexcharts-legend-text { color: inherit !important; font-family: var(--g-font) !important; }
+.apexcharts-legend { padding: 0 0 4px !important; }
 .apexcharts-xaxis-label, .apexcharts-yaxis-label { fill: currentColor !important; color: color-mix(in srgb, currentColor 62%, transparent); }
 .apexcharts-yaxis-annotations line { stroke: color-mix(in srgb, currentColor 28%, transparent) !important; }
 .apexcharts-gridline { stroke: color-mix(in srgb, currentColor 12%, transparent) !important; }
@@ -291,8 +328,8 @@ class GlassChart extends GlassElement<ChartConfig> {
     if (key !== this._key || !this._card) {
       this._key = key;
       const own = p ? c[p.kind] : undefined;
-      let cfg = p ? grain(merge(merge(c.card, span(p)), isMap(own) ? own : {}), p.kind) : { ...c.card };
-      if (c.look !== "apex") cfg = glassLook(cfg, c, this);
+      let cfg = p ? grain(merge(merge(c.card, span(p)), isMap(own) ? own : {}), p.kind, p) : { ...c.card };
+      if (c.look !== "apex") cfg = glassLook(cfg, c, this, p?.kind);
       this._card = createCard(cfg as BaseCardConfig, this._hass);
       this._style(this._card);
     }
@@ -336,6 +373,10 @@ class GlassChart extends GlassElement<ChartConfig> {
     css`
       :host {
         display: block;
+      }
+      /* Apple Home glass around it: the axis labels in its text colour (dark by day), as the pills' */
+      :host([control-glass="home"]) {
+        color: var(--glass-home-text, #1c1c1e);
       }
       .missing {
         padding: 16px;

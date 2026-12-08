@@ -61,6 +61,43 @@ export async function fetchHistory(hass: HomeAssistant, ids: string[], hours: nu
 }
 
 /**
+ * One attribute's past (a climate's current_temperature, say): the recorder's states with
+ * their attributes – cached as fetchHistory, under "entity#attribute".
+ */
+export async function fetchAttrHistory(hass: HomeAssistant, id: string, attr: string, hours: number): Promise<Point[]> {
+  const now = Date.now();
+  const key = `${id}#${attr}|${hours}`;
+  const hit = cache.get(key);
+  if (!hit || now - hit.at > TTL) {
+    const req = hass
+      .callWS<Record<string, { s: string; a?: Record<string, unknown>; lu?: number; lc?: number }[]>>({
+        type: "history/history_during_period",
+        start_time: new Date(now - hours * 3600 * 1000).toISOString(),
+        entity_ids: [id],
+        minimal_response: false,
+        no_attributes: false,
+        significant_changes_only: false,
+      })
+      .catch(() => ({}) as Record<string, { s: string; a?: Record<string, unknown>; lu?: number; lc?: number }[]>);
+    cache.set(key, {
+      at: now,
+      data: req.then((res) => {
+        // an attribute missing in a row (minimal rows) holds the last one
+        let last = NaN;
+        return (res[id] ?? [])
+          .map((r) => {
+            const v = r.a && attr in r.a ? Number(r.a[attr]) : last;
+            last = v;
+            return { t: (r.lu ?? r.lc ?? 0) * 1000, v };
+          })
+          .filter((p) => p.t && Number.isFinite(p.v));
+      }),
+    });
+  }
+  return [...((await cache.get(key)?.data) ?? [])];
+}
+
+/**
  * Values at `n` even steps from `start` to `end`: each step the average of the
  * held state over its slice (a state lasts until the next one), then smoothed
  * by a moving average (`smooth` steps to each side) – a calm line like a sparkline, not every sensor jitter.

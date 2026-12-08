@@ -69,6 +69,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `show_animation` | boolean | Animation |
 | `show_modes` | boolean | Heating mode |
 | `show_settings` | boolean | Settings drawer |
+| `settings_open` | boolean | the settings drawer open to start |
 
 #### Look
 

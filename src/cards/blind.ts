@@ -451,7 +451,9 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   /** Where a position sent is taking the blind, while it is not there yet (the bar's target). */
   private _target(): number | undefined {
-    if (this._drag?.bar === "pos" || !this._motion()) return undefined;
+    // dragged: where the finger is shows as the target too – the fill stays where the blind (the desk) is
+    if (this._drag?.bar === "pos") return this._shown("pos");
+    if (!this._motion()) return undefined;
     return this._sent.get("pos")?.v;
   }
 
@@ -508,7 +510,9 @@ class GlassBlind extends GlassElement<BlindConfig> {
     const C = 2 * Math.PI * R;
     const down = (pos ?? 100) < 99;
     // how much of the bar is filled: a blind as far as it is down, a gate as far as it is open
-    const amount = gate ? (pos ?? 0) : 100 - (pos ?? 100);
+    // (dragged on the bar: the finger is the target, the fill stays where the blind is – it only goes there)
+    const at = this._drag?.bar === "pos" ? (this._value("pos") ?? pos) : pos;
+    const amount = gate ? (at ?? 0) : 100 - (at ?? 100);
     const lit = amount > 1;
     // on its way to a position set on the bar: that position, from the bar's start, uncoloured
     const target = this._target();
@@ -607,7 +611,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
         <div class="vbars ${showTilt ? "" : "solo"}">
           <div
             class="vbar pos ${gate ? "gate" : ""} ${showTilt ? "" : "solo"} ${vbarM ? vbarM.cls : ""} ${slider ? "" : "fixed"} ${this._drag?.bar === "pos" ? "drag" : ""}"
-            style="${vbarM ? `${vbarM.style};` : ""}--pct:${amount}"
+            style="${vbarM ? `${vbarM.style};` : ""}--pct:${amount};--tgt:${targetAmount ?? 0}"
             role=${slider ? "slider" : "group"}
             aria-orientation="vertical"
             aria-label=${tr("Position")}
@@ -617,6 +621,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
             @pointerup=${slider ? slide("pos") : nothing}
             @pointercancel=${slider ? slide("pos") : nothing}
           >
+            ${slider && targetAmount !== undefined ? html`<i class="vtarget"></i>` : nothing}
             <i class="vfill"></i>
             ${dets.map(
               (d) => html`<button
@@ -1490,8 +1495,20 @@ class GlassBlind extends GlassElement<BlindConfig> {
         transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
         pointer-events: none;
       }
+      /* where it is going (dragged, or sent and not there yet): from the bar's start to there, faint – the
+         fill follows the blind (the desk) to it */
+      .vtarget {
+        position: absolute;
+        inset: auto 0 0 0;
+        z-index: -1;
+        height: calc(var(--tgt, 0) * 1%);
+        background: color-mix(in srgb, var(--g-text, currentColor) 14%, transparent);
+        pointer-events: none;
+        animation: target-in 0.25s ease;
+      }
       /* the position: the blind coming down from the top (a gate fills from the bottom, as far as it is open) */
-      .vbar.pos:not(.gate) .vfill {
+      .vbar.pos:not(.gate) .vfill,
+      .vbar.pos:not(.gate) .vtarget {
         inset: 0 0 auto 0;
       }
       /* one bar alone (a desk, a roller blind): a whole capsule, round at both ends */

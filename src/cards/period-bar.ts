@@ -1,11 +1,12 @@
 import { tr } from "../i18n";
-import { css, html, nothing } from "lit";
+import { css, html, nothing, unsafeCSS } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { periodBarSpec } from "../editor/specs";
 import { control, liquidBar } from "../core/styles";
+import { divide, GOO_CSS, GOO_FILTER } from "../core/divide";
 import { haptic } from "../core/actions";
 import { language } from "../core/settings";
 import { PERIOD_PARTS } from "../core/card-parts";
@@ -36,7 +37,11 @@ import { kindName, periodGroup, periodLabel, readPeriod, usesHelpers, writePerio
  *   current_entity: input_boolean.switch_current  # optional: on with "now", off with ‹ ›
  *   now_label: Aktuálně
  *   compact: true          # phones: smaller controls
+ *   center: true           # ‹ the period › in the middle of the pop-up header it sits in (else its own),
+ *                          #   "now" and the kinds at the right end
  *   spread: true           # "now" at the left edge, the kind at the right, ‹ the period › centred between
+ *   accent: true           # "now", ‹ › and the kind in the dashboard's accent colour, white text
+ *   segmented: true        # the kinds side by side (Day | Week | Month), the current one lit – no drop-down
  *   parts: [now]           # only some of it: now | nav | kind (e.g. "now" in a pop-up header,
  *                          #   ‹ › and the kind in a second bar under it); default all
  */
@@ -55,7 +60,16 @@ interface PeriodBarConfig extends BaseCardConfig, PeriodSource {
   now_label?: string;
   compact?: boolean;
   spread?: boolean;
+  center?: boolean;
   parts?: ("now" | "nav" | "kind")[];
+  /** the kinds side by side, the current one lit, instead of the drop-down (a few of them: day / week / month) */
+  segmented?: boolean;
+  /** "now", the arrows and the kind in the accent colour (the dock's), a touch lighter at the top */
+  accent?: boolean;
+  /** segmented: the light divides into the kind picked (default on) */
+  animate_kind?: boolean;
+  /** the drop-down pops in (default on) */
+  animate_menu?: boolean;
 }
 
 const hasColor = (v?: string) => !!v && v !== "none";
@@ -103,7 +117,47 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
     this.toggleAttribute("compact", !!this._config?.compact);
+    this.toggleAttribute("no-menu-anim", this._config?.animate_menu === false);
+    if (this._config?.center) this._centre();
+    // segmented: the lit kind moves to another one as a cell divides (as the dock's highlight)
+    const segs = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".seg") ?? [])];
+    const at = segs.findIndex((b) => b.classList.contains("on"));
+    const was = this._segAt;
+    this._segAt = at;
+    if (was !== undefined && was >= 0 && at >= 0 && was !== at && segs[was] && this._config?.animate_kind !== false) divide(segs[at].parentElement!, segs[was], segs[at]);
   }
+
+  /** center: the middle group shifted so it sits in the middle of the pop-up header around it (its bar's
+   *  box, beside the title and the ×), as far as the room beside it lets it. */
+  private _centre = () => {
+    const mid = this.shadowRoot?.querySelector<HTMLElement>(".bar.center > .mid");
+    const end = this.shadowRoot?.querySelector<HTMLElement>(".bar.center > .end");
+    if (!mid) return;
+    let n: Node | null = this;
+    let head: Element | undefined;
+    for (let i = 0; n && i < 8; i++) {
+      n = n.parentNode instanceof ShadowRoot ? n.parentNode.host : n.parentNode;
+      if (n instanceof HTMLElement && n.localName === "glass-popup-header") head = n;
+    }
+    const box = (head?.shadowRoot?.querySelector(".bar")?.parentElement ?? head ?? this).getBoundingClientRect();
+    const own = this.getBoundingClientRect();
+    mid.style.transform = "";
+    const m = mid.getBoundingClientRect();
+    const want = box.left + box.width / 2 - (m.left + m.width / 2);
+    const right = (end?.getBoundingClientRect().left ?? own.right) - 8 - m.right;
+    const left = own.left - m.left;
+    mid.style.transform = `translateX(${Math.max(left, Math.min(right, want))}px)`;
+  };
+
+  private _ro?: ResizeObserver;
+  override firstUpdated() {
+    this._ro?.disconnect();
+    this._ro = new ResizeObserver(() => this._config?.center && this._centre());
+    this._ro.observe(this);
+  }
+
+  /** Which kind was lit (segmented), to divide from. */
+  private _segAt?: number;
 
   protected watchedEntities(c: PeriodBarConfig) {
     return [c.offset_entity, c.select_entity, c.label_entity, c.current_entity].filter(Boolean) as string[];
@@ -122,6 +176,8 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._ro?.disconnect();
+    this._ro = undefined;
     this._unsub?.();
     this._unsub = undefined;
     this._toggle(false);
@@ -197,28 +253,55 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     const btn = part(c.buttons_glass, c.buttons_color, "dark");
     const nowMat = atNow ? btn : part(c.now_glass, c.now_color, "home");
     this._btn = btn;
-    return html`<div class="bar lbar ${bar.cls || "control"} ${c.spread ? "spread" : ""}" style=${bar.style}>
-        ${c.spread ? nothing : gap}
-        ${has("now")
-          ? html`<button class="now ${atNow ? "on" : ""} ${nowMat.cls}" style=${nowMat.style} aria-label=${c.now_label ?? (tr("Now"))} @click=${() => this._now()}>
-              <span class="now-text">${c.now_label ?? (tr("Now"))}</span><ha-icon class="now-icon" icon="mdi:calendar-today"></ha-icon>
-            </button>`
-          : nothing}
-        ${c.spread ? gap : nothing}
-        ${has("nav") ? this._nav(value, min, atNow, label, cs) : nothing}
-        ${c.spread ? gap : nothing}
-        ${options.length > 1 && has("kind")
-          ? html`<button
-              class="drop ${this._open ? "open" : ""} ${btn.cls}"
-              style=${btn.style}
-              aria-label=${tr("Choose period")}
-              aria-haspopup="listbox"
-              aria-expanded=${this._open ? "true" : "false"}
-              @click=${() => this._toggle()}
-            >
-              <span>${options.find(([id]) => id === current)?.[1] ?? current}</span><ha-icon icon="mdi:chevron-down"></ha-icon>
-            </button>`
-          : nothing}
+    // the kinds alone, side by side: as wide as they are, no room before them
+    const segOnly = !!c.segmented && !has("now") && !has("nav");
+    // its own width (no container query: nothing in it changes with the width)
+    this.toggleAttribute("seg-only", segOnly);
+    this.toggleAttribute("accent", !!c.accent);
+    const nowPart = html`<button class="now ${atNow ? "on" : ""} ${nowMat.cls}" style=${nowMat.style} aria-label=${c.now_label ?? tr("Now")} @click=${() => this._now()}>
+      <span class="now-text">${c.now_label ?? tr("Now")}</span><ha-icon class="now-icon" icon="mdi:calendar-today"></ha-icon>
+    </button>`;
+    // segmented: the kinds in a track of their own, the lit one moving as a cell divides
+    const kindPart =
+      options.length > 1 && c.segmented
+        ? html`<div class="segs">
+            <div class="goo"><i class="pill"></i><i class="drop"></i></div>
+            ${GOO_FILTER}
+            ${options.map(
+              ([o, name]) =>
+                html`<button class="seg ${o === current ? `on ${btn.cls}` : ""}" style=${o === current ? btn.style : ""} aria-pressed=${o === current ? "true" : "false"} @click=${() => this._pick(o)}>
+                  ${name}
+                </button>`,
+            )}
+          </div>`
+        : options.length > 1
+        ? html`<button
+            class="drop ${this._open ? "open" : ""} ${btn.cls}"
+            style=${btn.style}
+            aria-label=${tr("Choose period")}
+            aria-haspopup="listbox"
+            aria-expanded=${this._open ? "true" : "false"}
+            @click=${() => this._toggle()}
+          >
+            <span>${options.find(([id]) => id === current)?.[1] ?? current}</span><ha-icon icon="mdi:chevron-down"></ha-icon>
+          </button>`
+        : nothing;
+    // the parts in the order `parts` gives (default: now, ‹ period ›, kind – right-aligned)
+    const order = parts.filter((x, i) => (x === "now" || x === "nav" || x === "kind") && parts.indexOf(x) === i) as ("now" | "nav" | "kind")[];
+    const pieces = order.map((x) => (x === "now" ? nowPart : x === "nav" ? this._nav(value, min, atNow, label, cs) : kindPart));
+    // kinds first: they stand at the start, the rest at the end
+    const kindsFirst = order[0] === "kind" && order.length > 1 && !c.spread;
+    const centred = !!c.center && !c.spread;
+    return html`<div class="bar lbar ${bar.cls || "control"} ${c.spread ? "spread" : ""} ${centred ? "center" : ""} ${segOnly ? "seg-only" : ""}" style=${bar.style}>
+        ${centred
+          ? html`<span class="mid">${has("nav") ? this._nav(value, min, atNow, label, cs) : nothing}</span>${has("now") || has("kind")
+              ? html`<span class="end">${order.filter((x) => x !== "nav").map((x) => (x === "now" ? nowPart : kindPart))}</span>`
+              : nothing}`
+          : kindsFirst
+          ? html`${pieces[0]}${gap}${pieces.slice(1)}`
+          : c.spread
+          ? pieces.map((x, i) => html`${i ? gap : nothing}${x}`)
+          : html`${segOnly ? nothing : gap}${pieces}`}
       </div>
       ${this._menu(options, current)}`;
   }
@@ -256,6 +339,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     GlassElement.styles,
     control,
     liquidBar,
+    unsafeCSS(GOO_CSS),
     css`
       :host {
         display: block;
@@ -436,6 +520,127 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
       }
+      /* accent: the buttons in the dashboard's accent, a touch lighter at the top (as a coloured tile) */
+      :host([accent]) .nav.nav,
+      :host([accent]) .drop.drop,
+      :host([accent]) .seg.on {
+        color: #fff;
+        opacity: 1;
+        background:
+          radial-gradient(140% 60% at 20% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 70%),
+          linear-gradient(170deg, color-mix(in srgb, var(--glass-accent, #7c8cf0) 84%, #fff 16%), var(--glass-accent, #7c8cf0));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 8px color-mix(in srgb, var(--glass-accent, #7c8cf0) 28%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      :host([accent]) .nav.nav:disabled {
+        opacity: 0.35;
+        box-shadow: none;
+      }
+      /* "now": not filled as the arrows – a ring of the accent, its name in it. While it is now, only a
+         faint ring (nothing to go back to); another period shown, the ring strong, with a glow */
+      :host([accent]) .now.now {
+        color: var(--glass-accent, #7c8cf0);
+        opacity: 1;
+        background: transparent;
+        box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--glass-accent, #7c8cf0) 30%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        transition:
+          box-shadow 0.3s ease,
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+      :host([accent]) .now.now.on {
+        color: color-mix(in srgb, var(--glass-accent, #7c8cf0) 55%, transparent);
+      }
+      :host([accent]) .now.now:not(.on) {
+        background: color-mix(in srgb, var(--glass-accent, #7c8cf0) 10%, transparent);
+        box-shadow:
+          inset 0 0 0 2px var(--glass-accent, #7c8cf0),
+          0 0 14px color-mix(in srgb, var(--glass-accent, #7c8cf0) 35%, transparent);
+      }
+      /* segmented alone: the bar as wide as its kinds */
+      .bar.seg-only {
+        display: inline-flex;
+        gap: 2px;
+      }
+      :host([seg-only]) {
+        container-type: normal;
+        display: inline-block;
+      }
+      /* segmented: the kinds side by side, the current one a button of its own */
+      .seg {
+        flex: none;
+        height: var(--btn);
+        padding: 0 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: inherit;
+        opacity: 0.62;
+        transition: opacity 0.2s ease;
+      }
+      .seg.on {
+        opacity: 1;
+      }
+      /* center: the middle group in the middle (shifted by _centre), the kinds at the end */
+      .bar.center {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+      .bar.center > .mid {
+        justify-self: center;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      /* the period's name a fixed width: the arrows and "now" stay put whatever it says */
+      .bar.center > .mid .label {
+        flex: none;
+        width: var(--glass-period-label-width, 132px);
+        box-sizing: border-box;
+      }
+      .bar.center > .end {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: flex-end;
+      }
+      /* the kinds in a track of their own */
+      .segs {
+        position: relative;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background: color-mix(in srgb, currentColor 7%, transparent);
+      }
+      .segs .seg {
+        height: calc(var(--btn) - 2px);
+      }
+      .bar.seg-only .segs {
+        padding: 0;
+        background: none;
+      }
+      .seg {
+        position: relative;
+        z-index: 1;
+      }
+      /* dividing: the highlight is the goo's, the lit kind shows only its name */
+      .dividing .seg.on {
+        background: none !important;
+        box-shadow: none !important;
+      }
+      .seg.on:not(.mat) {
+        background: color-mix(in srgb, currentColor 13%, transparent);
+      }
+      .seg.mat {
+        border-radius: 999px;
+      }
       /* the kind of period, as a drop-down pill */
       /* fixed widths: switching day / month / year never moves the other controls */
       .drop {
@@ -480,6 +685,9 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
         backdrop-filter: blur(calc(24px * var(--glass-blur-scale, 1))) saturate(160%);
         animation: pb-in 0.18s ease-out;
         transform-origin: top right;
+      }
+      :host([no-menu-anim]) .menu {
+        animation: none;
       }
       @keyframes pb-in {
         from {

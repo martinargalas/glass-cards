@@ -38,6 +38,7 @@ import { surface } from "../core/styles";
  *   show_animation: false                     # no beams, breathing or spinning
  *   show_modes: false                         # no heating mode (off / presets)
  *   show_settings: false                      # no settings drawer (water mode, curve, service)
+ *   settings_open: true                       # the drawer open to start (a sidebar, where scrolling is fine)
  *
  *   modes_glass: flat        # the modes' track (core/materials); modes_color tints it
  *   active_glass: liquid     # the picked mode (default Apple Home's dark glass); active_color
@@ -86,6 +87,8 @@ interface HeatPumpConfig extends BaseCardConfig {
   show_animation?: boolean;
   show_modes?: boolean;
   show_settings?: boolean;
+  /** the settings drawer open to start */
+  settings_open?: boolean;
   modes_glass?: Material;
   modes_color?: string;
   active_glass?: Material;
@@ -97,6 +100,16 @@ interface HeatPumpConfig extends BaseCardConfig {
   dhw_color?: string;
   rod_color?: string;
   idle_color?: string;
+}
+
+/** The roles found among these entities (a device's), as `entities:` – for a card that opens this one (a thermostat's sidebar). */
+export function heatPumpRoles(ids: string[]): Partial<Record<Role, string>> {
+  const out: Partial<Record<Role, string>> = {};
+  for (const [role, domain, re] of FIND) {
+    const hit = ids.find((id) => id.startsWith(`${domain}.`) && re.test(id.slice(domain.length + 1)));
+    if (hit) out[role] = hit;
+  }
+  return out;
 }
 
 /** How each role is recognised among the device's entities (domain, end of the entity id). */
@@ -231,6 +244,10 @@ class GlassHeatPump extends GlassElement<HeatPumpConfig> {
 
   override setConfig(config: HeatPumpConfig) {
     super.setConfig(config);
+    if (config.settings_open && !this._openSet) {
+      this._openSet = true;
+      this._open = true;
+    }
   }
 
   protected override hassChanged() {
@@ -567,6 +584,7 @@ class GlassHeatPump extends GlassElement<HeatPumpConfig> {
    * (a rule in glass-panel for this card only).
    */
   private _open = false;
+  private _openSet = false;
   private _toggle = (e?: Event) => {
     e?.stopPropagation();
     this._open = !this._open;

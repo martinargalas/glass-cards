@@ -110,6 +110,15 @@ export function periodLabel(p: Period, lang: string, short = false, now = new Da
   return String(d.getFullYear());
 }
 
+/** The period by its relation to now – Today, This week, Last month… – else its label (Friday 12/4, Week 48). */
+export function periodName(p: Period, lang: string): string {
+  const now: Record<PeriodKind, string> = { day: "Today", week: "This week", month: "This month", year: "This year" };
+  const last: Record<PeriodKind, string> = { day: "Yesterday", week: "Last week", month: "Last month", year: "Last year" };
+  if (p.offset === 0) return tr(now[p.kind]);
+  if (p.offset === -1) return tr(last[p.kind]);
+  return periodLabel(p, lang);
+}
+
 /** The kind's name in the drop-down (without helpers; with them the input_select's options). */
 export function kindName(k: PeriodKind, lang: string): string {
   const en: Record<PeriodKind, string> = { day: "Day", week: "Week", month: "Month", year: "Year" };

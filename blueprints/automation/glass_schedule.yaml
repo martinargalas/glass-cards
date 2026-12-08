@@ -1,0 +1,83 @@
+blueprint:
+  name: Glass schedule
+  description: >-
+    Heats by the weekly schedule of the Glass schedule card (custom:glass-schedule): when a
+    block of the schedule starts, its mode (Comfort, Eco, Sleep, Away…) or its own temperature
+    goes to the thermostats, radiator valves or heat pump you pick – their preset when they have
+    one of that name, else the temperature. A change made by hand holds until the next block.
+
+
+    The schedule is a Home Assistant schedule helper; each block keeps its mode, temperature
+    and preset in its data. The card writes them – change the schedule there.
+  domain: automation
+  source_url: https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_schedule.yaml
+  input:
+    schedule_entity:
+      name: Schedule
+      description: The schedule helper the card writes (its blocks carry `mode`, `temperature` and `preset`).
+      selector:
+        entity:
+          filter:
+            - domain: schedule
+    targets:
+      name: Thermostats
+      description: What the schedule heats – radiator valves, a room's thermostat, the whole system's heat pump.
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: climate
+    use_presets:
+      name: Use the devices' presets
+      description: >-
+        When a device has a preset of the block's name (comfort, eco, sleep, away…), switch to it
+        instead of setting the temperature – its own temperature for that preset is kept.
+      default: true
+      selector:
+        boolean: {}
+
+mode: queued
+max: 5
+
+triggers:
+  - trigger: state
+    entity_id: !input schedule_entity
+  - trigger: homeassistant
+    event: start
+
+variables:
+  schedule_entity: !input schedule_entity
+  targets: !input targets
+  use_presets: !input use_presets
+  temperature: "{{ state_attr(schedule_entity, 'temperature') }}"
+  preset: "{{ state_attr(schedule_entity, 'preset') or '' }}"
+
+conditions:
+  - condition: template
+    value_template: "{{ is_state(schedule_entity, 'on') }}"
+
+actions:
+  - repeat:
+      for_each: "{{ targets }}"
+      sequence:
+        - choose:
+            - conditions:
+                - condition: template
+                  value_template: "{{ use_presets and preset != '' and preset in (state_attr(repeat.item, 'preset_modes') or []) }}"
+              sequence:
+                - action: climate.set_preset_mode
+                  target:
+                    entity_id: "{{ repeat.item }}"
+                  data:
+                    preset_mode: "{{ preset }}"
+                  continue_on_error: true
+            - conditions:
+                - condition: template
+                  value_template: "{{ temperature is number }}"
+              sequence:
+                - action: climate.set_temperature
+                  target:
+                    entity_id: "{{ repeat.item }}"
+                  data:
+                    temperature: "{{ temperature }}"
+                  continue_on_error: true

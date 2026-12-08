@@ -96,6 +96,20 @@ copied until you copy another.
 
 Pasting is one change: in Glass Studio **Undo** takes it back.
 
+## Animations
+
+A card that moves – digits rolling, rings growing, a knob sliding, blocks springing – has an
+**Animations** group in its Appearance: one switch for all of them (`animations: false` holds the
+card still, its CSS transitions too), and under it a switch for each of its own (`animate_…`, see
+the card's options). The system's *reduce motion* and Glass Studio's **Animations** switch hold
+every card still as well; Studio's **Glass** switch draws the preview without the WebGL glass.
+
+```yaml
+type: custom:glass-schedule
+animations: true
+animate_drag: false      # the blocks snap, no spring
+```
+
 ## Day and night
 
 Dashboard settings → **Appearance → Day and night**:
@@ -144,6 +158,7 @@ dark:
 | Steel waves | `glass:steel-waves-day` | `glass:steel-waves-night` |
 | Grey waves | `glass:grey-waves-day` | `glass:grey-waves-night` |
 | Pastel waves | `glass:pastel-waves-day` | `glass:pastel-waves-night` |
+| Warm room | `glass:room-brown-day` | `glass:room-brown-night` |
 
 The wallpaper is set by the glass dashboard and remembered by the browser, so a reload at night
 doesn't flash the day picture. Calm pictures work best: glass refracts what's behind it, and

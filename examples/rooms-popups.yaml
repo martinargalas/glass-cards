@@ -1,0 +1,4147 @@
+# The rooms demo's pop-ups (a hidden dashboard beside it).
+# Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
+title: Glass demo – rooms – pop-ups
+views:
+  - title: Tablet
+    path: tablet
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#heating"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:radiator
+            name: Climate
+            scrim: none
+            cards: []
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+            pages:
+              - name: Rooms
+                cards:
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 14
+                    padding: 0 6px
+                    height: 100%
+                    cards:
+                      - type: custom:glass-popup-header
+                        name: Climate
+                        icon: mdi:radiator
+                        view_layout:
+                          height: auto
+                          margin: 0 3.67px
+                      - type: custom:glass-panel
+                        glass: none
+                        layout: grid
+                        gap: 14
+                        padding: 0
+                        view_layout:
+                          grow: 1
+                          shrink: 1
+                          basis: 0px
+                          margin: 0 3.67px
+                        cards:
+                          - type: custom:glass-appliance
+                            entity: climate.heat_pump_heating
+                            kind: heat_pump
+                            name: Heat pump
+                            size: large
+                            show_state: true
+                            color: "#7c8cf0"
+                            view: tile
+                            button: sidebar
+                            image: glass:demo/device-viessmann-vitocal-200-s.webp
+                            image_scale: 0.95
+                            view_layout:
+                              span: 6
+                          - type: custom:glass-appliance
+                            entity: climate.living_room_ac
+                            kind: aircon
+                            name: Air conditioner
+                            size: large
+                            show_state: true
+                            color: "#5fb3a6"
+                            view: tile
+                            button: sidebar
+                            view_layout:
+                              span: 6
+                            image: glass:demo/device-midea-elite-indoor.webp
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_6
+                            temperature_entity: sensor.room_temperature_4
+                            name: Living room
+                            icon: mdi:sofa
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_5
+                            temperature_entity: sensor.room_temperature_4
+                            name: Kitchen
+                            icon: mdi:silverware-fork-knife
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator
+                            temperature_entity: sensor.room_temperature
+                            name: Office
+                            icon: mdi:chair-rolling
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_7
+                            temperature_entity: sensor.room_temperature_3
+                            name: Bedroom
+                            icon: mdi:bed-queen
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_4
+                            name: Kids' room
+                            icon: mdi:teddy-bear
+                            hours: 24
+                            temperature_entity: sensor.radiator_current_temperature_4
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_3
+                            temperature_entity: sensor.room_temperature_2
+                            name: Hallway
+                            icon: mdi:hanger
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: climate.radiator_2
+                            temperature_entity: sensor.radiator_current_temperature_2
+                            name: Toilet
+                            icon: mdi:toilet
+                            hours: 24
+                            layout: room
+                            view_layout:
+                              span: 4
+                        columns: 20
+                        scroll: false
+                        row_heights:
+                          - 1fr
+                          - 1fr
+              - name: Schedule
+                hash: "#schedule"
+                cards:
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 14
+                    padding: 0 6px
+                    height: 100%
+                    cards:
+                      - type: custom:glass-popup-header
+                        name: Climate
+                        icon: mdi:radiator
+                        view_layout:
+                          height: auto
+                          margin: 0 3.67px
+                      - type: custom:glass-panel
+                        glass: none
+                        layout: grid
+                        columns: 20
+                        scroll: false
+                        gap: 14
+                        padding: 0
+                        view_layout:
+                          grow: 1
+                          shrink: 1
+                          basis: 0px
+                          margin: 0 3.67px
+                        cards:
+                          - type: custom:glass-schedule
+                            view_layout:
+                              span: 20
+                        row_heights:
+                          - 1fr
+                auto_close: 0
+              - name: Air
+                hash: "#air"
+                cards:
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 14
+                    padding: 0 6px
+                    height: 100%
+                    cards:
+                      - type: custom:glass-popup-header
+                        name: Climate
+                        icon: mdi:radiator
+                        view_layout:
+                          height: auto
+                          margin: 0 3.67px
+                      - type: custom:glass-panel
+                        glass: none
+                        layout: grid
+                        columns: 20
+                        scroll: false
+                        gap: 14
+                        padding: 0
+                        view_layout:
+                          grow: 1
+                          shrink: 1
+                          basis: 0px
+                          margin: 0 3.67px
+                        cards:
+                          - type: custom:glass-air-quality
+                            entity: sensor.air_quality_index_air_quality_index
+                            pollutants:
+                              - sensor.air_quality_index_nitrogen_dioxide
+                              - sensor.air_quality_index_ozone
+                              - sensor.air_quality_index_pm10
+                              - sensor.air_quality_index_pm2_5
+                              - sensor.air_quality_index_sulphur_dioxide
+                            view_layout:
+                              span: 8
+                              row_span: 2
+                            layout: radial
+                            name: Outside air
+                          - type: custom:glass-graph
+                            hours: 24
+                            entities:
+                              - entity: sensor.living_room_pm2_5
+                              - entity: sensor.office_co2
+                                name: CO₂
+                              - entity: sensor.office_humidity
+                              - entity: sensor.office_voc
+                                name: VOC
+                            view_layout:
+                              span: 12
+                          - type: custom:glass-appliance
+                            entity: fan.bedroom_purifier
+                            name: Bedroom purifier
+                            size: large
+                            image: glass:demo/device-purifier.webp
+                            color: "#7c8cf0"
+                            value: sensor.bedroom_pm2_5
+                            show_state: true
+                            view: tile
+                            kind: purifier
+                            button: sidebar
+                            sidebar: lists
+                            switches:
+                              - entity: fan.bedroom_purifier
+                                name: Power
+                                icon: mdi:power
+                            pills:
+                              - name: Air quality
+                                icon: mdi:air-filter
+                              - name: Filter
+                                icon: mdi:air-filter
+                            numbers:
+                              - entity: fan.bedroom_purifier
+                                name: Speed
+                                icon: mdi:fan
+                            selects:
+                              - entity: fan.bedroom_purifier
+                                name: Mode
+                                icon: mdi:tune-variant
+                            view_layout:
+                              span: 6
+                            value_scale: air
+                          - type: custom:glass-appliance
+                            entity: fan.air_purifier
+                            name: Living room purifier
+                            size: large
+                            image: glass:demo/device-dyson-big-quiet.webp
+                            color: "#5fb3a6"
+                            value: sensor.living_room_pm2_5
+                            show_state: true
+                            view: tile
+                            kind: purifier
+                            button: sidebar
+                            sidebar: lists
+                            switches:
+                              - entity: fan.air_purifier
+                                name: Power
+                                icon: mdi:power
+                            pills:
+                              - name: Air quality
+                                icon: mdi:air-filter
+                              - name: Filter
+                                icon: mdi:air-filter
+                            numbers:
+                              - entity: fan.air_purifier
+                                name: Speed
+                                icon: mdi:fan
+                            selects:
+                              - entity: fan.air_purifier
+                                name: Mode
+                                icon: mdi:tune-variant
+                            view_layout:
+                              span: 6
+                            value_scale: air
+                          - type: custom:glass-clock-weather
+                            weather: weather.home
+                            variant: tile
+                            icon_style: realistic
+                            view_layout:
+                              span: 8
+                          - type: custom:glass-thermostat
+                            entity: sensor.office_co2
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: sensor.office_humidity
+                            layout: room
+                            view_layout:
+                              span: 4
+                          - type: custom:glass-thermostat
+                            entity: sensor.office_voc
+                            layout: room
+                            view_layout:
+                              span: 4
+                        row_heights:
+                          - 220px
+                          - 234px
+                          - 150px
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#lights"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:lightbulb-group
+            name: Lights
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Lights
+                icon: mdi:lightbulb-group
+                buttons:
+                  - name: All on
+                    icon: mdi:lightbulb-group
+                    tap_action:
+                      action: perform-action
+                      perform_action: homeassistant.turn_on
+                      target:
+                        entity_id:
+                          - light.living_room
+                          - light.kitchen
+                          - light.kitchen_led
+                          - light.hallway
+                          - switch.wall_switch
+                          - switch.wall_switch_2
+                          - switch.switch
+                          - switch.switch_switch1
+                          - switch.switch_switch2
+                          - light.hub_light
+                  - name: All off
+                    icon: mdi:lightbulb-group-off
+                    tap_action:
+                      action: perform-action
+                      perform_action: homeassistant.turn_off
+                      target:
+                        entity_id:
+                          - light.living_room
+                          - light.kitchen
+                          - light.kitchen_led
+                          - light.hallway
+                          - switch.wall_switch
+                          - switch.wall_switch_2
+                          - switch.switch
+                          - switch.switch_switch1
+                          - switch.switch_switch2
+                          - light.hub_light
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 22
+                padding: 0 6px
+                align: stretch
+                height: 100%
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    layout: column
+                    gap: 18
+                    padding: 22
+                    justify: space-between
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    cards:
+                      - type: custom:glass-status-bar
+                        layout: pills
+                        columns: 1
+                        items:
+                          - entity: automation.living_room_lights_by_daylight
+                            icon: mdi:brightness-auto
+                            name: Living room by daylight
+                            text: Off
+                            tap_action:
+                              action: perform-action
+                              perform_action: automation.toggle
+                              target:
+                                entity_id:
+                                  - automation.living_room_lights_by_daylight
+                                  - automation.living_room_ligts_luminance_day_on_bright
+                                  - automation.living_room_ligts_luminance_dusk_on
+                                  - automation.living_room_ligts_luminance_day_off
+                                  - automation.living_room_ligts_luminance_night_nightlight
+                                  - automation.living_room_ligts_luminance_night_off
+                                  - automation.living_room_lights_off_by_sensor
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.living_room_circadian
+                            icon: mdi:sun-clock-outline
+                            name: Living room – circadian
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.netflix_playing_living_room
+                            icon: mdi:television-play
+                            name: Living room during TV
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.turn_wled_kitchen_presence_on
+                            icon: mdi:account-arrow-right
+                            name: Counter by presence
+                            text: Off
+                            tap_action:
+                              action: perform-action
+                              perform_action: automation.toggle
+                              target:
+                                entity_id:
+                                  - automation.turn_wled_kitchen_presence_on
+                                  - automation.turn_wled_kitchen_presence_off
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.lights_kitchen_wled_water_temperature
+                            icon: mdi:water-thermometer-outline
+                            name: Counter – water temperature
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.hallway_night_light
+                            icon: mdi:weather-night
+                            name: Hallway – night light
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.toilet_light_by_motion
+                            icon: mdi:motion-sensor
+                            name: Toilet by motion
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.lights_bathroom
+                            icon: mdi:motion-sensor
+                            name: Bathroom by motion
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.kids_star_projector
+                            icon: mdi:clock-star-four-points-outline
+                            name: Projector on a timer
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.garden_lights_at_the_entrance
+                            icon: mdi:walk
+                            name: Garden by the entrance
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                        view_layout:
+                          grow: 1
+                        gap: 6
+                        styles:
+                          pill_height: 44px
+                        detail: last_triggered
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 16
+                    padding: 0
+                    view_layout:
+                      grow: 1
+                      basis: 0px
+                    cards:
+                      - type: custom:glass-panel
+                        glass: none
+                        layout: grid
+                        columns: 3
+                        gap: 16
+                        padding: 0
+                        view_layout:
+                          shrink: 0
+                          height: auto
+                        cards:
+                          - type: custom:glass-light
+                            name: Living room
+                            lights:
+                              - entity: light.living_room
+                                name: Sofa
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.living_room_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.living_room_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.living_room_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.living_room_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.living_room_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                          - type: custom:glass-light
+                            name: Kitchen
+                            lights:
+                              - entity: light.kitchen
+                                name: Bar
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.kitchen_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.kitchen_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.kitchen_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.kitchen_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.kitchen_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                              - entity: light.kitchen_led
+                                name: Counter LED
+                                presets: select.kitchen_led_preset
+                                preset_options:
+                                  - option: Upper light
+                                    name: Upper
+                                    icon: mdi:light-flood-up
+                                  - option: Lower light
+                                    name: Lower
+                                    icon: mdi:light-flood-down
+                                  - option: All lights
+                                    name: All
+                                    icon: mdi:led-strip-variant
+                          - type: custom:glass-light
+                            name: Hallway
+                            lights:
+                              - entity: light.hallway
+                                name: Ceiling
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.hallway_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.hallway_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.hallway_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.hallway_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.hallway_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                              - entity: light.hub_light
+                                name: Hub
+                                icon: mdi:lightbulb-night-outline
+                          - type: custom:glass-light
+                            name: Kids' room
+                            lights:
+                              - entity: input_boolean.star_projector
+                                name: Star projector
+                                icon: mdi:star-shooting-outline
+                          - type: custom:glass-light
+                            name: Bathroom
+                            lights:
+                              - entity: switch.switch
+                                entities:
+                                  - switch.switch
+                                  - switch.switch_switch1
+                                  - switch.switch_switch2
+                                name: Lights
+                                icon: mdi:ceiling-light
+                          - type: custom:glass-light
+                            name: Toilet
+                            lights:
+                              - entity: switch.wall_switch
+                                name: Ceiling
+                                icon: mdi:ceiling-light
+                          - type: custom:glass-light
+                            name: Laundry
+                            lights:
+                              - entity: switch.wall_switch_2
+                                name: Ceiling
+                                icon: mdi:ceiling-light
+                          - type: custom:glass-light
+                            name: Garden
+                            lights:
+                              - entity: light.garden_front
+                                name: Path lights
+                        equal_rows: false
+                        masonry: true
+                    justify: start
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#blinds"
+            width: 1120px
+            auto_close: 60
+            scrim: none
+            icon: mdi:blinds-horizontal
+            name: Blinds
+            cards:
+              - type: custom:glass-popup-header
+                name: Blinds
+                icon: mdi:blinds-horizontal
+                buttons:
+                  - name: All up
+                    icon: mdi:arrow-collapse-up
+                    confirm: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: cover.open_cover
+                      target:
+                        entity_id:
+                          - cover.office
+                          - cover.kids_room
+                          - cover.balcony
+                  - name: All down
+                    icon: mdi:arrow-collapse-down
+                    confirm: true
+                    tap_action:
+                      action: perform-action
+                      perform_action: cover.close_cover
+                      target:
+                        entity_id:
+                          - cover.office
+                          - cover.kids_room
+                          - cover.balcony
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 22
+                padding: 0 6px
+                align: stretch
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    gap: 10
+                    padding: 16
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    cards:
+                      - type: custom:glass-automation
+                        entity: automation.blinds_auto
+                        title: Blinds automation
+                        pause_for: input_select.blinds_auto_pause
+                        resume_at: input_datetime.blinds_auto_resume
+                        pause_until: input_datetime.blinds_auto_until
+                      - type: custom:glass-sun-shading
+                        sun: sun.sun
+                        light: sensor.sun_sensor_luminance
+                        shading: sensor.blinds_shading_level
+                        target_tilt: sensor.blinds_target_tilt
+                        horizon: 4
+                        azimuth_from: 195
+                        azimuth_to: 305
+                        azimuth_high_from: 215
+                        azimuth_high_to: 305
+                        azimuth_high_above: 20
+                      - type: custom:glass-value-grid
+                        title: Slat tilt
+                        columns:
+                          - name: Strong sun
+                            icon: mdi:white-balance-sunny
+                            months_from: input_number.blinds_summer_from
+                            months_to: input_number.blinds_summer_to
+                          - name: Weak sun
+                            icon: mdi:weather-sunny-off
+                        rows:
+                          - name: Min
+                            entities:
+                              - input_number.blinds_summer_min
+                              - input_number.blinds_winter_min
+                          - name: Mid
+                            entities:
+                              - input_number.blinds_summer_medium
+                              - input_number.blinds_winter_medium
+                          - name: Max
+                            entities:
+                              - input_number.blinds_summer_max
+                              - input_number.blinds_winter_max
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: grid
+                    columns: 3
+                    gap: 16
+                    padding: 0
+                    equal_rows: false
+                    view_layout:
+                      grow: 1
+                      basis: 0px
+                    cards:
+                      - type: custom:glass-blind
+                        entity: cover.office
+                        name: Office
+                        icon: mdi:desk
+                        pause: switch.office_blinds_user_switch
+                        pause_duration: 3600
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_office_min
+                          - name: Mid
+                            script: script.tilt_blinds_office_mid
+                          - name: Max
+                            script: script.tilt_blinds_office_max
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_office
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_office
+                        view_layout:
+                          align: start
+                      - type: custom:glass-blind
+                        entity: cover.kids_room
+                        name: Kids' room
+                        icon: mdi:teddy-bear
+                        pause: switch.kids_blinds_user_switch
+                        pause_duration: 3600
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_kids
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_kids
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_kids_min
+                          - name: Mid
+                            script: script.tilt_blinds_kids_mid
+                          - name: Max
+                            script: script.tilt_blinds_kids_max
+                        view_layout:
+                          align: start
+                      - type: custom:glass-blind
+                        entity: cover.balcony
+                        name: Bedroom
+                        icon: mdi:bed
+                        pause: switch.bedroom_blinds_user_switch
+                        pause_duration: 3600
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_bedroom
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_bedroom
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_bedroom_min
+                          - name: Mid
+                            script: script.tilt_blinds_bedroom_mid
+                          - name: Max
+                            script: script.tilt_blinds_bedroom_max
+                        view_layout:
+                          align: start
+                      - type: custom:glass-blind
+                        entity: cover.gate
+                        name: Gate
+                        view_layout:
+                          align: start
+                    align: start
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#cleaning"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:broom
+            name: Cleaning
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Cleaning
+                icon: mdi:broom
+                buttons:
+                  - name: Vacuum everywhere
+                    icon: mdi:robot-vacuum-variant
+                    tap_action:
+                      action: perform-action
+                      perform_action: vacuum.start
+                      target:
+                        entity_id: vacuum.vacuum
+                    confirm: true
+                  - name: Mop everywhere
+                    icon: mdi:water-outline
+                    tap_action:
+                      action: perform-action
+                      perform_action: vacuum.start
+                      target:
+                        entity_id: vacuum.mop
+                    confirm: true
+                  - name: Vacuum and mop
+                    icon: mdi:broom
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.turn_on
+                      target:
+                        entity_id: script.vacuum_and_mop
+                    confirm: true
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 22
+                padding: 0 6px
+                align: stretch
+                height: 100%
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    layout: column
+                    gap: 18
+                    padding: 22
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    cards:
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: vacuum.vacuum
+                        name: Vacuum
+                        icon: mdi:robot-vacuum-variant
+                        battery: sensor.vacuum_battery
+                        select: roomba
+                        progress: sensor.vacuum_mission_progress
+                        charging: sensor.vacuum_phase
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: vacuum.mop
+                        name: Mop
+                        icon: mdi:robot-vacuum
+                        battery: sensor.mop_battery
+                        select: braava
+                        progress: sensor.mop_mission_progress
+                        charging: sensor.mop_phase
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: lawn_mower.mower
+                        name: Mower
+                        icon: mdi:robot-mower
+                        progress: sensor.mower_progress
+                        battery: sensor.mower_battery
+                        charging: binary_sensor.mower_charging
+                        pause:
+                          action: perform-action
+                          perform_action: script.mower_pause
+                        resume:
+                          action: perform-action
+                          perform_action: script.mower_unpause
+                        nudge:
+                          up: button.mower_emergency_nudge_forward
+                          left: button.mower_emergency_nudge_left
+                          right: button.mower_emergency_nudge_right
+                          down: button.mower_emergency_nudge_back
+                        select: mower
+                        picked_first: true
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: sensor.washer_job_state
+                        name: Washing machine
+                        icon: mdi:washing-machine
+                        machine: sensor.washer_machine_state
+                        remaining: sensor.washer_remaining_time
+                        kind: washer
+                  - type: custom:glass-panel
+                    bar: true
+                    layout: column
+                    gap: 12
+                    padding: 14
+                    view_layout:
+                      grow: 1
+                      basis: 0px
+                    cards:
+                      - type: custom:glass-room-map
+                        entity: vacuum.vacuum
+                        map: image.vacuum_rooms_map
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                        options:
+                          - entity: select.vacuum_carpet_boost_select
+                            name: Suction
+                            icon: mdi:fan
+                            option_names:
+                              automatic: Automatic
+                              eco: Eco
+                              performance: Strong
+                          - entity: select.vacuum_cleaning_passes
+                            name: Passes
+                            icon: mdi:repeat
+                            option_names:
+                              Auto: Automatic
+                              One pass: Once
+                              Two passes: Twice
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: roomba
+                        view_layout:
+                          grow: 1
+                      - type: custom:glass-room-map
+                        entity: vacuum.mop
+                        map: image.mop_rooms_map
+                        room_names:
+                          Living room: Living room
+                          Hallway: Hallway
+                        options:
+                          - entity: select.mop_reusable_pad_wetness
+                            name: Water
+                            icon: mdi:water-outline
+                            option_names:
+                              "1": A little
+                              "2": Medium
+                              "3": A lot
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: braava
+                        view_layout:
+                          grow: 1
+                      - type: custom:glass-tabs
+                        group: cleaning_mower
+                        default: front
+                        tabs:
+                          - id: front
+                            name: Camera
+                            icon: mdi:cctv
+                          - id: zones
+                            name: Zones
+                            icon: mdi:map-marker-radius-outline
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                      - type: picture
+                        image: https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619
+                        view_layout:
+                          grow: 1
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                          - condition: select
+                            group: cleaning_mower
+                            id: front
+                      - type: custom:glass-room-map
+                        entity: lawn_mower.mower
+                        tracker: device_tracker.mower
+                        room_names:
+                          Area 3: Zone 3
+                          Area 5: Zone 5
+                        settings:
+                          angle: number.mower_cutting_path_angle
+                          height: number.mower_blade_height
+                          speed: number.mower_working_speed
+                          spacing: number.mower_path_spacing
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                          - condition: select
+                            group: cleaning_mower
+                            id: zones
+                        view_layout:
+                          grow: 1
+                        satellite: false
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#weather"
+            width: 1080px
+            auto_close: 60
+            icon: mdi:weather-partly-cloudy
+            name: Weather
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Weather
+                icon: mdi:weather-partly-cloudy
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 16
+                padding: 0
+                align: stretch
+                height: 100%
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    padding: 22
+                    cards:
+                      - type: custom:glass-clock-weather
+                        weather: weather.home
+                        show_clock: false
+                        show_date: false
+                        show_condition: true
+                        daily_forecast: 4
+                        hourly_forecast: 4
+                        details:
+                          - humidity
+                          - pressure
+                          - wind
+                          - apparent_temperature
+                          - cloud_coverage
+                          - precipitation
+                          - sunrise
+                          - sunset
+                        details_columns: 2
+                        tap_action:
+                          action: none
+                        dividers: true
+                        temperature_entity: sensor.heat_pump_outside_temperature
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 16
+                    padding: 0
+                    view_layout:
+                      grow: 1
+                    cards:
+                      - type: custom:glass-radar
+                        zoom: 7
+                        frames: 7
+                        height: fill
+                        style: rain
+                        styles:
+                          - rain
+                          - clouds
+                        view_layout:
+                          grow: 1
+                          basis: 0px
+                        forecast: 3
+                      - type: custom:glass-air-quality
+                        entity: sensor.air_quality_index_air_quality_index
+                        view_layout:
+                          shrink: 0
+                        pollutants:
+                          - sensor.air_quality_index_nitrogen_dioxide
+                          - sensor.air_quality_index_ozone
+                          - sensor.air_quality_index_pm10
+                          - sensor.air_quality_index_pm2_5
+                          - sensor.air_quality_index_sulphur_dioxide
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#media"
+            width: 1280px
+            auto_close: 120
+            icon: mdi:music-note
+            name: Music
+            scrim: none
+            header: false
+            cards:
+              - type: custom:glass-popup-header
+                name: Music
+                icon: mdi:music-note
+                search: true
+                search_placeholder: Search music
+                title_width: calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 16
+                padding: 0
+                align: stretch
+                height: 100%
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    padding: 22
+                    cards:
+                      - type: custom:glass-media
+                        entity: media_player.kitchen_speaker
+                        entities:
+                          - media_player.living_room_speaker
+                          - media_player.bathroom_speaker
+                          - media_player.office_speaker
+                        show: player
+                        library_from: media_player.youtube_music
+                        media_keys: true
+                  - type: custom:glass-media
+                    entity: media_player.kitchen_speaker
+                    entities:
+                      - media_player.living_room_speaker
+                      - media_player.bathroom_speaker
+                      - media_player.office_speaker
+                    show: library
+                    library_from: media_player.youtube_music
+                    music_assistant_token: demo
+                    music_assistant_url: http://music-assistant.demo.invalid:8095
+                    view_layout:
+                      grow: 1
+                      basis: 0px
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#energy"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:solar-power-variant
+            name: Energy
+            scrim: none
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 10
+                padding: 0 6px
+                height: 100%
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Energy
+                    icon: mdi:solar-power-variant
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-period-bar
+                        offset_entity: input_number.counter_graph
+                        select_entity: input_select.graph_day_month_year
+                        current_entity: input_boolean.switch_current
+                        now_label: Now
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: row
+                    gap: 22
+                    padding: 0
+                    align: stretch
+                    cards:
+                      - type: custom:glass-panel
+                        role: sidebar
+                        gap: 20
+                        padding: 18
+                        view_layout:
+                          grow: 0
+                          shrink: 0
+                          basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                        styles:
+                          --mod-card-background: transparent
+                          --mod-card-border: transparent
+                          --mod-card-shadow: transparent
+                          --mod-card-inset-shadow: transparent
+                          --mod-card-gradient-start: transparent
+                          --mod-card-gradient-mid: transparent
+                          --mod-card-gradient-end: transparent
+                          --text-color: "var(--glass-text, #fff)"
+                        cards:
+                          - type: custom:solar-arc-card
+                            arc:
+                              solar_production: sensor.pv_power
+                              house_consumption: sensor.house_consumption
+                              grid_power: sensor.active_power
+                              arc_title_show: false
+                              flow_style: laser
+                              flow_count_slow: 4
+                              flow_count_fast: 2
+                              style:
+                                arc_pill_bg_color: var(--glass-energy-pill, rgba(255,255,255,0.14))
+                                arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                                arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                                arc_home_color: "#ff9f0a"
+                                arc_sun_flow_color: "#febc2e"
+                                arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)"
+                            sankey:
+                              sankey_show: true
+                              sankey_title_show: false
+                              layout: horizontal
+                              sections:
+                                - entities:
+                                    - entity_id: sensor.grid_consumption
+                                      name: Grid
+                                      color: "#0084FF"
+                                      children:
+                                        - sensor.house_consumption
+                                    - entity_id: sensor.pv_power
+                                      name: Sun
+                                      color: "#febc2e"
+                                      children:
+                                        - sensor.house_consumption
+                                        - sensor.power_sell
+                                - entities:
+                                    - entity_id: sensor.house_consumption
+                                      name: House
+                                      color: "#ff9f0a"
+                                      children:
+                                        - sensor.house_consumption_1floor
+                                        - sensor.house_consumption_0floor
+                                        - sensor.house_consumption_rest
+                                        - sensor.consumption_inverter
+                                    - entity_id: sensor.power_sell
+                                      type: remaining_parent_state
+                                      name: Export
+                                      color: "#32D74B"
+                                - entities:
+                                    - entity_id: sensor.house_consumption_1floor
+                                      name: Phase 1
+                                      color: "#5AC8FA"
+                                    - entity_id: sensor.house_consumption_0floor
+                                      name: Phase 2
+                                      color: "#5AC8FA"
+                                    - entity_id: sensor.house_consumption_rest
+                                      name: Phase 3
+                                      color: "#5AC8FA"
+                                    - entity_id: sensor.consumption_inverter
+                                      name: Inverter
+                                      color: "#5AC8FA"
+                              style:
+                                sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))"
+                                sankey_text_color_secondary: var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))
+                              sankey_title_icon_show: false
+                            view_layout:
+                              shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }"
+                          - type: custom:glass-status-bar
+                            layout: figures
+                            columns: 3
+                            items:
+                              - name: Total
+                                entity: sensor.virtual_battery_contract
+                                unit: kWh
+                                secondary:
+                                  entity: sensor.electricity_cost_year
+                                  unit: USD
+                                tap_action:
+                                  action: none
+                              - name: Month
+                                entity: sensor.virtual_battery_month
+                                unit: kWh
+                                secondary:
+                                  entity: sensor.electricity_cost_month
+                                  unit: USD
+                                tap_action:
+                                  action: none
+                              - name: Today
+                                entity: sensor.energy_virtual_batery_day
+                                unit: kWh
+                                secondary:
+                                  entity: sensor.electricity_cost_day
+                                  unit: USD
+                                tap_action:
+                                  action: none
+                            graph:
+                              entity: sensor.energy_virtual_batery_day
+                              hours: 24
+                            styles:
+                              --glass-graph-height: 36px
+                        justify: start
+                      - type: custom:glass-panel
+                        layout: column
+                        gap: 10
+                        padding: 16
+                        cards:
+                          - type: custom:glass-status-bar
+                            layout: pills
+                            columns: 4
+                            items:
+                              - name: Export
+                                icon: mdi:transmission-tower-import
+                                icon_color: orange
+                                entity: sensor.electricity_statistics
+                                attribute: data.Production
+                                unit: kWh
+                                tap_action:
+                                  action: none
+                                hold_action:
+                                  action: none
+                                rules:
+                                  - when:
+                                      - entity: input_select.graph_day_month_year
+                                        state: Day
+                                      - entity: input_number.counter_graph
+                                        above: -1
+                                    entity: sensor.energy_buy_daily
+                                    attribute: null
+                              - name: Use
+                                icon: mdi:home-import-outline
+                                icon_color: orange
+                                entity: sensor.electricity_statistics
+                                attribute: data.Consumption
+                                unit: kWh
+                                tap_action:
+                                  action: none
+                                hold_action:
+                                  action: none
+                                rules:
+                                  - when:
+                                      - entity: input_select.graph_day_month_year
+                                        state: Day
+                                      - entity: input_number.counter_graph
+                                        above: -1
+                                    entity: sensor.energy_consumption_daily
+                                    attribute: null
+                              - name: Bought
+                                icon: mdi:transmission-tower-export
+                                icon_color: orange
+                                entity: sensor.electricity_statistics
+                                attribute: data.GridBuy
+                                unit: kWh
+                                tap_action:
+                                  action: none
+                                hold_action:
+                                  action: none
+                                rules:
+                                  - when:
+                                      - entity: input_select.graph_day_month_year
+                                        state: Day
+                                      - entity: input_number.counter_graph
+                                        above: -1
+                                    entity: sensor.energy_sell_daily
+                                    attribute: null
+                              - name: Solar
+                                icon: mdi:solar-power-variant-outline
+                                icon_color: orange
+                                entity: sensor.energy_generation_daily
+                                tap_action:
+                                  action: none
+                                hold_action:
+                                  action: none
+                                rules:
+                                  - when:
+                                      entity: input_select.graph_day_month_year
+                                      state: Month
+                                    entity: sensor.energy_generation_monthly
+                                  - when:
+                                      entity: input_select.graph_day_month_year
+                                      state: Year
+                                    entity: sensor.energy_generation_yearly
+                          - type: custom:glass-divider
+                            name: Solar and use
+                            icon: mdi:home-lightning-bolt-outline
+                            margin: 0
+                            line: false
+                          - type: custom:glass-chart
+                            offset_entity: input_number.counter_graph
+                            select_entity: input_select.graph_day_month_year
+                            card:
+                              type: custom:apexcharts-card
+                              stacked: true
+                              apex_config:
+                                chart:
+                                  type: area
+                            day:
+                              update_interval: 15m
+                              series:
+                                - entity: sensor.total_load
+                                  name: Use
+                                  unit: kW
+                                  transform: return -x
+                                  type: column
+                                  group_by:
+                                    func: diff
+                                    start_with_last: true
+                                  opacity: 0.5
+                                - entity: sensor.today_s_pv_generation
+                                  name: Solar
+                                  unit: kW
+                                  type: column
+                                  group_by:
+                                    func: diff
+                                    start_with_last: true
+                            month:
+                              update_interval: 1h
+                              series:
+                                - entity: sensor.pnd_data
+                                  name: Use
+                                  unit: kW
+                                  type: column
+                                  attribute: consumption
+                                  data_generator: |
+                                    return entity.attributes.pnddate.map((pnd, index) => {
+                                      return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
+                                    });
+                                  invert: true
+                                  group_by:
+                                    func: sum
+                                  opacity: 0.5
+                                - entity: sensor.pnd_data
+                                  name: Export
+                                  unit: kW
+                                  type: column
+                                  attribute: production
+                                  data_generator: |
+                                    return entity.attributes.pnddate.map((pnd, index) => {
+                                      return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                    });
+                                  group_by:
+                                    func: sum
+                            year:
+                              update_interval: 1h
+                              series:
+                                - entity: sensor.pnd_data
+                                  name: Use
+                                  unit: kW
+                                  type: column
+                                  attribute: consumption
+                                  data_generator: |
+                                    return entity.attributes.pnddate.map((pnd, index) => {
+                                      return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
+                                    });
+                                  invert: true
+                                  group_by:
+                                    func: sum
+                                  opacity: 0.5
+                                - entity: sensor.pnd_data
+                                  name: Export
+                                  unit: kW
+                                  type: column
+                                  attribute: production
+                                  data_generator: |
+                                    return entity.attributes.pnddate.map((pnd, index) => {
+                                      return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                    });
+                                  group_by:
+                                    func: sum
+                              apex_config:
+                                yaxis:
+                                  - labels:
+                                      show: false
+                                    axisBorder:
+                                      show: false
+                                    axisTicks:
+                                      show: false
+                            height: 214
+                          - type: custom:glass-divider
+                            name: Export to the grid
+                            icon: mdi:transmission-tower-import
+                            margin: 0
+                            line: false
+                          - type: custom:glass-chart
+                            offset_entity: input_number.counter_graph
+                            select_entity: input_select.graph_day_month_year
+                            card:
+                              type: custom:apexcharts-card
+                              apex_config:
+                                chart:
+                                  type: area
+                              yaxis:
+                                - decimals: 0
+                            day:
+                              series:
+                                - entity: sensor.active_power
+                                  transform: return x/1000
+                                  unit: kW
+                                  type: column
+                                  group_by:
+                                    duration: 15m
+                                    func: max
+                                  name: Export
+                              update_interval: 15m
+                            month:
+                              series:
+                                - entity: sensor.pnd_data
+                                  unit: kW
+                                  type: column
+                                  attribute: production
+                                  data_generator: |
+                                    return entity.attributes.pnddate.map((pnd, index) => {
+                                      return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                    });
+                                  group_by:
+                                    func: sum
+                                  name: Export
+                            year:
+                              series:
+                                - entity: sensor.total_energy_buy
+                                  unit: kWh
+                                  type: column
+                                  group_by:
+                                    func: diff
+                                    start_with_last: true
+                                  name: Export
+                              update_interval: 1h
+                            height: 174
+                            glass: none
+                        bar: true
+                        glass: none
+                        view_layout:
+                          grow: 1
+                          basis: 0px
+                    view_layout:
+                      grow: 1
+                      shrink: 1
+                      basis: 0px
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#security"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:cctv
+            name: Security
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Security
+                icon: mdi:cctv
+                buttons:
+                  - name: Entrance
+                    icon: mdi:door
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.multi_tap_action
+                      data:
+                        actions:
+                          - service: input_boolean.turn_off
+                            entity_id: input_boolean.switch_security_camera_2
+                          - service: input_boolean.turn_on
+                            entity_id: input_boolean.switch_security_camera_1
+                    active:
+                      entity: input_boolean.switch_security_camera_1
+                      state: on
+                  - name: Garden
+                    icon: mdi:tree-outline
+                    tap_action:
+                      action: perform-action
+                      perform_action: script.multi_tap_action
+                      data:
+                        actions:
+                          - service: input_boolean.turn_off
+                            entity_id: input_boolean.switch_security_camera_1
+                          - service: input_boolean.turn_on
+                            entity_id: input_boolean.switch_security_camera_2
+                    active:
+                      entity: input_boolean.switch_security_camera_2
+                      state: on
+                cards:
+                  - type: custom:glass-security
+                    entity: alarm_control_panel.home_alarm
+                    layout: header
+                    modes:
+                      - home
+                      - away
+                      - night
+                    keypad_popup: "#alarm-keypad"
+              - type: custom:glass-camera
+                layout: side
+                list_glass: dark-liquid-gl
+                cameras:
+                  - camera: camera.front_door
+                    name: Entrance
+                    icon: mdi:door
+                    active:
+                      entity: input_boolean.switch_security_camera_1
+                      state: on
+                    items:
+                      - entity: switch.front_door_light
+                        name: Light
+                        icon: mdi:lightbulb-outline
+                        text: Off
+                        rules:
+                          - state: on
+                            text: On
+                            icon_color: orange
+                      - entity: select.front_door_nightvision
+                        name: Night vision
+                        icon: mdi:weather-night
+                        rules:
+                          - state_not: Off
+                            icon_color: orange
+                        dropdown: true
+                        option_names:
+                          Off: Off
+                          B&W Night Vision: Black and white
+                          Color Night Vision: Colour
+                    frigate_camera: frontdoor
+                  - camera: camera.garden
+                    name: Garden
+                    icon: mdi:tree-outline
+                    active:
+                      entity: input_boolean.switch_security_camera_2
+                      state: on
+                    items:
+                      - entity: switch.garden_light
+                        name: Light
+                        icon: mdi:lightbulb-outline
+                        text: Off
+                        rules:
+                          - state: on
+                            text: On
+                            icon_color: orange
+                      - entity: select.garden_nightvision
+                        name: Night vision
+                        icon: mdi:weather-night
+                        rules:
+                          - state_not: Off
+                            icon_color: orange
+                        dropdown: true
+                        option_names:
+                          Off: Off
+                          B&W Night Vision: Black and white
+                          Color Night Vision: Colour
+                    frigate_camera: garden
+                height: 100%
+                player_glass: liquid-gl
+                badge_glass: liquid-gl
+                show_timeline: true
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#security_front"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:cctv
+            name: Security
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Security
+                icon: mdi:cctv
+              - type: custom:layout-card
+                layout_type: custom:grid-layout
+                layout:
+                  grid-template-columns: 1fr
+                  grid-template-rows: min-content
+                  grid-template-areas: |
+                    "security_stream_front"
+                cards:
+                  - type: picture
+                    image: glass:demo/camera-front.jpg
+                    view_layout:
+                      grid-area: security_stream_front
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#security_garden"
+            width: 1280px
+            auto_close: 60
+            icon: mdi:cctv
+            name: Security
+            scrim: none
+            cards:
+              - type: custom:glass-popup-header
+                name: Security
+                icon: mdi:cctv
+              - type: custom:layout-card
+                layout_type: custom:grid-layout
+                layout:
+                  grid-template-columns: 1fr
+                  grid-template-rows: min-content
+                  grid-template-areas: |
+                    "security_stream_garden"
+                cards:
+                  - type: picture
+                    image: glass:demo/camera-garden.jpg
+                    view_layout:
+                      grid-area: security_stream_garden
+            header: false
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#movies"
+            width: 1280px
+            icon: mdi:movie-play-outline
+            scrim: none
+            header: false
+            cards:
+              - type: custom:arr-stack-search
+                header: true
+                name: Movies
+                icon: mdi:movie-play-outline
+              - type: custom:arr-stack-card
+                layout: both
+                localisation: en
+                downloads:
+                  torrentItems: 3
+                  usenetItems: 3
+                  showStorage: true
+                  showTotalSpeed: true
+                  allowControls: true
+                  showVpnCard: true
+                discover:
+                  showMoreOnPage: 3
+                  categoriesCount: 3
+                  itemsPerCategory: 4
+                  oneClickMovieRequest: false
+                  oneClickDefaultMovieProfile: HD - 720p/1080p
+                  oneClickDefaultShowProfile: HD - 720p/1080p
+                  ratingProvider: imdb
+                  oneClickNonAdminOnly: true
+                  oneClickRequest: true
+                  requestedSource: library
+                  showSearch: true
+                  mobileLayout: shelves
+                styles:
+                  headingTextColor: "#ffffff"
+                  headingColor: "#ffffff"
+                  primaryTextColor: "#ffffff"
+                  secondaryTextColor: "#ffffff"
+                  pagingButtonTextColor: "#ffffff"
+                  downloadButtonTextColor: "#ffffff"
+                  tagPillTextColor: "#ffffff"
+                  pagingDotColor: "#ffffff"
+                  pagingDotActiveColor: "#ffffff"
+                  cardBackground: "#050505"
+                  performanceMode: false
+                  dayNightMode: false
+                  cardBackgroundOpacity: 100
+                  categoryOverlays: true
+                  uiScale: 1.1
+                  leftPanelWidth: 40
+                  storageSource: auto
+                  preset: apple-home
+                  appearance: sun
+                  sectionGap: 12
+                  right:
+                    padding: 14px 15px 12px
+                  applicationIcons: none
+                categories:
+                  - id: streams
+                    enabled: true
+                  - id: lastfm
+                    enabled: true
+                  - id: music
+                    enabled: true
+                  - id: suggestarr
+                    enabled: true
+                  - id: calendar
+                    enabled: true
+                  - id: trakt
+                    enabled: false
+                  - id: recentlyAdded
+                    enabled: true
+                  - id: tracearr
+                    enabled: true
+                  - id: recentlyRequested
+                    enabled: true
+                  - id: upcoming
+                    enabled: true
+                  - id: tvUpcoming
+                    enabled: true
+                  - id: trending
+                    enabled: true
+                  - id: popular
+                    enabled: true
+                  - id: jellystat
+                    enabled: true
+                  - id: tautulli
+                    enabled: true
+                  - id: prowlarr
+                    enabled: true
+                  - id: activity
+                    enabled: true
+                  - id: library
+                    enabled: true
+                  - id: maintainerr
+                    enabled: true
+                categoriesCount: 3
+                itemsPerCategory: 4
+                usenetItems: 3
+                sticky_nav_offset: 200
+                swap_sides: false
+                downloadClients:
+                  - id: qbit
+                    enabled: true
+                  - id: sab
+                    enabled: true
+                  - id: nzbget
+                    enabled: false
+                  - id: deluge
+                    enabled: false
+                  - id: rtorrent
+                    enabled: false
+                  - id: transmission
+                    enabled: false
+                showStorage: true
+                showTotalSpeed: true
+                allowControls: true
+                torrentItems: 3
+                showVpnCard: true
+                ratingProvider: imdb
+                statusDisplay: stripes
+                posters:
+                  statusDisplay: stripes
+                  showTitle: true
+                  showAudio: true
+                  showRating: true
+                  showMediaType: true
+                  langDisplay: flags
+                  showSubtitles: true
+                showTitle: true
+                showAudio: true
+                showRating: true
+                showMediaType: true
+                seerr_user_map:
+                  - ha: all_non_admin
+                    seerr: family
+                oneClickNonAdminOnly: true
+                oneClickRequest: true
+                langDisplay: flags
+                showSubtitles: true
+                requestedSource: library
+                showSearch: true
+                showTechInfo: true
+                streams:
+                  showTechInfo: true
+                search_in_header: true
+            background_opacity: 0
+            background_blur: 90
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#alarm"
+            name: Alarm
+            icon: mdi:shield-alert
+            header: false
+            width: 560px
+            cards:
+              - type: custom:glass-security
+                entity: alarm_control_panel.home_alarm
+                glass: home
+            background_opacity: 0
+            background_blur: 60
+            fit: dashboard
+          - type: custom:glass-popup
+            hash: "#alarm-keypad"
+            name: Code
+            icon: mdi:dialpad
+            header: false
+            width: 420px
+            cards:
+              - type: custom:glass-security
+                entity: alarm_control_panel.home_alarm
+                layout: keypad
+                glass: home
+            background_opacity: 0
+            background_blur: 60
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#energy-overview"
+            fit: dashboard
+            background_blur: 40
+            width: 1280px
+            auto_close: 60
+            icon: mdi:lightning-bolt-circle
+            name: Energy
+            scrim: none
+            header: false
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0 6px
+                height: 100%
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Energy
+                    icon: mdi:lightning-bolt-circle
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-period-bar
+                        group: energy-overview
+                        periods:
+                          - day
+                          - week
+                          - month
+                          - year
+                        now_label: Now
+                        parts:
+                          - now
+                          - nav
+                        accent: true
+                        center: true
+                  - type: custom:glass-status-bar
+                    layout: tiles
+                    columns: 4
+                    sidebar_opens: tap
+                    sidebar:
+                      id: energy-flow
+                      title: Energy flow
+                      icon: mdi:transit-connection-variant
+                      cards:
+                        - type: custom:solar-arc-card
+                          arc:
+                            solar_production: sensor.inverter_pv_power
+                            house_consumption: sensor.inverter_house_consumption
+                            grid_power: sensor.home_grid_power
+                            arc_title_show: false
+                            flow_style: laser
+                            flow_count_slow: 4
+                            flow_count_fast: 2
+                            style:
+                              arc_pill_bg_color: var(--glass-energy-pill, rgba(255,255,255,0.14))
+                              arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                              arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                              arc_home_color: "#ff9f0a"
+                              arc_sun_flow_color: "#febc2e"
+                              arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)"
+                              arc_battery_charge_color: "#32D74B"
+                              arc_battery_discharge_color: "#32D74B"
+                            battery_power: sensor.home_battery_power
+                          sankey:
+                            sankey_show: true
+                            sankey_title_show: false
+                            layout: horizontal
+                            sections:
+                              - entities:
+                                  - entity_id: sensor.home_grid_import_power
+                                    name: Grid
+                                    color: "#0084FF"
+                                    children:
+                                      - sensor.inverter_house_consumption
+                                  - entity_id: sensor.inverter_pv_power
+                                    name: Sun
+                                    color: "#febc2e"
+                                    children:
+                                      - sensor.inverter_house_consumption
+                                      - sensor.home_grid_export_power
+                                      - sensor.home_battery_charge_power
+                                  - entity_id: sensor.home_battery_discharge_power
+                                    name: Battery
+                                    color: "#32D74B"
+                                    children:
+                                      - sensor.inverter_house_consumption
+                              - entities:
+                                  - entity_id: sensor.inverter_house_consumption
+                                    name: House
+                                    color: "#ff9f0a"
+                                    children:
+                                      - sensor.inverter_load_l1
+                                      - sensor.inverter_load_l2
+                                      - sensor.inverter_load_l3
+                                  - entity_id: sensor.home_grid_export_power
+                                    name: Export
+                                    color: "#0084FF"
+                                  - entity_id: sensor.home_battery_charge_power
+                                    name: Charging
+                                    color: "#32D74B"
+                              - entities:
+                                  - entity_id: sensor.inverter_load_l1
+                                    name: Phase 1
+                                    color: "#5AC8FA"
+                                  - entity_id: sensor.inverter_load_l2
+                                    name: Phase 2
+                                    color: "#5AC8FA"
+                                  - entity_id: sensor.inverter_load_l3
+                                    name: Phase 3
+                                    color: "#5AC8FA"
+                            style:
+                              sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))"
+                              sankey_text_color_secondary: var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))
+                            sankey_title_icon_show: false
+                          view_layout:
+                            shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); } .card { margin-bottom: -10px !important; }"
+                        - type: custom:glass-status-bar
+                          layout: figures
+                          columns: 3
+                          items:
+                            - name: Today
+                              entity: sensor.inverter_total_load
+                              statistic:
+                                period: day
+                              unit: kWh
+                              precision: 1
+                              secondary:
+                                entity: sensor.inverter_meter_total_energy_import
+                                statistic:
+                                  period: day
+                                scale: 0.3
+                                unit: USD
+                                precision: 2
+                                text: "{value} {unit} bought"
+                              tap_action:
+                                action: none
+                            - name: Month
+                              entity: sensor.inverter_total_load
+                              statistic:
+                                period: month
+                              unit: kWh
+                              precision: 1
+                              secondary:
+                                entity: sensor.inverter_meter_total_energy_import
+                                statistic:
+                                  period: month
+                                scale: 0.3
+                                unit: USD
+                                precision: 2
+                                text: "{value} {unit} bought"
+                              tap_action:
+                                action: none
+                            - name: Year
+                              entity: sensor.inverter_total_load
+                              statistic:
+                                period: year
+                              unit: kWh
+                              precision: 1
+                              secondary:
+                                entity: sensor.inverter_meter_total_energy_import
+                                statistic:
+                                  period: year
+                                scale: 0.3
+                                unit: USD
+                                precision: 2
+                                text: "{value} {unit} bought"
+                              tap_action:
+                                action: none
+                          graph:
+                            entity: sensor.inverter_house_consumption
+                            hours: 24
+                          styles:
+                            --glass-graph-height: 36px
+                      glass: dark-liquid
+                    items:
+                      - name: Using now
+                        icon: mdi:lightning-bolt
+                        color: var(--glass-accent)
+                        entity: sensor.inverter_house_consumption
+                        format: power
+                        secondary:
+                          entity: sensor.inverter_pv_power
+                          format: power
+                          text: Solar {value} {unit}
+                      - name: Used
+                        icon: mdi:home-lightning-bolt-outline
+                        color: "#5863d6"
+                        entity: sensor.inverter_total_load
+                        unit: kWh
+                        precision: 1
+                        statistic:
+                          period: bar
+                          group: energy-overview
+                        secondary:
+                          entities:
+                            - sensor.inverter_meter_total_energy_import
+                            - sensor.inverter_total_load
+                          statistic:
+                            period: bar
+                            group: energy-overview
+                          aggregate: rest
+                          text: "{value} {unit} without the grid"
+                      - name: Made
+                        icon: mdi:solar-power-variant-outline
+                        color: "#d4891c"
+                        entity: sensor.inverter_total_pv_generation
+                        unit: kWh
+                        precision: 1
+                        statistic:
+                          period: bar
+                          group: energy-overview
+                        secondary:
+                          entities:
+                            - sensor.inverter_total_pv_generation
+                            - sensor.inverter_total_load
+                          statistic:
+                            period: bar
+                            group: energy-overview
+                          aggregate: ratio
+                          text: "{value} {unit} of what the home used"
+                      - name: Bought
+                        icon: mdi:cash
+                        color: "#d4644a"
+                        entity: sensor.inverter_meter_total_energy_import
+                        statistic:
+                          period: bar
+                          group: energy-overview
+                        unit: USD
+                        precision: 2
+                        secondary:
+                          entity: sensor.inverter_meter_total_energy_export
+                          statistic:
+                            period: bar
+                            group: energy-overview
+                          scale: 0.08
+                          unit: USD
+                          precision: 2
+                          text: Sold for {value} {unit}
+                        scale: 0.3
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: row
+                    gap: 14
+                    padding: 0
+                    align: stretch
+                    view_layout:
+                      grow: 1
+                      shrink: 1
+                      basis: 0px
+                    cards:
+                      - type: custom:glass-panel
+                        layout: column
+                        gap: 8
+                        padding: 16
+                        view_layout:
+                          grow: 1
+                          basis: 0px
+                        cards:
+                          - type: custom:glass-divider
+                            name: Used and made
+                            secondary:
+                              day: Each hour · {period} · kWh
+                              week: Each day · {period} · kWh
+                              month: Each day · {period} · kWh
+                              year: Each month · {period} · kWh
+                            margin: 0
+                            line: false
+                            view_layout:
+                              grow: 1
+                              shrink: 1
+                              basis: 0px
+                            period:
+                              group: energy-overview
+                          - type: custom:glass-chart
+                            period: true
+                            group: energy-overview
+                            height: 178
+                            card:
+                              type: custom:apexcharts-card
+                              series:
+                                - entity: sensor.inverter_total_load
+                                  name: Used
+                                  color: var(--glass-accent)
+                                  type: column
+                                  unit: kWh
+                                  statistics:
+                                    type: change
+                                - entity: sensor.inverter_total_pv_generation
+                                  name: Solar
+                                  color: "#d4891c"
+                                  type: column
+                                  unit: kWh
+                                  statistics:
+                                    type: change
+                            legend: true
+                            grid: true
+                            time: true
+                            gradient: false
+                            glow: false
+                            column_width: 78
+                      - type: custom:glass-panel
+                        layout: column
+                        gap: 8
+                        padding: 16
+                        view_layout:
+                          grow: 0
+                          shrink: 0
+                          basis: 330px
+                        cards:
+                          - type: custom:glass-divider
+                            name: Solar
+                            margin: 0
+                            line: false
+                            secondary: "{period}"
+                            period:
+                              group: energy-overview
+                          - type: custom:glass-status-bar
+                            layout: figures
+                            columns: 2
+                            ring:
+                              entities:
+                                - sensor.inverter_meter_total_energy_export
+                                - sensor.inverter_total_pv_generation
+                              statistic:
+                                period: bar
+                                group: energy-overview
+                              aggregate: rest
+                              name: used at home
+                              color: "#d4891c"
+                              size: 136
+                              lift: 22
+                            items:
+                              - name: Made
+                                entity: sensor.inverter_total_pv_generation
+                                unit: kWh
+                                precision: 1
+                                statistic:
+                                  period: bar
+                                  group: energy-overview
+                                tap_action:
+                                  action: none
+                              - name: Sold back
+                                entity: sensor.inverter_meter_total_energy_export
+                                unit: kWh
+                                precision: 1
+                                statistic:
+                                  period: bar
+                                  group: energy-overview
+                                tap_action:
+                                  action: none
+                              - name: Bought
+                                entity: sensor.inverter_meter_total_energy_import
+                                unit: kWh
+                                precision: 1
+                                statistic:
+                                  period: bar
+                                  group: energy-overview
+                                tap_action:
+                                  action: none
+                              - name: From battery
+                                entity: sensor.home_battery_discharged
+                                unit: kWh
+                                precision: 1
+                                statistic:
+                                  period: bar
+                                  group: energy-overview
+                                tap_action:
+                                  action: none
+                            inline: true
+                  - type: custom:glass-panel
+                    layout: column
+                    gap: 6
+                    padding: 12px 16px
+                    cards:
+                      - type: custom:glass-divider
+                        name: Where it went
+                        secondary: By room · {period}
+                        margin: 0
+                        line: false
+                        period:
+                          group: energy-overview
+                      - type: custom:glass-status-bar
+                        layout: bars
+                        sort: true
+                        top: 3
+                        gap: 6
+                        other:
+                          name: Always on & other
+                          entity: sensor.inverter_total_load
+                          statistic:
+                            period: bar
+                            group: energy-overview
+                          unit: kWh
+                          precision: 1
+                          secondary:
+                            scale: 0.3
+                            unit: USD
+                            precision: 2
+                        items:
+                          - name: Kitchen
+                            entity: sensor.home_kitchen_energy
+                            color: var(--glass-accent)
+                            unit: kWh
+                            precision: 1
+                            statistic:
+                              period: bar
+                              group: energy-overview
+                            tap_action:
+                              action: none
+                            secondary:
+                              entity: sensor.home_kitchen_energy
+                              statistic:
+                                period: bar
+                                group: energy-overview
+                              scale: 0.3
+                              unit: USD
+                              precision: 2
+                          - name: Living room
+                            entity: sensor.home_living_room_energy
+                            color: var(--glass-accent)
+                            unit: kWh
+                            precision: 1
+                            statistic:
+                              period: bar
+                              group: energy-overview
+                            tap_action:
+                              action: none
+                            secondary:
+                              entity: sensor.home_living_room_energy
+                              statistic:
+                                period: bar
+                                group: energy-overview
+                              scale: 0.3
+                              unit: USD
+                              precision: 2
+                          - name: Office
+                            entity: sensor.home_office_energy
+                            color: var(--glass-accent)
+                            unit: kWh
+                            precision: 1
+                            statistic:
+                              period: bar
+                              group: energy-overview
+                            tap_action:
+                              action: none
+                            secondary:
+                              entity: sensor.home_office_energy
+                              statistic:
+                                period: bar
+                                group: energy-overview
+                              scale: 0.3
+                              unit: USD
+                              precision: 2
+                          - name: Bedroom
+                            entity: sensor.home_bedroom_energy
+                            color: var(--glass-accent)
+                            unit: kWh
+                            precision: 1
+                            statistic:
+                              period: bar
+                              group: energy-overview
+                            tap_action:
+                              action: none
+                            secondary:
+                              entity: sensor.home_bedroom_energy
+                              statistic:
+                                period: bar
+                                group: energy-overview
+                              scale: 0.3
+                              unit: USD
+                              precision: 2
+                styles:
+                  --glass-home-day: rgba(253, 251, 247, 0.94)
+            dock:
+              group: energy-overview
+              periods:
+                - day
+                - week
+                - month
+                - year
+  - title: Mobile
+    path: mobile
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#heating"
+            width: 340px
+            icon: mdi:radiator
+            name: Room heating
+            scrim: none
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Room heating
+                    icon: mdi:radiator
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-panel
+                    role: sidebar
+                    gap: 26
+                    padding: 22
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-heat-pump
+                        view_layout:
+                          shrink: 0
+                        entities:
+                          climate: climate.heat_pump_heating
+                          water_heater: water_heater.heat_pump_domestic_hot_water
+                          compressor: binary_sensor.heat_pump_compressor
+                          pump: binary_sensor.heat_pump_circulation_pump
+                          frost: binary_sensor.heat_pump_frost_protection
+                          phase: sensor.heat_pump_compressor_phase
+                          outside: sensor.heat_pump_outside_temperature
+                          supply: sensor.heat_pump_secondary_circuit_supply_temperature
+                          return: sensor.heat_pump_return_temperature
+                          dhw: sensor.hot_water_temperature
+                          dhw_mode: select.heat_pump_dhw_operating_mode
+                          curve_shift: number.heat_pump_heating_curve_shift
+                          curve_slope: number.heat_pump_heating_curve_slope
+                          compressor_starts: sensor.heat_pump_compressor_starts
+                          compressor_hours: sensor.heat_pump_compressor_hours
+                          rod_starts: sensor.heat_pump_heating_rod_starts
+                          rod_hours: sensor.heat_pump_heating_rod_hours
+                          pressure: sensor.heat_pump_supply_pressure
+                          flow: sensor.heat_pump_volumetric_flow
+                          dhw_active: sensor.water_heating_on
+                          rod: binary_sensor.heat_pump_heating_rod
+                        show_dhw_setpoint: false
+                      - type: custom:glass-thermostat
+                        entity: sensor.heat_pump_supply_temperature
+                        name: Heating water
+                        icon: mdi:radiator
+                        hours: 12
+                        graph_entities:
+                          - sensor.heating_on
+                        active:
+                          entity: sensor.heating_on
+                          state: on
+                        view_layout:
+                          grow: 1
+                          basis: 80px
+                        smoothing: 4
+                        active_color: orange
+                        inline_value: true
+                      - type: custom:glass-thermostat
+                        entity: sensor.current_water_temperature
+                        name: Water temperature
+                        icon: mdi:water-boiler
+                        hours: 12
+                        graph_entities:
+                          - sensor.water_temperature
+                        active:
+                          entity: sensor.water_heating_on
+                          state: on
+                        view_layout:
+                          grow: 1
+                          basis: 80px
+                        smoothing: 4
+                        active_color: orange
+                        inline_value: true
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: grid
+                    columns: 1
+                    rows: 3
+                    gap: 16
+                    padding: 0
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_6
+                        temperature_entity: sensor.room_temperature_4
+                        name: Living room
+                        icon: mdi:sofa
+                        hours: 24
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_5
+                        temperature_entity: sensor.room_temperature_4
+                        name: Kitchen
+                        icon: mdi:silverware-fork-knife
+                        hours: 24
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator
+                        temperature_entity: sensor.room_temperature
+                        name: Office
+                        icon: mdi:chair-rolling
+                        hours: 24
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_7
+                        temperature_entity: sensor.room_temperature_3
+                        name: Bedroom
+                        icon: mdi:bed-queen
+                        hours: 24
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_4
+                        name: Kids' room
+                        icon: mdi:teddy-bear
+                        hours: 24
+                        temperature_entity: sensor.radiator_current_temperature_4
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_3
+                        temperature_entity: sensor.room_temperature_2
+                        name: Hallway
+                        icon: mdi:hanger
+                        hours: 24
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: climate.radiator_2
+                        name: Toilet
+                        icon: mdi:toilet
+                        hours: 24
+                        temperature_entity: sensor.radiator_current_temperature_2
+                        compact: true
+                      - type: custom:glass-thermostat
+                        entity: sensor.heat_pump_outside_temperature
+                        name: Outside
+                        icon: mdi:bench-back
+                        hours: 48
+                        view_layout: {}
+                        min_max: 24
+                        compact: true
+                    min_column_width: 180
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#lights"
+            width: 340px
+            icon: mdi:lightbulb-group
+            name: Lights
+            scrim: none
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Lights
+                    icon: mdi:lightbulb-group
+                    view_layout:
+                      height: auto
+                    buttons:
+                      - icon: mdi:lightbulb-group
+                        tap_action:
+                          action: perform-action
+                          perform_action: homeassistant.turn_on
+                          target:
+                            entity_id:
+                              - light.living_room
+                              - light.kitchen
+                              - light.kitchen_led
+                              - light.hallway
+                              - switch.wall_switch
+                              - switch.wall_switch_2
+                              - switch.switch
+                              - switch.switch_switch1
+                              - switch.switch_switch2
+                              - light.hub_light
+                      - icon: mdi:lightbulb-group-off
+                        tap_action:
+                          action: perform-action
+                          perform_action: homeassistant.turn_off
+                          target:
+                            entity_id:
+                              - light.living_room
+                              - light.kitchen
+                              - light.kitchen_led
+                              - light.hallway
+                              - switch.wall_switch
+                              - switch.wall_switch_2
+                              - switch.switch
+                              - switch.switch_switch1
+                              - switch.switch_switch2
+                              - light.hub_light
+                  - type: custom:glass-panel
+                    role: sidebar
+                    layout: column
+                    gap: 18
+                    padding: 22
+                    justify: start
+                    view_layout:
+                      height: auto
+                      order: 1
+                    cards:
+                      - type: custom:glass-status-bar
+                        layout: pills
+                        columns: 1
+                        items:
+                          - entity: automation.living_room_lights_by_daylight
+                            icon: mdi:brightness-auto
+                            name: Living room by daylight
+                            text: Off
+                            tap_action:
+                              action: perform-action
+                              perform_action: automation.toggle
+                              target:
+                                entity_id:
+                                  - automation.living_room_lights_by_daylight
+                                  - automation.living_room_ligts_luminance_day_on_bright
+                                  - automation.living_room_ligts_luminance_dusk_on
+                                  - automation.living_room_ligts_luminance_day_off
+                                  - automation.living_room_ligts_luminance_night_nightlight
+                                  - automation.living_room_ligts_luminance_night_off
+                                  - automation.living_room_lights_off_by_sensor
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.living_room_circadian
+                            icon: mdi:sun-clock-outline
+                            name: Living room – circadian
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.netflix_playing_living_room
+                            icon: mdi:television-play
+                            name: Living room during TV
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.turn_wled_kitchen_presence_on
+                            icon: mdi:account-arrow-right
+                            name: Counter by presence
+                            text: Off
+                            tap_action:
+                              action: perform-action
+                              perform_action: automation.toggle
+                              target:
+                                entity_id:
+                                  - automation.turn_wled_kitchen_presence_on
+                                  - automation.turn_wled_kitchen_presence_off
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.lights_kitchen_wled_water_temperature
+                            icon: mdi:water-thermometer-outline
+                            name: Counter – water temperature
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.hallway_night_light
+                            icon: mdi:weather-night
+                            name: Hallway – night light
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.toilet_light_by_motion
+                            icon: mdi:motion-sensor
+                            name: Toilet by motion
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.lights_bathroom
+                            icon: mdi:motion-sensor
+                            name: Bathroom by motion
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.kids_star_projector
+                            icon: mdi:clock-star-four-points-outline
+                            name: Projector on a timer
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                          - entity: automation.garden_lights_at_the_entrance
+                            icon: mdi:walk
+                            name: Garden by the entrance
+                            text: Off
+                            tap_action:
+                              action: toggle
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: orange
+                        view_layout: {}
+                        gap: 6
+                        styles:
+                          pill_height: 44px
+                        detail: last_triggered
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 16
+                    padding: 0
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-panel
+                        glass: none
+                        layout: grid
+                        columns: 1
+                        gap: 16
+                        padding: 0
+                        view_layout:
+                          height: auto
+                        cards:
+                          - type: custom:glass-light
+                            name: Living room
+                            lights:
+                              - entity: light.living_room
+                                name: Sofa
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.living_room_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.living_room_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.living_room_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.living_room_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.living_room_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                            icon: mdi:sofa
+                          - type: custom:glass-light
+                            name: Kitchen
+                            lights:
+                              - entity: light.kitchen
+                                name: Bar
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.kitchen_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.kitchen_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.kitchen_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.kitchen_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.kitchen_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                              - entity: light.kitchen_led
+                                name: Counter LED
+                                presets: select.kitchen_led_preset
+                                preset_options:
+                                  - option: Upper light
+                                    name: Upper
+                                    icon: mdi:light-flood-up
+                                  - option: Lower light
+                                    name: Lower
+                                    icon: mdi:light-flood-down
+                                  - option: All lights
+                                    name: All
+                                    icon: mdi:led-strip-variant
+                            icon: mdi:silverware-fork-knife
+                          - type: custom:glass-light
+                            name: Hallway
+                            lights:
+                              - entity: light.hallway
+                                name: Ceiling
+                                levels:
+                                  - 25
+                                  - 50
+                                  - 75
+                                  - 100
+                                scenes:
+                                  - entity: scene.hallway_relax
+                                    name: Relax
+                                    image: glass:demo/scene-relax.png
+                                  - entity: scene.hallway_concentrate
+                                    name: Focus
+                                    image: glass:demo/scene-concentrate.png
+                                  - entity: scene.hallway_read
+                                    name: Read
+                                    image: glass:demo/scene-read.png
+                                  - entity: scene.hallway_nightlight
+                                    name: Night
+                                    image: glass:demo/scene-night.png
+                                  - entity: scene.hallway_natural_light
+                                    name: Natural
+                                    image: glass:demo/scene-natural.png
+                              - entity: light.hub_light
+                                name: Hub
+                                icon: mdi:lightbulb-night-outline
+                            icon: mdi:hanger
+                          - type: custom:glass-light
+                            name: Kids' room
+                            lights:
+                              - entity: input_boolean.star_projector
+                                name: Star projector
+                                icon: mdi:star-shooting-outline
+                            icon: mdi:teddy-bear
+                          - type: custom:glass-light
+                            name: Bathroom
+                            lights:
+                              - entity: switch.switch
+                                entities:
+                                  - switch.switch
+                                  - switch.switch_switch1
+                                  - switch.switch_switch2
+                                name: Lights
+                                icon: mdi:ceiling-light
+                            icon: mdi:shower
+                          - type: custom:glass-light
+                            name: Toilet
+                            lights:
+                              - entity: switch.wall_switch
+                                name: Ceiling
+                                icon: mdi:ceiling-light
+                            icon: mdi:toilet
+                          - type: custom:glass-light
+                            name: Laundry
+                            lights:
+                              - entity: switch.wall_switch_2
+                                name: Ceiling
+                                icon: mdi:ceiling-light
+                            icon: mdi:washing-machine
+                          - type: custom:glass-light
+                            name: Garden
+                            lights:
+                              - entity: light.garden_front
+                                name: Path lights
+                            icon: mdi:tree-outline
+                        equal_rows: false
+                        masonry: true
+                        min_column_width: 180
+                    justify: start
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#blinds"
+            width: 340px
+            scrim: none
+            icon: mdi:blinds-horizontal
+            name: Blinds
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Blinds
+                    icon: mdi:blinds-horizontal
+                    buttons:
+                      - icon: mdi:arrow-collapse-up
+                        confirm: true
+                        tap_action:
+                          action: perform-action
+                          perform_action: cover.open_cover
+                          target:
+                            entity_id:
+                              - cover.office
+                              - cover.kids_room
+                              - cover.balcony
+                        title: All up
+                      - icon: mdi:arrow-collapse-down
+                        confirm: true
+                        tap_action:
+                          action: perform-action
+                          perform_action: cover.close_cover
+                          target:
+                            entity_id:
+                              - cover.office
+                              - cover.kids_room
+                              - cover.balcony
+                        title: All down
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-panel
+                    role: sidebar
+                    gap: 16
+                    padding: 18
+                    view_layout:
+                      height: auto
+                      order: 1
+                    cards:
+                      - type: custom:glass-automation
+                        entity: automation.blinds_auto
+                        title: Blinds automation
+                        pause_for: input_select.blinds_auto_pause
+                        resume_at: input_datetime.blinds_auto_resume
+                        pause_until: input_datetime.blinds_auto_until
+                      - type: custom:glass-sun-shading
+                        sun: sun.sun
+                        light: sensor.sun_sensor_luminance
+                        shading: sensor.blinds_shading_level
+                        target_tilt: sensor.blinds_target_tilt
+                        horizon: 4
+                        azimuth_from: 195
+                        azimuth_to: 305
+                        azimuth_high_from: 215
+                        azimuth_high_to: 305
+                        azimuth_high_above: 20
+                      - type: custom:glass-value-grid
+                        title: Slat tilt
+                        columns:
+                          - name: Strong sun
+                            icon: mdi:white-balance-sunny
+                            months_from: input_number.blinds_summer_from
+                            months_to: input_number.blinds_summer_to
+                          - name: Weak sun
+                            icon: mdi:weather-sunny-off
+                        rows:
+                          - name: Min
+                            entities:
+                              - input_number.blinds_summer_min
+                              - input_number.blinds_winter_min
+                          - name: Mid
+                            entities:
+                              - input_number.blinds_summer_medium
+                              - input_number.blinds_winter_medium
+                          - name: Max
+                            entities:
+                              - input_number.blinds_summer_max
+                              - input_number.blinds_winter_max
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: grid
+                    gap: 12
+                    padding: 0
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-blind
+                        entity: cover.office
+                        name: Office
+                        icon: mdi:desk
+                        pause: switch.office_blinds_user_switch
+                        pause_duration: 3600
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_office_min
+                          - name: Mid
+                            script: script.tilt_blinds_office_mid
+                          - name: Max
+                            script: script.tilt_blinds_office_max
+                        view_layout:
+                          align: start
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_office
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_office
+                      - type: custom:glass-blind
+                        entity: cover.kids_room
+                        name: Kids' room
+                        icon: mdi:teddy-bear
+                        pause: switch.kids_blinds_user_switch
+                        pause_duration: 3600
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_kids
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_kids
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_kids_min
+                          - name: Mid
+                            script: script.tilt_blinds_kids_mid
+                          - name: Max
+                            script: script.tilt_blinds_kids_max
+                        view_layout:
+                          align: start
+                      - type: custom:glass-blind
+                        entity: cover.balcony
+                        name: Bedroom
+                        icon: mdi:bed
+                        pause: switch.bedroom_blinds_user_switch
+                        pause_duration: 3600
+                        positions:
+                          - name: Up
+                            icon: mdi:chevron-up
+                            script: script.open_blinds_bedroom
+                          - name: Down
+                            icon: mdi:chevron-down
+                            script: script.close_blinds_bedroom
+                        tilts:
+                          - name: Min
+                            script: script.tilt_blinds_bedroom_min
+                          - name: Mid
+                            script: script.tilt_blinds_bedroom_mid
+                          - name: Max
+                            script: script.tilt_blinds_bedroom_max
+                        view_layout:
+                          align: start
+                      - type: custom:glass-blind
+                        entity: cover.gate
+                        name: Gate
+                        view_layout:
+                          align: start
+                    columns: 2
+                    equal_rows: true
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#cleaning"
+            width: 340px
+            scrim: none
+            icon: mdi:broom
+            name: Cleaning
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Cleaning
+                    icon: mdi:broom
+                    buttons:
+                      - icon: mdi:robot-vacuum-variant
+                        tap_action:
+                          action: perform-action
+                          perform_action: vacuum.start
+                          target:
+                            entity_id: vacuum.vacuum
+                        confirm: true
+                      - icon: mdi:water-outline
+                        tap_action:
+                          action: perform-action
+                          perform_action: vacuum.start
+                          target:
+                            entity_id: vacuum.mop
+                        confirm: true
+                      - icon: mdi:broom
+                        tap_action:
+                          action: perform-action
+                          perform_action: script.turn_on
+                          target:
+                            entity_id: script.vacuum_and_mop
+                        confirm: true
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-panel
+                    role: sidebar
+                    layout: column
+                    gap: 18
+                    padding: 22
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: vacuum.vacuum
+                        name: Vacuum
+                        icon: mdi:robot-vacuum-variant
+                        battery: sensor.vacuum_battery
+                        select: roomba
+                        progress: sensor.vacuum_mission_progress
+                        charging: sensor.vacuum_phase
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: vacuum.mop
+                        name: Mop
+                        icon: mdi:robot-vacuum
+                        battery: sensor.mop_battery
+                        select: braava
+                        progress: sensor.mop_mission_progress
+                        charging: sensor.mop_phase
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: lawn_mower.mower
+                        name: Mower
+                        icon: mdi:robot-mower
+                        progress: sensor.mower_progress
+                        battery: sensor.mower_battery
+                        charging: binary_sensor.mower_charging
+                        pause:
+                          action: perform-action
+                          perform_action: script.mower_pause
+                        resume:
+                          action: perform-action
+                          perform_action: script.mower_unpause
+                        nudge:
+                          up: button.mower_emergency_nudge_forward
+                          left: button.mower_emergency_nudge_left
+                          right: button.mower_emergency_nudge_right
+                          down: button.mower_emergency_nudge_back
+                        select: mower
+                        picked_first: true
+                      - type: custom:glass-appliance
+                        select_group: cleaning
+                        entity: sensor.washer_job_state
+                        name: Washing machine
+                        icon: mdi:washing-machine
+                        machine: sensor.washer_machine_state
+                        remaining: sensor.washer_remaining_time
+                        kind: washer
+                  - type: custom:glass-panel
+                    bar: true
+                    layout: column
+                    gap: 12
+                    padding: 14
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-room-map
+                        entity: vacuum.vacuum
+                        map: image.vacuum_rooms_map
+                        room_names:
+                          Hallway: Hallway
+                          Living Room: Living room
+                          Kitchen: Kitchen
+                        options:
+                          - entity: select.vacuum_carpet_boost_select
+                            name: Suction
+                            icon: mdi:fan
+                            option_names:
+                              automatic: Automatic
+                              eco: Eco
+                              performance: Strong
+                          - entity: select.vacuum_cleaning_passes
+                            name: Passes
+                            icon: mdi:repeat
+                            option_names:
+                              Auto: Automatic
+                              One pass: Once
+                              Two passes: Twice
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: roomba
+                        view_layout:
+                          grow: 1
+                      - type: custom:glass-room-map
+                        entity: vacuum.mop
+                        map: image.mop_rooms_map
+                        room_names:
+                          Living room: Living room
+                          Hallway: Hallway
+                        options:
+                          - entity: select.mop_reusable_pad_wetness
+                            name: Water
+                            icon: mdi:water-outline
+                            option_names:
+                              "1": A little
+                              "2": Medium
+                              "3": A lot
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: braava
+                        view_layout:
+                          grow: 1
+                      - type: custom:glass-tabs
+                        group: cleaning_mower
+                        default: front
+                        tabs:
+                          - id: front
+                            name: Camera
+                            icon: mdi:cctv
+                          - id: zones
+                            name: Zones
+                            icon: mdi:map-marker-radius-outline
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                      - type: picture
+                        image: https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619
+                        view_layout:
+                          grow: 1
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                          - condition: select
+                            group: cleaning_mower
+                            id: front
+                      - type: custom:glass-room-map
+                        entity: lawn_mower.mower
+                        tracker: device_tracker.mower
+                        room_names:
+                          Area 3: Zone 3
+                          Area 5: Zone 5
+                        settings:
+                          angle: number.mower_cutting_path_angle
+                          height: number.mower_blade_height
+                          speed: number.mower_working_speed
+                          spacing: number.mower_path_spacing
+                        visibility:
+                          - condition: select
+                            group: cleaning
+                            id: mower
+                          - condition: select
+                            group: cleaning_mower
+                            id: zones
+                        view_layout:
+                          grow: 1
+                        satellite: false
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#weather"
+            width: 340px
+            scrim: none
+            icon: mdi:weather-partly-cloudy
+            name: Weather
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Weather
+                    icon: mdi:weather-partly-cloudy
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-panel
+                    role: sidebar
+                    view_layout:
+                      height: auto
+                    padding: 22
+                    cards:
+                      - type: custom:glass-clock-weather
+                        weather: weather.home
+                        show_clock: false
+                        show_date: false
+                        show_condition: true
+                        daily_forecast: 5
+                        hourly_forecast: 5
+                        details:
+                          - humidity
+                          - pressure
+                          - wind
+                          - apparent_temperature
+                          - cloud_coverage
+                          - precipitation
+                          - sunrise
+                          - sunset
+                        details_columns: 2
+                        tap_action:
+                          action: none
+                        dividers: true
+                        temperature_entity: sensor.heat_pump_outside_temperature
+                  - type: custom:glass-panel
+                    glass: none
+                    layout: column
+                    gap: 16
+                    padding: 0
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-radar
+                        zoom: 7
+                        frames: 7
+                        height: 320
+                        style: rain
+                        styles:
+                          - rain
+                          - clouds
+                        view_layout: {}
+                        forecast: 3
+                      - type: custom:glass-air-quality
+                        entity: sensor.air_quality_index_air_quality_index
+                        view_layout: {}
+                        pollutants:
+                          - sensor.air_quality_index_nitrogen_dioxide
+                          - sensor.air_quality_index_ozone
+                          - sensor.air_quality_index_pm10
+                          - sensor.air_quality_index_pm2_5
+                          - sensor.air_quality_index_sulphur_dioxide
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#media"
+            width: 340px
+            scrim: none
+            icon: mdi:music-note
+            name: Music
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Music
+                    icon: mdi:music-note
+                    view_layout:
+                      height: auto
+                    search: true
+                    search_placeholder: Search music
+                  - type: custom:glass-media
+                    entity: media_player.kitchen_speaker
+                    entities:
+                      - media_player.living_room_speaker
+                      - media_player.bathroom_speaker
+                      - media_player.office_speaker
+                    show: all
+                    library_from: media_player.youtube_music
+                    media_keys: true
+                    fill_height: true
+                    music_assistant_url: http://music-assistant.demo.invalid:8095
+                    music_assistant_token: demo
+                    art_glass: dark-liquid
+                    view_layout:
+                      height: auto
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#energy"
+            width: 340px
+            scrim: none
+            icon: mdi:solar-power-variant
+            name: Energy
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Energy
+                    icon: mdi:solar-power-variant
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-panel
+                    role: sidebar
+                    gap: 24
+                    padding: 18
+                    styles:
+                      --mod-card-background: transparent
+                      --mod-card-border: transparent
+                      --mod-card-shadow: transparent
+                      --mod-card-inset-shadow: transparent
+                      --mod-card-gradient-start: transparent
+                      --mod-card-gradient-mid: transparent
+                      --mod-card-gradient-end: transparent
+                      --text-color: "var(--glass-text, #fff)"
+                    cards:
+                      - type: custom:solar-arc-card
+                        arc:
+                          solar_production: sensor.pv_power
+                          house_consumption: sensor.house_consumption
+                          grid_power: sensor.active_power
+                          arc_title_show: false
+                          flow_style: laser
+                          flow_count_slow: 4
+                          flow_count_fast: 2
+                          style:
+                            arc_pill_bg_color: var(--glass-energy-pill, rgba(255,255,255,0.14))
+                            arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                            arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))"
+                            arc_home_color: "#ff9f0a"
+                            arc_sun_flow_color: "#febc2e"
+                            arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)"
+                        sankey:
+                          sankey_show: true
+                          sankey_title_show: false
+                          layout: horizontal
+                          sections:
+                            - entities:
+                                - entity_id: sensor.grid_consumption
+                                  name: Grid
+                                  color: "#0084FF"
+                                  children:
+                                    - sensor.house_consumption
+                                - entity_id: sensor.pv_power
+                                  name: Sun
+                                  color: "#febc2e"
+                                  children:
+                                    - sensor.house_consumption
+                                    - sensor.power_sell
+                            - entities:
+                                - entity_id: sensor.house_consumption
+                                  name: House
+                                  color: "#ff9f0a"
+                                  children:
+                                    - sensor.house_consumption_1floor
+                                    - sensor.house_consumption_0floor
+                                    - sensor.house_consumption_rest
+                                    - sensor.consumption_inverter
+                                - entity_id: sensor.power_sell
+                                  type: remaining_parent_state
+                                  name: Export
+                                  color: "#32D74B"
+                            - entities:
+                                - entity_id: sensor.house_consumption_1floor
+                                  name: Phase 1
+                                  color: "#5AC8FA"
+                                - entity_id: sensor.house_consumption_0floor
+                                  name: Phase 2
+                                  color: "#5AC8FA"
+                                - entity_id: sensor.house_consumption_rest
+                                  name: Phase 3
+                                  color: "#5AC8FA"
+                                - entity_id: sensor.consumption_inverter
+                                  name: Inverter
+                                  color: "#5AC8FA"
+                          style:
+                            sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))"
+                            sankey_text_color_secondary: var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))
+                          sankey_title_icon_show: false
+                        view_layout:
+                          shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }"
+                      - type: custom:glass-status-bar
+                        layout: figures
+                        columns: 3
+                        items:
+                          - name: Total
+                            entity: sensor.virtual_battery_contract
+                            unit: kWh
+                            secondary:
+                              entity: sensor.electricity_cost_year
+                              unit: USD
+                            tap_action:
+                              action: none
+                          - name: Month
+                            entity: sensor.virtual_battery_month
+                            unit: kWh
+                            secondary:
+                              entity: sensor.electricity_cost_month
+                              unit: USD
+                            tap_action:
+                              action: none
+                          - name: Today
+                            entity: sensor.energy_virtual_batery_day
+                            unit: kWh
+                            secondary:
+                              entity: sensor.electricity_cost_day
+                              unit: USD
+                            tap_action:
+                              action: none
+                        graph:
+                          entity: sensor.energy_virtual_batery_day
+                          hours: 24
+                        styles:
+                          --glass-graph-height: 44px
+                    justify: start
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-period-bar
+                    offset_entity: input_number.counter_graph
+                    select_entity: input_select.graph_day_month_year
+                    current_entity: input_boolean.switch_current
+                    now_label: Today
+                    compact: true
+                    view_layout:
+                      height: auto
+                      z_index: 5
+                    spread: true
+                  - type: custom:glass-panel
+                    layout: column
+                    gap: 10
+                    padding: 14
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-status-bar
+                        layout: pills
+                        columns: 2
+                        items:
+                          - name: Export
+                            icon: mdi:transmission-tower-import
+                            icon_color: orange
+                            entity: sensor.electricity_statistics
+                            attribute: data.Production
+                            unit: kWh
+                            tap_action:
+                              action: none
+                            hold_action:
+                              action: none
+                            rules:
+                              - when:
+                                  - entity: input_select.graph_day_month_year
+                                    state: Day
+                                  - entity: input_number.counter_graph
+                                    above: -1
+                                entity: sensor.energy_buy_daily
+                                attribute: null
+                          - name: Use
+                            icon: mdi:home-import-outline
+                            icon_color: orange
+                            entity: sensor.electricity_statistics
+                            attribute: data.Consumption
+                            unit: kWh
+                            tap_action:
+                              action: none
+                            hold_action:
+                              action: none
+                            rules:
+                              - when:
+                                  - entity: input_select.graph_day_month_year
+                                    state: Day
+                                  - entity: input_number.counter_graph
+                                    above: -1
+                                entity: sensor.energy_consumption_daily
+                                attribute: null
+                          - name: Bought
+                            icon: mdi:transmission-tower-export
+                            icon_color: orange
+                            entity: sensor.electricity_statistics
+                            attribute: data.GridBuy
+                            unit: kWh
+                            tap_action:
+                              action: none
+                            hold_action:
+                              action: none
+                            rules:
+                              - when:
+                                  - entity: input_select.graph_day_month_year
+                                    state: Day
+                                  - entity: input_number.counter_graph
+                                    above: -1
+                                entity: sensor.energy_sell_daily
+                                attribute: null
+                          - name: Solar
+                            icon: mdi:solar-power-variant-outline
+                            icon_color: orange
+                            entity: sensor.energy_generation_daily
+                            tap_action:
+                              action: none
+                            hold_action:
+                              action: none
+                            rules:
+                              - when:
+                                  entity: input_select.graph_day_month_year
+                                  state: Month
+                                entity: sensor.energy_generation_monthly
+                              - when:
+                                  entity: input_select.graph_day_month_year
+                                  state: Year
+                                entity: sensor.energy_generation_yearly
+                      - type: custom:glass-divider
+                        name: Solar and use
+                        icon: mdi:home-lightning-bolt-outline
+                        margin: 0
+                        line: false
+                      - type: custom:glass-chart
+                        offset_entity: input_number.counter_graph
+                        select_entity: input_select.graph_day_month_year
+                        card:
+                          type: custom:apexcharts-card
+                          stacked: true
+                          apex_config:
+                            chart:
+                              type: area
+                        day:
+                          update_interval: 15m
+                          series:
+                            - entity: sensor.total_load
+                              name: Use
+                              unit: kW
+                              transform: return -x
+                              type: column
+                              group_by:
+                                func: diff
+                                start_with_last: true
+                              opacity: 0.5
+                            - entity: sensor.today_s_pv_generation
+                              name: Solar
+                              unit: kW
+                              type: column
+                              group_by:
+                                func: diff
+                                start_with_last: true
+                        month:
+                          update_interval: 1h
+                          series:
+                            - entity: sensor.pnd_data
+                              name: Use
+                              unit: kW
+                              type: column
+                              attribute: consumption
+                              data_generator: |
+                                return entity.attributes.pnddate.map((pnd, index) => {
+                                  return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
+                                });
+                              invert: true
+                              group_by:
+                                func: sum
+                              opacity: 0.5
+                            - entity: sensor.pnd_data
+                              name: Export
+                              unit: kW
+                              type: column
+                              attribute: production
+                              data_generator: |
+                                return entity.attributes.pnddate.map((pnd, index) => {
+                                  return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                });
+                              group_by:
+                                func: sum
+                        year:
+                          update_interval: 1h
+                          series:
+                            - entity: sensor.pnd_data
+                              name: Use
+                              unit: kW
+                              type: column
+                              attribute: consumption
+                              data_generator: |
+                                return entity.attributes.pnddate.map((pnd, index) => {
+                                  return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
+                                });
+                              invert: true
+                              group_by:
+                                func: sum
+                              opacity: 0.5
+                            - entity: sensor.pnd_data
+                              name: Export
+                              unit: kW
+                              type: column
+                              attribute: production
+                              data_generator: |
+                                return entity.attributes.pnddate.map((pnd, index) => {
+                                  return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                });
+                              group_by:
+                                func: sum
+                          apex_config:
+                            yaxis:
+                              - labels:
+                                  show: false
+                                axisBorder:
+                                  show: false
+                                axisTicks:
+                                  show: false
+                        height: 200
+                      - type: custom:glass-divider
+                        name: Export to the grid
+                        icon: mdi:transmission-tower-import
+                        margin: 0
+                        line: false
+                      - type: custom:glass-chart
+                        offset_entity: input_number.counter_graph
+                        select_entity: input_select.graph_day_month_year
+                        card:
+                          type: custom:apexcharts-card
+                          apex_config:
+                            chart:
+                              type: area
+                          yaxis:
+                            - decimals: 0
+                        day:
+                          series:
+                            - entity: sensor.active_power
+                              transform: return x/1000
+                              unit: kW
+                              type: column
+                              group_by:
+                                duration: 15m
+                                func: max
+                              name: Export
+                          update_interval: 15m
+                        month:
+                          series:
+                            - entity: sensor.pnd_data
+                              unit: kW
+                              type: column
+                              attribute: production
+                              data_generator: |
+                                return entity.attributes.pnddate.map((pnd, index) => {
+                                  return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
+                                });
+                              group_by:
+                                func: sum
+                              name: Export
+                        year:
+                          series:
+                            - entity: sensor.total_energy_buy
+                              unit: kWh
+                              type: column
+                              group_by:
+                                func: diff
+                                start_with_last: true
+                              name: Export
+                          update_interval: 1h
+                        height: 170
+                    bar: true
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#security"
+            width: 340px
+            scrim: none
+            icon: mdi:cctv
+            name: Security
+            cards:
+              - type: custom:glass-panel
+                glass: none
+                layout: column
+                gap: 14
+                padding: 0
+                cards:
+                  - type: custom:glass-popup-header
+                    name: Security
+                    icon: mdi:cctv
+                    view_layout:
+                      height: auto
+                  - type: custom:glass-popup-header
+                    close: false
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-security
+                        entity: alarm_control_panel.home_alarm
+                        layout: header
+                        modes:
+                          - home
+                          - away
+                          - night
+                        align: stretch
+                  - type: custom:glass-panel
+                    bar: true
+                    layout: column
+                    justify: start
+                    gap: 10
+                    padding: 12
+                    view_layout:
+                      height: auto
+                    cards:
+                      - type: custom:glass-popup-header
+                        close: false
+                        view_layout:
+                          height: auto
+                        buttons:
+                          - name: Entrance
+                            icon: mdi:door
+                            tap_action:
+                              action: perform-action
+                              perform_action: script.multi_tap_action
+                              data:
+                                actions:
+                                  - service: input_boolean.turn_off
+                                    entity_id: input_boolean.switch_security_camera_2
+                                  - service: input_boolean.turn_on
+                                    entity_id: input_boolean.switch_security_camera_1
+                            active:
+                              entity: input_boolean.switch_security_camera_1
+                              state: on
+                          - name: Garden
+                            icon: mdi:tree-outline
+                            tap_action:
+                              action: perform-action
+                              perform_action: script.multi_tap_action
+                              data:
+                                actions:
+                                  - service: input_boolean.turn_off
+                                    entity_id: input_boolean.switch_security_camera_1
+                                  - service: input_boolean.turn_on
+                                    entity_id: input_boolean.switch_security_camera_2
+                            active:
+                              entity: input_boolean.switch_security_camera_2
+                              state: on
+                      - type: custom:glass-camera
+                        layout: stacked
+                        list_glass: dark-liquid
+                        cameras:
+                          - camera: camera.front_door
+                            name: Entrance
+                            icon: mdi:door
+                            active:
+                              entity: input_boolean.switch_security_camera_1
+                              state: on
+                            items:
+                              - entity: switch.front_door_light
+                                name: Light
+                                icon: mdi:lightbulb-outline
+                                text: Off
+                                rules:
+                                  - state: on
+                                    text: On
+                                    icon_color: orange
+                              - entity: select.front_door_nightvision
+                                name: Night vision
+                                icon: mdi:weather-night
+                                rules:
+                                  - state_not: Off
+                                    icon_color: orange
+                                dropdown: true
+                                option_names:
+                                  Off: Off
+                                  B&W Night Vision: Black and white
+                                  Color Night Vision: Colour
+                            frigate_camera: frontdoor
+                          - camera: camera.garden
+                            name: Garden
+                            icon: mdi:tree-outline
+                            active:
+                              entity: input_boolean.switch_security_camera_2
+                              state: on
+                            items:
+                              - entity: switch.garden_light
+                                name: Light
+                                icon: mdi:lightbulb-outline
+                                text: Off
+                                rules:
+                                  - state: on
+                                    text: On
+                                    icon_color: orange
+                              - entity: select.garden_nightvision
+                                name: Night vision
+                                icon: mdi:weather-night
+                                rules:
+                                  - state_not: Off
+                                    icon_color: orange
+                                dropdown: true
+                                option_names:
+                                  Off: Off
+                                  B&W Night Vision: Black and white
+                                  Color Night Vision: Colour
+                            frigate_camera: garden
+            header: false
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#movies"
+            width: 1280px
+            scrim: none
+            icon: mdi:movie-play-outline
+            name: Movies
+            cards:
+              - type: custom:arr-stack-search
+                header: true
+                name: Movies
+                icon: mdi:movie-play-outline
+              - type: custom:arr-stack-card
+                layout: both
+                localisation: en
+                downloads:
+                  torrentItems: 3
+                  usenetItems: 3
+                  showStorage: true
+                  showTotalSpeed: true
+                  allowControls: true
+                  showVpnCard: true
+                discover:
+                  showMoreOnPage: 3
+                  categoriesCount: 3
+                  itemsPerCategory: 4
+                  oneClickMovieRequest: false
+                  oneClickDefaultMovieProfile: HD - 720p/1080p
+                  oneClickDefaultShowProfile: HD - 720p/1080p
+                  ratingProvider: imdb
+                  oneClickNonAdminOnly: true
+                  oneClickRequest: true
+                  requestedSource: library
+                  showSearch: true
+                  mobileLayout: list
+                styles:
+                  headingTextColor: "#ffffff"
+                  headingColor: "#ffffff"
+                  primaryTextColor: "#ffffff"
+                  secondaryTextColor: "#ffffff"
+                  pagingButtonTextColor: "#ffffff"
+                  downloadButtonTextColor: "#ffffff"
+                  tagPillTextColor: "#ffffff"
+                  pagingDotColor: "#ffffff"
+                  pagingDotActiveColor: "#ffffff"
+                  cardBackground: "#050505"
+                  performanceMode: false
+                  dayNightMode: false
+                  cardBackgroundOpacity: 100
+                  categoryOverlays: true
+                  uiScale: 1.1
+                  leftPanelWidth: 40
+                  storageSource: auto
+                  preset: apple-home
+                  appearance: sun
+                  sectionGap: 12
+                  right:
+                    padding: 14px 15px 12px
+                  applicationIcons: none
+                categories:
+                  - id: streams
+                    enabled: true
+                  - id: lastfm
+                    enabled: true
+                  - id: music
+                    enabled: true
+                  - id: suggestarr
+                    enabled: true
+                  - id: calendar
+                    enabled: true
+                  - id: trakt
+                    enabled: false
+                  - id: recentlyAdded
+                    enabled: true
+                  - id: tracearr
+                    enabled: true
+                  - id: recentlyRequested
+                    enabled: true
+                  - id: upcoming
+                    enabled: true
+                  - id: tvUpcoming
+                    enabled: true
+                  - id: trending
+                    enabled: true
+                  - id: popular
+                    enabled: true
+                  - id: jellystat
+                    enabled: true
+                  - id: tautulli
+                    enabled: true
+                  - id: prowlarr
+                    enabled: true
+                  - id: activity
+                    enabled: true
+                  - id: library
+                    enabled: true
+                  - id: maintainerr
+                    enabled: true
+                categoriesCount: 3
+                itemsPerCategory: 4
+                usenetItems: 3
+                sticky_nav_offset: 200
+                swap_sides: false
+                downloadClients:
+                  - id: qbit
+                    enabled: true
+                  - id: sab
+                    enabled: true
+                  - id: nzbget
+                    enabled: false
+                  - id: deluge
+                    enabled: false
+                  - id: rtorrent
+                    enabled: false
+                  - id: transmission
+                    enabled: false
+                showStorage: true
+                showTotalSpeed: true
+                allowControls: true
+                torrentItems: 3
+                showVpnCard: true
+                ratingProvider: imdb
+                statusDisplay: stripes
+                posters:
+                  statusDisplay: stripes
+                  showTitle: true
+                  showAudio: true
+                  showRating: true
+                  showMediaType: true
+                  langDisplay: flags
+                  showSubtitles: true
+                showTitle: true
+                showAudio: true
+                showRating: true
+                showMediaType: true
+                seerr_user_map:
+                  - ha: all_non_admin
+                    seerr: family
+                oneClickNonAdminOnly: true
+                oneClickRequest: true
+                langDisplay: flags
+                showSubtitles: true
+                requestedSource: library
+                showSearch: true
+                showTechInfo: true
+                streams:
+                  showTechInfo: true
+                search_in_header: true
+            header: false
+            button_type: name
+            background_opacity: 0
+            background_blur: 50
+            fit: dashboard
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#alarm"
+            name: Alarm
+            icon: mdi:shield-alert
+            header: false
+            width: 560px
+            cards:
+              - type: custom:glass-security
+                entity: alarm_control_panel.home_alarm
+                glass: home
+            background_opacity: 0
+            background_blur: 60
+            fit: dashboard
+          - type: custom:glass-popup
+            hash: "#alarm-keypad"
+            name: Code
+            icon: mdi:dialpad
+            header: false
+            width: 420px
+            cards:
+              - type: custom:glass-security
+                entity: alarm_control_panel.home_alarm
+                layout: keypad
+                glass: home
+            background_opacity: 0
+            background_blur: 60
+            fit: dashboard

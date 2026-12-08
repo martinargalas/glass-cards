@@ -3,12 +3,13 @@ import { keyed } from "lit/directives/keyed.js";
 import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
 import { PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
-import { preview, previewSize, setPreviewMode } from "../core/settings";
+import { popupBody, popupMenu } from "../cards/popup";
+import { language, preview, previewSize, setPreviewMode } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
-import { addDemoDashboard, backup, checkDemos, DEMO_LATEST_URL, DEMO_URL, DEMO_VERSION, deleteDemo, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { addDemoDashboard, backup, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
-  foreignNotice, describeCard, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown } from "./editor";
+  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
 import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
 import { tSchema } from "./i18n";
@@ -23,6 +24,9 @@ import { LANGS, syncLang } from "../i18n";
 import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
+import { lendDock, returnDock } from "../core/dock-lend";
+import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
+import { onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
 
 /**
@@ -74,9 +78,21 @@ const partOfList = (l: string) => (l === "numbers" ? "selects" : SB_CARDS.includ
 const sbGroupLists = (list: string, c: Cfg) => (SB_GROUP[list] ?? [list]).filter((l) => l === list || (c[l] ?? []).length);
 const KIND_NAMES: Record<string, string> = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 
-/** A card's children: `cards: [...]` (panels, stacks, grids) or `card: {...}` (conditional). */
-function kids(c: Cfg): { key: string; list: Cfg[] } | undefined {
-  if (Array.isArray(c?.cards)) return { key: "cards", list: c.cards };
+/** The page of a glass pop-up with pages shown in the preview (its dock, lent, switches it). */
+let popPage = 0;
+
+/** A glass pop-up with pages: the one shown (the first when it has fewer). */
+const pageOf = (c: Cfg) => Math.min(popPage, Math.max(0, (c.pages?.length ?? 1) - 1));
+const hasPages = (c: Cfg) => c?.type === "custom:glass-popup" && Array.isArray(c.pages) && c.pages.length > 0;
+
+/** A card's children – where they are in it (`at`) and the list: `cards: [...]` (panels, stacks, grids);
+ *  a glass pop-up with pages: the shown page's cards. */
+function kids(c: Cfg): { at: Path; list: Cfg[] } | undefined {
+  if (hasPages(c)) {
+    const i = pageOf(c);
+    return { at: ["pages", i, "cards"], list: c.pages[i]?.cards ?? [] };
+  }
+  if (Array.isArray(c?.cards)) return { at: ["cards"], list: c.cards };
   return undefined;
 }
 
@@ -167,6 +183,7 @@ export class GlassStudio extends LitElement {
     _popOpen: { state: true },
     _popTop: { state: true },
     _newPop: { state: true },
+    _demoPick: { state: true },
     _wdrag: { state: true },
     _guiAvail: { state: true },
     _del: { state: true },
@@ -505,7 +522,7 @@ export class GlassStudio extends LitElement {
         const j = this._jsonOf(c);
         ix!.byJson.set(j, [...(ix!.byJson.get(j) ?? []), p]);
         const k = kids(c);
-        if (k) walk(k.list, [...p, k.key]);
+        if (k) walk(k.list, [...p, ...k.at]);
       };
       const walk = (list: Cfg[], path: Path) => list.forEach((c, i) => visit(c, [...path, i]));
       for (const a of this._areas()) walk((get(this._config, a.path) ?? []) as Cfg[], a.path);
@@ -875,7 +892,7 @@ export class GlassStudio extends LitElement {
       const k = kids(node);
       const inner = e.clientX > r.left + EDGE && e.clientX < r.right - EDGE && e.clientY > r.top + EDGE && e.clientY < r.bottom - EDGE;
       // a panel's inside (between its cards): into the panel, at the end
-      if (k && inner) return { list: [...path, k.key], i: k.list.length, into: this._box(r), label: `${t("Into")} ${title(path)}` };
+      if (k && inner) return { list: [...path, ...k.at], i: k.list.length, into: this._box(r), label: `${t("Into")} ${title(path)}` };
       // next to this card, in its own list: the axis its container lays cards out on
       const list = path.slice(0, -1);
       const i = path[path.length - 1] as number;
@@ -1065,6 +1082,33 @@ export class GlassStudio extends LitElement {
       this._del = undefined;
       return;
     }
+    // the preview's dock lent to the shown pop-up: a page picked there, and the pop-up picked with its
+    // own "Bottom menu" first and open – what the dock shows in it is set there, not in the dashboard's dock
+    const lp = e.composedPath() as (HTMLElement & { _loan?: unknown })[];
+    if (lp.some((n) => n.localName === "glass-dock" && n._loan)) {
+      this._dockNav(e);
+      if (this._popAt) {
+        // the pop-up card itself (a glass-popup in a section: that one, not the section around it)
+        const node = get(this._config, this._popAt) as Cfg | undefined;
+        const i = node?.type === "custom:glass-popup" ? -1 : ((node?.cards ?? []) as Cfg[]).findIndex((c) => c.type === "custom:glass-popup");
+        const at: Path = i < 0 ? this._popAt : [...this._popAt, "cards", i];
+        const pc = get(this._config, at) as Cfg | undefined;
+        this._keepPop = true;
+        this._sel = at;
+        // its pages in the dock: they are edited under Pages – both first
+        if (pc?.type === "custom:glass-popup") focusSections("glass-popup", popupMenu(pc as never).kind === "pages" ? ["bottom_menu", "pages"] : ["bottom_menu"]);
+      }
+      return;
+    }
+    // a card's control lent to the pop-up's header (a schedule's tabs): the card that lent it
+    const lentBy = (cp.find((n) => (n as { lentBy?: Element }).lentBy) as { lentBy?: Element } | undefined)?.lentBy;
+    if (lentBy && cardSource.has(lentBy)) {
+      const at = this._find(cardSource.get(lentBy) as Cfg, lentBy);
+      if (at) {
+        this._sel = at;
+        return;
+      }
+    }
     const hit = this._cards(e)[0];
     if (hit) this._sel = hit.path;
     // the pop-up's own background: the pop-up itself
@@ -1090,11 +1134,22 @@ export class GlassStudio extends LitElement {
     const btn = cp.find((n) => n.dataset?.i !== undefined && n.localName === "button");
     const dock = btn && (cp.find((n) => n.localName === "glass-dock") as (HTMLElement & { _config?: Cfg; _tap?: (it: Cfg, ev: Event) => void; _hash?: string }) | undefined);
     if (!btn || !dock?._config) return;
+    // lent to the shown pop-up: its page (or another pop-up of its theme)
+    const loan = (dock as unknown as { _loan?: { items: { id: string }[]; pick(id: string): void } })._loan;
+    if (loan) {
+      const li = loan.items[Number(btn.dataset.i)];
+      if (li) loan.pick(li.id);
+      return;
+    }
     const it = (dock._config.items as Cfg[] | undefined)?.[Number(btn.dataset.i)];
     if (!it) return;
     const c = dock._config;
     // a grouped dock (rooms): its own pick – nothing leaves the page
-    if (c.group && it.id && !it.tap_action) return dock._tap?.(it, e);
+    if (c.group && it.id && !it.tap_action) {
+      dock._tap?.(it, e);
+      // the room's branch in the tree: opened and scrolled to
+      return this._revealRoom(String(c.group), String(it.id));
+    }
     const link = String(it.link ?? (it.tap_action?.action === "navigate" ? it.tap_action.navigation_path : "") ?? "");
     const shown = (h: string | undefined) => {
       dock._hash = h ?? "";
@@ -1113,6 +1168,8 @@ export class GlassStudio extends LitElement {
       else this._selShown = this._sel;
       this._showPopup(link);
       shown(link);
+      // its row in the tree lit too (scrolled to with the pick)
+      if (at) this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(at))}"]`);
     }
   }
 
@@ -1146,7 +1203,7 @@ export class GlassStudio extends LitElement {
   }
 
   /* "+" in the gaps: hovering the free space of a panel or area offers a new card right there */
-  declare _plus?: { list: Path; i: number; x: number; y: number; below?: boolean; group?: { anchor: Path; layout: "row" | "column"; after: boolean } };
+  declare _plus?: { list: Path; i: number; x: number; y: number; below?: boolean; group?: { anchor: Path; layout: "row" | "column"; after: boolean }; dock?: Path };
   /** HA's card editor of the picked card: showing YAML, and whether it has a visual editor at all */
   declare _yaml: boolean;
   declare _guiAvail: boolean;
@@ -1180,6 +1237,8 @@ export class GlassStudio extends LitElement {
     let layout = "column";
     const top = cards[0];
     if (top && this._sbCardOf(top.path)) return this._sbGapAt(e, top);
+    // a dock: no cards around it – one "+" at its end, a new page (a pop-up and its button)
+    if (top && (get(this._config, top.path) as Cfg)?.type === "custom:glass-dock") return this._dockPlus(top);
     if (top) {
       const node = get(this._config, top.path) as Cfg;
       const k = kids(node);
@@ -1195,7 +1254,7 @@ export class GlassStudio extends LitElement {
         };
         return this._edgeAt(e, top, undefined, sibs);
       }
-      list = [...top.path, k.key];
+      list = [...top.path, ...k.at];
       root = (top.el as HTMLElement).shadowRoot ?? top.el;
       layout = node.layout === "grid" && node.masonry ? "masonry" : (node.layout ?? "column");
     } else {
@@ -1208,6 +1267,93 @@ export class GlassStudio extends LitElement {
     const n = ((get(this._config, list) as Cfg[] | undefined) ?? []).length;
     const rects = [...Array(n).keys()].map((i) => (els.get(i) ? this._rect(els.get(i)!) : undefined));
     return this._gapPlus(e, list, rects, layout, () => this._rect(top ? top.el : (root as Element)));
+  }
+
+  /**
+   * A dock's "+": after its last button – under it in a dock at the side, right of it at the bottom.
+   * Not on a dock lent to a pop-up (its items are the pop-up's) nor on one inside a panel (a card there).
+   */
+  private _dockPlus(top: { el: Element; path: Path }): typeof this._plus {
+    const el = top.el as HTMLElement & { _loan?: unknown };
+    const c = get(this._config, top.path) as Cfg;
+    if (el._loan || c.side === "inline") return undefined;
+    // its capsules (one more after each break), not the dock's whole strip
+    const caps = [...(el.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock") ?? [])].map((n) => this._rect(n)).filter((x) => x.width && x.height);
+    const r = caps.length
+      ? new DOMRect(
+          Math.min(...caps.map((x) => x.left)),
+          Math.min(...caps.map((x) => x.top)),
+          Math.max(...caps.map((x) => x.right)) - Math.min(...caps.map((x) => x.left)),
+          Math.max(...caps.map((x) => x.bottom)) - Math.min(...caps.map((x) => x.top)),
+        )
+      : this._rect(el);
+    const side = c.side === "left" || c.side === "right";
+    const b = this._box(new DOMRect(side ? r.left + r.width / 2 : r.right + 14, side ? r.bottom + 14 : r.top + r.height / 2, 0, 0))!;
+    const items = ((c.items ?? []) as Cfg[]).length;
+    return { list: [...top.path, "items"], i: items, x: b.x, y: b.y, dock: top.path };
+  }
+
+  /** The pop-ups a dock button can open: this dashboard's and those from another one. */
+  private _allPops(): { hash: string; name?: string; icon?: string }[] {
+    const ov = this._areas().find((a) => a.name === "overlay");
+    const own = ((ov ? get(this._config, ov.path) : []) ?? []) as Cfg[];
+    const out = own.map((c) => popupOf(c)).filter(Boolean) as { hash: string; name?: string; icon?: string }[];
+    for (const s of this._srcPops ?? []) for (const x of s.items) if (!out.some((o) => o.hash === x.hash)) out.push(x);
+    return out;
+  }
+
+  /** The dock's "+": a button for a pop-up – a new one (named here, made in the dashboard's pop-ups) or one there is. */
+  private _dockAdd(dock: Path, pop?: { hash: string; name?: string; icon?: string }) {
+    const ov = this._areas().find((a) => a.name === "overlay");
+    let hash = pop?.hash;
+    let name = pop?.name;
+    let icon = pop?.icon;
+    const root = this._draft(dock, ...(ov ? [ov.path] : []));
+    const d = get(root, dock) as Cfg;
+    // a dock of rooms (its group): a new room – its id what the cards' visibility asks for
+    if (d.group && !pop) {
+      const nm = this._newPop.trim();
+      if (!nm) return;
+      const base = nm.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "room";
+      const ids = new Set(((d.items ?? []) as Cfg[]).map((it) => String(it.id ?? "")));
+      let id = base;
+      for (let n = 2; ids.has(id); n++) id = `${base}_${n}`;
+      d.items = [...((d.items ?? []) as Cfg[]), { id, name: nm, icon: "mdi:door" }];
+      this._newPop = "";
+      this._addAt = undefined;
+      this._plus = undefined;
+      this._set(root);
+      this._sel = dock;
+      return;
+    }
+    if (!pop) {
+      name = this._newPop.trim();
+      if (!name || !ov) return;
+      const slug = name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const taken = new Set(this._allPops().map((p) => p.hash));
+      hash = `#${slug || "page"}`;
+      for (let n = 2; taken.has(hash); n++) hash = `#${slug || "page"}-${n}`;
+      icon = "mdi:window-maximize";
+      const base = { hash, name, icon, cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
+      let arr = get(root, ov.path) as Cfg[] | undefined;
+      if (!Array.isArray(arr)) {
+        let parent: any = root;
+        for (const k of ov.path.slice(0, -1)) parent = parent[k] ??= {};
+        arr = parent[ov.path[ov.path.length - 1]] = [];
+      }
+      arr!.push(hasBubble() ? { type: "custom:bubble-card", card_type: "pop-up", ...base } : { type: "custom:glass-popup", ...base });
+    }
+    d.items = [...((d.items ?? []) as Cfg[]), { icon: icon ?? "mdi:window-maximize", name: name ?? hash, link: hash }];
+    this._newPop = "";
+    this._addAt = undefined;
+    this._plus = undefined;
+    this._set(root);
+    this._sel = dock;
   }
 
   /** The "+" between the cards of a container: the insertion index before the pointer and its spot. */
@@ -1451,8 +1597,10 @@ export class GlassStudio extends LitElement {
     if (this._sel !== this._selShown) {
       this._selShown = this._sel;
       const pop = this._popOfSel(this._sel);
-      if (pop && pop !== this._popOpen) this._showPopup(pop);
-      else if (!pop && this._popOpen && this._sel.length) this._closePopup();
+      const turned = this._pageOfSel(this._sel);
+      if (pop && (pop !== this._popOpen || turned)) this._showPopup(pop);
+      else if (!pop && this._popOpen && this._sel.length && !this._keepPop) this._closePopup();
+      this._keepPop = false;
       // a card's sidebar or one of its rows: the sidebar open over the preview
       const side = this._sbCardOf(this._sel);
       if (side) this._showSidebar(side);
@@ -1552,7 +1700,7 @@ export class GlassStudio extends LitElement {
       ...(look && lookClip && JSON.stringify(pasteCardLook(card, look, lookClip)) !== JSON.stringify(card)
         ? [{ icon: "mdi:format-paint", label: lookClip.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(path, pasteCardLook(card, look, lookClip))) }]
         : []),
-      ...(clip && k ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => paste([...path, k.key]) }] : []),
+      ...(clip && k ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => paste([...path, ...k.at]) }] : []),
       // in a paged panel: this card starts a page of its own (or not any more)
       ...((() => {
         const parent = get(this._config, list.slice(0, -1)) as Cfg | undefined;
@@ -1651,6 +1799,70 @@ export class GlassStudio extends LitElement {
   }
 
   /** Opens the tree down to the picked card and scrolls it into view in the tree, the preview and the schematic. */
+  /** A room picked in a grouped dock: its branch of the tree (and the branches above it) opened, scrolled to and lit. */
+  private _revealRoom(group: string, id: string) {
+    const tail = `#${group}:${id}`;
+    if (this._collapsed?.size) {
+      const next = new Set(this._collapsed);
+      // the branches down to the room's cards: found in the config (they may never have been drawn)
+      const walk = (o: unknown, at: Path) => {
+        if (!o || typeof o !== "object") return;
+        if (Array.isArray(o)) return o.forEach((x, i) => walk(x, [...at, i]));
+        const r = roomOf(o as Cfg);
+        if (r && r.group === group && r.id === id) {
+          for (let n = 1; n < at.length; n++) next.delete(JSON.stringify(at.slice(0, n)));
+          next.delete(`${JSON.stringify(at.slice(0, -1))}${tail}`);
+        }
+        for (const [k, v] of Object.entries(o)) if (k !== "__sources" && v && typeof v === "object") walk(v, [...at, k]);
+      };
+      walk(this._config, []);
+      for (const k of this._collapsed) {
+        if (!k.endsWith(tail)) continue;
+        next.delete(k);
+        const path = JSON.parse(k.slice(0, -tail.length)) as Path;
+        for (let n = 1; n <= path.length; n++) next.delete(JSON.stringify(path.slice(0, n)));
+      }
+      if (next.size !== this._collapsed.size) this._collapsed = next;
+    }
+    this._flashRow(`.left .node[data-room="${CSS.escape(`${group}:${id}`)}"]`);
+  }
+
+  /** The tree's row matched by `sel` brought into sight (when out of it) and lit for a moment. */
+  private _flashRow(sel: string) {
+    this.requestUpdate();
+    void this.updateComplete.then(() =>
+      requestAnimationFrame(() => {
+        const node = this.renderRoot.querySelector<HTMLElement>(sel);
+        const pane = node?.closest<HTMLElement>(".left");
+        if (!node || !pane) return;
+        const r = node.getBoundingClientRect();
+        const v = pane.getBoundingClientRect();
+        if (r.top < Math.max(v.top, 0) || r.bottom > Math.min(v.bottom, window.innerHeight)) node.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+        node.classList.remove("flash");
+        void node.offsetWidth;
+        node.classList.add("flash");
+      }),
+    );
+  }
+
+  /** A pop-up's page picked in its dock: that page's branch of the tree opened and scrolled to. */
+  private _revealPage() {
+    // the branches down to the page open (the pop-up's, the page's own)
+    const at = this._popAt;
+    if (at && this._collapsed?.size) {
+      const node = get(this._config, at) as Cfg | undefined;
+      const i = node?.type === "custom:glass-popup" ? -1 : ((node?.cards ?? []) as Cfg[]).findIndex((c) => c.type === "custom:glass-popup");
+      const pop: Path = i < 0 ? at : [...at, "cards", i];
+      const next = new Set(this._collapsed);
+      for (let n = 1; n <= pop.length; n++) next.delete(JSON.stringify(pop.slice(0, n)));
+      const pc = get(this._config, pop) as Cfg | undefined;
+      if (pc && hasPages(pc)) next.delete(JSON.stringify([...pop, "pages", pageOf(pc)]));
+      ["bar", "pops"].forEach((k) => next.delete(k));
+      if (next.size !== this._collapsed.size) this._collapsed = next;
+    }
+    this._flashRow(".left .branch.page > .node.shown");
+  }
+
   private _revealSel() {
     const sel = this._sel;
     if (sel.length && this._collapsed?.size) {
@@ -1894,8 +2106,71 @@ export class GlassStudio extends LitElement {
     this.requestUpdate();
   }
 
+  /**
+   * A glass pop-up with pages in the tree: its own cards (over every page), then each page as a branch
+   * of its own with its cards – the one shown in the preview marked. A page's row shows that page.
+   */
+  private _pageNodes(c: Cfg, p: Path, depth: number, nodes: (list: Cfg[], path: Path, depth: number) => unknown[]) {
+    const shown = pageOf(c);
+    return html`${Array.isArray(c.cards) && c.cards.length ? nodes(c.cards, [...p, "cards"], depth) : nothing}
+    ${(c.pages as Cfg[]).map((pg, i) => {
+      const at = [...p, "pages", i];
+      const key = JSON.stringify(at);
+      const list = (pg.cards ?? []) as Cfg[];
+      const on = i === shown;
+      return html`<div class="branch page">
+        <div class="node group ${on ? "shown" : ""}" style="--depth:${depth}" title=${t("Show it in the preview")} @click=${() => this._showPage(p, i)}>
+          ${this._twisty(key)}
+          <ha-icon .icon=${String(pg.icon ?? "mdi:book-open-page-variant-outline")}></ha-icon>
+          <span class="label"><b>${String(pg.name ?? `${t("Page")} ${i + 1}`)}</b><small>${t("Page")} · ${list.length} ${t(list.length === 1 ? "card" : "cards")}</small></span>
+          ${on ? html`<span class="badge">${t("Shown")}</span>` : nothing}
+        </div>
+        ${this._isOpen(key) ? nodes(list, [...at, "cards"], depth + 1) : nothing}
+      </div>`;
+    })}`;
+  }
+
+  /** A page of the glass pop-up at `p` shown in the preview: the pop-up picked (its Pages first), opened on it. */
+  private _showPage(p: Path, i: number) {
+    const c = get(this._config, p) as Cfg | undefined;
+    if (!c || !hasPages(c)) return;
+    popPage = i;
+    this._index = undefined;
+    focusSections("glass-popup", ["pages"]);
+    const pop = this._popOfSel(p);
+    if (pop && pop === this._popOpen) this._showPopup(pop);
+    this._sel = p;
+    this.requestUpdate();
+  }
+
+  /** A card on a pop-up's page picked (in the tree): that page shown in the preview. */
+  private _pageOfSel(sel: Path) {
+    for (let n = sel.length - 2; n > 0; n--) {
+      if (sel[n] !== "pages" || typeof sel[n + 1] !== "number") continue;
+      const c = get(this._config, sel.slice(0, n)) as Cfg | undefined;
+      if (!hasPages(c as Cfg) || pageOf(c as Cfg) === sel[n + 1]) return false;
+      popPage = sel[n + 1] as number;
+      this._index = undefined;
+      return true;
+    }
+    return false;
+  }
+
   private _isOpen(key: string) {
     return !this._collapsed?.has(key);
+  }
+
+  /** Every branch the tree has drawn (its chevron's key): what "Collapse all" rolls up, the hidden ones too. */
+  private _foldKeys = new Set<string>();
+
+  /** All branches open, or all rolled up. */
+  private _foldAll(close: boolean) {
+    this._collapsed = close ? new Set(this._foldKeys) : new Set();
+    try {
+      localStorage.setItem("glass-studio-collapsed", JSON.stringify([...this._collapsed]));
+    } catch {
+      /* private mode: only for this session */
+    }
   }
 
   private _toggle(key: string) {
@@ -1913,6 +2188,7 @@ export class GlassStudio extends LitElement {
   /** The chevron of a branch that can roll up; an empty slot keeps rows aligned. */
   private _twisty(key?: string) {
     if (!key) return html`<span class="tw"></span>`;
+    this._foldKeys.add(key);
     const open = this._isOpen(key);
     return html`<button
       class="tw"
@@ -1995,7 +2271,7 @@ export class GlassStudio extends LitElement {
     if (within(path, from)) return undefined;
     const k = kids(get(this._config, path) as Cfg);
     // the middle of a panel's row: into it, at the end
-    if (k && y > 0.25 && y < 0.75) return { list: [...path, k.key], i: k.list.length, into: true };
+    if (k && y > 0.25 && y < 0.75) return { list: [...path, ...k.at], i: k.list.length, into: true };
     const i = path[path.length - 1] as number;
     return { list: path.slice(0, -1), i: y < 0.5 ? i : i + 1 };
   }
@@ -2188,7 +2464,7 @@ export class GlassStudio extends LitElement {
             const on = id === shown;
             const byPage = on && pages ? [...new Set(items.map((c) => pages.get(c) ?? 0))].sort((a, b) => a - b) : [];
             return html`<div class="branch room">
-              <div class="node group ${on ? "shown" : ""}" style="--depth:${depth}" @click=${() => setSelected(group, id)} title=${t("Show it in the preview")}>
+              <div class="node group ${on ? "shown" : ""}" data-room=${`${group}:${id}`} style="--depth:${depth}" @click=${() => setSelected(group, id)} title=${t("Show it in the preview")}>
                 ${this._twisty(key)}
                 <ha-icon .icon=${meta?.icon ?? "mdi:door"}></ha-icon>
                 <span class="label"><b>${meta?.name ?? id}</b><small>${items.length} ${t(items.length === 1 ? "card" : "cards")}</small></span>
@@ -2216,19 +2492,23 @@ export class GlassStudio extends LitElement {
         const d = describeCard(c);
         const k = kids(c);
         // the dashed frame only when dropping into the panel itself, not next to one of its cards
-        const into = this._drop?.into && k && same(this._drop.list, [...p, k.key]) ? "into" : "";
+        const into = this._drop?.into && k && same(this._drop.list, [...p, ...k.at]) ? "into" : "";
         // its sidebar rolls up with it too: only the card in the tree, its sidebar under the chevron
         const sb = this._sbTree(c, p, depth + 1);
         const fold = k || sb !== nothing ? JSON.stringify(p) : undefined;
         const open = !fold || this._isOpen(fold);
         return html`<div class="branch ${into}">
-          ${this._row(c.name ? String(c.name) : d.title, c.name ? d.title : d.sub, d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
-          ${k && open ? nodes(k.list, [...p, k.key], depth + 1) : nothing}
+          ${this._row(c.name ? String(c.name) : d.title, c.name ? (popupOf(c) ? d.title : cardTypeName(c)) : d.sub, d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
+          ${k && open ? (hasPages(c) ? this._pageNodes(c, p, depth + 1, nodes) : nodes(k.list, [...p, ...k.at], depth + 1)) : nothing}
           ${open ? sb : nothing}
         </div>`;
       });
     };
     return html`<div class="tree">
+      <div class="tree-tools">
+        <button title=${t("Expand all")} @click=${() => this._foldAll(false)}><ha-icon .icon=${"mdi:unfold-more-horizontal"}></ha-icon>${t("Expand all")}</button>
+        <button title=${t("Collapse all")} @click=${() => this._foldAll(true)}><ha-icon .icon=${"mdi:unfold-less-horizontal"}></ha-icon>${t("Collapse all")}</button>
+      </div>
       ${this._row(t("Dashboard"), t("Layout, look, sizes"), "mdi:view-dashboard-outline", [], 0)}
       ${this._areas().map((a) => {
         if (a.name === "overlay") return nothing;
@@ -2351,11 +2631,14 @@ export class GlassStudio extends LitElement {
 
   /** What a pop-up shows: a standalone pop-up's own `cards`, or the cards after it in its stack. */
   private _popContent(card: Cfg): Cfg[] {
+    // pages: its own cards on top of each, the shown page's under them
+    if (hasPages(card)) return [...(card.cards ?? []), ...(card.pages[pageOf(card)]?.cards ?? [])];
     if ((card.type === "custom:bubble-card" || card.type === "custom:glass-popup") && Array.isArray(card.cards)) return card.cards;
     const list: Cfg[] = Array.isArray(card.cards) ? card.cards : [];
     const i = list.findIndex((c) => popupOf(c));
     if (i < 0) return [];
     const p = list[i];
+    if (hasPages(p)) return this._popContent(p);
     return (p.type === "custom:bubble-card" || p.type === "custom:glass-popup") && Array.isArray(p.cards) ? p.cards : list.slice(i + 1);
   }
 
@@ -2379,6 +2662,7 @@ export class GlassStudio extends LitElement {
     // the same one again (after a change): its cards are updated in place, unchanged ones kept
     let sheet = this._popOpen === hash ? dash.querySelector<HTMLElement>(":scope > .glass-studio-pop") : null;
     if (!sheet) {
+      if (this._popOpen !== hash) popPage = 0;
       this._closePopup();
       sheet = document.createElement("div");
       sheet.className = "glass-studio-pop";
@@ -2388,6 +2672,9 @@ export class GlassStudio extends LitElement {
       body.style.cssText = "display:flex;flex-direction:column;gap:14px";
       sheet.appendChild(body);
       if (getComputedStyle(dash).position === "static") dash.style.position = "relative";
+      // the dashboard's (and its panels') column / row lines hidden under the pop-up, its own kept
+      (this._dash as HTMLElement).style.setProperty("--glass-grips", "none");
+      sheet.style.setProperty("--glass-grips", "block");
       dash.appendChild(sheet);
     }
     const body = sheet.querySelector<HTMLElement>(":scope > .pop-body")!;
@@ -2399,18 +2686,33 @@ export class GlassStudio extends LitElement {
     const px = (v: unknown, d: string) => (v === undefined || v === "" ? d : /^-?\d+(\.\d+)?$/.test(String(v)) ? `${v}px` : String(v));
     const top = glassPop ? px(p.top, "0px") : String((phone ? p.margin_top_mobile : p.margin_top_desktop) ?? "0px");
     const width = phone ? "100%" : `min(100%, ${glassPop ? px(p.width, "540px") : (p.width_desktop ?? "540px")})`;
+    // a glass-popup's own glass: its colour's strength and its blur (background_opacity / _blur, as core/sheet)
+    const ga = Math.min(100, Math.max(0, Number(p.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100;
     const bg = glassPop
       ? this._sbDark()
-        ? "rgba(36, 36, 40, 0.74)"
-        : "rgba(255, 255, 255, 0.8)"
+        ? `rgba(36, 36, 40, ${ga})`
+        : `rgba(255, 255, 255, ${ga})`
       : `color-mix(in srgb, ${p.bg_color ?? "var(--card-background-color, #fff)"} ${p.bg_opacity ?? 88}%, transparent)`;
-    const blur = glassPop ? "30px" : `${parseFloat(p.bg_blur ?? 10) || 0}px`;
+    const blur = glassPop ? `${Number(p.background_blur ?? 30) || 0}px` : `${parseFloat(p.bg_blur ?? 10) || 0}px`;
+    const fitBox = glassPop && p.fit === "dashboard" && !phone ? this._popFit(dash) : undefined;
+    const r = glassPop ? px(p.radius, fitBox?.radius ?? "30px") : (p.border_radius ?? "32px");
+    const place = fitBox
+      ? `left:${fitBox.l}px;top:${fitBox.t}px;width:${fitBox.w}px;height:${fitBox.h}px;padding:${fitBox.pad ?? "18px"};border-radius:${r};`
+      : `left:50%;top:max(0px, ${/^-?\d+$/.test(top) ? `${top}px` : top});bottom:0;transform:translateX(-50%);width:${width};padding:18px;border-radius:${r} ${r} 0 0;`;
     sheet.style.cssText =
-      `position:absolute;z-index:50;left:50%;top:max(0px, ${/^-?\d+$/.test(top) ? `${top}px` : top});bottom:0;transform:translateX(-50%);width:${width};box-sizing:border-box;overflow:auto;padding:18px;` +
-      `border-radius:${glassPop ? px(p.radius, "30px") : (p.border_radius ?? "32px")} ${glassPop ? px(p.radius, "30px") : (p.border_radius ?? "32px")} 0 0;background:${bg};-webkit-backdrop-filter:blur(${blur});backdrop-filter:blur(${blur});` +
-      "box-shadow:0 -6px 40px rgba(0,0,0,.2);color:var(--primary-text-color)";
+      `position:absolute;z-index:50;${place}box-sizing:border-box;overflow:auto;scrollbar-width:none;` +
+      `background:${bg};-webkit-backdrop-filter:blur(${blur});backdrop-filter:blur(${blur});` +
+      `border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${glassPop ? (this._sbDark() ? "#fff" : "#1c1c1e") : "var(--primary-text-color)"}`;
     const content = this._popContent(card);
-    const els = buildChildren(content as any, this._cardHass, { nested: false, glass: "frosted", mode: preview.mode as any, reuse: this._popEls });
+    // a glass-popup: built as it opens on the dashboard (its column, its levels of glass – cards/popup popupBody)
+    const fit = glassPop && p.fit === "dashboard" && !phone ? this._popFit(dash) : undefined;
+    const built = glassPop ? popupBody((hasPages(p) ? { ...p, cards: content } : p) as any, this._cardHass, { mode: preview.mode as any, fill: !!fit, reuse: this._popEls }) : undefined;
+    const els = built?.els ?? buildChildren(content as any, this._cardHass, { nested: false, glass: "frosted", mode: preview.mode as any, reuse: this._popEls });
+    if (built) {
+      // its column's box takes the body's place (its style: gap, padding, align, the levels' colours)
+      body.style.cssText = built.box.style.cssText;
+      if (!fit) body.style.height = "";
+    }
     const keep = new Set<Element>(els);
     for (const n of [...body.children]) if (!keep.has(n)) n.remove();
     // Bubble's header as Bubble draws it: not when hidden (show_header: false), nor when the
@@ -2438,6 +2740,7 @@ export class GlassStudio extends LitElement {
     if (cardHass) forward(els, cardHass);
     this._popEls = els;
     this._popOpen = hash;
+    this._lendPop(hash, p);
     requestAnimationFrame(() => sheet!.isConnected && (this._popTop = Math.max(8, sheet!.getBoundingClientRect().top - 44)));
     this._popAt = at;
   }
@@ -2461,6 +2764,30 @@ export class GlassStudio extends LitElement {
     });
   }
 
+  /**
+   * A glass-popup over the dashboard (fit: dashboard) in the preview: the box of the dashboard's areas,
+   * in the coordinates of the element it is drawn in, and its panel's corners and edge (as on the dashboard).
+   */
+  private _popFit(holder: HTMLElement): { l: number; t: number; w: number; h: number; radius?: string; pad?: string } | undefined {
+    const dash = this._dash as any;
+    const root = dash?.shadowRoot as ShadowRoot | undefined;
+    const areas = [...(root?.querySelectorAll<HTMLElement>("section.area") ?? [])].filter((a) => !a.closest(".overlay")).map((a) => a.getBoundingClientRect()).filter((r) => r.width && r.height);
+    if (!areas.length) return undefined;
+    const hb = holder.getBoundingClientRect();
+    const z = holder.offsetWidth ? hb.width / holder.offsetWidth : 1;
+    const l = Math.min(...areas.map((r) => r.left));
+    const tp = Math.min(...areas.map((r) => r.top));
+    const rt = Math.max(...areas.map((r) => r.right));
+    const bt = Math.min(hb.bottom, Math.max(...areas.map((r) => r.bottom)));
+    const shell = dash?._areaShell?.() as { radius: string; pad: string } | undefined;
+    return { l: (l - hb.left) / z, t: (tp - hb.top) / z + holder.scrollTop, w: (rt - l) / z, h: (bt - tp) / z, radius: shell?.radius, pad: shell?.pad };
+  }
+
+  /** The next pick keeps the shown pop-up open (the dock lent to it picked: its settings beside it). */
+  private _keepPop = false;
+  /** The top bar's Demo dashboard: which of the two demos to add, open. */
+  declare _demoPick?: boolean;
+
   /** Where the open pop-up sits in the config (undefined: shown only, from a YAML dashboard). */
   declare _popAt?: Path;
 
@@ -2481,10 +2808,12 @@ export class GlassStudio extends LitElement {
   /** The list a pop-up's cards are in: a standalone pop-up's `cards`, else its stack's (after the pop-up card). */
   private _popList(at: Path): Path {
     const node = get(this._config, at) as Cfg;
+    if (hasPages(node)) return [...at, "pages", pageOf(node), "cards"];
     if ((node?.type === "custom:bubble-card" || node?.type === "custom:glass-popup") && Array.isArray(node.cards)) return [...at, "cards"];
     const list: Cfg[] = Array.isArray(node?.cards) ? node.cards : [];
     const i = list.findIndex((c) => popupOf(c));
     const p = list[i];
+    if (hasPages(p)) return [...at, "cards", i, "pages", pageOf(p), "cards"];
     return (p?.type === "custom:bubble-card" || p?.type === "custom:glass-popup") && Array.isArray(p.cards) ? [...at, "cards", i, "cards"] : [...at, "cards"];
   }
 
@@ -2500,10 +2829,62 @@ export class GlassStudio extends LitElement {
     return popupOf((get(this._config, sel.slice(0, n)) ?? {}) as Cfg)?.hash;
   }
 
+  /** The preview's bottom dock lent to the shown pop-up, as on the dashboard: its pages (picked: that
+   *  page shown and edited here), or the pop-ups of its theme (bottom_menu: popups – that one shown). */
+  private _lendPop(hash: string, p: Cfg) {
+    const glass = p.type === "custom:glass-popup";
+    const m = glass ? popupMenu(p) : undefined;
+    const own = m?.kind === "pages";
+    const theme = m?.kind === "popups";
+    // its periods (an energy pop-up): picked here, its charts in the preview follow, as on the dashboard
+    if (m?.kind === "periods") {
+      const lang = language(this._cardHass as any);
+      return lendDock({
+        owner: this,
+        studio: true,
+        items: m.periods.map((k) => ({ id: k, name: kindName(k, lang) })),
+        current: () => readPeriod(this._cardHass as any, m.source, m.periods).kind,
+        pick: (k) => writePeriod(m.source, { kind: k as PeriodKind, offset: 0 }),
+        subscribe: (cb) => onSelected(periodGroup(m.source), cb),
+      });
+    }
+    if (!own && !theme) return returnDock(this);
+    const id = (h: string) => `#${String(h).replace(/^#/, "")}`;
+    let cb: (() => void) | undefined;
+    lendDock({
+      owner: this,
+      studio: true,
+      items: own ? (p.pages as Cfg[]).map((pg, i) => ({ id: String(i), name: String(pg.name ?? i + 1) })) : (m!.popups as Cfg[]).map((pg) => ({ id: id(pg.hash), name: String(pg.name ?? pg.hash) })),
+      current: () => (own ? String(pageOf(p)) : hash),
+      pick: (v) => {
+        if (own) {
+          if (Number(v) === pageOf(p)) return;
+          popPage = Number(v);
+          // the page's cards in the tree and the preview; the pop-up itself stays picked
+          this._index = undefined;
+          this._showPopup(hash);
+          this.requestUpdate();
+          cb?.();
+          this._revealPage();
+        } else if (v !== hash && (this._popPath(v) || this._srcPops?.some((s) => s.items.some((x) => x.hash === v)))) {
+          const at = this._popPath(v);
+          if (at) this._sel = at;
+          this._showPopup(v);
+        }
+      },
+      subscribe: (f) => {
+        cb = f;
+        return () => (cb = undefined);
+      },
+    });
+  }
+
   private _closePopup() {
+    returnDock(this);
     this._popOpen = undefined;
     this._popAt = undefined;
     this._popEls = [];
+    this._dash?.style.removeProperty("--glass-grips");
     (this._dash as any)?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((n: Element) => n.remove());
   }
 
@@ -2911,6 +3292,33 @@ export class GlassStudio extends LitElement {
   }
 
   /** The add modal in a sidebar: what kind of row – one of the list the "+" sits in goes right there, another at the end of its own. */
+  /** The dock's "+" opened: a new page by name, or a button for a pop-up the dock has no button for yet. */
+  private _dockChoices(dock: Path) {
+    const d = get(this._config, dock) as Cfg;
+    const linked = new Set(((d?.items ?? []) as Cfg[]).map((it) => String(it.link ?? it.tap_action?.navigation_path ?? "")));
+    const free = d?.group ? [] : this._allPops().filter((p) => !linked.has(p.hash));
+    return html`<div class="hint">${t(d?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : hasBubble() ? "A new Bubble Card pop-up and its button in the dock." : "A new glass pop-up and its button in the dock.")}</div>
+      <div class="newpop">
+        <input
+          placeholder=${t("Name, e.g. Kitchen")}
+          .value=${this._newPop ?? ""}
+          @input=${(e: Event) => (this._newPop = (e.target as HTMLInputElement).value)}
+          @keydown=${(e: KeyboardEvent) => e.key === "Enter" && this._dockAdd(dock)}
+        />
+        <button class="done" ?disabled=${!(this._newPop ?? "").trim()} @click=${() => this._dockAdd(dock)}>${t("Create")}</button>
+      </div>
+      ${free.length
+        ? html`<div class="add-sub">${t("Or a button for a pop-up there is")}</div>
+            <div class="add-list">
+              ${free.map(
+                (p) => html`<button class="add-item" @click=${() => this._dockAdd(dock, p)}>
+                  <ha-icon .icon=${p.icon ?? "mdi:window-maximize"}></ha-icon><span>${p.name ?? p.hash}</span><code>${p.hash}</code>
+                </button>`,
+              )}
+            </div>`
+        : nothing}`;
+  }
+
   private _sbChoices(at: NonNullable<GlassStudio["_addAt"]>) {
     const card = this._sbCardOf([...at.list, 0])!;
     const here = at.i >= 0 ? String(at.list[at.list.length - 1]) : "";
@@ -3842,15 +4250,15 @@ export class GlassStudio extends LitElement {
       return html`<div class=${common("wpanel")} style=${place} data-path=${JSON.stringify(path)} data-layout=${layout} @pointerdown=${press} @click=${click}>
         <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${name}<small>${t(layout === "grid" ? "Grid" : layout === "row" ? "Line" : "Column")}${layout === "grid" ? ` ${cols}` : ""}</small>${tools}</div>
         <div class="wbody" style=${style}>
-          ${k.list.map((c, i) => this._wireBox(c, [...path, k.key, i], layout))}
-          ${this._wireAdd([...path, k.key], k.list.length)}
+          ${k.list.map((c, i) => this._wireBox(c, [...path, ...k.at, i], layout))}
+          ${this._wireAdd([...path, ...k.at], k.list.length)}
         </div>
         ${handle}
       </div>`;
     }
     return html`<div class=${common("wcard")} style=${place} data-path=${JSON.stringify(path)} @pointerdown=${press} @click=${click}>
       <ha-icon .icon=${d.icon}></ha-icon>
-      <span class="wname"><b>${name}</b>${card.name ? html`<small>${d.title}</small>` : d.sub ? html`<small>${d.sub}</small>` : nothing}</span>
+      <span class="wname"><b>${name}</b>${card.name ? html`<small>${popupOf(card) ? d.title : cardTypeName(card)}</small>` : d.sub ? html`<small>${d.sub}</small>` : nothing}</span>
       ${tools} ${handle}
     </div>`;
   }
@@ -4057,7 +4465,7 @@ export class GlassStudio extends LitElement {
       };
       return this._edgeAt(e, { el, path }, el.getBoundingClientRect(), sibs);
     }
-    const list = isArea ? path : [...path, k!.key];
+    const list = isArea ? path : [...path, ...k!.at];
     const rects: (DOMRect | undefined)[] = [];
     for (const c of el.querySelectorAll<HTMLElement>("[data-path]")) {
       if (c.classList.contains("wclone")) continue;
@@ -4123,7 +4531,7 @@ export class GlassStudio extends LitElement {
     const k = node && kids(node);
     const inner = e.clientX > r.left + 16 && e.clientX < r.right - 16 && e.clientY > r.top + 16 && e.clientY < r.bottom - 16;
     if (isArea || (k && inner)) {
-      const list = isArea ? path : [...path, k!.key];
+      const list = isArea ? path : [...path, ...k!.at];
       const n = ((get(this._config, list) as Cfg[]) ?? []).length;
       return { list, i: n, into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : (node!.name ?? describeCard(node!).title)}` };
     }
@@ -4404,7 +4812,12 @@ export class GlassStudio extends LitElement {
     const d = describeCard(card);
     const k = kids(card);
     return html`<div class="pane-title">
-        <ha-icon .icon=${d.icon}></ha-icon><span>${d.title}</span>
+        <ha-icon .icon=${d.icon}></ha-icon
+        ><span class="pt-name"
+          >${d.title}<small class="pane-kind" title=${String(card.type ?? "")}
+            >${cardTypeName(card)}${card.layout ? html` · ${t(String(card.layout).charAt(0).toUpperCase() + String(card.layout).slice(1))}` : nothing}<code>${String(card.type ?? "")}</code></small
+          ></span
+        >
         <span class="grow"></span>
         ${customElements.get("hui-card-element-editor")
           ? html`<button
@@ -4436,10 +4849,10 @@ export class GlassStudio extends LitElement {
       ${this._placement(sel, card)}
       ${k
         ? html`<div class="sub-add">
-            ${this._paste([...sel, k.key])}
-            ${this._picker && same(this._picker, [...sel, k.key])
-              ? this._addPicker([...sel, k.key])
-              : html`<button class="link" @click=${() => (this._picker = [...sel, k.key])}>${t("+ Add card into this panel")}</button>`}
+            ${this._paste([...sel, ...k.at])}
+            ${this._picker && same(this._picker, [...sel, ...k.at])
+              ? this._addPicker([...sel, ...k.at])
+              : html`<button class="link" @click=${() => (this._picker = [...sel, ...k.at])}>${t("+ Add card into this panel")}</button>`}
           </div>`
         : nothing}
       ${customElements.get("hui-card-element-editor")
@@ -4667,9 +5080,24 @@ export class GlassStudio extends LitElement {
           </select>`
         : nothing}
       ${this.hass?.user?.is_admin
-        ? html`<button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => void this._addDemo()}>
-            <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>${t("Demo dashboard")}
-          </button>
+        ? html`<span class="demo-wrap">
+            <button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => (this._demoPick = !this._demoPick)}>
+              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>${t("Demo dashboard")}
+            </button>
+            ${this._demoPick
+              ? html`<div class="demo-pick" @pointerdown=${(e: Event) => e.stopPropagation()}>
+                  <div class="hint">${t("A made-up home – nothing it does reaches your devices. Two ways to lay it out:")}</div>
+                  <button class="add-item" @click=${() => void this._addDemo("classic")}>
+                    <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
+                    <span><b>${t("Glass demo")}</b><small>${t("A dock at the bottom opens the pop-ups; room cards on the page")}</small></span>
+                  </button>
+                  <button class="add-item" @click=${() => void this._addDemo("rooms")}>
+                    <ha-icon .icon=${"mdi:view-dashboard-variant-outline"}></ha-icon>
+                    <span><b>${t("Glass demo – rooms")}</b><small>${t("A dock at the side opens the pop-ups; the dock at the bottom picks the room")}</small></span>
+                  </button>
+                </div>`
+              : nothing}
+          </span>
           <button class="quiet" title=${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")} ?disabled=${this._busy} @click=${() => void this._addStarter()}>
             <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon>${t("From your rooms")}
           </button>`
@@ -4710,7 +5138,7 @@ export class GlassStudio extends LitElement {
     }
     this._demoOffer = res.outdated.filter((d) => {
       try {
-        return localStorage.getItem(`glass-demo-skip:${d.url}`) !== DEMO_VERSION;
+        return localStorage.getItem(`glass-demo-skip:${d.url}`) !== demoOf(d.url)?.version;
       } catch {
         return true;
       }
@@ -4727,7 +5155,7 @@ export class GlassStudio extends LitElement {
   private async _demoAct(d: DemoState, act: "newest" | "replace" | "keep" | "later") {
     if (act === "later") {
       try {
-        localStorage.setItem(`glass-demo-skip:${d.url}`, DEMO_VERSION);
+        localStorage.setItem(`glass-demo-skip:${d.url}`, demoOf(d.url)?.version ?? "");
       } catch {
         /* private mode */
       }
@@ -4738,9 +5166,9 @@ export class GlassStudio extends LitElement {
     this._busy = true;
     try {
       if (act === "newest") {
-        const url = await writeLatestDemo(this.hass as any);
+        const url = await writeLatestDemo(this.hass as any, d.url);
         this._busy = false;
-        await this._showDemo(url, t("The newest demo is in the sidebar as “Glass demo – newest”. Yours stays as it is."));
+        await this._showDemo(url, t("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: demoTitle(url) }));
       } else if (act === "replace") {
         const url = await replaceDemo(this.hass as any, d.url);
         this._busy = false;
@@ -4748,7 +5176,7 @@ export class GlassStudio extends LitElement {
       } else {
         const mine = await keepDemoAsOwn(this.hass as any, d.url);
         this._busy = false;
-        await this._showDemo(d.url, t("Yours is kept as “{name}” in the sidebar; this is the newest demo now.", { name: mine === "glass-demo-mine-1" ? "Glass demo – mine" : `Glass demo – mine ${mine.slice(15)}` }));
+        await this._showDemo(d.url, t("Yours is kept as “{name}” in the sidebar; this is the newest demo now.", { name: mine.title }));
       }
     } catch (e: any) {
       this._busy = false;
@@ -4758,14 +5186,17 @@ export class GlassStudio extends LitElement {
 
   /** The newest demo removed (with its pop-ups); the user's demo opened, if any. */
   private async _deleteLatest() {
-    if (!confirm(t("Delete “Glass demo – newest” and its pop-ups from Home Assistant?"))) return;
+    const d = demoOf(this._editedUrl());
+    if (!d) return;
+    const name = demoTitle(d.latest);
+    if (!confirm(t("Delete “{name}” and its pop-ups from Home Assistant?", { name }))) return;
     this._busy = true;
     try {
-      await deleteDemo(this.hass as any, DEMO_LATEST_URL);
+      await deleteDemo(this.hass as any, d.latest);
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
-      await this.openDashboard(this._dashList?.some((x) => x.url === DEMO_URL) ? DEMO_URL : null);
-      this._notice = { kind: "ok", text: t("“Glass demo – newest” was removed. Your own dashboards weren't touched.") };
+      await this.openDashboard(this._dashList?.some((x) => x.url === d.url) ? d.url : null);
+      this._notice = { kind: "ok", text: t("“{name}” was removed. Your own dashboards weren't touched.", { name }) };
     } catch (e: any) {
       this._busy = false;
       this._notice = { kind: "error", text: `${e?.message ?? e}` };
@@ -4775,14 +5206,14 @@ export class GlassStudio extends LitElement {
   /** Under the bar: a newer demo for a changed one; on the newest demo, what it is. */
   private _demoBars() {
     const offers = (this._demoOffer ?? []).map((d) => {
-      const latest = d.url === DEMO_LATEST_URL;
+      const latest = d.url === demoOf(d.url)?.latest;
       const news = d.news.map((n) => t(n)).join(" · ");
       return html`<div class="notice demo">
         <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
         <span
           >${latest
-            ? t("A new demo dashboard is available. “Glass demo – newest” has changes of yours – keep them as your own dashboard, or replace them.")
-            : t("A new demo dashboard is available. Your “Glass demo” stays as you changed it – the new one opens beside it.")}${news ? html`<small>${t("New:")} ${news}</small>` : nothing}</span
+            ? t("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: demoTitle(d.url) })
+            : t("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: demoTitle(d.url) })}${news ? html`<small>${t("New:")} ${news}</small>` : nothing}</span
         >
         ${latest
           ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${t("Keep mine as my own")}</button>
@@ -4792,12 +5223,14 @@ export class GlassStudio extends LitElement {
         <button class="quiet" @click=${() => void this._demoAct(d, "later")}>${t("Not now")}</button>
       </div>`;
     });
+    const edited = this._editedUrl();
+    const latestUrl = demoOf(edited)?.latest;
     const onLatest =
-      this._editedUrl() === DEMO_LATEST_URL && !this._demoOffer?.some((d) => d.url === DEMO_LATEST_URL)
+      latestUrl && edited === latestUrl && !this._demoOffer?.some((d) => d.url === latestUrl)
         ? html`<div class="notice warn">
             <ha-icon .icon=${"mdi:information-outline"}></ha-icon>
             <span>${t("The newest demo: the next version of the cards writes over it. Keep your changes with Keep as my own.")}</span>
-            <button class="quiet" ?disabled=${this._busy || this._dirty} title=${this._dirty ? t("Save first") : ""} @click=${() => void this._demoAct({ url: DEMO_LATEST_URL, outdated: false, changed: true, news: [] }, "keep")}>
+            <button class="quiet" ?disabled=${this._busy || this._dirty} title=${this._dirty ? t("Save first") : ""} @click=${() => void this._demoAct({ url: latestUrl, outdated: false, changed: true, news: [] }, "keep")}>
               ${t("Keep as my own")}
             </button>
             ${this.standalone ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._deleteLatest()}>${t("Delete this demo")}</button>` : nothing}
@@ -4807,14 +5240,15 @@ export class GlassStudio extends LitElement {
   }
 
   /** Adds the demo dashboard to HA (once) and opens it here. */
-  private async _addDemo() {
+  private async _addDemo(kind: DemoKind) {
+    this._demoPick = false;
     this._busy = true;
     try {
-      const url = await addDemoDashboard(this.hass as any);
+      const url = await addDemoDashboard(this.hass as any, kind);
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
-      this._notice = { kind: "ok", text: t("The demo dashboard is in the sidebar as “Glass demo”. Change anything – it runs on a made-up home.") };
+      this._notice = { kind: "ok", text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home.", { name: DEMOS[kind].title }) };
     } catch (e: any) {
       this._busy = false;
       this._notice = { kind: "error", text: `${t("The demo dashboard could not be added:")} ${e?.message ?? e}` };
@@ -4949,6 +5383,7 @@ export class GlassStudio extends LitElement {
   /** "Add a card here" closes on any press outside it (tree, inspector, top bar too). */
   private _onWinDown = (e: PointerEvent) => {
     if (this._menu && !e.composedPath().some((n) => n instanceof Element && (n.classList.contains("ctxmenu") || n.classList.contains("menubtn")))) this._menu = undefined;
+    if (this._demoPick && !e.composedPath().some((n) => n instanceof Element && n.classList.contains("demo-wrap"))) this._demoPick = false;
     if (!this._addAt) return;
     const path = e.composedPath();
     if (path.some((n) => n instanceof Element && (n.classList.contains("add-pop") || n.classList.contains("plus")))) return;
@@ -5275,7 +5710,7 @@ export class GlassStudio extends LitElement {
             ? html`<button
                 class="plus"
                 style="left:${this._plus.x}px;top:${this._plus.y}px"
-                title=${t(this._sbCardOf([...this._plus.list, 0]) ? "Add a row here" : this._plus.group ? (this._plus.group.layout === "row" ? "Add a card beside (new row)" : "Add a card above / below (new column)") : this._plus.below ? "Add a card below" : "Add a card here")}
+                title=${t(this._plus.dock ? ((get(this._config, this._plus.dock) as Cfg)?.group ? "Add a room" : "Add a page (a pop-up and its button)") : this._sbCardOf([...this._plus.list, 0]) ? "Add a row here" : this._plus.group ? (this._plus.group.layout === "row" ? "Add a card beside (new row)" : "Add a card above / below (new column)") : this._plus.below ? "Add a card below" : "Add a card here")}
                 @click=${() => (this._addAt = this._plus)}
               >
                 <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -5284,10 +5719,12 @@ export class GlassStudio extends LitElement {
           ${this._addAt
             ? html`<div class="add-pop" style="left:${this._addAt.x}px;top:${this._addAt.y + 22}px" @pointerdown=${(e: Event) => e.stopPropagation()}>
                 <div class="add-head">
-                  <b>${t(this._sbCardOf([...this._addAt.list, 0]) ? (this._addAt.i < 0 ? "+ Add to the sidebar" : "Add a row here") : "Add a card here")}</b>
+                  <b>${t(this._addAt.dock ? ((get(this._config, this._addAt.dock) as Cfg)?.group ? "Add a room" : "Add a page") : this._sbCardOf([...this._addAt.list, 0]) ? (this._addAt.i < 0 ? "+ Add to the sidebar" : "Add a row here") : "Add a card here")}</b>
                   <button class="icon" title=${t("Close")} @click=${() => (this._addAt = undefined)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
                 </div>
-                ${this._sbCardOf([...this._addAt.list, 0])
+                ${this._addAt.dock
+                  ? this._dockChoices(this._addAt.dock)
+                  : this._sbCardOf([...this._addAt.list, 0])
                   ? this._sbChoices(this._addAt)
                   : html`${this._paste(this._addAt.list, this._addAt.i)}
                 ${this._choices((card) => {
@@ -6577,6 +7014,77 @@ export class GlassStudio extends LitElement {
       background: var(--card-background-color, #fff);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
     }
+    .left .branch.page > .node.shown b {
+      color: var(--primary-color, #03a9f4);
+    }
+    .left .node.flash {
+      animation: tree-flash 1.2s ease-out;
+    }
+    @keyframes tree-flash {
+      0%,
+      30% {
+        background: color-mix(in srgb, var(--primary-color, #03a9f4) 28%, transparent);
+      }
+    }
+    .demo-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .demo-pick {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 20;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--card-background-color, #fff);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .demo-pick .add-item span {
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-pick small {
+      color: var(--secondary-text-color);
+      font-size: 12px;
+    }
+    .add-sub {
+      margin: 4px 0 6px;
+      font-size: 12px;
+      color: var(--secondary-text-color);
+    }
+    .add-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .add-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--primary-text-color);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .add-item:hover {
+      background: rgba(127, 127, 127, 0.12);
+    }
+    .add-item span {
+      flex: 1;
+    }
+    .add-item code {
+      font-size: 11px;
+      color: var(--secondary-text-color);
+    }
     .add-head {
       display: flex;
       align-items: center;
@@ -6782,6 +7290,48 @@ export class GlassStudio extends LitElement {
       font-size: 18px;
       font-weight: 500;
       margin-bottom: 12px;
+    }
+    .tree-tools {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+      padding: 0 4px 6px;
+    }
+    .tree-tools button {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: var(--secondary-text-color);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      --mdc-icon-size: 16px;
+    }
+    .tree-tools button:hover {
+      background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
+      color: var(--primary-text-color);
+    }
+    .pane-title .pt-name {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pane-kind {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--secondary-text-color);
+    }
+    .pane-kind code {
+      font-size: 11px;
+      opacity: 0.75;
     }
     .pane-title button {
       width: 36px;

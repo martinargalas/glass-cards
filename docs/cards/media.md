@@ -266,6 +266,22 @@ The button to the right of the volume bar lets you group speakers, so they all p
 
 ![Speakers to group](../images/media/speakers.webp)
 
+### The speakers in the sidebar
+
+By default both lists open in the card's sidebar: a tap on the player's name shows **Speakers** – the players to pick from, one under another, each with its photo and what it plays (a tap picks it and the sidebar closes) – and the speakers button shows **Play together**, with each speaker's tick and volume. The sidebar switches between the two at its top. With `speaker_panel: menu` both stay the lists over the card, as before.
+
+Give each speaker its photo with `speaker_images`. A photo without a background (a PNG or WebP with transparency) stands on its tile best; shoot them all from the same angle – the front, slightly from above – so they look alike. Without a photo the speaker shows its icon.
+
+```yaml
+speaker_images:
+  - entity: media_player.kitchen
+    image: /local/devices/sonos-era-100.png
+  - entity: media_player.office
+    image: /local/devices/google-nest-mini.png
+    name: Office            # optional: its name in the sidebar
+speakers_glass: frosted     # the tiles' material (optional), speakers_color their colour
+```
+
 You can only group players of the same kind – Sonos with Sonos, Chromecast with Chromecast – because that's what the speakers themselves can do. The card offers exactly those, from your whole home, not just the card's `entities`. `speakers: false` hides the button.
 
 When you look at a speaker that's silent while others are playing together, the card offers to bring it along: a bar at the top shows what's playing and where, with a **Join** button that adds this speaker to the group.
@@ -352,12 +368,14 @@ Here only a **tap on the speaker button** opens it (`sidebar_opens: tap`); the s
 | `entity` | string | the player |
 | `entities` | string[] | more players: the card shows the one playing (a tap on the name picks another) |
 | `follow_playing` | boolean | with more players: move to the one that starts playing (default true); false: always `entity` – one picked by hand stays while something is on it |
-| `name` | string | Name |
+| `name` | string | Name in the sidebar |
 | `layout` | "card" \| "tile" \| "screen" | card (default), tile – one pill; screen – the whole screen (a kiosk's screensaver) |
 | `clock` | boolean | layout screen: the time and the date (default true) |
 | `show` | "all" \| "player" \| "library" | all (default): the player with its library; player: the player alone; library: the library alone, as a card of its own (beside the player, as in a pop-up's two sides) |
 | `volume_bar` | "row" \| "vertical" | the card's volume: a bar under the player (row, default) or a slim upright one at its right (vertical) – the card and its player layout only, not stacked on a phone |
 | `speakers` | boolean | the button of the speakers to group with the one shown (default true) |
+| `speaker_panel` | "sidebar" \| "menu" | where the players to pick from (a tap on the player's name) and the speakers to group show: the card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a list over the card (menu) |
+| `speaker_images` | { entity: string; image?: string; name?: string }[] | each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) – and its name there |
 | `library` | boolean | show: all – the player's library (playlists, albums, artists in rows): open while nothing plays, a handle on top while it does (default true) |
 | `library_close` | number | opened while something plays: down again after this many seconds without a touch (default 8; 0 = stays) |
 | `library_layout` | "sheet" \| "below" | show: all – the library as a sheet over the player (default, its handle on top), or below it |
@@ -380,6 +398,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | --- | --- | --- |
 | `art_background` | boolean | Blurred cover behind the glass |
 | `art_glass` | "liquid" \| "dark-liquid" | the glass the cover's colours light: liquid (light) or dark-liquid; default by day and night (in a panel: by the panel) |
+| `speakers_glass` | material | the sidebar's speaker tiles: their material and colour (default: a faint tint of the text) |
+| `speakers_color` | string | Colour of the speakers (a tint of its material). |
 | `fill_height` | boolean | the card as tall as the screen lets it: down to the dock (glass-dock, Bubble Card's buttons) |
 | `controls_glass` | material | the buttons and bars: real liquid glass over the blurred art (default liquid-gl; dark-liquid-gl at night) |
 | `volume_glass` | material | the upright volume bar's material (core/materials); default: liquid glass (WebGL) over the blurred cover, its frosted capsule on the card's plain colour |

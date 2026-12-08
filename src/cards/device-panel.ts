@@ -1,7 +1,8 @@
 import { css, html, LitElement, nothing, svg, type PropertyValues } from "lit";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { createCard, registerCard } from "../core/registry";
-import { SIDEBAR_PARTS, glassMaterial, tintRgb } from "../core/card-sidebar";
+import { adoptShadowCss } from "../core/container";
+import { SIDEBAR_PARTS, glassMaterial, setColumnStyle, tintRgb } from "../core/card-sidebar";
 import { materials, matTint } from "../core/materials";
 import { resolveGlass } from "../core/settings";
 import type { GlassMode } from "../core/types";
@@ -26,12 +27,29 @@ import { choiceName, programName } from "../core/home-connect";
  *     selects: [select.coffee_strength]          # its options as chips
  *     numbers: [number.coffee_target_temp]       # − value +
  *     counters: [sensor.coffee_cups]             # how many: pills of their own
+ *
+ *   A climate or a water heater speaks through its attributes (`attribute`):
+ *     selects: [{ entity: climate.ac, attribute: fan_mode }]       # hvac_mode, fan_mode, swing_mode, swing_horizontal_mode, preset_mode; a water heater: operation_mode
+ *     numbers: [climate.ac]                                       # its target temperature (− value +)
+ *     pills:   [{ entity: climate.ac, attribute: current_humidity }]
  */
 interface Item {
   entity: string;
   name?: string;
   icon?: string;
+  /** a pill: this attribute's value; a climate's select: which of its modes (hvac_mode default) */
+  attribute?: string;
 }
+
+/** a climate's / water heater's modes: [the list's attribute, the current one's (none: the state), the service, its field] */
+const CLIMATE_SELECT: Record<string, [string, string, string, string]> = {
+  hvac_mode: ["hvac_modes", "", "set_hvac_mode", "hvac_mode"],
+  fan_mode: ["fan_modes", "fan_mode", "set_fan_mode", "fan_mode"],
+  swing_mode: ["swing_modes", "swing_mode", "set_swing_mode", "swing_mode"],
+  swing_horizontal_mode: ["swing_horizontal_modes", "swing_horizontal_mode", "set_swing_horizontal_mode", "swing_horizontal_mode"],
+  preset_mode: ["preset_modes", "preset_mode", "set_preset_mode", "preset_mode"],
+  operation_mode: ["operation_list", "operation_mode", "set_operation_mode", "operation_mode"],
+};
 interface ChartItem extends Item {
   hours?: number;
   color?: string;
@@ -108,7 +126,17 @@ class GlassDevicePanel extends LitElement {
       const had = this._kids[i];
       if (had?.key === key) return had;
       const el = createCard(cfg, this.hass) as HTMLElement & { hass?: HomeAssistant };
-      if (!(cfg as { glass?: unknown }).glass) this._dress(el, false);
+      if (!(cfg as { glass?: unknown }).glass) {
+        this._dress(el, false);
+        // no glass of its own picked: its text in the window's ink (as the card above), not a bare card's white
+        if (el.localName.startsWith("glass-") && !this._c.tile_glass) {
+          el.style.setProperty("--g-text", "inherit");
+          el.style.setProperty("--g-text-2", "inherit");
+        }
+      }
+      // a third-party card's own CSS (as in a glass panel): e.g. its box taken away
+      const extra = (cfg as { view_layout?: { shadow_css?: string } }).view_layout?.shadow_css;
+      if (extra) adoptShadowCss(el, extra);
       return { key, el };
     });
     for (const k of this._kids) k.el.hass = this.hass;
@@ -132,18 +160,10 @@ class GlassDevicePanel extends LitElement {
     // laid out as a panel of one column: the gap between its parts, its padding, how they align
     const st = this.style;
     const set = (k: string, v: string | undefined) => (v ? st.setProperty(k, v) : st.removeProperty(k));
-    set("gap", typeof c.gap === "number" ? `${c.gap}px` : c.gap ? String(c.gap) : undefined);
-    set("padding", c.padding ? String(c.padding) : undefined);
-    set("align-items", c.align && c.align !== "stretch" ? (c.align === "start" || c.align === "end" ? `flex-${c.align}` : c.align) : undefined);
-    set("justify-content", c.justify && c.justify !== "start" ? (c.justify === "end" ? "flex-end" : c.justify) : undefined);
+    // the column (gap, padding, align, justify) and the colours over its cards' and controls' glass – a glass pop-up's the same
+    setColumnStyle(this, c as unknown as Record<string, unknown>);
     // a footer: the panel fills the sidebar's height, so the footer sits at its bottom
     set("flex-grow", (c.footer ?? []).length ? "1" : undefined);
-    // the colours over its cards' and its controls' glass, as a panel's tile_tint / control_tint
-    for (const [key, level] of [["tile_tint", "tile"], ["control_tint", "control"]] as const) {
-      const t = tintRgb(c[key]);
-      set(`--glass-${level}-tint`, t?.rgb);
-      set(`--glass-${level}-tint-a`, t ? String(t.a) : undefined);
-    }
     this._tm = this._mat(c.tile_glass, c.tile_tint);
     this._cm = this._mat(c.control_glass, c.control_tint);
     // the cards dressed anew when their glass changed
@@ -241,10 +261,23 @@ class GlassDevicePanel extends LitElement {
     return out.join(" ");
   }
 
+  /** an attribute as people read it (a climate's humidity: 48 %) */
+  private _fmtAttr(id: string, attr: string) {
+    const st = this._st(id);
+    const v = st?.attributes[attr];
+    if (v === undefined || v === null || v === "") return "–";
+    const h = this.hass as unknown as { formatEntityAttributeValue?: (s: unknown, k: string, v?: unknown) => string };
+    if (typeof v === "number") {
+      const unit = /humidity/.test(attr) ? " %" : /temperature/.test(attr) ? ` ${this.hass?.config?.unit_system?.temperature ?? "°C"}` : "";
+      return `${v.toLocaleString(locale(), { maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 })}${unit}`;
+    }
+    return h.formatEntityAttributeValue?.(st, attr, v) ?? String(v);
+  }
+
   private _pill(x: Item) {
     return html`<div class="pill ${this._cm.cls}" style=${this._cm.style}>
       ${x.icon ? html`<ha-icon .icon=${x.icon}></ha-icon>` : nothing}
-      <span class="pv">${this._fmt(x.entity)}</span>
+      <span class="pv">${x.attribute ? this._fmtAttr(x.entity, x.attribute) : this._fmt(x.entity)}</span>
       <span class="pn">${this._name(x)}</span>
     </div>`;
   }
@@ -379,9 +412,15 @@ class GlassDevicePanel extends LitElement {
   private _select(x: Item) {
     const st = this._st(x.entity);
     const dom = x.entity.split(".")[0];
-    // a fan's preset modes, a player's sources, else a select's options
+    // a fan's preset modes, a player's sources, a climate's modes, else a select's options
     const [listKey, curKey, service, field] =
-      dom === "fan" ? ["preset_modes", "preset_mode", "set_preset_mode", "preset_mode"] : dom === "media_player" ? ["source_list", "source", "select_source", "source"] : ["options", "", "select_option", "option"];
+      dom === "climate" || dom === "water_heater"
+        ? CLIMATE_SELECT[x.attribute ?? (dom === "climate" ? "hvac_mode" : "operation_mode")] ?? CLIMATE_SELECT.hvac_mode
+        : dom === "fan"
+          ? ["preset_modes", "preset_mode", "set_preset_mode", "preset_mode"]
+          : dom === "media_player"
+            ? ["source_list", "source", "select_source", "source"]
+            : ["options", "", "select_option", "option"];
     const opts = (st?.attributes[listKey] as string[] | undefined) ?? [];
     if (!st || !opts.length) return nothing;
     const cur = curKey ? st.attributes[curKey] : st.state;
@@ -397,7 +436,9 @@ class GlassDevicePanel extends LitElement {
               this.hass!.callService(dom, service, { entity_id: x.entity, [field]: o });
             }}
           >
-            ${curKey ? (((this.hass as unknown as { formatEntityAttributeValue?: (s: unknown, k: string, v: string) => string }).formatEntityAttributeValue?.(st, curKey, o) ?? o.replace(/_/g, " ").replace(/^./, (ch) => ch.toUpperCase()))) : /program/.test(x.entity) ? programName(this.hass, st, o) : choiceName(this.hass, st, o)}
+            ${dom === "climate" && !curKey
+              ? (this.hass?.formatEntityState?.(st, o) ?? o)
+              : curKey ? (((this.hass as unknown as { formatEntityAttributeValue?: (s: unknown, k: string, v: string) => string }).formatEntityAttributeValue?.(st, curKey, o) ?? o).replace(/^./, (ch) => ch.toUpperCase()).replace(/_/g, " ")) : /program/.test(x.entity) ? programName(this.hass, st, o) : choiceName(this.hass, st, o)}
           </button>`,
         )}
       </div>
@@ -409,23 +450,26 @@ class GlassDevicePanel extends LitElement {
     const st = this._st(x.entity);
     if (!st) return nothing;
     const dom = x.entity.split(".")[0];
-    // a fan: its speed in %, in its own steps; else a number's value
+    // a fan: its speed in %, in its own steps; a climate / water heater: its target temperature; else a number's value
     const fan = dom === "fan";
-    const v = fan ? Number(st.attributes.percentage) : Number(st.state);
-    const a = (fan ? { step: st.attributes.percentage_step, min: 0, max: 100 } : st.attributes) as { step?: number; min?: number; max?: number };
+    const temp = dom === "climate" || dom === "water_heater";
+    const at = st.attributes;
+    const v = fan ? Number(at.percentage) : temp ? Number(at.temperature) : Number(st.state);
+    const a = (fan ? { step: at.percentage_step, min: 0, max: 100 } : temp ? { step: at.target_temp_step ?? (dom === "climate" ? 0.5 : 1), min: at.min_temp, max: at.max_temp } : at) as { step?: number; min?: number; max?: number };
     const step = Number(a.step) || (fan ? 10 : 1);
     const set = (d: number) => {
       if (!Number.isFinite(v)) return;
       haptic("light");
       const n = Math.min(a.max ?? Infinity, Math.max(a.min ?? -Infinity, Math.round((v + d) / step) * step));
       if (fan) this.hass!.callService("fan", "set_percentage", { entity_id: x.entity, percentage: Math.round(n) });
+      else if (temp) this.hass!.callService(dom, "set_temperature", { entity_id: x.entity, temperature: n });
       else this.hass!.callService(dom, "set_value", { entity_id: x.entity, value: n });
     };
     return html`<div class="row">
       <span class="mn">${x.icon ? html`<ha-icon .icon=${x.icon}></ha-icon>` : nothing}${this._name(x)}</span>
       <span class="step">
         <button class="pm ${this._cm.cls}" style=${this._cm.style} aria-label="−" @click=${() => set(-step)}><ha-icon icon="mdi:minus"></ha-icon></button>
-        <span class="mv">${fan ? (Number.isFinite(v) ? `${Math.round(v)} %` : "–") : this._fmt(x.entity)}</span>
+        <span class="mv">${fan ? (Number.isFinite(v) ? `${Math.round(v)} %` : "–") : temp ? (Number.isFinite(v) ? `${v.toLocaleString(locale(), { maximumFractionDigits: 1 })}°` : "–") : this._fmt(x.entity)}</span>
         <button class="pm ${this._cm.cls}" style=${this._cm.style} aria-label="+" @click=${() => set(step)}><ha-icon icon="mdi:plus"></ha-icon></button>
       </span>
     </div>`;

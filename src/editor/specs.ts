@@ -1,13 +1,15 @@
 import { ACCENTS } from "../core/settings";
 import { PRESETS, knownPopups, trackList } from "../core/layout";
 import { t } from "./i18n";
+import { popupMenu } from "../core/popup-menu";
+import { DEFAULT_MODES } from "../core/schedule-model";
 import { tr } from "../i18n";
 import { MATERIALS } from "../core/materials";
 import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
-import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
-import { ANIMATION_FIELD, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
+import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
+import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
   ["start", "Left / top"],
@@ -143,11 +145,53 @@ export const dateHeaderSpec: EditorSpec = {
   ],
 };
 
+/**
+ * A value over a period from Home Assistant's long-term statistics (core/statistics): `statistic`
+ * as fields – the period bar's (Day / Week / Month / Year picked there) or a fixed one, how many back,
+ * what of it, and which period bar.
+ */
+const STAT_FIELD = (title = "Over a period"): Schema => ({
+  type: "expandable",
+  name: "statistic",
+  title,
+  schema: [
+    grid(
+      {
+        ...select("period", [
+          ["bar", "The period bar's (follows Day / Week / Month / Year)"],
+          ["day", "Today"],
+          ["week", "This week"],
+          ["month", "This month"],
+          ["year", "This year"],
+        ]),
+        label: "Period",
+        helper: "Instead of its state: from Home Assistant's long-term statistics (a meter with a state class – kWh, costs, water). The period bar's: changes with Day / Week / Month / Year picked there",
+      },
+      {
+        ...select("type", [
+          ["change", "How much it went up (default)"],
+          ["max", "The highest"],
+          ["min", "The lowest"],
+          ["mean", "The average"],
+        ]),
+        label: "Value",
+      },
+    ),
+    grid(
+      { name: "offset", label: "Periods back", helper: "A fixed period only: -1 yesterday / last month…", selector: { number: { max: 0, mode: "box" } } },
+      { name: "group", label: "Period group", helper: "The period bar's: its group (the same as on the bar). Empty: the default group", selector: { text: {} } },
+    ),
+  ],
+});
+
 export const statusBarSpec: EditorSpec = {
   parts: STATUS_PARTS,
-  defaults: { size: 36, gap: 8, wrap: true, align: "start", pack: false, pack_animation: true, layout: "chips" },
+  defaults: { size: 36, gap: 8, wrap: true, align: "start", pack: false, pack_animation: true, layout: "chips", animations: true, animate_count: true, animate_bars: true },
   form: (c) => {
     const layout = c.layout ?? "chips";
+    const chips = layout === "chips";
+    const STAT = STAT_FIELD();
+    const itemsTitle: Record<string, string> = { chips: "Chips", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
     return [
       {
         custom: "section",
@@ -161,26 +205,62 @@ export const statusBarSpec: EditorSpec = {
               ["list", "List – icon and text"],
               ["pills", "Pills – equal, in a grid"],
               ["figures", "Figures – name over value"],
+              ["tiles", "Tiles – key numbers on their colour"],
+              ["bars", "Bars – each a share of the largest"],
             ]),
             label: "Look",
           },
-          ...(layout === "pills" || layout === "figures" ? [{ name: "columns", label: "Columns", selector: { number: { min: 1, max: 4, mode: "box" } } }] : []),
-          ...(layout === "pills"
+          ...(layout === "list" || layout === "pills" || layout === "figures" || layout === "tiles" ? [{ name: "columns", label: "Columns", selector: { number: { min: 1, max: 6, mode: "box" } } }] : []),
+          ...(layout === "figures" ? [{ name: "inline", label: "A row each", helper: "The name left, the value right, a hairline between", selector: { boolean: {} } }] : []),
+          ...(layout === "pills" ? [{ name: "detail", label: "Attribute on the right", helper: "e.g. last_changed – times are shown relative", selector: { text: {} } }] : []),
+          ...(layout === "bars"
             ? [
-                { name: "detail", label: "Attribute on the right", helper: "e.g. last_changed – times are shown relative", selector: { text: {} } },
+                grid(
+                  { name: "sort", label: "The largest first", selector: { boolean: {} } },
+                  { name: "top", label: "Only the largest", helper: "This many rows; empty: all", selector: { number: { min: 1, max: 20, mode: "box" } } },
+                ),
               ]
             : []),
           grid(
-            { name: "size", label: "Size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } },
+            ...(chips ? [{ name: "size", label: "Size", helper: "The chips' height – text and icon grow with it", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }] : []),
             { name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
           ),
-          grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
-          ...(c.wrap !== false
-            ? [grid({ name: "pack", label: "Fill the rows", selector: { boolean: {} } }, { name: "pack_animation", label: "Animate", selector: { boolean: {} } })]
+          ...(chips
+            ? [
+                grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
+                ...(c.wrap !== false ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []),
+              ]
             : []),
         ],
       },
-      { custom: "section", key: "items", title: "Chips", open: true, schema: [{ custom: "list", list: "items" }] },
+      { custom: "section", key: "items", title: itemsTitle[layout] ?? "Chips", open: true, schema: [{ custom: "list", list: "items" }] },
+      ...(layout === "bars"
+        ? [
+            {
+              custom: "section",
+              key: "other",
+              title: "Other",
+              secondary: c.other ? c.other.name || "" : "Optional",
+              schema: [
+                { custom: "hint", text: "A last row: the total less the rows shown – what the rooms don't account for." },
+                {
+                  type: "expandable",
+                  name: "other",
+                  title: "Row",
+                  expanded: true,
+                  schema: [
+                    { name: "entity", label: "Total", selector: { entity: {} } },
+                    grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+                    grid({ name: "unit", label: "Unit", selector: { text: {} } }, { name: "precision", label: "Precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+                    { ...COLOR_FIELD("color"), label: "Colour" },
+                    STAT,
+                    YAML("secondary"),
+                  ],
+                },
+              ],
+            },
+          ]
+        : []),
       ...(layout === "figures"
         ? [
             {
@@ -208,6 +288,46 @@ export const statusBarSpec: EditorSpec = {
             },
           ]
         : []),
+      ...(chips
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "ring",
+              title: "Ring",
+              secondary: c.ring ? c.ring.name || "" : "Optional",
+              schema: [
+                { custom: "hint", text: "A ring over the items: a share (0–100, or of its maximum), its value and name inside – e.g. how much of the solar power the house used." },
+                {
+                  type: "expandable",
+                  name: "ring",
+                  title: "Ring",
+                  expanded: true,
+                  schema: [
+                    { name: "entities", label: "Entities", selector: { entity: { multiple: true } } },
+                    grid(
+                      select("aggregate", [
+                        ["sum", "Sum"],
+                        ["min", "Minimum"],
+                        ["max", "Maximum"],
+                        ["avg", "Average"],
+                        ["diff", "Difference"],
+                        ["ratio", "Ratio"],
+                        ["rest", "Rest"],
+                      ]),
+                      { name: "name", label: "Name", selector: { text: {} } },
+                    ),
+                    grid({ name: "max", label: "Full ring", helper: "The value a full ring stands for (100)", selector: { number: { mode: "box" } } }, { ...COLOR_FIELD("color"), label: "Colour" }),
+                    grid(
+                      { name: "size", label: "Size", selector: { number: { min: 60, max: 240, mode: "box", unit_of_measurement: "px" } } },
+                      { name: "lift", label: "Reaches up", helper: "Over what is above it (a heading beside it)", selector: { number: { min: 0, max: 80, mode: "box", unit_of_measurement: "px" } } },
+                    ),
+                    STAT,
+                  ],
+                },
+              ],
+            },
+          ]),
       {
         custom: "section",
         key: "look",
@@ -216,6 +336,8 @@ export const statusBarSpec: EditorSpec = {
           { ...GLASS_FIELD, group: "Card" },
           { ...TINT_FIELD("glass_tint", "Glass color"), group: "Card" },
           { ...CONTROL_GLASS_FIELD, group: "Buttons" },
+          ...(layout === "tiles" ? part("Tiles", { ...select("tile_glass", [["", "Frosted (default)"], ...MATERIALS]), label: "Tile material" }) : []),
+          ...(layout === "bars" ? part("Bars", { ...select("bar_glass", [["", "Flat (default)"], ...MATERIALS]), label: "Track material" }) : []),
           ...(layout === "pills"
             ? [
                 ...part(
@@ -233,6 +355,12 @@ export const statusBarSpec: EditorSpec = {
                 ),
               ]
             : []),
+          ...animationsPart(
+            c,
+            ...(chips && c.wrap !== false && c.pack ? [{ name: "pack_animation", label: "Chips glide to their place", selector: { boolean: {} } }] : []),
+            ...(chips ? [] : [{ name: "animate_count", label: "Numbers count up", helper: "When it shows", selector: { boolean: {} } }]),
+            ...(layout === "bars" || c.ring ? [{ name: "animate_bars", label: "Bars and ring grow", selector: { boolean: {} } }] : []),
+          ),
         ],
       },
       { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
@@ -247,6 +375,7 @@ export const statusBarSpec: EditorSpec = {
       defaults: { hide_unavailable: true, format: "state" },
       item: (it) => [
         { name: "entity", selector: { entity: {} } },
+        { name: "name", label: "Name", helper: "Figures, tiles, bars and pills: over or beside the value", selector: { text: {} } },
         grid(
           { name: "icon", selector: { icon: {} } },
           select("format", [
@@ -275,16 +404,19 @@ export const statusBarSpec: EditorSpec = {
             ["avg", "Average"],
           ]),
         ]),
-        expandable("Pills and figures", [
+        expandable("Pills, figures, tiles and bars", [
           { name: "dropdown", label: "Tap opens the options", helper: "Pills of a select / input_select", selector: { boolean: {} } },
+          { name: "max", label: "Full bar", helper: "Bars: the value a full bar stands for (default: the largest of them)", selector: { number: { mode: "box" } } },
+          STAT_FIELD(),
           {
             type: "expandable",
             name: "secondary",
-            title: "Second value under it (figures)",
+            title: "Second value under it",
             schema: [
               { name: "entity", selector: { entity: {} } },
               grid({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
-              { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } },
+              grid({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
+              STAT_FIELD(),
             ],
           },
           YAML("option_names"),
@@ -825,6 +957,10 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
           ...(c.masonry
             ? []
             : [
+                grid(
+                  { name: "row_height", label: "Row height", helper: "every row this tall, e.g. 234px – empty = Rows / Row heights", selector: { text: {} } },
+                  { name: "scroll", label: "Scroll up and down", helper: "rows that don't fit scroll inside the panel", selector: { boolean: {} } },
+                ),
                 select("equal_rows", [
                   ["", "Automatic (same on tablets, by content on phones)"],
                   ["true", "Every card the same height"],
@@ -1136,18 +1272,188 @@ export const dashboardSpec: EditorSpec = {
   ],
 };
 
+export const graphSpec: EditorSpec = {
+  parts: GRAPH_PARTS,
+  defaults: { hours: 24, smoothing: 1, animations: true, animate_tabs: true },
+  form: (c) => [
+    {
+      custom: "section",
+      key: "sensors",
+      title: "Sensors",
+      secondary: (c.entities ?? []).length ? `${(c.entities ?? []).length}` : "",
+      open: true,
+      schema: [{ custom: "hint", text: "A tab each – one shown at a time." }, { custom: "list", list: "entities" }],
+    },
+    {
+      custom: "section",
+      key: "graph",
+      title: "Graph",
+      secondary: `${c.hours ?? 24} h`,
+      schema: [
+        grid({ name: "title", label: "Line under the name", helper: "Default: the sensor's own name", selector: { text: {} } }, { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }),
+        { name: "smoothing", label: "Smoothing", helper: "0 – every step as it was … 12 – very calm", selector: { number: { min: 0, max: 12, mode: "slider" } } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "look",
+      title: "Look",
+      schema: [
+        { ...GLASS_FIELD, group: "Card" },
+        ...part("Line", { ...COLOR_FIELD("color"), label: "Line colour", helper: "Default: the dashboard's accent; each sensor can have its own" }),
+        ...part("Tabs", grid({ ...select("tabs_glass", [["", "Default"], ...MATERIALS]), label: "Tabs material" }, { ...COLOR_FIELD("tabs_color"), label: "Tabs colour" })),
+        ...animationsPart(c, ...((c.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])),
+      ],
+    },
+    { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
+  ],
+  lists: [
+    {
+      name: "entities",
+      title: "Sensors (a tab each)",
+      label: (l) => l.name ?? shortId(l.entity) ?? "Sensor",
+      create: () => ({ entity: "" }),
+      item: () => [
+        { name: "entity", selector: { entity: { domain: "sensor" } } },
+        grid({ name: "name", selector: { text: {} } }, { ...COLOR_FIELD("color"), label: "Line colour" }),
+      ],
+    },
+  ],
+};
+
+export const scheduleSpec: EditorSpec = {
+  parts: SCHEDULE_PARTS,
+  defaults: { animations: true, animate_drag: true, animate_tabs: true, controls_in_header: true },
+  form: (c) => [
+    {
+      custom: "section",
+      key: "schedules",
+      title: "Schedules",
+      secondary: c.title ?? "",
+      open: true,
+      schema: [
+        {
+          custom: "hint",
+          text: "Each schedule is a Home Assistant schedule helper with an automation that sets its thermostats. An administrator creates, edits and deletes them on the card itself: + for a new one, the sliders for the shown one's name and thermostats.",
+        },
+        { name: "title", label: "Title", helper: "Default: Weekly schedule", selector: { text: {} } },
+        { name: "schedules", label: "Schedule helpers made elsewhere", helper: "Shown too, a tab each – never deleted here", selector: { entity: { domain: "schedule", multiple: true } } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "controls",
+      title: "Controls",
+      secondary: c.controls_in_header === false ? "Over the week" : "In the pop-up's header",
+      schema: [
+        {
+          name: "controls_in_header",
+          label: "In the pop-up's header",
+          helper: "The schedules' tabs, undo, settings and + go up into the header of a glass pop-up (a pop-up header card) while the schedule is shown. Off – or without a header, or in a Bubble Card pop-up: they stay over the week",
+          selector: { boolean: {} },
+        },
+      ],
+    },
+    {
+      custom: "section",
+      key: "modes",
+      title: "Modes",
+      secondary: ((c.modes ?? []) as { name?: string }[]).map((m) => m.name ?? "").filter(Boolean).join(" · ") || "Comfort · Eco · Away",
+      schema: [
+        { custom: "hint", text: "What an hour can be. A new schedule starts with these; each schedule keeps its own temperatures (set in the card's menu). The preset: the devices' own of that name is used when they have one." },
+        { custom: "list", list: "modes" },
+      ],
+    },
+    {
+      custom: "section",
+      key: "look",
+      title: "Look",
+      schema: [
+        { ...GLASS_FIELD, group: "Card" },
+        ...part(
+          "Tabs",
+          grid(
+            { ...select("tabs_glass", [["", "Default"], ...MATERIALS]), label: "Material", helper: "Their material over the week – and in the pop-up's header when they go there (Controls)" },
+            { ...COLOR_FIELD("tabs_color"), label: "Colour" },
+          ),
+        ),
+        ...part("Blocks", { ...select("bars_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Material", helper: "Liquid glass over a glow of the mode's colour; another material: its look, the glow on it" }),
+        ...animationsPart(
+          c,
+          { name: "animate_drag", label: "Blocks spring and melt", helper: "Dragged edges spring to the half hour and melt into a neighbour of the same mode", selector: { boolean: {} } },
+          { name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } },
+        ),
+      ],
+    },
+    { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
+  ],
+  lists: [
+    {
+      name: "modes",
+      title: "Modes",
+      label: (l) => l.name || l.id || "Mode",
+      create: () => ({ id: "", name: "", temperature: 21 }),
+      initial: () => DEFAULT_MODES.map((m) => ({ ...m })),
+      item: () => [
+        grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
+        grid(
+          { name: "temperature", label: "Temperature", selector: { number: { min: 5, max: 30, step: 0.5, mode: "box", unit_of_measurement: "°" } } },
+          { name: "preset", label: "Devices' preset", helper: "e.g. comfort, eco, sleep", selector: { text: {} } },
+        ),
+        grid({ name: "icon", selector: { icon: {} } }, { ...COLOR_FIELD("color"), label: "Colour" }),
+      ],
+    },
+  ],
+};
+
 export const dividerSpec: EditorSpec = {
   parts: DIVIDER_PARTS,
   defaults: { width: "92%", thickness: 4, opacity: 0.55, margin: 8, line: true },
-  form: [
-    grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-    { name: "line", selector: { boolean: {} } },
-    grid({ name: "width", selector: { text: {} } }, { name: "thickness", selector: { number: { min: 1, max: 12, mode: "box", unit_of_measurement: "px" } } }),
-    grid(
-      { name: "opacity", selector: { number: { min: 0, max: 1, step: 0.05, mode: "slider" } } },
-      { name: "margin", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
-    ),
-  ],
+  form: (c) => {
+    const perKind = !!c.secondary && typeof c.secondary === "object";
+    return [
+      {
+        custom: "section",
+        key: "heading",
+        title: "Heading",
+        secondary: [c.name ?? "", typeof c.secondary === "string" ? c.secondary : ""].filter(Boolean).join(" · ") || "Optional",
+        open: true,
+        schema: [
+          { custom: "hint", text: "A heading in front of the line – a section of a card. Empty: just the line." },
+          grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+          perKind
+            ? { ...YAML("secondary"), label: "Second line per period", helper: "day: … · week: … · month: … · year: … – {period} is the one picked" }
+            : { name: "secondary", label: "Second line", helper: "Quieter, under the name. {period}: the period picked on a period bar; {sensor.x}: an entity's state", selector: { text: {} } },
+          {
+            type: "expandable",
+            name: "period",
+            title: "Period bar",
+            schema: [{ name: "group", label: "Period group", helper: "The period bar whose period {period} names. Empty: the default group", selector: { text: {} } }],
+          },
+        ],
+      },
+      {
+        custom: "section",
+        key: "line",
+        title: "Line",
+        secondary: c.line === false ? t("Off") : `${c.width ?? "92%"} · ${c.thickness ?? 4} px`,
+        schema: [
+          { name: "line", label: "Line", helper: "Off: only the heading", selector: { boolean: {} } },
+          ...(c.line === false
+            ? []
+            : [
+                grid(
+                  { name: "width", label: "Length", helper: "e.g. 92% or 120px", selector: { text: {} } },
+                  { name: "thickness", label: "Thickness", selector: { number: { min: 1, max: 12, mode: "box", unit_of_measurement: "px" } } },
+                ),
+                { name: "opacity", label: "Opacity", selector: { number: { min: 0, max: 1, step: 0.05, mode: "slider" } } },
+              ]),
+          { name: "margin", label: "Space above and below", helper: "On top of the panel's gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
+        ],
+      },
+      { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
+    ];
+  },
 };
 
 /** what a machine's side panel (glass-device-panel) can have more: each a list of entities with a form */
@@ -1234,6 +1540,8 @@ const KINDS: [string, string][] = [
   ["computer", "Computer"],
   ["purifier", "Air purifier"],
   ["speaker", "Speaker"],
+  ["heat_pump", "Heat pump"],
+  ["aircon", "Air conditioner"],
 ];
 
 /** a tile's saved places on the bar (a desk's heights) and a light's scenes in its panel: lists with a form */
@@ -1838,93 +2146,126 @@ export const radarSpec: EditorSpec = {
 export const airQualitySpec: EditorSpec = {
   sidebarSections: ["sensor", "pollutants", "limits"],
   parts: AIR_QUALITY_PARTS,
-  defaults: { image_color: "active", image_fade: true, edge_fade: true, name_backdrop: true, level_style: "dot" },
-  form: (c) => [
-    {
-      custom: "section",
-      key: "sensor",
-      title: "Sensor",
-      open: true,
-      schema: [
-        { name: "entity", selector: { entity: { domain: "sensor" } } },
-        grid({ name: "name", selector: { text: {} } }, { name: "title", selector: { text: {} } }),
-        {
-          ...select("layout", [
-            ["tiles", "Picture and tiles"],
-            ["bar", "Bar – a room's CO₂"],
-          ]),
-          label: "Layout",
-        },
-      ],
-    },
-    {
-      custom: "section",
-      key: "pollutants",
-      title: "Pollutants",
-      secondary: (c.pollutants ?? []).length ? "" : "Automatic",
-      schema: [{ custom: "hint", text: "Empty = the other sensors of the same device." }, { custom: "list", list: "pollutants" }],
-    },
-    {
-      custom: "section",
-      key: "images",
-      title: "Pictures",
-      secondary: c.image || (c.images ?? []).length ? "" : "Animated landscape",
-      schema: [
-        { custom: "hint", text: "Empty = an animated landscape for each level. One picture for all, or six (good … hazardous) in YAML." },
-        { name: "image", selector: { text: {} } },
-        YAML("images"),
-        {
-          ...select("image_color", [
-            ["active", "Grey while the air is fine"],
-            ["always", "Always in colour"],
-            ["never", "Always grey"],
-          ]),
-          label: "Picture in colour",
-        },
-      ],
-    },
-    {
-      custom: "section",
-      key: "limits",
-      title: "Levels",
-      schema: [
-        { custom: "hint", text: "Upper bounds of the first five levels, e.g. 50, 100, 150, 200, 300 (US EPA AQI, the default)." },
-        { name: "limits", selector: { text: {} } },
-      ],
-    },
-    {
-      custom: "section",
-      key: "look",
-      title: "Look",
-      schema: [
-        { ...GLASS_FIELD, group: "Card" },
-        ...part("Index tile", grid({ ...select("hero_glass", [["", "Default"], ...MATERIALS]), label: "Index tile material" }, { ...COLOR_FIELD("hero_color"), label: "Index tile colour" })),
-        ...part(
-          "Index tile",
-          grid(
-            { name: "image_fade", label: "Picture fading into the tile", selector: { boolean: {} } },
-            { name: "edge_fade", label: "Soft edges top, left and right", selector: { boolean: {} } },
-            { name: "name_backdrop", label: "Band under the name", selector: { boolean: {} } },
-          ),
-        ),
-        ...part("Pollutant tiles", grid({ ...select("tiles_glass", [["", "Default"], ...MATERIALS]), label: "Pollutant tiles material" }, { ...COLOR_FIELD("tiles_color"), label: "Pollutant tiles colour" })),
-        ...part(
-          "Levels",
+  defaults: { image_color: "active", image_fade: true, edge_fade: true, name_backdrop: true, level_style: "dot", layout: "tiles", animations: true, animate_scene: true, animate_rings: true },
+  form: (c) => {
+    const layout = c.layout ?? "tiles";
+    const tiles = layout === "tiles";
+    const scene = tiles && !c.image && !(c.images ?? []).length;
+    return [
+      {
+        custom: "section",
+        key: "sensor",
+        title: "Sensor",
+        open: true,
+        schema: [
+          { name: "entity", selector: { entity: { domain: "sensor" } } },
           {
-            ...select("level_style", [
-              ["dot", "A coloured dot"],
-              ["tile", "The tile in the level's colour"],
-              ["none", "No colour"],
+            ...select("layout", [
+              ["tiles", "Picture and tiles"],
+              ["bar", "Bar – a room's CO₂"],
+              ["radial", "Rings – a ring per pollutant round the index"],
             ]),
-            label: "Level shown as",
+            label: "Layout",
           },
-          { custom: "hint", text: "Own colours of the six levels (good … hazardous), e.g. [green, yellow, orange, red, purple, \"#a2324a\"]." },
-          YAML("level_colors"),
-        ),
-      ],
-    },
-    { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
-  ],
+          tiles
+            ? grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "title", label: "Heading", helper: "Over the tiles", selector: { text: {} } })
+            : layout === "bar"
+              ? grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } })
+              : { name: "name", label: "Name", selector: { text: {} } },
+        ],
+      },
+      ...(layout === "bar"
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "pollutants",
+              title: "Pollutants",
+              secondary: (c.pollutants ?? []).length ? "" : "Automatic",
+              schema: [{ custom: "hint", text: layout === "radial" ? "A ring each. Empty = the other sensors of the same device." : "Empty = the other sensors of the same device." }, { custom: "list", list: "pollutants" }],
+            },
+          ]),
+      ...(tiles
+        ? [
+            {
+              custom: "section",
+              key: "images",
+              title: "Pictures",
+              secondary: c.image || (c.images ?? []).length ? "" : "Animated landscape",
+              schema: [
+                { custom: "hint", text: "Empty = an animated landscape for each level. One picture for all, or six (good … hazardous) in YAML." },
+                { name: "image", selector: { text: {} } },
+                YAML("images"),
+                {
+                  ...select("image_color", [
+                    ["active", "Grey while the air is fine"],
+                    ["always", "Always in colour"],
+                    ["never", "Always grey"],
+                  ]),
+                  label: "Picture in colour",
+                },
+              ],
+            },
+          ]
+        : []),
+      {
+        custom: "section",
+        key: "limits",
+        title: "Levels",
+        schema: [
+          { custom: "hint", text: "Upper bounds of the first five levels, e.g. 50, 100, 150, 200, 300 (US EPA AQI, the default)." },
+          { name: "limits", selector: { text: {} } },
+        ],
+      },
+      {
+        custom: "section",
+        key: "look",
+        title: "Look",
+        schema: [
+          { ...GLASS_FIELD, group: "Card" },
+          ...(tiles
+            ? [
+                ...part("Index tile", grid({ ...select("hero_glass", [["", "Default"], ...MATERIALS]), label: "Index tile material" }, { ...COLOR_FIELD("hero_color"), label: "Index tile colour" })),
+                ...part(
+                  "Index tile",
+                  grid(
+                    { name: "image_fade", label: "Picture fading into the tile", selector: { boolean: {} } },
+                    { name: "edge_fade", label: "Soft edges top, left and right", selector: { boolean: {} } },
+                    { name: "name_backdrop", label: "Band under the name", selector: { boolean: {} } },
+                  ),
+                ),
+                ...part("Pollutant tiles", grid({ ...select("tiles_glass", [["", "Default"], ...MATERIALS]), label: "Pollutant tiles material" }, { ...COLOR_FIELD("tiles_color"), label: "Pollutant tiles colour" })),
+              ]
+            : []),
+          ...(layout === "bar" ? part("Bar", grid({ ...select("bar_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Bar material" }, { ...COLOR_FIELD("bar_color"), label: "Bar colour" })) : []),
+          ...(layout === "radial" ? part("Index number", { ...select("number_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Big number material" }) : []),
+          ...part(
+            "Levels",
+            ...(tiles
+              ? [
+                  {
+                    ...select("level_style", [
+                      ["dot", "A coloured dot"],
+                      ["tile", "The tile in the level's colour"],
+                      ["none", "No colour"],
+                    ]),
+                    label: "Level shown as",
+                  },
+                ]
+              : []),
+            { custom: "hint", text: "Own colours of the six levels (good … hazardous), e.g. [green, yellow, orange, red, purple, \"#a2324a\"]." },
+            YAML("level_colors"),
+          ),
+          ...animationsPart(
+            c,
+            ...(scene ? [{ name: "animate_scene", label: "Moving landscape", helper: "Clouds, birds and haze drift", selector: { boolean: {} } }] : []),
+            ...(layout === "radial" ? [{ name: "animate_rings", label: "Rings grow", helper: "When it shows and as the air changes", selector: { boolean: {} } }] : []),
+          ),
+        ],
+      },
+      { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
+    ];
+  },
   lists: [
     {
       name: "pollutants",
@@ -1958,21 +2299,51 @@ const PERIOD_KINDS_FIELD: Schema = grid(
 
 export const periodBarSpec: EditorSpec = {
   parts: PERIOD_PARTS,
-  form: [
-    { custom: "hint", text: "Charts follow the period in a glass-chart (period on). Without helpers the bar keeps the period itself; with them automations and templates can follow it." },
-    PERIOD_KINDS_FIELD,
-    expandable("Home Assistant helpers", [
-      { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
-      { name: "select_entity", selector: { entity: { domain: "input_select" } } },
-      { name: "label_entity", selector: { entity: {} } },
-      { name: "current_entity", selector: { entity: { domain: "input_boolean" } } },
-      YAML("kinds"),
-    ]),
-    grid({ name: "now_label", selector: { text: {} } }, { name: "compact", selector: { boolean: {} } }),
-    { name: "spread", selector: { boolean: {} } },
+  defaults: { animations: true, animate_kind: true, animate_menu: true },
+  form: (c) => [
     {
-      name: "parts",
-      selector: { select: { multiple: true, options: [{ value: "now", label: "Now" }, { value: "nav", label: "‹ period ›" }, { value: "kind", label: "Day / month / year" }] } },
+      custom: "section",
+      key: "layout",
+      title: "Layout",
+      secondary: [t(c.segmented ? "Kinds side by side" : "Drop-down"), c.spread ? t("Spread") : c.center ? t("Centred") : "", c.compact ? t("Compact") : ""].filter(Boolean).join(" · "),
+      open: true,
+      schema: [
+        {
+          name: "parts",
+          label: "Shows",
+          helper: "Empty: all three. E.g. only Now in a pop-up header, ‹ › and the kind in a second bar under it",
+          selector: { select: { multiple: true, options: [{ value: "now", label: "Now" }, { value: "nav", label: "‹ period ›" }, { value: "kind", label: "Day / month / year" }] } },
+        },
+        grid(
+          { name: "segmented", label: "Kinds side by side", helper: "Day | Week | Month, the current one lit – no drop-down", selector: { boolean: {} } },
+          { name: "compact", label: "Compact", helper: "Smaller controls – on a phone", selector: { boolean: {} } },
+        ),
+        grid(
+          { name: "spread", label: "Spread", helper: "Now at the left edge, the kind at the right, ‹ the period › between", selector: { boolean: {} } },
+          { name: "center", label: "Centred in the header", helper: "‹ the period › in the middle of the pop-up header it sits in", selector: { boolean: {} } },
+        ),
+        { name: "now_label", label: "Now button text", helper: "Default: Now", selector: { text: {} } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "periods",
+      title: "Periods",
+      secondary: (c.periods?.length ? (c.periods as string[]) : ["day", "month", "year"]).map((k) => t(k[0].toUpperCase() + k.slice(1))).join(" · "),
+      schema: [
+        {
+          custom: "hint",
+          text: "What follows it: a glass-chart with Period on (its graph per day / week / month / year); a status bar's value with \"Over a period\" → \"The period bar's\" (how much a meter went up in the period picked); a divider's {period} (Today, This week…). They share the bar's period group – the same name on each, or all empty. Without helpers the bar keeps the period itself (per browser tab); with them automations and templates can follow it too.",
+        },
+        PERIOD_KINDS_FIELD,
+        expandable("Home Assistant helpers", [
+          { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
+          { name: "select_entity", selector: { entity: { domain: "input_select" } } },
+          { name: "label_entity", selector: { entity: {} } },
+          { name: "current_entity", selector: { entity: { domain: "input_boolean" } } },
+          YAML("kinds"),
+        ]),
+      ],
     },
     {
       custom: "section",
@@ -1982,12 +2353,18 @@ export const periodBarSpec: EditorSpec = {
         ...part("Bar", grid({ ...select("bar_glass", [["", "Default"], ...MATERIALS]), label: "Bar material" }, { ...COLOR_FIELD("bar_color"), label: "Bar colour" })),
         ...part(
           "Buttons",
+          { name: "accent", label: "In the accent colour", helper: "Now, ‹ › and the kind in the dock's accent colour, white text", selector: { boolean: {} } },
           grid({ ...select("buttons_glass", [["", "Default"], ...MATERIALS]), label: "Arrows and drop-down material" }, { ...COLOR_FIELD("buttons_color"), label: "Arrows and drop-down colour" }),
           grid({ ...select("now_glass", [["", "Default"], ...MATERIALS]), label: "\"Now\" button material" }, { ...COLOR_FIELD("now_color"), label: "\"Now\" button colour" }),
         ),
+        ...animationsPart(
+          c,
+          { name: "animate_kind", label: "The lit kind flows over", helper: "Side by side: the light divides into the kind picked", selector: { boolean: {} } },
+          { name: "animate_menu", label: "Drop-down pops in", selector: { boolean: {} } },
+        ),
       ],
     },
-    expandable("Advanced", [YAML("styles")]),
+    { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
   ],
 };
 
@@ -2022,26 +2399,100 @@ export const chartSpec: EditorSpec = {
   ],
 };
 
+/** A pop-up's bottom menu in a few words (its section's line). */
+const menuSummary = (c: Record<string, any>) => {
+  const m = popupMenu(c);
+  if (m.kind === "pages") return (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ");
+  if (m.kind === "popups") return m.popups.map((p) => p.name || p.hash).join(" · ");
+  if (m.kind === "periods") return m.periods.map((k) => t(k[0].toUpperCase() + k.slice(1))).join(" · ");
+  return t("Off");
+};
+
 /** glass-popup (cards/popup): its #hash, its window, its cards. */
 export const popupSpec: EditorSpec = {
-  defaults: { fit: "width", header: true, close_button: true, header_sticky: true, scrim: "dim", close_outside: true, gap: 14 },
+  // the older `dock:` (and pages on their own) as the bottom menu's settings – written so with the next change
+  normalize: (c) => {
+    const d = c.dock;
+    const plain = d && typeof d === "object" && Object.keys(d).every((k) => ["group", "periods", "pages"].includes(k));
+    if (c.bottom_menu && !plain) return c;
+    const m = popupMenu(c);
+    const out: Record<string, any> = { ...c, bottom_menu: c.bottom_menu ?? m.kind };
+    if (!plain) return m.kind === "off" && !c.bottom_menu ? c : out;
+    delete out.dock;
+    if (m.kind === "periods") {
+      if (d.periods?.length) out.periods = d.periods;
+      if (d.group) out.period_group = d.group;
+    }
+    if (m.kind === "popups" && d.pages?.length) out.menu_popups = d.pages;
+    return out;
+  },
+  defaults: { bottom_menu: "off", fit: "width", header: true, close_button: true, header_sticky: true, scrim: "dim", close_outside: true, gap: 14, align: "stretch", justify: "start" },
   cards: [{ name: "cards", title: "In the pop-up", hint: "Its cards, one under another." }],
+  // as a card's sidebar (Glass Studio's): Window, Size, Layout, Behaviour; its levels of glass in Appearance; padding and alignment in Advanced
   form: (c) => [
-    {
-      custom: "section",
-      key: "popup",
-      title: "Pop-up",
-      secondary: c.hash ?? "",
-      open: true,
-      schema: [
-        { name: "hash", label: "Hash", helper: "A link, a dock's button or navigate to it opens it, e.g. #lights", selector: { text: {} } },
-        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-      ],
-    },
     {
       custom: "section",
       key: "window",
       title: "Window",
+      secondary: [c.name ?? "", c.hash ?? ""].filter(Boolean).join(" · "),
+      open: true,
+      schema: [
+        { name: "hash", label: "Hash", helper: "A link, a dock's button or navigate to it opens it, e.g. #lights", selector: { text: {} } },
+        grid({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+        { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (a pop-up header – its × closes it)", selector: { boolean: {} } },
+        ...(c.header === false
+          ? []
+          : [grid({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]),
+      ],
+    },
+    {
+      custom: "section",
+      key: "pages",
+      title: "Pages",
+      secondary: c.pages?.length ? (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ") : "Optional",
+      schema: [
+        { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Glass Studio, pick the page to edit in the preview's dock." },
+        { custom: "list", list: "pages" },
+      ],
+    },
+    {
+      custom: "section",
+      key: "bottom_menu",
+      title: "Bottom menu",
+      secondary: menuSummary(c),
+      schema: [
+        { custom: "hint", text: "While it is open, the dock at the bottom of the dashboard shows these instead of its rooms – within thumb's reach. They come back when it closes." },
+        {
+          ...select("bottom_menu", [
+            ["off", "Nothing of its own (the dock as it is)"],
+            ["pages", "Its pages"],
+            ["periods", "Periods: Day, Week, Month, Year"],
+            ["popups", "Other pop-ups (switches between them)"],
+          ]),
+          label: "The dock shows",
+        },
+        ...(c.bottom_menu === "pages" && !c.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : []),
+        ...(c.bottom_menu === "periods"
+          ? [
+              {
+                name: "periods",
+                label: "Periods",
+                helper: "Empty: Day, Week, Month, Year",
+                selector: { select: { multiple: true, options: (["day", "week", "month", "year"] as const).map((k) => ({ value: k, label: t(k[0].toUpperCase() + k.slice(1)) })) } },
+              },
+              { name: "period_group", label: "Period group", helper: "The group of its period bar and charts – they follow what the dock picks. Empty: the default group", selector: { text: {} } },
+            ]
+          : []),
+        ...(c.bottom_menu === "popups"
+          ? [{ custom: "hint", text: "The same list in each of them: the dock opens the other one and lights the open one (e.g. Heating · Schedule · Air)." }, { custom: "list", list: "menu_popups" }]
+          : []),
+      ],
+    },
+    {
+      custom: "section",
+      key: "size",
+      title: "Size",
+      secondary: c.fit === "dashboard" ? t("Over the dashboard (beside its docks)") : `${c.width ?? 540}${/^\d+$/.test(String(c.width ?? 540)) ? " px" : ""}`,
       schema: [
         {
           ...select("fit", [
@@ -2058,41 +2509,108 @@ export const popupSpec: EditorSpec = {
                 { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } },
               ),
             ]),
-        grid({ name: "header", label: "Title bar", selector: { boolean: {} } }, ...(c.header === false ? [] : [{ name: "close_button", label: "Close button", selector: { boolean: {} } }])),
-        { name: "gap", label: "Between the cards", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
       ],
+    },
+    {
+      custom: "section",
+      key: "layout",
+      title: "Layout",
+      secondary: `${t("One column")} · ${c.gap ?? 14} px`,
+      schema: [{ custom: "hint", text: "A column: one card under another." }, { name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }],
     },
     {
       custom: "section",
       key: "behaviour",
       title: "Behaviour",
+      secondary: [t(c.scrim === "none" ? "The page stays usable" : c.scrim === "blur" ? "Blurs the page" : "Dims the page"), c.auto_close ? `${t("closes after")} ${c.auto_close} s` : ""].filter(Boolean).join(" · "),
       schema: [
         {
           ...select("scrim", [
-            ["dim", "Dimmed"],
-            ["blur", "Blurred"],
-            ["none", "Nothing"],
+            ["dim", "The page dimmed"],
+            ["blur", "The page blurred"],
+            ["none", "Nothing – the page stays usable"],
           ]),
           label: "Behind it",
         },
         { name: "close_outside", label: "A tap beside it closes it", selector: { boolean: {} } },
-        { name: "auto_close", label: "Close after (s)", helper: "Left alone this long; empty = never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
+        { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
       ],
     },
-    { custom: "section", key: "look", title: "Look", schema: part(
-        "Window",
-        { ...GLASS_FIELD, helper: "Empty: the window's own dark or light glass" },
-        TINT_FIELD("glass_tint", "Glass color"),
-        // its own glass only: how much of its colour, how much blur – 0 % shows the page behind, blurred
-        ...(c.glass
-          ? []
-          : [
-              { name: "background_opacity", label: "Glass color strength", helper: "0 %: only the page behind it, blurred. Empty: 80 % by day, 74 % by night", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } },
-              { name: "background_blur", label: "Blur behind", helper: "Empty: 30 px", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "px" } } },
-            ]),
-      ),
+    {
+      custom: "section",
+      key: "look",
+      title: "Look",
+      schema: [
+        ...part(
+          "The window",
+          { ...GLASS_FIELD, helper: "Empty: its own dark glass at night, light by day" },
+          TINT_FIELD("glass_tint", "Glass color"),
+          // its own glass only: how much of its colour, how much blur – 0 % shows the page behind, blurred
+          ...(c.glass
+            ? []
+            : [
+                { name: "background_opacity", label: "Glass color strength", helper: "0 %: only the page behind it, blurred. Empty: 80 % by day, 74 % by night", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } },
+                { name: "background_blur", label: "Blur behind", helper: "Empty: 30 px", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "px" } } },
+              ]),
+        ),
+        ...part("Cards and groups", { ...GLASS_FIELD, name: "tile_glass", helper: "The cards in it. Empty: each card as it is" }, TINT_FIELD("tile_tint", "Glass color")),
+        ...part("Buttons and chips", { ...CONTROL_GLASS_FIELD, helper: "Buttons, choices, values, switches and − / + of its cards. Empty: as they are" }, TINT_FIELD("control_tint", "Glass color")),
+      ],
     },
-    { custom: "section", key: "advanced", title: "Advanced", schema: [{ name: "radius", label: "Corners", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }, YAML("styles")] },
+    {
+      custom: "section",
+      key: "advanced",
+      title: "Advanced",
+      schema: [
+        { custom: "hint", text: "How its cards sit in the column: the space around them, their width and where they gather." },
+        { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
+        grid(
+          {
+            ...select("align", [
+              ["stretch", "Stretch"],
+              ["start", "Start"],
+              ["center", "Center"],
+              ["end", "End"],
+            ]),
+            label: "Align",
+          },
+          {
+            ...select("justify", [
+              ["start", "Start"],
+              ["center", "Center"],
+              ["end", "End"],
+              ["space-between", "Space between"],
+              ["space-evenly", "Space evenly"],
+            ]),
+            label: "Justify",
+          },
+        ),
+        { name: "radius", label: "Corners", helper: "px; empty: the dashboard's panel's (over the dashboard), else 30", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } },
+        YAML("styles"),
+      ],
+    },
+  ],
+  lists: [
+    {
+      name: "menu_popups",
+      title: "Pop-ups in the menu",
+      label: (p, i) => p.name || p.hash || `${i + 1}`,
+      create: () => ({ name: "", hash: "#" }),
+      item: () => [grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "hash", label: "Hash", helper: "The pop-up's, e.g. #air", selector: { text: {} } })],
+    },
+    {
+      name: "pages",
+      title: "Pages",
+      label: (p, i) => p.name || `${i + 1}`,
+      create: () => ({ name: "Page", cards: [] }),
+      item: () => [
+        { name: "name", label: "Name", selector: { text: {} } },
+        grid(
+          { name: "hash", label: "Hash", helper: "Opens the pop-up on this page; the first: the pop-up's own", selector: { text: {} } },
+          { name: "auto_close", label: "Closes by itself after", helper: "Seconds; 0: stays open", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
+        ),
+      ],
+    },
   ],
 };
 
@@ -2206,9 +2724,9 @@ export const applianceSpec: EditorSpec = {
     const known = hass ? knownIntegration(hass, c as MachineConfig) : { la_marzocco: c.la_marzocco, home_connect: c.home_connect };
     const machine = !!known.la_marzocco || !!known.home_connect;
     // a kind put together from slots (any integration): what it has – an empty slot just isn't shown
-    const built = !machine && ["coffee", "dishwasher", "dryer", "computer", "purifier", "speaker"].includes(kind);
+    const built = !machine && ["coffee", "dishwasher", "dryer", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(kind);
     // the tile draws these itself (their bar, their state): the machine only gives them a panel
-    const plain = ["computer", "purifier", "speaker"].includes(kind);
+    const plain = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(kind);
     const action = (name: string, label: string, helper: string) => ({ name, label, helper, selector: { ui_action: {} } });
     const kindSel = {
       ...select("kind", [
@@ -2222,6 +2740,8 @@ export const applianceSpec: EditorSpec = {
         ["computer", "Computer"],
         ["purifier", "Air purifier"],
         ["speaker", "Speaker"],
+        ["heat_pump", "Heat pump"],
+        ["aircon", "Air conditioner"],
       ]),
       label: "Appliance",
       helper: "Lays out its sidebar from a template: the device's entities that fit are filled in",
@@ -2234,7 +2754,7 @@ export const applianceSpec: EditorSpec = {
       kindSel,
       ...(k === "coffee" ? [{ name: "shot_time", label: "Shot target (s)", helper: "The ring full at this many seconds (default 30)", selector: { number: { min: 10, max: 90, mode: "box" } } }] : []),
     ];
-    const entityLabel: Record<string, string> = { coffee: "Power", dishwasher: "Status", dryer: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker" };
+    const entityLabel: Record<string, string> = { coffee: "Power", dishwasher: "Status", dryer: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" };
     const entity = [
       { name: "entity", ...(entityLabel[kind] ? { label: entityLabel[kind] } : {}), selector: { entity: {} } },
       ...(machine ? [{ custom: "hint", text: "Its other entities are found from this one." }] : []),
@@ -2268,6 +2788,8 @@ export const applianceSpec: EditorSpec = {
       many("alerts", "Alerts", "Filter to change, a fault: on while it wants a hand", "binary_sensor"),
     ];
     slots.speaker = [];
+    slots.heat_pump = [{ custom: "hint", text: "The heat pump's other entities (outside, water, hot water, its modes) are found from its device." }];
+    slots.aircon = [{ custom: "hint", text: "Its modes, fan, swing and target come from the climate; its integration's switches are found from its device." }];
     const robot = kind === "mower" || kind === "vacuum";
     const controls = {
             custom: "section",
@@ -2584,11 +3106,78 @@ export const timerSpec: EditorSpec = {
 
 export const thermostatSpec: EditorSpec = {
   parts: THERMOSTAT_PARTS,
-  defaults: { hours: 24, graph: true, active_color: "orange", controls: "bottom", show_name: true, show_toggle: true, layout: "tile", show_modes: true },
+  defaults: {
+    hours: 24,
+    graph: true,
+    active_color: "orange",
+    controls: "bottom",
+    show_name: true,
+    show_toggle: true,
+    layout: "tile",
+    show_modes: true,
+    glow: true,
+    dial_rims: true,
+    animate_entrance: true,
+    animations: true,
+    show_saving: true,
+    haptics: true,
+  },
   form: (c) => {
     const climate = String(c.entity ?? "").startsWith("climate.");
     // dial and low: a climate only; everything else (a sensor too) is the tile with the graph
-    const layout = climate && (c.layout === "dial" || c.layout === "stepper") ? c.layout : "tile";
+    // the set point's look: glass or text, its font and weight – the dial's glass by default, the stepper's text
+    const numberPart = (dial: boolean) =>
+      part(
+        "Number",
+        grid(
+          {
+            ...mat("number_glass", "Number material", dial ? "Default (liquid glass)" : "Default (text)"),
+            helper: dial ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text",
+          },
+          {
+            ...select("number_font", [
+              ["", "SF Pro Rounded (default)"],
+              ["classic", "Classic (the system's)"],
+            ]),
+            label: "Font",
+            helper: "Rounded: SF Pro Rounded, bundled; classic: SF Pro, Segoe UI or Roboto, as the device has it",
+          },
+          {
+            ...select("number_digits", [
+              ["", "The font's (default)"],
+              ["even", "Even rods"],
+            ]),
+            label: "Glass digits",
+            helper: "The font's own figures, or one rod of the same width all along each digit (glass only)",
+          },
+          {
+            ...select("number_unit", [
+              ["", "°C / °F (default)"],
+              ["degree", "° only"],
+              ["none", "None"],
+            ]),
+            label: "Unit",
+            helper: "°C or °F as Home Assistant has it",
+          },
+          {
+            ...select("number_decimals", [
+              ["", "Automatic (21, 20.9)"],
+              ["fixed", "Always one (21.0)"],
+            ]),
+            label: "Decimals",
+            helper: "Always one: the number keeps its width as it changes",
+          },
+          {
+            ...select("number_spacing", [
+              ["", "Optical (default)"],
+              ["tabular", "Tabular"],
+            ]),
+            label: "Digit spacing",
+            helper: "Optical: the same gap between any two characters (1 and the point closer); tabular: every digit as wide (glass only)",
+          },
+        ),
+      );
+    const layout = climate && (c.layout === "dial" || c.layout === "stepper" || c.layout === "room") ? c.layout : "tile";
     const tile = layout === "tile";
     const mat = (key: string, label: string, def = "Default") => ({ ...select(key, [["", def], ...MATERIALS]), label });
     return [
@@ -2616,13 +3205,29 @@ export const thermostatSpec: EditorSpec = {
                   ["tile", "Tile – the temperature and a graph"],
                   ["dial", "Dial – drag the target temperature along the arc, modes below"],
                   ["stepper", "Minimal – one big number, ▲ / ▼ beside it"],
+                  ["room", "Room – the temperature and humidity, the day's graph, the target with − / +"],
                 ]),
               ]
             : []),
           ...(layout === "stepper" ? [{ name: "label", label: "Text under the name", helper: "Default: Now and what it's doing (Heating, Idle…)", selector: { text: {} } }] : []),
+          ...(layout === "room"
+            ? [
+                grid(
+                  { name: "device_name", label: "Device", helper: "Before what it's doing: Air conditioner · Cooling", selector: { text: {} } },
+                  { name: "show_humidity", label: "Humidity", helper: "Top right", selector: { boolean: {} } },
+                ),
+                ...(c.show_humidity === false ? [] : [{ name: "humidity_entity", label: "Humidity sensor", helper: "Default: the thermostat's own humidity", selector: { entity: { domain: "sensor" } } }]),
+                grid(
+                  { ...select("device_kind", [["", "None"], ["heat_pump", "Heat pump"], ["aircon", "Air conditioner"]]), label: "Device kind", helper: "Its sidebar: rows laid out for the kind, filled from the device" },
+                  ...(c.device_kind ? [{ name: "device_entity", label: "The device's entity", helper: "Default: the card's entity", selector: { entity: {} } }] : []),
+                ),
+                { name: "link_name", label: "Link under the target", helper: "e.g. Air conditioner settings", selector: { text: {} } },
+                ...(c.link_name ? [{ name: "link_action", label: "The link opens", helper: c.device_kind ? "Default: the device's sidebar" : undefined, selector: { ui_action: {} } }] : []),
+              ]
+            : []),
           ...(layout === "dial"
             ? [
-                grid({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show mode buttons", selector: { boolean: {} } }),
+                grid({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
                 ...(c.show_modes === false
                   ? []
                   : [
@@ -2668,7 +3273,7 @@ export const thermostatSpec: EditorSpec = {
             : []),
         ],
       },
-      ...(tile
+      ...(tile || layout === "room"
         ? [
             {
               custom: "section",
@@ -2728,29 +3333,146 @@ export const thermostatSpec: EditorSpec = {
                 ...part(
                   "Handle",
                   grid(
-                    { ...mat("handle_glass", "Handle material"), helper: "Shown while dragging. Default: liquid glass (WebGL)" },
+                    { ...mat("handle_glass", "Knob material"), helper: "The bead on the ring. Default: liquid glass (WebGL), bending the scale under it" },
                     { ...COLOR_FIELD("handle_color"), label: "Handle colour", helper: "Tints a CSS material" },
                   ),
                 ),
+                ...numberPart(true),
                 ...(c.show_modes === false
                   ? []
                   : part(
                       "Mode buttons",
                       grid(
-                        { ...mat("modes_glass", "Mode buttons material", "Default (faint)"), helper: "The current mode stays in its colour" },
+                        { ...mat("modes_glass", "Mode pill material", "Default (liquid glass)"), helper: "The pill at the bottom right that opens the modes" },
                         { ...COLOR_FIELD("modes_color"), label: "Mode buttons colour", helper: "Tints a CSS material" },
                       ),
                     )),
+              ]
+            : []),
+          ...(layout === "room"
+            ? [
+                ...part(
+                  "Divider",
+                  grid(
+                    {
+                      ...select("divider", [
+                        ["", "Line (default)"],
+                        ["fade", "Line fading at the ends"],
+                        ["groove", "Groove pressed into the card"],
+                        ["glass", "Glass bar"],
+                        ["none", "None"],
+                      ]),
+                      label: "Under the graph",
+                    },
+                    { name: "divider_thickness", label: "Thickness (px)", selector: { number: { min: 1, max: 10, step: 1, mode: "box" } } },
+                    ...(c.divider === "glass" ? [mat("divider_glass", "Material", "Default (frosted)")] : []),
+                    { ...COLOR_FIELD("divider_color"), label: "Colour" },
+                  ),
+                ),
+                ...part("− / + buttons", grid(mat("buttons_glass", "Material", "Default (quiet pill, + in the card's colour)"), { ...COLOR_FIELD("buttons_color"), label: "Colour", helper: "Tints a CSS material" })),
               ]
             : []),
           ...(layout === "stepper"
             ? [
                 ...part("Bar", grid({ ...mat("pill_glass", "Bar material", "Default (flat)"), helper: "The upright bar with ▲ / ▼" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
                 ...part("▲ / ▼ buttons", grid(mat("buttons_glass", "▲ / ▼ buttons material", "Default (frosted)"), { ...COLOR_FIELD("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" })),
+                ...numberPart(false),
               ]
             : []),
+          // dial and stepper: the card's colour and glow, the modes' colours, the animations
+          ...(layout === "tile"
+            ? []
+            : [
+                ...part(
+                  "Card",
+                  grid(
+                    {
+                      ...select("color_source", [
+                        ["", "Accent, else the mode's (default)"],
+                        ["mode", "The mode's colour"],
+                      ]),
+                      label: "Colour",
+                      helper: "The dock's accent – or always the mode's own colour (cooling blue, heating orange…)",
+                    },
+                    ...(layout === "room" ? [] : [{ name: "glow", label: "Glow", helper: layout === "dial" ? "A soft breath of the colour from where the ring comes" : "Behind the number", selector: { boolean: {} } }]),
+                  ),
+                ),
+                ...(layout === "dial"
+                  ? [
+                      ...part(
+                        "Dial",
+                        grid(
+                          { ...COLOR_FIELD("dial_band_color"), label: "Band", helper: "The recessed band with the scale" },
+                          { ...COLOR_FIELD("dial_tick_color"), label: "Ticks" },
+                          { ...COLOR_FIELD("dial_way_color"), label: "Ticks still to go", helper: "Between the room's temperature and the set point. Default: the card's colour" },
+                          { ...COLOR_FIELD("dial_now_color"), label: "The room's tick" },
+                          { name: "dial_rims", label: "Edges catch the light", selector: { boolean: {} } },
+                        ),
+                      ),
+                      ...part("Handle", { name: "handle_zoom", label: "Magnification", helper: "How much the knob's glass enlarges the scale. Default 1.55", selector: { number: { min: 1, max: 2.5, step: 0.05, mode: "slider" } } }),
+                    ]
+                  : layout === "stepper"
+                    ? [
+                        ...part("Bar", { ...COLOR_FIELD("pill_fill_color"), label: "Fill colour", helper: "Default: the card's colour" }),
+                        ...part("▲ / ▼ buttons", grid({ name: "up_icon", label: "▲ icon", selector: { icon: {} } }, { name: "down_icon", label: "▼ icon", selector: { icon: {} } })),
+                      ]
+                    : []),
+                ...part(
+                  "Mode colours",
+                  grid(
+                    { ...COLOR_FIELD("cool_color"), label: "Cooling" },
+                    { ...COLOR_FIELD("heat_color"), label: "Heating" },
+                    { ...COLOR_FIELD("heat_cool_color"), label: "Heat / cool" },
+                    { ...COLOR_FIELD("auto_color"), label: "Auto" },
+                    { ...COLOR_FIELD("dry_color"), label: "Dry" },
+                    { ...COLOR_FIELD("fan_only_color"), label: "Airflow" },
+                  ),
+                ),
+              ]),
+          ...animationsPart(
+            c,
+            ...(tile || layout === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: layout === "dial" ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }]),
+            {
+              ...select("animate_set", [
+                ["", "Roll over (default)"],
+                ["none", "None"],
+              ]),
+              label: "Setting the temperature",
+              helper: "The digits that change roll over, as an odometer",
+            },
+            {
+              ...select("animate_now", [
+                ["", "Melt (default)"],
+                ["roll", "Roll over"],
+                ["none", "None"],
+              ]),
+              label: "The room's temperature changing",
+              helper: "Melt: the glass flows into the next number (plain text rolls over)",
+            },
+          ),
         ],
       },
+      ...(tile
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "behaviour",
+              title: "Behaviour",
+              schema: [
+                grid(
+                  {
+                    name: "hold_time",
+                    label: "Set point stays (s)",
+                    helper: layout === "dial" ? "Then the room's temperature comes back. Default 2.5" : "Then the room's temperature comes back. Default 1.7",
+                    selector: { number: { min: 0, max: 15, step: 0.5, mode: "box" } },
+                  },
+                  { name: "show_saving", label: "Sending and Saved", helper: "Three dots while it's on its way, then Saved", selector: { boolean: {} } },
+                  { name: "haptics", label: "Haptics", helper: "A tick on the phone with each step", selector: { boolean: {} } },
+                ),
+              ],
+            },
+          ]),
       ...(tile ? [{ custom: "section", key: "actions", title: "Actions", schema: actionFields(c, ["tap_action", "hold_action", "double_tap_action"]) }] : []),
       { custom: "section", key: "advanced", title: "Advanced", schema: [...(tile ? [CONTROL_GLASS_FIELD] : []), YAML("styles")] },
     ];
@@ -2760,6 +3482,17 @@ export const thermostatSpec: EditorSpec = {
 export const mediaSpec: EditorSpec = {
   parts: MEDIA_PARTS,
   lists: [
+    {
+      name: "speaker_images",
+      title: "Speaker photos",
+      label: (s) => s.name || shortId(s.entity) || tr("Speaker"),
+      create: () => ({ entity: "" }),
+      item: () => [
+        { name: "entity", label: "Speaker", selector: { entity: { domain: "media_player" } } },
+        { name: "image", label: "Photo", helper: "URL of a photo without a background (PNG / WebP with transparency), e.g. /local/devices/sonos-era-100.png", selector: { text: {} } },
+        { name: "name", label: "Name in the sidebar", selector: { text: {} } },
+      ],
+    },
     {
       name: "tv_sources",
       title: "Soundbars",
@@ -2788,7 +3521,7 @@ export const mediaSpec: EditorSpec = {
       ],
     },
   ],
-  defaults: { layout: "card", show: "all", art_background: true, speakers: true, library: true, library_layout: "sheet", library_close: 8, visualizer: true, clock: true, follow_playing: true },
+  defaults: { layout: "card", show: "all", art_background: true, speakers: true, speaker_panel: "sidebar", library: true, library_layout: "sheet", library_close: 8, visualizer: true, clock: true, follow_playing: true },
   form: (c) => {
     const tile = c.layout === "tile";
     const screen = c.layout === "screen";
@@ -2856,6 +3589,18 @@ export const mediaSpec: EditorSpec = {
               title: "Controls",
               schema: [
                 ...(tile ? [] : [{ name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } }]),
+                ...(tile
+                  ? []
+                  : [
+                      {
+                        ...select("speaker_panel", [
+                          ["sidebar", "Sidebar – a tile with each speaker's photo"],
+                          ["menu", "Menu over the card"],
+                        ]),
+                        label: "Speaker list",
+                        helper: "Where the players to pick and the speakers to group show",
+                      },
+                    ]),
                 ...(tile
                   ? []
                   : [
@@ -3006,9 +3751,29 @@ export const mediaSpec: EditorSpec = {
                       )
                     : []),
                 ]),
+            ...(c.speaker_panel === "menu" || c.layout === "tile"
+              ? []
+              : part(
+                  "Speaker tiles",
+                  grid(
+                    { ...select("speakers_glass", [["", "Default"], ...MATERIALS]), label: "Speaker tiles", helper: "The speakers in the sidebar" },
+                    { ...COLOR_FIELD("speakers_color"), label: "Their colour" },
+                  ),
+                )),
           ),
         ],
       },
+      ...(hasPlayer && c.layout !== "tile" && c.speaker_panel !== "menu"
+        ? [
+            {
+              custom: "section",
+              key: "speaker_images",
+              title: "Speaker photos",
+              secondary: c.speaker_images?.length ? "" : "Optional",
+              schema: [{ custom: "list", list: "speaker_images" }],
+            },
+          ]
+        : []),
       ...(hasPlayer
         ? [
             {
@@ -3238,6 +4003,7 @@ export const heatPumpSpec: EditorSpec = {
       schema: [
         grid({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Heating mode", selector: { boolean: {} } }),
         grid({ name: "show_dhw_setpoint", label: "Hot water − / +", selector: { boolean: {} } }, { name: "show_settings", label: "Settings drawer", selector: { boolean: {} } }),
+        { name: "settings_open", label: "Settings open to start", selector: { boolean: {} } },
       ],
     },
     {

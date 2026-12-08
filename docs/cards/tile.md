@@ -206,6 +206,7 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `color` | string | the tile's colour when on (default: by the device – amber lights, green speakers…) |
 | `ink` | "auto" \| "light" \| "dark" | text and icons on its colour (on) and over a whole photo: auto (default – white or dark, whichever stands out), light, dark |
 | `value` | string | an entity whose state the bar shows instead of the device's level |
+| `value_scale` | "air" | air: the bar shows the value's air on its scale (CO₂, VOC, PM, AQI) – green to red under the glass, bright as far as the air is, faint after – a purifier's room |
 | `show_bar` | boolean | false: no level bar on the large tile |
 | `show_toggle` | boolean | false: no switch in the corner |
 | `button` | { icon?: string; tap_action?: action; play_pause?: boolean } \| false \| "auto" \| RoundJob | the bar's round button: sidebar, power, play_pause, run (a cycle's pause / resume), clean (a robot), open_close / slats (a blind), dialog, action (button_icon + button_action), none; left out (auto): what fits the device |
@@ -231,6 +232,7 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `tap_opens` | "toggle" \| "panel" | a large tile with a sidebar: a tap switches it (default) or opens the sidebar too – a small tile with one opens it on a tap |
 | `panel` | BaseCardConfig | a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) |
 | `panel_title` | string | the side panel's title (default: the tile's name) |
+| `panel_icon` | string | an icon by the sidebar's title |
 | `bar_buttons` | RoomEntityConfig[] | buttons on the bar, before its round button – each an entity as a room card's (icon, colour when on, its states, badge, actions); a narrow tile shows as many as fit |
 | `pills` | unknown[] | what its sidebar shows (glass-device-panel's lists) – set any and the round button opens it; a small tile on a tap |
 | `charts` | unknown[] |  |

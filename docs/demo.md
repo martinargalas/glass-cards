@@ -10,19 +10,40 @@ pump, solar panels with a battery, a washing machine, a robot vacuum, a mop and 
 close the blinds, start the vacuum – it all happens in the demo only. Nothing is sent to your
 devices and no entities are added to Home Assistant.
 
+## Two layouts
+
+The same made-up home comes laid out two ways – pick one, or add both:
+
+| | **Glass demo** (classic) | **Glass demo – rooms** |
+| --- | --- | --- |
+| Pop-ups open from | a dock at the bottom | a dock at the side |
+| Rooms | room cards on the page | the dock at the bottom picks the room; the page shows its devices |
+| Pages | one | three: Home, Number (big figures), Climate |
+| Feels like | a wall panel with photos of the rooms | a device dashboard: speakers, purifiers, the coffee machine, the heat pump in pictures |
+
+They are two different approaches, so they live side by side as two dashboards – changing one
+never touches the other.
+
 ## Add it
 
 1. Open Dashboard Studio: add `?glass-studio` to the address of any Home Assistant page, e.g.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
-2. Click **Demo dashboard** in the top bar.
+2. Click **Demo dashboard** in the top bar and pick a layout: **Classic** or **Rooms**.
 
-The dashboard appears in the sidebar as **Glass demo** and opens in Dashboard Studio. Clicking the
-button again later just opens it – your changes are kept.
+The dashboard appears in the sidebar as **Glass demo** (or **Glass demo – rooms**) and opens in
+Dashboard Studio. Picking the same layout again later just opens it – your changes are kept.
+On a fresh install the Studio's start screen offers both too.
 
 > You need to be an administrator to add a dashboard.
 
-It adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
+Each layout adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
 (the pop-up windows live there, as Glass Cards keeps them – see [Layout → Pop-ups](layout.md#pop-ups)).
+The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**.
+
+**What it adds to your Home Assistant's files:** nothing beyond the Glass Cards download itself.
+The demo's pictures – the rooms, cameras, wallpapers and the small device pictures of the rooms
+layout (about 60 kB for all of them) – come with Glass Cards, beside the bundle; nothing is copied
+elsewhere.
 
 ### Cards the demo uses besides the glass ones
 
@@ -33,7 +54,7 @@ without them those parts show an error card:
 | Card | By | In the demo |
 | --- | --- | --- |
 | [apexcharts-card](https://github.com/RomRider/apexcharts-card) | [RomRider](https://github.com/RomRider) | The energy charts |
-| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | [Thomas Lovén](https://github.com/thomasloven) | The full-screen camera pop-ups |
+| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | [Thomas Lovén](https://github.com/thomasloven) | The full-screen camera pop-ups; the rooms layout's pages |
 | [solar-arc-card](https://github.com/martinargalas/ha-solar-arc-card) | the author of Glass Cards | The sun and solar production in the energy pop-up |
 
 All the others' work Glass Cards build on: [Credits](credits.md).
@@ -62,6 +83,20 @@ All the others' work Glass Cards build on: [Credits](credits.md).
 | --- | --- |
 | ![](images/phone-day.webp) | ![](images/phone-lights.webp) |
 
+**In the rooms layout**
+
+- The **dock at the side** opens the pop-ups: lights, weather, energy, heating, security,
+  cleaning, music. The **dock at the bottom** picks the room – the page shows its devices.
+- Tap a device picture – a speaker, the purifier, the coffee machine: its panel slides out
+  with everything it can do. The picture turns from grey to colour when it's on.
+- **Number** shows the home in big figures; **Climate** the heat pump, the rooms' temperatures
+  and the air.
+- In **Heating**, the bottom menu switches between the rooms, the weekly **Schedule** and the
+  **Air** – the pop-up's own pages.
+- In **Energy**, pick **Day**, **Week**, **Month** or **Year** in the dock at the bottom: the
+  figures and charts follow the period ([how it works](periods.md)).
+- Start a **timer** in the kitchen – it counts down and rings off by itself.
+
 **In Dashboard Studio**
 
 - Switch the preview between **phone** and **tablet**, and between devices (iPhone, iPad, Galaxy Tab…).
@@ -85,7 +120,7 @@ replace the entities card by card.
 
 ## A new version of the demo
 
-New versions of Glass Cards often bring a new demo, with the newest cards on it. What happens to yours depends on whether you changed it:
+New versions of Glass Cards often bring a new demo, with the newest cards on it. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below. What happens to yours depends on whether you changed it:
 
 - **You didn't change it:** it's brought up to date the next time an administrator opens it. The old one is kept in the browser, and **Undo the last save** in Dashboard Studio puts it back.
 - **You changed it:** it stays exactly as it is. Dashboard Studio shows *A new demo dashboard is available* with what's new, and offers:
@@ -97,4 +132,7 @@ New versions of Glass Cards often bring a new demo, with the newest cards on it.
 
 ## Remove it
 
-**Settings → Dashboards**: delete **Glass demo** and **Glass demo – pop-ups** (and **Glass demo – newest** with its pop-ups, if you have it). That's all there is to it.
+In Dashboard Studio, **Delete this demo** on the demo you have open. Or by hand in
+**Settings → Dashboards**: delete **Glass demo** and **Glass demo – pop-ups** (and **Glass demo – newest**
+with its pop-ups, if you have it); for the rooms layout the same with **– rooms** in the names.
+That's all there is to it.

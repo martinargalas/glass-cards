@@ -11,6 +11,7 @@ import { cssColor } from "../core/colors";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
 import { resolveGlass, settings } from "../core/settings";
 import { haptic, runAction } from "../core/actions";
+import { loansFor, registerHeader, type HeaderItem } from "../core/header-lend";
 import type { ActionConfig } from "../core/types";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { POPUP_HEADER_PARTS } from "../core/card-parts";
@@ -109,8 +110,11 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     if (!location.hash && this._q) this._search("");
   };
 
+  private _unreg?: () => void;
+
   override connectedCallback() {
     super.connectedCallback();
+    this._unreg = registerHeader(this);
     window.addEventListener("location-changed", this._onLoc);
     window.addEventListener("popstate", this._onLoc);
   }
@@ -214,6 +218,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     super.disconnectedCallback();
     window.removeEventListener("location-changed", this._onLoc);
     window.removeEventListener("popstate", this._onLoc);
+    this._unreg?.();
+    this._unreg = undefined;
     clearTimeout(this._askTimer);
     this._ask = -1;
   }
@@ -259,6 +265,34 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     });
   }
 
+  /** A card's controls lent to the header (a schedule's tabs and buttons): its choices together, then its round buttons. */
+  private _lent() {
+    // each item with the card that lent it (Glass Studio picks that card on a click)
+    const items = loansFor(this).flatMap((l) => l.items().map((it) => ({ ...it, owner: l.owner })));
+    if (!items.length) return nothing;
+    const c = this._config;
+    const tap = (it: HeaderItem) => () => {
+      haptic("selection");
+      it.act();
+    };
+    const btn = (it: HeaderItem & { owner?: HTMLElement }) => {
+      const off = it.tab && !it.on;
+      const own = !off && (it.glass || it.color);
+      const m = off ? mat(c.off_glass, c.off_color, "home") : own ? mat(it.glass as Material | undefined, it.color, "dark") : mat(c.buttons_glass, c.buttons_color, "dark");
+      return html`<button
+        class="act ${it.name ? "" : "round"} ${off ? "off" : ""} ${m.cls}"
+        style=${m.style}
+        title=${it.title ?? ""}
+        aria-label=${it.name ?? it.title ?? ""}
+        .lentBy=${it.owner}
+        @click=${tap(it)}
+      >
+        ${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : nothing}${it.name ? html`<span>${it.name}</span>` : nothing}
+      </button>`;
+    };
+    return html`${items.filter((i) => i.tab).map(btn)}${items.some((i) => i.tab) ? html`<span class="spacer"></span>` : nothing}${items.filter((i) => !i.tab).map(btn)}`;
+  }
+
   protected override render() {
     const c = this._config;
     if (!c) return nothing;
@@ -283,6 +317,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
           ${this._buttons(c.buttons?.filter((b) => b.align === "start"))}
           ${c.buttons?.some((b) => b.align === "start") ? html`<span class="spacer"></span>` : nothing}
           ${this._children}
+          ${this._lent()}
           ${this._buttons(c.buttons?.filter((b) => b.align !== "start"))}
         </div>
       </div>
@@ -312,7 +347,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         gap: 12px;
         position: relative;
         z-index: 3;
-        --h: 56px;
+        /* a glass dashboard's pop-up: as tall as the dashboard's own header (dashboard _fitPopups) */
+        --h: var(--glass-popup-header-h, 56px);
         /* controls inside: concentric with the bar – 10 px in from its rounded ends */
         --glass-period-btn: calc(var(--h) - 20px);
         --glass-period-inset: 10px;

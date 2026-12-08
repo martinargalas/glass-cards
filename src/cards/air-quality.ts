@@ -1,5 +1,6 @@
 import { locale, tr } from "../i18n";
-import { LitElement, css, html, nothing, type PropertyValues } from "lit";
+import { LitElement, css, html, nothing, svg, type PropertyValues } from "lit";
+import { canMove } from "../core/motion";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -8,13 +9,16 @@ import { airQualitySpec } from "../editor/specs";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { photoMask } from "./room-card";
-import { UnderCanvas, surfaceColor } from "../core/under-canvas";
+import { UnderCanvas, surfaceColor, resolveColor } from "../core/under-canvas";
+import { setGlassShape } from "../core/liquid-gl";
+import { fieldShape, glassFont, glassTextField, glassTextWidth, type TextLook } from "../core/glass-text";
 import { haptic } from "../core/actions";
 import { airScene, airSceneStyles } from "./air-scene";
-import { isDark } from "../core/settings";
+import { isDark, withAccent } from "../core/settings";
 import { cssColor } from "../core/colors";
 import { liqPart, materials, matTint, type Material } from "../core/materials";
 import { AIR_QUALITY_PARTS } from "../core/card-parts";
+import { CO2_LIMITS, KNOWN, SCALE, VOC_LIMITS, airLevel, isCo2, isVoc, limitsOf, type Limits } from "../core/air-scale";
 
 /**
  * Air quality: a large index tile with an animated landscape of the current level
@@ -36,17 +40,11 @@ import { AIR_QUALITY_PARTS } from "../core/card-parts";
  *   tiles_glass: liquid
  *   level_style: tile      # the level: dot (default) | tile (the tile tinted in its colour) | none
  *   level_colors: [green, yellow, orange, red, purple, "#a2324a"]   # own colours of the six levels
+ *   layout: radial         # a ring per pollutant round the index, each named at its start (see _radial)
  *
  * Values are read on the US EPA AQI scale (0–500), which is what WAQI and most
  * integrations report for the index and for each pollutant (sub-index).
  */
-/**
- * Upper bounds of the first five levels (good … very unhealthy), the sixth is above:
- * `[50, 100, 150, 200, 300]` (US EPA AQI, the default) or the same as text "50, 100, …".
- * E.g. a PM2.5 sensor in µg/m³ by the WHO / EU steps: `[15, 25, 37.5, 50, 75]`.
- */
-type Limits = number[] | string;
-
 interface Pollutant {
   entity: string;
   name?: string;
@@ -78,12 +76,18 @@ interface AirQualityConfig extends BaseCardConfig {
   /** Own levels for the index (see Limits). */
   /** tiles (default): the index's picture and a tile per pollutant; bar: one low card – the
    *  value large and a liquid glass bar that fills (and colours) as the air gets worse – CO₂ in a room */
-  layout?: "tiles" | "bar";
+  layout?: "tiles" | "bar" | "radial";
   /** layout bar: the icon in its middle; default by the sensor (CO₂ a molecule) */
   icon?: string;
   /** layout bar: the bar's material and colour */
   bar_glass?: Material;
+  /** layout radial, a big card: the index's number – liquid glass (default), or a material's text */
+  number_glass?: Material;
   bar_color?: string;
+  /** the landscape's clouds, birds and haze drift (default on) */
+  animate_scene?: boolean;
+  /** radial: the rings grow in and to a new value (default on) */
+  animate_rings?: boolean;
   limits?: Limits;
 }
 
@@ -124,43 +128,11 @@ const PHOTOS = [
   U("1761509418231-15bf0145b2a6"),
 ];
 
-/** The five upper bounds from a config value; anything unusable falls back to the EPA steps. */
-function limitsOf(l: Limits | undefined, def: number[] = BANDS.slice(0, 5).map((b) => b.max)): number[] {
-  const list = (Array.isArray(l) ? l : String(l ?? "").split(/[,;\s]+/)).map((x) => parseFloat(String(x).replace(",", "."))).filter((x) => !Number.isNaN(x));
-  return list.length === 5 ? list : def;
-}
-
-/** CO₂ in a room (ppm): fresh up to 800, fine to 1000, stale from 1400 – air it –, poor from 2000. */
-const CO2_LIMITS = [800, 1000, 1400, 2000, 5000];
 const CO2_WORDS = ["co2.fresh", "co2.good", "co2.stale", "co2.poor", "co2.verypoor", "co2.hazard"];
-/** The bar's scale, clean to worst: the levels' colours. */
-const SCALE = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"];
-
-/** VOC in a room (ppb, as the German UBA's steps): fine up to 220, raised to 660, high from 2200. */
-const VOC_LIMITS = [220, 660, 1430, 2200, 5500];
-const isVoc = (st: HassEntity | undefined) =>
-  !!st && (st.attributes.device_class === "volatile_organic_compounds_parts" || (st.attributes.unit_of_measurement === "ppb" && /voc|volatile/i.test(st.entity_id)));
-const isCo2 = (st: HassEntity | undefined) =>
-  !!st && (st.attributes.device_class === "carbon_dioxide" || (st.attributes.unit_of_measurement === "ppm" && /co2|carbon_dioxide/i.test(st.entity_id)));
 const bandOf = (v: number, l?: Limits) => {
   const i = limitsOf(l).findIndex((m) => v <= m);
   return BANDS[i < 0 ? BANDS.length - 1 : i];
 };
-
-/** Known pollutants by entity id / name fragment → short formula. */
-const KNOWN: [RegExp, string][] = [
-  [/pm_?2[._]?5|pm25/i, "PM2.5"],
-  [/pm_?10/i, "PM10"],
-  [/pm_?1(?!\d)/i, "PM1"],
-  [/nitrogen_?dioxide|\bno2\b/i, "NO₂"],
-  [/nitrogen_?monoxide|\bno\b/i, "NO"],
-  [/sulph?ur_?dioxide|\bso2\b/i, "SO₂"],
-  [/carbon_?monoxide|\bco\b/i, "CO"],
-  [/ozone|\bo3\b/i, "O₃"],
-  [/volatile|\bvoc\b|_voc/i, "VOC"],
-  [/carbon_?dioxide|co2/i, "CO₂"],
-];
-
 
 class GlassAirQuality extends GlassElement<AirQualityConfig> {
   /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
@@ -199,7 +171,12 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this.toggleAttribute("no-ring-anim", this._config?.animate_rings === false);
+    this.toggleAttribute("no-scene-anim", this._config?.animate_scene === false);
     if (this._config?.layout === "bar") requestAnimationFrame(() => this._paintScale());
+    if (this._config?.layout === "radial") requestAnimationFrame(() => this._numShape());
+    // radial: drawn empty once, then the rings grow to their values
+    if (this._config?.layout === "radial" && !this._grown) requestAnimationFrame(() => requestAnimationFrame(() => ((this._grown = true), this.requestUpdate())));
     const wrap = this.shadowRoot?.querySelector<HTMLElement>(".photo-wrap");
     if (!wrap) return;
     this._photoRo ??= new ResizeObserver(() => this._applyPhotoMask());
@@ -222,6 +199,49 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
   }
 
   private _barGlass: LiquidController;
+  /** layout radial: the big index in liquid glass – its digits the glass's shape (core/glass-text), as the thermostat's */
+  private _numGlass = new LiquidController(this, ".rbn.liq", undefined, undefined, () => this._under.canvas);
+  private _numKey = "";
+  private _numRo?: ResizeObserver;
+  private _numShape() {
+    const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame.radial");
+    const el = frame?.querySelector<HTMLElement>(".rbn.liq");
+    if (!frame || !el) return;
+    if (!this._numRo) ((this._numRo = new ResizeObserver(() => this._numShape())), this._numRo.observe(frame));
+    // a small card shows no big number (CSS): nothing to shape
+    if (!el.offsetParent) return;
+    const night = this.hasAttribute("dark");
+    // what the glass bends: the card's own colour
+    const col = surfaceColor(frame);
+    this._under.paint(frame, [col], [], undefined, 1);
+    const cs = getComputedStyle(el);
+    const text = el.textContent?.trim() ?? "";
+    const size = parseFloat(cs.fontSize) || 80;
+    const key = `${text}|${size}|${el.offsetHeight}|${night}|${col}`;
+    if (key === this._numKey) return;
+    this._numKey = key;
+    // SF Pro Rounded once loaded (shipped beside the bundle); the card's own glass digits till then
+    const font = glassFont(() => ((this._numKey = ""), this._numShape()));
+    const look: TextLook = {
+      family: font ?? cs.fontFamily,
+      digits: !font,
+      size,
+      letterSpacing: parseFloat(cs.letterSpacing) || 0,
+      lineHeight: parseFloat(cs.lineHeight) || size * 0.9,
+      weight: parseFloat(cs.getPropertyValue("--gt-glass-weight")) || 700,
+      padX: parseFloat(cs.paddingLeft) || 0,
+      padY: parseFloat(cs.paddingTop) || 0,
+      optical: true,
+    };
+    // the glass takes a hint of the accent (by day it has little else to show on a white card)
+    const rgb = resolveColor(el, "var(--glass-accent, #5fb3a6)")?.match(/[\d.]+/g)?.slice(0, 3);
+    if (rgb) (el.style.setProperty("--glass-panel-tint", rgb.join(", ")), el.style.setProperty("--glass-panel-tint-a", night ? "0.1" : "0.22"));
+    el.style.width = `${Math.ceil(glassTextWidth(text, look))}px`;
+    const to = glassTextField(text, look, el.offsetWidth, el.offsetHeight);
+    if (!to) return;
+    setGlassShape(el, fieldShape(to, `${text}|${to.w}x${to.h}|${look.family}|${look.size}|${night}`));
+    this._numGlass.refresh();
+  }
   /** layout bar: what the bar's liquid glass bends – the card's colour and the whole scale under it */
   private _under = new UnderCanvas();
   private _painted = "";
@@ -398,6 +418,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     const tile = mat(c.tiles_glass, c.tiles_color, "liquid");
     const lvl = `lv-${c.level_style ?? "dot"}`;
     if (c.layout === "bar") return this._bar(st, v, ok, tone);
+    if (c.layout === "radial") return this._radial(v, ok, band, tone);
     return html`<div class="frame surface">
       ${c.title ? html`<div class="title">${c.title}</div>` : nothing}
       <div class="aq"><div class="aq-in">
@@ -432,20 +453,80 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     </div>`;
   }
 
+  /** radial: the rings grow in once (false until the card has been drawn) */
+  private _grown = false;
+
+  /**
+   * layout radial: the name and the level's word, and a ring per pollutant round the index (the
+   * first outermost): each a 270° gauge from twelve o'clock round to nine, up to the top of
+   * "moderate" (full past it) – a faint track, the arc as far as the pollutant is, in its level's
+   * colour. The quarter left open holds each ring's name and value, right at its start.
+   */
+  private _radial(v: number, ok: boolean, band: Band, tone: (b: Band) => string) {
+    const c = this._config;
+    const hass = this._hass!;
+    const fmt = (x: number) => (Math.round(x * 10) / 10).toLocaleString(locale());
+    const rings = this._pollutants()
+      .slice(0, 6)
+      .map((p) => {
+        const pst = hass.states[p.entity];
+        const x = parseFloat(pst?.state ?? "");
+        const has = !Number.isNaN(x);
+        const lim = limitsOf(p.limits, isCo2(pst) ? CO2_LIMITS : isVoc(pst) ? VOC_LIMITS : undefined);
+        const b = bandOf(has ? x : 0, lim);
+        // the gauge's end: the top of "moderate" – past it the ring is full, its colour says how bad
+        const top = lim[1];
+        return { name: this._meta(p, pst).name, x, has, frac: has ? Math.min(1, Math.max(0.02, x / top)) : 0, color: has ? tone(b) : "#8e8e93", word: has ? tr(b.en) : "" };
+      });
+    const n = Math.max(1, rings.length);
+    // the rings in a 200 × 200 box, round a middle left for the index
+    const span = 66;
+    const gap = n > 4 ? 3 : 4;
+    const w = Math.min(14, (span - gap * (n - 1)) / n);
+    const r0 = 98 - w / 2;
+    const grown = this._grown || !canMove(this) || c.animate_rings === false;
+    const SWEEP = 75; // % of the circle (270°)
+    const radius = (i: number) => r0 - i * (w + gap);
+    const numGlass = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
+    return html`<div class="frame surface radial" style="--c:${ok ? tone(band) : "#8e8e93"};--mode:${withAccent(undefined, "#2e9bd6")}" @click=${this._openDetails}>
+      <i class="dtint" aria-hidden="true"></i>
+      ${numGlass ? this._under.canvas : nothing}
+      <div class="rhead">
+        <span class="name">${c.name ?? tr("Air quality")}</span>
+        <span class="lvl">${ok ? tr(band.en) : tr("Unavailable")}</span>
+      </div>
+      <div class="rval" aria-hidden="true"><span class="rbn ${numGlass ? "liq" : ""}">${ok ? Math.round(v) : "–"}</span><span class="rbu">AQI</span></div>
+      <div class="rings" style="--lw:${(w + gap) * 0.5}%">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          ${rings.map((rg, i) => {
+            const r = radius(i);
+            return svg`<g transform="rotate(-90 100 100)">
+              <circle class="trk" cx="100" cy="100" r=${r} pathLength="100" stroke-width=${w} stroke-dasharray="${SWEEP} 100"></circle>
+              <circle class="arc" cx="100" cy="100" r=${r} pathLength="100" stroke-width=${w} style="--a:${rg.color}"
+                stroke-dasharray="${((grown ? rg.frac : 0) * SWEEP).toFixed(2)} 100" opacity=${rg.has ? 1 : 0}></circle>
+            </g>`;
+          })}
+        </svg>
+        ${rings.map(
+          (rg, i) =>
+            html`<span class="rlab" style="top:${(((100 - radius(i)) / 200) * 100).toFixed(2)}%" title=${rg.word}
+              ><b>${rg.name}</b>${rg.has ? fmt(rg.x) : "–"}</span
+            >`,
+        )}
+        <div class="rmid">
+          <span class="rnum">${ok ? Math.round(v) : "–"}</span>
+          <span class="runit">AQI</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
   /** A sensor's level on its own scale: a room's CO₂, your limits, a known pollutant on the index's
    *  steps – undefined for what has none (humidity, temperature). */
   static levelOf(st: HassEntity | undefined, limits?: Limits): { i: number; frac: number } | undefined {
-    const v = parseFloat(st?.state ?? "");
-    if (!st || Number.isNaN(v)) return undefined;
-    const co2 = isCo2(st);
-    const known = co2 || limits !== undefined || st.attributes.device_class === "aqi" || KNOWN.some(([re]) => re.test(st.entity_id));
-    if (!known) return undefined;
-    const lim = limitsOf(limits, co2 ? CO2_LIMITS : isVoc(st) ? VOC_LIMITS : undefined);
-    const f = lim.findIndex((m) => v <= m);
-    const lo = co2 ? 400 : 0;
-    const hi = lim[3] * 1.25;
-    return { i: f < 0 ? 5 : f, frac: Math.min(1, Math.max(0.03, (v - lo) / (hi - lo))) };
+    return airLevel(st, limits);
   }
+
 
   /** layout bar: a tile – the name and the level's word under it, an icon in the level's colour, and
    *  a liquid glass bar that fills (green → the level's colour) as the air gets worse, the value on
@@ -523,6 +604,203 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
       :host([nested]:not([own-tile])) .frame::before,
       :host([nested]:not([own-tile])) .frame::after {
         display: none;
+      }
+      /* ── layout radial: the name top left, the rings at the right (in the middle of a tall card) ── */
+      .frame.radial {
+        position: relative;
+        height: 100%;
+        min-height: 180px;
+        box-sizing: border-box;
+        padding: 18px;
+        gap: 12px;
+        cursor: pointer;
+        container: aqr / size;
+        isolation: isolate;
+      }
+      /* a soft breath of the accent from the bottom right corner, where the rings are (as the thermostat's dial) */
+      .radial .dtint {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        background: radial-gradient(130% 100% at 100% 100%, color-mix(in srgb, var(--mode) 30%, transparent), color-mix(in srgb, var(--mode) 8%, transparent) 55%, transparent 80%);
+      }
+      /* the index large under the name – on a big card only (see below) */
+      .rval {
+        display: none;
+        align-items: flex-start;
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .rbn {
+        font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
+        font-size: clamp(56px, 24cqmin, 120px);
+        font-weight: 300;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      /* the big index in liquid glass: the glass draws its own digits, the text under it only holds the place */
+      .rbn.liq {
+        display: inline-block;
+        padding: 0.08em 0.07em;
+        margin: -0.08em -0.07em;
+        letter-spacing: 0;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        box-sizing: content-box;
+        --glass-liquid-blur: 0;
+        --glass-liquid-tint: 0.5;
+        --glass-liquid-dispersion: 0.5;
+        --glass-liquid-specular: 0.9;
+        --glass-liquid-rim-light: 1;
+        --glass-liquid-rim-width: 1;
+        --glass-liquid-bend: 7;
+      }
+      .rbn.lg-on {
+        color: transparent;
+        text-shadow: none;
+      }
+      :host([dark]) .rbn {
+        --glass-liquid-dark: 1;
+      }
+      .rbn canvas.lg {
+        border-radius: 0;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.13));
+      }
+      .rbu {
+        margin-top: 0.5em;
+        font-size: clamp(13px, 4cqmin, 20px);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--g-text-2);
+      }
+      /* big (the thermostat's big card's size): the index large top left, the rings big in the bottom right corner */
+      @container aqr (min-width: 360px) and (min-height: 360px) {
+        .rval {
+          display: flex;
+        }
+        .frame.radial .rings {
+          position: absolute;
+          inset: auto 18px 18px auto;
+          flex: none;
+          width: min(72cqmin, 100cqw - 36px);
+          height: auto;
+          max-width: none;
+        }
+        .rings .rmid {
+          display: none;
+        }
+      }
+      :host([nested]:not([own-tile])) .frame.radial.surface {
+        padding: 18px;
+      }
+      .rhead {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        max-width: 45%;
+      }
+      .radial .name {
+        position: static;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .radial .rhead .lvl {
+        font-size: 13px;
+        color: var(--g-text-2);
+      }
+      .rings {
+        position: absolute;
+        top: 14px;
+        bottom: 14px;
+        right: 18px;
+        aspect-ratio: 1;
+        /* the labels and the index as large as the rings are (a big card's readable) */
+        container-type: size;
+      }
+      /* taller than wide: the rings under the name, in the middle */
+      @container aqr (max-aspect-ratio: 1 / 1) {
+        .rings {
+          position: relative;
+          inset: auto;
+          flex: 1;
+          min-height: 0;
+          max-width: 100%;
+          align-self: center;
+        }
+      }
+      .rings svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .rings circle {
+        fill: none;
+        stroke-linecap: round;
+      }
+      .rings .trk {
+        stroke: var(--g-text);
+        stroke-opacity: 0.1;
+      }
+      :host([no-ring-anim]) .rings .arc {
+        transition: none;
+      }
+      :host([no-scene-anim]) .scene * {
+        animation: none !important;
+      }
+      .rings .arc {
+        stroke: var(--a);
+        transition: stroke-dasharray 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        filter: drop-shadow(0 0 3px color-mix(in srgb, var(--a) 45%, transparent));
+      }
+      /* each ring's name and value at its start, in the quarter the rings leave open */
+      .rlab {
+        position: absolute;
+        right: calc(50% + 12px);
+        transform: translateY(-50%);
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        font-size: clamp(9px, 5cqmin, 17px);
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: var(--g-text-2);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .rlab b {
+        font-weight: 600;
+        color: var(--g-text);
+      }
+      .rmid {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .rnum {
+        font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
+        font-size: clamp(24px, 16cqmin, 72px);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+      }
+      .runit {
+        margin-top: 2px;
+        font-size: clamp(10px, 3.4cqmin, 14px);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--g-text-2);
       }
       /* ── layout bar: a tile – name and level on top, an icon, the liquid glass bar at its foot ── */
       .barcard {

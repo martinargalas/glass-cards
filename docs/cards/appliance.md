@@ -140,7 +140,7 @@ Not a Home Connect or a La Marzocco one? Pick its `kind` and fill in what it has
 | `dishwasher`, `dryer` | its status (or a power sensor in W) | `progress`, `remaining`, `completion`, `program`, `door`, `alerts`, `power`; states it doesn't know: `run_states` / `pause_states` / `done_states`, `run_above` |
 | `mower`, `vacuum` | `lawn_mower.*` / `vacuum.*` | `battery`, `progress`, `remaining`, `charging`, `alerts`; `start` / `pause` / `stop` instead of the domain's own |
 | `computer` | its power switch or connectivity sensor | `status` (its health), `value` (one reading on the bar); graphs in its sidebar |
-| `purifier` | `fan.*` | `air_quality` (PM2.5, AQI – on the bar), `filter` (life left, %), `alerts`; its modes and speed in the panel come from the fan |
+| `purifier` | `fan.*` | `air_quality` (PM2.5, AQI – on the bar; `value_scale: air` draws its scale, green to red, under the bar's glass), `filter` (life left, %), `alerts`; its modes and speed in the panel come from the fan |
 | `speaker` | `media_player.*` | none needed – the tile plays, pauses and sets the volume itself; its sources in the panel |
 
 Warming up without a ready time: while `temperature` is more than 1.5 °C short of `target`, the bar fills towards it (*94 / 96 °C*).
@@ -213,7 +213,7 @@ picked_first: true       # picked until another one is tapped
 | `pause_states` | string[] | Paused states |
 | `done_states` | string[] | Done states |
 | `run_above` | number | washer: a power sensor as `entity` – running above this many W (default 5) |
-| `kind` | "vacuum" \| "mower" \| "washer" \| "coffee" \| "dishwasher" \| "dryer" \| "computer" \| "purifier" \| "speaker" | default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots |
+| `kind` | "vacuum" \| "mower" \| "washer" \| "coffee" \| "dishwasher" \| "dryer" \| "computer" \| "purifier" \| "speaker" \| "heat_pump" \| "aircon" | default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots |
 | `name` | string | Name |
 | `icon` | string | Icon |
 | `battery` | string | Battery (%) |

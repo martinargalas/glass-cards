@@ -11,6 +11,7 @@ import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
+import { dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -90,7 +91,13 @@ interface DockConfig extends BaseCardConfig {
 
 class GlassDock extends GlassElement<DockConfig> {
   static override parts = DOCK_PARTS;
-  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true } };
+  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true } };
+  /** lent to an open pop-up (core/dock-lend): its choices instead of the dock's own buttons */
+  declare _loan?: DockLoan;
+  private _unloan?: () => void;
+  private _unlit?: () => void;
+  /** the capsule's width before it was lent or given back – it springs from there */
+  private _fromW?: number;
   declare _mini: boolean;
   private _miniTimer?: number;
   declare _hash: string;
@@ -140,9 +147,16 @@ class GlassDock extends GlassElement<DockConfig> {
     this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, i) =>
       nav.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 850, delay: at + i * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }),
     );
-    this.shadowRoot?.querySelectorAll<HTMLElement>(".btn").forEach((b, i) =>
-      b.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: at + 150 + i * 40, easing: "cubic-bezier(0.34, 1.9, 0.64, 1)", fill: "backwards" }),
-    );
+    const btns = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".btn") ?? [])];
+    const pop = (el: HTMLElement, i: number) =>
+      el.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: at + 150 + i * 40, easing: "cubic-bezier(0.34, 1.9, 0.64, 1)", fill: "backwards" });
+    btns.forEach((b, i) => pop(b, i));
+    // the highlight pops up with its button – not there ahead of it while the buttons come
+    this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav) => {
+      const pill = nav.querySelector<HTMLElement>(".pill");
+      const on = btns.findIndex((b) => b.classList.contains("on") && nav.contains(b));
+      if (pill && on >= 0) pop(pill, on);
+    });
   }
 
   protected override updated(changed: PropertyValues) {
@@ -166,6 +180,7 @@ class GlassDock extends GlassElement<DockConfig> {
         .forEach((nav) => nav.animate([{ opacity: 0.4, transform: "scale(0.92)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.34, 1.4, 0.64, 1)" }));
     }
     this._copyWallpaper();
+    if (changed.has("_loan" as any)) void this._springLoan();
     // the open one in view
     if ((changed.has("_hash" as any) || changed.has("_picked" as any)) && this._config?.scroll)
       this.shadowRoot?.querySelector<HTMLElement>(".btn.on")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
@@ -304,6 +319,62 @@ class GlassDock extends GlassElement<DockConfig> {
     this._hash = location.hash;
   };
 
+  /** Lent or given back: only a floating dock at the bottom takes a loan (not one at a side or in a panel). */
+  private _onLoan = () => {
+    const c = this._config;
+    const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
+    // the studio's preview takes only the studio's loans (a pop-up it shows), the dashboard only its own
+    const l = dockLoan();
+    const next = c && !c.inline && !this._side() && (l?.studio ? inStudio(this) : !preview && !inStudio(this)) ? l : undefined;
+    if (next === this._loan) return;
+    this._fromW = this.shadowRoot?.querySelector<HTMLElement>("nav.dock")?.getBoundingClientRect().width;
+    this._unlit?.();
+    this._unlit = next?.subscribe(() => this.requestUpdate());
+    this._pillAt.clear();
+    this._mini = false;
+    this._loan = next;
+  };
+
+  /** The loan's capsule grows or shrinks into its new size, its buttons popping up one after another.
+   *  Its width is held where it was until the new buttons are laid out (their icons come a frame or two
+   *  later): measured before that, the spring would end a few px off and snap. */
+  private _springRun = 0;
+  private async _springLoan() {
+    const nav = this.shadowRoot?.querySelector<HTMLElement>("nav.dock");
+    const from = this._fromW;
+    this._fromW = undefined;
+    if (!nav || !from || reducedMotion()) return;
+    const run = ++this._springRun;
+    nav.getAnimations().forEach((a) => a.cancel());
+    // (its widths are measured with the padding: held and sprung so too)
+    nav.style.boxSizing = "border-box";
+    nav.style.width = `${from}px`;
+    nav.style.overflow = "hidden";
+    const btns = [...nav.querySelectorAll<HTMLElement>(".btn")];
+    btns.forEach((b) => (b.style.opacity = "0"));
+    // the icons drawn and the names' font in
+    await Promise.all([...nav.querySelectorAll<HTMLElement & { updateComplete?: Promise<unknown> }>("ha-icon")].map((i) => i.updateComplete));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    if (run !== this._springRun || !nav.isConnected) return;
+    // its own width now (in this one task: never painted so)
+    nav.style.width = "";
+    const to = nav.getBoundingClientRect().width;
+    nav.style.width = `${from}px`;
+    btns.forEach((b, i) => {
+      b.style.opacity = "";
+      b.animate([{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 60 + i * 45, easing: "cubic-bezier(0.34, 1.5, 0.64, 1)", fill: "backwards" });
+    });
+    const done = () => {
+      if (run !== this._springRun) return;
+      nav.style.width = "";
+      nav.style.overflow = "";
+      nav.style.boxSizing = "";
+    };
+    if (Math.abs(to - from) <= 1) return done();
+    const a = nav.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 520, easing: "cubic-bezier(0.32, 1.18, 0.6, 1)" });
+    a.finished.then(done, done);
+  }
+
   private _onPick = () => {
     const g = this._config?.group;
     this._picked = g ? getSelected(g) : undefined;
@@ -340,6 +411,9 @@ class GlassDock extends GlassElement<DockConfig> {
     window.addEventListener("popstate", this._onNav);
     window.addEventListener("hashchange", this._onNav);
     this._unsel = onAnySelected(this._onPick);
+    this._unloan = onDockLoan(this._onLoan);
+    // (after its config: a pop-up opened before the dock came)
+    queueMicrotask(this._onLoan);
     this._onPick();
     this._arm();
     // a dock that picks rooms shows a paged panel's pages at the room picked (and turns them)
@@ -349,9 +423,18 @@ class GlassDock extends GlassElement<DockConfig> {
         if (!this.isConnected || this._unindicate) return;
         this._unindicate = claimIndicator(pageScope(this));
       });
-      this._unpages = onPages((sc) => sc === pageScope(this) && this.requestUpdate());
+      // the pages told are the room's picked then: another room picked, none until its panel tells its own
+      // (else the last room's pages would show at the new one while it is laid out)
+      this._pagesOf = this._picked;
+      this._unpages = onPages((sc) => {
+        if (sc !== pageScope(this)) return;
+        this._pagesOf = this._picked;
+        this.requestUpdate();
+      });
     }
   }
+  /** The room the pages last told are of. */
+  private _pagesOf?: string;
   private _unindicate?: () => void;
   private _unpages?: () => void;
 
@@ -409,6 +492,10 @@ class GlassDock extends GlassElement<DockConfig> {
     window.removeEventListener("popstate", this._onNav);
     window.removeEventListener("hashchange", this._onNav);
     this._unsel?.();
+    this._unloan?.();
+    this._unlit?.();
+    this._unloan = this._unlit = undefined;
+    this._loan = undefined;
     clearTimeout(this._miniTimer);
     this._unindicate?.();
     this._unpages?.();
@@ -424,11 +511,16 @@ class GlassDock extends GlassElement<DockConfig> {
     }
     this._arm();
     // a floating dock's button: an open glass pop-up closes (cards/popup) – unless the button is its own
-    if (!this.hasAttribute("inline")) window.dispatchEvent(new CustomEvent("glass-dock-tap", { detail: { link: it.tap_action ? (it.tap_action as { navigation_path?: string }).navigation_path : it.link } }));
+    // – its own button tapped again closes it: nothing more to do
+    if (!this.hasAttribute("inline")) {
+      const tap = new CustomEvent("glass-dock-tap", { cancelable: true, detail: { link: it.tap_action ? (it.tap_action as { navigation_path?: string }).navigation_path : it.link } });
+      window.dispatchEvent(tap);
+      if (tap.defaultPrevented) return void setTimeout(this._onNav, 50);
+    }
     const g = this._config?.group;
     if (g && it.id && !it.tap_action) {
       // the room picked, tapped again: its next page (a paged panel's)
-      if (this._picked === it.id && pages(pageScope(this)).count > 1) return nextPage(pageScope(this));
+      if (this._picked === it.id && this._pagesOf === it.id && pages(pageScope(this)).count > 1) return nextPage(pageScope(this));
       setSelected(g, it.id);
       return;
     }
@@ -449,6 +541,25 @@ class GlassDock extends GlassElement<DockConfig> {
     // capsules: a new one from each button with break (inline: one panel)
     const caps: DockItem[][] = [];
     c.items!.forEach((it, i) => (i && it.break && !c.inline ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
+    // lent to an open pop-up: its choices, names only, in one capsule
+    const loan = this._loan;
+    if (loan) {
+      const cur = loan.current();
+      return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""}">
+          <div class="goo"><i class="pill"></i><i class="drop"></i></div>
+          ${loan.items.map(
+            (it, i) =>
+              html`<button class="btn lab ${it.id === cur ? "on" : ""}" aria-pressed=${it.id === cur ? "true" : "false"} data-i=${i} @click=${() => (this._arm(), loan.pick(it.id))}>
+                <span class="name">${it.name}</span>
+              </button>`,
+          )}
+        </nav><svg class="defs" aria-hidden="true">
+          <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+            <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
+          </filter>
+        </svg>`;
+    }
     const pg = pages(pageScope(this));
     // shrunk: the open button stays (none open: the first)
     const isOn = (it: DockItem) => {
@@ -476,7 +587,7 @@ class GlassDock extends GlassElement<DockConfig> {
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
         ${lab ? html`<span class="name">${it.name}</span>` : nothing}
-        ${on && c.group && it.id && pg.count > 1
+        ${on && c.group && it.id && pg.count > 1 && this._pagesOf === it.id
           ? html`<span class="pdots" aria-hidden="true"
               >${Array.from(
                 { length: pg.count },

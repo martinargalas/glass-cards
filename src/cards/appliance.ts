@@ -78,7 +78,7 @@ interface ApplianceItem {
   /** washer: a power sensor as `entity` – running above this many W (default 5) */
   run_above?: number;
   /** default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots */
-  kind?: "vacuum" | "mower" | "washer" | "coffee" | "dishwasher" | "dryer" | "computer" | "purifier" | "speaker";
+  kind?: "vacuum" | "mower" | "washer" | "coffee" | "dishwasher" | "dryer" | "computer" | "purifier" | "speaker" | "heat_pump" | "aircon";
   name?: string;
   icon?: string;
   battery?: string;

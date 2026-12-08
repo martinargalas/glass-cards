@@ -26,7 +26,7 @@ cards:
   - type: custom:glass-period-bar
 ```
 
-Set the pop-up's own header off – `header: false` on a [glass pop-up](popup.md), `show_header: false` on Bubble Card's – and put this card first. Its × closes either.
+Set the pop-up's own header off – `header: false` on a [glass pop-up](popup.md), `show_header: false` on Bubble Card's – and put this card first. Its × closes either. A card's controls lent to the header (the [schedule's](schedule.md) tabs) only come in a glass pop-up – see [Glass pop-up or Bubble Card's?](popup.md#glass-pop-up-or-bubble-cards)
 
 ## Search
 

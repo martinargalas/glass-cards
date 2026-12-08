@@ -67,8 +67,8 @@ export interface SheetOptions {
   closeOutside?: boolean;
   /** the dashboard moves aside for it (glass-sheet-push on window) */
   push?: boolean;
-  /** closes after this many seconds untouched */
-  autoClose?: number;
+  /** closes after this many seconds untouched (a function: asked each time – a pop-up's page may want none) */
+  autoClose?: number | (() => number | undefined);
   /** a panel coming in from the right edge (full height) instead of the dialog in the middle –
    *  a device's own controls next to the dashboard; on a phone still the sheet from the bottom.
    *  No buttons at the bottom unless `actions`: a × by its title, a tap beside it or Escape closes it */
@@ -136,8 +136,10 @@ export class GlassSheet extends LitElement {
   private _autoTimer?: number;
   private _armAutoClose() {
     clearTimeout(this._autoTimer);
-    const s = this.opts?.autoClose;
-    if (s && !this.opts.inline && this.isConnected) this._autoTimer = window.setTimeout(() => this.close(), s * 1000);
+    const a = this.opts?.autoClose;
+    const s = typeof a === "function" ? a() : a;
+    // asked again when it's due: what's shown may have changed meanwhile (a pop-up's page that stays open)
+    if (s && !this.opts.inline && this.isConnected) this._autoTimer = window.setTimeout(() => ((typeof a === "function" ? a() : a) ? this.close() : undefined), s * 1000);
   }
 
   /** With the page usable: a tap outside closes it only when asked to (close_outside: true). */
@@ -209,8 +211,30 @@ export class GlassSheet extends LitElement {
       .join(";");
   }
 
+  /**
+   * The WebGL glass drawn where the window will come to rest, before it moves: it then slides / grows
+   * in with its glass ready, nothing drawn on the way (drawn each frame it stuttered; drawn once it
+   * stopped, it caught up half a second late). The window is put there for that moment only, unseen.
+   */
+  private _glassAtRest() {
+    const sheet = this.renderRoot.querySelector<HTMLElement>(".sheet");
+    if (!sheet || !sheet.querySelector("canvas")) return;
+    const was = sheet.style.transition;
+    sheet.style.transition = "none";
+    sheet.classList.add("open");
+    try {
+      this._liquid.refresh();
+      this._parts.refresh();
+    } finally {
+      sheet.classList.remove("open");
+      void sheet.offsetWidth;
+      sheet.style.transition = was;
+    }
+  }
+
   protected override firstUpdated() {
     // the glass drawn where the window comes to rest (it slides / grows in)
+    // the WebGL glass drawn once more where it came to rest (its size may have settled meanwhile)
     this.renderRoot.querySelector(".sheet")?.addEventListener("transitionend", () => (this._liquid.refresh(), this._parts.refresh()));
     // the top layer: nothing on the page – a dock at the bottom edge either – can cover it
     const d = this.renderRoot.querySelector("dialog");
@@ -229,6 +253,7 @@ export class GlassSheet extends LitElement {
     // (opened sooner it would just appear in place)
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
+        this._glassAtRest();
         this._open = true;
         this._push(true);
         this._armAutoClose();
@@ -538,9 +563,11 @@ export class GlassSheet extends LitElement {
       transform: translate(-50%, calc(100% + var(--pop-b)));
     }
     /* a pop-up scrolls without a scroll bar (a phone's, a tablet's – as Bubble Card's) */
-    .sheet.pop .body {
+    .sheet.pop .body,
+    .sheet.side .body {
       scrollbar-width: none;
     }
+    .sheet.side .body::-webkit-scrollbar,
     .sheet.pop .body::-webkit-scrollbar {
       display: none;
     }
@@ -1032,9 +1059,22 @@ function lockPage(on: boolean) {
   }
 }
 
+/** The sheets a card is in (a sidebar opened from a pop-up's card: the pop-up), through shadow roots. */
+function sheetsAround(el?: HTMLElement): Set<Element> {
+  const out = new Set<Element>();
+  let n: Node | null | undefined = el;
+  for (let i = 0; n && i < 60; i++) {
+    if (n instanceof HTMLElement && n.localName === "glass-sheet") out.add(n);
+    n = n.parentNode instanceof ShadowRoot ? n.parentNode.host : n.parentNode;
+  }
+  return out;
+}
+
 export function openSheet(opts: SheetOptions): SheetHandle {
-  document.querySelectorAll("glass-sheet").forEach((s) => (s as GlassSheet).close());
-  for (const s of openSheets) s.close();
+  // one at a time – but the one its card is in stays open under it (a sidebar from a pop-up's card)
+  const keep = sheetsAround(opts.host);
+  document.querySelectorAll("glass-sheet").forEach((s) => !keep.has(s) && (s as GlassSheet).close());
+  for (const s of openSheets) if (!keep.has(s)) s.close();
   const el = document.createElement("glass-sheet") as GlassSheet;
   el.opts = opts;
   openSheets.add(el);

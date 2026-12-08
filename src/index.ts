@@ -23,6 +23,8 @@ import "./cards/calendar";
 import "./cards/calendar-view";
 import "./cards/radar";
 import "./cards/air-quality";
+import "./cards/graph";
+import "./cards/schedule";
 import "./cards/thermostat";
 import "./cards/timer";
 import "./cards/device-panel";

@@ -428,6 +428,7 @@ function showBar(hass: Hass, remember: () => Promise<unknown>) {
       <div class="head"><div class="text"><b></b><span class="msg"></span></div><button class="no"></button></div>
       <div class="choices">
         <button class="pick main"><strong></strong><span></span></button>
+        <button class="pick"><strong></strong><span></span></button>
       </div>
     </div>`;
   const title = root.querySelector("b")!;
@@ -438,16 +439,18 @@ function showBar(hass: Hass, remember: () => Promise<unknown>) {
   text.textContent = tr("Want to see what they can do?");
   picks[0].querySelector("strong")!.textContent = tr("Create the demo home");
   picks[0].querySelector("span")!.textContent = tr("Every card on a made-up home – a tour of everything Glass Cards can do. Then make it yours in Dashboard Studio: swap in your own devices, keep what you like.");
+  picks[1].querySelector("strong")!.textContent = tr("The demo home – rooms layout");
+  picks[1].querySelector("span")!.textContent = tr("The same home laid out by room: a dock at the side opens the pop-ups, the dock at the bottom picks the room.");
   no.textContent = tr("No, thanks");
   no.onclick = () => {
     void remember();
     host.remove();
   };
-  for (const b of picks)
+  picks.forEach((b, i) => {
     b.onclick = async () => {
       for (const x of [...picks, no]) x.disabled = true;
       try {
-        const url = await addDemoDashboard(hass);
+        const url = await addDemoDashboard(hass, i === 1 ? "rooms" : "classic");
         await remember();
         host.remove();
         navigate(`/${url}/0`);
@@ -456,5 +459,6 @@ function showBar(hass: Hass, remember: () => Promise<unknown>) {
         text.textContent = `${tr("The dashboard could not be created:")} ${e?.message ?? e}`;
       }
     };
+  });
   document.body.appendChild(host);
 }

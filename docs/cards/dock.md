@@ -56,6 +56,10 @@ When another button lights up, the dark highlight divides like a cell: a drop of
 
 With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
 
+## Lent to a pop-up
+
+A [glass pop-up](popup.md#the-dock-picks-its-period) with `dock:` borrows the dock at the bottom while it is open: the capsule springs to its new size and shows the pop-up's periods (Day, Week, Month, Year) instead of the rooms, the highlight dividing between them as it does between rooms. Closing the pop-up – its ×, Home or another button at the side – gives the rooms back the same way. A dock at a side or in a panel is never lent.
+
 ## Tips
 
 - `scroll: true` – full width, swiped sideways when the buttons don't fit (phones). Only at the bottom.
@@ -73,15 +77,15 @@ With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the ro
 | `items` | DockItem[] |  |
 | `group` | string | the select group the buttons' `id`s pick in (core/select) |
 | `inline` | boolean | In a panel instead of floating |
-| `columns` | number | Columns |
+| `columns` | number | Buttons per row – More buttons make more rows in one rounded panel |
 | `indicator` | "pill" \| "light" \| "dot" | Open pop-up |
 | `labels` | boolean | the names beside the icons (at the bottom or inline; at the side they are tips) |
 | `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
 | `side` | "bottom" \| "left" \| "right" \| "inline" | at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) |
-| `align` | string | Alignment |
-| `bare` | boolean | Icons only (no capsule) |
-| `scroll` | boolean | Swipe sideways |
-| `fade` | boolean \| number | Fade content above the dock |
+| `align` | string | Centred under the area – A dashboard area's name (e.g. main); empty = the screen |
+| `bare` | boolean | Icons only, no glass capsule |
+| `scroll` | boolean | Swipe sideways when the buttons don't fit – The full width – for phones |
+| `fade` | boolean \| number | Fade what scrolls under it – The page fades into the wallpaper above the dock |
 | `collapse` | number | at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again |
 
 <!-- /options -->

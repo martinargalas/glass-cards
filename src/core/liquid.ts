@@ -289,6 +289,27 @@ export class LiquidController implements ReactiveController {
     }
   }
   private frames = false;
+
+  /** A part's size changed: only its glass drawn anew, not all the card's – for cards whose parts
+   *  keep their places as one of them grows (a schedule's blocks in their grid). */
+  onlyResized = false;
+
+  /** Only these parts' glass drawn anew (a dragged block and its neighbours, each frame) – not
+   *  every part of the card. */
+  renderOnly(els: Iterable<HTMLElement>) {
+    const r = getRenderer();
+    if (!r) return;
+    const now = performance.now();
+    for (const el of els) {
+      const canvas = this.canvases.get(el);
+      if (!canvas) continue;
+      const under = this.under?.(el) ?? undefined;
+      if (this.under && !under) continue;
+      const p = this.params(el);
+      this.pcache.set(el, { p, at: now });
+      if (r.render(el, canvas, p, under)) el.classList.add("lg-on");
+    }
+  }
   /** since when a part's glass couldn't be drawn (it keeps the last one for a while) */
   private failed = new WeakMap<HTMLElement, number>();
   private retry?: number;
@@ -350,7 +371,7 @@ export class LiquidController implements ReactiveController {
         this.canvases.delete(el);
       }
     }
-    this.ro ??= new ResizeObserver(() => this.renderGl());
+    this.ro ??= new ResizeObserver((entries) => (this.onlyResized ? this.renderOnly(entries.map((e) => e.target as HTMLElement)) : this.renderGl()));
     let added = false;
     for (const el of targets) {
       let canvas = this.canvases.get(el);

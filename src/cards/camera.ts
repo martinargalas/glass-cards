@@ -1587,6 +1587,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const under = this._narrow && this._play ? this._bar(this._play, true) : nothing;
     const main = html`${stage}${under}${this._timeline(cur)}${this._switcher(cur)}${ctl ? html`<div class="ctl">${ctl}</div>` : nothing}`;
     const h = c.height === "fill" ? (this._fillH ? `${this._fillH}px` : "") : c.height ? screenUnits(c.height) : "";
+    // the cell's whole height (fill, 100%): the picture grows into it, not only as tall as its ratio
+    const stretch = !!h && (c.height === "fill" || String(c.height).trim() === "100%") && (c.fit ?? "cover") === "cover";
     const vars = `${h ? `height:${h};` : ""}${c.alert_color ? `--cam-alert:${cssColor(c.alert_color)};` : ""}${c.selected_color ? `--cam-cur:${cssColor(c.selected_color)};` : ""}`;
     const list = this._list(cur);
     const onlyList = stage === nothing;
@@ -1597,7 +1599,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     if (!onlyList && list === nothing && tl === nothing && swc === nothing && !ctl && under === nothing && !this._play)
       return html`<div class="frame surface feed ${h ? "fixed" : ""}" style=${vars}>${stage}</div>`;
     if (this._wide && list !== nothing && !onlyList)
-      return html`<div class="frame surface side ${h ? "fixed" : ""}" style="grid-template-columns:${c.list_width ?? "minmax(320px, 0.36fr)"} minmax(0, 1fr);${vars}">
+      return html`<div class="frame surface side ${h ? "fixed" : ""} ${stretch ? "stretch" : ""}" style="grid-template-columns:${c.list_width ?? "minmax(320px, 0.36fr)"} minmax(0, 1fr);${vars}">
         ${list}
         <div class="main">${main}</div>
       </div>`;
@@ -1627,6 +1629,10 @@ class GlassCamera extends GlassElement<CameraConfig> {
         padding: 12px;
         border-radius: var(--g-radius);
         color: var(--g-text);
+      }
+      /* no glass of its own: the list and the picture side by side reach its edges (as the cards beside it) */
+      :host([glass="none"]) .frame.side {
+        padding: 0;
       }
       .side {
         display: grid;
@@ -2068,6 +2074,16 @@ class GlassCamera extends GlassElement<CameraConfig> {
       .side.fixed .main {
         min-height: 0;
         overflow-y: auto;
+      }
+      /* the cell's whole height: the row fills it, the picture takes what the time line and controls leave */
+      .side.fixed.stretch {
+        grid-template-rows: minmax(0, 1fr);
+        align-content: stretch;
+      }
+      .side.stretch .stage {
+        flex: 1 1 0;
+        min-height: 160px;
+        aspect-ratio: auto !important;
       }
       .stacked.fixed .list {
         flex: 1;

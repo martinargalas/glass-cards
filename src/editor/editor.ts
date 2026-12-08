@@ -250,6 +250,26 @@ export function describeCard(c: Record<string, any>): { title: string; sub: stri
   }
 }
 
+/** The kind of card a config is – by its type alone, not its own name (Glass Studio's settings header). */
+/** Glass Studio: the next editor of this kind shows these sections first and open (the pop-up's bottom menu, from its dock clicked). */
+let focusReq: { kind: string; keys: string[] } | undefined;
+export function focusSections(kind: string, keys: string[]) {
+  focusReq = { kind, keys };
+}
+
+export function cardTypeName(c: Record<string, any>): string {
+  const type = String(c.type ?? "");
+  if (type === "custom:glass-popup" || (type === "custom:bubble-card" && c.card_type === "pop-up")) return t("Pop-up");
+  if (type === "custom:glass-dock") return t("Dock");
+  if (type.startsWith("custom:glass-")) {
+    const meta = window.customCards?.find((m) => m.type === type.slice(7));
+    const name = (meta?.name ?? type.slice(7)).replace(/^Glass – /, "");
+    return t(name.charAt(0).toUpperCase() + name.slice(1));
+  }
+  const known = TYPE_NAMES[type];
+  return known?.[0] ? t(known[0]) : type.replace("custom:", "") || t("Card");
+}
+
 /** Slider group for a nested numeric object (liquid shader parameters). */
 export interface TuningSpec {
   name: string;
@@ -530,6 +550,18 @@ function groupLook(look: Schema[]): [string, Schema[]][] {
 }
 /** Fields of one part of a card, shown together in its Appearance (see groupLook). */
 export const part = (title: string, ...schema: Schema[]): Schema[] => schema.map((x) => ({ ...x, group: title }));
+/**
+ * A card's Animations in its Appearance (put it in the spec's "look" section, `animations: true` in its
+ * defaults): all of them on or off, then the card's own switches, each one of its animations (shown while on).
+ */
+export const animationsPart = (c: Record<string, any>, ...own: Schema[]): Schema[] =>
+  part(
+    "Animations",
+    grid(
+      { name: "animations", label: "Animations", helper: "Off: the card holds still – none of its animations or transitions", selector: { boolean: {} } },
+      ...(c.animations === false ? [] : own),
+    ),
+  );
 /** Whether a field holds a value in `data` – into a named grid / expandable (fonts.name.color…) too. */
 const isSet = (x: Schema, data: Record<string, any> | undefined): boolean =>
   Array.isArray(x.schema)
@@ -1068,6 +1100,7 @@ export class GlassCardEditor extends LitElement {
   inSidebar = false;
   /** Glass Studio: these sections of the form first and open (what shapes the card's own sidebar, picked there). */
   firstSections?: string[];
+  private _focus?: string[];
 
   constructor() {
     super();
@@ -2699,7 +2732,15 @@ export class GlassCardEditor extends LitElement {
   private _body() {
     const form = (schema: Schema[]) => this._blocks(schema);
     let ownForm = typeof this.spec.form === "function" ? this.spec.form(this._config ?? {}, this.hass) : this.spec.form;
-    const first = this.firstSections;
+    // asked for from Glass Studio (the pop-up's lent dock clicked): taken once, opened whatever it was left as
+    const kind = String(this._config?.type ?? "").replace("custom:", "");
+    if (focusReq && focusReq.kind === kind) {
+      const keys = focusReq.keys;
+      this._focus = keys;
+      focusReq = undefined;
+      this._open = Object.fromEntries(Object.entries(this._open).filter(([k]) => !keys.some((f) => k === `sec:${f}`)));
+    }
+    const first = this.firstSections?.length ? this.firstSections : this._focus;
     if (first?.length) {
       const hit = (x: Schema) => x.custom === "section" && first.includes(x.key as string);
       ownForm = [...ownForm.filter(hit).map((x) => ({ ...x, open: true })), ...ownForm.filter((x) => !hit(x))];

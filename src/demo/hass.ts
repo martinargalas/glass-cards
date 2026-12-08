@@ -1,8 +1,9 @@
 import type { ActionConfig, HassEntity, HomeAssistant } from "../core/types";
 import { MOWER_GEO } from "./home.generated";
 import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoStatistics, type DemoState } from "./world";
-import { DEMO_POPUPS, DEMO_POPUPS_URL } from "./dashboard";
-import { MEDIA_STATES, browseDemoMedia, demoMaCommand, demoMediaService } from "./media";
+import { DEMO_POPUPS, DEMO_POPUPS_URL, ROOMS_POPUPS } from "./dashboard";
+import { demoScheduleApi, demoScheduleWS } from "./schedules";
+import { MEDIA_PLATFORMS, MEDIA_STATES, browseDemoMedia, demoMaCommand, demoMediaService } from "./media";
 
 // the demo's Music Assistant, at its address only (http://music-assistant.demo.invalid:8095)
 (globalThis as { __glassMaDemo?: unknown }).__glassMaDemo = demoMaCommand;
@@ -136,6 +137,57 @@ function lightAttrs(data: Attrs): Attrs {
 }
 
 /** What a service does to the demo home: the common ones, near enough to look real. */
+/** H:MM:SS ↔ seconds, as timer helpers keep their lengths */
+const hmsSecs = (v: unknown) => String(v ?? "0").replace(/^\+/, "").split(":").map(Number).reduce((a, n) => a * 60 + (n || 0), 0);
+const secsHms = (t: number) => {
+  const n = Math.max(0, Math.round(t));
+  return `${Math.floor(n / 3600)}:${String(Math.floor(n / 60) % 60).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+};
+const timerEnds = new Map<string, number>();
+function timerService(id: string, service: string, d: Attrs) {
+  const a = states[id].attributes;
+  const left = () => (states[id].state === "active" ? (Date.parse(a.finishes_at) - Date.now()) / 1000 : hmsSecs(a.remaining ?? a.duration));
+  const run = (secs: number, duration = a.duration) => {
+    window.clearTimeout(timerEnds.get(id));
+    timerEnds.set(id, window.setTimeout(() => (put(id, ["idle", { remaining: states[id].attributes.duration, finishes_at: undefined }]), changed()), secs * 1000));
+    put(id, ["active", { duration, remaining: secsHms(secs), finishes_at: new Date(Date.now() + secs * 1000).toISOString() }]);
+  };
+  if (service === "start") {
+    if (d.duration) run(hmsSecs(d.duration), secsHms(hmsSecs(d.duration)));
+    else run(states[id].state === "paused" ? hmsSecs(a.remaining) : hmsSecs(a.duration));
+  } else if (service === "pause" && states[id].state === "active") {
+    window.clearTimeout(timerEnds.get(id));
+    put(id, ["paused", { remaining: secsHms(left()), finishes_at: undefined }]);
+  } else if (service === "cancel" || service === "finish") {
+    window.clearTimeout(timerEnds.get(id));
+    put(id, ["idle", { remaining: a.duration, finishes_at: undefined }]);
+  } else if (service === "change") {
+    const by = hmsSecs(d.duration) * (String(d.duration ?? "").startsWith("-") ? -1 : 1);
+    if (states[id].state === "active") run(Math.max(1, left() + by));
+    else if (states[id].state === "paused") put(id, ["paused", { remaining: secsHms(Math.max(1, left() + by)) }]);
+  }
+}
+
+/** A calendar period's start and end (day, week from Monday, month, year), `offset` periods back. */
+function calendarSpan(period: string, offset: number): [number, number] {
+  const n = new Date();
+  let a: Date, b: Date;
+  if (period === "week") {
+    a = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7) + offset * 7);
+    b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7);
+  } else if (period === "month") {
+    a = new Date(n.getFullYear(), n.getMonth() + offset, 1);
+    b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+  } else if (period === "year") {
+    a = new Date(n.getFullYear() + offset, 0, 1);
+    b = new Date(a.getFullYear() + 1, 0, 1);
+  } else {
+    a = new Date(n.getFullYear(), n.getMonth(), n.getDate() + offset);
+    b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1);
+  }
+  return [a.getTime(), b.getTime()];
+}
+
 async function callService(domain: string, service: string, data?: ServiceData, target?: Attrs): Promise<unknown> {
   const list = ids(data, target);
   const d = data ?? {};
@@ -156,6 +208,12 @@ async function callService(domain: string, service: string, data?: ServiceData, 
   }
   // the demo's speakers and YouTube Music: play, group, the library's picks
   if (domain === "media_player" && demoMediaService(service, list, d, (id) => states[id], put)) {
+    changed();
+    return;
+  }
+  // a timer helper (the timer card): start, pause, cancel, +1 min – and it rings off by itself
+  if (domain === "timer") {
+    for (const id of list) if (states[id]) timerService(id, service, d);
     changed();
     return;
   }
@@ -220,6 +278,12 @@ async function callService(domain: string, service: string, data?: ServiceData, 
         break;
       case "set_preset_mode":
         put(id, [s.state, { preset_mode: d.preset_mode }]);
+        break;
+      case "set_fan_mode":
+        put(id, [s.state, { fan_mode: d.fan_mode }]);
+        break;
+      case "set_swing_mode":
+        put(id, [s.state, { swing_mode: d.swing_mode }]);
         break;
       case "set_operation_mode":
         put(id, [String(d.operation_mode), {}]);
@@ -334,6 +398,26 @@ function networkTicker() {
     if (states["sensor.mac_mini_upload"]) put("sensor.mac_mini_upload", (1.2 + Math.random() * 4).toFixed(1));
     changed();
   }, 3000);
+}
+
+/** The demo thermostats' rooms: heating or cooling pulls the room's temperature towards the set point, 0.1° every 8 s; there it wanders a little. */
+let roomTimer: number | undefined;
+function roomTicker() {
+  if (roomTimer !== undefined) return;
+  roomTimer = window.setInterval(() => {
+    let any = false;
+    for (const [id, st] of Object.entries(states)) {
+      if (!id.startsWith("climate.") || st.state === "off" || st.state === "unavailable") continue;
+      const now = Number(st.attributes.current_temperature);
+      const target = Number(st.attributes.temperature);
+      if (!Number.isFinite(now) || !Number.isFinite(target)) continue;
+      const d = target - now;
+      const step = Math.abs(d) < 0.05 ? (Math.random() < 0.5 ? -0.1 : 0.1) : Math.sign(d) * 0.1;
+      put(id, [st.state, { current_temperature: Math.round((now + step) * 10) / 10 }]);
+      any = true;
+    }
+    if (any) changed();
+  }, 8000);
 }
 
 /** The demo purifiers' airflow (m³/h): up to 300 at full speed, nothing while off. */
@@ -454,6 +538,7 @@ const forecastSubs = new Set<() => void>();
  */
 export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo: { action: typeof runAction } } {
   networkTicker();
+  roomTicker();
   const lang = base?.locale?.language ?? base?.language ?? navigator.language?.slice(0, 2) ?? "en";
   // the demo home's entities; anything else a dashboard names (a real alarm, cameras) is Home
   // Assistant's own – a demo dashboard can mix in real devices
@@ -470,8 +555,14 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       return realConn?.subscribeMessage ? realConn.subscribeMessage(cb, msg) : async () => {};
     },
   };
+  // the registry: the demo's speakers come from the demo's own integrations (its Sonos, its Cast), whatever Home
+  // Assistant has under the same ids – they group only with each other, never with a real speaker
+  const baseEnts = ((base as { entities?: Record<string, Record<string, unknown>> } | undefined)?.entities ?? {}) as Record<string, Record<string, unknown>>;
+  const entities = { ...baseEnts };
+  for (const [id, platform] of Object.entries(MEDIA_PLATFORMS)) entities[id] = { ...(baseEnts[id] ?? {}), entity_id: id, platform };
   return {
     ...(base as HomeAssistant),
+    ...({ entities } as Partial<HomeAssistant>),
     states: all,
     language: base?.language ?? lang,
     locale: base?.locale ?? { language: lang, number_format: "language", time_format: "language" },
@@ -491,19 +582,54 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       return callService(domain, service, data, target);
     },
     callWS: async <T>(msg: Record<string, unknown>): Promise<T> => {
+      const sched = demoScheduleWS(msg);
+      if (sched) return sched.result as T;
       if (msg.type === "history/history_during_period") {
         const list = (msg.entity_ids as string[]) ?? [];
         const start = Date.parse(String(msg.start_time));
         const out: Record<string, { s: string; lu: number }[]> = {};
-        for (const id of list) if (all[id]) out[id] = demoHistory(id, all[id], start, Date.now());
-        // ids that are not the demo's (none, normally) go to HA
-        const rest = list.filter((id) => !all[id]);
+        for (const id of list) {
+          const st = states[id];
+          if (!st) continue;
+          // with attributes (a climate's room temperature over the day): the history of a sensor at its value
+          const cur = Number(st.attributes.current_temperature);
+          if (msg.no_attributes === false && id.startsWith("climate.") && Number.isFinite(cur))
+            (out as Record<string, unknown[]>)[id] = demoHistory(`${id}_temperature`, { ...st, state: String(cur), attributes: {} }, start, Date.now()).map((p) => ({
+              ...p,
+              a: { current_temperature: Number(p.s) },
+            }));
+          else out[id] = demoHistory(id, st, start, Date.now());
+        }
+        // ids that are not the demo's (a real device mixed in) go to HA
+        const rest = list.filter((id) => !states[id]);
         if (rest.length && base?.callWS) Object.assign(out, await base.callWS<typeof out>({ ...msg, entity_ids: rest }).catch(() => ({})));
         return out as T;
       }
+      // one value over a calendar period (a status bar's "Over a period"): from the demo's statistics
+      if (msg.type === "recorder/statistic_during_period" && states[String(msg.statistic_id)]) {
+        const id = String(msg.statistic_id);
+        const cal = (msg.calendar ?? { period: "day" }) as { period: string; offset?: number };
+        const [start, end] = calendarSpan(cal.period, cal.offset ?? 0);
+        const rows = demoStatistics(id, states[id], start, Math.min(end, Date.now()), cal.period === "day" ? "hour" : "day");
+        const out: Record<string, number | null> = {};
+        for (const t of (msg.types as string[]) ?? ["change"]) {
+          if (!rows.length) out[t] = null;
+          else if (t === "change") out[t] = rows.reduce((x, r) => x + r.change, 0);
+          else if (t === "max") out[t] = Math.max(...rows.map((r) => r.max));
+          else if (t === "min") out[t] = Math.min(...rows.map((r) => r.min));
+          else if (t === "mean") out[t] = rows.reduce((x, r) => x + r.mean, 0) / rows.length;
+        }
+        return out as T;
+      }
       if (msg.type === "recorder/statistics_during_period") {
-        const list = ((msg.statistic_ids as string[]) ?? []).filter((id) => all[id]);
-        return Object.fromEntries(list.map((id) => [id, demoStatistics(id, all[id], Date.parse(String(msg.start_time)), msg.end_time ? Date.parse(String(msg.end_time)) : Date.now(), String(msg.period ?? "hour"))])) as T;
+        const ids = (msg.statistic_ids as string[]) ?? [];
+        const out: Record<string, unknown> = Object.fromEntries(
+          ids.filter((id) => states[id]).map((id) => [id, demoStatistics(id, states[id], Date.parse(String(msg.start_time)), msg.end_time ? Date.parse(String(msg.end_time)) : Date.now(), String(msg.period ?? "hour"))]),
+        );
+        // a real meter mixed in (an inverter's totals): Home Assistant's own statistics
+        const rest = ids.filter((id) => !states[id]);
+        if (rest.length && base?.callWS) Object.assign(out, await base.callWS<typeof out>({ ...msg, statistic_ids: rest }).catch(() => ({})));
+        return out as T;
       }
       // the demo's YouTube Music library
       if (msg.type === "media_player/browse_media") {
@@ -521,7 +647,7 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       // any demo's pop-ups (glass-demo-popups, glass-demo-latest-popups, a kept copy's)
       if (msg.type === "lovelace/config" && typeof msg.url_path === "string" && /^glass-demo(-[\w-]+)?-popups$/.test(msg.url_path)) {
         const own = base?.callWS ? await base.callWS<T>(msg).catch(() => undefined) : undefined;
-        const cfg = own ?? (msg.url_path === DEMO_POPUPS_URL ? structuredClone(DEMO_POPUPS) : undefined);
+        const cfg = own ?? (msg.url_path === DEMO_POPUPS_URL ? structuredClone(DEMO_POPUPS) : msg.url_path === "glass-demo-rooms-popups" ? structuredClone(ROOMS_POPUPS) : undefined);
         if (!cfg) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
         return bundledFiles(cfg) as T;
       }
@@ -529,6 +655,8 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       return base.callWS<T>(msg);
     },
     callApi: async <T>(method: "GET" | "POST", path: string, data?: Record<string, unknown>): Promise<T> => {
+      const auto = demoScheduleApi(method, path, data);
+      if (auto) return auto.result as T;
       const m = /^calendars\/([^?]+)\?start=([^&]+)&end=(.+)$/.exec(path);
       if (m && states[decodeURIComponent(m[1])]) return demoCalendar(decodeURIComponent(m[1]), Date.parse(decodeURIComponent(m[2])), Date.parse(decodeURIComponent(m[3]))) as T;
       // HA's REST history (apexcharts-card): one list of full states per entity
