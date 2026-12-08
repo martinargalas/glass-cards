@@ -1062,83 +1062,23 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#weather"
+            hash: "#alerts"
             width: 1080px
-            auto_close: 60
-            icon: mdi:weather-partly-cloudy
-            name: Weather
+            auto_close: 120
+            icon: mdi:bell-outline
+            name: Alerts
             scrim: none
             cards:
               - type: custom:glass-popup-header
-                name: Weather
-                icon: mdi:weather-partly-cloudy
+                name: Alerts
+                icon: mdi:bell-outline
               - type: custom:glass-panel
-                glass: none
-                layout: row
-                gap: 16
                 padding: 0
-                align: stretch
-                height: 100%
+                glass: none
                 cards:
-                  - type: custom:glass-panel
-                    role: sidebar
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
-                    padding: 22
-                    cards:
-                      - type: custom:glass-clock-weather
-                        weather: weather.home
-                        show_clock: false
-                        show_date: false
-                        show_condition: true
-                        daily_forecast: 4
-                        hourly_forecast: 4
-                        details:
-                          - humidity
-                          - pressure
-                          - wind
-                          - apparent_temperature
-                          - cloud_coverage
-                          - precipitation
-                          - sunrise
-                          - sunset
-                        details_columns: 2
-                        tap_action:
-                          action: none
-                        dividers: true
-                        temperature_entity: sensor.heat_pump_outside_temperature
-                  - type: custom:glass-panel
-                    glass: none
-                    layout: column
-                    gap: 16
-                    padding: 0
-                    view_layout:
-                      grow: 1
-                    cards:
-                      - type: custom:glass-radar
-                        zoom: 7
-                        frames: 7
-                        height: fill
-                        style: rain
-                        styles:
-                          - rain
-                          - clouds
-                        view_layout:
-                          grow: 1
-                          basis: 0px
-                        forecast: 3
-                      - type: custom:glass-air-quality
-                        entity: sensor.air_quality_index_air_quality_index
-                        view_layout:
-                          shrink: 0
-                        pollutants:
-                          - sensor.air_quality_index_nitrogen_dioxide
-                          - sensor.air_quality_index_ozone
-                          - sensor.air_quality_index_pm10
-                          - sensor.air_quality_index_pm2_5
-                          - sensor.air_quality_index_sulphur_dioxide
+                  - type: custom:glass-notifications
+                    entity: sensor.glass_notifications
+                    place: list
             header: false
             background_opacity: 0
             background_blur: 90
@@ -3331,81 +3271,19 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#weather"
+            hash: "#alerts"
             width: 340px
             scrim: none
-            icon: mdi:weather-partly-cloudy
-            name: Weather
+            icon: mdi:bell-outline
+            name: Alerts
             cards:
               - type: custom:glass-panel
-                glass: none
-                layout: column
-                gap: 14
                 padding: 0
+                glass: none
                 cards:
-                  - type: custom:glass-popup-header
-                    name: Weather
-                    icon: mdi:weather-partly-cloudy
-                    view_layout:
-                      height: auto
-                  - type: custom:glass-panel
-                    role: sidebar
-                    view_layout:
-                      height: auto
-                    padding: 22
-                    cards:
-                      - type: custom:glass-clock-weather
-                        weather: weather.home
-                        show_clock: false
-                        show_date: false
-                        show_condition: true
-                        daily_forecast: 5
-                        hourly_forecast: 5
-                        details:
-                          - humidity
-                          - pressure
-                          - wind
-                          - apparent_temperature
-                          - cloud_coverage
-                          - precipitation
-                          - sunrise
-                          - sunset
-                        details_columns: 2
-                        tap_action:
-                          action: none
-                        dividers: true
-                        temperature_entity: sensor.heat_pump_outside_temperature
-                  - type: custom:glass-panel
-                    glass: none
-                    layout: column
-                    gap: 16
-                    padding: 0
-                    view_layout:
-                      height: auto
-                    cards:
-                      - type: custom:glass-radar
-                        zoom: 7
-                        frames: 7
-                        height: 320
-                        style: rain
-                        styles:
-                          - rain
-                          - clouds
-                        view_layout: {}
-                        forecast: 3
-                      - type: custom:glass-air-quality
-                        entity: sensor.air_quality_index_air_quality_index
-                        view_layout: {}
-                        pollutants:
-                          - sensor.air_quality_index_nitrogen_dioxide
-                          - sensor.air_quality_index_ozone
-                          - sensor.air_quality_index_pm10
-                          - sensor.air_quality_index_pm2_5
-                          - sensor.air_quality_index_sulphur_dioxide
-            header: false
-            background_opacity: 0
-            background_blur: 50
-            fit: dashboard
+                  - type: custom:glass-notifications
+                    entity: sensor.glass_notifications
+                    place: list
       - type: grid
         cards:
           - type: custom:glass-popup

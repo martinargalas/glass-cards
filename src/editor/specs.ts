@@ -905,7 +905,13 @@ export const clockWeatherSpec: EditorSpec = {
         ...part("Rain", { ...COLOR_FIELD("rain_color"), label: "Rain bars colour" }),
         ...part(
           "Dividers",
-          { name: "dividers", selector: { boolean: {} } },
+          grid({ name: "dividers", selector: { boolean: {} } }, {
+            ...select("divider_style", [
+              ["line", "Line (default)"],
+              ["fade", "Fading out to the ends"],
+            ]),
+            label: "Divider look",
+          }),
           grid({ ...COLOR_FIELD("divider_color"), label: "Divider colour" }, { name: "divider_size", label: "Divider thickness", selector: { number: { min: 1, max: 6, mode: "box", unit_of_measurement: "px" } } }),
         ),
       ],
@@ -5015,6 +5021,12 @@ export const dockSpec: EditorSpec = {
         // a page id only means something with the dock's page group; a capsule of its own not in a panel
         ...(p?.group ? [{ name: "id", label: "Page id", selector: { text: {} } }] : []),
         ...(p?.inline || p?.side === "inline" ? [] : [{ name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } }]),
+        {
+          name: "badge",
+          label: "Count important alerts",
+          helper: "A number on the button while important messages of this notifications sensor wait (sensor.glass_notifications)",
+          selector: { entity: { filter: { domain: "sensor" } } },
+        },
         expandable("Actions", actionFields(i, ["tap_action"])),
       ],
     },
@@ -5133,16 +5145,36 @@ export const nowSpec: EditorSpec = {
 export const notificationsSpec: EditorSpec = {
   parts: NOTIFICATIONS_PARTS,
   defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600 },
-  form: [
+  form: (c) => [
     { name: "entity", selector: { entity: { filter: { domain: "sensor" } } } },
     grid(
       select("place", [
         ["between", "In the row, after the status chips"],
         ["block", "A line of its own"],
         ["overlay", "Over its panel (phones)"],
+        ["list", "A list of every message (an alerts pop-up)"],
       ]),
-      { name: "size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } },
+      ...(c.place === "list" ? [] : [{ name: "size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }]),
     ),
+    ...(c.place === "list"
+      ? [
+          grid({ name: "filters", label: "Filters on top", default: true, selector: { boolean: {} } }, {
+            ...select("icon_tint", [
+              ["category", "By category and level (default)"],
+              ["level", "By level only"],
+              ["none", "None"],
+            ]),
+            label: "Icon colour",
+          }),
+          grid({ ...select("filter_glass", [["", "Control glass (default)"], ...MATERIALS]), label: "Filters material" }, { ...COLOR_FIELD("filter_color"), label: "Filters colour" }),
+          expandable("Categories", [
+            {
+              ...YAML("categories"),
+              helper: "Each a filter: id (what messages send as category), name, icon, color. Default: security, devices, energy",
+            },
+          ]),
+        ]
+      : []),
     { name: "snooze", selector: { number: { min: 60, max: 86400, step: 60, mode: "box", unit_of_measurement: "s" } } },
     expandable("Advanced", [YAML("styles")]),
   ],
@@ -5163,6 +5195,8 @@ export const notificationsSpec: EditorSpec = {
         ),
         grid({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "message", selector: { text: {} } },
+        grid({ name: "category", helper: "Its filter in the list: security, devices, energy…", selector: { text: {} } }, POPUP_LINK("link")),
+        { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } },
         YAML("condition"),
       ],
     },

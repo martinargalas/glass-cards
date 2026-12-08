@@ -13,6 +13,36 @@ export type DemoState = string | [string, Record<string, any>];
 
 const iso = (minutesFromNow: number) => new Date(Date.now() + minutesFromNow * 60000).toISOString();
 
+/**
+ * The alerts list's messages (sensor.glass_notifications, as packages/glass_notifications.yaml
+ * keeps them): a stuck vacuum (important – counted on the dock), today's and the past days'.
+ * Info ones have left the bar's pill already (`expires`), the list keeps them a week (`until`).
+ */
+function demoNotes() {
+  const now = Date.now() / 1000;
+  const ago = (min: number) => now - min * 60;
+  // a day back at a time of day (never in the future: today's hour not reached yet → a day earlier)
+  const at = (days: number, h: number, m: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    d.setHours(h, m, 0, 0);
+    return Math.min(d.getTime() / 1000, ago(90 + days));
+  };
+  const week = now + 7 * 86400;
+  const info = (t: number) => ({ time: t, expires: t + 900, until: week });
+  return [
+    { id: "vacuum_stuck", level: "alert", category: "devices", important: true, icon: "mdi:robot-vacuum-alert", title: "The vacuum is stuck", message: "Under the sofa in the living room – it needs a hand.", link: "#cleaning", time: ago(6), expires: 0, until: week },
+    { id: "dishwasher", level: "info", category: "devices", icon: "mdi:dishwasher", title: "Dishwasher is 62 % through", message: "Eco 50° cycle, about 38 minutes left.", ...info(ago(12)) },
+    { id: "parcel", level: "info", category: "security", icon: "mdi:package-variant-closed", title: "A parcel was left at the front door", message: "Front door camera. It is still there.", link: "#security", ...info(ago(48)) },
+    { id: "evening_peak", level: "info", category: "energy", icon: "mdi:lightning-bolt-outline", title: "Evening peak has started", message: "Power costs more until 21:00. The air conditioner is the biggest draw.", link: "#energy-overview", ...info(ago(140)) },
+    { id: "sam_home", level: "info", category: "security", icon: "mdi:door-open", title: "Sam arrived home", message: "Front door unlocked with a code at 16:45.", ...info(at(1, 16, 45)) },
+    { id: "filter", level: "warning", category: "devices", icon: "mdi:air-filter", title: "Purifier filter at 14 %", message: "Living room purifier – order a new filter soon.", time: at(1, 15, 10), expires: 0, until: week },
+    { id: "solar_morning", level: "info", category: "energy", icon: "mdi:solar-power-variant-outline", title: "Solar covered 71 % of the morning", message: "11.4 kWh made between 7:00 and 13:00.", ...info(at(1, 9, 20)) },
+    { id: "garage", level: "info", category: "security", icon: "mdi:garage-alert-variant", title: "Garage left open for 40 minutes", message: "Closed from the app by Alex at 19:02.", ...info(at(2, 18, 20)) },
+    { id: "ac_update", level: "info", category: "devices", icon: "mdi:update", title: "Air conditioner updated to 4.2", message: "Quieter fan at night and a faster first cool-down.", ...info(at(2, 12, 20)) },
+  ];
+}
+
 /** A person's picture: initials on a soft gradient, no photo of anyone real. */
 function avatar(initials: string, from: string, to: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><text x="48" y="60" font-family="system-ui,sans-serif" font-size="38" font-weight="600" fill="white" text-anchor="middle">${initials}</text></svg>`;
@@ -132,15 +162,7 @@ const LIVE: Record<string, DemoState> = {
   "sensor.washer_completion_time": [iso(42), { device_class: "timestamp", friendly_name: "Washer done at" }],
   "binary_sensor.washer_power": ["on", { friendly_name: "Washer power" }],
   "binary_sensor.heat_pump_compressor": ["on", { friendly_name: "Compressor" }],
-  "sensor.glass_notifications": [
-    "1",
-    {
-      friendly_name: "Notifications",
-      notes: [
-        { id: "window_open", level: "warning", title: "Window open", icon: "mdi:window-open-variant", time: Date.now() / 1000 - 1500 },
-      ],
-    },
-  ],
+  "sensor.glass_notifications": ["1", { friendly_name: "Notifications", notes: demoNotes() }],
   // the sun in the shading azimuth by day: the office and the kids' room shaded, the balcony open
   "sensor.sun_sensor_luminance": [String(lux), { friendly_name: "Sun sensor luminance", unit_of_measurement: "lx", device_class: "illuminance", state_class: "measurement" }],
   "sensor.blinds_shading_level": [daytime ? "mid" : "open", { friendly_name: "Blinds shading level" }],
@@ -339,6 +361,23 @@ const kitchenPreset = (upper: boolean, lower: boolean) => (ctx: Ctx) => {
 
 /** What scenes, scripts and helpers do in the demo home. */
 export const EFFECTS: Record<string, (ctx: Ctx) => void> = {
+  // the notifications package's scripts: a message dismissed (or snoozed) on every screen
+  "script.glass_notify_dismiss": ({ set, get, data }) => {
+    const notes = (get("sensor.glass_notifications")?.attributes.notes as { id: string }[] | undefined) ?? [];
+    set("sensor.glass_notifications", ["1", { notes: notes.filter((n) => n.id !== data.id) }]);
+  },
+  "script.glass_notify_ack": ({ set, get, data }) => {
+    const notes = (get("sensor.glass_notifications")?.attributes.notes as { id: string }[] | undefined) ?? [];
+    set("sensor.glass_notifications", ["1", { notes: notes.map((n) => (n.id === data.id ? { ...n, important: false } : n)) }]);
+  },
+  "script.glass_notify": ({ set, get, data }) => {
+    const notes = (get("sensor.glass_notifications")?.attributes.notes as { id: string }[] | undefined) ?? [];
+    const t = Date.now() / 1000;
+    const ttl = Number(data.ttl ?? (data.level === "snooze" ? 3600 : data.level === "info" ? 900 : 0));
+    const expires = ttl > 0 ? t + ttl : 0;
+    const note = { ...data, time: t, expires, until: data.level === "snooze" ? expires : t + Number(data.keep ?? 604800) };
+    set("sensor.glass_notifications", ["1", { notes: [...notes.filter((n) => n.id !== data.id), note] }]);
+  },
   ...Object.fromEntries(
     (["living_room", "kitchen", "hallway"] as const).flatMap((room) => [
       [`scene.${room}_relax`, scene(room, { [room]: 110 })],

@@ -10,6 +10,10 @@ import { haptic } from "../core/actions";
 import { makeEditor } from "../editor/editor";
 import { notificationsSpec } from "../editor/specs";
 import { NOTIFICATIONS_PARTS } from "../core/card-parts";
+import { liqPart, materials, type Material } from "../core/materials";
+import { runAction } from "../core/actions";
+import { language } from "../core/settings";
+import { sensorNotes, type Note } from "../core/notes";
 
 /**
  * Notifications: one pill with the most important message, the others counted
@@ -28,7 +32,13 @@ import { NOTIFICATIONS_PARTS } from "../core/card-parts";
  *                           #   after them, over the next card (portraits) when it's short;
  *                           # block: a full-width line of its own;
  *                           # overlay: over the panel it sits in, its other cards hidden meanwhile (phones)
+ *                           # list: every message in a list of its own (an alerts pop-up),
+ *                           #   filters on top: All, Unread and the categories
  *   size: 36
+ *   categories:             # list: the filters' names, icons and colours (optional – these three are the default)
+ *     - { id: security, name: Security, icon: mdi:shield-home-outline }
+ *     - { id: devices, name: Devices, icon: mdi:devices }
+ *     - { id: energy, name: Energy, icon: mdi:lightning-bolt-outline, color: "#e0a43a" }
  *   alerts:
  *     - id: mower_stuck
  *       level: alert        # info / warning / alert
@@ -36,20 +46,11 @@ import { NOTIFICATIONS_PARTS } from "../core/card-parts";
  *       title: Sekačka se zasekla
  *       message: Potřebuje pomoc   # {state}: the condition entity's state
  *       condition: { entity: lawn_mower.luba, state: error }
+ *       category: devices   # its filter in the list
+ *       important: true     # counted on the dock's button (dock item `badge: notifications`)
+ *       link: "#cleaning"   # a tap on it in the list goes there
  */
 type Level = "info" | "warning" | "alert";
-
-interface Note {
-  id: string;
-  level: Level | "snooze";
-  title?: string;
-  message?: string;
-  icon?: string;
-  time?: number;
-  expires?: number;
-  /** defined in the card: dismissing snoozes it */
-  local?: boolean;
-}
 
 interface AlertConfig {
   id: string;
@@ -58,23 +59,56 @@ interface AlertConfig {
   title?: string;
   message?: string;
   condition: Condition;
+  category?: string;
+  link?: string;
+  important?: boolean;
+}
+
+interface CategoryConfig {
+  id: string;
+  name?: string;
+  icon?: string;
+  color?: string;
 }
 
 interface NotificationsConfig extends BaseCardConfig {
   entity?: string;
-  place?: "between" | "block" | "overlay";
+  place?: "between" | "block" | "overlay" | "list";
   size?: number;
   alerts?: AlertConfig[];
   snooze?: number;
+  /** list: the categories' names, icons and colours (the filters on top, a message's tint) */
+  categories?: CategoryConfig[];
+  /** list: the filters on top (default on) */
+  filters?: boolean;
+  /** list: the filters' material and colour */
+  filter_glass?: Material;
+  filter_color?: string;
+  /** list: the round icons' tint – by category and level (default), by level only, or none */
+  icon_tint?: "category" | "level" | "none";
 }
 
 const RANK: Record<string, number> = { alert: 3, warning: 2, info: 1 };
 const ICON: Record<Level, string> = { info: "mdi:information-outline", warning: "mdi:alert-outline", alert: "mdi:alert-octagon-outline" };
 
+/** The list's categories when the card names none: what most homes send. */
+export const DEFAULT_CATEGORIES: CategoryConfig[] = [
+  { id: "security", name: "Security", icon: "mdi:shield-home-outline" },
+  { id: "devices", name: "Devices", icon: "mdi:devices" },
+  { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" },
+];
+const LEVEL_COLOR: Partial<Record<Level, string>> = { warning: "var(--n-warning)", alert: "var(--n-alert)" };
+const SEEN_KEY = "glass-alerts-seen";
+
+
 class GlassNotifications extends GlassElement<NotificationsConfig> {
   static override wrapTile = true;
   static override parts = NOTIFICATIONS_PARTS;
-  static override properties = { ...GlassElement.properties, _open: { state: true }, _shift: { state: true }, _maxw: { state: true }, _leaving: { state: true } };
+  static override properties = { ...GlassElement.properties, _open: { state: true }, _shift: { state: true }, _maxw: { state: true }, _leaving: { state: true }, _filter: { state: true }, _seenAt: { state: true } };
+  /** list: the filter picked (all, unread or a category's id) */
+  declare _filter: string;
+  /** list: when this user looked last before now – newer ones are unread */
+  declare _seenAt: number | undefined;
   /** dismissed, sliding up and away (then hidden here until the sensor drops it) */
   declare _leaving: string[];
   private _gone = new Set<string>();
@@ -98,6 +132,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     super();
     this._open = false;
     this._leaving = [];
+    this._filter = "all";
   }
 
   static getConfigElement() {
@@ -122,18 +157,32 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   private _notes(): Note[] {
     const hass = this._hass;
     if (!hass) return [];
-    const now = Date.now() / 1000;
-    const kept = ((hass.states[this._entity]?.attributes.notes as Note[] | undefined) ?? []).filter((n) => !n.expires || n.expires > now);
-    const snoozed = new Set(kept.filter((n) => n.level === "snooze").map((n) => n.id.replace(/^snooze:/, "")));
+    const { kept, snoozed } = sensorNotes(hass.states[this._entity]?.attributes.notes as Note[] | undefined, this._config.place === "list");
     const local: Note[] = (this._config.alerts ?? [])
       .filter((a) => !snoozed.has(a.id) && evalCondition(a.condition, hass))
       .map((a) => {
         // {state}: the condition entity's state, e.g. the error a robot reports
         const ent = (a.condition as { entity?: string } | undefined)?.entity;
         const fill = (t?: string) => t?.replace("{state}", ent ? (hass.states[ent]?.state ?? "") : "");
-        return { id: a.id, level: a.level ?? "warning", title: fill(a.title), message: fill(a.message), icon: a.icon, local: true };
+        // since when: the condition's entity changed last
+        const since = ent ? Date.parse(hass.states[ent]?.last_changed ?? "") / 1000 : NaN;
+        return {
+          id: a.id,
+          level: a.level ?? "warning",
+          title: fill(a.title),
+          message: fill(a.message),
+          icon: a.icon,
+          local: true,
+          category: a.category,
+          link: a.link,
+          important: a.important,
+          time: Number.isFinite(since) ? since : undefined,
+        };
       });
-    return [...local, ...kept.filter((n) => n.level !== "snooze")].sort(
+    // the list: the newest first, the important ones above them
+    if (this._config.place === "list")
+      return [...local, ...kept].sort((a, b) => Number(!!b.important) - Number(!!a.important) || (b.time ?? Infinity) - (a.time ?? Infinity));
+    return [...local, ...kept].sort(
       (a, b) => (RANK[b.level] ?? 0) - (RANK[a.level] ?? 0) || (b.time ?? Infinity) - (a.time ?? Infinity),
     );
   }
@@ -174,6 +223,21 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     document.addEventListener("pointerdown", this._outside, true);
     window.addEventListener("scroll", this._shut, { capture: true, passive: true });
     window.addEventListener("resize", this._float);
+    if (this._config?.place === "list") void this._loadSeen();
+  }
+
+  /** list: when this user looked last (HA's user data, else this browser) – and now they have. */
+  private _seenLoaded = false;
+  private async _loadSeen() {
+    if (this._seenLoaded || !this._hass) return;
+    this._seenLoaded = true;
+    const hass = this._hass;
+    const got = await hass.callWS<{ value?: { t?: number } | null }>({ type: "frontend/get_user_data", key: SEEN_KEY }).catch(() => undefined);
+    const local = Number(localStorage.getItem(SEEN_KEY) ?? 0);
+    this._seenAt = got?.value?.t ?? (local || 0);
+    const now = { t: Date.now() / 1000 };
+    localStorage.setItem(SEEN_KEY, String(now.t));
+    await hass.callWS({ type: "frontend/set_user_data", key: SEEN_KEY, value: now }).catch(() => undefined);
   }
 
   /** the page scrolls: the list would hang where the pill was – shut it (its own scrolling aside) */
@@ -325,9 +389,128 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     </span>`;
   }
 
+  /** list: a category's name, icon and colour (the card's, the default's, or its id). */
+  private _category(id?: string): CategoryConfig | undefined {
+    if (!id) return undefined;
+    const own = this._config.categories?.find((x) => x.id === id) ?? DEFAULT_CATEGORIES.find((x) => x.id === id);
+    return own ?? { id, name: id.charAt(0).toUpperCase() + id.slice(1).replace(/_/g, " ") };
+  }
+
+  /** list: when – "now", "30 min ago" within the hour, then "Today, 14:05", "Yesterday, 18:14", "Mon, 16:20", "3 Dec, 12:20". */
+  private _when(t?: number) {
+    if (!t) return "";
+    const s = Date.now() / 1000 - t;
+    if (s < 60) return tr("now");
+    if (s < 3600) return tr("{n} min ago", { n: Math.round(s / 60) });
+    const lang = language(this._hass);
+    const d = new Date(t * 1000);
+    const time = d.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit" });
+    const day = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const days = Math.round((day(new Date()) - day(d)) / 86_400_000);
+    if (days === 0) return tr("Today, {time}", { time });
+    if (days === 1) return tr("Yesterday, {time}", { time });
+    if (days < 7) return `${d.toLocaleDateString(lang, { weekday: "short" })}, ${time}`;
+    return `${d.toLocaleDateString(lang, { day: "numeric", month: "short" })}, ${time}`;
+  }
+
+  /** list: a tap on a message goes where its link says (another pop-up's #hash, a view). */
+  private _go(n: Note) {
+    // an important one tapped: seen – no longer counted on the dock (it stays in the list)
+    if (n.important) this._ack(n);
+    if (!n.link) return;
+    haptic("selection");
+    runAction(this, this._hass, { tap_action: { action: "navigate", navigation_path: n.link } }, "tap");
+  }
+
+  /** An important message seen: the dock's number goes down (a card's own alert: snoozed like a dismissed one, but kept in view here). */
+  private _acked = new Set<string>();
+  private _ack(n: Note) {
+    if (this._acked.has(n.id)) return;
+    this._acked.add(n.id);
+    haptic("selection");
+    if (n.local) return void this.requestUpdate();
+    this._hass?.callService("script", "glass_notify_ack", { id: n.id });
+  }
+
+  /** list: every message, the newest first – filters on top, each with its round icon, time and ×. */
+  private _renderList() {
+    const c = this._config;
+    this.toggleAttribute("list", true);
+    this.toggleAttribute("empty", false);
+    for (const id of this._gone) if (!this._notes().some((n) => n.id === id)) this._gone.delete(id);
+    const notes = this._notes().filter((n) => !this._gone.has(n.id));
+    const seen = this._seenAt;
+    const unread = (n: Note) => seen !== undefined && (n.time ?? Infinity) > seen;
+    // the categories on now: the card's order first, then any other a message names
+    const order = (c.categories ?? DEFAULT_CATEGORIES).map((x) => x.id);
+    const present = [...new Set(notes.map((n) => n.category).filter((x): x is string => !!x))].sort(
+      (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
+    );
+    let filter = this._filter;
+    if (filter !== "all" && filter !== "unread" && !present.includes(filter)) filter = "all";
+    const shown = notes.filter((n) => (filter === "all" ? true : filter === "unread" ? unread(n) : n.category === filter));
+    // the filters: the bar's control glass, or a material of their own
+    const chip = c.filter_glass ? liqPart(c.filter_glass, c.filter_color) : { cls: "control glass", style: "" };
+    const chips: [string, string][] = [
+      ["all", tr("All")],
+      ["unread", tr("Unread")],
+      ...present.map((id): [string, string] => [id, tr(this._category(id)?.name ?? id)]),
+    ];
+    const tintOf = (n: Note) => {
+      const t = c.icon_tint ?? "category";
+      if (t === "none") return undefined;
+      return LEVEL_COLOR[n.level as Level] ?? (t === "category" ? this._category(n.category)?.color : undefined);
+    };
+    const key = (n: Note) => `${n.id}@${n.time ?? ""}`;
+    return html`<div class="frame surface">${c.filters === false
+        ? nothing
+        : html`<div class="filters" role="tablist">
+            ${chips.map(
+              ([id, name]) => html`<button
+                class="chip ${id === filter ? "on" : `${chip.cls}`}"
+                style=${id === filter ? "" : chip.style}
+                role="tab"
+                aria-selected=${id === filter ? "true" : "false"}
+                @click=${() => (haptic("selection"), (this._filter = id))}
+              >
+                ${name}
+              </button>`,
+            )}
+          </div>`}
+      ${shown.length
+        ? html`<div class="rows">
+            ${repeat(shown, key, (n) => {
+              const color = tintOf(n);
+              const icon = n.icon || this._category(n.category)?.icon || ICON[n.level as Level] || ICON.info;
+              return html`<div
+                class="row ${n.level} ${unread(n) ? "unread" : ""} ${n.important ? "important" : ""} ${n.link ? "link" : ""} ${this._leaving.includes(n.id) ? "gone" : ""}"
+                @click=${() => this._go(n)}
+              >
+                <span class="disc" style=${color ? `--c:${color}` : ""}><ha-icon class="lvl" .icon=${icon}></ha-icon></span>
+                <span class="txt">
+                  <span class="title">${n.title || n.message}</span>
+                  ${n.title && n.message ? html`<span class="msg">${n.message}</span>` : nothing}
+                </span>
+                <span class="ago">${this._when(n.time)}</span>
+                <button class="x" aria-label=${tr("Dismiss")} @click=${(e: Event) => this._dismiss(n, e)}>
+                  <ha-icon icon="mdi:close"></ha-icon>
+                </button>
+              </div>`;
+            })}
+          </div>`
+        : html`<div class="none">
+            <ha-icon icon="mdi:bell-check-outline"></ha-icon>
+            <span>${filter === "unread" ? tr("Nothing unread") : tr("Nothing new")}</span>
+          </div>`}</div>`;
+  }
+
   protected override render() {
     const c = this._config;
     if (!c || !this._hass) return nothing;
+    if (c.place === "list") {
+      if (!this._seenLoaded) void this._loadSeen();
+      return this._renderList();
+    }
     const all = this._notes();
     // the dismissed stay hidden until the sensor (or the snooze) takes them away
     for (const id of this._gone) if (!all.some((n) => n.id === id)) this._gone.delete(id);
@@ -415,6 +598,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   static override styles = [
     GlassElement.styles,
     control,
+    materials,
     css`
       :host {
         display: block;
@@ -810,6 +994,164 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
         flex: none;
         font-size: 11px;
         color: var(--g-text-2);
+      }
+      /* ---- list: every message in a list of its own (an alerts pop-up) ---- */
+      :host([list]) {
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        min-width: 0;
+        align-self: stretch;
+        flex: 1 1 auto !important;
+        container-type: inline-size;
+      }
+      /* its own tile, as the schedule's: the dashboard's card glass */
+      :host([list]) .frame {
+        position: relative;
+        isolation: isolate;
+        box-sizing: border-box;
+        height: 100%;
+        padding: 16px 18px 8px;
+        border-radius: var(--g-radius-lg);
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        scrollbar-width: none;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 0 12px;
+      }
+      .chip {
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: none;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--g-text);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.2s, color 0.2s;
+      }
+      .chip.on {
+        background: var(--glass-accent, var(--g-text));
+        color: #fff;
+        font-weight: 600;
+      }
+      .rows {
+        display: flex;
+        flex-direction: column;
+      }
+      :host([list]) .row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 6px 12px 4px;
+        border-top: 0.5px solid color-mix(in srgb, var(--g-text) 12%, transparent);
+        transition: opacity 0.3s, transform 0.3s;
+      }
+      :host([list]) .row:first-child {
+        border-top: none;
+      }
+      :host([list]) .row.link {
+        cursor: pointer;
+      }
+      :host([list]) .row.gone {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+      .disc {
+        --c: var(--g-text);
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--c) 14%, transparent);
+        color: var(--c);
+      }
+      :host([list]) .disc .lvl {
+        --mdc-icon-size: 20px;
+        color: inherit;
+        animation: none;
+      }
+      :host([list]) .txt {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        white-space: normal;
+      }
+      :host([list]) .title {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--g-text);
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      /* unread: the title stronger (no dot) */
+      :host([list]) .row.unread .title {
+        font-weight: 700;
+      }
+      :host([list]) .msg {
+        font-size: 13px;
+        color: var(--g-text-2);
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      :host([list]) .ago {
+        font-size: 12px;
+        white-space: nowrap;
+        color: var(--g-text-2);
+      }
+      :host([list]) .x {
+        position: static;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 50%;
+        background: none;
+        color: var(--g-text);
+        cursor: pointer;
+        opacity: 0.8;
+      }
+      :host([list]) .x:hover {
+        background: color-mix(in srgb, var(--g-text) 8%, transparent);
+      }
+      .none {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 48px 0;
+        color: var(--g-text-2);
+        font-size: 14px;
+      }
+      .none ha-icon {
+        --mdc-icon-size: 36px;
+        opacity: 0.7;
+      }
+      @container (max-width: 520px) {
+        :host([list]) .row {
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+        :host([list]) .ago {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        :host([list]) .x {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .cur.drop,

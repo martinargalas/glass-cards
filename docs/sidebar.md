@@ -90,6 +90,37 @@ rows and cards you added are shown. Without it, they come under the card's own p
 A row with no entity picked yet (one from an appliance's template that nothing fitted) isn't shown on the
 dashboard. Glass Studio shows it with a dashed *Not found* box so you can pick its entity.
 
+### Tabs in it
+
+Its cards keep their `visibility`, as in a panel – so a [tabs card](cards/tabs.md) on top switches
+what it shows. The weather tile of the rooms demo: the forecast, or the radar.
+
+```yaml
+type: custom:glass-clock-weather
+weather: weather.home
+variant: tile
+sidebar_opens: tap
+sidebar:
+  title: Weather
+  own: false
+  cards:
+    - type: custom:glass-tabs
+      group: weather_side
+      default: forecast
+      tabs:
+        - { id: forecast, name: Forecast, icon: mdi:weather-partly-cloudy }
+        - { id: radar, name: Radar, icon: mdi:radar }
+    - type: custom:glass-clock-weather
+      weather: weather.home
+      show_clock: false
+      daily_forecast: 4
+      hourly_forecast: 4
+      visibility: [{ condition: select, group: weather_side, id: forecast }]
+    - type: custom:glass-radar
+      height: 560
+      visibility: [{ condition: select, group: weather_side, id: radar }]
+```
+
 ## Layout
 
 ```yaml

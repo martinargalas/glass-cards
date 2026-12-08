@@ -86,6 +86,8 @@ interface ClockWeatherConfig extends BaseCardConfig {
   /** divider lines (dividers: true): colour and thickness in px */
   divider_color?: string;
   divider_size?: number;
+  /** their look: line (default) or fade – thin, fading out to both ends (as the room thermostat's) */
+  divider_style?: "line" | "fade";
   /** the detail line (humidity, wind…): text and icons */
   fonts?: Record<string, FontSpec>;
   tap_action?: ActionConfig;
@@ -665,8 +667,8 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         ? html`<div class="weather" role="button" tabindex="0" @pointerdown=${h.down} @pointerup=${h.up} @pointercancel=${h.cancel} @keydown=${h.key}>
             ${c.show_clock !== false && c.divider ? html`<hr />` : nothing} ${this._now(hass, st, lang)}
             ${c.rain_nowcast ? this._rain(hass, lang, c.now_style !== "line") : nothing}
-            ${c.dividers && (c.details ?? []).length ? html`<hr />` : nothing} ${this._details(hass, st, lang)}
-            ${this._blocks().map((b) => html`${c.dividers ? html`<hr />` : nothing}${this._forecastRows(hass, lang, b.type, b.count)}`)}
+            ${c.dividers && (c.details ?? []).length ? html`<hr class=${c.divider_style ?? "line"} />` : nothing} ${this._details(hass, st, lang)}
+            ${this._blocks().map((b) => html`${c.dividers ? html`<hr class=${c.divider_style ?? "line"} />` : nothing}${this._forecastRows(hass, lang, b.type, b.count)}`)}
           </div>`
         : html`<div class="missing">${c.weather}?</div>`}
     </div>`;
@@ -789,6 +791,19 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         width: 92%;
         margin: 6px 0 4px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      }
+      /* fade: a hairline fading out to both ends */
+      hr.fade {
+        height: var(--glass-divider-size, 1px);
+        width: 100%;
+        box-shadow: none;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--glass-divider-color, color-mix(in srgb, var(--g-text) 22%, transparent)) 18%,
+          var(--glass-divider-color, color-mix(in srgb, var(--g-text) 22%, transparent)) 82%,
+          transparent
+        );
       }
       .weather {
         display: flex;

@@ -52,7 +52,9 @@ overlay:
       - { icon: mdi:bed-outline, name: Bedroom, id: bedroom }
 ```
 
-When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part.
+When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part. To a button in another capsule the drop flies over the gap. A pop-up's pages with addresses of their own (its Schedule page's `#schedule`) keep its button lit.
+
+`badge: sensor.glass_notifications` on a button shows how many important messages wait – see [Notifications → A number on the dock's button](notifications.md#a-number-on-the-docks-button).
 
 With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
 

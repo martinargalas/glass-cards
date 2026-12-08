@@ -11,6 +11,8 @@ import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
 import { haptic } from "../core/actions";
 import { locale, tr } from "../i18n";
 import { choiceName, programName } from "../core/home-connect";
+import { evalCondition, type Condition } from "../core/conditions";
+import { onAnySelected } from "../core/select";
 
 /**
  * A device's side panel (a server's, a PC's): what a tile keeps off itself. Pills of its state at
@@ -153,6 +155,17 @@ class GlassDevicePanel extends LitElement {
 
   /** the card above (config.card), made once per its config */
   private _top?: { key: string; el: HTMLElement & { hass?: HomeAssistant } };
+
+  /** a tabs card in it picked another: the cards that show for it */
+  private _unsel?: () => void;
+  override connectedCallback() {
+    super.connectedCallback();
+    this._unsel = onAnySelected(() => this.requestUpdate());
+  }
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this._unsel?.();
+  }
 
   setConfig(c: DevicePanelConfig) {
     this._c = c;
@@ -544,9 +557,12 @@ class GlassDevicePanel extends LitElement {
       meters: () => (meters.length ? html`<div class="group ${this._tm.cls}" style=${this._tm.style} data-group=${g("meters")}>${meters.map((o) => w("meters", o, (x) => this._meter(x)))}</div>` : nothing),
       cards: () =>
         (c.cards ?? []).length
-          ? this._cardEls(c.cards!).map((el, i) =>
-              studio ? html`<div class="srow kid" data-row=${`${this.cardsKey ?? "cards"}:${i}`}>${el}</div>` : html`<div class="kid">${el}</div>`,
-            )
+          ? this._cardEls(c.cards!).map((el, i) => {
+              // a card's visibility (as in a panel: a tabs card's pick, a state) – Glass Studio shows them all to edit
+              const cond = (c.cards![i] as { visibility?: Condition }).visibility;
+              if (!studio && cond && this.hass && !evalCondition(cond, this.hass)) return nothing;
+              return studio ? html`<div class="srow kid" data-row=${`${this.cardsKey ?? "cards"}:${i}`}>${el}</div>` : html`<div class="kid">${el}</div>`;
+            })
           : nothing,
     };
     const order = [...(c.order ?? []).filter((k) => k in parts), ...SIDEBAR_PARTS.filter((k) => !(c.order ?? []).includes(k))];

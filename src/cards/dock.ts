@@ -13,6 +13,7 @@ import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
 import { dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
 import { popupOfHash } from "../core/popup-hashes";
+import { importantCount, type Note } from "../core/notes";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -65,6 +66,8 @@ interface DockItem {
   link?: string;
   name?: string;
   tap_action?: ActionConfig;
+  /** a number on the button: the important messages waiting in this notifications sensor (sensor.glass_notifications) */
+  badge?: string;
   /** a capsule of its own from this button on */
   break?: boolean;
 }
@@ -130,8 +133,8 @@ class GlassDock extends GlassElement<DockConfig> {
     return c;
   }
 
-  protected watchedEntities() {
-    return [];
+  protected watchedEntities(c: DockConfig) {
+    return (c.items ?? []).map((it) => it.badge).filter((x): x is string => !!x);
   }
 
   /**
@@ -629,6 +632,7 @@ class GlassDock extends GlassElement<DockConfig> {
           : it.home
             ? !this._hash || this._hash === "#"
             : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
+      const badge = it.badge ? importantCount(this._hass?.states[it.badge]?.attributes.notes as Note[] | undefined) : 0;
       // at the side the name is a tip beside the button (the title would double it)
       const lab = !!c.labels && !side && !!it.name;
       return html`<button
@@ -641,6 +645,7 @@ class GlassDock extends GlassElement<DockConfig> {
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
         ${lab ? html`<span class="name">${it.name}</span>` : nothing}
+        ${badge ? html`<span class="badge" aria-label=${String(badge)}>${badge > 9 ? "9+" : badge}</span>` : nothing}
         ${on && c.group && it.id && pg.count > 1 && this._pagesOf === it.id
           ? html`<span class="pdots" aria-hidden="true"
               >${Array.from(
@@ -777,6 +782,26 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       .dock.dividing .drop {
         opacity: 1;
+      }
+      /* the important messages waiting (a stuck mower): their number on the button */
+      .badge {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        box-sizing: border-box;
+        border-radius: 999px;
+        background: var(--glass-color-red, #ff453a);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 18px;
+        text-align: center;
+        pointer-events: none;
+        z-index: 2;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
       }
       /* side: the button's name in a small glass tip beside it, on hover (a mouse) or focus */
       .btn[data-tip]::after {

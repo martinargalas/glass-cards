@@ -226,6 +226,62 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    sidebar_opens: tap
+                    sidebar:
+                      title: Weather
+                      own: false
+                      width: 420
+                      cards:
+                        - type: custom:glass-tabs
+                          group: weather_side
+                          default: forecast
+                          tabs:
+                            - id: forecast
+                              name: Forecast
+                              icon: mdi:weather-partly-cloudy
+                            - id: radar
+                              name: Radar
+                              icon: mdi:radar
+                        - type: custom:glass-clock-weather
+                          weather: weather.home
+                          show_clock: false
+                          show_date: false
+                          show_condition: true
+                          icon_style: realistic
+                          daily_forecast: 5
+                          hourly_forecast: 5
+                          details:
+                            - humidity
+                            - pressure
+                            - wind
+                            - apparent_temperature
+                            - cloud_coverage
+                            - precipitation
+                            - sunrise
+                            - sunset
+                          details_columns: 2
+                          dividers: true
+                          divider_style: fade
+                          tap_action:
+                            action: none
+                          temperature_entity: sensor.heat_pump_outside_temperature
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: forecast
+                        - type: custom:glass-radar
+                          zoom: 7
+                          frames: 7
+                          height: 560
+                          style: rain
+                          styles:
+                            - rain
+                            - clouds
+                          forecast: 3
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: radar
                     visibility:
                       - condition: select
                         group: room
@@ -358,6 +414,62 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    sidebar_opens: tap
+                    sidebar:
+                      title: Weather
+                      own: false
+                      width: 420
+                      cards:
+                        - type: custom:glass-tabs
+                          group: weather_side
+                          default: forecast
+                          tabs:
+                            - id: forecast
+                              name: Forecast
+                              icon: mdi:weather-partly-cloudy
+                            - id: radar
+                              name: Radar
+                              icon: mdi:radar
+                        - type: custom:glass-clock-weather
+                          weather: weather.home
+                          show_clock: false
+                          show_date: false
+                          show_condition: true
+                          icon_style: realistic
+                          daily_forecast: 5
+                          hourly_forecast: 5
+                          details:
+                            - humidity
+                            - pressure
+                            - wind
+                            - apparent_temperature
+                            - cloud_coverage
+                            - precipitation
+                            - sunrise
+                            - sunset
+                          details_columns: 2
+                          dividers: true
+                          divider_style: fade
+                          tap_action:
+                            action: none
+                          temperature_entity: sensor.heat_pump_outside_temperature
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: forecast
+                        - type: custom:glass-radar
+                          zoom: 7
+                          frames: 7
+                          height: 560
+                          style: rain
+                          styles:
+                            - rain
+                            - clouds
+                          forecast: 3
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: radar
                     visibility:
                       - condition: select
                         group: room
@@ -628,6 +740,62 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    sidebar_opens: tap
+                    sidebar:
+                      title: Weather
+                      own: false
+                      width: 420
+                      cards:
+                        - type: custom:glass-tabs
+                          group: weather_side
+                          default: forecast
+                          tabs:
+                            - id: forecast
+                              name: Forecast
+                              icon: mdi:weather-partly-cloudy
+                            - id: radar
+                              name: Radar
+                              icon: mdi:radar
+                        - type: custom:glass-clock-weather
+                          weather: weather.home
+                          show_clock: false
+                          show_date: false
+                          show_condition: true
+                          icon_style: realistic
+                          daily_forecast: 5
+                          hourly_forecast: 5
+                          details:
+                            - humidity
+                            - pressure
+                            - wind
+                            - apparent_temperature
+                            - cloud_coverage
+                            - precipitation
+                            - sunrise
+                            - sunset
+                          details_columns: 2
+                          dividers: true
+                          divider_style: fade
+                          tap_action:
+                            action: none
+                          temperature_entity: sensor.heat_pump_outside_temperature
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: forecast
+                        - type: custom:glass-radar
+                          zoom: 7
+                          frames: 7
+                          height: 560
+                          style: rain
+                          styles:
+                            - rain
+                            - clouds
+                          forecast: 3
+                          visibility:
+                            - condition: select
+                              group: weather_side
+                              id: radar
                     visibility:
                       - condition: select
                         group: room
@@ -960,25 +1128,27 @@ views:
               - icon: mdi:home-variant-outline
                 name: Home
                 home: true
-              - icon: mdi:lightbulb-group-outline
-                name: Lights
-                link: "#lights"
-              - icon: mdi:weather-partly-cloudy
-                name: Weather
-                link: "#weather"
               - icon: mdi:lightning-bolt-outline
                 name: Energy
                 link: "#energy-overview"
-              - icon: mdi:radiator
-                name: Heating
-                link: "#heating"
+              - icon: mdi:bell-outline
+                name: Alerts
+                link: "#alerts"
+                badge: sensor.glass_notifications
+              - icon: mdi:devices
+                name: Devices
+                link: "#lights"
                 break: true
+              - icon: mdi:home-thermometer-outline
+                name: Climate
+                link: "#heating"
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
+                break: true
               - icon: mdi:music-note
                 name: Music
                 link: "#media"
@@ -1035,25 +1205,27 @@ views:
               - icon: mdi:home-variant-outline
                 name: Home
                 home: true
-              - icon: mdi:lightbulb-group-outline
-                name: Lights
-                link: "#lights"
-              - icon: mdi:weather-partly-cloudy
-                name: Weather
-                link: "#weather"
               - icon: mdi:lightning-bolt-outline
                 name: Energy
                 link: "#energy-overview"
-              - icon: mdi:radiator
-                name: Heating
-                link: "#heating"
+              - icon: mdi:bell-outline
+                name: Alerts
+                link: "#alerts"
+                badge: sensor.glass_notifications
+              - icon: mdi:devices
+                name: Devices
+                link: "#lights"
                 break: true
+              - icon: mdi:home-thermometer-outline
+                name: Climate
+                link: "#heating"
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
+                break: true
               - icon: mdi:music-note
                 name: Music
                 link: "#media"
@@ -1124,25 +1296,27 @@ views:
               - icon: mdi:home-variant-outline
                 name: Home
                 home: true
-              - icon: mdi:lightbulb-group-outline
-                name: Lights
-                link: "#lights"
-              - icon: mdi:weather-partly-cloudy
-                name: Weather
-                link: "#weather"
               - icon: mdi:lightning-bolt-outline
                 name: Energy
                 link: "#energy-overview"
-              - icon: mdi:radiator
-                name: Heating
-                link: "#heating"
+              - icon: mdi:bell-outline
+                name: Alerts
+                link: "#alerts"
+                badge: sensor.glass_notifications
+              - icon: mdi:devices
+                name: Devices
+                link: "#lights"
                 break: true
+              - icon: mdi:home-thermometer-outline
+                name: Climate
+                link: "#heating"
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
+                break: true
               - icon: mdi:music-note
                 name: Music
                 link: "#media"
