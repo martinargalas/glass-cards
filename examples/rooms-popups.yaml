@@ -1075,69 +1075,12 @@ views:
               - type: custom:glass-panel
                 padding: 0
                 glass: none
+                height: 100%
                 cards:
                   - type: custom:glass-notifications
                     entity: sensor.glass_notifications
                     place: list
             header: false
-            background_opacity: 0
-            background_blur: 90
-            fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
-            hash: "#media"
-            width: 1280px
-            auto_close: 120
-            icon: mdi:music-note
-            name: Music
-            scrim: none
-            header: false
-            cards:
-              - type: custom:glass-popup-header
-                name: Music
-                icon: mdi:music-note
-                search: true
-                search_placeholder: Search music
-                title_width: calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)
-              - type: custom:glass-panel
-                glass: none
-                layout: row
-                gap: 16
-                padding: 0
-                align: stretch
-                height: 100%
-                cards:
-                  - type: custom:glass-panel
-                    role: sidebar
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
-                    padding: 22
-                    cards:
-                      - type: custom:glass-media
-                        entity: media_player.kitchen_speaker
-                        entities:
-                          - media_player.living_room_speaker
-                          - media_player.bathroom_speaker
-                          - media_player.office_speaker
-                        show: player
-                        library_from: media_player.youtube_music
-                        media_keys: true
-                  - type: custom:glass-media
-                    entity: media_player.kitchen_speaker
-                    entities:
-                      - media_player.living_room_speaker
-                      - media_player.bathroom_speaker
-                      - media_player.office_speaker
-                    show: library
-                    library_from: media_player.youtube_music
-                    music_assistant_token: demo
-                    music_assistant_url: http://music-assistant.demo.invalid:8095
-                    view_layout:
-                      grow: 1
-                      basis: 0px
             background_opacity: 0
             background_blur: 90
             fit: dashboard
@@ -1546,35 +1489,6 @@ views:
               - type: custom:glass-popup-header
                 name: Security
                 icon: mdi:cctv
-                buttons:
-                  - name: Entrance
-                    icon: mdi:door
-                    tap_action:
-                      action: perform-action
-                      perform_action: script.multi_tap_action
-                      data:
-                        actions:
-                          - service: input_boolean.turn_off
-                            entity_id: input_boolean.switch_security_camera_2
-                          - service: input_boolean.turn_on
-                            entity_id: input_boolean.switch_security_camera_1
-                    active:
-                      entity: input_boolean.switch_security_camera_1
-                      state: on
-                  - name: Garden
-                    icon: mdi:tree-outline
-                    tap_action:
-                      action: perform-action
-                      perform_action: script.multi_tap_action
-                      data:
-                        actions:
-                          - service: input_boolean.turn_off
-                            entity_id: input_boolean.switch_security_camera_1
-                          - service: input_boolean.turn_on
-                            entity_id: input_boolean.switch_security_camera_2
-                    active:
-                      entity: input_boolean.switch_security_camera_2
-                      state: on
                 cards:
                   - type: custom:glass-security
                     entity: alarm_control_panel.home_alarm
@@ -1584,9 +1498,12 @@ views:
                       - away
                       - night
                     keypad_popup: "#alarm-keypad"
+                    align: end
               - type: custom:glass-camera
                 layout: side
-                list_glass: dark-liquid-gl
+                list_glass: home
+                severity_position: bottom
+                show_today: false
                 cameras:
                   - camera: camera.front_door
                     name: Entrance
@@ -1602,13 +1519,13 @@ views:
                         rules:
                           - state: on
                             text: On
-                            icon_color: orange
+                            icon_color: accent
                       - entity: select.front_door_nightvision
                         name: Night vision
                         icon: mdi:weather-night
                         rules:
                           - state_not: Off
-                            icon_color: orange
+                            icon_color: accent
                         dropdown: true
                         option_names:
                           Off: Off
@@ -1629,13 +1546,13 @@ views:
                         rules:
                           - state: on
                             text: On
-                            icon_color: orange
+                            icon_color: accent
                       - entity: select.garden_nightvision
                         name: Night vision
                         icon: mdi:weather-night
                         rules:
                           - state_not: Off
-                            icon_color: orange
+                            icon_color: accent
                         dropdown: true
                         option_names:
                           Off: Off
@@ -1646,9 +1563,41 @@ views:
                 player_glass: liquid-gl
                 badge_glass: liquid-gl
                 show_timeline: true
+                alert_color: accent
+                event_color: accent
+                timeline_glass: home
+                controls_glass: home
             header: false
-            background_opacity: 0
-            background_blur: 50
+            background_opacity: 60
+            background_blur: 90
+            bottom_menu: buttons
+            menu_buttons:
+              - name: Entrance
+                tap_action:
+                  action: perform-action
+                  perform_action: script.multi_tap_action
+                  data:
+                    actions:
+                      - service: input_boolean.turn_off
+                        entity_id: input_boolean.switch_security_camera_2
+                      - service: input_boolean.turn_on
+                        entity_id: input_boolean.switch_security_camera_1
+                active:
+                  entity: input_boolean.switch_security_camera_1
+                  state: on
+              - name: Garden
+                tap_action:
+                  action: perform-action
+                  perform_action: script.multi_tap_action
+                  data:
+                    actions:
+                      - service: input_boolean.turn_off
+                        entity_id: input_boolean.switch_security_camera_1
+                      - service: input_boolean.turn_on
+                        entity_id: input_boolean.switch_security_camera_2
+                active:
+                  entity: input_boolean.switch_security_camera_2
+                  state: on
             fit: dashboard
       - type: grid
         cards:
@@ -3287,47 +3236,6 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#media"
-            width: 340px
-            scrim: none
-            icon: mdi:music-note
-            name: Music
-            cards:
-              - type: custom:glass-panel
-                glass: none
-                layout: column
-                gap: 14
-                padding: 0
-                cards:
-                  - type: custom:glass-popup-header
-                    name: Music
-                    icon: mdi:music-note
-                    view_layout:
-                      height: auto
-                    search: true
-                    search_placeholder: Search music
-                  - type: custom:glass-media
-                    entity: media_player.kitchen_speaker
-                    entities:
-                      - media_player.living_room_speaker
-                      - media_player.bathroom_speaker
-                      - media_player.office_speaker
-                    show: all
-                    library_from: media_player.youtube_music
-                    media_keys: true
-                    fill_height: true
-                    music_assistant_url: http://music-assistant.demo.invalid:8095
-                    music_assistant_token: demo
-                    art_glass: dark-liquid
-                    view_layout:
-                      height: auto
-            header: false
-            background_opacity: 0
-            background_blur: 50
-            fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
             hash: "#energy"
             width: 340px
             scrim: none
@@ -3781,6 +3689,8 @@ views:
                       - type: custom:glass-camera
                         layout: stacked
                         list_glass: dark-liquid
+                        alert_color: accent
+                        event_color: accent
                         cameras:
                           - camera: camera.front_door
                             name: Entrance
@@ -3796,13 +3706,13 @@ views:
                                 rules:
                                   - state: on
                                     text: On
-                                    icon_color: orange
+                                    icon_color: accent
                               - entity: select.front_door_nightvision
                                 name: Night vision
                                 icon: mdi:weather-night
                                 rules:
                                   - state_not: Off
-                                    icon_color: orange
+                                    icon_color: accent
                                 dropdown: true
                                 option_names:
                                   Off: Off
@@ -3823,13 +3733,13 @@ views:
                                 rules:
                                   - state: on
                                     text: On
-                                    icon_color: orange
+                                    icon_color: accent
                               - entity: select.garden_nightvision
                                 name: Night vision
                                 icon: mdi:weather-night
                                 rules:
                                   - state_not: Off
-                                    icon_color: orange
+                                    icon_color: accent
                                 dropdown: true
                                 option_names:
                                   Off: Off

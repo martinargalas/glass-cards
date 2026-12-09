@@ -137,7 +137,19 @@ class GlassTabs extends GlassElement<TabsConfig> {
         -webkit-tap-highlight-color: transparent;
         transition: background 0.2s ease;
       }
+      /* a name on one line: cut short rather than wrapped (three tabs in a narrow sidebar) */
+      .tab {
+        min-width: 0;
+        padding: 0 10px;
+      }
+      .tab span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
       .tab ha-icon {
+        flex: none;
         --mdc-icon-size: var(--gi-tab-size, 18px);
         color: var(--gi-tab-color, inherit);
         display: flex;

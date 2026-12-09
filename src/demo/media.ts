@@ -257,8 +257,30 @@ const maList = (row: string, type: "playlist" | "album") =>
 const LEAD = ["Dua Lipa", "Tame Impala", "Seal", "FINNEAS", "Tove Lo", "Ashe"];
 const lately = () => [...TRACKS].sort((a, b) => ((LEAD.indexOf(a.artist) + 99) % 99) - ((LEAD.indexOf(b.artist) + 99) % 99) || 0);
 
-export function demoMaCommand(command: string): unknown {
+export function demoMaCommand(command: string, args?: Record<string, unknown>): unknown {
   switch (command) {
+    case "music/search": {
+      // what the demo's library has: songs by their title or artist, the rows' playlists and albums by their name
+      const norm = (t: string) =>
+        t
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase();
+      const q = norm(String(args?.search_query ?? "").trim());
+      if (!q) return {};
+      const hit = (t: string) => norm(t).includes(q);
+      const lists = (type: "playlist" | "album", rows: string[]) => {
+        const seen = new Set<string>();
+        return rows.flatMap((r) => maList(r, type)).filter((p) => hit(p.name) && !seen.has(p.name) && !!seen.add(p.name));
+      };
+      return {
+        artists: [],
+        albums: lists("album", ["New releases"]),
+        playlists: lists("playlist", ["Today's biggest hits", "All hits", "Featured playlists for you", "Song mixes", "Trending songs for you", "Covers and remixes", "Live performances"]),
+        radio: [],
+        tracks: TRACKS.map(maTrack).filter((t) => hit(t.name) || t.artists.some((a) => hit(a.name))),
+      };
+    }
     case "music/recommendations":
       return [
         { item_id: "listen", provider: "ytmusic", name: "Listen again", items: lately().map(maTrack) },

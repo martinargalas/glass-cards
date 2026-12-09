@@ -1148,10 +1148,6 @@ views:
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
-                break: true
-              - icon: mdi:music-note
-                name: Music
-                link: "#media"
           - type: custom:glass-dock
             group: room
             indicator: light
@@ -1225,10 +1221,6 @@ views:
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
-                break: true
-              - icon: mdi:music-note
-                name: Music
-                link: "#media"
         responsive:
           mobile:
             padding: 12px 14px 16px
@@ -1316,10 +1308,6 @@ views:
               - icon: mdi:broom
                 name: Cleaning
                 link: "#cleaning"
-                break: true
-              - icon: mdi:music-note
-                name: Music
-                link: "#media"
         responsive:
           mobile:
             padding: 12px 14px 16px

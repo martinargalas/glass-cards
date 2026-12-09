@@ -182,7 +182,7 @@ With everything but the live picture off (`show_events`, `show_timeline`, `show_
 
 ## Look
 
-Every part has its material and colour in the Studio's **Appearance** tab: the recordings' column, the labels on the thumbnails, **Live** and the time on the picture, what the camera sees, the player, the camera switch, the controls and the time line; `alert_color` and `selected_color` colour the rings of alerts and of the recording playing.
+Every part has its material and colour in the Studio's **Appearance** tab: the recordings' column, the labels on the thumbnails, **Live** and the time on the picture, what the camera sees, the player, the camera switch, the controls and the time line; `alert_color` and `selected_color` colour the rings of alerts and of the recording playing, `event_color` the other marks on the time line. `accent` is the dashboard's accent.
 
 Parts on the picture in a WebGL material (`liquid-gl`, `dark-liquid-gl`, see [Materials](../appearance.md#materials)) refract the video and are redrawn with each new video frame. Over the video the glass is blurred more and slightly darkened, so white text stays readable. These parts appear once the video's first frame is there.
 
@@ -236,6 +236,8 @@ cameras:
 | `controls` | "below" \| "overlay" | the camera's entities (items): under the picture (default) or on it |
 | `severity` | "all" \| "alert" \| "detection" | which recordings: all (Frigate's alerts and detections, default), alert or detection |
 | `show_severity` | boolean | the switch All / Alerts / Detections above the recordings (default on) |
+| `severity_position` | string | `top` (default) or `bottom` – the switch above or under the recordings |
+| `show_today` | boolean | the *Today* heading over today's recordings (default on) |
 | `show_fullscreen` | boolean | the button that shows the picture full screen (default on) |
 | `zoom` | boolean | zoom into the picture: the mouse wheel, two fingers, a double tap back (default on) |
 | `hours` | number | how far back the recordings go, in hours (default 48) |
@@ -264,6 +266,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `player_color` | string | Colour of the player (a tint of its material). |
 | `alert_color` | string | Frigate's alerts: their thumbnails' ring and their marks on the time line |
 | `selected_color` | string | the recording playing: its thumbnail's ring |
+| `event_color` | string | the other recordings' marks on the time line |
 | `list_glass` | material | Material of the list – see [Materials](../appearance.md#materials). |
 | `list_color` | string | Colour of the list (a tint of its material). |
 | `switcher_glass` | material | material of the camera switch (default: the control glass, as the status bar's pills) |

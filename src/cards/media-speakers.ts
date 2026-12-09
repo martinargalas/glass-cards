@@ -2,10 +2,13 @@ import { LitElement, css, html, nothing } from "lit";
 import { tr } from "../i18n";
 import { haptic } from "../core/actions";
 import { materials } from "../core/materials";
+import { onSelected, setSelected } from "../core/select";
+import "./tabs";
 import type { HomeAssistant } from "../core/types";
 
-/** What the speakers' sidebar shows: the players to pick from, or the speakers to play along with the shown one. */
-export type SpeakerMode = "play" | "group";
+/** What the speakers' sidebar shows: the players to pick from, the speakers to play along with the shown one,
+ *  or the shown player's library. */
+export type SpeakerMode = "play" | "group" | "library";
 
 /** One speaker in the sidebar – its picture (no background, see `speaker_images`), what it plays. */
 export interface SpeakerRow {
@@ -40,6 +43,10 @@ export interface SpeakerOwner {
   speakerVolume(id: string): { down: (e: PointerEvent) => void; move: (e: PointerEvent) => void; up: (e: PointerEvent) => void; cancel: (e: PointerEvent) => void };
   /** the tiles' material (`speakers_glass`, `speakers_color`) */
   speakerTile(): { cls: string; style: string };
+  /** the library tab: the shown player's library (a glass-media of its own, `show: library`) */
+  speakerLibrary(): HTMLElement | undefined;
+  /** what's typed in the library's search field: its rows give way to what matches and what the player's search finds */
+  speakerSearch(text: string): void;
 }
 
 /**
@@ -48,20 +55,86 @@ export interface SpeakerOwner {
  * shown one (a tap adds it to its group or takes it out, each with its volume).
  */
 export class GlassMediaSpeakers extends LitElement {
-  static override properties = { hass: { attribute: false }, mode: {} };
+  static override properties = { hass: { attribute: false }, mode: {}, _q: { state: true } };
   declare hass?: HomeAssistant;
   declare mode: SpeakerMode;
   owner?: SpeakerOwner;
+  /** the library's search */
+  declare private _q: string;
 
   constructor() {
     super();
     this.mode = "play";
+    this._q = "";
   }
 
-  private _tab(m: SpeakerMode) {
-    if (m === this.mode) return;
-    haptic("selection");
-    this.mode = m;
+  private _search(text: string) {
+    this._q = text;
+    this.owner?.speakerSearch(text);
+  }
+
+  /** The library's search field, as the pop-up header's: what's typed searches the player's library. */
+  private _searchField() {
+    const clear = () => {
+      haptic("selection");
+      this._search("");
+      this.renderRoot.querySelector<HTMLInputElement>(".search input")?.focus();
+    };
+    return html`<label class="search">
+      <ha-icon icon="mdi:magnify"></ha-icon>
+      <input
+        type="text"
+        enterkeyhint="search"
+        autocomplete="off"
+        spellcheck="false"
+        .value=${this._q}
+        placeholder=${tr("Search music")}
+        aria-label=${tr("Search")}
+        @input=${(e: Event) => this._search((e.target as HTMLInputElement).value)}
+        @keydown=${(e: KeyboardEvent) => {
+          // typing is for the field – never Home Assistant's keyboard shortcuts
+          e.stopPropagation();
+          if (e.key === "Escape") clear();
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        }}
+      />
+      ${this._q ? html`<button class="clr" aria-label=${tr("Clear search")} @click=${(e: Event) => (e.preventDefault(), clear())}><ha-icon icon="mdi:close"></ha-icon></button>` : nothing}
+    </label>`;
+  }
+
+  /* the views' switch: the glass tabs, as the weather's sidebar has them (a group of their own) */
+  private static _n = 0;
+  private _group = `glass-media-sidebar-${++GlassMediaSpeakers._n}`;
+  private _tabs?: HTMLElement & { hass?: HomeAssistant; setConfig(c: Record<string, unknown>): void };
+  private _tabsKey = "";
+  private _lit?: SpeakerMode;
+  private _unsub?: () => void;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this._unsub = onSelected(this._group, (id) => {
+      this._lit = id as SpeakerMode;
+      if (id !== this.mode) this.mode = id as SpeakerMode;
+    });
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    this._unsub?.();
+  }
+
+  private _tabsFor(modes: SpeakerMode[], mode: SpeakerMode) {
+    const key = modes.join(",");
+    if (!this._tabs) this._tabs = document.createElement("glass-tabs") as NonNullable<typeof this._tabs>;
+    if (key !== this._tabsKey) {
+      this._tabsKey = key;
+      const tab = { play: { name: tr("Speakers") }, group: { name: tr("Play together") }, library: { name: tr("Library") } };
+      this._tabs.setConfig({ type: "custom:glass-tabs", group: this._group, default: mode, tabs: modes.map((m) => ({ id: m, ...tab[m] })) });
+    }
+    this._tabs.hass = this.hass;
+    // the view opened (a tap on the name: Speakers; on the player: Library) lit in the tabs
+    if (this._lit !== mode) setSelected(this._group, (this._lit = mode));
+    return this._tabs;
   }
 
   protected override render() {
@@ -70,21 +143,17 @@ export class GlassMediaSpeakers extends LitElement {
     const modes = o.speakerModes();
     const mode = modes.includes(this.mode) ? this.mode : modes[0];
     if (!mode) return nothing;
-    const rows = o.speakerRows(mode);
     const t = o.speakerTile();
+    return html`
+      ${modes.length > 1 ? this._tabsFor(modes, mode) : nothing}
+      ${mode === "library" ? html`${this._searchField()}<div class="lib">${o.speakerLibrary() ?? nothing}</div>` : this._speakers(o, mode, t)}
+    `;
+  }
+
+  private _speakers(o: SpeakerOwner, mode: SpeakerMode, t: { cls: string; style: string }) {
+    const rows = o.speakerRows(mode);
     const main = rows.find((r) => r.main);
     return html`
-      ${modes.length > 1
-        ? html`<div class="seg ${t.cls}" style=${t.style} role="tablist">
-            <i class="thumb" style="--i:${modes.indexOf(mode)}"></i>
-            ${modes.map(
-              (m) =>
-                html`<button role="tab" aria-selected=${m === mode ? "true" : "false"} class=${m === mode ? "on" : ""} @click=${() => this._tab(m)}>
-                  ${m === "play" ? tr("Speakers") : tr("Play together")}
-                </button>`,
-            )}
-          </div>`
-        : nothing}
       ${mode === "group" && o.speakerGroupNote()
         ? html`<div class="empty ${t.cls}" style=${t.style}><ha-icon .icon=${"mdi:speaker-off"}></ha-icon><span>${o.speakerGroupNote()}</span></div>`
         : mode === "group" && main
@@ -179,42 +248,67 @@ export class GlassMediaSpeakers extends LitElement {
         --acc: var(--glass-accent, #7c8cf0);
         --tile-bg: color-mix(in srgb, currentColor 8%, transparent);
       }
-      .seg {
-        position: relative;
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: 1fr;
-        padding: 4px;
-        border-radius: 999px;
-        background: var(--tile-bg);
+      /* the library: the player's rows, as its library card draws them (without a frame of its own) */
+      .lib {
+        margin: 0 -4px;
       }
-      .seg .thumb {
-        position: absolute;
-        top: 4px;
-        bottom: 4px;
-        left: 4px;
-        width: calc(50% - 4px);
+      /* the library's search: a field sunk into the sidebar, in a tint of its text (light by day, dark by night) */
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 42px;
+        padding: 0 6px 0 14px;
         border-radius: 999px;
-        background: color-mix(in srgb, currentColor 16%, transparent);
-        transform: translateX(calc(var(--i) * 100%));
-        transition: transform 0.32s cubic-bezier(0.3, 1.3, 0.5, 1);
+        box-sizing: border-box;
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        box-shadow:
+          inset 0 1px 3px rgba(0, 0, 0, 0.1),
+          inset 0 0 0 0.5px color-mix(in srgb, currentColor 10%, transparent);
+        cursor: text;
+        transition: box-shadow 0.2s ease, background 0.2s ease;
       }
-      .seg button {
-        position: relative;
+      .search:focus-within {
+        background: color-mix(in srgb, currentColor 11%, transparent);
+        box-shadow:
+          inset 0 1px 3px rgba(0, 0, 0, 0.1),
+          inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+      }
+      .search > ha-icon {
+        flex: none;
+        --mdc-icon-size: 20px;
+        display: flex;
+        opacity: 0.6;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
         border: 0;
+        outline: none;
         background: none;
-        color: inherit;
         font: inherit;
-        font-size: 14px;
-        font-weight: 600;
-        padding: 9px 10px;
-        border-radius: 999px;
-        cursor: pointer;
-        opacity: 0.7;
-        transition: opacity 0.2s;
+        font-size: 15px;
+        color: inherit;
       }
-      .seg button.on {
-        opacity: 1;
+      .search input::placeholder {
+        color: inherit;
+        opacity: 0.55;
+      }
+      .clr {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: color-mix(in srgb, currentColor 10%, transparent);
+        color: inherit;
+        cursor: pointer;
+        --mdc-icon-size: 16px;
       }
       .empty {
         display: flex;

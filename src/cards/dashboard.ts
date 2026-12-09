@@ -630,10 +630,14 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /** The glass filling the dashboard's (first) area – a panel around its cards: its corners and the room inside it. */
   private _areaShell(): { radius: string; pad: string; header?: string; headerEl?: HTMLElement } | undefined {
-    const a = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? [])].find((x) => !x.closest(".overlay"));
+    const areas = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("section.area") ?? [])].filter((x) => !x.closest(".overlay"));
+    const a = areas[0];
     const card = a?.firstElementChild as HTMLElement | null;
     const ar = a?.getBoundingClientRect();
     if (!card || !ar?.width) return undefined;
+    // the areas' span: a header is a bar across the dashboard, not a sidebar's first row (the classic demo's clock)
+    const rs = areas.map((x) => x.getBoundingClientRect()).filter((r) => r.width);
+    const across = ar.width >= (Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left))) * 0.6;
     for (const el of [card, ...(card.shadowRoot?.querySelectorAll<HTMLElement>("*") ?? [])].slice(0, 12)) {
       const r = el.getBoundingClientRect();
       if (r.width < ar.width - 2 || r.height < ar.height - 2) continue;
@@ -646,7 +650,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       const first = (el.querySelector(".body") ?? el).firstElementChild as HTMLElement | null;
       const fr = first?.getBoundingClientRect();
       const fh = first?.offsetHeight ?? 0; // its layout height: not the moment of an entrance animation (a transform)
-      const header = fr && fh >= 36 && fh <= 110 && fr.width >= (ar.width - 2 * pad) * 0.9 ? `${fh}px` : undefined;
+      const header = across && fr && fh >= 36 && fh <= 110 && fr.width >= (ar.width - 2 * pad) * 0.9 ? `${fh}px` : undefined;
       return { radius: `${radius}px`, pad: `${pad}px`, header, headerEl: header ? (first as HTMLElement) : undefined };
     }
     return undefined;

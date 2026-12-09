@@ -293,7 +293,7 @@ export class GlassSheet extends LitElement {
     const auto = side && !full && o.height === "auto";
     const geo = [o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
     const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
-    const head = (side || pop) && o.header !== false ? html`<div class="title side-title">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span>${close}</div>` : nothing;
+    const head = (side || pop) && o.header !== false ? html`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span></span>${close}</div>` : nothing;
     const sticky = o.headerSticky !== false;
     // Escape: the dialog's cancel – closed with the animation
     // its own glass (as a card's): see-through ones (no blur, none) get a deeper scrim
@@ -607,24 +607,35 @@ export class GlassSheet extends LitElement {
       position: absolute;
       width: min(var(--sb-w, 540px), 100%);
     }
+    /* the title in the middle of the whole panel (not of the room left of the ✕): an empty column
+       as wide as the ✕'s on its other side */
     .side-title {
+      display: grid;
+      grid-template-columns: minmax(32px, 1fr) minmax(0, auto) minmax(32px, 1fr);
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .side-title .tt {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      font-size: 18px;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .side-title .tt > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .side-title .ti {
       --mdc-icon-size: 20px;
-      margin-right: -4px;
       flex: none;
     }
-    .side-title > span {
-      flex: 1;
-      min-width: 0;
-    }
     .side-title .x {
+      justify-self: end;
       flex: none;
       width: 32px;
       height: 32px;

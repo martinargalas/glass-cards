@@ -60,6 +60,7 @@ While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's
 | `pages` | its `pages` (each with its own cards), switched in place | `pages` |
 | `periods` | Day, Week, Month, Year – picked for the cards of one period group (a [period bar](period-bar.md), charts, figures – [how they follow it](../periods.md)) | `periods`, `period_group` (optional) |
 | `popups` | other pop-ups – a tap opens that one, the open one lit (a theme: heating, schedule, air) | `menu_popups`, the same list in each of them |
+| `buttons` | buttons of its own – each runs its `tap_action`, the one whose `active` holds lit (the cameras of a security pop-up) | `menu_buttons` |
 
 Left out: `pages` when it has pages, else `off`.
 
@@ -86,6 +87,19 @@ menu_popups:                             # the same in #schedule and #air
   - { name: Heating, hash: "#heating" }
   - { name: Schedule, hash: "#schedule" }
   - { name: Air, hash: "#air" }
+```
+
+```yaml
+type: custom:glass-popup
+hash: "#security"
+bottom_menu: buttons
+menu_buttons:                            # the camera shown: an input_boolean each
+  - name: Entrance
+    tap_action: { action: perform-action, perform_action: input_boolean.turn_on, target: { entity_id: input_boolean.camera_entrance } }
+    active: { entity: input_boolean.camera_entrance, state: "on" }
+  - name: Garden
+    tap_action: { action: perform-action, perform_action: input_boolean.turn_on, target: { entity_id: input_boolean.camera_garden } }
+    active: { entity: input_boolean.camera_garden, state: "on" }
 ```
 
 The older `dock: { group, periods }` and `dock: { pages: [...] }` still work; Glass Studio writes them as `bottom_menu` with the next change.
@@ -163,8 +177,9 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `auto_close` | number | Closes after this many seconds untouched |
 | `radius` | number | Its top corners, px (`30`) |
 | `pages` | list | Its pages in one window: `{ name, hash?, auto_close?, cards }` – `cards` stay on top of each, the page's own below |
-| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods` or `popups` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
+| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods`, `popups` or `buttons` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
 | `periods` | list | `bottom_menu: periods`: the kinds, of `day`, `week`, `month`, `year` (all four) |
 | `period_group` | string | `bottom_menu: periods`: the period group its cards follow (the default group) |
 | `menu_popups` | list | `bottom_menu: popups`: `{ name, hash }` of each pop-up in the menu |
+| `menu_buttons` | list | `bottom_menu: buttons`: `{ name, tap_action, active }` of each button – lit while its `active` condition holds |
 | `dock` | object | Older form of the bottom menu: `{ group, periods }` or `{ pages }` – still read |

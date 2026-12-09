@@ -1001,6 +1001,8 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
         flex-direction: column;
         width: auto;
         min-width: 0;
+        /* no taller than the pop-up gives it: its alerts scroll inside */
+        min-height: 0;
         align-self: stretch;
         flex: 1 1 auto !important;
         container-type: inline-size;
@@ -1010,15 +1012,30 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
         position: relative;
         isolation: isolate;
         box-sizing: border-box;
-        height: 100%;
+        flex: 1;
+        min-height: 0;
+        max-height: 100%;
         padding: 16px 18px 8px;
         border-radius: var(--g-radius-lg);
         display: flex;
         flex-direction: column;
-        overflow: auto;
+        overflow: hidden;
+      }
+      /* in a pop-up as tall as it lets it: the filters stay, the alerts scroll under them – not the pop-up */
+      :host([list]) .rows {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         scrollbar-width: none;
+        margin: 0 -18px;
+        padding: 0 18px;
+      }
+      :host([list]) .rows::-webkit-scrollbar {
+        display: none;
       }
       .filters {
+        flex: none;
         display: flex;
         flex-wrap: wrap;
         gap: 8px;

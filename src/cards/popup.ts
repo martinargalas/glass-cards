@@ -16,6 +16,9 @@ import { onSelected } from "../core/select";
 import { language } from "../core/settings";
 import { reducedMotion } from "../core/motion";
 import { setPageHashes } from "../core/popup-hashes";
+import { runAction } from "../core/actions";
+import { evalCondition } from "../core/conditions";
+import type { MenuButton } from "../core/popup-menu";
 
 /**
  * A pop-up of its own – no Bubble Card needed. It waits, unseen, wherever it is (the dashboard's
@@ -39,6 +42,9 @@ import { setPageHashes } from "../core/popup-hashes";
  *   bottom_menu: periods # while open, the dashboard's dock at the bottom shows (instead of its rooms):
  *   periods: [day, week, month, year]   #   periods: these, for the cards of one glass-period-bar group
  *   period_group: energy
+ *   bottom_menu: buttons # … or buttons of its own, each lit while its `active` holds (its cameras)
+ *   menu_buttons:
+ *     - { name: Entrance, tap_action: { … }, active: { entity: input_boolean.camera_1, state: "on" } }
  *   bottom_menu: popups  # … or other pop-ups (a theme: climate – rooms, schedule, air), this one lit
  *   menu_popups:
  *     - { name: Rooms, hash: "#heating" }
@@ -93,6 +99,8 @@ interface PopupConfig extends BaseCardConfig {
   period_group?: string;
   /** bottom_menu: popups – the pop-ups the dock switches between (this one lit), e.g. a theme's: climate, air */
   menu_popups?: { name: string; hash: string }[];
+  /** bottom_menu: buttons – its own choices in the dock (the cameras to show): each a tap action, lit while `active` holds */
+  menu_buttons?: MenuButton[];
   /** the older form of the bottom menu: `{ group, periods }` or `{ pages: [{ name, hash }] }` – still read */
   dock?: PeriodSource & { periods?: PeriodKind[]; pages?: { name: string; hash: string }[] };
   /** its pages in one window: `cards` on top of each, the page's own below – the dock at the bottom switches them (no `dock` needed) */
@@ -183,8 +191,12 @@ class GlassPopup extends GlassElement<PopupConfig> {
     return [];
   }
 
+  /** the dock's buttons (bottom_menu: buttons) told when what is lit may have changed */
+  private _menuCb?: () => void;
+
   protected override forwardHass(hass: HomeAssistant) {
     if (this._sheet?.open) forward(this._els, hass);
+    this._menuCb?.();
   }
 
   override connectedCallback() {
@@ -345,6 +357,32 @@ class GlassPopup extends GlassElement<PopupConfig> {
           if (h !== own) location.hash = h;
         },
         subscribe: () => () => {},
+      });
+      return;
+    }
+    // its own buttons (its cameras): a tap runs one, the one whose `active` holds is lit
+    if (m.kind === "buttons") {
+      const lit = () => {
+        const hass = this._hass;
+        const i = hass ? m.buttons.findIndex((b) => b.active !== undefined && evalCondition(b.active, hass)) : -1;
+        return i < 0 ? undefined : String(i);
+      };
+      let last = lit();
+      lendDock({
+        owner: this,
+        items: m.buttons.map((b, i) => ({ id: String(i), name: b.name })),
+        current: lit,
+        pick: (i) => {
+          const b = m.buttons[Number(i)];
+          if (b) runAction(this, this._hass, b, "tap");
+        },
+        subscribe: (cb) => {
+          this._menuCb = () => {
+            const now = lit();
+            if (now !== last) ((last = now), cb());
+          };
+          return () => (this._menuCb = undefined);
+        },
       });
       return;
     }

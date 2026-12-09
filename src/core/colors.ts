@@ -39,7 +39,9 @@ export function cssColor(c: string | undefined): string | undefined {
   if (!c) return undefined;
   const key = c.trim().toLowerCase();
   if (NONE.has(key)) return undefined;
-  if (key === "primary" || key === "accent") return `var(--${key}-color)`;
+  // accent: the glass dashboard's accent (its dock's), else Home Assistant's
+  if (key === "accent") return "var(--glass-accent, var(--accent-color))";
+  if (key === "primary") return "var(--primary-color)";
   return NAMED[key] ? `var(--glass-color-${key}, ${NAMED[key]})` : c;
 }
 

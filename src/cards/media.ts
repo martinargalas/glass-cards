@@ -210,6 +210,9 @@ interface MediaConfig extends BaseCardConfig {
    *  card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a
    *  list over the card (menu) */
   speaker_panel?: "sidebar" | "menu";
+  /** the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on
+   *  its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) */
+  sidebar_library?: boolean;
   /** each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) –
    *  and its name there */
   speaker_images?: { entity: string; image?: string; name?: string }[];
@@ -636,6 +639,9 @@ const fmt = (s: number) => {
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 };
+
+/** a library card of the player's own, in its sidebar */
+type SbLib = HTMLElement & { hass?: HomeAssistant; setConfig(c: Record<string, unknown>): void };
 
 class GlassMedia extends GlassElement<MediaConfig> {
   /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
@@ -1250,7 +1256,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     clearTimeout(this._qTimer);
     if (!q) this._found = undefined;
     // the player's own search (the whole catalogue): once the typing pauses
-    else if (this._canSearch(this._libId())) {
+    else if (this._canSearch(this._libId()) || this._maOn()) {
       this._found = { q, items: "loading" };
       this._qTimer = window.setTimeout(() => void this._searchRemote(q), 650);
     } else this._found = undefined;
@@ -1264,6 +1270,11 @@ class GlassMedia extends GlassElement<MediaConfig> {
         entities?: Record<string, { platform?: string }>;
       }
     )?.entities?.[id]?.platform;
+  }
+
+  /** Music Assistant's own API: its address and token set. */
+  private _maOn() {
+    return !!this._config?.music_assistant_url && !!this._config?.music_assistant_token;
   }
 
   /** YouTube Music's own search service, or Home Assistant's search of the players that have one. */
@@ -1288,9 +1299,11 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const hass = this._hass;
     const id = this._libId();
     const how = this._canSearch(id);
-    if (!hass || !how) return;
+    if (!hass || (!how && !this._maOn())) return;
+    // Music Assistant's search beside the player's own
+    const ma = this._maSearch(q);
     let kids: any[] = [];
-    try {
+    if (how) try {
       if (how === "ytube") {
         // it keeps the query, and its library shows what it found
         await hass.callService("ytube_music_player", "search", {
@@ -1307,11 +1320,15 @@ class GlassMedia extends GlassElement<MediaConfig> {
     }
     if (this._q !== q) return;
     // YouTube Music names each by its kind ("Track: …"): the cover says it already
-    const items = (await this._picks(kids.slice(0, 40))).map((p) => ({
+    const own = (await this._picks(kids.slice(0, 40))).map((p) => ({
       ...p,
       name: p.name.replace(/^(Track|Playlist|Album|Artist): /, ""),
     }));
+    // Music Assistant's first, then what the player's own search found that it hadn't (by kind and name)
+    const mine = await ma;
     if (this._q !== q) return;
+    const seen = new Set(mine.map((p) => `${p.kind}|${p.name.trim().toLowerCase()}`));
+    const items = [...mine, ...own.filter((p) => !seen.has(`${p.kind}|${p.name.trim().toLowerCase()}`))];
     this._found = { q, items: items.length ? items : "none" };
     this.requestUpdate();
   }
@@ -1516,12 +1533,67 @@ class GlassMedia extends GlassElement<MediaConfig> {
     if (!this._config || !this._hass || !this._sbSpeakers()) return undefined;
     const el = document.createElement("glass-media-speakers") as GlassMediaSpeakers;
     const modes = this.speakerModes();
-    el.mode = arg === "group" || arg === "play" ? arg : (modes[0] ?? "play");
+    el.mode = arg === "group" || arg === "play" || arg === "library" ? arg : (modes[0] ?? "play");
     el.owner = this;
     el.hass = this._hass;
     this._spkEl = el;
-    return { title: tr("Speakers"), el };
+    this._sbLib = undefined;
+    return { title: modes.includes("library") ? tr("Music") : tr("Speakers"), el };
   }
+
+  /** The library in the sidebar (sidebar_library): with show: player by default – a card with a library of its own needn't. */
+  private _sbLibrary() {
+    const c = this._config;
+    return !!c && this._sbSpeakers() && c.layout !== "screen" && (c.sidebar_library ?? c.show === "player");
+  }
+
+  /** the sidebar's library while it is open: a library card of its own, of the same players (it shows the one picked) */
+  private _sbLib?: SbLib;
+
+  speakerLibrary() {
+    if (!this._sbLibrary() || !this._hass) return undefined;
+    if (!this._sbLib) {
+      const c = this._config;
+      const el = document.createElement("glass-media") as SbLib;
+      el.setAttribute("nested", "");
+      el.setAttribute("in-sidebar", "");
+      el.setConfig({
+        type: "custom:glass-media",
+        ...(c.entity ? { entity: c.entity } : {}),
+        ...(c.entities ? { entities: c.entities } : {}),
+        show: "library",
+        glass: "none",
+        speaker_panel: "menu",
+        ...Object.fromEntries(
+          (["follow_playing", "library_from", "library_sections", "favorites", "tv_sources", "music_assistant_url", "music_assistant_token", "speaker_images"] as const)
+            .filter((k) => c[k] !== undefined)
+            .map((k) => [k, c[k]]),
+        ),
+      });
+      el.hass = this._hass;
+      this._sbLib = el;
+    }
+    return this._sbLib;
+  }
+
+  speakerSearch(text: string) {
+    (this._sbLib as unknown as GlassMedia | undefined)?.search(text);
+  }
+
+  /** What's typed in a search field of the card's own (its sidebar's library): the library searches it. */
+  search(text: string) {
+    this._setQuery(text);
+  }
+
+  /** A tap on the player – not on its buttons, bars, cover or name: the sidebar on its library (sidebar_library). */
+  private _onFrameTap = (e: Event) => {
+    if (!this._sbLibrary()) return;
+    for (const n of e.composedPath()) {
+      if (n === e.currentTarget) break;
+      if (n instanceof Element && n.matches("button, a, input, [role=slider], .art, .artwrap, .prog, .ctrls, .vcol, .sheet, .handle, .spks, .scrim, .who")) return;
+    }
+    this._openSpeakers("library");
+  };
 
   /** Opens the speakers' sidebar on one of its views. */
   private _openSpeakers(mode: SpeakerMode) {
@@ -1533,7 +1605,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /** The sidebar's views: the players, and grouping – always there (it says when there is nothing to group), unless `speakers: false`. */
   speakerModes(): SpeakerMode[] {
-    return this._config?.speakers === false ? ["play"] : ["play", "group"];
+    const modes: SpeakerMode[] = this._config?.speakers === false ? ["play"] : ["play", "group"];
+    return this._sbLibrary() ? [...modes, "library"] : modes;
   }
 
   /** Grouping with nothing to group: why. */
@@ -2352,6 +2425,42 @@ class GlassMedia extends GlassElement<MediaConfig> {
     this.requestUpdate();
   }
 
+  /** A Music Assistant item (a row's, a search's) as a cover to play. */
+  private _maPick(url: string, it: any, from: string): Pick {
+    return {
+      sub:
+        it.owner ||
+        (it.artists ?? [])
+          .map((a: any) => a?.name)
+          .filter(Boolean)
+          .join(", ") ||
+        undefined,
+      src: this._maYoutube(it) ? ("youtube" as const) : undefined,
+      from,
+      // Music Assistant marks YouTube's own mixes "(YouTube Music)": the row says where they're from
+      name: [String(it.name ?? "").replace(/\s*\(YouTube Music\)$/, ""), it.version ? `(${it.version})` : ""].filter(Boolean).join(" "),
+      image: maImage(url, it),
+      kind: it.media_type === "track" ? "track" : it.media_type,
+      play: true,
+      ma_uri: it.uri,
+      media_content_id: it.uri,
+      ma_item: it.item_id !== undefined ? { id: String(it.item_id), prov: String(it.provider ?? "library") } : undefined,
+    };
+  }
+
+  /** Music Assistant's own search (its library and its providers' catalogues – YouTube Music, Spotify…),
+   *  with its address and token: artists, albums, playlists, then songs. */
+  private async _maSearch(q: string): Promise<Pick[]> {
+    const { music_assistant_url: url, music_assistant_token: token } = this._config;
+    if (!url || !token) return [];
+    const r = await maCommand<Record<string, any[]>>(url, token, "music/search", { search_query: q, media_types: ["artist", "album", "playlist", "track", "radio"], limit: 12 }).catch(() => undefined);
+    if (!r) return [];
+    return ["artists", "albums", "playlists", "radio", "tracks"]
+      .flatMap((k) => r[k] ?? [])
+      .filter((it) => it?.uri)
+      .map((it) => this._maPick(url, it, tr("Search")));
+  }
+
   /** The rows of Music Assistant's home (its recommendations: your mixes, top picks, played lately…),
    *  straight from its API – Home Assistant doesn't pass them on. None without its address and token. */
   private async _maRows(): Promise<Section[]> {
@@ -2369,25 +2478,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
           const picks: Pick[] = items
             .filter((it) => it?.uri && it.media_type !== "folder")
             .slice(0, 30)
-            .map((it) => ({
-              sub:
-                it.owner ||
-                (it.artists ?? [])
-                  .map((a: any) => a?.name)
-                  .filter(Boolean)
-                  .join(", ") ||
-                undefined,
-              src: this._maYoutube(it) ? ("youtube" as const) : undefined,
-              from: title,
-              // Music Assistant marks YouTube's own mixes "(YouTube Music)": the row says where they're from
-              name: [String(it.name ?? "").replace(/\s*\(YouTube Music\)$/, ""), it.version ? `(${it.version})` : ""].filter(Boolean).join(" "),
-              image: maImage(url, it),
-              kind: it.media_type === "track" ? "track" : it.media_type,
-              play: true,
-              ma_uri: it.uri,
-              media_content_id: it.uri,
-              ma_item: it.item_id !== undefined ? { id: String(it.item_id), prov: String(it.provider ?? "library") } : undefined,
-            }));
+            .map((it) => this._maPick(url, it, title));
           return picks.length && title ? { title, items: picks, total: picks.length, ma: "row" as const, sub: r.subtitle || undefined, src: String(r.provider ?? "").startsWith("ytmusic") ? ("youtube" as const) : undefined } : undefined;
         }),
       );
@@ -3420,7 +3511,10 @@ class GlassMedia extends GlassElement<MediaConfig> {
         </button>`
       : nothing;
     const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || hasSpk) ? 12 + 42 : 12);
-    return html`<div class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._tone(st)}">
+    return html`<div
+      class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._sbLibrary() ? "taps" : ""} ${this._tone(st)}"
+      @click=${this._onFrameTap}
+    >
       ${this._bg(st)} ${this._handleTpl} ${upright ? this._under.canvas : nothing}
       ${
         idle
@@ -3620,6 +3714,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     this._paintUnder();
     // the speakers' sidebar follows the card (a volume dragged, a speaker ticked)
     if (this._spkEl?.isConnected) this._spkEl.requestUpdate();
+    if (this._sbLib?.isConnected && this._sbLib.hass !== this._hass) this._sbLib.hass = this._hass;
     const f = this.renderRoot.querySelector<HTMLElement>(".frame.cardf");
     if (f) {
       if (f.classList.contains("rest")) f.style.minHeight = this._fullH ? `${this._fullH}px` : "";
@@ -4852,6 +4947,29 @@ class GlassMedia extends GlassElement<MediaConfig> {
         }
       }
 
+      /* a tap on the player opens its sidebar on the library */
+      .frame.cardf.taps {
+        cursor: pointer;
+      }
+      /* the library in the player's sidebar: its rows only – the sidebar's tabs pick the player */
+      :host([in-sidebar]) .lib-head {
+        display: none;
+      }
+      /* …its text in the sidebar's colour: dark on a light sidebar, light on a dark one (not the wallpaper's white) */
+      :host([in-sidebar]),
+      :host([in-sidebar]) .frame.surface {
+        color: inherit !important;
+        --g-text: currentColor !important;
+        --g-text-2: color-mix(in srgb, currentColor 64%, transparent) !important;
+        text-shadow: none;
+      }
+      /* …and the sidebar scrolls it: its rows and covers as tall as they are (a scroller of their own, as tall
+         as its content, would hold the wheel and the finger – "contain" – and scroll nothing) */
+      :host([in-sidebar]) .rows,
+      :host([in-sidebar]) .grid {
+        overflow-y: visible;
+        overscroll-behavior: auto;
+      }
       /* show: library – the library as a card of its own, filling the room it gets */
       .frame.libf {
         padding: 0;

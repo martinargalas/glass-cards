@@ -144,7 +144,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         }}
       />
       ${this._q
-        ? html`<button class="clr" aria-label=${tr("Clear")} @click=${(e: Event) => (e.preventDefault(), clear())}>
+        ? html`<button class="clr" aria-label=${tr("Clear search")} @click=${(e: Event) => (e.preventDefault(), clear())}>
             <ha-icon icon="mdi:close-circle"></ha-icon>
           </button>`
         : nothing}

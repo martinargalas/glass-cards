@@ -2411,6 +2411,7 @@ const menuSummary = (c: Record<string, any>) => {
   if (m.kind === "pages") return (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ");
   if (m.kind === "popups") return m.popups.map((p) => p.name || p.hash).join(" · ");
   if (m.kind === "periods") return m.periods.map((k) => t(k[0].toUpperCase() + k.slice(1))).join(" · ");
+  if (m.kind === "buttons") return m.buttons.map((b) => b.name).join(" · ");
   return t("Off");
 };
 
@@ -2474,6 +2475,7 @@ export const popupSpec: EditorSpec = {
             ["pages", "Its pages"],
             ["periods", "Periods: Day, Week, Month, Year"],
             ["popups", "Other pop-ups (switches between them)"],
+            ["buttons", "Buttons of its own (e.g. its cameras)"],
           ]),
           label: "The dock shows",
         },
@@ -2491,6 +2493,15 @@ export const popupSpec: EditorSpec = {
           : []),
         ...(c.bottom_menu === "popups"
           ? [{ custom: "hint", text: "The same list in each of them: the dock opens the other one and lights the open one (e.g. Heating · Schedule · Air)." }, { custom: "list", list: "menu_popups" }]
+          : []),
+        ...(c.bottom_menu === "buttons"
+          ? [
+              {
+                ...YAML("menu_buttons"),
+                label: "Buttons",
+                helper: "Each with its name, tap_action and active (the condition it is lit by) – e.g. a camera to show: its input_boolean on",
+              },
+            ]
           : []),
       ],
     },
@@ -3607,6 +3618,16 @@ export const mediaSpec: EditorSpec = {
                         helper: "Where the players to pick and the speakers to group show",
                       },
                     ]),
+                ...(tile || c.speaker_panel === "menu" || c.layout === "screen"
+                  ? []
+                  : [
+                      {
+                        name: "sidebar_library",
+                        label: "Library in the sidebar",
+                        helper: "A third tab beside Speakers and Play together: the player's library – a tap on the player opens it. Default: on with the player alone",
+                        selector: { boolean: {} },
+                      },
+                    ]),
                 ...(tile
                   ? []
                   : [
@@ -4627,7 +4648,13 @@ export const cameraSpec: EditorSpec = {
           { name: "show_severity", label: "Alerts / detections switch", helper: "Above the recordings: All · Alerts · Detections", selector: { boolean: {} } },
           { name: "show_fullscreen", label: "Full-screen button", selector: { boolean: {} } },
         ),
-        grid({ name: "zoom", label: "Zoom into the picture", helper: "Mouse wheel or two fingers; a double tap back", selector: { boolean: {} } }),
+        ...(c.show_severity === false
+          ? []
+          : [{ ...select("severity_position", [["top", "Above the recordings"], ["bottom", "Under the recordings"]]), label: "Where the switch sits" }]),
+        grid(
+          { name: "zoom", label: "Zoom into the picture", helper: "Mouse wheel or two fingers; a double tap back", selector: { boolean: {} } },
+          { name: "show_today", label: "\"Today\" heading", helper: "Off: today's recordings start right at the top", selector: { boolean: {} } },
+        ),
       ],
     },
     {
@@ -4653,7 +4680,7 @@ export const cameraSpec: EditorSpec = {
       schema: [
         ...part("Recordings", grid({ ...select("list_glass", [["", "Default"], ...MATERIALS]), label: "Recordings' material" }, { ...COLOR_FIELD("list_color"), label: "Recordings' colour" })),
         ...part("Recordings", grid({ ...select("label_glass", [["", "Default"], ...MATERIALS]), label: "Labels' material" }, { ...COLOR_FIELD("label_color"), label: "Labels' colour" })),
-        ...part("Recordings", grid({ ...COLOR_FIELD("alert_color"), label: "Alerts' colour" }, { ...COLOR_FIELD("selected_color"), label: "The one playing" })),
+        ...part("Recordings", grid({ ...COLOR_FIELD("alert_color"), label: "Alerts' colour" }, { ...COLOR_FIELD("selected_color"), label: "The one playing" }, { ...COLOR_FIELD("event_color"), label: "Other recordings on the time line" })),
         ...part("On the picture", grid({ ...select("badge_glass", [["", "Default"], ...MATERIALS]), label: "Live / time material" }, { ...COLOR_FIELD("badge_color"), label: "Live / time colour" })),
         ...part("On the picture", grid({ ...select("seen_glass", [["", "Default"], ...MATERIALS]), label: "What it sees – material" }, { ...COLOR_FIELD("seen_color"), label: "What it sees – colour" })),
         ...part("Player", grid({ ...select("player_glass", [["", "Default"], ...MATERIALS]), label: "Player's material" }, { ...COLOR_FIELD("player_color"), label: "Player's colour" })),

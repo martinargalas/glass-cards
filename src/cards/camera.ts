@@ -51,6 +51,8 @@ import type { ChipConfig } from "./status-bar";
  *   aspect_ratio: 16/9      # the picture's shape; fit: cover | contain
  *   severity: all           # all | alert | detection – which of Frigate's review items
  *   show_severity: true     # the switch All / Alerts / Detections above the recordings
+ *   severity_position: top  # top | bottom – the switch above or under the recordings
+ *   show_today: true        # the "Today" heading (false: today's recordings without it)
  *   show_fullscreen: true   # the full-screen button on the picture
  *   zoom: true              # wheel / pinch zoom on the picture, a double tap back
  *   hours: 48               # how far back the recordings go
@@ -119,6 +121,8 @@ interface CameraConfig extends BaseCardConfig {
   alert_color?: string;
   /** the recording playing: its thumbnail's ring */
   selected_color?: string;
+  /** the other recordings' marks on the time line (accent: the dashboard's accent) */
+  event_color?: string;
   /** the picture's shape: 16/9 (default), 4/3, 1/1, 9/16… */
   aspect_ratio?: string;
   /** cover: fills the picture, the edges cropped (default); contain: the whole picture */
@@ -129,6 +133,10 @@ interface CameraConfig extends BaseCardConfig {
   severity?: "all" | "alert" | "detection";
   /** the switch All / Alerts / Detections above the recordings (default on) */
   show_severity?: boolean;
+  /** where that switch sits: above the recordings (default) or under them */
+  severity_position?: "top" | "bottom";
+  /** the "Today" heading over today's recordings (default on; other days keep theirs) */
+  show_today?: boolean;
   /** the button that shows the picture full screen (default on) */
   show_fullscreen?: boolean;
   /** zoom into the picture: the mouse wheel, two fingers, a double tap back (default on) */
@@ -1537,7 +1545,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
         const playing = this._play?.rec?.id;
         const many = c.all_cameras && this._cams().length > 1;
         body = days.map(
-          ([day, list]) => html`<div class="day">${day}</div>
+          ([day, list]) => html`${c.show_today === false && day === tr("Today") ? nothing : html`<div class="day">${day}</div>`}
             <div class="grid">
               ${list.map(
                 (r) => html`<button class="ev ${r.id === playing ? "cur" : ""} ${r.alert ? "alert" : ""}" @click=${() => this._open(r)}>
@@ -1575,6 +1583,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
             ).map(([v, l]) => html`<button class=${v === sev ? "on" : ""} @click=${() => pick(v)}>${tr(l)}</button>`)}
           </div>`
         : nothing;
+    if (c.severity_position === "bottom")
+      return html`<div class="list sev-bottom ${m.cls}" style=${cols + m.style} @scroll=${edges}><div class="scroll" @scroll=${edges}>${body}</div>${sw}</div>`;
     return html`<div class="list ${m.cls}" style=${cols + m.style} @scroll=${edges}><div class="scroll" @scroll=${edges}>${sw}${body}</div></div>`;
   }
 
@@ -1589,7 +1599,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const h = c.height === "fill" ? (this._fillH ? `${this._fillH}px` : "") : c.height ? screenUnits(c.height) : "";
     // the cell's whole height (fill, 100%): the picture grows into it, not only as tall as its ratio
     const stretch = !!h && (c.height === "fill" || String(c.height).trim() === "100%") && (c.fit ?? "cover") === "cover";
-    const vars = `${h ? `height:${h};` : ""}${c.alert_color ? `--cam-alert:${cssColor(c.alert_color)};` : ""}${c.selected_color ? `--cam-cur:${cssColor(c.selected_color)};` : ""}`;
+    const vars = `${h ? `height:${h};` : ""}${c.alert_color ? `--cam-alert:${cssColor(c.alert_color)};` : ""}${c.selected_color ? `--cam-cur:${cssColor(c.selected_color)};` : ""}${c.event_color ? `--cam-event:${cssColor(c.event_color)};` : ""}`;
     const list = this._list(cur);
     const onlyList = stage === nothing;
     // the live picture alone (no recordings, time line, switch or controls): it is the card –
@@ -1818,6 +1828,21 @@ class GlassCamera extends GlassElement<CameraConfig> {
         margin: 0 0 10px;
         border-radius: 999px;
         background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+      /* the switch under the recordings: it stays, they scroll above it */
+      .list.sev-bottom > .sev {
+        margin: 10px 0 0;
+      }
+      .side .list.sev-bottom > .sev {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        margin: 0;
+      }
+      /* the recordings end above the switch (its height and a gap), fading out there */
+      .side .list.sev-bottom .scroll {
+        bottom: 61px;
       }
       .sev button {
         flex: 1;
@@ -2257,7 +2282,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
         top: 8px;
         height: 16px;
         border-radius: 4px;
-        background: #0a84ff;
+        background: var(--cam-event, #0a84ff);
       }
       .mark.alert {
         background: var(--cam-alert, #ff9f0a);
