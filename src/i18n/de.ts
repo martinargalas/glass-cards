@@ -3601,4 +3601,6 @@ export const de: Dict = {
   "Middle right": "Mitte rechts",
   "Bottom, across": "Unten, quer",
   "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px oder fill – so hoch wie sein Platz im Panel (auf größerem Bildschirm höher)",
+  "Fill the screen": "Bildschirm füllen",
+  "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)": "Raster: Passt alles auf eine Seite, wachsen die Zeilen gleichmäßig bis zum unteren Bildschirmrand (größerer Bildschirm = größere Karten)",
 };

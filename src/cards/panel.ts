@@ -14,7 +14,7 @@ import { getSelected, onAnySelected } from "../core/select";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn } from "../core/motion";
-import { dragGridLine, dragResult, screenUnits, trackCss as tracks, trackList } from "../core/layout";
+import { dragGridLine, dragResult, screenUnits, splitTracks, trackCss as tracks, trackList, trackOne } from "../core/layout";
 import { PANEL_PARTS } from "../core/card-parts";
 
 /**
@@ -100,6 +100,8 @@ interface PanelConfig extends BaseCardConfig {
   page_dots?: boolean | "true" | "false";
   /** pages: the dock at the screen's bottom keeps its room – no card under it */
   pages_avoid_dock?: boolean;
+  /** pages, grid: all on one page – its rows (the px ones row_heights sets) grow alike down to the screen's bottom; empty rows (another room's) left out */
+  pages_fill?: boolean;
   /** pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling */
   pages_off?: string[];
 }
@@ -315,6 +317,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _page = 0;
   /** The body's height while paged (what the screen has room for). */
   private _pageH = 0;
+  /** pages_fill: the grid's rows grown to the screen (grid-template-rows), while all is on one page */
+  private _fillRows?: string;
   private _pagesRo?: ResizeObserver;
   private _unpages?: () => void;
   private _ungo?: () => void;
@@ -432,6 +436,33 @@ class GlassPanel extends GlassElement<PanelConfig> {
       bottom: el.offsetTop + el.offsetHeight,
       brk: !!(cardSource.get(el)?.view_layout as { page_break?: boolean } | undefined)?.page_break,
     }));
+    // pages_fill: all of it on one page – the rows it uses grown alike (as row_heights' px share them) down to the screen's bottom
+    // grown down to the bottom dock (if there is one), not under it
+    let fillAvail = avail;
+    if (this._config.pages_fill && !this._config.pages_avoid_dock) {
+      const t = this._dockTop();
+      if (t !== undefined) fillAvail = Math.max(120, Math.min(avail, Math.floor(t / k - 10 - r.top / k) + slack));
+    }
+    const fillRows = this._fillGrid(body, boxes, fillAvail, gap);
+    if (this._config.pages_fill) this._fillSettle(`${Math.round(fillAvail)}|${Math.round(r.top)}|${fillRows ?? ""}`, this._config.pages_avoid_dock || this._dockTop() !== undefined);
+    if (fillRows) {
+      const grew = Math.abs(fillAvail - this._pageH) > 2;
+      const changed = this._starts.length !== 1 || grew || this._page !== 0 || fillRows !== this._fillRows;
+      this._starts = [0];
+      if (grew) this._pageH = fillAvail;
+      this._page = 0;
+      this._fillRows = fillRows;
+      this._showPage(kids);
+      announcePages(pageScope(this), 1, 0, this._layoutKey(kids));
+      if (changed) this.requestUpdate();
+      return;
+    }
+    if (this._fillRows) {
+      // more than a page now: back to the rows as set, measured again once they are
+      this._fillRows = undefined;
+      this.requestUpdate();
+      return;
+    }
     // a page may begin where a row begins and no card reaches across
     const cand = [...new Set(boxes.map((b) => b.top))].filter((t) => t > 0 && !boxes.some((b) => b.top < t && b.bottom > t + 1)).sort((a, b) => a - b);
     const starts = [0];
@@ -483,6 +514,55 @@ class GlassPanel extends GlassElement<PanelConfig> {
     announcePages(pageScope(this), starts.length, page, this._layoutKey(kids));
     if (changed) this.requestUpdate();
   };
+
+  /** pages_fill on a fresh load: the grid kept out of sight until its size is settled – the dock drawn
+   *  and where it and the grid are the same 3 times in a row (0.15 s apart, at most 2.5 s) – then faded in
+   *  at its size: no jump as the dock and the bars above come in */
+  private _fillReady = false;
+  private _fillSeen?: string;
+  private _fillSame = 0;
+  private _fillFrom = 0;
+  private _fillTimer?: number;
+  private _fillSettle(key: string, dock: boolean) {
+    if (this._fillReady) return;
+    this._fillFrom ||= performance.now();
+    this._fillSame = dock && key === this._fillSeen ? this._fillSame + 1 : 0;
+    this._fillSeen = key;
+    if (this._fillSame >= 2 || performance.now() - this._fillFrom > 2500) {
+      this._fillReady = true;
+      this.requestUpdate();
+      return;
+    }
+    clearTimeout(this._fillTimer);
+    this._fillTimer = window.setTimeout(() => this.isConnected && this._layPages(), 150);
+  }
+
+  /**
+   * pages_fill: the grid's track list with the rows its cards use grown to `avail` – each px row of
+   * row_heights by the same factor, the others as laid out – when all of it fits on one page; else none.
+   * Rows below the last card (another room's, hidden now) keep their size: the body's height ends above them.
+   */
+  private _fillGrid(body: HTMLElement, boxes: { bottom: number }[], avail: number, gap: number): string | undefined {
+    const c = this._config;
+    if (!c.pages_fill || (c.layout ?? "column") !== "grid" || !boxes.length) return undefined;
+    const set = trackList(c.row_heights);
+    if (!set.length) return undefined;
+    const now = splitTracks(getComputedStyle(body).gridTemplateRows).map((t) => parseFloat(t) || 0);
+    const end = Math.max(...boxes.map((b) => b.bottom));
+    let n = 0;
+    for (let i = 0, y = 0; i < now.length; y += now[i] + gap, i++) if (y < end - 1) n = i + 1;
+    if (!n) return undefined;
+    const px = now.map((v, i) => {
+      const m = /^(\d*\.?\d+)(px)?$/.exec(set[i] ?? "");
+      return m && m[2] ? Number(m[1]) : undefined;
+    });
+    let grow = 0;
+    let fixed = (n - 1) * gap;
+    for (let i = 0; i < n; i++) px[i] !== undefined ? (grow += px[i]!) : (fixed += now[i]);
+    if (!grow || grow + fixed > avail) return undefined;
+    const f = (avail - fixed) / grow;
+    return now.map((v, i) => (i < n && px[i] !== undefined ? `${(px[i]! * f).toFixed(2)}px` : i < set.length ? trackOne(set[i]) : `${v}px`)).join(" ");
+  }
 
   /** Which cards make the pages (by their place in the panel) and where they break: another room's differ. */
   private _layoutKey(kids: ChildEl[]) {
@@ -650,6 +730,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
       if (body) body.scrollTop = 0;
       this._starts = [0];
       this._pageH = 0;
+      this._fillRows = undefined;
       announcePages(pageScope(this), 1, 0);
     }
     // the dashboard sets our glass attribute after the children were built:
@@ -854,7 +935,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
         @pointerdown=${this._onDown}
         @pointerup=${this._onUp}
         @wheel=${this._onWheel}
-        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
+        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? (this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;") : ""}${this._paged && this._fillRows ? body.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
       >
         ${this._children.length || !this._inEditor()
           ? visibleChildren(this._children, this._hass)

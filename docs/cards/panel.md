@@ -57,6 +57,7 @@ column_widths: 2.8 1 1 1 1
 row_heights: 230px 250px 150px 230px auto
 pages: true
 pages_avoid_dock: false   # true: no card under the bottom dock
+pages_fill: false         # true (grid): all on one page – its rows grow alike down to the screen's bottom
 pages_off: [bedroom]      # rooms (select-group ids) that keep scrolling
 cards: [...]
 ```
@@ -105,6 +106,7 @@ Pages are for tablets and computers: on a phone the panel keeps scrolling. In St
 | `pages` | boolean | Pages: only as many rows of cards as fit the screen (under the header, down to the dashboard's bottom), the rest on the next pages – turned from a menu (a tap on the picked room again, its dots), by a swipe up / down or the wheel. A page breaks only between rows no card spans. |
 | `page_dots` | boolean \| "true" \| "false" | pages: the panel's own dots at its right edge – default: only while no menu shows the pages |
 | `pages_avoid_dock` | boolean | pages: the dock at the screen's bottom keeps its room – no card under it |
+| `pages_fill` | boolean | pages, grid: when everything fits on one page, the rows it uses (the px ones `row_heights` sets) grow by the same factor down to the screen's bottom – or the bottom dock. Empty rows (another room's cards, hidden now) are left out. A bigger screen gets bigger cards; a smaller one pages as before |
 | `pages_off` | string[] | pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling |
 
 #### Look

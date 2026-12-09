@@ -10,6 +10,7 @@ views:
         preset: single
         fill_height: false
         demo: true
+        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -27,10 +28,12 @@ views:
             tile_glass: home
             padding: 12
             styles:
-              --glass-frosted-panel: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))
+              --glass-frosted-panel: linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))
+              --glass-frosted-saturate: 100%
             dark:
               styles:
-                --glass-frosted-panel: linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))
+                --glass-frosted-panel: linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))
+                --glass-frosted-saturate: 100%
             cards:
               - type: custom:glass-panel
                 layout: row
@@ -909,7 +912,7 @@ views:
                     tile_glass: home
                     columns: 4
                     column_widths: 2.8 2.3 1.1 0.66
-                    row_heights: 220px 234px 150px
+                    row_heights: 220 234 150
                     gap: 14
                     cards:
                       - type: custom:glass-thermostat
@@ -1117,6 +1120,7 @@ views:
                       span: 5
                       row_span: 3
                 pages: true
+                pages_fill: true
                 pages_off:
                   - bedroom
                 gap: 14
@@ -1187,6 +1191,7 @@ views:
         preset: single
         fill_height: false
         demo: true
+        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -1242,10 +1247,12 @@ views:
             tile_glass: home
             padding: 12
             styles:
-              --glass-frosted-panel: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))
+              --glass-frosted-panel: linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))
+              --glass-frosted-saturate: 100%
             dark:
               styles:
-                --glass-frosted-panel: linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))
+                --glass-frosted-panel: linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))
+                --glass-frosted-saturate: 100%
             cards:
               - type: custom:glass-panel
                 layout: grid
@@ -1277,6 +1284,7 @@ views:
         preset: single
         fill_height: false
         demo: true
+        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -1332,10 +1340,12 @@ views:
             tile_glass: home
             padding: 12
             styles:
-              --glass-frosted-panel: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))
+              --glass-frosted-panel: linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))
+              --glass-frosted-saturate: 100%
             dark:
               styles:
-                --glass-frosted-panel: linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))
+                --glass-frosted-panel: linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))
+                --glass-frosted-saturate: 100%
             gap: 14
             cards:
               - type: custom:glass-panel

@@ -839,19 +839,22 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /**
    * Subtle tint of every glass surface by time of day, like macOS wallpapers:
-   * warm at dawn, neutral during the day, amber at dusk, deep blue at night.
+   * warm at dawn, neutral during the day, faint amber at dusk, deep blue at night.
    */
-  private _tint(hass: HomeAssistant | undefined): string {
+  private _tint(hass: HomeAssistant | undefined, dark = false): string {
     if (this._config.time_tint === false || !hass) return "transparent";
+    // on dark glass a tint shows far more than on light: a third as strong there (no brown panels at dusk)
+    const a = (x: number) => +(dark ? x / 3 : x).toFixed(3);
     // editor preview forced to day / night: no sunset tones, the night tint by the switch
-    if (this._preview && this.previewDark !== undefined) return this.previewDark ? "rgba(40, 60, 150, 0.12)" : "transparent";
+    if (this._preview && this.previewDark !== undefined) return this.previewDark ? `rgba(40, 60, 150, ${a(0.12)})` : "transparent";
     const sun = hass.states["sun.sun"];
     if (!sun) return "transparent";
     const el = Number(sun.attributes.elevation);
     const rising = !!sun.attributes.rising;
     if (Number.isNaN(el)) return "transparent";
-    if (el < -6) return "rgba(40, 60, 150, 0.12)";
-    if (el < 8) return rising ? "rgba(255, 176, 120, 0.09)" : "rgba(255, 130, 90, 0.11)";
+    if (el < -6) return `rgba(40, 60, 150, ${a(0.12)})`;
+    // warm amber, faint: a salmon tone turns white glass pink
+    if (el < 8) return rising ? `rgba(255, 190, 120, ${a(0.05)})` : `rgba(255, 165, 70, ${a(0.06)})`;
     return "transparent";
   }
 
@@ -899,7 +902,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       // the WebGL glass only re-renders on resize / scroll; repaint it for the new tint
       requestAnimationFrame(() => scheduleAll());
     }
-    this.style.setProperty("--glass-tint", this._tint(this._hass));
+    this.style.setProperty("--glass-tint", this._tint(this._hass, dark));
     // liquid: { rim_intensity: 0.05 } → --glass-liquid-rim-intensity, inherited by every card
     for (const [k, v] of Object.entries(this._config.liquid ?? {})) {
       this.style.setProperty(`--glass-liquid-${k.replace(/_/g, "-")}`, String(v));

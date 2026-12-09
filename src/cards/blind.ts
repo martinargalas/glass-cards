@@ -184,7 +184,11 @@ export function syncSoloBars() {
     }
   });
 }
-const sizeWatch = new ResizeObserver(() => syncSoloBars());
+const sizeWatch = new ResizeObserver((entries) => {
+  syncSoloBars();
+  // a desk's range starts above its round button: measured again at the new size
+  for (const e of entries) (e.target as unknown as { _measureDeskOff?: () => void })._measureDeskOff?.();
+});
 
 class GlassBlind extends GlassElement<BlindConfig> {
   /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
@@ -249,7 +253,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    if (this._config?.layout === "vertical") (this._ink(), this._paintUnder(), syncSoloBars());
+    if (this._config?.layout === "vertical") (this._ink(), this._paintUnder(), syncSoloBars(), this._measureDeskOff());
   }
 
   /**
@@ -332,8 +336,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
     if (this._kind() === "desk") {
       if (bar !== "pos") return undefined;
       const v = Number(st?.state);
-      const r = this._range();
-      return Number.isFinite(v) ? Math.round(Math.min(100, Math.max(0, ((v - r.min) / (r.max - r.min)) * 100)) * 10) / 10 : undefined;
+      return Number.isFinite(v) ? Math.round(this._deskPct(v) * 10) / 10 : undefined;
     }
     const raw = bar === "pos" ? st?.attributes.current_position : st?.attributes.current_tilt_position;
     // only open / closed: up or down all the way
@@ -350,14 +353,33 @@ class GlassBlind extends GlassElement<BlindConfig> {
     return { min, max: max > min ? max : min + 1, step: Number(a.step ?? 1) || 1 };
   }
   /** A desk: its value at a place of its range (0–100) and back. */
+  /** Standing up, the round button covers the bar's foot: the range starts above it (as a % of the
+   *  bar) – the lowest height reaches the button's top, a saved place low down (sitting) shows over it. */
+  private _deskOff = 0;
   private _deskAt(pct: number) {
     const r = this._range();
-    const v = Math.round((r.min + (pct / 100) * (r.max - r.min)) / r.step) * r.step;
+    const o = this._deskOff;
+    const f = Math.min(1, Math.max(0, (pct - o) / (100 - o)));
+    const v = Math.round((r.min + f * (r.max - r.min)) / r.step) * r.step;
     return Math.round(Math.min(r.max, Math.max(r.min, v)) * 1000) / 1000;
   }
   private _deskPct(v: number) {
     const r = this._range();
-    return Math.min(100, Math.max(0, ((v - r.min) / (r.max - r.min)) * 100));
+    const o = this._deskOff;
+    return o + (100 - o) * Math.min(1, Math.max(0, (v - r.min) / (r.max - r.min)));
+  }
+  /** The button's share of the standing-up desk bar (its top above the bar's foot), kept as the card resizes. */
+  private _measureDeskOff() {
+    let off = 0;
+    if (this._kind() === "desk" && this._config.layout === "vertical") {
+      const bar = this.renderRoot.querySelector<HTMLElement>(".vbar.pos");
+      const btn = bar?.querySelector<HTMLElement>(".vbtn");
+      if (bar && btn && bar.offsetHeight) off = Math.round(((bar.offsetHeight - btn.offsetTop) / bar.offsetHeight) * 1000) / 10;
+    }
+    if (Math.abs(off - this._deskOff) > 0.3) {
+      this._deskOff = off;
+      this.requestUpdate();
+    }
   }
   /** A desk's saved places (positions, in its units) on its range, 0–100. */
   private _detents(): { c: Choice; pct: number }[] {
@@ -394,7 +416,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
   private _atOpenEnd() {
     const pos = this._value("pos") ?? 0;
     const k = this._kind();
-    return k === "gate" || k === "desk" ? pos > 1 : pos >= 99;
+    return k === "gate" ? pos > 1 : k === "desk" ? pos > this._deskOff + 1 : pos >= 99;
   }
 
   /** The button on the bar: stop while it moves, else all the way to the other end. */

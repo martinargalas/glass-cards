@@ -384,10 +384,15 @@ class GlassDock extends GlassElement<DockConfig> {
   /** Where the dock's top lies at rest (shrunk, with collapse) – a paged panel keeps its cards above it. */
   restTop(): number | undefined {
     const nav = this.shadowRoot?.querySelector<HTMLElement>(".dock");
-    const r = nav?.getBoundingClientRect();
-    if (!r?.height) return undefined;
-    if (!this._collapses() || this._mini) return r.top;
-    return r.bottom - MINI_H;
+    const box = nav?.getBoundingClientRect();
+    if (!nav || !box?.height) return undefined;
+    // where it rests, not where an animation has it now (sliding in, a press's scale): its
+    // centre less the move, its own height round it
+    const m = new DOMMatrix(getComputedStyle(nav).transform === "none" ? undefined : getComputedStyle(nav).transform);
+    const h = nav.offsetHeight || box.height;
+    const top = box.top + box.height / 2 - m.m42 - h / 2;
+    if (!this._collapses() || this._mini) return top;
+    return top + h - MINI_H;
   }
 
   private _onNav = () => {

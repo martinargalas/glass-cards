@@ -998,6 +998,7 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
             ? [
                 grid(
                   { name: "pages_avoid_dock", label: "Keep clear of the bottom dock", helper: "No card under the dock", selector: { boolean: {} } },
+                  { name: "pages_fill", label: "Fill the screen", helper: "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)", selector: { boolean: {} } },
                   {
                     ...select("page_dots", [
                       ["", "Dots at the side only without a menu"],

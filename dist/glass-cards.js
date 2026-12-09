@@ -45,7 +45,7 @@ const pi = (s) => new zb(typeof s == "string" ? s : s + "", void 0, Ou), se = (s
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: xw, defineProperty: $w, getOwnPropertyDescriptor: Sw, getOwnPropertyNames: zw, getOwnPropertySymbols: Aw, getPrototypeOf: Tw } = Object, hc = globalThis, Nm = hc.trustedTypes, Mw = Nm ? Nm.emptyScript : "", Cw = hc.reactiveElementPolyfillSupport, so = (s, e) => s, Xd = { toAttribute(s, e) {
+const { is: xw, defineProperty: $w, getOwnPropertyDescriptor: Sw, getOwnPropertyNames: zw, getOwnPropertySymbols: Aw, getPrototypeOf: Tw } = Object, uc = globalThis, Nm = uc.trustedTypes, Mw = Nm ? Nm.emptyScript : "", Cw = uc.reactiveElementPolyfillSupport, no = (s, e) => s, eh = { toAttribute(s, e) {
   switch (e) {
     case Boolean:
       s = s ? Mw : null;
@@ -73,8 +73,8 @@ const { is: xw, defineProperty: $w, getOwnPropertyDescriptor: Sw, getOwnProperty
       }
   }
   return t;
-} }, Ab = (s, e) => !xw(s, e), Om = { attribute: !0, type: String, converter: Xd, reflect: !1, useDefault: !1, hasChanged: Ab };
-Symbol.metadata ??= Symbol("metadata"), hc.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+} }, Ab = (s, e) => !xw(s, e), Om = { attribute: !0, type: String, converter: eh, reflect: !1, useDefault: !1, hasChanged: Ab };
+Symbol.metadata ??= Symbol("metadata"), uc.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let gs = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
@@ -103,13 +103,13 @@ let gs = class extends HTMLElement {
     return this.elementProperties.get(e) ?? Om;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(so("elementProperties"))) return;
+    if (this.hasOwnProperty(no("elementProperties"))) return;
     const e = Tw(this);
     e.finalize(), e.l !== void 0 && (this.l = [...e.l]), this.elementProperties = new Map(e.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(so("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(so("properties"))) {
+    if (this.hasOwnProperty(no("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(no("properties"))) {
       const t = this.properties, a = [...zw(t), ...Aw(t)];
       for (const i of a) this.createProperty(i, t[i]);
     }
@@ -172,14 +172,14 @@ let gs = class extends HTMLElement {
   _$ET(e, t) {
     const a = this.constructor.elementProperties.get(e), i = this.constructor._$Eu(e, a);
     if (i !== void 0 && a.reflect === !0) {
-      const n = (a.converter?.toAttribute !== void 0 ? a.converter : Xd).toAttribute(t, a.type);
+      const n = (a.converter?.toAttribute !== void 0 ? a.converter : eh).toAttribute(t, a.type);
       this._$Em = e, n == null ? this.removeAttribute(i) : this.setAttribute(i, n), this._$Em = null;
     }
   }
   _$AK(e, t) {
     const a = this.constructor, i = a._$Eh.get(e);
     if (i !== void 0 && this._$Em !== i) {
-      const n = a.getPropertyOptions(i), o = typeof n.converter == "function" ? { fromAttribute: n.converter } : n.converter?.fromAttribute !== void 0 ? n.converter : Xd;
+      const n = a.getPropertyOptions(i), o = typeof n.converter == "function" ? { fromAttribute: n.converter } : n.converter?.fromAttribute !== void 0 ? n.converter : eh;
       this._$Em = i;
       const r = o.fromAttribute(t, n.type);
       this[i] = r ?? this._$Ej?.get(i) ?? r, this._$Em = null;
@@ -256,14 +256,14 @@ let gs = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-gs.elementStyles = [], gs.shadowRootOptions = { mode: "open" }, gs[so("elementProperties")] = /* @__PURE__ */ new Map(), gs[so("finalized")] = /* @__PURE__ */ new Map(), Cw?.({ ReactiveElement: gs }), (hc.reactiveElementVersions ??= []).push("2.1.2");
+gs.elementStyles = [], gs.shadowRootOptions = { mode: "open" }, gs[no("elementProperties")] = /* @__PURE__ */ new Map(), gs[no("finalized")] = /* @__PURE__ */ new Map(), Cw?.({ ReactiveElement: gs }), (uc.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Bu = globalThis, Bm = (s) => s, rl = Bu.trustedTypes, jm = rl ? rl.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Tb = "$lit$", Xa = `lit$${Math.random().toFixed(9).slice(2)}$`, Mb = "?" + Xa, Pw = `<${Mb}>`, Wi = document, Co = () => Wi.createComment(""), Po = (s) => s === null || typeof s != "object" && typeof s != "function", ju = Array.isArray, Dw = (s) => ju(s) || typeof s?.[Symbol.iterator] == "function", Sc = `[ 	
-\f\r]`, wn = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, qm = /-->/g, Wm = />/g, mi = RegExp(`>|${Sc}(?:([^\\s"'>=/]+)(${Sc}*=${Sc}*(?:[^ 	
+const Bu = globalThis, Bm = (s) => s, rl = Bu.trustedTypes, jm = rl ? rl.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Tb = "$lit$", Xa = `lit$${Math.random().toFixed(9).slice(2)}$`, Mb = "?" + Xa, Pw = `<${Mb}>`, Wi = document, Po = () => Wi.createComment(""), Do = (s) => s === null || typeof s != "object" && typeof s != "function", ju = Array.isArray, Dw = (s) => ju(s) || typeof s?.[Symbol.iterator] == "function", Ac = `[ 	
+\f\r]`, wn = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, qm = /-->/g, Wm = />/g, mi = RegExp(`>|${Ac}(?:([^\\s"'>=/]+)(${Ac}*=${Ac}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), Im = /'/g, Fm = /"/g, Cb = /^(?:script|style|textarea|title)$/i, Pb = (s) => (e, ...t) => ({ _$litType$: s, strings: e, values: t }), u = Pb(1), G = Pb(2), Ii = Symbol.for("lit-noChange"), b = Symbol.for("lit-nothing"), Hm = /* @__PURE__ */ new WeakMap(), Pi = Wi.createTreeWalker(Wi, 129);
 function Db(s, e) {
   if (!ju(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
@@ -281,7 +281,7 @@ const Ew = (s, e) => {
   }
   return [Db(s, n + (s[t] || "<?>") + (e === 2 ? "</svg>" : e === 3 ? "</math>" : "")), a];
 };
-let Qd = class Eb {
+let th = class Eb {
   constructor({ strings: e, _$litType$: t }, a) {
     let i;
     this.parts = [];
@@ -295,14 +295,14 @@ let Qd = class Eb {
       if (i.nodeType === 1) {
         if (i.hasAttributes()) for (const h of i.getAttributeNames()) if (h.endsWith(Tb)) {
           const p = d[o++], m = i.getAttribute(h).split(Xa), g = /([.?@])?(.*)/.exec(p);
-          l.push({ type: 1, index: n, name: g[2], strings: m, ctor: g[1] === "." ? Rw : g[1] === "?" ? Nw : g[1] === "@" ? Ow : pc }), i.removeAttribute(h);
+          l.push({ type: 1, index: n, name: g[2], strings: m, ctor: g[1] === "." ? Rw : g[1] === "?" ? Nw : g[1] === "@" ? Ow : mc }), i.removeAttribute(h);
         } else h.startsWith(Xa) && (l.push({ type: 6, index: n }), i.removeAttribute(h));
         if (Cb.test(i.tagName)) {
           const h = i.textContent.split(Xa), p = h.length - 1;
           if (p > 0) {
             i.textContent = rl ? rl.emptyScript : "";
-            for (let m = 0; m < p; m++) i.append(h[m], Co()), Pi.nextNode(), l.push({ type: 2, index: ++n });
-            i.append(h[p], Co());
+            for (let m = 0; m < p; m++) i.append(h[m], Po()), Pi.nextNode(), l.push({ type: 2, index: ++n });
+            i.append(h[p], Po());
           }
         }
       } else if (i.nodeType === 8) if (i.data === Mb) l.push({ type: 2, index: n });
@@ -321,7 +321,7 @@ let Qd = class Eb {
 function an(s, e, t = s, a) {
   if (e === Ii) return e;
   let i = a !== void 0 ? t._$Co?.[a] : t._$Cl;
-  const n = Po(e) ? void 0 : e._$litDirective$;
+  const n = Do(e) ? void 0 : e._$litDirective$;
   return i?.constructor !== n && (i?._$AO?.(!1), n === void 0 ? i = void 0 : (i = new n(s), i._$AT(s, t, a)), a !== void 0 ? (t._$Co ??= [])[a] = i : t._$Cl = i), i !== void 0 && (e = an(s, i._$AS(s, e.values), i, a)), e;
 }
 let Lw = class {
@@ -371,7 +371,7 @@ class pn {
     return this._$AB;
   }
   _$AI(e, t = this) {
-    e = an(this, e, t), Po(e) ? e === b || e == null || e === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : e !== this._$AH && e !== Ii && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Dw(e) ? this.k(e) : this._(e);
+    e = an(this, e, t), Do(e) ? e === b || e == null || e === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : e !== this._$AH && e !== Ii && this._(e) : e._$litType$ !== void 0 ? this.$(e) : e.nodeType !== void 0 ? this.T(e) : Dw(e) ? this.k(e) : this._(e);
   }
   O(e) {
     return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -380,10 +380,10 @@ class pn {
     this._$AH !== e && (this._$AR(), this._$AH = this.O(e));
   }
   _(e) {
-    this._$AH !== b && Po(this._$AH) ? this._$AA.nextSibling.data = e : this.T(Wi.createTextNode(e)), this._$AH = e;
+    this._$AH !== b && Do(this._$AH) ? this._$AA.nextSibling.data = e : this.T(Wi.createTextNode(e)), this._$AH = e;
   }
   $(e) {
-    const { values: t, _$litType$: a } = e, i = typeof a == "number" ? this._$AC(e) : (a.el === void 0 && (a.el = Qd.createElement(Db(a.h, a.h[0]), this.options)), a);
+    const { values: t, _$litType$: a } = e, i = typeof a == "number" ? this._$AC(e) : (a.el === void 0 && (a.el = th.createElement(Db(a.h, a.h[0]), this.options)), a);
     if (this._$AH?._$AD === i) this._$AH.p(t);
     else {
       const n = new Lw(i, this), o = n.u(this.options);
@@ -392,13 +392,13 @@ class pn {
   }
   _$AC(e) {
     let t = Hm.get(e.strings);
-    return t === void 0 && Hm.set(e.strings, t = new Qd(e)), t;
+    return t === void 0 && Hm.set(e.strings, t = new th(e)), t;
   }
   k(e) {
     ju(this._$AH) || (this._$AH = [], this._$AR());
     const t = this._$AH;
     let a, i = 0;
-    for (const n of e) i === t.length ? t.push(a = new pn(this.O(Co()), this.O(Co()), this, this.options)) : a = t[i], a._$AI(n), i++;
+    for (const n of e) i === t.length ? t.push(a = new pn(this.O(Po()), this.O(Po()), this, this.options)) : a = t[i], a._$AI(n), i++;
     i < t.length && (this._$AR(a && a._$AB.nextSibling, i), t.length = i);
   }
   _$AR(e = this._$AA.nextSibling, t) {
@@ -411,7 +411,7 @@ class pn {
     this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
   }
 }
-let pc = class {
+let mc = class {
   get tagName() {
     return this.element.tagName;
   }
@@ -424,11 +424,11 @@ let pc = class {
   _$AI(e, t = this, a, i) {
     const n = this.strings;
     let o = !1;
-    if (n === void 0) e = an(this, e, t, 0), o = !Po(e) || e !== this._$AH && e !== Ii, o && (this._$AH = e);
+    if (n === void 0) e = an(this, e, t, 0), o = !Do(e) || e !== this._$AH && e !== Ii, o && (this._$AH = e);
     else {
       const r = e;
       let l, c;
-      for (e = n[0], l = 0; l < n.length - 1; l++) c = an(this, r[a + l], t, l), c === Ii && (c = this._$AH[l]), o ||= !Po(c) || c !== this._$AH[l], c === b ? e = b : e !== b && (e += (c ?? "") + n[l + 1]), this._$AH[l] = c;
+      for (e = n[0], l = 0; l < n.length - 1; l++) c = an(this, r[a + l], t, l), c === Ii && (c = this._$AH[l]), o ||= !Do(c) || c !== this._$AH[l], c === b ? e = b : e !== b && (e += (c ?? "") + n[l + 1]), this._$AH[l] = c;
     }
     o && !i && this.j(e);
   }
@@ -436,7 +436,7 @@ let pc = class {
     e === b ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
   }
 };
-class Rw extends pc {
+class Rw extends mc {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -444,7 +444,7 @@ class Rw extends pc {
     this.element[this.name] = e === b ? void 0 : e;
   }
 }
-class Nw extends pc {
+class Nw extends mc {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -452,7 +452,7 @@ class Nw extends pc {
     this.element.toggleAttribute(this.name, !!e && e !== b);
   }
 }
-class Ow extends pc {
+class Ow extends mc {
   constructor(e, t, a, i, n) {
     super(e, t, a, i, n), this.type = 5;
   }
@@ -477,13 +477,13 @@ let Bw = class {
   }
 };
 const jw = { I: pn }, qw = Bu.litHtmlPolyfillSupport;
-qw?.(Qd, pn), (Bu.litHtmlVersions ??= []).push("3.3.3");
+qw?.(th, pn), (Bu.litHtmlVersions ??= []).push("3.3.3");
 const Lb = (s, e, t) => {
   const a = t?.renderBefore ?? e;
   let i = a._$litPart$;
   if (i === void 0) {
     const n = t?.renderBefore ?? null;
-    a._$litPart$ = i = new pn(e.insertBefore(Co(), n), n, void 0, t ?? {});
+    a._$litPart$ = i = new pn(e.insertBefore(Po(), n), n, void 0, t ?? {});
   }
   return i._$AI(s), i;
 };
@@ -4117,7 +4117,9 @@ const Iw = {
   "Middle left": "Vlevo uprostřed",
   "Middle right": "Vpravo uprostřed",
   "Bottom, across": "Dole, přes šířku",
-  "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px, nebo fill – vysoký jako jeho místo v panelu (na větší obrazovce vyšší)"
+  "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px, nebo fill – vysoký jako jeho místo v panelu (na větší obrazovce vyšší)",
+  "Fill the screen": "Vyplnit obrazovku",
+  "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)": "Mřížka: když se vše vejde na jednu stránku, řádky se rovnoměrně roztáhnou až ke spodku obrazovky (větší obrazovka = větší karty)"
 }, Fw = {
   "Any colour": "Beliebige Farbe",
   Primary: "Primär (Design)",
@@ -7716,7 +7718,9 @@ const Iw = {
   "Middle left": "Mitte links",
   "Middle right": "Mitte rechts",
   "Bottom, across": "Unten, quer",
-  "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px oder fill – so hoch wie sein Platz im Panel (auf größerem Bildschirm höher)"
+  "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px oder fill – so hoch wie sein Platz im Panel (auf größerem Bildschirm höher)",
+  "Fill the screen": "Bildschirm füllen",
+  "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)": "Raster: Passt alles auf eine Seite, wachsen die Zeilen gleichmäßig bis zum unteren Bildschirmrand (größerer Bildschirm = größere Karten)"
 }, Hw = {
   "{n} lights": { one: "{n} light", other: "{n} lights" },
   "{n} cards": { one: "{n} card", other: "{n} cards" },
@@ -7783,13 +7787,13 @@ function pt(s) {
     if (e.hasAttribute?.("still")) return !1;
   return !0;
 }
-let er;
+let tr;
 function Kw(s) {
   qb = s;
 }
-function eh(s, e) {
-  er || (er = new CSSStyleSheet(), er.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }"));
-  const t = er, a = (n) => {
+function ah(s, e) {
+  tr || (tr = new CSSStyleSheet(), tr.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }"));
+  const t = tr, a = (n) => {
     const o = n.adoptedStyleSheets.includes(t);
     e && !o ? n.adoptedStyleSheets = [...n.adoptedStyleSheets, t] : !e && o && (n.adoptedStyleSheets = n.adoptedStyleSheets.filter((r) => r !== t));
   }, i = (n) => {
@@ -7807,44 +7811,44 @@ function eh(s, e) {
   };
   s instanceof Element && s.shadowRoot && i(s.shadowRoot), i(s);
 }
-let Wb = !0, th = 0;
+let Wb = !0, ih = 0;
 const Uw = 2500;
 function Vw(s) {
   Wb = s;
 }
 function Zw() {
-  th = performance.now();
+  ih = performance.now();
 }
 function Hs() {
   return Wb && !Gw();
 }
-function uc() {
-  return Hs() && th > 0 && performance.now() - th < Uw;
+function gc() {
+  return Hs() && ih > 0 && performance.now() - ih < Uw;
 }
 function ka(s) {
   for (let e = s; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e.localName === "glass-studio") return !0;
   return !1;
 }
 const Yw = "cubic-bezier(0.16, 1, 0.3, 1)", Jw = "cubic-bezier(0.34, 1.35, 0.64, 1)", Xw = (s) => s.offsetHeight > 0 && s.offsetHeight < 150;
-let tr = [];
-const ah = /* @__PURE__ */ new Map();
+let ar = [];
+const sh = /* @__PURE__ */ new Map();
 function Ib(s, e) {
-  return ah.set(s, e), () => ah.delete(s);
+  return sh.set(s, e), () => sh.delete(s);
 }
 function Qw(s, e) {
   for (let t = s; t; t = t instanceof ShadowRoot ? t.host : t.parentNode) if (t === e) return !0;
   return !1;
 }
-let zc = !1;
-function Ac(s, e = 0) {
+let Tc = !1;
+function Mc(s, e = 0) {
   if (!(!Hs() || !s.length)) {
     for (const t of s)
-      t.style.opacity = "0", tr.push({ el: t, delay: e });
-    zc || (zc = !0, requestAnimationFrame(() => {
-      zc = !1;
-      const t = tr.filter((r) => r.el.isConnected);
-      for (const r of tr) r.el.isConnected || r.el.style.removeProperty("opacity");
-      tr = [];
+      t.style.opacity = "0", ar.push({ el: t, delay: e });
+    Tc || (Tc = !0, requestAnimationFrame(() => {
+      Tc = !1;
+      const t = ar.filter((r) => r.el.isConnected);
+      for (const r of ar) r.el.isConnected || r.el.style.removeProperty("opacity");
+      ar = [];
       const a = new Map(t.map((r) => [r.el, r.el.getBoundingClientRect()]));
       t.sort((r, l) => {
         const c = a.get(r.el), d = a.get(l.el);
@@ -7861,7 +7865,7 @@ function Ac(s, e = 0) {
           { opacity: 1, transform: "none" }
         ];
         r.style.removeProperty("opacity"), r.animate(h, { duration: l ? 850 : 750, delay: d, easing: l ? Jw : Yw, fill: "backwards" });
-        for (const [p, m] of ah) Qw(p, r) && m(d);
+        for (const [p, m] of sh) Qw(p, r) && m(d);
       }
     }));
   }
@@ -7888,7 +7892,7 @@ const ue = { glass: "auto", mode: "tablet" }, Fb = [
   ["green", "#2c7a47"],
   ["slate", "#56677f"]
 ], ek = (s) => s ? Fb.find(([e]) => e === s)?.[1] ?? s : void 0;
-function Do(s, e) {
+function Eo(s, e) {
   return ue.accent && ue.accent_first ? ue.accent : s ?? ue.accent ?? e;
 }
 function Aa(s, e) {
@@ -7930,13 +7934,13 @@ function Je(s) {
   return kn;
 }
 const fe = { mode: "tablet" };
-function ih(s, e) {
+function nh(s, e) {
   fe.mode = s, fe.w = e?.w, fe.h = e?.h, window.dispatchEvent(new CustomEvent("glass-preview-mode", { detail: s }));
 }
-function sh(s) {
+function oh(s) {
   return fe.w && fe.h && s === fe.mode ? { w: fe.w, h: fe.h } : s === "desktop" ? { w: 1600, h: 900 } : s === "tablet" ? { w: 1280, h: 800 } : { w: 412, h: 915 };
 }
-const Tc = {
+const Cc = {
   // panels in glass, room cards and chips in the Apple Home material
   liquid: { glass: "liquid", tile_glass: "home", control_glass: "home" },
   frosted: { glass: "frosted", tile_glass: "home", control_glass: "home" },
@@ -7955,7 +7959,7 @@ const Tc = {
     sidebar: "home",
     sidebar_areas: { mobile: ["header", "top"] }
   }
-}, Fr = (s) => s && s in Tc ? Tc[s] : Tc.liquid, Gb = pi(`
+}, Fr = (s) => s && s in Cc ? Cc[s] : Cc.liquid, Gb = pi(`
     /* --glass-home-day (unset): the home panels' colour by day only – a dashboard or pop-up may warm
        it in its styles; by night --glass-home-surface (nightVars) takes over */
     --glass-room-bg: linear-gradient(rgba(246, 246, 248, 0.8), rgba(246, 246, 248, 0.8));
@@ -8812,7 +8816,7 @@ const Tc = {
       0 4px 14px var(--shadow, rgba(0, 0, 0, 0.15)),
       inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
   }
-`, mc = se`
+`, fc = se`
   /* first so that a running state animation (anim-*) takes precedence */
   .appear {
     animation: g-appear 0.45s cubic-bezier(0.2, 1.3, 0.4, 1) both;
@@ -8992,8 +8996,8 @@ const Zb = se`
       .grid-grip.on::after {
         opacity: 0.9;
       }
-`, nh = "glass-pages", oh = "glass-page-go", pl = /* @__PURE__ */ new WeakMap(), ak = { count: 1, current: 0, layout: "", indicators: 0 };
-function lt(s) {
+`, rh = "glass-pages", lh = "glass-page-go", pl = /* @__PURE__ */ new WeakMap(), ak = { count: 1, current: 0, layout: "", indicators: 0 };
+function ot(s) {
   let e = s;
   for (let t = 0; e && t < 40; t++) {
     if (e.localName === "glass-dashboard") return e;
@@ -9001,43 +9005,43 @@ function lt(s) {
   }
   return document;
 }
-const Fi = (s) => pl.get(s) ?? ak, rh = (s) => window.dispatchEvent(new CustomEvent(nh, { detail: s }));
+const Fi = (s) => pl.get(s) ?? ak, ch = (s) => window.dispatchEvent(new CustomEvent(rh, { detail: s }));
 function Um(s) {
   return Fi(s);
 }
-function ar(s, e, t, a = "") {
+function xn(s, e, t, a = "") {
   const i = Fi(s);
-  e === i.count && t === i.current && a === i.layout || (pl.set(s, { ...i, count: e, current: t, layout: a }), rh(s));
+  e === i.count && t === i.current && a === i.layout || (pl.set(s, { ...i, count: e, current: t, layout: a }), ch(s));
 }
-function no(s, e) {
+function oo(s, e) {
   const t = Fi(s);
   if (t.count < 2) return;
   const a = (e % t.count + t.count) % t.count;
-  window.dispatchEvent(new CustomEvent(oh, { detail: { scope: s, i: a } }));
+  window.dispatchEvent(new CustomEvent(lh, { detail: { scope: s, i: a } }));
 }
 function ik(s) {
-  no(s, Fi(s).current + 1);
+  oo(s, Fi(s).current + 1);
 }
 function Fu(s) {
   const e = (t) => s(t.detail);
-  return window.addEventListener(nh, e), () => window.removeEventListener(nh, e);
+  return window.addEventListener(rh, e), () => window.removeEventListener(rh, e);
 }
 function sk(s, e) {
   const t = (a) => {
     const i = a.detail;
     i.scope === s() && e(i.i);
   };
-  return window.addEventListener(oh, t), () => window.removeEventListener(oh, t);
+  return window.addEventListener(lh, t), () => window.removeEventListener(lh, t);
 }
 function nk(s) {
   const e = Fi(s);
-  pl.set(s, { ...e, indicators: e.indicators + 1 }), rh(s);
+  pl.set(s, { ...e, indicators: e.indicators + 1 }), ch(s);
   let t = !1;
   return () => {
     if (t) return;
     t = !0;
     const a = Fi(s);
-    pl.set(s, { ...a, indicators: Math.max(0, a.indicators - 1) }), rh(s);
+    pl.set(s, { ...a, indicators: Math.max(0, a.indicators - 1) }), ch(s);
   };
 }
 function ok(s) {
@@ -9082,7 +9086,7 @@ const rk = 132, Ct = 580, lk = -20, Hu = {
   "−": { w: 540, d: ["M 140 -300 L 400 -300"] },
   " ": { w: 260 }
 }, Vm = /* @__PURE__ */ new Map();
-function Eo(s) {
+function Lo(s) {
   return [...s].every((e) => e in Hu);
 }
 function Gu(s, e) {
@@ -9108,15 +9112,15 @@ function ck(s, e, t, a, i) {
     s.beginPath(), s.arc(l, c, d, 0, Math.PI * 2), s.fill();
   s.restore();
 }
-const gc = 8, oo = 1e20;
+const bc = 8, ro = 1e20;
 function Zm(s, e, t, a, i) {
   let n = 0;
-  a[0] = 0, i[0] = -oo, i[1] = oo;
+  a[0] = 0, i[0] = -ro, i[1] = ro;
   for (let o = 1; o < e; o++) {
     let r = (s[o] + o * o - (s[a[n]] + a[n] * a[n])) / (2 * o - 2 * a[n]);
     for (; r <= i[n]; )
       n--, r = (s[o] + o * o - (s[a[n]] + a[n] * a[n])) / (2 * o - 2 * a[n]);
-    n++, a[n] = o, i[n] = r, i[n + 1] = oo;
+    n++, a[n] = o, i[n] = r, i[n + 1] = ro;
   }
   n = 0;
   for (let o = 0; o < e; o++) {
@@ -9141,7 +9145,7 @@ function Jb(s, e, t) {
   const a = e * t, i = new Float64Array(a), n = new Float64Array(a);
   for (let r = 0; r < a; r++) {
     const l = s(r);
-    n[r] = l ? 0 : oo, i[r] = l ? oo : 0;
+    n[r] = l ? 0 : ro, i[r] = l ? ro : 0;
   }
   Ym(n, e, t), Ym(i, e, t);
   const o = new Float32Array(a);
@@ -9167,10 +9171,10 @@ function Jm(s, e) {
   return (e.lineHeight - (a + i)) / 2 + a;
 }
 const Ve = 3;
-function lh(s, e) {
-  const t = `${s}|${!!e.digits && Eo(s)}|${e.weight}|${e.family}|${e.size}|${e.lineHeight}`, a = Yi.get(t);
+function dh(s, e) {
+  const t = `${s}|${!!e.digits && Lo(s)}|${e.weight}|${e.family}|${e.size}|${e.lineHeight}`, a = Yi.get(t);
   if (a !== void 0) return a;
-  const i = `${e.weight} ${e.size}px ${e.family}`, n = !!e.digits && Eo(s), o = document.createElement("canvas"), r = o.getContext("2d", { willReadFrequently: !0 });
+  const i = `${e.weight} ${e.size}px ${e.family}`, n = !!e.digits && Lo(s), o = document.createElement("canvas"), r = o.getContext("2d", { willReadFrequently: !0 });
   r.font = i;
   const l = n ? Gu(s, e.size) : r.measureText(s).width, c = Math.ceil(e.size * 0.12 * Ve), d = Math.ceil(l * Ve) + 2 * c, h = Math.ceil(e.lineHeight * Ve) + 2 * c;
   o.width = d, o.height = h, r.scale(Ve, Ve), r.font = i, r.textBaseline = "alphabetic", r.fillStyle = "#fff", n ? ck(r, s, c / Ve, c / Ve + Jm(r, e), e.size) : r.fillText(s, c / Ve, c / Ve + Jm(r, e));
@@ -9195,7 +9199,7 @@ function lh(s, e) {
   return $;
 }
 function Qb(s, e, t) {
-  return !e.digits || !Eo(s) ? t.measureText(s).width : [...s].reduce((a, i) => a + Gu(i, e.size) + e.letterSpacing, 0);
+  return !e.digits || !Lo(s) ? t.measureText(s).width : [...s].reduce((a, i) => a + Gu(i, e.size) + e.letterSpacing, 0);
 }
 function Xm(s, e, t, a) {
   const i = Math.max(1, Math.round(a.size * 0.15 * Ve));
@@ -9210,10 +9214,10 @@ function Xm(s, e, t, a) {
   return n;
 }
 function e_(s, e, t) {
-  const a = (d) => (e.digits && Eo(d) ? Gu(d, e.size) : t.measureText(d).width) + e.letterSpacing, i = lh("0", e), n = i ? Xm(i, i, a("0"), e) : 1 / 0, o = [];
+  const a = (d) => (e.digits && Lo(d) ? Gu(d, e.size) : t.measureText(d).width) + e.letterSpacing, i = dh("0", e), n = i ? Xm(i, i, a("0"), e) : 1 / 0, o = [];
   let r = 0, l = null, c = 0;
   for (const d of s) {
-    const h = lh(d, e);
+    const h = dh(d, e);
     if (o.length) {
       let p = c;
       if (l && h && Number.isFinite(n)) {
@@ -9231,7 +9235,7 @@ function fs(s, e) {
     const t = e_(s, e, Ga).width;
     return Ga.font = `${e.weight} ${e.size}px ${e.family}`, t;
   }
-  return Qb(s, e, Ga) - (e.digits && Eo(s) ? e.letterSpacing : 0);
+  return Qb(s, e, Ga) - (e.digits && Lo(s) ? e.letterSpacing : 0);
 }
 const Qm = "Glass Rounded";
 let Ji = "idle";
@@ -9248,18 +9252,18 @@ function t_(s) {
     });
   }
 }
-const xn = /* @__PURE__ */ new Map();
+const $n = /* @__PURE__ */ new Map();
 function hk(s, e, t, a, i) {
-  const n = `${s}|${!!e.digits}|${!!e.optical}|${e.weight} ${dk(e)}|${e.letterSpacing}|${e.lineHeight}|${e.padX}|${e.padY}|${t}x${a}@${i}`, o = xn.get(n);
+  const n = `${s}|${!!e.digits}|${!!e.optical}|${e.weight} ${dk(e)}|${e.letterSpacing}|${e.lineHeight}|${e.padX}|${e.padY}|${t}x${a}@${i}`, o = $n.get(n);
   if (o) return o;
   Ga ??= document.createElement("canvas").getContext("2d");
   const r = Ga;
   r.font = `${e.weight} ${e.size}px ${e.family}`, r.letterSpacing = `${e.letterSpacing}px`;
-  const l = new Float32Array(t * a).fill(gc * 8);
+  const l = new Float32Array(t * a).fill(bc * 8);
   let c = 1;
   const d = [...s], h = e.optical ? e_(s, e, r) : void 0;
   for (let m = 0; m < d.length; m++) {
-    const g = lh(d[m], e);
+    const g = dh(d[m], e);
     if (!g) continue;
     c = Math.max(c, g.tube);
     const f = e.padX + (h ? h.xs[m] : Qb(d.slice(0, m).join(""), e, r)) - g.pad / Ve, _ = e.padY - g.pad / Ve, y = Math.max(0, Math.floor(f * i)), k = Math.min(t - 1, Math.ceil((f + g.w / Ve) * i)), S = Math.max(0, Math.floor(_ * i)), A = Math.min(a - 1, Math.ceil((_ + g.h / Ve) * i));
@@ -9276,11 +9280,11 @@ function hk(s, e, t, a, i) {
     }
   }
   const p = { field: l, tube: c };
-  for (xn.set(n, p); xn.size > 48; ) xn.delete(xn.keys().next().value);
+  for ($n.set(n, p); $n.size > 48; ) $n.delete($n.keys().next().value);
   return p;
 }
-const pk = (s) => Math.max(0, Math.min(255, Math.round(128 + s * 127 / gc)));
-function ch(s, e, t, a) {
+const pk = (s) => Math.max(0, Math.min(255, Math.round(128 + s * 127 / bc)));
+function hh(s, e, t, a) {
   if (!t || !a) return;
   const i = Math.min(window.devicePixelRatio || 1, 2), n = Math.max(2, Math.round(t * i)), o = Math.max(2, Math.round(a * i)), r = hk(s, e, n, o, i);
   return { field: r.field, w: n, h: o, scale: i, tube: r.tube, cap: e.size * 0.1 };
@@ -9288,7 +9292,7 @@ function ch(s, e, t, a) {
 function uk(s, e, t) {
   if (s.h !== t) return;
   if (s.w === e) return s;
-  const a = new Float32Array(e * t).fill(gc * 8), i = Math.min(e, s.w);
+  const a = new Float32Array(e * t).fill(bc * 8), i = Math.min(e, s.w);
   for (let n = 0; n < t; n++) a.set(s.field.subarray(n * s.w, n * s.w + i), n * e);
   return { ...s, field: a, w: e };
 }
@@ -9365,7 +9369,7 @@ function tg(s, e, t, a, i) {
   }
   return { ...e, field: m, tube: Math.max(s.tube, e.tube) };
 }
-const dh = {
+const ph = {
   edgeIntensity: 0.06,
   rimIntensity: 0.06,
   baseIntensity: 0,
@@ -9470,7 +9474,7 @@ vec4 bg(vec2 uv) {
 // the shape's distance (screen px, − inside)
 float shapeSd(vec2 uv) {
   vec4 t = texture2D(u_shape, uv);
-  return (t.r - 0.502) * (255.0 / 127.0) * ${gc.toFixed(1)} * u_k;
+  return (t.r - 0.502) * (255.0 / 127.0) * ${bc.toFixed(1)} * u_k;
 }
 
 // what the glass's edge mirrors: a room's light – brighter above (a ceiling, windows top left and
@@ -9698,7 +9702,7 @@ function ag() {
   const s = Uu(document, "hui-view-background");
   return s ? Ku(s) : void 0;
 }
-function ro(s) {
+function lo(s) {
   for (let e = s; e; e = e instanceof ShadowRoot ? e.host : e.parentNode)
     if (e instanceof HTMLElement && e.classList.contains("pv-frame")) return e.classList.contains("bg") ? Ku(e) : ag();
   return ag();
@@ -9708,33 +9712,33 @@ let i_ = !1;
 function sg(s) {
   i_ = s;
 }
-function hh(s, e = !1) {
+function uh(s, e = !1) {
   const t = performance.now(), a = ig.get(s);
   if (i_ && a && t - a.at < 500) return a;
   const i = { r: s.getBoundingClientRect(), fit: e ? getComputedStyle(s).objectFit : void 0, at: t };
   return ig.set(s, i), i;
 }
 function s_(s) {
-  ph.set(s, (ph.get(s) ?? 0) + 1);
+  mh.set(s, (mh.get(s) ?? 0) + 1);
 }
-const ph = /* @__PURE__ */ new WeakMap(), ng = /* @__PURE__ */ new WeakMap();
+const mh = /* @__PURE__ */ new WeakMap(), ng = /* @__PURE__ */ new WeakMap();
 let og = 0;
 const bk = (s) => ng.get(s) ?? (ng.set(s, ++og), og);
 function Ku(s) {
   if (s instanceof HTMLCanvasElement) {
     if (!s.width || !s.height) return;
-    const { r: f } = hh(s);
+    const { r: f } = uh(s);
     return f.width ? { url: "", video: s, rect: { x: f.x, y: f.y, w: f.width, h: f.height } } : void 0;
   }
   if (s instanceof HTMLVideoElement) {
-    const { r: f, fit: _ } = hh(s, !0), y = s.videoWidth, k = s.videoHeight;
+    const { r: f, fit: _ } = uh(s, !0), y = s.videoWidth, k = s.videoHeight;
     if (!y || !k || !f.width) return;
     const S = _ === "contain" ? Math.min(f.width / y, f.height / k) : _ === "fill" ? 0 : Math.max(f.width / y, f.height / k), A = S ? y * S : f.width, w = S ? k * S : f.height;
     return { url: "", video: s, rect: { x: f.x + (f.width - A) / 2, y: f.y + (f.height - w) / 2, w: A, h: w } };
   }
   const e = getComputedStyle(s), t = e.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
   if (!t) return;
-  const a = s.getBoundingClientRect(), i = Lo.get(t[1])?.img;
+  const a = s.getBoundingClientRect(), i = Ro.get(t[1])?.img;
   if (!i || !i.naturalWidth) return { url: t[1], rect: { x: a.x, y: a.y, w: a.width, h: a.height } };
   const n = i.naturalWidth, o = i.naturalHeight;
   let r = n, l = o;
@@ -9746,19 +9750,19 @@ function Ku(s) {
   const [d, h] = e.backgroundPosition.split(" ").map((f) => f.endsWith("%") ? parseFloat(f) / 100 : NaN), p = a.x + (Number.isNaN(d) ? 0.5 : d) * (a.width - r), m = a.y + (Number.isNaN(h) ? 0.5 : h) * (a.height - l), g = e.filter && e.filter !== "none" && !s.dataset?.lgOwnFilter ? e.filter : void 0;
   return { url: t[1], rect: { x: p, y: m, w: r, h: l }, filter: g };
 }
-let Mc = null;
+let Pc = null;
 function Uu(s, e) {
-  if (Mc?.isConnected) return Mc;
+  if (Pc?.isConnected) return Pc;
   const t = [s];
   for (; t.length; ) {
     const a = t.pop(), i = a.querySelector(e);
-    if (i) return Mc = i;
+    if (i) return Pc = i;
     a.querySelectorAll("*").forEach((n) => n.shadowRoot && t.push(n.shadowRoot));
   }
   return null;
 }
-const Lo = /* @__PURE__ */ new Map(), rg = /* @__PURE__ */ new Map();
-function uh(s, e) {
+const Ro = /* @__PURE__ */ new Map(), rg = /* @__PURE__ */ new Map();
+function gh(s, e) {
   const t = `${s.src}|${e ?? ""}`;
   let a = rg.get(t);
   if (!a) {
@@ -9770,20 +9774,20 @@ function uh(s, e) {
   return a;
 }
 function n_(s) {
-  let e = Lo.get(s);
+  let e = Ro.get(s);
   if (!e) {
     const t = new Image();
     t.crossOrigin = "anonymous";
     const a = new Promise((i, n) => {
       t.onload = () => i(), t.onerror = n;
     });
-    t.src = s, e = { img: t, ready: a }, Lo.set(s, e);
+    t.src = s, e = { img: t, ready: a }, Ro.set(s, e);
   }
   return e;
 }
 const sr = /* @__PURE__ */ new Map();
 function _k(s, e) {
-  const t = ro(s);
+  const t = lo(s);
   if (!t) return;
   const a = `${t.url}|${t.filter ?? ""}`, i = sr.get(a);
   if (i) return { url: i, rect: t.rect };
@@ -9840,7 +9844,7 @@ class yk {
       const g = m.getContext("2d"), f = [d > 0.3 ? `blur(${d}px)` : "", i ?? ""].join(" ").trim();
       f && (g.filter = f), g.drawImage(e, 0, 0, l, c);
       const _ = n.createTexture();
-      if (n.bindTexture(n.TEXTURE_2D, _), n.pixelStorei(n.UNPACK_FLIP_Y_WEBGL, !1), n.texImage2D(n.TEXTURE_2D, 0, n.RGBA, n.RGBA, n.UNSIGNED_BYTE, m), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MIN_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MAG_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_S, n.CLAMP_TO_EDGE), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_T, n.CLAMP_TO_EDGE), p = { tex: _, thumb: uh(e, i) }, this.texs.set(h, p), this.texs.size > 40) {
+      if (n.bindTexture(n.TEXTURE_2D, _), n.pixelStorei(n.UNPACK_FLIP_Y_WEBGL, !1), n.texImage2D(n.TEXTURE_2D, 0, n.RGBA, n.RGBA, n.UNSIGNED_BYTE, m), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MIN_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_MAG_FILTER, n.LINEAR), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_S, n.CLAMP_TO_EDGE), n.texParameteri(n.TEXTURE_2D, n.TEXTURE_WRAP_T, n.CLAMP_TO_EDGE), p = { tex: _, thumb: gh(e, i) }, this.texs.set(h, p), this.texs.size > 40) {
         const [y, k] = this.texs.entries().next().value;
         n.deleteTexture(k.tex), this.texs.delete(y);
       }
@@ -9848,7 +9852,7 @@ class yk {
     n.bindTexture(n.TEXTURE_2D, p.tex), this.thumb = p.thumb;
   }
   frame(e, t, a) {
-    const i = this.gl, n = e instanceof HTMLVideoElement, o = n ? e.videoWidth : e.width, r = n ? e.videoHeight : e.height, l = Math.min(!n && a <= 0 ? 1024 : 160, o), c = Math.max(1, Math.round(l * r / Math.max(1, o))), d = Math.round(a * l / Math.max(1, t) * 2) / 2, h = n ? `${e.currentTime}|${o}` : `canvas${bk(e)}.${ph.get(e) ?? 0}|${o}x${r}|${d}`;
+    const i = this.gl, n = e instanceof HTMLVideoElement, o = n ? e.videoWidth : e.width, r = n ? e.videoHeight : e.height, l = Math.min(!n && a <= 0 ? 1024 : 160, o), c = Math.max(1, Math.round(l * r / Math.max(1, o))), d = Math.round(a * l / Math.max(1, t) * 2) / 2, h = n ? `${e.currentTime}|${o}` : `canvas${bk(e)}.${mh.get(e) ?? 0}|${o}x${r}|${d}`;
     if (!n) {
       const p = this.ctex.get(h);
       if (p)
@@ -9935,11 +9939,11 @@ class yk {
   }
   /** Contrast only (no glass), for transparent panels such as the date header. */
   legibility(e, t = 1) {
-    const a = ro(e);
+    const a = lo(e);
     if (!a) return;
-    const i = Lo.get(a.url);
+    const i = Ro.get(a.url);
     if (!i?.img.naturalWidth) return;
-    this.thumb = uh(i.img);
+    this.thumb = gh(i.img);
     const n = e.getBoundingClientRect();
     if (!n.width || !n.height) return;
     const o = this.thumb, r = Math.max(0, Math.floor((n.left - a.rect.x) / a.rect.w * 48)), l = Math.min(47, Math.ceil((n.right - a.rect.x) / a.rect.w * 48)), c = Math.max(0, Math.floor((n.top - a.rect.y) / a.rect.h * 48)), d = Math.min(47, Math.ceil((n.bottom - a.rect.y) / a.rect.h * 48));
@@ -9958,14 +9962,14 @@ class yk {
   render(e, t, a, i) {
     if (!this.ok) return !1;
     i && i === Yt() && (i = void 0);
-    const n = i ? Ku(i) : ro(e);
+    const n = i ? Ku(i) : lo(e);
     if (!n) return !1;
     const o = n.video ? void 0 : n_(n.url);
     if (o && (!o.img.complete || !o.img.naturalWidth))
       return o.ready.then(() => Qa()).catch(() => {
       }), !1;
     if (n.video instanceof HTMLVideoElement && n.video.readyState < 2) return !1;
-    const r = this.gl, l = n.video ? hh(e).r : e.getBoundingClientRect();
+    const r = this.gl, l = n.video ? uh(e).r : e.getBoundingClientRect();
     if (!l.width || !l.height) return !1;
     const c = n.video ? 1 : e.offsetWidth ? l.width / e.offsetWidth : 1, d = Math.min(window.devicePixelRatio || 1, 2), h = Math.round(l.width * d), p = Math.round(l.height * d);
     if (n.video) {
@@ -9974,9 +9978,9 @@ class yk {
     let m;
     const g = this.styled.get(e);
     n.video instanceof HTMLVideoElement && g && performance.now() - g.at < 500 ? m = g.shade : (m = this.contrast(e, this.edgeLight(e, l, n.rect) ?? 0, a.contrast), this.styled.set(e, { at: performance.now(), shade: m })), this.canvas.width < h && (this.canvas.width = h), this.canvas.height < p && (this.canvas.height = p), r.viewport(0, 0, h, p), r.clearColor(0, 0, 0, 0), r.clear(r.COLOR_BUFFER_BIT), r.uniform1i(this.loc.u_bg, 0), r.uniform2f(this.loc.u_size, l.width, l.height), r.uniform2f(this.loc.u_origin, l.x, l.y), r.uniform4f(this.loc.u_bgRect, n.rect.x, n.rect.y, n.rect.w, n.rect.h);
-    const f = (A, w) => r.uniform1f(this.loc[A], w), _ = i ? ro(e)?.rect.w : void 0, y = _ ? _ / n.rect.w : 1;
+    const f = (A, w) => r.uniform1f(this.loc[A], w), _ = i ? lo(e)?.rect.w : void 0, y = _ ? _ / n.rect.w : 1;
     f("u_radius", a.radius * c), f("u_edgeI", a.edgeIntensity * y), f("u_rimI", a.rimIntensity * y), f("u_baseI", a.baseIntensity * y), f("u_edgeD", a.edgeDistance), f("u_rimD", a.rimDistance), f("u_baseD", a.baseDistance), f("u_corner", a.cornerBoost * y), f("u_ripple", a.ripple), f("u_lens", a.lens ?? 1), f("u_tint", a.tint), f("u_disp", a.dispersion * (i && i !== Yt() ? 0.3 : 1)), f("u_spec", a.specular), f("u_rimL", a.rimLight), f("u_rimW", a.rimWidth * c), f("u_dark", a.dark), f("u_sq", a.squircle), f("u_grey", a.grey), f("u_bright", a.bright), f("u_shL", a.shapeLeft * c), r.uniform4f(this.loc.u_neck, a.shapeRight * c, a.neckLeft, a.neckRight, a.neckK * c), r.uniform1f(this.loc.u_neckKR, (a.neckKRight || a.neckK) * c), r.uniform4f(this.loc.u_blob, a.blobX * c, a.blobY * c, a.blobR * c, a.blobK * c), f("u_shade", m), f("u_tintA", a.tintA ?? 0), r.uniform3f(this.loc.u_tintC, (a.tintR ?? 255) / 255, (a.tintG ?? 255) / 255, (a.tintB ?? 255) / 255), f("u_px", 1 / d);
-    const k = mh.get(e);
+    const k = fh.get(e);
     if (f("u_useShape", k ? 1 : 0), r.uniform1i(this.loc.u_shape, 1), k) {
       r.activeTexture(r.TEXTURE1);
       const A = this.shapeTex.get(e);
@@ -9991,15 +9995,15 @@ class yk {
     return S.clearRect(0, 0, h, p), S.drawImage(this.canvas, 0, this.canvas.height - p, h, p, 0, 0, h, p), !0;
   }
 }
-const mh = /* @__PURE__ */ new WeakMap();
+const fh = /* @__PURE__ */ new WeakMap();
 function Gr(s, e) {
-  e ? mh.set(s, e) : mh.delete(s);
+  e ? fh.set(s, e) : fh.delete(s);
 }
-let Cc;
-function Pc() {
-  return Cc ??= new yk(), Cc.ok ? Cc : void 0;
+let Dc;
+function Ec() {
+  return Dc ??= new yk(), Dc.ok ? Dc : void 0;
 }
-const gh = (() => {
+const bh = (() => {
   try {
     return !!document.createElement("canvas").getContext("webgl");
   } catch {
@@ -10007,11 +10011,11 @@ const gh = (() => {
   }
 })();
 function vk(s, e, t = 0) {
-  const a = ro(s);
+  const a = lo(s);
   if (!a || a.video) return;
-  const i = Lo.get(a.url);
+  const i = Ro.get(a.url);
   if (!i?.img.naturalWidth) return;
-  const n = uh(i.img, a.filter), o = s.getBoundingClientRect();
+  const n = gh(i.img, a.filter), o = s.getBoundingClientRect();
   if (!o.width || !o.height || !a.rect.w || !a.rect.h) return;
   const r = { left: o.left - t, right: o.right + t, top: o.top - t, bottom: o.bottom + t }, l = Math.max(0, Math.floor((r.left - a.rect.x) / a.rect.w * 48)), c = Math.min(47, Math.ceil((r.right - a.rect.x) / a.rect.w * 48)), d = Math.max(0, Math.floor((r.top - a.rect.y) / a.rect.h * 48)), h = Math.min(47, Math.ceil((r.bottom - a.rect.y) / a.rect.h * 48));
   let p = 0, m = 0;
@@ -10022,26 +10026,26 @@ function vk(s, e, t = 0) {
     }
   return m ? p / (m * 255) : void 0;
 }
-const Zn = /* @__PURE__ */ new Set();
-let Dc = 0, fh = !1;
+const Yn = /* @__PURE__ */ new Set();
+let Lc = 0, _h = !1;
 function o_() {
-  Dc || (Dc = requestAnimationFrame(() => {
-    Dc = 0;
-    const s = !fh;
-    fh = !1, Zn.forEach((e) => e(s));
+  Lc || (Lc = requestAnimationFrame(() => {
+    Lc = 0;
+    const s = !_h;
+    _h = !1, Yn.forEach((e) => e(s));
   }));
 }
 function Qa() {
-  fh = !0, o_();
+  _h = !0, o_();
 }
 const lg = () => o_();
-function bh(s) {
-  return Zn.size || (window.addEventListener("resize", Qa, { passive: !0 }), window.addEventListener("scroll", lg, { passive: !0, capture: !0 })), Zn.add(s), () => {
-    Zn.delete(s), Zn.size || (window.removeEventListener("resize", Qa), window.removeEventListener("scroll", lg, { capture: !0 }));
+function yh(s) {
+  return Yn.size || (window.addEventListener("resize", Qa, { passive: !0 }), window.addEventListener("scroll", lg, { passive: !0, capture: !0 })), Yn.add(s), () => {
+    Yn.delete(s), Yn.size || (window.removeEventListener("resize", Qa), window.removeEventListener("scroll", lg, { capture: !0 }));
   };
 }
 let wk = 0;
-const Ec = (() => {
+const Rc = (() => {
   try {
     return CSS.supports("backdrop-filter", "url(#a)") && /Chrome\/\d+/.test(navigator.userAgent);
   } catch {
@@ -10086,21 +10090,21 @@ function Sk(s) {
   return [i, n, o, t[3] ?? 1];
 }
 const Gs = /* @__PURE__ */ new Set();
-let _h = 0;
+let vh = 0;
 function dg(s) {
-  Gs.add(s), _h ||= requestAnimationFrame(r_);
+  Gs.add(s), vh ||= requestAnimationFrame(r_);
 }
 function r_() {
-  _h = 0;
+  vh = 0;
   const s = performance.now();
   for (const e of Gs)
     if (Gs.delete(e), e(), performance.now() - s > 6) break;
-  Gs.size && (_h = requestAnimationFrame(r_));
+  Gs.size && (vh = requestAnimationFrame(r_));
 }
 const As = class As {
   constructor(e, t = ".surface", a, i, n, o) {
     this.host = e, this.selector = t, this.strength = a, this.legibilitySelector = i, this.under = n, this.when = o, this.lenses = /* @__PURE__ */ new Map(), this.canvases = /* @__PURE__ */ new Map(), this.frames = !1, this.onlyResized = !1, this.failed = /* @__PURE__ */ new WeakMap(), this.pcache = /* @__PURE__ */ new WeakMap(), this.renderGl = (r = !1) => {
-      const l = Pc();
+      const l = Ec();
       if (!l) return;
       const c = performance.now();
       for (const [d, h] of this.canvases) {
@@ -10138,9 +10142,9 @@ const As = class As {
   }
   get active() {
     if (xk(this.host) || this.when && !this.when()) return !1;
-    if (this.under) return gh || Ec;
+    if (this.under) return bh || Rc;
     const e = this.host.getAttribute("glass"), t = !this.host.hasAttribute("nested") || this.host.hasAttribute("own-tile"), a = e === "liquid" || e === "dark-liquid" || e === "home" && !this.host.hasAttribute("nested") || !!this.legibilitySelector && e === "none";
-    return (gh || Ec) && a && t;
+    return (bh || Rc) && a && t;
   }
   /** Light glass: its own surface, on the wallpaper (not a bar over a photo). */
   get light() {
@@ -10158,11 +10162,11 @@ const As = class As {
       this.teardown();
       return;
     }
-    if (Pc()) {
+    if (Ec()) {
       this.updateGl(e);
       return;
     }
-    if (!Ec) return;
+    if (!Rc) return;
     const t = new Set(e.querySelectorAll(this.selector));
     for (const a of [...this.lenses.keys()])
       t.has(a) || (this.ro?.unobserve(a), a.style.removeProperty("backdrop-filter"), this.lenses.delete(a));
@@ -10183,8 +10187,8 @@ const As = class As {
   /* ── WebGL path ─────────────────────────────────────────────────────────── */
   /** Shader parameters: defaults, overridable per dashboard / theme via --glass-liquid-* vars. */
   params(e) {
-    const t = getComputedStyle(e), a = { radius: parseFloat(getComputedStyle(e).borderTopLeftRadius) || 24, ...dh };
-    for (const r of Object.keys(dh)) {
+    const t = getComputedStyle(e), a = { radius: parseFloat(getComputedStyle(e).borderTopLeftRadius) || 24, ...ph };
+    for (const r of Object.keys(ph)) {
       const l = parseFloat(t.getPropertyValue(`--glass-liquid-${r.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}`));
       Number.isNaN(l) || (a[r] = l);
     }
@@ -10207,7 +10211,7 @@ const As = class As {
   /** Only these parts' glass drawn anew (a dragged block and its neighbours, each frame) – not
    *  every part of the card. */
   renderOnly(e) {
-    const t = Pc();
+    const t = Ec();
     if (!t) return;
     const a = performance.now();
     for (const i of e) {
@@ -10237,7 +10241,7 @@ const As = class As {
         o.position === "static" && (i.style.position = "relative"), o.isolation !== "isolate" && (i.style.isolation = "isolate"), n = document.createElement("canvas"), n.className = "lg", n.setAttribute("aria-hidden", "true"), i.prepend(n), this.canvases.set(i, n), this.ro.observe(i);
       }
     }
-    if (this.unregister ??= bh(this.renderGl), a) {
+    if (this.unregister ??= yh(this.renderGl), a) {
       dg(this.renderGl), clearTimeout(this.settle), this.settle = window.setTimeout(() => dg(this.renderGl), 600);
       return;
     }
@@ -10247,7 +10251,7 @@ const As = class As {
     this.teardown();
     const t = new Set(e.querySelectorAll(this.selector));
     for (const a of this.fakes) t.has(a) || this.clearFake(a);
-    this.fakes = t, this.unregisterFake ??= bh(this.placeFake), this.placeFake(), clearTimeout(this.settle), this.settle = window.setTimeout(this.placeFake, 600);
+    this.fakes = t, this.unregisterFake ??= yh(this.placeFake), this.placeFake(), clearTimeout(this.settle), this.settle = window.setTimeout(this.placeFake, 600);
   }
   clearFake(e) {
     e.classList.remove("fake-on");
@@ -10286,7 +10290,7 @@ const As = class As {
 };
 As.connected = /* @__PURE__ */ new Set();
 let oe = As;
-const yh = {
+const wh = {
   red: "#ff5f57",
   // macOS window controls (traffic lights)
   orange: "#ff9f0a",
@@ -10314,14 +10318,14 @@ const yh = {
   "blue-grey": "#7d8ea3",
   "light-grey": "#d1d1d6",
   "dark-grey": "#48484a"
-}, Ka = yh, zk = /* @__PURE__ */ new Set(["none", "state", ""]);
+}, Ka = wh, zk = /* @__PURE__ */ new Set(["none", "state", ""]);
 function Z(s) {
   if (!s) return;
   const e = s.trim().toLowerCase();
   if (!zk.has(e))
-    return e === "accent" ? "var(--glass-accent, var(--accent-color))" : e === "primary" ? "var(--primary-color)" : e === "auto" ? "var(--g-text)" : yh[e] ? `var(--glass-color-${e}, ${yh[e]})` : s;
+    return e === "accent" ? "var(--glass-accent, var(--accent-color))" : e === "primary" ? "var(--primary-color)" : e === "auto" ? "var(--g-text)" : wh[e] ? `var(--glass-color-${e}, ${wh[e]})` : s;
 }
-function ot(s, e = 68) {
+function rt(s, e = 68) {
   const t = Z(s);
   return t ? `color-mix(in srgb, ${t} ${e}%, transparent)` : void 0;
 }
@@ -10339,7 +10343,7 @@ function Tk(s, e, t) {
   const o = document.createElement("link");
   o.rel = "stylesheet", o.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(a).replace(/%20/g, "+")}:ital,wght@${t ? 1 : 0},${i}&display=swap`, document.head.appendChild(o);
 }
-const vh = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" ? `${s}px` : s;
+const kh = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" ? `${s}px` : s;
 function Mk(s) {
   if (!s) return "";
   let e = "";
@@ -10348,7 +10352,7 @@ function Mk(s) {
     const i = (n, o) => {
       o !== void 0 && o !== "" && (e += `--gt-${t}-${n}:${o};`);
     };
-    a.font && (Tk(a.font, a.weight, a.style === "italic"), i("font", `"${a.font.replace(/"/g, "")}", var(--g-font)`)), i("size", vh(a.size)), i("weight", a.weight !== void 0 ? String(a.weight) : void 0), i("style", a.style), i("color", Z(a.color)), i("spacing", vh(a.spacing));
+    a.font && (Tk(a.font, a.weight, a.style === "italic"), i("font", `"${a.font.replace(/"/g, "")}", var(--g-font)`)), i("size", kh(a.size)), i("weight", a.weight !== void 0 ? String(a.weight) : void 0), i("style", a.style), i("color", Z(a.color)), i("spacing", kh(a.spacing));
   }
   return e;
 }
@@ -10359,7 +10363,7 @@ function Ck(s) {
     if (!a || typeof a != "object") continue;
     const i = Z(a.color);
     i && (e += `--gi-${t}-color:${i};`);
-    const n = vh(a.size);
+    const n = kh(a.size);
     n && (e += `--gi-${t}-size:${n};`);
   }
   return e;
@@ -10391,7 +10395,7 @@ function Dk(s, e, t) {
     }
   return a;
 }
-const Lc = (s) => {
+const Nc = (s) => {
   const e = s.match(/rgba?\(([^)]+)\)/) ?? s.match(/color\(srgb ([^)]+)\)/);
   if (!e) return;
   const t = e[1].split(/[\s,/]+/).filter(Boolean).map(Number);
@@ -10401,10 +10405,10 @@ function c_(s, e = 0) {
   if (e > 40) return [240, 240, 242];
   const t = getComputedStyle(s);
   if (s.classList.contains("lg-on") || s.classList.contains("liq") || /\bmat-(dark-)?liquid/.test(s.className)) {
-    const c = parseFloat(t.getPropertyValue("--glass-liquid-dark")) > 0.5 || s.classList.contains("ldark") || /mat-dark/.test(s.className) ? [34, 36, 44] : [236, 236, 240], d = t.getPropertyValue("--mat-tinted").trim() === "1" ? Lc(t.getPropertyValue("--mat-tint")) : void 0;
+    const c = parseFloat(t.getPropertyValue("--glass-liquid-dark")) > 0.5 || s.classList.contains("ldark") || /mat-dark/.test(s.className) ? [34, 36, 44] : [236, 236, 240], d = t.getPropertyValue("--mat-tinted").trim() === "1" ? Nc(t.getPropertyValue("--mat-tint")) : void 0;
     return d ? c.map((h, p) => h * (1 - d[3]) + d[p] * d[3]) : c;
   }
-  const a = Lc(t.backgroundColor), i = t.backgroundImage !== "none" ? [...t.backgroundImage.matchAll(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g)].map((l) => Lc(l[0])).find((l) => l && l[3] > 0.05) : void 0, n = a && a[3] > 0.05 ? a : i, o = Ek(s);
+  const a = Nc(t.backgroundColor), i = t.backgroundImage !== "none" ? [...t.backgroundImage.matchAll(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g)].map((l) => Nc(l[0])).find((l) => l && l[3] > 0.05) : void 0, n = a && a[3] > 0.05 ? a : i, o = Ek(s);
   if (n && n[3] >= 0.97) return [n[0], n[1], n[2]];
   const r = o ? c_(o, e + 1) : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-dark-now") || "0") > 0.5 ? [20, 20, 24] : [236, 236, 240];
   return n ? r.map((l, c) => l * (1 - n[3]) + n[c] * n[3]) : r;
@@ -10425,15 +10429,15 @@ function Rk(s, e) {
   for (const i of t) a.has(i) || i.style.removeProperty("color");
   ug.set(s, a);
 }
-const Ro = (s) => !!s && typeof s == "object" && !Array.isArray(s);
+const No = (s) => !!s && typeof s == "object" && !Array.isArray(s);
 function d_(s, e) {
   const t = { ...s };
-  for (const [a, i] of Object.entries(e)) t[a] = Ro(i) && Ro(s[a]) ? d_(s[a], i) : i;
+  for (const [a, i] of Object.entries(e)) t[a] = No(i) && No(s[a]) ? d_(s[a], i) : i;
   return t;
 }
-function lo(s, e) {
+function co(s, e) {
   const { dark: t, ...a } = s ?? {};
-  if (!e || !Ro(t)) return a;
+  if (!e || !No(t)) return a;
   const { appearance: i, ...n } = t;
   return d_(a, n);
 }
@@ -10442,7 +10446,7 @@ function h_(s, e) {
   for (const a of /* @__PURE__ */ new Set([...Object.keys(s), ...Object.keys(e)])) {
     if (a === "dark") continue;
     const i = s[a], n = e[a];
-    if (Ro(i) && Ro(n)) {
+    if (No(i) && No(n)) {
       const o = h_(i, n);
       o && (t[a] = o);
     } else JSON.stringify(i) !== JSON.stringify(n) && n !== void 0 && (t[a] = n);
@@ -10459,16 +10463,16 @@ const X = [
   ["flat", "No blur"],
   ["home", "Home (light grey)"],
   ["none", "None"]
-], un = "radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%)", pe = (s, e = 55) => s ? `--mat-tint:${ot(s, e)};--mat-tinted:1;--mat-sheen:${un}` : "";
+], un = "radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%)", pe = (s, e = 55) => s ? `--mat-tint:${rt(s, e)};--mat-tinted:1;--mat-sheen:${un}` : "";
 function Te(s, e) {
   return !s || s === "liquid-gl" ? { cls: "liq", style: s ? pe(e) : "" } : s === "dark-liquid-gl" ? { cls: "liq ldark", style: pe(e) } : { cls: `own mat-${s}`, style: pe(e) };
 }
-const wh = /* @__PURE__ */ new WeakMap();
+const xh = /* @__PURE__ */ new WeakMap();
 function ce(s, e, t) {
   if (!s || !e || !/\b(mat|liq|own)\b/.test(s.cls)) return s;
-  let a = wh.get(e);
-  a || wh.set(e, a = /* @__PURE__ */ new Set()), a.add(t);
-  const i = e[`${t}_active_color`], n = typeof i == "string" ? ot(i, 70) : void 0;
+  let a = xh.get(e);
+  a || xh.set(e, a = /* @__PURE__ */ new Set()), a.add(t);
+  const i = e[`${t}_active_color`], n = typeof i == "string" ? rt(i, 70) : void 0;
   return n ? { ...s, style: `${s.style};--mat-active-tint:${n}` } : s;
 }
 const ze = se`
@@ -10598,8 +10602,8 @@ const ze = se`
     background: var(--mat-sheen, linear-gradient(transparent, transparent)), linear-gradient(var(--mat-tint, transparent), var(--mat-tint, transparent));
     box-shadow: none;
   }
-`, kh = ["top", "switches", "buttons", "pills", "selects", "counters", "charts", "meters", "cards"], Nk = ["order", "gap", "padding", "align", "justify", "tile_glass", "tile_tint", "control_glass", "control_tint"], Rc = (s) => s == null || s === "" ? void 0 : typeof s == "number" || /^\d*\.?\d+$/.test(String(s).trim()) ? `${String(s).trim()}px` : String(s);
-function fc(s) {
+`, $h = ["top", "switches", "buttons", "pills", "selects", "counters", "charts", "meters", "cards"], Nk = ["order", "gap", "padding", "align", "justify", "tile_glass", "tile_tint", "control_glass", "control_tint"], Oc = (s) => s == null || s === "" ? void 0 : typeof s == "number" || /^\d*\.?\d+$/.test(String(s).trim()) ? `${String(s).trim()}px` : String(s);
+function _c(s) {
   if (!s || typeof s != "object") return;
   const e = s.color;
   let t;
@@ -10610,19 +10614,19 @@ function fc(s) {
 function Ok(s) {
   return { liquid: "liquid", "dark-liquid": "dark-liquid", frosted: "frosted", light: "frosted", flat: "flat", solid: "dark", home: "home", none: "none" }[s] ?? "liquid";
 }
-function bc(s, e = "") {
+function yc(s, e = "") {
   const t = (o) => s?.[e + o], a = t("glass"), i = t("glass_tint"), n = {
     left: t("side") === "left" || void 0,
     glass: a || void 0,
-    tint: fc(i) ? i : void 0,
+    tint: _c(i) ? i : void 0,
     header: t("header") === !1 ? !1 : void 0,
     closeButton: t("close_button") === !1 ? !1 : void 0,
     headerSticky: t("header_sticky") === !1 ? !1 : void 0,
-    width: Rc(t("width")),
+    width: Oc(t("width")),
     height: t("height") === "auto" ? "auto" : void 0,
     position: ["top", "center", "bottom"].find((o) => o === t("position")),
-    inset: Rc(t("inset")),
-    radius: Rc(t("radius")),
+    inset: Oc(t("inset")),
+    radius: Oc(t("radius")),
     phoneMode: ["side", "full"].find((o) => o === t("phone")),
     scrim: ["blur", "none"].find((o) => o === t("scrim")),
     closeOutside: t("close_outside") === !1 ? !1 : void 0,
@@ -10632,7 +10636,7 @@ function bc(s, e = "") {
   for (const o of Object.keys(n)) n[o] === void 0 && delete n[o];
   return n;
 }
-function xh(s) {
+function Sh(s) {
   const e = s?.sidebar, t = (e && typeof e == "object" ? e.id : void 0) ?? s?.panel_id ?? (s?.type === "custom:glass-popup" ? s.hash : void 0);
   return t ? String(t).replace(/^#/, "") : void 0;
 }
@@ -10652,7 +10656,7 @@ function Bk(s) {
     "justify-content": a && a !== "start" ? a === "end" ? "flex-end" : a : void 0
   };
   for (const [n, o] of [["tile_tint", "tile"], ["control_tint", "control"]]) {
-    const r = fc(s[n]);
+    const r = _c(s[n]);
     i[`--glass-${o}-tint`] = r?.rgb, i[`--glass-${o}-tint-a`] = r ? String(r.a) : void 0;
   }
   return i;
@@ -10672,7 +10676,7 @@ function u_(s) {
 }
 const qk = [
   // the dashboard's liquid glass settings (the shader reads them from the element it draws)
-  ...Object.keys(dh).map((s) => `--glass-liquid-${s.replace(/[A-Z]/g, (e) => "-" + e.toLowerCase())}`),
+  ...Object.keys(ph).map((s) => `--glass-liquid-${s.replace(/[A-Z]/g, (e) => "-" + e.toLowerCase())}`),
   "--glass-corner-shape",
   // the dashboard's accent (the dock's active item): charts, rings and switches in the panel
   "--glass-accent",
@@ -10684,7 +10688,7 @@ const qk = [
   "--mat-home-bg",
   "--glass-blur-scale",
   "--glass-font"
-], mg = 600, Vl = class Vl extends Xe {
+], mg = 600, Yl = class Yl extends Xe {
   constructor() {
     super(), this._liquid = new oe(this, ".sheet.surface"), this._parts = new oe(this, Vu, void 0, void 0, () => Yt()), this._onOutside = (e) => {
       if (!this._free || this.opts.closeOutside !== !0 || performance.now() - this._bornAt < 400) return;
@@ -10771,10 +10775,10 @@ const qk = [
     );
   }
   close() {
-    this.isConnected && (this._open && this._push(!1), clearTimeout(this._autoTimer), this._open = !1, this.opts.onClose?.(), this.opts.popup && ![...No].some((e) => e !== this && e.opts.popup && e._open) && m_(!1), setTimeout(() => (this.remove(), No.delete(this)), 240));
+    this.isConnected && (this._open && this._push(!1), clearTimeout(this._autoTimer), this._open = !1, this.opts.onClose?.(), this.opts.popup && ![...Oo].some((e) => e !== this && e.opts.popup && e._open) && m_(!1), setTimeout(() => (this.remove(), Oo.delete(this)), 240));
   }
   render() {
-    const e = this.opts, t = e.phone ?? window.innerWidth < mg, a = !!e.popup, i = !a && t && !(e.side && (e.phoneMode === "side" || e.phoneMode === "full")), n = !!e.side && !i && !a, o = n && t && e.phoneMode === "full", r = n && !o && e.height === "auto", l = e.cardRadius === "concentric" ? "max(12px, calc(var(--sb-r, var(--glass-area-radius, 30px)) - var(--pop-pad, 18px)))" : e.cardRadius, c = [e.width ? `--sb-w:${e.width};` : "", e.inset ? `--sb-inset:${e.inset};` : "", e.radius ? `--sb-r:${e.radius};` : "", l ? `--glass-radius:${l};--glass-radius-large:${l};` : "", a && e.top ? `--pop-top:${e.top};` : "", e.opacity !== void 0 ? `--sheet-a:${Math.min(100, Math.max(0, e.opacity)) / 100};` : "", e.blur !== void 0 ? `--sheet-blur:${Math.max(0, e.blur)}px;` : ""].join(""), d = e.closeButton !== !1 ? u`<button class="x" aria-label=${v("Close")} @click=${() => this.close()}>✕</button>` : b, h = (n || a) && e.header !== !1 ? u`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${e.icon ? u`<ha-icon class="ti" .icon=${e.icon}></ha-icon>` : b}<span>${e.title ?? ""}</span></span>${d}</div>` : b, p = e.headerSticky !== !1, m = e.glass || "", g = e.dark === !1, f = m === "flat" || m === "none", _ = e.tint && typeof e.tint == "object" ? fc(e.tint) : void 0, y = _ ? _.rgb : typeof e.tint == "string" ? this._rgb(e.tint) : void 0, k = _ ? _.a : 0.35, S = y ? `--glass-panel-tint:${y};--glass-panel-tint-a:${k};--sheet-tint:rgba(${y}, ${_ ? k : 0.3});` : "", A = u`<div
+    const e = this.opts, t = e.phone ?? window.innerWidth < mg, a = !!e.popup, i = !a && t && !(e.side && (e.phoneMode === "side" || e.phoneMode === "full")), n = !!e.side && !i && !a, o = n && t && e.phoneMode === "full", r = n && !o && e.height === "auto", l = e.cardRadius === "concentric" ? "max(12px, calc(var(--sb-r, var(--glass-area-radius, 30px)) - var(--pop-pad, 18px)))" : e.cardRadius, c = [e.width ? `--sb-w:${e.width};` : "", e.inset ? `--sb-inset:${e.inset};` : "", e.radius ? `--sb-r:${e.radius};` : "", l ? `--glass-radius:${l};--glass-radius-large:${l};` : "", a && e.top ? `--pop-top:${e.top};` : "", e.opacity !== void 0 ? `--sheet-a:${Math.min(100, Math.max(0, e.opacity)) / 100};` : "", e.blur !== void 0 ? `--sheet-blur:${Math.max(0, e.blur)}px;` : ""].join(""), d = e.closeButton !== !1 ? u`<button class="x" aria-label=${v("Close")} @click=${() => this.close()}>✕</button>` : b, h = (n || a) && e.header !== !1 ? u`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${e.icon ? u`<ha-icon class="ti" .icon=${e.icon}></ha-icon>` : b}<span>${e.title ?? ""}</span></span>${d}</div>` : b, p = e.headerSticky !== !1, m = e.glass || "", g = e.dark === !1, f = m === "flat" || m === "none", _ = e.tint && typeof e.tint == "object" ? _c(e.tint) : void 0, y = _ ? _.rgb : typeof e.tint == "string" ? this._rgb(e.tint) : void 0, k = _ ? _.a : 0.35, S = y ? `--glass-panel-tint:${y};--glass-panel-tint-a:${k};--sheet-tint:rgba(${y}, ${_ ? k : 0.3});` : "", A = u`<div
         class="sheet ${a ? `pop${t ? " narrow" : ""}` : i ? "phone" : n ? `side${e.left ? " left" : ""}${o ? " full" : ""}${r ? ` auto at-${e.position ?? "center"}` : ""}` : "dialog"} ${this._open ? "open" : ""} ${m ? `surface glass-${m}` : g ? "light" : ""} ${y ? "tinted" : ""}"
         style="${this._look()};${e.accent ? `--accent:${e.accent};` : ""}${S}${c}"
         tabindex="-1"
@@ -10791,7 +10795,7 @@ const qk = [
     </dialog>`;
   }
 };
-Vl.properties = { _open: { state: !0 } }, Vl.styles = [
+Yl.properties = { _open: { state: !0 } }, Yl.styles = [
   Wu,
   Oe,
   se`
@@ -11524,13 +11528,13 @@ Vl.properties = { _open: { state: !0 } }, Vl.styles = [
   // last: an element's material wins over its rules above
   ze
 ];
-let $h = Vl;
-customElements.get("glass-sheet") || customElements.define("glass-sheet", $h);
-const No = /* @__PURE__ */ new Set(), Wk = () => [...No].some((s) => s.isConnected);
-let $n;
+let zh = Yl;
+customElements.get("glass-sheet") || customElements.define("glass-sheet", zh);
+const Oo = /* @__PURE__ */ new Set(), Wk = () => [...Oo].some((s) => s.isConnected);
+let Sn;
 function m_(s) {
   const e = document.documentElement;
-  s && $n === void 0 ? ($n = e.style.overflow, e.style.overflow = "hidden") : !s && $n !== void 0 && (e.style.overflow = $n, $n = void 0);
+  s && Sn === void 0 ? (Sn = e.style.overflow, e.style.overflow = "hidden") : !s && Sn !== void 0 && (e.style.overflow = Sn, Sn = void 0);
 }
 function Ik(s) {
   const e = /* @__PURE__ */ new Set();
@@ -11539,12 +11543,12 @@ function Ik(s) {
     t instanceof HTMLElement && t.localName === "glass-sheet" && e.add(t), t = t.parentNode instanceof ShadowRoot ? t.parentNode.host : t.parentNode;
   return e;
 }
-function Yo(s) {
+function Jo(s) {
   const e = Ik(s.host);
   document.querySelectorAll("glass-sheet").forEach((a) => !e.has(a) && a.close());
-  for (const a of No) e.has(a) || a.close();
+  for (const a of Oo) e.has(a) || a.close();
   const t = document.createElement("glass-sheet");
-  return t.opts = s, No.add(t), s.popup && m_(!0), (s.within?.isConnected ? s.within : document.body).appendChild(t), {
+  return t.opts = s, Oo.add(t), s.popup && m_(!0), (s.within?.isConnected ? s.within : document.body).appendChild(t), {
     update: () => t.requestUpdate(),
     close: () => t.close(),
     get open() {
@@ -11564,9 +11568,9 @@ function Fk(s) {
   const t = Math.min(100, Math.max(0, Number(s.strength ?? 30)));
   return { rgb: e.join(", "), a: String(t / 100 * 0.6) };
 }
-const Sh = /* @__PURE__ */ new Set();
+const Ah = /* @__PURE__ */ new Set();
 function gg(s) {
-  const e = String(s).replace(/^#/, ""), t = [...Sh].filter((i) => i.isConnected && (xh(i._config) === e || i.sidebarAliases().includes(e))), a = t.find((i) => i.getClientRects().length) ?? t[0];
+  const e = String(s).replace(/^#/, ""), t = [...Ah].filter((i) => i.isConnected && (Sh(i._config) === e || i.sidebarAliases().includes(e))), a = t.find((i) => i.getClientRects().length) ?? t[0];
   return a ? (a.showSidebar(!0), !0) : !1;
 }
 if (typeof window < "u") {
@@ -11662,7 +11666,7 @@ const Mi = class Mi extends Xe {
   }
   setConfig(e) {
     if (!e) throw new Error("Invalid configuration");
-    if (this._rawConfig = e, this._configNight = this.nightNow(), this._config = this.validateConfig(lo(e, this._configNight)), this._watched = [...new Set([...this.watchedEntities(this._config)].filter(Boolean))], this._seen.clear(), this._hass) for (const t of this._watched) this._seen.set(t, this._hass.states[t]);
+    if (this._rawConfig = e, this._configNight = this.nightNow(), this._config = this.validateConfig(co(e, this._configNight)), this._watched = [...new Set([...this.watchedEntities(this._config)].filter(Boolean))], this._seen.clear(), this._hass) for (const t of this._watched) this._seen.set(t, this._hass.states[t]);
     this.requestUpdate();
   }
   /** Whether the card is dark now – the dashboard's day / night. */
@@ -11697,16 +11701,16 @@ const Mi = class Mi extends Xe {
     return e && e !== "none" ? "surface own-glass" : "";
   }
   connectedCallback() {
-    super.connectedCallback(), Sh.add(this);
+    super.connectedCallback(), Ah.add(this);
     const e = typeof location < "u" ? decodeURIComponent(location.hash.slice(1)) : "";
     e && setTimeout(() => {
-      (xh(this._config) === e || this.sidebarAliases().includes(e)) && !document.querySelector("glass-sheet") && !Wk() && this.getClientRects().length && this.showSidebar(!0);
+      (Sh(this._config) === e || this.sidebarAliases().includes(e)) && !document.querySelector("glass-sheet") && !Wk() && this.getClientRects().length && this.showSidebar(!0);
     }, 300);
     for (const t of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.addEventListener(t, this._sbGesture, { capture: !0 });
     this.toggleAttribute("standalone", !this._insideGlass()), window.addEventListener("glass-lang", this._onLang);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), Sh.delete(this), window.removeEventListener("glass-lang", this._onLang);
+    super.disconnectedCallback(), Ah.delete(this), window.removeEventListener("glass-lang", this._onLang);
     for (const e of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.removeEventListener(e, this._sbGesture, { capture: !0 });
     setTimeout(() => !this.isConnected && this._sbSheet?.close(), 1e3);
   }
@@ -11757,7 +11761,7 @@ const Mi = class Mi extends Xe {
   }
   /** Opened by the URL's #id: closing it takes the #id away (it opens again with the same link). */
   sidebarClosed() {
-    const e = xh(this._config);
+    const e = Sh(this._config);
     e && decodeURIComponent(location.hash.slice(1)) === e && (history.replaceState(history.state, "", location.pathname + location.search), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !0 } })));
   }
   /** Opens its sidebar: what it shows by itself (`own`), then its rows and cards (`sidebar`). An appliance, a tile: their own (they override it). */
@@ -11770,11 +11774,11 @@ const Mi = class Mi extends Xe {
     const i = document.createElement("glass-device-panel");
     i.setAttribute("glass-inherited", ""), i.setAttribute("glass", "none"), i.style.setProperty("--g-text", "inherit"), i.style.setProperty("--g-text-2", "inherit"), i.setConfig(a), i.topEl = e?.el, i.hass = this._hass, this._sbCard = i;
     const n = t.sidebar_title ?? t.sidebar?.title ?? e?.title ?? t.name ?? t.title ?? (t.entity ? this._hass?.states[t.entity]?.attributes.friendly_name : void 0) ?? "";
-    this._sbSheet = Yo({
+    this._sbSheet = Jo({
       title: String(n),
       icon: t.sidebar?.icon,
       side: !0,
-      ...bc(t?.sidebar),
+      ...yc(t?.sidebar),
       host: this,
       dark: this.nightNow(),
       render: () => u`${i}`,
@@ -11801,7 +11805,7 @@ const Mi = class Mi extends Xe {
   updated(e) {
     super.updated(e), this.applyStyleOverrides();
     const t = this._config?.animations === !1;
-    (t || this.hasAttribute("still")) && (this.toggleAttribute("still", t), this.shadowRoot && eh(this.shadowRoot, t)), this.applyParts();
+    (t || this.hasAttribute("still")) && (this.toggleAttribute("still", t), this.shadowRoot && ah(this.shadowRoot, t)), this.applyParts();
     const a = this.styleConfig(), i = JSON.stringify([a?.bar_glass, a?.bar_tint]);
     this._barKey !== void 0 && i !== this._barKey && this.shadowRoot && g_(this.shadowRoot), this._barKey = i;
   }
@@ -11901,7 +11905,7 @@ function fg(s, e) {
   const t = document.createElement("div");
   return t.style.cssText = "padding:12px 16px;border-radius:18px;background:rgba(255,69,58,.25);color:#fff;font:500 13px/1.4 Roboto,system-ui;border:1px solid rgba(255,69,58,.6)", t.textContent = `${e?.type ?? "card"}: ${s}`, t;
 }
-const nn = "glass-select", f_ = (s) => `glass-select:${s}`, zh = /* @__PURE__ */ new Map();
+const nn = "glass-select", f_ = (s) => `glass-select:${s}`, Th = /* @__PURE__ */ new Map();
 function b_(s) {
   try {
     return sessionStorage.getItem(f_(s));
@@ -11910,10 +11914,10 @@ function b_(s) {
   }
 }
 function da(s, e) {
-  return b_(s) ?? e ?? zh.get(s);
+  return b_(s) ?? e ?? Th.get(s);
 }
 function Zu(s, e) {
-  zh.get(s) !== e && (zh.set(s, e), b_(s) === null && window.dispatchEvent(new CustomEvent(nn, { detail: { group: s, id: e } })));
+  Th.get(s) !== e && (Th.set(s, e), b_(s) === null && window.dispatchEvent(new CustomEvent(nn, { detail: { group: s, id: e } })));
 }
 function li(s, e) {
   try {
@@ -11994,7 +11998,7 @@ function y_(s) {
   for (const [a, i] of Object.entries(s)) (Hk.has(a) ? e : t)[a] = i;
   return { when: e, set: t };
 }
-function Oo(s, e, t, a) {
+function Bo(s, e, t, a) {
   if (!e?.length) return s;
   let i = s;
   for (const n of e) {
@@ -12003,17 +12007,17 @@ function Oo(s, e, t, a) {
   }
   return i;
 }
-function Ah(s, e, t = /* @__PURE__ */ new Set()) {
+function Mh(s, e, t = /* @__PURE__ */ new Set()) {
   return s?.forEach((a) => {
     const { when: i, set: n } = y_(a);
     mt(i, e, t), ul(n.entity) && t.add(n.entity), Array.isArray(n.entities) && n.entities.filter(ul).forEach((o) => t.add(o));
   }), t;
 }
-function Th(s) {
-  return !s || typeof s != "object" ? !1 : Array.isArray(s) ? s.some(Th) : s.condition === "select" || ["and", "or", "not", "conditions"].some((e) => Th(s[e]));
+function Ch(s) {
+  return !s || typeof s != "object" ? !1 : Array.isArray(s) ? s.some(Ch) : s.condition === "select" || ["and", "or", "not", "conditions"].some((e) => Ch(s[e]));
 }
-function Mh(s) {
-  return !s || typeof s != "object" ? !1 : Array.isArray(s) ? s.some(Mh) : s.condition === "screen" || ["and", "or", "not", "conditions"].some((e) => Mh(s[e]));
+function Ph(s) {
+  return !s || typeof s != "object" ? !1 : Array.isArray(s) ? s.some(Ph) : s.condition === "screen" || ["and", "or", "not", "conditions"].some((e) => Ph(s[e]));
 }
 const v_ = ["day", "week", "month", "year"], Kk = "period", Gi = (s) => s.group || Kk, Ua = (s) => !!s.offset_entity, Uk = [
   ["day", ["day", "den", "dny", "dni", "tag", "jour", "día", "dia", "dzie"]],
@@ -12039,7 +12043,7 @@ function ii(s, e, t = ["day", "month", "year"]) {
   const [a, i] = (da(Gi(e)) ?? "").split(":"), n = v_.includes(a) ? a : t[0] ?? "day", o = Number(i);
   return { kind: n, offset: Number.isFinite(o) ? Math.min(0, Math.round(o)) : 0 };
 }
-function co(s, e) {
+function ho(s, e) {
   li(Gi(s), `${e.kind}:${Math.min(0, e.offset)}`);
 }
 function on(s, e = /* @__PURE__ */ new Date()) {
@@ -12055,7 +12059,7 @@ function Zk(s) {
   return e.setUTCDate(e.getUTCDate() + 4 - (e.getUTCDay() || 7)), Math.ceil(((e.getTime() - Date.UTC(e.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
 }
 const _g = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
-function Ch(s, e, t = !1, a = /* @__PURE__ */ new Date()) {
+function Dh(s, e, t = !1, a = /* @__PURE__ */ new Date()) {
   const i = on(s, a);
   if (s.kind === "day") {
     const n = i.toLocaleDateString(e, { day: "numeric", month: "numeric" });
@@ -12070,12 +12074,12 @@ function Ch(s, e, t = !1, a = /* @__PURE__ */ new Date()) {
 }
 function Yk(s, e) {
   const t = { day: "Today", week: "This week", month: "This month", year: "This year" }, a = { day: "Yesterday", week: "Last week", month: "Last month", year: "Last year" };
-  return s.offset === 0 ? v(t[s.kind]) : s.offset === -1 ? v(a[s.kind]) : Ch(s, e);
+  return s.offset === 0 ? v(t[s.kind]) : s.offset === -1 ? v(a[s.kind]) : Dh(s, e);
 }
 function Yu(s, e) {
   return v({ day: "Day", week: "Week", month: "Month", year: "Year" }[s]);
 }
-const Ph = "glass-statistics", Jk = 6e4, Nc = /* @__PURE__ */ new Map();
+const Eh = "glass-statistics", Jk = 6e4, Bc = /* @__PURE__ */ new Map();
 function Xk(s, e) {
   if (e.period === "bar") {
     const t = ii(s, e, ["day", "week", "month", "year"]);
@@ -12084,10 +12088,10 @@ function Xk(s, e) {
   return { period: e.period ?? "day", offset: Math.min(0, Math.round(e.offset ?? 0)) };
 }
 function Qk(s, e, t) {
-  const a = Xk(s, t), i = t.type ?? "change", n = `${e}|${a.period}|${a.offset}|${i}`, o = Nc.get(n);
+  const a = Xk(s, t), i = t.type ?? "change", n = `${e}|${a.period}|${a.offset}|${i}`, o = Bc.get(n);
   if (!o || !o.pending && Date.now() - o.at > Jk) {
     const r = { value: o?.value, at: Date.now(), pending: !0 };
-    Nc.set(n, r), s.callWS({
+    Bc.set(n, r), s.callWS({
       type: "recorder/statistic_during_period",
       statistic_id: e,
       calendar: a.offset ? { period: a.period, offset: a.offset } : { period: a.period },
@@ -12098,10 +12102,10 @@ function Qk(s, e, t) {
     }).catch(() => {
       r.value = void 0;
     }).finally(() => {
-      r.pending = !1, r.at = Date.now(), window.dispatchEvent(new CustomEvent(Ph));
+      r.pending = !1, r.at = Date.now(), window.dispatchEvent(new CustomEvent(Eh));
     });
   }
-  return Nc.get(n)?.value;
+  return Bc.get(n)?.value;
 }
 const ex = /* @__PURE__ */ new Set(["unavailable", "unknown"]);
 function k_(s, e) {
@@ -12109,7 +12113,7 @@ function k_(s, e) {
     return e in s.attributes ? s.attributes[e] : e.split(".").reduce((t, a) => t?.[a], s.attributes);
 }
 const ji = (s) => !s || ex.has(s.state);
-function Oc(s, e, t) {
+function jc(s, e, t) {
   const a = s.locale?.number_format, i = a === "comma_decimal" ? "en-US" : a === "decimal_comma" ? "de" : a === "space_comma" ? "fr" : a === "none" ? "en-US" : e, n = { useGrouping: a !== "none" };
   return t !== void 0 ? (n.minimumFractionDigits = t, n.maximumFractionDigits = t) : n.maximumFractionDigits = 2, new Intl.NumberFormat(i, n);
 }
@@ -12146,7 +12150,7 @@ function Ju(s, e) {
   if (c === "state") {
     if (n[0] !== "" && n[0] !== null && !Number.isNaN(Number(n[0])) && (e.precision !== void 0 || e.unit !== void 0 || !l)) {
       const f = Number(n[0]) * (e.scale ?? 1), _ = e.abs ? Math.abs(f) : f;
-      return { value: Oc(s, i, e.precision).format(_), unit: e.unit ?? l ?? "", number: _, available: !0 };
+      return { value: jc(s, i, e.precision).format(_), unit: e.unit ?? l ?? "", number: _, available: !0 };
     }
     return { value: s.formatEntityState ? s.formatEntityState(r) : `${r.state}${l ? ` ${l}` : ""}`, unit: "", number: Number(n[0]), available: !0 };
   }
@@ -12183,13 +12187,13 @@ function Ju(s, e) {
   if (c === "power" || c === "energy" || c === "data_rate") {
     const m = tx(c, d, l);
     return {
-      value: Oc(s, i, e.precision ?? m.precision).format(m.value),
+      value: jc(s, i, e.precision ?? m.precision).format(m.value),
       unit: e.unit ?? m.unit,
       number: d,
       available: !0
     };
   }
-  return { value: Oc(s, i, e.precision ?? (p ? 0 : void 0)).format(d), unit: e.unit ?? (p ? "%" : l ?? ""), number: d, available: !0 };
+  return { value: jc(s, i, e.precision ?? (p ? 0 : void 0)).format(d), unit: e.unit ?? (p ? "%" : l ?? ""), number: d, available: !0 };
 }
 function ix(s, e, t, a) {
   const i = a.entity ? e.states[a.entity] : void 0;
@@ -12214,7 +12218,7 @@ function Dt(s, e) {
   const t = Ju(s, e);
   return t.available ? e.text !== void 0 ? { text: ix(e.text, s, t, e).replace(/\s+/g, " ").trim(), available: !0, number: t.number } : { text: t.unit ? `${t.value} ${t.unit}` : t.value, available: !0, number: t.number } : { text: "", available: !1, number: NaN };
 }
-const Zl = class Zl extends Xe {
+const Jl = class Jl extends Xe {
   constructor() {
     super(), this.items = [], this.cx = 0, this.cy = 0, this.radius = 0, this.labels = !1, this._onKey = (e) => {
       e.key === "Escape" && this.close();
@@ -12278,7 +12282,7 @@ const Zl = class Zl extends Xe {
       const l = n[r] * Math.PI / 180, c = Math.cos(l) * i, d = Math.sin(l) * i, h = o.active && this.hass ? Me(o.active, this.hass, o.entity ?? this.entity) : !1, p = o.color ?? "blue", m = this._left(o);
       return u`<button
             class="item ${h ? "active" : ""}"
-            style="--x:${c}px;--y:${d}px;--d:${r * 25}ms;${h ? `--bg:${ot(p)};--glow:${Z(p)}` : ""}"
+            style="--x:${c}px;--y:${d}px;--d:${r * 25}ms;${h ? `--bg:${rt(p)};--glow:${Z(p)}` : ""}"
             title=${o.name ?? b}
             aria-label=${o.name ?? o.icon}
             @click=${() => this._run(o)}
@@ -12295,7 +12299,7 @@ const Zl = class Zl extends Xe {
     `;
   }
 };
-Zl.properties = { _open: { state: !0 }, _ready: { state: !0 } }, Zl.styles = se`
+Jl.properties = { _open: { state: !0 }, _ready: { state: !0 } }, Jl.styles = se`
     :host {
       position: fixed;
       inset: 0;
@@ -12402,8 +12406,8 @@ Zl.properties = { _open: { state: !0 }, _ready: { state: !0 } }, Zl.styles = se`
       filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
     }
   `;
-let Dh = Zl;
-customElements.get("glass-action-menu") || customElements.define("glass-action-menu", Dh);
+let Lh = Jl;
+customElements.get("glass-action-menu") || customElements.define("glass-action-menu", Lh);
 function sx(s, e, t, a, i) {
   document.querySelectorAll("glass-action-menu").forEach((l) => l.close());
   const o = (i ?? s).getBoundingClientRect(), r = document.createElement("glass-action-menu");
@@ -12425,13 +12429,13 @@ function Jt(s, e = {}) {
     double_tap_action: s.double_tap_action ?? e.double_tap_action
   };
 }
-const Eh = (s) => !!s && s.action !== "none";
+const Rh = (s) => !!s && s.action !== "none";
 function I(s = "light") {
   window.dispatchEvent(new CustomEvent("haptic", { detail: s }));
 }
 function Se(s, e, t, a, i) {
   const n = t[`${a}_action`];
-  if (!Eh(n)) return;
+  if (!Rh(n)) return;
   if (I(a === "hold" ? "medium" : "light"), n.action === "close-sidebar") {
     s.dispatchEvent(new CustomEvent("glass-sheet-close", { bubbles: !0, composed: !0, cancelable: !0 }));
     return;
@@ -12453,27 +12457,27 @@ function Se(s, e, t, a, i) {
     })
   );
 }
-const Sn = /* @__PURE__ */ new WeakMap(), rx = 500, lx = 250, rr = 10;
+const zn = /* @__PURE__ */ new WeakMap(), rx = 500, lx = 250, rr = 10;
 function gt(s, e) {
   return {
     down: (t) => {
       if (t.button !== 0) return;
-      const a = t.currentTarget, i = Sn.get(a), n = { held: !1, x: t.clientX, y: t.clientY, pending: i?.pending ?? !1, tapTimer: i?.tapTimer };
-      Sn.set(a, n), Eh(s().hold_action) && (n.timer = window.setTimeout(() => {
+      const a = t.currentTarget, i = zn.get(a), n = { held: !1, x: t.clientX, y: t.clientY, pending: i?.pending ?? !1, tapTimer: i?.tapTimer };
+      zn.set(a, n), Rh(s().hold_action) && (n.timer = window.setTimeout(() => {
         n.held = !0, e("hold", a);
       }, rx));
     },
     move: (t) => {
-      const a = Sn.get(t.currentTarget);
+      const a = zn.get(t.currentTarget);
       a?.timer && (Math.abs(t.clientX - a.x) > rr || Math.abs(t.clientY - a.y) > rr) && (clearTimeout(a.timer), a.timer = void 0);
     },
     up: (t) => {
-      const a = t.currentTarget, i = Sn.get(a);
+      const a = t.currentTarget, i = zn.get(a);
       if (!i) return;
       clearTimeout(i.timer);
       const n = Math.abs(t.clientX - i.x) > rr || Math.abs(t.clientY - i.y) > rr;
       if (!(i.held || n)) {
-        if (Eh(s().double_tap_action)) {
+        if (Rh(s().double_tap_action)) {
           i.pending ? (clearTimeout(i.tapTimer), i.pending = !1, e("double_tap", a)) : (i.pending = !0, i.tapTimer = window.setTimeout(() => {
             i.pending = !1, e("tap", a);
           }, lx));
@@ -12483,7 +12487,7 @@ function gt(s, e) {
       }
     },
     cancel: (t) => {
-      const a = Sn.get(t.currentTarget);
+      const a = zn.get(t.currentTarget);
       a && clearTimeout(a.timer);
     },
     key: (t) => {
@@ -17242,10 +17246,10 @@ function yg(s, e, t) {
   const a = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${e}"/><stop offset="1" stop-color="${t}"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><text x="48" y="60" font-family="system-ui,sans-serif" font-size="38" font-weight="600" fill="white" text-anchor="middle">${s}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(a)}`;
 }
-const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux = Yn ? Math.round(6e4 * Math.sin((Lh + 0.5 - 7) / 12 * Math.PI)) : 0, Bc = (s, e, t) => [
+const Nh = (/* @__PURE__ */ new Date()).getHours(), Jn = Nh >= 7 && Nh < 19, ux = Jn ? Math.round(6e4 * Math.sin((Nh + 0.5 - 7) / 12 * Math.PI)) : 0, qc = (s, e, t) => [
   e > 0 ? "open" : "closed",
   { friendly_name: s, current_position: e, current_tilt_position: t, device_class: "blind", supported_features: 255 }
-], Rh = [
+], Oh = [
   ["eco_50", 225],
   ["auto_2", 140],
   ["intensiv_70", 155],
@@ -17258,8 +17262,8 @@ const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux 
   "sensor.dishwasher_program_progress": ["62", { friendly_name: "Dishwasher Program progress", unit_of_measurement: "%" }],
   "sensor.dishwasher_program_finish_time": [Ei(84), { friendly_name: "Dishwasher Program finish time", device_class: "timestamp" }],
   "sensor.dishwasher_door": ["closed", { friendly_name: "Dishwasher Door", device_class: "enum", options: ["closed", "locked", "open"] }],
-  "select.dishwasher_selected_program": [ys("eco_50"), { friendly_name: "Dishwasher Selected program", options: Rh.map(([s]) => ys(s)) }],
-  "select.dishwasher_active_program": [ys("eco_50"), { friendly_name: "Dishwasher Active program", options: Rh.map(([s]) => ys(s)) }],
+  "select.dishwasher_selected_program": [ys("eco_50"), { friendly_name: "Dishwasher Selected program", options: Oh.map(([s]) => ys(s)) }],
+  "select.dishwasher_active_program": [ys("eco_50"), { friendly_name: "Dishwasher Active program", options: Oh.map(([s]) => ys(s)) }],
   "switch.dishwasher_power": ["on", { friendly_name: "Dishwasher Power" }],
   "button.dishwasher_stop_program": ["unknown", { friendly_name: "Dishwasher Stop program" }],
   "button.dishwasher_pause_program": ["unknown", { friendly_name: "Dishwasher Pause program" }],
@@ -17269,7 +17273,7 @@ const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux 
   "switch.dishwasher_extra_dry": ["on", { friendly_name: "Dishwasher Extra dry" }],
   "switch.dishwasher_half_load": ["off", { friendly_name: "Dishwasher Half load" }],
   "switch.dishwasher_hygiene": ["off", { friendly_name: "Dishwasher Hygiene" }]
-}, Nh = [
+}, Bh = [
   ["beverage_ristretto", 22],
   ["beverage_espresso", 26],
   ["beverage_espresso_doppio", 34],
@@ -17283,8 +17287,8 @@ const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux 
 ], Kr = (s) => `consumer_products_coffee_maker_program_${s}`, lr = (s, e) => `consumer_products_coffee_maker_enum_type_${s}_${e}`, gx = {
   "sensor.coffee_maker_operation_state": ["ready", { friendly_name: "Coffee maker Operation state", device_class: "enum", icon: "mdi:coffee-maker", options: ["inactive", "ready", "run", "actionrequired", "finished", "error", "aborting"] }],
   "sensor.coffee_maker_program_progress": ["unknown", { friendly_name: "Coffee maker Program progress", unit_of_measurement: "%" }],
-  "select.coffee_maker_selected_program": [Kr("beverage_cappuccino"), { friendly_name: "Coffee maker Selected program", options: Nh.map(([s]) => Kr(s)) }],
-  "select.coffee_maker_active_program": ["unknown", { friendly_name: "Coffee maker Active program", options: Nh.map(([s]) => Kr(s)) }],
+  "select.coffee_maker_selected_program": [Kr("beverage_cappuccino"), { friendly_name: "Coffee maker Selected program", options: Bh.map(([s]) => Kr(s)) }],
+  "select.coffee_maker_active_program": ["unknown", { friendly_name: "Coffee maker Active program", options: Bh.map(([s]) => Kr(s)) }],
   "switch.coffee_maker_power": ["on", { friendly_name: "Coffee maker Power" }],
   "button.coffee_maker_stop_program": ["unknown", { friendly_name: "Coffee maker Stop program" }],
   "binary_sensor.coffee_maker_remote_start": ["on", { friendly_name: "Coffee maker Remote start" }],
@@ -17333,11 +17337,11 @@ const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux 
   "sensor.glass_notifications": ["1", { friendly_name: "Notifications", notes: px() }],
   // the sun in the shading azimuth by day: the office and the kids' room shaded, the balcony open
   "sensor.sun_sensor_luminance": [String(ux), { friendly_name: "Sun sensor luminance", unit_of_measurement: "lx", device_class: "illuminance", state_class: "measurement" }],
-  "sensor.blinds_shading_level": [Yn ? "mid" : "open", { friendly_name: "Blinds shading level" }],
-  "sensor.blinds_target_tilt": [Yn ? "45" : "100", { friendly_name: "Blinds target tilt", unit_of_measurement: "%" }],
-  "cover.office": Bc("Office", 0, Yn ? 45 : 0),
-  "cover.kids_room": Bc("Kids room", 0, Yn ? 45 : 0),
-  "cover.balcony": Bc("Balcony", 100, 100),
+  "sensor.blinds_shading_level": [Jn ? "mid" : "open", { friendly_name: "Blinds shading level" }],
+  "sensor.blinds_target_tilt": [Jn ? "45" : "100", { friendly_name: "Blinds target tilt", unit_of_measurement: "%" }],
+  "cover.office": qc("Office", 0, Jn ? 45 : 0),
+  "cover.kids_room": qc("Kids room", 0, Jn ? 45 : 0),
+  "cover.balcony": qc("Balcony", 100, 100),
   // a gate that only opens and closes (no position), and can be stopped
   "cover.gate": ["closed", { friendly_name: "Gate", device_class: "gate", supported_features: 11 }],
   // the weather now: what the forecast (demoForecast) starts with, by day or night
@@ -17480,14 +17484,14 @@ const Lh = (/* @__PURE__ */ new Date()).getHours(), Yn = Lh >= 7 && Lh < 19, ux 
   "sensor.home_living_room_energy": 2.4,
   "sensor.home_office_energy": 1.9,
   "sensor.home_bedroom_energy": 0.8
-}, Oh = { ...cx, ...bx, ..._x };
+}, jh = { ...cx, ...bx, ..._x };
 {
-  const s = Oh["calendar.family"];
-  Array.isArray(s) && (Oh["calendar.family"] = [s[0], { ...s[1], supported_features: 7 }]);
+  const s = jh["calendar.family"];
+  Array.isArray(s) && (jh["calendar.family"] = [s[0], { ...s[1], supported_features: 7 }]);
 }
 const vx = (s, e) => {
   for (const [t, a] of e) s.set(t, a ? ["on", { brightness: a }] : ["off", { brightness: null }]);
-}, zn = (s, e) => (t) => vx(t, [[`light.${s}`, e[s] ?? 0]]), jc = (s, e) => ({
+}, An = (s, e) => (t) => vx(t, [[`light.${s}`, e[s] ?? 0]]), Wc = (s, e) => ({
   [`script.open_blinds_${s}`]: (t) => t.set(e, ["open", { current_position: 100 }]),
   [`script.close_blinds_${s}`]: (t) => t.set(e, ["closed", { current_position: 0 }]),
   [`script.tilt_blinds_${s}_min`]: (t) => t.set(e, ["open", { current_tilt_position: 20 }]),
@@ -17511,19 +17515,19 @@ const vx = (s, e) => {
   },
   ...Object.fromEntries(
     ["living_room", "kitchen", "hallway"].flatMap((s) => [
-      [`scene.${s}_relax`, zn(s, { [s]: 110 })],
-      [`scene.${s}_read`, zn(s, { [s]: 230 })],
-      [`scene.${s}_concentrate`, zn(s, { [s]: 255 })],
-      [`scene.${s}_natural_light`, zn(s, { [s]: 190 })],
-      [`scene.${s}_nightlight`, zn(s, { [s]: 18 })]
+      [`scene.${s}_relax`, An(s, { [s]: 110 })],
+      [`scene.${s}_read`, An(s, { [s]: 230 })],
+      [`scene.${s}_concentrate`, An(s, { [s]: 255 })],
+      [`scene.${s}_natural_light`, An(s, { [s]: 190 })],
+      [`scene.${s}_nightlight`, An(s, { [s]: 18 })]
     ])
   ),
-  ...jc("office", "cover.office"),
-  ...jc("kids", "cover.kids_room"),
-  ...jc("bedroom", "cover.balcony"),
+  ...Wc("office", "cover.office"),
+  ...Wc("kids", "cover.kids_room"),
+  ...Wc("bedroom", "cover.balcony"),
   // the Home Connect dishwasher: a program started (its active program picked), paused, resumed, stopped
   ...Object.fromEntries(
-    Rh.map(([s, e]) => [
+    Oh.map(([s, e]) => [
       `select.dishwasher_active_program=${ys(s)}`,
       (t) => {
         t.set("select.dishwasher_selected_program", ys(s)), t.set("sensor.dishwasher_operation_state", "run"), t.set("sensor.dishwasher_program_progress", "0"), t.set("sensor.dishwasher_program_finish_time", Ei(e)), t.set("sensor.dishwasher_door", "locked");
@@ -17532,7 +17536,7 @@ const vx = (s, e) => {
   ),
   // the coffee machine makes the drink picked: a short run, its progress, then ready again
   ...Object.fromEntries(
-    Nh.map(([s, e]) => [
+    Bh.map(([s, e]) => [
       `select.coffee_maker_active_program=${Kr(s)}`,
       (t) => {
         const a = (n, o) => (t.set("sensor.coffee_maker_operation_state", n), t.set("sensor.coffee_maker_program_progress", o));
@@ -17586,7 +17590,7 @@ function Pt(s, e) {
   for (const a of `${s}:${e}`) t = Math.imul(t ^ a.charCodeAt(0), 16777619);
   return (t >>> 0) % 1e3 / 1e3;
 }
-function qc(s, e, t, a) {
+function Ic(s, e, t, a) {
   const i = [], n = hx[s];
   if (n) {
     const S = n.findIndex(([A]) => a - A * 1e3 >= t);
@@ -17678,7 +17682,7 @@ function kx(s) {
     };
   });
 }
-const Bh = {}, jh = /* @__PURE__ */ new Set(), x_ = /* @__PURE__ */ new Map(), qh = /* @__PURE__ */ new Map();
+const qh = {}, Wh = /* @__PURE__ */ new Set(), x_ = /* @__PURE__ */ new Map(), Ih = /* @__PURE__ */ new Map();
 let wg = 0;
 const ml = (s) => String(s).padStart(2, "0"), gl = (s) => `${s.getFullYear()}-${ml(s.getMonth() + 1)}-${ml(s.getDate())}`, xx = (s) => {
   const [e, t, a] = s.split("-").map(Number);
@@ -17687,7 +17691,7 @@ const ml = (s) => String(s).padStart(2, "0"), gl = (s) => `${s.getFullYear()}-${
 function Sx(s, e, t) {
   const a = /FREQ=(\w+)/.exec(s.rrule ?? "")?.[1];
   if (!a) return [s];
-  const i = !s.start.dateTime, n = new Date(fl(s.start)), o = fl(s.end) - n.getTime(), r = Math.round(o / 864e5), l = qh.get(s.uid) ?? 1 / 0, c = [];
+  const i = !s.start.dateTime, n = new Date(fl(s.start)), o = fl(s.end) - n.getTime(), r = Math.round(o / 864e5), l = Ih.get(s.uid) ?? 1 / 0, c = [];
   for (let d = 0; d < 800; d++) {
     const h = new Date(n);
     a === "DAILY" ? h.setDate(h.getDate() + d) : a === "WEEKLY" ? h.setDate(h.getDate() + 7 * d) : a === "MONTHLY" ? h.setMonth(h.getMonth() + d) : h.setFullYear(h.getFullYear() + d);
@@ -17717,7 +17721,7 @@ function zx(s, e, t) {
     { summary: "Dentist", start: a(1, 9, 0), end: a(1, 9, 45), location: "Main Street 12" },
     { summary: "Grandma's birthday", start: a(2), end: a(3) },
     { summary: "Car service", start: a(3, 8, 0), end: a(3, 10, 0) }
-  ]).map((o, r) => ({ ...o, uid: `${s}-${r}` })), ...Bh[s] ?? []].flatMap((o) => Sx(o, e, t)).filter((o) => !jh.has(o.uid) && !(o.recurrence_id && jh.has(`${o.uid}|${o.recurrence_id}`))).map((o) => ({ ...o, ...x_.get(o.recurrence_id ? `${o.uid}|${o.recurrence_id}` : o.uid) ?? {} })).filter((o) => fl(o.start) < t && fl(o.end) > e);
+  ]).map((o, r) => ({ ...o, uid: `${s}-${r}` })), ...qh[s] ?? []].flatMap((o) => Sx(o, e, t)).filter((o) => !Wh.has(o.uid) && !(o.recurrence_id && Wh.has(`${o.uid}|${o.recurrence_id}`))).map((o) => ({ ...o, ...x_.get(o.recurrence_id ? `${o.uid}|${o.recurrence_id}` : o.uid) ?? {} })).filter((o) => fl(o.start) < t && fl(o.end) > e);
 }
 function Ax(s) {
   const e = String(s.entity_id), t = String(s.uid ?? ""), a = s.recurrence_id ? String(s.recurrence_id) : void 0, i = s.recurrence_range === "THISANDFUTURE" && !!a, n = s.event ?? {}, o = (c) => c && c.length > 10 ? { dateTime: new Date(c).toISOString() } : { date: c }, r = () => ({
@@ -17728,9 +17732,9 @@ function Ax(s) {
     description: n.description,
     rrule: n.rrule
   }), l = a ? `${t}|${a}` : t;
-  return s.type === "calendar/event/create" ? (Bh[e] ??= []).push({ ...r(), uid: `demo-${++wg}` }) : s.type === "calendar/event/delete" ? i ? qh.set(t, kg(a)) : jh.add(l) : s.type === "calendar/event/update" && (i ? (qh.set(t, kg(a)), (Bh[e] ??= []).push({ ...r(), uid: `demo-${++wg}` })) : x_.set(l, { ...r(), rrule: a ? void 0 : n.rrule })), null;
+  return s.type === "calendar/event/create" ? (qh[e] ??= []).push({ ...r(), uid: `demo-${++wg}` }) : s.type === "calendar/event/delete" ? i ? Ih.set(t, kg(a)) : Wh.add(l) : s.type === "calendar/event/update" && (i ? (Ih.set(t, kg(a)), (qh[e] ??= []).push({ ...r(), uid: `demo-${++wg}` })) : x_.set(l, { ...r(), rrule: a ? void 0 : n.rrule })), null;
 }
-const xg = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, Wh = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
+const xg = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, Fh = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
   return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
 });
 `, invert: !0, group_by: { func: "sum" }, opacity: 0.5 }, { entity: "sensor.pnd_data", name: "Export", unit: "kW", type: "column", attribute: "production", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
@@ -17762,7 +17766,7 @@ const xg = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "
 `, group_by: { func: "sum" } }], apex_config: { yaxis: [{ labels: { show: !1 }, axisBorder: { show: !1 }, axisTicks: { show: !1 } }] } }, height: 200 }, { type: "custom:glass-divider", name: "Export to the grid", icon: "mdi:transmission-tower-import", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", apex_config: { chart: { type: "area" } }, yaxis: [{ decimals: 0 }] }, day: { series: [{ entity: "sensor.active_power", transform: "return x/1000", unit: "kW", type: "column", group_by: { duration: "15m", func: "max" }, name: "Export" }], update_interval: "15m" }, month: { series: [{ entity: "sensor.pnd_data", unit: "kW", type: "column", attribute: "production", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
   return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
 });
-`, group_by: { func: "sum" }, name: "Export" }] }, year: { series: [{ entity: "sensor.total_energy_buy", unit: "kWh", type: "column", group_by: { func: "diff", start_with_last: !0 }, name: "Export" }], update_interval: "1h" }, height: 170 }], bar: !0 }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", frigate_camera: "garden", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#more", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:dots-horizontal-circle-outline", name: "More", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "More", icon: "mdi:dots-horizontal-circle-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Security", icon: "mdi:shield-home", description: "Arm and disarm the alarm – the keypad and what's open", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarms", icon: "mdi:alarm", description: "Wake-up alarms – their times, days and sound", cards: [{ type: "custom:glass-alarms", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarm ringing", icon: "mdi:alarm-bell", description: "An alarm over the whole dashboard – snooze it or slide to stop", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Ring an alarm", image: "glass:demo/alarm-morning.jpg", status: "info", info: [{ text: "Kids' room – snooze it or slide to stop" }], tap_action: { action: "perform-action", perform_action: "input_boolean.turn_on", target: { entity_id: "input_boolean.glass_alarm_1_ringing" } }, entities: [{ entity: "input_boolean.glass_alarm_1_ringing", icon: "mdi:alarm-bell", name: "Ring" }], view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Screensaver player", icon: "mdi:monitor-screenshot", description: "The media player as the whole screen – a kiosk's screensaver", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Open the screensaver", image: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj", status: "info", info: [{ text: "What plays, big – a touch for the buttons" }], tap_action: { action: "navigate", navigation_path: "#screensaver" }, view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Calendar", icon: "mdi:calendar-month", description: "The family's month and week – tap a day to add an event", cards: [{ type: "custom:glass-calendar-view", height: "600px", close: !1, days_off: ["calendar.holidays"], calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], view_layout: { height: "auto" } }] }] }], header: !1 }] }] }] }, $g = { title: "Glass demo – rooms", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))" } }, cards: [{ type: "custom:glass-panel", layout: "row", align: "center", glass: "home", padding: "10px 18px", cards: [{ type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }], size: 42, gap: 5, wrap: !1, pack: !0, styles: { chip_padding: "0 12px 0 10px" }, align: "start", view_layout: { grow: 1, basis: "0px" } }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, visible_on: ["tablet", "desktop"], size: 30, view_layout: { grow: 0, shrink: 0 } }] }, { type: "custom:glass-panel", layout: "grid", columns: 3, glass: "none", tile_glass: "home", column_widths: "2.8 1 1 1 1", row_heights: "220px 234px 150px 230px auto", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { row_span: 2 }, modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.living_room_speaker", entities: ["media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 4 }, follow_playing: !1, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-appliance", entity: "media_player.living_room_speaker", name: "Speaker", size: "large", image: "glass:demo/device-sonos-era-100-white.webp", color: "#7c8cf0", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "speaker", button: "play_pause", sidebar: "lists", selects: [{ entity: "media_player.living_room_speaker", name: "Source", icon: "mdi:import" }] }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.air_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.floor_lamp", name: "Floor lamp", icon: "mdi:floor-lamp-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.sofa_lamps", name: "Sofa lamps", icon: "mdi:lamps-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Thermostat", layout: "dial", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, fonts: { number: { weight: "800" } } }, { type: "custom:glass-light", name: "Bedside lamps", icon: "mdi:lamp", lights: [{ entity: "light.bedside_lamps", name: "Left and right", temperatures: !0 }], fill_height: !0, styles: { "--glass-light-button-size": "64px" }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 4 } }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", name: "Tablet", size: "large", image: "glass:demo/device-nest-hub-max-store.webp", color: "#7c8cf0", button: "play_pause", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0 }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#5fb3a6", value: "sensor.bedroom_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.reading_lamp", name: "Reading lamp", icon: "mdi:desk-lamp", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", name: "Ceiling fan", icon: "mdi:ceiling-fan", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.night_light", name: "Night light", icon: "mdi:weather-night", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-blind", entity: "cover.balcony", layout: "vertical", name: "Blinds", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 } }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", name: "TV", size: "large", image: "https://images.unsplash.com/photo-1721742602789-03cdd4fe42bd?w=1100&q=80&auto=format", image_position: "30% 55%", image_mode: "cover", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, show_state: !0 }, { type: "custom:glass-alarms", next_place: "head", tap_opens_panel: !0, only_players: ["media_player.bedroom_speaker", "media_player.bedroom_display"], visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 3 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", name: "Thermostat", layout: "stepper", visibility: [{ condition: "select", group: "room", id: "kitchen" }], compact: !1, show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", number_font: "classic", fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 4 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.kitchen", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.dining", name: "Dining" }, { entity: "light.kitchen_led", name: "Counter LED" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], layout: "bars", view_layout: {} }, { type: "custom:glass-appliance", entity: "vacuum.vacuum", name: "Vacuum", size: "large", show_state: !0, color: "#7c8cf0", icon: "mdi:robot-vacuum", tap_opens: "panel", panel: { type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }] }, panel_title: "Vacuum", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "glass:demo/device-roborock-saros10.webp", tile_color: "always", battery: "sensor.vacuum_battery", view: "tile", kind: "vacuum", progress: "sensor.vacuum_mission_progress", button: "sidebar" }, { type: "custom:glass-appliance", name: "Linea Mini", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, size: "large", show_state: !0, color: "#5fb3a6", image: "glass:demo/device-la-marzocco-linea-mini.webp", effect: "steam", view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", name: "Fridge", icon: "mdi:fridge-outline", color: "#5fb3a6", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 3 } }, { type: "custom:glass-timer", entities: [{ entity: "timer.kitchen", name: "Kitchen" }, { entity: "timer.eggs", name: "Eggs" }], presets: [3, 5, 10, 15], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-tile", entity: "switch.oven", name: "Oven", size: "large", show_state: !0, color: "#7c8cf0", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", program: "Hot air 180°", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745402932-4c93d9e76d98?w=1100&q=80&auto=format", image_mode: "cover", image_position: "50% 50%", pause_entity: "input_boolean.oven_paused" }, { type: "custom:glass-appliance", name: "Dishwasher", size: "large", show_state: !0, color: "#5fb3a6", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745241584-be9b8227e126?w=1100&q=80&auto=format", image_mode: "cover", image_position: "52% 50%", view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }] }, { type: "custom:glass-panel", layout: "grid", glass: "none", tile_glass: "home", columns: 4, column_widths: "2.8 2.3 1.1 0.66", row_heights: "220px 234px 150px", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Thermostat", layout: "stepper", show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.office_speaker", entities: ["media_player.living_room_speaker", "media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, view_layout: { span: 3 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.office_ceiling", name: "Ceiling" }, { entity: "light.desk_lamp", name: "Desk lamp" }, { entity: "light.office_led", name: "LED strip" }], layout: "bars", view_layout: {} }, { type: "custom:glass-panel", layout: "grid", columns: 1, rows: 2, glass: "none", tile_glass: "home", gap: 14, cards: [{ type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", size: "large", status: "sensor.mac_mini_health", icon: "mdi:apple", color: "#7c8cf0", view_layout: {}, tile_color: "always", image: "glass:demo/device-mac-mini.webp", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", size: "large", status: "switch.gaming_pc", icon: "mdi:desktop-tower", color: "#5fb3a6", view_layout: {}, image: "glass:demo/device-lian-li-q58-white.webp", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", tile_color: "always", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }] }], view_layout: { row_span: 2 } }, { type: "custom:glass-blind", entity: "cover.office", name: "Blinds", view_layout: { row_span: 2 }, layout: "vertical" }, { type: "custom:glass-blind", entity: "number.desk_height", name: "Desk", view_layout: { row_span: 2 }, positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }], layout: "vertical" }, { type: "custom:glass-air-quality", entity: "sensor.office_co2", name: "Air", layout: "bar", view_layout: {}, pollutants: ["sensor.office_voc", "sensor.office_humidity"] }], visibility: [{ condition: "select", group: "room", id: "office" }], view_layout: { span: 5, row_span: 3 } }], pages: !0, pages_off: ["bedroom"], gap: 14 }], gap: 14 }], overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }, { type: "custom:glass-dock", group: "room", indicator: "light", labels: !0, show_icons: !1, styles: { "--g-icon-shadow": "none" }, items: [{ icon: "mdi:sofa-outline", name: "Living room", id: "living" }, { icon: "mdi:bed-outline", name: "Bedroom", id: "bedroom" }, { icon: "mdi:stove", name: "Kitchen", id: "kitchen" }, { icon: "mdi:desk", name: "Office", id: "office" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px" }] }, { title: "Number", path: "number", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))" } }, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 1, glass: "none", tile_glass: "home", column_widths: "1", row_heights: "760px", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, view_layout: {} }], gap: 14 }], gap: 14 }] }] }, { title: "Climate", path: "climate", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.48))" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,27,25,0.5), rgba(22,20,19,0.58))" } }, gap: 14, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 4, glass: "none", tile_glass: "home", row_heights: "300px", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.heat_pump", name: "Whole house", layout: "room", device_name: "Heat pump", device_kind: "heat_pump", link_name: "Heat pump settings", divider: "fade" }, { type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Living room", layout: "room", device_name: "Air conditioner", link_name: "Air conditioner settings", device_kind: "aircon" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Bedroom", layout: "room", device_name: "Radiator", divider: "fade", link_name: "Radiator settings", link_action: { action: "more-info" } }, { type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Office", layout: "room", device_name: "Radiator", humidity_entity: "sensor.office_humidity", divider: "groove" }] }] }] }] }] }, Ih = { title: "Glass demo – rooms – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "1280px", auto_close: 60, icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", pages: [{ name: "Rooms", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-appliance", entity: "climate.heat_pump_heating", kind: "heat_pump", name: "Heat pump", size: "large", show_state: !0, color: "#7c8cf0", view: "tile", button: "sidebar", image: "glass:demo/device-viessmann-vitocal-200-s.webp", image_scale: 0.95, view_layout: { span: 6 } }, { type: "custom:glass-appliance", entity: "climate.living_room_ac", kind: "aircon", name: "Air conditioner", size: "large", show_state: !0, color: "#5fb3a6", view: "tile", button: "sidebar", view_layout: { span: 6 }, image: "glass:demo/device-midea-elite-indoor.webp" }, { type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", temperature_entity: "sensor.radiator_current_temperature_2", name: "Toilet", icon: "mdi:toilet", hours: 24, layout: "room", view_layout: { span: 4 } }], columns: 20, scroll: !1, row_heights: ["1fr", "1fr"] }] }] }, { name: "Schedule", hash: "#schedule", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-schedule", view_layout: { span: 20 } }], row_heights: ["1fr"] }] }], auto_close: 0 }, { name: "Air", hash: "#air", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"], view_layout: { span: 8, row_span: 2 }, layout: "radial", name: "Outside air" }, { type: "custom:glass-graph", hours: 24, entities: [{ entity: "sensor.living_room_pm2_5" }, { entity: "sensor.office_co2", name: "CO₂" }, { entity: "sensor.office_humidity" }, { entity: "sensor.office_voc", name: "VOC" }], view_layout: { span: 12 } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Bedroom purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#7c8cf0", value: "sensor.bedroom_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air" }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Living room purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.living_room_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air" }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", view_layout: { span: 8 } }, { type: "custom:glass-thermostat", entity: "sensor.office_co2", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "sensor.office_humidity", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "sensor.office_voc", layout: "room", view_layout: { span: 4 } }], row_heights: ["minmax(220px, 220fr)", "minmax(234px, 234fr)", "minmax(150px, 150fr)"] }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Devices", icon: "mdi:devices", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", card_radius: "concentric", width: "1080px", auto_close: 120, icon: "mdi:bell-outline", name: "Alerts", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Alerts", icon: "mdi:bell-outline" }, { type: "custom:glass-panel", padding: 0, glass: "none", height: "100%", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list" }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", card_radius: "concentric", width: "1280px", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], keypad_popup: "#alarm-keypad", align: "end" }] }, { type: "custom:glass-camera", layout: "side", list_glass: "home", severity_position: "bottom", show_today: !1, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], height: "100%", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, alert_color: "accent", event_color: "accent", timeline_glass: "home", controls_glass: "home" }], header: !1, background_opacity: 60, background_blur: 90, bottom_menu: "buttons", menu_buttons: [{ name: "Entrance", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }], fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_front", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv" }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_garden", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv" }, { type: "custom:glass-camera", cameras: [{ camera: "camera.garden", name: "Garden" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy-overview", card_radius: "concentric", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightning-bolt-outline", name: "Energy", scrim: "none", header: !1, cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:lightning-bolt-outline", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", group: "energy-overview", periods: ["day", "week", "month", "year"], now_label: "Now", parts: ["now", "nav"], accent: !0, center: !0 }] }, { type: "custom:glass-status-bar", layout: "tiles", columns: 4, sidebar_opens: "tap", sidebar: { id: "energy-flow", title: "Energy flow", icon: "mdi:transit-connection-variant", cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.inverter_pv_power", house_consumption: "sensor.inverter_house_consumption", grid_power: "sensor.home_grid_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)", arc_battery_charge_color: "#32D74B", arc_battery_discharge_color: "#32D74B" }, battery_power: "sensor.home_battery_power" }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.home_grid_import_power", name: "Grid", color: "#0084FF", children: ["sensor.inverter_house_consumption"] }, { entity_id: "sensor.inverter_pv_power", name: "Sun", color: "#febc2e", children: ["sensor.inverter_house_consumption", "sensor.home_grid_export_power", "sensor.home_battery_charge_power"] }, { entity_id: "sensor.home_battery_discharge_power", name: "Battery", color: "#32D74B", children: ["sensor.inverter_house_consumption"] }] }, { entities: [{ entity_id: "sensor.inverter_house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.inverter_load_l1", "sensor.inverter_load_l2", "sensor.inverter_load_l3"] }, { entity_id: "sensor.home_grid_export_power", name: "Export", color: "#0084FF" }, { entity_id: "sensor.home_battery_charge_power", name: "Charging", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.inverter_load_l1", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l2", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l3", name: "Phase 3", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); } .card { margin-bottom: -10px !important; }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Today", entity: "sensor.inverter_total_load", statistic: { period: "day" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "day" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.inverter_total_load", statistic: { period: "month" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "month" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Year", entity: "sensor.inverter_total_load", statistic: { period: "year" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "year" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }], graph: { entity: "sensor.inverter_house_consumption", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], glass: "dark-liquid" }, items: [{ name: "Using now", icon: "mdi:lightning-bolt", color: "var(--glass-accent)", entity: "sensor.inverter_house_consumption", format: "power", secondary: { entity: "sensor.inverter_pv_power", format: "power", text: "Solar {value} {unit}" } }, { name: "Used", icon: "mdi:home-lightning-bolt-outline", color: "#5863d6", entity: "sensor.inverter_total_load", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_meter_total_energy_import", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", text: "{value} {unit} without the grid" } }, { name: "Made", icon: "mdi:solar-power-variant-outline", color: "#d4891c", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_total_pv_generation", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "ratio", text: "{value} {unit} of what the home used" } }, { name: "Bought", icon: "mdi:cash", color: "#d4644a", entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "bar", group: "energy-overview" }, unit: "USD", precision: 2, secondary: { entity: "sensor.inverter_meter_total_energy_export", statistic: { period: "bar", group: "energy-overview" }, scale: 0.08, unit: "USD", precision: 2, text: "Sold for {value} {unit}" }, scale: 0.3 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 14, padding: 0, align: "stretch", view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-divider", name: "Used and made", secondary: { day: "Each hour · {period} · kWh", week: "Each day · {period} · kWh", month: "Each day · {period} · kWh", year: "Each month · {period} · kWh" }, margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-chart", period: !0, group: "energy-overview", height: "fill", view_layout: { grow: 1, shrink: 1, basis: "0px" }, card: { type: "custom:apexcharts-card", series: [{ entity: "sensor.inverter_total_load", name: "Used", color: "var(--glass-accent)", type: "column", unit: "kWh", statistics: { type: "change" } }, { entity: "sensor.inverter_total_pv_generation", name: "Solar", color: "#d4891c", type: "column", unit: "kWh", statistics: { type: "change" } }] }, legend: !0, grid: !0, time: !0, gradient: !1, glow: !1, column_width: 78 }] }, { type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "330px" }, cards: [{ type: "custom:glass-divider", name: "Solar", margin: 0, line: !1, secondary: "{period}", period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 2, ring: { entities: ["sensor.inverter_meter_total_energy_export", "sensor.inverter_total_pv_generation"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", name: "used at home", color: "#d4891c", size: 136, lift: 22 }, items: [{ name: "Made", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Sold back", entity: "sensor.inverter_meter_total_energy_export", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Bought", entity: "sensor.inverter_meter_total_energy_import", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "From battery", entity: "sensor.home_battery_discharged", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }], inline: !0 }] }] }, { type: "custom:glass-panel", layout: "column", gap: 6, padding: "12px 16px", cards: [{ type: "custom:glass-divider", name: "Where it went", secondary: "By room · {period}", margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "bars", sort: !0, top: 3, gap: 6, other: { name: "Always on & other", entity: "sensor.inverter_total_load", statistic: { period: "bar", group: "energy-overview" }, unit: "kWh", precision: 1, secondary: { scale: 0.3, unit: "USD", precision: 2 } }, items: [{ name: "Kitchen", entity: "sensor.home_kitchen_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_kitchen_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Living room", entity: "sensor.home_living_room_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_living_room_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Office", entity: "sensor.home_office_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_office_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Bedroom", entity: "sensor.home_bedroom_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_bedroom_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }] }] }] }], dock: { group: "energy-overview", periods: ["day", "week", "month", "year"] } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }, { title: "Mobile", path: "mobile", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "340px", icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, rows: 3, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2", compact: !0 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: {}, min_max: 24, compact: !0 }], min_column_width: 180 }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", width: "340px", icon: "mdi:devices", name: "Devices", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Devices", icon: "mdi:devices", view_layout: { height: "auto" }, buttons: [{ icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "start", view_layout: { height: "auto", order: 1 }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: {}, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }], icon: "mdi:sofa" }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }], icon: "mdi:silverware-fork-knife" }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }], icon: "mdi:hanger" }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }], icon: "mdi:teddy-bear" }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }], icon: "mdi:shower" }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }], icon: "mdi:toilet" }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }], icon: "mdi:washing-machine" }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }], icon: "mdi:tree-outline" }], equal_rows: !1, masonry: !0, min_column_width: 180 }], justify: "start" }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", width: "340px", scrim: "none", icon: "mdi:broom", name: "Cleaning", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }], view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "340px", scrim: "none", icon: "mdi:bell-outline", name: "Alerts", cards: [{ type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list" }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", alert_color: "accent", event_color: "accent", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }] }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }] }, $_ = "glass-demo-popups", Fh = `blueprint:
+`, group_by: { func: "sum" }, name: "Export" }] }, year: { series: [{ entity: "sensor.total_energy_buy", unit: "kWh", type: "column", group_by: { func: "diff", start_with_last: !0 }, name: "Export" }], update_interval: "1h" }, height: 170 }], bar: !0 }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", frigate_camera: "garden", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#more", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:dots-horizontal-circle-outline", name: "More", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "More", icon: "mdi:dots-horizontal-circle-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Security", icon: "mdi:shield-home", description: "Arm and disarm the alarm – the keypad and what's open", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarms", icon: "mdi:alarm", description: "Wake-up alarms – their times, days and sound", cards: [{ type: "custom:glass-alarms", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarm ringing", icon: "mdi:alarm-bell", description: "An alarm over the whole dashboard – snooze it or slide to stop", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Ring an alarm", image: "glass:demo/alarm-morning.jpg", status: "info", info: [{ text: "Kids' room – snooze it or slide to stop" }], tap_action: { action: "perform-action", perform_action: "input_boolean.turn_on", target: { entity_id: "input_boolean.glass_alarm_1_ringing" } }, entities: [{ entity: "input_boolean.glass_alarm_1_ringing", icon: "mdi:alarm-bell", name: "Ring" }], view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Screensaver player", icon: "mdi:monitor-screenshot", description: "The media player as the whole screen – a kiosk's screensaver", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Open the screensaver", image: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj", status: "info", info: [{ text: "What plays, big – a touch for the buttons" }], tap_action: { action: "navigate", navigation_path: "#screensaver" }, view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Calendar", icon: "mdi:calendar-month", description: "The family's month and week – tap a day to add an event", cards: [{ type: "custom:glass-calendar-view", height: "600px", close: !1, days_off: ["calendar.holidays"], calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], view_layout: { height: "auto" } }] }] }], header: !1 }] }] }] }, $g = { title: "Glass demo – rooms", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, time_tint: !1, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "row", align: "center", glass: "home", padding: "10px 18px", cards: [{ type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }], size: 42, gap: 5, wrap: !1, pack: !0, styles: { chip_padding: "0 12px 0 10px" }, align: "start", view_layout: { grow: 1, basis: "0px" } }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, visible_on: ["tablet", "desktop"], size: 30, view_layout: { grow: 0, shrink: 0 } }] }, { type: "custom:glass-panel", layout: "grid", columns: 3, glass: "none", tile_glass: "home", column_widths: "2.8 1 1 1 1", row_heights: "220px 234px 150px 230px auto", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { row_span: 2 }, modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.living_room_speaker", entities: ["media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 4 }, follow_playing: !1, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-appliance", entity: "media_player.living_room_speaker", name: "Speaker", size: "large", image: "glass:demo/device-sonos-era-100-white.webp", color: "#7c8cf0", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "speaker", button: "play_pause", sidebar: "lists", selects: [{ entity: "media_player.living_room_speaker", name: "Source", icon: "mdi:import" }] }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.air_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.floor_lamp", name: "Floor lamp", icon: "mdi:floor-lamp-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.sofa_lamps", name: "Sofa lamps", icon: "mdi:lamps-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {} }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Thermostat", layout: "dial", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, fonts: { number: { weight: "800" } } }, { type: "custom:glass-light", name: "Bedside lamps", icon: "mdi:lamp", lights: [{ entity: "light.bedside_lamps", name: "Left and right", temperatures: !0 }], fill_height: !0, styles: { "--glass-light-button-size": "64px" }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 4 } }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", name: "Tablet", size: "large", image: "glass:demo/device-nest-hub-max-store.webp", color: "#7c8cf0", button: "play_pause", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0 }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#5fb3a6", value: "sensor.bedroom_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.reading_lamp", name: "Reading lamp", icon: "mdi:desk-lamp", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", name: "Ceiling fan", icon: "mdi:ceiling-fan", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-tile", entity: "light.night_light", name: "Night light", icon: "mdi:weather-night", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {} }, { type: "custom:glass-blind", entity: "cover.balcony", layout: "vertical", name: "Blinds", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 } }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", name: "TV", size: "large", image: "https://images.unsplash.com/photo-1721742602789-03cdd4fe42bd?w=1100&q=80&auto=format", image_position: "30% 55%", image_mode: "cover", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, show_state: !0 }, { type: "custom:glass-alarms", next_place: "head", tap_opens_panel: !0, only_players: ["media_player.bedroom_speaker", "media_player.bedroom_display"], visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 3 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", name: "Thermostat", layout: "stepper", visibility: [{ condition: "select", group: "room", id: "kitchen" }], compact: !1, show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", number_font: "classic", fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 4 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.kitchen", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.dining", name: "Dining" }, { entity: "light.kitchen_led", name: "Counter LED" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], layout: "bars", view_layout: {} }, { type: "custom:glass-appliance", entity: "vacuum.vacuum", name: "Vacuum", size: "large", show_state: !0, color: "#7c8cf0", icon: "mdi:robot-vacuum", tap_opens: "panel", panel: { type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }] }, panel_title: "Vacuum", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "glass:demo/device-roborock-saros10.webp", tile_color: "always", battery: "sensor.vacuum_battery", view: "tile", kind: "vacuum", progress: "sensor.vacuum_mission_progress", button: "sidebar" }, { type: "custom:glass-appliance", name: "Linea Mini", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, size: "large", show_state: !0, color: "#5fb3a6", image: "glass:demo/device-la-marzocco-linea-mini.webp", effect: "steam", view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, icon_style: "realistic", daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, divider_style: "fade", tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }] }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", name: "Fridge", icon: "mdi:fridge-outline", color: "#5fb3a6", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 3 } }, { type: "custom:glass-timer", entities: [{ entity: "timer.kitchen", name: "Kitchen" }, { entity: "timer.eggs", name: "Eggs" }], presets: [3, 5, 10, 15], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {} }, { type: "custom:glass-tile", entity: "switch.oven", name: "Oven", size: "large", show_state: !0, color: "#7c8cf0", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", program: "Hot air 180°", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745402932-4c93d9e76d98?w=1100&q=80&auto=format", image_mode: "cover", image_position: "50% 50%", pause_entity: "input_boolean.oven_paused" }, { type: "custom:glass-appliance", name: "Dishwasher", size: "large", show_state: !0, color: "#5fb3a6", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745241584-be9b8227e126?w=1100&q=80&auto=format", image_mode: "cover", image_position: "52% 50%", view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }] }, { type: "custom:glass-panel", layout: "grid", glass: "none", tile_glass: "home", columns: 4, column_widths: "2.8 2.3 1.1 0.66", row_heights: "220 234 150", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Thermostat", layout: "stepper", show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } } }, { type: "custom:glass-media", entity: "media_player.office_speaker", entities: ["media_player.living_room_speaker", "media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, view_layout: { span: 3 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar" }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.office_ceiling", name: "Ceiling" }, { entity: "light.desk_lamp", name: "Desk lamp" }, { entity: "light.office_led", name: "LED strip" }], layout: "bars", view_layout: {} }, { type: "custom:glass-panel", layout: "grid", columns: 1, rows: 2, glass: "none", tile_glass: "home", gap: 14, cards: [{ type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", size: "large", status: "sensor.mac_mini_health", icon: "mdi:apple", color: "#7c8cf0", view_layout: {}, tile_color: "always", image: "glass:demo/device-mac-mini.webp", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", size: "large", status: "switch.gaming_pc", icon: "mdi:desktop-tower", color: "#5fb3a6", view_layout: {}, image: "glass:demo/device-lian-li-q58-white.webp", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", tile_color: "always", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }] }], view_layout: { row_span: 2 } }, { type: "custom:glass-blind", entity: "cover.office", name: "Blinds", view_layout: { row_span: 2 }, layout: "vertical" }, { type: "custom:glass-blind", entity: "number.desk_height", name: "Desk", view_layout: { row_span: 2 }, positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }], layout: "vertical" }, { type: "custom:glass-air-quality", entity: "sensor.office_co2", name: "Air", layout: "bar", view_layout: {}, pollutants: ["sensor.office_voc", "sensor.office_humidity"] }], visibility: [{ condition: "select", group: "room", id: "office" }], view_layout: { span: 5, row_span: 3 } }], pages: !0, pages_fill: !0, pages_off: ["bedroom"], gap: 14 }], gap: 14 }], overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }, { type: "custom:glass-dock", group: "room", indicator: "light", labels: !0, show_icons: !1, styles: { "--g-icon-shadow": "none" }, items: [{ icon: "mdi:sofa-outline", name: "Living room", id: "living" }, { icon: "mdi:bed-outline", name: "Bedroom", id: "bedroom" }, { icon: "mdi:stove", name: "Kitchen", id: "kitchen" }, { icon: "mdi:desk", name: "Office", id: "office" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px" }] }, { title: "Number", path: "number", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, time_tint: !1, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 1, glass: "none", tile_glass: "home", column_widths: "1", row_heights: "760px", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, view_layout: {} }], gap: 14 }], gap: 14 }] }] }, { title: "Climate", path: "climate", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, time_tint: !1, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#lights", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }, { icon: "mdi:broom", name: "Cleaning", link: "#cleaning" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, gap: 14, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 4, glass: "none", tile_glass: "home", row_heights: "300px", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.heat_pump", name: "Whole house", layout: "room", device_name: "Heat pump", device_kind: "heat_pump", link_name: "Heat pump settings", divider: "fade" }, { type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Living room", layout: "room", device_name: "Air conditioner", link_name: "Air conditioner settings", device_kind: "aircon" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Bedroom", layout: "room", device_name: "Radiator", divider: "fade", link_name: "Radiator settings", link_action: { action: "more-info" } }, { type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Office", layout: "room", device_name: "Radiator", humidity_entity: "sensor.office_humidity", divider: "groove" }] }] }] }] }] }, Hh = { title: "Glass demo – rooms – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "1280px", auto_close: 60, icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", pages: [{ name: "Rooms", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-appliance", entity: "climate.heat_pump_heating", kind: "heat_pump", name: "Heat pump", size: "large", show_state: !0, color: "#7c8cf0", view: "tile", button: "sidebar", image: "glass:demo/device-viessmann-vitocal-200-s.webp", image_scale: 0.95, view_layout: { span: 6 } }, { type: "custom:glass-appliance", entity: "climate.living_room_ac", kind: "aircon", name: "Air conditioner", size: "large", show_state: !0, color: "#5fb3a6", view: "tile", button: "sidebar", view_layout: { span: 6 }, image: "glass:demo/device-midea-elite-indoor.webp" }, { type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", temperature_entity: "sensor.radiator_current_temperature_2", name: "Toilet", icon: "mdi:toilet", hours: 24, layout: "room", view_layout: { span: 4 } }], columns: 20, scroll: !1, row_heights: ["1fr", "1fr"] }] }] }, { name: "Schedule", hash: "#schedule", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-schedule", view_layout: { span: 20 } }], row_heights: ["1fr"] }] }], auto_close: 0 }, { name: "Air", hash: "#air", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"], view_layout: { span: 8, row_span: 2 }, layout: "radial", name: "Outside air" }, { type: "custom:glass-graph", hours: 24, entities: [{ entity: "sensor.living_room_pm2_5" }, { entity: "sensor.office_co2", name: "CO₂" }, { entity: "sensor.office_humidity" }, { entity: "sensor.office_voc", name: "VOC" }], view_layout: { span: 12 } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Bedroom purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#7c8cf0", value: "sensor.bedroom_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air" }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Living room purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.living_room_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air" }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", view_layout: { span: 8 } }, { type: "custom:glass-thermostat", entity: "sensor.office_co2", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "sensor.office_humidity", layout: "room", view_layout: { span: 4 } }, { type: "custom:glass-thermostat", entity: "sensor.office_voc", layout: "room", view_layout: { span: 4 } }], row_heights: ["minmax(220px, 220fr)", "minmax(234px, 234fr)", "minmax(150px, 150fr)"] }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Devices", icon: "mdi:devices", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", card_radius: "concentric", width: "1080px", auto_close: 120, icon: "mdi:bell-outline", name: "Alerts", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Alerts", icon: "mdi:bell-outline" }, { type: "custom:glass-panel", padding: 0, glass: "none", height: "100%", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list" }] }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", card_radius: "concentric", width: "1280px", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], keypad_popup: "#alarm-keypad", align: "end" }] }, { type: "custom:glass-camera", layout: "side", list_glass: "home", severity_position: "bottom", show_today: !1, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], height: "100%", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, alert_color: "accent", event_color: "accent", timeline_glass: "home", controls_glass: "home" }], header: !1, background_opacity: 60, background_blur: 90, bottom_menu: "buttons", menu_buttons: [{ name: "Entrance", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }], fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_front", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv" }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_garden", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv" }, { type: "custom:glass-camera", cameras: [{ camera: "camera.garden", name: "Garden" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy-overview", card_radius: "concentric", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightning-bolt-outline", name: "Energy", scrim: "none", header: !1, cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:lightning-bolt-outline", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", group: "energy-overview", periods: ["day", "week", "month", "year"], now_label: "Now", parts: ["now", "nav"], accent: !0, center: !0 }] }, { type: "custom:glass-status-bar", layout: "tiles", columns: 4, sidebar_opens: "tap", sidebar: { id: "energy-flow", title: "Energy flow", icon: "mdi:transit-connection-variant", cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.inverter_pv_power", house_consumption: "sensor.inverter_house_consumption", grid_power: "sensor.home_grid_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)", arc_battery_charge_color: "#32D74B", arc_battery_discharge_color: "#32D74B" }, battery_power: "sensor.home_battery_power" }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.home_grid_import_power", name: "Grid", color: "#0084FF", children: ["sensor.inverter_house_consumption"] }, { entity_id: "sensor.inverter_pv_power", name: "Sun", color: "#febc2e", children: ["sensor.inverter_house_consumption", "sensor.home_grid_export_power", "sensor.home_battery_charge_power"] }, { entity_id: "sensor.home_battery_discharge_power", name: "Battery", color: "#32D74B", children: ["sensor.inverter_house_consumption"] }] }, { entities: [{ entity_id: "sensor.inverter_house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.inverter_load_l1", "sensor.inverter_load_l2", "sensor.inverter_load_l3"] }, { entity_id: "sensor.home_grid_export_power", name: "Export", color: "#0084FF" }, { entity_id: "sensor.home_battery_charge_power", name: "Charging", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.inverter_load_l1", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l2", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l3", name: "Phase 3", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); } .card { margin-bottom: -10px !important; }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Today", entity: "sensor.inverter_total_load", statistic: { period: "day" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "day" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.inverter_total_load", statistic: { period: "month" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "month" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Year", entity: "sensor.inverter_total_load", statistic: { period: "year" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "year" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }], graph: { entity: "sensor.inverter_house_consumption", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], glass: "dark-liquid" }, items: [{ name: "Using now", icon: "mdi:lightning-bolt", color: "var(--glass-accent)", entity: "sensor.inverter_house_consumption", format: "power", secondary: { entity: "sensor.inverter_pv_power", format: "power", text: "Solar {value} {unit}" } }, { name: "Used", icon: "mdi:home-lightning-bolt-outline", color: "#5863d6", entity: "sensor.inverter_total_load", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_meter_total_energy_import", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", text: "{value} {unit} without the grid" } }, { name: "Made", icon: "mdi:solar-power-variant-outline", color: "#d4891c", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_total_pv_generation", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "ratio", text: "{value} {unit} of what the home used" } }, { name: "Bought", icon: "mdi:cash", color: "#d4644a", entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "bar", group: "energy-overview" }, unit: "USD", precision: 2, secondary: { entity: "sensor.inverter_meter_total_energy_export", statistic: { period: "bar", group: "energy-overview" }, scale: 0.08, unit: "USD", precision: 2, text: "Sold for {value} {unit}" }, scale: 0.3 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 14, padding: 0, align: "stretch", view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-divider", name: "Used and made", secondary: { day: "Each hour · {period} · kWh", week: "Each day · {period} · kWh", month: "Each day · {period} · kWh", year: "Each month · {period} · kWh" }, margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-chart", period: !0, group: "energy-overview", height: "fill", view_layout: { grow: 1, shrink: 1, basis: "0px" }, card: { type: "custom:apexcharts-card", series: [{ entity: "sensor.inverter_total_load", name: "Used", color: "var(--glass-accent)", type: "column", unit: "kWh", statistics: { type: "change" } }, { entity: "sensor.inverter_total_pv_generation", name: "Solar", color: "#d4891c", type: "column", unit: "kWh", statistics: { type: "change" } }] }, legend: !0, grid: !0, time: !0, gradient: !1, glow: !1, column_width: 78 }] }, { type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "330px" }, cards: [{ type: "custom:glass-divider", name: "Solar", margin: 0, line: !1, secondary: "{period}", period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 2, ring: { entities: ["sensor.inverter_meter_total_energy_export", "sensor.inverter_total_pv_generation"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", name: "used at home", color: "#d4891c", size: 136, lift: 22 }, items: [{ name: "Made", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Sold back", entity: "sensor.inverter_meter_total_energy_export", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Bought", entity: "sensor.inverter_meter_total_energy_import", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "From battery", entity: "sensor.home_battery_discharged", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }], inline: !0 }] }] }, { type: "custom:glass-panel", layout: "column", gap: 6, padding: "12px 16px", cards: [{ type: "custom:glass-divider", name: "Where it went", secondary: "By room · {period}", margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "bars", sort: !0, top: 3, gap: 6, other: { name: "Always on & other", entity: "sensor.inverter_total_load", statistic: { period: "bar", group: "energy-overview" }, unit: "kWh", precision: 1, secondary: { scale: 0.3, unit: "USD", precision: 2 } }, items: [{ name: "Kitchen", entity: "sensor.home_kitchen_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_kitchen_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Living room", entity: "sensor.home_living_room_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_living_room_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Office", entity: "sensor.home_office_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_office_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Bedroom", entity: "sensor.home_bedroom_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_bedroom_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }] }] }] }], dock: { group: "energy-overview", periods: ["day", "week", "month", "year"] } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }, { title: "Mobile", path: "mobile", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "340px", icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, rows: 3, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2", compact: !0 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: {}, min_max: 24, compact: !0 }], min_column_width: 180 }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", width: "340px", icon: "mdi:devices", name: "Devices", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Devices", icon: "mdi:devices", view_layout: { height: "auto" }, buttons: [{ icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "start", view_layout: { height: "auto", order: 1 }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: {}, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }], icon: "mdi:sofa" }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }], icon: "mdi:silverware-fork-knife" }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }], icon: "mdi:hanger" }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }], icon: "mdi:teddy-bear" }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }], icon: "mdi:shower" }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }], icon: "mdi:toilet" }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }], icon: "mdi:washing-machine" }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }], icon: "mdi:tree-outline" }], equal_rows: !1, masonry: !0, min_column_width: 180 }], justify: "start" }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", width: "340px", scrim: "none", icon: "mdi:broom", name: "Cleaning", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }], view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "340px", scrim: "none", icon: "mdi:bell-outline", name: "Alerts", cards: [{ type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list" }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", alert_color: "accent", event_color: "accent", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }] }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }] }, $_ = "glass-demo-popups", Gh = `blueprint:
   name: Glass schedule
   description: >-
     Heats by the weekly schedule of the Glass schedule card (custom:glass-schedule): when a
@@ -17849,13 +17853,13 @@ actions:
   { id: "comfort", name: "Comfort", temperature: 22, preset: "comfort", icon: "mdi:sofa-outline" },
   { id: "eco", name: "Eco", temperature: 19, preset: "eco", icon: "mdi:leaf" },
   { id: "away", name: "Away", temperature: 16, preset: "away", icon: "mdi:home-export-outline" }
-], ho = "glass-cards/glass_schedule.yaml", sa = (s) => {
+], po = "glass-cards/glass_schedule.yaml", sa = (s) => {
   const e = /^glass_schedule_(\d+)$/.exec(s);
   return e ? Number(e[1]) : void 0;
 }, Ze = 48, Tx = () => Ki.map(() => Array(Ze).fill("")), Sg = (s) => {
   const [e, t] = s.split(":").map(Number);
   return e + (t || 0) / 60;
-}, Jn = (s) => `${String(Math.floor(s / 2) % 24).padStart(2, "0")}:${s % 2 ? "30" : "00"}`, zg = (s) => `${Jn(s)}:00`;
+}, Xn = (s) => `${String(Math.floor(s / 2) % 24).padStart(2, "0")}:${s % 2 ? "30" : "00"}`, zg = (s) => `${Xn(s)}:00`;
 function Mx(s, e) {
   const t = Tx();
   return Ki.forEach((a, i) => {
@@ -17902,7 +17906,7 @@ async function M_(s, e, t) {
 const Dx = (s, e) => ({
   alias: `Glass schedule – ${s.name}`,
   description: "Heats by the weekly schedule set in the Glass schedule card. Created by the card: change it there.",
-  use_blueprint: { path: ho, input: { schedule_entity: `schedule.${s.id}`, targets: e, use_presets: !0 } }
+  use_blueprint: { path: po, input: { schedule_entity: `schedule.${s.id}`, targets: e, use_presets: !0 } }
 });
 async function Ex(s, e) {
   const t = new Set((await Xu(s)).map((o) => sa(o.id)).filter((o) => o !== void 0));
@@ -17918,20 +17922,20 @@ async function Lx(s, e) {
   });
   const t = await Xu(s).catch(() => {
   });
-  t && !t.some((a) => sa(a.id) !== void 0) && (await s.callWS({ type: "blueprint/delete", domain: "automation", path: ho }).catch(() => {
-  }), Hh = !1);
+  t && !t.some((a) => sa(a.id) !== void 0) && (await s.callWS({ type: "blueprint/delete", domain: "automation", path: po }).catch(() => {
+  }), Kh = !1);
 }
-let Hh = !1;
+let Kh = !1;
 const Rx = (() => {
   let s = 5381;
-  for (let e = 0; e < Fh.length; e++) s = (s * 33 ^ Fh.charCodeAt(e)) >>> 0;
+  for (let e = 0; e < Gh.length; e++) s = (s * 33 ^ Gh.charCodeAt(e)) >>> 0;
   return s.toString(36);
 })(), Ag = `https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_schedule.yaml?v=${Rx}`;
 async function Nx(s) {
-  if (Hh) return;
+  if (Kh) return;
   const e = await s.callWS({ type: "blueprint/list", domain: "automation" }).catch(() => ({}));
-  e[ho]?.metadata?.source_url !== Ag && (await s.callWS({ type: "blueprint/save", domain: "automation", path: ho.replace(/\.yaml$/, ""), yaml: Fh, source_url: Ag, allow_override: !0 }), e[ho] && await s.callService("automation", "reload").catch(() => {
-  })), Hh = !0;
+  e[po]?.metadata?.source_url !== Ag && (await s.callWS({ type: "blueprint/save", domain: "automation", path: po.replace(/\.yaml$/, ""), yaml: Gh, source_url: Ag, allow_override: !0 }), e[po] && await s.callService("automation", "reload").catch(() => {
+  })), Kh = !0;
 }
 function C_(s, e) {
   if (!s) return {};
@@ -17944,12 +17948,12 @@ const Ox = [
   { id: "comfort", name: "Comfort", temperature: 22, preset: "comfort" },
   { id: "eco", name: "Eco", temperature: 19, preset: "eco" },
   { id: "away", name: "Away", temperature: 16, preset: "away" }
-], Wc = (s) => Object.fromEntries(Ki.map((e, t) => [e, z_(Array.from({ length: Ze }, (a, i) => s(t, i / 2)), Ox)])), Na = [
+], Fc = (s) => Object.fromEntries(Ki.map((e, t) => [e, z_(Array.from({ length: Ze }, (a, i) => s(t, i / 2)), Ox)])), Na = [
   {
     id: "glass_schedule_1",
     name: "Whole house",
     icon: "mdi:calendar-clock",
-    ...Wc((s, e) => {
+    ...Fc((s, e) => {
       const t = s >= 5;
       return e < (t ? 7 : 6) || e >= 22 ? "eco" : !t && e >= 8 && e < 16 ? s === 2 ? "away" : "eco" : "comfort";
     })
@@ -17958,7 +17962,7 @@ const Ox = [
     id: "glass_schedule_2",
     name: "Bedroom",
     icon: "mdi:calendar-clock",
-    ...Wc((s, e) => {
+    ...Fc((s, e) => {
       const t = s >= 5;
       return e < (t ? 8 : 6.5) ? "t:18.5" : e < (t ? 10 : 7.5) ? "t:21" : e >= 21 ? e >= 22.5 ? "t:18.5" : "t:20" : "t:19";
     })
@@ -17967,7 +17971,7 @@ const Ox = [
     id: "glass_schedule_3",
     name: "Kids' room",
     icon: "mdi:calendar-clock",
-    ...Wc((s, e) => {
+    ...Fc((s, e) => {
       const t = s >= 5;
       return e < 7 || e >= 20 || !t && e >= 8 && e < 14 ? "eco" : "comfort";
     })
@@ -18007,7 +18011,7 @@ function qx(s, e, t) {
   if (a)
     return s === "GET" ? { result: dr[a[1]] ? JSON.parse(JSON.stringify(dr[a[1]])) : void 0 } : (s === "POST" && (dr[a[1]] = t ?? {}), s === "DELETE" && delete dr[a[1]], { result: { result: "ok" } });
 }
-const bl = { "home|": { title: "Home", media_class: "directory", media_content_type: "home", media_content_id: "", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Today's biggest hits", media_class: "playlist", media_content_type: "home2", media_content_id: "Today's biggest hits", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/JhukEr_gsgy7LuD0aFWmmTpcrAkB0Amk5zoFgAtPE3LBWwRXfbkZPP3epGFAp9HLcNkVZ-AyD0kX-a7e=w544-h544-l90-rj" }, { title: "All hits", media_class: "playlist", media_content_type: "home2", media_content_id: "All hits", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/p2FmWBFqHEbEc8S-T-19oIt0saD5sc2r7lwtgxxaKNulklqdmWUVtOShVLA6X-0-bVCjOlNr3jzixQ=w544-h544-l90-rj" }, { title: "Trending songs for you", media_class: "playlist", media_content_type: "home2", media_content_id: "Trending songs for you", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Music videos for you", media_class: "playlist", media_content_type: "home2", media_content_id: "Music videos for you", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://i.ytimg.com/vi/3DcoC8p9az8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nXjjpO-FKPYZlsQJctsBsCEeZFSA" }, { title: "Covers and remixes", media_class: "playlist", media_content_type: "home2", media_content_id: "Covers and remixes", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/VMVJXxPN4zR2XFumd_ha6Siv27k2zFwViSm9kcXdUQdoABVYZcKgi-0F15dXkLMbL9bsN3zwCBrlsPVC=w544-h544-l90-rj" }, { title: "Song mixes", media_class: "playlist", media_content_type: "home2", media_content_id: "Song mixes", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/_cBCKUoFjuJsTPKvNViql9pqLTD_NfiNNn3y13rh1iXXIwpZ2dyQcyn9H2dneW9J9F9-I6zM13zFe4qV=w544-h544-l90-rj" }, { title: "New releases", media_class: "playlist", media_content_type: "home2", media_content_id: "New releases", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/d6-E1VvQ1BQoNpKG2L3OVLNai9V7tnwu87doTmUNKdg5FC3Bh_NejaWpsS4Fjgt9kUhQ1GbP6chKSEppmw=w544-h544-l90-rj" }, { title: "Live performances", media_class: "playlist", media_content_type: "home2", media_content_id: "Live performances", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/AKOi8e955qeoo82rZTlkDwCYgNZP6e02k5Cr1BRvzcAHMOYbQ7w1f1GrK2eVqjivtwhuvJ9jx1XOEaA=w544-h544-l90-rj" }] }, "home2|Song mixes": { title: "Song mixes", media_class: "directory", media_content_type: "home2", media_content_id: "Song mixes", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Flower In A Hurricane [From GTAVI: Original Score] (feat. King Gizzard & the Lizard Wizard) - Justice", media_class: "playlist", media_content_type: "track", media_content_id: "JWxoRY7AFSw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/9U8oOKXg5Q9nsqScuWMyqITQc5VxtHkG8ZbVRWZgpjFuBEcmkn2AvohK-SQWRGuLr3Fa2esEIU79RgOK=w544-h544-l90-rj" }, { title: "Stop The Wedding! - Ashe", media_class: "playlist", media_content_type: "track", media_content_id: "BVR3k32x9h0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/nA4rWHxnTBsANyHz94MeM-hvRV8WytkPCoQcbG7UhaI5c6pk01dfiOj9_54XWmIGj58mE9EiaSoKl1pT=w544-h544-l90-rj" }, { title: "Call Me - Kelsy Karter & The Heroines", media_class: "playlist", media_content_type: "track", media_content_id: "VdlCbji1CAg", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/J_TmXqoLb14jIX5jbOTfmgYl-qMWc8BbVrEoDE9AWDCI5zvjEX6lcV1IgUflTcerzD9SdG8D1budSOjv=w544-h544-l90-rj" }, { title: "Hootie Frutti - KATSEYE", media_class: "playlist", media_content_type: "track", media_content_id: "HY397w59MT4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/LM6RBLp2-wM0ZMMyBwGu1HwXiPj3OuH87g-Ksmw_avEfoG3-sEn9oYUVfn89MDuQ7vROhAXBkFiBla4A=w544-h544-l90-rj" }, { title: "Blood In Your Eyes (from GTAVI: The Album) - Tove Lo", media_class: "playlist", media_content_type: "track", media_content_id: "0lI_KzhfIBk", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/dzVmIJQ9w5YJl0XT7KFMWFJI0II8at9axikiH6YacBJnJHNxRFi5IO5xBgJSq7bRDmIAFORK9HI0tMG7kw=w544-h544-l90-rj" }, { title: "Golden - HUNTR/X", media_class: "playlist", media_content_type: "track", media_content_id: "9_bTl2vvYQg", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/1U-1pXbvkpvGXGUIFs5m6RXz4Fmdvqo1zzQw8eY7b4G9iwpE6vaRclt8Ov5CS8ldROIQGu2InpGuSJSW=w544-h544-l90-rj" }, { title: "BbY WOW - KAROL G", media_class: "playlist", media_content_type: "track", media_content_id: "ljAH6jNaApU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/GdW-pwzDkHLGvvf0pe_dgTcBYkJ2UFgsW6Zldnxyz-kX3l8I-QrRMow8IooEm7njIEAJauyWfoSV1rM=w544-h544-l90-rj" }, { title: "You’re Under Arrest - ILLIT", media_class: "playlist", media_content_type: "track", media_content_id: "qsqvJpOgrWw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/EQNyUqxuYcONem8DYLwrXvMdc0rs-ryUcSgdgpxVkqtx53WRKr5YtBwEnaHBgnN5iWk90JBbdkrpSq4=w544-h544-l90-rj" }, { title: "COQUETA - Fuerza Regida", media_class: "playlist", media_content_type: "track", media_content_id: "fPczdTA1xU0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/llYLq4jy6rSfhDDnEwL5rsxS80eBMvPzcZoryVzEQhbZCCOJMgcrkhtWiXTMLnASubnA0Ga99l6lVdUg=w544-h544-l90-rj" }, { title: "Don't Stop The Music - Bisken", media_class: "playlist", media_content_type: "track", media_content_id: "7WIWltd6CiM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/qn1AKHBdT_xmKUxMmseOxhFlTVQ4zoDO60JyXcMRiy3DSvdT8HOCmty-wQyPD3F2BRN-1kKzrMWcZKjyjw=w544-h544-l90-rj" }, { title: "Love Options - BESTie", media_class: "playlist", media_content_type: "track", media_content_id: "jWwdHeJ8XeU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/e_KhStFaUpXtdfyncHtYOBGibpgdw3fVixG8H0_E8aIW6G0Op9wo4jQqWsfHCEMaI96DnhsqlHM9Yzck=w544-h544-l90-rj" }, { title: "Sakuranbo - YENA", media_class: "playlist", media_content_type: "track", media_content_id: "6POlUfjBIB4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/_RWfWayKDftrngXQ8sGahDtVVmqfhzji0cR1WTE2DWsW8VO7NJnDMStdjFYWj1lqoACBSxW8e5dnheHbIg=w544-h544-l90-rj" }, { title: "Hong Kong", media_class: "playlist", media_content_type: "track", media_content_id: "cUnEvW5aS80", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/X_xAPVJ2PYZCimHbT1dLd6JNQRNIzelWVSjUak_sBJXVUy2wajg7DHX__2B7O_fpi5iCKrOufTphwH3_=w544-h544-l90-rj" }, { title: "I Want You - ENHYPEN", media_class: "playlist", media_content_type: "track", media_content_id: "dBv5ju-TGZQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/p03tt4dCfQUZILU6EFkRanxOdpHXfKJi93xgjChLZkyUQS76s-ap-_QtjwHCtFy-QqdTdrdO4eNoaOMR=w544-h544-l90-rj" }, { title: "REDRED - CORTIS", media_class: "playlist", media_content_type: "track", media_content_id: "5sOgJQ3N03Q", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/QwlA1MsRGQRVG6kIPLEB068OXqVk4QKHWXeAIX0C-QaZ7Mzgh4f9JbXLj03itMK14uRL5EsnVmslkzN2=w544-h544-l90-rj" }, { title: "like JENNIE - JENNIE", media_class: "playlist", media_content_type: "track", media_content_id: "HMQlkbXjSTM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Z3gufPaLCcWuJNE4NH6KhlbUSrnx3hvUQgnhwQBrUDNzEgAp1aNMuCr0nv0gJxU8XcS2Rp9I-BHPZt_i=w544-h544-l90-rj" }] }, "home2|Covers and remixes": { title: "Covers and remixes", media_class: "directory", media_content_type: "home2", media_content_id: "Covers and remixes", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Save Your Tears ((Remix) Bonus Track) - The Weeknd", media_class: "playlist", media_content_type: "track", media_content_id: "lS9Kgp6PsWY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Ds4HZUl-Cziy9wW0zGv5_rRw0fGc01a3rMZ6mB27HkSTtVLaPwUpPaXdoISHAH3XprkYyPfIEcSpmPy-=w544-h544-l90-rj" }, { title: "Gimme Gimme Gimme (a man after midnight) - Syzz", media_class: "playlist", media_content_type: "track", media_content_id: "maY-KIK3EDI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/dtBtgxv93fKsQPWiPJwgTiKu2bx3O0Zw8UFXt-PGE_xTSTblppXdovjJt6KigjLGhRC-E3C97t0CjDDvig=w544-h544-l90-rj" }, { title: "Remember Our Summer CYNIX Remix - CYNIX", media_class: "playlist", media_content_type: "track", media_content_id: "1x0e5svjyoA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/1x0e5svjyoA/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3m6b1RsrcKkQCPkyDTNx2HXM7wmpA" }, { title: "Dracula (feat. JENNIE) - Tame Impala", media_class: "playlist", media_content_type: "track", media_content_id: "DXO288FnB-A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Oice7VFz5NBqKgPpD8LA0oIGkfNTc5N_2pRMifH_W4-aVjMDDBZ2-BafN55NEyXMqhD3ScUrrOxz7WgJ=w544-h544-l90-rj" }, { title: "Flo Rida feat. T-Pain - Low (FNZ Remix) - FNZ", media_class: "playlist", media_content_type: "track", media_content_id: "8s5o9JS9dsM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/8s5o9JS9dsM/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lhK_a8liz1kba7el0JWShA6hq2Eg" }, { title: "Stand by Me - Seal", media_class: "playlist", media_content_type: "track", media_content_id: "zRafBMo9t_A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/V5xDQnI4LMH8syDXFHl4o8pRuzRdWYSHkSiTfW0FHJZwsHi_euzVRiGYQu_NASLFCyR1Lp9GmSVYYLbf=w544-h544-l90-rj" }, { title: "Die For You (Remix) - The Weeknd", media_class: "playlist", media_content_type: "track", media_content_id: "AySMGpXQ1Mo", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/liKrw5t_WphMbkiYKDHQj1rf8S8GSwxgMRUmB7tkHhPF862BRcqIYxFEj9QwKr51ge2ma6u0C_wI4jNo=w544-h544-l90-rj" }, { title: "Dracula (feat. JENNIE) - Tame Impala", media_class: "playlist", media_content_type: "track", media_content_id: "6KjVYeQ9SRw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/FQsPsZdaGUkT3_Q-9iilsYnS6xc0CAerb6pIhUou-skal6-jMQQ-xUigopbvfqVP_e-msHiabmCN2wCl=w544-h544-l90-rj" }, { title: "Cold Heart (PNAU Remix) - Elton John", media_class: "playlist", media_content_type: "track", media_content_id: "e-S1k9-soT4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/VMVJXxPN4zR2XFumd_ha6Siv27k2zFwViSm9kcXdUQdoABVYZcKgi-0F15dXkLMbL9bsN3zwCBrlsPVC=w544-h544-l90-rj" }, { title: "Love Me Like You Do - Elena Gray", media_class: "playlist", media_content_type: "track", media_content_id: "Q9HxtBBqmHA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Gl66E9Fq8mtYJ7AsrjpcuqSUD0xbUEktOJTqraY29-zDjn0ulyJoY8ymnYjvDRoZfN5LABtUAUzSPS-0=w544-h544-l90-rj" }] }, "home2|Trending songs for you": { title: "Trending songs for you", media_class: "directory", media_content_type: "home2", media_content_id: "Trending songs for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Go Easy (from GTAVI: The Album) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "eqQRPRcoIYo", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj" }, { title: "Beauty And A Beat - MOONLGHT", media_class: "playlist", media_content_type: "track", media_content_id: "LOvFNEryrOA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/h3Bvv0VBQYxwPP2N4WG1Vwdn6-aIP4npIZnnB6K8OScpBQWorlasYRM0IK8-G5lgwpGKmExjgfrLNNzz=w544-h544-l90-rj" }, { title: "Devil Woman (GTA 6 Soundtrack) - Lena Vril", media_class: "playlist", media_content_type: "track", media_content_id: "zLilheGY7OY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/KBhipyj9OUiFeulVBpV0jru8hSF15i36TFn78bg4HmuaECNjM7DeM2ihM-_jxMNQUZz7BeBNRjQcYhA=w544-h544-l90-rj" }, { title: "My Moon My Man - FINNEAS", media_class: "playlist", media_content_type: "track", media_content_id: "pQ_3P-0WwvU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Sexy Magic (from GTAVI: The Album) (feat. Grand Theft Auto VI) - CA7RIEL & Paco Amoroso", media_class: "playlist", media_content_type: "track", media_content_id: "VBKnzlBP95A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/hbpSyosNXpw2uZ6_KOx0YjBLO-rMJx6gLxEE7Suz-sYnWYhoWu8FVk5FXJEDwJdncjWifi9UIbmDTJEU=w544-h544-l90-rj" }, { title: "Babydoll - Jamie Miller", media_class: "playlist", media_content_type: "track", media_content_id: "7MAs5b7EJyc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/kJfU1ReE3SNAMamgEMmhwoLThQehu3c5wbRKP6X9koetAZEY-CoXFzfZPxMkdxkyGeKLrRi_z76KOruQ9g=w544-h544-l90-rj" }, { title: "Love - Keyshia Cole", media_class: "playlist", media_content_type: "track", media_content_id: "8M_-aaZUs4o", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/QiLklghd8Qj4HAVUHxpYDZ6MqLJ5rMP9SdH6LEZdSA-a38bepAhSBg3FVCAxIhFSNPs02xtmbE8Cn8aFfw=w544-h544-s-l90-rj" }, { title: "Innerbloom XI - RÜFÜS DU SOL", media_class: "playlist", media_content_type: "track", media_content_id: "MyeUOTWUNsE", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Gk6GLgNgat-oez8Yl8tirJNj80jCNuN1HnnaoyhLPGazQP76XMGXzB67nL7KBJUz6wead6n8mH_jBFdk=w544-h544-l90-rj" }, { title: "Power Trip (from GTAVI: The Album) - JENNIE", media_class: "playlist", media_content_type: "track", media_content_id: "3uC4yshW6Yc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/AwqUl_c3gIFWtvPf7h_tDz_gIlM8pLyTTxeVyIT14W1eoVCKfcmnrox73QDxI-YIntjKdKZGvh-c1twq=w544-h544-l90-rj" }, { title: "Leave With Me - LISA", media_class: "playlist", media_content_type: "track", media_content_id: "r58jywvd-Rw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/EAgD2-ySGHKQdBxH3kj9IGjyJiXYP8Lkoa2dMvXb3KZUw1N_6ghCLiB9hklwRqZHqt8cVpnVviQ3r-Zo=w544-h544-l90-rj" }, { title: 'Sun Showers (From "The Angry Birds Movie 3”) - JISOO', media_class: "playlist", media_content_type: "track", media_content_id: "nfvXvCwqChY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/M4Bx2xs5rppzER-NHQvimkZ29gyD9t99yKBBWvAk4PSTOcTKGyfUbKhdVeHuAQwbtrRAGGNNzCWwWGsv=w544-h544-l90-rj" }, { title: "ICONIC - CL", media_class: "playlist", media_content_type: "track", media_content_id: "6v-TZZKvADw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/gDaFchnWU4AGuYCAPgHjkZ3oTkN_LU7IK9aYpkDED9zgZUUqxLgOjXE9W5338xoqLoIaTfunleAMnIxSQw=w544-h544-l90-rj" }, { title: "BABY ANGEL - NAYEON", media_class: "playlist", media_content_type: "track", media_content_id: "Z8ehh3ANZak", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/di75B_1bBuBn_TwuiQ_bMUNmHYLtVncpVY8KH5iVPvGRZ1jNMB20tIzhtuluWltcx4AF0YAaf1k3yZc=w544-h544-l90-rj" }, { title: "Tremendo Desastre - Myke Towers", media_class: "playlist", media_content_type: "track", media_content_id: "PWIQFC5YZPA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Nm_lkqCGk6JtexgRCc-XQsiYx_aWPexSC7KDP66iCA2v0cV-CmhwUTBkdxQ6sLEt0aYM2jEibDFDCdOeCw=w544-h544-l90-rj" }, { title: "Angel Bite - TOMORROW X TOGETHER", media_class: "playlist", media_content_type: "track", media_content_id: "5JkTq9rOYI8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/JlSvnvfKfrsSqmYacyjKZUyGT5lDaON6lYGMobOoQSFMY6jZix3Uc6zCLUVdwt1oyDhXc3-4EGOeI6M=w544-h544-l90-rj" }, { title: "El Ojo Alegre - Lucero", media_class: "playlist", media_content_type: "track", media_content_id: "_ulXageeMis", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/sdnkjwUO2m4zxwGl3iG0ax205A0w6o584Rz125r7qxet41QMDdzK6LTuT6U9Oh943OGn1DIGhpzroed76A=w544-h544-l90-rj" }] }, "home2|New releases": { title: "New releases", media_class: "directory", media_content_type: "home2", media_content_id: "New releases", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "New Release Mix", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://music.youtube.com/image/mixart?r=ENgEGNgEMiAIBxoNL2cvMTF0ZzJ2a3IxehoNL2cvMTF2azhtMV81c2IICgYKBAoCZW4" }, { title: "Grand Theft Auto VI: The Album (Deluxe Edition)", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_TINpB57piQG", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/wSeM_CFdxBOWkA26uiVcmIGhsfwRtoU3QFaXRZm7i3BQnjm_H6HkQXhSX7QmF3oUjiWNOftVM86dBMKT=w544-h544-l90-rj" }, { title: "Live in Mexico City", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_eMs4ZDFJwXq", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/d6-E1VvQ1BQoNpKG2L3OVLNai9V7tnwu87doTmUNKdg5FC3Bh_NejaWpsS4Fjgt9kUhQ1GbP6chKSEppmw=w544-h544-l90-rj" }, { title: "Oh My Little Baby Boy", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_1VNQRlCRafA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/0g39YYG1TCisyYWef7EzNyrPHHMQ5zHRpHT3jQvD0SP2Qzk9ireD0ynEi78_mGq9HWpu-BoeseOrE0hK=w544-h544-l90-rj" }] }, "home2|All hits": { title: "All hits", media_class: "directory", media_content_type: "home2", media_content_id: "All hits", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Gaming Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_n9PTezEY6LrODsz6rl2KDtFzC9e5Qzz9Y", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/QrISu_Bk4sR6MN_TUD2bbWO4ZyfdSFJVE8JPpCD4P9uCRmyQtE1e3HjxtwsiomjiR0idTKD7Wl6w9A=w544-h544-l90-rj" }, { title: "Huge Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kWiJXUNLZM9EyS3GBGznl1ku8_cOos97U", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/Lld802Wk-_qbAttIghD3-R2U9wjKT87qsY-9sUbxl1G4AQ4VKwA02HGg6QF56thp9HA-u6VCj76W=w544-h544-l90-rj" }, { title: "Pop Gold", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nHSqCJjDrW9HBhCNdF6tWPdnOMngOv0wA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/rAUuEbLF7CYEYBXU3yAY4npMCzTgPxMhlD-ygH9iv_SuDXGDuDvO0Z4MTh33xAI6o3UnpWFe26MS_hBZ=w544-h544-l90-rj" }, { title: "Hip-Hop Classics", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kP2172rQNb3KFXz880xp6M98R_ME5CIKA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/QbaOnF8DHmwx70wCX4E3e8QcmkZNaO91jkIqz1U-UcW_PFYzA2419D7icVlUZRrWwsDqxAal_RzCOg=w544-h544-l90-rj" }, { title: "Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_k6PkYWus1Mt-aKrbb0Ne8SkA2BgAk1Yy4", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/BJEqYDBiNwOS5x7siLvlpqISZOjTNTNmWBk5QzBF70y8RotdBrkHg24o5VFLxfrfheO8SFYyhUqAUJY=w544-h544-l90-rj" }, { title: "Hip-Hop Gaming Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nMRqcKbbYRujfKKitokBwvLQSFHnsomls", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/fhbtBeL6Pglzk0DfmwOTxX2cO7hkhFulB-uqDgKyEdoPQs6zcQFtm_eWFqltKv2W17LRNEkpZJBNpw=w544-h544-l90-rj" }, { title: "Pop's Biggest Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nmS3YoxSwVVQk9lEQJ0UX4ZCjXsW_psU8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/ih5QdpqpkVNRXtD-joBWj3jo1woxAXJFyAoA3hWYNWAKX0M9B825HH2VOh7aDX-unf67oyCyJGN9TljR=w544-h544-l90-rj" }, { title: "Drum & Bass Room", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_lwP-V7kSIhX3CJEV7zRd9P8Nj0F1l5RbY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/Qcd9QnCfMmsjdl8mXNlxHf9N0csfuOr3Gb_2aH7WCcr1RbIRXRvpnoiyTeKlL54d3PT9s0YbQznsAxU=w544-h544-l90-rj" }, { title: "Heavy Hitters", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nVT2-bFfxplES7OQSLcnwlJqpsQ9gn0yY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/p2FmWBFqHEbEc8S-T-19oIt0saD5sc2r7lwtgxxaKNulklqdmWUVtOShVLA6X-0-bVCjOlNr3jzixQ=w544-h544-l90-rj" }] }, "home2|Today's biggest hits": { title: "Today's biggest hits", media_class: "directory", media_content_type: "home2", media_content_id: "Today's biggest hits", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Pop Certified", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_lBNUteBRencHzKelu5iDHwLF6mYqjL-JU", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/BchO1e_VlImwqaOcFKhjEmQj9x_gfumqInfztMvIlbSoxfpFeyu3uJoMkIDtx22Hng_PCtg2XmWm_g=w544-h544-l90-rj" }, { title: "Chroma: Today's Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kLWIr9gv1XLlPbaDS965-Db4TrBoUTxQ8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/bgyYaDg4vQmS4TB1A5vZbnTO0X3Dp2K466u7ZJcEKB7fY4o8Mg3BAObHle4ZMGhEVBWGJ17YMoYqgQ=w544-h544-l90-rj" }, { title: "Hits Remixed", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_l2zLaMIWOqWSePvTSmt49GcuR8460ZR10", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/8QAvBU7EabmeoXp8wtBoFPROpZy0LVDU5CqrMmKy6ubrwixctxAJdWs7u9ZkZIx1dbB37hAnx6tHXRgh=w544-h544-l90-rj" }, { title: "EDM 2026", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_mOGSCVBsZurORfvybL5lEwxKsNFlZ8cPY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/DJhVFzpwJJBcnOQpHEjnZgqon_9TFlQNiss38auB9zqNItAv9ivXZmbaWNiXErYhEE1MVvq51c-3zw=w544-h544-l90-rj" }, { title: "Hits Unplugged ", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_mdwsZFtQhJyGQPuQA612VoRPXp-OJfzx8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/t4ITg7S7zqTh93EXNlRoPSaAXIR7nQrdpo3BlGtJ3lkaqsRz5Pu-nWHXjcd7hMlzCirM6-HZ00PvrCKc=w544-h544-l90-rj" }] }, "home2|Music videos for you": { title: "Music videos for you", media_class: "directory", media_content_type: "home2", media_content_id: "Music videos for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "I Don't Want To Talk About It (Live) - Rod Stewart", media_class: "playlist", media_content_type: "track", media_content_id: "w46bWxS9IjY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/w46bWxS9IjY/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3kPxizLkdJBFIu9K4f7uo7NjTP2KQ" }, { title: "I Knew It, I Knew You/ Our Song (Live) - Taylor Swift", media_class: "playlist", media_content_type: "track", media_content_id: "LJC7mgjp5FQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/LJC7mgjp5FQ/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mM4YESRNfhv97MCbjSE09Hpz_s2A" }, { title: "Training Season (Live) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "3DcoC8p9az8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/3DcoC8p9az8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nXjjpO-FKPYZlsQJctsBsCEeZFSA" }, { title: "Dusk Till Dawn (feat. Sia) - ZAYN", media_class: "playlist", media_content_type: "track", media_content_id: "tt2k8PGm-TI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/tt2k8PGm-TI/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mwQETV3eMp1l7fpqqCQirCg9x7PA" }, { title: "ADDICTED - JISOO", media_class: "playlist", media_content_type: "track", media_content_id: "Pksr9T8m_aA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/Pksr9T8m_aA/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nthnoizeIpaXcWtt98-BPcJ6ZSXg" }, { title: "TQG - KAROL G", media_class: "playlist", media_content_type: "track", media_content_id: "jZGpkLElSu8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/jZGpkLElSu8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mcWVQ9jm77acjGdDNvQ8VeKgaDRw" }, { title: "It's Me - ILLIT", media_class: "playlist", media_content_type: "track", media_content_id: "bMhDJ0S0OBA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/bMhDJ0S0OBA/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3lRd-ngPHNZ1KbFt6pba5wdAVIEwQ" }, { title: "HOLLYWOOD - Peso Pluma", media_class: "playlist", media_content_type: "track", media_content_id: "rCL8-CiGSmc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/rCL8-CiGSmc/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mOpJu1dMkOEnAVOczmJsUo7D2lpg" }] }, "home2|Featured playlists for you": { title: "Featured playlists for you", media_class: "directory", media_content_type: "home2", media_content_id: "Featured playlists for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Top 100 Music Videos Global", media_class: "playlist", media_content_type: "playlist", media_content_id: "PL4fGSI1pDJn5kI81J1fYWK5eZRl1zJ5kM", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/9FVtwu1BWibyR39Mv1wIGDkpQXTuhAcHMM1D3RQLEDOeMDz9jtRFG_GnliUGMXXP8HoJJ1w0og=s544" }, { title: "Daily Top Music Videos - Global", media_class: "playlist", media_content_type: "playlist", media_content_id: "PL4fGSI1pDJn6t3TXLGiiJdD-sZbrG3tG0", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/zXfgdEQFwlHIbhe_h5F7LQly0XtWbbk-k3hoffmDNOyfNiZx6XAOEzYW7ojOG-LlGi9w9qyfJ8cw=s544" }] }, "home2|Live performances": { title: "Live performances", media_class: "directory", media_content_type: "home2", media_content_id: "Live performances", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Let Me Love You - Mario", media_class: "playlist", media_content_type: "track", media_content_id: "D6vCMxmkMKI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/ld8MgzxD57OHR1UWFbqPHQ1tFMu7KeiWz89gMxhqlH3Vmk6pGsKTR1T8JKtur1P8jj6oq1aa-knevkY=w544-h544-l90-rj" }, { title: "Training Season (Live from the Royal Albert Hall) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "2tw2QDSeBQQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/mRy_-GXuXaHpjkGh4pyMTDh9nw5Yzr-5EcvOgmfUA8xVCVQ0Ewdx_Xt1kzc1GvXNxHrUxmbHXh1xH1HC=w544-h544-l90-rj" }, { title: "Lost On You (Live) - LP", media_class: "playlist", media_content_type: "track", media_content_id: "wDjeBNv6ip0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/wDjeBNv6ip0/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3kHFkLOnqkOC1EQ9Y-WFg63tYlYGQ" }, { title: "El Perdedor - Aventura", media_class: "playlist", media_content_type: "track", media_content_id: "EJuxDbSkwmQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/AKOi8e955qeoo82rZTlkDwCYgNZP6e02k5Cr1BRvzcAHMOYbQ7w1f1GrK2eVqjivtwhuvJ9jx1XOEaA=w544-h544-l90-rj" }] }, root: { title: "Media Library", media_class: "directory", media_content_type: "library", media_content_id: "library", children_media_class: "directory", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Home", media_class: "playlist", media_content_type: "home", media_content_id: "", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: null }] } }, si = [{ title: "Flower In A Hurricane [From GTAVI: Original Score] (feat. King Gizzard & the Lizard Wizard)", artist: "Justice", picture: "https://yt3.googleusercontent.com/9U8oOKXg5Q9nsqScuWMyqITQc5VxtHkG8ZbVRWZgpjFuBEcmkn2AvohK-SQWRGuLr3Fa2esEIU79RgOK=w544-h544-l90-rj" }, { title: "Gimme Gimme Gimme (a man after midnight)", artist: "Syzz", picture: "https://yt3.googleusercontent.com/dtBtgxv93fKsQPWiPJwgTiKu2bx3O0Zw8UFXt-PGE_xTSTblppXdovjJt6KigjLGhRC-E3C97t0CjDDvig=w544-h544-l90-rj" }, { title: "Dracula (feat. JENNIE)", artist: "Tame Impala", picture: "https://yt3.googleusercontent.com/Oice7VFz5NBqKgPpD8LA0oIGkfNTc5N_2pRMifH_W4-aVjMDDBZ2-BafN55NEyXMqhD3ScUrrOxz7WgJ=w544-h544-l90-rj" }, { title: "Stop The Wedding!", artist: "Ashe", picture: "https://yt3.googleusercontent.com/nA4rWHxnTBsANyHz94MeM-hvRV8WytkPCoQcbG7UhaI5c6pk01dfiOj9_54XWmIGj58mE9EiaSoKl1pT=w544-h544-l90-rj" }, { title: "Call Me", artist: "Kelsy Karter & The Heroines", picture: "https://yt3.googleusercontent.com/J_TmXqoLb14jIX5jbOTfmgYl-qMWc8BbVrEoDE9AWDCI5zvjEX6lcV1IgUflTcerzD9SdG8D1budSOjv=w544-h544-l90-rj" }, { title: "Hootie Frutti", artist: "KATSEYE", picture: "https://yt3.googleusercontent.com/LM6RBLp2-wM0ZMMyBwGu1HwXiPj3OuH87g-Ksmw_avEfoG3-sEn9oYUVfn89MDuQ7vROhAXBkFiBla4A=w544-h544-l90-rj" }, { title: "Blood In Your Eyes (from GTAVI: The Album)", artist: "Tove Lo", picture: "https://yt3.googleusercontent.com/dzVmIJQ9w5YJl0XT7KFMWFJI0II8at9axikiH6YacBJnJHNxRFi5IO5xBgJSq7bRDmIAFORK9HI0tMG7kw=w544-h544-l90-rj" }, { title: "Golden", artist: "HUNTR/X", picture: "https://yt3.googleusercontent.com/1U-1pXbvkpvGXGUIFs5m6RXz4Fmdvqo1zzQw8eY7b4G9iwpE6vaRclt8Ov5CS8ldROIQGu2InpGuSJSW=w544-h544-l90-rj" }, { title: "Stand by Me", artist: "Seal", picture: "https://yt3.googleusercontent.com/V5xDQnI4LMH8syDXFHl4o8pRuzRdWYSHkSiTfW0FHJZwsHi_euzVRiGYQu_NASLFCyR1Lp9GmSVYYLbf=w544-h544-l90-rj" }, { title: "Love Me Like You Do", artist: "Elena Gray", picture: "https://yt3.googleusercontent.com/Gl66E9Fq8mtYJ7AsrjpcuqSUD0xbUEktOJTqraY29-zDjn0ulyJoY8ymnYjvDRoZfN5LABtUAUzSPS-0=w544-h544-l90-rj" }, { title: "Go Easy (from GTAVI: The Album)", artist: "Dua Lipa", picture: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj" }, { title: "Beauty And A Beat", artist: "MOONLGHT", picture: "https://yt3.googleusercontent.com/h3Bvv0VBQYxwPP2N4WG1Vwdn6-aIP4npIZnnB6K8OScpBQWorlasYRM0IK8-G5lgwpGKmExjgfrLNNzz=w544-h544-l90-rj" }, { title: "Devil Woman (GTA 6 Soundtrack)", artist: "Lena Vril", picture: "https://yt3.googleusercontent.com/KBhipyj9OUiFeulVBpV0jru8hSF15i36TFn78bg4HmuaECNjM7DeM2ihM-_jxMNQUZz7BeBNRjQcYhA=w544-h544-l90-rj" }, { title: "My Moon My Man", artist: "FINNEAS", picture: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Babydoll", artist: "Jamie Miller", picture: "https://yt3.googleusercontent.com/kJfU1ReE3SNAMamgEMmhwoLThQehu3c5wbRKP6X9koetAZEY-CoXFzfZPxMkdxkyGeKLrRi_z76KOruQ9g=w544-h544-l90-rj" }, { title: "Love", artist: "Keyshia Cole", picture: "https://yt3.googleusercontent.com/QiLklghd8Qj4HAVUHxpYDZ6MqLJ5rMP9SdH6LEZdSA-a38bepAhSBg3FVCAxIhFSNPs02xtmbE8Cn8aFfw=w544-h544-s-l90-rj" }], Xn = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], Ur = 842303, Tg = Ur & -524289, Ix = 449471, vs = (s, e = 0, t = 214) => {
+const bl = { "home|": { title: "Home", media_class: "directory", media_content_type: "home", media_content_id: "", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Today's biggest hits", media_class: "playlist", media_content_type: "home2", media_content_id: "Today's biggest hits", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/JhukEr_gsgy7LuD0aFWmmTpcrAkB0Amk5zoFgAtPE3LBWwRXfbkZPP3epGFAp9HLcNkVZ-AyD0kX-a7e=w544-h544-l90-rj" }, { title: "All hits", media_class: "playlist", media_content_type: "home2", media_content_id: "All hits", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/p2FmWBFqHEbEc8S-T-19oIt0saD5sc2r7lwtgxxaKNulklqdmWUVtOShVLA6X-0-bVCjOlNr3jzixQ=w544-h544-l90-rj" }, { title: "Trending songs for you", media_class: "playlist", media_content_type: "home2", media_content_id: "Trending songs for you", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Music videos for you", media_class: "playlist", media_content_type: "home2", media_content_id: "Music videos for you", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://i.ytimg.com/vi/3DcoC8p9az8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nXjjpO-FKPYZlsQJctsBsCEeZFSA" }, { title: "Covers and remixes", media_class: "playlist", media_content_type: "home2", media_content_id: "Covers and remixes", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/VMVJXxPN4zR2XFumd_ha6Siv27k2zFwViSm9kcXdUQdoABVYZcKgi-0F15dXkLMbL9bsN3zwCBrlsPVC=w544-h544-l90-rj" }, { title: "Song mixes", media_class: "playlist", media_content_type: "home2", media_content_id: "Song mixes", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/_cBCKUoFjuJsTPKvNViql9pqLTD_NfiNNn3y13rh1iXXIwpZ2dyQcyn9H2dneW9J9F9-I6zM13zFe4qV=w544-h544-l90-rj" }, { title: "New releases", media_class: "playlist", media_content_type: "home2", media_content_id: "New releases", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/d6-E1VvQ1BQoNpKG2L3OVLNai9V7tnwu87doTmUNKdg5FC3Bh_NejaWpsS4Fjgt9kUhQ1GbP6chKSEppmw=w544-h544-l90-rj" }, { title: "Live performances", media_class: "playlist", media_content_type: "home2", media_content_id: "Live performances", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/AKOi8e955qeoo82rZTlkDwCYgNZP6e02k5Cr1BRvzcAHMOYbQ7w1f1GrK2eVqjivtwhuvJ9jx1XOEaA=w544-h544-l90-rj" }] }, "home2|Song mixes": { title: "Song mixes", media_class: "directory", media_content_type: "home2", media_content_id: "Song mixes", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Flower In A Hurricane [From GTAVI: Original Score] (feat. King Gizzard & the Lizard Wizard) - Justice", media_class: "playlist", media_content_type: "track", media_content_id: "JWxoRY7AFSw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/9U8oOKXg5Q9nsqScuWMyqITQc5VxtHkG8ZbVRWZgpjFuBEcmkn2AvohK-SQWRGuLr3Fa2esEIU79RgOK=w544-h544-l90-rj" }, { title: "Stop The Wedding! - Ashe", media_class: "playlist", media_content_type: "track", media_content_id: "BVR3k32x9h0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/nA4rWHxnTBsANyHz94MeM-hvRV8WytkPCoQcbG7UhaI5c6pk01dfiOj9_54XWmIGj58mE9EiaSoKl1pT=w544-h544-l90-rj" }, { title: "Call Me - Kelsy Karter & The Heroines", media_class: "playlist", media_content_type: "track", media_content_id: "VdlCbji1CAg", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/J_TmXqoLb14jIX5jbOTfmgYl-qMWc8BbVrEoDE9AWDCI5zvjEX6lcV1IgUflTcerzD9SdG8D1budSOjv=w544-h544-l90-rj" }, { title: "Hootie Frutti - KATSEYE", media_class: "playlist", media_content_type: "track", media_content_id: "HY397w59MT4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/LM6RBLp2-wM0ZMMyBwGu1HwXiPj3OuH87g-Ksmw_avEfoG3-sEn9oYUVfn89MDuQ7vROhAXBkFiBla4A=w544-h544-l90-rj" }, { title: "Blood In Your Eyes (from GTAVI: The Album) - Tove Lo", media_class: "playlist", media_content_type: "track", media_content_id: "0lI_KzhfIBk", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/dzVmIJQ9w5YJl0XT7KFMWFJI0II8at9axikiH6YacBJnJHNxRFi5IO5xBgJSq7bRDmIAFORK9HI0tMG7kw=w544-h544-l90-rj" }, { title: "Golden - HUNTR/X", media_class: "playlist", media_content_type: "track", media_content_id: "9_bTl2vvYQg", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/1U-1pXbvkpvGXGUIFs5m6RXz4Fmdvqo1zzQw8eY7b4G9iwpE6vaRclt8Ov5CS8ldROIQGu2InpGuSJSW=w544-h544-l90-rj" }, { title: "BbY WOW - KAROL G", media_class: "playlist", media_content_type: "track", media_content_id: "ljAH6jNaApU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/GdW-pwzDkHLGvvf0pe_dgTcBYkJ2UFgsW6Zldnxyz-kX3l8I-QrRMow8IooEm7njIEAJauyWfoSV1rM=w544-h544-l90-rj" }, { title: "You’re Under Arrest - ILLIT", media_class: "playlist", media_content_type: "track", media_content_id: "qsqvJpOgrWw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/EQNyUqxuYcONem8DYLwrXvMdc0rs-ryUcSgdgpxVkqtx53WRKr5YtBwEnaHBgnN5iWk90JBbdkrpSq4=w544-h544-l90-rj" }, { title: "COQUETA - Fuerza Regida", media_class: "playlist", media_content_type: "track", media_content_id: "fPczdTA1xU0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/llYLq4jy6rSfhDDnEwL5rsxS80eBMvPzcZoryVzEQhbZCCOJMgcrkhtWiXTMLnASubnA0Ga99l6lVdUg=w544-h544-l90-rj" }, { title: "Don't Stop The Music - Bisken", media_class: "playlist", media_content_type: "track", media_content_id: "7WIWltd6CiM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/qn1AKHBdT_xmKUxMmseOxhFlTVQ4zoDO60JyXcMRiy3DSvdT8HOCmty-wQyPD3F2BRN-1kKzrMWcZKjyjw=w544-h544-l90-rj" }, { title: "Love Options - BESTie", media_class: "playlist", media_content_type: "track", media_content_id: "jWwdHeJ8XeU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/e_KhStFaUpXtdfyncHtYOBGibpgdw3fVixG8H0_E8aIW6G0Op9wo4jQqWsfHCEMaI96DnhsqlHM9Yzck=w544-h544-l90-rj" }, { title: "Sakuranbo - YENA", media_class: "playlist", media_content_type: "track", media_content_id: "6POlUfjBIB4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/_RWfWayKDftrngXQ8sGahDtVVmqfhzji0cR1WTE2DWsW8VO7NJnDMStdjFYWj1lqoACBSxW8e5dnheHbIg=w544-h544-l90-rj" }, { title: "Hong Kong", media_class: "playlist", media_content_type: "track", media_content_id: "cUnEvW5aS80", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/X_xAPVJ2PYZCimHbT1dLd6JNQRNIzelWVSjUak_sBJXVUy2wajg7DHX__2B7O_fpi5iCKrOufTphwH3_=w544-h544-l90-rj" }, { title: "I Want You - ENHYPEN", media_class: "playlist", media_content_type: "track", media_content_id: "dBv5ju-TGZQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/p03tt4dCfQUZILU6EFkRanxOdpHXfKJi93xgjChLZkyUQS76s-ap-_QtjwHCtFy-QqdTdrdO4eNoaOMR=w544-h544-l90-rj" }, { title: "REDRED - CORTIS", media_class: "playlist", media_content_type: "track", media_content_id: "5sOgJQ3N03Q", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/QwlA1MsRGQRVG6kIPLEB068OXqVk4QKHWXeAIX0C-QaZ7Mzgh4f9JbXLj03itMK14uRL5EsnVmslkzN2=w544-h544-l90-rj" }, { title: "like JENNIE - JENNIE", media_class: "playlist", media_content_type: "track", media_content_id: "HMQlkbXjSTM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Z3gufPaLCcWuJNE4NH6KhlbUSrnx3hvUQgnhwQBrUDNzEgAp1aNMuCr0nv0gJxU8XcS2Rp9I-BHPZt_i=w544-h544-l90-rj" }] }, "home2|Covers and remixes": { title: "Covers and remixes", media_class: "directory", media_content_type: "home2", media_content_id: "Covers and remixes", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Save Your Tears ((Remix) Bonus Track) - The Weeknd", media_class: "playlist", media_content_type: "track", media_content_id: "lS9Kgp6PsWY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Ds4HZUl-Cziy9wW0zGv5_rRw0fGc01a3rMZ6mB27HkSTtVLaPwUpPaXdoISHAH3XprkYyPfIEcSpmPy-=w544-h544-l90-rj" }, { title: "Gimme Gimme Gimme (a man after midnight) - Syzz", media_class: "playlist", media_content_type: "track", media_content_id: "maY-KIK3EDI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/dtBtgxv93fKsQPWiPJwgTiKu2bx3O0Zw8UFXt-PGE_xTSTblppXdovjJt6KigjLGhRC-E3C97t0CjDDvig=w544-h544-l90-rj" }, { title: "Remember Our Summer CYNIX Remix - CYNIX", media_class: "playlist", media_content_type: "track", media_content_id: "1x0e5svjyoA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/1x0e5svjyoA/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3m6b1RsrcKkQCPkyDTNx2HXM7wmpA" }, { title: "Dracula (feat. JENNIE) - Tame Impala", media_class: "playlist", media_content_type: "track", media_content_id: "DXO288FnB-A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Oice7VFz5NBqKgPpD8LA0oIGkfNTc5N_2pRMifH_W4-aVjMDDBZ2-BafN55NEyXMqhD3ScUrrOxz7WgJ=w544-h544-l90-rj" }, { title: "Flo Rida feat. T-Pain - Low (FNZ Remix) - FNZ", media_class: "playlist", media_content_type: "track", media_content_id: "8s5o9JS9dsM", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/8s5o9JS9dsM/hqdefault.jpg?sqp=-oaymwEWCJADEOEBIAQqCggAEOADGC0guwJIWg&rs=AMzJL3lhK_a8liz1kba7el0JWShA6hq2Eg" }, { title: "Stand by Me - Seal", media_class: "playlist", media_content_type: "track", media_content_id: "zRafBMo9t_A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/V5xDQnI4LMH8syDXFHl4o8pRuzRdWYSHkSiTfW0FHJZwsHi_euzVRiGYQu_NASLFCyR1Lp9GmSVYYLbf=w544-h544-l90-rj" }, { title: "Die For You (Remix) - The Weeknd", media_class: "playlist", media_content_type: "track", media_content_id: "AySMGpXQ1Mo", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/liKrw5t_WphMbkiYKDHQj1rf8S8GSwxgMRUmB7tkHhPF862BRcqIYxFEj9QwKr51ge2ma6u0C_wI4jNo=w544-h544-l90-rj" }, { title: "Dracula (feat. JENNIE) - Tame Impala", media_class: "playlist", media_content_type: "track", media_content_id: "6KjVYeQ9SRw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/FQsPsZdaGUkT3_Q-9iilsYnS6xc0CAerb6pIhUou-skal6-jMQQ-xUigopbvfqVP_e-msHiabmCN2wCl=w544-h544-l90-rj" }, { title: "Cold Heart (PNAU Remix) - Elton John", media_class: "playlist", media_content_type: "track", media_content_id: "e-S1k9-soT4", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/VMVJXxPN4zR2XFumd_ha6Siv27k2zFwViSm9kcXdUQdoABVYZcKgi-0F15dXkLMbL9bsN3zwCBrlsPVC=w544-h544-l90-rj" }, { title: "Love Me Like You Do - Elena Gray", media_class: "playlist", media_content_type: "track", media_content_id: "Q9HxtBBqmHA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Gl66E9Fq8mtYJ7AsrjpcuqSUD0xbUEktOJTqraY29-zDjn0ulyJoY8ymnYjvDRoZfN5LABtUAUzSPS-0=w544-h544-l90-rj" }] }, "home2|Trending songs for you": { title: "Trending songs for you", media_class: "directory", media_content_type: "home2", media_content_id: "Trending songs for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Go Easy (from GTAVI: The Album) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "eqQRPRcoIYo", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj" }, { title: "Beauty And A Beat - MOONLGHT", media_class: "playlist", media_content_type: "track", media_content_id: "LOvFNEryrOA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/h3Bvv0VBQYxwPP2N4WG1Vwdn6-aIP4npIZnnB6K8OScpBQWorlasYRM0IK8-G5lgwpGKmExjgfrLNNzz=w544-h544-l90-rj" }, { title: "Devil Woman (GTA 6 Soundtrack) - Lena Vril", media_class: "playlist", media_content_type: "track", media_content_id: "zLilheGY7OY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/KBhipyj9OUiFeulVBpV0jru8hSF15i36TFn78bg4HmuaECNjM7DeM2ihM-_jxMNQUZz7BeBNRjQcYhA=w544-h544-l90-rj" }, { title: "My Moon My Man - FINNEAS", media_class: "playlist", media_content_type: "track", media_content_id: "pQ_3P-0WwvU", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Sexy Magic (from GTAVI: The Album) (feat. Grand Theft Auto VI) - CA7RIEL & Paco Amoroso", media_class: "playlist", media_content_type: "track", media_content_id: "VBKnzlBP95A", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/hbpSyosNXpw2uZ6_KOx0YjBLO-rMJx6gLxEE7Suz-sYnWYhoWu8FVk5FXJEDwJdncjWifi9UIbmDTJEU=w544-h544-l90-rj" }, { title: "Babydoll - Jamie Miller", media_class: "playlist", media_content_type: "track", media_content_id: "7MAs5b7EJyc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/kJfU1ReE3SNAMamgEMmhwoLThQehu3c5wbRKP6X9koetAZEY-CoXFzfZPxMkdxkyGeKLrRi_z76KOruQ9g=w544-h544-l90-rj" }, { title: "Love - Keyshia Cole", media_class: "playlist", media_content_type: "track", media_content_id: "8M_-aaZUs4o", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/QiLklghd8Qj4HAVUHxpYDZ6MqLJ5rMP9SdH6LEZdSA-a38bepAhSBg3FVCAxIhFSNPs02xtmbE8Cn8aFfw=w544-h544-s-l90-rj" }, { title: "Innerbloom XI - RÜFÜS DU SOL", media_class: "playlist", media_content_type: "track", media_content_id: "MyeUOTWUNsE", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Gk6GLgNgat-oez8Yl8tirJNj80jCNuN1HnnaoyhLPGazQP76XMGXzB67nL7KBJUz6wead6n8mH_jBFdk=w544-h544-l90-rj" }, { title: "Power Trip (from GTAVI: The Album) - JENNIE", media_class: "playlist", media_content_type: "track", media_content_id: "3uC4yshW6Yc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/AwqUl_c3gIFWtvPf7h_tDz_gIlM8pLyTTxeVyIT14W1eoVCKfcmnrox73QDxI-YIntjKdKZGvh-c1twq=w544-h544-l90-rj" }, { title: "Leave With Me - LISA", media_class: "playlist", media_content_type: "track", media_content_id: "r58jywvd-Rw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/EAgD2-ySGHKQdBxH3kj9IGjyJiXYP8Lkoa2dMvXb3KZUw1N_6ghCLiB9hklwRqZHqt8cVpnVviQ3r-Zo=w544-h544-l90-rj" }, { title: 'Sun Showers (From "The Angry Birds Movie 3”) - JISOO', media_class: "playlist", media_content_type: "track", media_content_id: "nfvXvCwqChY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/M4Bx2xs5rppzER-NHQvimkZ29gyD9t99yKBBWvAk4PSTOcTKGyfUbKhdVeHuAQwbtrRAGGNNzCWwWGsv=w544-h544-l90-rj" }, { title: "ICONIC - CL", media_class: "playlist", media_content_type: "track", media_content_id: "6v-TZZKvADw", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/gDaFchnWU4AGuYCAPgHjkZ3oTkN_LU7IK9aYpkDED9zgZUUqxLgOjXE9W5338xoqLoIaTfunleAMnIxSQw=w544-h544-l90-rj" }, { title: "BABY ANGEL - NAYEON", media_class: "playlist", media_content_type: "track", media_content_id: "Z8ehh3ANZak", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/di75B_1bBuBn_TwuiQ_bMUNmHYLtVncpVY8KH5iVPvGRZ1jNMB20tIzhtuluWltcx4AF0YAaf1k3yZc=w544-h544-l90-rj" }, { title: "Tremendo Desastre - Myke Towers", media_class: "playlist", media_content_type: "track", media_content_id: "PWIQFC5YZPA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/Nm_lkqCGk6JtexgRCc-XQsiYx_aWPexSC7KDP66iCA2v0cV-CmhwUTBkdxQ6sLEt0aYM2jEibDFDCdOeCw=w544-h544-l90-rj" }, { title: "Angel Bite - TOMORROW X TOGETHER", media_class: "playlist", media_content_type: "track", media_content_id: "5JkTq9rOYI8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/JlSvnvfKfrsSqmYacyjKZUyGT5lDaON6lYGMobOoQSFMY6jZix3Uc6zCLUVdwt1oyDhXc3-4EGOeI6M=w544-h544-l90-rj" }, { title: "El Ojo Alegre - Lucero", media_class: "playlist", media_content_type: "track", media_content_id: "_ulXageeMis", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/sdnkjwUO2m4zxwGl3iG0ax205A0w6o584Rz125r7qxet41QMDdzK6LTuT6U9Oh943OGn1DIGhpzroed76A=w544-h544-l90-rj" }] }, "home2|New releases": { title: "New releases", media_class: "directory", media_content_type: "home2", media_content_id: "New releases", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "New Release Mix", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDTMAK5uy_lr0LWzGrq6FU9GIxWvFHTRPQD2LHMqlFA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://music.youtube.com/image/mixart?r=ENgEGNgEMiAIBxoNL2cvMTF0ZzJ2a3IxehoNL2cvMTF2azhtMV81c2IICgYKBAoCZW4" }, { title: "Grand Theft Auto VI: The Album (Deluxe Edition)", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_TINpB57piQG", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/wSeM_CFdxBOWkA26uiVcmIGhsfwRtoU3QFaXRZm7i3BQnjm_H6HkQXhSX7QmF3oUjiWNOftVM86dBMKT=w544-h544-l90-rj" }, { title: "Live in Mexico City", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_eMs4ZDFJwXq", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/d6-E1VvQ1BQoNpKG2L3OVLNai9V7tnwu87doTmUNKdg5FC3Bh_NejaWpsS4Fjgt9kUhQ1GbP6chKSEppmw=w544-h544-l90-rj" }, { title: "Oh My Little Baby Boy", media_class: "playlist", media_content_type: "album", media_content_id: "MPREb_1VNQRlCRafA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/0g39YYG1TCisyYWef7EzNyrPHHMQ5zHRpHT3jQvD0SP2Qzk9ireD0ynEi78_mGq9HWpu-BoeseOrE0hK=w544-h544-l90-rj" }] }, "home2|All hits": { title: "All hits", media_class: "directory", media_content_type: "home2", media_content_id: "All hits", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Gaming Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_n9PTezEY6LrODsz6rl2KDtFzC9e5Qzz9Y", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/QrISu_Bk4sR6MN_TUD2bbWO4ZyfdSFJVE8JPpCD4P9uCRmyQtE1e3HjxtwsiomjiR0idTKD7Wl6w9A=w544-h544-l90-rj" }, { title: "Huge Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kWiJXUNLZM9EyS3GBGznl1ku8_cOos97U", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/Lld802Wk-_qbAttIghD3-R2U9wjKT87qsY-9sUbxl1G4AQ4VKwA02HGg6QF56thp9HA-u6VCj76W=w544-h544-l90-rj" }, { title: "Pop Gold", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nHSqCJjDrW9HBhCNdF6tWPdnOMngOv0wA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/rAUuEbLF7CYEYBXU3yAY4npMCzTgPxMhlD-ygH9iv_SuDXGDuDvO0Z4MTh33xAI6o3UnpWFe26MS_hBZ=w544-h544-l90-rj" }, { title: "Hip-Hop Classics", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kP2172rQNb3KFXz880xp6M98R_ME5CIKA", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/QbaOnF8DHmwx70wCX4E3e8QcmkZNaO91jkIqz1U-UcW_PFYzA2419D7icVlUZRrWwsDqxAal_RzCOg=w544-h544-l90-rj" }, { title: "Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_k6PkYWus1Mt-aKrbb0Ne8SkA2BgAk1Yy4", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/BJEqYDBiNwOS5x7siLvlpqISZOjTNTNmWBk5QzBF70y8RotdBrkHg24o5VFLxfrfheO8SFYyhUqAUJY=w544-h544-l90-rj" }, { title: "Hip-Hop Gaming Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nMRqcKbbYRujfKKitokBwvLQSFHnsomls", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/fhbtBeL6Pglzk0DfmwOTxX2cO7hkhFulB-uqDgKyEdoPQs6zcQFtm_eWFqltKv2W17LRNEkpZJBNpw=w544-h544-l90-rj" }, { title: "Pop's Biggest Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nmS3YoxSwVVQk9lEQJ0UX4ZCjXsW_psU8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/ih5QdpqpkVNRXtD-joBWj3jo1woxAXJFyAoA3hWYNWAKX0M9B825HH2VOh7aDX-unf67oyCyJGN9TljR=w544-h544-l90-rj" }, { title: "Drum & Bass Room", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_lwP-V7kSIhX3CJEV7zRd9P8Nj0F1l5RbY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/Qcd9QnCfMmsjdl8mXNlxHf9N0csfuOr3Gb_2aH7WCcr1RbIRXRvpnoiyTeKlL54d3PT9s0YbQznsAxU=w544-h544-l90-rj" }, { title: "Heavy Hitters", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_nVT2-bFfxplES7OQSLcnwlJqpsQ9gn0yY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/p2FmWBFqHEbEc8S-T-19oIt0saD5sc2r7lwtgxxaKNulklqdmWUVtOShVLA6X-0-bVCjOlNr3jzixQ=w544-h544-l90-rj" }] }, "home2|Today's biggest hits": { title: "Today's biggest hits", media_class: "directory", media_content_type: "home2", media_content_id: "Today's biggest hits", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Pop Certified", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_lBNUteBRencHzKelu5iDHwLF6mYqjL-JU", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/BchO1e_VlImwqaOcFKhjEmQj9x_gfumqInfztMvIlbSoxfpFeyu3uJoMkIDtx22Hng_PCtg2XmWm_g=w544-h544-l90-rj" }, { title: "Chroma: Today's Dance Hits", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_kLWIr9gv1XLlPbaDS965-Db4TrBoUTxQ8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/bgyYaDg4vQmS4TB1A5vZbnTO0X3Dp2K466u7ZJcEKB7fY4o8Mg3BAObHle4ZMGhEVBWGJ17YMoYqgQ=w544-h544-l90-rj" }, { title: "Hits Remixed", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_l2zLaMIWOqWSePvTSmt49GcuR8460ZR10", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/8QAvBU7EabmeoXp8wtBoFPROpZy0LVDU5CqrMmKy6ubrwixctxAJdWs7u9ZkZIx1dbB37hAnx6tHXRgh=w544-h544-l90-rj" }, { title: "EDM 2026", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_mOGSCVBsZurORfvybL5lEwxKsNFlZ8cPY", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/DJhVFzpwJJBcnOQpHEjnZgqon_9TFlQNiss38auB9zqNItAv9ivXZmbaWNiXErYhEE1MVvq51c-3zw=w544-h544-l90-rj" }, { title: "Hits Unplugged ", media_class: "playlist", media_content_type: "playlist", media_content_id: "RDCLAK5uy_mdwsZFtQhJyGQPuQA612VoRPXp-OJfzx8", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/t4ITg7S7zqTh93EXNlRoPSaAXIR7nQrdpo3BlGtJ3lkaqsRz5Pu-nWHXjcd7hMlzCirM6-HZ00PvrCKc=w544-h544-l90-rj" }] }, "home2|Music videos for you": { title: "Music videos for you", media_class: "directory", media_content_type: "home2", media_content_id: "Music videos for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "I Don't Want To Talk About It (Live) - Rod Stewart", media_class: "playlist", media_content_type: "track", media_content_id: "w46bWxS9IjY", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/w46bWxS9IjY/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3kPxizLkdJBFIu9K4f7uo7NjTP2KQ" }, { title: "I Knew It, I Knew You/ Our Song (Live) - Taylor Swift", media_class: "playlist", media_content_type: "track", media_content_id: "LJC7mgjp5FQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/LJC7mgjp5FQ/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mM4YESRNfhv97MCbjSE09Hpz_s2A" }, { title: "Training Season (Live) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "3DcoC8p9az8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/3DcoC8p9az8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nXjjpO-FKPYZlsQJctsBsCEeZFSA" }, { title: "Dusk Till Dawn (feat. Sia) - ZAYN", media_class: "playlist", media_content_type: "track", media_content_id: "tt2k8PGm-TI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/tt2k8PGm-TI/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mwQETV3eMp1l7fpqqCQirCg9x7PA" }, { title: "ADDICTED - JISOO", media_class: "playlist", media_content_type: "track", media_content_id: "Pksr9T8m_aA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/Pksr9T8m_aA/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3nthnoizeIpaXcWtt98-BPcJ6ZSXg" }, { title: "TQG - KAROL G", media_class: "playlist", media_content_type: "track", media_content_id: "jZGpkLElSu8", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/jZGpkLElSu8/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mcWVQ9jm77acjGdDNvQ8VeKgaDRw" }, { title: "It's Me - ILLIT", media_class: "playlist", media_content_type: "track", media_content_id: "bMhDJ0S0OBA", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/bMhDJ0S0OBA/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3lRd-ngPHNZ1KbFt6pba5wdAVIEwQ" }, { title: "HOLLYWOOD - Peso Pluma", media_class: "playlist", media_content_type: "track", media_content_id: "rCL8-CiGSmc", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/rCL8-CiGSmc/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3mOpJu1dMkOEnAVOczmJsUo7D2lpg" }] }, "home2|Featured playlists for you": { title: "Featured playlists for you", media_class: "directory", media_content_type: "home2", media_content_id: "Featured playlists for you", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Top 100 Music Videos Global", media_class: "playlist", media_content_type: "playlist", media_content_id: "PL4fGSI1pDJn5kI81J1fYWK5eZRl1zJ5kM", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/9FVtwu1BWibyR39Mv1wIGDkpQXTuhAcHMM1D3RQLEDOeMDz9jtRFG_GnliUGMXXP8HoJJ1w0og=s544" }, { title: "Daily Top Music Videos - Global", media_class: "playlist", media_content_type: "playlist", media_content_id: "PL4fGSI1pDJn6t3TXLGiiJdD-sZbrG3tG0", children_media_class: null, can_play: !0, can_expand: !0, thumbnail: "https://yt3.googleusercontent.com/zXfgdEQFwlHIbhe_h5F7LQly0XtWbbk-k3hoffmDNOyfNiZx6XAOEzYW7ojOG-LlGi9w9qyfJ8cw=s544" }] }, "home2|Live performances": { title: "Live performances", media_class: "directory", media_content_type: "home2", media_content_id: "Live performances", children_media_class: "playlist", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Let Me Love You - Mario", media_class: "playlist", media_content_type: "track", media_content_id: "D6vCMxmkMKI", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/ld8MgzxD57OHR1UWFbqPHQ1tFMu7KeiWz89gMxhqlH3Vmk6pGsKTR1T8JKtur1P8jj6oq1aa-knevkY=w544-h544-l90-rj" }, { title: "Training Season (Live from the Royal Albert Hall) - Dua Lipa", media_class: "playlist", media_content_type: "track", media_content_id: "2tw2QDSeBQQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/mRy_-GXuXaHpjkGh4pyMTDh9nw5Yzr-5EcvOgmfUA8xVCVQ0Ewdx_Xt1kzc1GvXNxHrUxmbHXh1xH1HC=w544-h544-l90-rj" }, { title: "Lost On You (Live) - LP", media_class: "playlist", media_content_type: "track", media_content_id: "wDjeBNv6ip0", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://i.ytimg.com/vi/wDjeBNv6ip0/hq720.jpg?sqp=-oaymwEKCKAGEMIDIABIWg&rs=AMzJL3kHFkLOnqkOC1EQ9Y-WFg63tYlYGQ" }, { title: "El Perdedor - Aventura", media_class: "playlist", media_content_type: "track", media_content_id: "EJuxDbSkwmQ", children_media_class: null, can_play: !0, can_expand: !1, thumbnail: "https://yt3.googleusercontent.com/AKOi8e955qeoo82rZTlkDwCYgNZP6e02k5Cr1BRvzcAHMOYbQ7w1f1GrK2eVqjivtwhuvJ9jx1XOEaA=w544-h544-l90-rj" }] }, root: { title: "Media Library", media_class: "directory", media_content_type: "library", media_content_id: "library", children_media_class: "directory", can_play: !1, can_expand: !0, thumbnail: null, children: [{ title: "Home", media_class: "playlist", media_content_type: "home", media_content_id: "", children_media_class: null, can_play: !1, can_expand: !0, thumbnail: null }] } }, si = [{ title: "Flower In A Hurricane [From GTAVI: Original Score] (feat. King Gizzard & the Lizard Wizard)", artist: "Justice", picture: "https://yt3.googleusercontent.com/9U8oOKXg5Q9nsqScuWMyqITQc5VxtHkG8ZbVRWZgpjFuBEcmkn2AvohK-SQWRGuLr3Fa2esEIU79RgOK=w544-h544-l90-rj" }, { title: "Gimme Gimme Gimme (a man after midnight)", artist: "Syzz", picture: "https://yt3.googleusercontent.com/dtBtgxv93fKsQPWiPJwgTiKu2bx3O0Zw8UFXt-PGE_xTSTblppXdovjJt6KigjLGhRC-E3C97t0CjDDvig=w544-h544-l90-rj" }, { title: "Dracula (feat. JENNIE)", artist: "Tame Impala", picture: "https://yt3.googleusercontent.com/Oice7VFz5NBqKgPpD8LA0oIGkfNTc5N_2pRMifH_W4-aVjMDDBZ2-BafN55NEyXMqhD3ScUrrOxz7WgJ=w544-h544-l90-rj" }, { title: "Stop The Wedding!", artist: "Ashe", picture: "https://yt3.googleusercontent.com/nA4rWHxnTBsANyHz94MeM-hvRV8WytkPCoQcbG7UhaI5c6pk01dfiOj9_54XWmIGj58mE9EiaSoKl1pT=w544-h544-l90-rj" }, { title: "Call Me", artist: "Kelsy Karter & The Heroines", picture: "https://yt3.googleusercontent.com/J_TmXqoLb14jIX5jbOTfmgYl-qMWc8BbVrEoDE9AWDCI5zvjEX6lcV1IgUflTcerzD9SdG8D1budSOjv=w544-h544-l90-rj" }, { title: "Hootie Frutti", artist: "KATSEYE", picture: "https://yt3.googleusercontent.com/LM6RBLp2-wM0ZMMyBwGu1HwXiPj3OuH87g-Ksmw_avEfoG3-sEn9oYUVfn89MDuQ7vROhAXBkFiBla4A=w544-h544-l90-rj" }, { title: "Blood In Your Eyes (from GTAVI: The Album)", artist: "Tove Lo", picture: "https://yt3.googleusercontent.com/dzVmIJQ9w5YJl0XT7KFMWFJI0II8at9axikiH6YacBJnJHNxRFi5IO5xBgJSq7bRDmIAFORK9HI0tMG7kw=w544-h544-l90-rj" }, { title: "Golden", artist: "HUNTR/X", picture: "https://yt3.googleusercontent.com/1U-1pXbvkpvGXGUIFs5m6RXz4Fmdvqo1zzQw8eY7b4G9iwpE6vaRclt8Ov5CS8ldROIQGu2InpGuSJSW=w544-h544-l90-rj" }, { title: "Stand by Me", artist: "Seal", picture: "https://yt3.googleusercontent.com/V5xDQnI4LMH8syDXFHl4o8pRuzRdWYSHkSiTfW0FHJZwsHi_euzVRiGYQu_NASLFCyR1Lp9GmSVYYLbf=w544-h544-l90-rj" }, { title: "Love Me Like You Do", artist: "Elena Gray", picture: "https://yt3.googleusercontent.com/Gl66E9Fq8mtYJ7AsrjpcuqSUD0xbUEktOJTqraY29-zDjn0ulyJoY8ymnYjvDRoZfN5LABtUAUzSPS-0=w544-h544-l90-rj" }, { title: "Go Easy (from GTAVI: The Album)", artist: "Dua Lipa", picture: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj" }, { title: "Beauty And A Beat", artist: "MOONLGHT", picture: "https://yt3.googleusercontent.com/h3Bvv0VBQYxwPP2N4WG1Vwdn6-aIP4npIZnnB6K8OScpBQWorlasYRM0IK8-G5lgwpGKmExjgfrLNNzz=w544-h544-l90-rj" }, { title: "Devil Woman (GTA 6 Soundtrack)", artist: "Lena Vril", picture: "https://yt3.googleusercontent.com/KBhipyj9OUiFeulVBpV0jru8hSF15i36TFn78bg4HmuaECNjM7DeM2ihM-_jxMNQUZz7BeBNRjQcYhA=w544-h544-l90-rj" }, { title: "My Moon My Man", artist: "FINNEAS", picture: "https://yt3.googleusercontent.com/bBZfYsRKPIu5esakP9qq5qVLu_unNsAn8zPYOwurEem14CLpHsKbUOme2Wnv6B9KYraeHW7GFMW9Zlg=w544-h544-l90-rj" }, { title: "Babydoll", artist: "Jamie Miller", picture: "https://yt3.googleusercontent.com/kJfU1ReE3SNAMamgEMmhwoLThQehu3c5wbRKP6X9koetAZEY-CoXFzfZPxMkdxkyGeKLrRi_z76KOruQ9g=w544-h544-l90-rj" }, { title: "Love", artist: "Keyshia Cole", picture: "https://yt3.googleusercontent.com/QiLklghd8Qj4HAVUHxpYDZ6MqLJ5rMP9SdH6LEZdSA-a38bepAhSBg3FVCAxIhFSNPs02xtmbE8Cn8aFfw=w544-h544-s-l90-rj" }], Qn = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], Ur = 842303, Tg = Ur & -524289, Ix = 449471, vs = (s, e = 0, t = 214) => {
   const a = si[s % si.length];
   return {
     media_title: a.title,
@@ -18072,7 +18076,7 @@ const bl = { "home|": { title: "Home", media_class: "directory", media_content_t
   "media_player.youtube_music": ["idle", { friendly_name: "YouTube Music", supported_features: Ix, shuffle: !0, repeat: "all", remote_player_id: "media_player.kitchen_speaker" }]
 };
 function Hx(s) {
-  if (s.entity_id !== Xn) return;
+  if (s.entity_id !== Qn) return;
   const e = s.media_content_type === void 0 ? "root" : `${s.media_content_type}|${s.media_content_id ?? ""}`, t = bl[e];
   if (t) return structuredClone(t);
   if (s.media_content_type !== void 0 && /playlist|album/i.test(String(s.media_content_type))) {
@@ -18101,7 +18105,7 @@ function Ux(s, e, t, a, i) {
   const o = (c) => {
     const d = a(c)?.attributes.group_members ?? [c];
     return d.length > 1 ? d : [c];
-  }, r = (c, d) => c === Xn && d.remote_player_id ? [c, ...o(String(d.remote_player_id))] : o(c), l = () => (/* @__PURE__ */ new Date()).toISOString();
+  }, r = (c, d) => c === Qn && d.remote_player_id ? [c, ...o(String(d.remote_player_id))] : o(c), l = () => (/* @__PURE__ */ new Date()).toISOString();
   for (const c of n) {
     const d = a(c);
     if (!d) continue;
@@ -18143,7 +18147,7 @@ function Ux(s, e, t, a, i) {
         i(c, ["off", {}]);
         break;
       case "select_source":
-        c === Xn && typeof t.source == "string" && t.source in Vr && i(c, [d.state, { remote_player_id: t.source }]);
+        c === Qn && typeof t.source == "string" && t.source in Vr && i(c, [d.state, { remote_player_id: t.source }]);
         break;
       case "join": {
         const p = (Array.isArray(t.group_members) ? t.group_members : [t.group_members]).filter((g) => g in Vr), m = [.../* @__PURE__ */ new Set([...o(c), ...p])];
@@ -18157,14 +18161,14 @@ function Ux(s, e, t, a, i) {
         break;
       }
       case "play_media": {
-        const p = Gx(String(t.media_content_id ?? "")), m = c === Xn ? String(h.remote_player_id ?? Wx[0]) : c, g = String(p?.title ?? "Music"), f = g.lastIndexOf(" - "), _ = {
+        const p = Gx(String(t.media_content_id ?? "")), m = c === Qn ? String(h.remote_player_id ?? Wx[0]) : c, g = String(p?.title ?? "Music"), f = g.lastIndexOf(" - "), _ = {
           ...vs(Number(h.track ?? 0) + 1),
           media_title: f > 0 ? g.slice(0, f) : g,
           media_artist: f > 0 ? g.slice(f + 3) : "YouTube Music",
           ...p?.thumbnail ? { entity_picture: p.thumbnail } : {}
         };
         for (const y of o(m)) i(y, ["playing", _]);
-        c === Xn && i(c, ["playing", { ..._, remote_player_id: m }]);
+        c === Qn && i(c, ["playing", { ..._, remote_player_id: m }]);
         break;
       }
       default:
@@ -18214,7 +18218,7 @@ function Yx(s, e) {
   }
 }
 globalThis.__glassMaDemo = Yx;
-const he = {}, Gh = /* @__PURE__ */ new Set(), _l = (/* @__PURE__ */ new Date()).toISOString();
+const he = {}, Uh = /* @__PURE__ */ new Set(), _l = (/* @__PURE__ */ new Date()).toISOString();
 function re(s, e) {
   const t = he[s], [a, i = {}] = typeof e == "string" ? [e, {}] : e, n = !t || t.state !== a, o = (/* @__PURE__ */ new Date()).toISOString();
   he[s] = {
@@ -18225,15 +18229,15 @@ function re(s, e) {
     last_updated: t ? o : _l
   };
 }
-for (const [s, e] of Object.entries({ ...Oh, ...Vr })) re(s, e);
-let Ic = 0;
+for (const [s, e] of Object.entries({ ...jh, ...Vr })) re(s, e);
+let Hc = 0;
 function ct() {
-  Ic || (Ic = requestAnimationFrame(() => {
-    Ic = 0, Gh.forEach((s) => s());
+  Hc || (Hc = requestAnimationFrame(() => {
+    Hc = 0, Uh.forEach((s) => s());
   }));
 }
 function Qu(s) {
-  return Gh.add(s), () => Gh.delete(s);
+  return Uh.add(s), () => Uh.delete(s);
 }
 function Jx(s, e, t = {}) {
   re(s, [e, t]), ct();
@@ -18249,12 +18253,12 @@ function e1(s, e) {
   const t = e?.entity_id ?? s?.entity_id;
   return (Array.isArray(t) ? t : t ? [t] : []).filter((a) => he[a]);
 }
-function Fc(s, e, t = {}) {
+function Gc(s, e, t = {}) {
   const a = s.split(".")[0], [i, n] = Xx[a] ?? ["on", "off"];
   a === "light" && e && !he[s].attributes.brightness && !t.brightness && (t = { brightness: 200, ...t }), a === "light" && !e && (t = { brightness: null, ...t }), a === "cover" && (t = { current_position: e ? 100 : 0, ...t }), re(s, [e ? i : n, t]);
 }
 const rn = /* @__PURE__ */ new Map();
-function Hc(s, e) {
+function Kc(s, e) {
   clearInterval(rn.get(s));
   const t = he[s].attributes.current_position !== void 0;
   let a = t ? Number(he[s].attributes.current_position) : he[s].state === "open" ? 100 : 0;
@@ -18342,13 +18346,13 @@ async function yl(s, e, t, a) {
     const r = he[o], l = o.split(".")[0];
     switch (e) {
       case "toggle":
-        Fc(o, !Qx(r));
+        Gc(o, !Qx(r));
         break;
       case "turn_on":
-        l === "media_player" ? re(o, "on") : Fc(o, !0, l === "light" ? a1(n) : {});
+        l === "media_player" ? re(o, "on") : Gc(o, !0, l === "light" ? a1(n) : {});
         break;
       case "turn_off":
-        l === "media_player" ? re(o, "off") : Fc(o, !1);
+        l === "media_player" ? re(o, "off") : Gc(o, !1);
         break;
       case "media_play":
         re(o, "playing");
@@ -18361,10 +18365,10 @@ async function yl(s, e, t, a) {
         re(o, r.state === "playing" ? "paused" : "playing");
         break;
       case "open_cover":
-        Hc(o, 100);
+        Kc(o, 100);
         break;
       case "close_cover":
-        Hc(o, 0);
+        Kc(o, 0);
         break;
       case "stop_cover": {
         em(o);
@@ -18373,7 +18377,7 @@ async function yl(s, e, t, a) {
         break;
       }
       case "set_cover_position":
-        Hc(o, Number(n.position));
+        Kc(o, Number(n.position));
         break;
       case "set_cover_tilt_position":
         re(o, [r.state, { current_tilt_position: Number(n.tilt_position) }]);
@@ -18460,16 +18464,16 @@ async function yl(s, e, t, a) {
   }
   i.length || Oa[`${s}.${e}`]?.(n), ct();
 }
-let Gc;
+let Uc;
 function D_() {
   const s = "sensor.gaming_pc_power";
-  if (clearInterval(Gc), !he[s]) return;
+  if (clearInterval(Uc), !he[s]) return;
   const e = (t) => {
     he["sensor.gaming_pc_download"] && re("sensor.gaming_pc_download", t ? (0.4 + Math.random() * 6).toFixed(1) : "0"), he["sensor.gaming_pc_upload"] && re("sensor.gaming_pc_upload", t ? (0.1 + Math.random() * 1.2).toFixed(1) : "0");
   };
   if (he["switch.gaming_pc"]?.state !== "on") return e(!1), re(s, "0");
-  re(s, "212"), e(!0), Gc = window.setInterval(() => {
-    if (he["switch.gaming_pc"]?.state !== "on") return clearInterval(Gc), e(!1), re(s, "0"), ct();
+  re(s, "212"), e(!0), Uc = window.setInterval(() => {
+    if (he["switch.gaming_pc"]?.state !== "on") return clearInterval(Uc), e(!1), re(s, "0"), ct();
     re(s, String(Math.round(90 + Math.random() * 70))), e(!0), ct();
   }, 3e3);
 }
@@ -18510,12 +18514,12 @@ const Oa = Object.fromEntries(
     (t) => e({ set: re, get: (a) => he[a], data: t, later: (a, i) => window.setTimeout(() => (i(), ct()), a) })
   ])
 );
-function Kh(s) {
+function Vh(s) {
   if (typeof s == "string") {
     const e = import.meta.url;
     return /^glass:demo\/[\w.-]+$/.test(s) ? new URL(`./demo-${s.slice(11)}`, e).href : s;
   }
-  return Array.isArray(s) ? s.map(Kh) : s && typeof s == "object" ? Object.fromEntries(Object.entries(s).map(([e, t]) => [e, Kh(t)])) : s;
+  return Array.isArray(s) ? s.map(Vh) : s && typeof s == "object" ? Object.fromEntries(Object.entries(s).map(([e, t]) => [e, Vh(t)])) : s;
 }
 function l1(s, e) {
   switch (s.action) {
@@ -18630,10 +18634,10 @@ function tm(s) {
           const g = he[m];
           if (!g) continue;
           const f = Number(g.attributes.current_temperature);
-          r.no_attributes === !1 && m.startsWith("climate.") && Number.isFinite(f) ? h[m] = qc(`${m}_temperature`, { ...g, state: String(f), attributes: {} }, d, Date.now()).map((_) => ({
+          r.no_attributes === !1 && m.startsWith("climate.") && Number.isFinite(f) ? h[m] = Ic(`${m}_temperature`, { ...g, state: String(f), attributes: {} }, d, Date.now()).map((_) => ({
             ..._,
             a: { current_temperature: Number(_.s) }
-          })) : h[m] = qc(m, g, d, Date.now());
+          })) : h[m] = Ic(m, g, d, Date.now());
         }
         const p = c.filter((m) => !he[m]);
         return p.length && s?.callWS && Object.assign(h, await s.callWS({ ...r, entity_ids: p }).catch(() => ({}))), h;
@@ -18661,9 +18665,9 @@ function tm(s) {
       }
       if (r.type === "lovelace/config" && typeof r.url_path == "string" && /^glass-demo(-[\w-]+)?-popups$/.test(r.url_path)) {
         const d = (s?.callWS ? await s.callWS(r).catch(() => {
-        }) : void 0) ?? (r.url_path === $_ ? structuredClone(Wh) : r.url_path === "glass-demo-rooms-popups" ? structuredClone(Ih) : void 0);
+        }) : void 0) ?? (r.url_path === $_ ? structuredClone(Fh) : r.url_path === "glass-demo-rooms-popups" ? structuredClone(Hh) : void 0);
         if (!d) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
-        return Kh(d);
+        return Vh(d);
       }
       if (!s?.callWS) throw Object.assign(new Error("Not available in the demo"), { code: "not_found" });
       return s.callWS(r);
@@ -18677,7 +18681,7 @@ function tm(s) {
       if (p) {
         const m = new URLSearchParams(p[2]), g = (m.get("filter_entity_id") ?? "").split(",").filter((y) => t[y]), f = p[1] ? Date.parse(decodeURIComponent(p[1])) : Date.now() - 864e5, _ = m.get("end_time") ? Date.parse(m.get("end_time")) : Date.now();
         return g.map(
-          (y) => qc(y, t[y], f, _).map((k) => {
+          (y) => Ic(y, t[y], f, _).map((k) => {
             const S = new Date(k.lu * 1e3).toISOString();
             return { entity_id: y, state: k.s, attributes: t[y].attributes, last_changed: S, last_updated: S };
           })
@@ -18689,29 +18693,29 @@ function tm(s) {
   };
 }
 const p1 = 2.4, Xt = (s) => +s.toFixed(2);
-function Uh(s, e, t, a, i = p1) {
+function Zh(s, e, t, a, i = p1) {
   const n = Math.hypot(t - s, a - e) || 1, o = i / 2, r = -(a - e) / n * o, l = (t - s) / n * o;
   return `M${Xt(s + r)} ${Xt(e + l)}L${Xt(t + r)} ${Xt(a + l)}A${o} ${o} 0 0 0 ${Xt(t - r)} ${Xt(a - l)}L${Xt(s - r)} ${Xt(e - l)}A${o} ${o} 0 0 0 ${Xt(s + r)} ${Xt(e + l)}Z`;
 }
 const Rg = [10, 15, 20];
 function Zr(s) {
   const e = (100 - Math.min(100, Math.max(0, s))) / 100, t = s >= 99 ? [8.5] : Rg.slice(0, Math.max(1, Math.ceil(e * Rg.length - 1e-3)));
-  return Uh(3, 4.5, 21, 4.5) + t.map((a) => Uh(5.5, a, 18.5, a)).join("");
+  return Zh(3, 4.5, 21, 4.5) + t.map((a) => Zh(5.5, a, 18.5, a)).join("");
 }
 function Yr(s) {
   const e = s * Math.PI / 180, t = Math.max(3, 5.5 - Math.max(0, s - 40) / 20 * 2.5), a = Math.cos(e) * t, i = Math.abs(Math.sin(e) * t), n = Math.min(6 + 2 * Math.abs(Math.sin(e)), 10.6 - i);
-  return [12 - n, 12, 12 + n].map((o) => Uh(12 - a, o - i, 12 + a, o + i)).join("");
+  return [12 - n, 12, 12 + n].map((o) => Zh(12 - a, o - i, 12 + a, o + i)).join("");
 }
-const po = (s) => {
+const uo = (s) => {
   const e = Math.min(100, Math.max(0, s)) / 100;
   return e <= 0.5 ? 60 - 40 * e : 80 * (1 - e);
 }, Ng = {
   blind: { path: Zr(0), keywords: ["blind", "cover", "down", "closed", "shade"] },
   "blind-half": { path: Zr(50), keywords: ["blind", "cover", "half"] },
   "blind-open": { path: Zr(100), keywords: ["blind", "cover", "up", "open"] },
-  "slats-shut": { path: Yr(po(0)), keywords: ["slats", "tilt", "shut", "closed", "blind"] },
-  "slats-half": { path: Yr(po(50)), keywords: ["slats", "tilt", "half", "blind"] },
-  "slats-open": { path: Yr(po(100)), keywords: ["slats", "tilt", "open", "blind"] }
+  "slats-shut": { path: Yr(uo(0)), keywords: ["slats", "tilt", "shut", "closed", "blind"] },
+  "slats-half": { path: Yr(uo(50)), keywords: ["slats", "tilt", "half", "blind"] },
+  "slats-open": { path: Yr(uo(100)), keywords: ["slats", "tilt", "open", "blind"] }
 };
 function u1() {
   const s = window;
@@ -18739,47 +18743,47 @@ const _t = {
   },
   stacked: { label: "No side column", columns: () => "minmax(0, 1fr)", rows: "auto auto minmax(0, 1fr)", areas: ["header", "top", "main"], thumb: { cols: "1fr", rows: "1fr 1fr 3fr" } },
   single: { label: "Main area only", columns: () => "minmax(0, 1fr)", rows: "minmax(0, 1fr)", areas: ["main"], thumb: { cols: "1fr", rows: "1fr" } }
-}, _c = (s) => s.trim().replace(/[^A-Za-z0-9_-]/g, "_");
+}, vc = (s) => s.trim().replace(/[^A-Za-z0-9_-]/g, "_");
 function ei(s) {
   return s ? (Array.isArray(s) ? s : s.match(/"[^"]*"/g) ?? s.split(`
-`)).map((t) => t.replace(/"/g, "").trim().split(/\s+/).filter(Boolean).map((a) => /^\.+$/.test(a) ? "." : _c(a))).filter((t) => t.length) : [];
+`)).map((t) => t.replace(/"/g, "").trim().split(/\s+/).filter(Boolean).map((a) => /^\.+$/.test(a) ? "." : vc(a))).filter((t) => t.length) : [];
 }
 function yt(s) {
   const e = [];
   for (const t of s) for (const a of t) a !== "." && !e.includes(a) && e.push(a);
   return e;
 }
-function Bo(s, e, t = 0) {
+function jo(s, e, t = 0) {
   if (!(!s || typeof s != "object" || t > 6)) {
     if (e(s)) return s;
     for (const a of [...Array.isArray(s.cards) ? s.cards : [], s.card].filter(Boolean)) {
-      const i = Bo(a, e, t + 1);
+      const i = jo(a, e, t + 1);
       if (i) return i;
     }
   }
 }
-const Vh = /* @__PURE__ */ new Map(), E_ = (s) => s.type === "custom:bubble-card" && s.card_type === "pop-up" || s.type === "custom:glass-popup";
+const Yh = /* @__PURE__ */ new Map(), E_ = (s) => s.type === "custom:bubble-card" && s.card_type === "pop-up" || s.type === "custom:glass-popup";
 function je(s) {
-  const e = Bo(s, E_);
+  const e = jo(s, E_);
   return e?.hash ? { hash: `#${String(e.hash).replace(/^#/, "")}`, name: e.name, icon: e.icon, card: e } : void 0;
 }
 function L_(s, e) {
   let t = !1;
   for (const a of s ?? []) {
     const i = je(a);
-    i && !Vh.has(i.hash) && (Vh.set(i.hash, { name: i.name, icon: i.icon, source: e }), t = !0);
+    i && !Yh.has(i.hash) && (Yh.set(i.hash, { name: i.name, icon: i.icon, source: e }), t = !0);
   }
   t && window.dispatchEvent(new Event("glass-popups"));
 }
 function Ta(s) {
-  return Bo(s, E_) ? "popup" : Bo(s, (e) => e.type === "custom:bubble-card" && e.card_type === "horizontal-buttons-stack") ? "nav" : "other";
+  return jo(s, E_) ? "popup" : jo(s, (e) => e.type === "custom:bubble-card" && e.card_type === "horizontal-buttons-stack") ? "nav" : "other";
 }
-const Kc = /* @__PURE__ */ new Map();
+const Vc = /* @__PURE__ */ new Map();
 function m1(s, e) {
-  let t = Kc.get(e);
+  let t = Vc.get(e);
   return t || (t = s.callWS({ type: "lovelace/config", url_path: e }).catch((a) => {
-    console.warn(`glass-cards: overlay_source ${e} could not be loaded`, a), Kc.delete(e);
-  }), Kc.set(e, t)), t;
+    console.warn(`glass-cards: overlay_source ${e} could not be loaded`, a), Vc.delete(e);
+  }), Vc.set(e, t)), t;
 }
 function g1(s) {
   if (!s || !Object.keys(s).length) return;
@@ -18814,27 +18818,27 @@ async function am(s, e) {
   ).flatMap((r) => [...r.cards ?? [], ...(r.sections ?? []).flatMap(f1)]), o = e.filter === "all" ? n : n.filter((r) => Ta(r) !== "other");
   return L_(o, e.dashboard), e.nav === !1 ? o.filter((r) => Ta(r) !== "nav") : o;
 }
-function uo(s) {
+function mo(s) {
   return s.replace(/(\d*\.?\d+)([dsl]?)(vw|vh)\b/g, (e, t, a, i) => `calc(${t} * var(--glass-${i}, 1${a}${i}))`);
 }
-function Zh(s) {
-  return /^\d*\.?\d+$/.test(s) ? `minmax(0,${s}fr)` : s.endsWith("fr") ? `minmax(0,${s})` : uo(s);
+function vl(s) {
+  return /^\d*\.?\d+$/.test(s) ? `minmax(0,${s}fr)` : s.endsWith("fr") ? `minmax(0,${s})` : mo(s);
 }
-function An(s) {
-  const e = xt(s);
-  return e.length ? e.map(Zh).join(" ") : void 0;
+function Tn(s) {
+  const e = vt(s);
+  return e.length ? e.map(vl).join(" ") : void 0;
 }
-function Yh(s) {
+function wl(s) {
   const e = [];
   let t = 0, a = "";
   for (const i of s.trim())
     i === "(" && t++, i === ")" && t--, /\s/.test(i) && t === 0 ? (a && e.push(a), a = "") : a += i;
   return a && e.push(a), e.flatMap((i) => {
     const n = /^repeat\(\s*(\d+)\s*,\s*(.+)\)$/.exec(i);
-    return n ? Yh(Array(Number(n[1])).fill(n[2]).join(" ")) : [i];
+    return n ? wl(Array(Number(n[1])).fill(n[2]).join(" ")) : [i];
   });
 }
-function xt(s) {
+function vt(s) {
   return s == null || s === "" ? [] : (Array.isArray(s) ? s.map(String) : String(s).split(/[\s,;]+/)).map((t) => t.trim()).filter(Boolean);
 }
 function R_(s, e, t, a) {
@@ -18859,19 +18863,19 @@ function N_(s) {
   return s.map((t, a) => a === e ? "1" : `${Math.round(t)}px`);
 }
 function Jh(s) {
-  return !!Bo(s, (e) => e.type === "custom:bubble-card");
+  return !!jo(s, (e) => e.type === "custom:bubble-card");
 }
 const O_ = "glass-cards-editor-lang";
-let vl = (() => {
+let kl = (() => {
   try {
     return localStorage.getItem(O_) || "auto";
   } catch {
     return "auto";
   }
 })();
-const wl = () => vl, B_ = () => vl === "auto" ? Bb() : vl;
+const xl = () => kl, B_ = () => kl === "auto" ? Bb() : kl;
 function j_(s) {
-  vl = s;
+  kl = s;
   try {
     localStorage.setItem(O_, s);
   } catch {
@@ -18892,7 +18896,7 @@ function Jr(s) {
   };
   return e(s);
 }
-const Uc = (s) => s.localName.startsWith("glass-"), Xh = (s) => !!s && typeof s == "object" && !Array.isArray(s);
+const Zc = (s) => s.localName.startsWith("glass-"), Xh = (s) => !!s && typeof s == "object" && !Array.isArray(s);
 function q_(s, e) {
   const t = { ...s };
   for (const [a, i] of Object.entries(e))
@@ -18951,7 +18955,7 @@ function ci(s, e, t) {
     const g = r.find((y) => !l.has(y) && es.get(y).json === d);
     if (g) return g;
     const f = r[m], _ = f && es.get(f);
-    if (f && !l.has(f) && _.type === h && _.layout === p && Uc(f) && f.setConfig) return f;
+    if (f && !l.has(f) && _.type === h && _.layout === p && Zc(f) && f.setConfig) return f;
   };
   for (const d of a) {
     const h = xa(d, i);
@@ -18964,13 +18968,13 @@ function ci(s, e, t) {
         } catch (k) {
           console.warn("glass-cards: card config", k);
         }
-        es.set(f, { json: p, opts: o, layout: m, type: g }), Uc(f) && Bg(f, h, t);
+        es.set(f, { json: p, opts: o, layout: m, type: g }), Zc(f) && Bg(f, h, t);
       }
       et.set(f, d), n.push(f);
       continue;
     }
     const _ = ca(h, e);
-    et.set(_, d), es.set(_, { json: p, opts: o, layout: m, type: g }), Uc(_) && (t.nested && _.setAttribute("nested", ""), t.bare && _.setAttribute("on-bare", ""), Bg(_, h, t), _.setMode?.(i)), v1(_, y1(h.view_layout, h.card_size));
+    et.set(_, d), es.set(_, { json: p, opts: o, layout: m, type: g }), Zc(_) && (t.nested && _.setAttribute("nested", ""), t.bare && _.setAttribute("on-bare", ""), Bg(_, h, t), _.setMode?.(i)), v1(_, y1(h.view_layout, h.card_size));
     const y = h.view_layout?.shadow_css;
     y && W_(_, y), n.push(_);
   }
@@ -18991,10 +18995,10 @@ function ua(s, e) {
 function Vt(s, e) {
   for (const t of s) t.hass = e;
 }
-const Vc = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], w1 = (s) => `#${s.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, k1 = (s) => {
+const Yc = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], w1 = (s) => `#${s.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, k1 = (s) => {
   const e = s.replace("#", "");
   return e.length === 6 ? [0, 2, 4].map((t) => parseInt(e.slice(t, t + 2), 16)) : void 0;
-}, Yl = class Yl extends Xe {
+}, Xl = class Xl extends Xe {
   constructor() {
     super(), this._open = !1;
   }
@@ -19006,7 +19010,7 @@ const Vc = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
     const e = this.value;
     if (e == null || e === "" || e === "none") return {};
     if (Array.isArray(e)) {
-      const t = w1(e), a = Vc.find((i) => Ka[i]?.toLowerCase() === t);
+      const t = w1(e), a = Yc.find((i) => Ka[i]?.toLowerCase() === t);
       return { css: t, hex: t, name: a };
     }
     return e === "auto" ? { css: jg, name: e } : e === "primary" || e === "accent" ? { css: qg(e), name: e } : Ka[e] ? { css: Ka[e], hex: Ka[e], name: e } : { css: e, hex: /^#[0-9a-f]{6}$/i.test(e) ? e : void 0 };
@@ -19020,7 +19024,7 @@ const Vc = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
     this.value = t, this.dispatchEvent(new CustomEvent("value-changed", { detail: { value: t }, bubbles: !0, composed: !0 }));
   }
   render() {
-    const e = this._shown(), t = this._rgb ? Vc.filter((i) => Ka[i]) : Vc, a = e.name ? x(Wg(e.name)) : e.hex ? e.hex.toUpperCase() : x("Default");
+    const e = this._shown(), t = this._rgb ? Yc.filter((i) => Ka[i]) : Yc, a = e.name ? x(Wg(e.name)) : e.hex ? e.hex.toUpperCase() : x("Default");
     return u`<div class="field ${this.disabled ? "off" : ""}">
       <button class="trigger" ?disabled=${this.disabled} @click=${() => this._open = !this._open} aria-expanded=${this._open ? "true" : "false"}>
         <span class="lbl">${this.label ?? ""}</span>
@@ -19060,7 +19064,7 @@ const Vc = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
     </div>`;
   }
 };
-Yl.properties = {
+Xl.properties = {
   hass: { attribute: !1 },
   selector: { attribute: !1 },
   value: { attribute: !1 },
@@ -19068,7 +19072,7 @@ Yl.properties = {
   helper: {},
   disabled: { type: Boolean },
   _open: { state: !0 }
-}, Yl.styles = se`
+}, Xl.styles = se`
     :host {
       display: block;
     }
@@ -19189,16 +19193,16 @@ Yl.properties = {
       color: var(--secondary-text-color);
     }
   `;
-let ep = Yl;
+let ep = Xl;
 const jg = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)", qg = (s) => s === "accent" ? "var(--glass-accent, var(--accent-color))" : s === "primary" ? "var(--primary-color)" : Ka[s];
 function Wg(s) {
   return s === "auto" ? "By the background" : s.replace(/-/g, " ").replace(/^./, (e) => e.toUpperCase());
 }
 customElements.get("ha-selector-glass_color") || customElements.define("ha-selector-glass_color", ep);
-const kl = "glass-cards-look-clipboard";
+const $l = "glass-cards-look-clipboard";
 let ln;
 try {
-  ln = JSON.parse(localStorage.getItem(kl) ?? "null") ?? void 0;
+  ln = JSON.parse(localStorage.getItem($l) ?? "null") ?? void 0;
 } catch {
   ln = void 0;
 }
@@ -19206,13 +19210,13 @@ const im = () => ln;
 function sm(s) {
   ln = s;
   try {
-    s ? localStorage.setItem(kl, JSON.stringify(s)) : localStorage.removeItem(kl);
+    s ? localStorage.setItem($l, JSON.stringify(s)) : localStorage.removeItem($l);
   } catch {
   }
   window.dispatchEvent(new Event("glass-look-clipboard"));
 }
 window.addEventListener("storage", (s) => {
-  if (s.key === kl) {
+  if (s.key === $l) {
     try {
       ln = JSON.parse(s.newValue ?? "null") ?? void 0;
     } catch {
@@ -19225,10 +19229,10 @@ function x1(s, e) {
   const t = s[s.length - 1], a = s.slice(0, -1).some((n) => n.endsWith("_on")) || t.endsWith("_on_glass") ? "@on" : "", i = s[0] === "fonts" ? "font:" : s[0] === "icons" ? "icon:" : "";
   return i ? i + (t === "color" ? "col" : t) + a : t === "glass" || t.endsWith("_glass") ? "mat" + a : e.tint || t.endsWith("_tint") || e.selector?.ui_color || e.selector?.color_rgb || t === "color" || /_(color|background)$/.test(t) ? "col" + a : t.slice(t.lastIndexOf("_") + 1) + a;
 }
-function yc(s, e = []) {
+function wc(s, e = []) {
   return s.flatMap((t) => {
     if (!t || t.custom === "hint") return [];
-    if (Array.isArray(t.schema)) return yc(t.schema, t.name ? [...e, t.name] : e);
+    if (Array.isArray(t.schema)) return wc(t.schema, t.name ? [...e, t.name] : e);
     if (!t.name || !t.selector && !t.tint) return [];
     const a = [...e, t.name];
     return [{ path: a, role: x1(a, t), field: t }];
@@ -19240,7 +19244,7 @@ function tp(s, e, t) {
   return o === void 0 || o === "" || i.length && !Object.keys(o).length ? delete n[a] : n[a] = o, n;
 }
 function nm(s, e) {
-  return yc(s).map((t) => ({ role: t.role, path: t.path, value: structuredClone($1(e, t.path)) }));
+  return wc(s).map((t) => ({ role: t.role, path: t.path, value: structuredClone($1(e, t.path)) }));
 }
 const Ti = Symbol("skip"), S1 = (s) => "#" + s.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
 function Ig(s) {
@@ -19271,9 +19275,9 @@ function Fg(s, e, t) {
   }
   return s;
 }
-function jo(s, e, t, a = !1) {
+function qo(s, e, t, a = !1) {
   let i = s;
-  const n = yc(e);
+  const n = wc(e);
   if (a) {
     const l = new Map(t.map((c) => [c.path.join("."), c.value]));
     for (const c of n) {
@@ -19299,7 +19303,7 @@ function jo(s, e, t, a = !1) {
 }
 function z1(s, e, t = !1) {
   if (!e?.length) return !1;
-  const a = yc(s);
+  const a = wc(s);
   if (t) {
     const n = new Set(e.map((o) => o.path.join(".")));
     return a.some((o) => n.has(o.path.join(".")));
@@ -19382,11 +19386,11 @@ const I_ = se`
   ["Neutral", 4e3],
   ["Daylight", 5500]
 ];
-function Tn(s) {
+function Mn(s) {
   const e = s / 100, t = e <= 66 ? 255 : 329.7 * (e - 60) ** -0.1332, a = e <= 66 ? 99.47 * Math.log(e) - 161.12 : 288.12 * (e - 60) ** -0.0755, i = e >= 66 ? 255 : e <= 19 ? 0 : 138.52 * Math.log(e - 10) - 305.04, n = (o) => Math.round(Math.max(0, Math.min(255, o)));
   return [n(t), n(a), n(i)];
 }
-const Jl = class Jl extends Xe {
+const Ql = class Ql extends Xe {
   constructor() {
     super(...arguments), this._sentAt = 0;
   }
@@ -19411,7 +19415,7 @@ const Jl = class Jl extends Xe {
   /** The light's colour now (for its glow and the bar's fill). */
   _rgb(e) {
     const t = e.attributes;
-    return Array.isArray(t.rgb_color) ? t.rgb_color : Array.isArray(t.hs_color) ? M1(Number(t.hs_color[0]), Number(t.hs_color[1])) : t.color_temp_kelvin ? Tn(Number(t.color_temp_kelvin)) : [255, 196, 120];
+    return Array.isArray(t.rgb_color) ? t.rgb_color : Array.isArray(t.hs_color) ? M1(Number(t.hs_color[0]), Number(t.hs_color[1])) : t.color_temp_kelvin ? Mn(Number(t.color_temp_kelvin)) : [255, 196, 120];
   }
   _value(e, t) {
     if (this._drag?.kind === t) return this._drag.f;
@@ -19500,14 +19504,14 @@ const Jl = class Jl extends Xe {
             ${this._bar(
       "ct",
       p,
-      `linear-gradient(90deg, rgb(${Tn(d).join(",")}), rgb(${Tn((d + h) / 2).join(",")}), rgb(${Tn(h).join(",")}))`,
+      `linear-gradient(90deg, rgb(${Mn(d).join(",")}), rgb(${Mn((d + h) / 2).join(",")}), rgb(${Mn(h).join(",")}))`,
       `${Math.round(d + p * (h - d))} K`,
       "mdi:thermometer"
     )}
             <div class="chips">
               ${T1.filter(([, f]) => f >= d && f <= h).map(
       ([f, _]) => u`<button class="chip" @click=${() => (I("light"), this.hass.callService("light", "turn_on", { entity_id: this.entity, color_temp_kelvin: _ }))}>
-                    <i style="background:rgb(${Tn(_).join(",")})"></i>${v(f)}
+                    <i style="background:rgb(${Mn(_).join(",")})"></i>${v(f)}
                   </button>`
     )}
             </div>
@@ -19549,7 +19553,7 @@ const Jl = class Jl extends Xe {
     `;
   }
 };
-Jl.properties = { hass: { attribute: !1 }, entity: {}, scenes: { attribute: !1 }, _drag: { state: !0 } }, Jl.styles = se`
+Ql.properties = { hass: { attribute: !1 }, entity: {}, scenes: { attribute: !1 }, _drag: { state: !0 } }, Ql.styles = se`
     :host {
       display: flex;
       flex-direction: column;
@@ -19771,7 +19775,7 @@ Jl.properties = { hass: { attribute: !1 }, entity: {}, scenes: { attribute: !1 }
       white-space: nowrap;
     }
   `;
-let ip = Jl;
+let ip = Ql;
 function M1(s, e) {
   const t = (a) => {
     const i = (a + s / 60) % 6;
@@ -19900,11 +19904,11 @@ function We(s) {
     return c && typeof c == "string" ? { title: c, sub: [r, d].filter(Boolean).join(" · "), icon: l, badges: t } : { title: r, sub: d || h, icon: l, badges: t };
   }
 }
-let Qn;
+let eo;
 function Vg(s, e) {
-  Qn = { kind: s, keys: e };
+  eo = { kind: s, keys: e };
 }
-function Zc(s) {
+function Jc(s) {
   const e = String(s.type ?? "");
   if (e === "custom:glass-popup" || e === "custom:bubble-card" && s.card_type === "pop-up") return x("Pop-up");
   if (e === "custom:glass-dock") return x("Dock");
@@ -19955,12 +19959,12 @@ function E1(s, e) {
   }
   return Object.keys(i.areas).length || delete i.areas, i;
 }
-const xl = {
+const Sl = {
   "custom:glass-dock": "bubble-card",
   "custom:glass-popup-header": "bubble-card",
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera"
-}, L1 = { "bubble-card": "Bubble Card", "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Z_ = (s) => !xl[s] || !!customElements.get(xl[s]), Y_ = (s) => Z_(s) ? void 0 : `${x("Requires")} ${L1[xl[s]] ?? xl[s]} (HACS) – ${x("install it first")}`, bs = () => !!customElements.get("bubble-card"), J_ = "https://buymeacoffee.com/argii", X_ = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", Q_ = [
+}, L1 = { "bubble-card": "Bubble Card", "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Z_ = (s) => !Sl[s] || !!customElements.get(Sl[s]), Y_ = (s) => Z_(s) ? void 0 : `${x("Requires")} ${L1[Sl[s]] ?? Sl[s]} (HACS) – ${x("install it first")}`, bs = () => !!customElements.get("bubble-card"), J_ = "https://buymeacoffee.com/argii", X_ = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", Q_ = [
   ["custom:glass-room-card", "Room", "mdi:sofa-outline", "Room icon or photo with device buttons"],
   ["custom:glass-panel", "Panel", "mdi:view-dashboard-outline", "Glass frame that holds other cards"],
   ["custom:glass-status-bar", "Status bar", "mdi:dots-horizontal-circle-outline", "Chips with values (temperature, power…)"],
@@ -20097,10 +20101,10 @@ function K1() {
     { name: "bar_tint", tint: !0 }
   ];
 }
-function $l(s, e, t) {
-  if (t.kind === "card") return jo(s, e, t.items, !0);
+function zl(s, e, t) {
+  if (t.kind === "card") return qo(s, e, t.items, !0);
   let a = s;
-  for (const [, i] of ty(e)) a = jo(a, i, t.items);
+  for (const [, i] of ty(e)) a = qo(a, i, t.items);
   return a;
 }
 function U1(s, e) {
@@ -20383,13 +20387,13 @@ function om(s) {
   const e = s?.type;
   return typeof e == "string" && !e.startsWith("custom:glass-") && !V1.includes(e) && Ta(s) === "other";
 }
-const Sl = "__auto";
+const Al = "__auto";
 function iy(s) {
   return s.map((e) => {
     if (e.type === "grid" && Array.isArray(e.schema)) return { ...e, schema: iy(e.schema) };
     const t = e.selector?.select?.options;
     if (!Array.isArray(t) || !t.some((i) => (typeof i == "string" ? i : i?.value) === "")) return e;
-    const a = t.map((i) => typeof i == "string" ? i === "" ? { value: Sl, label: "" } : i : i?.value === "" ? { ...i, value: Sl } : i);
+    const a = t.map((i) => typeof i == "string" ? i === "" ? { value: Al, label: "" } : i : i?.value === "" ? { ...i, value: Al } : i);
     return { ...e, selector: { ...e.selector, select: { ...e.selector.select, options: a } } };
   });
 }
@@ -20417,7 +20421,7 @@ const oy = {
   "period-bar": "Period buttons",
   "popup-header": "Header buttons"
 }, ef = new Set(Object.keys(oy));
-function Mn(s) {
+function Cn(s) {
   const e = [], t = (a) => {
     !a || typeof a != "object" || (e.push(a), Array.isArray(a.cards) && a.cards.forEach(t), a.card && t(a.card));
   };
@@ -20430,11 +20434,11 @@ function rp(s) {
 function lp(s, e) {
   const t = xa(s, e) ?? {}, a = /* @__PURE__ */ new Set();
   for (const i of oa) Array.isArray(t[i]) && t[i].length && a.add(i);
-  for (const [i, n] of Object.entries(t.areas ?? {})) Array.isArray(n) && n.length && a.add(_c(i));
+  for (const [i, n] of Object.entries(t.areas ?? {})) Array.isArray(n) && n.length && a.add(vc(i));
   return a;
 }
 const Y1 = /* @__PURE__ */ new Set(["dashboard", "panel", "dock", "tabs"]), tf = (s) => !Y1.has(s) && !!window.customCards?.some((e) => e.type === `glass-${s}`), J1 = /* @__PURE__ */ new Set(["image-full", "compact"]);
-function Yc(s) {
+function Xc(s) {
   const e = (window.customCards?.find((t) => t.type === `glass-${s}`)?.name ?? s).replace(/^Glass – /, "");
   return x(e.charAt(0).toUpperCase() + e.slice(1));
 }
@@ -20500,14 +20504,14 @@ function t2(s, e, t) {
   const i = t(s, e);
   return af.set(s, i), i;
 }
-const Xl = class Xl extends Xe {
+const ec = class ec extends Xe {
   constructor() {
     super(), this.noCards = !1, this.inSidebar = !1, this._label = (e) => e.label ?? x(Jg[e.name] ?? e.name), this._helper = (e) => e.helper ?? (Xg[e.name] && (e.name !== "layout" || this.spec.previewSwitch) ? x(Xg[e.name]) : void 0), this._views = {}, this._popupCards = {}, this._paint = "main", this._painting = !1, this._newArea = "", this._panelEditors = /* @__PURE__ */ new Map(), this._onLang = () => this.requestUpdate(), this._autoOpened = !1, this._lookKeys = [], this._open = {};
   }
   /** The config being edited: at night (the Appearance tab's day / night switch) the night look,
    *  `dark:` merged in – what is changed then goes to `dark:` (see _emit). */
   get _config() {
-    const e = this._open?.night === 1 && this._cfg ? lo(this._cfg, !0) : this._cfg;
+    const e = this._open?.night === 1 && this._cfg ? co(this._cfg, !0) : this._cfg;
     return e && this.spec?.normalize && this.hass ? t2(e, this.hass, this.spec.normalize) : e;
   }
   set _config(e) {
@@ -20541,7 +20545,7 @@ const Xl = class Xl extends Xe {
   }
   _form(e, t, a) {
     const i = sy(t), n = i.size ? { ...e } : e;
-    for (const o of i) (n[o] === void 0 || n[o] === "") && (n[o] = Sl);
+    for (const o of i) (n[o] === void 0 || n[o] === "") && (n[o] = Al);
     return u`<ha-form
       .hass=${this.hass}
       .data=${n}
@@ -20551,7 +20555,7 @@ const Xl = class Xl extends Xe {
       @value-changed=${(o) => {
       o.stopPropagation();
       const r = { ...o.detail.value };
-      for (const l of i) r[l] === Sl && (r[l] = void 0);
+      for (const l of i) r[l] === Al && (r[l] = void 0);
       a(r);
     }}
     ></ha-form>`;
@@ -20579,7 +20583,7 @@ const Xl = class Xl extends Xe {
                 ${this._form(
         { ...e.defaults, ...l },
         e.item(l, t?.parent ?? this._config),
-        (d) => n(i.map((h, p) => p === c ? sf(Jc(d), l, e.defaults) : h))
+        (d) => n(i.map((h, p) => p === c ? sf(Qc(d), l, e.defaults) : h))
       )}
                 ${/"(tap|hold)_action"/.test(JSON.stringify(e.item(l, t?.parent ?? this._config))) || l.tap_action?.action === "menu" || l.hold_action?.action === "menu" ? ["tap_action", "hold_action"].map(
         (d) => this._menu(l, d, `${e.name}:${c}`, (h) => n(i.map((p, m) => m === c ? h : p)))
@@ -20624,7 +20628,7 @@ const Xl = class Xl extends Xe {
       // an item written short (just an entity id) as the form edits it
       items: (o[e.name] ?? []).map((r) => typeof r == "string" ? { entity: r } : r),
       parent: o,
-      set: (r) => this._emit({ ...this._config, [t]: n.map((l, c) => c === a ? Jc({ ...l, [e.name]: r.length ? r : void 0 }) : l) }),
+      set: (r) => this._emit({ ...this._config, [t]: n.map((l, c) => c === a ? Qc({ ...l, [e.name]: r.length ? r : void 0 }) : l) }),
       id: `${t}:${a}:${e.name}`,
       title: i
     }) : b;
@@ -20676,7 +20680,7 @@ const Xl = class Xl extends Xe {
           Q("active"),
           Q("visible")
         ],
-        (f) => c(r.map((_, y) => y === g ? Jc(f) : _))
+        (f) => c(r.map((_, y) => y === g ? Qc(f) : _))
       )}
               </div>` : b}
         </div>`
@@ -20938,13 +20942,13 @@ const Xl = class Xl extends Xe {
     const t = [];
     for (const a of ["tablet", "mobile"]) {
       const i = xa(e, a) ?? {};
-      for (const o of oa) t.push(...Mn(i[o]));
-      for (const o of Object.values(i.areas ?? {})) t.push(...Mn(o));
-      t.push(...Mn(i.overlay));
+      for (const o of oa) t.push(...Cn(i[o]));
+      for (const o of Object.values(i.areas ?? {})) t.push(...Cn(o));
+      t.push(...Cn(i.overlay));
       const n = i.overlay_source;
       if (n?.dashboard && this.hass) {
         const o = JSON.stringify(n);
-        o in this._popupCards || (this._popupCards[o] = [], am(this.hass, n).then((r) => (this._popupCards = { ...this._popupCards, [o]: Mn(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[o]);
+        o in this._popupCards || (this._popupCards[o] = [], am(this.hass, n).then((r) => (this._popupCards = { ...this._popupCards, [o]: Cn(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[o]);
       }
     }
     return t;
@@ -20960,7 +20964,7 @@ const Xl = class Xl extends Xe {
       ["Cards inside", "All glass cards in this panel. Empty = as set on the dashboard.", "tile_glass", "tile_tint"],
       ["Buttons, chips and people", "Inside this panel. Empty = as set on the dashboard.", "control_glass", "control_tint"],
       ["Room bars", "Rooms in this panel with a photo and a bar or a low strip. Empty = as set on the dashboard.", "bar_glass", "bar_tint", i]
-    ], o = a ? this._dashCards(t) : Mn(t.cards), r = ($) => String($?.type ?? "").replace("custom:glass-", ""), l = {
+    ], o = a ? this._dashCards(t) : Cn(t.cards), r = ($) => String($?.type ?? "").replace("custom:glass-", ""), l = {
       glass: !0,
       tile_glass: a ? o.some(($) => tf(r($))) : (t.cards ?? []).some(($) => String($?.type ?? "").startsWith("custom:glass-")),
       control_glass: o.some(($) => ef.has(r($))),
@@ -20974,7 +20978,7 @@ const Xl = class Xl extends Xe {
     if (p.length)
       for (const $ of n)
         $[2] === "control_glass" && ($[0] = p.length === 1 ? p[0] : "Buttons and controls", $[1] = `${p.join(", ")}.${a ? "" : ` ${x("Empty = as set on the dashboard.")}`}`);
-    const m = [...new Set(o.map(r).filter(tf))].map(Yc);
+    const m = [...new Set(o.map(r).filter(tf))].map(Xc);
     if (a && m.length)
       for (const $ of n) $[2] === "tile_glass" && ($[1] = `${x("Cards inside the panels and pop-ups:")} ${m.slice(0, 8).join(", ")}${m.length > 8 ? "…" : ""}.`);
     const g = ($, z = !1) => [
@@ -21001,7 +21005,7 @@ const Xl = class Xl extends Xe {
     if (e === "looks") {
       const $ = cn(t).flatMap(
         ([z, M]) => M.filter((T) => T?.glass === "none").map((T) => {
-          const D = (T.cards ?? []).map((R) => R?.name ?? R?.title ?? (String(R?.type ?? "").startsWith("custom:glass-") ? Yc(String(R.type).slice(13)) : "")).filter(Boolean), E = T.title ?? (D.length ? `${D.slice(0, 3).join(", ")}${D.length > 3 ? "…" : ""}` : x("empty panel")), P = z.includes(":") ? z.split(":")[0] : "";
+          const D = (T.cards ?? []).map((R) => R?.name ?? R?.title ?? (String(R?.type ?? "").startsWith("custom:glass-") ? Xc(String(R.type).slice(13)) : "")).filter(Boolean), E = T.title ?? (D.length ? `${D.slice(0, 3).join(", ")}${D.length > 3 ? "…" : ""}` : x("empty panel")), P = z.includes(":") ? z.split(":")[0] : "";
           return P ? `${x(P === "mobile" ? "Mobile" : P === "tablet" ? "Tablet" : "Desktop")}: ${E}` : E;
         })
       );
@@ -21038,7 +21042,7 @@ const Xl = class Xl extends Xe {
     return u`${n.filter(([, , $]) => a ? l[$] || t[$] !== void 0 : l[$] && ($ === "glass" || $ === "tile_glass" || t[$] !== void 0)).map(([$, z, M, T, D]) => {
       const E = !a || M !== "glass" && M !== "bar_glass", P = t[T], R = a ? k?.[M] : void 0, N = !a && t[M] === void 0 ? d[M] : void 0, W = M === "control_glass", F = [N ? `${_(void 0, E, W)} – ${N ? x(g(!1, W).find((K) => K.value === N)?.label ?? N) : ""}` : _(t[M] ?? R, E, W), P?.color ? `${x("color")} ${P.strength ?? 30} %` : ""].filter(Boolean).join(" · "), U = (K) => ({ name: K, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), Y = [{ name: M, selector: { select: { options: f(E, D, W) } } }, { name: T, tint: !0 }];
       return u`<ha-expansion-panel outlined class="group" .header=${x($)} .secondary=${F}>
-        ${ap(x($), Y, t, (K) => this._emit(jo(this._config, Y, K)))}
+        ${ap(x($), Y, t, (K) => this._emit(qo(this._config, Y, K)))}
         <div class="list-hint">${x(z)}</div>
         ${this._form(
         {
@@ -21123,7 +21127,7 @@ const Xl = class Xl extends Xe {
   /** A card's Appearance: one group per part (the card, its bar, its icon…), each with its material and colours. */
   /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
   _lookCard(e) {
-    const t = this._config, a = im(), i = Yc(String(t.type ?? "").replace("custom:glass-", "")), n = () => a && this._emit($l(t, e, a)), o = !!a && JSON.stringify($l(t, e, a)) !== JSON.stringify(t);
+    const t = this._config, a = im(), i = Xc(String(t.type ?? "").replace("custom:glass-", "")), n = () => a && this._emit(zl(t, e, a)), o = !!a && JSON.stringify(zl(t, e, a)) !== JSON.stringify(t);
     return u`<div class="lookcard">
       <button class="look" title=${x("Materials, colours, fonts and icons of every part – no entities")} @click=${() => sm({ kind: "card", title: i, items: nm(e, t) })}>
         <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${x("Copy card look")}
@@ -21138,7 +21142,7 @@ const Xl = class Xl extends Xe {
     return ty(e).map(([i, n]) => {
       const o = n.some((r) => ay(r, t));
       return u`<ha-expansion-panel outlined class="group" .header=${x(i)} .secondary=${x(o ? "Set" : "Automatic – from the panel / dashboard")}>
-        ${ap(x(i), n, t, (r) => this._emit(jo(this._config, n, r)))}
+        ${ap(x(i), n, t, (r) => this._emit(qo(this._config, n, r)))}
         <div class="grp">${a ? a(n) : this._blocks(n)}</div>
       </ha-expansion-panel>`;
     });
@@ -21352,7 +21356,7 @@ const Xl = class Xl extends Xe {
             @input=${(T) => this._newArea = T.target.value}
             @keydown=${(T) => {
       if (T.key !== "Enter") return;
-      const D = _c(this._newArea);
+      const D = vc(this._newArea);
       D && (this._paint = D, this._newArea = "", this.requestUpdate());
     }}
           />
@@ -21448,8 +21452,8 @@ const Xl = class Xl extends Xe {
     return u`<div class="lang">
       <ha-icon icon="mdi:translate"></ha-icon>
       <select aria-label=${x("Editor language")} @change=${(e) => j_(e.target.value)}>
-        <option value="auto" ?selected=${wl() === "auto"}>${x("As Home Assistant")}</option>
-        ${Rb.map(([e, t]) => u`<option value=${e} ?selected=${wl() === e}>${t}</option>`)}
+        <option value="auto" ?selected=${xl() === "auto"}>${x("As Home Assistant")}</option>
+        ${Rb.map(([e, t]) => u`<option value=${e} ?selected=${xl() === e}>${t}</option>`)}
       </select>
     </div>`;
   }
@@ -21496,7 +21500,7 @@ const Xl = class Xl extends Xe {
     r && h(r);
     const p = d.join("|"), m = /* @__PURE__ */ new Set();
     for (const [f, _] of a) (p.includes(_) || p.includes(B1(_))) && m.add(f);
-    const g = wh.get(n._config ?? {});
+    const g = xh.get(n._config ?? {});
     for (const f of this._lookKeys) f.endsWith("_active_color") && g?.has(f.replace(/_active_color$/, "")) && m.add(f);
     for (const f of this._lookKeys) f.endsWith("_glass") && m.has(f.replace(/_glass$/, "_color")) && m.add(f);
     o.remove(), this._probe?.key === e && (this._probe = { key: e, parts: c, drawn: a.size ? m : void 0 }, this.requestUpdate());
@@ -21711,9 +21715,9 @@ const Xl = class Xl extends Xe {
     const e = (g) => this._blocks(g);
     let t = typeof this.spec.form == "function" ? this.spec.form(this._config ?? {}, this.hass) : this.spec.form;
     const a = String(this._config?.type ?? "").replace("custom:", "");
-    if (Qn && Qn.kind === a) {
-      const g = Qn.keys;
-      this._focus = g, Qn = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([f]) => !g.some((_) => f === `sec:${_}`)));
+    if (eo && eo.kind === a) {
+      const g = eo.keys;
+      this._focus = g, eo = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([f]) => !g.some((_) => f === `sec:${_}`)));
     }
     const i = this.firstSections?.length ? this.firstSections : this._focus;
     if (i?.length) {
@@ -21766,7 +21770,7 @@ const Xl = class Xl extends Xe {
       ([g, f, _]) => u`<button
               class=${fe.mode === g ? "on" : ""}
               @click=${() => {
-        ih(g), this.requestUpdate();
+        nh(g), this.requestUpdate();
       }}
             >
               <ha-icon .icon=${_}></ha-icon>${f}
@@ -21816,7 +21820,7 @@ const Xl = class Xl extends Xe {
       </div>`;
   }
 };
-Xl.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { state: !0 }, _open: { state: !0 } }, Xl.styles = [
+ec.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { state: !0 }, _open: { state: !0 } }, ec.styles = [
   se`
     :host {
       display: block;
@@ -22767,7 +22771,7 @@ Xl.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { 
   `,
   I_
 ];
-let dp = Xl;
+let dp = ec;
 function Fa(s, e, t) {
   const a = [...s], [i] = a.splice(e, 1);
   return a.splice(t, 0, i), a;
@@ -22778,7 +22782,7 @@ function sf(s, e, t) {
   for (const [n, o] of Object.entries(t)) i(a[n], o) && e[n] === void 0 && delete a[n];
   return a;
 }
-function Jc(s) {
+function Qc(s) {
   return Object.fromEntries(Object.entries(s).filter(([, e]) => e !== void 0 && e !== "" && e !== null));
 }
 customElements.get("glass-card-editor") || customElements.define("glass-card-editor", dp);
@@ -22945,7 +22949,7 @@ const C = (...s) => ({ type: "grid", name: "", schema: s }), qe = (s, e) => ({ t
   name: s,
   selector: { select: { mode: "dropdown", options: e.map(([t, a]) => Ne(t, a)) } }
 });
-function qo(s) {
+function Wo(s) {
   const e = Array.isArray(s.menu_buttons) ? s.menu_buttons.filter((l) => l && typeof l == "object") : [], t = s.dock && typeof s.dock == "object" ? s.dock : void 0, a = Array.isArray(s.pages) && s.pages.length > 0, i = (Array.isArray(s.menu_popups) && s.menu_popups.length ? s.menu_popups : t?.pages) ?? [], n = (Array.isArray(s.periods) && s.periods.length ? s.periods : t?.periods?.length ? t.periods : void 0) ?? ["day", "week", "month", "year"], o = s.bottom_menu ?? (a && !t?.periods?.length ? "pages" : t?.pages?.length ? "popups" : t ? "periods" : Array.isArray(s.menu_popups) && s.menu_popups.length ? "popups" : s.period_group || s.periods ? "periods" : "off"), r = { ...t ?? {}, group: s.period_group || t?.group };
   return delete r.periods, delete r.pages, { kind: o === "pages" && !a || o === "popups" && !i.length || o === "buttons" && !e.length ? "off" : o, periods: n, source: r, popups: i, buttons: e };
 }
@@ -23073,9 +23077,9 @@ const df = {
 };
 function _2(s, e, t) {
   const a = (s?.entities?.[t]?.translation_key ?? t.split(".")[1]).replace(/^.*?(bean_container_empty|water_tank_empty|drip_tray_full|empty_milk_tank|keep_milk_tank_cool|device_\w+|descaling_in_\d+_cups|salt_nearly_empty|rinse_aid_nearly_empty)$/, "$1");
-  return /^descaling_in_\d+_cups$/.test(a) ? v("Descale in {n} cups").replace("{n}", a.match(/\d+/)[0]) : df[a] ? v(df[a]) : zl(s, e, t);
+  return /^descaling_in_\d+_cups$/.test(a) ? v("Descale in {n} cups").replace("{n}", a.match(/\d+/)[0]) : df[a] ? v(df[a]) : Tl(s, e, t);
 }
-function zl(s, e, t) {
+function Tl(s, e, t) {
   const a = String(s?.states[t]?.attributes.friendly_name ?? t.split(".")[1]), i = String(s?.states[e.state]?.attributes.friendly_name ?? "").split(" "), n = a.split(" ");
   let o = 0;
   for (; o < i.length - 1 && o < n.length - 1 && n[o] === i[o]; ) o++;
@@ -23092,7 +23096,7 @@ const hf = {
 };
 function pf(s, e, t) {
   const a = Object.keys(hf).find((i) => t.endsWith("_" + i) || s?.entities?.[t]?.translation_key === i);
-  return a ? v(hf[a]) : zl(s, e, t);
+  return a ? v(hf[a]) : Tl(s, e, t);
 }
 function dm(s, e) {
   const t = s ? Date.parse(s.state) : NaN;
@@ -23194,7 +23198,7 @@ const y2 = [
     power: t ?? (a ? `binary_sensor.${a}_power` : void 0)
   };
 }, k2 = (s) => /^sensor\..+_washer_job_state$/.test(s);
-function vc(s, e) {
+function kc(s, e) {
   const t = gy(e.entity, e.machine, e.power), a = s?.states[e.entity];
   if (!a) return "off";
   const i = Us(a.state), n = (l, c) => (l ? l.map(Us) : c).includes(i);
@@ -23230,7 +23234,7 @@ const pm = (s) => {
     name: "Done",
     icon: "mdi:check"
   }
-], by = (s) => v(s.name), ae = (s, e, t, a, i = {}) => ({ list: s, name: e, icon: t, domain: a, ...i }), Xc = [
+], by = (s) => v(s.name), ae = (s, e, t, a, i = {}) => ({ list: s, name: e, icon: t, domain: a, ...i }), ed = [
   ae("switches", "Power", "mdi:power", ["switch"], { main: !0, slot: "power", match: /power|main/ }),
   ae("pills", "State", "mdi:state-machine", ["sensor"], { slot: "machine", match: /operation_state|machine_state|_state$|status/ }),
   ae("pills", "Time left", "mdi:timer-sand", ["sensor"], { slot: "remaining", match: /remaining|time_left/ }),
@@ -23238,7 +23242,7 @@ const pm = (s) => {
   ae("pills", "Door", "mdi:door", ["binary_sensor", "sensor"], { slot: "door", match: /door/, cls: ["door"] }),
   ae("selects", "Program", "mdi:format-list-bulleted", ["select", "input_select"], { slot: "program", match: /program|cycle|mode/ }),
   ae("buttons", "Start", "mdi:play", ["button", "script"], { match: /start/ })
-], Al = {
+], Ml = {
   coffee: [
     ae("switches", "Power", "mdi:power", ["switch"], { main: !0, esp: "power", match: /power|main/ }),
     ae("switches", "Steam boiler", "mdi:kettle-steam-outline", ["switch"], { esp: "steam", match: /steam/ }),
@@ -23253,9 +23257,9 @@ const pm = (s) => {
     ae("pills", "Coffees", "mdi:coffee", ["sensor"], { counter: 0, match: /coffees|drinks|cups|total_.*made/ }),
     ae("pills", "Flushes", "mdi:water-sync", ["sensor"], { counter: 1, match: /flushes/ })
   ],
-  dishwasher: Xc,
-  washer: Xc,
-  dryer: Xc,
+  dishwasher: ed,
+  washer: ed,
+  dryer: ed,
   vacuum: [
     ae("pills", "Battery", "mdi:battery", ["sensor"], { slot: "battery", cls: ["battery"], match: /battery/ }),
     ae("pills", "Cleaned area", "mdi:texture-box", ["sensor"], { match: /area/ }),
@@ -23329,7 +23333,7 @@ function $2(s, e, t) {
   return o ? Array.isArray(n[o]) && n[o].length > 1 : n[a] !== void 0 && n[a] !== null;
 }
 const _y = (s) => s?.entities;
-function wc(s, e) {
+function xc(s, e) {
   if (!s || !e) return [];
   const t = _y(s), a = t?.[e]?.device_id;
   if (t && a) return Object.entries(t).filter(([, n]) => n.device_id === a && !n.hidden).map(([n]) => n);
@@ -23349,10 +23353,10 @@ function S2(s, e, t, a, i, n) {
   const r = a.filter((c) => o(c) && c !== e.entity), l = t.cls ? r.find((c) => t.cls.includes(String(s.states[c]?.attributes.device_class ?? ""))) : void 0;
   return l && (!t.match || t.match.test(gf(s, l)) || t.cls) ? l : t.match && r.find((c) => t.match.test(gf(s, c))) || "";
 }
-function Wo(s, e) {
-  const t = {}, a = (h, p) => (t[h] ??= []).push(p), i = xs(s, e), n = i.home_connect ? [] : Al[e.kind ?? ""] ?? [];
+function Io(s, e) {
+  const t = {}, a = (h, p) => (t[h] ??= []).push(p), i = xs(s, e), n = i.home_connect ? [] : Ml[e.kind ?? ""] ?? [];
   i.home_connect && a("programs", { name: v("Programs"), icon: "mdi:format-list-checks", home_connect: i.home_connect });
-  const o = i.la_marzocco ? hm(s, i.la_marzocco) : void 0, r = wc(s, e.entity), l = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
+  const o = i.la_marzocco ? hm(s, i.la_marzocco) : void 0, r = xc(s, e.entity), l = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
   for (const h of n) {
     let p = s ? S2(s, e, h, r, l, o) : "";
     p && s && !$2(s, p, h) && (p = ""), p && p !== e.entity && l.add(p), a(h.list, { entity: p, name: v(h.name), icon: h.icon, ...h.extra ?? {} }), c.add(h.name.toLowerCase()), p && c.add(p);
@@ -23370,9 +23374,9 @@ function Wo(s, e) {
   return t;
 }
 function yy(s, e) {
-  const t = Wo(s, { ...e, ...Object.fromEntries(Object.keys(Qc).map((n) => [n, void 0])) }), a = { ...e }, i = /* @__PURE__ */ new Set();
-  for (const n of Object.keys(Qc)) for (const o of e[n] ?? []) o.entity && i.add(String(o.entity));
-  for (const n of Object.keys(Qc)) {
+  const t = Io(s, { ...e, ...Object.fromEntries(Object.keys(td).map((n) => [n, void 0])) }), a = { ...e }, i = /* @__PURE__ */ new Set();
+  for (const n of Object.keys(td)) for (const o of e[n] ?? []) o.entity && i.add(String(o.entity));
+  for (const n of Object.keys(td)) {
     const o = e[n]?.map((r) => typeof r == "string" ? { entity: r } : { ...r });
     if (o) {
       for (const r of o) {
@@ -23385,7 +23389,7 @@ function yy(s, e) {
   }
   return a;
 }
-const Qc = { switches: !0, pills: !0, numbers: !0, selects: !0, buttons: !0, charts: !0, meters: !0, programs: !0 }, um = ".btn ha-icon, .btn ha-state-icon", vy = (s) => `${s} .btn ha-icon, ${s} .btn ha-state-icon`, wy = [
+const td = { switches: !0, pills: !0, numbers: !0, selects: !0, buttons: !0, charts: !0, meters: !0, programs: !0 }, um = ".btn ha-icon, .btn ha-state-icon", vy = (s) => `${s} .btn ha-icon, ${s} .btn ha-state-icon`, wy = [
   O("name", ".name", "Room name", "Room"),
   ee("room_icon", ".ricon", "Room icon", "Room"),
   O("light", ".lname", "Light name", "Bars", ".lbar.on .lname"),
@@ -23708,11 +23712,11 @@ const Yy = [
   ["rod_hours", "sensor", /heating_rod_hours$/],
   ["pressure", "sensor", /supply_pressure$|pressure$/],
   ["flow", "sensor", /volumetric_flow$/]
-], z2 = "#0084FF", ff = "#ff9500", A2 = "#ff3b30", T2 = "rgba(160, 160, 165, 0.78)", Cn = 300, Ht = 96, Rt = 22, Nt = 34, Tl = [26, Nt], na = [110, Nt], gm = [194, Nt], ks = [274, Nt], ts = {
-  out: `M${Tl[0] + Rt + 2},${Nt} L${na[0] - Rt - 2},${Nt}`,
+], z2 = "#0084FF", ff = "#ff9500", A2 = "#ff3b30", T2 = "rgba(160, 160, 165, 0.78)", Pn = 300, Ht = 96, Rt = 22, Nt = 34, Cl = [26, Nt], na = [110, Nt], gm = [194, Nt], ks = [274, Nt], ts = {
+  out: `M${Cl[0] + Rt + 2},${Nt} L${na[0] - Rt - 2},${Nt}`,
   heat: `M${na[0] + Rt + 2},${Nt} L${gm[0] - Rt - 2},${Nt}`,
   dhw: `M${na[0]},${Nt + Rt + 2} L${na[0]},${Ht - 22} Q${na[0]},${Ht - 10} ${na[0] + 12},${Ht - 10} L${ks[0] - 12},${Ht - 10} Q${ks[0]},${Ht - 10} ${ks[0]},${Ht - 22} L${ks[0]},${Nt + Rt + 2}`
-}, ed = { out: na[0] - Tl[0] - 2 * Rt - 4, heat: gm[0] - na[0] - 2 * Rt - 4, dhw: ks[0] - na[0] + 2 * (Ht - 10 - Nt - Rt) }, M2 = 40, C2 = 34, fr = 20, P2 = {
+}, ad = { out: na[0] - Cl[0] - 2 * Rt - 4, heat: gm[0] - na[0] - 2 * Rt - 4, dhw: ks[0] - na[0] + 2 * (Ht - 10 - Nt - Rt) }, M2 = 40, C2 = 34, fr = 20, P2 = {
   comfort: "Comfort",
   home: "Home",
   sleep: "Sleep",
@@ -23733,7 +23737,7 @@ const Yy = [
   defrost: "defrosting",
   preparing: "starting",
   pause: "pause"
-}, _o = class _o extends J {
+}, yo = class yo extends J {
   constructor() {
     super(), this._ids = {}, this._fromDevice = !1, this._pending = /* @__PURE__ */ new Map(), this._timers = /* @__PURE__ */ new Map(), this._open = !1, this._openSet = !1, this._toggle = (e) => {
       e?.stopPropagation(), this._open = !this._open, this.toggleAttribute("glass-expanded", this._open), this.requestUpdate();
@@ -23811,7 +23815,7 @@ const Yy = [
   _node(e, t, a, i, n, o = "") {
     return u`<div
       class="node ${!!t ? "lit" : ""} ${o}"
-      style="left:${e[0] / Cn * 100}%;top:${e[1] / Ht * 100}%;--c:${t ?? `var(--hp-idle, ${T2})`}"
+      style="left:${e[0] / Pn * 100}%;top:${e[1] / Ht * 100}%;--c:${t ?? `var(--hp-idle, ${T2})`}"
       title=${n}
     >
       <ha-icon .icon=${a}></ha-icon>
@@ -23822,7 +23826,7 @@ const Yy = [
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
     const a = (j, ie) => j ? v(j) : ie, i = (j, ie = 1) => j === void 0 ? "–" : j.toLocaleString(Ee(), { maximumFractionDigits: ie }), n = this._ids, o = this._st("climate"), r = this._st("water_heater"), l = this._st("compressor")?.state === "on", c = (j) => ["on", "true", "heating"].includes(String(this._st(j)?.state).toLowerCase()), d = this._st("pump")?.state === "on", h = n.dhw_active ? c("dhw_active") : !1, p = n.heating_active ? c("heating_active") : n.pump ? d && !h : l && o?.attributes.hvac_action === "heating", m = this._st("frost")?.state === "on", g = c("rod"), f = "hp", _ = (j, ie) => j && j !== "none" ? Z(j) ?? ie : ie, y = _(e.outside_color, z2), k = _(e.heating_color, ff), S = _(e.dhw_color, ff), A = _(e.rod_color, A2), w = e.show_animation !== !1, $ = u`<div class="scheme">
-      <svg viewBox="0 0 ${Cn} ${Ht}" aria-hidden="true">
+      <svg viewBox="0 0 ${Pn} ${Ht}" aria-hidden="true">
         <defs>
           <filter id="${f}-h" x="-300%" y="-300%" width="700%" height="700%">
             <feGaussianBlur stdDeviation="8" result="b1"></feGaussianBlur>
@@ -23845,14 +23849,14 @@ const Yy = [
         <path class="pipe" d=${ts.out}></path>
         <path class="pipe" d=${ts.heat}></path>
         ${n.dhw || r ? G`<path class="pipe" d=${ts.dhw}></path>` : b}
-        ${w && l ? this._beam(ts.out, ed.out, y, f) : b}
-        ${w && p ? this._beam(ts.heat, ed.heat, k, f) : b}
-        ${w && h && (n.dhw || r) ? this._beam(ts.dhw, ed.dhw, S, f) : b}
+        ${w && l ? this._beam(ts.out, ad.out, y, f) : b}
+        ${w && p ? this._beam(ts.heat, ad.heat, k, f) : b}
+        ${w && h && (n.dhw || r) ? this._beam(ts.dhw, ad.dhw, S, f) : b}
       </svg>
-      ${this._node(Tl, l ? y : void 0, "mdi:weather-windy", this._st("outside") ? `${i(this._num("outside"))}°` : "", v("Outside"))}
+      ${this._node(Cl, l ? y : void 0, "mdi:weather-windy", this._st("outside") ? `${i(this._num("outside"))}°` : "", v("Outside"))}
       ${m ? u`<span
             class="badge on frost"
-            style="left:${(Tl[0] + Rt * 0.72) / Cn * 100}%;top:${(Nt - Rt * 0.72) / Ht * 100}%"
+            style="left:${(Cl[0] + Rt * 0.72) / Pn * 100}%;top:${(Nt - Rt * 0.72) / Ht * 100}%"
             title=${v("Frost protection on")}
             ><ha-icon icon="mdi:snowflake"></ha-icon
           ></span>` : b}
@@ -23993,7 +23997,7 @@ const Yy = [
     for (const e of this._timers.values()) clearTimeout(e);
   }
 };
-_o.sidebarCapable = !0, _o.parts = My, _o.styles = [
+yo.sidebarCapable = !0, yo.parts = My, yo.styles = [
   J.styles,
   Oe,
   se`
@@ -24017,7 +24021,7 @@ _o.sidebarCapable = !0, _o.parts = My, _o.styles = [
         width: 100%;
         max-width: var(--glass-heat-pump-scheme, 360px);
         margin: 0 auto;
-        aspect-ratio: ${Cn} / ${Ht};
+        aspect-ratio: ${Pn} / ${Ht};
       }
       svg {
         position: absolute;
@@ -24066,7 +24070,7 @@ _o.sidebarCapable = !0, _o.parts = My, _o.styles = [
       /* a node: a full colour disc in a soft halo (the energy card's), grey while idle */
       .node {
         position: absolute;
-        width: ${2 * Rt / Cn * 100}%;
+        width: ${2 * Rt / Pn * 100}%;
         aspect-ratio: 1;
         transform: translate(-50%, -50%);
         border-radius: 50%;
@@ -24444,14 +24448,14 @@ _o.sidebarCapable = !0, _o.parts = My, _o.styles = [
       }
     `
 ];
-let up = _o;
+let up = yo;
 me("glass-heat-pump", up, {
   name: "Glass – heat pump",
   description: "Heat pump: the heat flow like the energy card, heating mode, hot water and the heating curve."
 });
 function Jy(s, e, t) {
   if (e === "heat_pump") {
-    const n = s.entities?.[t]?.device_id, o = Zy(wc(s, t));
+    const n = s.entities?.[t]?.device_id, o = Zy(xc(s, t));
     if (!o.dhw && !n) {
       const l = Object.keys(s.states).filter((c) => c.startsWith("sensor.") && /dhw_storage_temperature$|hot_water_temperature$/.test(c));
       l.length === 1 && (o.dhw = l[0]);
@@ -24464,14 +24468,14 @@ function Jy(s, e, t) {
     };
   }
   const a = { type: "custom:glass-device-panel", order: ["pills", "switches", "selects", "charts", "meters", "buttons"] };
-  for (const [i, n] of Object.entries(Wo(s, { kind: e, entity: t }))) {
+  for (const [i, n] of Object.entries(Io(s, { kind: e, entity: t }))) {
     const o = (n ?? []).filter((r) => r.entity || r.action);
     o.length && i !== "programs" && (a[i] = o);
   }
   return a;
 }
 const L2 = (s) => v(s === "heat_pump" ? "Heat pump" : "Air conditioner"), fm = (s) => Math.max(0, Math.min(100, Number.isFinite(s) ? s : 0));
-function kc(s) {
+function $c(s) {
   if (!s || s.state === "unknown" || s.state === "unavailable") return "";
   let e = Number(s.state);
   if (Number.isFinite(e))
@@ -24542,8 +24546,8 @@ function Xy(s, e, t) {
     panel: t,
     watch: [s.power, s.water, s.brewing, s.backflush, s.shot, s.coffeeReady, s.temp, s.steam, s.current ?? "", e.program ?? "", ...e.alerts ?? []],
     view(a, i) {
-      const n = my(a, s, e.shot_time ?? 30), o = Jo(a, e.alerts?.slice(1));
-      o && n.phase !== "brewing" && (n.phase = "water", n.word = Xo(a, o));
+      const n = my(a, s, e.shot_time ?? 30), o = Xo(a, e.alerts?.slice(1));
+      o && n.phase !== "brewing" && (n.phase = "water", n.word = Qo(a, o));
       const r = Number(a.states[s.current ?? ""]?.state ?? a.states[s.temp]?.state), l = Number.isFinite(r) ? `${r.toLocaleString(Ee(), { maximumFractionDigits: 1 })} °C` : "", c = n.readyAt ? new Date(n.readyAt).toLocaleTimeString(Ee(), { hour: "2-digit", minute: "2-digit" }) : "", d = Number(a.states[s.temp]?.state), h = c ? v("Ready at {0}").replace("{0}", c) : l && Number.isFinite(d) ? `${l} / ${d.toLocaleString(Ee(), { maximumFractionDigits: 1 })} °C` : n.word, p = `${Math.round(n.secs ?? 0)} s`, m = n.phase === "brewing", g = n.phase === "heating", [f, _] = m ? i.solo || !l ? ["mdi:timer-outline", `${n.word} · ${p}`] : ["mdi:thermometer", l] : g ? ["mdi:thermometer-chevron-up", i.solo ? `${Math.round(n.pct)} % · ${h}` : h] : n.phase === "ready" ? ["mdi:coffee", l || _m(a, e.program) || n.word] : n.phase === "water" ? ["mdi:alert-circle-outline", n.word] : n.phase === "backflush" ? ["mdi:water-sync", n.word] : ["mdi:power-sleep", n.phase === "off" && l ? l : n.word];
       return {
         on: !["off", "standby", "unavailable", "unknown"].includes(a.states[s.power]?.state ?? "off") && (!s.power.startsWith("binary_sensor.") || a.states[s.power]?.state === "on"),
@@ -24571,7 +24575,7 @@ function B2(s, e) {
     panel: { type: "custom:glass-program-panel", home_connect: e.home_connect, ...bm(e) },
     watch: [t.state, t.progress, t.finish, t.door, t.selected, t.active, t.remote, ...t.alerts],
     view(i, n) {
-      const o = i.states[t.state], r = o?.state ?? "unavailable", l = a ? !["inactive", "off", "unavailable", "unknown"].includes(r) : hp.has(r), c = !!o && hp.has(r) && (!a || r !== "finished"), d = r === "pause", h = c ? fm(Number(i.states[t.progress]?.state)) : 0, p = kc(i.states[t.finish]), m = dm(i.states[t.finish], Ee()), g = i.states[t.door]?.state === "open", f = i.states[t.active], _ = f?.state && !["unknown", "unavailable"].includes(f.state) ? f : i.states[t.selected], y = e.program ?? dn(i, _), k = py(i, o, t.kind), S = a ? "mdi:coffee" : t.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline", A = uy(i, t).filter((T) => T.urgent), w = `${Math.round(h)} %`, $ = v("{0} left").replace("{0}", p), [z, M] = A.length && r !== "run" ? ["mdi:alert-circle-outline", A[0].name + (A.length > 1 ? ` +${A.length - 1}` : "")] : a && r === "run" ? [S, n.solo ? `${y || k} · ${w}` : n.said && j2(i, t.choices, t.amounts) || k] : r === "run" && p ? ["mdi:timer-outline", n.solo ? `${w} · ${$}` : $ + (m ? ` · ${m}` : "")] : r === "run" && n.solo ? ["mdi:timer-outline", `${w} · ${k}`] : r === "delayedstart" ? ["mdi:clock-start", m ? `${k} · ${m}` : k] : ["pause", "finished", "actionrequired", "error", "aborting", "run"].includes(r) ? [r === "pause" ? "mdi:pause-circle-outline" : r === "finished" ? "mdi:check-circle-outline" : r === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", k] : g ? ["mdi:door-open", v("Door open")] : y && r !== "inactive" ? [S, y] : [S, k];
+      const o = i.states[t.state], r = o?.state ?? "unavailable", l = a ? !["inactive", "off", "unavailable", "unknown"].includes(r) : hp.has(r), c = !!o && hp.has(r) && (!a || r !== "finished"), d = r === "pause", h = c ? fm(Number(i.states[t.progress]?.state)) : 0, p = $c(i.states[t.finish]), m = dm(i.states[t.finish], Ee()), g = i.states[t.door]?.state === "open", f = i.states[t.active], _ = f?.state && !["unknown", "unavailable"].includes(f.state) ? f : i.states[t.selected], y = e.program ?? dn(i, _), k = py(i, o, t.kind), S = a ? "mdi:coffee" : t.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline", A = uy(i, t).filter((T) => T.urgent), w = `${Math.round(h)} %`, $ = v("{0} left").replace("{0}", p), [z, M] = A.length && r !== "run" ? ["mdi:alert-circle-outline", A[0].name + (A.length > 1 ? ` +${A.length - 1}` : "")] : a && r === "run" ? [S, n.solo ? `${y || k} · ${w}` : n.said && j2(i, t.choices, t.amounts) || k] : r === "run" && p ? ["mdi:timer-outline", n.solo ? `${w} · ${$}` : $ + (m ? ` · ${m}` : "")] : r === "run" && n.solo ? ["mdi:timer-outline", `${w} · ${k}`] : r === "delayedstart" ? ["mdi:clock-start", m ? `${k} · ${m}` : k] : ["pause", "finished", "actionrequired", "error", "aborting", "run"].includes(r) ? [r === "pause" ? "mdi:pause-circle-outline" : r === "finished" ? "mdi:check-circle-outline" : r === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", k] : g ? ["mdi:door-open", v("Door open")] : y && r !== "inactive" ? [S, y] : [S, k];
       return {
         on: l,
         running: c,
@@ -24591,10 +24595,10 @@ function j2(s, e, t) {
   const a = (o) => s.states[o] && !["unknown", "unavailable"].includes(s.states[o].state), i = e.filter(a).map((o) => cm(s, s.states[o], s.states[o].state)), n = t.filter(a).map((o) => `${s.states[o].state} ${s.states[o].attributes.unit_of_measurement ?? ""}`.trim());
   return [...i, ...n].slice(0, 3).join(" · ");
 }
-function Jo(s, e) {
+function Xo(s, e) {
   return e?.find((t) => ["on", "problem", "present", "true", "detected"].includes(String(s.states[t]?.state).toLowerCase()));
 }
-function Xo(s, e, t) {
+function Qo(s, e, t) {
   const a = String(s.states[e]?.attributes.friendly_name ?? e.split(".")[1].replace(/_/g, " ")), i = String(t ?? "").split(" "), n = a.split(" ");
   let o = 0;
   for (; i[0] && o < i.length && o < n.length - 1 && n[o] === i[o]; ) o++;
@@ -24607,14 +24611,14 @@ function q2(s) {
 }
 function bf(s, e) {
   const t = mp.filter((i) => (e[i] ?? []).length);
-  if (!t.length && !Ml(e)) return sn(s, Hi(e, "panel_"));
+  if (!t.length && !Pl(e)) return sn(s, Hi(e, "panel_"));
   const a = { type: "custom:glass-device-panel", card: s };
   for (const i of t) a[i] = e[i];
   return sn(ev(a, e), Hi(e, "panel_"));
 }
-const Ml = (s) => Array.isArray(s.sidebar_cards) && s.sidebar_cards.length ? s.sidebar_cards : void 0, ev = (s, e) => Ml(e) ? { ...s, cards: Ml(e) } : s;
+const Pl = (s) => Array.isArray(s.sidebar_cards) && s.sidebar_cards.length ? s.sidebar_cards : void 0, ev = (s, e) => Pl(e) ? { ...s, cards: Pl(e) } : s;
 function Vs(s, e) {
-  const t = Hi(e, "panel_"), a = W2(s, e), i = Ml(e);
+  const t = Hi(e, "panel_"), a = W2(s, e), i = Pl(e);
   return i && a.type !== "custom:glass-device-panel" ? sn({ type: "custom:glass-device-panel", card: a, cards: i }, t) : sn(ev(a, e), t);
 }
 function W2(s, e) {
@@ -24650,7 +24654,7 @@ function I2(s) {
     panel: bn(s),
     watch: [s.entity, s.progress ?? "", s.remaining ?? "", s.completion ?? "", s.program ?? "", s.door ?? "", s.machine ?? "", s.power ?? "", ...s.alerts ?? []],
     view(t, a) {
-      const i = vc(t, { entity: s.entity, machine: s.machine, power: s.power, run_states: s.run_states, pause_states: s.pause_states, done_states: s.done_states, run_above: s.run_above }), n = i === "run" || i === "pause", o = i === "pause", r = n ? fm(Number(t.states[s.progress ?? ""]?.state)) : 0, l = t.states[s.remaining ?? s.completion ?? ""], c = kc(l), d = s.completion ? dm(t.states[s.completion], Ee()) : "", h = ["on", "open"].includes(t.states[s.door ?? ""]?.state ?? ""), p = _m(t, s.program), m = v(i === "run" ? e === "dryer" ? "Drying" : "Washing" : i === "pause" ? "Paused" : i === "done" ? "Finished" : "Off"), g = Jo(t, s.alerts), f = `${Math.round(r)} %`, _ = v("{0} left").replace("{0}", c), y = e === "dryer" ? "mdi:tumble-dryer" : "mdi:dishwasher", [k, S] = g && i !== "run" ? ["mdi:alert-circle-outline", Xo(t, g, s.name)] : i === "run" && c ? ["mdi:timer-outline", a.solo && s.progress ? `${f} · ${_}` : _ + (d ? ` · ${d}` : "")] : i === "run" && a.solo && s.progress ? ["mdi:timer-outline", a.said ? f + (p ? ` · ${p}` : "") : `${f} · ${m}`] : i !== "off" ? [o ? "mdi:pause-circle-outline" : i === "done" ? "mdi:check-circle-outline" : "mdi:timer-outline", m] : h ? ["mdi:door-open", v("Door open")] : [y, p || m];
+      const i = kc(t, { entity: s.entity, machine: s.machine, power: s.power, run_states: s.run_states, pause_states: s.pause_states, done_states: s.done_states, run_above: s.run_above }), n = i === "run" || i === "pause", o = i === "pause", r = n ? fm(Number(t.states[s.progress ?? ""]?.state)) : 0, l = t.states[s.remaining ?? s.completion ?? ""], c = $c(l), d = s.completion ? dm(t.states[s.completion], Ee()) : "", h = ["on", "open"].includes(t.states[s.door ?? ""]?.state ?? ""), p = _m(t, s.program), m = v(i === "run" ? e === "dryer" ? "Drying" : "Washing" : i === "pause" ? "Paused" : i === "done" ? "Finished" : "Off"), g = Xo(t, s.alerts), f = `${Math.round(r)} %`, _ = v("{0} left").replace("{0}", c), y = e === "dryer" ? "mdi:tumble-dryer" : "mdi:dishwasher", [k, S] = g && i !== "run" ? ["mdi:alert-circle-outline", Qo(t, g, s.name)] : i === "run" && c ? ["mdi:timer-outline", a.solo && s.progress ? `${f} · ${_}` : _ + (d ? ` · ${d}` : "")] : i === "run" && a.solo && s.progress ? ["mdi:timer-outline", a.said ? f + (p ? ` · ${p}` : "") : `${f} · ${m}`] : i !== "off" ? [o ? "mdi:pause-circle-outline" : i === "done" ? "mdi:check-circle-outline" : "mdi:timer-outline", m] : h ? ["mdi:door-open", v("Door open")] : [y, p || m];
       return {
         on: i !== "off",
         running: n,
@@ -24700,7 +24704,7 @@ function H2(s, e) {
     panel: { ...bn(t), buttons: d },
     watch: [n, t.battery ?? "", t.progress ?? "", t.charging ?? "", t.remaining ?? "", ...t.alerts ?? []],
     view(h, p) {
-      const m = h.states[n], g = m?.state ?? "unavailable", f = Number(h.states[t.battery ?? ""]?.state ?? m?.attributes.battery_level), _ = Number(h.states[t.progress ?? ""]?.state), y = ["on", "charging", "recharging", "charging_mid_mission"].includes(h.states[t.charging ?? ""]?.state ?? "") || m?.attributes.battery_icon === "mdi:battery-charging", S = ["mowing", "cleaning", "paused", "returning"].includes(g) && Number.isFinite(_), A = _f[g] ? v(_f[g]) : g === "unavailable" ? v("Unavailable") : h.formatEntityState?.(m) ?? g, w = Jo(h, t.alerts), $ = Number.isFinite(f) ? `${Math.round(f)} %` : "", z = kc(h.states[t.remaining ?? ""]), [M, T] = w ? ["mdi:alert-circle-outline", Xo(h, w, t.name)] : S ? ["mdi:progress-check", p.solo ? `${Math.round(_)} %${z ? ` · ${z}` : ""}` : z ? v("{0} left").replace("{0}", z) : $ ? `${v("Battery")} ${$}` : A] : y ? ["mdi:battery-charging", $ || v("Charging")] : [Number.isFinite(f) ? `mdi:battery${f >= 95 ? "" : `-${Math.max(10, Math.round(f / 10) * 10)}`}` : "mdi:battery-unknown", $ || A];
+      const m = h.states[n], g = m?.state ?? "unavailable", f = Number(h.states[t.battery ?? ""]?.state ?? m?.attributes.battery_level), _ = Number(h.states[t.progress ?? ""]?.state), y = ["on", "charging", "recharging", "charging_mid_mission"].includes(h.states[t.charging ?? ""]?.state ?? "") || m?.attributes.battery_icon === "mdi:battery-charging", S = ["mowing", "cleaning", "paused", "returning"].includes(g) && Number.isFinite(_), A = _f[g] ? v(_f[g]) : g === "unavailable" ? v("Unavailable") : h.formatEntityState?.(m) ?? g, w = Xo(h, t.alerts), $ = Number.isFinite(f) ? `${Math.round(f)} %` : "", z = $c(h.states[t.remaining ?? ""]), [M, T] = w ? ["mdi:alert-circle-outline", Qo(h, w, t.name)] : S ? ["mdi:progress-check", p.solo ? `${Math.round(_)} %${z ? ` · ${z}` : ""}` : z ? v("{0} left").replace("{0}", z) : $ ? `${v("Battery")} ${$}` : A] : y ? ["mdi:battery-charging", $ || v("Charging")] : [Number.isFinite(f) ? `mdi:battery${f >= 95 ? "" : `-${Math.max(10, Math.round(f / 10) * 10)}`}` : "mdi:battery-unknown", $ || A];
       return {
         on: ["mowing", "cleaning", "returning"].includes(g),
         running: S,
@@ -24730,7 +24734,7 @@ function G2(s) {
     panel: bn(s),
     watch: [s.entity, s.air_quality ?? "", s.filter ?? "", s.value ?? "", ...s.alerts ?? []],
     view(e) {
-      const t = e.states[s.entity], a = Qy(t), i = Jo(e, s.alerts), n = _m(e, s.air_quality ?? s.value), o = Number(e.states[s.filter ?? ""]?.state), r = Number.isFinite(o) && o <= 10, l = t?.attributes.preset_mode ? String(t.attributes.preset_mode) : "", c = t ? e.formatEntityState?.(t) ?? t.state : v("Unavailable"), [d, h] = i ? ["mdi:alert-circle-outline", Xo(e, i, s.name)] : r ? ["mdi:air-filter", `${v("Filter")} ${Math.round(o)} %`] : n ? ["mdi:blur", n] : ["mdi:fan", l || c];
+      const t = e.states[s.entity], a = Qy(t), i = Xo(e, s.alerts), n = _m(e, s.air_quality ?? s.value), o = Number(e.states[s.filter ?? ""]?.state), r = Number.isFinite(o) && o <= 10, l = t?.attributes.preset_mode ? String(t.attributes.preset_mode) : "", c = t ? e.formatEntityState?.(t) ?? t.state : v("Unavailable"), [d, h] = i ? ["mdi:alert-circle-outline", Qo(e, i, s.name)] : r ? ["mdi:air-filter", `${v("Filter")} ${Math.round(o)} %`] : n ? ["mdi:blur", n] : ["mdi:fan", l || c];
       return { on: a, running: !1, paused: !1, pct: 0, state: a && l ? l : c, small: n || c, bar: { icon: d, text: h }, ring: { small: "" }, steam: !1, tick: !1 };
     }
   };
@@ -24763,7 +24767,7 @@ function K2(s) {
   };
 }
 function U2(s, e, t) {
-  const a = e.entity, i = t === "heat_pump" && s ? Zy(wc(s, a)).outside : void 0;
+  const a = e.entity, i = t === "heat_pump" && s ? Zy(xc(s, a)).outside : void 0;
   return {
     plain: !0,
     entity: a,
@@ -24773,7 +24777,7 @@ function U2(s, e, t) {
     panel: s ? Jy(s, t, a) : { type: "custom:glass-device-panel" },
     watch: [a, i ?? "", ...e.alerts ?? []],
     view(n) {
-      const o = n.states[a], r = o?.attributes ?? {}, l = !!o && !["off", "unavailable", "unknown"].includes(o.state), c = (k) => r[k] === void 0 || r[k] === null ? "" : n.formatEntityAttributeValue?.(o, k) ?? String(r[k]), d = o ? n.formatEntityState?.(o) ?? o.state : v("Unavailable"), h = l ? [c("hvac_action") || d, c(t === "heat_pump" ? "preset_mode" : "fan_mode")].filter(Boolean).join(" · ") : d, p = (k) => typeof k == "number" ? `${k.toLocaleString(Ee(), { maximumFractionDigits: 1 })}°` : "", m = i ? n.states[i] : void 0, g = m && Number.isFinite(Number(m.state)) ? `${v("Outside")} ${p(Number(m.state))}` : "", f = [p(r.current_temperature), l && typeof r.temperature == "number" ? `→ ${p(r.temperature)}` : ""].filter(Boolean).join(" "), _ = t === "heat_pump" ? g || f || d : f || d, y = Jo(n, e.alerts);
+      const o = n.states[a], r = o?.attributes ?? {}, l = !!o && !["off", "unavailable", "unknown"].includes(o.state), c = (k) => r[k] === void 0 || r[k] === null ? "" : n.formatEntityAttributeValue?.(o, k) ?? String(r[k]), d = o ? n.formatEntityState?.(o) ?? o.state : v("Unavailable"), h = l ? [c("hvac_action") || d, c(t === "heat_pump" ? "preset_mode" : "fan_mode")].filter(Boolean).join(" · ") : d, p = (k) => typeof k == "number" ? `${k.toLocaleString(Ee(), { maximumFractionDigits: 1 })}°` : "", m = i ? n.states[i] : void 0, g = m && Number.isFinite(Number(m.state)) ? `${v("Outside")} ${p(Number(m.state))}` : "", f = [p(r.current_temperature), l && typeof r.temperature == "number" ? `→ ${p(r.temperature)}` : ""].filter(Boolean).join(" "), _ = t === "heat_pump" ? g || f || d : f || d, y = Xo(n, e.alerts);
       return {
         on: l,
         running: l && ["heating", "cooling", "drying", "fan"].includes(String(r.hvac_action)),
@@ -24781,7 +24785,7 @@ function U2(s, e, t) {
         pct: 0,
         state: h,
         small: p(r.current_temperature) || d,
-        bar: y ? { icon: "mdi:alert-circle-outline", text: Xo(n, y, e.name) } : { icon: t === "heat_pump" ? "mdi:thermometer" : "mdi:home-thermometer-outline", text: _ },
+        bar: y ? { icon: "mdi:alert-circle-outline", text: Qo(n, y, e.name) } : { icon: t === "heat_pump" ? "mdi:thermometer" : "mdi:home-thermometer-outline", text: _ },
         ring: { small: "" },
         steam: !1,
         tick: !1
@@ -24789,16 +24793,16 @@ function U2(s, e, t) {
     }
   };
 }
-const ym = (s) => (s ?? "").split(".")[0], V2 = /* @__PURE__ */ new Set(["light", "media_player", "fan", "number", "input_number", "cover"]), mo = (s) => !!s && ym(s.entity_id) === "media_player" && s.attributes.supported_features !== void 0 && !(Number(s.attributes.supported_features) & 256);
+const ym = (s) => (s ?? "").split(".")[0], V2 = /* @__PURE__ */ new Set(["light", "media_player", "fan", "number", "input_number", "cover"]), go = (s) => !!s && ym(s.entity_id) === "media_player" && s.attributes.supported_features !== void 0 && !(Number(s.attributes.supported_features) & 256);
 function tv(s, e, t) {
   const a = ym(s.entity);
-  return a === "climate" || a === "water_heater" ? "none" : t.machine ? t.panel ? "sidebar" : "none" : s.progress ? "run" : a === "vacuum" && !s.value ? "clean" : a === "cover" && !t.panel ? e?.attributes.current_tilt_position !== void 0 ? "slats" : "open_close" : (a === "media_player" || a === "fan") && !t.panel ? mo(e) ? "play_pause" : "power" : t.panel ? "sidebar" : !s.value && !V2.has(a) ? "power" : "dialog";
+  return a === "climate" || a === "water_heater" ? "none" : t.machine ? t.panel ? "sidebar" : "none" : s.progress ? "run" : a === "vacuum" && !s.value ? "clean" : a === "cover" && !t.panel ? e?.attributes.current_tilt_position !== void 0 ? "slats" : "open_close" : (a === "media_player" || a === "fan") && !t.panel ? go(e) ? "play_pause" : "power" : t.panel ? "sidebar" : !s.value && !V2.has(a) ? "power" : "dialog";
 }
 function Z2(s, e, t = !1) {
   const a = ym(s.entity), i = [];
   return s.progress && !t && i.push("run"), a === "vacuum" && i.push("clean"), a === "cover" && i.push("open_close", ...e?.attributes.current_tilt_position !== void 0 ? ["slats"] : []), a === "media_player" && i.push("play_pause"), i.push("sidebar"), !["sensor", "binary_sensor", "climate", "water_heater"].includes(a) && !(t && a === "sensor") && i.push("power"), i.push("dialog"), (typeof s.button == "object" && s.button || s.button === "action" || s.button_action) && i.push("action"), i.push("none"), i;
 }
-const Io = [
+const Fo = [
   ["start", "Left / top"],
   ["center", "Center"],
   ["end", "Right / bottom"]
@@ -24808,7 +24812,7 @@ const Io = [
     select: {
       mode: "dropdown",
       custom_value: !0,
-      options: [...Vh].map(([e, t]) => ({ value: e, label: `${t.name ?? e} (${e})` }))
+      options: [...Yh].map(([e, t]) => ({ value: e, label: `${t.name ?? e} (${e})` }))
     }
   }
 }), yf = [
@@ -24878,7 +24882,7 @@ const J2 = {
   parts: Oy,
   defaults: { align: "center" },
   form: [
-    L("align", Io),
+    L("align", Fo),
     {
       name: "holidays",
       label: "Public holidays",
@@ -24908,7 +24912,7 @@ const J2 = {
       ]
     }
   ]
-}, td = (s = "Over a period") => ({
+}, id = (s = "Over a period") => ({
   type: "expandable",
   name: "statistic",
   title: s,
@@ -24944,7 +24948,7 @@ const J2 = {
   parts: Ty,
   defaults: { size: 36, gap: 8, wrap: !0, align: "start", pack: !1, pack_animation: !0, layout: "chips", animations: !0, animate_count: !0, animate_bars: !0 },
   form: (s) => {
-    const e = s.layout ?? "chips", t = e === "chips", a = td(), i = { chips: "Chips", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
+    const e = s.layout ?? "chips", t = e === "chips", a = id(), i = { chips: "Chips", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
     return [
       {
         custom: "section",
@@ -24977,7 +24981,7 @@ const J2 = {
             { name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }
           ),
           ...t ? [
-            C({ ...L("align", Io), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
+            C({ ...L("align", Fo), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
             ...s.wrap !== !1 ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []
           ] : []
         ]
@@ -25148,7 +25152,7 @@ const J2 = {
         qe("Pills, figures, tiles and bars", [
           { name: "dropdown", label: "Tap opens the options", helper: "Pills of a select / input_select", selector: { boolean: {} } },
           { name: "max", label: "Full bar", helper: "Bars: the value a full bar stands for (default: the largest of them)", selector: { number: { mode: "box" } } },
-          td(),
+          id(),
           {
             type: "expandable",
             name: "secondary",
@@ -25157,7 +25161,7 @@ const J2 = {
               { name: "entity", selector: { entity: {} } },
               C({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
               C({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
-              td()
+              id()
             ]
           },
           Q("option_names")
@@ -25182,7 +25186,7 @@ const J2 = {
         ["always", "Always"],
         ["never", "Never"]
       ]),
-      L("align", Io)
+      L("align", Fo)
     ),
     C({ name: "show_name", selector: { boolean: {} } }, { name: "show_battery", selector: { boolean: {} } }),
     L("battery_style", [
@@ -25224,12 +25228,12 @@ const J2 = {
   Q("visible"),
   Q("rules"),
   qe("Actions", jt(s))
-], Pn = "Icon or photo with buttons", kf = "With a glass bar (name, status, buttons)", xf = [
-  { group: Pn, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
-  { group: Pn, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
-  { group: Pn, value: "image-right", label: "Icon right", rows: [["b", "p"]] },
-  { group: Pn, value: "image-left", label: "Icon left", rows: [["p", "b"]] },
-  { group: Pn, value: "image-background", label: "Photo, buttons below", rows: [["p"], ["p"], ["b"]] },
+], Dn = "Icon or photo with buttons", kf = "With a glass bar (name, status, buttons)", xf = [
+  { group: Dn, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
+  { group: Dn, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
+  { group: Dn, value: "image-right", label: "Icon right", rows: [["b", "p"]] },
+  { group: Dn, value: "image-left", label: "Icon left", rows: [["p", "b"]] },
+  { group: Dn, value: "image-background", label: "Photo, buttons below", rows: [["p"], ["p"], ["b"]] },
   { group: kf, value: "image-full", label: "Photo with a bar", rows: [["p", "p"], ["p", "p"], ["n", "b"]] },
   { group: kf, value: "compact", label: "Low strip", rows: [["p", "n", "n", "b"]] }
 ], c5 = {
@@ -25502,7 +25506,7 @@ const h5 = {
             ["block", "Big icon and temperature"],
             ["line", "One line"]
           ]),
-          L("now_align", Io)
+          L("now_align", Fo)
         ),
         { name: "temperature_decimals", selector: { number: { min: 0, max: 2, mode: "box" } } }
       ]
@@ -25513,7 +25517,7 @@ const h5 = {
       title: "Clock",
       secondary: s.show_clock === !1 ? "Hidden" : "",
       schema: [
-        L("clock_align", Io),
+        L("clock_align", Fo),
         C({ name: "show_seconds", selector: { boolean: {} } }, { name: "show_date", selector: { boolean: {} } })
       ]
     },
@@ -25630,11 +25634,11 @@ const h5 = {
     ),
     ...e === "grid" ? [
       // own widths / heights set the count themselves: the plain count only without them
-      ...xt(s.column_widths).length && xt(s.row_heights).length ? [] : [
+      ...vt(s.column_widths).length && vt(s.row_heights).length ? [] : [
         C(
           ...[
-            xt(s.column_widths).length ? void 0 : { name: "columns", selector: { number: { min: 1, max: 8, mode: "box" } } },
-            xt(s.row_heights).length || s.masonry ? void 0 : { name: "rows", selector: { number: { min: 1, max: 8, mode: "box" } } }
+            vt(s.column_widths).length ? void 0 : { name: "columns", selector: { number: { min: 1, max: 8, mode: "box" } } },
+            vt(s.row_heights).length || s.masonry ? void 0 : { name: "rows", selector: { number: { min: 1, max: 8, mode: "box" } } }
           ].filter(Boolean)
         )
       ],
@@ -25671,6 +25675,7 @@ const h5 = {
       ...s.pages ? [
         C(
           { name: "pages_avoid_dock", label: "Keep clear of the bottom dock", helper: "No card under the dock", selector: { boolean: {} } },
+          { name: "pages_fill", label: "Fill the screen", helper: "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)", selector: { boolean: {} } },
           {
             ...L("page_dots", [
               ["", "Dots at the side only without a menu"],
@@ -25733,7 +25738,7 @@ const h5 = {
   defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3 },
   // own column widths / row heights: the count follows them
   adjust: (s, e) => {
-    const t = { ...s }, a = xt(t.column_widths), i = xt(t.row_heights);
+    const t = { ...s }, a = vt(t.column_widths), i = vt(t.row_heights);
     return t.column_widths !== e.column_widths && a.length && (t.columns = a.length), t.row_heights !== e.row_heights && i.length && (t.rows = i.length), t;
   },
   form: $f,
@@ -26960,14 +26965,14 @@ const v5 = {
     ])
   ]
 }, T5 = (s) => {
-  const e = qo(s);
+  const e = Wo(s);
   return e.kind === "pages" ? s.pages.map((t) => t.name ?? "").join(" · ") : e.kind === "popups" ? e.popups.map((t) => t.name || t.hash).join(" · ") : e.kind === "periods" ? e.periods.map((t) => x(t[0].toUpperCase() + t.slice(1))).join(" · ") : e.kind === "buttons" ? e.buttons.map((t) => t.name).join(" · ") : x("Off");
 }, M5 = {
   // the older `dock:` (and pages on their own) as the bottom menu's settings – written so with the next change
   normalize: (s) => {
     const e = s.dock, t = e && typeof e == "object" && Object.keys(e).every((n) => ["group", "periods", "pages"].includes(n));
     if (s.bottom_menu && !t) return s;
-    const a = qo(s), i = { ...s, bottom_menu: s.bottom_menu ?? a.kind };
+    const a = Wo(s), i = { ...s, bottom_menu: s.bottom_menu ?? a.kind };
     return t ? (delete i.dock, a.kind === "periods" && (e.periods?.length && (i.periods = e.periods), e.group && (i.period_group = e.group)), a.kind === "popups" && e.pages?.length && (i.menu_popups = e.pages), i) : a.kind === "off" && !s.bottom_menu ? s : i;
   },
   defaults: { bottom_menu: "off", fit: "width", header: !0, close_button: !0, header_sticky: !0, scrim: "dim", close_outside: !0, gap: 14, align: "stretch", justify: "start" },
@@ -27245,7 +27250,7 @@ const v5 = {
       r?.entity && (t.entity = s.entity ?? r.entity, t.kind = s.kind ?? (s.la_marzocco || /coffee/.test(r.icon ?? "") ? "coffee" : "dishwasher"), delete t.la_marzocco, delete t.home_connect);
     }
     const a = String(t.entity ?? "");
-    if (t.kind || (t.kind = a.startsWith("lawn_mower.") ? "mower" : a.startsWith("vacuum.") ? "vacuum" : xs(e, t).la_marzocco ? "coffee" : xs(e, t).home_connect ? "dishwasher" : t.kind), !t.panel && t.sidebar !== "lists" && (Al[t.kind] || xs(e, t).home_connect) && Object.assign(t, Wo(e, t), { sidebar: "lists" }), t.view !== "tile") return t;
+    if (t.kind || (t.kind = a.startsWith("lawn_mower.") ? "mower" : a.startsWith("vacuum.") ? "vacuum" : xs(e, t).la_marzocco ? "coffee" : xs(e, t).home_connect ? "dishwasher" : t.kind), !t.panel && t.sidebar !== "lists" && (Ml[t.kind] || xs(e, t).home_connect) && Object.assign(t, Io(e, t), { sidebar: "lists" }), t.view !== "tile") return t;
     const i = Ma(e, t), n = !!i && Object.keys(i.panel).some((r) => r !== "type"), o = rv({ size: "large", ...t }, e, { panel: n, machine: !!i && !i.plain, own: i?.plain ? i.tile?.button : void 0 }).button;
     return o === void 0 ? t : { ...t, button: o };
   },
@@ -28260,8 +28265,8 @@ const v5 = {
       custom: "section",
       key: "scenes",
       title: "Scenes",
-      secondary: ad(s) ? "" : "Optional",
-      open: !!ad(s),
+      secondary: sd(s) ? "" : "Optional",
+      open: !!sd(s),
       schema: [
         { custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." },
         // each light's own, then the card's
@@ -28318,7 +28323,7 @@ const v5 = {
         ...q("Modes", C({ ...L("modes_glass", [["", "Default"], ...X]), label: "Picked mode material" }, { ...B("modes_color"), label: "Picked mode colour" })),
         ...q("Presets", C({ ...L("presets_glass", [["", "Default"], ...X]), label: "Picked preset material" }, { ...B("presets_color"), label: "Picked preset colour" })),
         // scene buttons: only when it has scenes (its own or a light's)
-        ...ad(s) ? q("Scenes", C({ ...L("scenes_glass", [["", "Default"], ...X]), label: "Scene buttons material" }, { ...B("scenes_color"), label: "Scene buttons colour" })) : [],
+        ...sd(s) ? q("Scenes", C({ ...L("scenes_glass", [["", "Default"], ...X]), label: "Scene buttons material" }, { ...B("scenes_color"), label: "Scene buttons colour" })) : [],
         ...q("Drawer", C({ ...L("tray_glass", [["", "Default"], ...X]), label: "Drawer material" }, { ...B("tray_color"), label: "Drawer colour" }))
       ]
     },
@@ -28369,7 +28374,7 @@ const v5 = {
     }
   ]
 };
-function ad(s) {
+function sd(s) {
   return (s.scenes ?? []).length + (s.lights ?? []).reduce((e, t) => e + (t.scenes ?? []).length, 0);
 }
 const B5 = {
@@ -29792,7 +29797,7 @@ let pv = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { I: i9 } = jw, Tf = (s) => s, Mf = () => document.createComment(""), Dn = (s, e, t) => {
+const { I: i9 } = jw, Tf = (s) => s, Mf = () => document.createComment(""), En = (s, e, t) => {
   const a = s._$AA.parentNode, i = e === void 0 ? s._$AB : e._$AA;
   if (t === void 0) {
     const n = a.insertBefore(Mf(), i), o = a.insertBefore(Mf(), i);
@@ -29812,7 +29817,7 @@ const { I: i9 } = jw, Tf = (s) => s, Mf = () => document.createComment(""), Dn =
     }
   }
   return t;
-}, _i = (s, e, t = s) => (s._$AI(e, t), s), s9 = {}, uv = (s, e = s9) => s._$AH = e, n9 = (s) => s._$AH, id = (s) => {
+}, _i = (s, e, t = s) => (s._$AI(e, t), s), s9 = {}, uv = (s, e = s9) => s._$AH = e, n9 = (s) => s._$AH, nd = (s) => {
   s._$AR(), s._$AA.remove();
 };
 /**
@@ -29848,35 +29853,35 @@ const Cf = (s, e, t) => {
     else if (i[p] === null) p--;
     else if (r[h] === o[m]) l[m] = _i(i[h], n[m]), h++, m++;
     else if (r[p] === o[g]) l[g] = _i(i[p], n[g]), p--, g--;
-    else if (r[h] === o[g]) l[g] = _i(i[h], n[g]), Dn(s, l[g + 1], i[h]), h++, g--;
-    else if (r[p] === o[m]) l[m] = _i(i[p], n[m]), Dn(s, i[h], i[p]), p--, m++;
+    else if (r[h] === o[g]) l[g] = _i(i[h], n[g]), En(s, l[g + 1], i[h]), h++, g--;
+    else if (r[p] === o[m]) l[m] = _i(i[p], n[m]), En(s, i[h], i[p]), p--, m++;
     else if (c === void 0 && (c = Cf(o, m, g), d = Cf(r, h, p)), c.has(r[h])) if (c.has(r[p])) {
       const f = d.get(o[m]), _ = f !== void 0 ? i[f] : null;
       if (_ === null) {
-        const y = Dn(s, i[h]);
+        const y = En(s, i[h]);
         _i(y, n[m]), l[m] = y;
-      } else l[m] = _i(_, n[m]), Dn(s, i[h], _), i[f] = null;
+      } else l[m] = _i(_, n[m]), En(s, i[h], _), i[f] = null;
       m++;
-    } else id(i[p]), p--;
-    else id(i[h]), h++;
+    } else nd(i[p]), p--;
+    else nd(i[h]), h++;
     for (; m <= g; ) {
-      const f = Dn(s, l[g + 1]);
+      const f = En(s, l[g + 1]);
       _i(f, n[m]), l[m++] = f;
     }
     for (; h <= p; ) {
       const f = i[h++];
-      f !== null && id(f);
+      f !== null && nd(f);
     }
     return this.ut = o, uv(s, l), Ii;
   }
 }), o9 = /* @__PURE__ */ new Set(["on", "heat", "heating", "open", "true", "home"]), r9 = /* @__PURE__ */ new Set(["off", "idle", "closed", "false", "not_home"]);
-function Fo(s) {
+function Ho(s) {
   if (s === void 0) return NaN;
   const e = parseFloat(s);
   return Number.isNaN(e) ? o9.has(s) ? 1 : r9.has(s) ? 0 : NaN : e;
 }
 const Zs = /* @__PURE__ */ new Map(), mv = 300 * 1e3;
-async function xc(s, e, t) {
+async function Sc(s, e, t) {
   const a = Date.now(), i = e.filter((o) => {
     const r = Zs.get(`${o}|${t}`);
     return !r || a - r.at > mv;
@@ -29894,7 +29899,7 @@ async function xc(s, e, t) {
       Zs.set(`${r}|${t}`, {
         at: a,
         data: o.then(
-          (l) => (l[r] ?? []).map((c) => ({ t: (c.lu ?? c.lc ?? 0) * 1e3, v: Fo(c.s) })).filter((c) => c.t && !Number.isNaN(c.v))
+          (l) => (l[r] ?? []).map((c) => ({ t: (c.lu ?? c.lc ?? 0) * 1e3, v: Ho(c.s) })).filter((c) => c.t && !Number.isNaN(c.v))
         )
       });
   }
@@ -29925,7 +29930,7 @@ async function l9(s, e, t, a) {
   }
   return [...await Zs.get(n)?.data ?? []];
 }
-function Ho(s, e, t, a, i = 1) {
+function Go(s, e, t, a, i = 1) {
   const n = [];
   if (!s.length) return n;
   const o = (t - e) / a;
@@ -29944,7 +29949,7 @@ function Ho(s, e, t, a, i = 1) {
     return h.reduce((p, m) => p + m, 0) / h.length;
   });
 }
-function Cl(s, e, t) {
+function Dl(s, e, t) {
   const a = s.length;
   if (a < 2) return "";
   const i = (c) => c / (a - 1) * 100, n = (c) => 100 - (c - e) / (t - e || 1) * 100;
@@ -30081,19 +30086,19 @@ const Ms = class Ms extends J {
   watchedEntities(e) {
     const t = /* @__PURE__ */ new Set();
     for (const a of e.items)
-      a.entity && t.add(a.entity), a.entities?.forEach((i) => t.add(i)), a.secondary?.entity && t.add(a.secondary.entity), mt(a.visible, a.entity, t), Ah(a.rules, a.entity, t);
+      a.entity && t.add(a.entity), a.entities?.forEach((i) => t.add(i)), a.secondary?.entity && t.add(a.secondary.entity), mt(a.visible, a.entity, t), Mh(a.rules, a.entity, t);
     return e.graph?.entity && t.add(e.graph.entity), e.ring?.entity && t.add(e.ring.entity), e.ring?.entities?.forEach((a) => t.add(a)), e.other?.entity && t.add(e.other.entity), t;
   }
   _ensureHistory() {
     const e = this._config?.graph;
-    !e?.entity || !this._hass || this._loading || Date.now() - this._fetchedAt < 600 * 1e3 || (this._loading = !0, xc(this._hass, [e.entity], e.hours ?? 24).then((t) => {
+    !e?.entity || !this._hass || this._loading || Date.now() - this._fetchedAt < 600 * 1e3 || (this._loading = !0, Sc(this._hass, [e.entity], e.hours ?? 24).then((t) => {
       this._points = t[e.entity] ?? [], this._fetchedAt = Date.now(), this.requestUpdate();
     }).finally(() => this._loading = !1));
   }
   hassChanged(e) {
     const t = this._config.graph?.entity, a = t ? e.states[t] : void 0;
     if (a && this._fetchedAt) {
-      const i = Fo(a.state), n = Date.parse(a.last_updated), o = this._points[this._points.length - 1];
+      const i = Ho(a.state), n = Date.parse(a.last_updated), o = this._points[this._points.length - 1];
       !Number.isNaN(i) && (!o || o.t < n) && this._points.push({ t: n, v: i });
     }
     this._ensureHistory();
@@ -30101,9 +30106,9 @@ const Ms = class Ms extends J {
   _graph() {
     const e = this._config.graph;
     if (!e?.entity) return b;
-    const t = Date.now(), a = t - (e.hours ?? 24) * 3600 * 1e3, i = Ho(this._points, a, t, 72, Math.max(0, Math.min(12, Math.round(e.smoothing ?? 2)))), n = i.filter((h) => h !== void 0), o = Z(e.color);
+    const t = Date.now(), a = t - (e.hours ?? 24) * 3600 * 1e3, i = Go(this._points, a, t, 72, Math.max(0, Math.min(12, Math.round(e.smoothing ?? 2)))), n = i.filter((h) => h !== void 0), o = Z(e.color);
     if (!n.length) return u`<div class="graph"></div>`;
-    const r = Math.min(...n), l = Math.max(...n), c = l - r || 1, d = Cl(i, r - c * 0.1, l + c * 0.15);
+    const r = Math.min(...n), l = Math.max(...n), c = l - r || 1, d = Dl(i, r - c * 0.1, l + c * 0.15);
     return u`<div class="graph" style=${o ? `--glass-graph-color:${o}` : ""}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -30121,13 +30126,13 @@ const Ms = class Ms extends J {
   _chip(e, t) {
     const a = this._hass;
     if (!Me(e.visible, a, e.entity)) return b;
-    const i = Oo(e, e.rules, a, e.entity);
+    const i = Bo(e, e.rules, a, e.entity);
     if (i.hidden) return b;
     const n = i.entity ? a.states[i.entity] : void 0;
     if ((i.hide_unavailable ?? !0) && i.entity && !i.entities && ji(n)) return b;
     const o = i.text?.includes("{changed}") ? Pf(n?.last_changed, a, ye(a)) || "–" : "", r = Dt(a, this._k(o ? { ...i, text: i.text.replace("{changed}", o) } : i)), l = i.icon === "dot", c = l ? void 0 : i.icon ?? n?.attributes.icon, d = hl(i.animation), h = Z(i.icon_color ?? i.color), p = Jt(i), g = gt(() => p, (y, k) => Se(this, a, Jt(i), y, k)), f = !r.text;
     if (this._config.layout === "pills") {
-      const y = h ? ot(i.icon_color ?? i.color) : void 0, { icon_background: k, pill_color: S } = this._config, A = this._config.icons?.icon_on?.color, w = this._config.icons?.icon?.color, $ = this._config.pill_glass ?? (S && S !== "none" ? "frosted" : void 0), z = y ? this._config.icon_on_glass ?? this._config.icon_glass : this._config.icon_glass, M = !!k, T = k === "none", D = y && !M, E = y ? A && A !== "none" ? Z(A) : M ? h : void 0 : w && w !== "none" ? Z(w) : void 0, P = z ? `${M ? T ? "" : `${pe(k)};` : D ? `${pe(i.icon_color ?? i.color, 70)};` : ""}${E ? `color:${E};` : ""}` : `${M ? T ? "--bg:transparent;" : `--bg:${ot(k)};--sheen:${un};` : D ? `--bg:${y};--accent:${h};` : ""}${E ? `--fg:${E};` : ""}`, R = i.dropdown ? n?.attributes.options ?? [] : [], N = (F) => i.option_names?.[F] ?? F, W = i.dropdown && R.length && i.entity, te = W && this._menu === t;
+      const y = h ? rt(i.icon_color ?? i.color) : void 0, { icon_background: k, pill_color: S } = this._config, A = this._config.icons?.icon_on?.color, w = this._config.icons?.icon?.color, $ = this._config.pill_glass ?? (S && S !== "none" ? "frosted" : void 0), z = y ? this._config.icon_on_glass ?? this._config.icon_glass : this._config.icon_glass, M = !!k, T = k === "none", D = y && !M, E = y ? A && A !== "none" ? Z(A) : M ? h : void 0 : w && w !== "none" ? Z(w) : void 0, P = z ? `${M ? T ? "" : `${pe(k)};` : D ? `${pe(i.icon_color ?? i.color, 70)};` : ""}${E ? `color:${E};` : ""}` : `${M ? T ? "--bg:transparent;" : `--bg:${rt(k)};--sheen:${un};` : D ? `--bg:${y};--accent:${h};` : ""}${E ? `--fg:${E};` : ""}`, R = i.dropdown ? n?.attributes.options ?? [] : [], N = (F) => i.option_names?.[F] ?? F, W = i.dropdown && R.length && i.entity, te = W && this._menu === t;
       return u`<div class="pill-wrap">
         <div
         class="pill ${$ ? `mat mat-${$}` : "control"} ${W ? "has-drop" : ""}"
@@ -30239,7 +30244,7 @@ const Ms = class Ms extends J {
       role="button"
       tabindex="0"
       data-i=${t}
-      style="${_ ? `--bg:${ot(i.background, 80)};--accent:${_};--fg:#fff;` : ""}${d.glow ? `--glow:${Z(d.glow)};` : ""}"
+      style="${_ ? `--bg:${rt(i.background, 80)};--accent:${_};--fg:#fff;` : ""}${d.glow ? `--glow:${Z(d.glow)};` : ""}"
       @pointerdown=${g.down}
       @pointermove=${g.move}
       @pointerup=${g.up}
@@ -30327,10 +30332,10 @@ const Ms = class Ms extends J {
     return n ? u`<span class="detail">${n}</span>` : b;
   }
   connectedCallback() {
-    super.connectedCallback(), this._tick = window.setInterval(() => (this._config?.detail || this._stats() || this._config?.items.some((e) => e.text?.includes("{changed}") || e.rules?.some((t) => String(t.text ?? "").includes("{changed}")))) && this.requestUpdate(), 6e4), this._ensureHistory(), window.addEventListener(Ph, this._onStats), this._unsel = mn(this._onPicked), this._countUp(120);
+    super.connectedCallback(), this._tick = window.setInterval(() => (this._config?.detail || this._stats() || this._config?.items.some((e) => e.text?.includes("{changed}") || e.rules?.some((t) => String(t.text ?? "").includes("{changed}")))) && this.requestUpdate(), 6e4), this._ensureHistory(), window.addEventListener(Eh, this._onStats), this._unsel = mn(this._onPicked), this._countUp(120);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), clearInterval(this._tick), window.removeEventListener(Ph, this._onStats), this._unsel?.(), this._openMenu(void 0), this._packRo?.disconnect(), this._packRo = void 0, this._packWatched = /* @__PURE__ */ new WeakSet();
+    super.disconnectedCallback(), clearInterval(this._tick), window.removeEventListener(Eh, this._onStats), this._unsel?.(), this._openMenu(void 0), this._packRo?.disconnect(), this._packRo = void 0, this._packWatched = /* @__PURE__ */ new WeakSet();
   }
   render() {
     if (!this._config || !this._hass) return b;
@@ -30370,7 +30375,7 @@ Ms.sidebarCapable = !0, Ms.parts = Ty, Ms.properties = { ...J.properties, _menu:
   Oe,
   dt,
   ze,
-  mc,
+  fc,
   se`
       :host {
         display: block;
@@ -30967,7 +30972,7 @@ function d9(s, e) {
   const t = Math.max(10, Math.min(100, Math.ceil(s / 10) * 10));
   return t === 100 ? e ? "mdi:battery-charging-100" : "mdi:battery" : `${e ? "mdi:battery-charging" : "mdi:battery"}-${t}`;
 }
-const yo = class yo extends J {
+const vo = class vo extends J {
   constructor() {
     super(), new oe(this, ".person");
   }
@@ -31062,7 +31067,7 @@ const yo = class yo extends J {
     </div>`;
   }
 };
-yo.sidebarCapable = !0, yo.parts = Dy, yo.styles = [
+vo.sidebarCapable = !0, vo.parts = Dy, vo.styles = [
   J.styles,
   Oe,
   dt,
@@ -31282,31 +31287,31 @@ yo.sidebarCapable = !0, yo.parts = Dy, yo.styles = [
       }
     `
 ];
-let yp = yo;
+let yp = vo;
 me("glass-people", yp, {
   name: "Glass – people",
   description: "Avatar, location and phone battery for each person."
 });
-let Pl;
-const Dl = /* @__PURE__ */ new Set();
+let El;
+const Ll = /* @__PURE__ */ new Set();
 function $s(s) {
-  Pl = s, Dl.forEach((e) => e());
+  El = s, Ll.forEach((e) => e());
 }
-function El(s) {
-  Pl?.owner === s && (Pl = void 0, Dl.forEach((e) => e()));
+function Rl(s) {
+  El?.owner === s && (El = void 0, Ll.forEach((e) => e()));
 }
 function h9() {
-  return Pl;
+  return El;
 }
 function p9(s) {
-  return Dl.add(s), () => Dl.delete(s);
+  return Ll.add(s), () => Ll.delete(s);
 }
 const Qr = /* @__PURE__ */ new Map();
 function u9(s, e) {
   for (const [t, a] of Qr) a === s && Qr.delete(t);
   for (const t of e) t && t !== s && Qr.set(t, s);
 }
-const sd = (s) => Qr.get(decodeURIComponent(s)) ?? s;
+const od = (s) => Qr.get(decodeURIComponent(s)) ?? s;
 function m9(s, e, t = Date.now() / 1e3) {
   const a = (Array.isArray(s) ? s : []).filter((i) => i.level === "snooze" || !e || !i.until ? !i.expires || i.expires > t : i.until > t);
   return { kept: a.filter((i) => i.level !== "snooze"), snoozed: new Set(a.filter((i) => i.level === "snooze").map((i) => i.id.replace(/^snooze:/, ""))) };
@@ -31345,10 +31350,10 @@ function b9(s, e) {
   const t = bv({ ...s, place: "list" }, e);
   return (s.badge === "all" ? t : t.filter((a) => a.important)).length;
 }
-const go = /* @__PURE__ */ new Map(), vp = /* @__PURE__ */ new Set();
+const fo = /* @__PURE__ */ new Map(), vp = /* @__PURE__ */ new Set();
 function _9(s, e) {
-  const t = JSON.stringify(go.get(s) ?? null);
-  e ? go.set(s, e) : go.delete(s), t !== JSON.stringify(e ?? null) && vp.forEach((a) => a());
+  const t = JSON.stringify(fo.get(s) ?? null);
+  e ? fo.set(s, e) : fo.delete(s), t !== JSON.stringify(e ?? null) && vp.forEach((a) => a());
 }
 function y9(s) {
   return vp.add(s), () => vp.delete(s);
@@ -31369,7 +31374,7 @@ function wp(s, e = 0) {
     if (i) return i;
   }
 }
-const vo = class vo extends J {
+const wo = class wo extends J {
   constructor() {
     super(), this._pillAt = /* @__PURE__ */ new Map(), this._onNav = () => {
       this._hash = location.hash;
@@ -31413,7 +31418,7 @@ const vo = class vo extends J {
   }
   /** The notifications card of the pop-up a button opens (its badge), unless the button counts a sensor itself. */
   _badgeSrc(e) {
-    const t = e.link ?? e.tap_action?.navigation_path, a = t?.startsWith("#") ? go.get(sd(t)) ?? go.get(t) : void 0;
+    const t = e.link ?? e.tap_action?.navigation_path, a = t?.startsWith("#") ? fo.get(od(t)) ?? fo.get(t) : void 0;
     return e.badge ? { ...a ?? {}, entity: e.badge, ...a ? {} : { badge: "important" } } : a;
   }
   /**
@@ -31423,7 +31428,7 @@ const vo = class vo extends J {
   firstUpdated(e) {
     super.firstUpdated?.(e);
     const t = this._config;
-    if (!t || t.inline || !uc() || ka(this) || this.parentNode?.classList?.contains("pv-bar")) return;
+    if (!t || t.inline || !gc() || ka(this) || this.parentNode?.classList?.contains("pv-bar")) return;
     const a = this._side(), i = a === "left" ? "translateX(-40px)" : a === "right" ? "translateX(40px)" : "translateY(50px)", n = a ? 200 : 500;
     this.shadowRoot?.querySelectorAll("nav.dock").forEach(
       (l, c) => l.animate([{ opacity: 0, transform: i }, { opacity: 1, transform: "none" }], { duration: 850, delay: n + c * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" })
@@ -31550,9 +31555,10 @@ const vo = class vo extends J {
   }
   /** Where the dock's top lies at rest (shrunk, with collapse) – a paged panel keeps its cards above it. */
   restTop() {
-    const t = this.shadowRoot?.querySelector(".dock")?.getBoundingClientRect();
-    if (t?.height)
-      return !this._collapses() || this._mini ? t.top : t.bottom - v9;
+    const e = this.shadowRoot?.querySelector(".dock"), t = e?.getBoundingClientRect();
+    if (!e || !t?.height) return;
+    const a = new DOMMatrix(getComputedStyle(e).transform === "none" ? void 0 : getComputedStyle(e).transform), i = e.offsetHeight || t.height, n = t.top + t.height / 2 - a.m42 - i / 2;
+    return !this._collapses() || this._mini ? n : n + i - v9;
   }
   async _springLoan() {
     const e = this.shadowRoot?.querySelector("nav.dock"), t = this._fromW;
@@ -31573,10 +31579,10 @@ const vo = class vo extends J {
     e.animate([{ width: `${t}px` }, { width: `${n}px` }], { duration: 520, easing: "cubic-bezier(0.32, 1.18, 0.6, 1)" }).finished.then(o, o);
   }
   connectedCallback() {
-    super.connectedCallback(), this._offInk = bh(this._ink), this._offBadges = y9(() => this._rawConfig && this.setConfig(this._rawConfig)), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav), window.addEventListener("hashchange", this._onNav), this._unsel = mn(this._onPick), this._unloan = p9(this._onLoan), queueMicrotask(this._onLoan), this._onPick(), this._arm(), this._config?.group && (requestAnimationFrame(() => {
-      !this.isConnected || this._unindicate || (this._unindicate = nk(lt(this)));
+    super.connectedCallback(), this._offInk = yh(this._ink), this._offBadges = y9(() => this._rawConfig && this.setConfig(this._rawConfig)), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav), window.addEventListener("hashchange", this._onNav), this._unsel = mn(this._onPick), this._unloan = p9(this._onLoan), queueMicrotask(this._onLoan), this._onPick(), this._arm(), this._config?.group && (requestAnimationFrame(() => {
+      !this.isConnected || this._unindicate || (this._unindicate = nk(ot(this)));
     }), this._pagesOf = this._picked, this._unpages = Fu((e) => {
-      e === lt(this) && (this._pagesOf = this._picked, this.requestUpdate());
+      e === ot(this) && (this._pagesOf = this._picked, this.requestUpdate());
     }));
   }
   /**
@@ -31625,7 +31631,7 @@ const vo = class vo extends J {
     }
     const a = this._config?.group;
     if (a && e.id && !e.tap_action) {
-      if (this._picked === e.id && this._pagesOf === e.id && Um(lt(this)).count > 1) return ik(lt(this));
+      if (this._picked === e.id && this._pagesOf === e.id && Um(ot(this)).count > 1) return ik(ot(this));
       li(a, e.id);
       return;
     }
@@ -31653,11 +31659,11 @@ const vo = class vo extends J {
           </filter>
         </svg>`;
     }
-    const l = Um(lt(this)), c = (p) => {
+    const l = Um(ot(this)), c = (p) => {
       const m = p.link ?? p.tap_action?.navigation_path;
-      return e.group && p.id ? this._picked === p.id : p.home ? !this._hash || this._hash === "#" : !!m && m.startsWith("#") && (m === this._hash || m === sd(this._hash));
+      return e.group && p.id ? this._picked === p.id : p.home ? !this._hash || this._hash === "#" : !!m && m.startsWith("#") && (m === this._hash || m === od(this._hash));
     }, d = Math.max(0, e.items.findIndex(c)), h = (p) => {
-      const m = p.link ?? p.tap_action?.navigation_path, g = e.group && p.id ? this._picked === p.id : p.home ? !this._hash || this._hash === "#" : !!m && m.startsWith("#") && (m === this._hash || m === sd(this._hash)), f = this._badgeSrc(p), _ = f && this._hass ? b9(f, this._hass) : 0, y = f?.badge_style === "dot", k = f?.badge_glass ? `mat mat-${f.badge_glass}` : "", S = f?.badge_glass ? pe(f.badge_color) : f?.badge_color ? `background:${Z(f.badge_color)}` : "", A = !!e.labels && !t && !!p.name;
+      const m = p.link ?? p.tap_action?.navigation_path, g = e.group && p.id ? this._picked === p.id : p.home ? !this._hash || this._hash === "#" : !!m && m.startsWith("#") && (m === this._hash || m === od(this._hash)), f = this._badgeSrc(p), _ = f && this._hass ? b9(f, this._hass) : 0, y = f?.badge_style === "dot", k = f?.badge_glass ? `mat mat-${f.badge_glass}` : "", S = f?.badge_glass ? pe(f.badge_color) : f?.badge_color ? `background:${Z(f.badge_color)}` : "", A = !!e.labels && !t && !!p.name;
       return u`<button
         class="btn ${g ? "on" : ""} ${A ? "lab" : ""} ${e.items.indexOf(p) === d ? "keep" : ""}"
         title=${t ? "" : p.name ?? ""}
@@ -31672,7 +31678,7 @@ const vo = class vo extends J {
         ${g && e.group && p.id && l.count > 1 && this._pagesOf === p.id ? u`<span class="pdots" aria-hidden="true"
               >${Array.from(
         { length: l.count },
-        (w, $) => u`<i class=${$ === l.current ? "on" : ""} @click=${(z) => (z.stopPropagation(), no(lt(this), $))}></i>`
+        (w, $) => u`<i class=${$ === l.current ? "on" : ""} @click=${(z) => (z.stopPropagation(), oo(ot(this), $))}></i>`
       )}</span
             >` : b}
       </button>`;
@@ -31690,7 +31696,7 @@ const vo = class vo extends J {
       </svg>`;
   }
 };
-vo.parts = Cy, vo.properties = { ...J.properties, _hash: { state: !0 }, _picked: { state: !0 }, _mini: { state: !0 }, _loan: { state: !0 } }, vo.styles = [
+wo.parts = Cy, wo.properties = { ...J.properties, _hash: { state: !0 }, _picked: { state: !0 }, _mini: { state: !0 }, _loan: { state: !0 } }, wo.styles = [
   J.styles,
   ze,
   se`
@@ -32125,7 +32131,7 @@ vo.parts = Cy, vo.properties = { ...J.properties, _hash: { state: !0 }, _picked:
       }
     `
 ];
-let kp = vo;
+let kp = wo;
 me("glass-dock", kp, {
   requires: "Bubble Card",
   name: "Glass – dock",
@@ -32155,7 +32161,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
   returning: ["mdi:home-import-outline", "returning"],
   paused: ["mdi:pause", "paused"],
   error: ["mdi:alert-circle-outline", "error"]
-}, En = (s) => s && !["unavailable", "unknown", ""].includes(s.state) ? s.state : void 0, wo = class wo extends J {
+}, Ln = (s) => s && !["unavailable", "unknown", ""].includes(s.state) ? s.state : void 0, ko = class ko extends J {
   constructor() {
     super(), new oe(this);
   }
@@ -32216,7 +32222,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
   _room(e) {
     if (!e.room) return;
     if (!e.room.includes(".")) return e.room;
-    const t = En(this._hass.states[e.room]);
+    const t = Ln(this._hass.states[e.room]);
     return t && !["home", "not_home", "docked", "Docked", "charging"].includes(t) ? t : void 0;
   }
   _rows() {
@@ -32269,7 +32275,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
         "tap"
       );
       if (h === "washer") {
-        const w = vc(e, { entity: c.entity });
+        const w = kc(e, { entity: c.entity });
         if (w === "off") continue;
         const $ = Us(d.state), z = fy.find(
           (E) => (Array.isArray(E.state) ? E.state : [E.state]).includes($)
@@ -32292,7 +32298,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
         const w = h === "mower" ? S9 : A9;
         if (!(c.active ? Me(c.active, e, c.entity) : w.includes(d.state)))
           continue;
-        const [$, z] = (h === "mower" ? z9 : T9)[d.state] ?? ["mdi:dots-horizontal", ""], M = z ? v(z) : d.state, T = parseFloat(En(e.states[c.progress ?? ""]) ?? ""), D = parseFloat(En(e.states[c.time_left ?? ""]) ?? ""), E = En(e.states[c.area ?? ""]), P = p ?? (E && !/not working/i.test(E) ? E : void 0);
+        const [$, z] = (h === "mower" ? z9 : T9)[d.state] ?? ["mdi:dots-horizontal", ""], M = z ? v(z) : d.state, T = parseFloat(Ln(e.states[c.progress ?? ""]) ?? ""), D = parseFloat(Ln(e.states[c.time_left ?? ""]) ?? ""), E = Ln(e.states[c.area ?? ""]), P = p ?? (E && !/not working/i.test(E) ? E : void 0);
         a.push({
           key: c.entity,
           icon: c.icon ?? (h === "mower" ? "mdi:robot-mower" : "mdi:robot-vacuum"),
@@ -32330,7 +32336,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
       }
       const f = c.entity.split(".")[0];
       if (!(c.active ? Me(c.active, e, c.entity) : f === "media_player" ? k9.includes(d.state) : f === "sensor" ? !$9.includes(d.state) : x9.includes(d.state))) continue;
-      const y = c.detail ? e.states[c.detail] : void 0, k = En(y), S = f === "media_player" ? [d.attributes.media_title, d.attributes.app_name].find(
+      const y = c.detail ? e.states[c.detail] : void 0, k = Ln(y), S = f === "media_player" ? [d.attributes.media_title, d.attributes.app_name].find(
         (w) => typeof w == "string" && w
       ) : void 0, A = c.off_action;
       a.push({
@@ -32396,7 +32402,7 @@ const k9 = ["playing", "paused", "on", "buffering"], x9 = ["on", "open", "unlock
     return this.tile ? u`<div class=${this.tile}>${n}</div>` : n;
   }
 };
-wo.sidebarCapable = !0, wo.parts = Py, wo.styles = [
+ko.sidebarCapable = !0, ko.parts = Py, ko.styles = [
   J.styles,
   Oe,
   dt,
@@ -32536,7 +32542,7 @@ wo.sidebarCapable = !0, wo.parts = Py, wo.styles = [
       }
     `
 ];
-let xp = wo;
+let xp = ko;
 me("glass-now", xp, {
   name: "Glass – running now",
   description: "What is on in the whole home, each with a button to switch it off or the state it is in."
@@ -32570,7 +32576,7 @@ function va(s, e, t) {
   if (!e) return !1;
   if (s.active) return Me(s.active, t, s.entity);
   const a = $p(s);
-  if (a) return vc(t, a) === "run";
+  if (a) return kc(t, a) === "run";
   const i = s.entity.split(".")[0];
   return s.active_states ? s.active_states.includes(e.state) : i === "climate" ? e.state !== "off" : (M9[i] ?? []).includes(e.state);
 }
@@ -32599,7 +32605,7 @@ function vv(s, e, t, a) {
   const d = r.toDataURL("image/png");
   return Ef.set(i, d), d;
 }
-const ko = class ko extends J {
+const xo = class xo extends J {
   constructor() {
     super(), this._fitRows = 0, this._bgCols = 3, this._page = 0, this._widths = /* @__PURE__ */ new Map(), this._ctxCount = /* @__PURE__ */ new Map(), new oe(this), new oe(this, ".full .strip.liq", void 0, void 0, (e) => e.closest(".tile")?.querySelector(".pic")), new oe(this, ".tile.cmp.liq", void 0, void 0, () => Yt()), this._btnsGlass = new oe(this, ".full .btns.liq", void 0, void 0, (e) => e.closest(".tile")?.querySelector(".pic"));
   }
@@ -32727,11 +32733,11 @@ const ko = class ko extends J {
     for (const a of [...e.entities ?? [], ...e.contextual ?? []]) {
       t.add(a.entity), a.count?.forEach((n) => t.add(n));
       const i = $p(a);
-      i && pm(i).forEach((n) => t.add(n)), mt(a.active, a.entity, t), mt(a.visible, a.entity, t), Ah(a.rules, a.entity, t);
+      i && pm(i).forEach((n) => t.add(n)), mt(a.active, a.entity, t), mt(a.visible, a.entity, t), Mh(a.rules, a.entity, t);
     }
     for (const a of e.info ?? [])
       a.entity && t.add(a.entity), a.entities?.forEach((i) => t.add(i)), mt(a.visible, a.entity, t);
-    return Ah(e.rules, void 0, t), e.image && /^(image|camera)\./.test(e.image) && t.add(e.image), mt(e.image_on, void 0, t), e.image_entities?.forEach((a) => t.add(a)), (e.layout === "image-full" || e.layout === "compact") && t.add("sun.sun"), t;
+    return Mh(e.rules, void 0, t), e.image && /^(image|camera)\./.test(e.image) && t.add(e.image), mt(e.image_on, void 0, t), e.image_entities?.forEach((a) => t.add(a)), (e.layout === "image-full" || e.layout === "compact") && t.add("sun.sun"), t;
   }
   getCardSize() {
     return 3;
@@ -32747,7 +32753,7 @@ const ko = class ko extends J {
       color: e.color ?? (r ? e.active_color ?? this._config?.active_color ?? _v[o] ?? "blue" : void 0),
       icon: r && e.icon_active || n && e.state_icons?.[n.state] || e.icon,
       animation: e.animation ?? yv(n)
-    }, c = Oo(l, e.rules, i, e.entity), d = hl(c.animation), h = ot(c.color), p = Z(c.color), m = Jt(c), g = gt(
+    }, c = Bo(l, e.rules, i, e.entity), d = hl(c.animation), h = rt(c.color), p = Z(c.color), m = Jt(c), g = gt(
       () => m,
       (k, S) => Se(this, i, m, k, S)
     ), f = c.name ?? n?.attributes.friendly_name ?? c.entity, _ = c.label ? Dt(i, { entity: c.entity, text: c.label }).text : "", y = (c.artwork ?? !1) && r && o === "media_player" ? n?.attributes.entity_picture : void 0;
@@ -32840,7 +32846,7 @@ const ko = class ko extends J {
   }
   render() {
     if (!this._config || !this._hass) return b;
-    const e = this._hass, t = Oo(this._config, this._config.rules, e);
+    const e = this._hass, t = Bo(this._config, this._config.rules, e);
     if (t.layout === "image-full" || t.layout === "compact") {
       const P = { tap_action: t.tap_action, hold_action: t.hold_action, double_tap_action: t.double_tap_action }, R = gt(
         () => P,
@@ -32911,11 +32917,11 @@ const ko = class ko extends J {
     </div>`;
   }
 };
-ko.sidebarCapable = !0, ko.parts = Ay, ko.styles = [
+xo.sidebarCapable = !0, xo.parts = Ay, xo.styles = [
   J.styles,
   Oe,
   dt,
-  mc,
+  fc,
   se`
       :host {
         display: block;
@@ -33701,12 +33707,12 @@ ko.sidebarCapable = !0, ko.parts = Ay, ko.styles = [
       }
     `
 ];
-let Sp = ko;
+let Sp = xo;
 me("glass-room-card", Sp, {
   name: "Glass – room",
   description: "Room icon or photo with entity buttons, custom colors, icons and animations."
 });
-const nd = G`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+const rd = G`<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="wi-sun" cx="40%" cy="35%" r="70%">
       <stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff9f0a"/>
@@ -33727,12 +33733,12 @@ const nd = G`<svg width="0" height="0" style="position:absolute" aria-hidden="tr
   (e) => G`<rect x="30.6" y="6" width="2.8" height="8" rx="1.4" fill="url(#wi-ray)" transform="rotate(${e} 32 32)"/>`
 )}</g>
   <circle cx="32" cy="32" r="12.5" fill="url(#wi-sun)" filter="url(#wi-soft)"/>
-</g>`, od = (s = "") => G`<g transform=${s}><g class="moon">
+</g>`, ld = (s = "") => G`<g transform=${s}><g class="moon">
   <path d="M38.5 14.5a17 17 0 1 0 11 27.8A14 14 0 0 1 38.5 14.5z" fill="url(#wi-moon)" filter="url(#wi-soft)"/>
 </g></g>`, St = (s = "wi-cloud", e = "", t = "cloud") => G`<g transform=${e}><g class=${t}><path d=${P9} fill="url(#${s})" filter="url(#wi-soft)"/></g></g>`, br = (s) => G`<g class="drops">${Array.from({ length: s }, (e, t) => {
   const a = 22 + t * (20 / Math.max(1, s - 1));
   return G`<path class="drop" style="animation-delay:${t * 0.23}s" d="M${a} 50.5l-2 5.5a2.1 2.1 0 1 0 4 0z" fill="url(#wi-drop)"/>`;
-})}</g>`, rd = (s) => G`<g class="flakes">${Array.from({ length: s }, (e, t) => {
+})}</g>`, cd = (s) => G`<g class="flakes">${Array.from({ length: s }, (e, t) => {
   const a = 23 + t * (18 / Math.max(1, s - 1));
   return G`<circle class="flake" style="animation-delay:${t * 0.4}s" cx=${a} cy="54" r="2.1" fill="#fff" stroke="#c7d6ea" stroke-width=".6"/>`;
 })}</g>`, Rf = G`<path class="bolt" d="M33 44l-6 10h5l-3 8 9-12h-5l3-6z" fill="url(#wi-bolt)" filter="url(#wi-soft)"/>`, D9 = G`<g class="fog" stroke="#e8eef6" stroke-width="3" stroke-linecap="round">
@@ -33740,15 +33746,15 @@ const nd = G`<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 </g>`, Nf = G`<g class="wind" fill="none" stroke="#eef4fb" stroke-width="3" stroke-linecap="round">
   <path d="M10 26h28a6 6 0 1 0-6-6"/><path d="M10 34h38a6 6 0 1 1-6 6"/><path d="M10 42h18"/>
 </g>`;
-function ld(s, e = !1) {
+function dd(s, e = !1) {
   let t;
-  const a = (i) => e ? od(i) : Lf(i);
+  const a = (i) => e ? ld(i) : Lf(i);
   switch (s) {
     case "sunny":
-      t = e ? od() : Lf();
+      t = e ? ld() : Lf();
       break;
     case "clear-night":
-      t = od();
+      t = ld();
       break;
     case "partlycloudy":
       t = G`${a("translate(-7 -8) scale(.82)")}${St("wi-cloud", "translate(4 5)")}`;
@@ -33766,13 +33772,13 @@ function ld(s, e = !1) {
       t = G`${St("wi-cloud-dark", "translate(0 -6)")}${br(5)}`;
       break;
     case "snowy":
-      t = G`${St("wi-cloud", "translate(0 -6)")}${rd(3)}`;
+      t = G`${St("wi-cloud", "translate(0 -6)")}${cd(3)}`;
       break;
     case "snowy-rainy":
-      t = G`${St("wi-cloud", "translate(0 -6)")}${br(2)}${rd(2)}`;
+      t = G`${St("wi-cloud", "translate(0 -6)")}${br(2)}${cd(2)}`;
       break;
     case "hail":
-      t = G`${St("wi-cloud-dark", "translate(0 -6)")}${rd(4)}`;
+      t = G`${St("wi-cloud-dark", "translate(0 -6)")}${cd(4)}`;
       break;
     case "lightning":
       t = G`${St("wi-cloud-dark", "translate(0 -8)")}${Rf}`;
@@ -34055,7 +34061,7 @@ const E9 = se`
   <circle cx="50" cy="50" r="24" fill="url(#gs-ball)"/>
   <circle cx="50" cy="50" r="17" fill="none" stroke="#fff3b0" stroke-opacity=".28" stroke-width="1.2"/>
   <ellipse cx="50" cy="38" rx="17" ry="10" fill="url(#gs-gloss)" opacity=".75"/>
-</g>`, cd = (s = "") => G`<g transform=${s}>
+</g>`, hd = (s = "") => G`<g transform=${s}>
   <circle cx="50" cy="50" r="36" fill="url(#wr-moon-halo)"/>
   <g class="moon">
     <circle cx="50" cy="50" r="23" fill="url(#wr-moon)"/>
@@ -34082,7 +34088,7 @@ const E9 = se`
       <path d="M${i} ${n}c-3.9 6-6 9.6-6 12.6a6 6 0 0 0 12 0c0-3-2.1-6.6-6-12.6z" fill="url(#wr-drop)" opacity=${e ? 0.97 : 0.93} filter="url(#wr-shadow)"/>
       <ellipse cx=${i - 2} cy=${n + 10.5} rx="1.3" ry="2.4" fill="#fff" opacity=".75"/>
     </g>`;
-})}</g>`, dd = (s, e = !1) => G`<g class="flakes">${Array.from({ length: s }, (t, a) => {
+})}</g>`, pd = (s, e = !1) => G`<g class="flakes">${Array.from({ length: s }, (t, a) => {
   const i = 34 + a * (32 / Math.max(1, s - 1)), n = 82 + a % 2 * 5;
   return e ? G`<circle class="flake" style="animation-delay:${a * 0.3}s" cx=${i} cy=${n} r="3.2" fill="#f4f9ff" stroke="#b8c9e0" stroke-width=".8"/>` : G`<g class="flake" style="animation-delay:${a * 0.4}s" stroke="#fff" stroke-width="1.1" stroke-linecap="round" filter="url(#wr-glow)">
           ${[0, 60, 120].map((o) => G`<line x1=${i - 3.4} y1=${n} x2=${i + 3.4} y2=${n} transform="rotate(${o} ${i} ${n})"/>`)}
@@ -34096,13 +34102,13 @@ const E9 = se`
 </g>`;
 function wv(s, e = !1) {
   let t;
-  const a = (i) => e ? cd(i) : Of(i);
+  const a = (i) => e ? hd(i) : Of(i);
   switch (s) {
     case "sunny":
-      t = e ? cd() : Of();
+      t = e ? hd() : Of();
       break;
     case "clear-night":
-      t = cd();
+      t = hd();
       break;
     case "partlycloudy":
       t = G`${a("translate(-10 -14) scale(.85)")}${zt("translate(2 10) scale(1.02)")}`;
@@ -34120,13 +34126,13 @@ function wv(s, e = !1) {
       t = G`${zt("translate(0 -8)", !0)}${_r(5, !0)}`;
       break;
     case "snowy":
-      t = G`${zt("translate(0 -6)")}${dd(3)}`;
+      t = G`${zt("translate(0 -6)")}${pd(3)}`;
       break;
     case "snowy-rainy":
-      t = G`${zt("translate(0 -6)")}${_r(2)}${dd(2)}`;
+      t = G`${zt("translate(0 -6)")}${_r(2)}${pd(2)}`;
       break;
     case "hail":
-      t = G`${zt("translate(0 -8)", !0)}${dd(4, !0)}`;
+      t = G`${zt("translate(0 -8)", !0)}${pd(4, !0)}`;
       break;
     case "lightning":
       t = G`${zt("translate(0 -10)", !0)}${jf}`;
@@ -34145,7 +34151,7 @@ function wv(s, e = !1) {
   }
   return G`<svg class="wi wi3d" viewBox="0 0 100 100" role="img" aria-label=${s ?? ""}>${t}</svg>`;
 }
-function hd(s, e = !1) {
+function ud(s, e = !1) {
   return {
     "clear-night": "mdi:weather-night",
     cloudy: "mdi:weather-cloudy",
@@ -34261,7 +34267,7 @@ const kv = se`
       animation: none !important;
     }
   }
-`, is = (s) => s.mm >= 0.1, Wf = (s) => s.charAt(0).toUpperCase() + s.slice(1), pd = { daily: 1, hourly: 2, twice_daily: 4 };
+`, is = (s) => s.mm >= 0.1, Wf = (s) => s.charAt(0).toUpperCase() + s.slice(1), md = { daily: 1, hourly: 2, twice_daily: 4 };
 function yr(s) {
   const e = /* @__PURE__ */ new Map();
   for (const t of s) {
@@ -34282,7 +34288,7 @@ const yi = [
   [28, [255, 159, 10]],
   [35, [255, 95, 87]]
 ];
-function ud(s) {
+function gd(s) {
   if (s <= yi[0][0]) return `rgb(${yi[0][1].join(",")})`;
   for (let e = 1; e < yi.length; e++) {
     const [t, a] = yi[e], [i, n] = yi[e - 1];
@@ -34405,7 +34411,7 @@ const If = {
   }
   _subscribe(e) {
     if (!this._config) return;
-    const t = Number(e.states[this._config.weather]?.attributes.supported_features ?? 0), a = (o) => !t || t & pd[o] ? o : o === "daily" && t & pd.twice_daily ? "twice_daily" : t & pd.hourly ? "hourly" : o, i = [...new Set(this._blocks().map((o) => a(o.type)))], n = `${this._config.weather}|${i.join(",")}`;
+    const t = Number(e.states[this._config.weather]?.attributes.supported_features ?? 0), a = (o) => !t || t & md[o] ? o : o === "daily" && t & md.twice_daily ? "twice_daily" : t & md.hourly ? "hourly" : o, i = [...new Set(this._blocks().map((o) => a(o.type)))], n = `${this._config.weather}|${i.join(",")}`;
     if (n !== this._subKey) {
       this._unsubscribe(), this._subKey = n;
       for (const o of i)
@@ -34449,9 +34455,9 @@ const If = {
     const a = this._wasMono ? "mdi" : this._config.icon_style ?? "flat";
     if (a === "mdi") {
       const i = Z(this._config.icons?.weather?.color);
-      return u`<ha-icon class="mdi" .icon=${hd(e, t)} style=${i ? `color:${i}` : ""}></ha-icon>`;
+      return u`<ha-icon class="mdi" .icon=${ud(e, t)} style=${i ? `color:${i}` : ""}></ha-icon>`;
     }
-    return a === "flat" ? ld(e, t) : wv(e, t);
+    return a === "flat" ? dd(e, t) : wv(e, t);
   }
   _clock(e) {
     const t = this._config, a = /* @__PURE__ */ new Date(), i = it(this._hass) ?? !1, n = new Intl.DateTimeFormat(e, {
@@ -34541,7 +34547,7 @@ const If = {
         return u`<div class="col">
             <span class="when">${Wf(f.format(w))}</span>
             <span class="mini-icon"
-              >${_ || n.icon_style === "mdi" ? u`<ha-icon class="mdi" .icon=${hd(A.condition, $)} style=${z ? `color:${z}` : ""}></ha-icon>` : ld(A.condition, $)}</span
+              >${_ || n.icon_style === "mdi" ? u`<ha-icon class="mdi" .icon=${ud(A.condition, $)} style=${z ? `color:${z}` : ""}></ha-icon>` : dd(A.condition, $)}</span
             >
             <span class="t">${A.templow !== void 0 ? u`${Math.round(A.templow)}° / ` : b}${Math.round(A.temperature)}°</span>
           </div>`;
@@ -34554,16 +34560,16 @@ const If = {
       return u`<div class="row">
           <span class="when">${f.format(w)}</span>
           <span class="mini-icon"
-            >${_ ? u`<ha-icon class="mdi" .icon=${hd(A.condition, $)}></ha-icon>` : ld(A.condition, $)}</span
+            >${_ ? u`<ha-icon class="mdi" .icon=${ud(A.condition, $)}></ha-icon>` : dd(A.condition, $)}</span
           >
           <span class="t lo">${Math.round(z)}${S}</span>
           <span class="bar">
             ${A.templow !== void 0 ? u`<i
                   class="range"
-                  style="left:${g(z)}%;width:${Math.max(4, g(A.temperature) - g(z))}%;background:${y ? "var(--glass-bar-mono, currentColor)" : `linear-gradient(90deg,${ud(z)},${ud(A.temperature)})`}"
+                  style="left:${g(z)}%;width:${Math.max(4, g(A.temperature) - g(z))}%;background:${y ? "var(--glass-bar-mono, currentColor)" : `linear-gradient(90deg,${gd(z)},${gd(A.temperature)})`}"
                 ></i>` : u`<i
                   class="dot"
-                  style="left:calc(10px + (100% - 20px) * ${g(A.temperature) / 100});background:${y ? "var(--glass-bar-mono, currentColor)" : ud(A.temperature)}"
+                  style="left:calc(10px + (100% - 20px) * ${g(A.temperature) / 100});background:${y ? "var(--glass-bar-mono, currentColor)" : gd(A.temperature)}"
                 ></i>`}
           </span>
           <span class="t hi">${Math.round(A.temperature)}${S}</span>
@@ -34577,7 +34583,7 @@ const If = {
   _compact(e, t, a, i) {
     if (!t) return u`<div class="missing">${this._config.weather}?</div>`;
     const n = this._config, o = n.temperature_entity ? e.states[n.temperature_entity] : void 0, r = o && !ji(o) ? Number(o.state) : Number(t.attributes.temperature), l = t.attributes.temperature_unit ?? "°C", c = Number.isNaN(r) ? "–" : new Intl.NumberFormat(a, { maximumFractionDigits: n.temperature_decimals ?? 0 }).format(r);
-    return u`${nd}${el}
+    return u`${rd}${el}
       <div class="compact" role="button" tabindex="0" @pointerdown=${i.down} @pointerup=${i.up} @pointercancel=${i.cancel} @keydown=${i.key}>
         <div class="c-icon ${n.animated_icons === !1 ? "" : "animated"}">${this._bigIcon(t.state, this._isNight(e))}</div>
         <div class="c-text">
@@ -34591,7 +34597,7 @@ const If = {
     const n = this._config;
     if (!t) return u`<div class="frame surface wtile"><span class="missing">${n.weather}?</span></div>`;
     const o = n.temperature_entity ? e.states[n.temperature_entity] : void 0, r = o && !ji(o) ? Number(o.state) : Number(t.attributes.temperature), l = new Intl.NumberFormat(a, { maximumFractionDigits: n.temperature_decimals ?? 0 }), c = this._forecasts, h = (c?.daily ?? (c?.twice_daily ? yr(c.twice_daily) : c?.hourly ? yr(c.hourly) : void 0))?.[0]?.templow, p = n.caption ?? v("Temperature outside");
-    return u`${nd}${el}
+    return u`${rd}${el}
       <div class="frame surface wtile" role="button" tabindex="0" @pointerdown=${i.down} @pointerup=${i.up} @pointercancel=${i.cancel} @keydown=${i.key}>
         <div class="w-icon ${n.animated_icons === !1 ? "" : "animated"}">${this._bigIcon(t.state, this._isNight(e))}</div>
         <div class="w-text">
@@ -34614,7 +34620,7 @@ const If = {
     if (t.variant === "tile") return this._tile(e, a, i, o);
     const r = (c, d) => c && c !== "none" ? `${d}:${Z(c)};` : "", l = r(t.bar_color, "--glass-bar-mono") + r(t.track_color, "--glass-bar-track") + r(t.precip_color, "--cw-precip") + r(t.rain_color, "--cw-rain") + r(t.divider_color, "--glass-divider-color") + (t.divider_size ? `--glass-divider-size:${t.divider_size}px;` : "");
     return u`<div class="frame ${t.glass === "none" ? "flat" : "surface"}" style=${l}>
-      ${nd}${el} ${t.show_clock === !1 ? b : this._clock(i)}
+      ${rd}${el} ${t.show_clock === !1 ? b : this._clock(i)}
       ${t.show_weather === !1 ? b : a ? u`<div class="weather" role="button" tabindex="0" @pointerdown=${o.down} @pointerup=${o.up} @pointercancel=${o.cancel} @keydown=${o.key}>
             ${t.show_clock !== !1 && t.divider ? u`<hr />` : b} ${this._now(e, a, i)}
             ${t.rain_nowcast ? this._rain(e, i, t.now_style !== "line") : b}
@@ -35127,7 +35133,7 @@ me("glass-clock-weather", zp, {
   name: "Glass – clock & weather",
   description: "Large clock, current weather with an animated icon and a forecast with temperature bars."
 });
-const Ff = /\{([a-z_]+\.[a-z0-9_]+)\}/g, xo = class xo extends J {
+const Ff = /\{([a-z_]+\.[a-z0-9_]+)\}/g, $o = class $o extends J {
   static getConfigElement() {
     return ve(g5);
   }
@@ -35177,7 +35183,7 @@ const Ff = /\{([a-z_]+\.[a-z0-9_]+)\}/g, xo = class xo extends J {
     ></div>`;
   }
 };
-xo.wrapTile = !0, xo.parts = Hy, xo.styles = [
+$o.wrapTile = !0, $o.parts = Hy, $o.styles = [
   J.styles,
   se`
       :host {
@@ -35241,7 +35247,7 @@ xo.wrapTile = !0, xo.parts = Hy, xo.styles = [
       }
     `
 ];
-let Ap = xo;
+let Ap = $o;
 me("glass-divider", Ap, {
   name: "Glass – divider",
   description: "Rounded separator line between cards."
@@ -35654,12 +35660,12 @@ actions:
       - action: input_boolean.turn_off
         target:
           entity_id: "{{ ringing_entity }}"
-`, tt = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], Go = ["mon", "tue", "wed", "thu", "fri"], Ui = ["sat", "sun"];
+`, tt = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], Ko = ["mon", "tue", "wed", "thu", "fri"], Ui = ["sat", "sun"];
 function xv(s) {
   const e = (s ?? "").toLowerCase().trim();
   if (!e || e === "once" || e === "unknown" || e === "unavailable") return;
   if (e === "daily" || e === "every day" || e === "all") return new Set(tt);
-  if (e === "workdays" || e === "weekdays") return new Set(Go);
+  if (e === "workdays" || e === "weekdays") return new Set(Ko);
   if (e === "weekends") return new Set(Ui);
   const t = /* @__PURE__ */ new Set();
   for (const a of e.split(/[\s,;|]+/)) {
@@ -35692,12 +35698,12 @@ function Js(s) {
   const e = tt.indexOf(O9(s));
   return [...tt.slice(e), ...tt.slice(0, e)];
 }
-function Ko(s, e, t = "short") {
+function Uo(s, e, t = "short") {
   const a = new Intl.DateTimeFormat(ye(s), { weekday: t }).format(new Date(2024, 0, 1 + tt.indexOf(e)));
   return a.charAt(0).toUpperCase() + a.slice(1);
 }
 function B9(s, e) {
-  return e ? Ys(e, tt) ? v("Every day") : Ys(e, Go) ? v("Weekdays") : Ys(e, Ui) ? v("Weekends") : Js(s).filter((t) => e.has(t)).map((t) => Ko(s, t)).join(", ") : v("Once");
+  return e ? Ys(e, tt) ? v("Every day") : Ys(e, Ko) ? v("Weekdays") : Ys(e, Ui) ? v("Weekends") : Js(s).filter((t) => e.has(t)).map((t) => Uo(s, t)).join(", ") : v("Once");
 }
 function vm(s) {
   return it(s) ?? new Intl.DateTimeFormat(ye(s), { hour: "numeric" }).resolvedOptions().hour12 ?? !1;
@@ -35771,9 +35777,9 @@ function ni() {
 function Tv(s) {
   return !s || s === ni() || /sound-birds\.mp3$/.test(s) ? v("Birds") : decodeURIComponent(s.split(/[/?#]/).filter(Boolean).pop() ?? s).replace(/\.(mp3|ogg|wav|m4a|flac|aac)$/i, "");
 }
-const $c = "glass_alarm_", wm = "glass-cards/glass_alarm.yaml";
+const zc = "glass_alarm_", wm = "glass-cards/glass_alarm.yaml";
 function di(s) {
-  const e = `${$c}${s}`;
+  const e = `${zc}${s}`;
   return {
     entity: `input_datetime.${e}_time`,
     switch: `input_boolean.${e}`,
@@ -35806,7 +35812,7 @@ async function F9(s, e) {
   const i = `Glass alarm ${a}`, n = (r) => s.callWS(r);
   await n({ type: "input_boolean/create", name: i, icon: "mdi:alarm" }), await n({ type: "input_datetime/create", name: `${i} time`, has_date: !1, has_time: !0, icon: "mdi:clock-outline" }), await n({ type: "input_text/create", name: `${i} days`, max: 100, icon: "mdi:calendar-week" }), await n({ type: "input_text/create", name: `${i} name`, max: 100, icon: "mdi:label-outline" }), await n({ type: "input_text/create", name: `${i} player`, max: 255, icon: "mdi:speaker" }), await n({ type: "input_text/create", name: `${i} sound`, max: 255, icon: "mdi:music-note" }), await n({ type: "input_boolean/create", name: `${i} holidays`, icon: "mdi:calendar-star" }), await Mv(s, a);
   const o = di(a);
-  return await V9(s, [o.entity, o.days, o.name, o.player, o.sound]), await s.callService("input_datetime", "set_datetime", { entity_id: o.entity, time: e.time }), await s.callService("input_text", "set_value", { entity_id: o.days, value: e.days }), e.name && await s.callService("input_text", "set_value", { entity_id: o.name, value: e.name }), e.player && await s.callService("input_text", "set_value", { entity_id: o.player, value: e.player }), await s.callService("input_text", "set_value", { entity_id: o.sound, value: e.sound || ni() }), await s.callService("input_boolean", "turn_on", { entity_id: e.skip === !1 ? o.switch : [o.switch, o.skip_holidays] }), await Dv(s), await s.callApi("POST", `config/automation/config/${$c}${a}`, {
+  return await V9(s, [o.entity, o.days, o.name, o.player, o.sound]), await s.callService("input_datetime", "set_datetime", { entity_id: o.entity, time: e.time }), await s.callService("input_text", "set_value", { entity_id: o.days, value: e.days }), e.name && await s.callService("input_text", "set_value", { entity_id: o.name, value: e.name }), e.player && await s.callService("input_text", "set_value", { entity_id: o.player, value: e.player }), await s.callService("input_text", "set_value", { entity_id: o.sound, value: e.sound || ni() }), await s.callService("input_boolean", "turn_on", { entity_id: e.skip === !1 ? o.switch : [o.switch, o.skip_holidays] }), await Dv(s), await s.callApi("POST", `config/automation/config/${zc}${a}`, {
     alias: i,
     description: "Rings the alarm set in the Glass alarm cards. Created by the cards: change it there.",
     use_blueprint: {
@@ -35830,7 +35836,7 @@ async function H9(s) {
     const t = di(e);
     if (s.states[t.ringing] && s.states[t.snooze]) continue;
     await Mv(s, e);
-    const a = `${$c}${e}`, i = await s.callApi("GET", `config/automation/config/${a}`).catch(() => {
+    const a = `${zc}${e}`, i = await s.callApi("GET", `config/automation/config/${a}`).catch(() => {
     });
     i?.use_blueprint && (i.use_blueprint.input = { ...i.use_blueprint.input, ringing_entity: t.ringing, snooze_entity: t.snooze }, await s.callApi("POST", `config/automation/config/${a}`, i));
   }
@@ -35875,7 +35881,7 @@ async function Ev(s) {
   }
 }
 async function U9(s, e) {
-  await s.callApi("DELETE", `config/automation/config/${$c}${e}`).catch(() => {
+  await s.callApi("DELETE", `config/automation/config/${zc}${e}`).catch(() => {
   });
   const t = di(e);
   for (const a of Object.values(t)) {
@@ -35948,7 +35954,7 @@ function Lv(s, e) {
   return 0.2126 * o(i[0]) + 0.7152 * o(i[1]) + 0.0722 * o(i[2]);
 }
 const Uf = /* @__PURE__ */ new Map();
-function Ll(s, e) {
+function Nl(s, e) {
   let t = Uf.get(e);
   if (t !== void 0) return t;
   const a = Lv(s, e);
@@ -36086,7 +36092,7 @@ const _n = se`
   :host([dark]) .gsw.liq.clear.on .io {
     color: rgba(255, 255, 255, 0.95);
   }
-`, vr = 40, Z9 = 5, Ql = class Ql extends Xe {
+`, vr = 40, Z9 = 5, tc = class tc extends Xe {
   constructor() {
     super(), this._timers = /* @__PURE__ */ new Map(), this.hours = 7, this.minutes = 0, this.hour12 = !1, this.step = 1;
   }
@@ -36164,7 +36170,7 @@ const _n = se`
     </div>`;
   }
 };
-Ql.properties = { hours: { type: Number }, minutes: { type: Number }, hour12: { type: Boolean }, step: { type: Number } }, Ql.styles = se`
+tc.properties = { hours: { type: Number }, minutes: { type: Number }, hour12: { type: Boolean }, step: { type: Number } }, tc.styles = se`
     :host {
       display: block;
     }
@@ -36239,7 +36245,7 @@ Ql.properties = { hours: { type: Number }, minutes: { type: Number }, hour12: { 
       margin-top: -3px;
     }
   `;
-let Mp = Ql;
+let Mp = tc;
 customElements.get("glass-time-wheels") || customElements.define("glass-time-wheels", Mp);
 const Y9 = (s) => (s ?? "").split(/[\s,;]+/).map((e) => e.trim()).filter((e) => e.includes("."));
 function Cp(s, e) {
@@ -36276,9 +36282,9 @@ function Vf(s) {
         o = $?.message ?? String($), n = !1, A.update();
       }
     }
-  }, m = s.players ?? Object.keys(e.states).filter(($) => $.startsWith("media_player.") && e.states[$].state !== "unavailable").sort(($, z) => Ln(e, $).localeCompare(Ln(e, z))), g = [{ name: Tv(ni()), url: ni() }, ...s.sounds ?? []], f = s.controlsMat, _ = f?.cls ?? "", y = f?.style ?? "", k = ($, z, M) => u`<button class="chip ${_} ${z ? "cur" : ""}" style=${y} aria-pressed=${z} @click=${M}>${$}</button>`, S = ($, z, M, T, D) => u`<button class="opt ${M ? "cur" : ""}" role="checkbox" aria-checked=${M} @click=${T}>
+  }, m = s.players ?? Object.keys(e.states).filter(($) => $.startsWith("media_player.") && e.states[$].state !== "unavailable").sort(($, z) => Rn(e, $).localeCompare(Rn(e, z))), g = [{ name: Tv(ni()), url: ni() }, ...s.sounds ?? []], f = s.controlsMat, _ = f?.cls ?? "", y = f?.style ?? "", k = ($, z, M) => u`<button class="chip ${_} ${z ? "cur" : ""}" style=${y} aria-pressed=${z} @click=${M}>${$}</button>`, S = ($, z, M, T, D) => u`<button class="opt ${M ? "cur" : ""}" role="checkbox" aria-checked=${M} @click=${T}>
       <ha-icon .icon=${$}></ha-icon><span>${z}${D ? u`<small>${D}</small>` : b}</span><ha-icon class="tick" .icon=${"mdi:check"}></ha-icon>
-    </button>`, A = Yo({
+    </button>`, A = Jo({
     title: s.title,
     dark: s.dark,
     accent: s.accent,
@@ -36298,28 +36304,28 @@ function Vf(s) {
       ${t.days ? u`<div class="label">${v("Repeat")}</div>
             <div class="chips">
               ${k(v("Once"), !i.days, () => d(() => i.days = void 0))}
-              ${k(v("Weekdays"), Ys(i.days, Go), () => d(() => i.days = new Set(Go)))}
+              ${k(v("Weekdays"), Ys(i.days, Ko), () => d(() => i.days = new Set(Ko)))}
               ${k(v("Every day"), Ys(i.days, tt), () => d(() => i.days = new Set(tt)))}
               ${k(v("Weekends"), Ys(i.days, Ui), () => d(() => i.days = new Set(Ui)))}
             </div>
             <div class="days">
               ${Js(e).map(
-      ($) => u`<button class="day ${_} ${i.days?.has($) ? "cur" : ""}" style=${y} aria-pressed=${!!i.days?.has($)} title=${Ko(e, $, "long")} @click=${() => h($)}>
-                    ${Ko(e, $, "narrow")}
+      ($) => u`<button class="day ${_} ${i.days?.has($) ? "cur" : ""}" style=${y} aria-pressed=${!!i.days?.has($)} title=${Uo(e, $, "long")} @click=${() => h($)}>
+                    ${Uo(e, $, "narrow")}
                   </button>`
     )}
             </div>` : b}
       ${s.calendars?.length && t.skip_holidays && (i.days || !t.days) ? u`<button class="row ${_}" style=${y} role="switch" aria-checked=${i.skip} @click=${() => d(() => i.skip = !i.skip)}>
             <ha-icon .icon=${"mdi:calendar-star"}></ha-icon
             ><span
-              >${Av(i.days) ? v("On days off, ring as on a weekend") : v("Not on days off")}<small>${s.calendars.map(($) => Ln(e, $)).join(", ")}</small></span
+              >${Av(i.days) ? v("On days off, ring as on a weekend") : v("Not on days off")}<small>${s.calendars.map(($) => Rn(e, $)).join(", ")}</small></span
             ><i class="sw ${i.skip ? "on" : ""}"></i>
           </button>` : b}
       ${t.player ? u`<div class="label">${v("Rings on")}</div>
             ${m.length ? u`<div class="dropdown ${l ? "open" : ""}">
                   <button class="field select ${_}" style=${y} aria-haspopup="listbox" aria-expanded=${l} @click=${() => d(() => l = !l)}>
                     <ha-icon .icon=${"mdi:speaker"}></ha-icon>
-                    <span class=${i.players.length ? "" : "placeholder"}>${i.players.length ? i.players.map(($) => Ln(e, $)).join(", ") : v("No speaker")}</span>
+                    <span class=${i.players.length ? "" : "placeholder"}>${i.players.length ? i.players.map(($) => Rn(e, $)).join(", ") : v("No speaker")}</span>
                     ${i.players.length > 1 ? u`<b class="count">${i.players.length}</b>` : b}
                     <ha-icon class="chev" .icon=${"mdi:chevron-down"}></ha-icon>
                   </button>
@@ -36327,7 +36333,7 @@ function Vf(s) {
                         ${m.map(($) => {
       const z = i.players.includes($);
       return u`<button class="opt check ${z ? "cur" : ""}" role="option" aria-selected=${z} @click=${() => d(() => i.players = z ? i.players.filter((M) => M !== $) : [...i.players, $])}>
-                            <i class="box">${z ? u`<ha-icon .icon=${"mdi:check"}></ha-icon>` : b}</i><span>${Ln(e, $)}</span>
+                            <i class="box">${z ? u`<ha-icon .icon=${"mdi:check"}></ha-icon>` : b}</i><span>${Rn(e, $)}</span>
                           </button>`;
     })}
                       </div>` : b}
@@ -36367,10 +36373,10 @@ function Vf(s) {
   };
   return A;
 }
-const Q9 = () => ({ name: "", hours: 7, minutes: 0, days: new Set(Go), skip: !0, players: [], sound: "" }), Ln = (s, e) => s.states[e]?.attributes.friendly_name ?? e, Zf = (s, e) => !s || s === ni() || /sound-birds\.mp3$/.test(s) || !!e?.some((t) => t.url === s), Rl = (s) => !!s && s !== "none";
+const Q9 = () => ({ name: "", hours: 7, minutes: 0, days: new Set(Ko), skip: !0, players: [], sound: "" }), Rn = (s, e) => s.states[e]?.attributes.friendly_name ?? e, Zf = (s, e) => !s || s === ni() || /sound-birds\.mp3$/.test(s) || !!e?.some((t) => t.url === s), Ol = (s) => !!s && s !== "none";
 function Ot(s, e, t) {
-  const a = s ?? (Rl(e) ? t : void 0);
-  return a ? { cls: `mat mat-${a}`, style: pe(Rl(e) ? e : void 0) } : void 0;
+  const a = s ?? (Ol(e) ? t : void 0);
+  return a ? { cls: `mat mat-${a}`, style: pe(Ol(e) ? e : void 0) } : void 0;
 }
 const Ps = class Ps extends J {
   constructor() {
@@ -36524,7 +36530,7 @@ const Ps = class Ps extends J {
       return { a: f, on: _, t: y, days: k, next: _ ? A : void 0, date: A?.at, skipped: _ ? A?.skipped?.name : void 0, dayOff: _ ? A?.dayOff : void 0 };
     }), l = this._soonest(r), c = e.layout === "carousel" && r.length > 1, d = ce(Ot(e.add_glass, e.add_color, "flat"), e, "add"), h = ce(Ot(e.list_glass, e.list_color, "flat"), e, "list"), p = a ? u`<button class="add ${d?.cls ?? ""}" style=${d?.style ?? ""} title=${v("New alarm")} aria-label=${v("New alarm")} @click=${() => this._add()}>
           <ha-icon .icon=${"mdi:plus"}></ha-icon>
-        </button>` : b, m = Z(e.active_color ?? "blue") ?? "transparent", g = `--c-on:${m};--c-sw:${Rl(e.switch_color) && Z(e.switch_color) || `var(--glass-accent, ${m})`};--c-days:${Rl(e.days_color) && Z(e.days_color) || m}`;
+        </button>` : b, m = Z(e.active_color ?? "blue") ?? "transparent", g = `--c-on:${m};--c-sw:${Ol(e.switch_color) && Z(e.switch_color) || `var(--glass-accent, ${m})`};--c-days:${Ol(e.days_color) && Z(e.days_color) || m}`;
     return u`<div class="frame surface ${c ? "carousel" : ""} ${e.tap_opens_panel ? "taps" : ""}" style=${g} @click=${(f) => this._cardTap(f)}>
       ${this._under.canvas}
       ${e.show_next !== !1 && e.next_place === "head" ? u`<div class="head soon-in">
@@ -36563,7 +36569,7 @@ const Ps = class Ps extends J {
         <div class="clock"><span class="time">${r.time}</span>${r.ap ? u`<span class="ap">${r.ap}</span>` : b}</div>
         <div class="when">
           ${o ? u`<span class="week" aria-label=${B9(t, o)}
-                  >${Js(t).map((p) => u`<b class=${o.has(p) ? "lit" : ""} title=${Ko(t, p, "long")}>${Ko(t, p, "narrow")}</b>`)}</span
+                  >${Js(t).map((p) => u`<b class=${o.has(p) ? "lit" : ""} title=${Uo(t, p, "long")}>${Uo(t, p, "narrow")}</b>`)}</span
                 >` : u`<span class="date">${e.date ? new Intl.DateTimeFormat(h, { weekday: "short", day: "numeric", month: "numeric" }).format(e.date) : v("Once")}</span>`}
           ${e.skipped || e.dayOff ? u`<span class="skip" title=${e.skipped ? v("{name} skipped", { name: e.skipped }) : v("{name}: rings as on a weekend", { name: e.dayOff })}
                   ><ha-icon .icon=${"mdi:calendar-star"}></ha-icon
@@ -36951,7 +36957,7 @@ function e$(s) {
   }
   return !1;
 }
-const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], Jf = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Xf = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, vt = 44, md = 1, t$ = 2, Qf = 4, gd = [
+const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], Jf = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Xf = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, wt = 44, fd = 1, t$ = 2, Qf = 4, bd = [
   ["", "Doesn't repeat"],
   ["FREQ=DAILY", "Every day"],
   ["FREQ=WEEKLY", "Every week"],
@@ -36960,7 +36966,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
 ], a$ = 900 * 1e3, At = (s) => {
   const [e, t, a] = s.split("-").map(Number);
   return new Date(e, t - 1, a);
-}, Qt = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), Qe = (s, e) => new Date(s.getFullYear(), s.getMonth(), s.getDate() + e), rt = (s, e) => s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate(), Rn = (s) => Ui.includes(tt[(s.getDay() + 6) % 7]), ss = (s) => s.charAt(0).toUpperCase() + s.slice(1), hi = (s) => String(s).padStart(2, "0"), nt = (s) => `${s.getFullYear()}-${hi(s.getMonth() + 1)}-${hi(s.getDate())}`, _s = (s) => `${hi(s.getHours())}:${hi(s.getMinutes())}`, wr = (s) => {
+}, Qt = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), Qe = (s, e) => new Date(s.getFullYear(), s.getMonth(), s.getDate() + e), lt = (s, e) => s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate(), Nn = (s) => Ui.includes(tt[(s.getDay() + 6) % 7]), ss = (s) => s.charAt(0).toUpperCase() + s.slice(1), hi = (s) => String(s).padStart(2, "0"), nt = (s) => `${s.getFullYear()}-${hi(s.getMonth() + 1)}-${hi(s.getDate())}`, _s = (s) => `${hi(s.getHours())}:${hi(s.getMinutes())}`, wr = (s) => {
   const e = -s.getTimezoneOffset();
   return `${nt(s)}T${_s(s)}:00${e < 0 ? "-" : "+"}${hi(Math.floor(Math.abs(e) / 60))}:${hi(Math.abs(e) % 60)}`;
 }, i$ = (s) => `glass:calendar/${String(s + 1).padStart(2, "0")}.webp`, Ya = class Ya extends J {
@@ -36977,7 +36983,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
       if (!t.on && (Math.hypot(a, i) > 4 && this._dragStart(), !this._dg?.on))
         return;
       e.preventDefault();
-      const n = t.ev, o = n.end.getTime() - n.start.getTime(), r = 30 * 6e4, l = i / vt * 36e5, c = (m) => {
+      const n = t.ev, o = n.end.getTime() - n.start.getTime(), r = 30 * 6e4, l = i / wt * 36e5, c = (m) => {
         const g = new Date(m), f = Math.round((g.getHours() * 60 + g.getMinutes()) / 30) * 30;
         return new Date(g.getFullYear(), g.getMonth(), g.getDate(), 0, f).getTime();
       };
@@ -37155,7 +37161,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     return !!(Number(this._hass?.states[e]?.attributes.supported_features ?? 0) & t);
   }
   _canAdd() {
-    return this._cals.some((e) => this._can(e.entity, md));
+    return this._cals.some((e) => this._can(e.entity, fd));
   }
   _refresh() {
     this._range = "", this._fetch();
@@ -37166,14 +37172,14 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   /** a day's first free start for a new event: today the next half hour, another day 9:00 */
   _startOn(e) {
     const t = /* @__PURE__ */ new Date();
-    if (!rt(e, t)) return new Date(e.getFullYear(), e.getMonth(), e.getDate(), 9);
+    if (!lt(e, t)) return new Date(e.getFullYear(), e.getMonth(), e.getDate(), 9);
     const a = Math.floor(t.getMinutes() / 30) * 30 + 30;
     return new Date(t.getFullYear(), t.getMonth(), t.getDate(), t.getHours(), a);
   }
   /** a new event, half an hour long: at a time (a tap on the time line), on a day (a tap on the
    *  month's day, the all-day row) or the day shown */
   _newEvent(e, t = !1) {
-    const a = this._cals.filter((r) => this._can(r.entity, md));
+    const a = this._cals.filter((r) => this._can(r.entity, fd));
     if (!a.length) return;
     I("selection");
     const i = a.find((r) => !r.off && !this._hidden.has(r.entity)) ?? a[0], n = e ?? this._startOn(this._cursor), o = new Date(n.getTime() + 30 * 6e4);
@@ -37267,7 +37273,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   /** a tap on the time line's free space: a new event at that half hour */
   _slot(e, t) {
     if (this._swiped || !this._canAdd()) return;
-    const a = t.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(23.5, Math.floor((t.clientY - a.top) / vt * 2) / 2));
+    const a = t.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(23.5, Math.floor((t.clientY - a.top) / wt * 2) / 2));
     this._newEvent(new Date(e.getFullYear(), e.getMonth(), e.getDate(), Math.floor(i), i % 1 * 60));
   }
   /* ---------- picking an event: its detail beside it (a phone: at the bottom) ---------- */
@@ -37419,7 +37425,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
           ${p.map((g) => {
       const f = g.getMonth() !== i.getMonth(), _ = this._dayOff(g);
       return u`<button
-              class="dh mc ${rt(g, a) ? "is-today" : ""} ${rt(g, i) ? "picked" : ""} ${_ ? "off" : ""} ${h && Rn(g) ? "we" : ""} ${f ? "other" : ""}"
+              class="dh mc ${lt(g, a) ? "is-today" : ""} ${lt(g, i) ? "picked" : ""} ${_ ? "off" : ""} ${h && Nn(g) ? "we" : ""} ${f ? "other" : ""}"
               title=${_ ?? ""}
               data-day=${nt(g)}
               @click=${() => m(g)}
@@ -37446,8 +37452,8 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     const t = this.renderRoot.querySelector(".timeline"), a = `${this._view}|${this._cursor.getTime()}`;
     if (t && this._scrolled !== a) {
       this._scrolled = a;
-      const i = /* @__PURE__ */ new Date(), n = rt(i, this._cursor) || this._view === "week" ? Math.max(0, i.getHours() - 1) : 7;
-      t.scrollTop = n * vt;
+      const i = /* @__PURE__ */ new Date(), n = lt(i, this._cursor) || this._view === "week" ? Math.max(0, i.getHours() - 1) : 7;
+      t.scrollTop = n * wt;
     }
   }
   render() {
@@ -37531,17 +37537,17 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     </button>`;
   }
   _month(e) {
-    const t = this._hass, a = it(t), [i] = this._span("month", this._cursor, t), n = Qt(/* @__PURE__ */ new Date()), o = this._config.weekends ?? "tint", r = Js(t).filter((h) => o !== "hide" || !Ui.includes(h)), l = r.map((h) => new Intl.DateTimeFormat(e, { weekday: this._w < 900 ? "narrow" : "short" }).format(new Date(2024, 0, 1 + tt.indexOf(h)))), c = this._w < 900 ? 2 : 3, d = Array.from({ length: 42 }, (h, p) => Qe(i, p)).filter((h) => o !== "hide" || !Rn(h));
+    const t = this._hass, a = it(t), [i] = this._span("month", this._cursor, t), n = Qt(/* @__PURE__ */ new Date()), o = this._config.weekends ?? "tint", r = Js(t).filter((h) => o !== "hide" || !Ui.includes(h)), l = r.map((h) => new Intl.DateTimeFormat(e, { weekday: this._w < 900 ? "narrow" : "short" }).format(new Date(2024, 0, 1 + tt.indexOf(h)))), c = this._w < 900 ? 2 : 3, d = Array.from({ length: 42 }, (h, p) => Qe(i, p)).filter((h) => o !== "hide" || !Nn(h));
     return u`<div class="month" style="grid-template-columns:repeat(${r.length}, minmax(0, 1fr))">
       ${l.map((h) => u`<div class="wd">${h}</div>`)}
       ${d.map((h, p) => {
-      const m = this._on(h), g = this._dayOff(h), f = h.getMonth() !== this._cursor.getMonth(), _ = (k) => (k.stopPropagation(), this._openDay(h)), y = this._drag && rt(this._drag.start, h) && this._dg?.on;
+      const m = this._on(h), g = this._dayOff(h), f = h.getMonth() !== this._cursor.getMonth(), _ = (k) => (k.stopPropagation(), this._openDay(h)), y = this._drag && lt(this._drag.start, h) && this._dg?.on;
       return u`<div
-          class="cell ${f ? "other" : ""} ${g ? "off" : ""} ${o === "tint" && Rn(h) ? "we" : ""} ${p % r.length === 0 ? "first" : ""} ${y ? "target" : ""}"
+          class="cell ${f ? "other" : ""} ${g ? "off" : ""} ${o === "tint" && Nn(h) ? "we" : ""} ${p % r.length === 0 ? "first" : ""} ${y ? "target" : ""}"
           data-day=${nt(h)}
           @click=${() => this._dragged || this._dismiss() ? void 0 : this._canAdd() && !this._swiped ? this._newEvent(this._startOn(h)) : this._openDay(h)}
         >
-          <div class="num"><span class="open ${rt(h, n) ? "today" : ""}" @click=${_}>${h.getDate()}</span>${g ? u`<small title=${g}>${g}</small>` : b}</div>
+          <div class="num"><span class="open ${lt(h, n) ? "today" : ""}" @click=${_}>${h.getDate()}</span>${g ? u`<small title=${g}>${g}</small>` : b}</div>
           ${this._pendingPill(h, e, a)} ${m.slice(0, c).map((k) => this._evPill(k, e, a))}
           ${m.length > c ? u`<div class="more" @click=${_}>+${m.length - c}</div>` : b}
         </div>`;
@@ -37553,7 +37559,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     for (let l = i; l < n; l = Qe(l, 1)) {
       const c = this._on(l), d = this._dayOff(l);
       if (!c.length && !d) continue;
-      const h = rt(l, o) ? ss(new Intl.RelativeTimeFormat(e, { numeric: "auto" }).format(0, "day")) : ss(new Intl.DateTimeFormat(e, { weekday: "long", day: "numeric", month: "long" }).format(l));
+      const h = lt(l, o) ? ss(new Intl.RelativeTimeFormat(e, { numeric: "auto" }).format(0, "day")) : ss(new Intl.DateTimeFormat(e, { weekday: "long", day: "numeric", month: "long" }).format(l));
       r.push(u`<section class=${d ? "off" : ""}>
         <h3 @click=${() => this._openDay(l)}>${h}${d ? u`<small>${d}</small>` : b}</h3>
         ${c.map((p) => {
@@ -37569,14 +37575,14 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   }
   /** a week (or one day): the all-day events above, the others on a time line */
   _timeline(e, t) {
-    const a = this._hass, i = it(a), [n] = this._span(t === 7 ? "week" : "day", this._cursor, a), o = this._config.weekends ?? "tint", r = Array.from({ length: t }, (_, y) => Qe(n, y)).filter((_) => t === 1 || o !== "hide" || !Rn(_));
+    const a = this._hass, i = it(a), [n] = this._span(t === 7 ? "week" : "day", this._cursor, a), o = this._config.weekends ?? "tint", r = Array.from({ length: t }, (_, y) => Qe(n, y)).filter((_) => t === 1 || o !== "hide" || !Nn(_));
     t = r.length;
-    const l = (_) => o === "tint" && Rn(_) ? "we" : "", c = Qt(/* @__PURE__ */ new Date()), d = /* @__PURE__ */ new Date(), h = Array.from({ length: 24 }, (_, y) => new Intl.DateTimeFormat(e, { hour: "numeric", hour12: i }).format(new Date(2024, 0, 1, y))), p = this._pending(), m = (_) => new Intl.DateTimeFormat(e, { hour: "numeric", minute: "2-digit", hour12: i }).format(_), g = `grid-template-columns: 52px repeat(${t}, minmax(0, 1fr))`, f = t === 1 && this._w < 720 ? this._mStrip(e) : b;
+    const l = (_) => o === "tint" && Nn(_) ? "we" : "", c = Qt(/* @__PURE__ */ new Date()), d = /* @__PURE__ */ new Date(), h = Array.from({ length: 24 }, (_, y) => new Intl.DateTimeFormat(e, { hour: "numeric", hour12: i }).format(new Date(2024, 0, 1, y))), p = this._pending(), m = (_) => new Intl.DateTimeFormat(e, { hour: "numeric", minute: "2-digit", hour12: i }).format(_), g = `grid-template-columns: 52px repeat(${t}, minmax(0, 1fr))`, f = t === 1 && this._w < 720 ? this._mStrip(e) : b;
     return u`${f}${t > 1 ? u`<div class="days" style=${g}>
             <span></span>
             ${r.map((_) => {
       const y = this._dayOff(_);
-      return u`<button class="dh ${rt(_, c) ? "is-today" : ""} ${y ? "off" : ""} ${l(_)}" title=${y ?? ""} @click=${() => this._openDay(_)}>
+      return u`<button class="dh ${lt(_, c) ? "is-today" : ""} ${y ? "off" : ""} ${l(_)}" title=${y ?? ""} @click=${() => this._openDay(_)}>
                 <small>${new Intl.DateTimeFormat(e, { weekday: "short" }).format(_)}</small><b>${_.getDate()}</b>
               </button>`;
     })}
@@ -37592,22 +37598,22 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     })}
       </div>
       <div class="timeline" @scroll=${() => (this._detail || this._form) && this._placePop()}>
-        <div class="tgrid" style="${g};height:${24 * vt}px">
-          <div class="hours">${h.map((_, y) => u`<span style="top:${y * vt}px">${y ? _ : ""}</span>`)}</div>
+        <div class="tgrid" style="${g};height:${24 * wt}px">
+          <div class="hours">${h.map((_, y) => u`<span style="top:${y * wt}px">${y ? _ : ""}</span>`)}</div>
           ${r.map((_) => {
       const y = this._on(_).filter((z) => !z.allDay && z.end.getTime() - z.start.getTime() < 864e5), k = [], S = y.map((z) => {
         let M = k.findIndex((T) => T <= z.start.getTime());
         return M < 0 && (M = k.push(0) - 1), k[M] = z.end.getTime(), { e: z, l: M };
-      }), A = _.getTime(), w = this._drag && this._dg?.on ? this._evs?.find((z) => z.id === this._drag.id) : void 0, $ = w && !w.allDay && rt(w.start, _) ? u`<i class="ghost" style="top:${(w.start.getTime() - A) / 36e5 * vt}px;height:${Math.max(18, (w.end.getTime() - w.start.getTime()) / 36e5 * vt - 2)}px"></i>` : b;
-      return u`<div class="col ${rt(_, c) ? "is-today" : ""} ${l(_)}" data-day=${nt(_)} @click=${(z) => !this._dragged && !this._dismiss() && this._slot(_, z)}>
-              ${$} ${p && !p.allDay && rt(p.start, _) ? u`<div class="block pending sel" style="--c:${p.color};top:${(p.start.getTime() - A) / 36e5 * vt}px;height:${Math.max(18, (Math.min(24, (p.end.getTime() - A) / 36e5) - (p.start.getTime() - A) / 36e5) * vt - 2)}px;left:2px;width:calc(100% - 4px)">
+      }), A = _.getTime(), w = this._drag && this._dg?.on ? this._evs?.find((z) => z.id === this._drag.id) : void 0, $ = w && !w.allDay && lt(w.start, _) ? u`<i class="ghost" style="top:${(w.start.getTime() - A) / 36e5 * wt}px;height:${Math.max(18, (w.end.getTime() - w.start.getTime()) / 36e5 * wt - 2)}px"></i>` : b;
+      return u`<div class="col ${lt(_, c) ? "is-today" : ""} ${l(_)}" data-day=${nt(_)} @click=${(z) => !this._dragged && !this._dismiss() && this._slot(_, z)}>
+              ${$} ${p && !p.allDay && lt(p.start, _) ? u`<div class="block pending sel" style="--c:${p.color};top:${(p.start.getTime() - A) / 36e5 * wt}px;height:${Math.max(18, (Math.min(24, (p.end.getTime() - A) / 36e5) - (p.start.getTime() - A) / 36e5) * wt - 2)}px;left:2px;width:calc(100% - 4px)">
                     <b>${p.title}</b><small>${m(p.start)} – ${m(p.end)}</small>
                   </div>` : b}
               ${S.map(({ e: z, l: M }) => {
         const T = Math.max(0, (z.start.getTime() - A) / 36e5), D = Math.min(24, (z.end.getTime() - A) / 36e5), E = this._cals[z.cal], P = 100 / k.length, R = this._drag?.id === z.id && this._dg?.on, N = this._canEdit(z), W = this._detail?.id === z.id, te = (F) => new Intl.DateTimeFormat(e, { hour: "numeric", minute: "2-digit", hour12: i }).format(F);
         return u`<button
                   class="block ${R ? "dragging" : ""} ${this._settled === z.id ? "settle" : ""} ${W ? "sel" : ""} ${N ? "can-drag" : ""}"
-                  style="--c:${E.color};top:${T * vt}px;height:${Math.max(18, (D - T) * vt - 2)}px;left:calc(${R ? 0 : M * P}% + 2px);width:calc(${R ? 100 : P}% - 4px)"
+                  style="--c:${E.color};top:${T * wt}px;height:${Math.max(18, (D - T) * wt - 2)}px;left:calc(${R ? 0 : M * P}% + 2px);width:calc(${R ? 100 : P}% - 4px)"
                   @click=${(F) => (F.stopPropagation(), !this._dragged && this._select(z))}
                   @pointerdown=${(F) => this._dragDown(z, "move", F)}
                   @pointermove=${this._dragMove}
@@ -37624,7 +37630,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
                       ></span>` : b}
                 </button>`;
       })}
-              ${rt(_, d) ? u`<i class="now" style="top:${(d.getTime() - A) / 36e5 * vt}px"></i>` : b}
+              ${lt(_, d) ? u`<i class="now" style="top:${(d.getTime() - A) / 36e5 * wt}px"></i>` : b}
             </div>`;
     })}
         </div>
@@ -37632,7 +37638,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   }
   /** an event: when, which calendar, where, what */
   _sheet(e, t) {
-    const a = it(this._hass), i = this._cals[e.cal], n = (h) => ss(new Intl.DateTimeFormat(t, { weekday: "long", day: "numeric", month: "long", year: h.getFullYear() === (/* @__PURE__ */ new Date()).getFullYear() ? void 0 : "numeric" }).format(h)), o = (h) => new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: a }).format(h), r = Qe(e.end, -1), l = e.allDay ? rt(e.start, r) || e.end <= e.start ? `${n(e.start)} · ${v("all day")}` : `${n(e.start)} – ${n(r)}` : rt(e.start, e.end) ? `${n(e.start)} · ${o(e.start)} – ${o(e.end)}` : `${n(e.start)} ${o(e.start)} – ${n(e.end)} ${o(e.end)}`, c = ce(Ot(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet"), d = this._w < 720;
+    const a = it(this._hass), i = this._cals[e.cal], n = (h) => ss(new Intl.DateTimeFormat(t, { weekday: "long", day: "numeric", month: "long", year: h.getFullYear() === (/* @__PURE__ */ new Date()).getFullYear() ? void 0 : "numeric" }).format(h)), o = (h) => new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: a }).format(h), r = Qe(e.end, -1), l = e.allDay ? lt(e.start, r) || e.end <= e.start ? `${n(e.start)} · ${v("all day")}` : `${n(e.start)} – ${n(r)}` : lt(e.start, e.end) ? `${n(e.start)} · ${o(e.start)} – ${o(e.end)}` : `${n(e.start)} ${o(e.start)} – ${n(e.end)} ${o(e.end)}`, c = ce(Ot(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet"), d = this._w < 720;
     return u`<div class="detail ${d ? "dock" : "popwrap"}">
       <div class="sheet ${d ? "" : "pop"} ${c?.cls ?? ""}" style="--c:${i.color};${c?.style ?? ""}${d ? "" : ";visibility:hidden"}" @click=${(h) => h.stopPropagation()}>
         <button class="x" title=${v("Close")} @click=${() => this._dismiss()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
@@ -37676,7 +37682,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
       <div class="mgrid">
         ${h.map((g) => u`<span class="mwd">${g}</span>`)}
         ${Array.from({ length: c }, (g, f) => Qe(r, f)).map(
-      (g) => u`<button class="mday ${g.getMonth() !== o.getMonth() ? "other" : ""} ${rt(g, n) ? "on" : ""} ${rt(g, d) ? "today" : ""}" @click=${() => m(g)}>
+      (g) => u`<button class="mday ${g.getMonth() !== o.getMonth() ? "other" : ""} ${lt(g, n) ? "on" : ""} ${lt(g, d) ? "today" : ""}" @click=${() => m(g)}>
               ${g.getDate()}
             </button>`
     )}
@@ -37686,7 +37692,7 @@ const Yf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   /** a new event, or one changed – as Apple's: Cancel, the title and Add on top; the name and the
    *  place; when; repeat and calendar; notes. Every field a pill. */
   _formSheet(e, t) {
-    const a = this._cals.filter((y) => this._can(y.entity, md) || y.entity === e.cal), i = this._cals.find((y) => y.entity === e.cal)?.color ?? "#888", n = ce(Ot(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet"), o = gd.some(([y]) => y === e.rrule) ? gd : [...gd, [e.rrule, v("As set in the calendar")]], r = !!e.ev?.recurrenceId, l = (y) => y.target.value, c = it(this._hass), d = new Intl.DateTimeFormat(t, { weekday: "short", day: "numeric", month: "short" }), h = new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: c }), p = (y) => (I("selection"), this._set({ open: e.open === y ? void 0 : y, mon: void 0 })), m = (y) => u`<button class="pill date ${e.open === y ? "open" : ""}" @click=${() => p(y)}>${ss(d.format(At(e[y])))}</button>`, g = (y) => u`<button class="pill time ${e.open === y ? "open" : ""}" @click=${() => p(y)}>${h.format(/* @__PURE__ */ new Date(`2000-01-01T${e[y]}`))}</button>`, f = (y) => e.open === `${y}d` ? this._miniMonth(e, `${y}d`, t) : e.open === `${y}t` ? u`<div class="wheels-row">
+    const a = this._cals.filter((y) => this._can(y.entity, fd) || y.entity === e.cal), i = this._cals.find((y) => y.entity === e.cal)?.color ?? "#888", n = ce(Ot(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet"), o = bd.some(([y]) => y === e.rrule) ? bd : [...bd, [e.rrule, v("As set in the calendar")]], r = !!e.ev?.recurrenceId, l = (y) => y.target.value, c = it(this._hass), d = new Intl.DateTimeFormat(t, { weekday: "short", day: "numeric", month: "short" }), h = new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: c }), p = (y) => (I("selection"), this._set({ open: e.open === y ? void 0 : y, mon: void 0 })), m = (y) => u`<button class="pill date ${e.open === y ? "open" : ""}" @click=${() => p(y)}>${ss(d.format(At(e[y])))}</button>`, g = (y) => u`<button class="pill time ${e.open === y ? "open" : ""}" @click=${() => p(y)}>${h.format(/* @__PURE__ */ new Date(`2000-01-01T${e[y]}`))}</button>`, f = (y) => e.open === `${y}d` ? this._miniMonth(e, `${y}d`, t) : e.open === `${y}t` ? u`<div class="wheels-row">
               <glass-time-wheels
                 .hours=${Number(e[`${y}t`].slice(0, 2))}
                 .minutes=${Number(e[`${y}t`].slice(3, 5))}
@@ -38423,7 +38429,7 @@ Ya.properties = {
       .tgrid {
         display: grid;
         position: relative;
-        background-image: repeating-linear-gradient(to bottom, var(--cv-line) 0 1px, transparent 1px ${vt}px);
+        background-image: repeating-linear-gradient(to bottom, var(--cv-line) 0 1px, transparent 1px ${wt}px);
       }
       .hours {
         position: relative;
@@ -39490,10 +39496,10 @@ me("glass-calendar", Lp, {
   name: "Glass – calendar",
   description: "Upcoming events from HA calendars, grouped by day."
 });
-const Nl = (s) => !!s && s !== "none";
-function fd(s, e, t) {
-  const a = s ?? (Nl(e) ? t : void 0);
-  return a ? { cls: `mat mat-${a}`, style: Nl(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
+const Bl = (s) => !!s && s !== "none";
+function _d(s, e, t) {
+  const a = s ?? (Bl(e) ? t : void 0);
+  return a ? { cls: `mat mat-${a}`, style: Bl(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
 const a0 = {
   satellite: "Clouds",
@@ -39508,9 +39514,9 @@ const a0 = {
   // heavy (orange / red)
   [150, 70, 220, 0.9]
   // extreme (violet / blue)
-], Nn = /* @__PURE__ */ new Map();
+], On = /* @__PURE__ */ new Map();
 function l$(s) {
-  let e = Nn.get(s);
+  let e = On.get(s);
   if (e) return e;
   if (e = new Promise((t, a) => {
     const i = new Image();
@@ -39528,23 +39534,23 @@ function l$(s) {
       }
       o.putImageData(r, 0, 0), n.toBlob((c) => c ? t(URL.createObjectURL(c)) : a(new Error("blob")), "image/png");
     }, i.src = s;
-  }), Nn.set(s, e), Nn.size > 60) {
-    const [t, a] = Nn.entries().next().value;
-    Nn.delete(t), a.then((i) => URL.revokeObjectURL(i)).catch(() => {
+  }), On.set(s, e), On.size > 60) {
+    const [t, a] = On.entries().next().value;
+    On.delete(t), a.then((i) => URL.revokeObjectURL(i)).catch(() => {
     });
   }
   return e;
 }
-const ns = 600, c$ = (s) => Array.from({ length: s }, () => !0), d$ = 600 * 1e3, h$ = 6378137, On = 2 * Math.PI * h$;
-let Bn, bd;
+const ns = 600, c$ = (s) => Array.from({ length: s }, () => !0), d$ = 600 * 1e3, h$ = 6378137, Bn = 2 * Math.PI * h$;
+let jn, yd;
 function p$() {
-  return Bn && Date.now() - Bn.at < 300 * 1e3 ? Promise.resolve(Bn) : (bd ??= fetch("https://api.rainviewer.com/public/weather-maps.json").then((s) => s.json()).then((s) => Bn = { at: Date.now(), host: s.host, frames: (s.radar?.past ?? []).map((e) => ({ time: e.time, path: e.path })) }).catch(() => Bn).finally(() => bd = void 0), bd);
+  return jn && Date.now() - jn.at < 300 * 1e3 ? Promise.resolve(jn) : (yd ??= fetch("https://api.rainviewer.com/public/weather-maps.json").then((s) => s.json()).then((s) => jn = { at: Date.now(), host: s.host, frames: (s.radar?.past ?? []).map((e) => ({ time: e.time, path: e.path })) }).catch(() => jn).finally(() => yd = void 0), yd);
 }
 function u$(s, e, t) {
   const a = 256 * 2 ** t, i = Math.sin(Math.max(-85, Math.min(85, s)) * Math.PI / 180);
   return { x: (e + 180) / 360 * a, y: (0.5 - Math.log((1 + i) / (1 - i)) / (4 * Math.PI)) * a, size: a };
 }
-function _d(s, e, t, a, i, n, o) {
+function vd(s, e, t, a, i, n, o) {
   const r = 2 ** (t - a), l = 2 ** a, c = s / r - i / 2 / r, d = e / r - n / 2 / r, h = [];
   for (let p = Math.floor(d / 256); p <= Math.floor((d + n / r) / 256); p++)
     if (!(p < 0 || p >= l))
@@ -39568,10 +39574,10 @@ const m$ = [
   [0.82, [58, 72, 104, 0.68]],
   [0.94, [92, 70, 150, 0.72]],
   [1, [110, 60, 170, 0.78]]
-], jn = /* @__PURE__ */ new Map(), i0 = /* @__PURE__ */ new Map();
+], qn = /* @__PURE__ */ new Map(), i0 = /* @__PURE__ */ new Map();
 function f$(s, e) {
   const t = e ? g$ : m$, a = `${e ? "l" : "d"}|${s}`;
-  let i = jn.get(a);
+  let i = qn.get(a);
   if (i) return i;
   if (i = new Promise((n, o) => {
     const r = new Image();
@@ -39606,14 +39612,14 @@ function f$(s, e) {
       }
       c.putImageData(d, 0, 0), l.toBlob((A) => A ? n(URL.createObjectURL(A)) : o(new Error("blob")), "image/png");
     }, r.src = s;
-  }), jn.set(a, i), jn.size > 40) {
-    const [n, o] = jn.entries().next().value;
-    jn.delete(n), o.then((r) => URL.revokeObjectURL(r)).catch(() => {
+  }), qn.set(a, i), qn.size > 40) {
+    const [n, o] = qn.entries().next().value;
+    qn.delete(n), o.then((r) => URL.revokeObjectURL(r)).catch(() => {
     });
   }
   return i;
 }
-const $o = class $o extends J {
+const So = class So extends J {
   constructor() {
     super(), this._dragged = !1, this._touches = /* @__PURE__ */ new Map(), this._wheelAt = 0, this._host = "", this._hold = 0, this._prev = -1, this._ready = [], this._composeSoon = () => {
       this._composeRaf === void 0 && (this._composeRaf = requestAnimationFrame(() => {
@@ -39812,7 +39818,7 @@ const $o = class $o extends J {
   }
   /** WMS box of the current view: bbox in EPSG:3857 and the picture size. */
   _box(e, t, a) {
-    const i = this._w, n = this._h, o = On / a, r = e / a * On - On / 2, l = On / 2 - t / a * On, c = Math.min(1.5, window.devicePixelRatio || 1), d = Math.min(1280, Math.round(i * c)), h = Math.min(1280, Math.round(n * c));
+    const i = this._w, n = this._h, o = Bn / a, r = e / a * Bn - Bn / 2, l = Bn / 2 - t / a * Bn, c = Math.min(1.5, window.devicePixelRatio || 1), d = Math.min(1280, Math.round(i * c)), h = Math.min(1280, Math.round(n * c));
     return `&bbox=${[r - i / 2 * o, l - n / 2 * o, r + i / 2 * o, l + n / 2 * o].map((m) => m.toFixed(0)).join(",")}&width=${d}&height=${h}`;
   }
   _satUrl(e, t, a, i) {
@@ -39841,12 +39847,12 @@ const $o = class $o extends J {
     this._ready = c$(this._frames.length);
     const g = Aa(e, this);
     this.toggleAttribute("light", !g && this._style !== "satellite");
-    const f = Math.min(i, 7), _ = Number(a.radar_color ?? 2) || 0, y = (F) => (U, Y, K) => `https://server.arcgisonline.com/ArcGIS/rest/services/${F}/MapServer/tile/${K}/${Y}/${U}`, k = (F) => (U, Y, K) => `https://basemaps.cartocdn.com/${F}/${K}/${U}/${Y}.png`, S = a.map_provider ?? "esri", A = S === "carto" ? k(g ? "dark_nolabels" : "light_nolabels") : S === "osm" ? (F, U, Y) => `https://tile.openstreetmap.org/${Y}/${F}/${U}.png` : y(g ? "Canvas/World_Dark_Gray_Base" : "Canvas/World_Light_Gray_Base"), w = h ? y("Reference/World_Boundaries_and_Places") : S === "carto" ? k(g ? "dark_only_labels" : "light_only_labels") : S === "osm" ? void 0 : y(g ? "Canvas/World_Dark_Gray_Reference" : "Canvas/World_Light_Gray_Reference"), $ = fd(a.controls_glass, a.controls_color, "liquid"), z = fd(a.play_glass, a.play_color, "liquid"), M = fd(a.tab_glass, a.tab_color, "liquid"), T = (F, U) => F.map(
+    const f = Math.min(i, 7), _ = Number(a.radar_color ?? 2) || 0, y = (F) => (U, Y, K) => `https://server.arcgisonline.com/ArcGIS/rest/services/${F}/MapServer/tile/${K}/${Y}/${U}`, k = (F) => (U, Y, K) => `https://basemaps.cartocdn.com/${F}/${K}/${U}/${Y}.png`, S = a.map_provider ?? "esri", A = S === "carto" ? k(g ? "dark_nolabels" : "light_nolabels") : S === "osm" ? (F, U, Y) => `https://tile.openstreetmap.org/${Y}/${F}/${U}.png` : y(g ? "Canvas/World_Dark_Gray_Base" : "Canvas/World_Light_Gray_Base"), w = h ? y("Reference/World_Boundaries_and_Places") : S === "carto" ? k(g ? "dark_only_labels" : "light_only_labels") : S === "osm" ? void 0 : y(g ? "Canvas/World_Dark_Gray_Reference" : "Canvas/World_Light_Gray_Reference"), $ = _d(a.controls_glass, a.controls_color, "liquid"), z = _d(a.play_glass, a.play_color, "liquid"), M = _d(a.tab_glass, a.tab_color, "liquid"), T = (F, U) => F.map(
       (Y) => u`<img class=${U} crossorigin="anonymous" src=${Y.url} style="left:${Y.left}px;top:${Y.top}px;width:${Y.size}px;height:${Y.size}px" alt="" draggable="false" @load=${this._composeSoon} />`
     ), D = this._frames, E = D[this._idx], P = it(e), R = (F) => new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: P }).format(new Date(F * 1e3)), N = E ? Math.round((Date.now() / 1e3 - E.time) / 60) : 0, W = Math.max(1, Math.round(-N / 60)), te = E?.fc ? v("forecast in {n} h", { n: W }) : N < 5 ? v("now") : v("{n} min ago", { n: N });
     return u`<canvas class="glass-src" aria-hidden="true"></canvas>
       <div class="pan">
-      ${h && !p ? b : u`<div class="base ${S}">${T(_d(l.x, l.y, i, i, c, d, A), "t")}</div>`}
+      ${h && !p ? b : u`<div class="base ${S}">${T(vd(l.x, l.y, i, i, c, d, A), "t")}</div>`}
       ${D.map(
       (F, U) => u`<div class="frame-layer ${U === this._idx ? "on" : U === this._prev ? "prev" : ""}">
           ${h ? p ? (() => {
@@ -39866,7 +39872,7 @@ const $o = class $o extends J {
               />` : b}
           ${a.radar !== !1 && F.path ? u`<div class="radar" style="opacity:${a.radar_opacity ?? 0.85}">
                 ${T(
-        _d(l.x, l.y, i, f, c, d, (Y, K, ne) => `${this._host}${F.path}/256/${ne}/${Y}/${K}/${_}/1_1.png`),
+        vd(l.x, l.y, i, f, c, d, (Y, K, ne) => `${this._host}${F.path}/256/${ne}/${Y}/${K}/${_}/1_1.png`),
         "t"
       )}
               </div>` : b}
@@ -39876,15 +39882,15 @@ const $o = class $o extends J {
       const F = `url("https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:3857&format=image/png&transparent=true&layers=osmgray:ne_10m_admin_0_boundary_lines_land${this._box(l.x, l.y, l.size)}")`;
       return u`<div class="borders" style="-webkit-mask-image:${F};mask-image:${F}"></div>`;
     })()}
-      ${a.labels === !1 || !w ? b : u`<div class="labels">${T(_d(l.x, l.y, i, Math.min(i, 13), c, d, w), "t")}</div>`}
-      ${a.marker === !1 ? b : u`<i class="marker" style="${Nl(a.marker_color) ? `--mk:${Z(a.marker_color)};` : ""}left:${c / 2 + (n.x - o.x) * r}px;top:${d / 2 + (n.y - o.y) * r}px"></i>`}
+      ${a.labels === !1 || !w ? b : u`<div class="labels">${T(vd(l.x, l.y, i, Math.min(i, 13), c, d, w), "t")}</div>`}
+      ${a.marker === !1 ? b : u`<i class="marker" style="${Bl(a.marker_color) ? `--mk:${Z(a.marker_color)};` : ""}left:${c / 2 + (n.x - o.x) * r}px;top:${d / 2 + (n.y - o.y) * r}px"></i>`}
       </div>
       <div class="zoom ${$.cls}" style=${$.style} @click=${(F) => F.stopPropagation()}>
         <button @click=${() => this._setZoom(1)} ?disabled=${i >= 10} aria-label="zoom in"><ha-icon icon="mdi:plus"></ha-icon></button>
         <button @click=${() => this._setZoom(-1)} ?disabled=${i <= 4} aria-label="zoom out"><ha-icon icon="mdi:minus"></ha-icon></button>
         ${this._view ? u`<button @click=${() => this._recenter()} aria-label="home"><ha-icon icon="mdi:crosshairs-gps"></ha-icon></button>` : b}
       </div>
-      ${D.length ? u`<div class="bar ${$.cls}" style="${$.style};${Nl(a.timeline_color) ? `--tl:${Z(a.timeline_color)}` : ""}" @click=${(F) => F.stopPropagation()}>
+      ${D.length ? u`<div class="bar ${$.cls}" style="${$.style};${Bl(a.timeline_color) ? `--tl:${Z(a.timeline_color)}` : ""}" @click=${(F) => F.stopPropagation()}>
             <button class="play ${z.cls}" style=${z.style} @click=${this._toggle} aria-label=${this._playing ? "pause" : "play"}>
               <ha-icon icon=${this._playing ? "mdi:pause" : "mdi:play"}></ha-icon>
             </button>
@@ -39906,7 +39912,7 @@ const $o = class $o extends J {
     `;
   }
 };
-$o.parts = jy, $o.properties = {
+So.parts = jy, So.properties = {
   ...J.properties,
   _frames: { state: !0 },
   _idx: { state: !0 },
@@ -39917,7 +39923,7 @@ $o.parts = jy, $o.properties = {
   _style: { state: !0 },
   _zoom: { state: !0 },
   _view: { state: !0 }
-}, $o.styles = [
+}, So.styles = [
   J.styles,
   Oe,
   se`
@@ -40292,7 +40298,7 @@ $o.parts = jy, $o.properties = {
   // after the card's own rules: a picked material replaces the default glass
   ze
 ];
-let Rp = $o;
+let Rp = So;
 me("glass-radar", Rp, {
   name: "Glass – radar",
   description: "Satellite clouds and precipitation radar, animated over the last hour."
@@ -40311,7 +40317,7 @@ const b$ = [
   ["#22252c", "#55534d"],
   ["#262220", "#5c4f42"],
   ["#241c18", "#57463a"]
-], y$ = [1, 0.9, 0.7, 0.45, 0.3, 0.18], v$ = [0, 0.18, 0.36, 0.55, 0.72, 0.85], yd = ["#fff4c2", "#fff0bd", "#ffe3a8", "#ffcf8f", "#ffb877", "#ff9f66"], w$ = [
+], y$ = [1, 0.9, 0.7, 0.45, 0.3, 0.18], v$ = [0, 0.18, 0.36, 0.55, 0.72, 0.85], wd = ["#fff4c2", "#fff0bd", "#ffe3a8", "#ffcf8f", "#ffb877", "#ff9f66"], w$ = [
   ["M0 92 C30 78 55 80 80 88 C105 96 130 74 160 76 C180 78 192 84 200 86 V140 H0Z", "#a9c1df", "#2f4268"],
   ["M0 104 C25 94 50 92 78 100 C104 108 128 92 152 94 C172 96 188 102 200 100 V140 H0Z", "#86a6cf", "#27375a"],
   ["M0 118 C30 108 60 110 92 116 C122 122 150 108 176 110 C188 111 196 114 200 115 V140 H0Z", "#6489ba", "#1e2c4a"]
@@ -40321,7 +40327,7 @@ const b$ = [
       <ellipse cx="9" cy="-4" rx="9" ry="7"></ellipse>
       <ellipse cx="-8" cy="-2" rx="7" ry="5"></ellipse>
     </g>
-  </g>`, vd = (s, e, t) => G`<g class="bird" style="--d:${t}s" transform="translate(${s} ${e})">
+  </g>`, kd = (s, e, t) => G`<g class="bird" style="--d:${t}s" transform="translate(${s} ${e})">
     <path class="wing" d="M-3 0 Q-1.5 -1.6 0 0 Q1.5 -1.6 3 0"></path>
   </g>`, k$ = [
   { houses: 0, day: "#ffffff", night: "#9aa3b5", op: 0, k: 1 },
@@ -40363,8 +40369,8 @@ function A$(s, e) {
         <stop offset="1" stop-color=${i}></stop>
       </linearGradient>
       <radialGradient id="as-glow">
-        <stop offset="0" stop-color=${e ? "#f4f1e0" : yd[t]} stop-opacity="0.9"></stop>
-        <stop offset="1" stop-color=${e ? "#f4f1e0" : yd[t]} stop-opacity="0"></stop>
+        <stop offset="0" stop-color=${e ? "#f4f1e0" : wd[t]} stop-opacity="0.9"></stop>
+        <stop offset="1" stop-color=${e ? "#f4f1e0" : wd[t]} stop-opacity="0"></stop>
       </radialGradient>
       <linearGradient id="as-haze" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color=${o} stop-opacity="0"></stop>
@@ -40400,12 +40406,12 @@ function A$(s, e) {
               <circle cx="150" cy="36" r="8" fill="#fff"></circle>
               <circle cx="153.5" cy="33" r="7.5" fill="#000"></circle>
             </mask>
-            <circle cx="150" cy="36" r="8" fill="#f2eedd" mask="url(#as-crescent)"></circle>` : G`<circle cx="150" cy="36" r="10" fill=${yd[t]}></circle>`}
+            <circle cx="150" cy="36" r="8" fill="#f2eedd" mask="url(#as-crescent)"></circle>` : G`<circle cx="150" cy="36" r="10" fill=${wd[t]}></circle>`}
     </g>
     <g class="clouds" fill=${e ? "#55627d" : t >= 3 ? "#cfc6b4" : "#ffffff"} style="opacity:${e ? 0.45 : 0.85 - t * 0.08}">
       ${xr(30, 1, 90, 0.25)}${xr(22, 0.8, 110, 0.75)}${xr(48, 0.7, 70, 0.55)}${xr(40, 0.6, 80, 0.05)}
     </g>
-    ${t <= 1 && !e ? G`<g class="birds">${vd(30, 54, 0)}${vd(38, 50, 0.3)}${vd(25, 47, 0.6)}</g>` : null}
+    ${t <= 1 && !e ? G`<g class="birds">${kd(30, 54, 0)}${kd(38, 50, 0.3)}${kd(25, 47, 0.6)}</g>` : null}
     ${w$.map(
     ([l, c, d], h) => G`
         <path d=${l} fill=${e ? d : c}></path>
@@ -40605,7 +40611,7 @@ function E$(s) {
   if (e === "pm25" || /pm_?2[._]?5|pm25/i.test(s.entity_id)) return C$;
   if (e === "pm10" || /pm_?10/i.test(s.entity_id)) return P$;
 }
-const Bv = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"], jv = (s) => !!s && (s.attributes.device_class === "volatile_organic_compounds_parts" || s.attributes.unit_of_measurement === "ppb" && /voc|volatile/i.test(s.entity_id)), Uo = (s) => !!s && (s.attributes.device_class === "carbon_dioxide" || s.attributes.unit_of_measurement === "ppm" && /co2|carbon_dioxide/i.test(s.entity_id)), fo = [
+const Bv = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"], jv = (s) => !!s && (s.attributes.device_class === "volatile_organic_compounds_parts" || s.attributes.unit_of_measurement === "ppb" && /voc|volatile/i.test(s.entity_id)), Vo = (s) => !!s && (s.attributes.device_class === "carbon_dioxide" || s.attributes.unit_of_measurement === "ppm" && /co2|carbon_dioxide/i.test(s.entity_id)), bo = [
   [/pm_?2[._]?5|pm25/i, "PM2.5"],
   [/pm_?10/i, "PM10"],
   [/pm_?1(?!\d)/i, "PM1"],
@@ -40620,8 +40626,8 @@ const Bv = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"], jv = (s) => 
 function qv(s, e) {
   const t = parseFloat(s?.state ?? "");
   if (!s || Number.isNaN(t)) return;
-  const a = Uo(s), i = E$(s);
-  if (!(a || !!i || e !== void 0 || s.attributes.device_class === "aqi" || fo.some(([d]) => d.test(s.entity_id)))) return;
+  const a = Vo(s), i = E$(s);
+  if (!(a || !!i || e !== void 0 || s.attributes.device_class === "aqi" || bo.some(([d]) => d.test(s.entity_id)))) return;
   const o = km(e, a ? Nv : jv(s) ? Ov : i), r = o.findIndex((d) => t <= d), l = a ? 400 : 0, c = o[3] * 1.25;
   return { i: r < 0 ? 5 : r, frac: Math.min(1, Math.max(0.03, (t - l) / (c - l))) };
 }
@@ -40654,7 +40660,7 @@ const Xs = [
   os("1754373218499-8d48334e1303"),
   os("1755577540905-f62e5b55022a"),
   os("1761509418231-15bf0145b2a6")
-], Wv = ["co2.fresh", "co2.good", "co2.stale", "co2.poor", "co2.verypoor", "co2.hazard"], wd = (s, e) => {
+], Wv = ["co2.fresh", "co2.good", "co2.stale", "co2.poor", "co2.verypoor", "co2.hazard"], xd = (s, e) => {
   const t = km(e).findIndex((a) => s <= a);
   return Xs[t < 0 ? Xs.length - 1 : t];
 }, Es = class Es extends J {
@@ -40710,7 +40716,7 @@ const Xs = [
       optical: !0
     }, h = Zt(t, "var(--glass-accent, #5fb3a6)")?.match(/[\d.]+/g)?.slice(0, 3);
     h && (t.style.setProperty("--glass-panel-tint", h.join(", ")), t.style.setProperty("--glass-panel-tint-a", a ? "0.1" : "0.22")), t.style.width = `${Math.ceil(fs(o, d))}px`;
-    const p = ch(o, d, t.offsetWidth, t.offsetHeight);
+    const p = hh(o, d, t.offsetWidth, t.offsetHeight);
     p && (Gr(t, Hr(p, `${o}|${p.w}x${p.h}|${d.family}|${d.size}|${a}`)), this._numGlass.refresh());
   }
   /** The scale under the bar: clean green → the worst red, bright as far as the air is, faint after. */
@@ -40756,8 +40762,8 @@ const Xs = [
     const e = this._hass, t = this._config;
     if (!e || !t) return [];
     const a = e.entities, i = a?.[t.entity]?.device_id, n = t.entity.replace(/_[^_]+$/, ""), o = Object.keys(e.states).filter(
-      (l) => l !== t.entity && l.startsWith("sensor.") && (i ? a?.[l]?.device_id === i : l.startsWith(n)) && !Number.isNaN(parseFloat(e.states[l].state)) && fo.some(([c]) => c.test(l))
-    ), r = (l) => fo.findIndex(([c]) => c.test(l));
+      (l) => l !== t.entity && l.startsWith("sensor.") && (i ? a?.[l]?.device_id === i : l.startsWith(n)) && !Number.isNaN(parseFloat(e.states[l].state)) && bo.some(([c]) => c.test(l))
+    ), r = (l) => bo.findIndex(([c]) => c.test(l));
     return o.sort((l, c) => r(l) - r(c)).map((l) => ({ entity: l }));
   }
   /** Re-evaluate auto-discovered pollutants once the registry is there. */
@@ -40768,7 +40774,7 @@ const Xs = [
     }
   }
   _meta(e, t) {
-    const a = fo.find(([o]) => o.test(e.entity) || o.test(t?.attributes.friendly_name ?? "")), i = t?.attributes.device_class, n = i === "humidity" ? v("Humidity") : i === "temperature" ? v("Temperature") : void 0;
+    const a = bo.find(([o]) => o.test(e.entity) || o.test(t?.attributes.friendly_name ?? "")), i = t?.attributes.device_class, n = i === "humidity" ? v("Humidity") : i === "temperature" ? v("Temperature") : void 0;
     return { name: e.name ?? a?.[1] ?? n ?? t?.attributes.friendly_name ?? e.entity };
   }
   render() {
@@ -40776,7 +40782,7 @@ const Xs = [
     if (!e || !t) return b;
     const a = t.states[e.entity];
     if (!a) return u`<div class="frame surface"><div class="missing">${e.entity}?</div></div>`;
-    const i = (_) => parseFloat(t.states[_]?.state ?? ""), n = (_) => (Math.round(_ * 10) / 10).toLocaleString(Ee()), o = i(e.entity), r = !Number.isNaN(o), l = wd(r ? o : 0, e.limits), c = r ? Xs.indexOf(l) : 0, d = e.image ?? e.images?.[c] ?? L$[c], h = (_) => Z(e.level_colors?.[Xs.indexOf(_)]) ?? _.color, p = (_, y, k) => {
+    const i = (_) => parseFloat(t.states[_]?.state ?? ""), n = (_) => (Math.round(_ * 10) / 10).toLocaleString(Ee()), o = i(e.entity), r = !Number.isNaN(o), l = xd(r ? o : 0, e.limits), c = r ? Xs.indexOf(l) : 0, d = e.image ?? e.images?.[c] ?? L$[c], h = (_) => Z(e.level_colors?.[Xs.indexOf(_)]) ?? _.color, p = (_, y, k) => {
       const S = _ ?? (y && y !== "none" ? k : void 0);
       return S ? { cls: `mat mat-${S}`, style: pe(y && y !== "none" ? y : void 0) } : { cls: "", style: "" };
     }, m = p(e.hero_glass, e.hero_color, "frosted"), g = p(e.tiles_glass, e.tiles_color, "liquid"), f = `lv-${e.level_style ?? "dot"}`;
@@ -40798,7 +40804,7 @@ const Xs = [
         </div>
         <div class="small">
           ${this._pollutants().map((_) => {
-      const y = i(_.entity), k = !Number.isNaN(y), S = wd(k ? y : 0, _.limits);
+      const y = i(_.entity), k = !Number.isNaN(y), S = xd(k ? y : 0, _.limits);
       return u`<div class="tile ${g.cls} ${k ? f : ""}" style="--c:${k ? h(S) : "#8e8e93"};${g.style}">
               <span class="label">${this._meta(_, t.states[_.entity]).name}</span>
               <span class="val">${k ? n(y) : "–"}</span>
@@ -40817,10 +40823,10 @@ const Xs = [
    */
   _radial(e, t, a, i) {
     const n = this._config, o = this._hass, r = (k) => (Math.round(k * 10) / 10).toLocaleString(Ee()), l = this._pollutants().slice(0, 6).map((k) => {
-      const S = o.states[k.entity], A = parseFloat(S?.state ?? ""), w = !Number.isNaN(A), $ = km(k.limits, Uo(S) ? Nv : jv(S) ? Ov : void 0), z = wd(w ? A : 0, $), M = $[1];
+      const S = o.states[k.entity], A = parseFloat(S?.state ?? ""), w = !Number.isNaN(A), $ = km(k.limits, Vo(S) ? Nv : jv(S) ? Ov : void 0), z = xd(w ? A : 0, $), M = $[1];
       return { name: this._meta(k, S).name, x: A, has: w, frac: w ? Math.min(1, Math.max(0.02, A / M)) : 0, color: w ? i(z) : "#8e8e93", word: w ? v(z.en) : "" };
     }), c = Math.max(1, l.length), d = 66, h = c > 4 ? 3 : 4, p = Math.min(14, (d - h * (c - 1)) / c), m = 98 - p / 2, g = this._grown || !pt(this) || n.animate_rings === !1, f = 75, _ = (k) => m - k * (p + h), y = !n.number_glass || n.number_glass === "liquid-gl" || n.number_glass === "dark-liquid-gl";
-    return u`<div class="frame surface radial" style="--c:${t ? i(a) : "#8e8e93"};--mode:${Do(void 0, "#2e9bd6")}" @click=${this._openDetails}>
+    return u`<div class="frame surface radial" style="--c:${t ? i(a) : "#8e8e93"};--mode:${Eo(void 0, "#2e9bd6")}" @click=${this._openDetails}>
       <i class="dtint" aria-hidden="true"></i>
       ${y ? this._under.canvas : b}
       <div class="rhead">
@@ -40860,7 +40866,7 @@ const Xs = [
    *  a liquid glass bar that fills (green → the level's colour) as the air gets worse, the value on
    *  it; its round button opens the rest in the side panel. Nothing more on the card. */
   _bar(e, t, a, i) {
-    const n = this._config, o = Uo(e), r = Es.levelOf(e, n.limits) ?? { i: 0, frac: 0.03 }, l = Xs[r.i], c = v(a ? o ? Wv[r.i] : l.en : "Unavailable"), d = e.attributes.unit_of_measurement ?? "", h = ce(Te(n.bar_glass ?? "liquid-gl", n.bar_color), n, "bar"), p = a ? Math.round(r.frac * 1e3) / 10 : 0, m = n.icon ?? (o ? "mdi:molecule-co2" : "mdi:air-filter");
+    const n = this._config, o = Vo(e), r = Es.levelOf(e, n.limits) ?? { i: 0, frac: 0.03 }, l = Xs[r.i], c = v(a ? o ? Wv[r.i] : l.en : "Unavailable"), d = e.attributes.unit_of_measurement ?? "", h = ce(Te(n.bar_glass ?? "liquid-gl", n.bar_color), n, "bar"), p = a ? Math.round(r.frac * 1e3) / 10 : 0, m = n.icon ?? (o ? "mdi:molecule-co2" : "mdi:air-filter");
     return u`<div class="frame surface barcard" style="--c:${a ? i(l) : "#8e8e93"}" @click=${this._openDetails}>
       ${this._under.canvas}
       <div class="bhead">
@@ -41522,8 +41528,8 @@ Es.sidebarCapable = !0, Es.parts = By, Es.styles = [
   // after the card's own rules: a picked material replaces the default glass
   ze
 ];
-let Ol = Es;
-const ec = class ec extends Xe {
+let jl = Es;
+const ac = class ac extends Xe {
   constructor() {
     super(), this.items = [];
   }
@@ -41532,7 +41538,7 @@ const ec = class ec extends Xe {
     return e ? u`${this.items.map((t) => {
       const a = e.states[t.entity];
       if (!a) return b;
-      const i = parseFloat(a.state), n = a.attributes.unit_of_measurement ?? "", o = Ol.levelOf(a, t.limits), r = o ? Xs[o.i] : void 0, l = fo.find(([p]) => p.test(t.entity)), c = a.attributes.device_class, d = t.name ?? (Uo(a) ? "CO₂" : l?.[1]) ?? (c === "humidity" ? v("Humidity") : c === "temperature" ? v("Temperature") : a.attributes.friendly_name ?? t.entity), h = o ? v(Uo(a) ? Wv[o.i] : r.en) : "";
+      const i = parseFloat(a.state), n = a.attributes.unit_of_measurement ?? "", o = jl.levelOf(a, t.limits), r = o ? Xs[o.i] : void 0, l = bo.find(([p]) => p.test(t.entity)), c = a.attributes.device_class, d = t.name ?? (Vo(a) ? "CO₂" : l?.[1]) ?? (c === "humidity" ? v("Humidity") : c === "temperature" ? v("Temperature") : a.attributes.friendly_name ?? t.entity), h = o ? v(Vo(a) ? Wv[o.i] : r.en) : "";
       return u`<div class="row" style="--c:${r?.color ?? "currentColor"}">
         <div class="top">
           <span class="n">${d}</span>
@@ -41544,7 +41550,7 @@ const ec = class ec extends Xe {
     })}` : b;
   }
 };
-ec.properties = { hass: { attribute: !1 }, items: { attribute: !1 } }, ec.styles = se`
+ac.properties = { hass: { attribute: !1 }, items: { attribute: !1 } }, ac.styles = se`
     :host {
       display: flex;
       flex-direction: column;
@@ -41598,9 +41604,9 @@ ec.properties = { hass: { attribute: !1 }, items: { attribute: !1 } }, ec.styles
       background: linear-gradient(90deg, #34c759, var(--c));
     }
   `;
-let Np = ec;
+let Np = ac;
 customElements.get("glass-air-details") || customElements.define("glass-air-details", Np);
-me("glass-air-quality", Ol, {
+me("glass-air-quality", jl, {
   name: "Glass – air quality",
   description: "Air quality index with a gauge, its meaning and every pollutant on the same scale."
 });
@@ -41609,7 +41615,7 @@ const R$ = 96, N$ = [
   [/pm_?10/i, "PM10"],
   [/carbon_?dioxide|co2/i, "CO₂"],
   [/volatile|\bvoc\b|_voc/i, "VOC"]
-], tc = class tc extends J {
+], ic = class ic extends J {
   constructor() {
     super(), this._list = [], this._sel = 0, this._series = {}, this._fetchedAt = 0, this._loading = !1, this._under = new Ea(), this._painted = "", this._leave = () => {
       this._hover = void 0, this.requestUpdate();
@@ -41639,7 +41645,7 @@ const R$ = 96, N$ = [
   /** History once, then again every ten minutes; live states are added in between. */
   _ensureHistory() {
     const e = this._hass;
-    !e || !this._config || this._loading || Date.now() - this._fetchedAt < 600 * 1e3 || (this._loading = !0, xc(
+    !e || !this._config || this._loading || Date.now() - this._fetchedAt < 600 * 1e3 || (this._loading = !0, Sc(
       e,
       this._list.map((t) => t.entity),
       this._config.hours ?? 24
@@ -41651,7 +41657,7 @@ const R$ = 96, N$ = [
     for (const t of this._list) {
       const a = e.states[t.entity], i = this._series[t.entity];
       if (!a || !i) continue;
-      const n = Fo(a.state), o = Date.parse(a.last_updated);
+      const n = Ho(a.state), o = Date.parse(a.last_updated);
       !Number.isNaN(n) && (!i.length || i[i.length - 1].t < o) && i.push({ t: o, v: n });
     }
     this._ensureHistory();
@@ -41684,13 +41690,13 @@ const R$ = 96, N$ = [
   render() {
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
-    const a = ye(t), i = this._list[this._sel] ?? this._list[0], n = t.states[i.entity], o = String(n?.attributes.unit_of_measurement ?? ""), r = e.hours ?? 24, l = Date.now(), c = l - r * 3600 * 1e3, d = Math.max(0, Math.min(12, Math.round(e.smoothing ?? 1))), h = Ho(this._series[i.entity] ?? [], c, l, R$, d), p = h.filter((P) => P !== void 0);
+    const a = ye(t), i = this._list[this._sel] ?? this._list[0], n = t.states[i.entity], o = String(n?.attributes.unit_of_measurement ?? ""), r = e.hours ?? 24, l = Date.now(), c = l - r * 3600 * 1e3, d = Math.max(0, Math.min(12, Math.round(e.smoothing ?? 1))), h = Go(this._series[i.entity] ?? [], c, l, R$, d), p = h.filter((P) => P !== void 0);
     let m = 0, g = 1;
     if (p.length) {
       const P = Math.min(...p), R = Math.max(...p), N = Math.max(R - P, Math.abs(R) * 0.05, 1);
       m = P - N * 0.12, g = R + N * 0.15;
     }
-    const f = Cl(h, m, g), _ = Z(i.color) ?? Z(e.color), y = (P) => Math.abs(P) >= 100 ? 0 : 1, k = (P) => new Intl.NumberFormat(a, { maximumFractionDigits: y(P) }).format(P), S = parseFloat(n?.state ?? ""), A = 3600 * 1e3, w = this._hover !== void 0 ? Math.min(l, Math.max(c, Math.round((c + this._hover * (l - c)) / A) * A)) : void 0, $ = w !== void 0 ? (w - c) / (l - c) : void 0, z = $ !== void 0 && f ? gv(h, $) : void 0, M = (P) => new Intl.DateTimeFormat(a, { hour: "numeric", minute: "2-digit" }).format(new Date(P)), T = (P) => {
+    const f = Dl(h, m, g), _ = Z(i.color) ?? Z(e.color), y = (P) => Math.abs(P) >= 100 ? 0 : 1, k = (P) => new Intl.NumberFormat(a, { maximumFractionDigits: y(P) }).format(P), S = parseFloat(n?.state ?? ""), A = 3600 * 1e3, w = this._hover !== void 0 ? Math.min(l, Math.max(c, Math.round((c + this._hover * (l - c)) / A) * A)) : void 0, $ = w !== void 0 ? (w - c) / (l - c) : void 0, z = $ !== void 0 && f ? gv(h, $) : void 0, M = (P) => new Intl.DateTimeFormat(a, { hour: "numeric", minute: "2-digit" }).format(new Date(P)), T = (P) => {
       const R = new Date(P);
       return new Date(l).toDateString() === R.toDateString() ? M(P) : `${M(P)} ${new Intl.DateTimeFormat(a, { weekday: "short" }).format(R)}`;
     }, D = z !== void 0 ? `${k(z)}${o ? ` ${o}` : ""} · ${T(w)}` : [e.title ?? n?.attributes.friendly_name, Number.isFinite(S) ? `${k(S)}${o ? ` ${o}` : ""}` : void 0].filter(Boolean).join(" · "), E = ce(Te(e.tabs_glass, e.tabs_color), e, "tabs");
@@ -41739,7 +41745,7 @@ const R$ = 96, N$ = [
     return 4;
   }
 };
-tc.parts = Iy, tc.styles = [
+ic.parts = Iy, ic.styles = [
   J.styles,
   Oe,
   se`
@@ -41972,12 +41978,12 @@ tc.parts = Iy, tc.styles = [
     `,
   ze
 ];
-let Op = tc;
+let Op = ic;
 me("glass-graph", Op, {
   name: "Glass – graph",
   description: "A few sensors' last hours, one at a time – their names as tabs, the line in the accent colour."
 });
-const Vo = /* @__PURE__ */ new Set(), oi = /* @__PURE__ */ new Set();
+const Zo = /* @__PURE__ */ new Set(), oi = /* @__PURE__ */ new Set();
 function n0(s) {
   let e = s;
   for (; e; ) {
@@ -41990,10 +41996,10 @@ const xm = (s, e) => {
   return !!t && t === n0(e);
 };
 function O$(s) {
-  Vo.add(s);
+  Zo.add(s);
   for (const e of oi) e.owner.dispatchEvent(new CustomEvent("glass-header-change"));
   return () => {
-    Vo.delete(s);
+    Zo.delete(s);
     for (const e of oi) e.owner.dispatchEvent(new CustomEvent("glass-header-change"));
   };
 }
@@ -42005,14 +42011,14 @@ function j$(s) {
   return oi.add(s), Fv(s.owner), Iv(s.owner);
 }
 function Iv(s) {
-  return [...Vo].some((e) => e.isConnected && xm(e, s));
+  return [...Zo].some((e) => e.isConnected && xm(e, s));
 }
 function o0(s) {
   for (const e of [...oi]) e.owner === s && oi.delete(e);
-  for (const e of Vo) e.requestUpdate();
+  for (const e of Zo) e.requestUpdate();
 }
 function Fv(s) {
-  for (const e of Vo) e.isConnected && xm(e, s) && e.requestUpdate();
+  for (const e of Zo) e.isConnected && xm(e, s) && e.requestUpdate();
 }
 function q$() {
   return Ki.map(
@@ -42439,7 +42445,7 @@ const I$ = 10, Sr = (s, e) => `${new Intl.NumberFormat(e, { maximumFractionDigit
       let z = w + 1;
       for (; z < Ze && n[h][z] === $; ) z++;
       const M = g($);
-      f = $ ? v("Now {mode} · until {time}", { mode: [M.name, M.t].filter(Boolean).join(" "), time: Jn(z) }) : v("Now nothing scheduled");
+      f = $ ? v("Now {mode} · until {time}", { mode: [M.name, M.t].filter(Boolean).join(" "), time: Xn(z) }) : v("Now nothing scheduled");
     }
     const _ = i ? this._targets[i.id] ?? [] : [], y = !!this._drag && ["l", "r", "m"].includes(this._drag.kind), k = y && this._blk ? this._blk : void 0, S = (w) => {
       const $ = [];
@@ -42494,7 +42500,7 @@ const I$ = 10, Sr = (s, e) => `${new Intl.NumberFormat(e, { maximumFractionDigit
       u`<div class="axis" style="grid-row:1 / ${this._blk.day + 3}">
                     ${["l", "r"].filter((w) => this._drag?.kind === w || this._drag?.kind === "m").map((w) => {
         const $ = w === "l" ? this._blk.from : this._blk.to;
-        return u`<i class="ax ${w}" style="left:${$ / Ze * 100}%"><b>${$ === Ze ? "24:00" : Jn($)}</b></i>`;
+        return u`<i class="ax ${w}" style="left:${$ / Ze * 100}%"><b>${$ === Ze ? "24:00" : Xn($)}</b></i>`;
       })}
                   </div>`
     ) : b}
@@ -42517,7 +42523,7 @@ const I$ = 10, Sr = (s, e) => `${new Intl.NumberFormat(e, { maximumFractionDigit
       c.stopPropagation(), this._own = Math.min(30, Math.max(5, Math.round((o + l) * 2) / 2)), this._setBlock(`t:${this._own}`);
     };
     return u`<div class="selbar" @pointerdown=${(l) => l.stopPropagation()}>
-      <span class="sbt">${Jn(i.from)}–${i.to === Ze ? "24:00" : Jn(i.to)}</span>
+      <span class="sbt">${Xn(i.from)}–${i.to === Ze ? "24:00" : Xn(i.to)}</span>
       ${t.map(
       (l) => u`<button class="sbm ${n === l.id ? "on" : ""}" @click=${() => this._setBlock(l.id)}>
           <i class="sw" style="--heat:${$r(t, l.id)}"></i>${l.name}<em>${Sr(l.temperature, a)}</em>
@@ -43367,7 +43373,7 @@ Ja.parts = Fy, Ja.styles = [
     `,
   ze
 ];
-let Bl = Ja;
+let ql = Ja;
 const Pm = class Pm extends Xe {
   render() {
     const e = this.card?.hass;
@@ -43375,7 +43381,7 @@ const Pm = class Pm extends Xe {
   }
 };
 Pm.styles = [
-  Bl.styles,
+  ql.styles,
   se`
       /* the sidebar's words and colours, not the card's own */
       :host {
@@ -43396,7 +43402,7 @@ Pm.styles = [
 ];
 let jp = Pm;
 customElements.get("glass-schedule-settings") || customElements.define("glass-schedule-settings", jp);
-me("glass-schedule", Bl, {
+me("glass-schedule", ql, {
   name: "Glass – schedule",
   description: "A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system."
 });
@@ -43438,7 +43444,7 @@ function l0(s, e, t = 0, a = 0) {
   const l = i(o), [c, d] = n(o), h = 180 - Math.asin(Math.max(-1, Math.min(1, (e - d) / o))) * 180 / Math.PI, p = 360 - Math.acos(Math.max(-1, Math.min(1, (s - c) / o))) * 180 / Math.PI, m = 2 * (11 / o * 180) / Math.PI;
   return { cx: c, cy: d, R: o, band: l, a0: h, a1: p, ak: h + (p - h) * 0.3, per: m };
 }
-const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.cos(jl(e)), s.cy + t * Math.sin(jl(e))], wi = {
+const Wl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.cos(Wl(e)), s.cy + t * Math.sin(Wl(e))], wi = {
   cool: { icon: "mdi:snowflake", label: "Cooling", color: "#2e9bd6" },
   heat: { icon: "mdi:thermometer", label: "Heating", color: "#ff8a3d" },
   heat_cool: { icon: "mdi:sun-snowflake-variant", label: "Heat / cool", color: "#7e6bd9" },
@@ -43547,7 +43553,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     _ && (e.style.setProperty("--glass-panel-tint", _.join(", ")), e.style.setProperty("--glass-panel-tint-a", this.hasAttribute("dark") ? "0.1" : "0.22"));
     const y = fs(t, g), k = `${g.family}|${g.size}|${g.weight}|${g.lineHeight}|${this.hasAttribute("dark")}|${g.digits}|${g.optical}`, S = this._numM, A = e.dataset.now === "1", w = this._config.animate_now ?? "melt", $ = !!S && (A && S.now ? w === "none" : this._config.animate_set === "none"), z = !!S && !$ && S.sig === k && this._sweep === void 0 && !!pt(this), M = z && w === "melt" && !r && A && S.now && this._spinV === void 0 && this._dialDrag === void 0 && this._pending === void 0, T = S ? (S.melt ? (j) => j : Pe._ease)(Math.min(1, (performance.now() - S.t0) / S.ms)) : 1, D = S ? S.fromW + (S.toW - S.fromW) * T : y, E = Math.max(...[..."0123456789"].map((j) => fs(j, g))), P = /[.,]/.test(t) ? t : `${t}.0`, R = Math.max(y, fs(P.replace(/\d/g, ""), g) + (P.match(/\d/g)?.length ?? 0) * E), N = z ? Math.max(D, R, S.boxW) : R;
     e.style.width = `${Math.ceil(N)}px`;
-    const W = ch(t, g, e.offsetWidth, e.offsetHeight);
+    const W = hh(t, g, e.offsetWidth, e.offsetHeight);
     if (!W) return;
     const te = S && z ? uk(T >= 1 ? S.to : S.melt ? eg(S.from, S.to, T, S.moving) : tg(S.from, S.to, T, S.dir, S.moving), W.w, W.h) : void 0;
     cancelAnimationFrame(this._numRaf);
@@ -43576,7 +43582,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
       if (F && !V.melt && (F.style.transform = V.boxW - V.toW > 0.5 ? `translateX(${(V.toW - V.boxW).toFixed(2)}px)` : ""), this._numGlass.refresh(), ie < 1) this._numRaf = requestAnimationFrame(He);
       else if (V.boxW > Math.ceil(V.patW) + 0.5) {
         this._numKey = "", this._numM = { ...V, from: V.to, fromW: V.toW, boxW: V.patW, t0: 0 }, e.style.width = `${Math.ceil(V.patW)}px`;
-        const de = ch(t, g, e.offsetWidth, e.offsetHeight);
+        const de = hh(t, g, e.offsetWidth, e.offsetHeight);
         de && (this._numM.to = this._numM.from = de, Gr(e, Hr(de, `${t}|${de.w}x${de.h}|${k}`))), F && (F.style.transform = V.patW - V.toW > 0.5 ? `translateX(${(V.toW - Math.ceil(V.patW)).toFixed(2)}px)` : ""), this._numKey = n, this._numGlass.refresh();
       }
     };
@@ -43585,7 +43591,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
   /** A mode's colour: its own (config), else the built-in one – the dashboard's accent first unless `color_source: mode`. */
   _modeColor(e) {
     const a = (e ? Z(this._config[`${e}_color`]) : void 0) ?? (e ? wi[e]?.color : void 0) ?? "#2e9bd6";
-    return this._config.color_source === "mode" ? a : Do(void 0, a);
+    return this._config.color_source === "mode" ? a : Eo(void 0, a);
   }
   _haptic(e) {
     this._config.haptics !== !1 && I(e);
@@ -43633,7 +43639,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     const e = this.shadowRoot?.querySelector(".svbar"), t = e?.querySelector(".svfill");
     if (!e || !t) return;
     const a = parseFloat(e.style.getPropertyValue("--pct")) || 0, i = e.clientHeight * (1 - a / 100), n = getComputedStyle(t).getPropertyValue("--glow").trim();
-    e.style.setProperty("--vink", n && Ll(t, n) ? "#1c1c1e" : "#fff"), e.querySelectorAll(".sbtn").forEach((o) => o.classList.toggle("on-fill", o.offsetTop + o.offsetHeight / 2 > i));
+    e.style.setProperty("--vink", n && Nl(t, n) ? "#1c1c1e" : "#fff"), e.querySelectorAll(".sbtn").forEach((o) => o.classList.toggle("on-fill", o.offsetTop + o.offsetHeight / 2 > i));
   }
   /** The card's colour under the switch's glass – painted once per size / look. */
   _paintUnder() {
@@ -43651,7 +43657,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
       const y = _.geo, k = `${t}|${a}|${this.hasAttribute("dark")}|${e.getAttribute("style") ?? ""}`;
       k !== this._inksKey && (this._inksKey = k, this._inks.clear());
       const S = this._inks, A = (w) => S.get(w) ?? (S.set(w, Zt(e, `var(${w})`) ?? "transparent"), S.get(w));
-      m.save(), m.scale(f, f), m.globalAlpha = a ? 0.45 : 1, m.lineCap = "butt", m.strokeStyle = A("--dband-solid"), m.lineWidth = y.band, m.beginPath(), m.arc(y.cx, y.cy, y.R, jl(y.a0 - 40), jl(y.a1 + 40)), m.stroke(), m.lineCap = "round";
+      m.save(), m.scale(f, f), m.globalAlpha = a ? 0.45 : 1, m.lineCap = "butt", m.strokeStyle = A("--dband-solid"), m.lineWidth = y.band, m.beginPath(), m.arc(y.cx, y.cy, y.R, Wl(y.a0 - 40), Wl(y.a1 + 40)), m.stroke(), m.lineCap = "round";
       for (const w of _.ticks) {
         const $ = w.a + _.rot;
         if ($ < y.a0 - 6 || $ > y.a1 + 6) continue;
@@ -43720,7 +43726,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     this._loading = !0;
     const a = this._config.hours ?? 24, i = t.filter((n) => n.includes("#"));
     Promise.all([
-      xc(
+      Sc(
         e,
         t.filter((n) => !n.includes("#")),
         a
@@ -43734,7 +43740,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     for (const t of this._ids()) {
       const [a, i] = t.split("#"), n = e.states[a], o = this._series[t];
       if (!n || !o) continue;
-      const r = i ? Number(n.attributes[i]) : Fo(n.state), l = Date.parse(n.last_updated);
+      const r = i ? Number(n.attributes[i]) : Ho(n.state), l = Date.parse(n.last_updated);
       !Number.isNaN(r) && (!o.length || o[o.length - 1].t < l) && o.push({ t: l, v: r });
     }
     this._pending !== void 0 && this._sendTimer === void 0 && e.states[this._config.entity]?.attributes.temperature === this._pending && (this._pending = void 0, this._spMode === "set" && this._saved(), this._config.layout === "dial" && (this._savedAt = Date.now(), this._dialSetUntil = this._savedAt + this._holdMs())), this._ensureHistory();
@@ -43774,15 +43780,15 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
   _graph() {
     const e = this._config;
     if (e.graph === !1) return b;
-    const t = Date.now(), a = t - (e.hours ?? 24) * 3600 * 1e3, i = this._lineEntity, n = Math.max(0, Math.min(12, Math.round(e.smoothing ?? 1))), o = i ? Ho(this._series[i] ?? [], a, t, c0, n) : [], r = e.graph_entities.map((w) => {
+    const t = Date.now(), a = t - (e.hours ?? 24) * 3600 * 1e3, i = this._lineEntity, n = Math.max(0, Math.min(12, Math.round(e.smoothing ?? 1))), o = i ? Go(this._series[i] ?? [], a, t, c0, n) : [], r = e.graph_entities.map((w) => {
       const $ = this._series[w] ?? [], z = this._hass.states[w];
-      return w.startsWith("binary_sensor.") || (z ? Number.isNaN(parseFloat(z.state)) && !Number.isNaN(Fo(z.state)) : !1) ? { spans: c9($, a, t) } : { values: Ho($, a, t, c0, n) };
+      return w.startsWith("binary_sensor.") || (z ? Number.isNaN(parseFloat(z.state)) && !Number.isNaN(Ho(z.state)) : !1) ? { spans: c9($, a, t) } : { values: Go($, a, t, c0, n) };
     }), l = [...o, ...r.flatMap((w) => w.values ?? [])].filter((w) => w !== void 0);
     if (!l.length) return u`<div class="graph"></div>`;
     let c = Math.min(...l), d = Math.max(...l);
     const h = Math.max(e.min_range ?? 2, d - c), p = (c + d) / 2;
     c = p - h / 2, d = p + h / 2;
-    const m = c - h * 0.18, g = d + h * 0.12, f = Cl(o, m, g), _ = Z(e.graph_color), y = 3600 * 1e3, k = this._hover !== void 0 ? Math.min(Math.floor(t / y) * y, Math.max(Math.ceil(a / y) * y, Math.round((a + this._hover * (t - a)) / y) * y)) : void 0, S = k !== void 0 ? (k - a) / (t - a) : void 0, A = S !== void 0 && f ? gv(o, S) : void 0;
+    const m = c - h * 0.18, g = d + h * 0.12, f = Dl(o, m, g), _ = Z(e.graph_color), y = 3600 * 1e3, k = this._hover !== void 0 ? Math.min(Math.floor(t / y) * y, Math.max(Math.ceil(a / y) * y, Math.round((a + this._hover * (t - a)) / y) * y)) : void 0, S = k !== void 0 ? (k - a) / (t - a) : void 0, A = S !== void 0 && f ? gv(o, S) : void 0;
     return this._hoverInfo = A !== void 0 ? { v: A, t: k } : void 0, u`<div
       class="graph ${_ ? "colored" : ""}"
       style=${_ ? `--glass-graph-color:${_}` : ""}
@@ -43799,7 +43805,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
             </linearGradient>
           </defs>
           ${r.map(
-      (w) => w.spans ? w.spans.map(([$, z]) => G`<rect class="span" x=${$} y="0" width=${z - $} height="100"></rect>`) : G`<path class="extra" d=${Cl(w.values, m, g)}></path>`
+      (w) => w.spans ? w.spans.map(([$, z]) => G`<rect class="span" x=${$} y="0" width=${z - $} height="100"></rect>`) : G`<path class="extra" d=${Dl(w.values, m, g)}></path>`
     )}
           ${f ? G`<path class="area" d=${`${f}L100,100L0,100Z`}></path>` : b}
         </svg>
@@ -43809,7 +43815,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     </div>`;
   }
   firstUpdated(e) {
-    super.firstUpdated?.(e), uc() && this._sweepIn(300);
+    super.firstUpdated?.(e), gc() && this._sweepIn(300);
   }
   /** Sweeping up: only the set point moves – the glass is not drawn anew (core/liquid). */
   get glassQuiet() {
@@ -44104,7 +44110,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
   _roomSensor() {
     const e = this._config, t = this._hass, a = t.states[e.entity];
     if (!a) return u`<div class="frame surface dialcard room"><span class="dname">${e.entity}?</span></div>`;
-    const i = a.attributes, n = ye(t), o = parseFloat(a.state), r = Number.isFinite(o), l = String(i.unit_of_measurement ?? ""), c = e.precision ?? (r && Math.abs(o) >= 100 ? 0 : 1), d = (z) => new Intl.NumberFormat(n, { minimumFractionDigits: 0, maximumFractionDigits: c }).format(z), h = this._graph(), p = this._hoverInfo, m = p ? d(p.v) : r ? d(o) : "–", g = e.name ?? i.friendly_name ?? e.entity, f = [e.device_name, r ? Pe._level(i.device_class, l, o) : v("Unavailable")].filter(Boolean).join(" · "), _ = /^°/.test(l), y = _ ? this._unitText(l) : l, k = Do(void 0, "#2e9bd6"), S = this._series[e.entity] ?? [], A = Date.now() - (e.hours ?? 24) * 3600 * 1e3, w = S.filter((z, M) => z.t >= A || S[M + 1]?.t > A).map((z) => z.v), $ = e.min_max !== !1 && w.length ? { hi: Math.max(...w), lo: Math.min(...w) } : void 0;
+    const i = a.attributes, n = ye(t), o = parseFloat(a.state), r = Number.isFinite(o), l = String(i.unit_of_measurement ?? ""), c = e.precision ?? (r && Math.abs(o) >= 100 ? 0 : 1), d = (z) => new Intl.NumberFormat(n, { minimumFractionDigits: 0, maximumFractionDigits: c }).format(z), h = this._graph(), p = this._hoverInfo, m = p ? d(p.v) : r ? d(o) : "–", g = e.name ?? i.friendly_name ?? e.entity, f = [e.device_name, r ? Pe._level(i.device_class, l, o) : v("Unavailable")].filter(Boolean).join(" · "), _ = /^°/.test(l), y = _ ? this._unitText(l) : l, k = Eo(void 0, "#2e9bd6"), S = this._series[e.entity] ?? [], A = Date.now() - (e.hours ?? 24) * 3600 * 1e3, w = S.filter((z, M) => z.t >= A || S[M + 1]?.t > A).map((z) => z.v), $ = e.min_max !== !1 && w.length ? { hi: Math.max(...w), lo: Math.min(...w) } : void 0;
     return u`<div class="frame surface dialcard room sensor" style="--mode:${k};--glow:${k}">
       <div class="dhead">
         <div class="dtxt">
@@ -44250,7 +44256,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
     if (e.layout === "dial" && this._isClimate) return this._dial();
     if (e.layout === "stepper" && this._isClimate) return this._stepper();
     if (e.layout === "room") return this._isClimate ? this._room() : this._roomSensor();
-    const a = t.states[e.entity], i = ye(t), n = new Intl.NumberFormat(i, { minimumFractionDigits: e.precision ?? 1, maximumFractionDigits: e.precision ?? 1 }), o = this._isClimate, r = e.temperature_entity ? t.states[e.temperature_entity] : void 0, l = e.temperature_entity ? parseFloat(r?.state ?? "") : o ? Number(a?.attributes.current_temperature) : parseFloat(a?.state ?? ""), c = (r ?? (o ? void 0 : a))?.attributes.unit_of_measurement ?? t.config?.unit_system?.temperature ?? "°C", d = e.active !== void 0 ? Me(e.active, t, e.entity) : o && a?.attributes.hvac_action === "heating", h = o && e.active === void 0 ? !!a && !["off", "unavailable", "unknown"].includes(a.state) : d, p = e.active_color ?? "orange", m = h ? ot(p) : void 0, g = h ? Z(p) : void 0, f = Jt(
+    const a = t.states[e.entity], i = ye(t), n = new Intl.NumberFormat(i, { minimumFractionDigits: e.precision ?? 1, maximumFractionDigits: e.precision ?? 1 }), o = this._isClimate, r = e.temperature_entity ? t.states[e.temperature_entity] : void 0, l = e.temperature_entity ? parseFloat(r?.state ?? "") : o ? Number(a?.attributes.current_temperature) : parseFloat(a?.state ?? ""), c = (r ?? (o ? void 0 : a))?.attributes.unit_of_measurement ?? t.config?.unit_system?.temperature ?? "°C", d = e.active !== void 0 ? Me(e.active, t, e.entity) : o && a?.attributes.hvac_action === "heating", h = o && e.active === void 0 ? !!a && !["off", "unavailable", "unknown"].includes(a.state) : d, p = e.active_color ?? "orange", m = h ? rt(p) : void 0, g = h ? Z(p) : void 0, f = Jt(
       { entity: e.entity, tap_action: e.tap_action, hold_action: e.hold_action, double_tap_action: e.double_tap_action },
       { tap_action: { action: "none" }, hold_action: { action: "none" } }
     ), _ = [f.tap_action, f.hold_action, f.double_tap_action].some((V) => V && V.action !== "none"), y = gt(
@@ -44265,7 +44271,7 @@ const jl = (s) => s * Math.PI / 180, vi = (s, e, t = s.R) => [s.cx + t * Math.co
       const V = typeof e.min_max == "number" ? Math.min(e.min_max, e.hours ?? 24) : e.hours ?? 24, ke = Date.now() - V * 3600 * 1e3, He = this._series[z], j = He.filter((ie, de) => ie.t >= ke || He[de + 1]?.t > ke).map((ie) => ie.v);
       j.length && ($ = { hi: Math.max(...j), lo: Math.min(...j) });
     }
-    const M = this._hoverInfo, T = M ? new Intl.DateTimeFormat(i, { hour: "numeric", minute: "2-digit" }).format(new Date(M.t)) : "", D = a?.state === "off", E = (V) => V.stopPropagation(), P = (V) => !!V && V !== "none", R = e.pill_glass ?? (P(e.pill_color) ? "frosted" : void 0), N = e.buttons_glass ?? (P(e.buttons_color) ? "dark" : void 0), W = !!e.icon_background, te = !!m && !W, F = e.icons?.icon_on?.color, U = e.icons?.icon?.color, Y = m ? P(F) ? Z(F) : W ? g : void 0 : P(U) ? Z(U) : void 0, K = e.icon_background === "none" ? "transparent" : W ? ot(e.icon_background) : void 0, ne = h ? e.icon_on_glass : e.icon_glass, xe = ne ? `mat mat-${ne} ${te ? "on" : ""}` : `control ${te ? "active" : ""} ${W ? "own-bg" : ""} ${Y ? "own-fg" : ""}`, we = ne ? `${W ? K === "transparent" ? "" : `${pe(e.icon_background)};` : te ? `${pe(p, 70)};` : ""}${Y ? `color:${Y};` : ""}` : `${W ? `--bg:${K};${K === "transparent" ? "" : `--sheen:${un};`}` : te ? `--bg:${m};--accent:${g};` : ""}${Y ? `--fg:${Y};` : ""}`, le = e.show_name === !1 ? void 0 : e.name ?? (a ? void 0 : `${e.entity}?`);
+    const M = this._hoverInfo, T = M ? new Intl.DateTimeFormat(i, { hour: "numeric", minute: "2-digit" }).format(new Date(M.t)) : "", D = a?.state === "off", E = (V) => V.stopPropagation(), P = (V) => !!V && V !== "none", R = e.pill_glass ?? (P(e.pill_color) ? "frosted" : void 0), N = e.buttons_glass ?? (P(e.buttons_color) ? "dark" : void 0), W = !!e.icon_background, te = !!m && !W, F = e.icons?.icon_on?.color, U = e.icons?.icon?.color, Y = m ? P(F) ? Z(F) : W ? g : void 0 : P(U) ? Z(U) : void 0, K = e.icon_background === "none" ? "transparent" : W ? rt(e.icon_background) : void 0, ne = h ? e.icon_on_glass : e.icon_glass, xe = ne ? `mat mat-${ne} ${te ? "on" : ""}` : `control ${te ? "active" : ""} ${W ? "own-bg" : ""} ${Y ? "own-fg" : ""}`, we = ne ? `${W ? K === "transparent" ? "" : `${pe(e.icon_background)};` : te ? `${pe(p, 70)};` : ""}${Y ? `color:${Y};` : ""}` : `${W ? `--bg:${K};${K === "transparent" ? "" : `--sheen:${un};`}` : te ? `--bg:${m};--accent:${g};` : ""}${Y ? `--fg:${Y};` : ""}`, le = e.show_name === !1 ? void 0 : e.name ?? (a ? void 0 : `${e.entity}?`);
     return u`<div
       class="frame surface ${h ? "on" : ""} ${_ ? "clickable" : ""} ${e.controls === "top" ? "top" : "bottom"} ${e.compact ? "compact" : ""}"
       @pointerdown=${k(y.down)}
@@ -45884,7 +45890,7 @@ function d0(s, e) {
   const t = s ?? (H$(e) ? "frosted" : void 0);
   return t ? { cls: `mat mat-${t}`, style: pe(e) } : { cls: "", style: "" };
 }
-function kd(s) {
+function $d(s) {
   if (typeof s == "number") return s;
   const e = String(s ?? "").split(":").map(Number);
   return e.some((t) => !Number.isFinite(t)) ? 0 : e.reduce((t, a) => t * 60 + a, 0);
@@ -45895,10 +45901,10 @@ function zr(s) {
   const e = Math.floor(s / 3600), t = Math.floor(s % 3600 / 60), a = String(s % 60).padStart(2, "0");
   return e ? `${e}:${String(t).padStart(2, "0")}:${a}` : `${t}:${a}`;
 }
-const qn = (s, e) => {
+const Wn = (s, e) => {
   const t = s * Math.PI / 180;
   return [100 + e * Math.cos(t), 100 + e * Math.sin(t)];
-}, ac = class ac extends J {
+}, sc = class sc extends J {
   constructor() {
     super(), this._sel = 0, this._done = /* @__PURE__ */ new Map(), this._was = /* @__PURE__ */ new Map(), this._tick = 0, this._ends = /* @__PURE__ */ new Map(), this._dialMove = (e) => {
       const t = this._items()[this._sel], a = t ? this._hass?.states[t.entity] : void 0;
@@ -45955,13 +45961,13 @@ const qn = (s, e) => {
   }
   /** What a timer shows now: its state, seconds left, its whole length. */
   _now(e) {
-    const t = kd(e?.attributes.duration);
+    const t = $d(e?.attributes.duration);
     if (!e) return { state: "unavailable", left: 0, dur: t };
     if (e.state === "active") {
-      const a = Date.parse(e.attributes.finishes_at ?? ""), i = Number.isFinite(a) ? (a - Date.now()) / 1e3 : kd(e.attributes.remaining);
+      const a = Date.parse(e.attributes.finishes_at ?? ""), i = Number.isFinite(a) ? (a - Date.now()) / 1e3 : $d(e.attributes.remaining);
       return { state: "active", left: Math.max(0, i), dur: t };
     }
-    return e.state === "paused" ? { state: "paused", left: kd(e.attributes.remaining), dur: t } : { state: e.state, left: 0, dur: t };
+    return e.state === "paused" ? { state: "paused", left: $d(e.attributes.remaining), dur: t } : { state: e.state, left: 0, dur: t };
   }
   _call(e, t, a = {}) {
     I("light"), this._done.delete(t), this._hass?.callService("timer", e, { entity_id: t, ...a });
@@ -45977,7 +45983,7 @@ const qn = (s, e) => {
     this._sel >= a.length && (this._sel = 0);
     const i = a[this._sel], n = t.states[i.entity], o = this._now(n), r = Math.max(e.max_minutes ?? 60, Math.ceil(o.dur / 60)), l = this._done.get(i.entity);
     l && Date.now() - l > F$ && this._done.delete(i.entity);
-    const c = this._done.has(i.entity) && o.state === "idle", d = o.state === "active", h = o.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : o.dur / 60 : o.left / 60), g = Math.min(1, Math.max(0, m / r)), f = Z(Do(e.color, "orange")) ?? "#ff9f0a", [_, y] = qn(rs, ea), [k, S] = qn(rs + ga, ea), [A, w] = qn(rs + ga * g, ea), $ = ga * g, z = `M ${_} ${y} A ${ea} ${ea} 0 1 1 ${k} ${S}`, M = g > 1e-3 ? `M ${_} ${y} A ${ea} ${ea} 0 ${$ > 180 ? 1 : 0} 1 ${A} ${w}` : "", [T, D] = qn(rs, ea + 13), [E, P] = qn(rs + ga, ea + 13), R = ye(t), N = d && n?.attributes.finishes_at ? new Intl.DateTimeFormat(R, { hour: "numeric", minute: "2-digit" }).format(new Date(n.attributes.finishes_at)) : "", W = this._drag !== void 0 ? zr(this._drag * 60) : d || h ? zr(o.left) : c ? "0:00" : zr(o.dur), te = c ? v("Done") : d ? v("Left") : h ? v("Paused") : this._drag !== void 0 ? v("Set to") : v("Timer"), F = d0(e.buttons_glass, e.buttons_color), U = d0(e.chips_glass, e.chips_color), Y = e.name ?? i.name ?? n?.attributes.friendly_name ?? v("Timer"), K = e.presets ?? [1, 3, 5, 10], ne = (we, le, V, ke = "") => u`<button class="tb ${ke} ${ke.includes("go") ? "" : F.cls}" style=${ke.includes("go") ? "" : F.style} aria-label=${le} title=${le} @click=${V}>
+    const c = this._done.has(i.entity) && o.state === "idle", d = o.state === "active", h = o.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : o.dur / 60 : o.left / 60), g = Math.min(1, Math.max(0, m / r)), f = Z(Eo(e.color, "orange")) ?? "#ff9f0a", [_, y] = Wn(rs, ea), [k, S] = Wn(rs + ga, ea), [A, w] = Wn(rs + ga * g, ea), $ = ga * g, z = `M ${_} ${y} A ${ea} ${ea} 0 1 1 ${k} ${S}`, M = g > 1e-3 ? `M ${_} ${y} A ${ea} ${ea} 0 ${$ > 180 ? 1 : 0} 1 ${A} ${w}` : "", [T, D] = Wn(rs, ea + 13), [E, P] = Wn(rs + ga, ea + 13), R = ye(t), N = d && n?.attributes.finishes_at ? new Intl.DateTimeFormat(R, { hour: "numeric", minute: "2-digit" }).format(new Date(n.attributes.finishes_at)) : "", W = this._drag !== void 0 ? zr(this._drag * 60) : d || h ? zr(o.left) : c ? "0:00" : zr(o.dur), te = c ? v("Done") : d ? v("Left") : h ? v("Paused") : this._drag !== void 0 ? v("Set to") : v("Timer"), F = d0(e.buttons_glass, e.buttons_color), U = d0(e.chips_glass, e.chips_color), Y = e.name ?? i.name ?? n?.attributes.friendly_name ?? v("Timer"), K = e.presets ?? [1, 3, 5, 10], ne = (we, le, V, ke = "") => u`<button class="tb ${ke} ${ke.includes("go") ? "" : F.cls}" style=${ke.includes("go") ? "" : F.style} aria-label=${le} title=${le} @click=${V}>
         <ha-icon .icon=${we}></ha-icon><span>${le}</span>
       </button>`, xe = c ? [ne("mdi:check", v("OK"), () => (this._done.delete(i.entity), this.requestUpdate()), "go")] : d ? [ne("mdi:pause", v("Pause"), () => this._call("pause", i.entity)), ne("mdi:plus", v("1 min"), () => this._call("start", i.entity, { duration: h0(Math.round(this._now(t.states[i.entity]).left) + 60) })), ne("mdi:close", v("Cancel"), () => this._call("cancel", i.entity))] : h ? [ne("mdi:play", v("Resume"), () => this._call("start", i.entity), "go"), ne("mdi:close", v("Cancel"), () => this._call("cancel", i.entity))] : K.map(
       (we) => u`<button class="tb pre ${F.cls}" style=${F.style} aria-label=${v("{0} min").replace("{0}", String(we))} @click=${() => this._start(i.entity, we)}>
@@ -46029,7 +46035,7 @@ const qn = (s, e) => {
     </div>`;
   }
 };
-ac.parts = zy, ac.styles = [
+sc.parts = zy, sc.styles = [
   J.styles,
   ze,
   se`
@@ -46274,7 +46280,7 @@ ac.parts = zy, ac.styles = [
       }
     `
 ];
-let Wp = ac;
+let Wp = sc;
 me("glass-timer", Wp, {
   name: "Glass – timer",
   description: "Kitchen timers on a dial: drag to the minutes, a preset, pause, +1 min."
@@ -46286,7 +46292,7 @@ const p0 = {
   swing_horizontal_mode: ["swing_horizontal_modes", "swing_horizontal_mode", "set_swing_horizontal_mode", "swing_horizontal_mode"],
   preset_mode: ["preset_modes", "preset_mode", "set_preset_mode", "preset_mode"],
   operation_mode: ["operation_list", "operation_mode", "set_operation_mode", "operation_mode"]
-}, ja = (s) => typeof s == "string" ? { entity: s } : s, u0 = 48, xd = 300, ls = 72, ic = class ic extends Xe {
+}, ja = (s) => typeof s == "string" ? { entity: s } : s, u0 = 48, Sd = 300, ls = 72, nc = class nc extends Xe {
   constructor() {
     super(), this._kids = [], this._c = { type: "" }, this._fetched = 0, this._dressKey = "[null,null]", this._tm = { cls: "", style: "", mat: "" }, this._cm = { cls: "", style: "", mat: "" }, this._prefix = "", this._series = {};
   }
@@ -46317,7 +46323,7 @@ const p0 = {
     i !== this._dressKey && (this._dressKey = i, this._kids = [], this._top = void 0);
   }
   _mat(e, t) {
-    const a = fc(t), i = a ? `rgb(${a.rgb})` : void 0;
+    const a = _c(t), i = a ? `rgb(${a.rgb})` : void 0;
     if (!e) return i ? { cls: "mat mat-frosted", style: pe(i, Math.round(a.a / 0.6 * 100)), mat: "frosted" } : { cls: "", style: "", mat: "" };
     const n = Ok(e);
     return { cls: `mat mat-${n}`, style: i ? pe(i, Math.round(a.a / 0.6 * 100)) : "", mat: n };
@@ -46336,8 +46342,8 @@ const p0 = {
     for (const n of e) t.set(n.hours ?? 24, [...t.get(n.hours ?? 24) ?? [], n.entity]);
     const a = {}, i = Date.now();
     for (const [n, o] of t) {
-      const r = await xc(this.hass, o, n);
-      for (const l of o) a[`${l}|${n}`] = Ho(r[l] ?? [], i - n * 36e5, i, u0, 1);
+      const r = await Sc(this.hass, o, n);
+      for (const l of o) a[`${l}|${n}`] = Go(r[l] ?? [], i - n * 36e5, i, u0, 1);
     }
     this._series = a;
   }
@@ -46389,7 +46395,7 @@ const p0 = {
     const a = this._st(e.entity)?.attributes.unit_of_measurement ?? "", i = e.hours ?? 24, n = this._series[`${e.entity}|${i}`] ?? [], o = n.filter((w) => w !== void 0), r = a === "%";
     let l = e.min ?? (r ? 0 : Math.min(...o)), c = e.max ?? (r ? Math.min(100, Math.max(10, Math.max(...o) * 1.25)) : Math.max(...o));
     (!Number.isFinite(l) || !Number.isFinite(c)) && (l = 0, c = 1), c - l < 1e-6 && (c += 1, l = Math.max(0, l - 1));
-    const d = c + (c - l) * 0.12, h = e.min ?? (r ? 0 : l - (c - l) * 0.15), p = (w) => ls - 4 - (w - h) / (d - h || 1) * (ls - 8), m = n.map((w, $) => w === void 0 ? void 0 : [$ / (u0 - 1) * xd, p(w)]).filter((w) => !!w);
+    const d = c + (c - l) * 0.12, h = e.min ?? (r ? 0 : l - (c - l) * 0.15), p = (w) => ls - 4 - (w - h) / (d - h || 1) * (ls - 8), m = n.map((w, $) => w === void 0 ? void 0 : [$ / (u0 - 1) * Sd, p(w)]).filter((w) => !!w);
     let g = "";
     m.forEach(([w, $], z) => {
       if (!z) return void (g = `M${w.toFixed(1)},${$.toFixed(1)}`);
@@ -46403,7 +46409,7 @@ const p0 = {
         <span class="cv">${this._fmt(e.entity)}</span>
       </div>
       <div class="plot">
-      <svg viewBox="0 0 ${xd} ${ls}" preserveAspectRatio="none" aria-hidden="true">
+      <svg viewBox="0 0 ${Sd} ${ls}" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id=${S} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="var(--line)" stop-opacity="0.32"></stop>
@@ -46412,7 +46418,7 @@ const p0 = {
         </defs>
         ${f ? G`<path d=${f} fill="url(#${S})"></path><path class="ln" d=${g}></path>` : b}
       </svg>
-      ${A ? u`<i class="now" style="left:${A[0] / xd * 100}%;top:${A[1] / ls * 100}%"></i>` : b}
+      ${A ? u`<i class="now" style="left:${A[0] / Sd * 100}%;top:${A[1] / ls * 100}%"></i>` : b}
       </div>
       <div class="cf">
         <span>${v("{n} h", { n: i })}</span>
@@ -46545,11 +46551,11 @@ const p0 = {
         const z = e.cards[$].visibility;
         return !t && z && this.hass && !Me(z, this.hass) ? b : t ? u`<div class="srow kid" data-row=${`${this.cardsKey ?? "cards"}:${$}`}>${w}</div>` : u`<div class="kid">${w}</div>`;
       }) : b
-    }, S = [...(e.order ?? []).filter((w) => w in k), ...kh.filter((w) => !(e.order ?? []).includes(w))], A = d.length ? u`<div class="btns foot" data-group=${_("footer")}>${d.map((w) => f("footer", w, ($) => this._button($)))}</div>` : b;
+    }, S = [...(e.order ?? []).filter((w) => w in k), ...$h.filter((w) => !(e.order ?? []).includes(w))], A = d.length ? u`<div class="btns foot" data-group=${_("footer")}>${d.map((w) => f("footer", w, ($) => this._button($)))}</div>` : b;
     return u`${[...new Set(S)].map((w) => k[w]())}${A}`;
   }
 };
-ic.properties = { hass: { attribute: !1 }, _series: { state: !0 }, studio: { type: Boolean }, selected: {}, topKey: {}, cardsKey: {}, topEl: { attribute: !1 } }, ic.styles = [
+nc.properties = { hass: { attribute: !1 }, _series: { state: !0 }, studio: { type: Boolean }, selected: {}, topKey: {}, cardsKey: {}, topEl: { attribute: !1 } }, nc.styles = [
   _n,
   se`
       :host {
@@ -46800,12 +46806,12 @@ ic.properties = { hass: { attribute: !1 }, _series: { state: !0 }, studio: { typ
   // last: a part's material wins over its look above
   ze
 ];
-let Ip = ic;
+let Ip = nc;
 me("glass-device-panel", Ip, {
   name: "Glass – device panel",
   description: "A device's side panel: state pills, graphs of the last hours, fill bars, switches, buttons, selects and numbers."
 });
-const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl" ? "dark-liquid" : s, e) : { cls: "", style: "" }, Hv = se`
+const zd = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl" ? "dark-liquid" : s, e) : { cls: "", style: "" }, Hv = se`
       :host {
         display: flex;
         flex-direction: column;
@@ -47013,7 +47019,7 @@ const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
       .hint ha-icon {
         margin-top: 1px;
       }
-    `, sc = class sc extends Xe {
+    `, oc = class oc extends Xe {
   constructor() {
     super(...arguments), this._c = { type: "", home_connect: "" };
   }
@@ -47029,7 +47035,7 @@ const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
   }
   /** A row of capsules to pick one from: the programs, a coffee's strength, its temperature. */
   _chips(e, t, a, i) {
-    const n = $d(this._c.chip_glass, this._c.chip_color);
+    const n = zd(this._c.chip_glass, this._c.chip_color);
     return u`<div class="chips">
       ${e.map(
       (o) => u`<button
@@ -47062,7 +47068,7 @@ const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
   render() {
     const e = this.hass;
     if (!e) return b;
-    const t = this._c, a = dy(e, t.home_connect), i = a.kind === "coffee", n = (U) => e.states[U], o = (U) => !!n(U) && n(U).state !== "unavailable", r = n(a.state), l = r?.state ?? "unavailable", c = hp.has(l) && l !== "finished", d = n(a.selected), h = n(a.active), p = d?.attributes.options ?? [], m = t.programs?.length ? p.filter((U) => t.programs.some((Y) => U === Y || U.endsWith("_" + Y))) : p, g = c && h && !["unknown", "unavailable"].includes(h.state) ? h.state : d?.state, f = n(a.progress), _ = Number(f?.state), y = n(a.finish), k = dm(y, Ee()), S = y ? Math.max(0, Math.round((Date.parse(y.state) - Date.now()) / 6e4)) : NaN, A = Number.isFinite(S) ? S >= 60 ? `${Math.floor(S / 60)} h ${S % 60} min` : `${S} min` : "", w = n(a.door), $ = n(a.power), z = n(a.remote), M = !z || z.state === "on", T = a.options.filter(o), D = a.choices.filter(o), E = a.amounts.filter(o), P = a.counters.filter(o), R = uy(e, a), N = $d(t.button_glass, t.button_color), W = $d(t.toggle_glass, t.toggle_color), te = () => {
+    const t = this._c, a = dy(e, t.home_connect), i = a.kind === "coffee", n = (U) => e.states[U], o = (U) => !!n(U) && n(U).state !== "unavailable", r = n(a.state), l = r?.state ?? "unavailable", c = hp.has(l) && l !== "finished", d = n(a.selected), h = n(a.active), p = d?.attributes.options ?? [], m = t.programs?.length ? p.filter((U) => t.programs.some((Y) => U === Y || U.endsWith("_" + Y))) : p, g = c && h && !["unknown", "unavailable"].includes(h.state) ? h.state : d?.state, f = n(a.progress), _ = Number(f?.state), y = n(a.finish), k = dm(y, Ee()), S = y ? Math.max(0, Math.round((Date.parse(y.state) - Date.now()) / 6e4)) : NaN, A = Number.isFinite(S) ? S >= 60 ? `${Math.floor(S / 60)} h ${S % 60} min` : `${S} min` : "", w = n(a.door), $ = n(a.power), z = n(a.remote), M = !z || z.state === "on", T = a.options.filter(o), D = a.choices.filter(o), E = a.amounts.filter(o), P = a.counters.filter(o), R = uy(e, a), N = zd(t.button_glass, t.button_color), W = zd(t.toggle_glass, t.toggle_color), te = () => {
       if (!this._confirm) {
         I("light"), this._confirm = !0, clearTimeout(this._timer), this._timer = window.setTimeout(() => this._confirm = !1, 4e3);
         return;
@@ -47117,7 +47123,7 @@ const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
             <div class="group">
               ${E.map((U) => this._amount(a, U, c))}
               ${T.map((U) => {
-      const Y = n(U).state === "on", K = zl(e, a, U);
+      const Y = n(U).state === "on", K = Tl(e, a, U);
       return u`<div class="row">
                   <span class="mn">${K}</span>
                   ${Ca({ on: Y, mat: W, label: K, disabled: c, onClick: () => this._call("switch", Y ? "turn_off" : "turn_on", { entity_id: U }) })}
@@ -47146,22 +47152,22 @@ const $d = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
       ${!c && M && w?.state === "open" ? u`<p class="hint"><ha-icon icon="mdi:door-open"></ha-icon>${v("Close the door to start.")}</p>` : b}
       ${P.length ? u`<section>
             <h4>${v("Made so far")}</h4>
-            <div class="pills">${P.map((U) => this._pill("", Number(n(U).state).toLocaleString(Ee()), zl(e, a, U)))}</div>
+            <div class="pills">${P.map((U) => this._pill("", Number(n(U).state).toLocaleString(Ee()), Tl(e, a, U)))}</div>
           </section>` : b}
     `;
   }
 };
-sc.properties = { hass: { attribute: !1 }, _confirm: { state: !0 } }, sc.styles = [
+oc.properties = { hass: { attribute: !1 }, _confirm: { state: !0 } }, oc.styles = [
   _n,
   ze,
   Hv
 ];
-let Fp = sc;
+let Fp = oc;
 me("glass-program-panel", Fp, {
   name: "Glass – program panel",
   description: "A Home Connect appliance's side panel: its state, programs, options, start / pause / stop."
 });
-const Sd = 4, m0 = 8, G$ = 176, K$ = ["gate", "garage", "door", "window", "damper"], U$ = {
+const Ad = 4, m0 = 8, G$ = 176, K$ = ["gate", "garage", "door", "window", "damper"], U$ = {
   gate: ["mdi:gate", "mdi:gate-open"],
   garage: ["mdi:garage", "mdi:garage-open"],
   door: ["mdi:door-closed", "mdi:door-open"],
@@ -47171,32 +47177,35 @@ function Ar(s, e, t) {
   const a = s ?? (Za(e) ? t : void 0);
   return a ? { cls: `mat mat-${a}`, style: pe(Za(e) ? e : void 0) } : void 0;
 }
-const V$ = (s) => G`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${Zr(s)}></path></svg>`, g0 = (s) => G`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${Yr(s)}></path></svg>`, ql = /* @__PURE__ */ new Set();
-let zd = !1;
+const V$ = (s) => G`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${Zr(s)}></path></svg>`, g0 = (s) => G`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${Yr(s)}></path></svg>`, Il = /* @__PURE__ */ new Set();
+let Td = !1;
 const f0 = (s) => s.parentNode instanceof ShadowRoot ? s.parentNode.host : s.parentNode;
-function Ad(s) {
+function Md(s) {
   for (let e = f0(s); e; e = f0(e)) if (e.localName === "glass-panel") return e;
   return document;
 }
 function Hp() {
-  zd || (zd = !0, requestAnimationFrame(() => {
-    zd = !1;
+  Td || (Td = !0, requestAnimationFrame(() => {
+    Td = !1;
     const s = /* @__PURE__ */ new Map();
-    for (const t of ql) {
+    for (const t of Il) {
       const a = t.shadowRoot?.querySelector(".vbars:not(.solo) .vbar.tilt"), i = a ? parseFloat(getComputedStyle(a).width) : 0;
-      i && s.set(Ad(t), Math.max(s.get(Ad(t)) ?? 0, i));
+      i && s.set(Md(t), Math.max(s.get(Md(t)) ?? 0, i));
     }
     const e = s.size ? Math.max(...s.values()) : void 0;
-    for (const t of ql) {
+    for (const t of Il) {
       if (!t.shadowRoot?.querySelector(".vbars.solo")) continue;
-      const i = s.get(Ad(t)) ?? e, n = i ? `${i.toFixed(3)}px` : "";
+      const i = s.get(Md(t)) ?? e, n = i ? `${i.toFixed(3)}px` : "";
       t.style.getPropertyValue("--glass-blind-bar-width") !== n && (n ? t.style.setProperty("--glass-blind-bar-width", n) : t.style.removeProperty("--glass-blind-bar-width"));
     }
   }));
 }
-const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
+const b0 = new ResizeObserver((s) => {
+  Hp();
+  for (const e of s) e.target._measureDeskOff?.();
+}), Ls = class Ls extends J {
   constructor() {
-    super(), this._under = new Ea(), this._painted = "", this._sent = /* @__PURE__ */ new Map(), this._deskDir = 0, new oe(this, ".frame"), this._glass = new oe(this, ".vbar.liq, .vbtn.liq", void 0, void 0, () => this._under.canvas);
+    super(), this._under = new Ea(), this._painted = "", this._sent = /* @__PURE__ */ new Map(), this._deskDir = 0, this._deskOff = 0, new oe(this, ".frame"), this._glass = new oe(this, ".vbar.liq, .vbtn.liq", void 0, void 0, () => this._under.canvas);
   }
   /** layout: vertical – the card's colour under the bars' and buttons' liquid glass, painted once per size / look. */
   _paintUnder() {
@@ -47218,7 +47227,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
     Number.isFinite(t) && (this._deskLast !== void 0 && t !== this._deskLast && (this._deskDir = t > this._deskLast ? 1 : -1, clearTimeout(this._deskTo), this._deskTo = window.setTimeout(() => (this._deskDir = 0, this.requestUpdate()), 1500)), this._deskLast = t);
   }
   updated(e) {
-    super.updated(e), this._config?.layout === "vertical" && (this._ink(), this._paintUnder(), Hp());
+    super.updated(e), this._config?.layout === "vertical" && (this._ink(), this._paintUnder(), Hp(), this._measureDeskOff());
   }
   /**
    * layout: vertical – the number and the button a bar's level reaches are drawn on its fill: in
@@ -47226,7 +47235,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
    */
   _ink() {
     for (const e of this.renderRoot.querySelectorAll(".vbar")) {
-      const t = parseFloat(e.style.getPropertyValue("--pct")) || 0, a = e.classList.contains("pos") && !e.classList.contains("gate"), i = e.clientHeight * (a ? t / 100 : 1 - t / 100), n = (d) => a ? d.offsetTop + d.offsetHeight / 2 < i : d.offsetTop + d.offsetHeight / 2 > i, o = e.querySelector(".vfill"), r = this._config.fill_ink, l = e.closest(".toned") ? "#fff" : o ? getComputedStyle(o).getPropertyValue("--fill").trim() : "", c = r === "dark" ? !0 : r === "light" ? !1 : !!o && !!l && Ll(o, l);
+      const t = parseFloat(e.style.getPropertyValue("--pct")) || 0, a = e.classList.contains("pos") && !e.classList.contains("gate"), i = e.clientHeight * (a ? t / 100 : 1 - t / 100), n = (d) => a ? d.offsetTop + d.offsetHeight / 2 < i : d.offsetTop + d.offsetHeight / 2 > i, o = e.querySelector(".vfill"), r = this._config.fill_ink, l = e.closest(".toned") ? "#fff" : o ? getComputedStyle(o).getPropertyValue("--fill").trim() : "", c = r === "dark" ? !0 : r === "light" ? !1 : !!o && !!l && Nl(o, l);
       e.style.setProperty("--vink", c ? "#1c1c1e" : "#fff"), e.querySelectorAll(".vnum, .vbtn, .vdet").forEach((d) => d.classList.toggle("on-fill", n(d)));
     }
   }
@@ -47238,10 +47247,10 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
     return [e.entity, e.pause ?? ""];
   }
   connectedCallback() {
-    super.connectedCallback(), this._unwidth = $m(this, { tiny: 100 }), ql.add(this), b0.observe(this), this._tick = window.setInterval(() => this._config?.pause && this.requestUpdate(), 3e4);
+    super.connectedCallback(), this._unwidth = $m(this, { tiny: 100 }), Il.add(this), b0.observe(this), this._tick = window.setInterval(() => this._config?.pause && this.requestUpdate(), 3e4);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), this._unwidth?.(), clearInterval(this._tick), ql.delete(this), b0.unobserve(this), Hp();
+    super.disconnectedCallback(), this._unwidth?.(), clearInterval(this._tick), Il.delete(this), b0.unobserve(this), Hp();
   }
   /** What it is: as set, else by the entity – gates by their class, blinds by their tilt. */
   _kind() {
@@ -47255,7 +47264,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
   }
   /** A cover feature; an entity without supported_features is taken to have it. */
   _can(e, t) {
-    if (this._kind() === "desk") return e === Sd;
+    if (this._kind() === "desk") return e === Ad;
     const a = this._hass?.states[this._config.entity]?.attributes ?? {};
     return typeof a.supported_features == "number" ? (a.supported_features & e) !== 0 : t ? a[t] !== void 0 : !0;
   }
@@ -47263,8 +47272,8 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
     const t = this._hass?.states[this._config.entity];
     if (this._kind() === "desk") {
       if (e !== "pos") return;
-      const n = Number(t?.state), o = this._range();
-      return Number.isFinite(n) ? Math.round(Math.min(100, Math.max(0, (n - o.min) / (o.max - o.min) * 100)) * 10) / 10 : void 0;
+      const n = Number(t?.state);
+      return Number.isFinite(n) ? Math.round(this._deskPct(n) * 10) / 10 : void 0;
     }
     const a = e === "pos" ? t?.attributes.current_position : t?.attributes.current_tilt_position;
     if (e === "pos" && a === void 0) return t?.state === "open" ? 100 : t?.state === "closed" ? 0 : void 0;
@@ -47276,14 +47285,22 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
     const e = this._hass?.states[this._config.entity]?.attributes ?? {}, t = Number(e.min ?? 0), a = Number(e.max ?? 100);
     return { min: t, max: a > t ? a : t + 1, step: Number(e.step ?? 1) || 1 };
   }
-  /** A desk: its value at a place of its range (0–100) and back. */
   _deskAt(e) {
-    const t = this._range(), a = Math.round((t.min + e / 100 * (t.max - t.min)) / t.step) * t.step;
-    return Math.round(Math.min(t.max, Math.max(t.min, a)) * 1e3) / 1e3;
+    const t = this._range(), a = this._deskOff, i = Math.min(1, Math.max(0, (e - a) / (100 - a))), n = Math.round((t.min + i * (t.max - t.min)) / t.step) * t.step;
+    return Math.round(Math.min(t.max, Math.max(t.min, n)) * 1e3) / 1e3;
   }
   _deskPct(e) {
-    const t = this._range();
-    return Math.min(100, Math.max(0, (e - t.min) / (t.max - t.min) * 100));
+    const t = this._range(), a = this._deskOff;
+    return a + (100 - a) * Math.min(1, Math.max(0, (e - t.min) / (t.max - t.min)));
+  }
+  /** The button's share of the standing-up desk bar (its top above the bar's foot), kept as the card resizes. */
+  _measureDeskOff() {
+    let e = 0;
+    if (this._kind() === "desk" && this._config.layout === "vertical") {
+      const t = this.renderRoot.querySelector(".vbar.pos"), a = t?.querySelector(".vbtn");
+      t && a && t.offsetHeight && (e = Math.round((t.offsetHeight - a.offsetTop) / t.offsetHeight * 1e3) / 10);
+    }
+    Math.abs(e - this._deskOff) > 0.3 && (this._deskOff = e, this.requestUpdate());
   }
   /** A desk's saved places (positions, in its units) on its range, 0–100. */
   _detents() {
@@ -47305,12 +47322,12 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
       this._hass?.callService(a, "set_value", { entity_id: t, value: this._deskAt(e) }), this.requestUpdate();
       return;
     }
-    this._can(Sd, "current_position") ? this._hass?.callService("cover", "set_cover_position", { entity_id: t, position: e }) : this._hass?.callService("cover", e >= 50 ? "open_cover" : "close_cover", { entity_id: t }), this.requestUpdate();
+    this._can(Ad, "current_position") ? this._hass?.callService("cover", "set_cover_position", { entity_id: t, position: e }) : this._hass?.callService("cover", e >= 50 ? "open_cover" : "close_cover", { entity_id: t }), this.requestUpdate();
   }
   /** Up or down (a gate: open or closed), the end the cover is not at; is it at the open end now? */
   _atOpenEnd() {
     const e = this._value("pos") ?? 0, t = this._kind();
-    return t === "gate" || t === "desk" ? e > 1 : e >= 99;
+    return t === "gate" ? e > 1 : t === "desk" ? e > this._deskOff + 1 : e >= 99;
   }
   /** The button on the bar: stop while it moves, else all the way to the other end. */
   _iconTap() {
@@ -47389,9 +47406,9 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
     ] : [
       { name: v("Up"), icon: "mdi:chevron-up", value: 100 },
       { name: v("Down"), icon: "mdi:chevron-down", value: 0 }
-    ]), g = this._can(Sd, "current_position"), f = this._can(m0), _ = (e.tilts ?? dv()).map((le, V, ke) => ({
+    ]), g = this._can(Ad, "current_position"), f = this._can(m0), _ = (e.tilts ?? dv()).map((le, V, ke) => ({
       ...le,
-      deg: po(typeof le.value == "number" ? le.value : V / Math.max(1, ke.length - 1) * 100)
+      deg: uo(typeof le.value == "number" ? le.value : V / Math.max(1, ke.length - 1) * 100)
     })), y = e.percent_only === !0, k = d === void 0 ? "–" : y && g ? `${d} %` : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : `${v("Partially open")} · ${d} %`, S = r && !(y && g) ? v(o ? r === "closing" ? "cover.closing" : "cover.opening" : r === "closing" ? "Closing" : "Opening") : "", A = 15, w = 2 * Math.PI * A, $ = (d ?? 100) < 99, z = this._drag?.bar === "pos" ? this._value("pos") ?? d : d, M = o ? z ?? 0 : 100 - (z ?? 100), T = M > 1, D = this._target(), E = D === void 0 ? void 0 : o ? D : 100 - D, P = i === "blind" && e.slats !== "none", R = h === void 0 || !$ && this._drag?.bar !== "tilt" ? "–" : y ? `${h} %` : h >= 90 ? v("cover.is_open") : h <= 10 ? v("cover.is_closed") : `${v("Partially open")} · ${h} %`, N = (le, V) => u`<button class="mode mat-${e.positions_glass ?? "none"}" style=${pe(e.choices_color)} title=${V.name ?? ""} aria-label=${V.name ?? ""} @click=${() => this._choose(le, V)}>
       <ha-icon .icon=${V.icon ?? "mdi:circle-small"}></ha-icon>
     </button>`, W = (le, V) => {
@@ -47412,7 +47429,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
             <ha-icon icon=${c !== void 0 ? "mdi:play" : "mdi:pause"}></ha-icon>
           </button>` : b;
     if (e.layout === "vertical") {
-      const le = P && e.slats !== "none", V = !$ && this._drag?.bar !== "tilt", ke = d === void 0 ? "–" : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : v("Partially open"), He = this._detents(), j = a.attributes.unit_of_measurement ?? "", ie = d === void 0 ? "–" : this._deskAt(d).toLocaleString(Ee()), de = d === void 0 ? void 0 : He.find((Le) => Math.abs(Le.pct - d) <= 1.5), Ae = n ? this._deskDir ? v(this._deskDir > 0 ? "Raising" : "Lowering") : de?.c.name ?? `${ie}${j ? ` ${j}` : ""}` : r && S ? S : y && g && d !== void 0 ? `${d}` : ke, Be = Za(e.color) ? e.color : void 0, at = !!Be && Ll(this, Z(Be) ?? Be), Ge = (Le, $t, yn) => Le === "liquid-gl" || Le === "dark-liquid-gl" ? Te(Le, $t) : Ar(Le, $t, yn), Ue = Ge(e.buttons_glass, e.buttons_color, "frosted"), ft = Ge(e.bar_glass, e.bar_color, "frosted"), Ra = Ge(e.slats_glass, e.slats_color, "flat"), Ke = (Le) => Le.stopPropagation(), st = () => this._choose("tilt", { value: (h ?? 0) >= 50 ? 0 : 100 }), ht = Za(e.fill_color) ? Z(e.fill_color) : e.active_color ? Z(e.active_color) : `var(--glass-accent, ${Z(l)})`;
+      const le = P && e.slats !== "none", V = !$ && this._drag?.bar !== "tilt", ke = d === void 0 ? "–" : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : v("Partially open"), He = this._detents(), j = a.attributes.unit_of_measurement ?? "", ie = d === void 0 ? "–" : this._deskAt(d).toLocaleString(Ee()), de = d === void 0 ? void 0 : He.find((Le) => Math.abs(Le.pct - d) <= 1.5), Ae = n ? this._deskDir ? v(this._deskDir > 0 ? "Raising" : "Lowering") : de?.c.name ?? `${ie}${j ? ` ${j}` : ""}` : r && S ? S : y && g && d !== void 0 ? `${d}` : ke, Be = Za(e.color) ? e.color : void 0, at = !!Be && Nl(this, Z(Be) ?? Be), Ge = (Le, $t, yn) => Le === "liquid-gl" || Le === "dark-liquid-gl" ? Te(Le, $t) : Ar(Le, $t, yn), Ue = Ge(e.buttons_glass, e.buttons_color, "frosted"), ft = Ge(e.bar_glass, e.bar_color, "frosted"), Ra = Ge(e.slats_glass, e.slats_color, "flat"), Ke = (Le) => Le.stopPropagation(), st = () => this._choose("tilt", { value: (h ?? 0) >= 50 ? 0 : 100 }), ht = Za(e.fill_color) ? Z(e.fill_color) : e.active_color ? Z(e.active_color) : `var(--glass-accent, ${Z(l)})`;
       return u`<div
         class="frame surface vert ${Be ? "toned" : ""} ${at ? "ink-dark" : ""}"
         style="${xe};--fill:${ht};${Be ? `--tone:${Z(Be)}` : ""}"
@@ -47488,7 +47505,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
                   @pointerdown=${Ke}
                   @click=${(Le) => (Le.stopPropagation(), st())}
                 >
-                  ${g0(po(V || (h ?? 0) > 10 ? 100 : 0))}
+                  ${g0(uo(V || (h ?? 0) > 10 ? 100 : 0))}
                 </button>
               </div>` : b}
         </div>
@@ -47575,7 +47592,7 @@ const b0 = new ResizeObserver(() => Hp()), Ls = class Ls extends J {
   }
   /** The button on the bar: own material / backing / symbol colours (icon_*), else the control glass lit while down (a gate: open). */
   _icon(e, t) {
-    const a = this._config, i = e ? ot(t) : void 0, n = Z(t), o = !!a.icon_background, r = !!i && !o, l = a.icons?.icon_on?.color, c = a.icons?.icon?.color, d = e ? Za(l) ? Z(l) : o ? n : void 0 : Za(c) ? Z(c) : void 0, h = a.icon_background === "none" ? "transparent" : o ? ot(a.icon_background) : void 0, p = e ? a.icon_on_glass : a.icon_glass;
+    const a = this._config, i = e ? rt(t) : void 0, n = Z(t), o = !!a.icon_background, r = !!i && !o, l = a.icons?.icon_on?.color, c = a.icons?.icon?.color, d = e ? Za(l) ? Z(l) : o ? n : void 0 : Za(c) ? Z(c) : void 0, h = a.icon_background === "none" ? "transparent" : o ? rt(a.icon_background) : void 0, p = e ? a.icon_on_glass : a.icon_glass;
     return p ? {
       cls: `mat mat-${p} ${r ? "on" : ""} ${e ? "glow" : ""}`,
       style: `${o ? h === "transparent" ? "" : `${pe(a.icon_background)};` : r ? `${pe(t, 70)};` : ""}${d ? `color:${d};` : ""}--glow:${n}`
@@ -48434,7 +48451,7 @@ function Z$() {
 function Y$() {
   return new URL("./demo-alarm-night.jpg?v=1", import.meta.url).href;
 }
-const Tr = /* @__PURE__ */ new Map(), Td = /* @__PURE__ */ new Map();
+const Tr = /* @__PURE__ */ new Map(), Cd = /* @__PURE__ */ new Map();
 function J$(s) {
   try {
     const e = document.createElement("canvas");
@@ -48450,7 +48467,7 @@ function J$(s) {
   }
 }
 let Mr;
-const So = class So extends J {
+const zo = class zo extends J {
   constructor() {
     super(...arguments), this._key = "", this._open = !1, this._done = /* @__PURE__ */ new Set(), this._ro = new ResizeObserver(([e]) => this.toggleAttribute("wide", e.contentRect.width >= 700)), this._onLoc = () => {
       this._config?.inline && this.requestUpdate(), this._sample && !location.hash && (this._sample = !1, document.documentElement.removeAttribute("glass-ring-sample"));
@@ -48506,7 +48523,7 @@ const So = class So extends J {
     }, a.onload = () => {
       a.naturalWidth && a.naturalHeight && Tr.set(e, a.naturalWidth / a.naturalHeight);
       const i = J$(a);
-      i && Td.set(e, i), this.requestUpdate();
+      i && Cd.set(e, i), this.requestUpdate();
     }, a.src = e;
   }
   validateConfig(e) {
@@ -48613,7 +48630,7 @@ const So = class So extends J {
     const n = e.style !== "simple", o = /* @__PURE__ */ new Date(), r = Sv(this._hass, o.getHours(), o.getMinutes()), l = new Intl.DateTimeFormat(ye(this._hass), { weekday: "long", day: "numeric", month: "long" }).format(o), c = n && this._night(), d = n ? c ? ce(Ot(e.night_panel_glass ?? "dark-liquid-gl", e.night_panel_color, "dark-liquid-gl"), e, "night_panel") : ce(Ot(e.panel_glass ?? "liquid-gl", e.panel_color, "liquid-gl"), e, "panel") : void 0, h = c ? e.night_image || Y$() : e.image || Z$(), p = n ? this._ratio(h) : void 0, m = ce(Ot(e.controls_glass, e.controls_color, "dark"), e, "controls"), g = e.snooze ?? 10, f = t.length > 1 ? u`<span class="more">+${t.length - 1}</span>` : b;
     return u`<div
       class="frame ${this.tile} ${n ? "photo-style" : "simple"} ${c ? "night" : ""}"
-      style=${[p ? `--ring-photo-ratio:${p}` : "", Td.has(h) ? `--ring-under:${Td.get(h)}` : ""].join(";")}
+      style=${[p ? `--ring-photo-ratio:${p}` : "", Cd.has(h) ? `--ring-under:${Cd.get(h)}` : ""].join(";")}
       @pointerdown=${this._onUpDown}
       @pointerup=${(_) => this._onUpEnd(_, i)}
       @pointercancel=${() => this._up = void 0}
@@ -48644,7 +48661,7 @@ const So = class So extends J {
     </div>`;
   }
 };
-So.parts = $y, So.properties = { ...J.properties, preview: { type: Boolean } }, So.styles = [
+zo.parts = $y, zo.properties = { ...J.properties, preview: { type: Boolean } }, zo.styles = [
   J.styles,
   Oe,
   se`
@@ -48991,7 +49008,7 @@ So.parts = $y, So.properties = { ...J.properties, preview: { type: Boolean } }, 
     `,
   ze
 ];
-let Kp = So;
+let Kp = zo;
 me("glass-alarm-ring", Kp, {
   name: "Glass – alarm ringing",
   description: "An alarm of the Glass alarms card ringing: Snooze and slide to stop, over the dashboard or in a pop-up; a morning photo under liquid glass, or simple."
@@ -49079,8 +49096,8 @@ const e4 = {
   rabbit: "Rabbit",
   bus: "Bus",
   truck: "Truck"
-}, v0 = (s) => e4[s] ?? "mdi:shape-outline", Md = (s) => y0[s] ? v(y0[s]) : s.replace(/_/g, " ").replace(/^./, (e) => e.toUpperCase()), w0 = 6 * 3600, k0 = /* @__PURE__ */ new Map();
-async function Cd(s, e) {
+}, v0 = (s) => e4[s] ?? "mdi:shape-outline", Pd = (s) => y0[s] ? v(y0[s]) : s.replace(/_/g, " ").replace(/^./, (e) => e.toUpperCase()), w0 = 6 * 3600, k0 = /* @__PURE__ */ new Map();
+async function Dd(s, e) {
   const t = k0.get(e);
   if (t && t.until > Date.now()) return t.url;
   const a = await s.callWS({ type: "auth/sign_path", path: e, expires: w0 });
@@ -49091,7 +49108,7 @@ function Uv(s) {
   const e = import.meta.url;
   return new URL(`./demo-${s}`, e).href;
 }
-const cs = (s, e) => t4(s) && !!e && !e.url && !e.streams && !e.live_card && !e.frigate_instance, Pd = (s) => /garden|zahrad/i.test(`${s.frigate_camera ?? ""} ${s.camera ?? ""} ${s.name ?? ""}`) ? "garden" : "front", a4 = {
+const cs = (s, e) => t4(s) && !!e && !e.url && !e.streams && !e.live_card && !e.frigate_instance, Ed = (s) => /garden|zahrad/i.test(`${s.frigate_camera ?? ""} ${s.camera ?? ""} ${s.name ?? ""}`) ? "garden" : "front", a4 = {
   front: [
     [4, 18, 24, ["dog"], !1],
     [3, 165, 41, ["person"], !0],
@@ -49131,7 +49148,7 @@ function s4(s) {
     }
   return t.sort((a, i) => i.start - a.start);
 }
-const zo = class zo extends J {
+const Ao = class Ao extends J {
   constructor() {
     super(), this._events = !1, this._mode = ue.mode, this._ctl = [], this._live = /* @__PURE__ */ new Map(), this._fmemo = /* @__PURE__ */ new Map(), this._seenOn = "", this._occ = /* @__PURE__ */ new Map(), this._onOpen = () => {
       for (const e of [50, 400, 900]) window.setTimeout(this._onFill, e);
@@ -49278,7 +49295,7 @@ const zo = class zo extends J {
   }
   /** Frigate's instance and camera name for a camera of the card (none: not a Frigate camera). */
   _frigate(e) {
-    if (cs(this._hass, e)) return { inst: "demo", cam: Pd(e) };
+    if (cs(this._hass, e)) return { inst: "demo", cam: Ed(e) };
     const t = e.camera ? this._hass?.states[e.camera] : void 0, a = e.frigate_instance ?? t?.attributes.client_id, i = e.frigate_camera ?? t?.attributes.camera_name, n = e.camera ?? e.frigate_camera ?? "";
     return a && i ? (this._fmemo.set(n, { inst: a, cam: i }), { inst: a, cam: i }) : this._fmemo.get(n);
   }
@@ -49346,7 +49363,7 @@ const zo = class zo extends J {
     }
     const l = this._sevNow();
     if (n.length && n.every((c) => cs(e, i[c]))) {
-      this._recs = s4(n.map((c) => ({ i: c, cam: Pd(i[c]) }))).filter((c) => l === "all" || c.alert === (l === "alert"));
+      this._recs = s4(n.map((c) => ({ i: c, cam: Ed(i[c]) }))).filter((c) => l === "all" || c.alert === (l === "alert"));
       return;
     }
     try {
@@ -49386,7 +49403,7 @@ const zo = class zo extends J {
         for (const _ of c)
           _.clip || (_.clip = `${m}/recording/${_.fcam}/start/${Math.floor(_.start - 2)}/end/${Math.ceil((_.end ?? Date.now() / 1e3) + 2)}`);
       }
-      if (c.sort((d, h) => h.start - d.start), t !== this._fetchKey || (await Promise.all(c.map(async (d) => d.thumb = await Cd(e, d.thumb).catch(() => ""))), t !== this._fetchKey)) return;
+      if (c.sort((d, h) => h.start - d.start), t !== this._fetchKey || (await Promise.all(c.map(async (d) => d.thumb = await Dd(e, d.thumb).catch(() => ""))), t !== this._fetchKey)) return;
       this._recs = c, this._subscribe([...r.keys()][0]);
     } catch (c) {
       console.warn("glass-camera: recordings", c), t === this._fetchKey && (this._recs = "error");
@@ -49453,7 +49470,7 @@ const zo = class zo extends J {
         return;
       }
       try {
-        const a = await Cd(t, e.clip);
+        const a = await Dd(t, e.clip);
         this._play = { rec: e, url: a, dl: a, at: e.start }, this._paused = !1, this._pos = 0, clearTimeout(this._back);
       } catch (a) {
         console.warn("glass-camera: clip", a);
@@ -49474,7 +49491,7 @@ const zo = class zo extends J {
     I("selection");
     const c = `/api/frigate/${encodeURIComponent(r.inst)}/recording/${r.cam}/start/${Math.floor(e)}/end/${Math.floor(e + 120)}`;
     try {
-      const d = await Cd(t, c);
+      const d = await Dd(t, c);
       this._play = { from: e, url: d, dl: d, at: e }, this._paused = !1, this._pos = 0;
     } catch (d) {
       console.warn("glass-camera: recording", d);
@@ -49618,7 +49635,7 @@ const zo = class zo extends J {
   _labels(e, t = "") {
     const a = ce(ki(this._config.label_glass, this._config.label_color, "dark"), this._config, "label");
     return e.slice(0, 3).map(
-      (i) => u`<span class="tag ${t} ${a.cls || "plain"}" style=${a.style}><ha-icon .icon=${v0(i)}></ha-icon><span>${Md(i)}</span></span>`
+      (i) => u`<span class="tag ${t} ${a.cls || "plain"}" style=${a.style}><ha-icon .icon=${v0(i)}></ha-icon><span>${Pd(i)}</span></span>`
     );
   }
   _stage(e) {
@@ -49626,7 +49643,7 @@ const zo = class zo extends J {
     if (!c && !i) return b;
     const d = ce(ki(t.badge_glass, t.badge_color, "dark"), t, "badge"), h = ce(ki(t.seen_glass, t.seen_color, "dark"), t, "seen"), p = t.badge_position ?? "top-left", m = l ? p === "top-right" ? "top-left" : "top-right" : p === "bottom-right" ? "bottom-left" : "bottom-right";
     return u`<div
-      class="stage ${i ? "playing" : ""} ${gh && !this._glFail ? "gl" : ""} fit-${t.fit ?? "cover"} ${t.zoom === !1 ? "" : "can-zoom"}"
+      class="stage ${i ? "playing" : ""} ${bh && !this._glFail ? "gl" : ""} fit-${t.fit ?? "cover"} ${t.zoom === !1 ? "" : "can-zoom"}"
       style="aspect-ratio:${o}"
       @wheel=${this._onWheel}
       @pointerdown=${this._onDown}
@@ -49640,7 +49657,7 @@ const zo = class zo extends J {
       @click=${{ handleEvent: this._onClickCapture, capture: !0 }}
       @dblclick=${this._onDbl}
     >
-      ${cs(this._hass, a) && (i?.rec || !i && c) ? u`<video class="live demo" muted autoplay playsinline .srcObject=${i4(i?.rec ? i.rec.thumb : Uv(`camera-${Pd(a)}.jpg`))}></video>` : i ? u`<video
+      ${cs(this._hass, a) && (i?.rec || !i && c) ? u`<video class="live demo" muted autoplay playsinline .srcObject=${i4(i?.rec ? i.rec.thumb : Uv(`camera-${Ed(a)}.jpg`))}></video>` : i ? u`<video
             class="clip"
             .src=${i.url}
             autoplay
@@ -49664,7 +49681,7 @@ const zo = class zo extends J {
               ><i></i><span>${v("Live")}</span>${a?.name || n?.attributes.friendly_name ? u`<span class="cam">${a?.name ?? n?.attributes.friendly_name}</span>` : b}</span
             >`}
         <span class="grow"></span>
-        ${i ? b : r.map((g) => u`<span class="pill seen ${h.cls || "plain"}" style=${h.style}><ha-icon .icon=${v0(g.label)}></ha-icon><span>${Md(g.label)}</span></span>`)}
+        ${i ? b : r.map((g) => u`<span class="pill seen ${h.cls || "plain"}" style=${h.style}><ha-icon .icon=${v0(g.label)}></ha-icon><span>${Pd(g.label)}</span></span>`)}
       </div>
       ${i && !this._narrow ? this._bar(i) : b} ${l && !i ? u`<div class="over-ctl">${l}</div>` : b}
       ${i ? b : this._fsButton(`pill fs at-${m} ${d.cls || "plain"}`, d.style)}
@@ -49828,7 +49845,7 @@ const zo = class zo extends J {
       <button class="nav" title=${v("Earlier")} @click=${() => S(-1)}><ha-icon .icon=${"mdi:chevron-left"}></ha-icon></button>
       <div class="track" @pointerdown=${_} @pointermove=${y} @pointerup=${k} @pointercancel=${() => this._tlDrag = void 0}>
         ${(this._cover?.segs ?? []).map(([$, z]) => z < i || $ > n ? b : u`<i class="cov" style="left:${r($)};width:calc(${r(z)} - ${r($)})"></i>`)}
-        ${c.map(($) => u`<i class="mark ${$.alert ? "alert" : ""}" style="left:${r($.start)};width:max(3px, calc(${r($.end ?? a)} - ${r($.start)}))" title=${`${this._time($.start)} ${$.labels.map(Md).join(", ")}`}></i>`)}
+        ${c.map(($) => u`<i class="mark ${$.alert ? "alert" : ""}" style="left:${r($.start)};width:max(3px, calc(${r($.end ?? a)} - ${r($.start)}))" title=${`${this._time($.start)} ${$.labels.map(Pd).join(", ")}`}></i>`)}
         ${h.map(($) => u`<span class="tick" style="left:${r($)}">${p($)}</span>`)}
         ${f !== void 0 && f >= i && f <= n ? u`<i class="ph" style="left:${r(f)}"></i>` : b}
         ${w ? u`<span class="tl-empty"
@@ -49902,7 +49919,7 @@ const zo = class zo extends J {
   render() {
     const e = this._config;
     if (!e || !this._hass) return b;
-    const t = this._cur(), a = e.show_controls !== !1 && e.controls !== "overlay" ? this._ctl[t] : void 0, i = this._stage(t), n = this._narrow && this._play ? this._bar(this._play, !0) : b, o = u`${i}${n}${this._timeline(t)}${this._switcher(t)}${a ? u`<div class="ctl">${a}</div>` : b}`, r = e.height === "fill" ? this._fillH ? `${this._fillH}px` : "" : e.height ? uo(e.height) : "", l = !!r && (e.height === "fill" || String(e.height).trim() === "100%") && (e.fit ?? "cover") === "cover", c = `${r ? `height:${r};` : ""}${e.alert_color ? `--cam-alert:${Z(e.alert_color)};` : ""}${e.selected_color ? `--cam-cur:${Z(e.selected_color)};` : ""}${e.event_color ? `--cam-event:${Z(e.event_color)};` : ""}`, d = this._list(t), h = i === b, p = this._timeline(t), m = this._switcher(t);
+    const t = this._cur(), a = e.show_controls !== !1 && e.controls !== "overlay" ? this._ctl[t] : void 0, i = this._stage(t), n = this._narrow && this._play ? this._bar(this._play, !0) : b, o = u`${i}${n}${this._timeline(t)}${this._switcher(t)}${a ? u`<div class="ctl">${a}</div>` : b}`, r = e.height === "fill" ? this._fillH ? `${this._fillH}px` : "" : e.height ? mo(e.height) : "", l = !!r && (e.height === "fill" || String(e.height).trim() === "100%") && (e.fit ?? "cover") === "cover", c = `${r ? `height:${r};` : ""}${e.alert_color ? `--cam-alert:${Z(e.alert_color)};` : ""}${e.selected_color ? `--cam-cur:${Z(e.selected_color)};` : ""}${e.event_color ? `--cam-event:${Z(e.event_color)};` : ""}`, d = this._list(t), h = i === b, p = this._timeline(t), m = this._switcher(t);
     return !h && d === b && p === b && m === b && !a && n === b && !this._play ? u`<div class="frame surface feed ${r ? "fixed" : ""}" style=${c}>${i}</div>` : this._wide && d !== b && !h ? u`<div class="frame surface side ${r ? "fixed" : ""} ${l ? "stretch" : ""}" style="grid-template-columns:${e.list_width ?? "minmax(320px, 0.36fr)"} minmax(0, 1fr);${c}">
         ${d}
         <div class="main">${o}</div>
@@ -49915,7 +49932,7 @@ const zo = class zo extends J {
     return 6;
   }
 };
-zo.parts = Gy, zo.properties = {
+Ao.parts = Gy, Ao.properties = {
   ...J.properties,
   _pick: { state: !0 },
   _play: { state: !0 },
@@ -49931,7 +49948,7 @@ zo.parts = Gy, zo.properties = {
   _end: { state: !0 },
   _sev: { state: !0 },
   _fs: { state: !0 }
-}, zo.styles = [
+}, Ao.styles = [
   J.styles,
   Oe,
   dt,
@@ -50836,13 +50853,13 @@ zo.parts = Gy, zo.properties = {
     `,
   ze
 ];
-let Vp = zo;
+let Vp = Ao;
 me("glass-camera", Vp, {
   requires: "WebRTC Camera",
   name: "Glass – camera",
   description: "Live picture and Frigate's recordings in one card: a tap plays a recording in place of live; the camera's light, night vision… under it."
 });
-const n4 = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, Dd = ["away", "home", "night", "vacation", "custom_bypass"], fa = {
+const n4 = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, Ld = ["away", "home", "night", "vacation", "custom_bypass"], fa = {
   away: { label: "Away", icon: "mdi:shield-lock" },
   home: { label: "Home", icon: "mdi:shield-home" },
   night: { label: "Night", icon: "mdi:shield-moon" },
@@ -50880,10 +50897,10 @@ const n4 = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, Dd =
 function qa(s, e) {
   return s ? { cls: `mat mat-${s}`, style: Vv(e) ? pe(e) : "" } : { cls: "", style: "" };
 }
-let Ed, A0;
+let Rd, A0;
 function r4(s) {
-  return (!Ed || A0?.connection !== s.connection) && (A0 = s, Ed = s.callWS({ type: "alarmo/entities" }).then((e) => new Map(e.map((t) => [t.entity_id, String(t.area_id)]))).catch(() => {
-  })), Ed;
+  return (!Rd || A0?.connection !== s.connection) && (A0 = s, Rd = s.callWS({ type: "alarmo/entities" }).then((e) => new Map(e.map((t) => [t.entity_id, String(t.area_id)]))).catch(() => {
+  })), Rd;
 }
 const Dm = class Dm extends Xe {
   constructor() {
@@ -50899,7 +50916,7 @@ const Dm = class Dm extends Xe {
 Dm.properties = { content: { attribute: !1 } };
 let Zp = Dm;
 customElements.get("glass-security-keypad") || customElements.define("glass-security-keypad", Zp);
-const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class Rs extends J {
+const In = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class Rs extends J {
   constructor() {
     super(), this._sensorKey = "", this._everOpen = !1, this._pillsKey = "", this._mode = ue.mode, this._cols = 3, this._width = 0, this._hl = 0, this._alerted = !1, this._onKey = (e) => {
       const t = this._st;
@@ -50910,7 +50927,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
         const m = p._st;
         return !!m && p._config?.keyboard !== !1 && p._config?.keypad !== "never" && (p._keypadShown() || p._needsCode(m)) && o(p);
       };
-      if ([...Wn].filter(r).sort((p, m) => n(m) - n(p))[0] !== this) return;
+      if ([...In].filter(r).sort((p, m) => n(m) - n(p))[0] !== this) return;
       const c = this._st?.attributes.code_format === "text";
       let d;
       if (/^[0-9]$/.test(e.key) || c && e.key.length === 1 && /\S/.test(e.key) ? d = e.key : e.key === "Backspace" ? d = "back" : e.key === "Escape" ? d = "clear" : (e.key === "Enter" || e.key === "NumpadEnter") && (d = "ok"), !d) return;
@@ -50919,7 +50936,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
       if (h && !this._keypadShown()) {
         const p = h.startsWith("#") ? h : `#${h}`, m = this._config.entity;
         location.hash !== p && this._askCode(this._armAfter);
-        const g = [...Wn].find((f) => f !== this && f._config?.entity === m && f._config.layout === "keypad");
+        const g = [...In].find((f) => f !== this && f._config?.entity === m && f._config.layout === "keypad");
         if (g)
           g._takeRequest(), g._press(d);
         else {
@@ -50949,7 +50966,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
     return [e.entity];
   }
   connectedCallback() {
-    super.connectedCallback(), document.addEventListener("keydown", this._onKey), Wn.add(this), this._ro = new ResizeObserver(([e]) => {
+    super.connectedCallback(), document.addEventListener("keydown", this._onKey), In.add(this), this._ro = new ResizeObserver(([e]) => {
       const t = e.contentRect.width;
       t !== this._width && (this._width = t, this._config?.layout === "header" && (this._hl = 0, this.requestUpdate()));
       const a = t < 300 ? 1 : t < 440 ? 2 : 3;
@@ -50957,7 +50974,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
     }), this._ro.observe(this), this._tick = window.setInterval(() => this._cd && (this._now = Date.now()), 250), requestAnimationFrame(() => this._takeRequest());
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), document.removeEventListener("keydown", this._onKey), Wn.delete(this), this._ro?.disconnect(), clearInterval(this._tick), clearTimeout(this._msgTimer), this._unsub?.then((e) => e()).catch(() => {
+    super.disconnectedCallback(), document.removeEventListener("keydown", this._onKey), In.delete(this), this._ro?.disconnect(), clearInterval(this._tick), clearTimeout(this._msgTimer), this._unsub?.then((e) => e()).catch(() => {
     }), this._unsub = void 0, this._portalRender(b);
   }
   get _st() {
@@ -51029,7 +51046,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
               break;
             case "failed_to_arm": {
               const i = Object.keys(a.open_sensors ?? {}), n = String(a.command ?? "").replace(/^arm_/, "");
-              this._blocked = i.length && Dd.includes(n) ? { mode: n, sensors: i } : void 0, i.length && this._sensors?.length && (this._drawer = !0), this._say(i.length ? v("Can't arm: {sensors}", { sensors: this._names(i) }) : v("Can't arm now"), "warn", 8e3);
+              this._blocked = i.length && Ld.includes(n) ? { mode: n, sensors: i } : void 0, i.length && this._sensors?.length && (this._drawer = !0), this._say(i.length ? v("Can't arm: {sensors}", { sensors: this._names(i) }) : v("Can't arm now"), "warn", 8e3);
               break;
             }
             case "ready_to_arm_modes_changed":
@@ -51114,8 +51131,8 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
   }
   /* ---------- drawing ---------- */
   _modes(e) {
-    const t = Number(e.attributes.supported_features ?? 0), a = Dd.filter((i) => t & n4[i]);
-    return this._config.modes?.length ? this._config.modes.filter((i) => Dd.includes(i) && (!t || a.includes(i))) : a;
+    const t = Number(e.attributes.supported_features ?? 0), a = Ld.filter((i) => t & n4[i]);
+    return this._config.modes?.length ? this._config.modes.filter((i) => Ld.includes(i) && (!t || a.includes(i))) : a;
   }
   /** a code is needed for what can be done now */
   _needsCode(e) {
@@ -51333,7 +51350,7 @@ const Wn = /* @__PURE__ */ new Set(), ds = /* @__PURE__ */ new Map(), Rs = class
     }
     const a = this._config.entity;
     ds.set(a, { mode: e, at: Date.now() });
-    for (const i of Wn) i !== this && i._config?.entity === a && i._inPopup() && i._takeRequest();
+    for (const i of In) i !== this && i._config?.entity === a && i._inPopup() && i._takeRequest();
     history.pushState(history.state, "", `${location.pathname}${location.search}${t.startsWith("#") ? t : `#${t}`}`), window.dispatchEvent(new Event("location-changed"));
   }
   /** A keypad pop-up's card: the header's request (disarm, or arm a mode) – fresh ones only. */
@@ -52418,7 +52435,7 @@ const Sm = se`
     font-size: 12px;
     color: var(--g-text-2);
   }
-`, Wl = (s) => "frame", Ns = class Ns extends J {
+`, Fl = (s) => "frame", Ns = class Ns extends J {
   static getConfigElement() {
     return ve(Y5);
   }
@@ -52478,9 +52495,9 @@ const Sm = se`
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
     const a = e.entity ? t.states[e.entity] : void 0;
-    if (!a) return u`<div class=${Wl()}><span class="hint">${e.entity || v("Choose an automation")}</span></div>`;
+    if (!a) return u`<div class=${Fl()}><span class="hint">${e.entity || v("Choose an automation")}</span></div>`;
     const i = a.state === "on", n = e.title ?? a.attributes.friendly_name ?? v("Automation");
-    return u`<div class=${Wl()} style=${e.color ? `--on:${Z(e.color)}` : ""}>
+    return u`<div class=${Fl()} style=${e.color ? `--on:${Z(e.color)}` : ""}>
       ${e.show_title === !1 ? b : u`<span class="gtitle">${n}</span>`}
       <div class="row">
         <span class="lbl state">
@@ -52671,7 +52688,7 @@ const T0 = {
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
     const a = (w) => w ? t.states[w] : void 0, i = a(e.sun ?? "sun.sun"), n = a(e.light), o = a(e.shading)?.state, r = (w) => e.labels?.[w] ?? (T0[w] ? v(T0[w]) : w), l = a(e.target_tilt)?.state, c = o !== "open" && l && !Number.isNaN(parseFloat(l)) ? Math.round(parseFloat(l)) : void 0, d = Number(i?.attributes.elevation), h = Number(i?.attributes.azimuth), p = Number.isFinite(d) && Number.isFinite(h), m = p && d > (e.horizon ?? 0), g = p ? this._band(d) : void 0, f = !!g && m && (h - g[0] + 360) % 360 <= (g[1] - g[0] + 360) % 360, _ = n ? parseFloat(n.state) : NaN, y = a(e.shading)?.attributes[e.thresholds_attribute ?? "prahy_lux"], k = (w) => Math.round(w).toLocaleString(Ee()), S = e.show_compass !== !1 && p, A = e.show_details !== !1;
-    return u`<div class=${Wl()}>
+    return u`<div class=${Fl()}>
       ${e.show_title === !1 ? b : u`<span class="gtitle">${e.title ?? v("Current state")}</span>`}
       <div class="sky ${e.layout === "below" ? "below" : ""}" style="--size:${e.size ?? 124}px;--band:${Z(e.band_color ?? "orange") ?? "transparent"};--lux:${Z(e.light_color ?? "amber") ?? "transparent"}">
         ${S ? this._dial(d, h, m, g, f, Number.isFinite(_) ? _ : void 0, y) : b}
@@ -52880,7 +52897,7 @@ me("glass-sun-shading", Xp, {
   name: "Glass – sun and shading",
   description: "The sun over a compass with the windows' band, the light outside and the shading decision."
 });
-const Ao = class Ao extends J {
+const To = class To extends J {
   constructor() {
     super(...arguments), this._n = new l4({ requestUpdate: () => this.requestUpdate(), hass: () => this._hass });
   }
@@ -52929,7 +52946,7 @@ const Ao = class Ao extends J {
       <span class="sp ${this._n.pending.has(h) ? "pending" : ""}">${p(this._n.value(h))}</span>
       <button aria-label="+" @click=${() => this._n.nudge(h, 1)}><ha-icon icon="mdi:plus"></ha-icon></button>
     </div>`, l = e.show_months === !1 ? [] : a.filter((h) => h.months_from && h.months_to && t.states[h.months_from] && t.states[h.months_to]), c = e.unit ? ` ${e.unit}` : "", d = Z(e.active_color);
-    return u`<div class=${Wl()} style=${d ? `--accent-c:${d}` : ""}>
+    return u`<div class=${Fl()} style=${d ? `--accent-c:${d}` : ""}>
       ${l.map(
       (h) => u`<span class="gtitle">${h.name ?? ""}</span>
           <div class="months">
@@ -52953,7 +52970,7 @@ const Ao = class Ao extends J {
     </div>`;
   }
 };
-Ao.wrapTile = !0, Ao.parts = fn, Ao.styles = [
+To.wrapTile = !0, To.parts = fn, To.styles = [
   J.styles,
   Sm,
   se`
@@ -52998,18 +53015,18 @@ Ao.wrapTile = !0, Ao.parts = fn, Ao.styles = [
     `,
   ze
 ];
-let Qp = Ao;
+let Qp = To;
 me("glass-value-grid", Qp, {
   name: "Glass – value grid",
   description: "Numbers in a table with − / +, a column per mode (season); the current one marked by months or a state."
 });
 const il = (s) => !!s && s !== "none";
-function eo(s, e, t) {
+function to(s, e, t) {
   const a = s ?? (il(e) ? t : void 0);
   return a ? { cls: `mat mat-${a}`, style: pe(e) } : void 0;
 }
 function M0(s, e, t) {
-  return s === "liquid-gl" || s === "dark-liquid-gl" ? Te(s, e) : eo(s, e, t);
+  return s === "liquid-gl" || s === "dark-liquid-gl" ? Te(s, e) : to(s, e, t);
 }
 function eu(s) {
   if (!s) return;
@@ -53029,7 +53046,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
   [2700, "Warm"],
   [4e3, "Neutral"],
   [6500, "Cool"]
-], d4 = [0, 30, 330, 280, 220, 130], h4 = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" }, To = class To extends J {
+], d4 = [0, 30, 330, 280, 220, 130], h4 = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" }, Mo = class Mo extends J {
   constructor() {
     super(), this._under = new Ea(), this._painted = "", this._lights = [], this._scenes = [], this._drag = /* @__PURE__ */ new Map(), this._sendTimer = /* @__PURE__ */ new Map(), this._pending = /* @__PURE__ */ new Map(), this._mode = /* @__PURE__ */ new Map(), this._modeTimer = /* @__PURE__ */ new Map(), this._fit = () => {
       const e = this.shadowRoot?.querySelector(".frame");
@@ -53172,7 +53189,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
       (j) => j === "tap" ? this._switch(e) : Se(this, t, k, j)
     ), A = e.presets ? t.states[e.presets] : void 0, w = A?.attributes.options ?? [], $ = (e.preset_options?.length ? e.preset_options : w).map((j) => typeof j == "string" ? { option: j } : j).filter((j) => w.includes(j.option)), z = o !== void 0 ? e.levels ?? [] : [], M = (j) => this._hass?.callService("light", "turn_on", { entity_id: e.entity, ...j }), T = o !== void 0, D = (j) => this._slide(e.entity, c, j, e.levels ?? []);
     let E = b;
-    const P = eo(this._config.presets_glass, this._config.presets_color, "liquid"), R = (j) => u`<div class="seg">
+    const P = to(this._config.presets_glass, this._config.presets_color, "liquid"), R = (j) => u`<div class="seg">
         ${j.map(
       (ie) => u`<button
             class="segb ${ie.cur ? "cur" : ""} ${ie.dot ? "has-dot" : ie.cur && P ? P.cls : ""}"
@@ -53247,7 +53264,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
                 <ha-icon .icon=${h4[ie]}></ha-icon>
               </button>`
     )}
-          </div>` : b, xe = this._config, we = this._icon(n), le = M0(xe.pill_glass, xe.pill_color, "flat"), V = M0(xe.settings_glass, xe.settings_color, "frosted"), ke = eo(xe.tray_glass, xe.tray_color, "flat"), He = eo(xe.modes_glass, xe.modes_color, "dark");
+          </div>` : b, xe = this._config, we = this._icon(n), le = M0(xe.pill_glass, xe.pill_color, "flat"), V = M0(xe.settings_glass, xe.settings_color, "frosted"), ke = to(xe.tray_glass, xe.tray_color, "flat"), He = to(xe.modes_glass, xe.modes_color, "dark");
     return u`<div class="light">
       <div
         class="lbar ${le ? le.cls : "plain"} ${n ? "on" : ""} ${o === void 0 ? "switch" : ""} mode-${c} fill-${xe.fill_style ?? "fade"}"
@@ -53300,7 +53317,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
   }
   /** The bulb's button: own material / backing / symbol colours (icon_*), else the control glass lit by `active_color`. */
   _icon(e) {
-    const t = this._config, a = t.active_color ?? "yellow", i = e ? ot(a) : void 0, n = Z(a), o = !!t.icon_background, r = !!i && !o, l = t.icons?.icon_on?.color, c = t.icons?.icon?.color, d = e ? il(l) ? Z(l) : o ? n : void 0 : il(c) ? Z(c) : void 0, h = t.icon_background === "none" ? "transparent" : o ? ot(t.icon_background) : void 0, p = e ? t.icon_on_glass : t.icon_glass;
+    const t = this._config, a = t.active_color ?? "yellow", i = e ? rt(a) : void 0, n = Z(a), o = !!t.icon_background, r = !!i && !o, l = t.icons?.icon_on?.color, c = t.icons?.icon?.color, d = e ? il(l) ? Z(l) : o ? n : void 0 : il(c) ? Z(c) : void 0, h = t.icon_background === "none" ? "transparent" : o ? rt(t.icon_background) : void 0, p = e ? t.icon_on_glass : t.icon_glass;
     return !e && (p === "liquid-gl" || p === "dark-liquid-gl") ? { cls: Te(p).cls, style: `${d ? `color:${d};` : ""}--glow:${n}` } : !p && !e && !o ? { cls: "frost", style: `${d ? `--fg:${d};` : ""}--glow:${n}` } : p ? {
       cls: `mat mat-${p} ${r ? "on" : ""} ${e ? "glow" : ""}`,
       style: `${o ? h === "transparent" ? "" : `${pe(t.icon_background)};` : r ? `${pe(a, 70)};` : ""}${d ? `color:${d};` : ""}--glow:${n}`
@@ -53316,7 +53333,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
   _sceneRow(e, t, a) {
     const i = (e ?? []).map((d) => typeof d == "string" ? { entity: d } : d).filter((d) => d?.entity);
     if (!i.length) return b;
-    const n = (d) => Date.parse(t.states[d]?.state ?? "") || 0, o = i.reduce((d, h) => !d || n(h.entity) > n(d.entity) ? h : d, void 0), r = a ? Date.parse(a.last_changed) - 5e3 : 1 / 0, l = o && n(o.entity) >= r ? o.entity : void 0, c = eo(this._config.scenes_glass, this._config.scenes_color, "frosted");
+    const n = (d) => Date.parse(t.states[d]?.state ?? "") || 0, o = i.reduce((d, h) => !d || n(h.entity) > n(d.entity) ? h : d, void 0), r = a ? Date.parse(a.last_changed) - 5e3 : 1 / 0, l = o && n(o.entity) >= r ? o.entity : void 0, c = to(this._config.scenes_glass, this._config.scenes_color, "frosted");
     return u`<div class="scenes">
       ${i.map((d) => {
       const h = d.name ?? t.states[d.entity]?.attributes.friendly_name ?? d.entity;
@@ -53375,7 +53392,7 @@ const Cr = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
     return { columns: 6, rows: 3, min_rows: 2 };
   }
 };
-To.sidebarCapable = !0, To.parts = wy, To.styles = [
+Mo.sidebarCapable = !0, Mo.parts = wy, Mo.styles = [
   J.styles,
   Oe,
   dt,
@@ -54141,7 +54158,7 @@ To.sidebarCapable = !0, To.parts = wy, To.styles = [
   // after the card's own rules: a picked material replaces the default glass
   ze
 ];
-let tu = To;
+let tu = Mo;
 me("glass-light", tu, {
   name: "Glass – lights",
   description: "Room lights tile: scenes as round buttons and a liquid glass brightness bar per light."
@@ -54160,12 +54177,12 @@ function u4(s, e) {
 function m4(s) {
   return Zv.get(zm(s)) ?? "";
 }
-const Oi = ["ring", "bars", "orbit"], Tt = 48, _e = 32, qt = Math.PI * 2, wt = (s) => {
+const Oi = ["ring", "bars", "orbit"], Tt = 48, _e = 32, qt = Math.PI * 2, kt = (s) => {
   const e = Math.sin(s * 127.1 + 311.7) * 43758.5453;
   return e - Math.floor(e);
 }, Pr = (s, e) => {
   const t = Math.floor(s), a = s - t, i = a * a * (3 - 2 * a);
-  return wt(t + e * 57.3) * (1 - i) + wt(t + 1 + e * 57.3) * i;
+  return kt(t + e * 57.3) * (1 - i) + kt(t + 1 + e * 57.3) * i;
 }, g4 = (s) => {
   let e = 2166136261;
   for (let t = 0; t < s.length; t++) e = Math.imul(e ^ s.charCodeAt(t), 16777619);
@@ -54286,7 +54303,7 @@ class _4 {
     return a.globalCompositeOperation = "source-over", a.clearRect(0, 0, _e, _e), a.drawImage(e, 0, 0), a.globalCompositeOperation = this.onLight ? "multiply" : "screen", a.fillStyle = this.onLight ? "rgb(150,150,150)" : "rgba(255,255,255,0.26)", a.fillRect(0, 0, _e, _e), this.lit = t, this.litOf = e, t;
   }
   setTrack(e) {
-    e.seed !== this.track.seed && (this.seed = g4(e.seed), this.bpm = 84 + Math.floor(wt(this.seed) * 48), this.four = wt(this.seed + 1) > 0.3), this.track = e, this.wake();
+    e.seed !== this.track.seed && (this.seed = g4(e.seed), this.bpm = 84 + Math.floor(kt(this.seed) * 48), this.four = kt(this.seed + 1) > 0.3), this.track = e, this.wake();
   }
   fit() {
     const e = this.cv.getBoundingClientRect();
@@ -54301,22 +54318,22 @@ class _4 {
   }
   /** The made-up spectrum at a second of the song. */
   sim(e) {
-    const t = e * this.bpm / 60, a = Math.floor(t), i = t - a, n = (a % 4 + 4) % 4, o = Math.floor(a / 4), r = Math.floor(a / 32), l = wt(r + this.seed * 5), c = r > 0 && l < 0.14, d = l > 0.72;
-    let h = c ? 0.42 : d ? 1 : 0.72 + 0.2 * wt(r + this.seed * 3);
+    const t = e * this.bpm / 60, a = Math.floor(t), i = t - a, n = (a % 4 + 4) % 4, o = Math.floor(a / 4), r = Math.floor(a / 32), l = kt(r + this.seed * 5), c = r > 0 && l < 0.14, d = l > 0.72;
+    let h = c ? 0.42 : d ? 1 : 0.72 + 0.2 * kt(r + this.seed * 3);
     h *= Math.min(1, 0.45 + e / 4);
     const p = this.track.dur;
     p > 0 && (h *= Math.max(0.12, Math.min(1, (p - e) / 8)));
-    const m = 0.75 + 0.25 * wt(a * 1.7 + this.seed);
+    const m = 0.75 + 0.25 * kt(a * 1.7 + this.seed);
     let f = !c && (this.four || n === 0 || n === 2) ? Math.exp(-i * 11) * m : 0;
     !c && !this.four && n === 2 && i > 0.5 && (f = Math.max(f, Math.exp(-(i - 0.5) * 12) * 0.8));
-    const _ = Math.floor(t * 4), y = t * 4 - _, S = o % 4 === 3 && n === 3 ? Math.exp(-y * 9) * (0.6 + 0.4 * (_ % 4) / 3) : n % 2 === 1 ? Math.exp(-i * 12) * m : 0, A = d ? 4 : 2, w = Math.floor(t * A), $ = t * A - w, z = Math.exp(-$ * (w % 2 ? 9 : 18)) * (0.55 + 0.45 * wt(w + this.seed * 2)), M = 8, T = new Float32Array(M);
+    const _ = Math.floor(t * 4), y = t * 4 - _, S = o % 4 === 3 && n === 3 ? Math.exp(-y * 9) * (0.6 + 0.4 * (_ % 4) / 3) : n % 2 === 1 ? Math.exp(-i * 12) * m : 0, A = d ? 4 : 2, w = Math.floor(t * A), $ = t * A - w, z = Math.exp(-$ * (w % 2 ? 9 : 18)) * (0.55 + 0.45 * kt(w + this.seed * 2)), M = 8, T = new Float32Array(M);
     for (let D = 0; D < M; D++) {
       const E = 0.42 + 0.4 * (D / (M - 1)) + (d ? 0.08 : 0) - (c ? 0.15 : 0);
       let P = 0;
       for (let R = 0; R < 4; R++) {
         const N = _ - R;
-        if (wt((N % 16 + 16) % 16 * 3.1 + D * 13.7 + r * 5.3 + this.seed) < E) continue;
-        const te = 0.55 + 0.45 * wt(N * 0.37 + D * 2.9 + this.seed);
+        if (kt((N % 16 + 16) % 16 * 3.1 + D * 13.7 + r * 5.3 + this.seed) < E) continue;
+        const te = 0.55 + 0.45 * kt(N * 0.37 + D * 2.9 + this.seed);
         P = Math.max(P, te * Math.exp(-(R + y) * (1.4 + D * 0.18)));
       }
       T[D] = P;
@@ -54352,14 +54369,14 @@ class _4 {
         const M = h + w + $ * (p + m), T = qt * M / d * 0.84, D = 0.16 + $ * 0.055, E = Math.floor((0.5 + Math.sin(y) * D) * _e), P = Math.floor((0.5 - Math.cos(y) * D) * _e);
         f(y, M, T, p, E, P, ($ === 0 ? 0.95 : 1 - $ * 0.09) * Math.min(1, z * 1.4) * (0.7 + 0.3 * this.energy));
       }
-      this.track.playing && !Ut() && this.kick > 0.55 && this.lastKick <= 0.55 && k > 0.55 && wt(_ + a * 13.7) > 0.86 && this.flying.push({
+      this.track.playing && !Ut() && this.kick > 0.55 && this.lastKick <= 0.55 && k > 0.55 && kt(_ + a * 13.7) > 0.86 && this.flying.push({
         th: y,
         r: h + w + A * (p + m),
-        v: c * (0.25 + 0.3 * wt(_ + a)),
+        v: c * (0.25 + 0.3 * kt(_ + a)),
         life: 1,
         sx: Math.floor((0.5 + Math.sin(y) * 0.45) * _e),
         sy: Math.floor((0.5 - Math.cos(y) * 0.45) * _e),
-        spin: (wt(_ * 3 + a) - 0.5) * 3
+        spin: (kt(_ * 3 + a) - 0.5) * 3
       });
     }
     this.lastKick = this.kick;
@@ -54488,14 +54505,14 @@ function zi(s, e, t, a) {
   let o = E0.get(n);
   return o || E0.set(n, o = new y4(s, e)), o.command(t, a);
 }
-function Ld(s, e) {
+function Nd(s, e) {
   const t = [e?.image, ...e?.metadata?.images ?? []].filter(Boolean), a = t.find((i) => i.type === "thumb") ?? t[0];
   if (a?.path)
     return /^https?:\/\//.test(a.path) && a.remotely_accessible !== !1 ? a.path : a.proxy_id ? `${s.replace(/\/$/, "")}/imageproxy/${a.proxy_id}?size=256` : void 0;
 }
-const Rd = /* @__PURE__ */ new Map();
+const Od = /* @__PURE__ */ new Map();
 function v4(s, e) {
-  const t = `${s}|${e}`, a = Rd.get(t);
+  const t = `${s}|${e}`, a = Od.get(t);
   if (a && Date.now() - a.at < 3e5) return a.p;
   const i = zi(s, e, "players/all").then((n) => {
     const o = /* @__PURE__ */ new Map();
@@ -54509,7 +54526,7 @@ function v4(s, e) {
     }
     return o;
   });
-  return i.catch(() => Rd.delete(t)), Rd.set(t, { at: Date.now(), p: i }), i;
+  return i.catch(() => Od.delete(t)), Od.set(t, { at: Date.now(), p: i }), i;
 }
 const L0 = (s, e) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${s}"><path d="${e}"/></svg>`)}")`, w4 = {
   chromecast: L0("0 0 21.97425 21.97425", "m0,17v3h3c0,-1.7-1.3,-3-3,-3zm0,-4v2c2.8,0 5,2.2 5,5h2c0,-3.9-3.1,-7-7,-7zM0,9V11c5,0 9,4 9,9h2C11,13.9 6.1,9 0,9ZM20,2H2c-1.1,0-2,0.9-2,2v3h2v-3H20V18h-7v2h7c1.1,0 2,-0.9 2,-2V4c0,-1.1-0.9,-2-2,-2z"),
@@ -54647,7 +54664,7 @@ function j0(s, e, t) {
   const a = s ?? (B0(e) ? t : void 0);
   return a ? { cls: `mat mat-${a}`, style: B0(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
-const Mo = class Mo extends J {
+const Co = class Co extends J {
   static getConfigElement() {
     return ve(D5);
   }
@@ -54690,7 +54707,7 @@ const Mo = class Mo extends J {
     return 1;
   }
 };
-Mo.wrapTile = !0, Mo.properties = { ...J.properties, _cur: { state: !0 } }, Mo.styles = [
+Co.wrapTile = !0, Co.properties = { ...J.properties, _cur: { state: !0 } }, Co.styles = [
   J.styles,
   Iu,
   se`
@@ -54763,7 +54780,7 @@ Mo.wrapTile = !0, Mo.properties = { ...J.properties, _cur: { state: !0 } }, Mo.s
     `,
   ze
 ];
-let nu = Mo;
+let nu = Co;
 me("glass-tabs", nu, {
   name: "Glass – tabs",
   description: "A segmented switch: cards in a panel show for the picked tab (visibility: picked in a group)."
@@ -55218,7 +55235,7 @@ const I0 = {
   channel: "mdi:radio",
   music: "mdi:radio",
   directory: "mdi:folder-music"
-}, In = {
+}, Fn = {
   playlist: "Playlist",
   album: "Album",
   track: "Track",
@@ -55244,7 +55261,7 @@ function F0() {
   }
   ru.dispatchEvent(new Event("change"));
 }
-const $e = (s, e) => !!s && ((Number(s.attributes.supported_features) || 0) & e) === e, Fn = /* @__PURE__ */ new Set(["playing", "paused", "buffering", "on"]), Re = /* @__PURE__ */ new Set(["playing", "paused", "buffering"]), R4 = 32, Nd = /* @__PURE__ */ new WeakMap(), Mt = (s) => !!s?.attributes.mass_player_type;
+const $e = (s, e) => !!s && ((Number(s.attributes.supported_features) || 0) & e) === e, Hn = /* @__PURE__ */ new Set(["playing", "paused", "buffering", "on"]), Re = /* @__PURE__ */ new Set(["playing", "paused", "buffering"]), R4 = 32, Bd = /* @__PURE__ */ new WeakMap(), Mt = (s) => !!s?.attributes.mass_player_type;
 function N4(s) {
   const e = s.media_content_id;
   if (!e) return;
@@ -55254,25 +55271,25 @@ function N4(s) {
   if (t === "album") return `ytmusic://album/${e}`;
   if (t === "artist") return `ytmusic://artist/${e}`;
 }
-const kt = /* @__PURE__ */ new Map(), O4 = 5 * 6e4, Qv = "glass-media-players", Il = /* @__PURE__ */ new Map();
+const xt = /* @__PURE__ */ new Map(), O4 = 5 * 6e4, Qv = "glass-media-players", Hl = /* @__PURE__ */ new Map();
 try {
   const s = JSON.parse(localStorage.getItem(Qv) ?? "{}");
   for (const [e, t] of Object.entries(s))
-    t?.pick && typeof t.pick.id == "string" && kt.set(e, { id: t.pick.id, at: Number(t.pick.at) || 0 }), typeof t?.shown == "string" && Il.set(e, t.shown);
+    t?.pick && typeof t.pick.id == "string" && xt.set(e, { id: t.pick.id, at: Number(t.pick.at) || 0 }), typeof t?.shown == "string" && Hl.set(e, t.shown);
 } catch {
 }
-function Hn() {
+function Gn() {
   const s = {};
-  for (const [e, t] of kt) s[e] = { pick: { id: t.id, at: t.at } };
-  for (const [e, t] of Il) (s[e] ??= {}).shown = t;
+  for (const [e, t] of xt) s[e] = { pick: { id: t.id, at: t.at } };
+  for (const [e, t] of Hl) (s[e] ??= {}).shown = t;
   try {
     localStorage.setItem(Qv, JSON.stringify(s));
   } catch {
   }
 }
-const B4 = /* @__PURE__ */ new Set(["media_next_track", "media_previous_track", "shuffle_set", "repeat_set", "media_play", "media_pause", "media_seek"]), Gn = new EventTarget(), ba = /* @__PURE__ */ new Map(), Bt = /* @__PURE__ */ new Map(), ew = 36e5, lu = new EventTarget(), H0 = /* @__PURE__ */ new Map(), Zo = /* @__PURE__ */ new Map(), tw = 4e3, Fl = 2e4;
+const B4 = /* @__PURE__ */ new Set(["media_next_track", "media_previous_track", "shuffle_set", "repeat_set", "media_play", "media_pause", "media_seek"]), Kn = new EventTarget(), ba = /* @__PURE__ */ new Map(), Bt = /* @__PURE__ */ new Map(), ew = 36e5, lu = new EventTarget(), H0 = /* @__PURE__ */ new Map(), Yo = /* @__PURE__ */ new Map(), tw = 4e3, Gl = 2e4;
 function G0(s, ...e) {
-  return s && e.some((t) => Date.now() - (Zo.get(t) ?? 0) < Fl) ? Fl : 8e3;
+  return s && e.some((t) => Date.now() - (Yo.get(t) ?? 0) < Gl) ? Gl : 8e3;
 }
 const j4 = 8e3, K0 = 1500;
 function Lr(s, e = !1) {
@@ -55284,7 +55301,7 @@ function Lr(s, e = !1) {
   if (o && ((s.state === "playing" || s.state === "buffering") && r || s.state === "off" || s.state === "unavailable" || n && n !== o.title || i - o.at > ew) && Bt.delete(t), Re.has(s.state)) {
     a.idle = void 0;
     const c = a.last?.attributes.media_title;
-    if (a.last && n && c && n !== c && !((Zo.get(t) ?? 0) > a.replacedAt) && i - a.replacedAt < j4) {
+    if (a.last && n && c && n !== c && !((Yo.get(t) ?? 0) > a.replacedAt) && i - a.replacedAt < j4) {
       let h = a.pending;
       if ((!h || h.title !== n) && (h = a.pending = { title: n, since: i }), i - h.since < K0)
         return window.setTimeout(() => lu.dispatchEvent(new Event("check")), K0 + 50), a.last;
@@ -55307,8 +55324,8 @@ function Lr(s, e = !1) {
   return W4(s, a, t, n, l, i, e);
 }
 function q4(s, e, t, a, i, n) {
-  const o = (Zo.get(t) ?? 0) > i - 5e3 && n - (Zo.get(t) ?? 0) < Fl;
-  if (s.state === "idle" && e.last && n - i < (o ? Fl : tw)) {
+  const o = (Yo.get(t) ?? 0) > i - 5e3 && n - (Yo.get(t) ?? 0) < Gl;
+  if (s.state === "idle" && e.last && n - i < (o ? Gl : tw)) {
     const r = e.last.attributes.media_title;
     if (a && r && a !== r)
       return Bt.delete(t), { ...s, state: e.last.state, attributes: { ...s.attributes, media_position: 0, media_position_updated_at: new Date(n).toISOString(), media_position_frozen: !0 } };
@@ -55346,16 +55363,16 @@ function W4(s, e, t, a, i, n, o) {
     }
   } : (o && !Re.has(s.state) && (e.last = void 0), s);
 }
-const Od = /* @__PURE__ */ new Map(), Bd = /* @__PURE__ */ new Map(), U0 = /* @__PURE__ */ new Map(), Rr = /* @__PURE__ */ new Map(), aw = /* @__PURE__ */ new Map(), cu = /* @__PURE__ */ new Set();
+const jd = /* @__PURE__ */ new Map(), qd = /* @__PURE__ */ new Map(), U0 = /* @__PURE__ */ new Map(), Rr = /* @__PURE__ */ new Map(), aw = /* @__PURE__ */ new Map(), cu = /* @__PURE__ */ new Set();
 function V0(s) {
-  const e = Od.get(s);
+  const e = jd.get(s);
   if (e === "ok" || e === "fail") return e;
   if (!e) {
     const t = new Image(), a = (i) => {
-      Od.set(s, i);
+      jd.set(s, i);
       for (const n of cu) n();
     };
-    Od.set(
+    jd.set(
       s,
       new Promise((i) => {
         t.onload = () => (aw.set(s, t.naturalWidth / (t.naturalHeight || 1)), a("ok"), i()), t.onerror = () => (a("fail"), i());
@@ -55367,7 +55384,7 @@ function V0(s) {
 function $i(s) {
   return `url("${String(s).replace(/["\\\n\r\f]/g, (e) => encodeURIComponent(e))}")`;
 }
-const jd = /* @__PURE__ */ new Map(), Z0 = /* @__PURE__ */ new Map();
+const Wd = /* @__PURE__ */ new Map(), Z0 = /* @__PURE__ */ new Map();
 function I4(s) {
   let e = Z0.get(s);
   return e || (e = new Promise((t) => {
@@ -55404,7 +55421,7 @@ const _a = (s) => ({
 }, Ci = class Ci extends J {
   constructor() {
     super(), this._under = new Ea(), this._painted = "", this._ids = [], this._moved = /* @__PURE__ */ new Set(), this._drag = /* @__PURE__ */ new Map(), this._sendTimer = /* @__PURE__ */ new Map(), this._pending = /* @__PURE__ */ new Map(), this._open = !1, this._twins = /* @__PURE__ */ new Map(), this._twinLast = /* @__PURE__ */ new Map(), this._pickOpen = !1, this._onPick = (e) => {
-      e.detail === this._linkKey && (this._chosen = kt.get(this._linkKey), this._stack = [], this._pickOpen = !1, this.requestUpdate());
+      e.detail === this._linkKey && (this._chosen = xt.get(this._linkKey), this._stack = [], this._pickOpen = !1, this.requestUpdate());
     }, this._q = "", this._onSearch = (e) => {
       const t = e.detail;
       t.scope === zm(this) && this._setQuery(t.text);
@@ -55541,9 +55558,9 @@ const _a = (s) => ({
     ];
     let r = ba.get(e);
     const l = String(a?.attributes.media_content_id ?? "");
-    if (/^https?:/.test(l) && jd.get(e)?.url !== l) {
+    if (/^https?:/.test(l) && Wd.get(e)?.url !== l) {
       const f = this._seek;
-      jd.set(e, {
+      Wd.set(e, {
         url: l,
         base: r?.resume ? r.pos : f && f.id === e && Date.now() - f.at < 3e4 ? f.pos : 0
       });
@@ -55559,7 +55576,7 @@ const _a = (s) => ({
       }
     }
     if (a && !n && c && a.state === "playing") {
-      const f = jd.get(e)?.base ?? 0, _ = Number(a.attributes.media_position);
+      const f = Wd.get(e)?.base ?? 0, _ = Number(a.attributes.media_position);
       if (f && Number.isFinite(_))
         return {
           ...a,
@@ -55596,7 +55613,7 @@ const _a = (s) => ({
    *  next, previous, shuffle, repeat, play and pause go to it. */
   _via(e) {
     const t = this._hass?.states;
-    return t ? [...this._ids, ...this._config.library_from ? [this._config.library_from] : []].find((i) => i !== e && t[i]?.attributes.remote_player_id === e && Fn.has(t[i]?.state ?? "")) ?? this._tvVia(e) : void 0;
+    return t ? [...this._ids, ...this._config.library_from ? [this._config.library_from] : []].find((i) => i !== e && t[i]?.attributes.remote_player_id === e && Hn.has(t[i]?.state ?? "")) ?? this._tvVia(e) : void 0;
   }
   /**
    * A soundbar playing the TV's sound (its input: TV, HDMI): the player that plays on the TV – of
@@ -55620,7 +55637,7 @@ const _a = (s) => ({
     const t = this._hass?.states, a = this._tvSet(e);
     if (!a || !t) return;
     let i = (a.sources ?? []).map((_) => typeof _ == "string" ? { entity: _ } : _).filter((_) => _?.entity);
-    const n = a.tv ? t[a.tv] : void 0, o = n && Fn.has(n.state) ? String(n.attributes.source ?? "").toLowerCase() : "";
+    const n = a.tv ? t[a.tv] : void 0, o = n && Hn.has(n.state) ? String(n.attributes.source ?? "").toLowerCase() : "";
     if (o && i.some((_) => _.input)) {
       const _ = i.filter((y) => y.input?.toLowerCase() === o);
       if (!_.length) return a.tv;
@@ -55656,9 +55673,9 @@ const _a = (s) => ({
       const m = [c.entity_picture, c.logo_url].find((g) => typeof g == "string" && /^(https?:|\/)/.test(g));
       return { name: c.channel_name, picture: m };
     }
-    const o = Bd.get(i);
+    const o = qd.get(i);
     if (o !== void 0) return o ?? void 0;
-    Bd.set(i, null);
+    qd.set(i, null);
     const r = e.replace(/\(.*?\)|\[.*?\]/g, " ").trim();
     this._hass?.callWS({ type: "epg/search", query: r, days: 1 }).then((l) => {
       const c = Date.now(), d = (l?.results ?? []).filter((m) => m.title && n(a(m.title)) && Date.parse(String(m.start ?? "").replace(" ", "T")) <= c).pop();
@@ -55666,7 +55683,7 @@ const _a = (s) => ({
       const h = Object.values(this._hass?.states ?? {}).find((m) => String(m.attributes.channel_id) === String(d.channel_id) && typeof m.attributes.channel_name == "string");
       if (!h) return;
       const p = [h.attributes.entity_picture, h.attributes.logo_url].find((m) => typeof m == "string" && /^(https?:|\/)/.test(m));
-      Bd.set(i, { name: h.attributes.channel_name, picture: p }), this.requestUpdate();
+      qd.set(i, { name: h.attributes.channel_name, picture: p }), this.requestUpdate();
     }).catch(() => {
     });
   }
@@ -55710,12 +55727,12 @@ const _a = (s) => ({
   _main() {
     const e = this._hass?.states;
     if (!e || this._ids.length === 1) return this._ids[0];
-    this._shown ??= Il.get(this._linkKey);
+    this._shown ??= Hl.get(this._linkKey);
     const t = this._shown, a = this._pickMain(e);
-    return a !== t && (Il.set(this._linkKey, a), Hn()), a;
+    return a !== t && (Hl.set(this._linkKey, a), Gn()), a;
   }
   _pickMain(e) {
-    const t = this._shown && this._ids.includes(this._shown) ? e[this._shown] : void 0, a = (d) => Date.parse(e[d]?.last_changed ?? "") || 0, i = (d) => this._kind(d) === "chromecast" || this._hass?.entities?.[d]?.platform === "cast", n = (d) => i(d) && !!e[d] && Re.has(Lr(e[d], !1)?.state ?? ""), o = (d) => Re.has(e[d]?.state ?? "") || ba.has(d) || Bt.has(d) || n(d), r = new Set(this._ids.map((d) => e[d]?.attributes.remote_player_id).filter(Boolean)), l = kt.get(this._linkKey) ?? this._chosen;
+    const t = this._shown && this._ids.includes(this._shown) ? e[this._shown] : void 0, a = (d) => Date.parse(e[d]?.last_changed ?? "") || 0, i = (d) => this._kind(d) === "chromecast" || this._hass?.entities?.[d]?.platform === "cast", n = (d) => i(d) && !!e[d] && Re.has(Lr(e[d], !1)?.state ?? ""), o = (d) => Re.has(e[d]?.state ?? "") || ba.has(d) || Bt.has(d) || n(d), r = new Set(this._ids.map((d) => e[d]?.attributes.remote_player_id).filter(Boolean)), l = xt.get(this._linkKey) ?? this._chosen;
     if (this._config.follow_playing === !1) {
       const d = l && l.id !== this._ids[0] && this._ids.includes(l.id) && (this._busy(l) || o(l.id) || Date.now() - l.at < O4);
       return this._shown = d ? l.id : this._ids[0];
@@ -55723,25 +55740,25 @@ const _a = (s) => ({
     if (l && this._ids.includes(l.id)) {
       if (this._busy(l)) return this._shown = l.id;
       const d = this._ids.find((h) => h !== l.id && !r.has(h) && e[h]?.state === "playing" && a(h) > l.at && !o(l.id));
-      return d ? (this._chosen = void 0, kt.get(this._linkKey) === l && (kt.delete(this._linkKey), Hn()), this._shown = d) : this._shown = l.id;
+      return d ? (this._chosen = void 0, xt.get(this._linkKey) === l && (xt.delete(this._linkKey), Gn()), this._shown = d) : this._shown = l.id;
     }
     const c = t?.attributes.remote_player_id;
     if (t && c && e[c]?.state === "playing") return t.entity_id;
-    if (t && (Fn.has(t.state) || ba.has(t.entity_id) || this._kind(t.entity_id) === "sonos" && Re.has(Lr(t, !0)?.state ?? "") || n(t.entity_id))) {
+    if (t && (Hn.has(t.state) || ba.has(t.entity_id) || this._kind(t.entity_id) === "sonos" && Re.has(Lr(t, !0)?.state ?? "") || n(t.entity_id))) {
       const d = this._ids.find(
         (h) => h !== t.entity_id && !r.has(h) && e[h]?.state === "playing" && a(h) > a(t.entity_id) && !o(t.entity_id)
       );
       this._shown = d ?? t.entity_id;
     } else
-      this._shown = this._ids.find((d) => !r.has(d) && e[d]?.state === "playing") ?? this._ids.find((d) => e[d]?.state === "playing") ?? this._ids.find((d) => Fn.has(e[d]?.state ?? "")) ?? this._ids[0];
+      this._shown = this._ids.find((d) => !r.has(d) && e[d]?.state === "playing") ?? this._ids.find((d) => e[d]?.state === "playing") ?? this._ids.find((d) => Hn.has(e[d]?.state ?? "")) ?? this._ids[0];
     return this._shown;
   }
   _busyOn(e) {
-    const t = kt.get(this._linkKey) ?? this._chosen;
+    const t = xt.get(this._linkKey) ?? this._chosen;
     return t?.id === e && this._busy(t);
   }
   /** Started from the library and not playing it yet: a spinner, and the card stays on it. */
-  _busy(e = kt.get(this._linkKey) ?? this._chosen) {
+  _busy(e = xt.get(this._linkKey) ?? this._chosen) {
     if (!e?.hold || Date.now() > e.hold) return !1;
     const t = this._hass?.states[e.id], a = t?.attributes.media_content_id ?? t?.attributes.media_title, i = this._twins.get(e.id), n = i ? this._hass?.states[i] : void 0, o = n?.attributes.media_content_id ?? n?.attributes.media_title;
     return t?.state === "playing" && a !== e.from || e.twinFrom !== void 0 && n?.state === "playing" && o !== e.twinFrom ? (e.hold = void 0, !1) : !0;
@@ -55844,7 +55861,7 @@ const _a = (s) => ({
     return !!e && e.layout !== "tile" && e.layout !== "screen" && e.show !== "player" && (e.show === "library" || e.library !== !1);
   }
   _choose(e) {
-    I("selection"), this._chosen = { id: e, at: Date.now() }, kt.set(this._linkKey, this._chosen), Hn(), Gn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), this._shown = e, this._pickOpen = !1, this._open = !1, this._stack = [], this._libOpen = void 0, this.requestUpdate();
+    I("selection"), this._chosen = { id: e, at: Date.now() }, xt.set(this._linkKey, this._chosen), Gn(), Kn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), this._shown = e, this._pickOpen = !1, this._open = !1, this._stack = [], this._libOpen = void 0, this.requestUpdate();
   }
   async _loadKinds() {
     const e = this._hass;
@@ -56047,7 +56064,7 @@ const _a = (s) => ({
     this._syncTick(), this._syncArt();
   }
   connectedCallback() {
-    super.connectedCallback(), cu.add(this._artWake), this._syncTick(), Gn.addEventListener("pick", this._onPick), au.addEventListener("search", this._onSearch), ru.addEventListener("change", this._onViz), lu.addEventListener("check", this._onViz), this._ro ??= new ResizeObserver(() => {
+    super.connectedCallback(), cu.add(this._artWake), this._syncTick(), Kn.addEventListener("pick", this._onPick), au.addEventListener("search", this._onSearch), ru.addEventListener("change", this._onViz), lu.addEventListener("check", this._onViz), this._ro ??= new ResizeObserver(() => {
       const t = this.clientWidth > 0 && this.clientWidth < 600, a = this.clientWidth > 0 && this.clientWidth <= 320;
       (t !== this._narrow || a !== this._stacks) && (this._narrow = t, this._stacks = a, this.requestUpdate());
     }), this._ro.observe(this), window.addEventListener("resize", this._onFill), window.addEventListener("location-changed", this._onOpen), window.addEventListener("hashchange", this._onOpen), this._config?.layout === "screen" && (this._clockT ??= window.setInterval(() => this.requestUpdate(), 1e4), this._wake()), this._onOpen();
@@ -56055,7 +56072,7 @@ const _a = (s) => ({
     e !== this._q && this._setQuery(e);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), cu.delete(this._artWake), clearInterval(this._clockT), this._clockT = void 0, clearTimeout(this._calmT), Gn.removeEventListener("pick", this._onPick), au.removeEventListener("search", this._onSearch), ru.removeEventListener("change", this._onViz), lu.removeEventListener("check", this._onViz), this._ro?.disconnect(), window.removeEventListener("resize", this._onFill), window.removeEventListener("location-changed", this._onOpen), window.removeEventListener("hashchange", this._onOpen), this._viz?.destroy(), this._viz = this._vizCv = void 0, clearInterval(this._tick), this._tick = void 0;
+    super.disconnectedCallback(), cu.delete(this._artWake), clearInterval(this._clockT), this._clockT = void 0, clearTimeout(this._calmT), Kn.removeEventListener("pick", this._onPick), au.removeEventListener("search", this._onSearch), ru.removeEventListener("change", this._onViz), lu.removeEventListener("check", this._onViz), this._ro?.disconnect(), window.removeEventListener("resize", this._onFill), window.removeEventListener("location-changed", this._onOpen), window.removeEventListener("hashchange", this._onOpen), this._viz?.destroy(), this._viz = this._vizCv = void 0, clearInterval(this._tick), this._tick = void 0;
     for (const e of this._sendTimer.values()) clearTimeout(e);
   }
   /** While playing the position moves on its own (HA reports it only on a change). */
@@ -56103,7 +56120,7 @@ const _a = (s) => ({
     return (t ? i * this._light * 0.7 + (1 - i) * 0.15 : i * this._light + (1 - i) * 0.92) > 0.58 ? "ink-dark" : "ink-light";
   }
   _call(e, t = {}, a = this._main()) {
-    if (a === this._main() && B4.has(e) && (a = this._queueVia(a) ?? a), e === "media_previous_track" || e === "media_next_track") for (const i of [this._main(), a]) Zo.set(i, Date.now());
+    if (a === this._main() && B4.has(e) && (a = this._queueVia(a) ?? a), e === "media_previous_track" || e === "media_next_track") for (const i of [this._main(), a]) Yo.set(i, Date.now());
     R0(this._hass, "media_player", e, {
       entity_id: a,
       ...t
@@ -56255,7 +56272,7 @@ const _a = (s) => ({
     if (!e || e.state === "unavailable") return [a, v("Unavailable")];
     if (e.state === "off") return [a, v("Off")];
     const i = t.media_title ?? t.media_series_title ?? "", n = t.media_artist ?? t.media_album_artist ?? t.app_name ?? t.source ?? "";
-    return i ? [i, [n, a].filter(Boolean).join(" · "), n] : [a, Fn.has(e.state) && n ? n : v("Nothing playing")];
+    return i ? [i, [n, a].filter(Boolean).join(" · "), n] : [a, Hn.has(e.state) && n ? n : v("Nothing playing")];
   }
   _art_(e, t) {
     const a = this._artUrl(e), i = !a && this._artWaits(e), n = e?.attributes.glass_tv || e?.attributes.device_class === "tv" ? "mdi:television" : "mdi:music-note", o = t === "square" ? e?.attributes.glass_logo : void 0;
@@ -56454,7 +56471,7 @@ const _a = (s) => ({
       from: a,
       // Music Assistant marks YouTube's own mixes "(YouTube Music)": the row says where they're from
       name: [String(t.name ?? "").replace(/\s*\(YouTube Music\)$/, ""), t.version ? `(${t.version})` : ""].filter(Boolean).join(" "),
-      image: Ld(e, t),
+      image: Nd(e, t),
       kind: t.media_type === "track" ? "track" : t.media_type,
       play: !0,
       ma_uri: t.uri,
@@ -56609,7 +56626,7 @@ const _a = (s) => ({
     </div>`;
   }
   _pickTile(e, t, a) {
-    const i = kt.get(this._linkKey) ?? this._chosen, n = !!i && i.id === this._main() && i.pick === (t.media_content_id ?? t.name) && this._busy(i), o = [...t.name].reduce((r, l) => (r * 31 + l.charCodeAt(0)) % 360, 7);
+    const i = xt.get(this._linkKey) ?? this._chosen, n = !!i && i.id === this._main() && i.pick === (t.media_content_id ?? t.name) && this._busy(i), o = [...t.name].reduce((r, l) => (r * 31 + l.charCodeAt(0)) % 360, 7);
     return u`<button
       class="pk ${a ? "big" : ""} ${n ? "loading" : ""}"
       @pointerdown=${this._hold.down(e, t)}
@@ -56629,7 +56646,7 @@ const _a = (s) => ({
       <i class="pk-shade"></i>
       ${t.from ? u`<span class="pk-from"><ha-icon .icon=${"mdi:creation"}></ha-icon>${t.from}</span>` : b}
       <span class="pk-txt">
-        ${t.kind && In[t.kind] ? u`<span class="pk-kind">${v(In[t.kind])}</span>` : b}
+        ${t.kind && Fn[t.kind] ? u`<span class="pk-kind">${v(Fn[t.kind])}</span>` : b}
         <span class="pk-name">${t.name}</span>
         ${t.sub ? u`<span class="pk-sub">${t.sub}</span>` : b}
       </span>
@@ -56653,7 +56670,7 @@ const _a = (s) => ({
         a.items = (l ?? []).filter((c) => c?.uri).slice(0, 300).map((c) => ({
           name: [c.name, c.version ? `(${c.version})` : ""].filter(Boolean).join(" "),
           sub: [(c.artists ?? []).map((d) => d?.name).filter(Boolean).join(", "), t.kind === "album" ? "" : c.album?.name].filter(Boolean).join(" • ") || void 0,
-          image: t.kind === "album" ? void 0 : Ld(i, c) ?? Ld(i, c.album),
+          image: t.kind === "album" ? void 0 : Nd(i, c) ?? Nd(i, c.album),
           kind: "track",
           play: !0,
           ma_uri: c.uri,
@@ -56682,7 +56699,7 @@ const _a = (s) => ({
         <button class="back" aria-label=${v("Back")} @click=${() => (this._stack = this._stack.slice(0, -1), this.requestUpdate())}>
           <ha-icon .icon=${"mdi:chevron-left"}></ha-icon>
         </button>
-        <span>${v(In[i.kind ?? ""] ?? "Playlist")}</span>
+        <span>${v(Fn[i.kind ?? ""] ?? "Playlist")}</span>
       </div>
       <div class="rows det" @scroll=${a} @pointerdown=${n.down} @pointermove=${n.move} @pointerup=${n.up} @pointercancel=${n.up}>
         <div class="det-hero">
@@ -56748,7 +56765,7 @@ const _a = (s) => ({
   }
   /** One cover: an artist round, an album / playlist square, a radio or a cover-less one a colour tile. */
   _cover(e, t) {
-    const a = t.kind === "artist", i = [...t.name].reduce((r, l) => (r * 31 + l.charCodeAt(0)) % 360, 7), n = kt.get(this._linkKey) ?? this._chosen, o = !!n && n.id === this._main() && n.pick === (t.media_content_id ?? t.source ?? t.name) && this._busy(n);
+    const a = t.kind === "artist", i = [...t.name].reduce((r, l) => (r * 31 + l.charCodeAt(0)) % 360, 7), n = xt.get(this._linkKey) ?? this._chosen, o = !!n && n.id === this._main() && n.pick === (t.media_content_id ?? t.source ?? t.name) && this._busy(n);
     return u`<button
       class="it ${a ? "round" : ""} ${o ? "loading" : ""}"
       @pointerdown=${this._hold.down(e, t)}
@@ -56769,7 +56786,7 @@ const _a = (s) => ({
         ${t.src === "youtube" ? u`<i class="src-yt" aria-hidden="true"></i>` : b} ${o ? u`<i class="spin"></i>` : b}
       </i>
       <span>${t.name}</span>
-      ${t.sub || t.ma_uri && t.kind && In[t.kind] ? u`<span class="sub">${t.sub ?? v(In[t.kind])}</span>` : b}
+      ${t.sub || t.ma_uri && t.kind && Fn[t.kind] ? u`<span class="sub">${t.sub ?? v(Fn[t.kind])}</span>` : b}
     </button>`;
   }
   /** Down to the handle after `library_close` s without a touch (only while something plays). */
@@ -56803,7 +56820,7 @@ const _a = (s) => ({
       from: a?.state === "playing" ? a.attributes.media_content_id ?? a.attributes.media_title : "\0",
       twinFrom: n ? n.state === "playing" ? n.attributes.media_content_id ?? n.attributes.media_title : "\0" : void 0
     };
-    if (this._chosen = o, kt.set(this._linkKey, o), Hn(), Gn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), window.setTimeout(() => this.requestUpdate(), 20100), this.requestUpdate(), a?.state === "off" && $e(a, ge.TURN_ON) && await this._hass?.callService("media_player", "turn_on", {
+    if (this._chosen = o, xt.set(this._linkKey, o), Gn(), Kn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), window.setTimeout(() => this.requestUpdate(), 20100), this.requestUpdate(), a?.state === "off" && $e(a, ge.TURN_ON) && await this._hass?.callService("media_player", "turn_on", {
       entity_id: t
     }), e.within && await this._playWithin(t, a, e)) return;
     if (e.ma_uri) {
@@ -56941,7 +56958,7 @@ const _a = (s) => ({
       hold: Date.now() + 15e3,
       from: "\0"
     };
-    this._chosen = i, kt.set(this._linkKey, i), Hn(), Gn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), window.setTimeout(() => this.requestUpdate(), 15100), (async () => {
+    this._chosen = i, xt.set(this._linkKey, i), Gn(), Kn.dispatchEvent(new CustomEvent("pick", { detail: this._linkKey })), window.setTimeout(() => this.requestUpdate(), 15100), (async () => {
       const n = this._twinPlays(t) ?? await this._twin(t).then(() => this._twinPlays(t)), o = n ? await this._twin(e) : void 0;
       n && o ? this._hass?.callService("media_player", "join", {
         entity_id: n,
@@ -57292,12 +57309,12 @@ const _a = (s) => ({
       for (const e of this.renderRoot.querySelectorAll(".mqi")) {
         const t = e.parentElement;
         if (!t || e.closest(".subw")) continue;
-        const a = e.textContent ?? "", i = t.clientWidth, n = Nd.get(e);
+        const a = e.textContent ?? "", i = t.clientWidth, n = Bd.get(e);
         if (n && n.text === a && n.w === i) continue;
         n?.anim?.cancel(), t.classList.remove("mq");
         const o = Math.ceil(e.getBoundingClientRect().width - i);
         if (!i || o < 3) {
-          Nd.set(e, { text: a, w: i });
+          Bd.set(e, { text: a, w: i });
           continue;
         }
         t.classList.add("mq");
@@ -57311,7 +57328,7 @@ const _a = (s) => ({
           ],
           { duration: h, iterations: 1 / 0 }
         );
-        Nd.set(e, { text: a, w: i, anim: m });
+        Bd.set(e, { text: a, w: i, anim: m });
       }
   }
   /** The media keys: what plays on the shown player, for the system's controls (macOS, Windows). */
@@ -60349,7 +60366,7 @@ function G4(s, e, t) {
   });
 }
 const X0 = (s) => !!s && s !== "none";
-function qd(s, e, t) {
+function Id(s, e, t) {
   const a = s ?? (X0(e) ? t : void 0);
   return a ? { cls: `mat mat-${a}`, style: X0(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
@@ -60405,18 +60422,18 @@ const js = class js extends J {
     const t = this._config;
     if (I(), this._hit = e, clearTimeout(this._hitTimer), this._hitTimer = window.setTimeout(() => this._hit = void 0, 260), !Ua(t)) {
       const a = ii(this._hass, t, this._periods);
-      return co(t, { ...a, offset: a.offset + e });
+      return ho(t, { ...a, offset: a.offset + e });
     }
     this._call("input_number", e > 0 ? "increment" : "decrement", { entity_id: t.offset_entity }), t.current_entity && this._call("input_boolean", "turn_off", { entity_id: t.current_entity });
   }
   _now() {
     const e = this._config;
-    if (I(), !Ua(e)) return co(e, { ...ii(this._hass, e, this._periods), offset: 0 });
+    if (I(), !Ua(e)) return ho(e, { ...ii(this._hass, e, this._periods), offset: 0 });
     const t = this._hass.states[e.offset_entity];
     this._call("input_number", "set_value", { entity_id: e.offset_entity, value: Number(t?.attributes.max ?? 0) }), e.current_entity && this._call("input_boolean", "turn_on", { entity_id: e.current_entity });
   }
   _pick(e) {
-    if (I("selection"), this._toggle(!1), !Ua(this._config)) return co(this._config, { kind: e, offset: 0 });
+    if (I("selection"), this._toggle(!1), !Ua(this._config)) return ho(this._config, { kind: e, offset: 0 });
     this._call("input_select", "select_option", { entity_id: this._config.select_entity, option: e });
   }
   /** Without helpers: the kinds in the drop-down. */
@@ -60426,7 +60443,7 @@ const js = class js extends J {
   render() {
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
-    const a = ye(t), i = a.startsWith("cs"), n = Ua(e), o = ii(t, e, this._periods), r = n ? t.states[e.offset_entity] : void 0, l = n ? Number(r?.state) : o.offset, c = Number(r?.attributes.min ?? -1 / 0), d = Number(r?.attributes.max ?? 0), h = l >= d, p = e.select_entity ? t.states[e.select_entity] : void 0, m = n ? (p?.attributes.options ?? []).map((N) => [N, N]) : this._periods.map((N) => [N, Yu(N)]), g = n ? p?.state : o.kind, _ = (e.label_entity ? t.states[e.label_entity]?.state : void 0) ?? u`<span class="long">${Ch(o, a)}</span><span class="short">${Ch(o, a, !0)}</span>`, y = e.parts?.length ? e.parts : ["now", "nav", "kind"], k = (N) => y.includes(N), S = u`<span class="gap"></span>`, A = qd(e.bar_glass, e.bar_color, "frosted"), w = qd(e.buttons_glass, e.buttons_color, "dark"), $ = h ? w : qd(e.now_glass, e.now_color, "home");
+    const a = ye(t), i = a.startsWith("cs"), n = Ua(e), o = ii(t, e, this._periods), r = n ? t.states[e.offset_entity] : void 0, l = n ? Number(r?.state) : o.offset, c = Number(r?.attributes.min ?? -1 / 0), d = Number(r?.attributes.max ?? 0), h = l >= d, p = e.select_entity ? t.states[e.select_entity] : void 0, m = n ? (p?.attributes.options ?? []).map((N) => [N, N]) : this._periods.map((N) => [N, Yu(N)]), g = n ? p?.state : o.kind, _ = (e.label_entity ? t.states[e.label_entity]?.state : void 0) ?? u`<span class="long">${Dh(o, a)}</span><span class="short">${Dh(o, a, !0)}</span>`, y = e.parts?.length ? e.parts : ["now", "nav", "kind"], k = (N) => y.includes(N), S = u`<span class="gap"></span>`, A = Id(e.bar_glass, e.bar_color, "frosted"), w = Id(e.buttons_glass, e.buttons_color, "dark"), $ = h ? w : Id(e.now_glass, e.now_color, "home");
     this._btn = w;
     const z = !!e.segmented && !k("now") && !k("nav");
     this.toggleAttribute("seg-only", z), this.toggleAttribute("accent", !!e.accent);
@@ -60906,7 +60923,7 @@ function V4(s, e, t) {
   }
   return ri({ ...s, series: o }, { apex_config: ri({ tooltip: { x: { format: n } } }, Kt(s.apex_config) ? s.apex_config : {}) });
 }
-function Wd(s, e) {
+function Fd(s, e) {
   const t = document.createElement("span");
   t.style.color = Z(s) ?? s, (e.shadowRoot ?? e).appendChild(t);
   const a = getComputedStyle(t).color.match(/[\d.]+/g);
@@ -60914,11 +60931,11 @@ function Wd(s, e) {
 }
 const pu = (s) => `#${s.map((e) => Math.round(e).toString(16).padStart(2, "0")).join("")}`, Z4 = (s) => pu(s.map((e) => e + (255 - e) * 0.25));
 function Y4(s, e, t, a) {
-  const i = Wd(Z(e.color) ?? "var(--glass-chart-color, #ff9f0a)", t) ?? [255, 159, 10], n = (Array.isArray(s.series) ? s.series : []).map((d) => {
+  const i = Fd(Z(e.color) ?? "var(--glass-chart-color, #ff9f0a)", t) ?? [255, 159, 10], n = (Array.isArray(s.series) ? s.series : []).map((d) => {
     if (!Kt(d)) return d;
     const h = typeof d.color == "string" ? Z(d.color) : void 0;
-    return { ...d, color: pu(h && Wd(h, t) || i) };
-  }), o = n.map((d) => Wd(String(d.color), t) ?? i), r = n.length > 0 && n.every((d) => d.type === "column"), l = e.zero_line !== !1, c = {
+    return { ...d, color: pu(h && Fd(h, t) || i) };
+  }), o = n.map((d) => Fd(String(d.color), t) ?? i), r = n.length > 0 && n.every((d) => d.type === "column"), l = e.zero_line !== !1, c = {
     chart: {
       background: "transparent",
       toolbar: { show: !1 },
@@ -61675,7 +61692,7 @@ const Or = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
     super.connectedCallback(), window.addEventListener("glass-dock-tap", this._onDockTap), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.removeEventListener("glass-dock-tap", this._onDockTap), window.removeEventListener("location-changed", this._onNav), window.removeEventListener("popstate", this._onNav), El(this);
+    super.disconnectedCallback(), window.removeEventListener("glass-dock-tap", this._onDockTap), window.removeEventListener("location-changed", this._onNav), window.removeEventListener("popstate", this._onNav), Rl(this);
   }
   /** pages: closed on a page's hash – that hash goes away too. */
   sidebarClosed() {
@@ -61718,7 +61735,7 @@ const Or = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
     const a = this._overlay();
     this._page = t > 0 ? t : 0;
     const { box: i, els: n } = fu(this._pageConfig(), this._hass, { mode: ue.mode, fill: (e.fit === "dashboard" || e.fit === "screen") && !!a });
-    this._els = n, this._box = i, this._sheet = Yo({
+    this._els = n, this._box = i, this._sheet = Jo({
       popup: !0,
       title: e.name ?? "",
       icon: e.icon,
@@ -61744,13 +61761,13 @@ const Or = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
       dark: this.nightNow(),
       render: () => u`${i}`,
       onClose: () => {
-        El(this), this._els = [], this._box = void 0, this._sheet = void 0, this.sidebarClosed();
+        Rl(this), this._els = [], this._box = void 0, this._sheet = void 0, this.sidebarClosed();
       }
     }), this._lend();
   }
   /** Its bottom menu lent to the dashboard's dock while it is open (core/dock-lend): its pages, periods or pop-ups. */
   _lend() {
-    const e = qo(this._config ?? {});
+    const e = Wo(this._config ?? {});
     if (e.kind === "pages") {
       $s({
         owner: this,
@@ -61800,7 +61817,7 @@ const Or = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
       owner: this,
       items: e.periods.map((t) => ({ id: t, name: Yu(t) })),
       current: () => ii(this._hass, e.source, e.periods).kind,
-      pick: (t) => co(e.source, { kind: t, offset: 0 }),
+      pick: (t) => ho(e.source, { kind: t, offset: 0 }),
       subscribe: (t) => Da(Gi(e.source), t)
     }));
   }
@@ -61833,7 +61850,7 @@ me("glass-popup", bu, {
   name: "Glass – pop-up",
   description: "A pop-up opened by its #hash (a link, a dock's button) – no Bubble Card needed."
 });
-const Id = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl" ? "dark-liquid" : s, e) : { cls: "", style: "" }, tb = { disabled: "Off", prebrew: "Prebrew", preinfusion: "Preinfusion", "prebrew-infusion": "Prebrew" }, nc = class nc extends Xe {
+const Hd = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl" ? "dark-liquid" : s, e) : { cls: "", style: "" }, tb = { disabled: "Off", prebrew: "Prebrew", preinfusion: "Preinfusion", "prebrew-infusion": "Prebrew" }, rc = class rc extends Xe {
   constructor() {
     super(...arguments), this._c = { type: "", la_marzocco: "" };
   }
@@ -61856,13 +61873,13 @@ const Id = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
     const n = i.state === "on";
     return u`<div class="row">
       <span class="mn"><ha-icon .icon=${t}></ha-icon>${a}</span>
-      ${Ca({ on: n, mat: Id(this._c.toggle_glass, this._c.toggle_color), label: a, disabled: i.state === "unavailable", onClick: () => this._call("switch", n ? "turn_off" : "turn_on", { entity_id: e }) })}
+      ${Ca({ on: n, mat: Hd(this._c.toggle_glass, this._c.toggle_color), label: a, disabled: i.state === "unavailable", onClick: () => this._call("switch", n ? "turn_off" : "turn_on", { entity_id: e }) })}
     </div>`;
   }
   _chips(e, t, a) {
     const i = this.hass.states[e], n = i?.attributes.options ?? [];
     if (!i || !n.length) return b;
-    const o = Id(this._c.chip_glass, this._c.chip_color);
+    const o = Hd(this._c.chip_glass, this._c.chip_color);
     return u`<section>
       <h4>${t}</h4>
       <div class="chips">
@@ -61904,7 +61921,7 @@ const Id = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
     const o = (_) => {
       const y = Date.parse(n(_)?.state ?? "");
       return Number.isFinite(y) && y > Date.now() ? new Date(y).toLocaleTimeString(Ee(), { hour: "2-digit", minute: "2-digit" }) : "";
-    }, r = o(a.coffeeReady), l = n(a.steam)?.state === "on" ? o(a.steamReady) : "", c = Number(n(a.shot)?.state), d = Date.parse(n(a.lastClean)?.state ?? ""), h = Number.isFinite(d) ? Math.floor((Date.now() - d) / 864e5) : NaN, p = a.counters.filter((_) => n(_) && n(_).state !== "unavailable"), m = Id(t.button_glass, t.button_color), g = () => {
+    }, r = o(a.coffeeReady), l = n(a.steam)?.state === "on" ? o(a.steamReady) : "", c = Number(n(a.shot)?.state), d = Date.parse(n(a.lastClean)?.state ?? ""), h = Number.isFinite(d) ? Math.floor((Date.now() - d) / 864e5) : NaN, p = a.counters.filter((_) => n(_) && n(_).state !== "unavailable"), m = Hd(t.button_glass, t.button_color), g = () => {
       if (!this._confirm) {
         I("light"), this._confirm = !0, clearTimeout(this._timer), this._timer = window.setTimeout(() => this._confirm = !1, 4e3);
         return;
@@ -61935,8 +61952,8 @@ const Id = (s, e) => s ? Te(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
     `;
   }
 };
-nc.properties = { hass: { attribute: !1 }, _confirm: { state: !0 } }, nc.styles = [_n, ze, Hv];
-let _u = nc;
+rc.properties = { hass: { attribute: !1 }, _confirm: { state: !0 } }, rc.styles = [_n, ze, Hv];
+let _u = rc;
 me("glass-espresso-panel", _u, {
   name: "Glass – espresso panel",
   description: "A La Marzocco espresso machine's side panel: temperature, steam, prebrew, backflush and its shots."
@@ -62017,7 +62034,7 @@ const ab = {
   mowing: "Mowing",
   unavailable: "Unavailable",
   unknown: "Unknown"
-}, e3 = (s) => Array.isArray(s) ? s : [s], t3 = { vacuum: ["cleaning", "paused", "returning"], mower: ["mowing", "paused", "returning"] }, a3 = ["on", "charging", "recharging", "charging_mid_mission"], i3 = (s) => s >= 95 ? "mdi:battery" : s < 5 ? "mdi:battery-outline" : `mdi:battery-${Math.round(s / 10) * 10}`, oc = class oc extends J {
+}, e3 = (s) => Array.isArray(s) ? s : [s], t3 = { vacuum: ["cleaning", "paused", "returning"], mower: ["mowing", "paused", "returning"] }, a3 = ["on", "charging", "recharging", "charging_mid_mission"], i3 = (s) => s >= 95 ? "mdi:battery" : s < 5 ? "mdi:battery-outline" : `mdi:battery-${Math.round(s / 10) * 10}`, lc = class lc extends J {
   constructor() {
     super(), new oe(this, ".list");
   }
@@ -62110,7 +62127,7 @@ const ab = {
     return !Number.isFinite(h) || h <= l ? NaN : Math.min(100, Math.max(0, (Date.now() - l) / (h - l) * 100));
   }
   _washer(e) {
-    return vc(this._hass, e);
+    return kc(this._hass, e);
   }
   _charging(e) {
     return a3.includes(this._hass?.states[e.charging ?? ""]?.state ?? "");
@@ -62181,7 +62198,7 @@ const ab = {
   }
   /** The button on the bar: own material / backing / symbol colours (icon_*), else the control glass lit while at work. */
   _icon(e, t) {
-    const a = this._config, i = e ? ot(t) : void 0, n = Z(t), o = !!a.icon_background, r = !!i && !o, l = a.icons?.bar_on?.color, c = a.icons?.bar?.color, d = e ? Ss(l) ? Z(l) : o ? n : void 0 : Ss(c) ? Z(c) : void 0, h = a.icon_background === "none" ? "transparent" : o ? ot(a.icon_background) : void 0, p = e ? a.icon_on_glass : a.icon_glass;
+    const a = this._config, i = e ? rt(t) : void 0, n = Z(t), o = !!a.icon_background, r = !!i && !o, l = a.icons?.bar_on?.color, c = a.icons?.bar?.color, d = e ? Ss(l) ? Z(l) : o ? n : void 0 : Ss(c) ? Z(c) : void 0, h = a.icon_background === "none" ? "transparent" : o ? rt(a.icon_background) : void 0, p = e ? a.icon_on_glass : a.icon_glass;
     return p ? {
       cls: `mat mat-${p} ${r ? "on" : ""} ${e ? "glow" : ""}`,
       style: `${o ? h === "transparent" ? "" : `${pe(a.icon_background)};` : r ? `${pe(t, 70)};` : ""}${d ? `color:${d};` : ""}--glow:${n}`
@@ -62305,11 +62322,11 @@ const ab = {
     if (!a) return;
     I("light");
     const i = ca(t.panel ? bf(t.panel, t) : Vs(e, t), a);
-    i.localName.startsWith("glass-") && (i.setAttribute("glass-inherited", ""), i.setAttribute("glass", "none"), i.style.setProperty("--g-text", "inherit"), i.style.setProperty("--g-text-2", "inherit")), this._sheetCard = i, Yo({
+    i.localName.startsWith("glass-") && (i.setAttribute("glass-inherited", ""), i.setAttribute("glass", "none"), i.style.setProperty("--g-text", "inherit"), i.style.setProperty("--g-text-2", "inherit")), this._sheetCard = i, Jo({
       title: t.panel_title ?? t.name ?? a.states[e.entity]?.attributes.friendly_name ?? "",
       icon: t.panel_icon,
       side: !0,
-      ...bc(t, "panel_"),
+      ...yc(t, "panel_"),
       host: this,
       dark: this.nightNow(),
       render: () => u`${i}`,
@@ -62345,7 +62362,7 @@ const ab = {
     return 2;
   }
 };
-oc.properties = { ...J.properties, _sel: { state: !0 } }, oc.styles = [
+lc.properties = { ...J.properties, _sel: { state: !0 } }, lc.styles = [
   J.styles,
   Oe,
   dt,
@@ -62759,15 +62776,15 @@ oc.properties = { ...J.properties, _sel: { state: !0 } }, oc.styles = [
     `,
   ze
 ];
-let yu = oc;
+let yu = lc;
 me("glass-appliance", yu, {
   name: "Glass – appliances",
   description: "Vacuums, mowers and washers as liquid glass bars with a drawer of controls or the washing cycle's stages."
 });
-const Hl = (s) => !!s && s !== "none";
+const Kl = (s) => !!s && s !== "none";
 function ps(s, e, t) {
-  const a = s ?? (Hl(e) ? t : void 0);
-  return a ? { cls: `mat mat-${a}`, style: Hl(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
+  const a = s ?? (Kl(e) ? t : void 0);
+  return a ? { cls: `mat mat-${a}`, style: Kl(e) ? pe(e) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
 function s3(s) {
   if (!s || s.length < 3) return;
@@ -62779,7 +62796,7 @@ function s3(s) {
   }, [o, r, l] = n("x"), [c, d, h] = n("y");
   return ([p, m]) => [o * p + r * m + l, c * p + d * m + h];
 }
-const vu = 22, wu = 256 * 2 ** vu, to = ([s, e]) => {
+const vu = 22, wu = 256 * 2 ** vu, ao = ([s, e]) => {
   const t = Math.sin(e * Math.PI / 180);
   return [(s + 180) / 360 * wu, (0.5 - Math.log((1 + t) / (1 - t)) / (4 * Math.PI)) * wu];
 }, n3 = {
@@ -62794,9 +62811,9 @@ function ib(s) {
     else if (a === "MultiLineString" || a === "Polygon") e.push(...i);
     else if (a === "MultiPolygon") for (const n of i) e.push(...n);
   }
-  return e.map((t) => t.map(to));
+  return e.map((t) => t.map(ao));
 }
-const Kn = ["mowing", "paused", "returning"], ku = (s) => `glass-mow-zones:${s}`;
+const Un = ["mowing", "paused", "returning"], ku = (s) => `glass-mow-zones:${s}`;
 function sb(s) {
   try {
     return JSON.parse(localStorage.getItem(ku(s)) ?? "null") ?? void 0;
@@ -62804,15 +62821,15 @@ function sb(s) {
     return;
   }
 }
-function Fd(s, e) {
+function Gd(s, e) {
   try {
     e ? localStorage.setItem(ku(s), JSON.stringify(e)) : localStorage.removeItem(ku(s));
   } catch {
   }
 }
-const Hd = /* @__PURE__ */ new Map();
+const Kd = /* @__PURE__ */ new Map();
 function o3(s, e) {
-  let t = Hd.get(e);
+  let t = Kd.get(e);
   return t || (t = s.callWS({
     type: "call_service",
     domain: "mammotion",
@@ -62820,8 +62837,8 @@ function o3(s, e) {
     target: { entity_id: e },
     return_response: !0
   }).then((a) => a.response).catch(() => {
-    Hd.delete(e);
-  }), Hd.set(e, t)), t;
+    Kd.delete(e);
+  }), Kd.set(e, t)), t;
 }
 function r3(s) {
   let [e, t, a, i] = [1 / 0, 1 / 0, -1 / 0, -1 / 0];
@@ -62852,7 +62869,7 @@ function r3(s) {
     }
   return r;
 }
-const rc = class rc extends J {
+const cc = class cc extends J {
   constructor() {
     super(), this._pointers = /* @__PURE__ */ new Map(), this._moved = 0, this._dragEnd = 0, this._streamAt = 0, this._spots = /* @__PURE__ */ new Map(), this._pending = /* @__PURE__ */ new Map(), this._taskSeen = /* @__PURE__ */ new Map(), this._outside = (e) => {
       e.composedPath().includes(this) || this._open(void 0);
@@ -62886,7 +62903,7 @@ const rc = class rc extends J {
   /** a job on, but the mower is charging in its dock: going on makes more sense than ending it */
   _recharging() {
     const e = this._chargingId(this._config);
-    return !!e && this._hass?.states[e]?.state === "on" && Kn.includes(this._hass?.states[this._config.entity]?.state ?? "");
+    return !!e && this._hass?.states[e]?.state === "on" && Un.includes(this._hass?.states[this._config.entity]?.state ?? "");
   }
   _liveIds(e) {
     const t = e.entity.split(".")[1];
@@ -62958,11 +62975,11 @@ const rc = class rc extends J {
   }
   updated(e) {
     super.updated(e), this._busy && this._picked.length && (this._picked = []), this._lawn && !this._geo && this._hass && o3(this._hass, this._config.entity).then((i) => i && (this._geo = i));
-    const t = this._lawn && Kn.includes(this._hass?.states[this._config.entity]?.state ?? "");
+    const t = this._lawn && Un.includes(this._hass?.states[this._config.entity]?.state ?? "");
     if (t && !this._poll && (this._hass.callService("mammotion", "fetch_mow_path", {}, { entity_id: this._config.entity }).catch(() => {
     }), this._loadJob(), this._poll = window.setInterval(() => this._loadJob(), 3e4)), this._lawn) {
       const i = sb(this._config.entity);
-      i && t && !i.seen ? Fd(this._config.entity, { ...i, seen: !0 }) : i && !t && (i.seen || Date.now() - i.at > 10 * 6e4) && Fd(this._config.entity);
+      i && t && !i.seen ? Gd(this._config.entity, { ...i, seen: !0 }) : i && !t && (i.seen || Date.now() - i.at > 10 * 6e4) && Gd(this._config.entity);
     }
     !t && this._poll && (clearInterval(this._poll), this._poll = void 0, this._job = void 0);
     const a = this.renderRoot.querySelector(".map");
@@ -62987,12 +63004,12 @@ const rc = class rc extends J {
       e.callService("lawn_mower", "start_mowing", {}, { entity_id: t.entity });
       return;
     }
-    if (this._lawn && Kn.includes(e.states[t.entity]?.state ?? "")) {
+    if (this._lawn && Un.includes(e.states[t.entity]?.state ?? "")) {
       e.callService("mammotion", "cancel_job", {}, { entity_id: t.entity }).then(() => e.callService("lawn_mower", "dock", {}, { entity_id: t.entity }));
       return;
     }
     if (this._lawn)
-      Fd(t.entity, { keys: this._picked, at: Date.now() }), this._picked.length ? e.callService("mammotion", "start_mow", { areas: this._picked }, { entity_id: t.entity }) : e.callService("lawn_mower", "start_mowing", {}, { entity_id: t.entity });
+      Gd(t.entity, { keys: this._picked, at: Date.now() }), this._picked.length ? e.callService("mammotion", "start_mow", { areas: this._picked }, { entity_id: t.entity }) : e.callService("lawn_mower", "start_mowing", {}, { entity_id: t.entity });
     else if (!this._picked.length)
       e.callService("vacuum", "start", { entity_id: t.entity });
     else {
@@ -63008,7 +63025,7 @@ const rc = class rc extends J {
   }
   /** Zones of the lawn: each one picked through its area switch (matched by the zone's hash). */
   _zones() {
-    const e = this._hass, t = this._geo?.features ?? [], a = Object.keys(e.states).filter((m) => m.startsWith("switch.") && e.states[m].attributes.hash != null), i = (m) => m.geometry.type === "Polygon" ? m.geometry.coordinates[0].map(to) : [], n = [];
+    const e = this._hass, t = this._geo?.features ?? [], a = Object.keys(e.states).filter((m) => m.startsWith("switch.") && e.states[m].attributes.hash != null), i = (m) => m.geometry.type === "Polygon" ? m.geometry.coordinates[0].map(ao) : [], n = [];
     for (const m of t) {
       if (m.properties.type_name !== "area") continue;
       const g = a.find((f) => e.states[f].attributes.hash === m.properties.hash);
@@ -63018,8 +63035,8 @@ const rc = class rc extends J {
       }
     }
     n.sort((m, g) => m.name.localeCompare(g.name, Ee()));
-    const o = t.filter((m) => m.properties.type_name === "obstacle").map(i), r = t.filter((m) => m.geometry.type === "LineString").map((m) => m.geometry.coordinates.map(to)), l = t.find((m) => m.properties.type_name === "station" && /dock/i.test(m.properties.title ?? "")), c = this._config.tracker ? e.states[this._config.tracker]?.attributes : void 0, d = c?.latitude != null ? to([c.longitude, c.latitude]) : void 0, h = t.find((m) => m.properties.type_name === "area")?.geometry.coordinates[0]?.[0]?.[1] ?? 50, p = wu / (2 * Math.PI * 6378137 * Math.cos(h * Math.PI / 180));
-    return { shapes: n, obstacles: o, paths: r, dock: l ? to(l.geometry.coordinates) : void 0, mower: d, perMetre: p };
+    const o = t.filter((m) => m.properties.type_name === "obstacle").map(i), r = t.filter((m) => m.geometry.type === "LineString").map((m) => m.geometry.coordinates.map(ao)), l = t.find((m) => m.properties.type_name === "station" && /dock/i.test(m.properties.title ?? "")), c = this._config.tracker ? e.states[this._config.tracker]?.attributes : void 0, d = c?.latitude != null ? ao([c.longitude, c.latitude]) : void 0, h = t.find((m) => m.properties.type_name === "area")?.geometry.coordinates[0]?.[0]?.[1] ?? 50, p = wu / (2 * Math.PI * 6378137 * Math.cos(h * Math.PI / 180));
+    return { shapes: n, obstacles: o, paths: r, dock: l ? ao(l.geometry.coordinates) : void 0, mower: d, perMetre: p };
   }
   /** The lawn's bounds, widened to the card's shape so the picture fills it edge to edge. */
   _lawnView(e) {
@@ -63164,7 +63181,7 @@ const rc = class rc extends J {
   /** The zones of the running job (from when it was started here); empty = all. */
   _jobKeys() {
     const e = this._hass.states[this._config.entity]?.state ?? "", t = sb(this._config.entity);
-    return Kn.includes(e) || t && !t.seen ? t?.keys ?? [] : void 0;
+    return Un.includes(e) || t && !t.seen ? t?.keys ?? [] : void 0;
   }
   /** The base view zoomed in and moved. */
   _zoomed([e, t, a, i]) {
@@ -63253,7 +63270,7 @@ const rc = class rc extends J {
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
     this.toggleAttribute("dark", Aa(t, this));
-    const a = t.states[e.entity]?.state, i = this._lawn, n = i && Kn.includes(a ?? ""), o = a === "cleaning" || a === "returning";
+    const a = t.states[e.entity]?.state, i = this._lawn, n = i && Un.includes(a ?? ""), o = a === "cleaning" || a === "returning";
     let r, l;
     if (i) {
       const $ = this._zones(), z = this._jobKeys(), M = z?.length ? $.shapes.filter((Y) => z.includes(Y.key)) : $.shapes, T = this._lawnView(M.length ? M : $.shapes), D = T && this._zoomed(T);
@@ -63308,7 +63325,7 @@ const rc = class rc extends J {
             ${this._labels(r, this._box ? Math.max($.view[2] / this._box[0], $.view[3] / this._box[1]) : 1)}
           </svg>` : b}`;
     }
-    const c = this._picked.length, d = this._recharging(), h = d ? v("Continue") : n ? v("End and dock") : i ? c ? v("Mow selected ({n})", { n: c }) : v("Mow all") : c ? v("Clean selected ({n})", { n: c }) : v("Clean all"), p = e.settings, m = this._liveIds(e), g = n ? this._routeAngle() : void 0, f = this._num(p?.angle), _ = g !== void 0 && f !== void 0 && Math.abs((g - f + 270) % 180 - 90) <= 5, y = n ? _ ? f : g ?? f : void 0, k = ps(e.rooms_glass, e.rooms_color, "home"), S = ps(e.picked_glass, e.picked_color, "frosted"), A = ps(e.button_glass, e.button_color, "dark"), w = `${Hl(e.accent_color) ? `--rm-accent:${Z(e.accent_color)};` : ""}${Hl(e.settings_fill_color) ? `--rm-fill:${Z(e.settings_fill_color)};` : ""}`;
+    const c = this._picked.length, d = this._recharging(), h = d ? v("Continue") : n ? v("End and dock") : i ? c ? v("Mow selected ({n})", { n: c }) : v("Mow all") : c ? v("Clean selected ({n})", { n: c }) : v("Clean all"), p = e.settings, m = this._liveIds(e), g = n ? this._routeAngle() : void 0, f = this._num(p?.angle), _ = g !== void 0 && f !== void 0 && Math.abs((g - f + 270) % 180 - 90) <= 5, y = n ? _ ? f : g ?? f : void 0, k = ps(e.rooms_glass, e.rooms_color, "home"), S = ps(e.picked_glass, e.picked_color, "frosted"), A = ps(e.button_glass, e.button_color, "dark"), w = `${Kl(e.accent_color) ? `--rm-accent:${Z(e.accent_color)};` : ""}${Kl(e.settings_fill_color) ? `--rm-fill:${Z(e.settings_fill_color)};` : ""}`;
     return u`<div class="wrap ${this.tile}" style=${w}>
       <div class="map ${i ? "lawn" : e.picture ? "" : "rooms-drawn"} ${this._busy ? "busy" : ""}">${l}</div>
       ${e.options?.length ? u`<div class="tune">${e.options.map(($) => this._option($))}</div>` : b}
@@ -63342,7 +63359,7 @@ const rc = class rc extends J {
     return 6;
   }
 };
-rc.properties = {
+cc.properties = {
   ...J.properties,
   _picked: { state: !0 },
   _size: { state: !0 },
@@ -63353,7 +63370,7 @@ rc.properties = {
   _zoom: { state: !0 },
   _pan: { state: !0 },
   _menu: { state: !0 }
-}, rc.styles = [
+}, cc.styles = [
   J.styles,
   Oe,
   dt,
@@ -63960,12 +63977,12 @@ rc.properties = {
     `,
   ze
 ];
-let xu = rc;
+let xu = cc;
 me("glass-room-map", xu, {
   name: "Glass – room map",
   description: "A robot's map (vacuum rooms or Mammotion lawn zones): pick them on the map or in the list and clean / mow just those."
 });
-const l3 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home"]), Gd = /* @__PURE__ */ new Set(["binary_sensor", "sensor", "number", "input_number"]), c3 = {
+const l3 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home"]), Ud = /* @__PURE__ */ new Set(["binary_sensor", "sensor", "number", "input_number"]), c3 = {
   light: "amber",
   media_player: "green",
   fan: "teal",
@@ -63975,16 +63992,16 @@ const l3 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavail
   input_boolean: "blue",
   vacuum: "mint",
   humidifier: "cyan"
-}, bo = (s) => {
+}, _o = (s) => {
   const e = Number(s?.attributes.min ?? 0), t = Number(s?.attributes.max ?? 100);
   return { min: e, max: t > e ? t : e + 1, step: Number(s?.attributes.step ?? 1) || 1 };
 }, nb = (s) => {
   const e = Number(s.state);
   if (!Number.isFinite(e)) return;
-  const t = bo(s);
+  const t = _o(s);
   return Math.min(1, Math.max(0, (e - t.min) / (t.max - t.min)));
 }, $u = (s, e) => {
-  const t = bo(s), a = Math.round((t.min + e * (t.max - t.min)) / t.step) * t.step;
+  const t = _o(s), a = Math.round((t.min + e * (t.max - t.min)) / t.step) * t.step;
   return Math.round(Math.min(t.max, Math.max(t.min, a)) * 1e3) / 1e3;
 }, ob = (s) => De(s) === "number" || De(s) === "input_number", rb = {
   light: {
@@ -64027,7 +64044,7 @@ const l3 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavail
   icon: "mdi:angle-acute",
   get: (s) => s.attributes.current_tilt_position === void 0 || s.attributes.current_tilt_position === null ? void 0 : Number(s.attributes.current_tilt_position) / 100,
   set: (s, e, t) => s.callService("cover", "set_cover_tilt_position", { entity_id: e, tilt_position: Math.round(t * 100) })
-}, De = (s) => (s ?? "").split(".")[0], cb = (s) => !!s && (mo(s) ? s.state === "playing" : !l3.has(s.state)), db = /* @__PURE__ */ new Map();
+}, De = (s) => (s ?? "").split(".")[0], cb = (s) => !!s && (go(s) ? s.state === "playing" : !l3.has(s.state)), db = /* @__PURE__ */ new Map();
 try {
   CSS.registerProperty?.({ name: "--edge-a", syntax: "<angle>", inherits: !1, initialValue: "0deg" });
 } catch {
@@ -64124,7 +64141,7 @@ const Is = class Is extends J {
       () => this._target(),
       (t, a) => {
         if (t === "tap" && !this._config.tap_action && this._config.tap_opens === "panel" && this._hasPanel()) return this._openPanel();
-        if (t === "tap" && !this._config.tap_action && Gd.has(De(this._config.entity))) return Se(this, this._hass, { entity: this._config.entity, tap_action: { action: "more-info" } }, "tap", a);
+        if (t === "tap" && !this._config.tap_action && Ud.has(De(this._config.entity))) return Se(this, this._hass, { entity: this._config.entity, tap_action: { action: "more-info" } }, "tap", a);
         if (t === "tap" && !this._config.tap_action) return this._hasPanel() && this._config.tap_opens === "panel" ? this._openPanel() : this._toggle();
         Se(this, this._hass, this._target(), t, a);
       }
@@ -64269,7 +64286,7 @@ const Is = class Is extends J {
     return e.size === "large" || e.size !== "small" && !!e.image;
   }
   firstUpdated(e) {
-    super.firstUpdated?.(e), uc() && this._countUp(250);
+    super.firstUpdated?.(e), gc() && this._countUp(250);
   }
   /** Counting up: only the number and the level change – the glass is not drawn anew (core/liquid). */
   get glassQuiet() {
@@ -64291,7 +64308,7 @@ const Is = class Is extends J {
     if (!t) return;
     I("light");
     const a = this._st, i = this._opt ? this._opt.on : this._isOn(a), n = De(t);
-    a && n !== "cover" && n !== "script" && n !== "scene" && n !== "button" && (clearTimeout(this._optTimer), this._opt = { on: !i, from: a.state }, this._optTimer = window.setTimeout(() => (this._opt = void 0, this.requestUpdate()), 4e3), this.requestUpdate()), n === "cover" ? this._hass?.callService("cover", i ? "close_cover" : "open_cover", { entity_id: t }) : n === "script" || n === "scene" || n === "button" ? Se(this, this._hass, { entity: t, tap_action: { action: "toggle" } }, "tap") : mo(a) ? this._hass?.callService("media_player", i ? "media_pause" : "media_play", { entity_id: t }) : this._hass?.callService("homeassistant", i ? "turn_off" : "turn_on", { entity_id: t });
+    a && n !== "cover" && n !== "script" && n !== "scene" && n !== "button" && (clearTimeout(this._optTimer), this._opt = { on: !i, from: a.state }, this._optTimer = window.setTimeout(() => (this._opt = void 0, this.requestUpdate()), 4e3), this.requestUpdate()), n === "cover" ? this._hass?.callService("cover", i ? "close_cover" : "open_cover", { entity_id: t }) : n === "script" || n === "scene" || n === "button" ? Se(this, this._hass, { entity: t, tap_action: { action: "toggle" } }, "tap") : go(a) ? this._hass?.callService("media_player", i ? "media_pause" : "media_play", { entity_id: t }) : this._hass?.callService("homeassistant", i ? "turn_off" : "turn_on", { entity_id: t });
   }
   /** A panel to open: a card of the tile's own (`panel`), or a light's controls (brightness, temperature, colour, its scenes). */
   /** the sidebar's lists set on the tile: a device panel of them (unless a card of its own is set) */
@@ -64324,11 +64341,11 @@ const Is = class Is extends J {
       c.setConfig({ type: "custom:glass-device-panel", ...n }), c.topEl = r, c.hass = t, r = c;
     }
     (e.panel || o) && r.localName.startsWith("glass-") && !e.panel?.glass && (r.setAttribute("glass-inherited", ""), r.setAttribute("glass", "none"), r.style.setProperty("--g-text", "inherit"), r.style.setProperty("--g-text-2", "inherit"));
-    const l = Yo({
+    const l = Jo({
       title: e.panel_title ?? i,
       icon: e.panel_icon,
       side: !0,
-      ...bc(e, "panel_"),
+      ...yc(e, "panel_"),
       host: this,
       dark: this.nightNow(),
       accent: this._color || void 0,
@@ -64352,7 +64369,7 @@ const Is = class Is extends J {
   }
   /** A cycle's time left from a minutes or a timestamp sensor; "" without one. */
   _left() {
-    return kc(this._config.remaining ? this._hass?.states[this._config.remaining] : void 0);
+    return $c(this._config.remaining ? this._hass?.states[this._config.remaining] : void 0);
   }
   /** A machine's bar: what it says (the time left, when it is hot, the drink it makes), filling while it runs. */
   _machineFoot(e, t, a) {
@@ -64376,7 +64393,7 @@ const Is = class Is extends J {
         color: a.color ?? (n ? a.active_color ?? _v[De(a.entity)] ?? "var(--glass-accent, #7c8cf0)" : void 0),
         icon: n && a.icon_active || i && a.state_icons?.[i.state] || a.icon,
         animation: a.animation ?? yv(i)
-      }, r = Oo(o, a.rules, t, a.entity), l = hl(r.animation), c = ot(r.color), d = Jt(r), h = gt(
+      }, r = Bo(o, a.rules, t, a.entity), l = hl(r.animation), c = rt(r.color), d = Jt(r), h = gt(
         () => d,
         (m, g) => Se(this, t, d, m, g)
       ), p = r.name ?? i?.attributes.friendly_name ?? r.entity;
@@ -64413,7 +64430,7 @@ const Is = class Is extends J {
       case "sidebar":
         return this._hasPanel() ? this._roundBtn("mdi:tune-variant", v("Settings"), () => this._openPanel(), t, !0) : this._jobBtn("dialog", t, a);
       case "power":
-        return this._roundBtn(mo(a) ? o ? "mdi:pause" : "mdi:play" : "mdi:power", mo(a) ? v(o ? "Pause" : "Play") : v("Power"), () => this._toggle(), t);
+        return this._roundBtn(go(a) ? o ? "mdi:pause" : "mdi:play" : "mdi:power", go(a) ? v(o ? "Pause" : "Play") : v("Power"), () => this._toggle(), t);
       case "play_pause": {
         if (De(i.entity) !== "media_player") return this._jobBtn("power", t, a);
         const l = a?.state === "playing";
@@ -64498,7 +64515,7 @@ const Is = class Is extends J {
     if (!e.presets?.length || !this._lv() || this._tilt) return [];
     const t = this._st;
     return e.presets.filter((a) => a && Number.isFinite(Number(a.value))).map((a) => {
-      const i = Number(a.value), n = ob(e.entity) ? (i - bo(t).min) / (bo(t).max - bo(t).min) : i / 100;
+      const i = Number(a.value), n = ob(e.entity) ? (i - _o(t).min) / (_o(t).max - _o(t).min) : i / 100;
       return { name: a.name, icon: a.icon, f: Math.min(1, Math.max(0, n)) };
     });
   }
@@ -64668,7 +64685,7 @@ const Is = class Is extends J {
       if (c.running && this._paused(e)) return v("Paused");
       if (c.running) return this._left() || `${Math.round(c.pct)} %`;
     }
-    if (e && Gd.has(De(i.entity))) return n.formatEntityState?.(e) ?? e.state;
+    if (e && Ud.has(De(i.entity))) return n.formatEntityState?.(e) ?? e.state;
     const r = i.value ? n.states[i.value] : void 0;
     if (r) return n.formatEntityState?.(r) ?? r.state;
     const l = e && t ? rb[De(i.entity)]?.get(e) : void 0;
@@ -64694,11 +64711,11 @@ const Is = class Is extends J {
     this._opt && a?.state !== this._opt.from && (this._opt = void 0);
     const i = this._opt ? this._opt.on : this._isOn(a), n = !a || a.state === "unavailable", o = e.tile_color ?? (this._large() && e.image && !this._cover ? "always" : "active"), r = i || o === "always" && !n, l = this._large();
     this._syncTone();
-    const c = Z(Do(e.color, c3[De(e.entity)] ?? "blue"));
+    const c = Z(Eo(e.color, c3[De(e.entity)] ?? "blue"));
     this._color = c ?? "";
     const d = e.ink ?? "auto";
-    this._ink = r && !(l && this._cover) && (d === "auto" ? !!c && Ll(this, c) : d === "dark");
-    const h = l && this._cover && (d === "auto" ? (this._tone?.top ?? 0) * this._picBright() > 0.62 : d === "dark"), p = e.name ?? a?.attributes.friendly_name ?? e.entity ?? "", m = ce(Te(e.toggle_glass, e.toggle_color), e, "toggle"), g = e.show_toggle === !1 || Gd.has(De(e.entity)) ? b : Ca({ on: i, mat: m, label: p, disabled: n, clear: !0, extra: "toggle", onClick: (_) => this._toggle(_), onSettled: () => this._glass.refresh() }), f = e.icon ? u`<ha-icon .icon=${e.icon}></ha-icon>` : a ? u`<ha-state-icon .hass=${t} .stateObj=${a}></ha-state-icon>` : u`<ha-icon icon="mdi:help-circle-outline"></ha-icon>`;
+    this._ink = r && !(l && this._cover) && (d === "auto" ? !!c && Nl(this, c) : d === "dark");
+    const h = l && this._cover && (d === "auto" ? (this._tone?.top ?? 0) * this._picBright() > 0.62 : d === "dark"), p = e.name ?? a?.attributes.friendly_name ?? e.entity ?? "", m = ce(Te(e.toggle_glass, e.toggle_color), e, "toggle"), g = e.show_toggle === !1 || Ud.has(De(e.entity)) ? b : Ca({ on: i, mat: m, label: p, disabled: n, clear: !0, extra: "toggle", onClick: (_) => this._toggle(_), onSettled: () => this._glass.refresh() }), f = e.icon ? u`<ha-icon .icon=${e.icon}></ha-icon>` : a ? u`<ha-state-icon .hass=${t} .stateObj=${a}></ha-state-icon>` : u`<ha-icon icon="mdi:help-circle-outline"></ha-icon>`;
     return u`<div
       class="frame surface ${l ? "large" : "small"} ${r ? "on" : ""} ${n ? "unavailable" : ""} ${l && this._cover ? "covered" : ""} ${h ? "pic-light" : ""} ${this._ink ? "ink-dark" : ""} ${l && e.image && !r && e.image_color !== "always" ? "grey" : ""} ${r && !i ? "rest" : ""}"
       style="--on:${c}"
@@ -64737,7 +64754,7 @@ Is.parts = Wy, Is.properties = { ...J.properties, _drag: { state: !0 }, _count: 
   J.styles,
   ze,
   _n,
-  mc,
+  fc,
   se`
       /* the switch on: the tile's colour through it over a photo or off; on its own colour a dark track, as Hovira's */
       .frame {
@@ -66025,12 +66042,12 @@ me("glass-tile", Su, {
   name: "Glass – tile",
   description: "One device on a tile: a switch, its photo and a level bar – the tile takes its colour when on."
 });
-const lc = class lc extends J {
+const dc = class dc extends J {
   constructor() {
     super(), this._children = [], this._mode = ue.mode, this._onResize = () => {
-      (this._config?.cards ?? []).some((e) => Mh(e.visibility)) && this.requestUpdate();
+      (this._config?.cards ?? []).some((e) => Ph(e.visibility)) && this.requestUpdate();
     }, this._onSelect = () => {
-      if (!(this._config?.cards ?? []).some((o) => Th(o.visibility))) return;
+      if (!(this._config?.cards ?? []).some((o) => Ch(o.visibility))) return;
       this._page = 0, this._config?.pages && (this._toTop = !0);
       const e = this._shown;
       if (!e || !Hs() || ka(this)) return this.requestUpdate();
@@ -66047,41 +66064,57 @@ const lc = class lc extends J {
       if (!i) return;
       let n = i.bottom - i.pad;
       if (this._config.pages_avoid_dock) {
-        const w = this._dockTop();
-        w !== void 0 && (n = Math.min(n, w / a - 10));
+        const z = this._dockTop();
+        z !== void 0 && (n = Math.min(n, z / a - 10));
       }
-      const o = a < 0.95 ? Math.min(12, Math.round(3 * (1 / a - 1))) : 0, r = Math.max(120, Math.floor(n - t.top / a) + o), l = this._config.gap ?? 16, c = ua(this._children, this._hass).filter((w) => w.isConnected && w.offsetHeight), d = c.map((w) => ({
-        el: w,
-        top: w.offsetTop,
-        bottom: w.offsetTop + w.offsetHeight,
-        brk: !!et.get(w)?.view_layout?.page_break
-      })), h = [...new Set(d.map((w) => w.top))].filter((w) => w > 0 && !d.some(($) => $.top < w && $.bottom > w + 1)).sort((w, $) => w - $), p = [0];
-      let m = 0, g;
-      for (const w of h) {
-        const $ = d.some((z) => z.brk && z.top === w);
-        if (w - l - m > r && (g !== void 0 && g > m && (p.push(g), m = g), g = void 0, w - l - m > r)) {
-          p.push(w), m = w;
+      const o = a < 0.95 ? Math.min(12, Math.round(3 * (1 / a - 1))) : 0, r = Math.max(120, Math.floor(n - t.top / a) + o), l = this._config.gap ?? 16, c = ua(this._children, this._hass).filter((z) => z.isConnected && z.offsetHeight), d = c.map((z) => ({
+        el: z,
+        top: z.offsetTop,
+        bottom: z.offsetTop + z.offsetHeight,
+        brk: !!et.get(z)?.view_layout?.page_break
+      }));
+      let h = r;
+      if (this._config.pages_fill && !this._config.pages_avoid_dock) {
+        const z = this._dockTop();
+        z !== void 0 && (h = Math.max(120, Math.min(r, Math.floor(z / a - 10 - t.top / a) + o)));
+      }
+      const p = this._fillGrid(e, d, h, l);
+      if (this._config.pages_fill && this._fillSettle(`${Math.round(h)}|${Math.round(t.top)}|${p ?? ""}`, this._config.pages_avoid_dock || this._dockTop() !== void 0), p) {
+        const z = Math.abs(h - this._pageH) > 2, M = this._starts.length !== 1 || z || this._page !== 0 || p !== this._fillRows;
+        this._starts = [0], z && (this._pageH = h), this._page = 0, this._fillRows = p, this._showPage(c), xn(ot(this), 1, 0, this._layoutKey(c)), M && this.requestUpdate();
+        return;
+      }
+      if (this._fillRows) {
+        this._fillRows = void 0, this.requestUpdate();
+        return;
+      }
+      const m = [...new Set(d.map((z) => z.top))].filter((z) => z > 0 && !d.some((M) => M.top < z && M.bottom > z + 1)).sort((z, M) => z - M), g = [0];
+      let f = 0, _;
+      for (const z of m) {
+        const M = d.some((T) => T.brk && T.top === z);
+        if (z - l - f > r && (_ !== void 0 && _ > f && (g.push(_), f = _), _ = void 0, z - l - f > r)) {
+          g.push(z), f = z;
           continue;
         }
-        if ($ && w > m) {
-          p.push(w), m = w, g = void 0;
+        if (M && z > f) {
+          g.push(z), f = z, _ = void 0;
           continue;
         }
-        g = w;
+        _ = z;
       }
-      Math.max(0, ...d.map((w) => w.bottom)) - m > r && g !== void 0 && g > m && p.push(g);
-      const _ = Math.min(this._page, p.length - 1), y = Math.max(
+      Math.max(0, ...d.map((z) => z.bottom)) - f > r && _ !== void 0 && _ > f && g.push(_);
+      const k = Math.min(this._page, g.length - 1), S = Math.max(
         0,
-        ...p.map((w, $) => {
-          const z = p[$ + 1] ?? 1 / 0;
-          return Math.max(0, ...d.filter((M) => M.top >= w && M.top < z).map((M) => M.bottom - w));
+        ...g.map((z, M) => {
+          const T = g[M + 1] ?? 1 / 0;
+          return Math.max(0, ...d.filter((D) => D.top >= z && D.top < T).map((D) => D.bottom - z));
         })
-      ), k = y > 0 ? Math.min(r, Math.ceil(y)) : r, S = Math.abs(k - this._pageH) > 2, A = JSON.stringify(p) !== JSON.stringify(this._starts) || S || _ !== this._page;
-      this._starts = p, S && (this._pageH = k), this._page = _, this._showPage(c), ar(lt(this), p.length, _, this._layoutKey(c)), A && this.requestUpdate();
-    }, this._turning = !1, this._go = (e) => {
+      ), A = S > 0 ? Math.min(r, Math.ceil(S)) : r, w = Math.abs(A - this._pageH) > 2, $ = JSON.stringify(g) !== JSON.stringify(this._starts) || w || k !== this._page;
+      this._starts = g, w && (this._pageH = A), this._page = k, this._showPage(c), xn(ot(this), g.length, k, this._layoutKey(c)), $ && this.requestUpdate();
+    }, this._fillReady = !1, this._fillSame = 0, this._fillFrom = 0, this._turning = !1, this._go = (e) => {
       if (!this._paged || e === this._page || e < 0 || e >= this._starts.length || this._turning) return;
       const t = this.movers(ua(this._children, this._hass).filter((i) => !i.hasAttribute("glass-offpage"))), a = () => {
-        this._page = e, this._showPage(), ar(lt(this), this._starts.length, e, this._layoutKey(ua(this._children, this._hass))), this.requestUpdate(), Hs() && !ka(this) && Ac(this.movers(ua(this._children, this._hass).filter((i) => !i.hasAttribute("glass-offpage"))));
+        this._page = e, this._showPage(), xn(ot(this), this._starts.length, e, this._layoutKey(ua(this._children, this._hass))), this.requestUpdate(), Hs() && !ka(this) && Mc(this.movers(ua(this._children, this._hass).filter((i) => !i.hasAttribute("glass-offpage"))));
       };
       if (!Hs() || ka(this)) return a();
       this._turning = !0, Km(t).then((i) => {
@@ -66296,6 +66329,39 @@ const lc = class lc extends J {
     const i = t?.shadowRoot?.querySelector(".dock")?.getBoundingClientRect();
     return i && i.height ? i.top : void 0;
   }
+  _fillSettle(e, t) {
+    if (!this._fillReady) {
+      if (this._fillFrom ||= performance.now(), this._fillSame = t && e === this._fillSeen ? this._fillSame + 1 : 0, this._fillSeen = e, this._fillSame >= 2 || performance.now() - this._fillFrom > 2500) {
+        this._fillReady = !0, this.requestUpdate();
+        return;
+      }
+      clearTimeout(this._fillTimer), this._fillTimer = window.setTimeout(() => this.isConnected && this._layPages(), 150);
+    }
+  }
+  /**
+   * pages_fill: the grid's track list with the rows its cards use grown to `avail` – each px row of
+   * row_heights by the same factor, the others as laid out – when all of it fits on one page; else none.
+   * Rows below the last card (another room's, hidden now) keep their size: the body's height ends above them.
+   */
+  _fillGrid(e, t, a, i) {
+    const n = this._config;
+    if (!n.pages_fill || (n.layout ?? "column") !== "grid" || !t.length) return;
+    const o = vt(n.row_heights);
+    if (!o.length) return;
+    const r = wl(getComputedStyle(e).gridTemplateRows).map((g) => parseFloat(g) || 0), l = Math.max(...t.map((g) => g.bottom));
+    let c = 0;
+    for (let g = 0, f = 0; g < r.length; f += r[g] + i, g++) f < l - 1 && (c = g + 1);
+    if (!c) return;
+    const d = r.map((g, f) => {
+      const _ = /^(\d*\.?\d+)(px)?$/.exec(o[f] ?? "");
+      return _ && _[2] ? Number(_[1]) : void 0;
+    });
+    let h = 0, p = (c - 1) * i;
+    for (let g = 0; g < c; g++) d[g] !== void 0 ? h += d[g] : p += r[g];
+    if (!h || h + p > a) return;
+    const m = (a - p) / h;
+    return r.map((g, f) => f < c && d[f] !== void 0 ? `${(d[f] * m).toFixed(2)}px` : f < o.length ? vl(o[f]) : `${g}px`).join(" ");
+  }
   /** Which cards make the pages (by their place in the panel) and where they break: another room's differ. */
   _layoutKey(e) {
     return `${this._starts.join(",")}|${e.map((t) => this._children.indexOf(t)).join(",")}`;
@@ -66315,17 +66381,17 @@ const lc = class lc extends J {
     const e = this._starts.length;
     if (!this._paged || e < 2) return b;
     const t = this._config.page_dots;
-    return (t === void 0 || t === "" ? !ok(lt(this)) : t === !0 || t === "true") ? u`<div class="pdots" role="tablist">
+    return (t === void 0 || t === "" ? !ok(ot(this)) : t === !0 || t === "true") ? u`<div class="pdots" role="tablist">
       ${this._starts.map(
       (i, n) => u`<button class=${n === this._page ? "on" : ""} role="tab" aria-selected=${n === this._page ? "true" : "false"} aria-label=${`${v("Page")} ${n + 1}`} @click=${() => this._go(n)}></button>`
     )}
     </div>` : b;
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), this._pagesRo?.disconnect(), this._unpages?.(), this._ungo?.(), this._paged && this._scope && ar(this._scope, 1, 0), window.removeEventListener("resize", this._onResize), this._unsel?.(), this._flexRo?.disconnect(), this._flexRo = void 0, this._masonryRo?.disconnect();
+    super.disconnectedCallback(), this._pagesRo?.disconnect(), this._unpages?.(), this._ungo?.(), this._paged && this._scope && xn(this._scope, 1, 0), window.removeEventListener("resize", this._onResize), this._unsel?.(), this._flexRo?.disconnect(), this._flexRo = void 0, this._masonryRo?.disconnect();
   }
   connectedCallback() {
-    super.connectedCallback(), window.addEventListener("resize", this._onResize), this._unsel = mn(this._onSelect), this._unpages = Fu((e) => this._paged && e === lt(this) && this.requestUpdate()), this._ungo = sk(() => lt(this), this._go), this._scope = lt(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
+    super.connectedCallback(), window.addEventListener("resize", this._onResize), this._unsel = mn(this._onSelect), this._unpages = Fu((e) => this._paged && e === ot(this) && this.requestUpdate()), this._ungo = sk(() => ot(this), this._go), this._scope = ot(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
   }
   /** Cards of other authors inside (Mushroom, arr-stack…) read the text colour as an RGB triplet
    *  (HA's --rgb-primary-text-color): the panel's text, day or night – only while there is one. */
@@ -66338,7 +66404,7 @@ const lc = class lc extends J {
   updated(e) {
     super.updated(e);
     const t = ua(this._children, this._hass);
-    if (this._shown ? this._entering && (this._entering = !1, Ac(this.movers(t.filter((c) => !this._shown.has(c))))) : t.length && uc() && this._areaTop() && !ka(this) && Ac(this.movers(t)), (t.length || this._shown) && (this._shown = new Set(t)), this._foreignInk(), this._masonryDone || (this._masonryDone = !0, this._masonry()), this._toTop && this._paged && (this._toTop = !1, this._scrollTop()), this._paged) {
+    if (this._shown ? this._entering && (this._entering = !1, Mc(this.movers(t.filter((c) => !this._shown.has(c))))) : t.length && gc() && this._areaTop() && !ka(this) && Mc(this.movers(t)), (t.length || this._shown) && (this._shown = new Set(t)), this._foreignInk(), this._masonryDone || (this._masonryDone = !0, this._masonry()), this._toTop && this._paged && (this._toTop = !1, this._scrollTop()), this._paged) {
       if (!this._pagesRo) {
         this._pagesRo = new ResizeObserver(() => {
           this._laying || (this._laying = !0, requestAnimationFrame(() => (this._laying = !1, this._layPages())));
@@ -66352,7 +66418,7 @@ const lc = class lc extends J {
       for (const d of this._children)
         d.hasAttribute("glass-offpage") && (d.removeAttribute("glass-offpage"), d.requestUpdate?.());
       const c = this.shadowRoot?.querySelector(".body");
-      c && (c.scrollTop = 0), this._starts = [0], this._pageH = 0, ar(lt(this), 1, 0);
+      c && (c.scrollTop = 0), this._starts = [0], this._pageH = 0, this._fillRows = void 0, xn(ot(this), 1, 0);
     }
     const a = this._bare;
     for (const c of this._children ?? []) {
@@ -66442,10 +66508,10 @@ const lc = class lc extends J {
   }
   render() {
     if (!this._config) return b;
-    const e = this._config, t = e.layout ?? "column", a = this._bare ? "0" : typeof e.padding == "number" ? `${e.padding}px` : e.padding ?? "20px", i = e.equal_rows, n = t === "grid" && !!e.masonry, o = n ? !1 : i === void 0 || i === "" ? this._mode !== "mobile" : i === !0 || i === "true", r = e.row_height === void 0 || e.row_height === "" ? void 0 : typeof e.row_height == "number" ? `${e.row_height}px` : uo(e.row_height);
-    this.toggleAttribute("grid", t === "grid" && o && !xt(e.row_heights).length && !r);
-    const l = t === "grid" ? `display:grid;grid-template-columns:${An(e.column_widths) ?? (e.min_column_width ? `repeat(auto-fill,minmax(min(100%,${e.min_column_width}px),1fr))` : `repeat(${e.columns ?? 3},minmax(0,1fr))`)};${n ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${e.gap ?? 16}px;` : r ? `${An(e.row_heights) ? `grid-template-rows:${An(e.row_heights)};` : ""}grid-auto-rows:${r};align-content:start;` : An(e.row_heights) ? `grid-template-rows:${An(e.row_heights)};` : e.rows ? `grid-template-rows:repeat(${e.rows},${o ? "minmax(0,1fr)" : "auto"});${o ? "" : "align-content:start;"}` : o ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${o ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}` : `display:flex;flex-direction:${t};${e.wrap ? "flex-wrap:wrap;" : ""}`, c = this._bare, d = Je(e.tile_glass ?? ue.tile_glass ?? e.glass) === "home";
-    return u`<div class="panel surface ${c ? "transparent" : ""} ${e.bar && !e.glass ? "barglass" : ""} ${c && d ? "tiles" : ""}" style="padding:${a};${e.height ? `height:${uo(e.height)};` : ""}">
+    const e = this._config, t = e.layout ?? "column", a = this._bare ? "0" : typeof e.padding == "number" ? `${e.padding}px` : e.padding ?? "20px", i = e.equal_rows, n = t === "grid" && !!e.masonry, o = n ? !1 : i === void 0 || i === "" ? this._mode !== "mobile" : i === !0 || i === "true", r = e.row_height === void 0 || e.row_height === "" ? void 0 : typeof e.row_height == "number" ? `${e.row_height}px` : mo(e.row_height);
+    this.toggleAttribute("grid", t === "grid" && o && !vt(e.row_heights).length && !r);
+    const l = t === "grid" ? `display:grid;grid-template-columns:${Tn(e.column_widths) ?? (e.min_column_width ? `repeat(auto-fill,minmax(min(100%,${e.min_column_width}px),1fr))` : `repeat(${e.columns ?? 3},minmax(0,1fr))`)};${n ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${e.gap ?? 16}px;` : r ? `${Tn(e.row_heights) ? `grid-template-rows:${Tn(e.row_heights)};` : ""}grid-auto-rows:${r};align-content:start;` : Tn(e.row_heights) ? `grid-template-rows:${Tn(e.row_heights)};` : e.rows ? `grid-template-rows:repeat(${e.rows},${o ? "minmax(0,1fr)" : "auto"});${o ? "" : "align-content:start;"}` : o ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${o ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}` : `display:flex;flex-direction:${t};${e.wrap ? "flex-wrap:wrap;" : ""}`, c = this._bare, d = Je(e.tile_glass ?? ue.tile_glass ?? e.glass) === "home";
+    return u`<div class="panel surface ${c ? "transparent" : ""} ${e.bar && !e.glass ? "barglass" : ""} ${c && d ? "tiles" : ""}" style="padding:${a};${e.height ? `height:${mo(e.height)};` : ""}">
       ${e.collapsible ? u`<button class="fold ${this._isOpen ? "open" : ""}" aria-expanded=${this._isOpen ? "true" : "false"} @click=${this._toggle}>
             ${e.icon ? u`<ha-icon .icon=${e.icon}></ha-icon>` : b}
             <span class="ftxt"><b>${e.title ?? ""}</b>${e.description ? u`<small>${e.description}</small>` : b}</span>
@@ -66458,7 +66524,7 @@ const lc = class lc extends J {
         @pointerdown=${this._onDown}
         @pointerup=${this._onUp}
         @wheel=${this._onWheel}
-        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${l}${n ? "column-gap" : "gap"}:${e.gap ?? 16}px;--grip-gap:${e.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${e.align ?? "stretch"};justify-content:${e.justify ?? "start"};${e.item_width !== void 0 ? `--item-width:${typeof e.item_width == "number" ? `${e.item_width}px` : uo(e.item_width)};` : ""}"
+        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;" : ""}${this._paged && this._fillRows ? l.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : l}${n ? "column-gap" : "gap"}:${e.gap ?? 16}px;--grip-gap:${e.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${e.align ?? "stretch"};justify-content:${e.justify ?? "start"};${e.item_width !== void 0 ? `--item-width:${typeof e.item_width == "number" ? `${e.item_width}px` : mo(e.item_width)};` : ""}"
       >
         ${this._children.length || !this._inEditor() ? ua(this._children, this._hass) : u`<div class="empty">${v("Empty panel – add a card")}</div>`}${this._grips()}${this._flexGrips()}${this._paged && this._starts.length > 1 ? u`<i class="pspace" style="top:${this._starts[this._starts.length - 1] + this._pageH}px"></i>` : b}
       </div>`}${this._pageDots()}
@@ -66478,7 +66544,7 @@ const lc = class lc extends J {
     return !1;
   }
 };
-lc.parts = qy, lc.styles = [
+dc.parts = qy, dc.styles = [
   J.styles,
   Iu,
   Oe,
@@ -66809,7 +66875,7 @@ lc.parts = qy, lc.styles = [
       }
     `
 ];
-let zu = lc;
+let zu = dc;
 me("glass-panel", zu, {
   name: "Glass – panel",
   description: "Glass container that arranges other cards in a row, column or grid."
@@ -67721,7 +67787,7 @@ function Vi(s, e, t) {
   return s.callWS({ type: "lovelace/config/save", url_path: e, config: t });
 }
 const Sa = (s) => `${s}-popups`;
-function ao(s) {
+function io(s) {
   return JSON.stringify(s, (e, t) => t && typeof t == "object" && !Array.isArray(t) ? Object.fromEntries(Object.entries(t).sort(([a], [i]) => a < i ? -1 : 1)) : t);
 }
 function Tu(s) {
@@ -67731,10 +67797,10 @@ function Tu(s) {
 }
 const Mu = (s) => {
   const { glass_demo: e, ...t } = s;
-  return Tu(ao(t));
+  return Tu(io(t));
 }, Ie = {
-  classic: { kind: "classic", url: "glass-demo", latest: "glass-demo-latest", title: "Glass demo", dash: xg, popups: Wh, version: Tu(ao(xg) + ao(Wh)) },
-  rooms: { kind: "rooms", url: "glass-demo-rooms", latest: "glass-demo-rooms-latest", title: "Glass demo – rooms", dash: $g, popups: Ih, version: Tu(ao($g) + ao(Ih)) }
+  classic: { kind: "classic", url: "glass-demo", latest: "glass-demo-latest", title: "Glass demo", dash: xg, popups: Fh, version: Tu(io(xg) + io(Fh)) },
+  rooms: { kind: "rooms", url: "glass-demo-rooms", latest: "glass-demo-rooms-latest", title: "Glass demo – rooms", dash: $g, popups: Hh, version: Tu(io($g) + io(Hh)) }
 }, m3 = Ie.classic.url;
 Ie.classic.latest;
 Ie.classic.version;
@@ -67745,15 +67811,15 @@ const Ai = (s) => {
   const e = ra(s);
   return e ? s === e.latest ? `${e.title} – newest` : e.title : s;
 };
-function Gl(s, e, t) {
-  return s === e ? t : Array.isArray(s) ? s.map((a) => Gl(a, e, t)) : s && typeof s == "object" ? Object.fromEntries(Object.entries(s).map(([a, i]) => [a, Gl(i, e, t)])) : s;
+function Ul(s, e, t) {
+  return s === e ? t : Array.isArray(s) ? s.map((a) => Ul(a, e, t)) : s && typeof s == "object" ? Object.fromEntries(Object.entries(s).map(([a, i]) => [a, Ul(i, e, t)])) : s;
 }
 const sw = (s, e) => ({ ...s, glass_demo: { v: e.version, k: e.kind, sum: Mu(s), news: iw.length } });
 async function La(s) {
   return s.callWS({ type: "lovelace/dashboards/list" });
 }
-async function Qo(s, e, t, a = Ai(t), i = !0) {
-  const n = await La(s), o = Sa(t), r = { ...Gl(structuredClone(e.dash), $_, o), title: a }, l = { ...structuredClone(e.popups), title: `${a} – pop-ups` };
+async function er(s, e, t, a = Ai(t), i = !0) {
+  const n = await La(s), o = Sa(t), r = { ...Ul(structuredClone(e.dash), $_, o), title: a }, l = { ...structuredClone(e.popups), title: `${a} – pop-ups` };
   for (const [c, d, h] of [
     [o, l, !1],
     [t, r, !0]
@@ -67767,13 +67833,13 @@ async function Qo(s, e, t, a = Ai(t), i = !0) {
     await Vi(s, c, sw(d, e));
   }
 }
-async function Kl(s, e = "classic", t = !0) {
+async function Vl(s, e = "classic", t = !0) {
   const a = Ie[e], i = await La(s);
   if (i.some((n) => n.url_path === a.url)) {
     const n = Sa(a.url);
     return i.some((o) => o.url_path === n) || (await s.callWS({ type: "lovelace/dashboards/create", url_path: n, title: `${a.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Vi(s, n, sw({ ...structuredClone(a.popups), title: `${a.title} – pop-ups` }, a))), a.url;
   }
-  return await Qo(s, a, a.url, a.title, t), a.url;
+  return await er(s, a, a.url, a.title, t), a.url;
 }
 const nw = "glass-rooms-demo";
 async function Tm(s) {
@@ -67785,14 +67851,14 @@ async function Mm(s, e) {
   });
 }
 async function ow(s, e = "rooms") {
-  const t = Ie[e === "rooms" ? "classic" : "rooms"], a = (await La(s)).some((n) => n.url_path === t.url), i = await Kl(s, e);
-  return a || await Kl(s, t.kind, !1), await Mm(s, { added: !0 }), { url: i, also: a ? void 0 : t };
+  const t = Ie[e === "rooms" ? "classic" : "rooms"], a = (await La(s)).some((n) => n.url_path === t.url), i = await Vl(s, e);
+  return a || await Vl(s, t.kind, !1), await Mm(s, { added: !0 }), { url: i, also: a ? void 0 : t };
 }
 async function g3(s) {
   const e = await La(s);
   if (!e.some((a) => a.url_path === Ie.classic.url) || (await Tm(s)).added) return !1;
   const t = e.some((a) => a.url_path === Ie.rooms.url);
-  return t || await Kl(s, "rooms", !1), await Mm(s, { added: !0 }), !t;
+  return t || await Vl(s, "rooms", !1), await Mm(s, { added: !0 }), !t;
 }
 async function f3(s) {
   return (await La(s)).some((t) => t.url_path === Ie.classic.url || t.url_path === Ie.rooms.url) ? !1 : (await Tm(s)).later !== Ie.rooms.version;
@@ -67820,7 +67886,7 @@ async function rw(s, e) {
       if (!t.some((l) => l.url_path === o)) continue;
       const r = await y3(s, o).catch(() => {
       });
-      r?.outdated && (r.changed ? (o !== i.url || !n) && a.outdated.push(r) : o !== e && (await Qo(s, i, o), a.updated.push(o)));
+      r?.outdated && (r.changed ? (o !== i.url || !n) && a.outdated.push(r) : o !== e && (await er(s, i, o), a.updated.push(o)));
     }
   }
   return a;
@@ -67832,10 +67898,10 @@ function w3(s) {
 }
 async function k3(s, e = m3) {
   const t = ra(e) ?? Ie.classic;
-  return await Qo(s, t, t.latest), t.latest;
+  return await er(s, t, t.latest), t.latest;
 }
 async function x3(s, e) {
-  return await Qo(s, ra(e) ?? Ie.classic, e), e;
+  return await er(s, ra(e) ?? Ie.classic, e), e;
 }
 async function $3(s, e) {
   const t = ra(e) ?? Ie.classic, a = await La(s);
@@ -67846,7 +67912,7 @@ async function $3(s, e) {
     const { glass_demo: h, ...p } = d;
     return p;
   };
-  return l?.views?.length && (await s.callWS({ type: "lovelace/dashboards/create", url_path: Sa(n), title: `${o} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Vi(s, Sa(n), { ...c(l), title: `${o} – pop-ups` })), await s.callWS({ type: "lovelace/dashboards/create", url_path: n, title: o, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Vi(s, n, { ...Gl(c(r), Sa(e), Sa(n)), title: o }), await Qo(s, t, e), { url: n, title: o };
+  return l?.views?.length && (await s.callWS({ type: "lovelace/dashboards/create", url_path: Sa(n), title: `${o} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Vi(s, Sa(n), { ...c(l), title: `${o} – pop-ups` })), await s.callWS({ type: "lovelace/dashboards/create", url_path: n, title: o, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Vi(s, n, { ...Ul(c(r), Sa(e), Sa(n)), title: o }), await er(s, t, e), { url: n, title: o };
 }
 async function S3(s, e) {
   const t = await La(s);
@@ -67909,11 +67975,11 @@ async function T3(s) {
 async function M3(s) {
   (await Cm()).transaction("backups", "readwrite").objectStore("backups").delete(s);
 }
-const Ul = "glass-wallpaper";
+const Zl = "glass-wallpaper";
 (() => {
   let s = null;
   try {
-    s = localStorage.getItem(Ul);
+    s = localStorage.getItem(Zl);
   } catch {
     return;
   }
@@ -67929,7 +67995,7 @@ const Ul = "glass-wallpaper";
   }
   if (!e) {
     try {
-      localStorage.removeItem(Ul);
+      localStorage.removeItem(Zl);
     } catch {
     }
     return;
@@ -67948,9 +68014,9 @@ class P3 extends HTMLElement {
   }
 }
 customElements.get("glass-overlay-view") || customElements.define("glass-overlay-view", P3);
-let Un;
+let Vn;
 function D3() {
-  return Un || (Un = new CSSStyleSheet(), Un.replaceSync(`@media (min-width: 768px) {
+  return Vn || (Vn = new CSSStyleSheet(), Vn.replaceSync(`@media (min-width: 768px) {
     .bubble-pop-up.is-standalone-pop-up:not(.editor):not(.popup-mode-centered):not(.popup-mode-adaptive-dialog) {
       --glass-pop-start: max(var(--bubble-pop-up-content-inline-start, 0px), var(--glass-pop-l, 0px));
       --glass-pop-w: min(var(--desktop-width, 540px), calc(100vw - var(--glass-pop-start) - var(--glass-pop-r, 0px)));
@@ -67958,9 +68024,9 @@ function D3() {
       max-width: var(--glass-pop-w) !important;
       inset-inline-start: calc(var(--glass-pop-start) + (100vw - var(--glass-pop-start) - var(--glass-pop-r, 0px) - var(--glass-pop-w)) / 2) !important;
     }
-  }`), Un);
+  }`), Vn);
 }
-const cc = class cc extends J {
+const hc = class hc extends J {
   constructor() {
     super(), this._areas = {}, this._pvBar = [], this._pvSide = [], this._grid = {
       columns: "",
@@ -68012,7 +68078,7 @@ const cc = class cc extends J {
   /** Preview: scale the device-sized layout down to the width it has. */
   _fitZoom() {
     if (!this._fitWidth) return;
-    const e = this._fixedZoom ?? Math.min(1, this._fitWidth / sh(this._mode).w);
+    const e = this._fixedZoom ?? Math.min(1, this._fitWidth / oh(this._mode).w);
     Math.abs(e - this._zoom) > 5e-3 && (this._zoom = e, this.requestUpdate()), this.dispatchEvent(new CustomEvent("glass-preview-zoom", { detail: { zoom: this._zoom, fixed: this._fixedZoom !== void 0 } }));
   }
   setPreviewZoom(e) {
@@ -68055,7 +68121,7 @@ const cc = class cc extends J {
   _areasFor(e) {
     const t = xa(this._config, e), a = Fr(t.look), i = Je(t.glass ?? a?.glass), n = {};
     for (const c of C3) t[c] && (n[c] = t[c]);
-    for (const [c, d] of Object.entries(t.areas ?? {})) n[_c(c)] = d;
+    for (const [c, d] of Object.entries(t.areas ?? {})) n[vc(c)] = d;
     const o = i, r = (c, d) => {
       const h = a?.sidebar && (a.sidebar_areas?.[e] ?? ["left"]).includes(c) ? a.sidebar : o, p = `${h}|${JSON.stringify(d ?? null)}`, m = this._cache.get(`${e}|${c}`);
       if (m && m.key === p) return m.els;
@@ -68089,12 +68155,12 @@ const cc = class cc extends J {
     const y = Object.keys(n).filter((N) => this._areas[N]?.length), k = yt(_), S = Math.max(1, ..._.map((N) => N.length));
     for (const N of y) k.includes(N) || (_ = [..._, Array(S).fill(N)]);
     let A = a.grid?.columns ?? (f.length ? `repeat(${S}, minmax(0, 1fr))` : g.columns(m)), w = a.grid?.rows ?? (f.length ? "" : g.rows);
-    const $ = xt(a.column_widths);
+    const $ = vt(a.column_widths);
     if ($.length) {
-      const N = Yh(A);
-      A = Array.from({ length: S }, (W, te) => $[te] ? Zh($[te]) : N[te] ?? "minmax(0, 1fr)").join(" ");
+      const N = wl(A);
+      A = Array.from({ length: S }, (W, te) => $[te] ? vl($[te]) : N[te] ?? "minmax(0, 1fr)").join(" ");
     }
-    const z = xt(a.row_heights), M = Yh(w), T = _.map((N, W) => z[W] ? Zh(z[W]) : M[W] ?? "auto"), D = _.length;
+    const z = vt(a.row_heights), M = wl(w), T = _.map((N, W) => z[W] ? vl(z[W]) : M[W] ?? "auto"), D = _.length;
     this._keepEmpty = this._preview && f.length > 0;
     const E = (N) => N !== "." && (this._keepEmpty || !!this._areas[N]?.length), P = _.map((N, W) => N.some(E) ? W : -1).filter((N) => N >= 0);
     _ = P.map((N) => _[N]), z.length && (w = P.map((N) => T[N]).join(" "));
@@ -68124,7 +68190,7 @@ const cc = class cc extends J {
   _emitGrid(e, t) {
     let a = N_(t);
     if (e === "rows") {
-      const i = xt(this._eff?.row_heights), n = Array.from({ length: this._grid.rowCount }, (o, r) => i[r] ?? "auto");
+      const i = vt(this._eff?.row_heights), n = Array.from({ length: this._grid.rowCount }, (o, r) => i[r] ?? "auto");
       this._grid.rowIdx.forEach((o, r) => n[o] = a[r]), a = n;
     }
     this.dispatchEvent(
@@ -68329,25 +68395,26 @@ const cc = class cc extends J {
   }
   /**
    * Subtle tint of every glass surface by time of day, like macOS wallpapers:
-   * warm at dawn, neutral during the day, amber at dusk, deep blue at night.
+   * warm at dawn, neutral during the day, faint amber at dusk, deep blue at night.
    */
-  _tint(e) {
+  _tint(e, t = !1) {
     if (this._config.time_tint === !1 || !e) return "transparent";
-    if (this._preview && this.previewDark !== void 0) return this.previewDark ? "rgba(40, 60, 150, 0.12)" : "transparent";
-    const t = e.states["sun.sun"];
-    if (!t) return "transparent";
-    const a = Number(t.attributes.elevation), i = !!t.attributes.rising;
-    return Number.isNaN(a) ? "transparent" : a < -6 ? "rgba(40, 60, 150, 0.12)" : a < 8 ? i ? "rgba(255, 176, 120, 0.09)" : "rgba(255, 130, 90, 0.11)" : "transparent";
+    const a = (r) => +(t ? r / 3 : r).toFixed(3);
+    if (this._preview && this.previewDark !== void 0) return this.previewDark ? `rgba(40, 60, 150, ${a(0.12)})` : "transparent";
+    const i = e.states["sun.sun"];
+    if (!i) return "transparent";
+    const n = Number(i.attributes.elevation), o = !!i.attributes.rising;
+    return Number.isNaN(n) ? "transparent" : n < -6 ? `rgba(40, 60, 150, ${a(0.12)})` : n < 8 ? o ? `rgba(255, 190, 120, ${a(0.05)})` : `rgba(255, 165, 70, ${a(0.06)})` : "transparent";
   }
   /** The configured day / night wallpaper on HA's view background (it may not exist yet on first render). */
   _applyWallpaper(e) {
     if (this._preview) return;
-    const t = lo(this._rawConfig ?? {}, e).wallpaper;
+    const t = co(this._rawConfig ?? {}, e).wallpaper;
     if (t !== this._wallpaper)
       if (a_(t)) {
         this._wallpaper = t;
         try {
-          t ? localStorage.setItem(Ul, JSON.stringify({ url: t, path: location.pathname })) : localStorage.removeItem(Ul);
+          t ? localStorage.setItem(Zl, JSON.stringify({ url: t, path: location.pathname })) : localStorage.removeItem(Zl);
         } catch {
         }
         this._wallpaperTries = 0, requestAnimationFrame(() => Qa());
@@ -68356,7 +68423,7 @@ const cc = class cc extends J {
   willUpdate(e) {
     if (super.willUpdate(e), !this._config) return;
     const t = this._night(this._hass);
-    ue.dark = t, this._preview && this.previewDark !== this._pvDarkShown && (this._pvDarkShown = this.previewDark, dw(this.renderRoot), requestAnimationFrame(() => requestAnimationFrame(() => Qa()))), this._applyWallpaper(t), t !== this.hasAttribute("dark") && (this.toggleAttribute("dark", t), this._hass && this.forwardHass(this._hass), requestAnimationFrame(() => Qa())), this.style.setProperty("--glass-tint", this._tint(this._hass));
+    ue.dark = t, this._preview && this.previewDark !== this._pvDarkShown && (this._pvDarkShown = this.previewDark, dw(this.renderRoot), requestAnimationFrame(() => requestAnimationFrame(() => Qa()))), this._applyWallpaper(t), t !== this.hasAttribute("dark") && (this.toggleAttribute("dark", t), this._hass && this.forwardHass(this._hass), requestAnimationFrame(() => Qa())), this.style.setProperty("--glass-tint", this._tint(this._hass, t));
     for (const [a, i] of Object.entries(this._config.liquid ?? {}))
       this.style.setProperty(`--glass-liquid-${a.replace(/_/g, "-")}`, String(i));
   }
@@ -68365,7 +68432,7 @@ const cc = class cc extends J {
   }
   setConfig(e) {
     this._rawConfig = e;
-    const t = lo(e, this.nightNow()), a = Fr(t.look);
+    const t = co(e, this.nightNow()), a = Fr(t.look);
     if (ue.glass = t.glass ?? a?.glass ?? "auto", ue.tile_glass = t.tile_glass ?? a?.tile_glass, ue.control_glass = t.control_glass ?? a?.control_glass, ue.sidebar = a?.sidebar, ue.bar_glass = a?.bar_glass, ue.accent = ek(t.accent), ue.accent_first = !!t.accent_first, ue.accent ? this.style.setProperty("--glass-accent", ue.accent) : this.style.removeProperty("--glass-accent"), super.setConfig(e), this._syncDemo(), this._preview || this.isConnected && this._inEditor()) {
       if (this._preview = !0, clearTimeout(this._pending), this.isConnected && this._hiddenPreview()) {
         this._stale = !0;
@@ -68441,7 +68508,7 @@ const cc = class cc extends J {
       `grid-template-columns:${h.columns}`,
       h.rows ? `grid-template-rows:${h.rows}` : "",
       `grid-template-areas:${h.template.map((w) => `"${w.join(" ")}"`).join(" ")}`
-    ].filter(Boolean).join(";"), { w: m, h: g } = sh(this._mode), f = this._preview ? `;width:${m}px;height:${this._mode === "mobile" || e.fill_height === !1 ? "auto" : `calc(${g}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${m / 100}px;--glass-vh:${g / 100}px` : "", _ = u`<div class="dash ${t ? "mobile" : ""} ${!t && n ? "dock-l" : ""} ${!t && o ? "dock-r" : ""} ${e.fill_height === !1 || this._preview ? "" : "fill"} ${this._preview && e.fill_height === !1 ? "grows" : ""}" style="${d};${p}${f}">
+    ].filter(Boolean).join(";"), { w: m, h: g } = oh(this._mode), f = this._preview ? `;width:${m}px;height:${this._mode === "mobile" || e.fill_height === !1 ? "auto" : `calc(${g}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${m / 100}px;--glass-vh:${g / 100}px` : "", _ = u`<div class="dash ${t ? "mobile" : ""} ${!t && n ? "dock-l" : ""} ${!t && o ? "dock-r" : ""} ${e.fill_height === !1 || this._preview ? "" : "fill"} ${this._preview && e.fill_height === !1 ? "grows" : ""}" style="${d};${p}${f}">
       ${yt(h.template).map(
       (w) => this._areas[w]?.length ? u`<section class="area ${w === "header" ? "header" : ""} ${l.includes(w) ? `side ${c ? "frosted" : ""}` : ""}" style="grid-area:${w}">${this._areas[w]}</section>` : this._keepEmpty && w !== "." ? u`<section class="area empty-area" style="grid-area:${w}"><span>${w}</span></section>` : b
     )}${this._grips()}
@@ -68449,7 +68516,7 @@ const cc = class cc extends J {
     if (!this._preview) return u`${_}${y}`;
     let k = "";
     if (this.previewBackground) {
-      const w = Di(lo(this._rawConfig ?? {}, this.hasAttribute("dark")).wallpaper);
+      const w = Di(co(this._rawConfig ?? {}, this.hasAttribute("dark")).wallpaper);
       k = `background:${w ? `url('${w}') center / cover no-repeat` : "var(--lovelace-background, var(--primary-background-color))"}`;
     }
     const S = this._mode === "mobile", A = i ? a : this._dock();
@@ -68462,7 +68529,7 @@ const cc = class cc extends J {
       ${y}`;
   }
 };
-cc.properties = { ...J.properties, _mode: { state: !0 } }, cc.styles = [
+hc.properties = { ...J.properties, _mode: { state: !0 } }, hc.styles = [
   J.styles,
   Iu,
   Zb,
@@ -68672,7 +68739,7 @@ cc.properties = { ...J.properties, _mode: { state: !0 } }, cc.styles = [
       }
     `
 ];
-let Cu = cc;
+let Cu = hc;
 me("glass-dashboard", Cu, {
   name: "Glass – dashboard",
   description: "Full-screen layout of named areas (presets or a custom grid). Use it in a Panel view."
@@ -68681,7 +68748,7 @@ function dw(s) {
   for (const e of s.querySelectorAll("*"))
     e.requestUpdate?.(), e.shadowRoot && dw(e.shadowRoot);
 }
-const Vn = "glass-home", en = [
+const Zn = "glass-home", en = [
   { name: "Living room", re: /living|lounge|obyv|wohn/i, icon: "mdi:sofa", image: "photo-1631679706909-1844bbd07221", position: "center 92%" },
   { name: "Office", re: /office|study|pracov|b[uü]ro|arbeit/i, icon: "mdi:desk", image: "photo-1606223226350-4cf4cd93a221", position: "center 55%" },
   // i18n-ok
@@ -68934,9 +69001,9 @@ async function B3(s) {
   return customElements.get("bubble-card") ? !0 : (await s.callWS({ type: "lovelace/resources" }).catch(() => [])).some((t) => /bubble-card/i.test(t.url));
 }
 async function j3(s) {
-  if ((await s.callWS({ type: "lovelace/dashboards/list" })).some((a) => a.url_path === Vn)) return Vn;
+  if ((await s.callWS({ type: "lovelace/dashboards/list" })).some((a) => a.url_path === Zn)) return Zn;
   const t = O3(s, await B3(s));
-  return await s.callWS({ type: "lovelace/dashboards/create", url_path: Vn, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Vi(s, Vn, t), Vn;
+  return await s.callWS({ type: "lovelace/dashboards/create", url_path: Zn, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Vi(s, Zn, t), Zn;
 }
 const fb = "glass-cards-starter";
 function uw() {
@@ -68995,7 +69062,7 @@ async function mw() {
 }
 mw();
 window.addEventListener("location-changed", () => setTimeout(mw, 0));
-const Kd = ["header", "top", "left", "main", "right"], H = (s, e) => e.reduce((t, a) => t?.[a], s);
+const Vd = ["header", "top", "left", "main", "right"], H = (s, e) => e.reduce((t, a) => t?.[a], s);
 function qr(s) {
   const e = s?.visibility, a = (Array.isArray(e) ? e : e ? [e] : []).find((i) => i?.condition === "select" && i.group && i.id !== void 0);
   return a ? { group: String(a.group), id: String(Array.isArray(a.id) ? a.id[0] : a.id) } : void 0;
@@ -69017,9 +69084,9 @@ const be = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), ta 
   closeOutside: void 0,
   push: void 0,
   autoClose: void 0
-}, It = ["cards", "sidebar_cards"], ms = ["pills", "buttons", "counters"], H3 = { selects: ["selects", "numbers"] }, Ud = (s) => s === "numbers" ? "selects" : It.includes(s) ? "cards" : s === "programs" ? "top" : s, Vd = (s, e) => (H3[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), G3 = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
-let io = 0;
-const wa = (s) => Math.min(io, Math.max(0, (s.pages?.length ?? 1) - 1)), ia = (s) => s?.type === "custom:glass-popup" && Array.isArray(s.pages) && s.pages.length > 0;
+}, It = ["cards", "sidebar_cards"], ms = ["pills", "buttons", "counters"], H3 = { selects: ["selects", "numbers"] }, Zd = (s) => s === "numbers" ? "selects" : It.includes(s) ? "cards" : s === "programs" ? "top" : s, Yd = (s, e) => (H3[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), G3 = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+let so = 0;
+const wa = (s) => Math.min(so, Math.max(0, (s.pages?.length ?? 1) - 1)), ia = (s) => s?.type === "custom:glass-popup" && Array.isArray(s.pages) && s.pages.length > 0;
 function Wt(s) {
   if (ia(s)) {
     const e = wa(s);
@@ -69040,7 +69107,7 @@ const Wr = [
   { name: 'iPad Pro 13"', w: 1376, h: 1032 },
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
-], gw = "glass-studio-size", bb = "glass-studio-welcome", K3 = "https://glass.argalas.org/docs/studio", _b = "glass-studio-panes", Zd = "glass-studio-zoom", yb = "glass-studio-placement", fw = "glass-studio-dashboard", vb = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], Yd = { tree: 280, insp: 420, yaml: 640 }, wb = { tree: 180, insp: 280, yaml: 360 }, tn = "This window";
+], gw = "glass-studio-size", bb = "glass-studio-welcome", K3 = "https://glass.argalas.org/docs/studio", _b = "glass-studio-panes", Jd = "glass-studio-zoom", yb = "glass-studio-placement", fw = "glass-studio-dashboard", vb = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], Xd = { tree: 280, insp: 420, yaml: 640 }, wb = { tree: 180, insp: 280, yaml: 360 }, tn = "This window";
 function Eu() {
   const s = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
   return { w: window.innerWidth, h: window.innerHeight - s };
@@ -69055,7 +69122,7 @@ function ol() {
   for (const t of ["mobile", "tablet"]) s[t]?.name === tn && (s[t] = { ...e, name: tn });
   return !s.tablet && e.w >= 700 && (s.tablet = { ...e, name: tn }), s;
 }
-const dc = class dc extends Xe {
+const pc = class pc extends Xe {
   constructor() {
     super(), this._yamlRev = 0, this.standalone = !1, this._demoChecked = !1, this._srcBase = {}, this._past = [], this._future = [], this._demoRev = 0, this._demoWas = !1, this._json = /* @__PURE__ */ new WeakMap(), this._dragged = !1, this._overStage = !1, this._space = !1, this._panned = !1, this._onSpace = (e) => {
       if (e.code !== "Space" && e.key !== " " || e.composedPath()[0]?.matches?.("input, textarea, select, [contenteditable], ha-code-editor, .cm-content") || !this.isConnected) return;
@@ -69143,7 +69210,7 @@ const dc = class dc extends Xe {
       if (e.composedPath().some((l) => l.localName === "glass-dock" && l._loan)) {
         if (this._dockNav(e), this._popAt) {
           const l = H(this._config, this._popAt), c = l?.type === "custom:glass-popup" ? -1 : (l?.cards ?? []).findIndex((p) => p.type === "custom:glass-popup"), d = c < 0 ? this._popAt : [...this._popAt, "cards", c], h = H(this._config, d);
-          this._keepPop = !0, this._sel = d, h?.type === "custom:glass-popup" && Vg("glass-popup", qo(h).kind === "pages" ? ["bottom_menu", "pages"] : ["bottom_menu"]);
+          this._keepPop = !0, this._sel = d, h?.type === "custom:glass-popup" && Vg("glass-popup", Wo(h).kind === "pages" ? ["bottom_menu", "pages"] : ["bottom_menu"]);
         }
         return;
       }
@@ -69259,13 +69326,13 @@ const dc = class dc extends Xe {
     }
     this._fast = localStorage.getItem("glass-studio-fast") !== "0", this._anim = localStorage.getItem("glass-studio-anim") !== "0", this._lock = localStorage.getItem("glass-studio-lock") !== "0", this.studioTheme = localStorage.getItem("glass-studio-theme") ?? "", this._pvBg = localStorage.getItem("glass-studio-bg") !== "0", this._hideTree = !1, this._hideInspector = !1;
     try {
-      this._panes = { ...Yd, ...JSON.parse(localStorage.getItem(_b) ?? "{}") };
+      this._panes = { ...Xd, ...JSON.parse(localStorage.getItem(_b) ?? "{}") };
     } catch {
-      this._panes = { ...Yd };
+      this._panes = { ...Xd };
     }
     this._pvZoom = 1;
     try {
-      const e = Number(localStorage.getItem(Zd));
+      const e = Number(localStorage.getItem(Jd));
       this._zoomPick = vb.includes(e) ? e : void 0;
     } catch {
     }
@@ -69361,10 +69428,10 @@ const dc = class dc extends Xe {
   }
   /** The areas shown for the device being previewed: its own (responsive) list if it has one. */
   _areas() {
-    const e = this._config, t = fe.mode, a = e.responsive?.[t] ?? {}, i = yt(ei((a.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !Kd.includes(r) && !(r in (e.areas ?? {}))), n = [...Kd, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...i.map((r) => `areas.${r}`), "overlay"], o = [];
+    const e = this._config, t = fe.mode, a = e.responsive?.[t] ?? {}, i = yt(ei((a.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !Vd.includes(r) && !(r in (e.areas ?? {}))), n = [...Vd, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...i.map((r) => `areas.${r}`), "overlay"], o = [];
     for (const r of n) {
       const l = r.startsWith("areas.") ? ["areas", r.slice(6)] : [r], c = r.startsWith("areas.") ? a.areas?.[r.slice(6)] : a[r];
-      c !== null && (Array.isArray(c) ? o.push({ name: r, path: ["responsive", t, ...l], own: !0 }) : (Array.isArray(H(e, l)) || r === "overlay" || r.startsWith("areas.") && i.includes(r.slice(6)) || Kd.includes(r) && yt(ei((a.grid ?? e.grid)?.areas)).includes(r)) && o.push({ name: r, path: l, own: !1 }));
+      c !== null && (Array.isArray(c) ? o.push({ name: r, path: ["responsive", t, ...l], own: !0 }) : (Array.isArray(H(e, l)) || r === "overlay" || r.startsWith("areas.") && i.includes(r.slice(6)) || Vd.includes(r) && yt(ei((a.grid ?? e.grid)?.areas)).includes(r)) && o.push({ name: r, path: l, own: !1 }));
     }
     return o;
   }
@@ -69558,7 +69625,7 @@ const dc = class dc extends Xe {
       r.push(l), l += S + o;
     const c = (S) => r.findIndex((A, w) => S >= A - 1 && S < (r[w + 1] ?? 1 / 0) - 1), d = c(e._starts[t]), h = c(a.offsetTop + a.offsetHeight - 1);
     if (d < 0 || h < d) return;
-    const p = xt(e._config?.row_heights).map(String), m = (S) => /^\d*\.?\d+px$/.test(p[S] ?? "");
+    const p = vt(e._config?.row_heights).map(String), m = (S) => /^\d*\.?\d+px$/.test(p[S] ?? "");
     let g = 0, f = 0;
     for (let S = d; S <= h; S++) m(S) ? g += n[S] : f += n[S];
     const y = (e._pageH - f - (h - d) * o) / g;
@@ -69679,7 +69746,7 @@ const dc = class dc extends Xe {
       i._hash = d ?? "", i.requestUpdate();
     };
     if (o.home || l === "#" || !l && !o.tap_action)
-      return this._closePopup(), this._dash && no(lt(this._dash), 0), c("");
+      return this._closePopup(), this._dash && oo(ot(this._dash), 0), c("");
     if (l.startsWith("#") && (this._popPath(l) || this._srcPops?.some((d) => d.items.some((h) => h.hash === l)))) {
       const d = this._popPath(l);
       d ? this._sel = d : this._selShown = this._sel, this._showPopup(l), c(l), d && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(d))}"]`);
@@ -69967,7 +70034,7 @@ const dc = class dc extends Xe {
       ...o ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => h(a, i + 1) }] : [],
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
       ...l ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => sm({ kind: "card", title: We(t).title, items: nm(l, t) }) }] : [],
-      ...l && r && JSON.stringify($l(t, l, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, $l(t, l, r))) }] : [],
+      ...l && r && JSON.stringify(zl(t, l, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, zl(t, l, r))) }] : [],
       ...o && c ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => h([...e, ...c.at]) }] : [],
       // in a paged panel: this card starts a page of its own (or not any more)
       ...(() => {
@@ -70178,7 +70245,7 @@ const dc = class dc extends Xe {
     this._set(this._with(t, r)), this._sel = t, this.requestUpdate();
   }
   _resetPane(e) {
-    this._panes[e] = Yd[e], this._savePanes(), this.requestUpdate();
+    this._panes[e] = Xd[e], this._savePanes(), this.requestUpdate();
   }
   _savePanes() {
     try {
@@ -70188,7 +70255,7 @@ const dc = class dc extends Xe {
   }
   _device(e) {
     const t = this._popOpen, a = t && this._popAt && ta(this._sel, this._popAt);
-    ih(e, ol()[e]), t && this._reopen(t, !!a), this._sel.length && H(this._config, this._sel) === void 0 && (this._sel = []), this.requestUpdate();
+    nh(e, ol()[e]), t && this._reopen(t, !!a), this._sel.length && H(this._config, this._sel) === void 0 && (this._sel = []), this.requestUpdate();
   }
   /** A screen size: mobile below the dashboard's mobile breakpoint, tablet / computer above. */
   _setSize(e, t, a) {
@@ -70198,10 +70265,10 @@ const dc = class dc extends Xe {
       localStorage.setItem(gw, JSON.stringify({ ...ol(), [n]: { w: e, h: t, name: a } }));
     } catch {
     }
-    n !== fe.mode ? this._device(n) : (ih(n, { w: e, h: t }), this.requestUpdate());
+    n !== fe.mode ? this._device(n) : (nh(n, { w: e, h: t }), this.requestUpdate());
   }
   _sizeBar() {
-    const { w: e, h: t } = sh(fe.mode), a = ol()[fe.mode]?.name, i = (d) => d.w === e && d.h === t, n = Wr.findIndex((d) => i(d) && d.name === a), o = Eu(), r = a === tn && o.w === e && o.h === t, l = r ? -2 : n >= 0 ? n : Wr.findIndex(i), c = (d, h, p) => u`<input type="number" title=${x(p)} .value=${String(d)} min="240" max="3840" @change=${(m) => h(Number(m.target.value))} />`;
+    const { w: e, h: t } = oh(fe.mode), a = ol()[fe.mode]?.name, i = (d) => d.w === e && d.h === t, n = Wr.findIndex((d) => i(d) && d.name === a), o = Eu(), r = a === tn && o.w === e && o.h === t, l = r ? -2 : n >= 0 ? n : Wr.findIndex(i), c = (d, h, p) => u`<input type="number" title=${x(p)} .value=${String(d)} min="240" max="3840" @change=${(m) => h(Number(m.target.value))} />`;
     return u`<span class="size">
       <select
         title=${x("Device")}
@@ -70230,7 +70297,7 @@ const dc = class dc extends Xe {
   _setZoom(e) {
     this._zoomPick = e === "fit" ? void 0 : Number(e);
     try {
-      this._zoomPick === void 0 ? localStorage.removeItem(Zd) : localStorage.setItem(Zd, String(this._zoomPick));
+      this._zoomPick === void 0 ? localStorage.removeItem(Jd) : localStorage.setItem(Jd, String(this._zoomPick));
     } catch {
     }
     this._dash?.setPreviewZoom(this._zoomPick), this.requestUpdate();
@@ -70259,7 +70326,7 @@ const dc = class dc extends Xe {
   _showPage(e, t) {
     const a = H(this._config, e);
     if (!a || !ia(a)) return;
-    io = t, this._index = void 0, Vg("glass-popup", ["pages"]);
+    so = t, this._index = void 0, Vg("glass-popup", ["pages"]);
     const i = this._popOfSel(e);
     i && i === this._popOpen && this._showPopup(i), this._sel = e, this.requestUpdate();
   }
@@ -70268,7 +70335,7 @@ const dc = class dc extends Xe {
     for (let t = e.length - 2; t > 0; t--) {
       if (e[t] !== "pages" || typeof e[t + 1] != "number") continue;
       const a = H(this._config, e.slice(0, t));
-      return !ia(a) || wa(a) === e[t + 1] ? !1 : (io = e[t + 1], this._index = void 0, !0);
+      return !ia(a) || wa(a) === e[t + 1] ? !1 : (so = e[t + 1], this._index = void 0, !0);
     }
     return !1;
   }
@@ -70404,7 +70471,7 @@ const dc = class dc extends Xe {
     !t || !Array.isArray(a) || setTimeout(() => {
       this._pgCache = /* @__PURE__ */ new WeakMap();
       const i = this._pagesOf(a)?.get(t);
-      i !== void 0 && this._dash && no(lt(this._dash), i);
+      i !== void 0 && this._dash && oo(ot(this._dash), i);
     }, 650);
   }
   _tree() {
@@ -70426,7 +70493,7 @@ const dc = class dc extends Xe {
                 ${y ? u`<span class="badge">${x("Shown")}</span>` : b}
               </div>
               ${this._isOpen(_) ? k.length > 1 ? k.map(
-              (S) => u`<div class="node group page" style="--depth:${i + 1}" @click=${() => this._dash && no(lt(this._dash), S)}>
+              (S) => u`<div class="node group page" style="--depth:${i + 1}" @click=${() => this._dash && oo(ot(this._dash), S)}>
                           <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
                           <span class="label"><b>${x("Page")} ${S + 1}</b></span>
                         </div>
@@ -70441,7 +70508,7 @@ const dc = class dc extends Xe {
         if (n && !n(l)) return b;
         const d = [...a, c], h = We(l), p = Wt(l), m = this._drop?.into && p && be(this._drop.list, [...d, ...p.at]) ? "into" : "", g = this._sbTree(l, d, i + 1), f = p || g !== b ? JSON.stringify(d) : void 0, _ = !f || this._isOpen(f);
         return u`<div class="branch ${m}">
-          ${this._row(l.name ? String(l.name) : h.title, l.name ? je(l) ? h.title : Zc(l) : h.sub, h.icon, d, i, { badges: h.badges, draggable: !0, fold: f })}
+          ${this._row(l.name ? String(l.name) : h.title, l.name ? je(l) ? h.title : Jc(l) : h.sub, h.icon, d, i, { badges: h.badges, draggable: !0, fold: f })}
           ${p && _ ? ia(l) ? this._pageNodes(l, d, i + 1, e) : e(p.list, [...d, ...p.at], i + 1) : b}
           ${_ ? g : b}
         </div>`;
@@ -70544,7 +70611,7 @@ const dc = class dc extends Xe {
     const r = je(a), l = r.card;
     let c = this._popOpen === e ? o.querySelector(":scope > .glass-studio-pop") : null;
     if (!c) {
-      this._popOpen !== e && (io = 0), this._closePopup(), c = document.createElement("div"), c.className = "glass-studio-pop";
+      this._popOpen !== e && (so = 0), this._closePopup(), c = document.createElement("div"), c.className = "glass-studio-pop";
       const P = document.createElement("div");
       P.className = "pop-body", P.style.cssText = "display:flex;flex-direction:column;gap:14px", c.appendChild(P), getComputedStyle(o).position === "static" && (o.style.position = "relative"), this._dash.style.setProperty("--glass-grips", "none"), c.style.setProperty("--glass-grips", "block"), o.appendChild(c);
     }
@@ -70625,17 +70692,17 @@ const dc = class dc extends Xe {
   /** The preview's bottom dock lent to the shown pop-up, as on the dashboard: its pages (picked: that
    *  page shown and edited here), or the pop-ups of its theme (bottom_menu: popups – that one shown). */
   _lendPop(e, t) {
-    const i = t.type === "custom:glass-popup" ? qo(t) : void 0, n = i?.kind === "pages", o = i?.kind === "popups";
+    const i = t.type === "custom:glass-popup" ? Wo(t) : void 0, n = i?.kind === "pages", o = i?.kind === "popups";
     if (i?.kind === "periods")
       return ye(this._cardHass), $s({
         owner: this,
         studio: !0,
         items: i.periods.map((c) => ({ id: c, name: Yu(c) })),
         current: () => ii(this._cardHass, i.source, i.periods).kind,
-        pick: (c) => co(i.source, { kind: c, offset: 0 }),
+        pick: (c) => ho(i.source, { kind: c, offset: 0 }),
         subscribe: (c) => Da(Gi(i.source), c)
       });
-    if (!n && !o) return El(this);
+    if (!n && !o) return Rl(this);
     const r = (c) => `#${String(c).replace(/^#/, "")}`;
     let l;
     $s({
@@ -70646,7 +70713,7 @@ const dc = class dc extends Xe {
       pick: (c) => {
         if (n) {
           if (Number(c) === wa(t)) return;
-          io = Number(c), this._index = void 0, this._showPopup(e), this.requestUpdate(), l?.(), this._revealPage();
+          so = Number(c), this._index = void 0, this._showPopup(e), this.requestUpdate(), l?.(), this._revealPage();
         } else if (c !== e && (this._popPath(c) || this._srcPops?.some((d) => d.items.some((h) => h.hash === c)))) {
           const d = this._popPath(c);
           d && (this._sel = d), this._showPopup(c);
@@ -70656,7 +70723,7 @@ const dc = class dc extends Xe {
     });
   }
   _closePopup() {
-    El(this), this._popOpen = void 0, this._popAt = void 0, this._popEls = [], this._dash?.style.removeProperty("--glass-grips"), this._dash?.removeAttribute("pv-cover"), this._dash?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((e) => e.remove());
+    Rl(this), this._popOpen = void 0, this._popAt = void 0, this._popEls = [], this._dash?.style.removeProperty("--glass-grips"), this._dash?.removeAttribute("pv-cover"), this._dash?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((e) => e.remove());
   }
   /** The card a node belongs to when it is that card's sidebar ([…card, "__sidebar"]) or one of its rows ([…card, "pills", 2]). */
   /**
@@ -70717,7 +70784,7 @@ const dc = class dc extends Xe {
   }
   /** The kind's template not laid out yet (a card written by hand): offered in its sidebar's settings. */
   _sbTemplate(e) {
-    return String(e.type).endsWith("glass-appliance") && e.sidebar !== "lists" && !!Al[e.kind ?? ""];
+    return String(e.type).endsWith("glass-appliance") && e.sidebar !== "lists" && !!Ml[e.kind ?? ""];
   }
   /**
    * What the sidebar shows, as the dashboard shows it – and what its card on top is picked as: a card of its own or
@@ -70755,8 +70822,8 @@ const dc = class dc extends Xe {
   }
   /** Its parts top to bottom, as it shows them (its `order`, the rest after in their usual order). */
   _sbOrder(e) {
-    const a = ((H(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((i) => kh.includes(i));
-    return [.../* @__PURE__ */ new Set([...a, ...kh])];
+    const a = ((H(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((i) => $h.includes(i));
+    return [.../* @__PURE__ */ new Set([...a, ...$h])];
   }
   /** The parts a sidebar shows, in its order: what the card shows by itself, each group of rows, its cards. */
   _sbParts(e) {
@@ -70917,7 +70984,7 @@ const dc = class dc extends Xe {
       delete i.panel, this._set(this._with(e, i)), this._sel = [...e, "__sidebar"];
       return;
     }
-    for (const n of Vd(t, a)) delete i[n];
+    for (const n of Yd(t, a)) delete i[n];
     String(a.type).endsWith("glass-appliance") && (i.sidebar = "lists"), this._set(this._with(e, i)), this._sel = [...e, "__sidebar"];
   }
   /** A new row of a sidebar's list at `i`, picked. */
@@ -71011,7 +71078,7 @@ const dc = class dc extends Xe {
       }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(m);
     }
     const g = !m.opts.title;
-    Object.assign(m.opts, { title: h, icon: p, phone: n, dark: this._sbDark(), host: this._elOf(t), ...F3, ...bc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
+    Object.assign(m.opts, { title: h, icon: p, phone: n, dark: this._sbDark(), host: this._elOf(t), ...F3, ...yc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
     const f = this._sidePanel;
     f.hass = this._cardHass, f.selected = this._sbItemKey(this._sel);
     const _ = this._sbConfig(i);
@@ -71159,7 +71226,7 @@ const dc = class dc extends Xe {
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
     ], f = (M, T) => x(m.find(([D]) => D === M)?.[1] ?? T), _ = ([M, T, D, E, P]) => {
       const R = r[o + T], N = [f(r[o + M], P), R?.color ? `${x("color")} ${R.strength ?? 30} %` : ""].filter(Boolean).join(" · "), W = { type: r[o + M] ?? "", color: R?.color, strength: R?.strength ?? 30 }, te = [{ name: o + M, selector: { select: { options: [{ value: "" }, ...m.map(([U]) => ({ value: U }))] } } }, { name: o + T, tint: !0 }], F = (U) => {
-        const Y = jo(r, te, U);
+        const Y = qo(r, te, U);
         this._sbSetKeys(e, { [o + M]: Y[o + M], [o + T]: Y[o + T] });
       };
       return u`<ha-expansion-panel outlined class="sblevel" .header=${x(D)} .secondary=${N}>
@@ -71289,7 +71356,7 @@ const dc = class dc extends Xe {
   _sbTreeSeq(e, t, a) {
     const i = [];
     for (const n of this._sbOrder(e))
-      n === "top" && a && i.push("top"), i.push(...t.filter((o) => Ud(o.list) === n));
+      n === "top" && a && i.push("top"), i.push(...t.filter((o) => Zd(o.list) === n));
     return i.push(...t.filter((n) => n.list === "footer")), i;
   }
   _sbMove(e, t, a, i) {
@@ -71313,10 +71380,10 @@ const dc = class dc extends Xe {
         ${this._sbPartsView(
         t,
         e,
-        u`${this._sbTemplate(a) ? u`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...a, ...Wo(this._cardHass, a), sidebar: "lists" }))}>
+        u`${this._sbTemplate(a) ? u`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...a, ...Io(this._cardHass, a), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${x("Lay it out from the template")}
               </button>` : b}
-          ${A && Al[i] ? u`<button class="link" @click=${() => this._set(this._with(t, yy(this._cardHass, a)))}>
+          ${A && Ml[i] ? u`<button class="link" @click=${() => this._set(this._with(t, yy(this._cardHass, a)))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${x("Fill in again from the device")}
               </button>` : b}`
       )}`;
@@ -71332,12 +71399,12 @@ const dc = class dc extends Xe {
           ${a.panel ? x("Shows a card of your own – its settings below.") : this._sbOwnTop(t) ? x("What the card shows by itself, as on the dashboard. Rows and cards you add come under it.") : x("What the appliance shows by itself, from its entities. Rows you add come under it.")}
         </div>
         ${!a.panel && this._sbTemplate(a) ? u`<div class="hint">${x("Laid out from the template instead, every row is yours to change, move or delete.")}</div>
-              <button class="done sbwide" @click=${() => this._set(this._with(t, { ...a, ...Wo(this._cardHass, a), sidebar: "lists" }))}>
+              <button class="done sbwide" @click=${() => this._set(this._with(t, { ...a, ...Io(this._cardHass, a), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${x("Lay it out from the template")}
               </button>` : b}
         ${a.panel ? this._ownSidebarEditor([...t, "panel"]) : this._sbOwnTop(t) ? this._ownSidebarEditor(t.slice(0, -1)) : this._sbHasTop(a) ? this._ownSidebarEditor(t) : b}`;
     if (typeof e[e.length - 1] != "number") {
-      const S = String(e[e.length - 1]), A = Vd(S, a), w = (z) => [...bt, aa].find((M) => M.name === z), $ = w(S);
+      const S = String(e[e.length - 1]), A = Yd(S, a), w = (z) => [...bt, aa].find((M) => M.name === z), $ = w(S);
       return u`<div class="pane-title">
           <ha-icon .icon=${$?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${A.map((z) => x(w(z)?.title ?? z)).join(" · ")}</span>
           <span class="grow"></span>
@@ -71361,7 +71428,7 @@ const dc = class dc extends Xe {
     }
     const o = String(e[e.length - 2]), r = e[e.length - 1], l = a[o] ?? [], c = l[r];
     if (c === void 0) return u`${n}`;
-    const d = typeof c == "string" ? { entity: c } : c, h = [...bt, aa].find((S) => S.name === o), p = h ? h.item(d) : [], m = p.find((S) => S.name === "entity")?.selector?.entity?.domain ?? void 0, g = !d.entity && !d.action && !d.home_connect && !d.close && !d.open_sidebar, f = this._cardHass, _ = new Set(this._sbRows(a).map((S) => S.row.entity).filter(Boolean)), y = o === "programs" ? [] : wc(f, a.entity).filter((S) => (!m || m.includes(S.split(".")[0])) && S !== d.entity && !_.has(S)).slice(0, 12), k = (S) => {
+    const d = typeof c == "string" ? { entity: c } : c, h = [...bt, aa].find((S) => S.name === o), p = h ? h.item(d) : [], m = p.find((S) => S.name === "entity")?.selector?.entity?.domain ?? void 0, g = !d.entity && !d.action && !d.home_connect && !d.close && !d.open_sidebar, f = this._cardHass, _ = new Set(this._sbRows(a).map((S) => S.row.entity).filter(Boolean)), y = o === "programs" ? [] : xc(f, a.entity).filter((S) => (!m || m.includes(S.split(".")[0])) && S !== d.entity && !_.has(S)).slice(0, 12), k = (S) => {
       const A = [...l];
       A[r] = S, this._sbSet(t, o, A);
     };
@@ -71487,7 +71554,7 @@ const dc = class dc extends Xe {
     const t = H(this._config, e.slice(0, -2));
     if (!t || Array.isArray(t) || t.layout !== "grid") return 0;
     const a = xa(t, fe.mode) ?? t;
-    return xt(a.column_widths).length || Number(a.columns) || 3;
+    return vt(a.column_widths).length || Number(a.columns) || 3;
   }
   /** How the container of a card lays it out: "grid", "row" or "column" (an area is a column). */
   _parentLayout(e) {
@@ -71585,7 +71652,7 @@ const dc = class dc extends Xe {
     }
     return u`<div class=${m("wcard")} style=${o} data-path=${JSON.stringify(t)} @pointerdown=${g} @click=${f}>
       <ha-icon .icon=${l.icon}></ha-icon>
-      <span class="wname"><b>${h}</b>${e.name ? u`<small>${je(e) ? l.title : Zc(e)}</small>` : l.sub ? u`<small>${l.sub}</small>` : b}</span>
+      <span class="wname"><b>${h}</b>${e.name ? u`<small>${je(e) ? l.title : Jc(e)}</small>` : l.sub ? u`<small>${l.sub}</small>` : b}</span>
       ${_} ${r}
     </div>`;
   }
@@ -71659,9 +71726,9 @@ const dc = class dc extends Xe {
       </div>`;
     }, o = [];
     for (const c of us)
-      (t[c] ?? []).length && (c === "numbers" && (t.selects ?? []).length || o.push(c === "charts" || c === "programs" || It.includes(c) ? { lists: [c] } : { group: c, lists: Vd(c, t) }));
+      (t[c] ?? []).length && (c === "numbers" && (t.selects ?? []).length || o.push(c === "charts" || c === "programs" || It.includes(c) ? { lists: [c] } : { group: c, lists: Yd(c, t) }));
     const r = this._sbOrder(e);
-    o.sort((c, d) => r.indexOf(Ud(c.lists[0])) - r.indexOf(Ud(d.lists[0])));
+    o.sort((c, d) => r.indexOf(Zd(c.lists[0])) - r.indexOf(Zd(d.lists[0])));
     const l = String(t[`${this._sbPre(e)}title`] ?? a.name ?? a.title ?? this._cardHass?.states[a.entity]?.attributes.friendly_name ?? "");
     return u`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
       <section class="warea" data-path=${JSON.stringify([...e, "__sidebar"])} data-layout="column">
@@ -71968,7 +72035,7 @@ const dc = class dc extends Xe {
         <ha-icon .icon=${i.icon}></ha-icon
         ><span class="pt-name"
           >${i.title}<small class="pane-kind" title=${String(a.type ?? "")}
-            >${Zc(a)}${a.layout ? u` · ${x(String(a.layout).charAt(0).toUpperCase() + String(a.layout).slice(1))}` : b}<code>${String(a.type ?? "")}</code></small
+            >${Jc(a)}${a.layout ? u` · ${x(String(a.layout).charAt(0).toUpperCase() + String(a.layout).slice(1))}` : b}<code>${String(a.type ?? "")}</code></small
           ></span
         >
         <span class="grow"></span>
@@ -72333,7 +72400,7 @@ const dc = class dc extends Xe {
   async _addDemo(e) {
     this._demoPick = !1, this._busy = !0;
     try {
-      const t = !this._dashList?.some((n) => n.url === Ie.classic.url || n.url === Ie.rooms.url), { url: a, also: i } = t ? await ow(this.hass, e) : { url: await Kl(this.hass, e), also: void 0 };
+      const t = !this._dashList?.some((n) => n.url === Ie.classic.url || n.url === Ie.rooms.url), { url: a, also: i } = t ? await ow(this.hass, e) : { url: await Vl(this.hass, e), also: void 0 };
       this._dashList = await ya(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(a), this._roomsOffer = !1, i && (this._hiddenDemo = { url: i.url, why: "also" }), this._notice = {
         kind: "ok",
         text: x("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: Ie[e].title })
@@ -72395,7 +72462,7 @@ const dc = class dc extends Xe {
     const e = this.isConnected && !this._anim;
     Kw(e), clearInterval(this._stillTimer), this._stillTimer = void 0;
     const t = this._dash;
-    t && eh(t, e), e && (this._stillTimer = window.setInterval(() => this._dash && eh(this._dash, !0), 1e3));
+    t && ah(t, e), e && (this._stillTimer = window.setInterval(() => this._dash && ah(this._dash, !0), 1e3));
   }
   disconnectedCallback() {
     super.disconnectedCallback(), this._applyAnim(), window.removeEventListener("glass-clipboard", this._onClip), window.removeEventListener("glass-look-clipboard", this._onClip), window.removeEventListener("glass-lang", this._onLang), window.removeEventListener("pointermove", this._onWinMove), this._popOpen && this._closePopup(), window.removeEventListener("pointerup", this._onWinUp), window.removeEventListener("pointerdown", this._onWinDown, !0), window.removeEventListener("keydown", this._onSpace, !0), window.removeEventListener("keyup", this._onSpace, !0), window.removeEventListener("blur", this._onBlur), window.removeEventListener("glass-preview-dark", this._onPreviewDark), this._unRooms?.(), this._unPages?.(), this._autoScroll(void 0), this._syncDemo();
@@ -72472,8 +72539,8 @@ const dc = class dc extends Xe {
         <label class="lang" title=${x("Language of the studio – the cards follow your HA profile")}>
           <ha-icon .icon=${"mdi:translate"}></ha-icon>
           <select @change=${(t) => j_(t.target.value)}>
-            <option value="auto" ?selected=${wl() === "auto"}>${x("As Home Assistant")}</option>
-            ${Rb.map(([t, a]) => u`<option value=${t} ?selected=${wl() === t}>${a}</option>`)}
+            <option value="auto" ?selected=${xl() === "auto"}>${x("As Home Assistant")}</option>
+            ${Rb.map(([t, a]) => u`<option value=${t} ?selected=${xl() === t}>${a}</option>`)}
           </select>
         </label>
         ${this.hass?.demo ? b : u`<a class="coffee" href=${J_} target="_blank" rel="noreferrer" title=${x("Support glass cards")}>
@@ -72686,7 +72753,7 @@ const dc = class dc extends Xe {
       ${this.haDialog || this.standalone || this.footer === "" ? b : u`<div class="foot">${this.footer ?? x("Changes go to the card editor behind this window – save them there with Save.")}</div>`}`;
   }
 };
-dc.properties = {
+pc.properties = {
   studioTheme: { type: String, reflect: !0, attribute: "studio-theme" },
   _config: { state: !0 },
   _sel: { state: !0 },
@@ -72737,7 +72804,7 @@ dc.properties = {
   _hideInspector: { state: !0 },
   _wide: { state: !0 },
   _yamlErr: { state: !0 }
-}, dc.styles = [
+}, pc.styles = [
   se`
     /* the studio's own light / dark (studioTheme): Home Assistant's colours set anew for all inside it –
        its panes, the card editors, HA's fields. The dashboard previewed keeps its own day / night. */
@@ -74513,7 +74580,7 @@ dc.properties = {
   `,
   I_
 ];
-let Lu = dc;
+let Lu = pc;
 customElements.get("glass-studio") || customElements.define("glass-studio", Lu);
 function bw(s) {
   s.mode && (fe.mode = s.mode), fe.mode === "desktop" && (fe.mode = "tablet");
@@ -74630,7 +74697,7 @@ const xb = "glass-cards-version", $b = "https://glass.argalas.org/docs/cards/", 
     ]
   }
 ];
-function Jd(s, e) {
+function Qd(s, e) {
   const t = s.split(".").map(Number), a = e.split(".").map(Number);
   for (let i = 0; i < 3; i++) if ((t[i] ?? 0) !== (a[i] ?? 0)) return (t[i] ?? 0) > (a[i] ?? 0);
   return !1;
@@ -74646,8 +74713,8 @@ async function V3(s) {
   const a = t.value?.version, i = () => e.callWS({ type: "frontend/set_user_data", key: xb, value: { version: s } }).catch(() => {
   });
   if (!a) return void i();
-  if (!Jd(s, a)) return;
-  const n = U3.filter((o) => Jd(o.version, a) && !Jd(o.version, s)).flatMap((o) => o.items);
+  if (!Qd(s, a)) return;
+  const n = U3.filter((o) => Qd(o.version, a) && !Qd(o.version, s)).flatMap((o) => o.items);
   if (!n.length) return void i();
   Zi(e), Z3(s, n, i);
 }
@@ -74701,11 +74768,11 @@ const Ru = "1.11.11", Sb = {
   lit: { LitElement: Xe, html: u, css: se, svg: G, nothing: b },
   registerCard: me,
   createCard: ca,
-  conditions: { evalCondition: Me, applyRules: Oo },
+  conditions: { evalCondition: Me, applyRules: Bo },
   format: { displayText: Dt, computeValue: Ju },
-  colors: { cssColor: Z, tint: ot },
+  colors: { cssColor: Z, tint: rt },
   actions: { pressHandlers: gt, runAction: Se, withDefaults: Jt },
-  styles: { tokens: Wu, surface: Oe, control: dt, animations: mc },
+  styles: { tokens: Wu, surface: Oe, control: dt, animations: fc },
   LiquidController: oe,
   settings: ue,
   /** The made-up demo home (src/demo): a hass for pages without HA, and its changes. */
