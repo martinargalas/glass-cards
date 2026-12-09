@@ -47,7 +47,7 @@ import { periodEnd, periodGroup, periodStart, readPeriod, usesHelpers, type Peri
  * or a series sets itself wins.
  *
  *   color: "#ff9f0a"     # the series without their own colour (HA names too: light-blue, primary…)
- *   height: 214          # px
+ *   height: 214          # px; fill – the height its panel or grid cell gives it
  *   values: true         # value labels on the left;  time: false – time labels under the chart
  *   grid: false          # horizontal lines at the values
  *   column_width: 62     # % of a column's slot (default 62, a month's 31 days 86);  radius: 5 – px, the columns' round ends
@@ -61,7 +61,8 @@ interface ChartConfig extends BaseCardConfig, PeriodSource {
   period?: boolean;
   look?: "glass" | "apex";
   color?: string;
-  height?: number;
+  /** px, or fill: as tall as the space its panel / grid cell gives it (a bigger screen: a taller chart) */
+  height?: number | "fill";
   values?: boolean;
   time?: boolean;
   grid?: boolean;
@@ -150,7 +151,8 @@ function grain(cfg: Record<string, unknown>, kind: PeriodKind, p?: Period): Reco
 /** A colour as rgb (CSS variables and names resolved on `host`), and the same mixed with white. */
 function rgb(color: string, host: HTMLElement): [number, number, number] | undefined {
   const probe = document.createElement("span");
-  probe.style.color = color;
+  // a named colour (light-blue, deep-purple…) as the cards draw it
+  probe.style.color = cssColor(color) ?? color;
   (host.shadowRoot ?? host).appendChild(probe);
   const m = getComputedStyle(probe).color.match(/[\d.]+/g);
   probe.remove();
@@ -158,6 +160,9 @@ function rgb(color: string, host: HTMLElement): [number, number, number] | undef
 }
 const hex = (c: number[]) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
 const lighter = (c: number[]) => hex(c.map((v) => v + (255 - v) * 0.25));
+
+/** The chart element as glassLook reads it: the height it measured for itself (height: fill). */
+type GlassChartLike = HTMLElement & { _fillH?: number };
 
 /** The glass look as apexcharts settings, under the chart's own. */
 function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLElement, kind?: PeriodKind): Record<string, unknown> {
@@ -180,7 +185,7 @@ function glassLook(cfg: Record<string, unknown>, c: ChartConfig, host: HTMLEleme
         c.animate === false || reducedMotion()
           ? { enabled: false }
           : { enabled: true, easing: "easeout", speed: 700, animateGradually: { enabled: true, delay: 25 }, dynamicAnimation: { enabled: true, speed: 450 } },
-      ...(c.height ? { height: Number(c.height) } : {}),
+      ...(c.height === "fill" ? { height: Math.max(80, Math.round((host as GlassChartLike)._fillH ?? 214)) } : c.height ? { height: Number(c.height) } : {}),
       dropShadow: { enabled: c.glow !== false, top: 0, left: 0, blur: 4, color: hex(colors[0] ?? base), opacity: 0.2 },
       // the line at zero reaches the outer columns' edges (apex ends it where the plot ends)
       // (apexcharts-card copies its config as JSON: functions only as EVAL: strings)
@@ -275,8 +280,30 @@ class GlassChart extends GlassElement<ChartConfig> {
   protected override validateConfig(c: ChartConfig) {
     if (!isMap(c.card) || !c.card.type) throw new Error("`card` (the chart card) is required");
     this._key = undefined;
+    this.toggleAttribute("fill", c.height === "fill");
+    if (c.height === "fill") this._observe();
     this._listen(c);
     return c;
+  }
+
+  /** height: fill – the height it has (its panel's rest, its grid cell): the chart drawn to it, again when it changes */
+  _fillH?: number;
+  private _ro?: ResizeObserver;
+  private _roT?: number;
+  private _observe() {
+    if (this._ro) return;
+    this._ro = new ResizeObserver(() => {
+      clearTimeout(this._roT);
+      this._roT = window.setTimeout(() => {
+        if (this._config?.height !== "fill") return;
+        const h = this.clientHeight;
+        if (!h || (this._fillH !== undefined && Math.abs(h - this._fillH) < 8)) return;
+        this._fillH = h;
+        this._key = undefined;
+        this.requestUpdate();
+      }, this._fillH === undefined ? 0 : 150);
+    });
+    this._ro.observe(this);
   }
 
   private _listen(c: ChartConfig) {
@@ -357,6 +384,8 @@ class GlassChart extends GlassElement<ChartConfig> {
 
   protected override render() {
     if (!this._config || !this._hass) return nothing;
+    // height: fill – drawn once it knows its height (not first at another, then again)
+    if (this._config.height === "fill" && this._fillH === undefined) return nothing;
     if (!this._ready())
       return this._missing
         ? html`<div class="missing">${tr("The chart needs apexcharts-card (HACS).")}</div>`
@@ -373,6 +402,13 @@ class GlassChart extends GlassElement<ChartConfig> {
     css`
       :host {
         display: block;
+      }
+      /* height: fill – the rest of its panel's column, or its grid cell's height; the chart drawn to it */
+      :host([fill]) {
+        flex: 1 1 0;
+        min-height: 120px;
+        height: 100%;
+        overflow: hidden;
       }
       /* Apple Home glass around it: the axis labels in its text colour (dark by day), as the pills' */
       :host([control-glass="home"]) {

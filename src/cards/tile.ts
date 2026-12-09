@@ -1,4 +1,5 @@
 import { locale, tr } from "../i18n";
+import { act as withActive } from "../core/materials";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
@@ -964,7 +965,7 @@ class GlassTile extends GlassElement<TileConfig> {
   private _roundBtn(icon: string, label: string, act: (e: Event) => void, solo: boolean, live = false) {
     const c = this._config;
     // on its own (split): its material, else the bar's; in the bar: only a material picked for it
-    const m = solo ? partMat(c.button_glass ?? c.bar_glass, c.button_glass ? c.button_color : c.bar_color) : c.button_glass ? partMat(c.button_glass, c.button_color) : undefined;
+    const m = solo ? withActive(partMat(c.button_glass ?? c.bar_glass, c.button_glass ? c.button_color : c.bar_color), c, "button") : c.button_glass ? withActive(partMat(c.button_glass, c.button_color), c, "button") : undefined;
     // live: it works in Dashboard Studio's preview too (where a click picks the card) – a light's panel to try
     return html`<button
       class="bbtn ${solo ? "solo" : ""} ${m?.cls ?? ""}"
@@ -986,7 +987,7 @@ class GlassTile extends GlassElement<TileConfig> {
     const hass = this._hass!;
     const d = domainOf(c.entity);
     const split = c.bar_style === "split";
-    const m = partMat(c.bar_glass, c.bar_color);
+    const m = withActive(partMat(c.bar_glass, c.bar_color), c, "bar");
     // fill: how far it got (0–1) – a cycle's progress filling the bar as a level does
     const wrap = (inner: unknown, btn: unknown, fill?: number) => {
       const st2 = (fill === undefined ? "" : `--f:${fill};`) + m.style;
@@ -1122,7 +1123,7 @@ class GlassTile extends GlassElement<TileConfig> {
     // status: the health's word on the bar (where it has no level or value of its own), its dot in
     // the round button's place
     const health = c.status ? this._status() : undefined;
-    const m = partMat(c.bar_glass, c.bar_color);
+    const m = withActive(partMat(c.bar_glass, c.bar_color), c, "bar");
     // value_scale air: the value's air on its scale under the glass (painted in _paintUnder)
     const air = c.value_scale === "air" && valSt ? airLevel(valSt) : undefined;
     // saved places: a mark on the bar each, a capsule above it; the one it stands at named in the bar
@@ -1218,7 +1219,7 @@ class GlassTile extends GlassElement<TileConfig> {
         </svg>
         <span class="rin"><b>${mv?.ring.big ?? `${Math.round(pct * (this._count ?? 1))}%`}</b><small>${mv ? mv.ring.small : !on ? tr("Off") : this._paused(st) ? tr("Paused") : (c.program ?? (said || !st ? "" : this._hass?.formatEntityState?.(st)))}</small></span>`;
       // over a whole photo: the ring on a disc of liquid glass (as the bar and the switch over it) – legible
-      const m = partMat(c.ring_glass ?? c.bar_glass, c.ring_glass ? c.ring_color : c.bar_color);
+      const m = withActive(partMat(c.ring_glass ?? c.bar_glass, c.ring_glass ? c.ring_color : c.bar_color), c, "ring");
       // its own ink by the photo round it: a light spot – a whiter disc, dark text; a dark one – a darker disc, white text
       const rInk = this._cover ? ((this._tone?.at ?? 0.7) * this._picBright() > 0.5 ? "ink-d" : "ink-l") : "";
       // its arc's own colour (else the dashboard's accent)
@@ -1287,7 +1288,7 @@ class GlassTile extends GlassElement<TileConfig> {
   /** The small tile's icon on its disc: a material picked (icon_glass), else a faint round fill. */
   private _disc(icon: unknown) {
     const c = this._config;
-    const m = c.icon_glass || (c.icon_color && c.icon_color !== "none") ? partMat(c.icon_glass ?? "frosted", c.icon_color) : undefined;
+    const m = c.icon_glass || (c.icon_color && c.icon_color !== "none") ? withActive(partMat(c.icon_glass ?? "frosted", c.icon_color), c, "icon") : undefined;
     return html`<span class="disc ${m?.cls ?? ""}" style=${m?.style ?? ""}>${icon}</span>`;
   }
 
@@ -1406,7 +1407,7 @@ class GlassTile extends GlassElement<TileConfig> {
     // over a whole photo: dark text on a light one (its top's brightness), or as set
     const picLight = large && this._cover && (ink === "auto" ? (this._tone?.top ?? 0) * this._picBright() > 0.62 : ink === "dark");
     const name = c.name ?? st?.attributes.friendly_name ?? c.entity ?? "";
-    const togM = partMat(c.toggle_glass, c.toggle_color);
+    const togM = withActive(partMat(c.toggle_glass, c.toggle_color), c, "toggle");
     const toggle =
       c.show_toggle === false || READ_ONLY.has(domainOf(c.entity))
         ? nothing

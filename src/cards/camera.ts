@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { asleep } from "../core/pages";
 import { roomToDock } from "../core/dock-space";
 import { css, html, nothing, type PropertyValues } from "lit";
@@ -1015,7 +1016,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
   }
 
   private _labels(labels: string[], cls = "") {
-    const m = matPart(this._config.label_glass, this._config.label_color, "dark");
+    const m = act(matPart(this._config.label_glass, this._config.label_color, "dark"), this._config, "label");
     return labels.slice(0, 3).map(
       (l) => html`<span class="tag ${cls} ${m.cls || "plain"}" style=${m.style}><ha-icon .icon=${labelIcon(l)}></ha-icon><span>${labelName(l)}</span></span>`,
     );
@@ -1032,8 +1033,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
     // on a page not shown (a paged panel): no stream until its page shows
     const showLive = c.show_live !== false && !asleep(this);
     if (!showLive && !p) return nothing;
-    const badge = matPart(c.badge_glass, c.badge_color, "dark");
-    const seen = matPart(c.seen_glass, c.seen_color, "dark");
+    const badge = act(matPart(c.badge_glass, c.badge_color, "dark"), c, "badge");
+    const seen = act(matPart(c.seen_glass, c.seen_color, "dark"), c, "seen");
     // the full-screen button on live: a corner the badge and the controls leave free
     const bp = c.badge_position ?? "top-left";
     const fsAt = ctl ? (bp === "top-right" ? "top-left" : "top-right") : bp === "bottom-right" ? "bottom-left" : "bottom-right";
@@ -1109,7 +1110,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
       if (el) el.currentTime = Math.max(0, Math.min((el.duration || 0) - 0.1, el.currentTime + d));
     };
     const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-    const m = matPart(this._config.player_glass, this._config.player_color, "dark");
+    const m = act(matPart(this._config.player_glass, this._config.player_color, "dark"), this._config, "player");
     return html`<div class="bar ${under ? "under" : ""} ${m.cls || "plain"}" style=${m.style} @click=${(e: Event) => e.stopPropagation()}>
       ${p.rec ? html`<button class="ib" title=${tr("Newer")} @click=${() => this._step(-1)}><ha-icon .icon=${"mdi:skip-previous"}></ha-icon></button>` : nothing}
       <button class="ib" title="−10 s" @click=${() => seek(-10)}><ha-icon .icon=${"mdi:rewind-10"}></ha-icon></button>
@@ -1406,7 +1407,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const show = c.show_switcher ?? !cams.some((d) => d.active !== undefined);
     if (!show || cams.length < 2) return nothing;
     // no material of its own: the control glass, as the pills under it
-    const track = matPart(c.switcher_glass, c.switcher_color, "home");
+    const track = act(matPart(c.switcher_glass, c.switcher_color, "home"), c, "switcher");
     return html`<div class="tabs ${track.cls || "control still"}" style=${track.style}>
       ${cams.map((d, i) => {
         const name = d.name ?? (d.camera ? this._hass?.states[d.camera]?.attributes.friendly_name : undefined) ?? `${i + 1}`;
@@ -1448,7 +1449,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
         ? new Intl.DateTimeFormat(language(this._hass), { weekday: "short", day: "numeric" }).format(d)
         : this._tick(t);
     };
-    const m = matPart(c.timeline_glass, c.timeline_color, "home");
+    const m = act(matPart(c.timeline_glass, c.timeline_color, "home"), c, "timeline");
     const p = this._play;
     const head = p ? (p.from !== undefined ? p.from + this._pos : p.at + this._pos) : undefined;
     // a tap plays, a drag (a swipe) pans – the drag lives on the card: each step re-renders it
@@ -1520,7 +1521,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
   private _list(cur: number) {
     const c = this._config;
     if (c.show_events === false) return nothing;
-    const m = matPart(c.list_glass, c.list_color, "home");
+    const m = act(matPart(c.list_glass, c.list_color, "home"), c, "list");
     const recs = this._recs;
     let body: unknown;
     if (recs === "none" || recs === undefined) body = html`<div class="hint">${tr("No Frigate camera: recordings come from the Frigate integration.")}</div>`;

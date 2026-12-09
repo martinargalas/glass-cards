@@ -1,4 +1,5 @@
 import type { PartDef } from "../core/parts";
+import { activeParts } from "../core/materials";
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import type { HomeAssistant } from "../core/types";
 import { PRESETS, areaOrder, cardKind, ident, overlayCards, parseAreas, type Preset } from "../core/layout";
@@ -488,8 +489,65 @@ function validLength(v: string): boolean {
 const LOOK_FIELDS = new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "control_glass", "control_tint", "bar_glass", "bar_tint", "fonts", "icons", "button_size"]);
 
 /** A card's form → what it shows, its look (glass, colours, fonts) and the rest of "Advanced". */
+const SPOT_NAMES: Record<string, string> = {
+  top: "Top, across",
+  "top-left": "Top left",
+  "top-right": "Top right",
+  middle: "Middle, across",
+  "middle-left": "Middle left",
+  "middle-right": "Middle right",
+  bottom: "Bottom, across",
+  "bottom-left": "Bottom left",
+  "bottom-right": "Bottom right",
+};
+
+/** The probe's colour for field i: #a1b2NN, never one a card picks itself. */
+const markColor = (i: number) => `#a1b2${(i + 16).toString(16).padStart(2, "0")}`;
+const markRgb = (hex: string) => `rgb(161, 178, ${parseInt(hex.slice(5), 16)})`;
+
+// colours of a state (on, picked, heating, an alert…) or of what opens on a tap (a sheet, a menu, the modes' picker):
+// not tested – the probe draws the card once, untouched, its entity in whatever state it is
+const STATEFUL =
+  /active|_on_|^on_|picked|selected|seen|alert|now|current|heat|cool|dry|fan|auto|dhw|rod|idle|night|pause|handle|today|playing|ring|alarm|armed|open|closed|unlock|sheet|menu|settings|options|modes|picker|dialog|popover|presets|choices|add|keys|message|actions|player|switcher|event|timeline|volume|speakers|badge/;
+
+/** The Appearance's own colour and material fields the probe can test (a colour picker, a material): not the card's glass. */
+function lookKeys(look: Schema[]): string[] {
+  const out: string[] = [];
+  const walk = (sc: Schema[]) =>
+    sc.forEach((x) => {
+      const sel = (x.selector ?? {}) as Record<string, any>;
+      // a colour shown only in a state (on, picked, heating, an alert…) isn't tested: the probe's entity may not be in it
+      if (x.name && (x.autoActive || !STATEFUL.test(String(x.name))) && !["glass", "glass_tint", "control_glass", "control_tint", "tile_glass", "tile_tint", "bar_glass", "bar_tint"].includes(x.name) && (sel.ui_color || sel.glass_color || /_glass$/.test(x.name)))
+        out.push(String(x.name));
+      if (Array.isArray(x.schema)) walk(x.schema);
+    });
+  walk(look);
+  return [...new Set(out)];
+}
+
+/** The look without the colour / material fields the card doesn't draw now (the probe found no trace of them). */
+function keepDrawn(look: Schema[], drawn: Set<string>, tested: Set<string>): Schema[] {
+  const keep = (x: Schema): Schema | undefined => {
+    if (x.name && tested.has(String(x.name))) {
+      const k = String(x.name);
+      const pair = k.endsWith("_color") ? k.replace(/_color$/, "_glass") : k;
+      return drawn.has(k) || drawn.has(pair) ? x : undefined;
+    }
+    if (Array.isArray(x.schema)) {
+      const inner = x.schema.map(keep).filter((y: Schema | undefined): y is Schema => !!y);
+      return inner.length ? { ...x, schema: inner } : undefined;
+    }
+    return x;
+  };
+  return look.map(keep).filter((y): y is Schema => !!y);
+}
+
 function splitForm(form: Schema[], parts?: PartDef[]): { content: Schema[]; look: Schema[]; adv: Schema[] } {
   const look: Schema[] = [];
+  // the form's own names: an active colour it has itself isn't added again
+  const own = new Set<string>();
+  const names = (sc: Schema[]) => sc.forEach((x) => (x?.name && own.add(String(x.name)), Array.isArray(x?.schema) && names(x.schema)));
+  names(form);
   const adv: Schema[] = [];
   const pull = (sc: Schema[]): Schema[] =>
     sc.flatMap((x) => {
@@ -502,6 +560,17 @@ function splitForm(form: Schema[], parts?: PartDef[]): { content: Schema[]; look
       // materials of a card's own parts (pill_glass, switch_glass, … – see core/materials)
       if (x.name && (LOOK_FIELDS.has(x.name) || x.name.endsWith("_glass") || (x.selector as any)?.ui_color)) {
         look.push(x);
+        // a part's material: its colour when on / picked as well (core/materials act()) – shown where the card draws one
+        const k = x.name.replace(/_glass$/, "");
+        if (x.name.endsWith("_glass") && !own.has(`${k}_active_color`))
+          look.push({
+            name: `${k}_active_color`,
+            label: "Active colour",
+            helper: "Its tint when on, picked or selected – over the material picked",
+            selector: { ui_color: {} },
+            autoActive: true,
+            ...(x.group ? { group: x.group } : {}),
+          });
         return [];
       }
       if (Array.isArray(x.schema) && (x.type === "grid" || x.type === "expandable" || x.custom === "section")) {
@@ -2431,22 +2500,42 @@ export class GlassCardEditor extends LitElement {
   /** The spec's ha-form fields for the card's config (defaults shown, never written). */
   /** The card's texts and icons its config really shows (a layout without a name offers no name):
    *  a hidden copy of the card is rendered with it and asked. Styles don't change what's shown. */
-  private _probe?: { key: string; parts?: PartDef[] };
+  private _probe?: { key: string; parts?: PartDef[]; drawn?: Set<string> };
+  /** the Appearance's colour and material fields last shown: the probe tests which of them the card draws now */
+  private _lookKeys: string[] = [];
   private _probeTimer?: number;
   private _shownParts(): PartDef[] {
     const c = this._config;
     if (!this.spec.parts?.length || !c?.type || !this.hass) return [];
     const { fonts: _f, icons: _i, ...rest } = c;
-    const key = JSON.stringify(rest);
+    const key = JSON.stringify([rest, this._lookKeys]);
     if (this._probe?.key !== key) {
       // the last answer stays while the new one is found
-      this._probe = { key, parts: this._probe?.parts };
+      this._probe = { key, parts: this._probe?.parts, drawn: this._probe?.drawn };
       clearTimeout(this._probeTimer);
       this._probeTimer = window.setTimeout(() => this._runProbe(key, rest), 250);
     }
     return this._probe.parts ?? [];
   }
-  private async _runProbe(key: string, cfg: Record<string, any>) {
+  private async _runProbe(key: string, cfg0: Record<string, any>) {
+    // each colour field a colour of its own, each material frosted (its colour shows as --mat-tint):
+    // which of them the card draws now – in this layout, with these settings
+    const marks = new Map<string, string>();
+    const cfg: Record<string, any> = { ...cfg0 };
+    this._lookKeys.forEach((k, i) => {
+      if (k.endsWith("_active_color")) return;
+      if (k.endsWith("_glass")) {
+        if (!cfg[k] || cfg[k] === "none") cfg[k] = "frosted";
+        const ck = k.replace(/_glass$/, "_color");
+        if (!this._lookKeys.includes(ck)) {
+          cfg[ck] = markColor(i);
+          marks.set(k, markColor(i));
+        }
+      } else {
+        cfg[k] = markColor(i);
+        marks.set(k, markColor(i));
+      }
+    });
     const el = document.createElement(String(cfg.type).replace("custom:", "")) as HTMLElement & {
       setConfig(c: unknown): void;
       hass?: HomeAssistant;
@@ -2474,9 +2563,30 @@ export class GlassCardEditor extends LitElement {
       }
     };
     const shown = (this.spec.parts ?? []).filter((p) => p.always || has(p.sel) || has(p.on));
+    // the marks found anywhere in it: in a style (a custom property, --mat-tint…) or a computed colour
+    const text: string[] = [];
+    const walk = (r: ParentNode) => {
+      for (const e of r.querySelectorAll("*")) {
+        const st = e.getAttribute("style");
+        if (st) text.push(st.toLowerCase());
+        const cs = getComputedStyle(e);
+        text.push(cs.color, cs.backgroundColor, cs.backgroundImage, cs.fill, cs.stroke, cs.borderTopColor, cs.boxShadow, cs.getPropertyValue("--mat-tint"));
+        if (e.shadowRoot) walk(e.shadowRoot);
+        if (e.localName === "svg" || e instanceof SVGElement) text.push(String(e.getAttribute("fill")), String(e.getAttribute("stroke")));
+      }
+    };
+    if (root) walk(root);
+    const all = text.join("|");
+    const drawn = new Set<string>();
+    for (const [k, hex] of marks) if (all.includes(hex) || all.includes(markRgb(hex))) drawn.add(k);
+    // the parts drawn with an active colour on offer (act()): their "Active colour"
+    const act = activeParts.get((el as unknown as { _config?: object })._config ?? {});
+    for (const k of this._lookKeys) if (k.endsWith("_active_color") && act?.has(k.replace(/_active_color$/, ""))) drawn.add(k);
+    // a material counts when it or its colour is drawn
+    for (const k of this._lookKeys) if (k.endsWith("_glass") && drawn.has(k.replace(/_glass$/, "_color"))) drawn.add(k);
     box.remove();
     if (this._probe?.key !== key) return;
-    this._probe = { key, parts: shown };
+    this._probe = { key, parts: shown, drawn: marks.size ? drawn : undefined };
     this.requestUpdate();
   }
 
@@ -2551,6 +2661,7 @@ export class GlassCardEditor extends LitElement {
         const l = this.spec.lists?.find((x) => x.name === s.list);
         if (l) out.push(s.at ? this._listAt(l, s.at, s.title) : this._list(l));
       } else if (s.custom === "picks") out.push(this._picks(s));
+      else if (s.custom === "spot") out.push(this._spot(s));
       else if (s.custom === "hint") out.push(html`<div class="list-hint">${t(s.text)}</div>`);
       else if (s.custom === "sidebar") out.push(this._sidebarPreview(s));
       else if (s.custom === "action")
@@ -2707,6 +2818,34 @@ export class GlassCardEditor extends LitElement {
   }
 
   /** Pictures to pick a value from (as the dashboard's screen layouts). */
+  /** Where on a panel (a 3 × 3 grid over a picture of it): the spot picked shows the thing's shape there. */
+  private _spot(s: Schema) {
+    const cur = String(this._config?.[s.name] ?? s.default ?? "top");
+    const rows = ["top", "middle", "bottom"];
+    const cols = ["left", "", "right"];
+    return html`<div class="spot-pick">
+      <div class="list-title">${t(s.label ?? "Position")}</div>
+      <div class="spot-panel" role="radiogroup">
+        ${rows.map((r) =>
+          cols.map((c) => {
+            const v = c ? `${r}-${c}` : r;
+            const on = v === cur;
+            return html`<button
+              role="radio"
+              aria-checked=${on}
+              class="spot ${on ? "on" : ""} ${c ? "side" : "across"}"
+              title=${t(SPOT_NAMES[v] ?? v)}
+              @click=${() => this._emit({ ...this._config, [s.name]: v === s.default ? undefined : v })}
+            >
+              ${on ? html`<i></i>` : nothing}
+            </button>`;
+          }),
+        )}
+      </div>
+      ${s.helper ? html`<div class="list-hint">${t(s.helper)}</div>` : nothing}
+    </div>`;
+  }
+
   private _tiles(s: Schema) {
     const cur = this._config?.[s.name] ?? s.default;
     const icons: Record<string, string> = { p: "mdi:image-outline", b: "mdi:gesture-tap-button", s: "mdi:dots-horizontal", n: "mdi:format-text" };
@@ -2762,7 +2901,16 @@ export class GlassCardEditor extends LitElement {
     if (!tabs?.length) {
       // a card: what it shows in "Settings", its glass and colours in "Appearance", rules /
       // styles / YAML in "Advanced" (as the panel's and the dashboard's tabs)
-      const { content, look: own, adv } = splitForm(specForm, this._shownParts());
+      const split = splitForm(specForm, this._shownParts());
+      const { content, adv } = split;
+      // the Appearance offers what the card draws now (its layout, its settings): the probe's answer
+      const keys = lookKeys(split.look);
+      if (keys.join() !== this._lookKeys.join()) {
+        this._lookKeys = keys;
+        queueMicrotask(() => this._shownParts());
+      }
+      const drawn = this._probe?.drawn;
+      const own = drawn ? keepDrawn(split.look, drawn, new Set(keys)) : split.look.filter((x) => !x.autoActive);
       // every card's Appearance starts with its background material (GlassElement.wrapTile)
       const hasGlass = (sc: Schema[]): boolean => sc.some((x) => x.name === "glass" || (Array.isArray(x.schema) && hasGlass(x.schema)));
       const look = this.spec.noGlass || hasGlass(own) ? own : [{ ...GLASS_FIELD, group: "Card" }, ...own];
@@ -3261,6 +3409,50 @@ export class GlassCardEditor extends LitElement {
       gap: 10px;
       margin: 14px 0 4px;
       font-size: 14px;
+    }
+    .spot-pick {
+      margin: 4px 0 12px;
+    }
+    .spot-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: repeat(3, 34px);
+      gap: 4px;
+      padding: 6px;
+      max-width: 260px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(120, 140, 170, 0.35), rgba(80, 95, 120, 0.25));
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+    }
+    .spot {
+      position: relative;
+      border: 1px dashed rgba(127, 127, 127, 0.35);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .spot:hover {
+      background: rgba(127, 127, 127, 0.12);
+    }
+    .spot.on {
+      border-style: solid;
+      border-color: var(--primary-color);
+    }
+    /* the message's shape: across the panel from the middle column, a shorter pill at a side */
+    .spot i {
+      position: absolute;
+      top: 50%;
+      height: 14px;
+      translate: 0 -50%;
+      border-radius: 7px;
+      background: var(--primary-color);
+      left: 4px;
+      right: 4px;
+    }
+    .spot.across.on i {
+      left: calc(-100% - 2px);
+      right: calc(-100% - 2px);
     }
     .presets {
       display: grid;

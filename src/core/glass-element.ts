@@ -7,7 +7,7 @@ import { surface, tokens } from "./styles";
 import { LiquidController, PART_GL } from "./liquid";
 import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
-import { partsCss, type PartDef } from "./parts";
+import { applyAutoContrast, autoParts, partsCss, type PartDef } from "./parts";
 import { nightConfig } from "./night";
 import { anySheetOpen, openSheet, type SheetHandle } from "./sheet";
 import { sidebarId, sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
@@ -120,12 +120,21 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   static parts?: PartDef[];
   private _partsSheet?: CSSStyleSheet;
   private _partsCss = "";
+  private _autoOn = false;
   private applyParts() {
     const parts = (this.constructor as typeof GlassElement).parts;
     const root = this.shadowRoot;
     if (!parts?.length || !root) return;
     const sc = this.styleConfig() as Record<string, any> | undefined;
     const css = partsCss(parts, sc?.fonts, sc?.icons);
+    // auto colours: by each element's own backdrop, once it is drawn (its glass may come a frame later)
+    const autos = autoParts(parts, sc?.fonts, sc?.icons);
+    if (autos.length || this._autoOn) {
+      this._autoOn = autos.length > 0;
+      const run = () => this.shadowRoot && applyAutoContrast(this.shadowRoot, autos);
+      requestAnimationFrame(run);
+      setTimeout(run, 400);
+    }
     if (css === this._partsCss) return;
     this._partsCss = css;
     if (!this._partsSheet) {

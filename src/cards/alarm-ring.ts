@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
@@ -423,12 +424,12 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
     const panel = !photo
       ? undefined
       : night
-        ? matPart(c.night_panel_glass ?? "dark-liquid-gl", c.night_panel_color, "dark-liquid-gl")
-        : matPart(c.panel_glass ?? "liquid-gl", c.panel_color, "liquid-gl");
+        ? act(matPart(c.night_panel_glass ?? "dark-liquid-gl", c.night_panel_color, "dark-liquid-gl"), c, "night_panel")
+        : act(matPart(c.panel_glass ?? "liquid-gl", c.panel_color, "liquid-gl"), c, "panel");
     const image = night ? c.night_image || nightPhoto() : c.image || morningPhoto();
     const ratio = photo ? this._ratio(image) : undefined;
     // Snooze and the slider: plain (no glass) unless controls_glass names one
-    const ctl = matPart(c.controls_glass, c.controls_color, "dark");
+    const ctl = act(matPart(c.controls_glass, c.controls_color, "dark"), c, "controls");
     const minutes = c.snooze ?? 10;
     const more = list.length > 1 ? html`<span class="more">+${list.length - 1}</span>` : nothing;
     return html`<div

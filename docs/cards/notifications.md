@@ -107,6 +107,22 @@ items:
     badge: sensor.glass_notifications
 ```
 
+### A badge on the pop-up's button
+
+In a glass pop-up the card gives the dock's button that opens it a badge by itself – also while the
+pop-up is closed, with the card's own alerts counted too. A button's `badge:` still names the sensor.
+
+```yaml
+badge: important        # important (default) – alerts with Important on, messages sent with important: true; all; none
+badge_style: dot        # count (default) – the number; dot – a mark only
+badge_glass: frosted    # its material (default: solid red) and colour (badge_color)
+```
+
+### Which message shows
+
+`between`, `block` and `overlay` show one message: the most serious (alert, then warning, then info),
+the newest of those first. The others are counted beside it (+2); a tap opens them all.
+
 ### In the editor
 
 **Where the alerts come from** holds both sources: the sensor of messages from automations (with a
@@ -125,7 +141,7 @@ icon_glass: frosted     # the round icons: a material of their own (default: a t
 
 ## Tips
 
-- `place: between` sits in a row next to the status chips; `block` takes a full line; `overlay` covers its panel while shown (phones); `list` is the alerts list.
+- `place` (*Layout* in the editor): `between` fills the free space beside the cards before it; `block` takes a full line; `overlay` lies over its panel while shown, where `overlay_position` says (`top`, `middle`, `bottom`, each also `-left` / `-right` – a shorter pill at that side); `list` is the alerts list.
 - Alerts defined in the card take `category`, `link` and `important` too.
 
 ## Options

@@ -16,6 +16,7 @@ import { onSelected } from "../core/select";
 import { language } from "../core/settings";
 import { reducedMotion } from "../core/motion";
 import { setPageHashes } from "../core/popup-hashes";
+import { findNotesCard, setBadgeSource } from "../core/notes";
 import { runAction } from "../core/actions";
 import { evalCondition } from "../core/conditions";
 import type { MenuButton } from "../core/popup-menu";
@@ -186,6 +187,8 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const own = `#${String(c.hash).replace(/^#/, "")}`;
     // a dock's button for it stays lit on its pages' own addresses (core/popup-hashes)
     setPageHashes(own, (c.pages ?? []).map((p, i) => hashOf(p.hash) ?? (i === 0 ? own : `${own}-${i + 1}`)));
+    // a notifications card in it: a dock's button for it shows its badge (core/notes)
+    setBadgeSource(own, findNotesCard([c.cards, c.card, c.pages]));
     return { ...c, hash: own };
   }
 

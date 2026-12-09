@@ -149,6 +149,43 @@ const blindGlyph = (pos: number) => svg`<svg class="glyph" viewBox="0 0 24 24" a
 /** Three slats from the side at an angle (the glass:slats icons' shapes): the tilt buttons' icon. */
 const slats = (deg: number) => svg`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${slatsPath(deg)}></path></svg>`;
 
+/** The standing-up blind cards on the page: a one-bar card (a desk, a roller) takes its bar's width from
+ *  a two-bar one's slats bar near it, so the bars and their round buttons match across the cards. */
+const vertical = new Set<HTMLElement>();
+let syncQueued = false;
+const parentOf = (n: Node): Node | null => n.parentNode instanceof ShadowRoot ? n.parentNode.host : n.parentNode;
+/** The cards' common container: the nearest glass-panel above it (or the page). */
+function groupOf(el: HTMLElement): Node {
+  for (let n: Node | null = parentOf(el); n; n = parentOf(n)) if ((n as Element).localName === "glass-panel") return n;
+  return document;
+}
+export function syncSoloBars() {
+  if (syncQueued) return;
+  syncQueued = true;
+  requestAnimationFrame(() => {
+    syncQueued = false;
+    const slats = new Map<Node, number>();
+    for (const el of vertical) {
+      const tilt = el.shadowRoot?.querySelector<HTMLElement>(".vbars:not(.solo) .vbar.tilt");
+      // its layout width (not its box on screen: an entrance or a press scales it for a moment)
+      const w = tilt ? parseFloat(getComputedStyle(tilt).width) : 0;
+      if (w) slats.set(groupOf(el), Math.max(slats.get(groupOf(el)) ?? 0, w));
+    }
+    const any = slats.size ? Math.max(...slats.values()) : undefined;
+    for (const el of vertical) {
+      const solo = el.shadowRoot?.querySelector<HTMLElement>(".vbars.solo");
+      if (!solo) continue;
+      const w = slats.get(groupOf(el)) ?? any;
+      const v = w ? `${w.toFixed(3)}px` : "";
+      if (el.style.getPropertyValue("--glass-blind-bar-width") !== v) {
+        if (v) el.style.setProperty("--glass-blind-bar-width", v);
+        else el.style.removeProperty("--glass-blind-bar-width");
+      }
+    }
+  });
+}
+const sizeWatch = new ResizeObserver(() => syncSoloBars());
+
 class GlassBlind extends GlassElement<BlindConfig> {
   /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
   static override sidebarCapable = true;
@@ -212,7 +249,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    if (this._config?.layout === "vertical") (this._ink(), this._paintUnder());
+    if (this._config?.layout === "vertical") (this._ink(), this._paintUnder(), syncSoloBars());
   }
 
   /**
@@ -252,6 +289,9 @@ class GlassBlind extends GlassElement<BlindConfig> {
     super.connectedCallback();
     // its width (core/width): tiny – a standing-up card too narrow for two bars keeps the position's alone
     this._unwidth = watchWidth(this, { tiny: 100 });
+    // standing up: a one-bar card (a desk) as wide a bar as the blinds' slats beside it – kept so as they resize
+    vertical.add(this);
+    sizeWatch.observe(this);
     // the pause ring counts down by the minute
     this._tick = window.setInterval(() => this._config?.pause && this.requestUpdate(), 30000);
   }
@@ -260,6 +300,9 @@ class GlassBlind extends GlassElement<BlindConfig> {
     super.disconnectedCallback();
     this._unwidth?.();
     clearInterval(this._tick);
+    vertical.delete(this);
+    sizeWatch.unobserve(this);
+    syncSoloBars();
   }
 
   /** What it is: as set, else by the entity – gates by their class, blinds by their tilt. */
@@ -1515,10 +1558,11 @@ class GlassBlind extends GlassElement<BlindConfig> {
       .vbar.solo {
         border-radius: 999px;
       }
-      /* one bar alone: as wide as a blind's slats bar (not the whole card), its button as big as theirs */
+      /* one bar alone: as wide as the slats bar of a blind's card as wide (the same share of the card), its
+         button as big as theirs – a desk beside the blinds: the same bar, the same button */
       .vbars.solo {
         justify-content: center;
-        --vt: min(100cqw, var(--glass-blind-bar-width, 52px));
+        --vt: min(100cqw, var(--glass-blind-bar-width, calc((100cqw - 24px) / 2.5 + 8px)));
         --vb: clamp(24px, calc(var(--vt) - 12px), 56px);
       }
       .vbars.solo .vbar.pos {

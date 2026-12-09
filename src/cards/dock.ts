@@ -1,4 +1,5 @@
 import { css, html, nothing, type PropertyValues } from "lit";
+import { cssColor } from "../core/colors";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -13,7 +14,8 @@ import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
 import { dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
 import { popupOfHash } from "../core/popup-hashes";
-import { importantCount, type Note } from "../core/notes";
+import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
+import { materials, matTint } from "../core/materials";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -134,8 +136,24 @@ class GlassDock extends GlassElement<DockConfig> {
   }
 
   protected watchedEntities(c: DockConfig) {
-    return (c.items ?? []).map((it) => it.badge).filter((x): x is string => !!x);
+    const own: string[] = [];
+    // the pop-ups' notifications cards (or a button's own sensor): what their badges count
+    const fromPopups = (c.items ?? []).flatMap((it) => {
+      const src = this._badgeSrc(it);
+      return src ? notesEntities(src) : [];
+    });
+    return [...own, ...fromPopups];
   }
+
+  /** The notifications card of the pop-up a button opens (its badge), unless the button counts a sensor itself. */
+  private _badgeSrc(it: DockItem): NotesSource | undefined {
+    const link = it.link ?? it.tap_action?.navigation_path;
+    const src = link?.startsWith("#") ? (badgeSources.get(popupOfHash(link)) ?? badgeSources.get(link)) : undefined;
+    // the button's own sensor (badge:) counts its important messages – with the pop-up's card's alerts and look, when it has one
+    if (it.badge) return { ...(src ?? {}), entity: it.badge, ...(src ? {} : { badge: "important" as const }) };
+    return src;
+  }
+  private _offBadges?: () => void;
 
   /**
    * The dashboard's entrance: the capsules slide in from their edge (the side's from the side,
@@ -464,6 +482,8 @@ class GlassDock extends GlassElement<DockConfig> {
   override connectedCallback() {
     super.connectedCallback();
     this._offInk = registerJob(this._ink);
+    // a pop-up with a notifications card came (or changed): its button's badge, its entities watched
+    this._offBadges = onBadgeSources(() => this._rawConfig && this.setConfig(this._rawConfig));
     window.addEventListener("location-changed", this._onNav);
     window.addEventListener("popstate", this._onNav);
     window.addEventListener("hashchange", this._onNav);
@@ -543,6 +563,7 @@ class GlassDock extends GlassElement<DockConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this._offInk?.();
+    this._offBadges?.();
     this._ro?.disconnect();
     clearTimeout(this._fadeTimer);
     window.removeEventListener("location-changed", this._onNav);
@@ -632,7 +653,11 @@ class GlassDock extends GlassElement<DockConfig> {
           : it.home
             ? !this._hash || this._hash === "#"
             : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
-      const badge = it.badge ? importantCount(this._hass?.states[it.badge]?.attributes.notes as Note[] | undefined) : 0;
+      const src = this._badgeSrc(it);
+      const badge = src && this._hass ? badgeCount(src, this._hass) : 0;
+      const dot = src?.badge_style === "dot";
+      const bm = src?.badge_glass ? `mat mat-${src.badge_glass}` : "";
+      const bs = src?.badge_glass ? matTint(src.badge_color) : src?.badge_color ? `background:${cssColor(src.badge_color)}` : "";
       // at the side the name is a tip beside the button (the title would double it)
       const lab = !!c.labels && !side && !!it.name;
       return html`<button
@@ -645,7 +670,9 @@ class GlassDock extends GlassElement<DockConfig> {
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
         ${lab ? html`<span class="name">${it.name}</span>` : nothing}
-        ${badge ? html`<span class="badge" aria-label=${String(badge)}>${badge > 9 ? "9+" : badge}</span>` : nothing}
+        ${badge
+          ? html`<span class="badge ${dot ? "dot" : ""} ${bm}" style=${bs} aria-label=${String(badge)}>${dot ? nothing : badge > 9 ? "9+" : badge}</span>`
+          : nothing}
         ${on && c.group && it.id && pg.count > 1 && this._pagesOf === it.id
           ? html`<span class="pdots" aria-hidden="true"
               >${Array.from(
@@ -672,6 +699,7 @@ class GlassDock extends GlassElement<DockConfig> {
 
   static override styles = [
     GlassElement.styles,
+    materials,
     css`
       /* fixed to the screen, but within the dashboard's own box (--glass-view-l / -r: what HA's sidebar
          and anything else beside it take – set by glass-dashboard) */
@@ -802,6 +830,19 @@ class GlassDock extends GlassElement<DockConfig> {
         pointer-events: none;
         z-index: 2;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      }
+      /* only that something waits: a small mark, no number */
+      .badge.dot {
+        min-width: 10px;
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        top: 5px;
+        right: 5px;
+      }
+      /* a material picked for it: its glass, the colour tints it; the number readable on it */
+      .badge.mat {
+        color: var(--g-text);
       }
       /* side: the button's name in a small glass tip beside it, on hover (a mouse) or focus */
       .btn[data-tip]::after {

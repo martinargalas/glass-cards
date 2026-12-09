@@ -165,6 +165,7 @@ export class GlassStudio extends LitElement {
     _target: { state: true },
     _fast: { state: true },
     _anim: { state: true },
+    _lock: { state: true },
     _sbTab: { state: true },
     _pvZoom: { state: true },
     _pvBg: { state: true },
@@ -223,6 +224,8 @@ export class GlassStudio extends LitElement {
   declare _fast: boolean;
   /** Animations in the preview (off: everything holds still, as with reduced motion). */
   declare _anim: boolean;
+  /** The preview's cards locked (default): no hover, wheel or keys reach them – only the docks' buttons and view switches react. */
+  declare _lock: boolean;
   /** the sidebar's settings: the tab open (what is in it, layout, appearance), as a card's editor */
   declare _sbTab: number;
   private _stillTimer?: number;
@@ -305,6 +308,7 @@ export class GlassStudio extends LitElement {
     }
     this._fast = localStorage.getItem("glass-studio-fast") !== "0";
     this._anim = localStorage.getItem("glass-studio-anim") !== "0";
+    this._lock = localStorage.getItem("glass-studio-lock") !== "0";
     // light / dark of the studio itself (not of the dashboard previewed): as Home Assistant, or set here
     this.studioTheme = localStorage.getItem("glass-studio-theme") ?? "";
     this._pvBg = localStorage.getItem("glass-studio-bg") !== "0";
@@ -1069,6 +1073,16 @@ export class GlassStudio extends LitElement {
     if (e.composedPath().some((n) => (n as Element).classList?.contains("grid-grip") || (n as Element).classList?.contains("flex-grip"))) return;
     // a card's own control meant for the editor (data-studio-live, e.g. Alarm ringing's Try it): it works here
     if (e.composedPath().some((n) => (n as Element).hasAttribute?.("data-studio-live"))) return;
+    // a card's view switch (its tabs – a sidebar's, an appliance's pages): it switches here too, the card picked as well
+    // unlocked: every control of the cards works, the card still picked
+    const passes = !this._lock || viewSwitch(e.composedPath());
+    if (passes) {
+      if (e.type === "click" && !this._dragged) {
+        const hit = this._cards(e)[0];
+        if (hit) this._sel = hit.path;
+      }
+      return;
+    }
     // design mode: a click picks the card instead of switching a light
     e.stopPropagation();
     e.preventDefault();
@@ -1525,6 +1539,20 @@ export class GlassStudio extends LitElement {
       for (const ev of ["click", "pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "contextmenu"])
         stage.addEventListener(ev, this._onPreviewClick, { capture: true });
       stage.addEventListener("pointermove", this._onPreviewMove as EventListener);
+      // locked: hovering, the wheel and keys stop before the cards (a chart's value under the pointer, a value
+      // scrolled by accident) – the studio's own outlines still follow the pointer
+      for (const ev of ["pointermove", "pointerover", "pointerenter", "mouseover", "mousemove", "mouseenter", "wheel", "keydown", "keyup", "input"])
+        stage.addEventListener(
+          ev,
+          (e) => {
+            // the layout's own grips (dragged columns, rows) and controls meant for the editor keep working
+            const path = e.composedPath();
+            if (!this._lock || viewSwitch(path) || path.some((n) => n instanceof Element && (n.classList.contains("grid-grip") || n.classList.contains("flex-grip") || n.hasAttribute("data-studio-live")))) return;
+            if (ev === "pointermove") this._onPreviewMove(e as PointerEvent);
+            e.stopPropagation();
+          },
+          { capture: true },
+        );
       stage.addEventListener("pointerleave", (e) => {
         // onto the card's own trash button: keep the card highlighted
         const to = (e as PointerEvent).relatedTarget as Element | null;
@@ -5764,6 +5792,20 @@ export class GlassStudio extends LitElement {
                 }}
               />${t("Animations")}
             </label>
+            <label class="fast" title=${t("On: the cards in the preview can't be operated – no hover, wheel or typing changes them; only the docks' buttons and the view switches react")}>
+              <input
+                type="checkbox"
+                .checked=${this._lock}
+                @change=${(e: Event) => {
+                  this._lock = (e.target as HTMLInputElement).checked;
+                  try {
+                    localStorage.setItem("glass-studio-lock", this._lock ? "1" : "0");
+                  } catch {
+                    /* private mode */
+                  }
+                }}
+              />${t("Lock cards")}
+            </label>
             <button
               class="icon ${this._pvDark === undefined ? "" : "on"}"
               title=${t(this._pvDark === undefined ? "Day / night: by the appearance setting" : this._pvDark ? "Preview at night" : "Preview by day")}
@@ -7708,6 +7750,11 @@ window.addEventListener("glass-open-studio", (e) => {
  * glass dashboard (or add one), save straight to HA. Opened by `?glass-studio` in the
  * address (`?glass-studio=<dashboard>` for a given one) or `glassStudio()` in the console.
  */
+/** A card's view switch in an event's path: a tab (role="tab") or a control marked data-view-switch – a sidebar's pages, an appliance's tabs. */
+function viewSwitch(path: EventTarget[]): boolean {
+  return path.some((n) => n instanceof Element && (n.getAttribute("role") === "tab" || n.hasAttribute("data-view-switch")));
+}
+
 export async function openStandaloneStudio(url?: string | null) {
   const ha = document.querySelector("home-assistant") as (HTMLElement & { hass?: HomeAssistant }) | null;
   if (!ha?.hass) return;

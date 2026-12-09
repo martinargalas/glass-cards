@@ -1,4 +1,5 @@
 import { css, html, nothing, svg, type PropertyValues } from "lit";
+import { act } from "../core/materials";
 import { keyed } from "lit/directives/keyed.js";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
@@ -535,7 +536,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // the low layout's glow, as strong as it shows (working: 0.7, the target showing: 1)
     const sglow = frame.querySelector<HTMLElement>(".sglow");
     const glowA = !sglow || off || frame.classList.contains("noglow") ? 0 : frame.classList.contains("setting") ? 1 : frame.classList.contains("working") ? 0.7 : 0;
-    const glowCol = glowA ? frame.style.getPropertyValue("--glow") : "";
+    // resolved: a preset colour is var(--glass-color-x, …), which a canvas can't read
+    const glowCol = glowA ? (resolveColor(frame, frame.style.getPropertyValue("--glow")) ?? "") : "";
     const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${this._dialPaint?.key ?? ""}|${this._dialPaint?.rot ?? ""}|${off}|${glowA}|${glowCol}|${frame.getAttribute("style") ?? ""}`;
     // the switch's tint (the mode's colour, on / off) is read when the glass draws: drawn again
     // as soon as either changes – not left in the colour it had (another mode's, before the accent)
@@ -1453,14 +1455,14 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // the glow behind the number: the accent (the dashboard's, else the mode's colour)
     const glow = this._modeColor(st.state);
     const name = c.name ?? a.friendly_name ?? c.entity;
-    const togM = liqPart(c.toggle_glass, c.toggle_color);
+    const togM = act(liqPart(c.toggle_glass, c.toggle_color), c, "toggle");
     // the bar with ▲ / ▼: as the player's volume (a vertical blind's bars) – a faint track, the set
     // point's place in the range filled from the bottom in the accent; a material picked: that
 
     // every part its material: the bar (pill_glass, default flat as the volume) and ▲ / ▼
     // (buttons_glass, default frosted; a colour alone tints the frosted glass)
-    const barM = c.pill_glass ? liqPart(c.pill_glass, c.pill_color) : undefined;
-    const btnM = c.buttons_glass || (c.buttons_color && c.buttons_color !== "none") ? liqPart(c.buttons_glass ?? "frosted", c.buttons_color) : undefined;
+    const barM = c.pill_glass ? act(liqPart(c.pill_glass, c.pill_color), c, "pill") : undefined;
+    const btnM = c.buttons_glass || (c.buttons_color && c.buttons_color !== "none") ? act(liqPart(c.buttons_glass ?? "frosted", c.buttons_color), c, "buttons") : undefined;
     // the entrance (_sweep 0…1): the bar fills from empty; the number counts up its last 5°, in whole
     // degrees as the dial's (from the lowest, 5° say, 20 would flicker past) – a decimal only at the end
     const sw = this._sweep;
@@ -1576,7 +1578,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const doing = GlassThermostat._doing(st, off);
     const sub = [c.device_name, doing].filter(Boolean).join(" · ");
     const glow = this._modeColor(st.state);
-    const togM = liqPart(c.toggle_glass, c.toggle_color);
+    const togM = act(liqPart(c.toggle_glass, c.toggle_color), c, "toggle");
     const unit = this._unitText(String(hass.config?.unit_system?.temperature ?? "°C"));
     // the humidity: its sensor, else the climate's own
     const humSt = c.humidity_entity ? hass.states[c.humidity_entity] : undefined;
@@ -1591,9 +1593,9 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         : Math.abs(diff) < step / 2
           ? tr("At the target")
           : tr(diff > 0 ? "{n} above target" : "{n} below target", { n: `${fmt(Math.abs(diff), 1)}°` });
-    const btnM = c.buttons_glass || (c.buttons_color && c.buttons_color !== "none") ? liqPart(c.buttons_glass ?? "frosted", c.buttons_color) : undefined;
+    const btnM = c.buttons_glass || (c.buttons_color && c.buttons_color !== "none") ? act(liqPart(c.buttons_glass ?? "frosted", c.buttons_color), c, "buttons") : undefined;
     const div = c.divider ?? "line";
-    const divM = div === "glass" ? liqPart(c.divider_glass ?? "frosted", c.divider_color) : undefined;
+    const divM = div === "glass" ? act(liqPart(c.divider_glass ?? "frosted", c.divider_color), c, "divider") : undefined;
     const thick = c.divider_thickness ?? (div === "glass" ? 4 : 1);
     const divColor = div !== "glass" ? cssColor(c.divider_color) : undefined;
     const link = c.link_action ?? (c.device_kind ? ("sidebar" as const) : undefined);
@@ -1739,11 +1741,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const has = (a.hvac_modes ?? []) as string[];
     const modes = (c.modes?.length ? c.modes.filter((m) => has.includes(m)) : has).filter((m) => m !== "off" && MODE[m]);
     const name = c.name ?? a.friendly_name ?? c.entity;
-    const togM = liqPart(c.toggle_glass, c.toggle_color);
-    const lensM = liqPart(c.handle_glass, c.handle_color);
+    const togM = act(liqPart(c.toggle_glass, c.toggle_color), c, "toggle");
+    const lensM = act(liqPart(c.handle_glass, c.handle_color), c, "handle");
     // the number: glass (WebGL) or plain text – a CSS material has nothing to show on letters
     const numGlass = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
-    const modeM = liqPart(c.modes_glass, c.modes_color);
+    const modeM = act(liqPart(c.modes_glass, c.modes_color), c, "modes");
     // the big number: the room's temperature – the set point while it is being set (turned, dragged,
     // scrolled, sent) and a moment after, as the stepper's
     const active = this._spinV !== undefined || this._dialDrag !== undefined || this._pending !== undefined;

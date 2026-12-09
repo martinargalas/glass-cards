@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { LitElement, css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
@@ -928,8 +929,8 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const week = it ? this._weeks[it.id] : undefined;
     const modes = it ? this._modes[it.id] : this._baseModes;
     const admin = this._admin;
-    const tabM = liqPart(c.tabs_glass, c.tabs_color);
-    const barM = liqPart(c.bars_glass);
+    const tabM = act(liqPart(c.tabs_glass, c.tabs_color), c, "tabs");
+    const barM = act(liqPart(c.bars_glass), c, "bars");
 
     const now = new Date();
     const today = (now.getDay() + 6) % 7;

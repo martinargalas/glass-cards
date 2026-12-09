@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
@@ -285,7 +286,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       host: this as HTMLElement,
       sheetGlass: c.sheet_glass,
       sheetTint: c.sheet_color,
-      controlsMat: matPart(c.controls_glass, c.controls_color, "flat"),
+      controlsMat: act(matPart(c.controls_glass, c.controls_color, "flat"), c, "controls"),
     };
   }
 
@@ -378,8 +379,8 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       });
     const top = this._soonest(rows);
     const carousel = c.layout === "carousel" && rows.length > 1;
-    const addMat = matPart(c.add_glass, c.add_color, "flat");
-    const listMat = matPart(c.list_glass, c.list_color, "flat");
+    const addMat = act(matPart(c.add_glass, c.add_color, "flat"), c, "add");
+    const listMat = act(matPart(c.list_glass, c.list_color, "flat"), c, "list");
     const add = admin
       ? html`<button class="add ${addMat?.cls ?? ""}" style=${addMat?.style ?? ""} title=${tr("New alarm")} aria-label=${tr("New alarm")} @click=${() => this._add()}>
           <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -472,7 +473,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
 
   /** The switch: liquid glass as the other cards' switches (default), or its own material. */
   private get _swMat(): { cls: string; style: string } {
-    return liqPart(this._config.switch_glass, this._config.switch_color);
+    return act(liqPart(this._config.switch_glass, this._config.switch_color), this._config, "switch");
   }
 
   /** The carousel: the alarm in view, by the scroll. */

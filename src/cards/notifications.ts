@@ -1,21 +1,23 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { css, html, nothing, render as litRender, type CSSResult, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
-import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
+import { conditionEntities, type Condition } from "../core/conditions";
 import { control } from "../core/styles";
 import { haptic } from "../core/actions";
 import { makeEditor } from "../editor/editor";
 import { notificationsSpec } from "../editor/specs";
 import { NOTIFICATIONS_PARTS } from "../core/card-parts";
 import { liqPart, materials, type Material } from "../core/materials";
+import { cssColor } from "../core/colors";
 import { LiquidController } from "../core/liquid";
 import { wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { language } from "../core/settings";
-import { sensorNotes, type Note } from "../core/notes";
+import { currentNotes, type Note } from "../core/notes";
 
 /**
  * Notifications: one pill with the most important message, the others counted
@@ -78,6 +80,15 @@ interface CategoryConfig {
 interface NotificationsConfig extends BaseCardConfig {
   entity?: string;
   place?: "between" | "block" | "overlay" | "list";
+  /** overlay: where on its panel – top (default), middle or bottom, across it; -left / -right: narrower, at that side */
+  overlay_position?: "top" | "top-left" | "top-right" | "middle" | "middle-left" | "middle-right" | "bottom" | "bottom-left" | "bottom-right";
+  /** a dock's button that opens the pop-up this card is in: what its badge counts – important messages (default), all, or none */
+  badge?: "important" | "all" | "none";
+  /** the badge: the number (default) or a mark only */
+  badge_style?: "count" | "dot";
+  /** the badge's material and colour (default: red) */
+  badge_glass?: Material;
+  badge_color?: string;
   size?: number;
   alerts?: AlertConfig[];
   snooze?: number;
@@ -111,13 +122,6 @@ export const DEFAULT_CATEGORIES: CategoryConfig[] = [
 const LEVEL_COLOR: Partial<Record<Level, string>> = { warning: "var(--n-warning)", alert: "var(--n-alert)" };
 const SEEN_KEY = "glass-alerts-seen";
 
-/** An alert's condition as the editor leaves it: its emptied fields (a state, a limit cleared) dropped; no sensor – never on. */
-function filled(cond: Condition): Condition {
-  if (Array.isArray(cond) || typeof cond !== "object" || cond === null) return cond;
-  const out = Object.fromEntries(Object.entries(cond).filter(([, v]) => v !== "" && v !== null && v !== undefined));
-  if ("entity" in cond && !out.entity) return { condition: "or", conditions: [] };
-  return out;
-}
 
 
 class GlassNotifications extends GlassElement<NotificationsConfig> {
@@ -178,28 +182,8 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   private _notes(): Note[] {
     const hass = this._hass;
     if (!hass) return [];
-    const { kept, snoozed } = sensorNotes(hass.states[this._entity]?.attributes.notes as Note[] | undefined, this._config.place === "list");
-    const local: Note[] = (this._config.alerts ?? [])
-      .filter((a) => !snoozed.has(a.id) && !!a.condition && evalCondition(filled(a.condition), hass))
-      .map((a) => {
-        // {state}: the condition entity's state, e.g. the error a robot reports
-        const ent = (a.condition as { entity?: string } | undefined)?.entity;
-        const fill = (t?: string) => t?.replace("{state}", ent ? (hass.states[ent]?.state ?? "") : "");
-        // since when: the condition's entity changed last
-        const since = ent ? Date.parse(hass.states[ent]?.last_changed ?? "") / 1000 : NaN;
-        return {
-          id: a.id,
-          level: a.level ?? "warning",
-          title: fill(a.title),
-          message: fill(a.message),
-          icon: a.icon,
-          local: true,
-          category: a.category,
-          link: a.link,
-          important: a.important,
-          time: Number.isFinite(since) ? since : undefined,
-        };
-      });
+    const all = currentNotes({ ...this._config, entity: this._entity }, hass);
+    const [local, kept] = [all.filter((n) => n.local), all.filter((n) => !n.local)];
     // the list: the newest first, the important ones above them
     if (this._config.place === "list")
       return [...local, ...kept].sort((a, b) => Number(!!b.important) - Number(!!a.important) || (b.time ?? Infinity) - (a.time ?? Infinity));
@@ -371,9 +355,14 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     const wrap = this._floatHost.shadowRoot!.querySelector(".wrap.overlay") as HTMLElement | null;
     if (!wrap) return;
     const r = this.getBoundingClientRect();
-    wrap.style.left = `${Math.round(r.left + 6)}px`;
-    wrap.style.width = `${Math.round(r.width - 12)}px`;
-    wrap.style.top = `${Math.round(r.top + 6)}px`;
+    // where on the panel (overlay_position): top / middle / bottom, each left / across / right
+    const [v, hz] = (this._config.overlay_position ?? "top").split("-") as [string, string | undefined];
+    const full = !hz;
+    const w = full ? r.width - 12 : Math.min(r.width - 12, 420);
+    const h = wrap.offsetHeight;
+    wrap.style.width = `${Math.round(w)}px`;
+    wrap.style.left = `${Math.round(hz === "right" ? r.right - 6 - w : r.left + 6)}px`;
+    wrap.style.top = `${Math.round(v === "bottom" ? r.bottom - 6 - h : v === "middle" ? r.top + (r.height - h) / 2 : r.top + 6)}px`;
   };
 
   protected override updated(changed: Map<PropertyKey, unknown>) {
@@ -471,7 +460,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     if (filter !== "all" && filter !== "unread" && !present.includes(filter)) filter = "all";
     const shown = notes.filter((n) => (filter === "all" ? true : filter === "unread" ? unread(n) : n.category === filter));
     // the filters: the bar's control glass, or a material of their own
-    const chip = c.filter_glass ? liqPart(c.filter_glass, c.filter_color) : { cls: "control glass", style: "" };
+    const chip = c.filter_glass ? act(liqPart(c.filter_glass, c.filter_color), c, "filter") : { cls: "control glass", style: "" };
     const chips: [string, string][] = [
       ["all", tr("All")],
       ["unread", tr("Unread")],
@@ -480,13 +469,13 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     const tintOf = (n: Note) => {
       const t = c.icon_tint ?? "category";
       if (t === "none") return undefined;
-      return LEVEL_COLOR[n.level as Level] ?? (t === "category" ? this._category(n.category)?.color : undefined);
+      return LEVEL_COLOR[n.level as Level] ?? (t === "category" ? cssColor(this._category(n.category)?.color) : undefined);
     };
     const key = (n: Note) => `${n.id}@${n.time ?? ""}`;
     // the rows as tiles: each its own glass (WebGL liquid glass unless row_glass names another)
     const tiles = c.row_style === "tiles";
-    const tile = tiles ? liqPart(c.row_glass, c.row_color) : undefined;
-    const disc = c.icon_glass && c.icon_glass !== "none" ? liqPart(c.icon_glass, c.icon_color) : undefined;
+    const tile = tiles ? act(liqPart(c.row_glass, c.row_color), c, "row") : undefined;
+    const disc = c.icon_glass && c.icon_glass !== "none" ? act(liqPart(c.icon_glass, c.icon_color), c, "icon") : undefined;
     return html`<div class="frame surface">${c.filters === false
         ? nothing
         : html`<div class="filters" role="tablist">

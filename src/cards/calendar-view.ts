@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { css, html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
@@ -1016,7 +1017,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     const dark = this.nightNow();
     // the calendar itself on light (frosted) glass – cheap on any screen; the real WebGL glass is
     // the switches' (controls_glass), or this one's when panel_glass names it
-    const panel = matPart(c.panel_glass, c.panel_color, "frosted");
+    const panel = act(matPart(c.panel_glass, c.panel_color, "frosted"), c, "panel");
     const view = this._view;
     // own colours: the picked item, today
     const own = [c.height && !c.overlay ? `height:${c.height}` : "", c.picked_color ? `--cv-picked:${cssColor(c.picked_color)}` : "", c.today_color ? `--cv-today:${cssColor(c.today_color)}` : ""]
@@ -1308,7 +1309,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
       : sameDay(e.start, e.end)
         ? `${day(e.start)} · ${time(e.start)} – ${time(e.end)}`
         : `${day(e.start)} ${time(e.start)} – ${day(e.end)} ${time(e.end)}`;
-    const panel = matPart(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted");
+    const panel = act(matPart(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet");
     // beside its event on a wide screen (placed once drawn, _placePop); at the bottom on a phone –
     // no veil: the calendar stays live, the picked event can be dragged meanwhile
     const phone = this._w < 720;
@@ -1390,7 +1391,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   private _formSheet(f: Form, lang: string) {
     const cals = this._cals.filter((c) => this._can(c.entity, CREATE) || c.entity === f.cal);
     const color = this._cals.find((c) => c.entity === f.cal)?.color ?? "#888";
-    const panel = matPart(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted");
+    const panel = act(matPart(this._config.sheet_glass ?? this._config.panel_glass, this._config.sheet_color ?? this._config.panel_color, "frosted"), this._config, "sheet");
     const repeats = REPEATS.some(([v]) => v === f.rrule) ? REPEATS : [...REPEATS, [f.rrule, tr("As set in the calendar")] as [string, string]];
     const instance = !!f.ev?.recurrenceId;
     const v = (e: Event) => (e.target as HTMLInputElement).value;

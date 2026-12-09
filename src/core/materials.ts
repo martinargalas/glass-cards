@@ -52,7 +52,33 @@ export function liqPart(m: Material | undefined, color?: string): { cls: string;
   return { cls: `own mat-${m}`, style: matTint(color) };
 }
 
+/** The parts a card drew with an active colour on offer (its config → the keys): the editor offers "Active colour" for those. */
+export const activeParts = new WeakMap<object, Set<string>>();
+
+/**
+ * A part's material with its active colour (`<key>_active_color`): the part, or its child, when on / picked / selected
+ * takes that tint in place of its own (`--mat-active-tint`, see the rules in `materials`).
+ */
+export function act<T extends { cls: string; style: string } | undefined>(m: T, cfg: object | undefined, key: string): T {
+  if (!m || !cfg || !/\b(mat|liq|own)\b/.test(m.cls)) return m;
+  let keys = activeParts.get(cfg);
+  if (!keys) activeParts.set(cfg, (keys = new Set()));
+  keys.add(key);
+  const c = (cfg as Record<string, unknown>)[`${key}_active_color`];
+  const t = typeof c === "string" ? tint(c, 70) : undefined;
+  return t ? ({ ...m, style: `${m.style};--mat-active-tint:${t}` } as T) : m;
+}
+
 export const materials = css`
+  /* a part's active colour (act()): the part itself when on / picked, or its picked child */
+  :is(.mat, .liq, .own)[style*="--mat-active-tint"]:is(.on, .sel, .active, .picked, .selected, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) {
+    --mat-tint: var(--mat-active-tint);
+    --mat-tinted: 1;
+  }
+  :is(.mat, .liq, .own)[style*="--mat-active-tint"] > :is(.on, .sel, .active, .picked, .selected, [aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--mat-active-tint) !important;
+  }
+
   /* dark liquid glass on a part with its own (liqPart): the shader's dark mode, white text;
      dark frosting until the glass draws */
   .liq.ldark {

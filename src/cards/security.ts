@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act as withActive } from "../core/materials";
 import { css, html, LitElement, nothing, svg, type CSSResult, type PropertyValues, type TemplateResult } from "lit";
 import { GlassElement } from "../core/glass-element";
 import { LiquidController, PART_GL } from "../core/liquid";
@@ -705,7 +706,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
             >${this._armAfter ? tr("Code to arm – {mode}", { mode: tr(MODE[this._armAfter].label) }) : tr("Enter the code")}</span
           >`}
     </div>`;
-    const k = matPart(this._config.keys_glass, this._config.keys_color);
+    const k = withActive(matPart(this._config.keys_glass, this._config.keys_color), this._config, "keys");
     if (text)
       return html`<div class="keypad text">
         ${dots}
@@ -763,7 +764,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     const open = list.filter((x) => this._isOpen(x.id));
     const gone = list.filter((x) => ["unavailable", "unknown"].includes(hass.states[x.id]?.state ?? "unavailable"));
     const bypassed = Object.keys((st.attributes.bypassed_sensors as Record<string, string> | null) ?? {});
-    const tray = matPart(c.tray_glass, c.tray_color);
+    const tray = withActive(matPart(c.tray_glass, c.tray_color), c, "tray");
     const nameOf = (x: Sensor) => x.name ?? hass.states[x.id]?.attributes.friendly_name ?? x.id;
     // open doors and windows, motion, vibration…: "active" covers them all
     const summary = open.length
@@ -774,7 +775,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         ? tr("Unavailable: {sensors}", { sensors: gone.map(nameOf).join(", ") })
         : tr("All quiet");
     const kind = (x: Sensor) => x.type ?? (hass.states[x.id]?.attributes.device_class as string | undefined) ?? "";
-    const bar = matPart(c.bar_glass, c.bar_color);
+    const bar = withActive(matPart(c.bar_glass, c.bar_color), c, "bar");
     const warn = open.length || gone.length;
     const toggle = () => {
       haptic();
@@ -896,8 +897,8 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     const s = st.state;
     const modes = this._modes(st);
     const target = (s === "arming" || s === "pending" || s === "triggered" ? String(st.attributes.arm_mode ?? "") : s).replace(/^armed_/, "");
-    const b = matPart(this._config.buttons_glass, this._config.buttons_color);
-    const act = matPart(this._config.active_glass, this._config.active_color);
+    const b = withActive(matPart(this._config.buttons_glass, this._config.buttons_color), this._config, "buttons");
+    const act = withActive(matPart(this._config.active_glass, this._config.active_color), this._config, "active");
     // stretched across: every button with its name when they fit (about 92 px each), else the one
     // in force grows with its name and the others stay round
     const stretch = this._config.align === "stretch";
@@ -1057,9 +1058,9 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     const open = Object.keys((a.open_sensors as Record<string, string> | null) ?? {});
     const bypassed = Object.keys((a.bypassed_sensors as Record<string, string> | null) ?? {});
     const modes = this._modes(st);
-    const b = matPart(c.buttons_glass, c.buttons_color);
-    const w = matPart(c.actions_glass, c.actions_color);
-    const mm = matPart(c.message_glass, c.message_color);
+    const b = withActive(matPart(c.buttons_glass, c.buttons_color), c, "buttons");
+    const w = withActive(matPart(c.actions_glass, c.actions_color), c, "actions");
+    const mm = withActive(matPart(c.message_glass, c.message_color), c, "message");
     const showSensors = c.show_sensors !== false;
     // under the state: what's going on
     let detail: unknown = nothing;

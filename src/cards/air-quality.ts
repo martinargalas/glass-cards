@@ -1,4 +1,5 @@
 import { locale, tr } from "../i18n";
+import { act } from "../core/materials";
 import { LitElement, css, html, nothing, svg, type PropertyValues } from "lit";
 import { canMove } from "../core/motion";
 import { GlassElement } from "../core/glass-element";
@@ -538,7 +539,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     const band = BANDS[lv.i];
     const word = ok ? tr(co2 ? CO2_WORDS[lv.i] : band.en) : tr("Unavailable");
     const unit = st.attributes.unit_of_measurement ?? "";
-    const m = liqPart(c.bar_glass ?? "liquid-gl", c.bar_color);
+    const m = act(liqPart(c.bar_glass ?? "liquid-gl", c.bar_color), c, "bar");
     const pct = ok ? Math.round(lv.frac * 1000) / 10 : 0;
     const icon = c.icon ?? (co2 ? "mdi:molecule-co2" : "mdi:air-filter");
     return html`<div class="frame surface barcard" style="--c:${ok ? tone(band) : "#8e8e93"}" @click=${this._openDetails}>

@@ -1,4 +1,5 @@
 import type { SidebarGesture } from "../core/card-sidebar";
+import { act } from "../core/materials";
 import { tr } from "../i18n";
 import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
@@ -11,7 +12,7 @@ import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from 
 import { LiquidController } from "../core/liquid";
 import { assetUrl } from "../core/liquid-gl";
 import { liqPart, materials, type Material } from "../core/materials";
-import { UnderCanvas, surfaceColor, luminance } from "../core/under-canvas";
+import { UnderCanvas, surfaceColor, luminance, resolveColor } from "../core/under-canvas";
 import { cssColor } from "../core/colors";
 import { searchBus, searchScope, lastSearch, type SearchDetail } from "../core/search-bus";
 import { matPart } from "./alarms";
@@ -1701,7 +1702,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
   }
 
   speakerTile() {
-    return matPart(this._config?.speakers_glass, this._config?.speakers_color, "frosted") ?? { cls: "", style: "" };
+    return act(matPart(this._config?.speakers_glass, this._config?.speakers_color, "frosted"), this._config, "speakers") ?? { cls: "", style: "" };
   }
 
   /** The card's players to pick from: each with its art (or icon), name and what it does. */
@@ -2257,7 +2258,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const a = st?.attributes ?? {};
     this._viz.setStyle(vizPref.style);
     this._viz.setInk(this._tone(st) === "ink-dark");
-    this._viz.setArt(this._artUrl(st), this._color);
+    this._viz.setArt(this._artUrl(st), this._color ? resolveColor(this, this._color) : undefined);
     this._viz.setTrack({
       playing: this._isPlaying(st),
       pos: (st && this._position(st)) || 0,

@@ -1,4 +1,5 @@
 import { tr } from "../i18n";
+import { act } from "../core/materials";
 import { css, html, nothing, svg, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
@@ -236,7 +237,7 @@ class GlassGraph extends GlassElement<GraphConfig> {
       hv !== undefined
         ? `${num(hv)}${unit ? ` ${unit}` : ""} · ${day(at!)}`
         : [c.title ?? st?.attributes.friendly_name, Number.isFinite(nowV) ? `${num(nowV)}${unit ? ` ${unit}` : ""}` : undefined].filter(Boolean).join(" · ");
-    const tabM = liqPart(c.tabs_glass, c.tabs_color);
+    const tabM = act(liqPart(c.tabs_glass, c.tabs_color), c, "tabs");
     return html`<div class="frame surface" style=${color ? `--g-graph:${color}` : ""}>
       ${this._under.canvas}
       <div class="head">

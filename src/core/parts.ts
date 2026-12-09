@@ -50,7 +50,8 @@ export function partsCss(parts: PartDef[], fonts?: Record<string, FontSpec>, ico
       const f = (p.kind === "icon" ? icons : fonts)?.[key] as (FontSpec & IconSpec) | undefined;
       if (!f || typeof f !== "object") continue;
       let d = "";
-      const c = cssColor(f.color);
+      // auto (by the background): worked out per element after it is drawn (autoContrast)
+      const c = String(f.color ?? "").trim().toLowerCase() === "auto" ? undefined : cssColor(f.color);
       if (c) d += `color:${c} !important;`;
       const s = p.size === false ? undefined : px(f.size);
       if (s) d += p.svg ? `width:${s} !important;height:${s} !important;` : p.kind === "icon" ? `--mdc-icon-size:${s} !important;` : `font-size:${s} !important;`;
@@ -58,4 +59,73 @@ export function partsCss(parts: PartDef[], fonts?: Record<string, FontSpec>, ico
       if (d) out += `${sel}{${d}}\n`;
     }
   return out;
+}
+
+/** The parts whose colour is auto – by the background each element sits on (their selectors, the on state's too). */
+export function autoParts(parts: PartDef[], fonts?: Record<string, FontSpec>, icons?: Record<string, IconSpec>): string[] {
+  const out: string[] = [];
+  for (const on of [false, true])
+    for (const p of parts) {
+      const sel = on ? p.on : p.sel;
+      const f = (p.kind === "icon" ? icons : fonts)?.[on ? `${p.key}_on` : p.key] as { color?: string } | undefined;
+      if (sel && String(f?.color ?? "").trim().toLowerCase() === "auto") out.push(sel);
+    }
+  return out;
+}
+
+type RGB = [number, number, number];
+const parseRgba = (v: string): [number, number, number, number] | undefined => {
+  const m = v.match(/rgba?\(([^)]+)\)/) ?? v.match(/color\(srgb ([^)]+)\)/);
+  if (!m) return undefined;
+  const n = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  if (v.includes("color(srgb")) return [n[0] * 255, n[1] * 255, n[2] * 255, n[3] ?? 1];
+  return [n[0], n[1], n[2], n[3] ?? 1];
+};
+const up = (n: Element): Element | null => n.parentElement ?? (((n.getRootNode() as ShadowRoot).host as Element | undefined) ?? null);
+
+/** What an element is drawn on, as a colour: its own and its ancestors' backgrounds blended, glass by its light / dark and tint. */
+export function backdropOf(el: Element, depth = 0): RGB {
+  if (depth > 40) return [240, 240, 242];
+  const cs = getComputedStyle(el);
+  // WebGL / liquid glass: its tint over its light or dark glass
+  if (el.classList.contains("lg-on") || el.classList.contains("liq") || /\bmat-(dark-)?liquid/.test(el.className)) {
+    const dark = parseFloat(cs.getPropertyValue("--glass-liquid-dark")) > 0.5 || el.classList.contains("ldark") || /mat-dark/.test(el.className);
+    const glass: RGB = dark ? [34, 36, 44] : [236, 236, 240];
+    const t = cs.getPropertyValue("--mat-tinted").trim() === "1" ? parseRgba(cs.getPropertyValue("--mat-tint")) : undefined;
+    return t ? (glass.map((g, i) => g * (1 - t[3]) + t[i] * t[3]) as RGB) : glass;
+  }
+  const own = parseRgba(cs.backgroundColor);
+  // a gradient: its first colour stands for it
+  const img = cs.backgroundImage !== "none" ? [...cs.backgroundImage.matchAll(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g)].map((m) => parseRgba(m[0])!).find((c) => c && c[3] > 0.05) : undefined;
+  const c = own && own[3] > 0.05 ? own : img;
+  const parent = up(el);
+  if (c && c[3] >= 0.97) return [c[0], c[1], c[2]];
+  const under: RGB = parent ? backdropOf(parent, depth + 1) : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-dark-now") || "0") > 0.5 ? [20, 20, 24] : [236, 236, 240];
+  return c ? (under.map((u, i) => u * (1 - c[3]) + c[i] * c[3]) as RGB) : under;
+}
+
+/** Black or white text, whichever reads on what the element is drawn on. */
+export function contrastText(rgb: RGB): string {
+  const [r, g, b] = rgb.map((v) => {
+    const x = v / 255;
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  });
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return L > 0.36 ? "rgba(0, 0, 0, 0.88)" : "#fff";
+}
+
+/** auto parts: each element's colour set by its own backdrop (and taken off when no longer auto). */
+const autoMarked = new WeakMap<ShadowRoot, Set<HTMLElement>>();
+export function applyAutoContrast(root: ShadowRoot, sels: string[]) {
+  const before = autoMarked.get(root) ?? new Set<HTMLElement>();
+  const now = new Set<HTMLElement>();
+  if (sels.length)
+    for (const el of root.querySelectorAll<HTMLElement>(sels.join(","))) {
+      // the card inks it itself by what is painted under it (data-ink: a schedule's blocks, a dock): its own choice stands
+      if (el.closest("[data-ink]")) continue;
+      now.add(el);
+      el.style.setProperty("color", contrastText(backdropOf(el)), "important");
+    }
+  for (const el of before) if (!now.has(el)) el.style.removeProperty("color");
+  autoMarked.set(root, now);
 }

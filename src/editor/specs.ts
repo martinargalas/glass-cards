@@ -208,7 +208,7 @@ export const statusBarSpec: EditorSpec = {
               ["tiles", "Tiles – key numbers on their colour"],
               ["bars", "Bars – each a share of the largest"],
             ]),
-            label: "Look",
+            label: "Layout",
           },
           ...(layout === "list" || layout === "pills" || layout === "figures" || layout === "tiles" ? [{ name: "columns", label: "Columns", selector: { number: { min: 1, max: 6, mode: "box" } } }] : []),
           ...(layout === "figures" ? [{ name: "inline", label: "A row each", helper: "The name left, the value right, a hairline between", selector: { boolean: {} } }] : []),
@@ -785,11 +785,14 @@ export const clockWeatherSpec: EditorSpec = {
       schema: [
         { name: "weather", selector: { entity: { filter: { domain: "weather" } } } },
         { name: "temperature_entity", selector: { entity: { filter: { domain: "sensor", device_class: "temperature" } } } },
-        select("variant", [
-          ["full", "Full (clock, weather, forecast)"],
-          ["compact", "Compact (icon and temperature)"],
-          ["tile", "Tile (big icon, temperature with tonight's low, a caption)"],
-        ]),
+        {
+          ...select("variant", [
+            ["full", "Full (clock, weather, forecast)"],
+            ["compact", "Compact (icon and temperature)"],
+            ["tile", "Tile (big icon, temperature with tonight's low, a caption)"],
+          ]),
+          label: "Layout",
+        },
         ...(c.variant === "tile" ? [{ name: "caption", label: "Caption", helper: "Under the temperature – default: Temperature outside", selector: { text: {} } }] : []),
       ],
     },
@@ -2402,7 +2405,7 @@ export const chartSpec: EditorSpec = {
       title: "Look",
       schema: [
         grid(select("look", [["glass", "Glass"], ["apex", "apexcharts as it is"]]), { ...COLOR_FIELD("color"), label: "Column colour" }),
-        grid({ name: "height", selector: { number: { min: 60, max: 600, step: 2, unit_of_measurement: "px", mode: "box" } } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
+        grid({ name: "height", helper: "px, or fill – as tall as its place in the panel (taller on a bigger screen)", selector: { text: {} } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
         grid({ name: "radius", selector: { number: { min: 0, max: 20, unit_of_measurement: "px", mode: "slider" } } }, { name: "gradient", selector: { boolean: {} } }),
         grid({ name: "glow", selector: { boolean: {} } }, { name: "zero_line", selector: { boolean: {} } }),
         grid({ name: "values", selector: { boolean: {} } }, { name: "time", selector: { boolean: {} } }),
@@ -3888,7 +3891,7 @@ export const lightSpec: EditorSpec = {
               ["bars", "Bars – brightness slider"],
               ["buttons", "Round buttons (switches)"],
             ]),
-            label: "Look",
+            label: "Layout",
           },
           { name: "show_name", selector: { boolean: {} } },
         ),
@@ -4373,7 +4376,7 @@ export const alarmRingSpec: EditorSpec = {
             ["photo", "A morning photo under liquid glass"],
             ["simple", "Simple: the time and the buttons on glass"],
           ]),
-          label: "Style",
+          label: "Layout",
         },
         ...(c.style !== "simple"
           ? [
@@ -5208,20 +5211,79 @@ const NOTE_CATEGORIES = [
 
 export const notificationsSpec: EditorSpec = {
   parts: NOTIFICATIONS_PARTS,
-  defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600, row_style: "lines", icon_tint: "category" },
+  defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600, row_style: "lines", icon_tint: "category", badge: "important", badge_style: "count", overlay_position: "top" },
   form: (c, hass) => {
     const list = c.place === "list";
     const missing = !!hass && !hass.states[c.entity ?? "sensor.glass_notifications"];
     return [
       grid(
-        select("place", [
-          ["between", "In the row, after the status chips"],
-          ["block", "A line of its own"],
-          ["overlay", "Over its panel (phones)"],
-          ["list", "A list of every message (an alerts pop-up)"],
-        ]),
+        {
+          ...select("place", [
+            ["between", "Inline – in the free space beside the cards before it"],
+            ["block", "A line of its own"],
+            ["overlay", "Over its panel"],
+            ["list", "A list of every message"],
+          ]),
+          label: "Layout",
+        },
         ...(list ? [] : [{ name: "size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }]),
       ),
+      ...(list
+        ? []
+        : [
+            {
+              custom: "hint",
+              text: "One message shows: the most serious (Alert, then Warning, then Info), the newest of them. The others are counted beside it (+2) – a tap opens them all.",
+            },
+          ]),
+      ...(c.place === "overlay"
+        ? [{ custom: "spot", name: "overlay_position", label: "Where on the panel", default: "top", helper: "The middle column: across the panel; a side: a shorter pill there. The panel's other cards stay under it." }]
+        : []),
+      {
+        custom: "section",
+        key: "badge",
+        title: "Badge",
+        secondary: "On the dock's button that opens this pop-up",
+        schema: [
+          {
+            custom: "hint",
+            text: "In a glass pop-up: the dock's button that opens it shows a badge while messages wait – also while the pop-up is closed. Important: the alerts with Important on, and the messages an automation sends with important: true.",
+          },
+          grid(
+            {
+              ...select("badge", [
+                ["important", "Important messages (default)"],
+                ["all", "Every message"],
+                ["none", "No badge"],
+              ]),
+              label: "Counts",
+            },
+            ...(c.badge === "none"
+              ? []
+              : [
+                  {
+                    ...select("badge_style", [
+                      ["count", "The number (default)"],
+                      ["dot", "A mark only"],
+                    ]),
+                    label: "Shows",
+                  },
+                ]),
+          ),
+        ],
+      },
+      ...(c.badge === "none"
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "look",
+              schema: [
+                { ...select("badge_glass", [["", "Solid (default)"], ...MATERIALS]), label: "Badge material", group: "Badge" },
+                { ...COLOR_FIELD("badge_color"), label: "Badge colour", helper: "Default: red", group: "Badge" },
+              ],
+            },
+          ]),
       {
         custom: "section",
         key: "sources",
