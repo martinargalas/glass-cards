@@ -1327,6 +1327,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         border-radius: 18px;
         overflow: hidden;
       }
+      /* Studio: a pop-up over the whole screen (fit: screen) – the docks under it */
+      :host([pv-cover]) .pv-bar,
+      :host([pv-cover]) .pv-side {
+        visibility: hidden;
+      }
       /* the dock in the editor preview: below the preview, where it sits on the screen */
       .pv-bar {
         display: flex;

@@ -1122,6 +1122,9 @@ views:
                 gap: 14
             gap: 14
         overlay:
+          - type: custom:glass-alarm-ring
+            display: popup
+            popup: "#alarm"
           - type: custom:glass-dock
             side: left
             items:
@@ -1195,6 +1198,9 @@ views:
           view: tablet
           nav: false
         overlay:
+          - type: custom:glass-alarm-ring
+            display: popup
+            popup: "#alarm"
           - type: custom:glass-dock
             side: left
             items:
@@ -1282,6 +1288,9 @@ views:
           view: tablet
           nav: false
         overlay:
+          - type: custom:glass-alarm-ring
+            display: popup
+            popup: "#alarm"
           - type: custom:glass-dock
             side: left
             items:

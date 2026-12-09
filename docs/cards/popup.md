@@ -156,7 +156,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `name` | string | Its title |
 | `icon` | string | Its icon, by the title |
 | `cards` | list | What is in it, one under another |
-| `fit` | string | `width` (default): its `width`, from `top`. `dashboard`: over a glass dashboard's own box on a tablet or computer – beside its docks, within its top, left and right edges, with the corners and the inner edge of the panel filling the dashboard (a phone's is the whole screen either way) |
+| `fit` | string | `width` (default): its `width`, from `top`. `dashboard`: over a glass dashboard's own box on a tablet or computer – beside its docks, within its top, left and right edges, with the corners and the inner edge of the panel filling the dashboard. `screen`: the whole screen, over the dashboard's docks too – a camera, a keypad, a ringing alarm (a phone's is the whole screen either way). A card with `height: 100%` fills the window in both |
 | `width` | length | On a tablet or a computer (`540px`); a phone's whole width |
 | `top` | length | Its distance from the screen's top (`0`) |
 | `header` | boolean | The title bar (default `true`) |

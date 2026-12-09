@@ -660,184 +660,6 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#blinds"
-            width: 1120px
-            auto_close: 60
-            scrim: none
-            icon: mdi:blinds-horizontal
-            name: Blinds
-            cards:
-              - type: custom:glass-popup-header
-                name: Blinds
-                icon: mdi:blinds-horizontal
-                buttons:
-                  - name: All up
-                    icon: mdi:arrow-collapse-up
-                    confirm: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: cover.open_cover
-                      target:
-                        entity_id:
-                          - cover.office
-                          - cover.kids_room
-                          - cover.balcony
-                  - name: All down
-                    icon: mdi:arrow-collapse-down
-                    confirm: true
-                    tap_action:
-                      action: perform-action
-                      perform_action: cover.close_cover
-                      target:
-                        entity_id:
-                          - cover.office
-                          - cover.kids_room
-                          - cover.balcony
-              - type: custom:glass-panel
-                glass: none
-                layout: row
-                gap: 22
-                padding: 0 6px
-                align: stretch
-                cards:
-                  - type: custom:glass-panel
-                    role: sidebar
-                    gap: 10
-                    padding: 16
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
-                    cards:
-                      - type: custom:glass-automation
-                        entity: automation.blinds_auto
-                        title: Blinds automation
-                        pause_for: input_select.blinds_auto_pause
-                        resume_at: input_datetime.blinds_auto_resume
-                        pause_until: input_datetime.blinds_auto_until
-                      - type: custom:glass-sun-shading
-                        sun: sun.sun
-                        light: sensor.sun_sensor_luminance
-                        shading: sensor.blinds_shading_level
-                        target_tilt: sensor.blinds_target_tilt
-                        horizon: 4
-                        azimuth_from: 195
-                        azimuth_to: 305
-                        azimuth_high_from: 215
-                        azimuth_high_to: 305
-                        azimuth_high_above: 20
-                      - type: custom:glass-value-grid
-                        title: Slat tilt
-                        columns:
-                          - name: Strong sun
-                            icon: mdi:white-balance-sunny
-                            months_from: input_number.blinds_summer_from
-                            months_to: input_number.blinds_summer_to
-                          - name: Weak sun
-                            icon: mdi:weather-sunny-off
-                        rows:
-                          - name: Min
-                            entities:
-                              - input_number.blinds_summer_min
-                              - input_number.blinds_winter_min
-                          - name: Mid
-                            entities:
-                              - input_number.blinds_summer_medium
-                              - input_number.blinds_winter_medium
-                          - name: Max
-                            entities:
-                              - input_number.blinds_summer_max
-                              - input_number.blinds_winter_max
-                  - type: custom:glass-panel
-                    glass: none
-                    layout: grid
-                    columns: 3
-                    gap: 16
-                    padding: 0
-                    equal_rows: false
-                    view_layout:
-                      grow: 1
-                      basis: 0px
-                    cards:
-                      - type: custom:glass-blind
-                        entity: cover.office
-                        name: Office
-                        icon: mdi:desk
-                        pause: switch.office_blinds_user_switch
-                        pause_duration: 3600
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_office_min
-                          - name: Mid
-                            script: script.tilt_blinds_office_mid
-                          - name: Max
-                            script: script.tilt_blinds_office_max
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_office
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_office
-                        view_layout:
-                          align: start
-                      - type: custom:glass-blind
-                        entity: cover.kids_room
-                        name: Kids' room
-                        icon: mdi:teddy-bear
-                        pause: switch.kids_blinds_user_switch
-                        pause_duration: 3600
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_kids
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_kids
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_kids_min
-                          - name: Mid
-                            script: script.tilt_blinds_kids_mid
-                          - name: Max
-                            script: script.tilt_blinds_kids_max
-                        view_layout:
-                          align: start
-                      - type: custom:glass-blind
-                        entity: cover.balcony
-                        name: Bedroom
-                        icon: mdi:bed
-                        pause: switch.bedroom_blinds_user_switch
-                        pause_duration: 3600
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_bedroom
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_bedroom
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_bedroom_min
-                          - name: Mid
-                            script: script.tilt_blinds_bedroom_mid
-                          - name: Max
-                            script: script.tilt_blinds_bedroom_max
-                        view_layout:
-                          align: start
-                      - type: custom:glass-blind
-                        entity: cover.gate
-                        name: Gate
-                        view_layout:
-                          align: start
-                    align: start
-            header: false
-            background_opacity: 0
-            background_blur: 90
-            fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
             hash: "#cleaning"
             width: 1280px
             auto_close: 60
@@ -1207,7 +1029,6 @@ views:
         cards:
           - type: custom:glass-popup
             hash: "#security_front"
-            width: 1280px
             auto_close: 60
             icon: mdi:cctv
             name: Security
@@ -1216,17 +1037,22 @@ views:
               - type: custom:glass-popup-header
                 name: Security
                 icon: mdi:cctv
-              - type: picture
-                image: glass:demo/camera-front.jpg
+              - type: custom:glass-camera
+                cameras:
+                  - camera: camera.front_door
+                    name: Entrance
+                height: 100%
+                show_events: false
+                show_switcher: false
+                show_timeline: false
             header: false
             background_opacity: 0
             background_blur: 90
-            fit: dashboard
+            fit: screen
       - type: grid
         cards:
           - type: custom:glass-popup
             hash: "#security_garden"
-            width: 1280px
             auto_close: 60
             icon: mdi:cctv
             name: Security
@@ -1235,41 +1061,34 @@ views:
               - type: custom:glass-popup-header
                 name: Security
                 icon: mdi:cctv
-              - type: picture
-                image: glass:demo/camera-garden.jpg
+              - type: custom:glass-camera
+                cameras:
+                  - camera: camera.garden
+                    name: Garden
+                height: 100%
+                show_events: false
+                show_switcher: false
+                show_timeline: false
             header: false
             background_opacity: 0
             background_blur: 90
-            fit: dashboard
+            fit: screen
       - type: grid
         cards:
-          - type: custom:glass-popup
-            hash: "#alarm"
-            name: Alarm
-            icon: mdi:shield-alert
-            header: false
-            width: 560px
-            cards:
-              - type: custom:glass-security
-                entity: alarm_control_panel.home_alarm
-                glass: home
-            background_opacity: 0
-            background_blur: 60
-            fit: dashboard
           - type: custom:glass-popup
             hash: "#alarm-keypad"
             name: Code
             icon: mdi:dialpad
             header: false
-            width: 420px
             cards:
               - type: custom:glass-security
                 entity: alarm_control_panel.home_alarm
                 layout: keypad
                 glass: home
+                height: 100%
             background_opacity: 0
             background_blur: 60
-            fit: dashboard
+            fit: screen
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1754,6 +1573,21 @@ views:
                 - week
                 - month
                 - year
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#alarm"
+            name: Alarm ringing
+            icon: mdi:alarm-bell
+            header: false
+            close_outside: false
+            cards:
+              - type: custom:glass-alarm-ring
+                display: card
+                height: 100%
+            background_opacity: 0
+            background_blur: 90
+            fit: screen
   - title: Mobile
     path: mobile
     type: sections
@@ -2266,181 +2100,6 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#blinds"
-            width: 340px
-            scrim: none
-            icon: mdi:blinds-horizontal
-            name: Blinds
-            cards:
-              - type: custom:glass-panel
-                glass: none
-                layout: column
-                gap: 14
-                padding: 0
-                cards:
-                  - type: custom:glass-popup-header
-                    name: Blinds
-                    icon: mdi:blinds-horizontal
-                    buttons:
-                      - icon: mdi:arrow-collapse-up
-                        confirm: true
-                        tap_action:
-                          action: perform-action
-                          perform_action: cover.open_cover
-                          target:
-                            entity_id:
-                              - cover.office
-                              - cover.kids_room
-                              - cover.balcony
-                        title: All up
-                      - icon: mdi:arrow-collapse-down
-                        confirm: true
-                        tap_action:
-                          action: perform-action
-                          perform_action: cover.close_cover
-                          target:
-                            entity_id:
-                              - cover.office
-                              - cover.kids_room
-                              - cover.balcony
-                        title: All down
-                    view_layout:
-                      height: auto
-                  - type: custom:glass-panel
-                    role: sidebar
-                    gap: 16
-                    padding: 18
-                    view_layout:
-                      height: auto
-                      order: 1
-                    cards:
-                      - type: custom:glass-automation
-                        entity: automation.blinds_auto
-                        title: Blinds automation
-                        pause_for: input_select.blinds_auto_pause
-                        resume_at: input_datetime.blinds_auto_resume
-                        pause_until: input_datetime.blinds_auto_until
-                      - type: custom:glass-sun-shading
-                        sun: sun.sun
-                        light: sensor.sun_sensor_luminance
-                        shading: sensor.blinds_shading_level
-                        target_tilt: sensor.blinds_target_tilt
-                        horizon: 4
-                        azimuth_from: 195
-                        azimuth_to: 305
-                        azimuth_high_from: 215
-                        azimuth_high_to: 305
-                        azimuth_high_above: 20
-                      - type: custom:glass-value-grid
-                        title: Slat tilt
-                        columns:
-                          - name: Strong sun
-                            icon: mdi:white-balance-sunny
-                            months_from: input_number.blinds_summer_from
-                            months_to: input_number.blinds_summer_to
-                          - name: Weak sun
-                            icon: mdi:weather-sunny-off
-                        rows:
-                          - name: Min
-                            entities:
-                              - input_number.blinds_summer_min
-                              - input_number.blinds_winter_min
-                          - name: Mid
-                            entities:
-                              - input_number.blinds_summer_medium
-                              - input_number.blinds_winter_medium
-                          - name: Max
-                            entities:
-                              - input_number.blinds_summer_max
-                              - input_number.blinds_winter_max
-                  - type: custom:glass-panel
-                    glass: none
-                    layout: grid
-                    gap: 12
-                    padding: 0
-                    view_layout:
-                      height: auto
-                    cards:
-                      - type: custom:glass-blind
-                        entity: cover.office
-                        name: Office
-                        icon: mdi:desk
-                        pause: switch.office_blinds_user_switch
-                        pause_duration: 3600
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_office_min
-                          - name: Mid
-                            script: script.tilt_blinds_office_mid
-                          - name: Max
-                            script: script.tilt_blinds_office_max
-                        view_layout:
-                          align: start
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_office
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_office
-                      - type: custom:glass-blind
-                        entity: cover.kids_room
-                        name: Kids' room
-                        icon: mdi:teddy-bear
-                        pause: switch.kids_blinds_user_switch
-                        pause_duration: 3600
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_kids
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_kids
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_kids_min
-                          - name: Mid
-                            script: script.tilt_blinds_kids_mid
-                          - name: Max
-                            script: script.tilt_blinds_kids_max
-                        view_layout:
-                          align: start
-                      - type: custom:glass-blind
-                        entity: cover.balcony
-                        name: Bedroom
-                        icon: mdi:bed
-                        pause: switch.bedroom_blinds_user_switch
-                        pause_duration: 3600
-                        positions:
-                          - name: Up
-                            icon: mdi:chevron-up
-                            script: script.open_blinds_bedroom
-                          - name: Down
-                            icon: mdi:chevron-down
-                            script: script.close_blinds_bedroom
-                        tilts:
-                          - name: Min
-                            script: script.tilt_blinds_bedroom_min
-                          - name: Mid
-                            script: script.tilt_blinds_bedroom_mid
-                          - name: Max
-                            script: script.tilt_blinds_bedroom_max
-                        view_layout:
-                          align: start
-                      - type: custom:glass-blind
-                        entity: cover.gate
-                        name: Gate
-                        view_layout:
-                          align: start
-                    columns: 2
-                    equal_rows: true
-            header: false
-            background_opacity: 0
-            background_blur: 50
-            fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
             hash: "#cleaning"
             width: 340px
             scrim: none
@@ -2807,29 +2466,31 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#alarm"
-            name: Alarm
-            icon: mdi:shield-alert
-            header: false
-            width: 560px
-            cards:
-              - type: custom:glass-security
-                entity: alarm_control_panel.home_alarm
-                glass: home
-            background_opacity: 0
-            background_blur: 60
-            fit: dashboard
-          - type: custom:glass-popup
             hash: "#alarm-keypad"
             name: Code
             icon: mdi:dialpad
             header: false
-            width: 420px
             cards:
               - type: custom:glass-security
                 entity: alarm_control_panel.home_alarm
                 layout: keypad
                 glass: home
+                height: 100%
             background_opacity: 0
             background_blur: 60
-            fit: dashboard
+            fit: screen
+      - type: grid
+        cards:
+          - type: custom:glass-popup
+            hash: "#alarm"
+            name: Alarm ringing
+            icon: mdi:alarm-bell
+            header: false
+            close_outside: false
+            cards:
+              - type: custom:glass-alarm-ring
+                display: card
+                height: 100%
+            background_opacity: 0
+            background_blur: 90
+            fit: screen

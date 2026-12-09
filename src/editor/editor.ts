@@ -1205,10 +1205,10 @@ export class GlassCardEditor extends LitElement {
           </div>
           ${open === i
             ? html`<div class="item-body">
-                ${this._form({ ...spec.defaults, ...item }, spec.item(item, src?.parent), (v) =>
+                ${this._form({ ...spec.defaults, ...item }, spec.item(item, src?.parent ?? this._config), (v) =>
                   set(items.map((x, k) => (k === i ? withoutDefaults(stripEmpty(v), item, spec.defaults) : x))),
                 )}
-                ${/"(tap|hold)_action"/.test(JSON.stringify(spec.item(item, src?.parent))) || item.tap_action?.action === "menu" || item.hold_action?.action === "menu"
+                ${/"(tap|hold)_action"/.test(JSON.stringify(spec.item(item, src?.parent ?? this._config))) || item.tap_action?.action === "menu" || item.hold_action?.action === "menu"
                   ? (["tap_action", "hold_action"] as const).map((k) =>
                       this._menu(item, k, `${spec.name}:${i}`, (next) => set(items.map((x, j) => (j === i ? next : x)))),
                     )

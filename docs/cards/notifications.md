@@ -107,6 +107,22 @@ items:
     badge: sensor.glass_notifications
 ```
 
+### In the editor
+
+**Where the alerts come from** holds both sources: the sensor of messages from automations (with a
+note when the package isn't installed yet) and **Alerts from your sensors** – each picks a sensor and
+the state it shows in (or a number it goes above or below), its title, icon, level, category, link
+and whether it is important. Several sensors at once: the alert's **Condition (YAML)** under *More*.
+**Categories** is a list of its own (name, id, icon, colour) – the three defaults until you change one.
+
+### The list's look
+
+```yaml
+row_style: tiles        # lines (default) – lines between the rows; tiles – each row a glass tile
+row_glass: liquid-gl    # tiles: their material (WebGL liquid glass by default) and colour (row_color)
+icon_glass: frosted     # the round icons: a material of their own (default: a tinted circle), icon_color
+```
+
 ## Tips
 
 - `place: between` sits in a row next to the status chips; `block` takes a full line; `overlay` covers its panel while shown (phones); `list` is the alerts list.

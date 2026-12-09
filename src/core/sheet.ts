@@ -92,6 +92,8 @@ export interface SheetOptions {
   /** within a dashboard, a tablet's or a computer's: over the dashboard's own box (its areas – beside its
    *  docks, within its top and side edges), not the width and top distance it is given */
   fit?: boolean;
+  /** within a dashboard: the whole screen, over its docks too (a full-screen pop-up: a camera, a keypad, an alarm) */
+  cover?: boolean;
 }
 
 /** The card's look the materials and texts draw from: copied onto the modal, which lives outside the card. */
@@ -173,7 +175,8 @@ export class GlassSheet extends LitElement {
     this.toggleAttribute("dark", this.opts.dark !== false);
     this.toggleAttribute("inline", !!this.opts.inline);
     this.toggleAttribute("within", !!this.opts.within);
-    this.toggleAttribute("fit", !!this.opts.within && !!this.opts.fit);
+    this.toggleAttribute("fit", !!this.opts.within && !!this.opts.fit && !this.opts.cover);
+    this.toggleAttribute("cover", !!this.opts.within && !!this.opts.cover);
   }
 
   /** A colour as "r, g, b" (the shader's tint). */
@@ -596,6 +599,28 @@ export class GlassSheet extends LitElement {
       padding: 0 var(--pop-pad);
     }
     :host([fit]) .sheet.pop.open:not(.narrow) {
+      transform: none;
+    }
+    /* cover: the whole screen, over the dashboard's docks too */
+    :host([cover]) dialog.top {
+      z-index: 30;
+    }
+    :host([cover]) .sheet.pop:not(.narrow) {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      border-radius: 0;
+      --pop-pad: var(--glass-area-pad, 18px);
+      padding: var(--pop-pad);
+      transform: translateY(calc(100% + 20px));
+    }
+    :host([cover]) .sheet.pop:not(.narrow) .body {
+      margin: 0 calc(-1 * var(--pop-pad));
+      padding: 0 var(--pop-pad);
+    }
+    :host([cover]) .sheet.pop.open:not(.narrow) {
       transform: none;
     }
     /* a phone's: the whole screen, its content fading out over the bottom dock (and able to scroll above it) */

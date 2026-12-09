@@ -2523,16 +2523,17 @@ export const popupSpec: EditorSpec = {
       custom: "section",
       key: "size",
       title: "Size",
-      secondary: c.fit === "dashboard" ? t("Over the dashboard (beside its docks)") : `${c.width ?? 540}${/^\d+$/.test(String(c.width ?? 540)) ? " px" : ""}`,
+      secondary: c.fit === "dashboard" ? t("Over the dashboard (beside its docks)") : c.fit === "screen" ? t("The whole screen (over the docks too)") : `${c.width ?? 540}${/^\d+$/.test(String(c.width ?? 540)) ? " px" : ""}`,
       schema: [
         {
           ...select("fit", [
             ["width", "Its width, from the top"],
             ["dashboard", "Over the dashboard (beside its docks)"],
+            ["screen", "The whole screen (over the docks too)"],
           ]),
           label: "Size",
         },
-        ...(c.fit === "dashboard"
+        ...(c.fit === "dashboard" || c.fit === "screen"
           ? []
           : [
               grid(
@@ -4347,6 +4348,7 @@ export const alarmRingSpec: EditorSpec = {
               { name: "popup", label: "The pop-up's hash", helper: "#alarm – the Bubble Card pop-up to open", selector: { text: {} } },
             ]
           : []),
+        ...(c.display === "card" ? [{ name: "height", label: "Height", helper: "100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } }] : []),
         {
           ...select("snooze", [
             ["5", "5 minutes"],
@@ -4532,6 +4534,7 @@ export const securitySpec: EditorSpec = {
       ]),
       label: "Layout",
     },
+    { name: "height", label: "Height", helper: "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } },
     grid(
       { name: "labels", label: "Names on the header's buttons", helper: "Off: round icons only (a phone)", selector: { boolean: {} } },
       { ...select("align", [["start", "At the start"], ["end", "At the end"], ["stretch", "Across the whole width"]]), label: "Header's buttons" },
@@ -5196,62 +5199,145 @@ export const nowSpec: EditorSpec = {
   ],
 };
 
+/** The notification card's categories when it names none (cards/notifications DEFAULT_CATEGORIES). */
+const NOTE_CATEGORIES = [
+  { id: "security", name: "Security", icon: "mdi:shield-home-outline" },
+  { id: "devices", name: "Devices", icon: "mdi:devices" },
+  { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" },
+];
+
 export const notificationsSpec: EditorSpec = {
   parts: NOTIFICATIONS_PARTS,
-  defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600 },
-  form: (c) => [
-    { name: "entity", selector: { entity: { filter: { domain: "sensor" } } } },
-    grid(
-      select("place", [
-        ["between", "In the row, after the status chips"],
-        ["block", "A line of its own"],
-        ["overlay", "Over its panel (phones)"],
-        ["list", "A list of every message (an alerts pop-up)"],
-      ]),
-      ...(c.place === "list" ? [] : [{ name: "size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }]),
-    ),
-    ...(c.place === "list"
-      ? [
-          grid({ name: "filters", label: "Filters on top", default: true, selector: { boolean: {} } }, {
-            ...select("icon_tint", [
-              ["category", "By category and level (default)"],
-              ["level", "By level only"],
-              ["none", "None"],
-            ]),
-            label: "Icon colour",
-          }),
-          grid({ ...select("filter_glass", [["", "Control glass (default)"], ...MATERIALS]), label: "Filters material" }, { ...COLOR_FIELD("filter_color"), label: "Filters colour" }),
-          expandable("Categories", [
+  defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600, row_style: "lines", icon_tint: "category" },
+  form: (c, hass) => {
+    const list = c.place === "list";
+    const missing = !!hass && !hass.states[c.entity ?? "sensor.glass_notifications"];
+    return [
+      grid(
+        select("place", [
+          ["between", "In the row, after the status chips"],
+          ["block", "A line of its own"],
+          ["overlay", "Over its panel (phones)"],
+          ["list", "A list of every message (an alerts pop-up)"],
+        ]),
+        ...(list ? [] : [{ name: "size", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }]),
+      ),
+      {
+        custom: "section",
+        key: "sources",
+        title: "Where the alerts come from",
+        secondary: "Automations and your sensors",
+        open: true,
+        schema: [
+          { custom: "hint", text: "Two kinds: messages your automations send (kept in a sensor), and alerts from your sensors below – shown while their condition holds." },
+          { name: "entity", label: "Messages from automations", selector: { entity: { filter: { domain: "sensor" } } } },
+          missing
+            ? { custom: "hint", text: "This sensor does not exist yet: copy packages/glass_notifications.yaml into config/packages and restart Home Assistant. It adds the sensor and the scripts glass_notify and glass_notify_dismiss." }
+            : { custom: "hint", text: "An automation sends one with the action script.glass_notify: id, level, category, title, message, icon, link, important. The same id replaces it." },
+          { custom: "list", list: "alerts" },
+          { name: "snooze", label: "Dismissed alert hidden for", selector: { number: { min: 60, max: 86400, step: 60, mode: "box", unit_of_measurement: "s" } } },
+        ],
+      },
+      {
+        custom: "section",
+        key: "categories",
+        title: "Categories",
+        secondary: "The filters on top and each message's colour",
+        schema: [
+          { custom: "hint", text: "A message or an alert names its category by the id; the list shows a filter for each category it has messages in." },
+          { custom: "list", list: "categories" },
+        ],
+      },
+      ...(list
+        ? [
+            grid({ name: "filters", label: "Filters on top", default: true, selector: { boolean: {} } }, {
+              ...select("icon_tint", [
+                ["category", "By category and level (default)"],
+                ["level", "By level only"],
+                ["none", "None"],
+              ]),
+              label: "Icon colour",
+            }),
             {
-              ...YAML("categories"),
-              helper: "Each a filter: id (what messages send as category), name, icon, color. Default: security, devices, energy",
+              custom: "section",
+              key: "look",
+              schema: [
+                {
+                  ...select("row_style", [
+                    ["lines", "Lines between them (default)"],
+                    ["tiles", "Each a glass tile"],
+                  ]),
+                  label: "Rows",
+                  group: "Rows",
+                },
+                ...(c.row_style === "tiles"
+                  ? [
+                      { ...select("row_glass", [["", "Liquid glass (WebGL, default)"], ...MATERIALS]), label: "Rows material", group: "Rows" },
+                      { ...COLOR_FIELD("row_color"), label: "Rows colour", group: "Rows" },
+                    ]
+                  : []),
+                { ...select("icon_glass", [["", "A tinted circle (default)"], ...MATERIALS]), label: "Icons material", group: "Icons" },
+                { ...COLOR_FIELD("icon_color"), label: "Icons colour", group: "Icons" },
+                { ...select("filter_glass", [["", "Control glass (default)"], ...MATERIALS]), label: "Filters material", group: "Filter" },
+                { ...COLOR_FIELD("filter_color"), label: "Filters colour", group: "Filter" },
+              ],
             },
-          ]),
-        ]
-      : []),
-    { name: "snooze", selector: { number: { min: 60, max: 86400, step: 60, mode: "box", unit_of_measurement: "s" } } },
-    expandable("Advanced", [YAML("styles")]),
-  ],
+          ]
+        : []),
+      expandable("Advanced", [YAML("styles")]),
+    ];
+  },
   lists: [
     {
       name: "alerts",
-      title: "Alerts shown while a condition holds",
-      label: (a) => a.title ?? a.id ?? "Alert",
+      title: "Alerts from your sensors",
+      hint: "Each shows while its sensor is in the state you pick (or above / below a number).",
+      label: (a) => a.title || a.condition?.entity || t("New alert"),
       create: () => ({ id: `alert_${Date.now().toString(36)}`, level: "warning", condition: { entity: "", state: "on" } }),
+      item: (_a, parent) => {
+        const cats = (parent?.categories as { id: string; name?: string }[] | undefined) ?? NOTE_CATEGORIES;
+        return [
+          {
+            type: "grid",
+            name: "condition",
+            schema: [
+              { name: "entity", label: "Sensor", selector: { entity: {} } },
+              { name: "state", label: "When its state is", selector: { state: {} }, context: { filter_entity: "entity" } },
+              { name: "above", label: "Or above", selector: { number: { mode: "box", step: "any" } } },
+              { name: "below", label: "Or below", selector: { number: { mode: "box", step: "any" } } },
+            ],
+          },
+          grid({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          { name: "message", label: "Message", helper: "{state} – the sensor's state", selector: { text: {} } },
+          grid(
+            {
+              ...select("level", [
+                ["info", "Info"],
+                ["warning", "Warning"],
+                ["alert", "Alert"],
+              ]),
+              label: "Level",
+            },
+            {
+              name: "category",
+              label: "Category",
+              selector: { select: { mode: "dropdown", custom_value: true, options: cats.map((x) => ({ value: x.id, label: t(x.name ?? x.id) })) } },
+            },
+          ),
+          grid(POPUP_LINK("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
+          expandable("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...YAML("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }]),
+        ];
+      },
+    },
+    {
+      name: "categories",
+      title: "Categories",
+      label: (x) => t(x.name ?? x.id ?? "Category"),
+      create: () => ({ id: `cat_${Date.now().toString(36)}`, name: "", icon: "mdi:tag-outline" }),
+      initial: () => NOTE_CATEGORIES.map((x) => ({ ...x })),
       item: () => [
-        grid(
-          { name: "id", selector: { text: {} } },
-          select("level", [
-            ["info", "Info"],
-            ["warning", "Warning"],
-            ["alert", "Alert"],
-          ]),
-        ),
-        grid({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        { name: "message", selector: { text: {} } },
-        grid({ name: "category", helper: "Its filter in the list: security, devices, energy…", selector: { text: {} } }, POPUP_LINK("link")),
-        { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } },
-        YAML("condition"),
+        grid({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
+        grid({ name: "icon", selector: { icon: {} } }, COLOR_FIELD("color")),
       ],
     },
   ],

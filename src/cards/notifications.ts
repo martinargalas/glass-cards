@@ -11,6 +11,8 @@ import { makeEditor } from "../editor/editor";
 import { notificationsSpec } from "../editor/specs";
 import { NOTIFICATIONS_PARTS } from "../core/card-parts";
 import { liqPart, materials, type Material } from "../core/materials";
+import { LiquidController } from "../core/liquid";
+import { wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { language } from "../core/settings";
 import { sensorNotes, type Note } from "../core/notes";
@@ -39,6 +41,8 @@ import { sensorNotes, type Note } from "../core/notes";
  *     - { id: security, name: Security, icon: mdi:shield-home-outline }
  *     - { id: devices, name: Devices, icon: mdi:devices }
  *     - { id: energy, name: Energy, icon: mdi:lightning-bolt-outline, color: "#e0a43a" }
+ *   row_style: lines        # list: lines between the rows (default) | tiles – each a glass tile (row_glass, row_color)
+ *   icon_glass: frosted     # list: the round icons' material (default: a tinted circle), icon_color
  *   alerts:
  *     - id: mower_stuck
  *       level: alert        # info / warning / alert
@@ -86,6 +90,13 @@ interface NotificationsConfig extends BaseCardConfig {
   filter_color?: string;
   /** list: the round icons' tint – by category and level (default), by level only, or none */
   icon_tint?: "category" | "level" | "none";
+  /** list: its rows – lines between them (default) or each a glass tile of its own (row_glass / row_color) */
+  row_style?: "lines" | "tiles";
+  row_glass?: Material;
+  row_color?: string;
+  /** list: the round icons' material (default: a circle tinted by the level or category) */
+  icon_glass?: Material;
+  icon_color?: string;
 }
 
 const RANK: Record<string, number> = { alert: 3, warning: 2, info: 1 };
@@ -99,6 +110,14 @@ export const DEFAULT_CATEGORIES: CategoryConfig[] = [
 ];
 const LEVEL_COLOR: Partial<Record<Level, string>> = { warning: "var(--n-warning)", alert: "var(--n-alert)" };
 const SEEN_KEY = "glass-alerts-seen";
+
+/** An alert's condition as the editor leaves it: its emptied fields (a state, a limit cleared) dropped; no sensor – never on. */
+function filled(cond: Condition): Condition {
+  if (Array.isArray(cond) || typeof cond !== "object" || cond === null) return cond;
+  const out = Object.fromEntries(Object.entries(cond).filter(([, v]) => v !== "" && v !== null && v !== undefined));
+  if ("entity" in cond && !out.entity) return { condition: "or", conditions: [] };
+  return out;
+}
 
 
 class GlassNotifications extends GlassElement<NotificationsConfig> {
@@ -130,6 +149,8 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
 
   constructor() {
     super();
+    // parts in WebGL liquid glass (liqPart's .liq): the list's tiles, icons and filters – over the wallpaper
+    new LiquidController(this, ".liq", undefined, undefined, (el) => this.glassUnder(el) ?? wallpaperElement());
     this._open = false;
     this._leaving = [];
     this._filter = "all";
@@ -159,7 +180,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     if (!hass) return [];
     const { kept, snoozed } = sensorNotes(hass.states[this._entity]?.attributes.notes as Note[] | undefined, this._config.place === "list");
     const local: Note[] = (this._config.alerts ?? [])
-      .filter((a) => !snoozed.has(a.id) && evalCondition(a.condition, hass))
+      .filter((a) => !snoozed.has(a.id) && !!a.condition && evalCondition(filled(a.condition), hass))
       .map((a) => {
         // {state}: the condition entity's state, e.g. the error a robot reports
         const ent = (a.condition as { entity?: string } | undefined)?.entity;
@@ -462,6 +483,10 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
       return LEVEL_COLOR[n.level as Level] ?? (t === "category" ? this._category(n.category)?.color : undefined);
     };
     const key = (n: Note) => `${n.id}@${n.time ?? ""}`;
+    // the rows as tiles: each its own glass (WebGL liquid glass unless row_glass names another)
+    const tiles = c.row_style === "tiles";
+    const tile = tiles ? liqPart(c.row_glass, c.row_color) : undefined;
+    const disc = c.icon_glass && c.icon_glass !== "none" ? liqPart(c.icon_glass, c.icon_color) : undefined;
     return html`<div class="frame surface">${c.filters === false
         ? nothing
         : html`<div class="filters" role="tablist">
@@ -478,15 +503,16 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
             )}
           </div>`}
       ${shown.length
-        ? html`<div class="rows">
+        ? html`<div class="rows ${tiles ? "tiles" : ""}">
             ${repeat(shown, key, (n) => {
               const color = tintOf(n);
               const icon = n.icon || this._category(n.category)?.icon || ICON[n.level as Level] || ICON.info;
               return html`<div
-                class="row ${n.level} ${unread(n) ? "unread" : ""} ${n.important ? "important" : ""} ${n.link ? "link" : ""} ${this._leaving.includes(n.id) ? "gone" : ""}"
+                class="row ${tile?.cls ?? ""} ${n.level} ${unread(n) ? "unread" : ""} ${n.important ? "important" : ""} ${n.link ? "link" : ""} ${this._leaving.includes(n.id) ? "gone" : ""}"
+                style=${tile?.style ?? ""}
                 @click=${() => this._go(n)}
               >
-                <span class="disc" style=${color ? `--c:${color}` : ""}><ha-icon class="lvl" .icon=${icon}></ha-icon></span>
+                <span class="disc ${disc ? `mat ${disc.cls}` : ""}" style=${[color ? `--c:${color}` : "", disc?.style ?? ""].filter(Boolean).join(";")}><ha-icon class="lvl" .icon=${icon}></ha-icon></span>
                 <span class="txt">
                   <span class="title">${n.title || n.message}</span>
                   ${n.title && n.message ? html`<span class="msg">${n.message}</span>` : nothing}
@@ -1081,6 +1107,23 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
       :host([list]) .row.gone {
         opacity: 0;
         transform: translateX(24px);
+      }
+      /* tiles: each row a glass tile, a gap between them instead of lines */
+      .rows.tiles {
+        gap: 8px;
+        padding-top: 2px;
+        padding-bottom: 2px;
+      }
+      :host([list]) .rows.tiles .row {
+        position: relative;
+        border-top: none;
+        border-radius: var(--glass-radius, 22px);
+        padding: 10px 10px 10px 10px;
+      }
+      /* a material of its own: the glass behind the icon, the icon in the level's or category's colour */
+      .disc.mat {
+        position: relative;
+        overflow: hidden;
       }
       .disc {
         --c: var(--g-text);

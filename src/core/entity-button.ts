@@ -50,6 +50,8 @@ export const DEFAULT_ACTIVE: Record<string, string[]> = {
   person: ["home"],
   device_tracker: ["home"],
   alarm_control_panel: ["armed_home", "armed_away", "armed_night", "triggered"],
+  // a camera's stream: on while it streams or records (idle / unavailable – off)
+  camera: ["streaming", "recording"],
 };
 
 export const DEFAULT_COLOR: Record<string, string> = { light: "yellow", binary_sensor: "red", lock: "red", alarm_control_panel: "red" };

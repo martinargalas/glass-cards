@@ -2708,7 +2708,11 @@ export class GlassStudio extends LitElement {
         : `rgba(255, 255, 255, ${ga})`
       : `color-mix(in srgb, ${p.bg_color ?? "var(--card-background-color, #fff)"} ${p.bg_opacity ?? 88}%, transparent)`;
     const blur = glassPop ? `${Number(p.background_blur ?? 30) || 0}px` : `${parseFloat(p.bg_blur ?? 10) || 0}px`;
-    const fitBox = glassPop && p.fit === "dashboard" && !phone ? this._popFit(dash) : undefined;
+    // fit: screen – the whole preview, over the dashboard's docks too
+    const screenBox = glassPop && p.fit === "screen" && !phone ? { l: 0, t: dash.scrollTop, w: dash.offsetWidth, h: dash.clientHeight, radius: "0px", pad: undefined as string | undefined } : undefined;
+    // its docks under it: the preview's bottom bar and side docks hidden while it is open
+    this._dash?.toggleAttribute("pv-cover", !!screenBox);
+    const fitBox = screenBox ?? (glassPop && p.fit === "dashboard" && !phone ? this._popFit(dash) : undefined);
     const r = glassPop ? px(p.radius, fitBox?.radius ?? "30px") : (p.border_radius ?? "32px");
     const place = fitBox
       ? `left:${fitBox.l}px;top:${fitBox.t}px;width:${fitBox.w}px;height:${fitBox.h}px;padding:${fitBox.pad ?? "18px"};border-radius:${r};`
@@ -2719,7 +2723,7 @@ export class GlassStudio extends LitElement {
       `border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${glassPop ? (this._sbDark() ? "#fff" : "#1c1c1e") : "var(--primary-text-color)"}`;
     const content = this._popContent(card);
     // a glass-popup: built as it opens on the dashboard (its column, its levels of glass – cards/popup popupBody)
-    const fit = glassPop && p.fit === "dashboard" && !phone ? this._popFit(dash) : undefined;
+    const fit = fitBox;
     const built = glassPop ? popupBody((hasPages(p) ? { ...p, cards: content } : p) as any, this._cardHass, { mode: preview.mode as any, fill: !!fit, reuse: this._popEls }) : undefined;
     const els = built?.els ?? buildChildren(content as any, this._cardHass, { nested: false, glass: "frosted", mode: preview.mode as any, reuse: this._popEls });
     if (built) {
@@ -2899,6 +2903,7 @@ export class GlassStudio extends LitElement {
     this._popAt = undefined;
     this._popEls = [];
     this._dash?.style.removeProperty("--glass-grips");
+    this._dash?.removeAttribute("pv-cover");
     (this._dash as any)?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((n: Element) => n.remove());
   }
 

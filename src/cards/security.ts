@@ -35,6 +35,7 @@ import "./status-bar";
  *   sensor_items: list           # list (default) | pills
  *   layout: card                 # card (default) | header – only the mode buttons, for a pop-up header
  *                                #   | keypad – only the state and the keypad, for a pop-up of its own
+ *   height: 100%                 # keypad – fill what it is in (a pop-up of fit: dashboard)
  *   keypad_popup: "#alarm-keypad"   # header: the keypad in that pop-up instead of over the screen
  *
  * For the warning that pops up when someone comes in, put it in a Bubble Card pop-up that
@@ -69,6 +70,8 @@ interface SecurityConfig extends BaseCardConfig {
   /** card – the whole panel (default); header – only the mode buttons, for a pop-up's header;
    *  keypad – only the state and the keypad, for a pop-up of its own */
   layout?: "card" | "header" | "keypad";
+  /** layout keypad – its height: 100% fills what it's in (a pop-up's whole window, fit: dashboard), the keypad in its middle */
+  height?: string;
   /** open the keypad in this Bubble Card pop-up (its #hash) instead of over the screen – a pop-up
    *  with a glass-security card in it (layout: keypad) */
   keypad_popup?: string;
@@ -1033,7 +1036,8 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     if (st && c.layout === "header") return this._header(st);
     if (st && c.layout === "keypad") {
       const meta = STATE[st.state] ?? STATE.disarmed;
-      return html`<div class="frame surface keypad-only tone-${meta.tone} state-${st.state}">
+      const fill = String(c.height ?? "").trim() === "100%";
+      return html`<div class="frame surface keypad-only ${fill ? "fill" : ""} tone-${meta.tone} state-${st.state}">
         <div class="head">
           ${this._ring(meta.tone, meta.icon)}
           <div class="txt">
@@ -1418,6 +1422,15 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         flex-direction: column;
         align-items: center;
         gap: 14px;
+      }
+      /* height: 100% – the whole cell (a pop-up's window): the keypad in the room under the state */
+      .frame.fill {
+        height: 100%;
+        box-sizing: border-box;
+      }
+      .frame.fill .keypad {
+        flex: 1;
+        justify-content: center;
       }
       .code {
         height: 22px;

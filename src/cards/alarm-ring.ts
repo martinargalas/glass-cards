@@ -24,6 +24,7 @@ import { inEditor, layerFor } from "../core/overlay";
  *                           #   popup – opens a Bubble Card pop-up (`popup`), with this card in it
  *                           #   set to `display: card`; card – right here, in the card itself
  *   popup: "#alarm"         # display: popup – the pop-up's hash
+ *   height: 100%            # display: card – fill what it is in (a pop-up of fit: dashboard)
  *   style: photo            # simple: the time and the buttons on glass; photo (default): a morning
  *                           #   photo, the time and the buttons on liquid glass over it
  *   image: /local/morning.jpg  # style photo – a photo of your own
@@ -45,6 +46,8 @@ interface RingConfig extends BaseCardConfig {
   popup?: string;
   /** internal: older name of display: card */
   inline?: boolean;
+  /** display: card – its height: 100% fills what it's in (a pop-up's whole window, fit: dashboard) */
+  height?: string;
   /** photo (default): a morning photo under liquid glass; simple: the time and the buttons on the card's glass */
   style?: "simple" | "photo";
   /** style photo – a photo of your own (default the cards' morning photo) */
@@ -250,6 +253,11 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
     return !!this.preview || this._inEditor;
   }
 
+  /** in the preview's bar of Glass Studio (the bottom dock's row) */
+  private _inBar() {
+    return !!(this.parentNode as Element | null)?.classList?.contains("pv-bar");
+  }
+
   override connectedCallback() {
     super.connectedCallback();
     this._ro.observe(this);
@@ -277,7 +285,9 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
     super.willUpdate(changed);
     this.toggleAttribute("overlay", !!this._config?.overlay);
     this.toggleAttribute("inline", !!this._config?.inline);
-    this.toggleAttribute("editing", this._editing && !this._config?.inline);
+    // Studio's preview bar (beside the bottom dock): nothing – it's invisible on the dashboard, picked in the tree
+    this.toggleAttribute("editing", this._editing && !this._config?.inline && !this._inBar());
+    this.toggleAttribute("fill", !!this._config?.inline && String(this._config?.height ?? "").trim() === "100%");
   }
 
   /* ---------- stop / snooze ---------- */
@@ -400,9 +410,9 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
   override render() {
     const c = this._config;
     if (!c) return nothing;
-    if (!c.inline) return this._editing ? this._placeholder() : nothing;
+    if (!c.inline) return this._editing && !this._inBar() ? this._placeholder() : nothing;
     const list = this._ringing();
-    const sample = c.preview || this._sample || (!c.overlay && document.documentElement.hasAttribute("glass-ring-sample"));
+    const sample = c.preview || this._sample || this._editing || (!c.overlay && document.documentElement.hasAttribute("glass-ring-sample"));
     const r = list[0] ?? (sample ? ({ h: managedHelpers(1), name: tr("Alarm"), sample: true } as Ringing) : undefined);
     if (!r) return nothing;
     const photo = c.style !== "simple";
@@ -463,6 +473,17 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
       }
       :host(:not([inline]):not([editing])) {
         display: none;
+      }
+      /* height: 100% – the whole cell (a pop-up's window): the photo fills it, the alarm in its middle */
+      :host([fill]) {
+        height: 100%;
+      }
+      :host([fill]) .frame.frame {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        min-height: 0;
       }
       .placeholder {
         display: flex;

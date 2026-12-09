@@ -80,8 +80,8 @@ interface PopupConfig extends BaseCardConfig {
   close_outside?: boolean;
   auto_close?: number;
   /** dashboard: over a glass dashboard's own box on a tablet or a computer (beside its docks, within its
-   *  edges) instead of `width` and `top`; a phone's is the whole screen either way */
-  fit?: "width" | "dashboard";
+   *  edges) instead of `width` and `top`; screen: the whole screen, over its docks too; a phone's is the whole screen either way */
+  fit?: "width" | "dashboard" | "screen";
   /* its column, as a sidebar's (core/card-sidebar columnStyle) */
   /** between its cards, px (14) */
   gap?: number;
@@ -262,7 +262,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
     if (!c?.pages?.[i] || !this._sheet?.open || !this._box) return;
     if (i === this._page) return;
     this._page = i;
-    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: c.fit === "dashboard" && !!this._overlay() });
+    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && !!this._overlay() });
     this._box.replaceChildren(...box.childNodes);
     this._els = els;
     if (!reducedMotion()) this._box.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
@@ -295,7 +295,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const within = this._overlay();
     // pages: the one its address names (the first otherwise)
     this._page = at > 0 ? at : 0;
-    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: c.fit === "dashboard" && !!within });
+    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && !!within });
     this._els = els;
     this._box = box;
     this._sheet = openSheet({
@@ -319,6 +319,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       // in a glass dashboard's overlay: drawn there, under its docks and beside its side docks
       within,
       fit: c.fit === "dashboard",
+      cover: c.fit === "screen",
       host: this,
       dark: this.nightNow(),
       render: () => html`${box}`,
