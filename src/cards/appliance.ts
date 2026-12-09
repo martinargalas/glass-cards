@@ -154,7 +154,7 @@ const APPLIANCE_ONLY = [
   "view", "home_connect", "la_marzocco", "shot_time", "kind", "charging", "machine", "power", "completion", "stages", "start", "pause", "resume",
   "stop", "nudge", "select", "select_group", "picked_first", "room_names", "run_states", "pause_states", "done_states", "run_above", "active_color",
   "picked_glass", "picked_color", "fill_color", "fill_style", "fill_strength", "icon_on_glass", "icon_background", "tray_glass", "tray_color",
-  "buttons_glass", "buttons_color", "current_glass", "current_color", "fonts", "icons",
+  "buttons_glass", "buttons_color", "current_glass", "current_color", "chip_glass", "chip_color", "fonts", "icons",
   // a machine's slots and its panel's extras
   "air_quality", "filter", "brewing", "ready_at", "temperature", "target", "shot", "door", "alerts", "counters", "pills", "charts", "meters", "switches", "selects", "numbers", "buttons", "footer",
 ];

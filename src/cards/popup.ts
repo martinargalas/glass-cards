@@ -66,6 +66,8 @@ interface PopupConfig extends BaseCardConfig {
   width?: number | string;
   top?: number | string;
   radius?: number;
+  /** its cards' corners: concentric (its corners less the room around them) or px; empty: the cards' own */
+  card_radius?: "concentric" | number | string;
   header?: boolean;
   close_button?: boolean;
   header_sticky?: boolean;
@@ -306,6 +308,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       width: len(c.width),
       top: len(c.top),
       radius: len(c.radius),
+      cardRadius: c.card_radius === "concentric" ? "concentric" : len(c.card_radius as number | string | undefined),
       glass: c.glass,
       tint: c.glass_tint,
       opacity: c.background_opacity,

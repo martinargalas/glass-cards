@@ -56,6 +56,9 @@ export interface SheetOptions {
   width?: string;
   inset?: string;
   radius?: string;
+  /** a pop-up's cards' corners: "concentric" (its own corners less the room around them) or a CSS
+   *  length; empty: each card's own (--glass-radius / --glass-radius-large as the dashboard has them) */
+  cardRadius?: string;
   /** auto: as tall as its content, at `position` (top | center | bottom); default the whole height */
   height?: "full" | "auto";
   position?: "top" | "center" | "bottom";
@@ -291,7 +294,8 @@ export class GlassSheet extends LitElement {
     const side = !!o.side && !phone && !pop;
     const full = side && narrow && o.phoneMode === "full";
     const auto = side && !full && o.height === "auto";
-    const geo = [o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
+    const cardR = o.cardRadius === "concentric" ? "max(12px, calc(var(--sb-r, var(--glass-area-radius, 30px)) - var(--pop-pad, 18px)))" : o.cardRadius;
+    const geo = [o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
     const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
     const head = (side || pop) && o.header !== false ? html`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span></span>${close}</div>` : nothing;
     const sticky = o.headerSticky !== false;

@@ -4,6 +4,7 @@ import { createCard, registerCard } from "../core/registry";
 import { adoptShadowCss } from "../core/container";
 import { SIDEBAR_PARTS, glassMaterial, setColumnStyle, tintRgb } from "../core/card-sidebar";
 import { materials, matTint } from "../core/materials";
+import { cssColor } from "../core/colors";
 import { resolveGlass } from "../core/settings";
 import type { GlassMode } from "../core/types";
 import { fetchHistory, resample } from "../core/history";
@@ -329,7 +330,7 @@ class GlassDevicePanel extends LitElement {
     const f = (v: number | undefined) => (v === undefined ? "–" : `${v.toLocaleString(locale(), { maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 })}${unit ? ` ${unit}` : ""}`);
     const gid = `g${x.entity.replace(/\W/g, "")}`;
     const last = pts[pts.length - 1];
-    return html`<section class="chart ${this._tm.cls}" style=${`${x.color ? `--line:${x.color};` : ""}${this._tm.style}`}>
+    return html`<section class="chart ${this._tm.cls}" style=${`${x.color ? `--line:${cssColor(x.color)};` : ""}${this._tm.style}`}>
       <div class="ch">
         <span class="cn">${x.icon ? html`<ha-icon .icon=${x.icon}></ha-icon>` : nothing}${this._name(x)}</span>
         <span class="cv">${this._fmt(x.entity)}</span>

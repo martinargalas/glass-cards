@@ -2083,6 +2083,20 @@ export const radarSpec: EditorSpec = {
         { name: "title", selector: { text: {} } },
         grid({ name: "satellite", selector: { boolean: {} } }, { name: "radar", selector: { boolean: {} } }),
         grid({ name: "labels", selector: { boolean: {} } }, { name: "borders", label: "Country borders", selector: { boolean: {} } }),
+        {
+          ...select("radar_color", [
+            ["2", "Universal blue"],
+            ["1", "Original"],
+            ["0", "Black and white"],
+            ["3", "TITAN"],
+            ["4", "The Weather Channel"],
+            ["5", "Meteored"],
+            ["6", "NEXRAD"],
+            ["7", "Rainbow"],
+            ["8", "Dark Sky"],
+          ]),
+          label: "Radar colours (RainViewer)",
+        },
       ],
     },
     {
@@ -2571,6 +2585,15 @@ export const popupSpec: EditorSpec = {
               ]),
         ),
         ...part("Cards and groups", { ...GLASS_FIELD, name: "tile_glass", helper: "The cards in it. Empty: each card as it is" }, TINT_FIELD("tile_tint", "Glass color")),
+        ...part("Cards and groups", {
+          ...select("card_radius", [
+            ["", "Each card's own"],
+            ["concentric", "Concentric with the window"],
+            ...[12, 16, 20, 24, 28, 34].map((n) => [String(n), `${n} px`] as [string, string]),
+          ]),
+          label: "Cards' corners",
+          helper: "Concentric: the window's corners less the room around the cards",
+        }),
         ...part("Buttons and chips", { ...CONTROL_GLASS_FIELD, helper: "Buttons, choices, values, switches and − / + of its cards. Empty: as they are" }, TINT_FIELD("control_tint", "Glass color")),
       ],
     },
@@ -2958,6 +2981,10 @@ export const applianceSpec: EditorSpec = {
         ...part("Drawer", ICON_FIELD("buttons", "Button icons (lit = active)", true)),
         ...part("Text", TEXT_FIELD("name", "Name (picked bar = active)", true), TEXT_FIELD("state", "State (picked bar = active)", true)),
         ...part("Battery", TEXT_FIELD("battery", "Battery text"), ICON_FIELD("battery", "Battery icon")),
+        // the sidebar of a coffee machine / dishwasher: its capsules (drinks, programs, options)
+        ...(machine || kind === "coffee" || kind === "dishwasher"
+          ? part("Sidebar", grid({ ...select("chip_glass", [["", "Default"], ...MATERIALS]), label: "Capsules material" }, { ...COLOR_FIELD("chip_color"), label: "Capsules colour" }))
+          : []),
       ],
     },
     {

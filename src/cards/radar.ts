@@ -63,7 +63,7 @@ interface RadarConfig extends BaseCardConfig {
   satellite_delay?: number;
   radar?: boolean;
   radar_opacity?: number;
-  radar_color?: number;
+  radar_color?: number | string;
   labels?: boolean;
   /** Country borders on the drawn maps (rain / clouds). */
   borders?: boolean;
@@ -773,7 +773,7 @@ class GlassRadar extends GlassElement<RadarConfig> {
     // light map by day, dark at night – like the room cards (the satellite picture is always dark)
     this.toggleAttribute("light", !dark && this._style !== "satellite");
     const rz = Math.min(z, 7); // RainViewer's free tiles stop at zoom 7
-    const color = c.radar_color ?? 2;
+    const color = Number(c.radar_color ?? 2) || 0;
     const esri = (service: string) => (x: number, y: number, zz: number) => `https://server.arcgisonline.com/ArcGIS/rest/services/${service}/MapServer/tile/${zz}/${y}/${x}`;
     const carto = (layer: string) => (x: number, y: number, zz: number) => `https://basemaps.cartocdn.com/${layer}/${zz}/${x}/${y}.png`;
     const mp = c.map_provider ?? "esri";

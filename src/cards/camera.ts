@@ -1643,6 +1643,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
       /* no glass of its own: the list and the picture side by side reach its edges (as the cards beside it) */
       :host([glass="none"]) .frame.side {
         padding: 0;
+        /* …so they round as the cards do (concentric with what holds them, not inset in a frame) */
+        --cam-r: var(--g-radius);
       }
       .side {
         display: grid;
@@ -1858,9 +1860,11 @@ class GlassCamera extends GlassElement<CameraConfig> {
         cursor: pointer;
         white-space: nowrap;
       }
+      /* the one picked: the dashboard's accent (else Home Assistant's), as the alerts' filters */
       .sev button.on {
         opacity: 1;
-        background: color-mix(in srgb, currentColor 18%, transparent);
+        color: #fff;
+        background: var(--glass-accent, var(--accent-color, #0a84ff));
       }
       .stage > .live,
       .stage > .live[style*="contents"] > *,

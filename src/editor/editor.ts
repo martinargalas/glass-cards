@@ -914,11 +914,14 @@ function autoNames(schema: Schema[], out = new Set<string>()): Set<string> {
   return out;
 }
 
+/** colour fields of a text or an icon (not a material's tint) */
+const TEXT_COLORS = new Set(["icon_color", "label_color", "message_color", "text_color", "name_color"]);
 /** HA's colour selectors → the glass colour field: the named colours plus any RGB (editor/color-field). */
 function colorSchema(schema: Schema[]): Schema[] {
   return schema.map((x) => {
     const sel = x.selector as Record<string, any> | undefined;
-    if (sel?.ui_color) return { ...x, selector: { glass_color: {} } };
+    // a text's or an icon's colour also offers "by the background" (auto, core/colors)
+    if (sel?.ui_color) return { ...x, selector: { glass_color: sel.ui_color.auto || TEXT_COLORS.has(String(x.name)) ? { auto: true } : {} } };
     if (sel?.color_rgb) return { ...x, selector: { glass_color: { rgb: true } } };
     return Array.isArray(x.schema) ? { ...x, schema: colorSchema(x.schema) } : x;
   });
@@ -3940,7 +3943,7 @@ export function TEXT_FIELD(part: string, title: string, active = false, size = t
     type: "grid",
     name,
     schema: [
-      { ...COLOR_FIELD("color"), label: on ? "Active colour" : "Colour" },
+      { ...TEXT_COLOR, label: on ? "Active colour" : "Colour" },
       ...(size ? [{ name: "size", label: on ? "Active size" : "Size", selector: { number: { min: 6, max: 120, mode: "box", unit_of_measurement: "px" } } }] : []),
       { name: "weight", label: on ? "Active weight" : "Weight", selector: { select: { mode: "dropdown", options: WEIGHTS.map(([v, l]) => opt(v, l)) } } },
     ],
@@ -3959,7 +3962,7 @@ export function ICON_FIELD(part: string, title: string, active = false): Schema 
     type: "grid",
     name,
     schema: [
-      { ...COLOR_FIELD("color"), label: on ? "Active colour" : "Colour" },
+      { ...TEXT_COLOR, label: on ? "Active colour" : "Colour" },
       { name: "size", label: on ? "Active size" : "Size", selector: { number: { min: 8, max: 96, mode: "box", unit_of_measurement: "px" } } },
     ],
   });
@@ -3996,6 +3999,8 @@ export const TINT_FIELD = (name: string, title: string): Schema => ({
 });
 
 export const COLOR_FIELD = (name = "color"): Schema => ({ name, selector: { ui_color: { include_none: true } } });
+/** a text's / an icon's colour: also "by the background" (auto) */
+const TEXT_COLOR: Schema = { name: "color", selector: { ui_color: { include_none: true, auto: true } } };
 
 export const ANIMATION_FIELD: Schema = {
   name: "animation",

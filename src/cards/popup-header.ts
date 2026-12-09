@@ -520,6 +520,10 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         flex: 1;
         min-width: 0;
       }
+      /* a card inside (e.g. the alarm's buttons, aligned to the end): as far from the bar's end as the search field */
+      .mid > :not(.act):not(.spacer):not(.search):last-child {
+        margin-right: 10px;
+      }
       /* buttons: the dark liquid glass of the period bar's controls, concentric with the bar */
       .act {
         flex: none;

@@ -36,7 +36,6 @@ views:
                         icon: mdi:radiator
                         view_layout:
                           height: auto
-                          margin: 0 3.67px
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -46,7 +45,6 @@ views:
                           grow: 1
                           shrink: 1
                           basis: 0px
-                          margin: 0 3.67px
                         cards:
                           - type: custom:glass-appliance
                             entity: climate.heat_pump_heating
@@ -156,7 +154,6 @@ views:
                         icon: mdi:radiator
                         view_layout:
                           height: auto
-                          margin: 0 3.67px
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -168,7 +165,6 @@ views:
                           grow: 1
                           shrink: 1
                           basis: 0px
-                          margin: 0 3.67px
                         cards:
                           - type: custom:glass-schedule
                             view_layout:
@@ -191,7 +187,6 @@ views:
                         icon: mdi:radiator
                         view_layout:
                           height: auto
-                          margin: 0 3.67px
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -203,7 +198,6 @@ views:
                           grow: 1
                           shrink: 1
                           basis: 0px
-                          margin: 0 3.67px
                         cards:
                           - type: custom:glass-air-quality
                             entity: sensor.air_quality_index_air_quality_index
@@ -1063,6 +1057,7 @@ views:
         cards:
           - type: custom:glass-popup
             hash: "#alerts"
+            card_radius: concentric
             width: 1080px
             auto_close: 120
             icon: mdi:bell-outline
@@ -1480,6 +1475,7 @@ views:
         cards:
           - type: custom:glass-popup
             hash: "#security"
+            card_radius: concentric
             width: 1280px
             auto_close: 60
             icon: mdi:cctv
@@ -1842,8 +1838,10 @@ views:
         cards:
           - type: custom:glass-popup
             hash: "#energy-overview"
+            card_radius: concentric
             fit: dashboard
-            background_blur: 40
+            background_opacity: 0
+            background_blur: 90
             width: 1280px
             auto_close: 60
             icon: mdi:lightning-bolt-circle
@@ -2313,8 +2311,6 @@ views:
                               scale: 0.3
                               unit: USD
                               precision: 2
-                styles:
-                  --glass-home-day: rgba(253, 251, 247, 0.94)
             dock:
               group: energy-overview
               periods:

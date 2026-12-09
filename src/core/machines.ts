@@ -165,9 +165,17 @@ export function machineOf(hass: HomeAssistant | undefined, cfg: MachineConfig): 
   return undefined;
 }
 
+/** the appliance's look of its sidebar panel's own parts (capsules, switches): handed to the panel */
+const PANEL_LOOK = ["chip_glass", "chip_color", "toggle_glass", "toggle_color"];
+function panelLook(c: object): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const k of PANEL_LOOK) if ((c as Record<string, unknown>)[k] !== undefined) out[k] = (c as Record<string, unknown>)[k];
+  return out;
+}
+
 function laMarzocco(hass: HomeAssistant | undefined, c: MachineConfig): Machine {
   const m = espresso(hass, c.la_marzocco!);
-  return espressoMachine(m, c, { type: "custom:glass-espresso-panel", la_marzocco: c.la_marzocco, ...(c.shot_time ? { shot_time: c.shot_time } : {}) });
+  return espressoMachine(m, c, { type: "custom:glass-espresso-panel", la_marzocco: c.la_marzocco, ...(c.shot_time ? { shot_time: c.shot_time } : {}), ...panelLook(c) });
 }
 
 /** a coffee machine of any integration: its switch, and what it has of the rest */
@@ -254,7 +262,7 @@ function homeConnectMachine(hass: HomeAssistant | undefined, c: MachineConfig): 
     // steam round a coffee machine while it makes one; nothing round a dishwasher
     effect: coffee ? "steam" : "none",
     toggle: false,
-    panel: { type: "custom:glass-program-panel", home_connect: c.home_connect },
+    panel: { type: "custom:glass-program-panel", home_connect: c.home_connect, ...panelLook(c) },
     watch: [hc.state, hc.progress, hc.finish, hc.door, hc.selected, hc.active, hc.remote, ...hc.alerts],
     view(hass, o) {
       const st = hass.states[hc.state];
@@ -382,7 +390,7 @@ function sidebarBase(m: Machine, c: Record<string, unknown>): BaseCardConfig {
   if (c.sidebar === "lists") {
     const out: Record<string, unknown> = { type: "custom:glass-device-panel" };
     const prog = ((c.programs as { home_connect?: string }[] | undefined) ?? [])[0];
-    if (prog?.home_connect) out.card = { type: "custom:glass-program-panel", home_connect: prog.home_connect };
+    if (prog?.home_connect) out.card = { type: "custom:glass-program-panel", home_connect: prog.home_connect, ...panelLook(c) };
     for (const k of SIDEBAR_LISTS) if (((c[k] as unknown[] | undefined) ?? []).length) out[k] = c[k];
     return out as BaseCardConfig;
   }

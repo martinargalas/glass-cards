@@ -46,8 +46,9 @@ export const matTint = (color?: string, percent = 55) => (color ? `--mat-tint:${
  * tints it).
  */
 export function liqPart(m: Material | undefined, color?: string): { cls: string; style: string } {
-  if (!m || m === "liquid-gl") return { cls: "liq", style: "" };
-  if (m === "dark-liquid-gl") return { cls: "liq ldark", style: "" };
+  // picked as WebGL glass with a colour: the glass takes it as its tint (core/liquid reads --mat-tint)
+  if (!m || m === "liquid-gl") return { cls: "liq", style: m ? matTint(color) : "" };
+  if (m === "dark-liquid-gl") return { cls: "liq ldark", style: matTint(color) };
   return { cls: `own mat-${m}`, style: matTint(color) };
 }
 

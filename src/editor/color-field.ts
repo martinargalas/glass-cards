@@ -30,7 +30,7 @@ class GlassColorSelector extends LitElement {
     _open: { state: true },
   };
   declare hass?: unknown;
-  declare selector?: { glass_color?: { rgb?: boolean } };
+  declare selector?: { glass_color?: { rgb?: boolean; auto?: boolean } };
   declare value?: string | number[];
   declare label?: string;
   declare helper?: string;
@@ -55,7 +55,8 @@ class GlassColorSelector extends LitElement {
       const name = PRESETS.find((n) => NAMED_COLORS[n]?.toLowerCase() === hex);
       return { css: hex, hex, name };
     }
-    if (v === "primary" || v === "accent") return { css: `var(--${v}-color)`, name: v };
+    if (v === "auto") return { css: AUTO_SW, name: v };
+    if (v === "primary" || v === "accent") return { css: swatch(v), name: v };
     if (NAMED_COLORS[v]) return { css: NAMED_COLORS[v], hex: NAMED_COLORS[v], name: v };
     return { css: v, hex: /^#[0-9a-f]{6}$/i.test(v) ? v : undefined };
   }
@@ -86,11 +87,14 @@ class GlassColorSelector extends LitElement {
         ? html`<div class="pop">
             <div class="grid">
               <button class="sw empty ${cur.css ? "" : "on"}" title=${t("Default")} @click=${() => this._set(undefined)}></button>
+              ${this.selector?.glass_color?.auto && !this._rgb
+                ? html`<button class="sw ${cur.name === "auto" ? "on" : ""}" title=${t("By the background")} style="background:${AUTO_SW}" @click=${() => this._set("auto")}></button>`
+                : nothing}
               ${presets.map(
                 (n) => html`<button
                   class="sw ${cur.name === n ? "on" : ""}"
                   title=${t(colorName(n))}
-                  style="background:${n === "primary" || n === "accent" ? `var(--${n}-color)` : NAMED_COLORS[n]}"
+                  style="background:${swatch(n)}"
                   @click=${() => this._set(n)}
                 ></button>`,
               )}
@@ -241,8 +245,14 @@ class GlassColorSelector extends LitElement {
   `;
 }
 
+/** "by the background": half dark, half light */
+const AUTO_SW = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)";
+/** a preset's swatch: the accent as the glass dashboard has it (its dock's), else Home Assistant's */
+const swatch = (n: string) => (n === "accent" ? "var(--glass-accent, var(--accent-color))" : n === "primary" ? "var(--primary-color)" : NAMED_COLORS[n]);
+
 /** A preset's name as the editor shows it. */
 function colorName(n: string): string {
+  if (n === "auto") return "By the background";
   return n.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 }
 

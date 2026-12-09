@@ -176,6 +176,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `close_outside` | boolean | A tap beside it closes it (default `true`) |
 | `auto_close` | number | Closes after this many seconds untouched |
 | `radius` | number | Its top corners, px (`30`) |
+| `card_radius` | `concentric` \| number | Its cards' corners: `concentric` – the window's corners less the room around the cards; a number – px. Empty: each card's own (the dashboard's `--glass-radius` / `--glass-radius-large`) |
 | `pages` | list | Its pages in one window: `{ name, hash?, auto_close?, cards }` – `cards` stay on top of each, the page's own below |
 | `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods`, `popups` or `buttons` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
 | `periods` | list | `bottom_menu: periods`: the kinds, of `day`, `week`, `month`, `year` (all four) |

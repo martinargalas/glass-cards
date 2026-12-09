@@ -30,6 +30,7 @@ export const BLIND_PARTS: PartDef[] = [
   text("slats", ".bar.thin .blabel, .bval", "Slats text", "Bars"),
   icon("glyph", ".bicon", "Bar glyphs", "Bars"),
   glyph("icon", ".btn svg.glyph", "Icon", "Icon", ".bar.lbar.on .btn svg.glyph"),
+  icon("gate", ".btn .gicon", "Gate icon", "Icon", ".bar.lbar.on .btn .gicon"),
   icon("positions", ".mode ha-icon", "Position button icons", "Quick choices"),
   glyph("tilts", ".round.side svg.glyph", "Tilt button icons", "Quick choices", ".round.side.cur svg.glyph"),
   icon("pause", ".round.pause ha-icon", "Pause icon", "Pause button"),
@@ -60,15 +61,17 @@ export const THERMOSTAT_PARTS: PartDef[] = [
   text("name", ".name, .dname", "Name", "Text"),
   text("label", ".dlabel", "Under the name", "Text"),
   text("value", ".val, .val small", "Temperature", "Text"),
-  text("hilo", ".hilo", "Min / max", "Text"),
+  text("hilo", ".hilo, .rmm span", "Min / max", "Text"),
+  text("gap", ".rgap", "Next to the − / + buttons", "Text"),
   text("inline", ".ival, .ival small", "Value on the name's line", "Text"),
   text("setpoint", ".sp", "Setpoint", "− / + buttons"),
-  text("number", ".sbig, .dbig", "Big number", "Number"),
-  text("unit", ".dbig sup, .sbig .deg", "Unit (°C)", "Number"),
+  text("number", ".sbig, .dbig, .rbig", "Big number", "Number"),
+  text("unit", ".dbig sup, .sbig .deg, .rbig .deg, .rbig .runit", "Unit (°C)", "Number"),
   text("dial_now", ".dnow", "Under the number", "Text"),
   icon("icon", BTN_ICON, "Icon", "Icon", on(".frame.on")),
   icon("steps", ".set ha-icon", "− / + icons", "− / + buttons"),
   icon("arrows", ".sbtn ha-icon", "▲ / ▼ icons", "▲ / ▼ buttons"),
+  icon("hilo", ".rmm ha-icon", "Min / max arrows", "Text"),
   text("modes", ".dmode span", "Mode names", "Mode buttons", ".dmode.cur span"),
   icon("mode_icons", ".dmode ha-icon", "Mode icons", "Mode buttons", ".dmode.cur ha-icon"),
 ];
@@ -103,7 +106,18 @@ export const STATUS_PARTS: PartDef[] = [
   text("figure_name", ".fname", "Figure name", "Text"),
   text("figure", ".fval", "Figure value", "Text"),
   text("figure_sub", ".fsub", "Figure note", "Text"),
+  text("tile_name", ".khead span", "Tile name", "Tiles"),
+  text("tile_value", ".kval", "Tile value", "Tiles"),
+  text("tile_sub", ".ksub", "Under the value", "Tiles"),
+  icon("tile", ".khead ha-icon", "Tile icons", "Tiles"),
+  text("ring_value", ".rval", "Ring value", "Rings"),
+  text("ring_name", ".rname", "Ring name", "Rings"),
+  text("bar_name", ".bname", "Bar name", "Bars"),
+  text("bar_value", ".bval", "Bar value", "Bars"),
+  text("bar_sub", ".bsub", "Under the bar value", "Bars"),
+  icon("bar", ".bname ha-icon", "Bar icons", "Bars"),
   always(text("menu", ".menu button", "Menu text", "Text", ".menu button.cur")),
+  icon("chevron", ".chev ha-icon", "Menu arrow", "Icons"),
   icon("chip", ".chip ha-icon", "Chip icons", "Icons", ".chip.active ha-icon"),
   icon("icon", ".ico ha-icon", "Pill icons", "Icons", ".ico.on ha-icon, .ico.active ha-icon"),
   icon("row", ".row ha-icon", "Row icons", "Icons", ".row.lit ha-icon"),
@@ -133,6 +147,7 @@ export const AUTOMATION_PARTS: PartDef[] = [
   text("pause", ".pbtn, .ptime", "Pause", "Text"),
   always(text("menu", ".pmenu button", "Menu text", "Text", ".pmenu button.cur")),
   text("sky", ".skytext, .skytext .v2, .dec", "Sun", "Text"),
+  text("compass", ".sky text", "Compass letters", "Text"),
   text("head", ".head", "Column heads", "Text", ".head.cur"),
   text("level", ".lvl, .dash", "Values in the grid", "Text"),
   icon("label", ".lbl ha-icon, .head ha-icon", "Label icons", "Icons"),
@@ -140,7 +155,11 @@ export const AUTOMATION_PARTS: PartDef[] = [
   icon("pause", ".pbtn ha-icon, .pmenu ha-icon", "Pause icons", "Icons"),
 ];
 
-export const DOCK_PARTS: PartDef[] = [icon("icon", ".btn ha-icon", "Icons", "Icons", ".btn.on ha-icon")];
+export const DOCK_PARTS: PartDef[] = [
+  icon("icon", ".btn ha-icon", "Icons", "Icons", ".btn.on ha-icon"),
+  text("name", ".btn .name", "Names", "Text", ".btn.on .name"),
+  text("badge", ".badge", "Badge", "Text"),
+];
 
 export const NOW_PARTS: PartDef[] = [
   text("title", ".title", "Title", "Text"),
@@ -160,6 +179,7 @@ export const NOTIFICATIONS_PARTS: PartDef[] = [
   icon("level", ".lvl", "Level icons", "Icons"),
   icon("close", ".x ha-icon", "Close icon", "Icons"),
 ].map(always);
+NOTIFICATIONS_PARTS.push(text("chips", ".chip", "Filter chips", "Filter", ".chip.on"));
 
 export const PEOPLE_PARTS: PartDef[] = [
   text("name", ".name", "Name", "Text"),
@@ -207,16 +227,16 @@ export const CALENDAR_VIEW_PARTS: PartDef[] = [
 export const CLOCK_WEATHER_PARTS: PartDef[] = [
   text("time", ".time, .ampm", "Time", "Clock"),
   text("date", ".date", "Date under the time", "Clock"),
-  text("temperature", ".temp, .c-temp", "Temperature", "Text"),
-  text("condition", ".cond, .c-cond, .forecast-text", "Condition", "Text"),
+  text("temperature", ".temp, .c-temp, .w-now", "Temperature", "Text"),
+  text("condition", ".cond, .c-cond, .forecast-text, .w-cap", "Condition", "Text"),
   text("details", ".details span, .details small", "Details (humidity, wind…)", "Details"),
   text("forecast_time", ".when", "Forecast time", "Forecast"),
   text("forecast", ".forecast-cols .t, .forecast .t", "Forecast temperature", "Forecast"),
-  text("hilo", ".hilo", "Min / max", "Text"),
+  text("hilo", ".hilo, .w-low", "Min / max", "Text"),
   text("precip", ".precip, .rain", "Precipitation", "Text"),
   icon("weather", ".big-icon ha-icon.mdi, .c-icon ha-icon.mdi, .line-icon ha-icon", "Weather icon (MDI)", "Icons"),
   icon("forecast", ".mini-icon ha-icon.mdi", "Forecast icons (MDI)", "Icons"),
-  icon("details", ".details ha-icon:not(.arrow)", "Details icons", "Details"),
+  icon("details", ".details ha-icon:not(.arrow), .w-info", "Details icons", "Details"),
 ];
 
 export const DATE_HEADER_PARTS: PartDef[] = [
@@ -228,11 +248,11 @@ export const DATE_HEADER_PARTS: PartDef[] = [
 export const AIR_QUALITY_PARTS: PartDef[] = [
   text("title", ".title", "Title", "Text"),
   text("name", ".name", "Name", "Text"),
-  text("index", ".big", "Index", "Text"),
-  text("label", ".label", "Pollutant name", "Text"),
-  text("value", ".val", "Pollutant value", "Text"),
+  text("index", ".big, .rbn", "Index", "Text"),
+  text("label", ".label, .rlab b", "Pollutant name", "Text"),
+  text("value", ".val, .rlab", "Pollutant value", "Text"),
   text("level", ".lvl", "Level", "Text"),
-  text("unit", ".unit", "Unit", "Text"),
+  text("unit", ".unit, .rbu", "Unit", "Text"),
 ];
 
 /** the map and its controls show once the frames are loaded: always offered */
@@ -242,9 +262,15 @@ export const RADAR_PARTS: PartDef[] = [
   always(text("tab", ".styles button", "Tab text", "Text", ".styles button.on")),
   always(icon("zoom", ".zoom button", "Zoom icons", "Icons")),
   always(icon("play", ".play", "Play icon", "Icons")),
+  always(text("credits", ".attr", "Map credits", "Text")),
 ];
 
-export const PANEL_PARTS: PartDef[] = [text("title", ".title", "Title", "Text"), icon("title", ".title ha-icon", "Title icon", "Icons")];
+export const PANEL_PARTS: PartDef[] = [
+  text("title", ".title, .ftxt b", "Title", "Text"),
+  text("description", ".ttxt small, .ftxt small", "Description", "Text"),
+  icon("title", ".title ha-icon, .fold ha-icon:not(.chev)", "Title icon", "Icons"),
+  icon("chevron", ".fold .chev", "Fold arrow", "Icons"),
+];
 
 export const TILE_PARTS: PartDef[] = [
   text("name", ".name", "Name", "Text"),
@@ -284,17 +310,25 @@ export const CAMERA_PARTS: PartDef[] = [
   text("tag", ".tag", "What was seen", "Recordings"),
   icon("tag", ".tag ha-icon", "What was seen – icons", "Recordings"),
   text("tab", ".tab", "Camera names", "Cameras"),
+  text("badge", ".pill > span, .pill .cam", "Badge text", "Badge"),
+  icon("badge", ".pill ha-icon, .ib ha-icon", "Badge and button icons", "Badge"),
+  text("switch", ".sev button", "Switch", "Switch", ".sev button.on"),
+  text("ticks", ".tick", "Hours on the time line", "Time line"),
+  text("zoom", ".zoom button", "Zoom (1 h / 6 h / 24 h)", "Time line", ".zoom button.on"),
+  icon("nav", ".nav ha-icon", "Earlier / later arrows", "Time line"),
 ];
 
 export const SECURITY_PARTS: PartDef[] = [
   text("name", ".name", "Name", "State"),
   text("state", ".state", "State", "State"),
   text("detail", ".detail", "What's going on", "State"),
-  text("modes", ".mode span", "Mode buttons", "Buttons"),
-  icon("modes", ".mode ha-icon", "Mode button icons", "Buttons"),
+  text("modes", ".mode span, .hb span", "Mode buttons", "Buttons", ".hb.sel span"),
+  icon("modes", ".mode ha-icon, .hb ha-icon", "Mode button icons", "Buttons", ".hb.sel ha-icon"),
+  icon("state", ".ring ha-icon", "State icon", "State"),
   text("keys", ".key", "Keypad", "Keypad"),
-  text("sensors", ".sname", "Sensors' bar", "Sensors"),
-  text("summary", ".ssum", "What's open", "Sensors"),
+  text("sensors", ".sname, .lbar .blabel", "Sensors' bar", "Sensors"),
+  text("summary", ".ssum, .lbar .bval", "What's open", "Sensors"),
+  icon("sensors", ".sico ha-icon, .lbar .btn ha-icon, .chev ha-icon", "Sensors' bar icons", "Sensors"),
 ];
 
 export const POPUP_HEADER_PARTS: PartDef[] = [
@@ -303,6 +337,8 @@ export const POPUP_HEADER_PARTS: PartDef[] = [
   text("buttons", ".act", "Button text", "Buttons", ".act:not(.off)"),
   icon("buttons", ".act ha-icon", "Button icons", "Buttons", ".act:not(.off) ha-icon"),
   icon("close", ".close ha-icon", "Close icon", "Close button"),
+  icon("search", ".search ha-icon", "Search icon", "Search"),
+  text("search", ".search input", "Search text", "Search"),
 ];
 
 /** inside apexcharts' shadow root (glass-chart), where the editor doesn't look: always offered;
@@ -321,4 +357,13 @@ export const MEDIA_PARTS: PartDef[] = [
   icon("volume_buttons", ".vbar .vbtn ha-icon", "Volume bar buttons", "Volume"),
   icon("buttons", ".cbtn:not(.main) ha-icon", "Button icons", "Buttons", ".cbtn.on ha-icon"),
   icon("play", ".cbtn.main ha-icon", "Play icon", "Buttons"),
+  text("section", ".sec-head > span", "Section titles", "Library"),
+  text("item", ".it > span:not(.sub)", "Item names", "Library"),
+  text("all", ".sec-head .all", "\"All\" button", "Library"),
+  icon("cover", ".cov ha-icon, .sec-head .all ha-icon", "Library icons", "Library"),
+  text("pick_from", ".pk-from", "Top pick – where from", "Top picks"),
+  text("pick_kind", ".pk-kind", "Top pick – what it is", "Top picks"),
+  text("pick_name", ".pk-name", "Top pick – name", "Top picks"),
+  text("pick_sub", ".pk-sub", "Top pick – artist", "Top picks"),
+  icon("pick", ".pk-from ha-icon", "Top pick icon", "Top picks"),
 ];

@@ -734,7 +734,9 @@ class GlassSunShading extends GlassElement<SunShadingConfig> {
         fill: color-mix(in srgb, var(--band) 34%, transparent);
       }
       .sky text {
-        fill: var(--g-text-2);
+        /* currentColor: its Appearance colour (fonts.compass) sets color */
+        color: var(--g-text-2);
+        fill: currentColor;
         font-size: 8px;
         font-weight: 600;
         text-anchor: middle;
