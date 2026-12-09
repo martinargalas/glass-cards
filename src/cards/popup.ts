@@ -156,6 +156,9 @@ export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { 
 
 const len = (v: number | string | undefined) => (v === undefined || v === "" ? undefined : typeof v === "number" || /^-?\d+(\.\d+)?$/.test(String(v)) ? `${v}px` : String(v));
 
+/** The pop-ups on the page: gone to another's hash, one stays until that one opens in its place. */
+const livePopups = new Set<GlassPopup>();
+
 class GlassPopup extends GlassElement<PopupConfig> {
   private _sheet?: SheetHandle;
   private _els: ChildEl[] = [];
@@ -206,6 +209,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
 
   override connectedCallback() {
     super.connectedCallback();
+    livePopups.add(this);
     window.addEventListener("glass-dock-tap", this._onDockTap);
     window.addEventListener("location-changed", this._onNav);
     window.addEventListener("popstate", this._onNav);
@@ -213,6 +217,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    livePopups.delete(this);
     window.removeEventListener("glass-dock-tap", this._onDockTap);
     window.removeEventListener("location-changed", this._onNav);
     window.removeEventListener("popstate", this._onNav);
@@ -238,7 +243,16 @@ class GlassPopup extends GlassElement<PopupConfig> {
   /** Gone somewhere else (another page, back): its hash isn't in the address any more. */
   private _onNav = () => {
     const h = decodeURIComponent(location.hash);
-    if (this._sheet?.open && h !== this._config?.hash && !this._pageHashes().includes(h)) this._sheet.close();
+    if (!this._sheet?.open || h === this._config?.hash || this._pageHashes().includes(h)) return;
+    // another pop-up's hash: this one stays until that one opens – it takes this one away at once
+    // then (core/sheet), no sliding out first; closed here only if it doesn't come
+    const other = !!h && [...livePopups].some((p) => p !== this && (p._config?.hash === h || p._pageHashes().includes(h)));
+    if (!other) return this._sheet.close();
+    const sheet = this._sheet;
+    window.setTimeout(() => {
+      const now = decodeURIComponent(location.hash);
+      if (sheet.open && this._sheet === sheet && now !== this._config?.hash && !this._pageHashes().includes(now)) sheet.close();
+    }, 800);
   };
 
   /** pages: closed on a page's hash – that hash goes away too. */

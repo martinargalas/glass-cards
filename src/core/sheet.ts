@@ -113,6 +113,8 @@ export class GlassSheet extends LitElement {
   static override properties = { _open: { state: true } };
   declare _open: boolean;
   opts!: SheetOptions;
+  /** a pop-up opened in place of another: its scrim already there (no dimming out and in again) */
+  swap = false;
 
   /** the WebGL glass (liquid, dark-liquid) and the light glass, as on a card */
   private _liquid = new LiquidController(this, ".sheet.surface");
@@ -257,14 +259,15 @@ export class GlassSheet extends LitElement {
     }
     // opened once it lies in the top layer, drawn closed: it slides / grows in from there
     // (opened sooner it would just appear in place)
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        this._glassAtRest();
-        this._open = true;
-        this._push(true);
-        this._armAutoClose();
-      }),
-    );
+    const go = () => {
+      this._glassAtRest();
+      this._open = true;
+      this._push(true);
+      this._armAutoClose();
+    };
+    // in place of another pop-up: on its way in from the next frame (no empty moment between them)
+    if (this.swap) requestAnimationFrame(go);
+    else requestAnimationFrame(() => requestAnimationFrame(go));
   }
 
   private _onKey = (e: KeyboardEvent) => {
@@ -278,13 +281,26 @@ export class GlassSheet extends LitElement {
   private _bornAt = performance.now();
   private _scrimClick = () => this.opts.closeOutside !== false && performance.now() - this._bornAt > 400 && this.close();
 
-  close() {
+  private _closing = false;
+  /** Closed: slides / fades out – or, `now` (another pop-up taking its place), gone at once. */
+  close(now = false) {
     if (!this.isConnected) return;
+    if (this._closing) {
+      // already on its way out: another pop-up opens – gone now
+      if (now) this.remove(), openSheets.delete(this);
+      return;
+    }
+    this._closing = true;
     if (this._open) this._push(false);
     clearTimeout(this._autoTimer);
     this._open = false;
     this.opts.onClose?.();
     if (this.opts.popup && ![...openSheets].some((s) => s !== this && s.opts.popup && s._open)) lockPage(false);
+    if (now) {
+      this.remove();
+      openSheets.delete(this);
+      return;
+    }
     setTimeout(() => (this.remove(), openSheets.delete(this)), 240);
   }
 
@@ -334,7 +350,7 @@ export class GlassSheet extends LitElement {
     return html`<dialog class="top ${this._free ? "free" : ""}" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
       ${this._free
         ? nothing
-        : html`<div class="scrim ${this._open ? "open" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""} ${o.scrim === "blur" ? "blur" : ""} ${o.scrim === "none" ? "clear" : ""}" @click=${this._scrimClick}></div>`}
+: html`<div class="scrim ${this._open || this.swap ? "open" : ""} ${this.swap ? "swap" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""} ${o.scrim === "blur" ? "blur" : ""} ${o.scrim === "none" ? "clear" : ""}" @click=${this._scrimClick}></div>`}
       ${sheet}
     </dialog>`;
   }
@@ -407,6 +423,10 @@ export class GlassSheet extends LitElement {
     }
     .scrim.open {
       background: rgba(0, 0, 0, 0.32);
+    }
+    /* in place of another pop-up: dimmed as it was, from the first frame */
+    .scrim.swap {
+      transition: none;
     }
     .sheet {
       --text: #fff;
@@ -1113,10 +1133,14 @@ function sheetsAround(el?: HTMLElement): Set<Element> {
 export function openSheet(opts: SheetOptions): SheetHandle {
   // one at a time – but the one its card is in stays open under it (a sidebar from a pop-up's card)
   const keep = sheetsAround(opts.host);
-  document.querySelectorAll("glass-sheet").forEach((s) => !keep.has(s) && (s as GlassSheet).close());
-  for (const s of openSheets) if (!keep.has(s)) s.close();
+  // a pop-up in place of another (open, or closing as the address changed): the other gone at once,
+  // this one coming in over the same dimmed page – no shrinking away first
+  const others = new Set<GlassSheet>([...(document.querySelectorAll("glass-sheet") as NodeListOf<GlassSheet>), ...openSheets]);
+  const swap = !!opts.popup && [...others].some((s) => !keep.has(s) && s.isConnected && s.opts?.popup);
+  for (const s of others) if (!keep.has(s)) s.close(swap && !!s.opts?.popup);
   const el = document.createElement("glass-sheet") as GlassSheet;
   el.opts = opts;
+  el.swap = swap;
   openSheets.add(el);
   if (opts.popup) lockPage(true);
   (opts.within?.isConnected ? opts.within : document.body).appendChild(el);
