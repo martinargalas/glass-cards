@@ -253,12 +253,19 @@ async function sign(hass: HomeAssistant, path: string): Promise<string> {
    Frigate's HLS of the span didn't help either (HEVC tagged hev1, which Apple's player refuses).
    So there the card fetches the clip whole and plays it from memory (a blob has ranges), its
    HEVC sample entry renamed hev1 → hvc1 – the name Apple plays; the parameter sets ffmpeg writes
-   into the hvcC box anyway. */
-let iosVideo: boolean | undefined;
+   into the hvcC box anyway.
+   The same on every Apple WebKit, not only iOS: the HA app on a Mac is a WKWebView too, and
+   Safari on a Mac plays the blob as well as the address. */
+let appleVideo: boolean | undefined;
 function needsBlob(): boolean {
-  if (iosVideo === undefined)
-    iosVideo = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  return iosVideo;
+  if (appleVideo === undefined) {
+    const ua = navigator.userAgent;
+    const haApp = !!(window as { webkit?: { messageHandlers?: { externalBus?: unknown } } }).webkit?.messageHandlers?.externalBus;
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const safari = /AppleWebKit/.test(ua) && !/Chrome\/|Chromium|Android|Edg\//.test(ua);
+    appleVideo = haApp || ios || safari;
+  }
+  return appleVideo;
 }
 /** hev1 → hvc1 in the moov box (the sample description; the media data is left alone) */
 function hvc1(b: Uint8Array) {

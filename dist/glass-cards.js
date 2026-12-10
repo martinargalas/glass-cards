@@ -49143,7 +49143,11 @@ async function $0(s, e) {
 }
 let Dd;
 function i4() {
-  return Dd === void 0 && (Dd = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), Dd;
+  if (Dd === void 0) {
+    const s = navigator.userAgent, e = !!window.webkit?.messageHandlers?.externalBus, t = /iPad|iPhone|iPod/.test(s) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, a = /AppleWebKit/.test(s) && !/Chrome\/|Chromium|Android|Edg\//.test(s);
+    Dd = e || t || a;
+  }
+  return Dd;
 }
 function s4(s) {
   const e = (t) => (s[t] << 24 | s[t + 1] << 16 | s[t + 2] << 8 | s[t + 3]) >>> 0;
