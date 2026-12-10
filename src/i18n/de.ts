@@ -3603,4 +3603,7 @@ export const de: Dict = {
   "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px oder fill – so hoch wie sein Platz im Panel (auf größerem Bildschirm höher)",
   "Fill the screen": "Bildschirm füllen",
   "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)": "Raster: Passt alles auf eine Seite, wachsen die Zeilen gleichmäßig bis zum unteren Bildschirmrand (größerer Bildschirm = größere Karten)",
+  "Round buttons": "Runde Tasten",
+  "Every card's round button one size (px, default 40)": "Eine Größe für die runden Tasten aller Karten (px, Standard 40)",
+  "The player's main button (px, default 48)": "Die Haupttaste des Players (px, Standard 48)",
 };

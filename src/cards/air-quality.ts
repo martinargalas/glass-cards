@@ -952,8 +952,8 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
       }
       .abtn {
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--g-round);
+        height: var(--g-round);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -963,7 +963,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
         cursor: pointer;
         background: color-mix(in srgb, #fff 24%, transparent);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--g-round) * 0.5);
         -webkit-tap-highlight-color: transparent;
       }
       .abtn:active {

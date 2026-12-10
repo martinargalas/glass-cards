@@ -1550,12 +1550,12 @@ class GlassTile extends GlassElement<TileConfig> {
          icon white, a warning yellow, a problem red (the room card's colours), off – the plain glass disc */
       .sbadge {
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--g-round);
+        height: var(--g-round);
         border-radius: 50%;
         display: grid;
         place-items: center;
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--g-round) * 0.5);
         background: color-mix(in srgb, #fff 24%, transparent);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
         transition: background 0.3s ease, color 0.3s ease;
@@ -1902,8 +1902,8 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .bbtn {
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--g-round);
+        height: var(--g-round);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -1918,7 +1918,7 @@ class GlassTile extends GlassElement<TileConfig> {
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
       .bbtn ha-icon {
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--g-round) * 0.5);
         display: flex;
       }
       .bbtn:active {
@@ -2683,11 +2683,11 @@ class GlassTile extends GlassElement<TileConfig> {
         align-self: center;
         display: grid;
         place-items: center;
-        width: 46px;
-        height: 46px;
+        width: var(--g-round);
+        height: var(--g-round);
         margin-top: auto;
         border-radius: 50%;
-        --mdc-icon-size: 24px;
+        --mdc-icon-size: calc(var(--g-round) * 0.52);
         transition:
           background 0.35s ease,
           transform 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);

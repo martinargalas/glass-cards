@@ -3603,4 +3603,7 @@ export const cs: Dict = {
   "px, or fill – as tall as its place in the panel (taller on a bigger screen)": "px, nebo fill – vysoký jako jeho místo v panelu (na větší obrazovce vyšší)",
   "Fill the screen": "Vyplnit obrazovku",
   "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)": "Mřížka: když se vše vejde na jednu stránku, řádky se rovnoměrně roztáhnou až ke spodku obrazovky (větší obrazovka = větší karty)",
+  "Round buttons": "Kulatá tlačítka",
+  "Every card's round button one size (px, default 40)": "Jedna velikost kulatých tlačítek na všech kartách (px, výchozí 40)",
+  "The player's main button (px, default 48)": "Hlavní tlačítko přehrávače (px, výchozí 48)",
 };

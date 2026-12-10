@@ -1230,6 +1230,17 @@ export const dashboardSpec: EditorSpec = {
         { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
         { key: "glass", title: "Glass", open: true, blocks: ["looks", "levels"], summary: (c) => t(LOOK_NAMES[c.look ?? "liquid"] ?? c.look) },
         {
+          key: "buttons",
+          title: "Round buttons",
+          form: [
+            grid(
+              { name: "round_button_size", label: "Round buttons", helper: "Every card's round button one size (px, default 40)", selector: { number: { min: 24, max: 64, step: 1, mode: "box", unit_of_measurement: "px" } } },
+              { name: "round_button_primary_size", label: "Play / pause", helper: "The player's main button (px, default 48)", selector: { number: { min: 24, max: 80, step: 1, mode: "box", unit_of_measurement: "px" } } },
+            ),
+          ],
+          summary: (c) => `${c.round_button_size ?? 40} / ${c.round_button_primary_size ?? 48} px`,
+        },
+        {
           key: "foreign",
           title: "Cards that are not glass",
           blocks: ["foreign", "popupTheme"],

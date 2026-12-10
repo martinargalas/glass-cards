@@ -537,8 +537,8 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
       }
       .add {
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--g-round);
+        height: var(--g-round);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -554,7 +554,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
         transform: scale(0.9);
       }
       .add ha-icon {
-        --mdc-icon-size: 22px;
+        --mdc-icon-size: calc(var(--g-round) * 0.55);
         display: flex;
       }
       /* the soonest alarm: as a phone's clock app says it */

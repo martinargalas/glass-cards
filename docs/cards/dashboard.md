@@ -105,6 +105,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `control_glass` | GlassMode | Material of the items inside |
 | `fill_height` | boolean | Full height |
 | `time_tint` | boolean | Time-of-day tint |
+| `round_button_size` | number | Every card's round button one size, px (default `40`) – lights, thermostat, player, blinds, tiles, air quality, alarms. Smaller only where a card has no room for it |
+| `round_button_primary_size` | number | The player's play / pause, px (default `48`) – the one round button bigger than the rest |
 <!-- /options -->
 
 ---

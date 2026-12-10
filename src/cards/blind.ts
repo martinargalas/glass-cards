@@ -1476,7 +1476,8 @@ class GlassBlind extends GlassElement<BlindConfig> {
         container-type: inline-size;
         /* the slats' bar: its 1 of 2.5 parts of what the gap and the bars' side padding leave, plus its padding */
         --vt: calc((100cqw - 24px) / 2.5 + 8px);
-        --vb: clamp(24px, calc(var(--vt) - 12px), 56px);
+        /* the round buttons one size on every card (wider or narrower ones alike), smaller only where the bar is too narrow for it */
+        --vb: clamp(24px, min(var(--glass-blind-button-size, var(--g-round)), calc(var(--vt) - 6px)), 56px);
         --vi: calc((var(--vt) - var(--vb)) / 2);
       }
       .vbar {
@@ -1585,7 +1586,8 @@ class GlassBlind extends GlassElement<BlindConfig> {
       .vbars.solo {
         justify-content: center;
         --vt: min(100cqw, var(--glass-blind-bar-width, calc((100cqw - 24px) / 2.5 + 8px)));
-        --vb: clamp(24px, calc(var(--vt) - 12px), 56px);
+        /* the round buttons one size on every card (wider or narrower ones alike), smaller only where the bar is too narrow for it */
+        --vb: clamp(24px, min(var(--glass-blind-button-size, var(--g-round)), calc(var(--vt) - 6px)), 56px);
       }
       .vbars.solo .vbar.pos {
         flex: none;

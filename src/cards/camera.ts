@@ -248,6 +248,21 @@ async function sign(hass: HomeAssistant, path: string): Promise<string> {
   return r.path;
 }
 
+/* iPhone / iPad (Safari, the HA app, any iOS browser): a video there must be served with byte
+   ranges, which Frigate's recording MP4 isn't (one chunked answer, no Range) – it stays black at
+   0:00. Its HLS of the same span (vod/…/index.m3u8) plays instead: Frigate signs the segments in
+   the playlist with the playlist's own authSig, which the integration accepts for them. */
+let iosVideo: boolean | undefined;
+function needsHls(): boolean {
+  if (iosVideo === undefined) {
+    const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    iosVideo = apple && !!document.createElement("video").canPlayType("application/vnd.apple.mpegurl");
+  }
+  return iosVideo;
+}
+/** the address a <video> plays: the recording's HLS on iOS, else the MP4 itself */
+const playable = (path: string) => (needsHls() && /\/recording\/[^/]+\/start\/[.0-9]+\/end\/[.0-9]+$/.test(path) ? `${path.replace("/recording/", "/vod/")}/index.m3u8` : path);
+
 /* ---------- demo mode (the made-up home): its pictures instead of Frigate and a stream ---------- */
 const isDemo = (h?: HomeAssistant) => !!(h as { demo?: unknown } | undefined)?.demo;
 /** a picture beside the bundle (dist/demo-<file>) – the address in a variable, so Vite leaves it be */
@@ -733,8 +748,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
       return;
     }
     try {
-      const url = await sign(hass, r.clip);
-      this._play = { rec: r, url, dl: url, at: r.start };
+      const [url, dl] = await Promise.all([sign(hass, playable(r.clip)), sign(hass, r.clip)]);
+      this._play = { rec: r, url, dl, at: r.start };
       this._paused = false;
       this._pos = 0;
       clearTimeout(this._back);
@@ -761,8 +776,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
     haptic("selection");
     const path = `/api/frigate/${encodeURIComponent(f.inst)}/recording/${f.cam}/start/${Math.floor(t)}/end/${Math.floor(t + 120)}`;
     try {
-      const url = await sign(hass, path);
-      this._play = { from: t, url, dl: url, at: t };
+      const [url, dl] = await Promise.all([sign(hass, playable(path)), sign(hass, path)]);
+      this._play = { from: t, url, dl, at: t };
       this._paused = false;
       this._pos = 0;
     } catch (e) {

@@ -115,6 +115,9 @@ interface DashboardConfig extends BaseCardConfig {
   /** Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). */
   liquid?: Record<string, number>;
   time_tint?: boolean;
+  /** Every card's round button one size, px (default 40) – the player's play / pause round_button_primary_size (default 48) */
+  round_button_size?: number;
+  round_button_primary_size?: number;
   /** Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button,
    *  a thermostat's mode, the tiles without a colour of their own */
   accent?: string;
@@ -903,6 +906,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       requestAnimationFrame(() => scheduleAll());
     }
     this.style.setProperty("--glass-tint", this._tint(this._hass, dark));
+    // the round buttons one size across the cards (core/styles --g-round)
+    for (const [k, v] of [["--glass-round-button", this._config.round_button_size], ["--glass-round-button-primary", this._config.round_button_primary_size]] as const) {
+      if (typeof v === "number" && v > 0) this.style.setProperty(k, `${v}px`);
+      else this.style.removeProperty(k);
+    }
     // liquid: { rim_intensity: 0.05 } → --glass-liquid-rim-intensity, inherited by every card
     for (const [k, v] of Object.entries(this._config.liquid ?? {})) {
       this.style.setProperty(`--glass-liquid-${k.replace(/_/g, "-")}`, String(v));

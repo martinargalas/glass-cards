@@ -4341,24 +4341,24 @@ class GlassMedia extends GlassElement<MediaConfig> {
       .cbtn {
         position: relative;
         flex: none;
-        width: 40px;
-        height: 40px;
+        width: var(--g-round);
+        height: var(--g-round);
         padding: 0;
         display: grid;
         place-items: center;
         -webkit-tap-highlight-color: transparent;
       }
       .cbtn ha-icon {
-        --mdc-icon-size: 22px;
+        --mdc-icon-size: calc(var(--g-round) * 0.55);
         display: flex;
         filter: var(--g-icon-shadow);
       }
       .cbtn.small {
-        width: 34px;
-        height: 34px;
+        width: var(--g-round);
+        height: var(--g-round);
       }
       .cbtn.small ha-icon {
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--g-round) * 0.5);
       }
       /* pressed: a ring inside the button – dark over a light background, light over a dark
          one (the text's tone: ink-dark / ink-light; else by the time of day) */
@@ -4474,8 +4474,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
       /* play / pause: the solid picked pill of the glass switches – graphite by day, light at night */
       .cbtn.main,
       :host([control-glass]) .cbtn.control.main {
-        width: 48px;
-        height: 48px;
+        width: var(--g-round-primary);
+        height: var(--g-round-primary);
         background: var(--glass-media-play, rgba(28, 28, 30, 0.86)) !important;
         color: #fff !important;
         border: 0 !important;
@@ -4492,7 +4492,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         display: none;
       }
       .cbtn.main ha-icon {
-        --mdc-icon-size: 26px;
+        --mdc-icon-size: calc(var(--g-round-primary) * 0.54);
         filter: none;
       }
 
@@ -4616,8 +4616,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
       /* round buttons, as the tile's: the speakers' and the mute at the foot */
       .vbtn {
         flex: none;
-        width: 36px;
-        height: 36px;
+        width: var(--g-round);
+        height: var(--g-round);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -4666,7 +4666,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         background: color-mix(in srgb, var(--art) 22%, transparent);
       }
       .vbtn ha-icon {
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--g-round) * 0.5);
         display: flex;
       }
       .vbtn:active {

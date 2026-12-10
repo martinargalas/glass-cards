@@ -775,7 +775,7 @@ class GlassLight extends GlassElement<LightConfig> {
         }
       }
       .frame {
-        --btn: var(--glass-light-button-size, 42px);
+        --btn: var(--glass-light-button-size, var(--g-round));
         position: relative;
         box-sizing: border-box;
         height: 100%;
@@ -925,10 +925,10 @@ class GlassLight extends GlassElement<LightConfig> {
         padding-top: 5px;
       }
       :host([fit="2"]) .frame {
-        --btn: min(var(--glass-light-button-size, 42px), 36px);
+        --btn: min(var(--glass-light-button-size, var(--g-round)), 36px);
       }
       :host([fit="3"]) .frame {
-        --btn: min(var(--glass-light-button-size, 42px), 32px);
+        --btn: min(var(--glass-light-button-size, var(--g-round)), 32px);
         padding-top: 9px;
       }
       /* the lights from the top, so the first ones line up across tiles; a line between them */

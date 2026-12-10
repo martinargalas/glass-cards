@@ -147,6 +147,10 @@ export const tokens = css`
     --g-font: var(--glass-font-family, Roboto, "SF Pro Display", -apple-system, system-ui, sans-serif);
     --g-control: var(--glass-control, rgba(255, 255, 255, 0.08));
     --g-control-border: var(--glass-control-border, rgba(255, 255, 255, 0.22));
+    /* every card's round button one size (round_button_size on the dashboard); the player's
+       play / pause the one bigger (round_button_primary_size) */
+    --g-round: var(--glass-round-button, 40px);
+    --g-round-primary: var(--glass-round-button-primary, 48px);
     font-family: var(--g-font);
     color: var(--g-text);
     -webkit-tap-highlight-color: transparent;

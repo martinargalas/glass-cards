@@ -2755,7 +2755,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         position: relative;
         /* the bar, its buttons, the gap round them (the same on every side and between them) */
         --sbar: var(--glass-room-bar-height, 48px);
-        --sbtn: 36px;
+        /* the shared round button size, as far as the bar leaves room (4px round it) */
+        --sbtn: min(var(--g-round), calc(var(--sbar) - 8px));
         --sgap: calc((var(--sbar) - var(--sbtn)) / 2);
         --sp: 18px;
         --stop: 62px;
@@ -2973,7 +2974,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       /* a narrow card: a narrower bar, the number closer to it – it keeps its size */
       :host([tight]) .frame.stepper {
         --sbar: var(--glass-room-bar-height, 40px);
-        --sbtn: 30px;
+        /* the shared round button size, as far as the bar leaves room (4px round it) */
+        --sbtn: min(var(--g-round), calc(var(--sbar) - 8px));
       }
       :host([tight]) .stepper .snum {
         right: 58px;
@@ -3032,8 +3034,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         isolation: isolate;
         overflow: hidden;
         flex: none;
-        width: var(--sbtn, 36px);
-        height: var(--sbtn, 36px);
+        width: var(--sbtn, var(--g-round));
+        height: var(--sbtn, var(--g-round));
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -3047,7 +3049,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
           background 0.2s ease,
           transform 0.15s ease,
           opacity 0.2s ease;
-        --mdc-icon-size: 18px;
+        --mdc-icon-size: calc(var(--sbtn, var(--g-round)) * 0.5);
       }
       /* liquid glass (the track and the fill painted under it: it bends them); frosted until it draws */
       /* default (no buttons_glass): frosted glass – the fill's colour, and its edge where it passes, blurred in it */
