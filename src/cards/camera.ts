@@ -248,20 +248,44 @@ async function sign(hass: HomeAssistant, path: string): Promise<string> {
   return r.path;
 }
 
-/* iPhone / iPad (Safari, the HA app, any iOS browser): a video there must be served with byte
-   ranges, which Frigate's recording MP4 isn't (one chunked answer, no Range) – it stays black at
-   0:00. Its HLS of the same span (vod/…/index.m3u8) plays instead: Frigate signs the segments in
-   the playlist with the playlist's own authSig, which the integration accepts for them. */
+/* iPhone / iPad (Safari, the HA app, any iOS browser): a video there must come with byte ranges,
+   which Frigate's recording MP4 doesn't (one chunked answer, no Range) – it stays black at 0:00.
+   Frigate's HLS of the span didn't help either (HEVC tagged hev1, which Apple's player refuses).
+   So there the card fetches the clip whole and plays it from memory (a blob has ranges), its
+   HEVC sample entry renamed hev1 → hvc1 – the name Apple plays; the parameter sets ffmpeg writes
+   into the hvcC box anyway. */
 let iosVideo: boolean | undefined;
-function needsHls(): boolean {
-  if (iosVideo === undefined) {
-    const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    iosVideo = apple && !!document.createElement("video").canPlayType("application/vnd.apple.mpegurl");
-  }
+function needsBlob(): boolean {
+  if (iosVideo === undefined)
+    iosVideo = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   return iosVideo;
 }
-/** the address a <video> plays: the recording's HLS on iOS, else the MP4 itself */
-const playable = (path: string) => (needsHls() && /\/recording\/[^/]+\/start\/[.0-9]+\/end\/[.0-9]+$/.test(path) ? `${path.replace("/recording/", "/vod/")}/index.m3u8` : path);
+/** hev1 → hvc1 in the moov box (the sample description; the media data is left alone) */
+function hvc1(b: Uint8Array) {
+  const u32 = (i: number) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0;
+  for (let i = 0; i + 8 <= b.length; ) {
+    let size = u32(i);
+    if (size === 1) size = u32(i + 8) * 2 ** 32 + u32(i + 12);
+    else if (size === 0) size = b.length - i;
+    if (size < 8) return;
+    if (b[i + 4] === 0x6d && b[i + 5] === 0x6f && b[i + 6] === 0x6f && b[i + 7] === 0x76) {
+      // moov
+      const end = Math.min(b.length, i + size);
+      for (let j = i + 8; j + 4 <= end; j++)
+        if (b[j] === 0x68 && b[j + 1] === 0x65 && b[j + 2] === 0x76 && b[j + 3] === 0x31) ((b[j + 1] = 0x76), (b[j + 2] = 0x63));
+      return;
+    }
+    i += size;
+  }
+}
+/** the clip as a blob: URL (the caller revokes it) */
+async function clipBlob(url: string): Promise<string> {
+  const res = await fetch(url, { credentials: "same-origin" });
+  if (!res.ok) throw new Error(`clip ${res.status}`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  hvc1(buf);
+  return URL.createObjectURL(new Blob([buf], { type: "video/mp4" }));
+}
 
 /* ---------- demo mode (the made-up home): its pictures instead of Frigate and a stream ---------- */
 const isDemo = (h?: HomeAssistant) => !!(h as { demo?: unknown } | undefined)?.demo;
@@ -748,8 +772,9 @@ class GlassCamera extends GlassElement<CameraConfig> {
       return;
     }
     try {
-      const [url, dl] = await Promise.all([sign(hass, playable(r.clip)), sign(hass, r.clip)]);
-      this._play = { rec: r, url, dl, at: r.start };
+      const src = await this._clip(hass, r.clip);
+      if (!src) return;
+      this._play = { rec: r, ...src, at: r.start };
       this._paused = false;
       this._pos = 0;
       clearTimeout(this._back);
@@ -776,14 +801,32 @@ class GlassCamera extends GlassElement<CameraConfig> {
     haptic("selection");
     const path = `/api/frigate/${encodeURIComponent(f.inst)}/recording/${f.cam}/start/${Math.floor(t)}/end/${Math.floor(t + 120)}`;
     try {
-      const [url, dl] = await Promise.all([sign(hass, playable(path)), sign(hass, path)]);
-      this._play = { from: t, url, dl, at: t };
+      const src = await this._clip(hass, path);
+      if (!src) return;
+      this._play = { from: t, ...src, at: t };
       this._paused = false;
       this._pos = 0;
     } catch (e) {
       console.warn("glass-camera: recording", e);
     }
   }
+
+  /** What a clip plays from: its signed address – on iOS the clip fetched whole (see clipBlob). Undefined
+   *  when another clip was asked for meanwhile. */
+  private async _clip(hass: HomeAssistant, path: string): Promise<{ url: string; dl: string } | undefined> {
+    const dl = await sign(hass, path);
+    if (!needsBlob()) return { url: dl, dl };
+    const key = ++this._clipKey;
+    this._note = tr("Loading…");
+    try {
+      const url = await clipBlob(dl);
+      if (key !== this._clipKey) return void URL.revokeObjectURL(url);
+      return { url, dl };
+    } finally {
+      if (key === this._clipKey && this._note === tr("Loading…")) this._note = undefined;
+    }
+  }
+  private _clipKey = 0;
 
   private _goLive() {
     clearTimeout(this._back);
@@ -872,6 +915,10 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    if (this._play?.url.startsWith("blob:")) {
+      URL.revokeObjectURL(this._play.url);
+      this._play = undefined;
+    }
     window.removeEventListener("resize", this._onFill);
     window.removeEventListener("location-changed", this._onOpen);
     window.removeEventListener("hashchange", this._onOpen);
@@ -946,6 +993,11 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    // a clip fetched whole (iOS) freed once it's no longer the one playing
+    if (changed.has("_play")) {
+      const old = (changed.get("_play") as { url?: string } | undefined)?.url;
+      if (old?.startsWith("blob:") && old !== this._play?.url) URL.revokeObjectURL(old);
+    }
     // a list that fits (or isn't scrolled yet): its fades from where it is now
     for (const el of this.renderRoot.querySelectorAll<HTMLElement>(".side .list .scroll, .stacked.fixed .list")) {
       el.classList.toggle("scrolled", el.scrollTop > 2);
