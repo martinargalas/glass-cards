@@ -23,13 +23,12 @@ export function deviceSidebar(hass: HomeAssistant, kind: DeviceKind, entity: str
       const dhw = Object.keys(hass.states).filter((k) => k.startsWith("sensor.") && /dhw_storage_temperature$|hot_water_temperature$/.test(k));
       if (dhw.length === 1) roles.dhw = dhw[0];
     }
-    // the graphs in the dashboard's accent (the dock's), as the other progress and lines
-    const graph = (id: string | undefined, name: string, icon: string) =>
-      id ? [{ type: "custom:glass-thermostat", entity: id, name: tr(name), icon, hours: 12, smoothing: 4, inline_value: true, graph_color: "var(--glass-accent, #5fb3a6)" }] : [];
+    // the graphs as every sidebar's (the device panel's): in the dashboard's accent, on a panel, with their average and peak
+    const graph = (id: string | undefined, name: string, icon: string) => (id ? [{ entity: id, name: tr(name), icon, hours: 12 }] : []);
     return {
       type: "custom:glass-device-panel",
       card: device ? { type: "custom:glass-heat-pump", device, settings_open: true } : { type: "custom:glass-heat-pump", entities: roles, settings_open: true },
-      cards: [...graph(roles.supply, "Heating water", "mdi:radiator"), ...graph(roles.dhw, "Water temperature", "mdi:water-boiler")],
+      charts: [...graph(roles.supply, "Heating water", "mdi:radiator"), ...graph(roles.dhw, "Water temperature", "mdi:water-boiler")],
     } as BaseCardConfig;
   }
   // what it measures first, then what to set, its one-off buttons last

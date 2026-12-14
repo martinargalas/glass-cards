@@ -701,6 +701,26 @@ class GlassRoomMap extends GlassElement<RoomMapConfig> {
     const options: string[] = st?.attributes.options ?? [];
     if (!st || !options.length) return nothing;
     const name = (v: string) => o.option_names?.[v] ?? v;
+    // in a sidebar: its name over its options as capsules, the picked one in the accent – as the other sidebars' selects
+    if (this.hasAttribute("in-sidebar"))
+      return html`<div class="opt">
+        <span class="oname">${o.icon ? html`<ha-icon .icon=${o.icon}></ha-icon>` : nothing}${o.name ?? st.attributes.friendly_name ?? o.entity}</span>
+        <div class="ochips">
+          ${options.map(
+            (v) => html`<button
+              class="ochip ${v === st.state ? "on" : ""}"
+              aria-pressed=${v === st.state ? "true" : "false"}
+              @click=${() => {
+                if (v === st.state) return;
+                haptic("selection");
+                this._hass!.callService(o.entity.split(".")[0], "select_option", { entity_id: o.entity, option: v });
+              }}
+            >
+              ${name(v)}
+            </button>`,
+          )}
+        </div>
+      </div>`;
     const open = this._menu === o.entity;
     const m = part(this._config.options_glass, this._config.options_color, "home");
     return html`<div class="drop-wrap">
@@ -1651,6 +1671,98 @@ class GlassRoomMap extends GlassElement<RoomMapConfig> {
       .room-pill.mat,
       .go.mat {
         border-radius: 999px;
+      }
+      /* in a sidebar (core/side-styles): the panel's ink and the dashboard's accent, its parts on panels as the
+         other sidebars', the options and rooms as capsules, the start button in the accent */
+      :host([in-sidebar]) {
+        --line: var(--glass-accent, var(--accent, #0a84ff));
+        --well: color-mix(in srgb, currentColor 7%, transparent);
+        --chip: color-mix(in srgb, currentColor 8%, transparent);
+        --rm-accent: var(--line);
+        --glass-home-text: currentColor;
+        --glass-home-control: var(--chip);
+      }
+      :host([in-sidebar]) .wrap {
+        gap: 14px;
+      }
+      :host([in-sidebar]) .map,
+      :host([in-sidebar]) .tune,
+      :host([in-sidebar]) .rooms {
+        border-radius: 22px;
+        background: var(--well);
+      }
+      :host([in-sidebar]) .map {
+        padding: 10px;
+      }
+      :host([in-sidebar]) .tune,
+      :host([in-sidebar]) .rooms {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 14px 16px;
+      }
+      :host([in-sidebar]) .opt {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      :host([in-sidebar]) .oname {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      :host([in-sidebar]) .oname ha-icon {
+        --mdc-icon-size: 16px;
+        display: flex;
+        opacity: 0.7;
+      }
+      :host([in-sidebar]) .ochips,
+      :host([in-sidebar]) .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+      }
+      :host([in-sidebar]) .ochip,
+      :host([in-sidebar]) .room-pill:not(.mat) {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 13px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: none;
+      }
+      :host([in-sidebar]) .ochip.on,
+      :host([in-sidebar]) .room-pill.on:not(.mat) {
+        color: #fff;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--line) 78%, #fff), var(--line));
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--line) 30%, transparent);
+      }
+      :host([in-sidebar]) .room-pill .n {
+        color: inherit;
+      }
+      /* where the robot is now: a ring in the accent */
+      :host([in-sidebar]) .room-pill.cur:not(.on) {
+        box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--line) 70%, transparent);
+      }
+      :host([in-sidebar]) .go:not(.mat) {
+        justify-content: center;
+        height: 48px;
+        color: #fff;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--line) 78%, #fff), var(--line));
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--line) 35%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        font-size: 15px;
       }
     `,
     materials,

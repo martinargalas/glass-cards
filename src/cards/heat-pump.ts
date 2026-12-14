@@ -1047,6 +1047,84 @@ class GlassHeatPump extends GlassElement<HeatPumpConfig> {
         box-shadow: none;
       }
     `,
+    // in a sidebar (core/side-styles): its parts on panels as the other sidebars', what is picked in the accent,
+    // − / + as their round buttons, everything on one page (the settings open, without their button)
+    css`
+      :host([in-sidebar]) {
+        --line: var(--glass-accent, var(--accent, #0a84ff));
+        --well: color-mix(in srgb, currentColor 7%, transparent);
+        --chip: color-mix(in srgb, currentColor 8%, transparent);
+      }
+      :host([in-sidebar]) .frame {
+        gap: 14px;
+      }
+      :host([in-sidebar]) .rows,
+      :host([in-sidebar]) .drawer .group,
+      :host([in-sidebar]) .svc {
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 22px;
+        background: var(--well);
+      }
+      :host([in-sidebar]) .drawer {
+        gap: 14px;
+        padding-top: 0;
+      }
+      :host([in-sidebar]) .service.open .sum {
+        display: none;
+      }
+      :host([in-sidebar]) .svc {
+        gap: 8px 12px;
+      }
+      :host([in-sidebar]) .lbl,
+      :host([in-sidebar]) .gtitle {
+        font-size: 13px;
+      }
+      :host([in-sidebar]) .lbl ha-icon,
+      :host([in-sidebar]) .gtitle ha-icon {
+        --mdc-icon-size: 16px;
+        color: inherit;
+        opacity: 0.7;
+        filter: none;
+      }
+      :host([in-sidebar]) .group .row .lbl {
+        padding-left: 0;
+        font-size: 14px;
+      }
+      :host([in-sidebar]) .seg:not(.mat) {
+        background: var(--chip);
+      }
+      :host([in-sidebar]) .segb {
+        color: inherit;
+      }
+      :host([in-sidebar]) .segb.cur:not(.mat) {
+        color: #fff;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--line) 78%, #fff), var(--line));
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--line) 30%, transparent);
+      }
+      :host([in-sidebar]) .set:not(.mat) {
+        gap: 10px;
+        padding: 0;
+        color: inherit;
+        background: none;
+        box-shadow: none;
+      }
+      :host([in-sidebar]) .set:not(.mat) button {
+        width: 32px;
+        height: 32px;
+        background: var(--chip);
+      }
+      :host([in-sidebar]) .set:not(.mat) ha-icon {
+        --mdc-icon-size: 16px;
+        opacity: 0.85;
+      }
+      :host([in-sidebar]) .set:not(.mat) .sp {
+        min-width: 44px;
+      }
+      :host([in-sidebar]) .sp.pending {
+        color: var(--line);
+      }
+    `,
   ];
 }
 

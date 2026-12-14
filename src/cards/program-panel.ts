@@ -1,3 +1,4 @@
+import { sideStyles } from "../core/side-styles";
 import { css, html, LitElement, nothing } from "lit";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -41,21 +42,9 @@ const mat = (m?: Material, color?: string) => {
 };
 
 /** the side panels' look (an appliance's, an espresso machine's): pills, capsules, wells, − / +, full-width buttons */
-export const panelStyles = css`
-      :host {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        color: inherit;
-        --line: var(--glass-accent, var(--accent, #0a84ff));
-        --gsw-on: var(--line);
-        --well: color-mix(in srgb, currentColor 7%, transparent);
-      }
-      ha-icon {
-        --mdc-icon-size: 16px;
-        display: flex;
-        opacity: 0.7;
-      }
+export const panelStyles = [
+  sideStyles,
+  css`
       h4 {
         margin: 0 0 8px 4px;
         font-size: 12px;
@@ -63,94 +52,6 @@ export const panelStyles = css`
         letter-spacing: 0.04em;
         text-transform: uppercase;
         opacity: 0.55;
-      }
-      .pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .pill {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: var(--well);
-        box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 10%, transparent);
-        white-space: nowrap;
-      }
-      .pill ha-icon {
-        align-self: center;
-      }
-      .pv {
-        font-size: 14px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-      }
-      .pn {
-        font-size: 12px;
-        opacity: 0.6;
-      }
-      .group {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px 16px;
-        border-radius: 22px;
-        background: var(--well);
-      }
-      .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        min-height: 32px;
-      }
-      .mn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 14px;
-        font-weight: 500;
-      }
-      /* the programs: capsules that wrap, the picked one in the accent */
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        border: 0;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
-      }
-      button:disabled {
-        cursor: default;
-      }
-      .chip {
-        padding: 9px 15px;
-        border-radius: 999px;
-        background: var(--well);
-        box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 10%, transparent);
-        font-size: 13px;
-        font-weight: 500;
-        transition:
-          background 0.2s,
-          color 0.2s,
-          transform 0.15s;
-      }
-      .chip:active:not(:disabled) {
-        transform: scale(0.96);
-      }
-      .chip.on {
-        background: linear-gradient(180deg, color-mix(in srgb, var(--line) 78%, #fff), var(--line));
-        color: #fff;
-        box-shadow: 0 4px 14px color-mix(in srgb, var(--line) 35%, transparent);
-      }
-      .chip:disabled:not(.on) {
-        opacity: 0.4;
       }
       /* start, pause, stop: full-width capsules */
       .acts {
@@ -207,32 +108,6 @@ export const panelStyles = css`
       .pill.warn .pv {
         font-weight: 600;
       }
-      /* an amount: − the value + */
-      .step {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .step b {
-        min-width: 64px;
-        text-align: center;
-        font-size: 14px;
-        font-variant-numeric: tabular-nums;
-      }
-      .sb {
-        display: grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: color-mix(in srgb, currentColor 9%, transparent);
-      }
-      .sb:disabled {
-        opacity: 0.35;
-      }
-      .sb ha-icon {
-        opacity: 0.85;
-      }
       /* while a program runs its options are set: greyed, as the programs are */
       .gsw:disabled {
         opacity: 0.45;
@@ -249,7 +124,8 @@ export const panelStyles = css`
       .hint ha-icon {
         margin-top: 1px;
       }
-    `;
+    `,
+];
 
 class GlassProgramPanel extends LitElement {
   static override properties = { hass: { attribute: false }, _confirm: { state: true } };
@@ -306,9 +182,9 @@ class GlassProgramPanel extends LitElement {
     return html`<div class="row">
       <span class="mn">${optionLabel(this.hass, hc, id)}</span>
       <span class="step">
-        <button class="sb" aria-label=${tr("Less")} ?disabled=${disabled || v <= min} @click=${() => set(-1)}><ha-icon icon="mdi:minus"></ha-icon></button>
+        <button class="pm" aria-label=${tr("Less")} ?disabled=${disabled || v <= min} @click=${() => set(-1)}><ha-icon icon="mdi:minus"></ha-icon></button>
         <b>${Number.isFinite(v) ? `${v.toLocaleString(locale())}${unit ? ` ${unit}` : ""}` : "–"}</b>
-        <button class="sb" aria-label=${tr("More")} ?disabled=${disabled || v >= max} @click=${() => set(1)}><ha-icon icon="mdi:plus"></ha-icon></button>
+        <button class="pm" aria-label=${tr("More")} ?disabled=${disabled || v >= max} @click=${() => set(1)}><ha-icon icon="mdi:plus"></ha-icon></button>
       </span>
     </div>`;
   }

@@ -637,6 +637,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     if (!hass) return;
     haptic("light");
     const card = createCard(c.panel ? panelWithLists(c.panel as BaseCardConfig, c as Record<string, unknown>) : sidebarOf(m, c as Record<string, unknown>), hass) as HTMLElement & { hass?: HomeAssistant };
+    if (card.localName.startsWith("glass-")) card.setAttribute("in-sidebar", "");
     if (card.localName.startsWith("glass-")) {
       card.setAttribute("glass-inherited", "");
       card.setAttribute("glass", "none");

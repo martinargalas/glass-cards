@@ -125,7 +125,12 @@ export class GlassMediaSpeakers extends LitElement {
 
   private _tabsFor(modes: SpeakerMode[], mode: SpeakerMode) {
     const key = modes.join(",");
-    if (!this._tabs) this._tabs = document.createElement("glass-tabs") as NonNullable<typeof this._tabs>;
+    if (!this._tabs) {
+      const el = document.createElement("glass-tabs") as HTMLElement & { hass?: HomeAssistant; setConfig(c: Record<string, unknown>): void };
+      // the sidebar's look: the picked tab in the accent (core/side-styles)
+      el.setAttribute("in-sidebar", "");
+      this._tabs = el;
+    }
     if (key !== this._tabsKey) {
       this._tabsKey = key;
       const tab = { play: { name: tr("Speakers") }, group: { name: tr("Play together") }, library: { name: tr("Library") } };
@@ -245,7 +250,7 @@ export class GlassMediaSpeakers extends LitElement {
         display: flex;
         flex-direction: column;
         gap: 14px;
-        --acc: var(--glass-accent, #7c8cf0);
+        --acc: var(--glass-accent, var(--accent, #0a84ff));
         --tile-bg: color-mix(in srgb, currentColor 8%, transparent);
       }
       /* the library: the player's rows, as its library card draws them (without a frame of its own) */

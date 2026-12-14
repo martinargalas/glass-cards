@@ -779,6 +779,7 @@ class GlassTile extends GlassElement<TileConfig> {
     }
     // a card of ours in it: no glass of its own – the panel is its glass – and the panel's ink
     // (dark by day, white by night), unless it has its own glass
+    if (card.localName.startsWith("glass-")) card.setAttribute("in-sidebar", "");
     if ((c.panel || own) && card.localName.startsWith("glass-") && !c.panel?.glass) {
       card.setAttribute("glass-inherited", "");
       card.setAttribute("glass", "none");

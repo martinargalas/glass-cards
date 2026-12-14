@@ -172,6 +172,27 @@ class GlassTabs extends GlassElement<TabsConfig> {
         -webkit-backdrop-filter: var(--glass-control-backdrop, none);
         backdrop-filter: var(--glass-control-backdrop, none);
       }
+      /* in a sidebar (core/side-styles): the panel's ink on its track, the picked tab in the dashboard's accent –
+         as what is picked in the other sidebars */
+      :host([in-sidebar]) {
+        --line: var(--glass-accent, var(--accent, #0a84ff));
+        --g-text: inherit;
+        --g-text-2: inherit;
+        color: inherit;
+      }
+      :host([in-sidebar]) .tabs:not(.mat) {
+        background: color-mix(in srgb, currentColor 8%, transparent);
+      }
+      :host([in-sidebar]) .tab {
+        color: var(--gt-tab-color, inherit);
+      }
+      :host([in-sidebar]) .tab.on:not(.mat) {
+        color: var(--gt-tab_on-color, #fff);
+        background: linear-gradient(180deg, color-mix(in srgb, var(--line) 78%, #fff), var(--line));
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--line) 30%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
     `,
     materials,
   ];

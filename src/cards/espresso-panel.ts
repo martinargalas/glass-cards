@@ -110,9 +110,9 @@ class GlassEspressoPanel extends LitElement {
     return html`<div class="row">
       <span class="mn"><ha-icon icon="mdi:thermometer"></ha-icon>${tr("Coffee temperature")}</span>
       <span class="step">
-        <button class="sb" aria-label=${tr("Colder")} ?disabled=${v <= min} @click=${() => set(-1)}><ha-icon icon="mdi:minus"></ha-icon></button>
+        <button class="pm" aria-label=${tr("Colder")} ?disabled=${v <= min} @click=${() => set(-1)}><ha-icon icon="mdi:minus"></ha-icon></button>
         <b>${Number.isFinite(v) ? `${v.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 })} °C` : "–"}</b>
-        <button class="sb" aria-label=${tr("Warmer")} ?disabled=${v >= max} @click=${() => set(1)}><ha-icon icon="mdi:plus"></ha-icon></button>
+        <button class="pm" aria-label=${tr("Warmer")} ?disabled=${v >= max} @click=${() => set(1)}><ha-icon icon="mdi:plus"></ha-icon></button>
       </span>
     </div>`;
   }

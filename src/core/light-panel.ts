@@ -3,6 +3,7 @@ import { LitElement, css, html, nothing } from "lit";
 import type { HassEntity, HomeAssistant } from "./types";
 import { assetUrl } from "./liquid-gl";
 import { haptic } from "./actions";
+import { sideStyles } from "./side-styles";
 
 /**
  * A light's whole settings, for a panel (core/sheet, `side`): everything at once, no modes to
@@ -178,6 +179,8 @@ export class GlassLightPanel extends LitElement {
     const ctF = this._value(st, "ct");
     const hueF = this._value(st, "hue");
     const pct = Math.round(bri * 100);
+    // the temperature it is at (a preset of it picked), when it is white rather than a colour
+    const ctNow = on && st.attributes.color_mode === "color_temp" && !this._drag ? Number(st.attributes.color_temp_kelvin) || undefined : undefined;
     return html`
       <div class="hero ${on ? "on" : ""}" style="--glow:${glow}">
         <button class="bulb" aria-label=${on ? tr("Off") : tr("On")} @click=${() => (haptic("light"), this.hass!.callService("light", "toggle", { entity_id: this.entity }))}>
@@ -208,7 +211,7 @@ export class GlassLightPanel extends LitElement {
             <div class="chips">
               ${TEMPS.filter(([, k]) => k >= lo && k <= hi).map(
                 ([n, k]) =>
-                  html`<button class="chip" @click=${() => (haptic("light"), this.hass!.callService("light", "turn_on", { entity_id: this.entity, color_temp_kelvin: k }))}>
+                  html`<button class="chip ${ctNow !== undefined && Math.abs(ctNow - k) < 150 ? "on" : ""}" @click=${() => (haptic("light"), this.hass!.callService("light", "turn_on", { entity_id: this.entity, color_temp_kelvin: k }))}>
                     <i style="background:rgb(${kelvinRgb(k).join(",")})"></i>${tr(n)}
                   </button>`,
               )}
@@ -252,7 +255,7 @@ export class GlassLightPanel extends LitElement {
             <div class="chips">
               ${effects.map(
                 (fx) =>
-                  html`<button class="chip ${st.attributes.effect === fx ? "cur" : ""}" @click=${() => (haptic("light"), this.hass!.callService("light", "turn_on", { entity_id: this.entity, effect: fx }))}>${fx}</button>`,
+                  html`<button class="chip ${st.attributes.effect === fx ? "on" : ""}" @click=${() => (haptic("light"), this.hass!.callService("light", "turn_on", { entity_id: this.entity, effect: fx }))}>${fx}</button>`,
               )}
             </div>
           </section>`
@@ -260,11 +263,10 @@ export class GlassLightPanel extends LitElement {
     `;
   }
 
-  static override styles = css`
+  static override styles = [
+    sideStyles,
+    css`
     :host {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
       color: var(--text, #fff);
       --glass: color-mix(in srgb, currentColor 9%, transparent);
       --rim: color-mix(in srgb, #fff 18%, transparent);
@@ -323,17 +325,20 @@ export class GlassLightPanel extends LitElement {
       font-size: 13px;
       color: var(--text-2, rgba(255, 255, 255, 0.6));
     }
+    /* each part on its own panel, a shade of the text colour – as the other side panels' groups */
     section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      padding: 12px 14px 14px;
+      border-radius: 22px;
+      background: var(--well);
     }
+    /* its name, as the other sidebars' rows name theirs */
     h4 {
-      margin: 0;
+      margin: 0 0 0 4px;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--text-2, rgba(255, 255, 255, 0.6));
     }
     /* a bar to drag: brightness fills from the left; temperature and colour a track with a knob */
     .bar {
@@ -384,6 +389,11 @@ export class GlassLightPanel extends LitElement {
     .bicon {
       --mdc-icon-size: 20px;
       display: flex;
+      opacity: 1;
+    }
+    .sicon ha-icon {
+      --mdc-icon-size: 20px;
+      opacity: 1;
     }
     .bval {
       margin-left: auto;
@@ -399,26 +409,6 @@ export class GlassLightPanel extends LitElement {
     .bar.hue .bicon {
       color: #fff;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
-    }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--glass);
-      box-shadow: inset 0 0 0 1px var(--rim);
-      font-size: 13px;
-      font-weight: 500;
-    }
-    .chip.cur {
-      background: color-mix(in srgb, currentColor 22%, transparent);
     }
     .chip i {
       width: 14px;
@@ -481,7 +471,8 @@ export class GlassLightPanel extends LitElement {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-  `;
+  `,
+  ];
 }
 
 /** HS (0–360, 0–100) as RGB. */

@@ -9,6 +9,7 @@ import { resolveGlass } from "../core/settings";
 import type { GlassMode } from "../core/types";
 import { fetchHistory, resample } from "../core/history";
 import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
+import { sideStyles } from "../core/side-styles";
 import { haptic } from "../core/actions";
 import { locale, tr } from "../i18n";
 import { choiceName, programName } from "../core/home-connect";
@@ -204,6 +205,8 @@ class GlassDevicePanel extends LitElement {
   /** A glass card in it: on the window as it is (no glass of its own), or in the sidebar's tile_glass, its controls in control_glass. */
   private _dress(el: HTMLElement, flat: boolean) {
     if (!el.localName.startsWith("glass-")) return;
+    // in a sidebar: a card draws its parts as the sidebars do (core/side-styles), where it has such a look
+    el.setAttribute("in-sidebar", "");
     const c = this._c;
     if (c.tile_glass) {
       el.setAttribute("glass-inherited", "");
@@ -574,21 +577,8 @@ class GlassDevicePanel extends LitElement {
 
   static override styles = [
     glassSwitchStyles,
+    sideStyles,
     css`
-      :host {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        color: inherit;
-        --line: var(--glass-accent, var(--accent, #0a84ff));
-        --gsw-on: var(--line);
-        --well: color-mix(in srgb, currentColor 7%, transparent);
-      }
-      ha-icon {
-        --mdc-icon-size: 16px;
-        display: flex;
-        opacity: 0.7;
-      }
       /* Glass Studio: a row to pick (the studio draws its outline, as for a card); one without its entity dashed */
       .srow {
         position: relative;
@@ -621,34 +611,6 @@ class GlassDevicePanel extends LitElement {
       .missing span {
         opacity: 0.65;
       }
-      /* the state at a glance: capsules that wrap */
-      .pills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .pill {
-        display: inline-flex;
-        align-items: baseline;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 999px;
-        background: var(--well);
-        box-shadow: inset 0 0 0 0.5px color-mix(in srgb, currentColor 10%, transparent);
-        white-space: nowrap;
-      }
-      .pill ha-icon {
-        align-self: center;
-      }
-      .pv {
-        font-size: 14px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-      }
-      .pn {
-        font-size: 12px;
-        opacity: 0.6;
-      }
       /* a reading over the last hours: its value now, a soft line with a fill fading down */
       .chart {
         position: relative;
@@ -658,21 +620,18 @@ class GlassDevicePanel extends LitElement {
       }
       .ch,
       .mh,
-      .row,
       .cf {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
-      .cn,
-      .mn {
+      .cn {
         display: inline-flex;
         align-items: center;
         gap: 6px;
         font-size: 13px;
         font-weight: 600;
-        opacity: 0.85;
       }
       .cv {
         font-size: 22px;
@@ -717,32 +676,20 @@ class GlassDevicePanel extends LitElement {
       .cf b {
         font-weight: 600;
       }
-      /* how full: a name, the value, a thin track */
-      .group {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        padding: 14px 16px;
-        border-radius: 22px;
-        background: var(--well);
-      }
       .mv {
         font-size: 13px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
+      }
+      /* a select under its name */
+      .chips {
+        margin-top: 8px;
       }
       /* what it can do: buttons in a row, each an icon over its word */
       .btns {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
         gap: 8px;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        border: 0;
-        cursor: pointer;
-        -webkit-tap-highlight-color: transparent;
       }
       /* the footer: at the bottom of the sidebar, in view over what scrolls under it */
       .foot {
@@ -771,40 +718,8 @@ class GlassDevicePanel extends LitElement {
         --mdc-icon-size: 22px;
         opacity: 0.85;
       }
-      .btn:active,
-      .chip:active,
-      .pm:active {
+      .btn:active {
         transform: scale(0.96);
-      }
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 8px;
-      }
-      .chip {
-        padding: 6px 12px;
-        border-radius: 999px;
-        background: color-mix(in srgb, currentColor 8%, transparent);
-        font-size: 12px;
-        font-weight: 600;
-      }
-      .chip.on {
-        background: var(--line);
-        color: #fff;
-      }
-      .step {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .pm {
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: color-mix(in srgb, currentColor 8%, transparent);
       }
       .track {
         height: 6px;
