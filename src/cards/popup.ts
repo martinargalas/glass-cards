@@ -104,7 +104,7 @@ interface PopupConfig extends BaseCardConfig {
   menu_popups?: { name: string; hash: string }[];
   /** bottom_menu: buttons – its own choices in the dock (the cameras to show): each a tap action, lit while `active` holds */
   menu_buttons?: MenuButton[];
-  /** bottom_menu: select – the select group whose choices the dock shows, as its card offers them (a glass-devices' rooms: devices_room) */
+  /** bottom_menu: select – the select group whose choices the dock shows, as its cards offer them (the rooms of panels with room_group: devices_room) */
   menu_group?: string;
   /** the older form of the bottom menu: `{ group, periods }` or `{ pages: [{ name, hash }] }` – still read */
   dock?: PeriodSource & { periods?: PeriodKind[]; pages?: { name: string; hash: string }[] };
@@ -374,7 +374,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       lendDock({ owner: this, hidden: true, items: [], current: () => undefined, pick: () => {}, subscribe: () => () => {} });
       return;
     }
-    // a group's choices as its card offers them (a glass-devices' rooms): lent anew when they change
+    // a group's choices as its cards offer them (the rooms of panels with a room_group): lent anew when they change
     if (m.kind === "select") {
       const g = m.group;
       const lend = () => {

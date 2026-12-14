@@ -41,7 +41,7 @@ cards:
 | --- | --- | --- |
 | `group` **required** | string | Group |
 | `default` | string | Picked at first |
-| `tabs` | { id: string; name?: string; icon?: string }[] | the tabs – left out: what the group's card offers (a glass-devices' categories) |
+| `tabs` | { id: string; name?: string; icon?: string }[] | the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) |
 | `style` | "segmented" \| "chips" \| "dropdown" | segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent; dropdown: one chip with the picked name – a tap opens the list |
 
 #### Look

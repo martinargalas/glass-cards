@@ -263,7 +263,11 @@ function espressoMachine(m: Espresso, c: MachineConfig, panel: BaseCardConfig): 
 }
 
 function homeConnectMachine(hass: HomeAssistant | undefined, c: MachineConfig): Machine {
-  const hc = homeConnect(hass, c.home_connect!);
+  // what the integration has, each overridden by a sensor of the user's own (progress, time left, end, door)
+  const found = homeConnect(hass, c.home_connect!);
+  const hc = { ...found, progress: c.progress ?? found.progress, door: c.door ?? found.door };
+  const leftOn = c.remaining ?? c.completion ?? found.finish;
+  const endOn = c.completion ?? (c.remaining ? "" : found.finish);
   const coffee = hc.kind === "coffee";
   return {
     entity: hc.state,
@@ -272,7 +276,7 @@ function homeConnectMachine(hass: HomeAssistant | undefined, c: MachineConfig): 
     effect: coffee ? "steam" : "none",
     toggle: false,
     panel: { type: "custom:glass-program-panel", home_connect: c.home_connect, ...panelLook(c) },
-    watch: [hc.state, hc.progress, hc.finish, hc.door, hc.selected, hc.active, hc.remote, ...hc.alerts],
+    watch: [hc.state, hc.progress, leftOn, endOn, hc.door, hc.selected, hc.active, hc.remote, ...hc.alerts],
     view(hass, o) {
       const st = hass.states[hc.state];
       const s = st?.state ?? "unavailable";
@@ -280,8 +284,8 @@ function homeConnectMachine(hass: HomeAssistant | undefined, c: MachineConfig): 
       const running = !!st && HC_ACTIVE.has(s) && (!coffee || s !== "finished");
       const paused = s === "pause";
       const pct = running ? clamp(Number(hass.states[hc.progress]?.state)) : 0;
-      const left = leftOf(hass.states[hc.finish]);
-      const at = clockOf(hass.states[hc.finish], locale());
+      const left = leftOf(hass.states[leftOn]);
+      const at = clockOf(hass.states[endOn], locale());
       const door = hass.states[hc.door]?.state === "open";
       const act = hass.states[hc.active];
       const sel = act?.state && !["unknown", "unavailable"].includes(act.state) ? act : hass.states[hc.selected];

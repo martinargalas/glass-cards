@@ -46,7 +46,6 @@ import "./cards/appliance";
 import "./cards/tabs";
 import "./cards/room-map";
 import "./cards/tile";
-import "./cards/devices";
 import "./cards/panel";
 import "./cards/notifications";
 import "./cards/dashboard";

@@ -46,7 +46,6 @@ app – or, for older tablets, the same look at almost no cost.
 | | [Timer](docs/cards/timer.md) | | |
 | [Camera](docs/cards/camera.md) | [Alarm ringing](docs/cards/alarm-ring.md) | [Value grid](docs/cards/value-grid.md) | |
 | [Security](docs/cards/security.md) | [Media player](docs/cards/media.md) | | |
-| | [Devices](docs/cards/devices.md) | | |
 
 ## Install
 

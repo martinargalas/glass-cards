@@ -175,6 +175,8 @@ presets:
 
 The small tile shows its `stats` in its corner instead of On / Off (a fridge: 4° · −18°), a sensor its state.
 
+A small lamp's, media player's or blind's tile takes a drag across it: sideways it sets the brightness (the volume, the position) from where it is – a gate or a garage door that only opens and shuts doesn't, the corner says it in % and an overlay fills as far as it goes; let go, it is sent, the overlay lights up and fades. Up and down the page still scrolls; `drag_level: false` turns it off (a tile only to switch). A media player's corner otherwise says what it does (Playing, Paused).
+
 Appliances – a coffee machine, dishwasher, washer, dryer, vacuum, mower, computer, air purifier or speaker, from Home Connect, La Marzocco or any integration – are an [Appliance](appliance.md) with `view: tile`: the same tile, told what the machine is doing, with a side panel of its own. In Glass Studio pick the tile's *Appliance* and it becomes one, its look kept.
 
 A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: custom:glass-room-map, entity: vacuum.robot, map: image.robot_rooms_map }`.
@@ -218,7 +220,7 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `image_mode` | "cutout" \| "cover" | the picture: cutout – a transparent PNG of the device on the tile's colour (default); cover – a photo over the whole tile |
 | `image_position` | string | image_mode: cover – the part of the photo kept where the tile cuts it (CSS background-position, default center: "30% 40%", "left") |
 | `bar_style` | "full" \| "split" | the bar whole, or split: its text in one glass capsule, its round button in another (as a room card's) |
-| `effect` | "auto" \| "none" \| "waves" \| "air" \| "steam" \| "dust" \| "edge" | the animation over the picture while it runs: auto (default – sound waves on a speaker, air on a fan, dust streaks under a vacuum while it cleans), none, waves, air, steam (round a coffee maker), dust, edge (a light running along the device's outline – a computer at work; a cut-out picture only) |
+| `effect` | "auto" \| "none" \| "waves" \| "air" \| "steam" \| "dust" \| "edge" \| "window" | the animation over the picture while it runs: auto (default – sound waves on a speaker, air on a fan, dust streaks under a vacuum while it cleans), none, waves, air, steam (round a coffee maker), dust, edge (a light running along the device's outline – a computer at work; a cut-out picture only), window (a blind without a picture: drawn in its window, down as far as it is) |
 | `show_effects` | boolean | old: false = effect: none |
 | `effect_position` | string | where on a whole photo (cover) the device stands, for its waves / air: "78% 55%" (default the middle) |
 | `progress` | string | a run's progress in % (any device whose run is followed): a ring in the picture's place and the bar filling |
@@ -233,6 +235,7 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `battery` | string | a vacuum's battery when not an attribute of it |
 | `scenes` | (string \| { entity: string; name?: string; icon?: string; image?: string })[] | a light's scenes in its panel: entities, or { entity, name, icon / image } |
 | `tap_opens` | "toggle" \| "panel" | a large tile with a sidebar: a tap switches it (default) or opens the sidebar too – a small tile with one opens it on a tap |
+| `drag_level` | boolean | a small lamp's / media player's tile: a drag across it sets the brightness / volume (default true) |
 | `panel` | BaseCardConfig | a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) |
 | `panel_title` | string | the side panel's title (default: the tile's name) |
 | `panel_icon` | string | an icon by the sidebar's title |

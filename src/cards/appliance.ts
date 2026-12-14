@@ -16,7 +16,7 @@ import { cssColor, tint } from "../core/colors";
 import { SHEEN, materials, matTint, type Material } from "../core/materials";
 import type { FontSpec, IconSpec } from "../core/typography";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
-import { isDark } from "../core/settings";
+import { isDark, withAccent } from "../core/settings";
 import { getSelected, onSelected, setDefault, setSelected } from "../core/select";
 import { WASHER_STAGES, completionOf, isSmartThingsJob, stageName, washerCycle, washerEntities, washerPhase, washerState, type WasherPhase } from "../core/washer";
 import { sidebarWindow } from "../core/card-sidebar";
@@ -198,6 +198,9 @@ const CHARGING = ["on", "charging", "recharging", "charging_mid_mission"];
 
 const batteryIcon = (b: number) => (b >= 95 ? "mdi:battery" : b < 5 ? "mdi:battery-outline" : `mdi:battery-${Math.round(b / 10) * 10}`);
 
+/** the bar's icon of a machine whose entity is only its job's state (a sensor): the machine itself */
+const BAR_ICON: Record<string, string> = { washer: "mdi:washing-machine", dishwasher: "mdi:dishwasher", dryer: "mdi:tumble-dryer", oven: "mdi:stove" };
+
 class GlassAppliance extends GlassElement<ApplianceConfig> {
   constructor() {
     super();
@@ -361,7 +364,8 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     const st = hass.states[it.entity];
     const type = this._type(it);
     const name = it.name ?? st?.attributes.friendly_name ?? it.entity;
-    const color = this._config.active_color ?? "orange";
+    // lit in the dashboard's accent (the dock's active colour), as the tiles beside it – unless set
+    const color = withAccent(this._config.active_color, "orange")!;
     const s = st?.state ?? "unavailable";
     // at work – its icon lit, as the washer's while it runs (paused / charging: not)
     const running =
@@ -446,7 +450,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
           @pointercancel=${h.cancel}
           @contextmenu=${h.context}
         >
-          ${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : st ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>` : nothing}
+          ${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : type === "washer" && BAR_ICON[it.kind ?? "washer"] ? html`<ha-icon .icon=${BAR_ICON[it.kind ?? "washer"]}></ha-icon>` : st ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>` : nothing}
         </div>
         <div class="words">
           <span class="lname">${name}</span>
@@ -673,8 +677,8 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
       this._tileCfg = key;
       this._tile.setConfig(cfg);
     }
-    // asked by its container (glass-devices): the tile alike its neighbours – nested, on the glass this card got
-    if (this.hasAttribute("nested-tile")) {
+    // in a container (a panel, a pop-up's grid): the tile alike its neighbours – nested, on the glass this card got
+    if (this.hasAttribute("nested-tile") || this.hasAttribute("nested")) {
       this._tile.setAttribute("nested", "");
       this._tile.setAttribute("glass-inherited", "");
       this._tile.setAttribute("glass", this.getAttribute("glass") ?? "home");
@@ -727,7 +731,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   private _machineItem(c: ApplianceConfig, m: Machine, hass: HomeAssistant) {
     const st = hass.states[m.entity];
     const mv = m.view(hass, { solo: true, said: true });
-    const color = c.active_color ?? "orange";
+    const color = withAccent(c.active_color, "orange")!;
     const name = c.name ?? st?.attributes.friendly_name ?? m.entity;
     const bar = part(c.bar_glass, c.bar_color, "frosted");
     const icon = this._icon(mv.running, color);

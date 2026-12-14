@@ -26,13 +26,13 @@ import { chipRow, chipStyles, revealPicked } from "../core/chips";
  *   style: chips                     # a row of filter chips instead (the alerts' filters): the picked one in the accent
  *   style: dropdown                  # one chip with the picked name and an arrow: the list opens under it (many rooms)
  *
- * Without `tabs` it shows what the group's own card offers: a glass-devices' categories (group: devices) or
- * rooms (devices_room) – e.g. in a pop-up's header, the devices card below with `filters: outside`.
+ * Without `tabs` it shows what the group's cards offer: the rooms of panels with `room_group` (e.g. devices_room) –
+ * e.g. a drop-down in a pop-up's header over panels of devices.
  */
 interface TabsConfig extends BaseCardConfig {
   group: string;
   default?: string;
-  /** the tabs – left out: what the group's card offers (a glass-devices' categories) */
+  /** the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) */
   tabs?: { id: string; name?: string; icon?: string }[];
   tabs_glass?: Material;
   tabs_color?: string;
@@ -83,7 +83,9 @@ class GlassTabs extends GlassElement<TabsConfig> {
     super.connectedCallback();
     if (!this._config) return;
     const c = this._config;
-    if (c.default) setDefault(c.group, c.default);
+    // until one is picked: its default, else its first tab – cards shown for a tab (visibility: select) show for it
+    const first = c.default ?? c.tabs?.[0]?.id;
+    if (first) setDefault(c.group, first);
     this._cur = getSelected(c.group);
     this._unsub = onSelected(c.group, (id) => (this._cur = id));
     this._offered = getOptions(c.group);

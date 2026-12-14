@@ -3,8 +3,7 @@ import { haptic } from "./actions";
 
 /**
  * A row of filter chips – the alerts' filters (All, Unread, a category…): each a pill in the control glass,
- * the one picked in the dashboard's accent with its light gradient. glass-devices filters with them, and
- * glass-tabs draws its tabs as them (`style: chips`).
+ * the one picked in the dashboard's accent with its light gradient. glass-tabs draws its tabs as them (`style: chips`).
  */
 export interface Chip {
   id: string;

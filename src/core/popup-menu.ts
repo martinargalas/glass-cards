@@ -12,7 +12,7 @@ export interface MenuButton {
 /**
  * A glass-popup's bottom menu: what the dashboard's dock at the bottom shows while it is open – its
  * pages, the periods of a period group, other pop-ups (a theme's), buttons of its own (its cameras), the choices
- * of a select group as its card offers them (a glass-devices' rooms: `menu_group: devices_room`), nothing of its
+ * of a select group as its card offers them (the rooms panels with a `room_group` offer: `menu_group: devices_room`), nothing of its
  * own (off: the dock as it is) or no dock at all (hidden).
  */
 export type MenuKind = "off" | "hidden" | "pages" | "periods" | "popups" | "buttons" | "select";

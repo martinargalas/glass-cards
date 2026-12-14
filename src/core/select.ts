@@ -52,32 +52,44 @@ export function onSelected(group: string, fn: (id: string) => void): () => void 
   return () => window.removeEventListener(EVENT, h);
 }
 
-/** A choice of a group as a card offers it (glass-devices: its categories, its rooms) – for a picker elsewhere to show:
- *  a glass-tabs without tabs of its own, a pop-up's dock (bottom_menu: select). */
+/** A choice of a group as cards offer it (glass-panel with `room_group`: the rooms of its cards) – for a picker
+ *  elsewhere to show: a glass-tabs without tabs of its own, a pop-up's dock (bottom_menu: select). */
 export interface SelectOption {
   id: string;
   name?: string;
   icon?: string;
 }
 const OPTIONS = "glass-select-options";
-const offered = new Map<string, SelectOption[]>();
+/** per group, what each card offering into it offers – the group's choices are all of them, each once */
+const offered = new Map<string, Map<object, SelectOption[]>>();
 
-/** What a group can pick now, as its card says; the pickers showing it hear of a change. */
-export function setOptions(group: string, list: SelectOption[]) {
-  const prev = offered.get(group);
-  if (prev && JSON.stringify(prev) === JSON.stringify(list)) return;
-  offered.set(group, list);
+const merged = (group: string): SelectOption[] => {
+  const seen = new Map<string, SelectOption>();
+  for (const list of offered.get(group)?.values() ?? []) for (const o of list) if (!seen.has(o.id)) seen.set(o.id, o);
+  return [...seen.values()];
+};
+
+/** What a card (`source`) offers in a group now – undefined: nothing any more (it is gone); the pickers showing
+ *  the group hear of a change. Several cards may offer into one group (a panel per category, each its rooms). */
+export function setOptions(group: string, list: SelectOption[] | undefined, source: object = offered) {
+  let by = offered.get(group);
+  const before = JSON.stringify(merged(group));
+  if (list) {
+    if (!by) offered.set(group, (by = new Map()));
+    by.set(source, list);
+  } else by?.delete(source);
+  if (JSON.stringify(merged(group)) === before) return;
   window.dispatchEvent(new CustomEvent(OPTIONS, { detail: { group } }));
 }
 
 export function getOptions(group: string): SelectOption[] | undefined {
-  return offered.get(group);
+  return offered.get(group)?.size ? merged(group) : undefined;
 }
 
 /** Calls `fn` whenever what `group` can pick changes; returns the unsubscribe. */
 export function onOptions(group: string, fn: (list: SelectOption[]) => void): () => void {
   const h = (e: Event) => {
-    if ((e as CustomEvent).detail?.group === group) fn(offered.get(group) ?? []);
+    if ((e as CustomEvent).detail?.group === group) fn(merged(group));
   };
   window.addEventListener(OPTIONS, h);
   return () => window.removeEventListener(OPTIONS, h);

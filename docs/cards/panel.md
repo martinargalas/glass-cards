@@ -64,6 +64,55 @@ cards: [...]
 
 Pages are for tablets and computers: on a phone the panel keeps scrolling. In Studio's structure the cards of each room are grouped under it – a tap on a room shows it in the preview – and the room shown under its pages.
 
+## Devices by category and room
+
+A Devices pop-up made of the cards themselves: a panel per category, each card its own – opened, set and moved in the editor like any other. Chips in the pop-up's header pick the category (each panel shows for its own with the visibility condition `select`), a drop-down the room: `room_group` keeps only the cards of the room picked – a card's `room`, else its entity's area – and hides a panel with none left. The drop-down lists the rooms the panels offer.
+
+```yaml
+type: custom:glass-popup
+hash: "#devices"
+bottom_menu: hidden
+cards:
+  - type: custom:glass-popup-header
+    name: Devices
+    icon: mdi:devices
+    cards:
+      - type: custom:glass-tabs
+        group: devices
+        style: chips
+        tabs:
+          - { id: all, name: All }
+          - { id: lights, name: Lights, icon: mdi:lightbulb-group-outline }
+          - { id: blinds, name: Blinds, icon: mdi:blinds-horizontal }
+      - { type: custom:glass-tabs, group: devices_room, style: dropdown }   # no tabs: the panels' rooms
+  - type: custom:glass-panel
+    glass: none
+    card_size: { height: auto }   # as tall as its panels: the pop-up scrolls
+    cards:
+      - type: custom:glass-panel
+        glass: none
+        title: Lights
+        icon: mdi:lightbulb-group-outline
+        count: true                  # "3 of 8 on" after the title
+        layout: grid
+        min_column_width: 168
+        row_height: 150
+        room_group: devices_room
+        visibility:
+          - condition: or
+            conditions:
+              - { condition: select, group: devices, id: all }
+              - { condition: select, group: devices, id: lights }
+        cards:
+          - { type: custom:glass-tile, entity: light.floor_lamp, size: small, tap_opens: panel }
+          - { type: custom:glass-tile, entity: light.desk_lamp, size: small, tap_opens: panel, room: Office }
+      - type: custom:glass-panel
+        title: Blinds
+        # … the same, its own id
+```
+
+The visibility conditions go on panels inside a panel: a pop-up's own cards always show.
+
 ## Tips
 
 - `glass: none` – an invisible panel, just for arranging.
@@ -108,6 +157,9 @@ Pages are for tablets and computers: on a phone the panel keeps scrolling. In St
 | `pages_avoid_dock` | boolean | pages: the dock at the screen's bottom keeps its room – no card under it |
 | `pages_fill` | boolean | pages, grid: all on one page – its rows (the px ones row_heights sets) grow alike down to the screen's bottom; empty rows (another room's) left out |
 | `pages_off` | string[] | pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling |
+| `room_group` | string | only the cards of the room picked in this select group (a card's `room`, else its entity's area; `all`: every one) – the panel hidden while none is left; the rooms of its cards are offered to the group's pickers (glass-tabs, the dock) |
+| `count` | boolean | after the title: how many cards it shows – and how many of them are on |
+| `empty` | string | a line in its place while none of its cards shows – each hidden, or a panel inside with none in the room picked |
 
 #### Look
 

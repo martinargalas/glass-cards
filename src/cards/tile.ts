@@ -113,8 +113,9 @@ interface TileConfig extends BaseCardConfig {
   bar_style?: "full" | "split";
   /** the animation over the picture while it runs: auto (default – sound waves on a speaker, air on a fan, dust streaks
    *  under a vacuum while it cleans), none, waves, air, steam (round a coffee maker), dust, edge (a light running
-   *  along the device's outline – a computer at work; a cut-out picture only) */
-  effect?: "auto" | "none" | "waves" | "air" | "steam" | "dust" | "edge";
+   *  along the device's outline – a computer at work; a cut-out picture only), window (a blind without a picture: drawn
+   *  in its window, down as far as it is) */
+  effect?: "auto" | "none" | "waves" | "air" | "steam" | "dust" | "edge" | "window";
   /** old: false = effect: none */
   show_effects?: boolean;
   /** where on a whole photo (cover) the device stands, for its waves / air: "78% 55%" (default the middle) */
@@ -163,6 +164,8 @@ interface TileConfig extends BaseCardConfig {
   scenes?: (string | { entity: string; name?: string; icon?: string; image?: string })[];
   /** a large tile with a sidebar: a tap switches it (default) or opens the sidebar too – a small tile with one opens it on a tap */
   tap_opens?: "toggle" | "panel";
+  /** a small lamp's / media player's tile: a drag across it sets the brightness / volume (default true) */
+  drag_level?: boolean;
   /** a card of its own the round button opens in the side panel (a speaker's alarms: { type: custom:glass-alarms }) */
   panel?: BaseCardConfig;
   /** the side panel's title (default: the tile's name) */
@@ -406,7 +409,14 @@ function picTone(url: string, pos = "50% 50%"): Promise<PicTone | undefined> {
 
 class GlassTile extends GlassElement<TileConfig> {
   static override parts = TILE_PARTS;
-  static override properties = { ...GlassElement.properties, _drag: { state: true }, _count: { state: true }, _tilt: { state: true } };
+  static override properties = { ...GlassElement.properties, _drag: { state: true }, _count: { state: true }, _tilt: { state: true }, _volSet: { state: true } };
+  /** a small speaker's volume just let go: its overlay flashes and fades */
+  declare _volSet?: boolean;
+  /** a drag across a small speaker's tile: where it started (and its volume then) – live once it runs sideways */
+  private _vol?: { x: number; y: number; f0: number; w: number; live: boolean; id: number };
+  private _volTo?: number;
+  /** this press became a drag of the level: no tap, no hold when it ends */
+  private _volDragged = false;
   /** a blind's bar sets its slats' tilt instead of how far it is down (its round button switches) */
   declare _tilt?: boolean;
   /** the level while the bar is dragged (0–1), shown at once; sent when let go */
@@ -724,6 +734,8 @@ class GlassTile extends GlassElement<TileConfig> {
   private _press = pressHandlers(
     () => this._target(),
     (kind: ActionKind, el: HTMLElement) => {
+      // the press was a drag across the tile (a lamp's brightness, a speaker's volume): nothing to run
+      if (this._volDragged) return;
       // a tap opens a light's panel, or switches the device (both sizes) – unless the tile was given its own tap_action
       // a sensor (a fridge's door) switches nothing: its dialog
       if (kind === "tap" && !this._config.tap_action && this._config.tap_opens === "panel" && this._hasPanel()) return this._openPanel();
@@ -849,6 +861,70 @@ class GlassTile extends GlassElement<TileConfig> {
         if (this._drag === keep) this._drag = undefined;
       }, 1500);
     }
+  };
+
+  /** A small speaker (a lamp): a drag across the tile sets its volume (brightness) (the way it runs, from where it is) – its
+   *  overlay as far as the volume goes, the corner says it in %; let go, it's sent and the overlay fades. */
+  private _volOk() {
+    const c = this._config;
+    const st = this._st;
+    if (this._large() || c.drag_level === false || !st || st.state === "unavailable") return false;
+    // a lamp: off too (a drag from 0 switches it on); a speaker: paused too – anything that reports its volume
+    const d = domainOf(c.entity);
+    if (d === "light") return true;
+    // a blind that goes part way (it reports and takes a position); a gate or a garage door only opens and shuts
+    if (d === "cover") return st.attributes.current_position !== undefined && ((Number(st.attributes.supported_features) || 0) & 4) !== 0;
+    return d === "media_player" && st.state !== "off" && LEVEL.media_player.get(st) !== undefined;
+  }
+
+  private _volDown = (e: PointerEvent) => {
+    this._volDragged = false;
+    if (e.button !== 0 || !this._volOk()) return;
+    // not from its switch
+    if (e.composedPath().some((n) => (n as Element).classList?.contains("toggle"))) return;
+    const w = (e.currentTarget as HTMLElement).getBoundingClientRect().width;
+    this._vol = { x: e.clientX, y: e.clientY, f0: LEVEL[domainOf(this._config.entity)].get(this._st!) ?? 0, w, live: false, id: e.pointerId };
+  };
+
+  private _volMove = (e: PointerEvent) => {
+    const v = this._vol;
+    if (!v || e.pointerId !== v.id) return;
+    const dx = e.clientX - v.x;
+    const dy = e.clientY - v.y;
+    if (!v.live) {
+      // up / down: the page scrolls, not the volume
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) return void (this._vol = undefined);
+      if (Math.abs(dx) < 8) return;
+      v.live = true;
+      v.x = e.clientX;
+      // a drag, not a tap: the press's hold timer stops, its tap won't fire
+      this._volDragged = true;
+      this._press.cancel(e);
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        /* a pointer already gone */
+      }
+      clearTimeout(this._volTo);
+      this._volSet = false;
+      haptic("selection");
+    }
+    const f = Math.min(1, Math.max(0, v.f0 + (e.clientX - v.x) / Math.max(120, v.w)));
+    if ((f === 0 || f === 1) && this._drag !== f) haptic("selection");
+    this._drag = f;
+  };
+
+  private _volUp = (e: PointerEvent) => {
+    const v = this._vol;
+    if (!v || e.pointerId !== v.id) return;
+    this._vol = undefined;
+    if (!v.live || this._drag === undefined) return;
+    if (e.type === "pointerup" && this._hass) LEVEL[domainOf(this._config.entity)].set(this._hass, this._config.entity!, this._drag);
+    haptic("light");
+    // set: the overlay flashes, then fades away; the corner back to the state
+    this._volSet = true;
+    clearTimeout(this._volTo);
+    this._volTo = window.setTimeout(() => ((this._drag = undefined), (this._volSet = false)), 900);
   };
 
   /** − / + a thermostat's (a fridge's, an oven's) target temperature. */
@@ -1252,7 +1328,8 @@ class GlassTile extends GlassElement<TileConfig> {
     const pos = at ? `--fx-x:${at[0]};--fx-y:${at[1] ?? "50%"}` : "";
     const fxDark = this._cover ? (this._tone?.at ?? 0) * this._picBright() > 0.62 : !on || this._ink;
     const cut = !!c.image && !this._cover;
-    if (d === "cover" && !c.image) return this._window(st);
+    // a blind drawn in its window: asked for (effect: window) – else its icon, as a lamp's
+    if (d === "cover" && !c.image && c.effect === "window") return this._window(st);
     if (c.stats?.length && !c.image) return this._stats();
     const sc = cut && Number(c.image_scale) > 0 ? `--img-scale:${Number(c.image_scale)};` : "";
     // each tile its own moment for the light (not two computers flashing together)
@@ -1408,10 +1485,16 @@ class GlassTile extends GlassElement<TileConfig> {
       if (p.running) return this._left() || `${Math.round(p.pct)} %`;
     }
     if (st && READ_ONLY.has(domainOf(c.entity))) return hass.formatEntityState?.(st) ?? st.state;
+    // a speaker: what it does (Playing, Paused) – its volume in % only while a drag sets it
+    if (st && domainOf(c.entity) === "media_player") return this._drag !== undefined ? `${Math.round(this._drag * 100)} %` : (hass.formatEntityState?.(st) ?? st.state);
+    if (this._drag !== undefined && ["light", "cover"].includes(domainOf(c.entity))) return `${Math.round(this._drag * 100)} %`;
     // what the large tile's bar says: its value (a purifier's air), else its level (a lamp's 60 %, a blind's 30 %)
     const val = c.value ? hass.states[c.value] : undefined;
     if (val) return hass.formatEntityState?.(val) ?? val.state;
     const lv = st && on ? LEVEL[domainOf(c.entity)]?.get(st) : undefined;
+    // a blind all the way up or moving says so (Open, Opening) – its % only while it stands part way
+    if (st && domainOf(c.entity) === "cover" && (lv === undefined || lv >= 1 || lv <= 0 || ["opening", "closing"].includes(st.state)))
+      return hass.formatEntityState?.(st) ?? st.state;
     if (lv !== undefined && domainOf(c.entity) !== "number" && domainOf(c.entity) !== "input_number") return `${Math.round(lv * 100)} %`;
     if (st && on && (domainOf(c.entity) === "number" || domainOf(c.entity) === "input_number")) return hass.formatEntityState?.(st) ?? st.state;
     // a blind, a gate, a lock: Closed, Opening, Locked, Unlocked – not on / off
@@ -1472,15 +1555,15 @@ class GlassTile extends GlassElement<TileConfig> {
         ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>`
         : html`<ha-icon icon="mdi:help-circle-outline"></ha-icon>`;
     return html`<div
-      class="frame surface ${large ? "large" : "small"} ${lit ? "on" : ""} ${off ? "unavailable" : ""} ${large && this._cover ? "covered" : ""} ${picLight ? "pic-light" : ""} ${this._ink ? "ink-dark" : ""} ${large && c.image && !lit && c.image_color !== "always" ? "grey" : ""} ${lit && !on ? "rest" : ""}"
+      class="frame surface ${large ? "large" : "small"} ${lit ? "on" : ""} ${off ? "unavailable" : ""} ${large && this._cover ? "covered" : ""} ${picLight ? "pic-light" : ""} ${this._ink ? "ink-dark" : ""} ${large && c.image && !lit && c.image_color !== "always" ? "grey" : ""} ${lit && !on ? "rest" : ""} ${!large && c.drag_level !== false && ["media_player", "light", "cover"].includes(domainOf(c.entity)) ? "voldrag" : ""}"
       style="--on:${color}"
       role="button"
       tabindex="0"
       aria-label=${name}
-      @pointerdown=${this._press.down}
-      @pointermove=${this._press.move}
-      @pointerup=${this._press.up}
-      @pointercancel=${this._press.cancel}
+      @pointerdown=${(e: PointerEvent) => (this._volDown(e), this._press.down(e))}
+      @pointermove=${(e: PointerEvent) => (this._volMove(e), this._press.move(e))}
+      @pointerup=${(e: PointerEvent) => (this._volUp(e), this._press.up(e))}
+      @pointercancel=${(e: PointerEvent) => (this._volUp(e), this._press.cancel(e))}
       @keydown=${this._press.key}
       @contextmenu=${this._press.context}
       @transitionend=${this._paintUnder}
@@ -1488,6 +1571,9 @@ class GlassTile extends GlassElement<TileConfig> {
       ${this._under.canvas}
       <i class="tint"></i>
       ${c.progress_overlay ? this._pfill(st, on) : nothing}
+      ${!large && this._drag !== undefined && ["media_player", "light", "cover"].includes(domainOf(c.entity))
+        ? html`<i class="pfill vol ${this._volSet ? "set" : ""}" style="--pf:${Math.round(this._drag * 100)}"></i>`
+        : nothing}
       ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${assetUrl(c.image)}');${c.image_position ? `background-position:${c.image_position}` : ""}"></div><i class="shade"></i>` : nothing}
       ${large
         ? html`<div class="head">
@@ -1574,6 +1660,37 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .pfill.paused {
         opacity: 0.5;
+      }
+      /* a small speaker's volume: a drag across it (the page still scrolls up and down) */
+      .frame.voldrag {
+        touch-action: pan-y;
+      }
+      /* the volume being set follows the finger at once; let go, it lights up as it's taken and fades */
+      .pfill.vol {
+        transition: none;
+        animation: vol-in 0.2s ease;
+      }
+      .pfill.vol.set {
+        animation: vol-set 0.9s ease forwards;
+      }
+      @keyframes vol-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes vol-set {
+        0% {
+          opacity: 1;
+          filter: none;
+        }
+        22% {
+          opacity: 1;
+          filter: brightness(1.5) saturate(1.3);
+        }
+        100% {
+          opacity: 0;
+          filter: none;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .pfill {
@@ -1808,15 +1925,19 @@ class GlassTile extends GlassElement<TileConfig> {
       .pic.window.dragging .blind i::before {
         transition: none;
       }
+      /* no picture: the icon on a disc – a circle as tall as the room leaves it (84 px at most), never
+         squeezed into an oval where the tile is low */
       .bigicon {
+        flex: none;
         display: grid;
         place-items: center;
-        width: min(84px, 100%);
+        height: min(84px, 100%);
+        width: auto;
         aspect-ratio: 1;
-        max-height: 100%;
         border-radius: 50%;
         background: color-mix(in srgb, var(--g-text) 10%, transparent);
-        --mdc-icon-size: 40px;
+        --mdc-icon-size: clamp(24px, 48cqh, 40px);
+        container-type: size;
       }
       @keyframes breathe {
         50% {

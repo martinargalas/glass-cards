@@ -253,6 +253,21 @@ class GlassDevicePanel extends LitElement {
     if (!st) return "–";
     const n = Number(st.state);
     const unit = st.attributes.unit_of_measurement ?? "";
+    const dc = st.attributes.device_class;
+    // a time left as h:mm (SmartThings' remaining): 42 min, 1 h 5 min – not a clock's 0:42
+    const hm = dc === "duration" || /remaining|time_left/.test(id) ? st.state.match(/^(\d+):(\d{2})(?::\d{2})?$/) : null;
+    if (hm) {
+      const min = Number(hm[1]) * 60 + Number(hm[2]);
+      return min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`;
+    }
+    // a moment (when a cycle ends): today its time alone, else the day short and the time
+    if (dc === "timestamp") {
+      const at = new Date(st.state);
+      if (Number.isFinite(at.getTime())) {
+        const time = at.toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
+        return at.toDateString() === new Date().toDateString() ? time : `${at.toLocaleDateString(locale(), { day: "numeric", month: "short" })} ${time}`;
+      }
+    }
     if (st.state !== "" && Number.isFinite(n)) return `${n.toLocaleString(locale(), { maximumFractionDigits: Math.abs(n) < 10 ? 1 : 0 })}${unit ? ` ${unit}` : ""}`;
     return this.hass?.formatEntityState?.(st) ?? st.state;
   }

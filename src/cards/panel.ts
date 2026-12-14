@@ -10,7 +10,8 @@ import { gridGrips, selectable, sideDayVars, sideFrostedVars, sideMonoVars, side
 import { buildChildren, cardSource, forward, visibleChildren, type ChildEl, type Mode } from "../core/container";
 import { announcePages, hasIndicator, onPageGo, onPages, pageScope } from "../core/pages";
 import { conditionEntities, usesScreen, usesSelect } from "../core/conditions";
-import { getSelected, onAnySelected } from "../core/select";
+import { getOptions, getSelected, onAnySelected, onOptions, setDefault, setOptions } from "../core/select";
+import { roomName, roomOf } from "../core/rooms";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn } from "../core/motion";
@@ -39,6 +40,10 @@ import { PANEL_PARTS } from "../core/card-parts";
  *   bar: true              # optional: the liquid glass bars' material (clear, bright rims) instead of a tile – while no glass is picked
  *   role: sidebar          # optional: look's side-column material (panel = look's panel glass), even when nested
  *   control_glass: liquid  # optional tier for their buttons / chips / people (default: dashboard control_glass, else the card's)
+ *   room_group: devices_room  # optional: only the cards of the room picked in this select group (a card's `room`, else its
+ *                          #   entity's area) – the panel gone when none is left; its rooms offered to the group's pickers
+ *   count: true            # optional: after the title, how many cards it shows (how many of them are on)
+ *   empty: No devices here # optional: a line in its place while none of its cards shows (all of them hidden or room-filtered)
  *   cards:
  *     - type: custom:glass-status-bar
  *       view_layout: { grow: 1 }
@@ -104,7 +109,23 @@ interface PanelConfig extends BaseCardConfig {
   pages_fill?: boolean;
   /** pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling */
   pages_off?: string[];
+  /** only the cards of the room picked in this select group (a card's `room`, else its entity's area; `all`: every one) –
+   *  the panel hidden while none is left; the rooms of its cards are offered to the group's pickers (glass-tabs, the dock) */
+  room_group?: string;
+  /** after the title: how many cards it shows – and how many of them are on */
+  count?: boolean;
+  /** a line in its place while none of its cards shows – each hidden, or a panel inside with none in the room picked */
+  empty?: string;
 }
+
+/** one object per offer key: the same panel (by what it holds) offers under the same source, however often it is built */
+const offerKeys = new Map<string, object>();
+const offerKey = (k: string) => offerKeys.get(k) ?? (offerKeys.set(k, {}), offerKeys.get(k)!);
+
+/** what a room filter picks to show every room */
+const ALL_ROOMS = "all";
+/** states in which a card's device counts as off (the title's count) */
+const OFF_STATES = ["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "locked", "paused"];
 
 class GlassPanel extends GlassElement<PanelConfig> {
   static override parts = PANEL_PARTS;
@@ -128,6 +149,12 @@ class GlassPanel extends GlassElement<PanelConfig> {
   protected watchedEntities(c: PanelConfig) {
     const out = new Set<string>();
     for (const card of c.cards ?? []) conditionEntities((card as { visibility?: any }).visibility, undefined, out);
+    // the title's count: how many of its cards' devices are on
+    if (c.count)
+      for (const card of c.cards ?? []) {
+        const id = (card as { entity?: unknown }).entity;
+        if (typeof id === "string") out.add(id);
+      }
     return out;
   }
 
@@ -139,14 +166,14 @@ class GlassPanel extends GlassElement<PanelConfig> {
   /** A card shown by what is picked in a group: a tap elsewhere on the screen decides. */
   private _unsel?: () => void;
   private _onSelect = () => {
-    if (!(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
+    if (!this._config?.room_group && !(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
     // another room: its first page – and a paged panel shown from its top (the room before may have scrolled the screen)
     this._page = 0;
     if (this._config?.pages) this._toTop = true;
     // another page: what leaves sinks away first, then the new cards rise in (core/motion)
     const shown = this._shown;
     if (!shown || !motionOn() || inStudio(this)) return this.requestUpdate();
-    const next = new Set(visibleChildren(this._children, this._hass));
+    const next = new Set(this._visible());
     const going = [...shown].filter((el) => !next.has(el) && el.isConnected);
     const turn = ++this._turn;
     const show = (cleanup?: () => void) => {
@@ -158,6 +185,40 @@ class GlassPanel extends GlassElement<PanelConfig> {
     if (!going.length) return show();
     leave(going as HTMLElement[]).then(show);
   };
+  /** The cards shown now: their visibility conditions hold and, with a room_group, they are in the room picked. */
+  private _visible(): ChildEl[] {
+    const vis = visibleChildren(this._children, this._hass);
+    const g = this._config?.room_group;
+    if (!g) return vis;
+    const room = getSelected(g) ?? ALL_ROOMS;
+    // a room no card offers (any more): every room, as the pickers show it
+    if (room === ALL_ROOMS || !getOptions(g)?.some((o) => o.id === room)) return vis;
+    return vis.filter((el) => this._roomOfCard(el) === room);
+  }
+
+  /** A card's room: its own `room` (a name, or an area's id), else its entity's area. */
+  private _roomOfCard(el: ChildEl): string | undefined {
+    const src = cardSource.get(el) as { room?: string; entity?: string } | undefined;
+    return src?.room ? roomName(this._hass, String(src.room)) : roomOf(this._hass, src?.entity);
+  }
+
+  /** room_group: the rooms of its cards, offered to the group's pickers (every panel in the group adds its own).
+   *  Kept while it is out of sight (another category picked: its visibility takes it out of the page) – under a key
+   *  of what it holds, so a pop-up opened again (new panels, the same cards) offers the same, not more. */
+  private _offerKey?: string;
+  /** the offer key of the config it has now (made anew with a new config) */
+  private _keyOf?: string;
+  private _unoffer?: () => void;
+  private _offerRooms() {
+    const g = this._config?.room_group;
+    if (!g || !this._hass) return;
+    const rooms = [...new Set(visibleChildren(this._children, this._hass).map((el) => this._roomOfCard(el)).filter((r): r is string => !!r))];
+    const key = (this._keyOf ??= `${g}|${JSON.stringify(this._config.cards)}`);
+    if (this._offerKey && this._offerKey !== key) setOptions(this._offerKey.split("|")[0], undefined, offerKey(this._offerKey));
+    this._offerKey = key;
+    setOptions(g, [{ id: ALL_ROOMS, name: tr("All rooms") }, ...rooms.map((r) => ({ id: r, name: r }))], offerKey(key));
+  }
+
   /** The children shown at the last render (motion: who came, who left). */
   private _shown?: Set<ChildEl>;
   /** The next render follows a page change: its new cards rise in. */
@@ -165,7 +226,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _turn = 0;
 
   /** What rises in for these children: the cards themselves – a transparent panel's own cards. */
-  movers(els: ChildEl[] = visibleChildren(this._children, this._hass)): HTMLElement[] {
+  movers(els: ChildEl[] = this._visible()): HTMLElement[] {
     return els.flatMap((el) => (el.localName === "glass-panel" && (el as unknown as GlassPanel)._bare ? (el as unknown as GlassPanel).movers() : [el as HTMLElement]));
   }
 
@@ -183,6 +244,13 @@ class GlassPanel extends GlassElement<PanelConfig> {
   constructor() {
     super();
     new LiquidController(this, ".panel:not(.transparent)", undefined, ".panel.transparent:not(.tiles)");
+    // a panel inside lost (or found) its last card in the room picked: the `empty` line may come or go
+    this.addEventListener("glass-room-empty", (e) => {
+      // the event's own source (from inside the shadow root it reads as this panel)
+      if (e.composedPath()[0] === this || !this._config?.empty) return;
+      e.stopPropagation();
+      this.requestUpdate();
+    });
   }
 
   /**
@@ -207,6 +275,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
 
   override setConfig(config: PanelConfig) {
     super.setConfig(config);
+    this._keyOf = undefined;
     this._build();
   }
 
@@ -222,6 +291,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
 
   protected override forwardHass(hass: HomeAssistant) {
     forward(this._children, hass);
+    // hidden too (another category picked): what rooms its cards are in is known to the pickers all the same
+    this._offerRooms();
   }
 
   override getCardSize() {
@@ -429,7 +500,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     const slack = k < 0.95 ? Math.min(12, Math.round(3 * (1 / k - 1))) : 0;
     const avail = Math.max(120, Math.floor(bottom - r.top / k) + slack);
     const gap = this._config.gap ?? 16;
-    const kids = visibleChildren(this._children, this._hass).filter((el) => el.isConnected && el.offsetHeight);
+    const kids = this._visible().filter((el) => el.isConnected && el.offsetHeight);
     const boxes = kids.map((el) => ({
       el,
       top: el.offsetTop,
@@ -570,7 +641,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   }
 
   /** The page's cards shown and awake; the others hidden (their place kept) and asleep. */
-  private _showPage(kids = visibleChildren(this._children, this._hass)) {
+  private _showPage(kids = this._visible()) {
     const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
     if (!body) return;
     const from = this._starts[this._page] ?? 0;
@@ -590,13 +661,13 @@ class GlassPanel extends GlassElement<PanelConfig> {
   /** Turns to page `i`: the cards shown sink away, the page's rise in (core/motion) – no glass drawn while it moves. */
   private _go = (i: number) => {
     if (!this._paged || i === this._page || i < 0 || i >= this._starts.length || this._turning) return;
-    const going = this.movers(visibleChildren(this._children, this._hass).filter((el) => !el.hasAttribute("glass-offpage")));
+    const going = this.movers(this._visible().filter((el) => !el.hasAttribute("glass-offpage")));
     const show = () => {
       this._page = i;
       this._showPage();
-      announcePages(pageScope(this), this._starts.length, i, this._layoutKey(visibleChildren(this._children, this._hass)));
+      announcePages(pageScope(this), this._starts.length, i, this._layoutKey(this._visible()));
       this.requestUpdate();
-      if (motionOn() && !inStudio(this)) enter(this.movers(visibleChildren(this._children, this._hass).filter((el) => !el.hasAttribute("glass-offpage"))));
+      if (motionOn() && !inStudio(this)) enter(this.movers(this._visible().filter((el) => !el.hasAttribute("glass-offpage"))));
     };
     if (!motionOn() || inStudio(this)) return show();
     this._turning = true;
@@ -655,6 +726,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
     if (this._paged && this._scope) announcePages(this._scope, 1, 0);
     window.removeEventListener("resize", this._onResize);
     this._unsel?.();
+    this._unoffer?.();
+    this._unoffer = undefined;
     this._flexRo?.disconnect();
     this._flexRo = undefined;
     this._masonryRo?.disconnect();
@@ -664,6 +737,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
     super.connectedCallback();
     window.addEventListener("resize", this._onResize);
     this._unsel = onAnySelected(this._onSelect);
+    if (this._config?.room_group) {
+      setDefault(this._config.room_group, ALL_ROOMS);
+      // the rooms other panels offer decide whether the room picked is still one (core/select)
+      this._unoffer = onOptions(this._config.room_group, () => this.requestUpdate());
+    }
     this._unpages = onPages((sc) => this._paged && sc === pageScope(this) && this.requestUpdate());
     this._ungo = onPageGo(() => pageScope(this), this._go);
     this._scope = pageScope(this);
@@ -685,7 +763,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     super.updated(changed);
     // motion: the dashboard's entrance (the top panel of an area moves all its cards), and the
     // cards of a new page
-    const vis = visibleChildren(this._children, this._hass);
+    const vis = this._visible();
     if (!this._shown) {
       if (vis.length && inIntro() && this._areaTop() && !inStudio(this)) enter(this.movers(vis));
     } else if (this._entering) {
@@ -916,6 +994,19 @@ class GlassPanel extends GlassElement<PanelConfig> {
     const bare = this._bare;
     // home tiles bring their own backing – no legibility shading behind them
     const tiles = resolveGlass(c.tile_glass ?? settings.tile_glass ?? c.glass) === "home";
+    // its rooms offered first: a room picked that only its cards have is then a room the picker knows
+    this._offerRooms();
+    const shown = this._visible();
+    // a room picked that none of its cards is in: the panel is gone, title and all (an editor keeps it, to edit)
+    const roomEmpty = !!c.room_group && !shown.length && !!this._children.length && !this._inEditor();
+    if (roomEmpty !== this.hasAttribute("room-empty")) {
+      this.toggleAttribute("room-empty", roomEmpty);
+      // a panel round it with an `empty` line looks again: is anything left to show?
+      this.dispatchEvent(new Event("glass-room-empty", { bubbles: true, composed: true }));
+    }
+    // nothing left to show: its own cards hidden, or the panels among them without a card in the room picked
+    const none = !!c.empty && !this._inEditor() && shown.every((el) => el.hasAttribute("room-empty"));
+    const count = c.count ? this._count(shown) : undefined;
     return html`<div class="panel surface ${bare ? "transparent" : ""} ${c.bar && !c.glass ? "barglass" : ""} ${bare && tiles ? "tiles" : ""}" style="padding:${pad};${c.height ? `height:${screenUnits(c.height)};` : ""}">
       ${c.collapsible
         ? html`<button class="fold ${this._isOpen ? "open" : ""}" aria-expanded=${this._isOpen ? "true" : "false"} @click=${this._toggle}>
@@ -925,7 +1016,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
           </button>`
         : c.title || c.icon
           ? html`<div class="title">
-              ${c.icon ? html`<ha-icon .icon=${c.icon}></ha-icon>` : nothing}<span class="ttxt">${c.title ? html`<span>${c.title}</span>` : nothing}${c.description ? html`<small>${c.description}</small>` : nothing}</span><i></i>
+              ${c.icon ? html`<ha-icon .icon=${c.icon}></ha-icon>` : nothing}<span class="ttxt">${c.title ? html`<span>${c.title}</span>` : nothing}${c.description ? html`<small>${c.description}</small>` : nothing}</span><i></i>${count ? html`<span class="count">${count}</span>` : nothing}
             </div>`
           : nothing}
       ${c.collapsible && !this._isOpen
@@ -937,13 +1028,24 @@ class GlassPanel extends GlassElement<PanelConfig> {
         @wheel=${this._onWheel}
         style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? (this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;") : ""}${this._paged && this._fillRows ? body.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
       >
-        ${this._children.length || !this._inEditor()
-          ? visibleChildren(this._children, this._hass)
+        ${none ? html`<div class="none">${c.empty}</div>` : nothing}${this._children.length || !this._inEditor()
+          ? shown
           : html`<div class="empty">${tr("Empty panel – add a card")}</div>`}${this._grips()}${this._flexGrips()}${this._paged && this._starts.length > 1
             ? html`<i class="pspace" style="top:${this._starts[this._starts.length - 1] + this._pageH}px"></i>`
             : nothing}
       </div>`}${this._pageDots()}
     </div>`;
+  }
+
+  /** The title's count: how many cards it shows – "3 of 8 on" while some of their devices are on. */
+  private _count(shown: ChildEl[]): string {
+    const st = this._hass?.states ?? {};
+    const on = shown.filter((el) => {
+      const id = (cardSource.get(el) as { entity?: unknown } | undefined)?.entity;
+      const s = typeof id === "string" ? st[id]?.state : undefined;
+      return !!s && !OFF_STATES.includes(s);
+    }).length;
+    return on ? tr("{on} of {n} on").replace("{on}", String(on)).replace("{n}", String(shown.length)) : String(shown.length);
   }
 
   /** collapsible: open now (the user's tap, else `open`) */
@@ -976,6 +1078,17 @@ class GlassPanel extends GlassElement<PanelConfig> {
       :host {
         display: block;
         height: 100%;
+      }
+      /* no glass of its own: the ink of what it lies on (a light pop-up's dark text), not white */
+      :host([glass="none"]) {
+        --g-text: inherit;
+        --g-text-2: inherit;
+        --g-text-shadow: inherit;
+        --g-icon-shadow: inherit;
+      }
+      /* room_group: none of its cards in the room picked */
+      :host([room-empty]) {
+        display: none;
       }
       /* a row / column panel inside a panel or column: as tall as its cards (a grid cell or a
          row still stretches it; view_layout grow lets it take the rest of a column) */
@@ -1022,6 +1135,14 @@ class GlassPanel extends GlassElement<PanelConfig> {
       .flex-grip:hover::after,
       .flex-grip.on::after {
         opacity: 0.9;
+      }
+      /* empty: nothing of its cards to show */
+      .none {
+        grid-column: 1 / -1;
+        padding: 48px 16px;
+        text-align: center;
+        font-size: 15px;
+        color: var(--g-text-2);
       }
       .empty {
         flex: 1;
@@ -1274,6 +1395,16 @@ class GlassPanel extends GlassElement<PanelConfig> {
       }
       .fold.open {
         margin-bottom: 14px;
+      }
+      /* count: how many cards it shows, at the end of the title's line */
+      .title .count {
+        flex: none;
+        margin-left: auto;
+        font-size: 13px;
+        font-weight: 500;
+        opacity: 0.72;
+        font-variant-numeric: tabular-nums;
+        text-shadow: none;
       }
       .title i {
         flex: 1;

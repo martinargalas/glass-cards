@@ -1437,6 +1437,12 @@ class GlassBlind extends GlassElement<BlindConfig> {
         gap: 12px;
         padding: 14px 12px 12px;
       }
+      /* in a tile's sidebar nothing gives it a height: as tall as a phone's thumb reaches, the bars not too wide */
+      :host([in-sidebar]) .frame.vert {
+        height: min(480px, 62vh);
+        max-width: 340px;
+        margin: 0 auto;
+      }
       .frame.vert .title {
         min-height: 0;
         align-items: flex-start;
@@ -1590,6 +1596,23 @@ class GlassBlind extends GlassElement<BlindConfig> {
         --vb: clamp(24px, min(var(--glass-blind-button-size, var(--g-round)), calc(var(--vt) - 6px)), 56px);
       }
       .vbars.solo .vbar.pos {
+        flex: none;
+        width: var(--vt);
+      }
+      /* in a tile's sidebar (wide, nothing beside it): the bars as narrow as on a dashboard's tall card, side
+         by side in the middle – not stretched into slabs */
+      :host([in-sidebar]) .vbars {
+        --vt: 64px;
+        --vb: clamp(24px, min(var(--glass-blind-button-size, var(--g-round)), calc(var(--vt) - 6px)), 56px);
+        justify-content: center;
+        gap: 12px;
+      }
+      :host([in-sidebar]) .vbar.pos {
+        flex: none;
+        width: calc(var(--vt) * 1.5);
+      }
+      :host([in-sidebar]) .vbar.tilt,
+      :host([in-sidebar]) .vbars.solo .vbar.pos {
         flex: none;
         width: var(--vt);
       }

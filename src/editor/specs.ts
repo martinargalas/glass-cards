@@ -934,6 +934,14 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
       { name: "collapsible", label: "Fold away", helper: "The title a header with an arrow: the cards hidden until it's tapped", selector: { boolean: {} } },
       ...(c.collapsible ? [{ name: "open", label: "Open to start", selector: { boolean: {} } }] : []),
     ),
+    ...(c.title ? [{ name: "count", label: "Count", helper: "After the title: how many cards it shows – and how many of them are on", selector: { boolean: {} } }] : []),
+    {
+      name: "room_group",
+      label: "Room filter",
+      helper: "A select group, e.g. devices_room: only the cards of the room picked in it (a card's room, else its entity's area) – the panel hidden while none is left. A tabs card of that group without tabs shows the rooms.",
+      selector: { text: {} },
+    },
+    { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
     grid(
       select("layout", [
         ["column", "Column"],
@@ -1645,11 +1653,9 @@ const ROUND_LABELS: Record<RoundJob, string> = {
 };
 
 export const tileSpec: EditorSpec = {
-  // a kind picked on a plain tile: it becomes glass-appliance (view: tile) – its look stays, the kind's slots come
-  adjust: (next) => (next.kind && String(next.type).endsWith("glass-tile") ? { ...next, type: "custom:glass-appliance", view: "tile" } : next),
   parts: TILE_PARTS,
   lists: [...TILE_LISTS, ...PANEL_LISTS],
-  defaults: { size: "auto", ink: "auto", show_toggle: true, show_bar: true, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar", tap_opens: "toggle" },
+  defaults: { size: "auto", ink: "auto", show_toggle: true, drag_level: true, show_bar: true, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar", tap_opens: "toggle" },
   // the round button shown as the card does it – the one it has, not "automatic"
   normalize: (c, hass) => concreteButton(c, hass),
   form: (c, hass) => {
@@ -1676,16 +1682,19 @@ export const tileSpec: EditorSpec = {
     const btnCount = (c.bar_buttons ?? []).length;
     const imgName = c.image ? String(c.image).split("/").pop()!.split("?")[0] : "";
     const sizeNow = large ? "large" : "small";
+    // what its level is (the bar slides it, a drag across the small tile sets it): none for a device without one
+    const levelWord = ({ light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" } as Record<string, string>)[d] ?? "";
+    const levelTitle = ({ light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" } as Record<string, string>)[d] ?? "";
+    const levelDrag = d === "light" || d === "media_player" || d === "cover";
+    const valueSet = !!c.value;
     return [
-      // what it is: its entity, a kind (an appliance), its name and icon – as a room card's "Room"
+      // what it is: its entity, its name and icon – as a room card's "Room"
       section(
         "device",
         "Device",
         [
-          ...(inAppliance ? (c.__device as Schema[]) : [
-            { name: "entity", selector: { entity: {} } },
-            { ...select("kind", [["", "None – a plain tile"], ...KINDS]), label: "Appliance", helper: "A coffee machine, a dishwasher, a computer…: what it has and a side panel of its own follow" },
-          ]),
+          // an appliance (a kind of its own) is the appliance card's – its Device section comes from there
+          ...(inAppliance ? (c.__device as Schema[]) : [{ name: "entity", selector: { entity: {} } }]),
           grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           ...(inAppliance ? ((c.__slots as Schema[]) ?? []) : []),
         ],
@@ -1779,46 +1788,89 @@ export const tileSpec: EditorSpec = {
               imgName || "Instead of the icon",
             ),
           ]),
-      // the words: under the name and on the bar – as a room card's "Status line"
+      // its level (a lamp's brightness, a speaker's volume…): what sets it – the large tile's bar, a drag across the small one
+      ...(levelWord && !machineRun
+        ? [
+            section(
+              "level",
+              "Level",
+              [
+                {
+                  custom: "hint",
+                  text: (large
+                    ? bar
+                      ? valueSet
+                        ? t("The bar shows another entity – it doesn't set the {0}.")
+                        : t("Drag the bar to set the {0}.")
+                      : t("The bar is hidden – the {0} is set in the sidebar.")
+                    : levelDrag && c.drag_level !== false
+                      ? t("Drag across the tile to set the {0}.")
+                      : t("Set the {0} in the sidebar.")
+                  ).replace("{0}", t(levelWord)),
+                },
+                ...(!large && levelDrag ? [{ name: "drag_level", label: "Drag sets the level", helper: "Off: the tile only switches", selector: { boolean: {} } }] : []),
+                ...((bar || !large) && !c.progress && !c.__hasValue ? [{ name: "value", label: large ? "The bar shows" : "The corner shows", helper: "Another entity instead", selector: { entity: {} } }] : []),
+                ...(bar && !inAppliance && !valueSet ? [{ custom: "list", list: "presets" }] : []),
+              ],
+              false,
+              levelTitle,
+            ),
+          ]
+        : []),
+      // a run it goes through (a dishwasher's, an oven's): a sensor with the percent done – both sizes; an
+      // appliance's machine finds its own (its slots, in the Device section)
+      ...(machineRun || climate || inAppliance
+        ? []
+        : [
+            section(
+              "progress",
+              "Progress",
+              [
+                { name: "progress", label: "Progress (%)", helper: "Percent done", selector: { entity: { domain: ["sensor", "number", "input_number"] } } },
+                ...(c.progress
+                  ? [
+                      grid(
+                        { name: "remaining", label: "Time left", helper: "Time left or the end time", selector: { entity: {} } },
+                        { name: "pause_entity", label: "Paused when on", helper: "On while paused", selector: { entity: {} } },
+                      ),
+                      ...(large ? [{ name: "program", label: "Text under the %", helper: "Default: the device's state", selector: { text: {} } }] : []),
+                      ...(large
+                        ? [
+                            {
+                              ...select("progress_style", [
+                                ["bar", "In the bar – the picture stays"],
+                                ["ring", "A ring in place of the picture"],
+                                ["both", "Ring and bar"],
+                              ]),
+                              label: "Show progress",
+                            },
+                          ]
+                        : []),
+                      PROGRESS_OVERLAY,
+                      ...PRIMARY(c),
+                    ]
+                  : []),
+              ],
+              !!c.progress,
+              c.progress ? "On" : "Optional",
+            ),
+          ]),
+      // the words under the name, a reading on the bar of a device without a level of its own
       section(
         "status",
         "Status line",
         [
           ...(large ? [{ name: "label", label: "Text under the name", selector: { text: {} } }] : []),
           ...(large && !c.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : []),
-          ...(bar
+          ...(!levelWord && !c.__hasValue && !(prog && pStyle !== "ring") && (bar || !large)
+            ? [{ name: "value", label: large ? "The bar shows" : "The corner shows", helper: climate ? "Another entity instead of the set temperature" : "Another entity instead of its state", selector: { entity: {} } }]
+            : []),
+          ...(d === "vacuum" && !machineRun ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : []),
+          // the status light of old: a bar button does it now (a problem sensor, lit in its colour)
+          ...(c.status && !machineRun && !c.__hasValue
             ? [
-                ...(prog && pStyle !== "ring" ? [] : [{ name: "value", label: "The bar shows", helper: climate ? "Another entity instead of the set temperature" : "Another entity instead of the device's own level", selector: { entity: {} } }]),
-                ...(machineRun ? [] : [{ name: "progress", label: "Progress (%)", helper: "A sensor with the percent done – to follow a run", selector: { entity: {} } }]),
-                ...(prog
-                  ? [
-                      {
-                        ...select("progress_style", [
-                          ["bar", "In the bar – the picture stays"],
-                          ["ring", "A ring in place of the picture"],
-                          ["both", "Ring and bar"],
-                        ]),
-                        label: "Show progress",
-                      },
-                    ]
-                  : []),
-                ...(c.progress && !machineRun
-                  ? [
-                      { name: "remaining", label: "Time left", helper: "A sensor with the time left or the end time", selector: { entity: {} } },
-                      { name: "program", label: "Text under the %", helper: "Default: the device's state", selector: { text: {} } },
-                      { name: "pause_entity", label: "Paused when on", helper: "A switch or input_boolean that is on while paused – the round button toggles it", selector: { entity: {} } },
-                    ]
-                  : []),
-                ...(d === "vacuum" && !machineRun ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : []),
-                // the status light of old: a bar button does it now (a problem sensor, lit in its colour)
-                ...(c.status && !machineRun
-                  ? [
-                      { name: "status", label: "Status light", helper: "A problem or connectivity sensor – a dot with All good / Problem / Offline in the button's place", selector: { entity: {} } },
-                      { name: "status_icon", label: "Status icon", selector: { icon: {} } },
-                    ]
-                  : []),
-                // saved places only where the bar slides (a desk's height, a blind's position)
-                ...(!inAppliance && !machineRun && ["light", "media_player", "fan", "number", "input_number", "cover"].includes(d) ? [{ custom: "list", list: "presets" }] : []),
+                { name: "status", label: "Status light", helper: "A problem or connectivity sensor – a dot with All good / Problem / Offline in the button's place", selector: { entity: {} } },
+                { name: "status_icon", label: "Status icon", selector: { icon: {} } },
               ]
             : []),
         ],
@@ -1856,7 +1908,8 @@ export const tileSpec: EditorSpec = {
                   ["steam", "Steam"],
                   ["dust", "Dust streaks"],
                   ["edge", "Light along the edge"],
-                ]),
+                  ...(d === "cover" ? [["window", "A blind in its window"]] : []),
+                ] as [string, string][]),
                 label: "Animation while running",
               },
               ...(cover && c.effect !== "none" ? [{ name: "effect_position", label: "Animation position", helper: "Where the device stands on the photo: 78% 55%… (default: the middle)", selector: { text: {} } }] : []),
@@ -2508,7 +2561,7 @@ export const popupSpec: EditorSpec = {
             ["periods", "Periods: Day, Week, Month, Year"],
             ["popups", "Other pop-ups (switches between them)"],
             ["buttons", "Buttons of its own (e.g. its cameras)"],
-            ["select", "A group's choices (e.g. a devices card's rooms)"],
+            ["select", "A group's choices (e.g. rooms of panels with a room filter)"],
             ["hidden", "No dock while it is open"],
           ]),
           label: "The dock shows",
@@ -2533,7 +2586,7 @@ export const popupSpec: EditorSpec = {
               {
                 name: "menu_group",
                 label: "Group",
-                helper: "The select group whose choices its card offers – a devices card's rooms: devices_room (its group + _room)",
+                helper: "The select group whose choices its cards offer – the rooms of panels with that room filter, e.g. devices_room",
                 selector: { text: {} },
               },
             ]
@@ -2760,17 +2813,20 @@ export const popupHeaderSpec: EditorSpec = {
 const PROGRESS_OVERLAY = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } };
 
 /** what an appliance shows as its main reading (a small tile's corner, a large one's bar, a bar's line) – and the entity, if one */
-const PRIMARY = (c: Record<string, unknown>): Schema[] => [
+const PRIMARY = (c: Record<string, unknown>, run = true): Schema[] => [
   {
+    // a run's progress and time left only for what goes through one (their sensors: Progress, Time left)
     ...select("primary", [
       ["auto", "Automatic"],
-      ["progress", "Progress (%)"],
-      ["remaining", "Time left"],
+      ...(run || c.primary === "progress" ? [["progress", "Progress (%)"]] : []),
+      ...(run || c.primary === "remaining" ? [["remaining", "Time left"]] : []),
       ["state", "State"],
       ["entity", "An entity"],
-    ]),
+    ] as [string, string][]),
     label: "Main reading",
-    helper: "What it shows first: in a small tile's corner, on a large tile's bar, under a bar's name – at rest a run's falls back to the state",
+    helper: run
+      ? "Shown first – in the corner, on the bar or under the name"
+      : "Shown first – in the corner, on the bar or under the name",
   },
   ...(c.primary === "entity" ? [{ name: "primary_entity", label: "Main reading entity", helper: "Any reading: its power, its battery, its temperature", selector: { entity: {} } }] : []),
 ];
@@ -2870,18 +2926,34 @@ export const applianceSpec: EditorSpec = {
       computer: [
         { custom: "hint", text: "Its health and one reading on the bar; graphs and more in its sidebar." },
         grid(sensor("status", "Health", ["sensor", "binary_sensor"]), sensor("value", "Reading")),
+        many("alerts", "Alerts", "Overheating, disk full, a fault: on while it wants a hand", "binary_sensor"),
       ],
     };
     slots.dryer = slots.dishwasher;
     slots.oven = slots.dishwasher;
+    // a washing machine: its job's state is the entity; how far it got from its progress, else from its end
+    slots.washer = [
+      { custom: "hint", text: "Empty slots aren't shown. Without progress it's worked out from the end time." },
+      grid(sensor("progress", "Progress"), sensor("remaining", "Time left")),
+      grid(sensor("completion", "Ends at"), sensor("machine", "Machine state")),
+      grid(sensor("power", "Power", ["switch", "binary_sensor", "sensor"]), sensor("door", "Door", ["binary_sensor", "sensor"])),
+      many("alerts", "Alerts", "Detergent, a fault: on while it wants a hand", "binary_sensor"),
+    ];
     slots.purifier = [
       { custom: "hint", text: "Its modes and speed come from the fan itself; fill in what it measures." },
       grid(sensor("air_quality", "Air quality"), sensor("filter", "Filter life")),
+      sensor("value", "Reading"),
       many("alerts", "Alerts", "Filter to change, a fault: on while it wants a hand", "binary_sensor"),
     ];
-    slots.speaker = [];
-    slots.heat_pump = [{ custom: "hint", text: "The heat pump's other entities (outside, water, hot water, its modes) are found from its device." }];
-    slots.aircon = [{ custom: "hint", text: "Its modes, fan, swing and target come from the climate; its integration's switches are found from its device." }];
+    slots.speaker = [many("alerts", "Alerts", "A fault, offline: on while it wants a hand", "binary_sensor")];
+    slots.heat_pump = [
+      { custom: "hint", text: "The heat pump's other entities (outside, water, hot water, its modes) are found from its device." },
+      many("alerts", "Alerts", "Defrosting, a fault: on while it wants a hand", "binary_sensor"),
+    ];
+    slots.aircon = [
+      { custom: "hint", text: "Its modes, fan, swing and target come from the climate; its integration's switches are found from its device." },
+      many("alerts", "Alerts", "Filter to clean, a fault: on while it wants a hand", "binary_sensor"),
+    ];
     const robot = kind === "mower" || kind === "vacuum";
     const controls = {
             custom: "section",
@@ -2936,7 +3008,26 @@ export const applianceSpec: EditorSpec = {
       ],
     };
     // what it has (a kind's slots): in the Device section, under its entity
-    const has = built && !((kind === "computer" || kind === "speaker") && c.view === "tile") ? slots[kind] : robot && c.view === "tile" ? robotSlots : [];
+    // a machine whose integration we know: the same slots – empty ones use what it found, filled ones the user's sensor
+    const knownSlots: Schema[] = known.home_connect
+      ? [
+          { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
+          grid(sensor("progress", "Progress"), sensor("remaining", "Time left")),
+          grid(sensor("completion", "Ends at"), sensor("door", "Door", ["binary_sensor", "sensor"])),
+        ]
+      : [];
+    const robotHas = [...robotSlots, ...(kind === "vacuum" && c.view !== "tile" ? [YAML("room_names")] : [])];
+    const has = machine
+      ? knownSlots
+      : kind === "washer"
+        ? slots.washer
+        : robot
+          ? robotHas
+          : built
+            ? slots[kind]
+            : [];
+    // what goes through a run (its progress, its time left): the main reading may be one of them
+    const runs = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(kind) || !!known.home_connect;
     // view: tile – the tile's own sections (Card, Colours, Bar, Sidebar, Actions) after the Device
     if (c.view === "tile") {
       const tile = (tileSpec.form as (c: Record<string, any>, h?: unknown) => Schema[])({
@@ -2945,11 +3036,13 @@ export const applianceSpec: EditorSpec = {
         __sidebarHead: c.panel ? undefined : sbHead,
         __sidebarTail: sbTail,
         __appliance: true,
-        __machine: machine || (built && !plain) || robot,
+        __machine: machine || (built && !plain) || robot || kind === "washer",
         __machineOwn: built || machine || robot,
         __device: [...head, ...entity],
         __slots: has,
-        __layout: [views, ...PRIMARY(c), PROGRESS_OVERLAY],
+        // its reading is a slot of its own (a computer's, a purifier's): not again in the tile's Status line
+        __hasValue: kind === "computer" || kind === "purifier",
+        __layout: [views, ...PRIMARY(c, runs), ...(runs ? [PROGRESS_OVERLAY] : [])],
       }, hass);
       // a robot's own buttons right after the bar's
       const keys = tile.map((x) => (x as { key?: string }).key);
@@ -2967,17 +3060,6 @@ export const applianceSpec: EditorSpec = {
         ...entity,
         grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         ...has,
-        // a washer / a robot in a bar: its sensors
-        ...(built || machine ? [] : (kind === "washer"
-          ? [
-              grid(sensor("machine", "Machine state"), sensor("remaining", "Time left")),
-              grid(sensor("completion", "Ends at"), sensor("power", "Power", ["switch", "binary_sensor", "sensor"])),
-            ]
-          : [
-              grid(sensor("battery", "Battery"), sensor("progress", "Progress")),
-              sensor("charging", "Charging", ["binary_sensor", "sensor"]),
-              ...(kind === "vacuum" ? [YAML("room_names")] : []),
-            ])),
       ],
     },
     {
@@ -2988,8 +3070,8 @@ export const applianceSpec: EditorSpec = {
       open: true,
       schema: [
         views,
-        ...PRIMARY(c),
-        PROGRESS_OVERLAY,
+        ...PRIMARY(c, runs),
+        ...(runs ? [PROGRESS_OVERLAY] : []),
       ],
     },
     ...(built || machine ? [sidebar] : []),
@@ -3094,7 +3176,7 @@ export const tabsSpec: EditorSpec = {
           ]),
           label: "Style",
         },
-        { custom: "hint", text: "No tabs listed: it shows what the group's card offers – a devices card's categories (its group) or rooms (group_room)." },
+        { custom: "hint", text: "No tabs listed: it shows what the group's cards offer – the rooms of panels with this group as their room filter." },
         { custom: "list", list: "tabs" },
       ],
     },
@@ -5277,109 +5359,6 @@ const NOTE_CATEGORIES = [
   { id: "devices", name: "Devices", icon: "mdi:devices" },
   { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" },
 ];
-
-const DEVICE_CATEGORY_OPTIONS: [string, string][] = [
-  ["lights", "Lights"],
-  ["blinds", "Blinds"],
-  ["sound", "Sound"],
-  ["cleaning", "Cleaning"],
-  ["appliances", "Appliances"],
-  ["switches", "Switches & sockets"],
-  ["locks", "Locks & gates"],
-  ["other", "Other"],
-];
-const DEVICE_DOMAINS = ["light", "cover", "media_player", "vacuum", "lawn_mower", "switch", "input_boolean", "fan", "lock", "sensor", "water_heater", "humidifier", "climate"];
-
-export const devicesSpec: EditorSpec = {
-  noGlass: false,
-  defaults: { headings: true, label: "room", size: "small", min_width: 168, tile_height: 150, sidebar_side: "right" },
-  form: (c) => [
-    {
-      custom: "section",
-      key: "devices",
-      title: "Devices",
-      secondary: "Each sorted into its category and room by itself",
-      open: true,
-      schema: [
-        { custom: "hint", text: "Pick the devices. A light goes to Lights, a blind to Blinds, a speaker to Sound, a vacuum or mower to Cleaning, a socket to Switches & sockets, a lock or gate to Locks & gates – and each to the room of its area. Set a category or a room only where it should differ." },
-        { custom: "list", list: "devices" },
-      ],
-    },
-    {
-      custom: "section",
-      key: "filters",
-      title: "Filters",
-      secondary: "Chips on top: a category, a room",
-      schema: [
-        grid(
-          { ...select("filters", [["", "On top"], ["outside", "Elsewhere: a tabs card in the header"], ["off", "None"]]), label: "Categories' chips" },
-          { ...select("room_filter", [["", "On top"], ["outside", "Elsewhere: the pop-up's dock"], ["off", "None"]]), label: "Rooms' chips" },
-        ),
-        ...(c.filters === "outside" || c.room_filter === "outside"
-          ? [{ custom: "hint", text: "Picked elsewhere: a glass-tabs card without tabs (style chips, the same group) in the pop-up's header shows the categories; the pop-up's bottom menu set to \"A group's choices\" with the group devices_room shows the rooms." }]
-          : []),
-        { name: "group", label: "Group", helper: "The category picked is this select group's (the room: group_room) – cards elsewhere can show for it with the visibility condition \"Picked in a group\". Default: devices", selector: { text: {} } },
-        grid({ ...select("filter_glass", [["", "Default"], ...MATERIALS]), label: "Chips material" }, { ...COLOR_FIELD("filter_color"), label: "Chips colour" }),
-      ],
-    },
-    {
-      custom: "section",
-      key: "categories",
-      title: "Categories",
-      secondary: "Which, in which order, their names",
-      schema: [
-        { custom: "hint", text: "Left empty: every category, in the usual order – one without devices is not shown. Listed: only these, in this order." },
-        { custom: "list", list: "categories" },
-        { name: "headings", label: "A heading over each category", selector: { boolean: {} } },
-      ],
-    },
-    {
-      custom: "section",
-      key: "layout",
-      title: "Tiles",
-      secondary: "Their size and what they show",
-      schema: [
-        grid(
-          { ...select("size", [["small", "Small (default)"], ["large", "Large – a picture and a bar"]]), label: "Size" },
-          { ...select("label", [["room", "The room (default)"], ["none", "Nothing"]]), label: "Under the name" },
-        ),
-        grid(
-          { name: "min_width", label: "Least width", selector: { number: { min: 120, max: 400, mode: "box", unit_of_measurement: "px" } } },
-          { name: "tile_height", label: "Height", selector: { number: { min: 100, max: 300, mode: "box", unit_of_measurement: "px" } } },
-        ),
-        { ...select("sidebar_side", [["left", "From the left (default)"], ["right", "From the right"]]), label: "A tile's sidebar" },
-      ],
-    },
-  ],
-  lists: [
-    {
-      name: "devices",
-      title: "Devices",
-      label: (d) => d.name ?? d.entity ?? "Device",
-      create: () => ({ entity: "" }),
-      item: () => [
-        { name: "entity", selector: { entity: { filter: { domain: DEVICE_DOMAINS } } } },
-        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        grid(
-          { name: "room", label: "Room", helper: "Default: its area", selector: { area: {} } },
-          { ...select("category", [["", "By what it is (default)"], ...DEVICE_CATEGORY_OPTIONS]), label: "Category" },
-        ),
-        { ...select("size", [["", "As the category"], ["small", "Small"], ["large", "Large"]]), label: "Size" },
-      ],
-    },
-    {
-      name: "categories",
-      title: "Categories",
-      label: (x) => x.name ?? DEVICE_CATEGORY_OPTIONS.find(([id]) => id === x.id)?.[1] ?? x.id ?? "Category",
-      create: () => ({ id: "" }),
-      item: () => [
-        { ...select("id", DEVICE_CATEGORY_OPTIONS), label: "Category" },
-        grid({ name: "name", helper: "Default: its own", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        { ...select("size", [["", "As the card"], ["small", "Small"], ["large", "Large"]]), label: "Tiles" },
-      ],
-    },
-  ],
-};
 
 export const notificationsSpec: EditorSpec = {
   parts: NOTIFICATIONS_PARTS,

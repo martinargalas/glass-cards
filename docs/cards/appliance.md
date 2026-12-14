@@ -74,7 +74,7 @@ kind: washer
 entity: sensor.washer_job_state
 machine: sensor.washer_machine_state
 remaining: sensor.washer_remaining_time
-view: tile                   # a tile too (in glass-devices as well): over the tile, white on the lit tile
+view: tile                   # a tile too: over the tile, white on the lit tile
 progress_overlay: true
 overlay_color: teal          # its colour (default: the accent on a bar; white on a lit tile, the tile's colour on an unlit one)
 ```
