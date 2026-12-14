@@ -31,15 +31,15 @@ function demoNotes() {
   const week = now + 7 * 86400;
   const info = (t: number) => ({ time: t, expires: t + 900, until: week });
   return [
-    { id: "vacuum_stuck", level: "alert", category: "devices", important: true, icon: "mdi:robot-vacuum-alert", title: "The vacuum is stuck", message: "Under the sofa in the living room – it needs a hand.", link: "#cleaning", time: ago(6), expires: 0, until: week },
+    { id: "vacuum_stuck", level: "alert", category: "devices", important: true, icon: "mdi:robot-vacuum-alert", title: "The vacuum is stuck", message: "Error: robot trapped. Current room: living room.", link: "#cleaning", time: ago(6), expires: 0, until: week },
     { id: "dishwasher", level: "info", category: "devices", icon: "mdi:dishwasher", title: "Dishwasher is 62 % through", message: "Eco 50° cycle, about 38 minutes left.", ...info(ago(12)) },
-    { id: "parcel", level: "info", category: "security", icon: "mdi:package-variant-closed", title: "A parcel was left at the front door", message: "Front door camera. It is still there.", link: "#security", ...info(ago(48)) },
+    { id: "parcel", level: "info", category: "security", icon: "mdi:package-variant-closed", title: "Package detected at the front door", message: "Front door camera.", link: "#security", ...info(ago(48)) },
     { id: "evening_peak", level: "info", category: "energy", icon: "mdi:lightning-bolt-outline", title: "Evening peak has started", message: "Power costs more until 21:00. The air conditioner is the biggest draw.", link: "#energy-overview", ...info(ago(140)) },
     { id: "sam_home", level: "info", category: "security", icon: "mdi:door-open", title: "Sam arrived home", message: "Front door unlocked with a code at 16:45.", ...info(at(1, 16, 45)) },
     { id: "filter", level: "warning", category: "devices", icon: "mdi:air-filter", title: "Purifier filter at 14 %", message: "Living room purifier – order a new filter soon.", time: at(1, 15, 10), expires: 0, until: week },
     { id: "solar_morning", level: "info", category: "energy", icon: "mdi:solar-power-variant-outline", title: "Solar covered 71 % of the morning", message: "11.4 kWh made between 7:00 and 13:00.", ...info(at(1, 9, 20)) },
     { id: "garage", level: "info", category: "security", icon: "mdi:garage-alert-variant", title: "Garage left open for 40 minutes", message: "Closed from the app by Alex at 19:02.", ...info(at(2, 18, 20)) },
-    { id: "ac_update", level: "info", category: "devices", icon: "mdi:update", title: "Air conditioner updated to 4.2", message: "Quieter fan at night and a faster first cool-down.", ...info(at(2, 12, 20)) },
+    { id: "ac_update", level: "info", category: "devices", icon: "mdi:update", title: "Air conditioner updated to 4.2", message: "From 4.1.3, installed automatically.", ...info(at(2, 12, 20)) },
   ];
 }
 
