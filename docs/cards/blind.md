@@ -48,6 +48,10 @@ The cards bring their own icons for blinds, drawn with three slats so they stay 
 
 `layout: vertical` stands the bars up, for a tall narrow tile (one column, two rows), as the player's volume: the position bar fills from the top as the blind comes down (full = closed; a gate's from the bottom as far as it is open), the narrower slats bar from the bottom as open as they are – the number on each, a round button at the foot showing the state (the blind's goes all the way up or down, or stops it while it moves; the slats' opens or shuts them). Drag either. The fill takes the dashboard's accent – the dock's active colour – unless `active_color` or `fill_color` is set; the number and the button over it turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it). `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
 
+| A blind | A desk |
+| --- | --- |
+| ![A blind standing up](../images/blind/vertical.webp) | ![A desk with its saved heights](../images/blind/desk.webp) |
+
 ```yaml
 type: custom:glass-blind
 entity: cover.bedroom_blind

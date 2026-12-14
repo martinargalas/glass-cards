@@ -32,6 +32,8 @@ active: { entity: binary_sensor.heating, state: "on" }   # when the icon lights
 
 `layout: dial` shows a climate as a dial: a large ring whose centre lies in the card's lower right, so its upper left part shows – a wide recessed band with a scale of ticks. A bead of liquid glass sits in the band on the left and stays there; the scale turns under it, as a wheel without end; the band's edges catch the light – bright where they face it, fading as they turn away, and the value under the bead is the set point. Drag the scale round (flick it and it coasts on, slows down and settles on a step), tap a tick to turn it to the bead, or use the mouse wheel anywhere on the card or the arrow keys – the page doesn't scroll meanwhile; past the lowest and the highest set point the ticks go on faintly and the wheel holds back. The ticks between the room's temperature and the set point light up in the accent colour – the way still to go – and the room's own tick is long and dark (white by night). Whole degrees are a little longer than the halves; the set point's tick, under the bead, is the longest, and the bead's glass magnifies it. The room's temperature is large at the top left ("Cooling" over it, "Set to 21°" under it); while the set point is being set – turned, tapped, scrolled – and a moment after, the set point takes its place (**Target temperature** over it, "Now 23.5°" under it). In glass, each digit that changes rolls over as it changes, as on an odometer (the old one slides out, the new one in: up from below, down from above), quickly at first and settling slowly; one that stays the same stays still, a quick run of taps picks up from wherever the last roll had got to, and the digits never move from their places. The thermostat's switch in the corner, a soft glow of the accent from where the ring comes. The mode – Cooling, Heating, Airflow, Auto – is one pill at the bottom right; tap it for the others in a drop-down (a radiator with only heating shows none). When the dashboard opens, the scale turns up to the set point from the lowest.
 
+![Dial](../images/thermostat/dial.webp)
+
 ```yaml
 type: custom:glass-thermostat
 entity: climate.living_room_ac
@@ -45,6 +47,8 @@ show_modes: true
 
 `layout: stepper` (Minimal in the editor) is the low one – a single row of a tablet grid, where the dial doesn't fit. One number large in the middle of the card, in light rounded numerals (SF Rounded on Apple devices; the card's Appearance → Big number sets another font): the room's temperature, its digits rolling when it changes – up from below, down from above, as on an odometer. Behind it a soft round glow in the accent colour (the dashboard's, else the mode's), breathing slowly while it heats or cools.
 
+![Stepper](../images/thermostat/stepper.webp)
+
 ▲ / ▼ sit at the two ends of a bar as the player's volume (and the vertical blind's): a faint track, filled from the bottom in the accent – a touch lighter at the top – as far as the set point lies in its range; ▲ / ▼ are frosted glass – the fill blurred in them – in the other ink where the fill reaches. Each part takes its own material: `pill_glass` / `pill_color` the bar, `buttons_glass` / `buttons_color` ▲ / ▼, `toggle_glass` / `toggle_color` the switch. The number stands close to it, its glow an ellipse reaching towards it. The first tap turns the line under the name to **Target temperature**: the room's temperature slides out, and only then the set point slides in – then it steps, its digits rolling. Each further tap steps again. Three dots while it's on its way; once the thermostat confirms it, **Saved** – and the room's temperature comes back the same way.
 
 ```yaml
@@ -54,6 +58,10 @@ layout: stepper
 ```
 
 ### Room
+| A climate | A sensor |
+| --- | --- |
+| ![A room's thermostat](../images/thermostat/room.webp) | ![A CO₂ sensor](../images/thermostat/sensor.webp) |
+
 
 `layout: room` is a room's card. The name at the top left, under it what the thermostat is and what it does ("Air conditioner · Cooling" – `device_name`), its switch at the top right. Then the room's temperature large, its digits rolling as it changes, and the humidity beside it (`humidity_entity`, else the climate's own `current_humidity`; `show_humidity: false` hides it). Under them the day's graph of the room's temperature in the mode's colour, then a divider, then how far the room is from the set point ("2.5° above target", "At the target") and − value + on the right – the set point in the bar, + filled in the mode's colour. An optional link under it (`link_name` + `link_action`) – e.g. to the device's sidebar or more-info.
 

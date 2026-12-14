@@ -29,6 +29,18 @@ cards:
       - { condition: select, group: garden, id: camera }
 ```
 
+## Styles
+
+`style` picks how the tabs look: `segmented` (default), `chips` – a row of chips, as the Devices
+pop-up's categories – or `dropdown`, one button that opens the list (the Devices pop-up's rooms).
+
+| `chips` | `dropdown` |
+| --- | --- |
+| ![Chips](../images/tabs/chips.webp) | ![Drop-down](../images/tabs/dropdown.webp) |
+
+A tabs card with no `tabs` of its own and a `group` that a panel's `room_group` uses lists the rooms
+of that panel's cards – see [Panel](panel.md).
+
 ## Tips
 
 - The picked tab is remembered per browser tab, not stored in Home Assistant.

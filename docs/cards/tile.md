@@ -2,191 +2,158 @@
 
 `custom:glass-tile`
 
-One device on a tile of its own. The large tile shows the device's name, a switch in the corner, a picture of the device that breathes while it runs, and a bar of liquid glass with its level – the light's brightness, the speaker's volume, the fan's speed – that you set by dragging along it. The compact tile is an icon in a glass circle with the name under it and, in its corner, its one value – what the large tile's bar says (the purifier's 150 m³/h, the lamp's 60 %, the time a cycle has left). A tap on either switches the device. Switched on, the glass takes the device's colour.
+One device on a tile of its own: a lamp, a speaker, a blind, a purifier, a switch. A tap switches it,
+a drag sets its level, its sidebar holds the rest. Switched on, the tile takes the device's colour.
 
-**Good for:** a room's page – the speaker, the purifier, the lamp, a few switches beside the bigger cards.
+![A large tile](../images/tile/large.webp)
 
-## Quick start
+**Good for:** a room's page – the devices beside the bigger cards.
 
-```yaml
-type: custom:glass-tile
-entity: media_player.living_room
-name: Speaker
-label: Living room
-image: /local/devices/speaker.png   # a transparent PNG; without one the large tile shows the icon
-```
+## Tile or Appliance?
 
-```yaml
-type: custom:glass-tile             # the small tile: no picture
-entity: switch.coffee_maker
-icon: mdi:coffee-maker-outline
-```
+Both look the same on the dashboard. The difference is what they know:
 
-### The level bar
-
-| Device | The bar | Drag sets |
+| | **Tile** | **[Appliance](appliance.md)** |
 | --- | --- | --- |
-| Light | brightness | brightness |
-| Speaker (media player) | volume | volume |
-| Fan, purifier | speed | speed |
-| Cover | position | position |
-| anything else | its state | – |
+| What it is | any one entity | a machine that runs a job – a washer, a vacuum, a coffee machine |
+| What it shows | the entity's state and level | what the machine is doing, its progress, time left, what wants a hand |
+| Sidebar | the rows you add | laid out for you by a template for its kind |
+| Use it for | lights, speakers, blinds, fans, switches, sensors | appliances with several sensors |
 
-`value: sensor.purifier_airflow` shows another entity on the bar instead (e.g. 150 m³/h). The round button at the bar's end does what `button` says: `sidebar`, `power`, `play_pause` (a speaker), `run` (a cycle's pause / resume), `clean` (a robot's start / back to its dock), `open_close` or `slats` (a blind), `dialog` (the device's own), `action` (with `button_icon` and `button_action`) or `none`. Left out, it is what fits the device – the sidebar if the tile has one, a speaker's play / pause, a blind's open / close, a switch's power, else the dialog – and Glass Studio writes that in, so the settings show the button the tile really has.
+Start with a Tile. When the device is a machine with a job and a handful of sensors, make it an
+Appliance – in Dashboard Studio pick **Appliance** in the tile's **Device** section; its look stays.
 
-More buttons go on the bar with `bar_buttons` – each an entity as a room card's buttons: its icon (`icon_active` while on, `state_icons`), lit in its colour while on (`active_color`, `active_states`), a `badge`, an `animation`, its own `tap_action` / `hold_action`. A problem sensor lit orange, a light, a scene. As many show as fit; a narrow tile keeps its icon and one button – the round one, else the first of these.
+## Layouts
 
-```yaml
-bar_buttons:
-  - light.living_room_lamp
-  - { entity: binary_sensor.purifier_filter, icon: mdi:air-filter, active_color: orange }
-```
+### Large
 
-In Glass Studio the tile's settings follow the room card's: **Device**, **Layout** (picture or compact – and an appliance's bar or tile – as pictures), **Buttons**, **Photo**, **Status line**, then its colours, its sidebar and its actions.
-
-## The picture
-
-- **Cut out** (`image_mode: cutout`, the default): a PNG with a transparent background showing the device alone – one object, nothing around it, seen from the front. It stands on the tile's colour with a shadow.
-- **Whole** (`image_mode: cover`): any photo over the whole tile. The switch, the bar and its round button – and a cycle's ring (`progress`), on a disc – become liquid glass over it, as on a room card – one bar, or split in two with `bar_style: split`.
-
-Either picture turns grey (and a touch dimmer) while the device is off, as a room card's photo with nothing on; `image_color: always` keeps it in colour.
-
-Without a picture the tile shows the device's icon on its colour: its own `color`, else the dashboard's `accent`, else one by the device.
-
-## The sidebar
-
-Anything the tile has more – readings, graphs, switches, buttons – goes in its sidebar, which opens from the right edge (on a phone a sheet from the bottom). Add the parts and it is there, nothing to connect: a large tile opens it with the round button at the bar's end, a small one with a tap. In Glass Studio *Edit the sidebar* (or the **Sidebar** branch under the tile in the tree) opens it over the preview, edited the way the dashboard is – click a row or a group of rows to change it, drag rows to reorder them, “+” at a row's edge opens the choice of what to add there (an empty sidebar: *+ Add to the sidebar*):
-
-| Part | Option | What it shows |
-| --- | --- | --- |
-| Values | `pills` | a reading in a pill |
-| Graphs | `charts` | a sensor's last hours (`hours`, `color`, `min` / `max`) |
-| Gauges | `meters` | a level that fills up (`max`) |
-| Switches | `switches` | on / off |
-| Buttons | `buttons` | one press – a button, a script, a scene, or an `action` |
-| Choices | `selects` | a select's options as chips |
-| Numbers | `numbers` | a number with − / + |
-
-```yaml
-type: custom:glass-tile
-entity: switch.mac_mini
-size: large
-image: /local/devices/mac-mini.png
-pills: [sensor.mac_mini_cpu, sensor.mac_mini_memory]
-charts: [{ entity: sensor.mac_mini_power, hours: 12 }]
-switches: [switch.mac_mini_fan]
-```
-
-Each item is an entity, or `{ entity, name, icon }`. `panel_title` names the sidebar; `tap_opens: panel` makes a tap on a large tile open it too.
-
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; the appliance
-and the tile write it at the top level with `panel_` in front (`panel_side`, `panel_width`, `panel_id`…).
-
-Besides rows, the sidebar takes whole cards – any glass, Home Assistant or HACS card, picked by category as on the dashboard (“+” → *Or a card*). They go in `sidebar_cards`, under the rows:
-
-```yaml
-sidebar_cards:
-  - type: custom:glass-air-quality
-    entity: sensor.living_room_air_quality
-```
-
-## A light's panel
-
-A light's round button (Settings) opens its panel from the right edge – on a phone a sheet from the bottom. It holds the light's whole settings at once: the bulb (a tap switches it) glowing in the light's colour, the brightness, the colour temperature with warm / neutral / daylight, the colour (a hue strip and a few colours), the tile's `scenes` as cards with their names, and the light's effects – each only where the light can do it. A tap on the tile switches the light; `tap_opens: panel` makes it open the panel too.
-
-Any tile can open a card of its own there: `panel` takes a card's config, the round button opens it from the right (`panel_title` names it). A smart display's alarms, say:
+A picture of the device, its switch and a bar of liquid glass with its level. Without a picture the
+device's icon takes its place.
 
 ```yaml
 type: custom:glass-tile
 entity: media_player.bedroom_display
-name: Nest Hub Max
-image: /local/devices/nest-hub-max.png
-button: { icon: mdi:alarm }
-panel: { type: custom:glass-alarms }
-panel_title: Alarms
-```
-
-```yaml
-type: custom:glass-tile
-entity: light.living_room
+name: Tablet
 size: large
-scenes:
-  - { entity: scene.living_room_relax, name: Relax, icon: mdi:sofa }
-  - scene.living_room_read
+image: /local/devices/nest-hub.png   # a transparent PNG of the device alone
 ```
 
-## Text and icons
+### Small
 
-On its colour (switched on) and over a whole photo the tile picks its text and icons itself – the name, the state under it, the icon, the readings, the bar's text: white or dark (`#1c1c1e`), whichever stands out more on the colour (WCAG contrast), or by how light the photo's top is. `ink: light` or `ink: dark` sets it instead. Off, the tile keeps the dashboard's glass text.
+An icon in a glass circle, the name under it and one value in the corner – the lamp's 67 %, the
+fridge's 4° · −18°.
 
-## By the device
-
-| Device | The bar | Its round button | Over the picture |
-| --- | --- | --- | --- |
-| Media player | the volume (drag) | power | sound waves while it plays |
-| Speaker that can't be switched off (a Sonos) | the volume (drag) | play / pause – the switch too; on while it plays | sound waves while it plays |
-| Fan, air purifier | the speed (drag) | power | air flowing while it runs |
-| Vacuum | the battery and what it does (the battery only with `show_state`: its state is under the name) | start / back to its dock | |
-| Climate, water heater (a fridge, an oven) | − / + the temperature | | |
-| With `progress` (any device whose run you follow) | the % and the time left (`remaining`), the bar filling | pause (`pause_action`) | the picture (a ring with the % with `progress_style: ring`) |
-| Switch (a coffee maker) | its own icon and state | power | |
-| Sensor, binary sensor (a fridge's door) | `value`, or none (`show_bar: false`) | | `stats`: readings, big |
+| On | Off |
+| --- | --- |
+| ![](../images/tile/small.webp) | ![](../images/tile/small-off.webp) |
 
 ```yaml
 type: custom:glass-tile
-entity: switch.dishwasher
-name: Dishwasher
-progress: sensor.dishwasher_progress
-remaining: sensor.dishwasher_remaining
-program: Eco 50°
-pause_action: { action: perform-action, perform_action: script.dishwasher_pause }
+entity: light.floor_lamp
+icon: mdi:floor-lamp-outline
 ```
 
-`show_state: true` puts the device's state under the name (Running, Open, Cleaning…) where no `label` is given. A sensor switches nothing: no switch, a tap opens its dialog. `stats` shows readings big in the picture's place – a fridge, coloured while its door is open:
+### Photo
+
+`image_mode: cover` puts any photo over the whole tile; the switch and the bar become liquid glass
+over it. The photo turns grey while the device is off.
+
+![A tile with a whole photo](../images/tile/photo.webp)
+
+```yaml
+type: custom:glass-tile
+entity: media_player.bedroom_tv
+size: large
+image: /local/bedroom-tv.jpg
+image_mode: cover
+image_position: 30% 55%
+```
+
+### Blind
+
+A blind's large tile shows its icon and a bar with the position. `effect: window` draws the blind in
+its window instead, down as far as it is.
+
+| Icon and bar | `effect: window` |
+| --- | --- |
+| ![](../images/tile/cover.webp) | ![](../images/tile/window.webp) |
+
+## Level
+
+The bar of a large tile is the device's level – drag along it:
+
+| Device | The bar sets |
+| --- | --- |
+| Light | brightness |
+| Speaker | volume |
+| Fan, purifier | speed |
+| Blind | position |
+| anything else | – (it shows the state, or `value`) |
+
+A **small** lamp's, speaker's or blind's tile takes the same drag across the whole tile: the overlay
+fills as far as you go, lights up when you let go and fades. Up and down the page still scrolls.
+`drag_level: false` turns it off.
+
+![Dragging a small tile](../images/tile/drag.webp)
+
+- `value: sensor.purifier_airflow` shows another entity on the bar (150 m³/h).
+- `presets` puts saved places on the bar – a desk's sitting and standing height.
+- The round button at the bar's end opens the sidebar, plays / pauses a speaker or opens / closes a
+  blind – whatever fits the device (`button` picks another).
+
+## Progress
+
+For a device that runs a job – an oven, a dishwasher on a smart plug: `progress` (a % sensor) fills
+the bar, `remaining` adds the time left, `program` names it. `progress_style: ring` shows a ring in
+the picture's place, `progress_overlay: true` fills the whole tile.
+
+![A tile with progress](../images/tile/progress.webp)
+
+```yaml
+type: custom:glass-tile
+entity: switch.oven
+name: Oven
+size: large
+progress: sensor.oven_progress
+remaining: sensor.oven_remaining
+program: Hot air 180°
+```
+
+## Readings
+
+A sensor has nothing to switch: `stats` shows its readings big in the picture's place – a fridge
+and its freezer.
+
+![A tile with readings](../images/tile/stats.webp)
 
 ```yaml
 type: custom:glass-tile
 entity: binary_sensor.fridge_door
 name: Fridge
-size: large
-show_state: true
-show_bar: false
-color: orange
 stats:
-  - { entity: sensor.fridge_temperature, name: Fridge }
-  - { entity: sensor.freezer_temperature, name: Freezer }
+  - sensor.fridge_temperature
+  - sensor.freezer_temperature
 ```
 
-### Saved places
+## Sidebar
 
-A desk's heights, a blind's half-way: `presets` puts a short mark on the bar for each and a capsule above it; a tap takes the device there, a drag holds at a mark as it passes. The value is in the entity's units – a number's centimetres (`number.desk_height`), a blind's or a light's %. The bar names the place it stands at: *Sitting · 72 cm*.
+Anything more – switches, readings, graphs, buttons – goes in the tile's sidebar. Add rows and it is
+there: a large tile opens it with the round button, a small one with a tap. A light's sidebar has
+its brightness, colour and scenes by itself. See [Sidebar](../sidebar.md).
 
 ```yaml
 type: custom:glass-tile
-entity: number.desk_height
-name: Desk
-presets:
-  - { name: Sitting, value: 72, icon: mdi:chair-rolling }
-  - { name: Standing, value: 112, icon: mdi:human-handsup }
+entity: switch.christmas_tree
+pills: [sensor.christmas_tree_power]
+charts: [{ entity: sensor.christmas_tree_power, hours: 12 }]
+switches: [switch.christmas_tree]
 ```
 
-`status: binary_sensor.mac_mini_problem` shows the device's health as a room card shows a device: under the name *Running*, *Problem* or *Off* (where no `label` is given), and in the bar's round button's place a disc – in the accent with its icon white while it runs, orange with a warning on a problem, plain glass while off (`status_icon`, default a server). Nothing more on the tile: the bar keeps its `value` (a CPU's load, a PC's power), the details belong in its panel (`panel:`). A binary sensor of the class problem is good while off, any other (connectivity, running) while on; a switch or a sensor saying on / ok / online / error / off works too.
+## In Dashboard Studio
 
-The small tile shows its `stats` in its corner instead of On / Off (a fridge: 4° · −18°), a sensor its state.
-
-A small lamp's, media player's or blind's tile takes a drag across it: sideways it sets the brightness (the volume, the position) from where it is – a gate or a garage door that only opens and shuts doesn't, the corner says it in % and an overlay fills as far as it goes; let go, it is sent, the overlay lights up and fades. Up and down the page still scrolls; `drag_level: false` turns it off (a tile only to switch). A media player's corner otherwise says what it does (Playing, Paused).
-
-Appliances – a coffee machine, dishwasher, washer, dryer, vacuum, mower, computer, air purifier or speaker, from Home Connect, La Marzocco or any integration – are an [Appliance](appliance.md) with `view: tile`: the same tile, told what the machine is doing, with a side panel of its own. In Glass Studio pick the tile's *Appliance* and it becomes one, its look kept.
-
-A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: custom:glass-room-map, entity: vacuum.robot, map: image.robot_rooms_map }`.
-
-## Tips
-
-- `size: large` makes the large tile without a picture (the icon in its place); `size: small` the small one even with a picture.
-- `color` is the tile's colour when on. By default it follows the device: amber lights, green speakers, teal fans, blue switches.
-- A tap anywhere on the tile switches the device, holding it opens the device's dialog; `tap_action` / `hold_action` change that.
-- When the dashboard opens, the level and the bar's number count up from nothing as the tile rises in.
+The tile's settings come in sections: **Device**, **Layout**, **Buttons**, **Photo**, **Level**
+(the bar, its value, saved places and dragging), **Progress** (progress, time left, program, how it
+shows), **Status line**, **Sidebar**, **Colours and motion** and **Actions**.
 
 ## Options
 

@@ -44,6 +44,8 @@ any automation:
 hides it for an hour everywhere.
 
 ## The alerts list
+![The alerts list](../images/notifications/list.webp)
+
 
 `place: list` shows every message in a list of its own – for an alerts pop-up behind a dock
 button. On top the filters: **All**, **Unread** (newer than when this user last opened it –

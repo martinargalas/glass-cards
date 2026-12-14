@@ -13,4 +13,5 @@ export const DEMO_NEWS: string[] = [
   "More pop-up – each part folds away under its header, with a line on what it's for; and the media player as a screensaver: open it from the More pop-up",
   "Pop-ups without Bubble Card – the demo's pop-ups are glass pop-ups now, so the whole demo works with Glass Cards alone",
   "The same home by room – a second demo: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Pick By room under Demo dashboard",
+  "Devices – every device of the rooms demo by category and room, in a pop-up of its own; drag across a small lamp's tile to set its brightness",
 ];

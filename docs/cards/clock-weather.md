@@ -32,6 +32,8 @@ now_style: line            # the weather now on one line
 ```
 
 ### Tile
+![Tile](../images/clock-weather/tile.webp)
+
 
 `variant: tile` is a wide tile for a room's page: the big weather icon on the left, the temperature now beside it with tonight's low (`15° / 12°`), and a caption under it – "Temperature outside" unless you write your own `caption`. The ⓘ in the corner, and a tap anywhere, open the forecast.
 

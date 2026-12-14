@@ -1,5 +1,5 @@
-# The rooms demo's pop-ups (a hidden dashboard beside it).
-# Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
+# The rooms demo's pop-ups (glass-popup), one section each; rooms.yaml loads them with overlay_source.
+# Taken from the test HA's glass-demo-rooms-popups dashboard by private/rooms-from-ha.mjs.
 title: Glass demo – rooms – pop-ups
 views:
   - title: Tablet
@@ -315,571 +315,931 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#lights"
+            hash: "#devices"
             width: 1280px
             auto_close: 60
             icon: mdi:devices
             name: Devices
             scrim: none
-            cards:
-              - type: custom:glass-popup-header
-                name: Devices
-                icon: mdi:devices
-                buttons:
-                  - name: All on
-                    icon: mdi:lightbulb-group
-                    tap_action:
-                      action: perform-action
-                      perform_action: homeassistant.turn_on
-                      target:
-                        entity_id:
-                          - light.living_room
-                          - light.kitchen
-                          - light.kitchen_led
-                          - light.hallway
-                          - switch.wall_switch
-                          - switch.wall_switch_2
-                          - switch.switch
-                          - switch.switch_switch1
-                          - switch.switch_switch2
-                          - light.hub_light
-                  - name: All off
-                    icon: mdi:lightbulb-group-off
-                    tap_action:
-                      action: perform-action
-                      perform_action: homeassistant.turn_off
-                      target:
-                        entity_id:
-                          - light.living_room
-                          - light.kitchen
-                          - light.kitchen_led
-                          - light.hallway
-                          - switch.wall_switch
-                          - switch.wall_switch_2
-                          - switch.switch
-                          - switch.switch_switch1
-                          - switch.switch_switch2
-                          - light.hub_light
-              - type: custom:glass-panel
-                glass: none
-                layout: row
-                gap: 22
-                padding: 0 6px
-                align: stretch
-                height: 100%
-                cards:
-                  - type: custom:glass-panel
-                    role: sidebar
-                    layout: column
-                    gap: 18
-                    padding: 22
-                    justify: space-between
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
-                    cards:
-                      - type: custom:glass-status-bar
-                        layout: pills
-                        columns: 1
-                        items:
-                          - entity: automation.living_room_lights_by_daylight
-                            icon: mdi:brightness-auto
-                            name: Living room by daylight
-                            text: Off
-                            tap_action:
-                              action: perform-action
-                              perform_action: automation.toggle
-                              target:
-                                entity_id:
-                                  - automation.living_room_lights_by_daylight
-                                  - automation.living_room_ligts_luminance_day_on_bright
-                                  - automation.living_room_ligts_luminance_dusk_on
-                                  - automation.living_room_ligts_luminance_day_off
-                                  - automation.living_room_ligts_luminance_night_nightlight
-                                  - automation.living_room_ligts_luminance_night_off
-                                  - automation.living_room_lights_off_by_sensor
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.living_room_circadian
-                            icon: mdi:sun-clock-outline
-                            name: Living room – circadian
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.netflix_playing_living_room
-                            icon: mdi:television-play
-                            name: Living room during TV
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.turn_wled_kitchen_presence_on
-                            icon: mdi:account-arrow-right
-                            name: Counter by presence
-                            text: Off
-                            tap_action:
-                              action: perform-action
-                              perform_action: automation.toggle
-                              target:
-                                entity_id:
-                                  - automation.turn_wled_kitchen_presence_on
-                                  - automation.turn_wled_kitchen_presence_off
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.lights_kitchen_wled_water_temperature
-                            icon: mdi:water-thermometer-outline
-                            name: Counter – water temperature
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.hallway_night_light
-                            icon: mdi:weather-night
-                            name: Hallway – night light
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.toilet_light_by_motion
-                            icon: mdi:motion-sensor
-                            name: Toilet by motion
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.lights_bathroom
-                            icon: mdi:motion-sensor
-                            name: Bathroom by motion
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.kids_star_projector
-                            icon: mdi:clock-star-four-points-outline
-                            name: Projector on a timer
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.garden_lights_at_the_entrance
-                            icon: mdi:walk
-                            name: Garden by the entrance
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                        view_layout:
-                          grow: 1
-                        gap: 6
-                        styles:
-                          pill_height: 44px
-                        detail: last_triggered
-                  - type: custom:glass-panel
-                    glass: none
-                    layout: column
-                    gap: 16
-                    padding: 0
-                    view_layout:
-                      grow: 1
-                      basis: 0px
-                    cards:
-                      - type: custom:glass-panel
-                        glass: none
-                        layout: grid
-                        columns: 3
-                        gap: 16
-                        padding: 0
-                        view_layout:
-                          shrink: 0
-                          height: auto
-                        cards:
-                          - type: custom:glass-light
-                            name: Living room
-                            lights:
-                              - entity: light.living_room
-                                name: Sofa
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.living_room_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.living_room_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.living_room_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.living_room_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.living_room_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                          - type: custom:glass-light
-                            name: Kitchen
-                            lights:
-                              - entity: light.kitchen
-                                name: Bar
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.kitchen_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.kitchen_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.kitchen_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.kitchen_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.kitchen_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                              - entity: light.kitchen_led
-                                name: Counter LED
-                                presets: select.kitchen_led_preset
-                                preset_options:
-                                  - option: Upper light
-                                    name: Upper
-                                    icon: mdi:light-flood-up
-                                  - option: Lower light
-                                    name: Lower
-                                    icon: mdi:light-flood-down
-                                  - option: All lights
-                                    name: All
-                                    icon: mdi:led-strip-variant
-                          - type: custom:glass-light
-                            name: Hallway
-                            lights:
-                              - entity: light.hallway
-                                name: Ceiling
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.hallway_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.hallway_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.hallway_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.hallway_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.hallway_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                              - entity: light.hub_light
-                                name: Hub
-                                icon: mdi:lightbulb-night-outline
-                          - type: custom:glass-light
-                            name: Kids' room
-                            lights:
-                              - entity: input_boolean.star_projector
-                                name: Star projector
-                                icon: mdi:star-shooting-outline
-                          - type: custom:glass-light
-                            name: Bathroom
-                            lights:
-                              - entity: switch.switch
-                                entities:
-                                  - switch.switch
-                                  - switch.switch_switch1
-                                  - switch.switch_switch2
-                                name: Lights
-                                icon: mdi:ceiling-light
-                          - type: custom:glass-light
-                            name: Toilet
-                            lights:
-                              - entity: switch.wall_switch
-                                name: Ceiling
-                                icon: mdi:ceiling-light
-                          - type: custom:glass-light
-                            name: Laundry
-                            lights:
-                              - entity: switch.wall_switch_2
-                                name: Ceiling
-                                icon: mdi:ceiling-light
-                          - type: custom:glass-light
-                            name: Garden
-                            lights:
-                              - entity: light.garden_front
-                                name: Path lights
-                        equal_rows: false
-                        masonry: true
-                    justify: start
             header: false
-            background_opacity: 0
+            background_opacity: 60
             background_blur: 90
             fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
-            hash: "#cleaning"
-            width: 1280px
-            auto_close: 60
-            icon: mdi:broom
-            name: Cleaning
-            scrim: none
             cards:
               - type: custom:glass-popup-header
-                name: Cleaning
-                icon: mdi:broom
-                buttons:
-                  - name: Vacuum everywhere
-                    icon: mdi:robot-vacuum-variant
-                    tap_action:
-                      action: perform-action
-                      perform_action: vacuum.start
-                      target:
-                        entity_id: vacuum.vacuum
-                    confirm: true
-                  - name: Mop everywhere
-                    icon: mdi:water-outline
-                    tap_action:
-                      action: perform-action
-                      perform_action: vacuum.start
-                      target:
-                        entity_id: vacuum.mop
-                    confirm: true
-                  - name: Vacuum and mop
-                    icon: mdi:broom
-                    tap_action:
-                      action: perform-action
-                      perform_action: script.turn_on
-                      target:
-                        entity_id: script.vacuum_and_mop
-                    confirm: true
+                icon: mdi:devices
+                cards:
+                  - type: custom:glass-tabs
+                    group: devices
+                    style: chips
+                    tabs:
+                      - id: all
+                        name: All devices
+                      - id: lights
+                        name: Lights
+                        icon: mdi:lightbulb-group-outline
+                      - id: blinds
+                        name: Blinds
+                        icon: mdi:blinds-horizontal
+                      - id: cleaning
+                        name: Cleaning
+                        icon: mdi:robot-vacuum
+                      - id: appliances
+                        name: Appliances
+                        icon: mdi:washing-machine
+                      - id: other
+                        name: Other
+                        icon: mdi:devices
+                  - type: custom:glass-tabs
+                    group: devices_room
+                    style: dropdown
               - type: custom:glass-panel
                 glass: none
-                layout: row
-                gap: 22
                 padding: 0 6px
-                align: stretch
-                height: 100%
+                gap: 26
                 cards:
                   - type: custom:glass-panel
-                    role: sidebar
-                    layout: column
-                    gap: 18
-                    padding: 22
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: max(340px, calc((100% - 22px) * 0.36 / 1.36))
+                    glass: none
+                    title: Lights
+                    icon: mdi:lightbulb-group-outline
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: lights
+                    cards:
+                      - type: custom:glass-tile
+                        entity: light.floor_lamp
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.sofa_lamps
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.reading_lamp
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.bedside_lamps
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.night_light
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.dining
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.kitchen_led
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Counter LED
+                      - type: custom:glass-tile
+                        entity: light.office_ceiling
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Ceiling
+                      - type: custom:glass-tile
+                        entity: light.desk_lamp
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.office_led
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                  - type: custom:glass-panel
+                    glass: none
+                    title: Blinds
+                    icon: mdi:blinds-horizontal
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: blinds
+                    cards:
+                      - type: custom:glass-tile
+                        entity: cover.balcony
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.balcony
+                          show_title: false
+                          layout: vertical
+                      - type: custom:glass-tile
+                        entity: cover.office
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.office
+                          show_title: false
+                          layout: vertical
+                      - type: custom:glass-tile
+                        entity: cover.kids_room
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.kids_room
+                          show_title: false
+                          layout: vertical
+                  - type: custom:glass-panel
+                    glass: none
+                    title: Cleaning
+                    icon: mdi:robot-vacuum
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: cleaning
                     cards:
                       - type: custom:glass-appliance
-                        select_group: cleaning
-                        entity: vacuum.vacuum
-                        name: Vacuum
-                        icon: mdi:robot-vacuum-variant
+                        view: tile
+                        panel_side: right
+                        label: Kitchen
                         battery: sensor.vacuum_battery
-                        select: roomba
                         progress: sensor.vacuum_mission_progress
                         charging: sensor.vacuum_phase
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: vacuum.vacuum
+                            map: image.vacuum_rooms_map
+                            room_names:
+                              Hallway: Hallway
+                              Living Room: Living room
+                              Kitchen: Kitchen
+                            options:
+                              - entity: select.vacuum_carpet_boost_select
+                                name: Suction
+                                icon: mdi:fan
+                                option_names:
+                                  automatic: Automatic
+                                  eco: Eco
+                                  performance: Strong
+                              - entity: select.vacuum_cleaning_passes
+                                name: Passes
+                                icon: mdi:repeat
+                                option_names:
+                                  Auto: Automatic
+                                  One pass: Once
+                                  Two passes: Twice
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
+                        entity: vacuum.vacuum
+                        name: Vacuum
                         room_names:
                           Hallway: Hallway
                           Living Room: Living room
                           Kitchen: Kitchen
+                        progress_overlay: true
+                        size: small
+                        room: Kitchen
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        view: tile
+                        panel_side: right
+                        label: Living room
+                        battery: sensor.mop_battery
+                        progress: sensor.mop_mission_progress
+                        charging: sensor.mop_phase
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: vacuum.mop
+                            map: image.mop_rooms_map
+                            room_names:
+                              Living room: Living room
+                              Hallway: Hallway
+                            options:
+                              - entity: select.mop_reusable_pad_wetness
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
                         entity: vacuum.mop
                         name: Mop
                         icon: mdi:robot-vacuum
-                        battery: sensor.mop_battery
-                        select: braava
-                        progress: sensor.mop_mission_progress
-                        charging: sensor.mop_phase
                         room_names:
+                          Living room: Living room
                           Hallway: Hallway
-                          Living Room: Living room
-                          Kitchen: Kitchen
+                        progress_overlay: true
+                        size: small
+                        room: Living room
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        view: tile
+                        panel_side: right
+                        label: Garden
+                        battery: sensor.mower_battery
+                        progress: sensor.mower_progress
+                        remaining: sensor.mower_time_left
+                        charging: binary_sensor.mower_charging
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: lawn_mower.mower
+                            tracker: device_tracker.mower
+                            settings:
+                              angle: number.mower_cutting_path_angle
+                              height: number.mower_blade_height
+                              speed: number.mower_working_speed
+                              spacing: number.mower_path_spacing
+                            satellite: false
+                            room_names:
+                              Area 3: Zone 3
+                              Area 5: Zone 5
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
                         entity: lawn_mower.mower
                         name: Mower
-                        icon: mdi:robot-mower
-                        progress: sensor.mower_progress
-                        battery: sensor.mower_battery
-                        charging: binary_sensor.mower_charging
+                        room_names:
+                          Area 3: Zone 3
+                          Area 5: Zone 5
                         pause:
                           action: perform-action
                           perform_action: script.mower_pause
                         resume:
                           action: perform-action
                           perform_action: script.mower_unpause
-                        nudge:
-                          up: button.mower_emergency_nudge_forward
-                          left: button.mower_emergency_nudge_left
-                          right: button.mower_emergency_nudge_right
-                          down: button.mower_emergency_nudge_back
-                        select: mower
-                        picked_first: true
+                        progress_overlay: true
+                        size: small
+                        room: Garden
+                  - type: custom:glass-panel
+                    glass: none
+                    title: Appliances
+                    icon: mdi:washing-machine
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: appliances
+                    cards:
+                      - type: custom:glass-tile
+                        entity: media_player.living_room_speaker
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.living_room_speaker
+                      - type: custom:glass-tile
+                        entity: media_player.living_room_tv
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                        name: TV
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.living_room_tv
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        entity: fan.air_purifier
+                        name: Air purifier
+                        value: sensor.air_purifier_airflow
+                        show_state: true
+                        view: tile
+                        kind: purifier
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: fan.air_purifier
+                            name: Power
+                            icon: mdi:power
+                        pills:
+                          - name: Air quality
+                            icon: mdi:air-filter
+                          - name: Filter
+                            icon: mdi:air-filter
+                        numbers:
+                          - entity: fan.air_purifier
+                            name: Speed
+                            icon: mdi:fan
+                        selects:
+                          - entity: fan.air_purifier
+                            name: Mode
+                            icon: mdi:tune-variant
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        icon: mdi:weather-windy
+                      - type: custom:glass-tile
+                        entity: media_player.bedroom_display
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: Tablet
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bedroom_display
+                        icon: mdi:tablet
+                      - type: custom:glass-tile
+                        entity: media_player.bedroom_tv
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: TV
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bedroom_tv
+                      - type: custom:glass-appliance
+                        entity: fan.bedroom_purifier
+                        name: Air purifier
+                        value: sensor.bedroom_purifier_airflow
+                        show_state: true
+                        view: tile
+                        kind: purifier
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: fan.bedroom_purifier
+                            name: Power
+                            icon: mdi:power
+                        pills:
+                          - name: Air quality
+                            icon: mdi:air-filter
+                          - name: Filter
+                            icon: mdi:air-filter
+                        numbers:
+                          - entity: fan.bedroom_purifier
+                            name: Speed
+                            icon: mdi:fan
+                        selects:
+                          - entity: fan.bedroom_purifier
+                            name: Mode
+                            icon: mdi:tune-variant
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        icon: mdi:weather-windy
+                      - type: custom:glass-tile
+                        entity: fan.ceiling_fan
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: Ceiling fan
+                        icon: mdi:ceiling-fan
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: fan.ceiling_fan
+                              name: Power
+                              icon: mdi:power
+                          numbers:
+                            - entity: fan.ceiling_fan
+                              name: Speed
+                      - type: custom:glass-tile
+                        entity: media_player.kitchen_speaker
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.kitchen_speaker
+                      - type: custom:glass-appliance
+                        name: Linea Mini
+                        show_state: true
+                        view: tile
+                        entity: switch.linea_mini
+                        kind: coffee
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: switch.linea_mini
+                            name: Power
+                            icon: mdi:power
+                          - entity: switch.linea_mini_steam_boiler
+                            name: Steam boiler
+                            icon: mdi:kettle-steam-outline
+                        pills:
+                          - entity: sensor.linea_mini_coffee_boiler_ready_time
+                            name: Ready at
+                            icon: mdi:clock-check-outline
+                          - entity: sensor.linea_mini_shot_timer
+                            name: Last shot
+                            icon: mdi:timer-outline
+                          - entity: binary_sensor.linea_mini_water_tank_empty
+                            name: Water tank
+                            icon: mdi:cup-water
+                          - entity: sensor.linea_mini_last_cleaning_time
+                            name: Cleaned
+                            icon: mdi:broom
+                          - entity: sensor.linea_mini_total_coffees_made
+                            name: Coffees
+                            icon: mdi:coffee
+                          - entity: sensor.linea_mini_total_flushes_made
+                            name: Flushes
+                            icon: mdi:water-sync
+                        numbers:
+                          - entity: number.linea_mini_coffee_target_temperature
+                            name: Coffee temperature
+                            icon: mdi:thermometer
+                        selects:
+                          - entity: select.linea_mini_steam_level
+                            name: Steam
+                            icon: mdi:weather-windy
+                          - entity: select.linea_mini_prebrew_infusion_mode
+                            name: Prebrew
+                            icon: mdi:water-outline
+                        buttons:
+                          - entity: button.linea_mini_start_backflush
+                            name: Backflush
+                            icon: mdi:water-sync
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                      - type: custom:glass-appliance
+                        name: Dishwasher
+                        show_state: true
+                        view: tile
+                        entity: sensor.dishwasher_operation_state
+                        kind: dishwasher
+                        button: sidebar
+                        sidebar: lists
+                        programs:
+                          - name: Programs
+                            icon: mdi:format-list-checks
+                            home_connect: sensor.dishwasher_operation_state
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Kitchen
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.oven
+                              name: Power
+                              icon: mdi:power
+                        tap_opens: panel
+                        entity: switch.oven
+                        name: Oven
+                        progress: sensor.oven_progress
+                        remaining: sensor.oven_remaining
+                        pause_entity: input_boolean.oven_paused
+                        icon: mdi:stove
+                        progress_overlay: true
+                        size: small
+                        room: Kitchen
+                        program: Hot air 180°
+                      - type: custom:glass-tile
+                        entity: binary_sensor.fridge_door
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Fridge
+                        icon: mdi:fridge-outline
+                        stats:
+                          - entity: sensor.fridge_temperature
+                            name: ""
+                            icon: mdi:fridge-bottom
+                          - entity: sensor.freezer_temperature
+                            name: ""
+                            icon: mdi:snowflake
+                      - type: custom:glass-tile
+                        entity: media_player.office_speaker
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.office_speaker
+                      - type: custom:glass-appliance
+                        entity: binary_sensor.mac_mini
+                        name: Mac mini
+                        status: sensor.mac_mini_health
+                        icon: mdi:apple
+                        status_icon: mdi:server
+                        value: sensor.mac_mini_cpu
+                        view: tile
+                        kind: computer
+                        pills:
+                          - entity: sensor.mac_mini_uptime
+                            name: Uptime
+                            icon: mdi:clock-outline
+                          - entity: sensor.mac_mini_temperature
+                            name: Temperature
+                            icon: mdi:thermometer
+                          - entity: binary_sensor.mac_mini
+                            name: Network
+                            icon: mdi:lan
+                          - entity: sensor.mac_mini_download
+                            name: Download
+                            icon: mdi:arrow-down
+                          - entity: sensor.mac_mini_upload
+                            name: Upload
+                            icon: mdi:arrow-up
+                        charts:
+                          - entity: sensor.mac_mini_cpu
+                            name: CPU
+                            icon: mdi:cpu-64-bit
+                            hours: 24
+                          - entity: sensor.mac_mini_memory
+                            name: Memory
+                            icon: mdi:memory
+                            hours: 24
+                        meters:
+                          - entity: sensor.mac_mini_disk
+                            name: Disk
+                            icon: mdi:harddisk
+                            max: 100
+                        button: sidebar
+                        sidebar: lists
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                      - type: custom:glass-appliance
+                        entity: switch.gaming_pc
+                        name: PC
+                        status: switch.gaming_pc
+                        icon: mdi:desktop-tower
+                        status_icon: mdi:desktop-tower
+                        value: sensor.gaming_pc_power
+                        view: tile
+                        kind: computer
+                        pills:
+                          - name: Uptime
+                            icon: mdi:clock-outline
+                          - name: Temperature
+                            icon: mdi:thermometer
+                          - entity: binary_sensor.gaming_pc
+                            name: Network
+                            icon: mdi:lan
+                          - entity: sensor.gaming_pc_download
+                            name: Download
+                            icon: mdi:arrow-down
+                          - entity: sensor.gaming_pc_upload
+                            name: Upload
+                            icon: mdi:arrow-up
+                          - entity: sensor.gaming_pc_energy_today
+                            name: Today
+                            icon: mdi:lightning-bolt
+                          - entity: sensor.gaming_pc_last_on
+                            name: Last on
+                            icon: mdi:history
+                        charts:
+                          - name: CPU
+                            icon: mdi:cpu-64-bit
+                            hours: 24
+                          - name: Memory
+                            icon: mdi:memory
+                            hours: 24
+                          - entity: sensor.gaming_pc_power
+                            name: Power draw
+                            icon: mdi:flash
+                        button: sidebar
+                        sidebar: lists
+                        meters:
+                          - name: Disk
+                            icon: mdi:harddisk
+                            max: 100
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                      - type: custom:glass-tile
+                        entity: media_player.bathroom_speaker
+                        size: small
+                        panel_side: right
+                        label: Bathroom
+                        room: Bathroom
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bathroom_speaker
+                      - type: custom:glass-appliance
+                        view: tile
+                        panel_side: right
+                        label: Bathroom
                         entity: sensor.washer_job_state
                         name: Washing machine
-                        icon: mdi:washing-machine
+                        kind: washer
                         machine: sensor.washer_machine_state
                         remaining: sensor.washer_remaining_time
-                        kind: washer
+                        progress_overlay: true
+                        size: small
+                        room: Bathroom
                   - type: custom:glass-panel
-                    bar: true
-                    layout: column
-                    gap: 12
-                    padding: 14
-                    view_layout:
-                      grow: 1
-                      basis: 0px
+                    glass: none
+                    title: Other
+                    icon: mdi:devices
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: other
                     cards:
-                      - type: custom:glass-room-map
-                        entity: vacuum.vacuum
-                        map: image.vacuum_rooms_map
-                        room_names:
-                          Hallway: Hallway
-                          Living Room: Living room
-                          Kitchen: Kitchen
-                        options:
-                          - entity: select.vacuum_carpet_boost_select
-                            name: Suction
-                            icon: mdi:fan
-                            option_names:
-                              automatic: Automatic
-                              eco: Eco
-                              performance: Strong
-                          - entity: select.vacuum_cleaning_passes
-                            name: Passes
-                            icon: mdi:repeat
-                            option_names:
-                              Auto: Automatic
-                              One pass: Once
-                              Two passes: Twice
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: roomba
-                        view_layout:
-                          grow: 1
-                      - type: custom:glass-room-map
-                        entity: vacuum.mop
-                        map: image.mop_rooms_map
-                        room_names:
-                          Living room: Living room
-                          Hallway: Hallway
-                        options:
-                          - entity: select.mop_reusable_pad_wetness
-                            name: Water
-                            icon: mdi:water-outline
-                            option_names:
-                              "1": A little
-                              "2": Medium
-                              "3": A lot
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: braava
-                        view_layout:
-                          grow: 1
-                      - type: custom:glass-tabs
-                        group: cleaning_mower
-                        default: front
-                        tabs:
-                          - id: front
-                            name: Camera
-                            icon: mdi:cctv
-                          - id: zones
-                            name: Zones
-                            icon: mdi:map-marker-radius-outline
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                      - type: picture
-                        image: https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619
-                        view_layout:
-                          grow: 1
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                          - condition: select
-                            group: cleaning_mower
-                            id: front
-                      - type: custom:glass-room-map
-                        entity: lawn_mower.mower
-                        tracker: device_tracker.mower
-                        room_names:
-                          Area 3: Zone 3
-                          Area 5: Zone 5
-                        settings:
-                          angle: number.mower_cutting_path_angle
-                          height: number.mower_blade_height
-                          speed: number.mower_working_speed
-                          spacing: number.mower_path_spacing
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                          - condition: select
-                            group: cleaning_mower
-                            id: zones
-                        view_layout:
-                          grow: 1
-                        satellite: false
-            header: false
-            background_opacity: 0
-            background_blur: 90
-            fit: dashboard
+                      - type: custom:glass-tile
+                        entity: number.desk_height
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Desk
+                        icon: mdi:desk
+                        panel:
+                          type: custom:glass-blind
+                          entity: number.desk_height
+                          show_title: false
+                          layout: vertical
+                          positions:
+                            - name: Sitting
+                              value: 72
+                              icon: mdi:chair-rolling
+                            - name: Standing
+                              value: 112
+                              icon: mdi:human-handsup
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Living room
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.christmas_tree
+                              name: Power
+                              icon: mdi:power
+                          pills:
+                            - sensor.christmas_tree_power
+                          charts:
+                            - entity: sensor.christmas_tree_power
+                              hours: 12
+                        value: sensor.christmas_tree_power
+                        tap_opens: panel
+                        entity: switch.christmas_tree
+                        icon: mdi:pine-tree
+                        size: small
+                        room: Living room
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Living room
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.balcony_heater
+                              name: Power
+                              icon: mdi:power
+                        tap_opens: panel
+                        entity: switch.balcony_heater
+                        icon: mdi:radiator
+                        size: small
+                        room: Living room
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Kitchen
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.coffee_grinder
+                              name: Power
+                              icon: mdi:power
+                          pills:
+                            - sensor.coffee_grinder_power
+                          charts:
+                            - entity: sensor.coffee_grinder_power
+                              hours: 12
+                        value: sensor.coffee_grinder_power
+                        tap_opens: panel
+                        entity: switch.coffee_grinder
+                        icon: mdi:coffee-maker-outline
+                        size: small
+                        room: Kitchen
+                      - type: custom:glass-tile
+                        entity: input_boolean.star_projector
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        name: Star projector
+                        icon: mdi:star-shooting-outline
+                      - type: custom:glass-tile
+                        entity: input_boolean.kids_radio
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        name: Radio
+                        icon: mdi:radio
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Hallway
+                        panel:
+                          type: custom:glass-device-panel
+                          order:
+                            - pills
+                            - buttons
+                          pills:
+                            - entity: lock.front_door
+                              name: State
+                              icon: mdi:lock-outline
+                            - sensor.front_door_battery
+                            - binary_sensor.front_door
+                          buttons:
+                            - name: Lock
+                              icon: mdi:lock-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.lock
+                                target:
+                                  entity_id: lock.front_door
+                            - name: Unlock
+                              icon: mdi:lock-open-variant-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.unlock
+                                target:
+                                  entity_id: lock.front_door
+                            - name: Open
+                              icon: mdi:door-open
+                              action:
+                                action: perform-action
+                                perform_action: lock.open
+                                target:
+                                  entity_id: lock.front_door
+                        tap_opens: panel
+                        entity: lock.front_door
+                        size: small
+                        room: Hallway
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garden
+                        panel:
+                          type: custom:glass-device-panel
+                          order:
+                            - pills
+                            - buttons
+                          pills:
+                            - entity: lock.back_door
+                              name: State
+                              icon: mdi:lock-outline
+                          buttons:
+                            - name: Lock
+                              icon: mdi:lock-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.lock
+                                target:
+                                  entity_id: lock.back_door
+                            - name: Unlock
+                              icon: mdi:lock-open-variant-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.unlock
+                                target:
+                                  entity_id: lock.back_door
+                        tap_opens: panel
+                        entity: lock.back_door
+                        size: small
+                        room: Garden
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garden
+                        entity: cover.gate
+                        size: small
+                        room: Garden
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garage
+                        entity: cover.garage_door
+                        icon: mdi:garage
+                        size: small
+                        room: Garage
+                empty: No devices here
+                card_size:
+                  height: auto
+            bottom_menu: hidden
       - type: grid
         cards:
           - type: custom:glass-popup
             hash: "#alerts"
-            card_radius: concentric
             width: 1080px
             auto_close: 120
             icon: mdi:bell-outline
@@ -892,20 +1252,21 @@ views:
               - type: custom:glass-panel
                 padding: 0
                 glass: none
-                height: 100%
                 cards:
                   - type: custom:glass-notifications
                     entity: sensor.glass_notifications
                     place: list
+                    badge_style: dot
+                height: 100%
             header: false
             background_opacity: 0
             background_blur: 90
             fit: dashboard
+            card_radius: concentric
       - type: grid
         cards:
           - type: custom:glass-popup
             hash: "#security"
-            card_radius: concentric
             width: 1280px
             auto_close: 60
             icon: mdi:cctv
@@ -928,8 +1289,6 @@ views:
               - type: custom:glass-camera
                 layout: side
                 list_glass: home
-                severity_position: bottom
-                show_today: false
                 cameras:
                   - camera: camera.front_door
                     name: Entrance
@@ -989,14 +1348,16 @@ views:
                 player_glass: liquid-gl
                 badge_glass: liquid-gl
                 show_timeline: true
-                alert_color: accent
-                event_color: accent
                 timeline_glass: home
                 controls_glass: home
+                alert_color: accent
+                event_color: accent
+                severity_position: bottom
+                show_today: false
             header: false
             background_opacity: 60
             background_blur: 90
-            bottom_menu: buttons
+            fit: dashboard
             menu_buttons:
               - name: Entrance
                 tap_action:
@@ -1024,7 +1385,8 @@ views:
                 active:
                   entity: input_boolean.switch_security_camera_2
                   state: on
-            fit: dashboard
+            bottom_menu: buttons
+            card_radius: concentric
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1093,9 +1455,7 @@ views:
         cards:
           - type: custom:glass-popup
             hash: "#energy-overview"
-            card_radius: concentric
             fit: dashboard
-            background_opacity: 0
             background_blur: 90
             width: 1280px
             auto_close: 60
@@ -1368,10 +1728,6 @@ views:
                             period: true
                             group: energy-overview
                             height: fill
-                            view_layout:
-                              grow: 1
-                              shrink: 1
-                              basis: 0px
                             card:
                               type: custom:apexcharts-card
                               series:
@@ -1395,6 +1751,10 @@ views:
                             gradient: false
                             glow: false
                             column_width: 78
+                            view_layout:
+                              grow: 1
+                              shrink: 1
+                              basis: 0px
                       - type: custom:glass-panel
                         layout: column
                         gap: 8
@@ -1573,6 +1933,8 @@ views:
                 - week
                 - month
                 - year
+            background_opacity: 0
+            card_radius: concentric
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1753,561 +2115,927 @@ views:
       - type: grid
         cards:
           - type: custom:glass-popup
-            hash: "#lights"
-            width: 340px
+            hash: "#devices"
+            width: 1280px
+            auto_close: 60
             icon: mdi:devices
             name: Devices
             scrim: none
+            header: false
+            background_opacity: 60
+            background_blur: 90
+            fit: dashboard
             cards:
+              - type: custom:glass-popup-header
+                icon: mdi:devices
+                cards:
+                  - type: custom:glass-tabs
+                    group: devices
+                    style: chips
+                    tabs:
+                      - id: all
+                        name: All devices
+                      - id: lights
+                        name: Lights
+                        icon: mdi:lightbulb-group-outline
+                      - id: blinds
+                        name: Blinds
+                        icon: mdi:blinds-horizontal
+                      - id: cleaning
+                        name: Cleaning
+                        icon: mdi:robot-vacuum
+                      - id: appliances
+                        name: Appliances
+                        icon: mdi:washing-machine
+                      - id: other
+                        name: Other
+                        icon: mdi:devices
+                  - type: custom:glass-tabs
+                    group: devices_room
+                    style: dropdown
               - type: custom:glass-panel
                 glass: none
-                layout: column
-                gap: 14
-                padding: 0
+                padding: 0 6px
+                gap: 26
                 cards:
-                  - type: custom:glass-popup-header
-                    name: Devices
-                    icon: mdi:devices
-                    view_layout:
-                      height: auto
-                    buttons:
-                      - icon: mdi:lightbulb-group
-                        tap_action:
-                          action: perform-action
-                          perform_action: homeassistant.turn_on
-                          target:
-                            entity_id:
-                              - light.living_room
-                              - light.kitchen
-                              - light.kitchen_led
-                              - light.hallway
-                              - switch.wall_switch
-                              - switch.wall_switch_2
-                              - switch.switch
-                              - switch.switch_switch1
-                              - switch.switch_switch2
-                              - light.hub_light
-                      - icon: mdi:lightbulb-group-off
-                        tap_action:
-                          action: perform-action
-                          perform_action: homeassistant.turn_off
-                          target:
-                            entity_id:
-                              - light.living_room
-                              - light.kitchen
-                              - light.kitchen_led
-                              - light.hallway
-                              - switch.wall_switch
-                              - switch.wall_switch_2
-                              - switch.switch
-                              - switch.switch_switch1
-                              - switch.switch_switch2
-                              - light.hub_light
-                  - type: custom:glass-panel
-                    role: sidebar
-                    layout: column
-                    gap: 18
-                    padding: 22
-                    justify: start
-                    view_layout:
-                      height: auto
-                      order: 1
-                    cards:
-                      - type: custom:glass-status-bar
-                        layout: pills
-                        columns: 1
-                        items:
-                          - entity: automation.living_room_lights_by_daylight
-                            icon: mdi:brightness-auto
-                            name: Living room by daylight
-                            text: Off
-                            tap_action:
-                              action: perform-action
-                              perform_action: automation.toggle
-                              target:
-                                entity_id:
-                                  - automation.living_room_lights_by_daylight
-                                  - automation.living_room_ligts_luminance_day_on_bright
-                                  - automation.living_room_ligts_luminance_dusk_on
-                                  - automation.living_room_ligts_luminance_day_off
-                                  - automation.living_room_ligts_luminance_night_nightlight
-                                  - automation.living_room_ligts_luminance_night_off
-                                  - automation.living_room_lights_off_by_sensor
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.living_room_circadian
-                            icon: mdi:sun-clock-outline
-                            name: Living room – circadian
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.netflix_playing_living_room
-                            icon: mdi:television-play
-                            name: Living room during TV
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.turn_wled_kitchen_presence_on
-                            icon: mdi:account-arrow-right
-                            name: Counter by presence
-                            text: Off
-                            tap_action:
-                              action: perform-action
-                              perform_action: automation.toggle
-                              target:
-                                entity_id:
-                                  - automation.turn_wled_kitchen_presence_on
-                                  - automation.turn_wled_kitchen_presence_off
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.lights_kitchen_wled_water_temperature
-                            icon: mdi:water-thermometer-outline
-                            name: Counter – water temperature
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.hallway_night_light
-                            icon: mdi:weather-night
-                            name: Hallway – night light
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.toilet_light_by_motion
-                            icon: mdi:motion-sensor
-                            name: Toilet by motion
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.lights_bathroom
-                            icon: mdi:motion-sensor
-                            name: Bathroom by motion
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.kids_star_projector
-                            icon: mdi:clock-star-four-points-outline
-                            name: Projector on a timer
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                          - entity: automation.garden_lights_at_the_entrance
-                            icon: mdi:walk
-                            name: Garden by the entrance
-                            text: Off
-                            tap_action:
-                              action: toggle
-                            rules:
-                              - state: on
-                                text: On
-                                icon_color: orange
-                        view_layout: {}
-                        gap: 6
-                        styles:
-                          pill_height: 44px
-                        detail: last_triggered
                   - type: custom:glass-panel
                     glass: none
-                    layout: column
-                    gap: 16
-                    padding: 0
-                    view_layout:
-                      height: auto
+                    title: Lights
+                    icon: mdi:lightbulb-group-outline
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: lights
                     cards:
-                      - type: custom:glass-panel
-                        glass: none
-                        layout: grid
-                        columns: 1
-                        gap: 16
-                        padding: 0
-                        view_layout:
-                          height: auto
-                        cards:
-                          - type: custom:glass-light
-                            name: Living room
-                            lights:
-                              - entity: light.living_room
-                                name: Sofa
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.living_room_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.living_room_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.living_room_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.living_room_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.living_room_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                            icon: mdi:sofa
-                          - type: custom:glass-light
-                            name: Kitchen
-                            lights:
-                              - entity: light.kitchen
-                                name: Bar
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.kitchen_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.kitchen_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.kitchen_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.kitchen_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.kitchen_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                              - entity: light.kitchen_led
-                                name: Counter LED
-                                presets: select.kitchen_led_preset
-                                preset_options:
-                                  - option: Upper light
-                                    name: Upper
-                                    icon: mdi:light-flood-up
-                                  - option: Lower light
-                                    name: Lower
-                                    icon: mdi:light-flood-down
-                                  - option: All lights
-                                    name: All
-                                    icon: mdi:led-strip-variant
-                            icon: mdi:silverware-fork-knife
-                          - type: custom:glass-light
-                            name: Hallway
-                            lights:
-                              - entity: light.hallway
-                                name: Ceiling
-                                levels:
-                                  - 25
-                                  - 50
-                                  - 75
-                                  - 100
-                                scenes:
-                                  - entity: scene.hallway_relax
-                                    name: Relax
-                                    image: glass:demo/scene-relax.png
-                                  - entity: scene.hallway_concentrate
-                                    name: Focus
-                                    image: glass:demo/scene-concentrate.png
-                                  - entity: scene.hallway_read
-                                    name: Read
-                                    image: glass:demo/scene-read.png
-                                  - entity: scene.hallway_nightlight
-                                    name: Night
-                                    image: glass:demo/scene-night.png
-                                  - entity: scene.hallway_natural_light
-                                    name: Natural
-                                    image: glass:demo/scene-natural.png
-                              - entity: light.hub_light
-                                name: Hub
-                                icon: mdi:lightbulb-night-outline
-                            icon: mdi:hanger
-                          - type: custom:glass-light
-                            name: Kids' room
-                            lights:
-                              - entity: input_boolean.star_projector
-                                name: Star projector
-                                icon: mdi:star-shooting-outline
-                            icon: mdi:teddy-bear
-                          - type: custom:glass-light
-                            name: Bathroom
-                            lights:
-                              - entity: switch.switch
-                                entities:
-                                  - switch.switch
-                                  - switch.switch_switch1
-                                  - switch.switch_switch2
-                                name: Lights
-                                icon: mdi:ceiling-light
-                            icon: mdi:shower
-                          - type: custom:glass-light
-                            name: Toilet
-                            lights:
-                              - entity: switch.wall_switch
-                                name: Ceiling
-                                icon: mdi:ceiling-light
-                            icon: mdi:toilet
-                          - type: custom:glass-light
-                            name: Laundry
-                            lights:
-                              - entity: switch.wall_switch_2
-                                name: Ceiling
-                                icon: mdi:ceiling-light
-                            icon: mdi:washing-machine
-                          - type: custom:glass-light
-                            name: Garden
-                            lights:
-                              - entity: light.garden_front
-                                name: Path lights
-                            icon: mdi:tree-outline
-                        equal_rows: false
-                        masonry: true
-                        min_column_width: 180
-                    justify: start
-            header: false
-            background_opacity: 0
-            background_blur: 50
-            fit: dashboard
-      - type: grid
-        cards:
-          - type: custom:glass-popup
-            hash: "#cleaning"
-            width: 340px
-            scrim: none
-            icon: mdi:broom
-            name: Cleaning
-            cards:
-              - type: custom:glass-panel
-                glass: none
-                layout: column
-                gap: 14
-                padding: 0
-                cards:
-                  - type: custom:glass-popup-header
-                    name: Cleaning
-                    icon: mdi:broom
-                    buttons:
-                      - icon: mdi:robot-vacuum-variant
-                        tap_action:
-                          action: perform-action
-                          perform_action: vacuum.start
-                          target:
-                            entity_id: vacuum.vacuum
-                        confirm: true
-                      - icon: mdi:water-outline
-                        tap_action:
-                          action: perform-action
-                          perform_action: vacuum.start
-                          target:
-                            entity_id: vacuum.mop
-                        confirm: true
-                      - icon: mdi:broom
-                        tap_action:
-                          action: perform-action
-                          perform_action: script.turn_on
-                          target:
-                            entity_id: script.vacuum_and_mop
-                        confirm: true
-                    view_layout:
-                      height: auto
+                      - type: custom:glass-tile
+                        entity: light.floor_lamp
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.sofa_lamps
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.reading_lamp
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.bedside_lamps
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.night_light
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.dining
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.kitchen_led
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Counter LED
+                      - type: custom:glass-tile
+                        entity: light.office_ceiling
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Ceiling
+                      - type: custom:glass-tile
+                        entity: light.desk_lamp
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                      - type: custom:glass-tile
+                        entity: light.office_led
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
                   - type: custom:glass-panel
-                    role: sidebar
-                    layout: column
-                    gap: 18
-                    padding: 22
-                    view_layout:
-                      height: auto
+                    glass: none
+                    title: Blinds
+                    icon: mdi:blinds-horizontal
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: blinds
+                    cards:
+                      - type: custom:glass-tile
+                        entity: cover.balcony
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.balcony
+                          show_title: false
+                          layout: vertical
+                      - type: custom:glass-tile
+                        entity: cover.office
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.office
+                          show_title: false
+                          layout: vertical
+                      - type: custom:glass-tile
+                        entity: cover.kids_room
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        panel:
+                          type: custom:glass-blind
+                          entity: cover.kids_room
+                          show_title: false
+                          layout: vertical
+                  - type: custom:glass-panel
+                    glass: none
+                    title: Cleaning
+                    icon: mdi:robot-vacuum
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: cleaning
                     cards:
                       - type: custom:glass-appliance
-                        select_group: cleaning
-                        entity: vacuum.vacuum
-                        name: Vacuum
-                        icon: mdi:robot-vacuum-variant
+                        view: tile
+                        panel_side: right
+                        label: Kitchen
                         battery: sensor.vacuum_battery
-                        select: roomba
                         progress: sensor.vacuum_mission_progress
                         charging: sensor.vacuum_phase
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: vacuum.vacuum
+                            map: image.vacuum_rooms_map
+                            room_names:
+                              Hallway: Hallway
+                              Living Room: Living room
+                              Kitchen: Kitchen
+                            options:
+                              - entity: select.vacuum_carpet_boost_select
+                                name: Suction
+                                icon: mdi:fan
+                                option_names:
+                                  automatic: Automatic
+                                  eco: Eco
+                                  performance: Strong
+                              - entity: select.vacuum_cleaning_passes
+                                name: Passes
+                                icon: mdi:repeat
+                                option_names:
+                                  Auto: Automatic
+                                  One pass: Once
+                                  Two passes: Twice
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
+                        entity: vacuum.vacuum
+                        name: Vacuum
                         room_names:
                           Hallway: Hallway
                           Living Room: Living room
                           Kitchen: Kitchen
+                        progress_overlay: true
+                        size: small
+                        room: Kitchen
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        view: tile
+                        panel_side: right
+                        label: Living room
+                        battery: sensor.mop_battery
+                        progress: sensor.mop_mission_progress
+                        charging: sensor.mop_phase
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: vacuum.mop
+                            map: image.mop_rooms_map
+                            room_names:
+                              Living room: Living room
+                              Hallway: Hallway
+                            options:
+                              - entity: select.mop_reusable_pad_wetness
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
                         entity: vacuum.mop
                         name: Mop
                         icon: mdi:robot-vacuum
-                        battery: sensor.mop_battery
-                        select: braava
-                        progress: sensor.mop_mission_progress
-                        charging: sensor.mop_phase
                         room_names:
+                          Living room: Living room
                           Hallway: Hallway
-                          Living Room: Living room
-                          Kitchen: Kitchen
+                        progress_overlay: true
+                        size: small
+                        room: Living room
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        view: tile
+                        panel_side: right
+                        label: Garden
+                        battery: sensor.mower_battery
+                        progress: sensor.mower_progress
+                        remaining: sensor.mower_time_left
+                        charging: binary_sensor.mower_charging
+                        sidebar_cards:
+                          - type: custom:glass-room-map
+                            entity: lawn_mower.mower
+                            tracker: device_tracker.mower
+                            settings:
+                              angle: number.mower_cutting_path_angle
+                              height: number.mower_blade_height
+                              speed: number.mower_working_speed
+                              spacing: number.mower_path_spacing
+                            satellite: false
+                            room_names:
+                              Area 3: Zone 3
+                              Area 5: Zone 5
+                            view_layout:
+                              height: 380px
+                        panel_order:
+                          - cards
+                          - pills
+                          - selects
+                          - buttons
                         entity: lawn_mower.mower
                         name: Mower
-                        icon: mdi:robot-mower
-                        progress: sensor.mower_progress
-                        battery: sensor.mower_battery
-                        charging: binary_sensor.mower_charging
+                        room_names:
+                          Area 3: Zone 3
+                          Area 5: Zone 5
                         pause:
                           action: perform-action
                           perform_action: script.mower_pause
                         resume:
                           action: perform-action
                           perform_action: script.mower_unpause
-                        nudge:
-                          up: button.mower_emergency_nudge_forward
-                          left: button.mower_emergency_nudge_left
-                          right: button.mower_emergency_nudge_right
-                          down: button.mower_emergency_nudge_back
-                        select: mower
-                        picked_first: true
+                        progress_overlay: true
+                        size: small
+                        room: Garden
+                  - type: custom:glass-panel
+                    glass: none
+                    title: Appliances
+                    icon: mdi:washing-machine
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: appliances
+                    cards:
+                      - type: custom:glass-tile
+                        entity: media_player.living_room_speaker
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.living_room_speaker
+                      - type: custom:glass-tile
+                        entity: media_player.living_room_tv
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        tap_opens: panel
+                        name: TV
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.living_room_tv
                       - type: custom:glass-appliance
-                        select_group: cleaning
+                        entity: fan.air_purifier
+                        name: Air purifier
+                        value: sensor.air_purifier_airflow
+                        show_state: true
+                        view: tile
+                        kind: purifier
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: fan.air_purifier
+                            name: Power
+                            icon: mdi:power
+                        pills:
+                          - name: Air quality
+                            icon: mdi:air-filter
+                          - name: Filter
+                            icon: mdi:air-filter
+                        numbers:
+                          - entity: fan.air_purifier
+                            name: Speed
+                            icon: mdi:fan
+                        selects:
+                          - entity: fan.air_purifier
+                            name: Mode
+                            icon: mdi:tune-variant
+                        size: small
+                        panel_side: right
+                        label: Living room
+                        room: Living room
+                        icon: mdi:weather-windy
+                      - type: custom:glass-tile
+                        entity: media_player.bedroom_display
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: Tablet
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bedroom_display
+                        icon: mdi:tablet
+                      - type: custom:glass-tile
+                        entity: media_player.bedroom_tv
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: TV
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bedroom_tv
+                      - type: custom:glass-appliance
+                        entity: fan.bedroom_purifier
+                        name: Air purifier
+                        value: sensor.bedroom_purifier_airflow
+                        show_state: true
+                        view: tile
+                        kind: purifier
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: fan.bedroom_purifier
+                            name: Power
+                            icon: mdi:power
+                        pills:
+                          - name: Air quality
+                            icon: mdi:air-filter
+                          - name: Filter
+                            icon: mdi:air-filter
+                        numbers:
+                          - entity: fan.bedroom_purifier
+                            name: Speed
+                            icon: mdi:fan
+                        selects:
+                          - entity: fan.bedroom_purifier
+                            name: Mode
+                            icon: mdi:tune-variant
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        icon: mdi:weather-windy
+                      - type: custom:glass-tile
+                        entity: fan.ceiling_fan
+                        size: small
+                        panel_side: right
+                        label: Bedroom
+                        room: Bedroom
+                        tap_opens: panel
+                        name: Ceiling fan
+                        icon: mdi:ceiling-fan
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: fan.ceiling_fan
+                              name: Power
+                              icon: mdi:power
+                          numbers:
+                            - entity: fan.ceiling_fan
+                              name: Speed
+                      - type: custom:glass-tile
+                        entity: media_player.kitchen_speaker
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.kitchen_speaker
+                      - type: custom:glass-appliance
+                        name: Linea Mini
+                        show_state: true
+                        view: tile
+                        entity: switch.linea_mini
+                        kind: coffee
+                        button: sidebar
+                        sidebar: lists
+                        switches:
+                          - entity: switch.linea_mini
+                            name: Power
+                            icon: mdi:power
+                          - entity: switch.linea_mini_steam_boiler
+                            name: Steam boiler
+                            icon: mdi:kettle-steam-outline
+                        pills:
+                          - entity: sensor.linea_mini_coffee_boiler_ready_time
+                            name: Ready at
+                            icon: mdi:clock-check-outline
+                          - entity: sensor.linea_mini_shot_timer
+                            name: Last shot
+                            icon: mdi:timer-outline
+                          - entity: binary_sensor.linea_mini_water_tank_empty
+                            name: Water tank
+                            icon: mdi:cup-water
+                          - entity: sensor.linea_mini_last_cleaning_time
+                            name: Cleaned
+                            icon: mdi:broom
+                          - entity: sensor.linea_mini_total_coffees_made
+                            name: Coffees
+                            icon: mdi:coffee
+                          - entity: sensor.linea_mini_total_flushes_made
+                            name: Flushes
+                            icon: mdi:water-sync
+                        numbers:
+                          - entity: number.linea_mini_coffee_target_temperature
+                            name: Coffee temperature
+                            icon: mdi:thermometer
+                        selects:
+                          - entity: select.linea_mini_steam_level
+                            name: Steam
+                            icon: mdi:weather-windy
+                          - entity: select.linea_mini_prebrew_infusion_mode
+                            name: Prebrew
+                            icon: mdi:water-outline
+                        buttons:
+                          - entity: button.linea_mini_start_backflush
+                            name: Backflush
+                            icon: mdi:water-sync
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                      - type: custom:glass-appliance
+                        name: Dishwasher
+                        show_state: true
+                        view: tile
+                        entity: sensor.dishwasher_operation_state
+                        kind: dishwasher
+                        button: sidebar
+                        sidebar: lists
+                        programs:
+                          - name: Programs
+                            icon: mdi:format-list-checks
+                            home_connect: sensor.dishwasher_operation_state
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Kitchen
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.oven
+                              name: Power
+                              icon: mdi:power
+                        tap_opens: panel
+                        entity: switch.oven
+                        name: Oven
+                        progress: sensor.oven_progress
+                        remaining: sensor.oven_remaining
+                        pause_entity: input_boolean.oven_paused
+                        icon: mdi:stove
+                        progress_overlay: true
+                        size: small
+                        room: Kitchen
+                        program: Hot air 180°
+                      - type: custom:glass-tile
+                        entity: binary_sensor.fridge_door
+                        size: small
+                        panel_side: right
+                        label: Kitchen
+                        room: Kitchen
+                        tap_opens: panel
+                        name: Fridge
+                        icon: mdi:fridge-outline
+                        stats:
+                          - entity: sensor.fridge_temperature
+                            name: ""
+                            icon: mdi:fridge-bottom
+                          - entity: sensor.freezer_temperature
+                            name: ""
+                            icon: mdi:snowflake
+                      - type: custom:glass-tile
+                        entity: media_player.office_speaker
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.office_speaker
+                      - type: custom:glass-appliance
+                        entity: binary_sensor.mac_mini
+                        name: Mac mini
+                        status: sensor.mac_mini_health
+                        icon: mdi:apple
+                        status_icon: mdi:server
+                        value: sensor.mac_mini_cpu
+                        view: tile
+                        kind: computer
+                        pills:
+                          - entity: sensor.mac_mini_uptime
+                            name: Uptime
+                            icon: mdi:clock-outline
+                          - entity: sensor.mac_mini_temperature
+                            name: Temperature
+                            icon: mdi:thermometer
+                          - entity: binary_sensor.mac_mini
+                            name: Network
+                            icon: mdi:lan
+                          - entity: sensor.mac_mini_download
+                            name: Download
+                            icon: mdi:arrow-down
+                          - entity: sensor.mac_mini_upload
+                            name: Upload
+                            icon: mdi:arrow-up
+                        charts:
+                          - entity: sensor.mac_mini_cpu
+                            name: CPU
+                            icon: mdi:cpu-64-bit
+                            hours: 24
+                          - entity: sensor.mac_mini_memory
+                            name: Memory
+                            icon: mdi:memory
+                            hours: 24
+                        meters:
+                          - entity: sensor.mac_mini_disk
+                            name: Disk
+                            icon: mdi:harddisk
+                            max: 100
+                        button: sidebar
+                        sidebar: lists
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                      - type: custom:glass-appliance
+                        entity: switch.gaming_pc
+                        name: PC
+                        status: switch.gaming_pc
+                        icon: mdi:desktop-tower
+                        status_icon: mdi:desktop-tower
+                        value: sensor.gaming_pc_power
+                        view: tile
+                        kind: computer
+                        pills:
+                          - name: Uptime
+                            icon: mdi:clock-outline
+                          - name: Temperature
+                            icon: mdi:thermometer
+                          - entity: binary_sensor.gaming_pc
+                            name: Network
+                            icon: mdi:lan
+                          - entity: sensor.gaming_pc_download
+                            name: Download
+                            icon: mdi:arrow-down
+                          - entity: sensor.gaming_pc_upload
+                            name: Upload
+                            icon: mdi:arrow-up
+                          - entity: sensor.gaming_pc_energy_today
+                            name: Today
+                            icon: mdi:lightning-bolt
+                          - entity: sensor.gaming_pc_last_on
+                            name: Last on
+                            icon: mdi:history
+                        charts:
+                          - name: CPU
+                            icon: mdi:cpu-64-bit
+                            hours: 24
+                          - name: Memory
+                            icon: mdi:memory
+                            hours: 24
+                          - entity: sensor.gaming_pc_power
+                            name: Power draw
+                            icon: mdi:flash
+                        button: sidebar
+                        sidebar: lists
+                        meters:
+                          - name: Disk
+                            icon: mdi:harddisk
+                            max: 100
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                      - type: custom:glass-tile
+                        entity: media_player.bathroom_speaker
+                        size: small
+                        panel_side: right
+                        label: Bathroom
+                        room: Bathroom
+                        tap_opens: panel
+                        name: Speaker
+                        panel:
+                          type: custom:glass-media
+                          entity: media_player.bathroom_speaker
+                      - type: custom:glass-appliance
+                        view: tile
+                        panel_side: right
+                        label: Bathroom
                         entity: sensor.washer_job_state
                         name: Washing machine
-                        icon: mdi:washing-machine
+                        kind: washer
                         machine: sensor.washer_machine_state
                         remaining: sensor.washer_remaining_time
-                        kind: washer
+                        progress_overlay: true
+                        size: small
+                        room: Bathroom
                   - type: custom:glass-panel
-                    bar: true
-                    layout: column
-                    gap: 12
-                    padding: 14
-                    view_layout:
-                      height: auto
+                    glass: none
+                    title: Other
+                    icon: mdi:devices
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    room_group: devices_room
+                    visibility:
+                      - condition: or
+                        conditions:
+                          - condition: select
+                            group: devices
+                            id: all
+                          - condition: select
+                            group: devices
+                            id: other
                     cards:
-                      - type: custom:glass-room-map
-                        entity: vacuum.vacuum
-                        map: image.vacuum_rooms_map
-                        room_names:
-                          Hallway: Hallway
-                          Living Room: Living room
-                          Kitchen: Kitchen
-                        options:
-                          - entity: select.vacuum_carpet_boost_select
-                            name: Suction
-                            icon: mdi:fan
-                            option_names:
-                              automatic: Automatic
-                              eco: Eco
-                              performance: Strong
-                          - entity: select.vacuum_cleaning_passes
-                            name: Passes
-                            icon: mdi:repeat
-                            option_names:
-                              Auto: Automatic
-                              One pass: Once
-                              Two passes: Twice
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: roomba
-                        view_layout:
-                          grow: 1
-                      - type: custom:glass-room-map
-                        entity: vacuum.mop
-                        map: image.mop_rooms_map
-                        room_names:
-                          Living room: Living room
-                          Hallway: Hallway
-                        options:
-                          - entity: select.mop_reusable_pad_wetness
-                            name: Water
-                            icon: mdi:water-outline
-                            option_names:
-                              "1": A little
-                              "2": Medium
-                              "3": A lot
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: braava
-                        view_layout:
-                          grow: 1
-                      - type: custom:glass-tabs
-                        group: cleaning_mower
-                        default: front
-                        tabs:
-                          - id: front
-                            name: Camera
-                            icon: mdi:cctv
-                          - id: zones
-                            name: Zones
-                            icon: mdi:map-marker-radius-outline
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                      - type: picture
-                        image: https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619
-                        view_layout:
-                          grow: 1
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                          - condition: select
-                            group: cleaning_mower
-                            id: front
-                      - type: custom:glass-room-map
-                        entity: lawn_mower.mower
-                        tracker: device_tracker.mower
-                        room_names:
-                          Area 3: Zone 3
-                          Area 5: Zone 5
-                        settings:
-                          angle: number.mower_cutting_path_angle
-                          height: number.mower_blade_height
-                          speed: number.mower_working_speed
-                          spacing: number.mower_path_spacing
-                        visibility:
-                          - condition: select
-                            group: cleaning
-                            id: mower
-                          - condition: select
-                            group: cleaning_mower
-                            id: zones
-                        view_layout:
-                          grow: 1
-                        satellite: false
-            header: false
-            background_opacity: 0
-            background_blur: 50
-            fit: dashboard
+                      - type: custom:glass-tile
+                        entity: number.desk_height
+                        size: small
+                        panel_side: right
+                        label: Office
+                        room: Office
+                        tap_opens: panel
+                        name: Desk
+                        icon: mdi:desk
+                        panel:
+                          type: custom:glass-blind
+                          entity: number.desk_height
+                          show_title: false
+                          layout: vertical
+                          positions:
+                            - name: Sitting
+                              value: 72
+                              icon: mdi:chair-rolling
+                            - name: Standing
+                              value: 112
+                              icon: mdi:human-handsup
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Living room
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.christmas_tree
+                              name: Power
+                              icon: mdi:power
+                          pills:
+                            - sensor.christmas_tree_power
+                          charts:
+                            - entity: sensor.christmas_tree_power
+                              hours: 12
+                        value: sensor.christmas_tree_power
+                        tap_opens: panel
+                        entity: switch.christmas_tree
+                        icon: mdi:pine-tree
+                        size: small
+                        room: Living room
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Living room
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.balcony_heater
+                              name: Power
+                              icon: mdi:power
+                        tap_opens: panel
+                        entity: switch.balcony_heater
+                        icon: mdi:radiator
+                        size: small
+                        room: Living room
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Kitchen
+                        panel:
+                          type: custom:glass-device-panel
+                          switches:
+                            - entity: switch.coffee_grinder
+                              name: Power
+                              icon: mdi:power
+                          pills:
+                            - sensor.coffee_grinder_power
+                          charts:
+                            - entity: sensor.coffee_grinder_power
+                              hours: 12
+                        value: sensor.coffee_grinder_power
+                        tap_opens: panel
+                        entity: switch.coffee_grinder
+                        icon: mdi:coffee-maker-outline
+                        size: small
+                        room: Kitchen
+                      - type: custom:glass-tile
+                        entity: input_boolean.star_projector
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        name: Star projector
+                        icon: mdi:star-shooting-outline
+                      - type: custom:glass-tile
+                        entity: input_boolean.kids_radio
+                        size: small
+                        panel_side: right
+                        label: Kids' room
+                        room: Kids' room
+                        tap_opens: panel
+                        name: Radio
+                        icon: mdi:radio
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Hallway
+                        panel:
+                          type: custom:glass-device-panel
+                          order:
+                            - pills
+                            - buttons
+                          pills:
+                            - entity: lock.front_door
+                              name: State
+                              icon: mdi:lock-outline
+                            - sensor.front_door_battery
+                            - binary_sensor.front_door
+                          buttons:
+                            - name: Lock
+                              icon: mdi:lock-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.lock
+                                target:
+                                  entity_id: lock.front_door
+                            - name: Unlock
+                              icon: mdi:lock-open-variant-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.unlock
+                                target:
+                                  entity_id: lock.front_door
+                            - name: Open
+                              icon: mdi:door-open
+                              action:
+                                action: perform-action
+                                perform_action: lock.open
+                                target:
+                                  entity_id: lock.front_door
+                        tap_opens: panel
+                        entity: lock.front_door
+                        size: small
+                        room: Hallway
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garden
+                        panel:
+                          type: custom:glass-device-panel
+                          order:
+                            - pills
+                            - buttons
+                          pills:
+                            - entity: lock.back_door
+                              name: State
+                              icon: mdi:lock-outline
+                          buttons:
+                            - name: Lock
+                              icon: mdi:lock-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.lock
+                                target:
+                                  entity_id: lock.back_door
+                            - name: Unlock
+                              icon: mdi:lock-open-variant-outline
+                              action:
+                                action: perform-action
+                                perform_action: lock.unlock
+                                target:
+                                  entity_id: lock.back_door
+                        tap_opens: panel
+                        entity: lock.back_door
+                        size: small
+                        room: Garden
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garden
+                        entity: cover.gate
+                        size: small
+                        room: Garden
+                      - type: custom:glass-tile
+                        panel_side: right
+                        label: Garage
+                        entity: cover.garage_door
+                        icon: mdi:garage
+                        size: small
+                        room: Garage
+                empty: No devices here
+                card_size:
+                  height: auto
+            bottom_menu: hidden
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -2402,8 +3130,6 @@ views:
                       - type: custom:glass-camera
                         layout: stacked
                         list_glass: dark-liquid
-                        alert_color: accent
-                        event_color: accent
                         cameras:
                           - camera: camera.front_door
                             name: Entrance
@@ -2459,6 +3185,8 @@ views:
                                   B&W Night Vision: Black and white
                                   Color Night Vision: Colour
                             frigate_camera: garden
+                        alert_color: accent
+                        event_color: accent
             header: false
             background_opacity: 0
             background_blur: 50

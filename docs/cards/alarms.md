@@ -14,6 +14,8 @@ Your alarms in one card: when the next one rings, and for each alarm its time, d
 Only administrators see **+**, because a new alarm creates helpers and an automation (see [What the card creates](#what-the-card-creates)). Everyone can turn alarms on and off and change them.
 
 ## The card
+![The card on a tablet](../images/alarms/tile.webp)
+
 
 - **Top line** – when the next alarm rings, e.g. *Alarm in 8 h 15 min*, with its day and time.
 - **Each alarm** – the days it rings are highlighted (an alarm set to ring once shows its date). A calendar icon means a day off changes its next ring.

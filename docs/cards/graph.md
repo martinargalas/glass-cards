@@ -4,6 +4,8 @@
 
 A few sensors' last hours, one at a time: their names as tabs at the top right – a switch's look: its clear glass track, its white knob sliding behind the one shown –, the line and its soft fill in the accent colour, the time under it. A finger (or the pointer) on the graph shows the value at that hour in the line under the name.
 
+![Graph](../images/graph/air.webp)
+
 **Good for:** a room's air (PM2.5, CO₂, humidity), temperatures, anything measured.
 
 ## Quick start

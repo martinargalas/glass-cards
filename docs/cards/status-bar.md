@@ -42,6 +42,10 @@ items:
 | `tiles` | a page's key numbers: each on a tile of its own colour (`color`), its icon and name over a large value, `secondary` under it; `tile_glass` is their material |
 | `bars` | a row each: the name, a bar as long as its share of the largest (or the item's `max`), the value and `secondary` – where the energy went; `bar_glass` is the track's material |
 
+| Tiles | Figures | Bars |
+| --- | --- | --- |
+| ![Tiles](../images/status-bar/tiles.webp) | ![Figures with a ring](../images/status-bar/figures.webp) | ![Bars](../images/status-bar/bars.webp) |
+
 A `select` / `input_select` item with `dropdown: true` becomes a drop-down of its options.
 
 ## Tips

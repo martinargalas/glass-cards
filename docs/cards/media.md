@@ -6,7 +6,7 @@ The media player card brings your music onto the dashboard the way a good music 
 
 The card is built first and foremost for **[Music Assistant](https://music-assistant.io)**, including YouTube Music added to it, but it plays just as well with Plex or any other player in Home Assistant.
 
-![The player, tinted by the cover](../images/media/card-1.webp)
+![The player, tinted by the cover](../images/media/wide-2.webp)
 
 ## Quick start
 
@@ -47,8 +47,6 @@ Home Assistant passes most of Music Assistant on to the card, but not all of it.
 music_assistant_url: http://192.168.1.10:8095
 music_assistant_token: eyJhbGciOi…   # Music Assistant → Settings → profile → tokens
 ```
-
-![The library with Music Assistant's home](../images/media/library-open.webp)
 
 > **⚠ Please read this before you add the token.** The token is stored in the dashboard's configuration as plain text, and your browser sends it straight to Music Assistant. Anyone who can open the dashboard's settings – or listen to the network traffic of a dashboard opened over plain `http` – can read it and use it to control your Music Assistant. Only fill it in if you're comfortable with that and you trust the network. The card works fine without it; you just won't see Music Assistant's home rows and the tracks of every playlist. This is a deliberate trade-off: it saves you from installing a separate integration just for this card.
 
@@ -150,9 +148,7 @@ On a phone one card does both jobs. With `fill_height: true` it fills the screen
 
 By default (`show: all`) the library lives on top of the player. While nothing is playing it stays open; once music plays it slides up to a small handle, and a tap on the handle brings it back. It tucks itself away again after a few seconds without a touch (`library_close`, 8 seconds by default, `0` keeps it open). If you'd rather have it permanently below the player, use `library_layout: below`.
 
-| | |
-| --- | --- |
-| ![The player](../images/media/card-2.webp) | ![The library over it](../images/media/library-open.webp) |
+![The library over the player](../images/media/library-open.webp)
 
 ### Just the player, or just the library
 

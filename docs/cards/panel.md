@@ -67,6 +67,8 @@ Pages are for tablets and computers: on a phone the panel keeps scrolling. In St
 ## Devices by category and room
 
 A Devices pop-up made of the cards themselves: a panel per category, each card its own – opened, set and moved in the editor like any other. Chips in the pop-up's header pick the category (each panel shows for its own with the visibility condition `select`), a drop-down the room: `room_group` keeps only the cards of the room picked – a card's `room`, else its entity's area – and hides a panel with none left. The drop-down lists the rooms the panels offer.
+![The Devices pop-up](../images/popup/devices.webp)
+
 
 ```yaml
 type: custom:glass-popup

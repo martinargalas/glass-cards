@@ -4,7 +4,8 @@ The fastest way to see what Glass Cards and Dashboard Studio can do: the author'
 the same layout, photos and pop-ups – running on a made-up home. Alex and Sam, nine rooms, a heat
 pump, solar panels with a battery, a washing machine, a robot vacuum, a mop and a lawn mower.
 
-![The demo dashboard on a tablet](images/tablet-day.webp)
+**Try it first in your browser:** the [live demo](https://glass.argalas.org/#demo) runs both layouts
+on the made-up home – pick **Rooms** or **Classic** above it, tablet or phone, day or night.
 
 **It doesn't touch your home.** Every card on it runs on invented devices. Switch the lights,
 close the blinds, start the vacuum – it all happens in the demo only. Nothing is sent to your
@@ -16,7 +17,8 @@ The same made-up home comes laid out two ways – pick one, or add both:
 
 | | **Glass demo** (classic) | **Glass demo – rooms** |
 | --- | --- | --- |
-| Pop-ups open from | a dock at the bottom | a dock at the side |
+| | ![The classic demo](images/tablet-day.webp) | ![The rooms demo](images/rooms/climate.webp) |
+| Pop-ups open from | a dock at the bottom | a dock at the side: Energy, Alerts, Devices, Climate, Security |
 | Rooms | room cards on the page | the dock at the bottom picks the room; the page shows its devices |
 | Pages | one | three: Home, Number (big figures), Climate |
 | Day and night | by the sun | by the sun – its own night wallpaper |
@@ -100,10 +102,18 @@ All the others' work Glass Cards build on: [Credits](credits.md).
 
 **In the rooms layout**
 
-- The **dock at the side** opens the pop-ups: lights, weather, energy, heating, security,
-  cleaning, music. The **dock at the bottom** picks the room – the page shows its devices.
+- The **dock at the side** opens the pop-ups: energy, alerts, devices, climate and security.
+  The **dock at the bottom** picks the room – the page shows its devices.
 - Tap a device picture – a speaker, the purifier, the coffee machine: its panel slides out
   with everything it can do. The picture turns from grey to colour when it's on.
+- Drag across a small lamp's tile to set its brightness – it lights up when you let go.
+- **Devices** lists every device by category: the chips at the top pick the category, the
+  drop-down the room.
+
+| Devices | Energy |
+| --- | --- |
+| ![The Devices pop-up](images/rooms/devices.webp) | ![The Energy pop-up](images/rooms/energy.webp) |
+
 - **Number** shows the home in big figures; **Climate** the heat pump, the rooms' temperatures
   and the air.
 - In **Heating**, the bottom menu switches between the rooms, the weekly **Schedule** and the

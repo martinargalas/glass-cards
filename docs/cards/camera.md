@@ -167,6 +167,8 @@ While a recording plays, swipe the picture left for the one before it (older) or
 `show_timeline: true` adds a time line under the picture: the recordings as marks (alerts in orange) and the stretches Frigate recorded in grey. Tap it to play from that moment, drag or swipe it or use ‹ › to go back in time, **1 h / 6 h / 24 h** to zoom. When nothing was recorded in view it offers the latest recording.
 
 ## Layout
+![Side by side: the cameras on the left, the picture on the right](../images/camera/side.webp)
+
 
 - `layout` – `auto` (by the card's width), `side` (recordings on the left) or `stacked` (picture on top, as on a phone).
 - `list_width` – the recordings' column beside the picture, default as a dashboard's side column: `minmax(320px, 0.36fr)`.

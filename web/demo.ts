@@ -1,6 +1,7 @@
 // The live demo for the web site: the real cards on the made-up demo home, no Home
 // Assistant needed. The page around it steers it with the address or postMessage:
 //   ?look=liquid|frosted|apple-home|light|solid  &night=1  &open=lights (a pop-up)
+//   ?dash=rooms  the rooms dashboard (&view=number|climate its other pages) instead of the classic one
 //   ?studio=1  Dashboard Studio over it, editing this very dashboard
 //   postMessage({ glass: { look, night, open } })
 // Phone or tablet is the frame's width, as on a real screen (under 700 px: phone).
@@ -38,8 +39,9 @@ window.addEventListener("load", () => setTimeout(rest, 2500), { once: true });
 window.addEventListener("location-changed", () => location.hash && rest());
 
 const q = new URLSearchParams(location.search);
-// ?dash=rooms: the rooms demo (a dock at the side, rooms picked at the bottom)
-const base = structuredClone((q.get("dash") === "rooms" ? ROOMS_DASHBOARD : DEMO_DASHBOARD).views[0].cards[0]);
+// ?dash=rooms: the rooms demo (a dock at the side, rooms picked at the bottom); &view=number: another of its views
+const views = (q.get("dash") === "rooms" ? ROOMS_DASHBOARD : DEMO_DASHBOARD).views;
+const base = structuredClone((views.find((v: { path?: string }) => v.path === q.get("view")) ?? views[0]).cards[0]);
 // trying a pop-up out: cards kept in sessionStorage (glass-demo-overlay, a JSON list) join the overlay
 try {
   const extra = JSON.parse(sessionStorage.getItem("glass-demo-overlay") ?? "[]");

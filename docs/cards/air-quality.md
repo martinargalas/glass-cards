@@ -23,6 +23,8 @@ pollutants:                       # optional – default: the other sensors of t
 Values are read on the US EPA AQI scale (0–500), which the WAQI integration and most others report. Your own limits for a sensor in µg/m³: `limits: [15, 25, 37.5, 50, 75]` (WHO / EU steps for PM2.5).
 
 ### A room's air: the bar
+![A room's air](../images/air-quality/bar.webp)
+
 
 ```yaml
 type: custom:glass-air-quality
@@ -42,6 +44,8 @@ entity: sensor.air_quality_index_air_quality_index
 name: Outside air
 layout: radial
 ```
+
+![Rings](../images/air-quality/radial.webp)
 
 The name and the level in a word at the top left, and at the right a ring for each pollutant round the index (the first pollutant outermost, at most six) – low enough for one row of a grid. Each ring is a 270° gauge from twelve o'clock round to nine, up to the top of "moderate" – full past it –: a faint track and the arc as far as the pollutant is, in its level's colour; the rings grow in as the card appears. The quarter the rings leave open holds each ring's name and value right at its start. A tap opens the side panel with every sensor.
 

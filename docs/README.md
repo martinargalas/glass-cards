@@ -4,7 +4,7 @@ Glass Cards are cards for Home Assistant dashboards with a liquid glass look –
 Studio**, the editor you build the whole dashboard in, with a live preview on a phone, a
 tablet or a wall display.
 
-![A glass dashboard](images/tablet-day.webp)
+![A glass dashboard](images/rooms/home.webp)
 
 You don't need to know YAML. Everything on these pages can be done in Dashboard Studio; the
 YAML is there for when you want to copy, share or fine-tune.
@@ -49,13 +49,13 @@ YAML is there for when you want to copy, share or fine-tune.
 | --- | --- |
 | [Room](cards/room-card.md) | A room's photo or icon with buttons for its devices |
 | [Lights](cards/light.md) | Scenes and a brightness bar per light |
-| [Tile](cards/tile.md) | One device: a switch, its picture and a level bar; the tile takes its colour when on |
+| [Tile](cards/tile.md) | One device: a switch, its picture and a level bar you drag; the tile takes its colour when on |
 | [Thermostat](cards/thermostat.md) | Room temperature with a soft graph and the set point |
 | [Timer](cards/timer.md) | Kitchen timers on a dial – drag to the minutes, presets, pause, +1 min |
 | [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
 | [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |
 | [Alarm ringing](cards/alarm-ring.md) | The alarm when it rings: Snooze and slide to stop, over the dashboard or in a pop-up, on a morning or a night photo under liquid glass |
-| [Appliance](cards/appliance.md) | Washers, robot vacuums and mowers as bars with their controls |
+| [Appliance](cards/appliance.md) | A machine that runs a job – washer, dishwasher, robot vacuum, coffee machine: ready templates for the common ones, any sensor set by hand |
 | [Room map](cards/room-map.md) | Pick rooms or lawn zones on a robot's map and clean or mow just those |
 | [Media player](cards/media.md) | Made for Music Assistant (and YouTube Music in it), any player too: the cover lights the glass, grouping, the library in rows, search, a player and its library side by side, a screensaver |
 

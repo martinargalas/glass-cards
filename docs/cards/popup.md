@@ -15,6 +15,8 @@ screen's left or right stays beside it (the pop-up is centred in the room left),
 bottom stays over it – the pop-up's bottom edge is the dashboard's, its lower corners rounded (on a phone it takes the whole screen, its content fading out where that dock is).
 A tap on a floating dock's button – home, another page, a room – closes it, as does going to another page or back; its own button leaves it open.
 
+![The Climate pop-up over the rooms dashboard](../images/rooms/heating.webp)
+
 **Good for:** a dashboard without Bubble Card – the [demo dashboard](../demo.md) uses it for all its
 pop-ups. Bubble Card's pop-ups keep working as before; use whichever you like, or both.
 

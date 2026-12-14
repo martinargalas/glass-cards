@@ -1,6 +1,10 @@
-# Glass – schedule
+# Schedule
 
-`custom:glass-schedule` – a weekly heating schedule: seven days in half hours, each a **mode** (Comfort, Eco, Away…) or a **temperature of its own** (a radiator valve's 21.5° in the evening).
+`custom:glass-schedule`
+
+![A weekly schedule](../images/schedule/week.webp)
+
+A weekly heating schedule: seven days in half hours, each a **mode** (Comfort, Eco, Away…) or a **temperature of its own** (a radiator valve's 21.5° in the evening).
 
 - **Tap a block to pick it** – a tap never changes anything. The picked block gets a grip at each end: drag one to move its start or end, drag its middle to move it along the day; it snaps to half hours, its time shown over it, and the neighbours take the time it leaves (or give the time it covers). A bar by it shows its time and sets its mode, an own temperature, or none. **Undo** (top right) takes back each change.
 - **A bar a day, a block a mode's run of hours** as liquid glass over a glow of the dashboard's accent – as strong as the mode is warm among the modes: Comfort full, Eco lighter, Away almost clear glass; a mode's own `color` instead of the accent. Each mode's temperature (per schedule – a bedroom's Comfort may be warmer than the office's) and its hours a week are in the settings.

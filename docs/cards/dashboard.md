@@ -4,7 +4,7 @@
 
 The full-screen layout every other glass card lives in. It divides the screen into areas (a side column, a header, the main area…), picks the look, the wallpaper and day or night, and rearranges itself for phones, tablets and computers. Dashboard Studio opens when you edit it.
 
-![Dashboard](../images/tablet-day.webp)
+![A dashboard page of big figures](../images/rooms/number.webp)
 
 **Good for:** the one card of a full-screen dashboard view.
 

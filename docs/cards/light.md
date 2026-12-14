@@ -57,6 +57,10 @@ A light's drawer (its scenes, presets, quick temperatures) opens while it is on,
 
 `layout: buttons` shows the lights as round buttons instead of bars.
 
+| Quick whites (`temperatures: true`) | Bars with `drawers: panel` |
+| --- | --- |
+| ![Bedside lamps with their whites](../images/light/buttons.webp) | ![A room's lights](../images/light/room.webp) |
+
 ## Tips
 
 - In a grid row lower than the lights need (a paged room grid, say), the bars move closer together and then get smaller buttons until all of them fit – nothing to set.

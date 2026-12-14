@@ -1,5 +1,6 @@
 # The demo home, rooms layout: a dock at the side opens the pop-ups, a dock at the bottom picks the room (`demo: true`).
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
+# Taken from the test HA's glass-rooms dashboard by private/rooms-from-ha.mjs.
 title: Glass demo – rooms
 views:
   - title: Home
@@ -10,7 +11,6 @@ views:
         preset: single
         fill_height: false
         demo: true
-        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -18,7 +18,7 @@ views:
           wallpaper: glass:room-brown-night
         accent: teal
         overlay_source:
-          dashboard: glass-demo-popups
+          dashboard: glass-demo-rooms-popups
           view: tablet
           nav: false
         main:
@@ -229,6 +229,11 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    visibility:
+                      - condition: select
+                        group: room
+                        id: living
+                    view_layout: {}
                     sidebar_opens: tap
                     sidebar:
                       title: Weather
@@ -250,7 +255,6 @@ views:
                           show_clock: false
                           show_date: false
                           show_condition: true
-                          icon_style: realistic
                           daily_forecast: 5
                           hourly_forecast: 5
                           details:
@@ -264,7 +268,6 @@ views:
                             - sunset
                           details_columns: 2
                           dividers: true
-                          divider_style: fade
                           tap_action:
                             action: none
                           temperature_entity: sensor.heat_pump_outside_temperature
@@ -272,6 +275,8 @@ views:
                             - condition: select
                               group: weather_side
                               id: forecast
+                          icon_style: realistic
+                          divider_style: fade
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -285,11 +290,6 @@ views:
                             - condition: select
                               group: weather_side
                               id: radar
-                    visibility:
-                      - condition: select
-                        group: room
-                        id: living
-                    view_layout: {}
                   - type: custom:glass-tile
                     entity: light.floor_lamp
                     name: Floor lamp
@@ -417,6 +417,11 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    visibility:
+                      - condition: select
+                        group: room
+                        id: bedroom
+                    view_layout: {}
                     sidebar_opens: tap
                     sidebar:
                       title: Weather
@@ -438,7 +443,6 @@ views:
                           show_clock: false
                           show_date: false
                           show_condition: true
-                          icon_style: realistic
                           daily_forecast: 5
                           hourly_forecast: 5
                           details:
@@ -452,7 +456,6 @@ views:
                             - sunset
                           details_columns: 2
                           dividers: true
-                          divider_style: fade
                           tap_action:
                             action: none
                           temperature_entity: sensor.heat_pump_outside_temperature
@@ -460,6 +463,8 @@ views:
                             - condition: select
                               group: weather_side
                               id: forecast
+                          icon_style: realistic
+                          divider_style: fade
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -473,11 +478,6 @@ views:
                             - condition: select
                               group: weather_side
                               id: radar
-                    visibility:
-                      - condition: select
-                        group: room
-                        id: bedroom
-                    view_layout: {}
                   - type: custom:glass-tile
                     entity: light.reading_lamp
                     name: Reading lamp
@@ -743,6 +743,11 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    visibility:
+                      - condition: select
+                        group: room
+                        id: kitchen
+                    view_layout: {}
                     sidebar_opens: tap
                     sidebar:
                       title: Weather
@@ -764,7 +769,6 @@ views:
                           show_clock: false
                           show_date: false
                           show_condition: true
-                          icon_style: realistic
                           daily_forecast: 5
                           hourly_forecast: 5
                           details:
@@ -778,7 +782,6 @@ views:
                             - sunset
                           details_columns: 2
                           dividers: true
-                          divider_style: fade
                           tap_action:
                             action: none
                           temperature_entity: sensor.heat_pump_outside_temperature
@@ -786,6 +789,8 @@ views:
                             - condition: select
                               group: weather_side
                               id: forecast
+                          icon_style: realistic
+                          divider_style: fade
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -799,11 +804,6 @@ views:
                             - condition: select
                               group: weather_side
                               id: radar
-                    visibility:
-                      - condition: select
-                        group: room
-                        id: kitchen
-                    view_layout: {}
                   - type: custom:glass-tile
                     entity: binary_sensor.fridge_door
                     name: Fridge
@@ -1120,10 +1120,10 @@ views:
                       span: 5
                       row_span: 3
                 pages: true
-                pages_fill: true
                 pages_off:
                   - bedroom
                 gap: 14
+                pages_fill: true
             gap: 14
         overlay:
           - type: custom:glass-alarm-ring
@@ -1144,7 +1144,7 @@ views:
                 badge: sensor.glass_notifications
               - icon: mdi:devices
                 name: Devices
-                link: "#lights"
+                link: "#devices"
                 break: true
               - icon: mdi:home-thermometer-outline
                 name: Climate
@@ -1152,9 +1152,6 @@ views:
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
-              - icon: mdi:broom
-                name: Cleaning
-                link: "#cleaning"
           - type: custom:glass-dock
             group: room
             indicator: light
@@ -1179,10 +1176,11 @@ views:
           mobile:
             padding: 12px 14px 16px
             overlay_source:
-              dashboard: glass-demo-popups
+              dashboard: glass-demo-rooms-popups
               view: mobile
               nav: false
         padding: 12px 24px 8px
+        time_tint: false
   - title: Number
     path: number
     type: panel
@@ -1191,7 +1189,6 @@ views:
         preset: single
         fill_height: false
         demo: true
-        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -1199,7 +1196,7 @@ views:
           wallpaper: glass:room-brown-night
         accent: teal
         overlay_source:
-          dashboard: glass-demo-popups
+          dashboard: glass-demo-rooms-popups
           view: tablet
           nav: false
         overlay:
@@ -1221,7 +1218,7 @@ views:
                 badge: sensor.glass_notifications
               - icon: mdi:devices
                 name: Devices
-                link: "#lights"
+                link: "#devices"
                 break: true
               - icon: mdi:home-thermometer-outline
                 name: Climate
@@ -1229,14 +1226,11 @@ views:
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
-              - icon: mdi:broom
-                name: Cleaning
-                link: "#cleaning"
         responsive:
           mobile:
             padding: 12px 14px 16px
             overlay_source:
-              dashboard: glass-demo-popups
+              dashboard: glass-demo-rooms-popups
               view: mobile
               nav: false
         padding: 12px 24px 8px
@@ -1276,6 +1270,7 @@ views:
                     view_layout: {}
                 gap: 14
             gap: 14
+        time_tint: false
   - title: Climate
     path: climate
     type: panel
@@ -1284,7 +1279,6 @@ views:
         preset: single
         fill_height: false
         demo: true
-        time_tint: false
         look: apple-home
         appearance: sun
         wallpaper: glass:room-brown-day
@@ -1292,7 +1286,7 @@ views:
           wallpaper: glass:room-brown-night
         accent: teal
         overlay_source:
-          dashboard: glass-demo-popups
+          dashboard: glass-demo-rooms-popups
           view: tablet
           nav: false
         overlay:
@@ -1314,7 +1308,7 @@ views:
                 badge: sensor.glass_notifications
               - icon: mdi:devices
                 name: Devices
-                link: "#lights"
+                link: "#devices"
                 break: true
               - icon: mdi:home-thermometer-outline
                 name: Climate
@@ -1322,14 +1316,11 @@ views:
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
-              - icon: mdi:broom
-                name: Cleaning
-                link: "#cleaning"
         responsive:
           mobile:
             padding: 12px 14px 16px
             overlay_source:
-              dashboard: glass-demo-popups
+              dashboard: glass-demo-rooms-popups
               view: mobile
               nav: false
         padding: 12px 24px 8px
@@ -1357,7 +1348,7 @@ views:
                 gap: 14
                 cards:
                   - type: custom:glass-thermostat
-                    entity: climate.heat_pump
+                    entity: climate.heat_pump_heating
                     name: Whole house
                     layout: room
                     device_name: Heat pump
@@ -1387,3 +1378,4 @@ views:
                     device_name: Radiator
                     humidity_entity: sensor.office_humidity
                     divider: groove
+        time_tint: false

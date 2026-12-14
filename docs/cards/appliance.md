@@ -2,189 +2,69 @@
 
 `custom:glass-appliance`
 
-Machines that work on their own – a washing machine, a robot vacuum, a lawn mower – as a bar of liquid glass: the name, what it's doing, its progress or battery. Under it a drawer with its controls (start, pause, dock, nudge arrows) – or, for a washer, the stages of its cycle.
+A machine that runs a job – a washing machine, a dishwasher, a robot vacuum, a coffee machine, a
+lawn mower – told the way you'd say it: *Washing · 42 min left*, *Cleaning the kitchen*, *Ready*.
+Its progress fills the card, its controls and readings wait in its sidebar.
 
-![Appliance](../images/cards/appliance.webp)
+![A washing machine](../images/appliance/washer.webp)
 
-**Good for:** a devices page; one card per machine, a panel of them is the list.
+**Good for:** the machines of a home, on a room's page or a devices page.
+
+**Tile or Appliance?** An Appliance *is* a [Tile](tile.md) that knows what the machine does. A tile
+shows one entity; an appliance reads a handful of them (state, progress, time left, door, alerts) and
+lays out its sidebar for its kind. See [Tile or Appliance?](tile.md#tile-or-appliance).
+
+## Kinds
+
+Pick what the machine is with `kind` – each kind is a ready template for the most common machines:
+which sensors it uses, what the card says while it runs, which controls and readings its sidebar has.
+You fill in the entity; the rest is laid out for you.
+
+| | |
+| --- | --- |
+| ![Speaker](../images/appliance/speaker.webp) | ![Air purifier](../images/appliance/purifier.webp) |
+| **Speaker** – plays, pauses, sets the volume | **Purifier** – its speed, the room's air on the bar |
+| ![Vacuum](../images/appliance/vacuum.webp) | ![Coffee machine](../images/appliance/coffee.webp) |
+| **Vacuum, mower** – battery, cleaning, back to its dock | **Coffee machine** – warming up, the shot, steam round it |
+| ![Dishwasher](../images/appliance/dishwasher.webp) | ![Computer](../images/appliance/computer.webp) |
+| **Dishwasher, washer, dryer, oven** – program, progress, time left | **Computer** – its health, one reading on the bar |
+
+Also `heat_pump` and `aircon` (a climate entity, its set point on the bar).
+
+![A heat pump](../images/appliance/heat-pump.webp)
 
 ## Quick start
 
 ```yaml
 type: custom:glass-appliance
-entity: vacuum.robot_vacuum
-name: Robot vacuum
-battery: sensor.robot_vacuum_battery
-```
-
-### A washing machine
-
-```yaml
-type: custom:glass-appliance
+view: tile
 kind: washer
 entity: sensor.washer_job_state
-machine: sensor.washer_machine_state
 remaining: sensor.washer_remaining_time
-completion: sensor.washer_completion_time     # the bar fills with the cycle's progress
 ```
 
-The states of SmartThings, LG ThinQ, Home Connect, Miele, Electrolux, Haier and Whirlpool are known. Anything else: its status sensor with `run_states` / `done_states`, a binary sensor, or a smart plug's power in W.
+## Sensors: found, or set by hand
 
-### A lawn mower
+For machines from the well-known integrations the card finds the other sensors of the same device by
+itself – Home Connect (Bosch, Siemens, Neff), La Marzocco, SmartThings, LG ThinQ, Miele, Electrolux,
+Haier, Whirlpool. You give one entity, it finds the rest.
 
-```yaml
-type: custom:glass-appliance
-entity: lawn_mower.garden_mower
-progress: sensor.garden_mower_progress
-battery: sensor.garden_mower_battery
-nudge: { up: button.mower_forward, left: button.mower_left, right: button.mower_right, down: button.mower_back }
-```
+**Every kind also has slots you can fill in by hand** – from any integration, a smart plug, a template
+sensor. A sensor set by hand always wins over the one that was found; a slot left empty is simply not
+shown. In Dashboard Studio the slots are in the **Device** section, under the entity.
 
-## The main reading
-
-`primary` picks what the appliance shows first, in each of its layouts: in a small tile's corner, on a large tile's bar, under a bar's name. Glass Studio has it under *Layout* as *Main reading* – a template fills in the sidebar, this says what you want to see at a glance.
-
-| `primary` | shows |
-| --- | --- |
-| `auto` (default) | as the kind says it – a running machine its time left (else its %), at rest its state |
-| `progress` | how far its job got (*62 %*) |
-| `remaining` | its time left (*42 min*) |
-| `state` | what it is doing (*Washing*, *Cleaning*, *Off*) |
-| `entity` | any reading, `primary_entity`: its power (*1 850 W*), its battery, a temperature |
-
-While nothing runs, `progress` and `remaining` show the state. The % is the same one the bar's fill, the tile's ring and `progress_overlay` show.
-
-```yaml
-type: custom:glass-appliance
-view: tile
-size: small
-kind: washer
-entity: sensor.washer_job_state
-primary: entity
-primary_entity: sensor.washer_power     # the watts in the corner
-```
-
-## Progress over the card
-
-`progress_overlay: true` lays a light, see-through gradient over the whole card while a job runs – a washer's cycle, a vacuum's or a mop's cleaning, a mowing, a dishwasher's program, an oven's bake – filled from the left as far as it got. Everything under it stays as it is: the name, the state, the buttons, the stages. It takes the same % as the card's other progress (the bar's fill, the tile's bar and ring), so they always agree; on a bar it takes the job's fill's place (charging keeps its own). Paused, it dims. Without a job on its way – or without anything saying how far – there is none.
-
-```yaml
-type: custom:glass-appliance
-kind: washer
-entity: sensor.washer_job_state
-machine: sensor.washer_machine_state
-remaining: sensor.washer_remaining_time
-view: tile                   # a tile too: over the tile, white on the lit tile
-progress_overlay: true
-overlay_color: teal          # its colour (default: the accent on a bar; white on a lit tile, the tile's colour on an unlit one)
-```
-
-A washer without a progress sensor of its own: the share is worked out from when its cycle started to when it ends (`completion`, else the time left). A robot without `progress`: its device's progress sensor.
-
-## A tile instead of a bar
-
-`view: tile` draws the appliance as a [Tile](tile.md) – its picture, its state under the name, the bar under it, a sidebar – and takes the tile's look options too (`size`, `image`, `image_mode`, `effect`, `progress_style`, `color`…).
-
-### A Home Connect dishwasher
-
-A Bosch / Siemens / Neff dishwasher from the Home Connect integration takes its `entity` – any of the appliance's (its operation state, its power switch…) – and `kind: dishwasher`; its other entities are found from that one. The tile keeps only what matters: its state under the name (*Ready*, *Washing*, *Finished*, *Door open*), while a program runs the bar fills and says how far and how long (*42 % · 1 h 24 min left*) – with the ring (`progress_style: ring`) the % and the program in the ring, the time left and when it ends on the bar (*1 h 24 min left · 16:43*); at rest the program it would start. The rest is in its panel (the round button, or a tap anywhere): the state, progress, time left, end and door in pills, the programs to pick from, the program's options (Extra dry, Speed+…), and Start – or Pause / Resume and Stop (a second tap within a few seconds stops it). Start needs remote start allowed on the appliance; the panel says so when it is not.
-
-```yaml
-type: custom:glass-appliance
-view: tile
-entity: sensor.dishwasher_operation_state
-kind: dishwasher
-name: Dishwasher
-image: /local/kitchen.jpg
-image_mode: cover
-```
-
-With Home Assistant's entity registry the tile finds the appliance's entities by what they are, whatever they were renamed to. Any tile option set on the card wins (`program`, `panel`, `tap_opens`…); the panel on its own is `type: custom:glass-program-panel` with `home_connect` (the prefix its entities share) (`programs:` keeps only some, `chip_glass`, `button_glass`, `toggle_glass` their materials).
-
-### A Home Connect coffee machine
-
-A Siemens EQ / Bosch VeroCafe the same way: its `entity` and `kind: coffee`. The tile shows the machine with its state (*Ready*, *Making*, *Standby*) and on the bar the drink it would make (*Cappuccino*) – or what wants a hand first (*Water tank empty*, *Drip tray full*, *Beans empty*). While it makes one, steam curls round it and the bar fills (*Making · Espresso*). Its panel: the drinks, the strength and the temperature as capsules, the size − / +, Make, and how many it made (Coffees, Espressos…); reminders for later (*Descale in 20 cups*) wait there too.
-
-```yaml
-type: custom:glass-appliance
-view: tile
-entity: sensor.coffee_maker_operation_state
-kind: coffee
-name: Coffee maker
-image: /local/devices/coffee-machine.png
-```
-
-A Home Connect tile works out what the appliance is from its programs; a coffee machine gets `effect: steam` by default.
-
-Which integration the machine comes from is found from its entity – Glass Studio shows only the kind and the entity, nothing integration-specific. Cards of old naming the machine by `home_connect: <prefix>` or `la_marzocco: <prefix>` keep working; Glass Studio shows them as the entity and the kind and writes that on the next change.
-
-### A La Marzocco espresso machine
-
-A lever machine on the counter – a Linea Mini, Linea Micra or GS3 from the La Marzocco integration – with its power switch as `entity` and `kind: coffee`. The tile keeps its switch; under the name *Standby*, *Warming up*, *Ready*, *Brewing*; while it warms up the bar fills towards the moment the boiler is hot and says when (*Ready at 7:42*), while a shot runs it counts its seconds against `shot_time` (default 30) and steam curls round the machine. The ring in the picture's place too only when asked: `progress_style: ring` or `both`. At rest the bar shows the boiler's temperature. Its panel: the power and the steam boiler, when the boilers are hot, the coffee temperature − / +, the steam level, prebrew / preinfusion, a backflush (a second tap starts it) and how many coffees it made.
-
-```yaml
-type: custom:glass-appliance
-view: tile
-entity: switch.linea_mini
-kind: coffee
-name: Linea Mini
-image: /local/devices/linea-mini.png
-```
-
-Every machine – a Home Connect one, a La Marzocco – works as a bar (`view: bar`, the default: its state and what it does on the bar, filling while it runs; in the drawer its power and its panel) and as a tile, large and small, its progress as `progress_style` says: `bar` (default – the picture stays, its steam too; the bar fills and says the % with the rest, *42 % · 1 h 24 min left*), `ring` (the ring with the % in the picture's place; the bar keeps only what the ring does not say – the time left, when it ends) or `both`. The small tile says how far it got in words (*1 h 24 min*, *40 %*, *18 s*).
-
-
-## The sidebar: a template for its kind
-
-Picking the *Appliance* in Glass Studio lays out its sidebar from a template for that kind – a coffee machine's power, steam boiler, ready time, last shot, water tank, coffee temperature, steam level, prebrew, backflush and how many coffees it made; a dishwasher's power, state, time left, end, door, program and start; a computer's uptime, temperature, network, traffic, CPU, memory and disk… Each row is filled with an entity of the same device, found by its domain, its device class and its name. A row nothing fits is marked *Not found*: pick its entity, or delete it. *Fill in again from the device* fills the empty rows anew (a new entity, the device changed). The rows are the sidebar's lists – rename, reorder, delete or add any – and `sidebar: lists` says the sidebar is exactly them. A Home Connect appliance gets its programs (their options and start) as one row.
-
-In Glass Studio the sidebar is edited where it shows: *Edit the sidebar* in the card's settings (or its *Sidebar* branch in the tree, under the card) opens it over the preview, the way it opens on the dashboard. It is edited the way the dashboard is: hover a row for its outline, its trash and ⋮ buttons; click it (or a group of rows) and the inspector shows its settings, with chips for the entities of the same device to pick from; drag rows to reorder them (in the preview or the tree); a “+” at a row's edge opens the same choice as on the dashboard – what kind of row – and adds it right there. An appliance's own sidebar (a card of its own, like a vacuum's room map, or what it shows by itself) is one block on top; rows you add come under it. Day / night and the schematic show it too. On a phone it opens as a sheet from the bottom.
-
-Besides rows, the sidebar takes whole cards – any glass, Home Assistant or HACS card, picked by category as on the dashboard (“+” → *Or a card*). They go in `sidebar_cards`, under the rows:
-
-```yaml
-sidebar_cards:
-  - type: custom:glass-air-quality
-    entity: sensor.living_room_air_quality
-```
-
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; the appliance
-and the tile write it at the top level with `panel_` in front (`panel_side`, `panel_width`, `panel_id`…).
-
-```yaml
-type: custom:glass-appliance
-view: tile
-entity: switch.linea_mini
-kind: coffee
-sidebar: lists
-switches:
-  - { entity: switch.linea_mini, name: Power }
-  - { entity: switch.linea_mini_steam_boiler, name: Steam boiler }
-numbers:
-  - { entity: number.linea_mini_coffee_target_temperature, name: Coffee temperature }
-selects:
-  - { entity: select.linea_mini_steam_level, name: Steam }
-```
-
-Without `sidebar: lists` (a card written by hand) the kind's own sidebar shows, as before.
-
-## Another integration? Put it together
-
-A plain [Tile](tile.md) becomes one too: pick its *Appliance* in Glass Studio and it turns into `glass-appliance` with `view: tile`, its look kept.
-
-Not a Home Connect or a La Marzocco one? Pick its `kind` and fill in what it has – each slot is one entity, and a slot left empty simply isn't shown. The look stays ours: the same tile, bar and panel as above. In Glass Studio the kind shows only its own slots.
-
-| kind | `entity` | slots |
+| Kind | `entity` | Slots |
 | --- | --- | --- |
-| `coffee` | its power switch | `brewing` (on while it makes one), `shot` (s), `temperature` (the boiler now), `target` (its target – a number gets − / + in the panel), `ready_at` (when it is hot), `program` (the drink: a sensor, or a select to pick it), `alerts` (water tank, beans… the first one stops it), `counters` |
-| `dishwasher`, `dryer`, `washer`, `oven` | its status (or a power sensor in W; an oven's switch: on while it bakes) | `progress`, `remaining`, `completion`, `program`, `door`, `alerts`, `power`; states it doesn't know: `run_states` / `pause_states` / `done_states`, `run_above` |
-| `mower`, `vacuum` | `lawn_mower.*` / `vacuum.*` | `battery`, `progress`, `remaining`, `charging`, `alerts`; `start` / `pause` / `stop` instead of the domain's own |
-| `computer` | its power switch or connectivity sensor | `status` (its health), `value` (one reading on the bar); graphs in its sidebar |
-| `purifier` | `fan.*` | `air_quality` (PM2.5, AQI – on the bar; `value_scale: air` draws its scale, green to red, under the bar's glass), `filter` (life left, %), `alerts`; its modes and speed in the panel come from the fan |
-| `speaker` | `media_player.*` | none needed – the tile plays, pauses and sets the volume itself; its sources in the panel |
+| `washer`, `dryer`, `dishwasher`, `oven` | its status (or a power sensor in W) | `progress`, `remaining`, `completion`, `program`, `door`, `power`, `alerts` |
+| `vacuum`, `mower` | `vacuum.*` / `lawn_mower.*` | `battery`, `progress`, `remaining`, `charging`, `alerts` |
+| `coffee` | its power switch | `brewing`, `shot`, `temperature`, `target`, `ready_at`, `program`, `alerts`, `counters` |
+| `computer` | its power switch or connectivity sensor | `status`, `value` |
+| `purifier` | `fan.*` | `air_quality`, `filter`, `alerts` |
+| `speaker` | `media_player.*` | `alerts` |
+| `heat_pump`, `aircon` | `climate.*` | as the climate gives them |
 
-Warming up without a ready time: while `temperature` is more than 1.5 °C short of `target`, the bar fills towards it (*94 / 96 °C*).
+States it doesn't know: `run_states` / `pause_states` / `done_states`, or `run_above` for a power
+sensor (W).
 
 ```yaml
 type: custom:glass-appliance
@@ -195,46 +75,51 @@ temperature: sensor.coffee_machine_boiler
 target: number.coffee_machine_target
 brewing: binary_sensor.coffee_machine_brewing
 alerts: [binary_sensor.coffee_machine_water_tank]
-program: select.coffee_machine_drink
 ```
 
-A mower of any integration – Home Assistant's `lawn_mower` gives Mow, Pause and Go home; with Mammotion installed *End the job* (`mammotion.cancel_job`) comes too:
+## Layouts
 
-```yaml
-type: custom:glass-appliance
-view: tile
-kind: mower
-entity: lawn_mower.garden_mower
-battery: sensor.garden_mower_battery
-progress: sensor.garden_mower_progress
-remaining: sensor.garden_mower_time_left
-charging: binary_sensor.garden_mower_charging
-```
+`view: tile` is the [Tile](tile.md) – large or small, with a picture and every tile option. Without a
+picture the machine's icon sits in a glass circle. The default, `view: bar`, is a bar of liquid glass
+with a drawer of controls under it – for a list of machines; a washer's drawer shows the stages of
+its cycle, lit in the dashboard's accent.
 
-As a bar a mower or vacuum keeps its own drawer (Mow, Pause, End the job, Go home, the nudge buttons).
+![An appliance as a bar](../images/appliance/bar.webp)
 
-### More in its sidebar
+## The main reading
 
-Its own controls are in its sidebar already (the round button – Settings – opens it). Anything else goes there too, as on a [tile](tile.md#the-sidebar) – in Glass Studio *+ Add to the sidebar*: `buttons` (an entity to press – button, script, scene – or `{ action: … }`), `selects` (their options as chips), `numbers` (− value +), `pills`, `charts` (the last hours), `meters`, `switches`.
+`primary` picks what the card shows first – a small tile's corner, a large tile's bar:
 
-```yaml
-buttons:
-  - { entity: button.coffee_machine_espresso, name: Espresso, icon: mdi:coffee }
-  - { entity: script.coffee_descale, name: Descale, icon: mdi:water-sync }
-selects: [select.coffee_machine_strength]
-charts: [{ entity: sensor.coffee_machine_power, hours: 6 }]
-```
+| `primary` | Shows |
+| --- | --- |
+| `auto` (default) | what the kind says – the time left while it runs, its state at rest |
+| `progress` | how far it got (*62 %*) |
+| `remaining` | the time left (*42 min*) |
+| `state` | what it does (*Washing*, *Cleaning*) |
+| `entity` | any reading – `primary_entity`: its power, its battery |
 
-### Picking what shows beside it
+## Progress over the card
 
-With `select_group`, tapping the bar picks it – cards in the same panel can show for it (a robot's map next to the list):
+`progress_overlay: true` fills the whole card from the left while a job runs – the same % as the bar
+and the ring. A washer without a progress sensor gets it from when its cycle started and when it ends.
+
+## Sidebar
+
+The kind's template lays out the sidebar: a coffee machine's boilers, steam and shot counter, a
+dishwasher's programs and start, a computer's CPU, memory and disk. A row nothing was found for says
+*Not found* – pick its entity or delete it. Add your own rows, or whole cards (a robot's
+[room map](room-map.md)), as on a [tile](tile.md#sidebar). Everything about the window itself is on
+the [Sidebar](../sidebar.md) page.
+
+## Picking it
+
+With `select_group`, tapping the card picks it – cards in the same panel can show for it (a robot's
+map next to the list):
 
 ```yaml
 select_group: devices
 select: vacuum
-picked_first: true       # picked until another one is tapped
 ```
-
 
 ## Options
 

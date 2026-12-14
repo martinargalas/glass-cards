@@ -6,6 +6,8 @@ Kitchen timers on a dial, a sibling of the thermostat's: drag the handle along t
 
 It runs Home Assistant's own timer helpers, so a timer started here keeps running when the tablet sleeps, and shows on every screen.
 
+![Timer](../images/timer/timer.webp)
+
 **Good for:** a kitchen tablet.
 
 ## Quick start

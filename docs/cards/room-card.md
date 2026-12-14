@@ -37,11 +37,13 @@ entities:
 
 | `layout` | |
 | --- | --- |
-| `stacked` (default) | the icon above the buttons |
-| `image-left` / `image-right` / `image-bottom` | a photo beside or under the buttons |
-| `image-background` | the photo fills the tile, buttons in a row (phones) |
-| `image-full` | the photo edge to edge, name, status and buttons on a glass bar (`bar: split` – on capsules of their own) |
-| `compact` | a low strip: a thumbnail, the name, the status, the buttons |
+| `stacked` (default) – the icon above the buttons | ![stacked](../images/room-card/stacked.webp) |
+| `image-bottom` – a photo under the buttons | ![image-bottom](../images/room-card/image-bottom.webp) |
+| `image-left` – a photo beside the buttons | ![image-left](../images/room-card/image-left.webp) |
+| `image-right` – the same, the photo on the right | ![image-right](../images/room-card/image-right.webp) |
+| `image-background` – the photo fills the tile, buttons in a row (phones) | ![image-background](../images/room-card/image-background.webp) |
+| `image-full` – the photo edge to edge, name, status and buttons on a glass bar (`bar: split` – on capsules of their own) | ![image-full](../images/room-card/image-full.webp) |
+| `compact` – a low strip: a thumbnail, the name, the status, the buttons | ![compact](../images/room-card/compact.webp) |
 
 ### Buttons
 
