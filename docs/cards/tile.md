@@ -223,6 +223,9 @@ A robot vacuum with its map a tap away: `tap_opens: panel` and `panel: { type: c
 | `effect_position` | string | where on a whole photo (cover) the device stands, for its waves / air: "78% 55%" (default the middle) |
 | `progress` | string | a run's progress in % (any device whose run is followed): a ring in the picture's place and the bar filling |
 | `progress_style` | "both" \| "ring" \| "bar" | how the progress shows: the bar only (default – the picture stays), the ring only (in the picture's place), both |
+| `primary` | "auto" \| "progress" \| "remaining" \| "state" \| "entity" | the main reading – a small tile's corner, a large one's bar: auto (by the device), progress (%), remaining (time left), state, or entity (`primary_entity`: any reading – its power, its battery); at rest a run's falls back to the state |
+| `primary_entity` | string |  |
+| `progress_overlay` | boolean | while it runs: a light gradient over the whole tile as well, filled as far as it got (the same % as the bar / ring) |
 | `remaining` | string | its time left: minutes, or the time it ends |
 | `program` | string | under the ring's % (e.g. Eco 50°); default: the state |
 | `pause_action` | action | the round button while a cycle runs; default: pause_entity toggled, else the device's dialog |
@@ -250,6 +253,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | --- | --- | --- |
 | `image_color` | "active" \| "always" | active (default): the picture greyscale while the device is off, in colour while on; always: in colour |
 | `tile_color` | "active" \| "always" | active: the tile in its colour while the device is on, the card's surface while off; always: in its colour off too, the device resting (default on a large tile with its cut-out picture) |
+| `overlay_color` | string | the gradient's colour (default white on the lit tile, the tile's colour on an unlit one) |
 | `bar_glass` | material | the bar's (and its round button's) material (core/materials); default: liquid glass (WebGL) |
 | `bar_color` | string | tints a CSS material of the bar |
 | `toggle_glass` | material | the switch's material; default: liquid glass (WebGL) |

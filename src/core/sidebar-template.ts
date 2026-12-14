@@ -64,6 +64,7 @@ export const SIDEBAR_TEMPLATES: Record<string, Row[]> = {
   dishwasher: CYCLE,
   washer: CYCLE,
   dryer: CYCLE,
+  oven: CYCLE,
   vacuum: [
     r("pills", "Battery", "mdi:battery", ["sensor"], { slot: "battery", cls: ["battery"], match: /battery/ }),
     r("pills", "Cleaned area", "mdi:texture-box", ["sensor"], { match: /area/ }),

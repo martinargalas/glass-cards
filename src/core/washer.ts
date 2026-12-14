@@ -55,6 +55,8 @@ export function washerPhase(hass: HomeAssistant | undefined, src: WasherSource):
   const has = (list: string[] | undefined, def: string[]) => (list ? list.map(washerState) : def).includes(s);
 
   if (src.entity.startsWith("binary_sensor.")) return s === "on" ? "run" : "off";
+  // a switch (an oven's, a plug's): on while it runs
+  if (/^(switch|input_boolean)\./.test(src.entity)) return s === "on" ? "run" : "off";
   const watts = parseFloat(st.state);
   if (Number.isFinite(watts) && /^(W|kW)$/.test(st.attributes.unit_of_measurement ?? "")) {
     return watts * (st.attributes.unit_of_measurement === "kW" ? 1000 : 1) > (src.run_above ?? 5) ? "run" : "off";
@@ -102,3 +104,59 @@ export const WASHER_STAGES: { state: string | string[]; name: string; icon?: str
 
 /** A stage's name in the UI language. */
 export const stageName = (g: { name: string }) => tr(g.name);
+
+/** where it says when the cycle ends: its own `completion`, else SmartThings' `…_completion_time` next to the machine state */
+export const completionOf = (src: { machine?: string; completion?: string }) =>
+  src.completion ?? (src.machine?.endsWith("_machine_state") ? src.machine.replace(/_machine_state$/, "_completion_time") : undefined);
+
+const stored = (key: string): number => {
+  try {
+    return Number(localStorage.getItem(key) ?? NaN);
+  } catch {
+    return NaN;
+  }
+};
+const store = (key: string, v?: number) => {
+  try {
+    v === undefined ? localStorage.removeItem(key) : localStorage.setItem(key, String(v));
+  } catch {
+    /* private mode: the machine's own last change will do */
+  }
+};
+
+/**
+ * The cycle as a share done (0–100), for a washer that says no progress of its own: from when it started running
+ * (kept across a pause and a reload) to when it will end (`completion`, else now + `remaining` minutes). NaN when
+ * it isn't running or nothing says when it ends.
+ */
+export function washerCycle(hass: HomeAssistant | undefined, src: WasherSource & { remaining?: string; completion?: string }): number {
+  const m = hass?.states[src.machine ?? src.entity];
+  const key = `glass-washer-start:${src.machine ?? src.entity}`;
+  const offKey = `glass-washer-off:${src.machine ?? src.entity}`;
+  const phase = washerPhase(hass, src);
+  if (!hass || !m || (phase !== "run" && phase !== "pause")) {
+    store(key);
+    // the last time it was seen not washing: the next cycle can't have started before
+    store(offKey, Date.now());
+    return NaN;
+  }
+  let start = stored(key);
+  // SmartThings keeps "run" between two loads: the cycle began after the last end seen
+  const off = stored(offKey);
+  const changed = Math.max(Date.parse(m.last_changed), Number.isFinite(off) ? off : 0);
+  // none kept, or left over from an earlier cycle (none runs 6 h): the machine's last change
+  if (!Number.isFinite(start) || start < changed - 6 * 3600_000) start = changed;
+  if (!Number.isFinite(start) || start > Date.now()) return NaN;
+  store(key, start);
+  let end = Date.parse(hass.states[completionOf(src) ?? ""]?.state ?? "");
+  if (!Number.isFinite(end)) {
+    const rem = hass.states[src.remaining ?? ""];
+    const r = rem ? parseFloat(rem.state) : NaN;
+    // minutes, or h:mm as SmartThings' remaining time says it
+    const hm = rem?.state.match(/^(\d+):(\d{2})/);
+    const min = hm ? Number(hm[1]) * 60 + Number(hm[2]) : /^h/.test(rem?.attributes.unit_of_measurement ?? "") ? r * 60 : r;
+    if (Number.isFinite(min)) end = Date.now() + min * 60_000;
+  }
+  if (!Number.isFinite(end) || end <= start) return NaN;
+  return Math.min(100, Math.max(0, ((Date.now() - start) / (end - start)) * 100));
+}

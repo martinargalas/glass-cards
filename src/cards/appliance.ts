@@ -5,7 +5,7 @@ import { LiquidController } from "../core/liquid";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { createCard, registerCard } from "../core/registry";
 import { openSheet } from "../core/sheet";
-import { machineOf, panelWithLists, sidebarOf, sidebarShows, type Machine, type MachineConfig } from "../core/machines";
+import { leftOf, machineOf, panelWithLists, sidebarOf, sidebarShows, type Machine, type MachineConfig } from "../core/machines";
 // a machine's side panels (its programs, its espresso settings)
 import "./program-panel";
 import "./espresso-panel";
@@ -18,8 +18,9 @@ import type { FontSpec, IconSpec } from "../core/typography";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { isDark } from "../core/settings";
 import { getSelected, onSelected, setDefault, setSelected } from "../core/select";
-import { WASHER_STAGES, stageName, washerEntities, washerPhase, washerState, type WasherPhase } from "../core/washer";
+import { WASHER_STAGES, completionOf, isSmartThingsJob, stageName, washerCycle, washerEntities, washerPhase, washerState, type WasherPhase } from "../core/washer";
 import { sidebarWindow } from "../core/card-sidebar";
+import { deviceEntities } from "../core/sidebar-template";
 
 /**
  * An appliance as a light bar: a liquid glass bar (icon, name and state with
@@ -60,6 +61,7 @@ import { sidebarWindow } from "../core/card-sidebar";
  *   picked_glass: liquid            #   (picked_*), the icon idle / at work (icon_glass / icon_on_glass), the drawer
  *   tray_glass: flat                #   (tray_*), its buttons (buttons_*) and the lit one / current stage (current_*)
  *   fill_style: solid               # the bar's fill: fade | solid | glow | none, fill_strength %
+ *   progress_overlay: true          # while it runs: a light gradient over the whole card, as far as it got (overlay_color)
  */
 interface Stage {
   state: string | string[];
@@ -78,7 +80,7 @@ interface ApplianceItem {
   /** washer: a power sensor as `entity` – running above this many W (default 5) */
   run_above?: number;
   /** default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots */
-  kind?: "vacuum" | "mower" | "washer" | "coffee" | "dishwasher" | "dryer" | "computer" | "purifier" | "speaker" | "heat_pump" | "aircon";
+  kind?: "vacuum" | "mower" | "washer" | "coffee" | "dishwasher" | "dryer" | "oven" | "computer" | "purifier" | "speaker" | "heat_pump" | "aircon";
   name?: string;
   icon?: string;
   battery?: string;
@@ -141,6 +143,13 @@ interface ApplianceConfig extends BaseCardConfig, ApplianceItem, Omit<MachineCon
   buttons_color?: string;
   current_glass?: Material;
   current_color?: string;
+  /** the main reading under the name (a tile: its corner, its bar): auto, progress, remaining, state, or entity (`primary_entity`) */
+  primary?: "auto" | "progress" | "remaining" | "state" | "entity";
+  primary_entity?: string;
+  /** while a job runs (a cycle, a cleaning, a mowing, a bake): a light gradient over the whole card, filled as far as it got */
+  progress_overlay?: boolean;
+  /** the gradient's colour (default: the accent on a bar, white on a lit tile) */
+  overlay_color?: string;
   /** text of the parts (core/typography): name / name_on, state / state_on (on = the picked bar), battery */
   fonts?: Record<string, FontSpec>;
   /** icons: bar / bar_on (idle / at work), battery, buttons / buttons_on (the drawer's, the lit one / current stage) */
@@ -235,11 +244,16 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     const out = new Set<string>();
     const m = machineOf(this._hass, c);
     if (m) {
-      for (const id of [m.entity, ...m.watch]) if (id) out.add(id);
+      for (const id of [m.entity, ...m.watch, c.primary_entity]) if (id) out.add(id);
       if (m.known) return out;
     }
-    for (const id of [c.entity, c.battery, c.progress, c.charging, c.machine, c.remaining, this._completionId(c)]) if (id) out.add(id);
+    for (const id of [c.entity, c.battery, c.progress, c.charging, c.machine, c.remaining, this._completionId(c), c.primary_entity]) if (id) out.add(id);
     if (this._type(c) === "washer") washerEntities(c).forEach((id) => out.add(id));
+    // a robot under its progress overlay: its device's progress sensor, where the card names none
+    else {
+      const p = this._progressId(c);
+      if (p) out.add(p);
+    }
     return out;
   }
 
@@ -265,64 +279,29 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     return d === "lawn_mower" ? "mower" : d === "vacuum" ? "vacuum" : "washer";
   }
 
+  /** its job's progress: the card's own sensor, else (a robot) its device's – the bar's fill, the overlay and the tile alike */
+  private _progressId(it: ApplianceItem): string | undefined {
+    if (it.progress) return it.progress;
+    if (this._type(it) === "washer") return undefined;
+    return deviceEntities(this._hass, it.entity).find((x) => x.startsWith("sensor.") && /progress/.test(x));
+  }
+
   private _num(id?: string): number {
     const v = id ? parseFloat(this._hass?.states[id]?.state ?? "") : NaN;
     return Number.isFinite(v) ? v : NaN;
   }
 
   private _completionId(it: ApplianceItem) {
-    return it.completion ?? (it.machine?.endsWith("_machine_state") ? it.machine.replace(/_machine_state$/, "_completion_time") : undefined);
+    return completionOf(it);
   }
 
-  /** The washer's cycle as a share done: from when it started running (kept across a pause) to when it will end. */
+  /** The washer's cycle as a share done: its own progress, else from when it started running to when it will end. */
   private _cycle(it: ApplianceItem): number {
-    const hass = this._hass!;
-    const m = hass.states[it.machine ?? it.entity];
-    const key = `glass-washer-start:${it.machine ?? it.entity}`;
-    const store = (v?: number) => {
-      try {
-        v === undefined ? localStorage.removeItem(key) : localStorage.setItem(key, String(v));
-      } catch {
-        /* private mode: the machine's own last change will do */
-      }
-    };
-    const offKey = `glass-washer-off:${it.machine ?? it.entity}`;
+    // worked out always: it keeps when the cycle started (and forgets it once off)
+    const cycle = washerCycle(this._hass, it);
+    const own = this._num(it.progress);
     const phase = this._washer(it);
-    if (!m || (phase !== "run" && phase !== "pause")) {
-      store();
-      // the last time it was seen not washing: the next cycle can't have started before
-      try {
-        localStorage.setItem(offKey, String(Date.now()));
-      } catch {
-        /* see below */
-      }
-      return NaN;
-    }
-    let start = NaN;
-    try {
-      start = Number(localStorage.getItem(key) ?? NaN);
-    } catch {
-      /* see above */
-    }
-    // SmartThings keeps "run" between two loads: the cycle began after the last end seen
-    let off = NaN;
-    try {
-      off = Number(localStorage.getItem(offKey) ?? NaN);
-    } catch {
-      /* private mode */
-    }
-    const changed = Math.max(Date.parse(m.last_changed), Number.isFinite(off) ? off : 0);
-    // none kept, or left over from an earlier cycle (none runs 6 h): the machine's last change
-    if (!Number.isFinite(start) || start < changed - 6 * 3600_000) start = changed;
-    if (!Number.isFinite(start) || start > Date.now()) return NaN;
-    store(start);
-    let end = Date.parse(hass.states[this._completionId(it) ?? ""]?.state ?? "");
-    if (!Number.isFinite(end)) {
-      const rem = parseFloat(hass.states[it.remaining ?? ""]?.state ?? "");
-      if (Number.isFinite(rem)) end = Date.now() + rem * 60_000;
-    }
-    if (!Number.isFinite(end) || end <= start) return NaN;
-    return Math.min(100, Math.max(0, ((Date.now() - start) / (end - start)) * 100));
+    return Number.isFinite(own) && (phase === "run" || phase === "pause") ? own : cycle;
   }
 
   private _washer(it: ApplianceItem): WasherPhase {
@@ -341,6 +320,19 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   private _act(a: ActionConfig | undefined, entity: string) {
     if (!a) return;
     runAction(this, this._hass, { entity, tap_action: a }, "tap");
+  }
+
+  /** The main reading picked (`primary`) for the bar's line – undefined for auto (the line as the kind says it). */
+  private _pick(c: ApplianceConfig, hass: HomeAssistant, o: { running: boolean; pct: number; left: string; state: string }): string | undefined {
+    const k = c.primary;
+    if (!k || k === "auto") return undefined;
+    if (k === "entity") {
+      const e = c.primary_entity ? hass.states[c.primary_entity] : undefined;
+      return e ? (hass.formatEntityState?.(e) ?? e.state) : "–";
+    }
+    if (k === "progress" && o.running && Number.isFinite(o.pct)) return `${Math.round(o.pct)} %`;
+    if (k === "remaining" && o.running && o.left) return tr("{0} left").replace("{0}", o.left);
+    return o.state;
   }
 
   /** The icon: the obvious next step – start, pause or resume. */
@@ -379,7 +371,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     const sel = selectable && this._sel === it.select;
     // the bar fills: while charging with the battery, during a job with its progress – else not at all
     const battery = this._num(it.battery);
-    const progress = this._num(it.progress);
+    const progress = this._num(this._progressId(it));
     const charging = this._charging(it) && !(battery >= 100);
     const job = !charging && (JOB[type] ?? []).includes(s);
     const pct = charging ? battery : job ? progress : type === "washer" ? this._cycle(it) : NaN;
@@ -388,15 +380,14 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     else if (type === "mower" && s === "paused" && Number.isFinite(progress)) state = `${tr("Resume")} · ${Math.round(progress)} %`;
     else if (job) {
       // the room it is cleaning now (Roomba+ knows it only once it has found its place on the map)
-      const room = type === "vacuum" ? (hass.states[it.progress ?? ""]?.attributes.current_room as string | undefined) : undefined;
+      const room = type === "vacuum" ? (hass.states[this._progressId(it) ?? ""]?.attributes.current_room as string | undefined) : undefined;
       if (room) state += ` · ${it.room_names?.[room] ?? room}`;
       if (Number.isFinite(progress)) state += ` · ${Math.round(progress)} %`;
     }
     else if (!job && Number.isFinite(battery)) state += ` · ${Math.round(battery)} %`;
     if (type === "washer") {
       const machine = this._washer(it);
-      const rem = hass.states[it.remaining ?? ""];
-      const remText = rem && !["unavailable", "unknown"].includes(rem.state) ? `${rem.state}${rem.attributes.unit_of_measurement ? ` ${rem.attributes.unit_of_measurement}` : ""}` : "";
+      const remText = leftOf(hass.states[it.remaining ?? ""]);
       state =
         machine === "run"
           ? `${tr("Running")}${remText ? ` · ${tr("left")} ${remText}` : ""}`
@@ -405,6 +396,27 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
             : machine === "done"
               ? tr("Washing done")
               : tr("Off");
+    }
+    // the main reading picked: in the state's place
+    {
+      const phase = type === "washer" ? this._washer(it) : undefined;
+      const run = type === "washer" ? phase === "run" || phase === "pause" : job;
+      const word =
+        type === "washer"
+          ? phase === "run"
+            ? tr("Running")
+            : phase === "pause"
+              ? tr("Paused")
+              : phase === "done"
+                ? tr("Washing done")
+                : tr("Off")
+          : charging
+            ? tr("Charging")
+            : STATES[s]
+              ? tr(STATES[s])
+              : s;
+      const own = this._pick(this._config, hass, { running: run, pct: type === "washer" ? this._cycle(it) : progress, left: leftOf(hass.states[it.remaining ?? ""]), state: word });
+      if (own !== undefined) state = own;
     }
     const target = withDefaults({ entity: it.entity, tap_action: { action: "none" }, hold_action: it.hold_action ?? { action: "more-info" } });
     const c = this._config;
@@ -423,7 +435,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
         aria-pressed=${selectable ? (sel ? "true" : "false") : nothing}
         @click=${() => this._select(it)}
         style="${bar ? `${bar.style};` : ""}--fill:${cssColor(has(c.fill_color) ? c.fill_color! : color)};--fill-a:${c.fill_strength ?? 34};--pct:${Number.isFinite(pct) ? Math.min(100, Math.max(0, Math.round(pct))) : 0}">
-        ${Number.isFinite(pct) ? html`<i class="fill"></i>` : nothing}
+        ${Number.isFinite(pct) && (charging || !this._config.progress_overlay) ? html`<i class="fill"></i>` : nothing}
         <div
           class="btn ${icon.cls}"
           role="button"
@@ -573,10 +585,56 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     if (!c || !hass) return nothing;
     if (c.view === "tile") return this._tileView(c, hass);
     this.toggleAttribute("dark", isDark(this._hass, this));
-    // a robot keeps its own bar (its drawer: mow, pause, nudge); a washer too
+    // a robot keeps its own bar (its drawer: mow, pause, nudge); a washer too (its cycle's stages)
     const m = this._machine;
-    const robot = this._type(c) !== "washer";
-    return html`<div class="list ${this.tile}">${m && !robot ? this._machineItem(c, m, hass) : this._item(c, hass)}</div>`;
+    const ownBar = this._type(c) !== "washer" || this._washerBar(c);
+    const job = c.progress_overlay ? this._job(c, hass, ownBar ? undefined : m) : undefined;
+    return html`<div class="list ${this.tile} ${job ? "has-pfill" : ""}">
+      ${m && !ownBar ? this._machineItem(c, m, hass) : this._item(c, hass)}
+      ${job
+        ? html`<i
+            class="pfill ${job.paused ? "paused" : ""}"
+            style="--pf:${Math.min(100, Math.max(0, job.pct))};--pf-c:${has(c.overlay_color) ? cssColor(c.overlay_color!) : `var(--glass-accent, ${cssColor(c.active_color ?? "orange")})`}"
+          ></i>`
+        : nothing}
+    </div>`;
+  }
+
+  /** a washing machine of its own (not a dishwasher, a dryer…): its bar with the stages under it */
+  private _washerBar(c: ApplianceConfig) {
+    return c.kind === "washer" || (!c.kind && isSmartThingsJob(c.entity ?? ""));
+  }
+
+  /** What a job on its way is: how far (0–100), paused, and the line under the % – undefined when none runs or nothing says how far. */
+  private _job(c: ApplianceConfig, hass: HomeAssistant, m?: Machine): { pct: number; paused: boolean; line: string } | undefined {
+    if (m) {
+      const mv = m.view(hass, { solo: false, said: true });
+      if (!mv.running || mv.noPct || !Number.isFinite(mv.pct)) return undefined;
+      return { pct: mv.pct, paused: mv.paused, line: mv.paused ? mv.state : mv.bar.text || mv.state };
+    }
+    const type = this._type(c);
+    const st = hass.states[c.entity];
+    const s = st?.state ?? "";
+    const left = leftOf(hass.states[c.remaining ?? ""]);
+    const leftWords = left ? tr("{0} left").replace("{0}", left) : "";
+    if (type === "washer") {
+      const phase = this._washer(c);
+      if (phase !== "run" && phase !== "pause") return undefined;
+      const pct = this._cycle(c);
+      if (!Number.isFinite(pct)) return undefined;
+      // the stage it is in (Rinsing), and how long yet
+      const job = washerState(s);
+      const stage = (c.stages ?? WASHER_STAGES).find((g) => asList(g.state).map(washerState).includes(job));
+      const what = phase === "pause" ? tr("Paused") : stage ? stageName(stage) : tr("Running");
+      return { pct, paused: phase === "pause", line: [what, leftWords].filter(Boolean).join(" · ") };
+    }
+    // a robot at work (not charging): its job's progress – its own sensor, else its device's
+    const progress = this._progressId(c);
+    const pct = this._num(progress);
+    if (!(JOB[type] ?? []).includes(s) || this._charging(c) || !Number.isFinite(pct)) return undefined;
+    const room = type === "vacuum" ? (hass.states[progress ?? ""]?.attributes.current_room as string | undefined) : undefined;
+    const word = STATES[s] ? tr(STATES[s]) : s;
+    return { pct, paused: s === "paused", line: [s === "paused" ? word : room ? (c.room_names?.[room] ?? room) : word, leftWords].filter(Boolean).join(" · ") };
   }
 
   /** view: tile – a glass-tile of its own, told what the machine does; the tile draws it */
@@ -680,13 +738,13 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
         class="lbar ${bar ? bar.cls : "control"} ${mv.running ? "on" : ""} fill-${c.fill_style ?? "fade"}"
         style="${bar ? `${bar.style};` : ""}--fill:${cssColor(has(c.fill_color) ? c.fill_color! : color)};--fill-a:${c.fill_strength ?? 34};--pct:${Number.isFinite(pct) ? Math.round(pct) : 0}"
       >
-        ${Number.isFinite(pct) ? html`<i class="fill"></i>` : nothing}
+        ${Number.isFinite(pct) && !c.progress_overlay ? html`<i class="fill"></i>` : nothing}
         <div class="btn ${icon.cls}" role="button" style=${icon.style} @click=${() => this._openPanel(m)}>
           <ha-icon .icon=${c.icon ?? m.icon ?? "mdi:power"}></ha-icon>
         </div>
         <div class="words">
           <span class="lname">${name}</span>
-          <span class="lstate">${mv.state === mv.bar.text ? mv.state : `${mv.state} · ${mv.bar.text}`}</span>
+          <span class="lstate">${this._pick(c, hass, { running: mv.running, pct: mv.noPct ? NaN : mv.pct, left: mv.left ?? "", state: mv.state }) ?? (mv.state === mv.bar.text ? mv.state : `${mv.state} · ${mv.bar.text}`)}</span>
         </div>
       </div>
       <div class="tray ${tray?.cls ?? ""}" style=${tray?.style ?? ""}>
@@ -1114,6 +1172,28 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
       .stage.cur {
         opacity: 1;
         color: var(--g-text);
+      }
+      /* progress_overlay: a light gradient over the whole card (bar and drawer), filled as far as the job got */
+      .list.has-pfill {
+        position: relative;
+      }
+      .pfill {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        border-radius: calc(var(--btn) / 2 + 4px) calc(var(--btn) / 2 + 4px) 22px 22px;
+        background: linear-gradient(90deg, color-mix(in srgb, var(--pf-c) 3%, transparent), color-mix(in srgb, var(--pf-c) 24%, transparent));
+        clip-path: inset(0 calc(100% - var(--pf) * 1%) 0 0);
+        transition: clip-path 0.6s ease;
+      }
+      .pfill.paused {
+        opacity: 0.5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pfill {
+          transition: none;
+        }
       }
     `,
     materials,

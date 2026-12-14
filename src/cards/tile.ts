@@ -123,6 +123,14 @@ interface TileConfig extends BaseCardConfig {
   progress?: string;
   /** how the progress shows: the bar only (default – the picture stays), the ring only (in the picture's place), both */
   progress_style?: "both" | "ring" | "bar";
+  /** the main reading – a small tile's corner, a large one's bar: auto (by the device), progress (%), remaining (time
+   *  left), state, or entity (`primary_entity`: any reading – its power, its battery); at rest a run's falls back to the state */
+  primary?: "auto" | "progress" | "remaining" | "state" | "entity";
+  primary_entity?: string;
+  /** while it runs: a light gradient over the whole tile as well, filled as far as it got (the same % as the bar / ring) */
+  progress_overlay?: boolean;
+  /** the gradient's colour (default white on the lit tile, the tile's colour on an unlit one) */
+  overlay_color?: string;
   /** its time left: minutes, or the time it ends */
   remaining?: string;
   /** under the ring's % (e.g. Eco 50°); default: the state */
@@ -630,7 +638,7 @@ class GlassTile extends GlassElement<TileConfig> {
 
   protected watchedEntities(c: TileConfig) {
     return [
-      ...(this.machine?.watch ?? []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity)),
+      ...(this.machine?.watch ?? []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.primary_entity ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity)),
       ...(c.bar_buttons ?? []).map((b) => (typeof b === "string" ? b : b.entity))];
   }
 
@@ -864,8 +872,11 @@ class GlassTile extends GlassElement<TileConfig> {
   /** A machine's bar: what it says (the time left, when it is hot, the drink it makes), filling while it runs. */
   private _machineFoot(mv: MachineView, wrap: (inner: unknown, btn: unknown, fill?: number) => unknown, split: boolean) {
     const btn = this._jobBtn(this._job(this._hasPanel() ? "sidebar" : "none"), split, this._st);
+    const own = this._primary(this._st, mv.on);
     return wrap(
-      html`<ha-icon class="bicon" icon=${mv.bar.icon}></ha-icon><span class="val">${mv.bar.text}</span>`,
+      own
+        ? html`${own.entity ? html`<ha-state-icon class="bicon" .hass=${this._hass} .stateObj=${own.entity}></ha-state-icon>` : html`<ha-icon class="bicon" icon=${own.icon ?? mv.bar.icon}></ha-icon>`}<span class="val">${own.text}</span>`
+        : html`<ha-icon class="bicon" icon=${mv.bar.icon}></ha-icon><span class="val">${mv.bar.text}</span>`,
       btn,
       mv.running && this._pStyle !== "ring" ? (mv.pct / 100) * (this._count ?? 1) : undefined,
     );
@@ -1025,8 +1036,11 @@ class GlassTile extends GlassElement<TileConfig> {
       // the bar alone: how far it got too (the % first); the ring shown: its % is there, not twice
       const now = paused ? tr("Paused") : running && left ? tr("{0} left").replace("{0}", left) : running ? ((st ? hass.formatEntityState?.(st) : "") ?? "") : tr("Ready");
       const text = on && this._pStyle === "bar" ? `${Math.round(pct)} % · ${now}` : now;
+      const own = this._primary(st, on);
       return wrap(
-        html`<ha-icon class="bicon" icon=${paused ? "mdi:pause-circle-outline" : "mdi:timer-outline"}></ha-icon><span class="val">${text}</span>`,
+        own
+          ? html`${own.entity ? html`<ha-state-icon class="bicon" .hass=${hass} .stateObj=${own.entity}></ha-state-icon>` : html`<ha-icon class="bicon" icon=${own.icon ?? "mdi:timer-outline"}></ha-icon>`}<span class="val">${own.text}</span>`
+          : html`<ha-icon class="bicon" icon=${paused ? "mdi:pause-circle-outline" : "mdi:timer-outline"}></ha-icon><span class="val">${text}</span>`,
         btn,
         this._pStyle === "ring" ? undefined : (pct / 100) * (this._count ?? 1),
       );
@@ -1288,6 +1302,38 @@ class GlassTile extends GlassElement<TileConfig> {
     return { running: on, pct };
   }
 
+  /** The main reading picked (`primary`): its words and icon – undefined for auto (the device's own). */
+  private _primary(st: HassEntity | undefined, on: boolean): { text: string; icon?: string; entity?: HassEntity } | undefined {
+    const c = this._config;
+    const k = c.primary;
+    if (!k || k === "auto") return undefined;
+    const hass = this._hass!;
+    if (k === "entity") {
+      const e = c.primary_entity ? hass.states[c.primary_entity] : undefined;
+      return { text: e ? (hass.formatEntityState?.(e) ?? e.state) : "–", entity: e };
+    }
+    const mv = this._mv();
+    const p = this._prog(st, on);
+    const paused = p.running && this._paused(st);
+    const state = mv ? mv.state : st ? (paused ? tr("Paused") : (hass.formatEntityState?.(st) ?? st.state)) : "";
+    const stateIcon = paused ? "mdi:pause-circle-outline" : (mv?.bar.icon ?? "mdi:information-outline");
+    if (k === "progress" && p.running && !mv?.noPct) return { text: `${Math.round(p.pct)} %`, icon: "mdi:progress-check" };
+    if (k === "remaining" && p.running) {
+      const left = mv?.left || this._left();
+      if (left) return { text: tr("{0} left").replace("{0}", left), icon: "mdi:timer-outline" };
+    }
+    return { text: state, icon: stateIcon };
+  }
+
+  /** progress_overlay: the gradient over the tile, as far as its run got – none while it doesn't run or nothing says how far */
+  private _pfill(st: HassEntity | undefined, on: boolean) {
+    const p = this._prog(st, on);
+    if (!p.running || this._mv()?.noPct) return nothing;
+    const c = this._config;
+    const color = c.overlay_color && c.overlay_color !== "none" ? `--pf-c:${cssColor(c.overlay_color)}` : "";
+    return html`<i class="pfill ${this._paused(st) ? "paused" : ""}" style="--pf:${Math.max(0, Math.min(100, p.pct))};${color}"></i>`;
+  }
+
   /** The small tile's icon on its disc: a material picked (icon_glass), else a faint round fill. */
   private _disc(icon: unknown) {
     const c = this._config;
@@ -1350,6 +1396,9 @@ class GlassTile extends GlassElement<TileConfig> {
     const c = this._config;
     const hass = this._hass!;
     if (off) return tr("Unavailable");
+    // the main reading picked: a corner as short as the device's own (12 min, not "12 min left")
+    const own = this._primary(st, on);
+    if (own) return c.primary === "remaining" ? (this._mv()?.left || this._left() || own.text) : own.text;
     const mv = this._mv();
     if (mv) return mv.small;
     // a run followed: how far it got in words – the time left, else its % (paused, or the appliance's state at rest)
@@ -1438,6 +1487,7 @@ class GlassTile extends GlassElement<TileConfig> {
     >
       ${this._under.canvas}
       <i class="tint"></i>
+      ${c.progress_overlay ? this._pfill(st, on) : nothing}
       ${large && this._cover ? html`<div class="cover" data-lg-own-filter style="background-image:url('${assetUrl(c.image)}');${c.image_position ? `background-position:${c.image_position}` : ""}"></div><i class="shade"></i>` : nothing}
       ${large
         ? html`<div class="head">
@@ -1506,6 +1556,29 @@ class GlassTile extends GlassElement<TileConfig> {
           linear-gradient(165deg, color-mix(in srgb, var(--on) 86%, #fff 14%), var(--on));
         opacity: 0;
         transition: opacity 0.45s ease;
+      }
+      /* progress_overlay: a light gradient from the left, as far as the run got – over the glass, under the words */
+      .pfill {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        pointer-events: none;
+        --pf-c: var(--on);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--pf-c) 3%, transparent), color-mix(in srgb, var(--pf-c) 26%, transparent));
+        clip-path: inset(0 calc(100% - var(--pf) * 1%) 0 0);
+        transition: clip-path 0.6s ease;
+      }
+      .frame.on .pfill {
+        --pf-c: #fff;
+      }
+      .pfill.paused {
+        opacity: 0.5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pfill {
+          transition: none;
+        }
       }
       .frame.on .tint {
         opacity: 1;

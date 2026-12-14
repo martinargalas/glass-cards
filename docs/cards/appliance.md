@@ -40,6 +40,47 @@ battery: sensor.garden_mower_battery
 nudge: { up: button.mower_forward, left: button.mower_left, right: button.mower_right, down: button.mower_back }
 ```
 
+## The main reading
+
+`primary` picks what the appliance shows first, in each of its layouts: in a small tile's corner, on a large tile's bar, under a bar's name. Glass Studio has it under *Layout* as *Main reading* – a template fills in the sidebar, this says what you want to see at a glance.
+
+| `primary` | shows |
+| --- | --- |
+| `auto` (default) | as the kind says it – a running machine its time left (else its %), at rest its state |
+| `progress` | how far its job got (*62 %*) |
+| `remaining` | its time left (*42 min*) |
+| `state` | what it is doing (*Washing*, *Cleaning*, *Off*) |
+| `entity` | any reading, `primary_entity`: its power (*1 850 W*), its battery, a temperature |
+
+While nothing runs, `progress` and `remaining` show the state. The % is the same one the bar's fill, the tile's ring and `progress_overlay` show.
+
+```yaml
+type: custom:glass-appliance
+view: tile
+size: small
+kind: washer
+entity: sensor.washer_job_state
+primary: entity
+primary_entity: sensor.washer_power     # the watts in the corner
+```
+
+## Progress over the card
+
+`progress_overlay: true` lays a light, see-through gradient over the whole card while a job runs – a washer's cycle, a vacuum's or a mop's cleaning, a mowing, a dishwasher's program, an oven's bake – filled from the left as far as it got. Everything under it stays as it is: the name, the state, the buttons, the stages. It takes the same % as the card's other progress (the bar's fill, the tile's bar and ring), so they always agree; on a bar it takes the job's fill's place (charging keeps its own). Paused, it dims. Without a job on its way – or without anything saying how far – there is none.
+
+```yaml
+type: custom:glass-appliance
+kind: washer
+entity: sensor.washer_job_state
+machine: sensor.washer_machine_state
+remaining: sensor.washer_remaining_time
+view: tile                   # a tile too (in glass-devices as well): over the tile, white on the lit tile
+progress_overlay: true
+overlay_color: teal          # its colour (default: the accent on a bar; white on a lit tile, the tile's colour on an unlit one)
+```
+
+A washer without a progress sensor of its own: the share is worked out from when its cycle started to when it ends (`completion`, else the time left). A robot without `progress`: its device's progress sensor.
+
 ## A tile instead of a bar
 
 `view: tile` draws the appliance as a [Tile](tile.md) – its picture, its state under the name, the bar under it, a sidebar – and takes the tile's look options too (`size`, `image`, `image_mode`, `effect`, `progress_style`, `color`…).
@@ -137,7 +178,7 @@ Not a Home Connect or a La Marzocco one? Pick its `kind` and fill in what it has
 | kind | `entity` | slots |
 | --- | --- | --- |
 | `coffee` | its power switch | `brewing` (on while it makes one), `shot` (s), `temperature` (the boiler now), `target` (its target – a number gets − / + in the panel), `ready_at` (when it is hot), `program` (the drink: a sensor, or a select to pick it), `alerts` (water tank, beans… the first one stops it), `counters` |
-| `dishwasher`, `dryer` | its status (or a power sensor in W) | `progress`, `remaining`, `completion`, `program`, `door`, `alerts`, `power`; states it doesn't know: `run_states` / `pause_states` / `done_states`, `run_above` |
+| `dishwasher`, `dryer`, `washer`, `oven` | its status (or a power sensor in W; an oven's switch: on while it bakes) | `progress`, `remaining`, `completion`, `program`, `door`, `alerts`, `power`; states it doesn't know: `run_states` / `pause_states` / `done_states`, `run_above` |
 | `mower`, `vacuum` | `lawn_mower.*` / `vacuum.*` | `battery`, `progress`, `remaining`, `charging`, `alerts`; `start` / `pause` / `stop` instead of the domain's own |
 | `computer` | its power switch or connectivity sensor | `status` (its health), `value` (one reading on the bar); graphs in its sidebar |
 | `purifier` | `fan.*` | `air_quality` (PM2.5, AQI – on the bar; `value_scale: air` draws its scale, green to red, under the bar's glass), `filter` (life left, %), `alerts`; its modes and speed in the panel come from the fan |
@@ -208,12 +249,15 @@ picked_first: true       # picked until another one is tapped
 | `programs` | { name?: string; icon?: string; home_connect: string }[] | sidebar: lists – a Home Connect appliance's programs, their options and start, on top (`home_connect`: any of its entities) |
 | `select_group` | string | Group |
 | `picked_first` | boolean | its `select` is the group's pick until one is tapped |
+| `primary` | "auto" \| "progress" \| "remaining" \| "state" \| "entity" | the main reading under the name (a tile: its corner, its bar): auto, progress, remaining, state, or entity (`primary_entity`) |
+| `primary_entity` | string |  |
+| `progress_overlay` | boolean | while a job runs (a cycle, a cleaning, a mowing, a bake): a light gradient over the whole card, filled as far as it got |
 | `entity` **required** | string | required – unless the machine is named by `home_connect` / `la_marzocco` |
 | `run_states` | string[] | washer: the states that mean each phase, for an integration whose states aren't known (see core/washer) |
 | `pause_states` | string[] | Paused states |
 | `done_states` | string[] | Done states |
 | `run_above` | number | washer: a power sensor as `entity` – running above this many W (default 5) |
-| `kind` | "vacuum" \| "mower" \| "washer" \| "coffee" \| "dishwasher" \| "dryer" \| "computer" \| "purifier" \| "speaker" \| "heat_pump" \| "aircon" | default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots |
+| `kind` | "vacuum" \| "mower" \| "washer" \| "coffee" \| "dishwasher" \| "dryer" \| "oven" \| "computer" \| "purifier" \| "speaker" \| "heat_pump" \| "aircon" | default: from the entity's domain (vacuum, lawn_mower, else a washer); coffee / dishwasher / dryer / computer: a machine of any integration put together from its slots |
 | `name` | string | Name |
 | `icon` | string | Icon |
 | `battery` | string | Battery (%) |
@@ -256,6 +300,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `buttons_color` | string | Colour of the buttons (a tint of its material). |
 | `current_glass` | material | Material of the current one – see [Materials](../appearance.md#materials). |
 | `current_color` | string | Colour of the current one (a tint of its material). |
+| `overlay_color` | string | the gradient's colour (default: the accent on a bar, white on a lit tile) |
 <!-- /options -->
 
 ---

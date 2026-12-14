@@ -3,7 +3,7 @@ import { locale, tr } from "../i18n";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "./types";
 import { HC_ACTIVE, alertsOf, choiceName, clockOf, homeConnect, programName, stateWord } from "./home-connect";
 import { espresso, espressoStatus, type Espresso } from "./espresso";
-import { washerPhase } from "./washer";
+import { completionOf, isSmartThingsJob, washerCycle, washerPhase } from "./washer";
 import { deviceSidebar, type DeviceKind } from "./device-sidebar";
 import { deviceEntities } from "./sidebar-template";
 import { heatPumpRoles } from "../cards/heat-pump";
@@ -40,6 +40,10 @@ export interface MachineView {
   steam: boolean;
   /** its words move with the clock (a shot's seconds, the minutes to hot) */
   tick: boolean;
+  /** running, but nothing says how far (`pct` is no share then) */
+  noPct?: boolean;
+  /** its time left in words (1 h 24 min), where it says one */
+  left?: string;
 }
 
 export interface Machine {
@@ -118,7 +122,10 @@ const clamp = (n: number) => Math.max(0, Math.min(100, Number.isFinite(n) ? n : 
 export function leftOf(r: HassEntity | undefined): string {
   if (!r || r.state === "unknown" || r.state === "unavailable") return "";
   let min = Number(r.state);
-  if (!Number.isFinite(min)) {
+  // h:mm (SmartThings' remaining time)
+  const hm = r.state.match(/^(\d+):(\d{2})(?::\d{2})?$/);
+  if (hm) min = Number(hm[1]) * 60 + Number(hm[2]);
+  else if (!Number.isFinite(min)) {
     const at = Date.parse(r.state);
     if (!Number.isFinite(at)) return r.state;
     min = Math.max(0, Math.round((at - Date.now()) / 60000));
@@ -156,7 +163,9 @@ export function machineOf(hass: HomeAssistant | undefined, cfg: MachineConfig): 
   if (c.home_connect) return { ...homeConnectMachine(hass, c), known: true };
   if (!c.entity) return undefined;
   if (c.kind === "coffee") return coffeeMachine(c);
-  if (c.kind === "dishwasher" || c.kind === "dryer") return programMachine(c);
+  if (c.kind === "dishwasher" || c.kind === "dryer" || c.kind === "oven") return programMachine(c);
+  // a washing machine: as a dishwasher, its progress worked out from when it ends where it says none
+  if (c.kind === "washer" || (!c.kind && isSmartThingsJob(c.entity))) return programMachine({ ...c, kind: "washer" });
   if (c.kind === "computer") return computerMachine(c);
   if (c.kind === "purifier") return purifierMachine(c);
   if (c.kind === "speaker") return speakerMachine(c);
@@ -312,6 +321,7 @@ function homeConnectMachine(hass: HomeAssistant | undefined, c: MachineConfig): 
         ring: { small: !on ? tr("Off") : paused ? tr("Paused") : c.program ?? (programName(hass, act) || (o.said ? "" : word)) },
         steam: s === "run",
         tick: false,
+        left: running ? left : "",
       };
     },
   };
@@ -422,54 +432,87 @@ function devicePanel(mc: MachineConfig): BaseCardConfig {
   return out as BaseCardConfig;
 }
 
-/** a dishwasher / dryer of any integration: its status read as run / pause / done / off (core/washer) */
+/** A washing machine's sidebar: the appliance's own bar (its fill, its cycle's stages) on top, then the time left, the end and its power. */
+function washerPanel(c: MachineConfig, completion?: string): BaseCardConfig {
+  const own = c as MachineConfig & Record<string, unknown>;
+  const bar: Record<string, unknown> = { type: "custom:glass-appliance", kind: "washer", entity: c.entity };
+  for (const k of ["name", "icon", "machine", "remaining", "progress", "power", "run_states", "pause_states", "done_states", "run_above", "stages"]) if (own[k] !== undefined) bar[k] = own[k];
+  if (completion) bar.completion = completion;
+  const base = devicePanel({ ...c, remaining: undefined, completion: undefined } as MachineConfig) as Record<string, unknown>;
+  const pills = [c.remaining, completion, c.power, ...((base.pills as unknown[] | undefined) ?? [])].filter((x, i, a) => !!x && a.indexOf(x) === i);
+  return { ...base, card: bar, ...(pills.length ? { pills } : {}) } as unknown as BaseCardConfig;
+}
+
+/** the program machines: their picture, what they do while they run */
+const PROGRAM: Record<string, { icon: string; run: string }> = {
+  dishwasher: { icon: "mdi:dishwasher", run: "Washing" },
+  washer: { icon: "mdi:washing-machine", run: "Washing" },
+  dryer: { icon: "mdi:tumble-dryer", run: "Drying" },
+  oven: { icon: "mdi:stove", run: "Baking" },
+};
+
+/** a dishwasher / washer / dryer / oven of any integration: its status read as run / pause / done / off (core/washer) */
 function programMachine(c: MachineConfig): Machine {
-  const kind = c.kind;
+  const kind = c.kind ?? "dishwasher";
+  const look = PROGRAM[kind] ?? PROGRAM.dishwasher;
+  const dom = c.entity!.split(".")[0];
+  // a washer that says no end time of its own: SmartThings' next to its machine state
+  const completion = completionOf(c);
+  const src = { entity: c.entity!, machine: c.machine, power: c.power, run_states: c.run_states, pause_states: c.pause_states, done_states: c.done_states, run_above: c.run_above };
+  // a washer's sidebar: its bar on top – how far, the stages of its cycle lit as they go – then when it ends and the rest
+  const panel = kind === "washer" ? washerPanel(c, completion) : devicePanel(c);
   return {
     entity: c.entity!,
-    icon: kind === "dryer" ? "mdi:tumble-dryer" : "mdi:dishwasher",
+    icon: look.icon,
     effect: "none",
-    toggle: false,
-    panel: devicePanel(c),
-    watch: [c.entity!, c.progress ?? "", c.remaining ?? "", c.completion ?? "", c.program ?? "", c.door ?? "", c.machine ?? "", c.power ?? "", ...(c.alerts ?? [])],
+    // an oven on a switch is switched on and off from its tile; a machine that runs programs is not
+    toggle: kind === "oven" && ["switch", "input_boolean"].includes(dom),
+    panel,
+    watch: [c.entity!, c.progress ?? "", c.remaining ?? "", completion ?? "", c.program ?? "", c.door ?? "", c.machine ?? "", c.power ?? "", ...(c.alerts ?? [])],
     view(hass, o) {
-      const phase = washerPhase(hass, { entity: c.entity!, machine: c.machine, power: c.power, run_states: c.run_states, pause_states: c.pause_states, done_states: c.done_states, run_above: c.run_above });
+      const phase = washerPhase(hass, src);
       const running = phase === "run" || phase === "pause";
       const paused = phase === "pause";
-      const pct = running ? clamp(Number(hass.states[c.progress ?? ""]?.state)) : 0;
-      const fin = hass.states[c.remaining ?? c.completion ?? ""];
+      const own = Number(hass.states[c.progress ?? ""]?.state);
+      // no progress of its own (a washer): from when it started to when it ends
+      const share = Number.isFinite(own) ? own : kind === "washer" ? washerCycle(hass, { ...src, remaining: c.remaining, completion }) : NaN;
+      const known = Number.isFinite(share);
+      const pct = running ? clamp(share) : 0;
+      const fin = hass.states[c.remaining ?? completion ?? ""];
       const left = leftOf(fin);
-      const at = c.completion ? clockOf(hass.states[c.completion], locale()) : "";
+      const at = completion ? clockOf(hass.states[completion], locale()) : "";
       const door = ["on", "open"].includes(hass.states[c.door ?? ""]?.state ?? "");
       const prog = stateOf(hass, c.program);
-      const word = tr(phase === "run" ? (kind === "dryer" ? "Drying" : "Washing") : phase === "pause" ? "Paused" : phase === "done" ? "Finished" : "Off");
+      const word = tr(phase === "run" ? look.run : phase === "pause" ? "Paused" : phase === "done" ? "Finished" : "Off");
       const alert = lit(hass, c.alerts);
       const p = `${Math.round(pct)} %`;
       const leftWords = tr("{0} left").replace("{0}", left);
-      const devIcon = kind === "dryer" ? "mdi:tumble-dryer" : "mdi:dishwasher";
       const [icon, text] =
         alert && phase !== "run"
           ? ["mdi:alert-circle-outline", name(hass, alert, c.name)]
           : phase === "run" && left
-            ? ["mdi:timer-outline", o.solo && c.progress ? `${p} · ${leftWords}` : leftWords + (at ? ` · ${at}` : "")]
-            : phase === "run" && o.solo && c.progress
+            ? ["mdi:timer-outline", o.solo && known ? `${p} · ${leftWords}` : leftWords + (at ? ` · ${at}` : "")]
+            : phase === "run" && o.solo && known
               ? ["mdi:timer-outline", o.said ? p + (prog ? ` · ${prog}` : "") : `${p} · ${word}`]
               : phase !== "off"
                 ? [paused ? "mdi:pause-circle-outline" : phase === "done" ? "mdi:check-circle-outline" : "mdi:timer-outline", word]
                 : door
                   ? ["mdi:door-open", tr("Door open")]
-                  : [devIcon, prog || word];
+                  : [look.icon, prog || word];
       return {
         on: phase !== "off",
         running,
         paused,
         pct,
         state: door && phase === "off" ? tr("Door open") : word,
-        small: paused ? tr("Paused") : running ? left || (c.progress ? p : word) : word,
+        small: paused ? tr("Paused") : running ? left || (known ? p : word) : word,
         bar: { icon, text },
         ring: { small: paused ? tr("Paused") : prog || (o.said ? "" : word) },
         steam: false,
-        tick: false,
+        // a washer's share moves with the clock
+        tick: kind === "washer" && running && !Number.isFinite(own),
+        noPct: running && !known,
+        left: running ? left : "",
       };
     },
   };
@@ -559,6 +602,7 @@ function robotMachine(hass: HomeAssistant | undefined, mc: MachineConfig): Machi
         ring: { small: o.said ? "" : word },
         steam: false,
         tick: false,
+        left: running ? left : "",
       };
     },
   };

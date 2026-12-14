@@ -1556,6 +1556,7 @@ const KINDS: [string, string][] = [
   ["dishwasher", "Dishwasher"],
   ["washer", "Washer"],
   ["dryer", "Dryer"],
+  ["oven", "Oven"],
   ["vacuum", "Vacuum"],
   ["mower", "Mower"],
   ["computer", "Computer"],
@@ -2755,6 +2756,25 @@ export const popupHeaderSpec: EditorSpec = {
   cards: [{ name: "cards", title: "Cards in the header", hint: "Between the name and the close button, e.g. a period bar." }],
 };
 
+/** an appliance's progress as a light gradient over the whole card (bar or tile), as far as its job got */
+const PROGRESS_OVERLAY = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } };
+
+/** what an appliance shows as its main reading (a small tile's corner, a large one's bar, a bar's line) – and the entity, if one */
+const PRIMARY = (c: Record<string, unknown>): Schema[] => [
+  {
+    ...select("primary", [
+      ["auto", "Automatic"],
+      ["progress", "Progress (%)"],
+      ["remaining", "Time left"],
+      ["state", "State"],
+      ["entity", "An entity"],
+    ]),
+    label: "Main reading",
+    helper: "What it shows first: in a small tile's corner, on a large tile's bar, under a bar's name – at rest a run's falls back to the state",
+  },
+  ...(c.primary === "entity" ? [{ name: "primary_entity", label: "Main reading entity", helper: "Any reading: its power, its battery, its temperature", selector: { entity: {} } }] : []),
+];
+
 export const applianceSpec: EditorSpec = {
   // the tile view shows the tile's own defaults (its bar on, its button automatic…)
   defaults: { ...tileSpec.defaults, active_color: "orange", fill_style: "fade", fill_strength: 34, tap_opens: "panel" },
@@ -2794,7 +2814,7 @@ export const applianceSpec: EditorSpec = {
     const known = hass ? knownIntegration(hass, c as MachineConfig) : { la_marzocco: c.la_marzocco, home_connect: c.home_connect };
     const machine = !!known.la_marzocco || !!known.home_connect;
     // a kind put together from slots (any integration): what it has – an empty slot just isn't shown
-    const built = !machine && ["coffee", "dishwasher", "dryer", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(kind);
+    const built = !machine && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(kind);
     // the tile draws these itself (their bar, their state): the machine only gives them a panel
     const plain = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(kind);
     const action = (name: string, label: string, helper: string) => ({ name, label, helper, selector: { ui_action: {} } });
@@ -2805,6 +2825,7 @@ export const applianceSpec: EditorSpec = {
         ["dishwasher", "Dishwasher"],
         ["washer", "Washer"],
         ["dryer", "Dryer"],
+        ["oven", "Oven"],
         ["vacuum", "Vacuum"],
         ["mower", "Mower"],
         ["computer", "Computer"],
@@ -2824,7 +2845,7 @@ export const applianceSpec: EditorSpec = {
       kindSel,
       ...(k === "coffee" ? [{ name: "shot_time", label: "Shot target (s)", helper: "The ring full at this many seconds (default 30)", selector: { number: { min: 10, max: 90, mode: "box" } } }] : []),
     ];
-    const entityLabel: Record<string, string> = { coffee: "Power", dishwasher: "Status", dryer: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" };
+    const entityLabel: Record<string, string> = { coffee: "Power", dishwasher: "Status", dryer: "Status", oven: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" };
     const entity = [
       { name: "entity", ...(entityLabel[kind] ? { label: entityLabel[kind] } : {}), selector: { entity: {} } },
       ...(machine ? [{ custom: "hint", text: "Its other entities are found from this one." }] : []),
@@ -2852,6 +2873,7 @@ export const applianceSpec: EditorSpec = {
       ],
     };
     slots.dryer = slots.dishwasher;
+    slots.oven = slots.dishwasher;
     slots.purifier = [
       { custom: "hint", text: "Its modes and speed come from the fan itself; fill in what it measures." },
       grid(sensor("air_quality", "Air quality"), sensor("filter", "Filter life")),
@@ -2927,7 +2949,7 @@ export const applianceSpec: EditorSpec = {
         __machineOwn: built || machine || robot,
         __device: [...head, ...entity],
         __slots: has,
-        __layout: [views],
+        __layout: [views, ...PRIMARY(c), PROGRESS_OVERLAY],
       }, hass);
       // a robot's own buttons right after the bar's
       const keys = tile.map((x) => (x as { key?: string }).key);
@@ -2958,7 +2980,18 @@ export const applianceSpec: EditorSpec = {
             ])),
       ],
     },
-    { custom: "section", key: "layout", title: "Layout", secondary: "Bar", open: true, schema: [views] },
+    {
+      custom: "section",
+      key: "layout",
+      title: "Layout",
+      secondary: "Bar",
+      open: true,
+      schema: [
+        views,
+        ...PRIMARY(c),
+        PROGRESS_OVERLAY,
+      ],
+    },
     ...(built || machine ? [sidebar] : []),
     ...(robot ? [controls] : []),
     {
@@ -3009,6 +3042,7 @@ export const applianceSpec: EditorSpec = {
         ...part("Drawer", grid({ ...select("buttons_glass", [["", "Default"], ...MATERIALS]), label: "Buttons material" }, { ...COLOR_FIELD("buttons_color"), label: "Buttons colour" })),
         ...part("Drawer", grid({ ...select("current_glass", [["", "Default"], ...MATERIALS]), label: "Lit button material" }, { ...COLOR_FIELD("current_color"), label: "Lit button colour" })),
         ...part("Drawer", ICON_FIELD("buttons", "Button icons (lit = active)", true)),
+        ...(c.progress_overlay ? part("Progress over the card", { ...COLOR_FIELD("overlay_color"), label: "Progress colour" }) : []),
         ...part("Text", TEXT_FIELD("name", "Name (picked bar = active)", true), TEXT_FIELD("state", "State (picked bar = active)", true)),
         ...part("Battery", TEXT_FIELD("battery", "Battery text"), ICON_FIELD("battery", "Battery icon")),
         // the sidebar of a coffee machine / dishwasher: its capsules (drinks, programs, options)
