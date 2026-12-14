@@ -61,6 +61,8 @@ While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's
 | `periods` | Day, Week, Month, Year – picked for the cards of one period group (a [period bar](period-bar.md), charts, figures – [how they follow it](../periods.md)) | `periods`, `period_group` (optional) |
 | `popups` | other pop-ups – a tap opens that one, the open one lit (a theme: heating, schedule, air) | `menu_popups`, the same list in each of them |
 | `buttons` | buttons of its own – each runs its `tap_action`, the one whose `active` holds lit (the cameras of a security pop-up) | `menu_buttons` |
+| `select` | the choices of a select group as its card offers them – a [devices](devices.md) card's rooms, the picked one lit | `menu_group` (e.g. `devices_room`) |
+| `hidden` | no dock at all while it is open – its filters in its header instead | – |
 
 Left out: `pages` when it has pages, else `off`.
 

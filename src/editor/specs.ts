@@ -2441,6 +2441,8 @@ const menuSummary = (c: Record<string, any>) => {
   if (m.kind === "popups") return m.popups.map((p) => p.name || p.hash).join(" · ");
   if (m.kind === "periods") return m.periods.map((k) => t(k[0].toUpperCase() + k.slice(1))).join(" · ");
   if (m.kind === "buttons") return m.buttons.map((b) => b.name).join(" · ");
+  if (m.kind === "select") return m.group;
+  if (m.kind === "hidden") return t("Hidden");
   return t("Off");
 };
 
@@ -2505,6 +2507,8 @@ export const popupSpec: EditorSpec = {
             ["periods", "Periods: Day, Week, Month, Year"],
             ["popups", "Other pop-ups (switches between them)"],
             ["buttons", "Buttons of its own (e.g. its cameras)"],
+            ["select", "A group's choices (e.g. a devices card's rooms)"],
+            ["hidden", "No dock while it is open"],
           ]),
           label: "The dock shows",
         },
@@ -2522,6 +2526,16 @@ export const popupSpec: EditorSpec = {
           : []),
         ...(c.bottom_menu === "popups"
           ? [{ custom: "hint", text: "The same list in each of them: the dock opens the other one and lights the open one (e.g. Heating · Schedule · Air)." }, { custom: "list", list: "menu_popups" }]
+          : []),
+        ...(c.bottom_menu === "select"
+          ? [
+              {
+                name: "menu_group",
+                label: "Group",
+                helper: "The select group whose choices its card offers – a devices card's rooms: devices_room (its group + _room)",
+                selector: { text: {} },
+              },
+            ]
           : []),
         ...(c.bottom_menu === "buttons"
           ? [
@@ -3038,6 +3052,15 @@ export const tabsSpec: EditorSpec = {
       schema: [
         { custom: "hint", text: "Picks one id in the group. Cards in a panel show for it with the visibility condition \"Picked in a group\"." },
         grid({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
+        {
+          ...select("style", [
+            ["segmented", "One track, the picked tab in it (default)"],
+            ["chips", "Filter chips, the picked one in the accent"],
+            ["dropdown", "One chip, the list opens under it"],
+          ]),
+          label: "Style",
+        },
+        { custom: "hint", text: "No tabs listed: it shows what the group's card offers – a devices card's categories (its group) or rooms (group_room)." },
         { custom: "list", list: "tabs" },
       ],
     },
@@ -5220,6 +5243,109 @@ const NOTE_CATEGORIES = [
   { id: "devices", name: "Devices", icon: "mdi:devices" },
   { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" },
 ];
+
+const DEVICE_CATEGORY_OPTIONS: [string, string][] = [
+  ["lights", "Lights"],
+  ["blinds", "Blinds"],
+  ["sound", "Sound"],
+  ["cleaning", "Cleaning"],
+  ["appliances", "Appliances"],
+  ["switches", "Switches & sockets"],
+  ["locks", "Locks & gates"],
+  ["other", "Other"],
+];
+const DEVICE_DOMAINS = ["light", "cover", "media_player", "vacuum", "lawn_mower", "switch", "input_boolean", "fan", "lock", "sensor", "water_heater", "humidifier", "climate"];
+
+export const devicesSpec: EditorSpec = {
+  noGlass: false,
+  defaults: { headings: true, label: "room", size: "small", min_width: 168, tile_height: 150, sidebar_side: "right" },
+  form: (c) => [
+    {
+      custom: "section",
+      key: "devices",
+      title: "Devices",
+      secondary: "Each sorted into its category and room by itself",
+      open: true,
+      schema: [
+        { custom: "hint", text: "Pick the devices. A light goes to Lights, a blind to Blinds, a speaker to Sound, a vacuum or mower to Cleaning, a socket to Switches & sockets, a lock or gate to Locks & gates – and each to the room of its area. Set a category or a room only where it should differ." },
+        { custom: "list", list: "devices" },
+      ],
+    },
+    {
+      custom: "section",
+      key: "filters",
+      title: "Filters",
+      secondary: "Chips on top: a category, a room",
+      schema: [
+        grid(
+          { ...select("filters", [["", "On top"], ["outside", "Elsewhere: a tabs card in the header"], ["off", "None"]]), label: "Categories' chips" },
+          { ...select("room_filter", [["", "On top"], ["outside", "Elsewhere: the pop-up's dock"], ["off", "None"]]), label: "Rooms' chips" },
+        ),
+        ...(c.filters === "outside" || c.room_filter === "outside"
+          ? [{ custom: "hint", text: "Picked elsewhere: a glass-tabs card without tabs (style chips, the same group) in the pop-up's header shows the categories; the pop-up's bottom menu set to \"A group's choices\" with the group devices_room shows the rooms." }]
+          : []),
+        { name: "group", label: "Group", helper: "The category picked is this select group's (the room: group_room) – cards elsewhere can show for it with the visibility condition \"Picked in a group\". Default: devices", selector: { text: {} } },
+        grid({ ...select("filter_glass", [["", "Default"], ...MATERIALS]), label: "Chips material" }, { ...COLOR_FIELD("filter_color"), label: "Chips colour" }),
+      ],
+    },
+    {
+      custom: "section",
+      key: "categories",
+      title: "Categories",
+      secondary: "Which, in which order, their names",
+      schema: [
+        { custom: "hint", text: "Left empty: every category, in the usual order – one without devices is not shown. Listed: only these, in this order." },
+        { custom: "list", list: "categories" },
+        { name: "headings", label: "A heading over each category", selector: { boolean: {} } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "layout",
+      title: "Tiles",
+      secondary: "Their size and what they show",
+      schema: [
+        grid(
+          { ...select("size", [["small", "Small (default)"], ["large", "Large – a picture and a bar"]]), label: "Size" },
+          { ...select("label", [["room", "The room (default)"], ["none", "Nothing"]]), label: "Under the name" },
+        ),
+        grid(
+          { name: "min_width", label: "Least width", selector: { number: { min: 120, max: 400, mode: "box", unit_of_measurement: "px" } } },
+          { name: "tile_height", label: "Height", selector: { number: { min: 100, max: 300, mode: "box", unit_of_measurement: "px" } } },
+        ),
+        { ...select("sidebar_side", [["left", "From the left (default)"], ["right", "From the right"]]), label: "A tile's sidebar" },
+      ],
+    },
+  ],
+  lists: [
+    {
+      name: "devices",
+      title: "Devices",
+      label: (d) => d.name ?? d.entity ?? "Device",
+      create: () => ({ entity: "" }),
+      item: () => [
+        { name: "entity", selector: { entity: { filter: { domain: DEVICE_DOMAINS } } } },
+        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        grid(
+          { name: "room", label: "Room", helper: "Default: its area", selector: { area: {} } },
+          { ...select("category", [["", "By what it is (default)"], ...DEVICE_CATEGORY_OPTIONS]), label: "Category" },
+        ),
+        { ...select("size", [["", "As the category"], ["small", "Small"], ["large", "Large"]]), label: "Size" },
+      ],
+    },
+    {
+      name: "categories",
+      title: "Categories",
+      label: (x) => x.name ?? DEVICE_CATEGORY_OPTIONS.find(([id]) => id === x.id)?.[1] ?? x.id ?? "Category",
+      create: () => ({ id: "" }),
+      item: () => [
+        { ...select("id", DEVICE_CATEGORY_OPTIONS), label: "Category" },
+        grid({ name: "name", helper: "Default: its own", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        { ...select("size", [["", "As the card"], ["small", "Small"], ["large", "Large"]]), label: "Tiles" },
+      ],
+    },
+  ],
+};
 
 export const notificationsSpec: EditorSpec = {
   parts: NOTIFICATIONS_PARTS,

@@ -107,6 +107,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `icon_style` | "realistic" \| "flat" \| "mdi" | Big icon: flat (default, the original set) \| realistic \| mdi. Forecast icons always stay flat. |
 | `bar_style` | "temperature" \| "single" | forecast bars: temperature (default, warm to cold colours) or single (bar_color); track_color under them |
 | `divider_size` | number | Divider thickness |
+| `divider_style` | "line" \| "fade" | their look: line (default) or fade – thin, fading out to both ends (as the room thermostat's) |
 | `tap_action` | action | Tap |
 
 #### Look

@@ -8,7 +8,7 @@ import "./icons";
 import "./ha-runtime";
 import "./editor-shims";
 import "../src/index";
-import { DEMO_DASHBOARD } from "../src/demo/dashboard";
+import { DEMO_DASHBOARD, ROOMS_DASHBOARD } from "../src/demo/dashboard";
 import { demoHass, onDemoChange } from "../src/demo/hass";
 import { openStudio } from "../src/editor/studio";
 
@@ -38,7 +38,15 @@ window.addEventListener("load", () => setTimeout(rest, 2500), { once: true });
 window.addEventListener("location-changed", () => location.hash && rest());
 
 const q = new URLSearchParams(location.search);
-const base = DEMO_DASHBOARD.views[0].cards[0];
+// ?dash=rooms: the rooms demo (a dock at the side, rooms picked at the bottom)
+const base = structuredClone((q.get("dash") === "rooms" ? ROOMS_DASHBOARD : DEMO_DASHBOARD).views[0].cards[0]);
+// trying a pop-up out: cards kept in sessionStorage (glass-demo-overlay, a JSON list) join the overlay
+try {
+  const extra = JSON.parse(sessionStorage.getItem("glass-demo-overlay") ?? "[]");
+  if (Array.isArray(extra) && extra.length) base.overlay = [...(base.overlay ?? []), ...extra];
+} catch {
+  /* nothing to add */
+}
 const state = { look: q.get("look") ?? base.look, night: q.get("night") === "1" };
 // what Dashboard Studio changed: the dashboard keeps it while the page is open
 let edited: Record<string, any> | undefined;

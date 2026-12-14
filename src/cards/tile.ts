@@ -175,7 +175,8 @@ interface TileConfig extends BaseCardConfig {
 
 
 /** States that count as off (the tile without its colour). */
-const OFF = new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home"]);
+/** A lock counts as on while it is not locked (unlocked, open, jammed): what wants an eye. */
+const OFF = new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home", "locked"]);
 
 /** Kinds that only report: no switch, a tap opens the dialog. */
 const READ_ONLY = new Set(["binary_sensor", "sensor", "number", "input_number"]);
@@ -699,13 +700,14 @@ class GlassTile extends GlassElement<TileConfig> {
     const d = domainOf(id);
     // shown switched at once (the switch, the colour, the glass over it) – Home Assistant's
     // answer comes a moment later and takes over; none within 4 s: back to what it says
-    if (st && d !== "cover" && d !== "script" && d !== "scene" && d !== "button") {
+    if (st && d !== "cover" && d !== "lock" && d !== "script" && d !== "scene" && d !== "button") {
       clearTimeout(this._optTimer);
       this._opt = { on: !on, from: st.state };
       this._optTimer = window.setTimeout(() => ((this._opt = undefined), this.requestUpdate()), 4000);
       this.requestUpdate();
     }
     if (d === "cover") this._hass?.callService("cover", on ? "close_cover" : "open_cover", { entity_id: id });
+    else if (d === "lock") this._hass?.callService("lock", on ? "lock" : "unlock", { entity_id: id });
     else if (d === "script" || d === "scene" || d === "button") runAction(this, this._hass, { entity: id, tap_action: { action: "toggle" } }, "tap");
     else if (playsOnly(st)) this._hass?.callService("media_player", on ? "media_pause" : "media_play", { entity_id: id });
     else this._hass?.callService("homeassistant", on ? "turn_off" : "turn_on", { entity_id: id });
@@ -1363,6 +1365,8 @@ class GlassTile extends GlassElement<TileConfig> {
     const lv = st && on ? LEVEL[domainOf(c.entity)]?.get(st) : undefined;
     if (lv !== undefined && domainOf(c.entity) !== "number" && domainOf(c.entity) !== "input_number") return `${Math.round(lv * 100)} %`;
     if (st && on && (domainOf(c.entity) === "number" || domainOf(c.entity) === "input_number")) return hass.formatEntityState?.(st) ?? st.state;
+    // a blind, a gate, a lock: Closed, Opening, Locked, Unlocked – not on / off
+    if (st && ["cover", "lock"].includes(domainOf(c.entity))) return hass.formatEntityState?.(st) ?? st.state;
     return on ? tr("On") : tr("Off");
   }
 
@@ -1450,7 +1454,8 @@ class GlassTile extends GlassElement<TileConfig> {
               ${toggle}
             </div>
             ${c.stats?.length ? this._stats(true) : this._disc(icon)}
-            <span class="name">${name}</span>`}
+            <span class="name">${name}</span>
+            ${c.label ? html`<span class="slabel">${c.label}</span>` : nothing}`}
     </div>`;
   }
 
@@ -2732,8 +2737,24 @@ class GlassTile extends GlassElement<TileConfig> {
       }
       .frame.small .name {
         align-self: center;
+        max-width: 100%;
         font-size: 13px;
         text-align: center;
+      }
+      /* under the small tile's name: its room, quieter – the name moves up to make room */
+      .frame.small .slabel {
+        align-self: center;
+        max-width: 100%;
+        margin-top: -4px;
+        font-size: 11px;
+        line-height: 1.2;
+        color: var(--g-text-2);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .frame.small.on .slabel {
+        color: color-mix(in srgb, currentColor 72%, transparent);
       }
       .frame:focus-visible {
         outline: 2px solid var(--on);

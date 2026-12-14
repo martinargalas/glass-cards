@@ -172,6 +172,16 @@ const LIVE: Record<string, DemoState> = {
   "cover.balcony": blindAt("Balcony", 100, 100),
   // a gate that only opens and closes (no position), and can be stopped
   "cover.gate": ["closed", { friendly_name: "Gate", device_class: "gate", supported_features: 1 | 2 | 8 }],
+  // the devices pop-up's locks and sockets: a front door lock (with its battery), a garage door, sockets measuring their power
+  "lock.front_door": ["locked", { friendly_name: "Front door", supported_features: 1 }],
+  "sensor.front_door_battery": ["86", { friendly_name: "Front door battery", unit_of_measurement: "%", device_class: "battery" }],
+  "lock.back_door": ["unlocked", { friendly_name: "Back door", supported_features: 0 }],
+  "cover.garage_door": ["closed", { friendly_name: "Garage door", device_class: "garage", supported_features: 1 | 2 | 8 }],
+  "switch.christmas_tree": ["on", { friendly_name: "Christmas tree", device_class: "outlet" }],
+  "sensor.christmas_tree_power": ["18.4", { friendly_name: "Christmas tree power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
+  "switch.coffee_grinder": ["off", { friendly_name: "Coffee grinder", device_class: "outlet" }],
+  "sensor.coffee_grinder_power": ["0", { friendly_name: "Coffee grinder power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
+  "switch.balcony_heater": ["off", { friendly_name: "Balcony heater", device_class: "outlet" }],
   // the weather now: what the forecast (demoForecast) starts with, by day or night
   "weather.home": [new Date().getHours() >= 7 && new Date().getHours() < 19 ? "partlycloudy" : "clear-night", { friendly_name: "Home", temperature: 14.6, temperature_unit: "°C", humidity: 64, pressure: 1016, pressure_unit: "hPa", wind_speed: 14, wind_speed_unit: "km/h", wind_bearing: 240, apparent_temperature: 13.2, cloud_coverage: 45, supported_features: 3 }],
   "sensor.heat_pump_outside_temperature": ["14.8", { unit_of_measurement: "°C", device_class: "temperature", state_class: "measurement", friendly_name: "Outside" }],

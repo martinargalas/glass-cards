@@ -157,6 +157,8 @@ const APPLIANCE_ONLY = [
   "buttons_glass", "buttons_color", "current_glass", "current_color", "chip_glass", "chip_color", "fonts", "icons",
   // a machine's slots and its panel's extras
   "air_quality", "filter", "brewing", "ready_at", "temperature", "target", "shot", "door", "alerts", "counters", "pills", "charts", "meters", "switches", "selects", "numbers", "buttons", "footer",
+  // its sidebar's cards: in the panel it makes (sidebarOf) – the tile would add them a second time
+  "sidebar_cards", "map_card",
 ];
 /** An element's own material (a colour alone tints the default one). */
 function part(m: Material | undefined, color: string | undefined, def: Material) {
@@ -612,6 +614,12 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
     if (key !== this._tileCfg) {
       this._tileCfg = key;
       this._tile.setConfig(cfg);
+    }
+    // asked by its container (glass-devices): the tile alike its neighbours – nested, on the glass this card got
+    if (this.hasAttribute("nested-tile")) {
+      this._tile.setAttribute("nested", "");
+      this._tile.setAttribute("glass-inherited", "");
+      this._tile.setAttribute("glass", this.getAttribute("glass") ?? "home");
     }
     this._tile.hass = hass;
     return html`${this._tile}`;

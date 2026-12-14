@@ -625,10 +625,15 @@ class GlassDock extends GlassElement<DockConfig> {
     const caps: DockItem[][] = [];
     c.items!.forEach((it, i) => (i && it.break && !c.inline ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
     // lent to an open pop-up: its choices, names only, in one capsule
-    const loan = this._loan;
+    // lent to a pop-up that wants no dock: its own buttons, unseen and untouchable while it is open – still
+    // laid out, so the dashboard's room for it (and a fitted pop-up's bottom edge) stays where it is
+    this.toggleAttribute("lent-hidden", !!this._loan?.hidden);
+    const loan = this._loan?.hidden ? undefined : this._loan;
     if (loan) {
       const cur = loan.current();
-      return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""}">
+      // many choices (a home's rooms): one row that scrolls sideways
+      const many = loan.items.length > 5;
+      return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""} ${many ? "scroll many" : ""}">
           <div class="goo"><i class="pill"></i><i class="drop"></i></div>
           ${loan.items.map(
             (it, i) =>
@@ -947,6 +952,23 @@ class GlassDock extends GlassElement<DockConfig> {
       .dock.scroll .btn {
         flex: none;
         scroll-snap-align: center;
+      }
+      :host nav.dock {
+        transition:
+          opacity 0.25s ease,
+          transform 0.3s ease;
+      }
+      :host([lent-hidden]) nav.dock {
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+      }
+      :host([lent-hidden]) .fade {
+        opacity: 0;
+      }
+      /* a pop-up's many choices: no wider than the screen, the rest scrolls */
+      .dock.lent.many {
+        max-width: calc(100vw - var(--glass-view-l, 0px) - var(--glass-view-r, 0px) - 48px);
       }
       .dock.bare {
         background: none;

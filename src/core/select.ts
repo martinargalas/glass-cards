@@ -51,3 +51,34 @@ export function onSelected(group: string, fn: (id: string) => void): () => void 
   window.addEventListener(EVENT, h);
   return () => window.removeEventListener(EVENT, h);
 }
+
+/** A choice of a group as a card offers it (glass-devices: its categories, its rooms) – for a picker elsewhere to show:
+ *  a glass-tabs without tabs of its own, a pop-up's dock (bottom_menu: select). */
+export interface SelectOption {
+  id: string;
+  name?: string;
+  icon?: string;
+}
+const OPTIONS = "glass-select-options";
+const offered = new Map<string, SelectOption[]>();
+
+/** What a group can pick now, as its card says; the pickers showing it hear of a change. */
+export function setOptions(group: string, list: SelectOption[]) {
+  const prev = offered.get(group);
+  if (prev && JSON.stringify(prev) === JSON.stringify(list)) return;
+  offered.set(group, list);
+  window.dispatchEvent(new CustomEvent(OPTIONS, { detail: { group } }));
+}
+
+export function getOptions(group: string): SelectOption[] | undefined {
+  return offered.get(group);
+}
+
+/** Calls `fn` whenever what `group` can pick changes; returns the unsubscribe. */
+export function onOptions(group: string, fn: (list: SelectOption[]) => void): () => void {
+  const h = (e: Event) => {
+    if ((e as CustomEvent).detail?.group === group) fn(offered.get(group) ?? []);
+  };
+  window.addEventListener(OPTIONS, h);
+  return () => window.removeEventListener(OPTIONS, h);
+}

@@ -236,8 +236,8 @@ cameras:
 | `controls` | "below" \| "overlay" | the camera's entities (items): under the picture (default) or on it |
 | `severity` | "all" \| "alert" \| "detection" | which recordings: all (Frigate's alerts and detections, default), alert or detection |
 | `show_severity` | boolean | the switch All / Alerts / Detections above the recordings (default on) |
-| `severity_position` | string | `top` (default) or `bottom` – the switch above or under the recordings |
-| `show_today` | boolean | the *Today* heading over today's recordings (default on) |
+| `severity_position` | "top" \| "bottom" | where that switch sits: above the recordings (default) or under them |
+| `show_today` | boolean | the "Today" heading over today's recordings (default on; other days keep theirs) |
 | `show_fullscreen` | boolean | the button that shows the picture full screen (default on) |
 | `zoom` | boolean | zoom into the picture: the mouse wheel, two fingers, a double tap back (default on) |
 | `hours` | number | how far back the recordings go, in hours (default 48) |
@@ -266,7 +266,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `player_color` | string | Colour of the player (a tint of its material). |
 | `alert_color` | string | Frigate's alerts: their thumbnails' ring and their marks on the time line |
 | `selected_color` | string | the recording playing: its thumbnail's ring |
-| `event_color` | string | the other recordings' marks on the time line |
+| `event_color` | string | the other recordings' marks on the time line (accent: the dashboard's accent) |
 | `list_glass` | material | Material of the list – see [Materials](../appearance.md#materials). |
 | `list_color` | string | Colour of the list (a tint of its material). |
 | `switcher_glass` | material | material of the camera switch (default: the control glass, as the status bar's pills) |

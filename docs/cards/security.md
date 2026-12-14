@@ -180,6 +180,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `drawer_style` | "pill" \| "bar" | the drawer's bar: pill – a pill with the shield, the summary and an arrow (default); bar – a bar with a round button |
 | `sensor_items` | "list" \| "pills" | the sensors in the drawer: list – a row each with its state and modes (default); pills – a pill each |
 | `layout` | "card" \| "header" \| "keypad" | card – the whole panel (default); header – only the mode buttons, for a pop-up's header; keypad – only the state and the keypad, for a pop-up of its own |
+| `height` | string | layout keypad – its height: 100% fills what it's in (a pop-up's whole window, fit: dashboard), the keypad in its middle |
 | `keypad_popup` | string | open the keypad in this Bubble Card pop-up (its #hash) instead of over the screen – a pop-up with a glass-security card in it (layout: keypad) |
 | `labels` | boolean | the header version: the buttons' names next to their icons (default on; off – round icons, e.g. on a phone) |
 | `align` | "start" \| "end" \| "stretch" | the header version: the buttons at the start of the space they get (default) or at its end |

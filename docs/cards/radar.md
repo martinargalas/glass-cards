@@ -62,7 +62,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 
 | Option | Type | What it does |
 | --- | --- | --- |
-| `radar_color` | number | Colour of the radar (a tint of its material). |
+| `radar_color` | number \| string | Colour of the radar (a tint of its material). |
 | `controls_glass` | material | Material of the controls – see [Materials](../appearance.md#materials). |
 | `controls_color` | string | Colour of the controls (a tint of its material). |
 | `play_glass` | material | Material of the play – see [Materials](../appearance.md#materials). |

@@ -44,7 +44,7 @@ What a series leaves out follows the period: `statistics.period`, `group_by.dura
 | `period` | boolean | Follow the period bar |
 | `look` | "glass" \| "apex" |  |
 | `color` | string | Color |
-| `height` | number | Height |
+| `height` | number \| "fill" | px, or fill: as tall as the space its panel / grid cell gives it (a bigger screen: a taller chart) |
 | `values` | boolean | Value labels |
 | `time` | boolean | Time labels |
 | `grid` | boolean | Lines at values |

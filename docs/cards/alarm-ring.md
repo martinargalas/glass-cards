@@ -100,6 +100,7 @@ The glass panel over the photo is WebGL liquid glass (`panel_glass: liquid-gl`, 
 | --- | --- | --- |
 | `display` | "modal" \| "popup" \| "card" | how it shows: modal (default) – over the dashboard; popup – opens a Bubble Card pop-up (`popup`); card – in the card itself (the one inside the pop-up) |
 | `popup` | string | display: popup – the pop-up's hash (default #alarm) |
+| `height` | string | display: card – its height: 100% fills what it's in (a pop-up's whole window, fit: dashboard) |
 | `style` | "simple" \| "photo" | photo (default): a morning photo under liquid glass; simple: the time and the buttons on the card's glass |
 | `image` | string | style photo – a photo of your own (default the cards' morning photo) |
 | `night_image` | string | style photo – the photo at night, while the sun is below the horizon (sun.sun): default the cards' night photo; none – the day photo all the time |

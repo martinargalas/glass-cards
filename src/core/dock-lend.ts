@@ -10,6 +10,8 @@ export interface DockLoan {
   owner: object;
   /** lent by Dashboard Studio to its preview's dock (a pop-up shown there) – only docks in the studio take it */
   studio?: boolean;
+  /** no dock at all while it is lent (a pop-up with bottom_menu: hidden) */
+  hidden?: boolean;
   items: { id: string; name: string }[];
   current(): string | undefined;
   pick(id: string): void;

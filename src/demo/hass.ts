@@ -317,6 +317,13 @@ async function callService(domain: string, service: string, data?: ServiceData, 
       case "set_datetime":
         put(id, String(d.datetime ?? d.time ?? d.date));
         break;
+      case "lock":
+        put(id, "locked");
+        break;
+      case "unlock":
+      case "open":
+        put(id, dom === "lock" ? "unlocked" : s.state);
+        break;
       case "start":
       case "start_mowing":
         put(id, dom === "vacuum" ? "cleaning" : "mowing");

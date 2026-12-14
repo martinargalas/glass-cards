@@ -149,12 +149,33 @@ icon_glass: frosted     # the round icons: a material of their own (default: a t
 <!-- options -->
 | Option | Type | What it does |
 | --- | --- | --- |
-| `entity` | string | Entity |
-| `place` | "between" \| "block" \| "overlay" | Placement |
+| `entity` | string | Messages from automations |
+| `place` | "between" \| "block" \| "overlay" \| "list" | Placement |
+| `overlay_position` | "top" \| "top-left" \| "top-right" \| "middle" \| "middle-left" \| "middle-right" \| "bottom" \| "bottom-left" \| "bottom-right" | overlay: where on its panel – top (default), middle or bottom, across it; -left / -right: narrower, at that side |
+| `badge` | "important" \| "all" \| "none" | a dock's button that opens the pop-up this card is in: what its badge counts – important messages (default), all, or none |
+| `badge_style` | "count" \| "dot" | the badge: the number (default) or a mark only |
 | `size` | number | Size (px) |
 | `alerts` | AlertConfig[] | Alerts |
 | `snooze` | number | Dismissed alert hidden for |
+| `categories` | CategoryConfig[] | list: the categories' names, icons and colours (the filters on top, a message's tint) |
+| `filters` | boolean | list: the filters on top (default on) |
+| `row_style` | "lines" \| "tiles" | list: its rows – lines between them (default) or each a glass tile of its own (row_glass / row_color) |
 
+#### Look
+
+Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
+
+| Option | Type | What it does |
+| --- | --- | --- |
+| `badge_glass` | material | the badge's material and colour (default: red) |
+| `badge_color` | string | Badge color |
+| `filter_glass` | material | list: the filters' material and colour |
+| `filter_color` | string | Colour of the filter (a tint of its material). |
+| `icon_tint` | "category" \| "level" \| "none" | list: the round icons' tint – by category and level (default), by level only, or none |
+| `row_glass` | material | Material of the row – see [Materials](../appearance.md#materials). |
+| `row_color` | string | Colour of the row (a tint of its material). |
+| `icon_glass` | material | list: the round icons' material (default: a circle tinted by the level or category) |
+| `icon_color` | string | Icon color |
 <!-- /options -->
 
 ---

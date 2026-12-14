@@ -79,6 +79,8 @@ accent: teal
 | `appearance` | "auto" \| "light" \| "dark" \| "sun" | Light / dark mode |
 | `wallpaper` | string | Wallpaper over the HA theme's; the night one in `dark: { wallpaper }`, switched with the appearance. |
 | `liquid` | map of number | Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). |
+| `round_button_size` | number | Every card's round button one size, px (default 40) – the player's play / pause round_button_primary_size (default 48) |
+| `round_button_primary_size` | number | Play / pause – The player's main button (px, default 48) |
 | `accent` | string | Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button, a thermostat's mode, the tiles without a colour of their own |
 | `accent_first` | boolean | the accent wins over the cards' own colours (default false: a card's own colour first) |
 | `preset` | Preset |  |
@@ -105,8 +107,6 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `control_glass` | GlassMode | Material of the items inside |
 | `fill_height` | boolean | Full height |
 | `time_tint` | boolean | Time-of-day tint |
-| `round_button_size` | number | Every card's round button one size, px (default `40`) – lights, thermostat, player, blinds, tiles, air quality, alarms. Smaller only where a card has no room for it |
-| `round_button_primary_size` | number | The player's play / pause, px (default `48`) – the one round button bigger than the rest |
 <!-- /options -->
 
 ---

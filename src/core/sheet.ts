@@ -6,6 +6,7 @@ import { LiquidController, PART_GL } from "./liquid";
 import { GLASS_DEFAULTS, wallpaperElement } from "./liquid-gl";
 import type { GlassMode } from "./types";
 import { tintRgb } from "./card-sidebar";
+import { coverPage } from "./under-pause";
 
 /**
  * A modal over the dashboard: on a phone a sheet from the bottom edge, on a tablet or a
@@ -1109,6 +1110,7 @@ export const anySheetOpen = () => [...openSheets].some((s) => s.isConnected);
 /** A pop-up open: the page under it doesn't scroll (nor shows its scroll bar), as with Bubble Card's. */
 let pageOverflow: string | undefined;
 function lockPage(on: boolean) {
+  coverPage(on);
   const root = document.documentElement;
   if (on && pageOverflow === undefined) {
     pageOverflow = root.style.overflow;

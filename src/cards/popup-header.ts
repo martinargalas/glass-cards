@@ -520,6 +520,10 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         flex: 1;
         min-width: 0;
       }
+      /* a drop-down (glass-tabs style: dropdown – a pop-up's rooms): its own width, at the end of the bar */
+      .mid > glass-tabs[look="dropdown"]:not(.act):not(.spacer) {
+        flex: none;
+      }
       /* a card inside (e.g. the alarm's buttons, aligned to the end): as far from the bar's end as the search field */
       .mid > :not(.act):not(.spacer):not(.search):last-child {
         margin-right: 10px;

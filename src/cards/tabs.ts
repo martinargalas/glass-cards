@@ -1,13 +1,14 @@
-import { css, html, nothing } from "lit";
+import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
-import { selectable } from "../core/styles";
+import { control, selectable } from "../core/styles";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { tabsSpec } from "../editor/specs";
-import { getSelected, onSelected, setDefault, setSelected } from "../core/select";
+import { getOptions, getSelected, onOptions, onSelected, setDefault, setSelected, type SelectOption } from "../core/select";
 import { haptic } from "../core/actions";
 import { materials, matTint, type Material } from "../core/materials";
+import { chipRow, chipStyles, revealPicked } from "../core/chips";
 
 /**
  * A segmented switch: picks one id in a group. Cards in a glass panel show for it with
@@ -22,15 +23,24 @@ import { materials, matTint, type Material } from "../core/materials";
  *     - { id: zones, name: Zóny, icon: mdi:map-marker-radius-outline }
  *   tabs_glass: home                 # the track; tab_glass: the current tab (core/materials), *_color tints them
  *   fonts: { tab: {…}, tab_on: {…} } # the text of a tab / the current one (core/typography); icons: the same for icons
+ *   style: chips                     # a row of filter chips instead (the alerts' filters): the picked one in the accent
+ *   style: dropdown                  # one chip with the picked name and an arrow: the list opens under it (many rooms)
+ *
+ * Without `tabs` it shows what the group's own card offers: a glass-devices' categories (group: devices) or
+ * rooms (devices_room) – e.g. in a pop-up's header, the devices card below with `filters: outside`.
  */
 interface TabsConfig extends BaseCardConfig {
   group: string;
   default?: string;
-  tabs: { id: string; name?: string; icon?: string }[];
+  /** the tabs – left out: what the group's card offers (a glass-devices' categories) */
+  tabs?: { id: string; name?: string; icon?: string }[];
   tabs_glass?: Material;
   tabs_color?: string;
   tab_glass?: Material;
   tab_color?: string;
+  /** segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent;
+   *  dropdown: one chip with the picked name – a tap opens the list */
+  style?: "segmented" | "chips" | "dropdown";
 }
 
 const has = (v?: string) => !!v && v !== "none";
@@ -43,8 +53,12 @@ function part(m: Material | undefined, color: string | undefined, def: Material)
 class GlassTabs extends GlassElement<TabsConfig> {
   /** no tile of its own: with `glass` set, it gets one (liquid glass included) */
   static override wrapTile = true;
-  static override properties = { ...GlassElement.properties, _cur: { state: true } };
+  static override properties = { ...GlassElement.properties, _cur: { state: true }, _offered: { state: true }, _open: { state: true } };
+  /** dropdown: the list open, and where (under its chip, on the screen: drawn in the top layer, over any clipping glass) */
+  declare _open?: { top: number; right: number };
   declare _cur?: string;
+  declare _offered?: SelectOption[];
+  private _unoffer?: () => void;
   private _unsub?: () => void;
 
   static getConfigElement() {
@@ -57,7 +71,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
 
   protected override validateConfig(c: TabsConfig) {
     if (!c.group) throw new Error("`group` is required");
-    if (!Array.isArray(c.tabs)) throw new Error("`tabs` must be a list");
+    if (c.tabs !== undefined && !Array.isArray(c.tabs)) throw new Error("`tabs` must be a list");
     return c;
   }
 
@@ -72,21 +86,85 @@ class GlassTabs extends GlassElement<TabsConfig> {
     if (c.default) setDefault(c.group, c.default);
     this._cur = getSelected(c.group);
     this._unsub = onSelected(c.group, (id) => (this._cur = id));
+    this._offered = getOptions(c.group);
+    this._unoffer = onOptions(c.group, (list) => (this._offered = list));
+  }
+
+  private _outside = (e: Event) => {
+    if (!e.composedPath().includes(this)) this._toggle(false);
+  };
+
+  private _toggle(open: boolean) {
+    const btn = this.renderRoot.querySelector<HTMLElement>(".drop-btn");
+    if (open && btn) {
+      const r = btn.getBoundingClientRect();
+      this._open = { top: r.bottom + 8, right: window.innerWidth - r.right };
+      document.addEventListener("pointerdown", this._outside, true);
+    } else {
+      this._open = undefined;
+      document.removeEventListener("pointerdown", this._outside, true);
+    }
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._toggle(false);
     this._unsub?.();
+    this._unoffer?.();
+  }
+
+  protected override updated(changed: PropertyValues) {
+    super.updated(changed);
+    const style = this._config?.style ?? "segmented";
+    if (this.getAttribute("look") !== style) this.setAttribute("look", style);
+    if (style === "chips") revealPicked(this.renderRoot);
+    // the list in the top layer: over the header's glass, which clips what leaves it
+    const menu = this.renderRoot.querySelector<HTMLElement & { showPopover?: () => void }>(".menu");
+    if (menu?.showPopover && !menu.matches(":popover-open")) menu.showPopover();
   }
 
   protected override render() {
     const c = this._config;
     if (!c) return nothing;
-    const v = this._cur ?? c.default ?? c.tabs[0]?.id;
+    const tabs = c.tabs ?? this._offered ?? [];
+    const v = this._cur ?? c.default ?? tabs[0]?.id;
+    if (c.style === "dropdown") {
+      const picked = tabs.find((t) => t.id === v) ?? tabs[0];
+      // the period bar's drop-down: a pill of dark liquid glass (tab_glass: a material of its own)
+      const own = part(c.tab_glass, c.tab_color, "dark");
+      const open = this._open;
+      return html`<button
+          class="drop drop-btn ${own.cls} ${open ? "open" : ""}"
+          style=${own.style}
+          aria-haspopup="listbox"
+          aria-expanded=${open ? "true" : "false"}
+          @click=${() => (haptic("selection"), this._toggle(!open))}
+        >
+          <span>${picked?.name ?? ""}</span><ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
+        </button>
+        ${open
+          ? html`<div class="menu" role="listbox" popover="manual" style="top:${open.top}px;right:${open.right}px">
+              ${tabs.map(
+                (t) => html`<button
+                  role="option"
+                  aria-selected=${t.id === v ? "true" : "false"}
+                  class=${t.id === v ? "cur" : ""}
+                  @click=${() => (haptic("selection"), setSelected(c.group, t.id), this._toggle(false))}
+                >
+                  <span>${t.name ?? t.id}</span>${t.id === v ? html`<ha-icon icon="mdi:check"></ha-icon>` : nothing}
+                </button>`,
+              )}
+            </div>`
+          : nothing}`;
+    }
+    if (c.style === "chips") {
+      const chip = has(c.tab_color) || c.tab_glass ? part(c.tab_glass, c.tab_color, "dark") : { cls: "control glass", style: "" };
+      return chipRow(tabs, v, (id) => setSelected(c.group, id), chip);
+    }
     const track = part(c.tabs_glass, c.tabs_color, "home");
     const cur = part(c.tab_glass, c.tab_color, "dark");
     return html`<div class="tabs ${track.cls}" style=${track.style}>
-      ${c.tabs.map(
+      ${tabs.map(
         (t) => html`<button
           class="tab ${t.id === v ? `on ${cur.cls}` : ""}"
           style=${t.id === v ? cur.style : ""}
@@ -105,9 +183,120 @@ class GlassTabs extends GlassElement<TabsConfig> {
   static override styles = [
     GlassElement.styles,
     selectable,
+    control,
+    chipStyles,
     css`
       :host {
         display: block;
+      }
+      /* in a row (a pop-up's header): chips give way and scroll, the dropdown keeps its size */
+      :host([look="chips"]) {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      :host([look="dropdown"]) {
+        flex: none;
+        margin-left: 8px;
+      }
+      /* the period bar's drop-down: dark liquid glass, like the thermostat's − / + */
+      .drop {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: var(--glass-period-btn, 40px);
+        max-width: 220px;
+        padding: 0 8px 0 14px;
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease;
+      }
+      .drop:active {
+        transform: scale(0.94);
+      }
+      .drop:not(.mat) {
+        color: var(--glass-home-side-text, #fff);
+        background: var(--glass-control-bg);
+        box-shadow: var(--glass-control-shadow);
+        -webkit-backdrop-filter: var(--glass-control-backdrop, none);
+        backdrop-filter: var(--glass-control-backdrop, none);
+      }
+      .drop span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .drop .chev {
+        flex: none;
+        display: flex;
+        --mdc-icon-size: 20px;
+        transition: transform 0.25s ease;
+      }
+      .drop.open .chev {
+        transform: rotate(180deg);
+      }
+      /* the list: the status bar's drop-down, in the top layer under its chip */
+      .menu {
+        position: fixed;
+        inset: auto;
+        margin: 0;
+        min-width: 200px;
+        max-height: min(60vh, 440px);
+        overflow-y: auto;
+        padding: 6px;
+        border-radius: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        color: var(--glass-home-text, #1c1c1e);
+        background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.86)), var(--glass-home-surface, rgba(246, 246, 248, 0.86))));
+        border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35));
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        -webkit-backdrop-filter: blur(calc(24px * var(--glass-blur-scale, 1))) saturate(160%);
+        backdrop-filter: blur(calc(24px * var(--glass-blur-scale, 1))) saturate(160%);
+        z-index: 1000;
+        animation: tb-in 0.18s ease-out;
+        transform-origin: top right;
+      }
+      @keyframes tb-in {
+        from {
+          opacity: 0;
+          transform: scale(0.94) translateY(-4px);
+        }
+      }
+      .menu button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 16px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .menu button:hover {
+        background: var(--glass-home-control, rgba(118, 118, 128, 0.12));
+      }
+      .menu button.cur {
+        font-weight: 600;
+        color: var(--glass-color-blue, #0a84ff);
+      }
+      .menu ha-icon {
+        --mdc-icon-size: 18px;
       }
       /* a segmented control – the current one in the dark glass of the other controls */
       .tabs {

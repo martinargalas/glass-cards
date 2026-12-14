@@ -12,7 +12,7 @@ import { lendDock, returnDock } from "../core/dock-lend";
 import { popupMenu, type MenuKind } from "../core/popup-menu";
 export { popupMenu };
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind, type PeriodSource } from "../core/period";
-import { onSelected } from "../core/select";
+import { getOptions, getSelected, onOptions, onSelected, setSelected } from "../core/select";
 import { language } from "../core/settings";
 import { reducedMotion } from "../core/motion";
 import { setPageHashes } from "../core/popup-hashes";
@@ -104,6 +104,8 @@ interface PopupConfig extends BaseCardConfig {
   menu_popups?: { name: string; hash: string }[];
   /** bottom_menu: buttons – its own choices in the dock (the cameras to show): each a tap action, lit while `active` holds */
   menu_buttons?: MenuButton[];
+  /** bottom_menu: select – the select group whose choices the dock shows, as its card offers them (a glass-devices' rooms: devices_room) */
+  menu_group?: string;
   /** the older form of the bottom menu: `{ group, periods }` or `{ pages: [{ name, hash }] }` – still read */
   dock?: PeriodSource & { periods?: PeriodKind[]; pages?: { name: string; hash: string }[] };
   /** its pages in one window: `cards` on top of each, the page's own below – the dock at the bottom switches them (no `dock` needed) */
@@ -365,6 +367,36 @@ class GlassPopup extends GlassElement<PopupConfig> {
           return () => (this._pageCb = undefined);
         },
       });
+      return;
+    }
+    // no dock while it is open
+    if (m.kind === "hidden") {
+      lendDock({ owner: this, hidden: true, items: [], current: () => undefined, pick: () => {}, subscribe: () => () => {} });
+      return;
+    }
+    // a group's choices as its card offers them (a glass-devices' rooms): lent anew when they change
+    if (m.kind === "select") {
+      const g = m.group;
+      const lend = () => {
+        if (!this._sheet) return;
+        const items = (getOptions(g) ?? []).map((o) => ({ id: o.id, name: o.name ?? o.id }));
+        lendDock({
+          owner: this,
+          hidden: items.length < 2,
+          items,
+          current: () => {
+            const cur = getSelected(g);
+            return items.some((x) => x.id === cur) ? cur : items[0]?.id;
+          },
+          pick: (id) => setSelected(g, id),
+          subscribe: (cb) => {
+            const a = onSelected(g, cb);
+            const b = onOptions(g, () => lend());
+            return () => (a(), b());
+          },
+        });
+      };
+      lend();
       return;
     }
     // other pop-ups: each a pop-up of its own, the dock opens the other (its #hash), this one lit
