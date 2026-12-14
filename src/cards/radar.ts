@@ -8,6 +8,7 @@ import { radarSpec } from "../editor/specs";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { canvasChanged } from "../core/liquid-gl";
+import { drawFiltered } from "../core/canvas-filter";
 import { hour12, isDark, language } from "../core/settings";
 import { cssColor } from "../core/colors";
 import { materials, matTint, type Material } from "../core/materials";
@@ -133,9 +134,7 @@ function recolorForecast(url: string): Promise<string> {
       cv.height = img.naturalHeight;
       const ctx = cv.getContext("2d", { willReadFrequently: true })!;
       // the model grid is coarse: soften its blocks a little
-      ctx.filter = `blur(${Math.max(1, Math.round(cv.width / 320))}px)`;
-      ctx.drawImage(img, 0, 0);
-      ctx.filter = "none";
+      drawFiltered(ctx, img, 0, 0, cv.width, cv.height, `blur(${Math.max(1, Math.round(cv.width / 320))}px)`);
       const data = ctx.getImageData(0, 0, cv.width, cv.height);
       const px = data.data;
       for (let i = 0; i < px.length; i += 4) {
@@ -257,9 +256,7 @@ function shadeClouds(url: string, light: boolean): Promise<string> {
       cv.height = img.naturalHeight;
       const ctx = cv.getContext("2d", { willReadFrequently: true })!;
       // soften first: rounded cloud shapes (as on Windy) instead of satellite pixels
-      ctx.filter = `blur(${Math.max(2, Math.round(cv.width / 140))}px)`;
-      ctx.drawImage(img, 0, 0);
-      ctx.filter = "none";
+      drawFiltered(ctx, img, 0, 0, cv.width, cv.height, `blur(${Math.max(2, Math.round(cv.width / 140))}px)`);
       const data = ctx.getImageData(0, 0, cv.width, cv.height);
       const px = data.data;
       // brightness histogram → clear ground (10th percentile) and the coldest tops (99.5th)

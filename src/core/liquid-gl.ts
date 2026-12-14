@@ -1,4 +1,5 @@
 import { RANGE, type GlassShape } from "./glass-text";
+import { drawFiltered } from "./canvas-filter";
 /**
  * WebGL liquid glass.
  *
@@ -561,8 +562,7 @@ function thumbOf(img: HTMLImageElement, filter?: string): Uint8ClampedArray {
     const t = document.createElement("canvas");
     t.width = t.height = 48;
     const ctx = t.getContext("2d", { willReadFrequently: true })!;
-    if (filter) ctx.filter = filter;
-    ctx.drawImage(img, 0, 0, 48, 48);
+    drawFiltered(ctx, img, 0, 0, 48, 48, filter);
     d = ctx.getImageData(0, 0, 48, 48).data;
     thumbs.set(key, d);
   }
@@ -608,10 +608,10 @@ export function blurredBackdrop(el: Element, done: () => void): { url: string; r
         c.width = w;
         c.height = h;
         const ctx = c.getContext("2d")!;
-        ctx.filter = `${bd.filter ?? ""} blur(${Math.round((w / Math.max(1, bd.rect.w)) * 30)}px) saturate(120%)`.trim();
+        const f = `${bd.filter ?? ""} blur(${Math.round((w / Math.max(1, bd.rect.w)) * 30)}px) saturate(120%)`.trim();
         // drawn a little larger, so the blur does not fade out at the edges
         const m = w * 0.04;
-        ctx.drawImage(img, -m, -m * (h / w), w + 2 * m, h + 2 * m * (h / w));
+        drawFiltered(ctx, img, -m, -m * (h / w), w + 2 * m, h + 2 * m * (h / w), f);
         c.toBlob((b) => {
           if (!b) return;
           blurredPics.set(key, URL.createObjectURL(b));
@@ -690,8 +690,7 @@ class Renderer {
       c.height = h;
       const ctx = c.getContext("2d")!;
       const f = [blurPx > 0.3 ? `blur(${blurPx}px)` : "", filter ?? ""].join(" ").trim();
-      if (f) ctx.filter = f;
-      ctx.drawImage(img, 0, 0, w, h);
+      drawFiltered(ctx, img, 0, 0, w, h, f);
       const tex = gl.createTexture()!;
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);

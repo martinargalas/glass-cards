@@ -10,6 +10,7 @@
  *   liquid.refresh();
  */
 import { canvasChanged } from "./liquid-gl";
+import { drawFiltered } from "./canvas-filter";
 
 export class UnderCanvas {
   readonly canvas: HTMLCanvasElement;
@@ -60,9 +61,7 @@ export class UnderCanvas {
       try {
         // as it shows (greyscale while its device is off…)
         const f = getComputedStyle(img).filter;
-        g.filter = f && f !== "none" ? f : "none";
-        g.drawImage(img, (r.left - box.left) * k, (r.top - box.top) * k, r.width * k, r.height * k);
-        g.filter = "none";
+        drawFiltered(g, img, (r.left - box.left) * k, (r.top - box.top) * k, r.width * k, r.height * k, f);
       } catch {
         /* another origin: the colour alone */
       }

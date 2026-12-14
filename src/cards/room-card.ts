@@ -12,6 +12,7 @@ import { animations, animationOf, control, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind, type ActionTarget } from "../core/actions";
 import { LiquidController } from "../core/liquid";
 import { assetUrl, wallpaperElement } from "../core/liquid-gl";
+import { drawFiltered } from "../core/canvas-filter";
 import { previewNight, settings } from "../core/settings";
 import { washerEntities } from "../core/washer";
 import { DEFAULT_COLOR, autoAnimation, isActive, washerOf, type RoomEntityConfig } from "../core/entity-button";
@@ -138,16 +139,19 @@ export function photoMask(w: number, h: number, r: number, fade: number): string
   const c = document.createElement("canvas");
   c.width = Math.max(1, Math.round(w * k));
   c.height = Math.max(1, Math.round(h * k));
-  const ctx = c.getContext("2d")!;
-  ctx.scale(k, k);
   // a rounded rect inset by half the fade, blurred by about a third of it: alpha
   // ≈ 0 on the outline, ≈ 1 at `fade` px inside, corners concentric with the tile
+  const s = document.createElement("canvas");
+  s.width = c.width;
+  s.height = c.height;
+  const sg = s.getContext("2d")!;
+  sg.scale(k, k);
   const inset = fade / 2;
-  ctx.filter = `blur(${(fade / 3) * k}px)`;
-  ctx.fillStyle = "#000";
-  ctx.beginPath();
-  ctx.roundRect(inset, inset, w - 2 * inset, h - 2 * inset, Math.max(0, r - inset));
-  ctx.fill();
+  sg.fillStyle = "#000";
+  sg.beginPath();
+  sg.roundRect(inset, inset, w - 2 * inset, h - 2 * inset, Math.max(0, r - inset));
+  sg.fill();
+  drawFiltered(c.getContext("2d")!, s, 0, 0, c.width, c.height, `blur(${(fade / 3) * k}px)`);
   const url = c.toDataURL("image/png");
   photoMasks.set(key, url);
   return url;
