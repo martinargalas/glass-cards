@@ -7,12 +7,17 @@ Glass Cards need Home Assistant **2025.1 or newer** and a browser from the last 
 
 Glass Cards aren't listed in the Marketplace yet – you add them from their GitHub page, once:
 
-1. In Home Assistant open **Settings → Marketplace**.
-2. Click the **link icon** in the top right (**Add from a GitHub link**).
-3. Paste `https://github.com/martinargalas/glass-cards` and click **Add**.
-4. Open **Glass Cards** and click **Download**. Reload the browser (or the app) when asked.
+1. In Home Assistant open **Settings → Marketplace**. The first time, it asks you to agree to
+   its terms (**I understand the risks and agree → Continue**).
+2. Click **Add from link** in the top right (**Add from a GitHub link**).
+3. Paste `https://github.com/martinargalas/glass-cards` and click **Add**. Adding a link needs
+   GitHub connected once: Home Assistant shows a code, you enter it on
+   [github.com/login/device](https://github.com/login/device) and it carries on by itself.
+4. **Glass Cards** appears under **New** – open it and click **Install**, then **Install** again
+   to confirm. Reload the browser (or the app) when asked.
 
-The Marketplace adds the resource for you, and updates arrive the same way.
+The Marketplace adds the resource for you. Updates show up in **Settings** like any other
+update – click it, read what's new and click **Update**, then reload the browser.
 
 > **An older Home Assistant with HACS?** The same in HACS: **⋮ → Custom repositories**,
 > repository `https://github.com/martinargalas/glass-cards`, type **Dashboard**, then

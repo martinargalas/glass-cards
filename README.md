@@ -12,11 +12,13 @@
 
 **[Website and live demo](https://glass.argalas.org) · [Documentation](docs/README.md)**
 
-![Glass Cards on a tablet](docs/images/tablet-day.webp)
+![Glass Cards on a tablet – the rooms dashboard](docs/images/tablet-rooms.webp)
 
-| Pop-ups over the dashboard | Dashboard Studio |
+| All the rooms on one page | Pop-ups over the dashboard |
 | --- | --- |
-| ![](docs/images/popup-energy.webp) | ![](docs/images/studio.webp) |
+| ![](docs/images/tablet-day.webp) | ![](docs/images/popup-energy.webp) |
+| **Dashboard Studio** | **By night** |
+| ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
 
 Glass Cards is a set of 31 cards and a full-screen dashboard for Home Assistant, in a liquid
 glass look: panels that really refract the wallpaper, soft tiles, a dark sidebar like the Home
@@ -29,7 +31,7 @@ app – or, for older tablets, the same look at almost no cost.
 - **Day and night** – its own wallpaper and look after sunset, per card if you want.
 - **Fast on wall tablets** – only panels blur; five looks from *liquid* to *solid*.
 - **A demo home inside** – one click adds a dashboard of a made-up home to try everything on,
-  without touching your devices.
+  without touching your devices: one room at a time with a dock, or all the rooms on one page.
 
 ## The cards
 
@@ -48,9 +50,9 @@ app – or, for older tablets, the same look at almost no cost.
 
 ## Install
 
-**Marketplace:** Settings → Marketplace → the link icon (*Add from a GitHub link*) →
-`https://github.com/martinargalas/glass-cards` → *Add* → **Glass Cards** → *Download* → reload
-the browser. (An older Home Assistant with HACS: ⋮ → *Custom repositories*, type *Dashboard*.)
+**Marketplace:** Settings → Marketplace → *Add from link* →
+`https://github.com/martinargalas/glass-cards` → *Add* (the first time it asks to connect GitHub)
+→ **Glass Cards** → *Install* → reload the browser. (An older Home Assistant with HACS: ⋮ → *Custom repositories*, type *Dashboard*.)
 
 **By hand:** copy the `dist` folder of the [latest release](https://github.com/martinargalas/glass-cards/releases/latest) into `config/www/glass-cards/` and add
 the resource `/local/glass-cards/glass-cards.js` (JavaScript module).
