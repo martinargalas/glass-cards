@@ -13,12 +13,14 @@
 **[Website and live demo](https://glass.argalas.org) · [Documentation](docs/README.md)**
 
 ![Glass Cards on a tablet – the rooms dashboard](docs/images/tablet-rooms.webp)
+<p align="center"><sub>One room at a time – the dock at the side opens the pop-ups, the one at the bottom picks the room</sub></p>
 
-| All the rooms on one page | Pop-ups over the dashboard |
-| --- | --- |
-| ![](docs/images/tablet-day.webp) | ![](docs/images/popup-energy.webp) |
-| **Dashboard Studio** | **By night** |
-| ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
+![Glass Cards on a tablet – all the rooms on one page](docs/images/tablet-day.webp)
+<p align="center"><sub>The original dashboard – all the rooms on one page</sub></p>
+
+| Pop-ups over the dashboard | Dashboard Studio | By night |
+| --- | --- | --- |
+| ![](docs/images/popup-energy.webp) | ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
 
 Glass Cards is a set of 31 cards and a full-screen dashboard for Home Assistant, in a liquid
 glass look: panels that really refract the wallpaper, soft tiles, a dark sidebar like the Home
