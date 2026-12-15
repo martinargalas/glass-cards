@@ -185,11 +185,9 @@ views:
                     view: tile
                     kind: speaker
                     button: play_pause
-                    sidebar: lists
-                    selects:
-                      - entity: media_player.living_room_speaker
-                        name: Source
-                        icon: mdi:import
+                    panel:
+                      type: custom:glass-media
+                      entity: media_player.living_room_speaker
                   - type: custom:glass-appliance
                     entity: fan.air_purifier
                     name: Air purifier
@@ -366,6 +364,10 @@ views:
                       span: 4
                   - type: custom:glass-tile
                     entity: media_player.bedroom_display
+                    tap_opens: panel
+                    panel:
+                      type: custom:glass-media
+                      entity: media_player.bedroom_display
                     name: Tablet
                     size: large
                     image: glass:demo/device-nest-hub-max-store.webp
@@ -517,6 +519,10 @@ views:
                       row_span: 2
                   - type: custom:glass-tile
                     entity: media_player.bedroom_tv
+                    tap_opens: panel
+                    panel:
+                      type: custom:glass-media
+                      entity: media_player.bedroom_tv
                     name: TV
                     size: large
                     image: https://images.unsplash.com/photo-1721742602789-03cdd4fe42bd?w=1100&q=80&auto=format
