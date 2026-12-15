@@ -5,7 +5,7 @@ the device's other switches, its readings, graphs, a program to pick, or whole c
 opens its brightness, colour and scenes. A coffee machine opens its boilers and shot counter. The
 *Air quality* card opens every pollutant.
 
-![A tile's sidebar: a switch, a reading and a graph](images/device-panel/panel.webp)
+![The office with the Mac mini's sidebar open: its readings and graphs from the right](images/sidebar/office.webp)
 
 It behaves like a [panel](cards/panel.md) with exactly one column. Its parts sit one under another, and
 its look has the same three levels of glass a panel has. On a phone it comes up from the bottom by

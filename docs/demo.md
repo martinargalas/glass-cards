@@ -17,7 +17,7 @@ The same made-up home comes laid out two ways – pick one, or add both:
 
 | | **Glass demo** (classic) | **Glass demo – rooms** |
 | --- | --- | --- |
-| | ![The classic demo](images/tablet-day.webp) | ![The rooms demo](images/rooms/climate.webp) |
+| | ![The classic demo](images/tablet-day.webp) | ![The rooms demo](images/tablet-rooms.webp) |
 | Pop-ups open from | a dock at the bottom | a dock at the side: Energy, Alerts, Devices, Climate, Security |
 | Rooms | room cards on the page | the dock at the bottom picks the room; the page shows its devices |
 | Pages | one | three: Home, Number (big figures), Climate |
