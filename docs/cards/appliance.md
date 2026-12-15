@@ -142,7 +142,7 @@ select: vacuum
 | `home_connect` | string | a Home Connect appliance (a Bosch / Siemens / Neff dishwasher or coffee machine): the prefix its entities share or any of them – the rest is found; its panel: custom:glass-program-panel |
 | `la_marzocco` | string | a La Marzocco espresso machine (Linea Mini / Micra, GS3): its power switch or the prefix its entities share – its panel: custom:glass-espresso-panel |
 | `shot_time` | number | la_marzocco: the shot's target in seconds – the bar (or the ring) full (default 30) |
-| `sidebar` | "lists" | lists: the sidebar is exactly its lists (pills, switches, numbers…) – Glass Studio lays them out from the kind's template, each row filled from the device's entities; left out: the kind's own sidebar |
+| `sidebar` | "lists" | lists: the sidebar is exactly its lists (pills, switches, numbers…) – Dashboard Studio lays them out from the kind's template, each row filled from the device's entities; left out: the kind's own sidebar |
 | `programs` | { name?: string; icon?: string; home_connect: string }[] | sidebar: lists – a Home Connect appliance's programs, their options and start, on top (`home_connect`: any of its entities) |
 | `select_group` | string | Group |
 | `picked_first` | boolean | its `select` is the group's pick until one is tapped |

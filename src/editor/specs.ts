@@ -2564,7 +2564,7 @@ export const popupSpec: EditorSpec = {
       title: "Pages",
       secondary: c.pages?.length ? (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ") : "Optional",
       schema: [
-        { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Glass Studio, pick the page to edit in the preview's dock." },
+        { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Dashboard Studio, pick the page to edit in the preview's dock." },
         { custom: "list", list: "pages" },
       ],
     },

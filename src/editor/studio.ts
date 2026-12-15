@@ -5362,7 +5362,7 @@ export class GlassStudio extends LitElement {
       ? html`<div class="notice demo">
           <ha-icon .icon=${"mdi:hand-wave-outline"}></ha-icon>
           <span
-            >${t("Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
+            >${t("Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
               >${t("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >

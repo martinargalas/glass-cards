@@ -117,7 +117,7 @@ interface ApplianceConfig extends BaseCardConfig, ApplianceItem, Omit<MachineCon
   la_marzocco?: string;
   /** la_marzocco: the shot's target in seconds – the bar (or the ring) full (default 30) */
   shot_time?: number;
-  /** lists: the sidebar is exactly its lists (pills, switches, numbers…) – Glass Studio lays them out from the kind's template, each row filled from the device's entities; left out: the kind's own sidebar */
+  /** lists: the sidebar is exactly its lists (pills, switches, numbers…) – Dashboard Studio lays them out from the kind's template, each row filled from the device's entities; left out: the kind's own sidebar */
   sidebar?: "lists";
   /** sidebar: lists – a Home Connect appliance's programs, their options and start, on top (`home_connect`: any of its entities) */
   programs?: { name?: string; icon?: string; home_connect: string }[];

@@ -394,7 +394,7 @@ export async function offerStarter() {
     "",
     `**[${tr("Install the demo dashboard")} →](${here}?${INSTALL})**`,
     "",
-    `[${tr("Open Glass Studio")}](${here}?glass-studio)`,
+    `[${tr("Open Dashboard Studio")}](${here}?glass-studio)`,
   ].join("\n");
   await (hass as any).callService?.("persistent_notification", "create", { notification_id: NOTE, title: tr("Glass Cards are installed"), message }).catch(() => undefined);
   await hass.callWS({ type: "frontend/set_user_data", key: SEEN, value: { notified: new Date().toISOString() } }).catch(() => undefined);

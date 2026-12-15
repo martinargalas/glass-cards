@@ -3785,7 +3785,7 @@ const kk = {
   "Tap a block to change it – hold to paint with the mode at the top": "Ťukni na blok a uprav ho – podržením maluješ režimem nahoře",
   "Tap a block to change it": "Ťukni na blok a uprav ho",
   "Blocks' material": "Materiál bloků",
-  "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Glass Studio, pick the page to edit in the preview's dock.": "Stránky v jednom okně, každá se svými kartami – přepíná je dock dole. V Glass Studiu stránku k úpravě vyberete v docku náhledu.",
+  "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Dashboard Studio, pick the page to edit in the preview's dock.": "Stránky v jednom okně, každá se svými kartami – přepíná je dock dole. V Dashboard Studiu stránku k úpravě vyberete v docku náhledu.",
   "Bottom menu": "Spodní menu",
   "While it is open, the dock at the bottom of the dashboard shows these instead of its rooms – within thumb's reach. They come back when it closes.": "Když je otevřený, dock dole na dashboardu ukazuje místo místností tohle – na dosah palce. Po zavření se místnosti vrátí.",
   "Nothing of its own (the dock as it is)": "Nic vlastního (dock zůstane, jak je)",
@@ -4004,10 +4004,10 @@ const kk = {
   "Open it": "Otevřít",
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Chcete vidět, co umí? Demo domácnost ukazuje všechny karty na vymyšlené domácnosti – nic z ní se nedostane k vašim zařízením.",
   "Install the demo dashboard": "Nainstalovat demo dashboard",
-  "Open Glass Studio": "Otevřít Glass Studio",
+  "Open Dashboard Studio": "Otevřít Dashboard Studio",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "navrhujte vlastní dashboardy; otevřete ho kdykoli přidáním ?glass-studio na konec adresy dashboardu.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Pokud chcete vidět, co umí, je tu demo dashboard, kde je vyzkoušíte na smyšlených entitách a zařízeních.",
-  "Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Vítejte v Glass Studiu – kompletním editoru dashboardů. Vytvářejte a upravujte dashboardy bez znalosti YAML.",
+  "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Vítejte v Dashboard Studiu – kompletním editoru dashboardů. Vytvářejte a upravujte dashboardy bez znalosti YAML.",
   "Guides, training and videos are on the Glass Cards website.": "Návody, školení a videa najdete na webu Glass Cards.",
   "Learn more": "Zjistit víc",
   "The demo by room": "Demo po místnostech",
@@ -7447,7 +7447,7 @@ const kk = {
   "Tap a block to change it – hold to paint with the mode at the top": "Tippe auf einen Block, um ihn zu ändern – halten zum Malen mit dem Modus oben",
   "Tap a block to change it": "Tippe auf einen Block, um ihn zu ändern",
   "Blocks' material": "Material der Blöcke",
-  "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Glass Studio, pick the page to edit in the preview's dock.": "Seiten in einem Fenster, jede mit eigenen Karten – das Dock unten wechselt sie. In Glass Studio wählen Sie die Seite zum Bearbeiten im Dock der Vorschau.",
+  "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Dashboard Studio, pick the page to edit in the preview's dock.": "Seiten in einem Fenster, jede mit eigenen Karten – das Dock unten wechselt sie. In Dashboard Studio wählen Sie die Seite zum Bearbeiten im Dock der Vorschau.",
   "Bottom menu": "Unteres Menü",
   "While it is open, the dock at the bottom of the dashboard shows these instead of its rooms – within thumb's reach. They come back when it closes.": "Solange es offen ist, zeigt das Dock unten im Dashboard dies statt der Räume – in Daumenreichweite. Beim Schließen kommen die Räume zurück.",
   "Nothing of its own (the dock as it is)": "Nichts Eigenes (das Dock bleibt, wie es ist)",
@@ -7666,10 +7666,10 @@ const kk = {
   "Open it": "Öffnen",
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Möchten Sie sehen, was sie können? Das Demo-Zuhause zeigt alle Karten in einem ausgedachten Zuhause – nichts davon erreicht Ihre Geräte.",
   "Install the demo dashboard": "Demo-Dashboard installieren",
-  "Open Glass Studio": "Glass Studio öffnen",
+  "Open Dashboard Studio": "Dashboard Studio öffnen",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "gestalten Sie eigene Dashboards; jederzeit mit ?glass-studio am Ende der Adresse eines Dashboards.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Wenn Sie sehen möchten, was sie können: Es gibt ein Demo-Dashboard, auf dem Sie sie mit erfundenen Entitäten und Geräten ausprobieren.",
-  "Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Willkommen im Glass Studio – einem vollständigen Dashboard-Editor. Erstellen und bearbeiten Sie Dashboards ohne YAML-Kenntnisse.",
+  "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Willkommen im Dashboard Studio – einem vollständigen Dashboard-Editor. Erstellen und bearbeiten Sie Dashboards ohne YAML-Kenntnisse.",
   "Guides, training and videos are on the Glass Cards website.": "Anleitungen, Schulungen und Videos finden Sie auf der Glass-Cards-Website.",
   "Learn more": "Mehr erfahren",
   "The demo by room": "Die Demo nach Räumen",
@@ -27709,7 +27709,7 @@ const n9 = {
       title: "Pages",
       secondary: s.pages?.length ? s.pages.map((e) => e.name ?? "").join(" · ") : "Optional",
       schema: [
-        { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Glass Studio, pick the page to edit in the preview's dock." },
+        { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Dashboard Studio, pick the page to edit in the preview's dock." },
         { custom: "list", list: "pages" }
       ]
     },
@@ -70499,7 +70499,7 @@ async function E3() {
     "",
     `**[${v("Install the demo dashboard")} →](${e}?${L3})**`,
     "",
-    `[${v("Open Glass Studio")}](${e}?glass-studio)`
+    `[${v("Open Dashboard Studio")}](${e}?glass-studio)`
   ].join(`
 `);
   await s.callService?.("persistent_notification", "create", { notification_id: Ju, title: v("Glass Cards are installed"), message: t }).catch(() => {
@@ -73855,7 +73855,7 @@ const Sc = class Sc extends Qe {
         </div>` : _, l = this._welcome ? u`<div class="notice demo">
           <ha-icon .icon=${"mdi:hand-wave-outline"}></ha-icon>
           <span
-            >${k("Welcome to Glass Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
+            >${k("Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
               >${k("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >
