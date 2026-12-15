@@ -34,7 +34,7 @@ const NEWS: { version: string; items: { name: string; text: string; doc?: string
     ],
   },
   {
-    version: "1.11.12",
+    version: "1.12.1",
     items: [
       {
         name: "The demo by room",

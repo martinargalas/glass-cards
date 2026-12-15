@@ -76130,7 +76130,7 @@ const a_ = "glass-cards-version", i_ = "https://glass.argalas.org/docs/cards/", 
     ]
   },
   {
-    version: "1.11.12",
+    version: "1.12.1",
     items: [
       {
         name: "The demo by room",
@@ -76230,7 +76230,7 @@ function W3(s, e, t) {
   };
   i.querySelector(".close").addEventListener("click", o), i.querySelector(".ok").addEventListener("click", o), i.querySelectorAll("a.item").forEach((n) => n.addEventListener("click", () => n.getAttribute("href")?.includes("glass-demo=install") ? o() : void t())), document.body.appendChild(a);
 }
-const tm = "1.11.11", s_ = {
+const tm = "1.12.1", s_ = {
   version: tm,
   GlassElement: J,
   lit: { LitElement: Qe, html: u, css: se, svg: V, nothing: _ },
