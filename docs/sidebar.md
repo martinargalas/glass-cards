@@ -21,7 +21,7 @@ default.
 - [Footer, and buttons that close or open a sidebar](#footer-and-buttons-that-close-or-open-a-sidebar)
 - [Opening and closing it from elsewhere](#opening-and-closing-it-from-elsewhere)
 - [Appliance and tile: the same with `panel_`](#appliance-and-tile-the-same-with-panel_)
-- [In Glass Studio](#in-glass-studio)
+- [In Dashboard Studio](#in-dashboard-studio)
 - [Examples](#examples)
 - [All options](#all-options)
 
@@ -32,6 +32,7 @@ default.
 | [Appliance](cards/appliance.md) | A sidebar laid out from a template for its kind (coffee machine, dishwasher, computer…), or a card of its own (a robot's [room map](cards/room-map.md)). |
 | [Tile](cards/tile.md) | A light's brightness, colour and scenes, or a card of its own (`panel`). |
 | [Air quality](cards/air-quality.md) | Every sensor of the air. |
+| [Schedule](cards/schedule.md) | Its settings: the schedules, the temperatures, how it heats. |
 | [Lights](cards/light.md) | The light's settings. |
 | [Alarms](cards/alarms.md) | The alarms. |
 | [Blind](cards/blind.md), [Calendar](cards/calendar.md), [Clock and weather](cards/clock-weather.md), [Date header](cards/date-header.md), [Heat pump](cards/heat-pump.md), [Media player](cards/media.md), [People](cards/people.md), [Room](cards/room-card.md), [Running now](cards/now.md), [Security](cards/security.md), [Status bar](cards/status-bar.md), [Sun and shading](cards/sun-shading.md), [Thermostat](cards/thermostat.md) | Only what you put in it. |
@@ -90,7 +91,7 @@ Its parts, from top to bottom in this order unless `order` says otherwise:
 rows and cards you added are shown. Without it, they come under the card's own part.
 
 A row with no entity picked yet (one from an appliance's template that nothing fitted) isn't shown on the
-dashboard. Glass Studio shows it with a dashed *Not found* box so you can pick its entity.
+dashboard. Dashboard Studio shows it with a dashed *Not found* box so you can pick its entity.
 
 ### Tabs in it
 
@@ -259,7 +260,7 @@ tap_action:
 ```
 
 Home Assistant's own action editor doesn't list `open-sidebar` and `close-sidebar`; write them in YAML,
-or use a button's *Open the sidebar* and *Then close the sidebar* in Glass Studio.
+or use a button's *Open the sidebar* and *Then close the sidebar* in Dashboard Studio.
 
 ## Appliance and tile: the same with `panel_`
 
@@ -289,7 +290,7 @@ footer:
   - { entity: script.descale, name: Descale, close: true }
 ```
 
-## In Glass Studio
+## In Dashboard Studio
 
 Pick a card and choose *Edit the sidebar* in its settings, or its *Sidebar* branch in the tree. The
 sidebar opens over the preview where it opens on the dashboard. You edit it the way you edit the

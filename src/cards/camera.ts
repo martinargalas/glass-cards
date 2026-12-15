@@ -470,6 +470,17 @@ class GlassCamera extends GlassElement<CameraConfig> {
     this._build();
     this._fetchKey = undefined;
     this._cover = undefined;
+    // a new layout counts at once, not only on the next resize
+    if (this.isConnected) this._layoutBy(this.getBoundingClientRect().width);
+  }
+
+  /** side or stacked, and narrow: by the layout asked for and the card's width */
+  private _layoutBy(w: number) {
+    const l = this._config?.layout ?? "auto";
+    const wide = l === "side" || (l === "auto" && w >= 720);
+    if (wide !== this._wide) this._wide = wide;
+    const narrow = w < 520;
+    if (narrow !== this._narrow) this._narrow = narrow;
   }
 
   private _build() {
@@ -870,13 +881,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   override connectedCallback() {
     super.connectedCallback();
-    this._ro = new ResizeObserver(([e]) => {
-      const l = this._config?.layout ?? "auto";
-      const wide = l === "side" || (l === "auto" && e.contentRect.width >= 720);
-      if (wide !== this._wide) this._wide = wide;
-      const narrow = e.contentRect.width < 520;
-      if (narrow !== this._narrow) this._narrow = narrow;
-    });
+    this._ro = new ResizeObserver(([e]) => this._layoutBy(e.contentRect.width));
     this._ro.observe(this);
     document.addEventListener("fullscreenchange", this._onFs);
     document.addEventListener("webkitfullscreenchange", this._onFs);

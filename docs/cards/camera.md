@@ -2,13 +2,64 @@
 
 `custom:glass-camera`
 
-Shows a camera's live picture and the recordings Frigate made. A tapped recording plays in the same place as the live picture. Under the picture can be the camera's own entities, such as a light or night vision.
+A camera's live picture with the recordings Frigate made. A tapped recording plays in the live picture's place; under it can be the camera's own controls, such as a light or night vision.
 
-On a wide card the recordings are a column on the left and the picture is on the right. On a narrow card (a phone) the picture is on top and the recordings are below it.
+![The Security pop-up: the recordings on the left, the front door live, the time line and the camera's light and night vision](../images/cards/camera.webp)
 
-![The Camera card on a Nest Hub Max: the recordings on the left, a recording playing, the time line and the camera's light and night vision](../images/cards/camera.webp)
+## Uses
 
-## What it needs
+- **A security pop-up** – every camera, its recordings and a time line.
+- **The door on a hallway's tablet** – the live picture alone, as a tile.
+- **A phone** – the picture on top, the recordings under it.
+- **A look at the garden** – what Frigate saw in the last hours.
+
+## Quick start
+
+```yaml
+type: custom:glass-camera
+cameras:
+  - camera: camera.front_door
+    name: Front door
+  - camera: camera.garden
+    name: Garden
+```
+
+In Dashboard Studio pick **Glass – camera**: it starts with your first camera; add more in **Cameras**. For a camera from the Frigate integration the card reads Frigate's name for it from the entity, so the recordings need no setting. It needs the **WebRTC Camera** integration for the live picture and **Frigate** for the recordings – see [What it needs](#what-it-needs).
+
+## Layouts
+
+`layout` – `auto` (default) picks by the card's width: side by side from 720 px.
+
+### Side by side
+
+`layout: side` – the recordings in a column on the left, the picture on the right.
+
+![Side by side](../images/cards/camera.webp)
+
+### Stacked
+
+`layout: stacked` – the picture on top, the camera's controls and the recordings under it, as on a phone.
+
+![Stacked](../images/camera/stacked.webp)
+
+### Just the picture
+
+With everything but the live picture off, the picture is the card: it reaches its edges and takes the height of its grid cell – a camera tile beside the others on a room's page.
+
+![The front door as a tile](../images/camera/tile.webp)
+
+```yaml
+type: custom:glass-camera
+cameras: [{ camera: camera.front_door, name: Entrance }]
+show_events: false
+show_timeline: false
+show_switcher: false
+show_controls: false
+```
+
+## Features
+
+### What it needs
 
 **For the live picture (required):**
 
@@ -28,22 +79,7 @@ The card has no connection settings of its own – no Frigate address, no passwo
 
 **For the liquid glass (WebGL) on the picture:** a browser with WebGL. Without it the other materials work as usual.
 
-## Add the card
-
-In the Dashboard Studio pick **Glass – camera**. It starts with your first camera; add more in **Cameras**.
-
-```yaml
-type: custom:glass-camera
-cameras:
-  - camera: camera.front_door
-    name: Front door
-  - camera: camera.garden
-    name: Garden
-```
-
-For a camera from the Frigate integration the card reads Frigate's camera name from the entity, so the recordings need no setting.
-
-## The card
+### The card
 
 - **Live picture** – marked **Live** with the camera's name. Until the stream starts, the camera entity's last picture is shown.
 - **Objects in view** – while Frigate's occupancy sensors (`binary_sensor.<camera>_<object>_occupancy`) are on, the object (*Person*, *Dog*…) is shown on the picture.
@@ -51,7 +87,23 @@ For a camera from the Frigate integration the card reads Frigate's camera name f
 - **Playing a recording** – tap it. The controls: back to live, play / pause, −10 / +10 s, newer / older recording, a slider and download. On a narrow card they are under the picture instead of on it.
 - **Back to live** – 30 s after a recording ended or was paused (`return_after`; 0 keeps the recording).
 
-## Cameras
+### Playing a recording
+
+![A recording playing in place of the live picture](../images/camera/recording.webp)
+
+The recordings come from Frigate's review items – its *alerts* and *detections* (Frigate 0.14 and newer; older versions show its events). New ones appear as Frigate records them; `hours` sets how far back (default 48).
+
+Above the recordings is a switch: **All · Alerts · Detections**. It changes only what this screen shows. `severity` sets what the card starts with (`all`, `alert` or `detection`) and `show_severity: false` hides the switch. With Frigate before 0.14 there are no alerts or detections, so there is no switch either.
+
+While a recording plays, swipe the picture left for the one before it (older) or right for the one after it (newer). Not while zoomed in: then one finger moves around.
+
+`all_cameras: true` lists every camera's recordings together, each with its camera's name; a tap switches to that camera.
+
+### Time line
+
+`show_timeline: true` adds a time line under the picture: the recordings as marks (alerts in orange) and the stretches Frigate recorded in grey. Tap it to play from that moment, drag or swipe it or use ‹ › to go back in time, **1 h / 6 h / 24 h** to zoom. When nothing was recorded in view it offers the latest recording.
+
+### Cameras
 
 Each camera in the list can have:
 
@@ -67,7 +119,7 @@ Each camera in the list can have:
 | `live_card` | Any other card as the live picture |
 | WebRTC Camera's settings | `poster`, `mode`, `media`, `server`, `muted`, `ui`, `ptz`… for this camera, see [Live picture](#live-picture) |
 
-## Switching cameras
+### Switching cameras
 
 With more than one camera the card shows a switch above the controls. To switch the cameras elsewhere, e.g. with a pop-up header's buttons, give each camera an `active` condition: the card shows the first camera whose condition holds and hides its own switch.
 
@@ -105,7 +157,7 @@ cameras:
 
 `show_switcher: true` or `false` overrides this.
 
-## Live picture
+### Live picture
 
 The live picture is a WebRTC Camera card inside this card. WebRTC Camera plays the stream through go2rtc and reconnects when it drops. Its settings are passed on unchanged – set on a camera they apply to that camera, set on the card to all of them:
 
@@ -122,7 +174,7 @@ cameras:
 
 **Keep passwords out of the dashboard.** A dashboard's settings reach every browser that opens it. Rather than `url: rtsp://user:password@…`, name the stream in go2rtc's config (it can read the password from there) and give the card just the name. When Frigate restreams your cameras, its go2rtc has them under their names: `server: http://frigate:5000/live/mse/` with `url: front_door` plays them without any password in the dashboard.
 
-## Controls
+### Controls
 
 `items` are the camera's own entities under the picture – a light, night vision, a siren – as [status bar](status-bar.md) pills: an entity, or the same settings a pill has.
 
@@ -138,7 +190,7 @@ cameras:
 
 Each camera has its own; switching cameras switches them. `controls: overlay` puts them on the picture instead.
 
-## Full screen and zoom
+### Full screen and zoom
 
 The button in the picture's corner (on a recording, at the end of its controls) shows the picture full screen; the same button or Esc goes back. Full screen shows the whole picture, live or a recording, fitted to the screen. On an iPhone, Safari can only show a video full screen, so you get its own player there. `show_fullscreen: false` hides the button.
 
@@ -150,27 +202,8 @@ The picture zooms – live and a recording alike:
 
 It works in the card as well as full screen. A gesture on the picture stays on the picture: the page or the pop-up behind it doesn't scroll, and in a Bubble Card pop-up moving a zoomed picture (or two fingers on it) doesn't slide the pop-up. Another recording, live or another camera starts from the whole picture again. `zoom: false` turns it off (then two fingers zoom the page, as the browser does).
 
-## Recordings
+### Size and parts
 
-The recordings come from Frigate's review items – its *alerts* and *detections* (Frigate 0.14 and newer; older versions show its events). New ones appear as Frigate records them; `hours` sets how far back (default 48).
-
-Above the recordings is a switch: **All · Alerts · Detections**. It changes only what this screen shows. `severity` sets what the card starts with (`all`, `alert` or `detection`) and `show_severity: false` hides the switch. With Frigate before 0.14 there are no alerts or detections, so there is no switch either.
-
-While a recording plays, swipe the picture left for the one before it (older) or right for the one after it (newer). Not while zoomed in: then one finger moves around.
-
-`all_cameras: true` lists every camera's recordings together, each with its camera's name; a tap switches to that camera.
-
-![A recording playing in place of the live picture, on a tablet, with the cameras switched in the card (show_switcher)](../images/camera/recording.webp)
-
-## Time line
-
-`show_timeline: true` adds a time line under the picture: the recordings as marks (alerts in orange) and the stretches Frigate recorded in grey. Tap it to play from that moment, drag or swipe it or use ‹ › to go back in time, **1 h / 6 h / 24 h** to zoom. When nothing was recorded in view it offers the latest recording.
-
-## Layout
-![Side by side: the cameras on the left, the picture on the right](../images/camera/side.webp)
-
-
-- `layout` – `auto` (by the card's width), `side` (recordings on the left) or `stacked` (picture on top, as on a phone).
 - `list_width` – the recordings' column beside the picture, default as a dashboard's side column: `minmax(320px, 0.36fr)`.
 - `list_columns` – thumbnails in a row; default as many as fit.
 - `height` – `fill` reaches down to the dock or the screen's bottom; or any CSS height such as `640px`. The recordings fill it and scroll. With `fill` or `100%` (a cell's or a pop-up's whole height) the picture beside the recordings grows into the room too. Empty: as tall as the picture. With `glass: none` the recordings and the picture side by side reach the card's edges.
@@ -180,15 +213,13 @@ While a recording plays, swipe the picture left for the one before it (older) or
 
 Parts can be turned off with `show_live`, `show_events`, `show_switcher`, `show_controls`, `show_detections` and `show_timeline`, e.g. for a card with only the recordings.
 
-With everything but the live picture off (`show_events`, `show_timeline`, `show_switcher` and `show_controls` false), the picture is the card: it reaches its edges and rounded corners and takes the height of its grid cell – a camera tile beside the others on a room's page.
-
-## Look
+### Colour and material
 
 Every part has its material and colour in the Studio's **Appearance** tab: the recordings' column, the labels on the thumbnails, **Live** and the time on the picture, what the camera sees, the player, the camera switch, the controls and the time line; `alert_color` and `selected_color` colour the rings of alerts and of the recording playing, `event_color` the other marks on the time line. `accent` is the dashboard's accent.
 
 Parts on the picture in a WebGL material (`liquid-gl`, `dark-liquid-gl`, see [Materials](../appearance.md#materials)) refract the video and are redrawn with each new video frame. Over the video the glass is blurred more and slightly darkened, so white text stays readable. These parts appear once the video's first frame is there.
 
-## Example: a security pop-up
+### Example: a security pop-up
 
 The cameras are switched by buttons in the pop-up's header (see [Switching cameras](#switching-cameras)); the card fills the rest of the pop-up down to the dock:
 
@@ -212,14 +243,6 @@ cameras:
     url: garden
     active: { entity: input_select.security_camera, state: garden }
 ```
-
-## Troubleshooting
-
-**No live picture.** Check that WebRTC Camera is installed and its integration added (*Settings → Devices & services*). With `ui: true` it shows its own status – an error such as *wrong response on DESCRIBE* comes from the stream (the camera, its address, go2rtc), not from this card.
-
-**No recordings.** The card says *No Frigate camera* when it can't tell the camera's Frigate name: check the Frigate integration, or set `frigate_camera` (and `frigate_instance`, the MQTT client id in Frigate's config).
-
-**The time line is empty.** It shows the hours up to now; the latest recording may be older – use the button it offers, or drag back.
 
 ## Options
 
@@ -254,7 +277,7 @@ cameras:
 | `show_detections` | boolean | What it sees now |
 | `show_timeline` | boolean | Time line |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -280,3 +303,21 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `timeline_glass` | material | material of the time line (default: the control glass, as the status bar's pills) |
 | `timeline_color` | string | Colour of the timeline (a tint of its material). |
 <!-- /options -->
+
+## Tips
+
+- **Keep passwords out of the dashboard** – name the stream in go2rtc's config and give the card just its name, see [Live picture](#live-picture).
+- `all_cameras: true` lists every camera's recordings together; a tap switches to that camera.
+- `return_after: 0` keeps a recording on the picture instead of going back to live after 30 s.
+
+### Troubleshooting
+
+**No live picture.** Check that WebRTC Camera is installed and its integration added (*Settings → Devices & services*). With `ui: true` it shows its own status – an error such as *wrong response on DESCRIBE* comes from the stream (the camera, its address, go2rtc), not from this card.
+
+**No recordings.** The card says *No Frigate camera* when it can't tell the camera's Frigate name: check the Frigate integration, or set `frigate_camera` (and `frigate_instance`, the MQTT client id in Frigate's config).
+
+**The time line is empty.** It shows the hours up to now; the latest recording may be older – use the button it offers, or drag back.
+
+---
+
+[All cards](../README.md#the-cards) · [Status bar](status-bar.md) · [Look and feel](../appearance.md)

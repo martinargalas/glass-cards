@@ -932,6 +932,16 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
         color: var(--gi-battery-color, inherit);
         display: flex;
       }
+      /* on a light Home panel (the rooms dashboard by day) the bar has no tile of its own: its words and
+         the drawer's buttons take the Home tiles' dark text, not the liquid glass's white (in Apple Home's
+         dark sidebar --glass-home-text is white again) */
+      :host([glass="home"]:not([dark])) .list {
+        --g-text: var(--glass-home-text, #1c1c1e);
+        --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+        --g-text-shadow: none;
+        --g-icon-shadow: none;
+        color: var(--g-text);
+      }
       .words {
         flex: 1;
         min-width: 0;

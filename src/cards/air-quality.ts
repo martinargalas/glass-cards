@@ -80,6 +80,8 @@ interface AirQualityConfig extends BaseCardConfig {
   layout?: "tiles" | "bar" | "radial";
   /** layout bar: the icon in its middle; default by the sensor (CO₂ a molecule) */
   icon?: string;
+  /** layout bar: the icon (default on); off – a low card, the name, the level and the bar */
+  show_icon?: boolean;
   /** layout bar: the bar's material and colour */
   bar_glass?: Material;
   /** layout radial, a big card: the index's number – liquid glass (default), or a material's text */
@@ -542,13 +544,14 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     const m = act(liqPart(c.bar_glass ?? "liquid-gl", c.bar_color), c, "bar");
     const pct = ok ? Math.round(lv.frac * 1000) / 10 : 0;
     const icon = c.icon ?? (co2 ? "mdi:molecule-co2" : "mdi:air-filter");
-    return html`<div class="frame surface barcard" style="--c:${ok ? tone(band) : "#8e8e93"}" @click=${this._openDetails}>
+    const bare = c.show_icon === false;
+    return html`<div class="frame surface barcard ${bare ? "bare" : ""}" style="--c:${ok ? tone(band) : "#8e8e93"}" @click=${this._openDetails}>
       ${this._under.canvas}
       <div class="bhead">
         <span class="name">${c.name ?? tr("Air quality")}</span>
         <span class="lvl">${word}</span>
       </div>
-      <div class="bpic"><span class="bdisc"><ha-icon .icon=${icon}></ha-icon></span></div>
+      ${bare ? nothing : html`<div class="bpic"><span class="bdisc"><ha-icon .icon=${icon}></ha-icon></span></div>`}
       <div class="aqbar ${m.cls}" style="--pct:${pct};${m.style}" role="meter" aria-valuenow=${ok ? v : 0} aria-label=${word}>
         <i class="aqmark"></i>
         <span class="aqval">${ok ? Math.round(v).toLocaleString(locale()) : "–"}${unit ? html`<small> ${unit}</small>` : nothing}</span>
@@ -814,6 +817,13 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
         box-sizing: border-box;
         cursor: pointer;
         container: aqcard / size;
+      }
+      /* no icon: only as tall as the words and the bar */
+      .barcard.bare {
+        min-height: 0;
+        height: auto;
+        gap: 14px;
+        container: none;
       }
       /* a low card: no room for the icon – the bar and the words only */
       @container aqcard (max-height: 120px) {

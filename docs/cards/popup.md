@@ -17,8 +17,9 @@ A tap on a floating dock's button – home, another page, a room – closes it, 
 
 ![The Climate pop-up over the rooms dashboard](../images/rooms/heating.webp)
 
-**Good for:** a dashboard without Bubble Card – the [demo dashboard](../demo.md) uses it for all its
-pop-ups. Bubble Card's pop-ups keep working as before; use whichever you like, or both.
+## Uses
+
+A dashboard without Bubble Card – the [demo dashboard](../demo.md) uses it for all its pop-ups. Bubble Card's pop-ups keep working as before; use whichever you like, or both.
 
 ## Quick start
 
@@ -36,7 +37,9 @@ Put it where the dashboard's pop-ups are – its `overlay`, or the hidden dashbo
 loads them from (see [Layout → Pop-ups](../layout.md#pop-ups)). In
 [Dashboard Studio](../studio.md#pop-ups) **New pop-up** makes one when Bubble Card isn't installed.
 
-## Its own header
+## Features
+
+### Its own header
 
 The window has a title bar with the icon, the name and ×. For a glass bar with buttons instead, turn
 it off and put a [Pop-up header](popup-header.md) first – its × closes the pop-up:
@@ -52,9 +55,9 @@ cards:
   - …
 ```
 
-## The bottom menu
+### The bottom menu
 
-While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's own menu in place of the rooms – within thumb's reach. The rooms come back when it closes. One setting, `bottom_menu`, says what it shows (in Glass Studio: the pop-up's **Bottom menu** section):
+While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's own menu in place of the rooms – within thumb's reach. The rooms come back when it closes. One setting, `bottom_menu`, says what it shows (in Dashboard Studio: the pop-up's **Bottom menu** section):
 
 | `bottom_menu` | The dock shows | Also set |
 |---|---|---|
@@ -106,9 +109,9 @@ menu_buttons:                            # the camera shown: an input_boolean ea
     active: { entity: input_boolean.camera_garden, state: "on" }
 ```
 
-The older `dock: { group, periods }` and `dock: { pages: [...] }` still work; Glass Studio writes them as `bottom_menu` with the next change.
+The older `dock: { group, periods }` and `dock: { pages: [...] }` still work; Dashboard Studio writes them as `bottom_menu` with the next change.
 
-## Glass pop-up or Bubble Card's?
+### Glass pop-up or Bubble Card's?
 
 Both work on a glass dashboard, and the cards inside them are the same. Some things are the glass
 pop-up's own, though – they need its window (`custom:glass-popup`) and do nothing in a Bubble Card
@@ -116,7 +119,7 @@ pop-up:
 
 | | Glass pop-up | Bubble Card pop-up |
 | --- | :---: | :---: |
-| Any cards inside, edited in [Glass Studio](../studio.md#pop-ups) | ✓ | ✓ |
+| Any cards inside, edited in [Dashboard Studio](../studio.md#pop-ups) | ✓ | ✓ |
 | [Pop-up header](popup-header.md) – icon, name, buttons, close | ✓ | ✓ (with `show_header: false`) |
 | A [period bar](period-bar.md) in it, and values, charts and headings [following the period](../periods.md) | ✓ | ✓ |
 | Opening from a dock button, a link or an action (`#hash`) | ✓ | ✓ |
@@ -125,19 +128,19 @@ pop-up:
 | A card's controls in the header – e.g. the [schedule's](schedule.md) tabs, undo and settings (in Bubble Card's they stay on the card) | ✓ | – |
 | `fit: dashboard` – over the dashboard's own box, beside its docks | ✓ | – |
 | Its window's glass, material and colour as the rest of Glass Cards ([materials](../appearance.md)) | ✓ | Bubble Card's own background, blur and opacity |
-| In Glass Studio: its pages as branches of the tree, the dock's click opening *Bottom menu* | ✓ | – |
+| In Dashboard Studio: its pages as branches of the tree, the dock's click opening *Bottom menu* | ✓ | – |
 | Bubble Card's own extras in its header (its buttons, sub-buttons, sliders) | – | ✓ |
 
 With Bubble Card the period bar still drives the cards – it just sits in the header or in the
-pop-up itself instead of the dock. Moving to a glass pop-up: Glass Studio's **New pop-up** makes one
+pop-up itself instead of the dock. Moving to a glass pop-up: Dashboard Studio's **New pop-up** makes one
 (when Bubble Card isn't installed); copy the cards into its `cards`.
 
-## Costs nothing until it opens
+### Costs nothing until it opens
 
 A closed pop-up is an empty element: its cards are made when it opens and dropped when it closes, and
 only an open one follows the states of the house.
 
-## In Glass Studio
+### In Dashboard Studio
 
 Its settings are laid out as a [sidebar's](../sidebar.md): **Settings** – the cards in it, *Window*
 (hash, title, icon, title bar), *Pages*, *Bottom menu* (what the dock shows while it is open), *Size*

@@ -19,7 +19,7 @@ import { DATE_HEADER_PARTS } from "../core/card-parts";
  *   nameday: sensor.nameday           # a sensor of your own whose state is today's names
  *   lines:
  *     - entity: sensor.power
- *       text: "{state} now"
+ *       text: "{value} {unit} now"
  *   greeting: true        # "Good morning" / "Dobré dopoledne" instead of the date
  *   join: " · "           # all lines in one: "Doma 2 · 1,5 kW · zabezpečeno"
  */
@@ -220,6 +220,12 @@ class GlassDateHeader extends GlassElement<DateHeaderConfig> {
       }
       ha-icon {
         --mdc-icon-size: 20px;
+      }
+      /* on Apple Home glass (a panel of the rooms dashboard): the home's text colours, no shadow */
+      :host([control-glass="home"]) .wrap {
+        color: var(--glass-home-text, #1c1c1e);
+        --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+        text-shadow: none;
       }
     `,
   ];

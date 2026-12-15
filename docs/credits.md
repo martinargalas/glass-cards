@@ -11,7 +11,7 @@ editor, in the **Credits** tab; the ideas taken from other cards are listed here
 
 | Project | Author | Used for |
 | --- | --- | --- |
-| [Bubble Card](https://github.com/Clooos/Bubble-Card) | [Clooos](https://github.com/Clooos) | **Every pop-up** – in the demo and on your dashboard – is a Bubble Card pop-up. Glass Cards only place them, open them from the dock and give them the glass header and look. Install it from the Marketplace. |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | [Clooos](https://github.com/Clooos) | **Pop-ups, if you prefer its own** – the classic demo's pop-ups are Bubble Card's. Glass Cards place them, open them from the dock and give them the glass header and look. Glass Cards have [pop-ups of their own](cards/popup.md) too; Bubble Card's stay supported. Install it from the Marketplace. |
 | [apexcharts-card](https://github.com/RomRider/apexcharts-card) | [RomRider](https://github.com/RomRider) | **The charts.** The [Chart](cards/chart.md) card wraps apexcharts-card: apexcharts-card draws the chart, the glass card sets its span for the period bar and its look. Install it from the Marketplace. |
 
 ### Used in the demo dashboard
@@ -31,6 +31,7 @@ Projects whose idea or design a card follows. Their code is not copied.
 | --- | --- | --- |
 | [clock-weather-card](https://github.com/pkissling/clock-weather-card) | [pkissling](https://github.com/pkissling) | [Clock and weather](cards/clock-weather.md): the clock above the forecast with temperature bars. |
 | [liquid-glass-js](https://github.com/dashersw/liquid-glass-js) (MIT) | [dashersw](https://github.com/dashersw) | The liquid glass look: the refraction model and its defaults. |
+| [Hovira](https://codeandchill.store/templates/hovira) | Code & Chill | The rooms dashboard: one room at a time, its devices as photo tiles, the places from a dock at the side. |
 | [honeycomb-menu](https://github.com/Sian-Lee-SA/honeycomb-menu) | [Sian-Lee-SA](https://github.com/Sian-Lee-SA) | [Menus](actions-and-conditions.md#menus) (`action: menu`): related choices that open around a button, e.g. a blind's positions. |
 | [atomic-calendar-revive](https://github.com/totaldebug/atomic-calendar-revive) (MIT) | [totaldebug](https://github.com/totaldebug) | [Calendar](cards/calendar.md): the events of several calendars in one list, each in its colour. |
 | [custom_card_person_info](https://ui-lovelace-minimalist.github.io/UI/usage/custom_cards/custom_card_person_info/) from [UI Lovelace Minimalist](https://github.com/UI-Lovelace-Minimalist/UI) | [Jordan Janzen](https://github.com/jordandrako) | [People](cards/people.md): a round picture with where the person is and their phone's battery. |

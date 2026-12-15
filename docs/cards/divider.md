@@ -4,7 +4,9 @@
 
 A soft rounded line between cards – or a small heading with an icon.
 
-**Good for:** separating parts of a panel.
+## Uses
+
+Separating parts of a panel.
 
 ## Quick start
 
@@ -14,7 +16,6 @@ name: Energy          # optional heading
 icon: mdi:flash
 line: false           # just the heading
 ```
-
 
 ## Options
 

@@ -2,11 +2,15 @@
 
 `custom:glass-room-card`
 
-A room as a tile: its icon or a photo, its name, a small status (“22.1 ° · 2 lights · TV”) and round buttons for its devices. The photo can stay grey while everything in the room is off and turn to colour as soon as something is on.
+A room as a tile: its photo or icon, its name, a small status ("23.7 °C · 1 light") and round buttons for its devices. The photo can stay grey while everything in the room is off and turn to colour as soon as something is on; the text over it goes dark or white, whichever stands out.
 
-![Room](../images/cards/room-card.webp)
+![The living room as a tile](../images/cards/room-card.webp)
 
-**Good for:** the main grid of rooms; a swipeable strip of rooms on a phone.
+## Uses
+
+- **The main grid of rooms** – every room a tile, its lights and TV a tap away.
+- **A phone's room strip** – one low row per room.
+- **A room at a glance** – is anything still on?
 
 ## Quick start
 
@@ -26,24 +30,61 @@ entities:
   - entity: media_player.living_room_tv
     icon: mdi:television
     name: TV
-  - entity: cover.living_room_blind
-    icon: mdi:blinds-horizontal
-    active_states: [closed]          # "on" while closed
-    state_icons:
-      closed: mdi:blinds-horizontal-closed
 ```
 
-### Layouts
+## Layouts
 
-| `layout` | |
+### Image full
+
+`layout: image-full` – the photo edge to edge, the name, the status and the buttons on a glass bar over it; `bar: split` puts them on capsules of their own – the picture at the top.
+
+![Image full](../images/room-card/image-full.webp)
+
+### Stacked
+
+`layout: stacked` – the default: the photo (or the icon) above the buttons.
+
+![Stacked](../images/room-card/stacked.webp)
+
+### Image bottom
+
+`layout: image-bottom` – the buttons on top, the photo under them.
+
+![Image bottom](../images/room-card/image-bottom.webp)
+
+### Image left and right
+
+`layout: image-left` / `image-right` – the photo beside the buttons, the name as a header.
+
+| Image left | Image right |
 | --- | --- |
-| `stacked` (default) – the icon above the buttons | ![stacked](../images/room-card/stacked.webp) |
-| `image-bottom` – a photo under the buttons | ![image-bottom](../images/room-card/image-bottom.webp) |
-| `image-left` – a photo beside the buttons | ![image-left](../images/room-card/image-left.webp) |
-| `image-right` – the same, the photo on the right | ![image-right](../images/room-card/image-right.webp) |
-| `image-background` – the photo fills the tile, buttons in a row (phones) | ![image-background](../images/room-card/image-background.webp) |
-| `image-full` – the photo edge to edge, name, status and buttons on a glass bar (`bar: split` – on capsules of their own) | ![image-full](../images/room-card/image-full.webp) |
-| `compact` – a low strip: a thumbnail, the name, the status, the buttons | ![compact](../images/room-card/compact.webp) |
+| ![Image left](../images/room-card/image-left.webp) | ![Image right](../images/room-card/image-right.webp) |
+
+### Image background
+
+`layout: image-background` – the photo across the top of the tile, the buttons in a row under it – for phones.
+
+![Image background](../images/room-card/image-background.webp)
+
+### Compact
+
+`layout: compact` – a low strip: a round thumbnail, the name, the status, the buttons.
+
+![Compact](../images/room-card/compact.webp)
+
+## Features
+
+### Text over the photo
+
+The name, the status, the values in the corner and the icons on the bar take the colour that stands out on the photo under them: dark on a light one, white on a dark one. The card measures the photo once, counting in how it shows – greyed while off, dimmer at night. `ink: light` or `ink: dark` sets it by hand (*Text and icon colour* in the editor).
+
+```yaml
+ink: auto        # auto (default) | light | dark
+```
+
+### Photo in colour
+
+`image_color: active` keeps the photo grey until something in the room is on; `image_entities` says which entities count (default: the card's buttons), `image_on` any condition of your own. `image_position` moves the photo's focus, `image_fade` and `image_opacity` how it fades into the tile.
 
 ### Buttons
 
@@ -51,36 +92,6 @@ Every button is an entity with its icon. It lights in `active_color` while on an
 tap. Make it do more with an action – e.g. a [menu](../actions-and-conditions.md#menus) with the
 blind's positions, or `tap_action: { action: navigate, navigation_path: "#lights" }` to open a pop-up.
 `rules` colour, animate or badge a button by state (a server that is *unhealthy* pulses orange).
-
-## Tips
-
-- A washing machine button: `washer: true` – lit while it runs, like the [appliance](appliance.md) card.
-- `image_entities` – which entities colour the photo (default: the card's buttons); `image_on` – any condition of your own.
-- `contextual:` – buttons that show only while something is on (a game console while it's running).
-
-## Sidebar
-
-The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
-graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
-**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
-dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
-
-```yaml
-sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
-sidebar_title: Living room   # its title (default: the card's name)
-sidebar:
-  switches: [light.floor_lamp]
-  pills: [sensor.living_room_temperature]
-  cards:
-    - type: custom:glass-air-quality
-      entity: sensor.living_room_air_quality
-```
-
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
-goes in `sidebar:`.
-
-The gesture counts anywhere on the card, its buttons included (their own actions then give way to it). It takes the gesture over from the card's own `tap_action` / `hold_action`.
 
 ## Options
 
@@ -107,6 +118,7 @@ The gesture counts anywhere on the card, its buttons included (their own actions
 | `image_fade` | number | How far the photo fades out, 0–100 (default 50). |
 | `image_on` | condition | Full image only when (condition) |
 | `image_entities` | string[] | On means – Empty = any of the buttons |
+| `ink` | "auto" \| "light" \| "dark" | text and icons over the photo: auto (default – dark on a light photo, white on a dark one), light, dark |
 | `button_align` | "spread" \| "start" \| "center" \| "end" | image-background: spread over the full width (default), or packed left / centred / right. |
 | `info` | (ValueOptions & { icon?: string; visible?: condition })[] | Corner values (YAML) |
 | `contextual` | RoomEntityConfig[] | image-full / compact: up to two buttons left of the others, only while they are on (or `visible`) – music, a player. |
@@ -116,7 +128,7 @@ The gesture counts anywhere on the card, its buttons included (their own actions
 | `hold_action` | action | Hold |
 | `double_tap_action` | action | Double tap |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -128,6 +140,36 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `image_color` | "always" \| "active" | Photo in colour |
 | `button_size` | number | Button size (px, empty = automatic) |
 <!-- /options -->
+
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
+goes in `sidebar:`.
+
+The gesture counts anywhere on the card, its buttons included (their own actions then give way to it). It takes the gesture over from the card's own `tap_action` / `hold_action`.
+
+## Tips
+
+- A washing machine button: `washer: true` – lit while it runs, like the [appliance](appliance.md) card.
+- `contextual:` – buttons that show only while something is on (a game console while it's running).
+- `max_entities` keeps a narrow tile to its most-used buttons.
 
 ---
 

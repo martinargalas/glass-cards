@@ -3,6 +3,46 @@
 Short, complete examples to start from. Each one works in the [demo](demo.md) – put
 `demo: true` on the dashboard to try it before swapping in your entities.
 
+## A rooms dashboard
+
+For a home with many devices – the [demo's](demo.md) **By room** layout. One room at a time,
+picked from a dock at the bottom; the places (devices, climate, energy, security) open as
+[glass pop-ups](cards/popup.md) from a dock at the side.
+
+```yaml
+type: custom:glass-dashboard
+preset: single               # the main area only
+look: apple-home
+accent: teal
+overlay:
+  - type: custom:glass-dock  # the places, at the side
+    side: left
+    items:
+      - { icon: mdi:home-variant-outline, name: Home, home: true }
+      - { icon: mdi:devices, name: Devices, link: "#devices" }
+      - { icon: mdi:home-thermometer-outline, name: Climate, link: "#heating" }
+  - type: custom:glass-dock  # the rooms, at the bottom
+    group: room
+    labels: true
+    show_icons: false
+    items:
+      - { name: Living room, id: living }
+      - { name: Bedroom, id: bedroom }
+main:
+  - type: custom:glass-panel
+    visibility: [{ condition: select, group: room, id: living }]
+    cards:
+      - type: custom:glass-tile
+        entity: light.floor_lamp
+      # … the living room's devices
+  - type: custom:glass-panel
+    visibility: [{ condition: select, group: room, id: bedroom }]
+    cards: []
+```
+
+The pop-ups: [Pop-up](cards/popup.md). The devices as photo tiles: [Tile](cards/tile.md) and
+[Appliance](cards/appliance.md).
+
 ## A wall tablet
 
 A side column with the essentials, the rooms in the middle, a dock for the rest. Kiosk apps

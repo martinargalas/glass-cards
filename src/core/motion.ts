@@ -76,6 +76,49 @@ export function stillTree(root: Element | ShadowRoot, on: boolean) {
   } else walk(root);
 }
 
+/** The dashboard's `animations: false`: the whole page holds still – every card, pop-up and sidebar,
+ *  shown now or later. New shadow roots get the stopping sheet every 1.5 s; whatever runs is finished. */
+let holdTimer: number | undefined;
+export function holdStill(on: boolean) {
+  if (on === (holdTimer !== undefined)) return;
+  setStill(on);
+  if (!stillSheet) {
+    stillSheet = new CSSStyleSheet();
+    stillSheet.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }");
+  }
+  const sheet = stillSheet;
+  const roots = (): (Document | ShadowRoot)[] => {
+    const out: (Document | ShadowRoot)[] = [document];
+    const walk = (r: Document | ShadowRoot) => {
+      for (const el of Array.from(r.querySelectorAll("*")))
+        if (el.shadowRoot) {
+          out.push(el.shadowRoot);
+          walk(el.shadowRoot);
+        }
+    };
+    walk(document);
+    return out;
+  };
+  const apply = () => {
+    for (const r of roots()) if (!r.adoptedStyleSheets.includes(sheet)) r.adoptedStyleSheets = [...r.adoptedStyleSheets, sheet];
+    for (const an of document.getAnimations()) {
+      try {
+        an.finish();
+      } catch {
+        an.cancel(); // endless
+      }
+    }
+  };
+  if (on) {
+    apply();
+    holdTimer = window.setInterval(apply, 1500);
+  } else {
+    clearInterval(holdTimer);
+    holdTimer = undefined;
+    for (const r of roots()) if (r.adoptedStyleSheets.includes(sheet)) r.adoptedStyleSheets = r.adoptedStyleSheets.filter((x) => x !== sheet);
+  }
+}
+
 /** The dashboard's `motion` (default on). */
 let enabled = true;
 /** When the dashboard first showed: cards that render soon after join its entrance. */

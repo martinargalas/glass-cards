@@ -4,9 +4,12 @@
 
 Numbers in a table, each with − and +, a column per mode – summer and winter, or anything else. The current column is highlighted, by the months or by a state.
 
-![Value grid](../images/cards/value-grid.webp)
+![Slat tilts for strong and weak sun](../images/cards/value-grid.webp)
 
-**Good for:** settings your automations read: slat tilts by season, temperatures by mode.
+## Uses
+
+- **Settings your automations read** – slat tilts by season, temperatures by mode.
+- **A season's months** – which months count as summer, set with − / +.
 
 ## Quick start
 
@@ -27,6 +30,15 @@ rows:
 
 Every cell is an `input_number` (or `number`). How to mark the current season, and how an automation uses the values: [Blinds that follow the sun → Value grid](../automation-cards.md#value-grid--seasons-summer--winter-explained).
 
+## Features
+
+### The current column
+
+A column is current by the months (`months_from` / `months_to` – helpers set with − / + over the table, or fixed `from_month` / `to_month`) or by a state (`state`, with `active` the entity). It is highlighted (`active_color`, `current_glass`); the automation reads that column's values.
+
+### Colour and material
+
+`field_glass` – the fields' material, `cell_color` – their colour; `unit` after every number; `show_months: false` hides the months' row.
 
 ## Options
 
@@ -41,7 +53,7 @@ Every cell is an `input_number` (or `number`). How to mark the current season, a
 | `title` | string | Title |
 | `show_title` | boolean | false: no title line |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 

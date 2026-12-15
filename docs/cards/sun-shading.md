@@ -4,9 +4,12 @@
 
 The sun over a compass with your windows' band – where it shines into the room – the light outside as a ring, and what your shading automation decided.
 
-![Sun and shading](../images/cards/sun-shading.webp)
+![The sun over the compass, medium shading](../images/cards/sun-shading.webp)
 
-**Good for:** the side of a blinds page, with the automation switch and the value grid.
+## Uses
+
+- **A blinds page** – beside the [automation switch](automation.md) and the [value grid](value-grid.md).
+- **Why the blinds did that** – the sun, the light and the decision at a glance.
 
 ## Quick start
 
@@ -20,32 +23,19 @@ azimuth_to: 305
 horizon: 4                                # ° – below this the sun is behind the hills
 ```
 
-See [Blinds that follow the sun](../automation-cards.md#sun-and-shading) for the sensors behind it.
+## Features
 
+### The compass
 
-## Sidebar
+The sun at its azimuth and elevation (below the horizon at night), the band where it shines into your windows (`azimuth_from` – `azimuth_to`) and a stronger band where the high sun gets in (`azimuth_high_…`). `horizon` – below this the sun counts as behind the hills.
 
-The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
-graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
-**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
-dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+### The decision
 
-```yaml
-sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
-sidebar_title: Living room   # its title (default: the card's name)
-sidebar:
-  switches: [light.floor_lamp]
-  pills: [sensor.living_room_temperature]
-  cards:
-    - type: custom:glass-air-quality
-      entity: sensor.living_room_air_quality
-```
+`shading` – your automation's level (open, light, medium, strong shading) and `target_tilt` – the slats' tilt it wants. `labels` renames the levels. The ring around the compass is the light outside (`light`). The sensors behind it: [Blinds that follow the sun](../automation-cards.md#sun-and-shading).
 
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
-goes in `sidebar:`.
+### Layout and look
 
-The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+`layout: side` (default) or `below` – the details beside or under the compass; `size`, `show_details: false` for the compass alone. `compass_glass`, `band_color`, `light_color`, `sun_style`, `sun_color`, `ring_width`.
 
 ## Options
 
@@ -75,7 +65,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `title` | string | Title – Empty = Current state |
 | `show_title` | boolean | false: no title line |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -86,6 +76,30 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `compass_glass` | "watch" \| material | the compass's face: watch (glass face, glare – default) or a material (none: only its rim) |
 | `sun_color` | string | Colour of the sun (a tint of its material). |
 <!-- /options -->
+
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
+goes in `sidebar:`.
+
+The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
 
 ---
 

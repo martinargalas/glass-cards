@@ -50,7 +50,7 @@ import { dashboardSpec } from "../editor/specs";
 import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
-import { setMotion, startIntro } from "../core/motion";
+import { holdStill, setMotion, startIntro } from "../core/motion";
 import { PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { demoHass, onDemoChange } from "../demo/hass";
@@ -89,13 +89,16 @@ const LEGACY = ["header", "top", "left", "main"] as const;
 let warnedBubble = false;
 
 interface DashboardConfig extends BaseCardConfig {
+  /** The look: liquid, frosted, light, solid or apple-home – the materials of every card at once. */
   look?: Look;
   glass?: GlassMode;
   tile_glass?: GlassMode;
   control_glass?: GlassMode;
+  /** auto: by the screen's width; or always the mobile, tablet or desktop layout. */
   layout?: "auto" | "mobile" | "tablet" | "desktop";
   /** Legacy single breakpoint = breakpoints.mobile. */
   breakpoint?: number;
+  /** Widths (px) where the phone layout ends and the desktop one starts: default { mobile: 700, desktop: 1500 }. */
   breakpoints?: { mobile?: number; desktop?: number };
   left_width?: string;
   /** Exact width of each layout column, as a panel's: "340px 1" (1 = the rest), "30% 1", "300px 1 300px". */
@@ -123,8 +126,10 @@ interface DashboardConfig extends BaseCardConfig {
   accent?: string;
   /** the accent wins over the cards' own colours (default false: a card's own colour first) */
   accent_first?: boolean;
+  /** The screen's areas: classic (column left), right, sidebar (column full height), three, stacked or single (main area only). */
   preset?: Preset;
   grid?: { columns?: string; rows?: string; areas?: string | string[] };
+  /** Cards of each area of your own `grid:`, by the area's name. */
   areas?: Record<string, BaseCardConfig[]>;
   header?: BaseCardConfig[];
   top?: BaseCardConfig[];
@@ -143,6 +148,8 @@ interface DashboardConfig extends BaseCardConfig {
   demo?: boolean;
   /** Cards rise into place when the dashboard shows and when a page changes (default on). */
   motion?: boolean;
+  /** false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. */
+  animations?: boolean;
 }
 
 /**
@@ -953,6 +960,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
     // motion: the first showing is the entrance – the cards built now rise in (core/motion)
     setMotion(config.motion !== false);
+    // animations: false – nothing on the page moves: no entrance, no card's own animation, no sliding pop-up
+    holdStill(config.animations === false);
     if (!this._introDone) {
       this._introDone = true;
       startIntro();
@@ -1068,6 +1077,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    // another page of Home Assistant: its animations are its own again
+    if (this._config?.animations === false && !this._preview) holdStill(false);
     this._headerRo?.disconnect();
     this._headerSeen = undefined;
     window.removeEventListener("glass-sheet-push", this._onPush);

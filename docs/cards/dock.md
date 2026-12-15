@@ -4,9 +4,12 @@
 
 An icon bar floating at the bottom, on one capsule of liquid glass – like the macOS Dock. Its buttons switch the dashboard's pages, or open pop-ups by their `#link` – [glass pop-ups](popup.md) or Bubble Card's. The current one is lit.
 
-![Dock](../images/cards/dock.webp)
+![The rooms dashboard's dock: its rooms](../images/cards/dock.webp)
 
-**Good for:** navigation on a wall tablet or a phone.
+## Uses
+
+- **Navigation on a wall tablet or a phone** – rooms at the bottom, places at the side.
+- **A pop-up's periods** – lent to a pop-up while it is open.
 
 ## Quick start
 
@@ -22,16 +25,15 @@ items:
 
 Put it in the dashboard's `overlay:` so it floats over everything. Cards show for a page with `visibility: [{ condition: select, group: page, id: lights }]` – see [Layout → Pages](../layout.md#pages-without-pop-ups).
 
-### With pop-ups
+## Layouts
 
-```yaml
-items:
-  - { icon: mdi:home, home: true }          # closes any pop-up
-  - { icon: mdi:lightbulb-group, link: "#lights" }
-  - { icon: mdi:radiator, link: "#heating" }
-```
+### At the bottom
+
+The default – the picture at the top: one capsule floating at the bottom of the screen. `labels: true` with `show_icons: false` gives names instead of icons.
 
 ### At the side
+
+![The dock at the side: two capsules](../images/dock/side.webp)
 
 `side: left` (or `right`) stands the dock up as a column at the screen's edge, centred on it – for the general places of a dashboard, while a second dock at the bottom switches its rooms. The dashboard keeps room for it: its layout starts beside the dock. A button's `name` shows in a small tip beside it, and `break: true` starts a capsule of its own from that button.
 
@@ -52,24 +54,32 @@ overlay:
       - { icon: mdi:bed-outline, name: Bedroom, id: bedroom }
 ```
 
+## Features
+
+### The highlight
+
 When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part. To a button in another capsule the drop flies over the gap. A pop-up's pages with addresses of their own (its Schedule page's `#schedule`) keep its button lit.
+
+### Badges and pages
 
 `badge: sensor.glass_notifications` on a button shows how many important messages wait – see [Notifications → A number on the dock's button](notifications.md#a-number-on-the-docks-button).
 
 With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
 
-## Lent to a pop-up
+### Lent to a pop-up
 
-A [glass pop-up](popup.md#the-dock-picks-its-period) with `dock:` borrows the dock at the bottom while it is open: the capsule springs to its new size and shows the pop-up's periods (Day, Week, Month, Year) instead of the rooms, the highlight dividing between them as it does between rooms. Closing the pop-up – its ×, Home or another button at the side – gives the rooms back the same way. A dock at a side or in a panel is never lent.
+![The dock lent to the Energy pop-up](../images/dock/popup.webp)
 
-## Tips
+A [glass pop-up](popup.md#the-bottom-menu) with `bottom_menu: periods` borrows the dock at the bottom while it is open: the capsule springs to its new size and shows the pop-up's periods (Day, Week, Month, Year) instead of the rooms, the highlight dividing between them as it does between rooms. Closing the pop-up – its ×, Home or another button at the side – gives the rooms back the same way. A dock at a side or in a panel is never lent.
 
-- `scroll: true` – full width, swiped sideways when the buttons don't fit (phones). Only at the bottom.
-- `fade: true` – what scrolls under the dock dissolves into the wallpaper. Only at the bottom.
-- `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
-- `bare: true` – icons only, no capsule.
-- `inline: true` (or `side: inline`, as the editor writes it) – in a panel instead of floating (e.g. in the side column), `columns` per row.
-- The buttons that aren't open take their colour from the wallpaper behind each of them – dark over a light part, white over a dark one – and follow it as the page scrolls. A colour of your own: `--glass-dock-icon` in the dashboard's or the theme's styles (`--glass-dock-ink-dark` / `--glass-dock-ink-light` tune the two automatic ones).
+### With pop-ups
+
+```yaml
+items:
+  - { icon: mdi:home, home: true }          # closes any pop-up
+  - { icon: mdi:lightbulb-group, link: "#lights" }
+  - { icon: mdi:radiator, link: "#heating" }
+```
 
 ## Options
 
@@ -91,6 +101,15 @@ A [glass pop-up](popup.md#the-dock-picks-its-period) with `dock:` borrows the do
 | `collapse` | number | at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again |
 
 <!-- /options -->
+
+## Tips
+
+- `scroll: true` – full width, swiped sideways when the buttons don't fit (phones). Only at the bottom.
+- `fade: true` – what scrolls under the dock dissolves into the wallpaper. Only at the bottom.
+- `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
+- `bare: true` – icons only, no capsule.
+- `inline: true` (or `side: inline`, as the editor writes it) – in a panel instead of floating (e.g. in the side column), `columns` per row.
+- The buttons that aren't open take their colour from the wallpaper behind each of them – dark over a light part, white over a dark one – and follow it as the page scrolls. A colour of your own: `--glass-dock-icon` in the dashboard's or the theme's styles (`--glass-dock-ink-dark` / `--glass-dock-ink-light` tune the two automatic ones).
 
 ---
 

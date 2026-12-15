@@ -6,7 +6,12 @@ A full-size calendar: a month, a week, a day or the agenda of your calendars –
 
 ![The month on a tablet](../images/calendar-view/month.webp)
 
-## Open it
+## Uses
+
+- **A family calendar on the wall tablet** – the month at a glance, the week to plan.
+- **Adding an event without a phone** – tap where it goes.
+
+## Quick start
 
 - **From the Calendar card** – tap the card. The view opens over the dashboard with the same calendars; ✕ or Esc closes it. Settings for it go under the Calendar card's `calendar_view`:
 
@@ -20,7 +25,9 @@ A full-size calendar: a month, a week, a day or the agenda of your calendars –
   A `tap_action` of the Calendar card's own replaces this.
 - **As a card** – in the Dashboard Studio (or *Add card* in Home Assistant) pick **Full calendar**: in a Bubble Card pop-up, or a view of its own. In a pop-up it has a ✕ that closes the pop-up (`close: false` to leave it out). With no calendars set it shows every calendar of Home Assistant.
 
-## The views
+## Layouts
+
+### The views
 
 | | |
 | --- | --- |
@@ -34,6 +41,16 @@ A full-size calendar: a month, a week, a day or the agenda of your calendars –
 **‹ Today ›** move back and forward; on a touch screen, swipe across the view. A tap on an event shows it: when, which calendar, where and its description, and whether it repeats.
 
 The views, the calendars and ‹ Today › are segmented switches: one track of liquid glass over the photo (`controls_glass`), the picked item a solid pill in it. Tap a calendar to hide it or show it again.
+
+### On a phone
+
+![The day on a phone](../images/calendar-view/phone.webp "phone")
+
+The Month view doesn't fit a phone, so a phone offers **Day** and **Agenda** (`phone_views`). The day shows its week above it: tap a day to open it, swipe it for the week before or after. **Pull it down** (or tap the handle under it) and it opens into the whole month – tap a day, and it folds back to its week; swipe the month for the month before or after. On a small phone the views not picked show only their icon. An event opens from the bottom of the screen.
+
+![The month pulled down over the day](../images/calendar-view/phone-month.webp "phone")
+
+## Features
 
 ### Add, change, delete
 
@@ -62,23 +79,15 @@ What you can do depends on the calendar – Home Assistant says it:
 
 Other calendars as their integration allows. The buttons show only where the calendar allows them; with no calendar to add to, there's no **+**.
 
-### On a phone
-
-![The day on a phone](../images/calendar-view/phone.webp "phone")
-
-The Month view doesn't fit a phone, so a phone offers **Day** and **Agenda** (`phone_views`). The day shows its week above it: tap a day to open it, swipe it for the week before or after. **Pull it down** (or tap the handle under it) and it opens into the whole month – tap a day, and it folds back to its week; swipe the month for the month before or after. On a small phone the views not picked show only their icon. An event opens from the bottom of the screen.
-
-![The month pulled down over the day](../images/calendar-view/phone-month.webp "phone")
-
-## Weekends
+### Weekends
 
 Saturdays and Sundays are lightly shaded (`weekends: tint`). `plain` draws them as any other day; `hide` leaves them out of the week and the month (a five-day week).
 
-## Days off
+### Days off
 
 Calendars in `days_off` – public holidays from the **Holiday** integration, your vacation – don't add events: their all-day events tint the day and put its name beside the date. The week and the day show the name in their *all day* row. Turn their pill off to hide them.
 
-## The photo
+### The photo
 
 By default each month has its own photo: snow in sunlight for January, blossom for April, lavender for July, a foggy valley for November… Which month gets which photo follows the seasons of where Home Assistant is: in the southern hemisphere July gets a winter photo. Set `hemisphere: north` or `south` to choose it yourself.
 
@@ -124,7 +133,7 @@ As every card, the **Appearance** tab sets each part: the material and colour of
 | `height` | string | the card's height on a dashboard (default 640px) |
 | `close` | boolean | in a Bubble Card pop-up: a close button (✕) that closes the pop-up (default true) |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -139,6 +148,11 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `sheet_color` | string | Colour of the sheet (a tint of its material). |
 | `today_color` | string | today and the time now: the date's circle, the line (default red) |
 <!-- /options -->
+
+## Tips
+
+- With no calendars set it shows every calendar of Home Assistant.
+- `phone_views` – which views a phone offers (default Day and Agenda).
 
 ---
 

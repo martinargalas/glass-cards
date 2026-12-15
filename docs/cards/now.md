@@ -4,9 +4,12 @@
 
 Everything that is on in the whole home, one row each – the lights counted per room, the TV, the music, the PC – with a button to switch it off. Machines that work on their own (washer, mower, robot vacuum) show what they're doing instead. When nothing is on, the card disappears.
 
-![Running now](../images/cards/now.webp)
+![Running now on the phone dashboard](../images/cards/now.webp)
 
-**Good for:** leaving the house; the phone dashboard; checking before bed.
+## Uses
+
+- **The phone dashboard** – what's on, at a glance.
+- **Leaving the house, going to bed** – switch it all off row by row.
 
 ## Quick start
 
@@ -34,11 +37,43 @@ items:
     progress: sensor.garden_mower_progress
 ```
 
-## Tips
+## Features
 
-- An item's `active:` says what counts as on (default: on, playing, heating…).
-- `off_action:` – what the button does instead of `turn_off`; `false` hides it.
-- `hide_empty: false` shows “Nothing on” instead of hiding.
+### Lights by room
+
+`lights:` – groups counted together in one row: how many are on, and in which rooms (“Bathroom 3” – three there). The button switches all of them off.
+
+### Devices and machines
+
+`items:` – any entity with its room and what it plays or does (a TV's programme, the music's album). Machines (`type: washer`, `mower`, `vacuum`) show their stage and the time left (`completion`, `progress`, `time_left`) – instead of an off button, the icon of what they're doing (the washer rinsing).
+
+### Rows
+
+`density` – compact, normal or roomy; `dividers` – lines between rows; `icon_size`, `button_size`.
+
+## Options
+
+<!-- options -->
+| Option | Type | What it does |
+| --- | --- | --- |
+| `title` | string | Title – E.g. “Running now”; empty = no heading. |
+| `lights` | LightGroup[] |  |
+| `light_icon` | string | Icon |
+| `items` | NowItem[] |  |
+| `hide_empty` | boolean | Hide while nothing is on – Off: shows “Nothing on”. |
+| `icon_size` | number | the coloured circle of each row, px (36) |
+| `density` | "compact" \| "normal" \| "roomy" | row height: compact \| normal \| roomy |
+| `dividers` | boolean | lines between the rows (true) |
+
+## Look
+
+Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
+
+| Option | Type | What it does |
+| --- | --- | --- |
+| `light_color` | string | Lights color |
+| `button_size` | number | the button on the right, px (36) |
+<!-- /options -->
 
 ## Sidebar
 
@@ -64,29 +99,11 @@ goes in `sidebar:`.
 
 The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
 
-## Options
+## Tips
 
-<!-- options -->
-| Option | Type | What it does |
-| --- | --- | --- |
-| `title` | string | Title – E.g. “Running now”; empty = no heading. |
-| `lights` | LightGroup[] |  |
-| `light_icon` | string | Icon |
-| `items` | NowItem[] |  |
-| `hide_empty` | boolean | Hide while nothing is on – Off: shows “Nothing on”. |
-| `icon_size` | number | the coloured circle of each row, px (36) |
-| `density` | "compact" \| "normal" \| "roomy" | row height: compact \| normal \| roomy |
-| `dividers` | boolean | lines between the rows (true) |
-
-#### Look
-
-Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
-
-| Option | Type | What it does |
-| --- | --- | --- |
-| `light_color` | string | Lights color |
-| `button_size` | number | the button on the right, px (36) |
-<!-- /options -->
+- An item's `active:` says what counts as on (default: on, playing, heating…).
+- `off_action:` – what the button does instead of `turn_off`; `false` hides it.
+- `hide_empty: false` shows “Nothing on” instead of hiding.
 
 ---
 

@@ -61,6 +61,8 @@ export function setDemoState(id: string, state: string, attributes: Attrs = {}) 
   put(id, [state, attributes]);
   changed();
 }
+// the docs' screenshots set a state the demo can't reach by a service (an open window, an alarm going off)
+(globalThis as { __glassDemoState?: unknown }).__glassDemoState = setDemoState;
 
 const ON_OFF: Record<string, [string, string]> = {
   media_player: ["playing", "paused"],

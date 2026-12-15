@@ -1,4 +1,5 @@
 import { locale, tr } from "../i18n";
+import { picTone, type PicTone } from "../core/pic-tone";
 import { act as withActive } from "../core/materials";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
@@ -128,7 +129,8 @@ interface TileConfig extends BaseCardConfig {
    *  left), state, or entity (`primary_entity`: any reading – its power, its battery); at rest a run's falls back to the state */
   primary?: "auto" | "progress" | "remaining" | "state" | "entity";
   primary_entity?: string;
-  /** while it runs: a light gradient over the whole tile as well, filled as far as it got (the same % as the bar / ring) */
+  /** while it runs: a light gradient over the whole tile as well, filled as far as it got (the same % as the bar / ring);
+   *  default on for a small tile (it has no bar), off for a large one */
   progress_overlay?: boolean;
   /** the gradient's colour (default white on the lit tile, the tile's colour on an unlit one) */
   overlay_color?: string;
@@ -291,12 +293,6 @@ const domainOf = (id?: string) => (id ?? "").split(".")[0];
 const isOn = (st?: HassEntity) => !!st && (playsOnly(st) ? st.state === "playing" : !OFF.has(st.state));
 
 
-/** How light a photo is (0–1) at its top (under the name) and round a point (the device): the text and the waves over it go dark on a light one. */
-interface PicTone {
-  top: number;
-  at: number;
-}
-const tones = new Map<string, Promise<PicTone | undefined>>();
 /** The animated angle of the light along a device's edge (a custom property that can transition / animate). */
 try {
   (CSS as any).registerProperty?.({ name: "--edge-a", syntax: "<angle>", inherits: false, initialValue: "0deg" });
@@ -367,45 +363,6 @@ function edgeMask(img: HTMLImageElement, w: number, h: number): string | undefin
   return url;
 }
 
-function picTone(url: string, pos = "50% 50%"): Promise<PicTone | undefined> {
-  const key = `${url}|${pos}`;
-  let p = tones.get(key);
-  if (p) return p;
-  p = new Promise((resolve) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      try {
-        const N = 32;
-        const c = document.createElement("canvas");
-        c.width = c.height = N;
-        const g = c.getContext("2d", { willReadFrequently: true })!;
-        g.drawImage(img, 0, 0, N, N);
-        const d = g.getImageData(0, 0, N, N).data;
-        const lum = (x: number, y: number) => {
-          const i = (y * N + x) * 4;
-          return (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
-        };
-        const avg = (x0: number, y0: number, x1: number, y1: number) => {
-          let s = 0,
-            n = 0;
-          for (let y = Math.max(0, y0); y < Math.min(N, y1); y++) for (let x = Math.max(0, x0); x < Math.min(N, x1); x++) (s += lum(x, y)), n++;
-          return n ? s / n : 0.5;
-        };
-        const [px, py] = pos.split(/\s+/).map((v) => (parseFloat(v) || 50) / 100);
-        const cx = Math.round(px * N);
-        const cy = Math.round((py ?? 0.5) * N);
-        resolve({ top: avg(0, 0, N, Math.round(N * 0.3)), at: avg(cx - 8, cy - 8, cx + 8, cy + 8) });
-      } catch {
-        resolve(undefined); // another origin without CORS: white text, as before
-      }
-    };
-    img.onerror = () => resolve(undefined);
-    img.src = url;
-  });
-  tones.set(key, p);
-  return p;
-}
 
 class GlassTile extends GlassElement<TileConfig> {
   static override parts = TILE_PARTS;
@@ -1570,7 +1527,7 @@ class GlassTile extends GlassElement<TileConfig> {
     >
       ${this._under.canvas}
       <i class="tint"></i>
-      ${c.progress_overlay ? this._pfill(st, on) : nothing}
+      ${(c.progress_overlay ?? !large) ? this._pfill(st, on) : nothing}
       ${!large && this._drag !== undefined && ["media_player", "light", "cover"].includes(domainOf(c.entity))
         ? html`<i class="pfill vol ${this._volSet ? "set" : ""}" style="--pf:${Math.round(this._drag * 100)}"></i>`
         : nothing}

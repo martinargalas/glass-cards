@@ -19,6 +19,7 @@ import { DEFAULT_COLOR, autoAnimation, isActive, washerOf, type RoomEntityConfig
 export type { RoomEntityConfig } from "../core/entity-button";
 import { ROOM_PARTS } from "../core/card-parts";
 import { reducedMotion } from "../core/motion";
+import { picTone, type PicTone } from "../core/pic-tone";
 
 /**
  * Room tile: room icon + a row of entity buttons.
@@ -100,6 +101,8 @@ interface RoomConfig extends BaseCardConfig {
   image_on?: Condition;
   image_color?: "always" | "active";
   image_entities?: string[];
+  /** text and icons over the photo: auto (default – dark on a light photo, white on a dark one), light, dark */
+  ink?: "auto" | "light" | "dark";
   /** image-background: spread over the full width (default), or packed left / centred / right. */
   button_align?: "spread" | "start" | "center" | "end";
   button_size?: number;
@@ -166,6 +169,11 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   private _fitRows = 0;
   /** image-background: buttons per row – three on a phone tile, more on a wider tablet tile. */
   private _bgCols = 3;
+  /** how light the photo is where the text lies (measured once per picture) */
+  private _tone?: PicTone;
+  private _toneOf?: string;
+  /** the ink the last render asked for: d (dark text), l (white), or none (the usual colours) */
+  private _inkWant?: "d" | "l";
   private _page = 0;
   private _pageTimer?: number;
   private _fitRo?: ResizeObserver;
@@ -336,6 +344,8 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   override updated(changed: Map<string, unknown>) {
     super.updated?.(changed);
     this._animateWidths();
+    if (this._inkWant) this.setAttribute("ink", this._inkWant);
+    else this.removeAttribute("ink");
     // a compact strip is only as tall as its content
     this.toggleAttribute("compact", this._config?.layout === "compact");
     const room = this.shadowRoot?.querySelector<HTMLElement>(".room.pos-bg");
@@ -538,6 +548,36 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
     return parts.join(" · ");
   }
 
+  /** Measure the photo once per picture; the render after it picks the ink. */
+  private _syncTone(img?: string) {
+    if (img === this._toneOf) return;
+    this._toneOf = img;
+    this._tone = undefined;
+    if (!img) return;
+    picTone(img).then((t) => {
+      if (this._toneOf !== img) return;
+      this._tone = t;
+      this.requestUpdate();
+    });
+  }
+
+  /**
+   * The ink of the text and icons over the photo: dark on a light photo, white on a dark one. `where`
+   * is the part of the photo under them; `veil` what lies between – the bar's glass or the tile's
+   * colour the photo fades into (its lightness and how much of it). The photo shows dimmer while
+   * greyed (off) and at night.
+   */
+  private _ink(c: RoomConfig, where: keyof PicTone | undefined, on: boolean, dark: boolean, veil: [number, number]): "d" | "l" | undefined {
+    if (!where) return undefined;
+    if (c.ink === "light") return "l";
+    if (c.ink === "dark") return "d";
+    const L = this._tone?.[where];
+    if (L === undefined) return undefined;
+    const f = on ? (dark ? 0.82 : 1) : dark ? 0.58 : 0.9;
+    const [v, k] = veil;
+    return L * f * (1 - k) + v * k > 0.6 ? "d" : "l";
+  }
+
   /** image-full and compact: photo, then a strip with name, status and up to three (two) buttons. */
   private _renderTile(c: RoomConfig, imgOn: boolean, h: ReturnType<typeof pressHandlers>, own: (fn: (ev: any) => void) => (ev: Event) => void) {
     const hass = this._hass!;
@@ -547,6 +587,9 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
     const img = this._imageUrl(c.image);
     // photos dim after sunset; the editor preview's day / night switch overrides it
     const night = previewNight(this) ?? hass.states["sun.sun"]?.state === "below_horizon";
+    this._syncTone(compact ? undefined : img);
+    // the bar's glass over the photo: whitish by day; at night it goes dark – white text there
+    this._inkWant = compact || !img ? undefined : night || this.hasAttribute("dark") ? (c.ink === "dark" ? "d" : "l") : this._ink(c, "bottom", imgOn, false, [1, 0.4]);
     const status = this._status(c, all, [...entities, ...(c.contextual ?? [])]);
     const split = c.bar === "split";
     // the bar's material: liquid (WebGL, class liq), frosted (CSS) or none – own, else the panel's /
@@ -664,6 +707,12 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
             ? c.image_entities.some((id) => isActive({ entity: id }, hass.states[id], hass))
             : entities.some((e) => isActive(e, hass.states[e.entity], hass))
           : true;
+    // the text over the photo (the name over it, the values in its corner) takes the ink that stands out on it
+    this._syncTone(img);
+    const dark = this.hasAttribute("dark");
+    // the values sit in the top corner, the name over the photo's top (stacked) or foot (image-bottom)
+    const where: keyof PicTone | undefined = !img ? undefined : bg || pos === "top" ? "top" : pos === "bottom" ? "bottom" : pos === "left" ? "tl" : "tr";
+    this._inkWant = this._ink(c, where, imgOn, dark, [dark ? 0.15 : 0.96, bg ? 0.45 : 0.4]);
     // side: at most two rows (4 buttons → 2×2, 6 → 3×2); one or two stack in a column
     const rows = c.rows ?? Math.max(1, Math.min(entities.length, 2));
     const sideCols = Math.ceil(entities.length / rows);
@@ -1062,6 +1111,13 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         font-weight: 600;
         color: var(--g-text-2);
         text-shadow: var(--g-text-shadow);
+      }
+      /* image-left: the name sits top right over the buttons – the readings go over the photo, top left
+         (as image-right's, mirrored), not under the name */
+      .room.pos-left .info {
+        right: auto;
+        left: 16px;
+        align-items: start;
       }
       .info span {
         display: inline-flex;
@@ -1535,6 +1591,38 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         --g-text-2: rgba(255, 255, 255, 0.78);
         --glass-room-title-color: #fff;
         --glass-icon-inactive: #fff;
+      }
+      /* ink: the text and icons over the photo, dark on a light one, white on a dark one (auto),
+         or as picked */
+      :host([ink="d"]) {
+        --room-ink: #1c1c1e;
+        --room-ink-2: rgba(60, 60, 67, 0.78);
+        --room-ink-shadow: none;
+      }
+      :host([ink="l"]) {
+        --room-ink: #fff;
+        --room-ink-2: rgba(255, 255, 255, 0.86);
+        --room-ink-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+      :host([ink]) .full .strip,
+      :host([ink]) .full .btns {
+        --g-text: var(--room-ink);
+        --g-text-2: var(--room-ink-2);
+        --glass-room-title-color: var(--room-ink);
+        --glass-icon-inactive: var(--room-ink);
+        --glass-text-shadow: var(--room-ink-shadow);
+      }
+      :host([ink]) .room.has-image:not(.pos-bottom) .info {
+        color: var(--room-ink-2);
+        text-shadow: var(--room-ink-shadow);
+      }
+      :host([ink]) .room.pos-bg .name.title,
+      :host([ink]) .room.pos-left .name.title,
+      :host([ink]) .room.has-image.pos-top .head .name,
+      :host([ink]) .room.has-image.pos-bottom .head .name,
+      :host([ink]) .room.pos-bg .room-icon {
+        color: var(--room-ink);
+        text-shadow: var(--room-ink-shadow);
       }
     `,
   ];

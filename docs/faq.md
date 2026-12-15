@@ -27,7 +27,9 @@ still applies to the rest of Home Assistant.
 
 ## Do I need Bubble Card?
 
-Only for pop-up windows. Without it, use [pages](layout.md#pages-without-pop-ups): a dock or tabs
+No. Glass Cards have [pop-ups of their own](cards/popup.md): they slide in from the dock, lend it
+their periods and share one header. Bubble Card's pop-ups are still supported – the classic demo
+uses them. Or, without pop-ups at all, [pages](layout.md#pages-without-pop-ups): a dock or tabs
 switch parts of one dashboard.
 
 ## The cards show "Custom element doesn't exist"

@@ -6,7 +6,9 @@ One bar of liquid glass for moving through time in charts: ‹ › step back and
 
 ![Period bar](../images/cards/period-bar.webp)
 
-**Good for:** an energy page with [charts](chart.md).
+## Uses
+
+An energy page with [charts](chart.md).
 
 ## Quick start
 
@@ -23,12 +25,9 @@ select_entity: input_select.chart_period        # options named Day / Month / Ye
 current_entity: input_boolean.chart_now         # optional: on with "now"
 ```
 
-## Tips
+## Features
 
-- `group: water` – a second, independent bar on the same screen.
-- `compact: true` on phones; `parts: [now]` – only some of it (e.g. in a pop-up header).
-
-## In a pop-up's header
+### In a pop-up's header
 
 - `parts` sets the order too: `[kind, nav, now]` puts the kinds first, at the start, the rest at the end.
 - `segmented: true` shows the kinds side by side in a track of their own; the lit one moves to another as a cell divides (as the dock's highlight).
@@ -53,7 +52,7 @@ current_entity: input_boolean.chart_now         # optional: on with "now"
 | `animate_kind` | boolean | segmented: the light divides into the kind picked (default on) |
 | `animate_menu` | boolean | the drop-down pops in (default on) |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -66,6 +65,11 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `now_glass` | material | Material of the now – see [Materials](../appearance.md#materials). |
 | `now_color` | string | Colour of the now (a tint of its material). |
 <!-- /options -->
+
+## Tips
+
+- `group: water` – a second, independent bar on the same screen.
+- `compact: true` on phones; `parts: [now]` – only some of it (e.g. in a pop-up header).
 
 ---
 

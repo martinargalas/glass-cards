@@ -2,11 +2,15 @@
 
 `custom:glass-dashboard`
 
-The full-screen layout every other glass card lives in. It divides the screen into areas (a side column, a header, the main area…), picks the look, the wallpaper and day or night, and rearranges itself for phones, tablets and computers. Dashboard Studio opens when you edit it.
+The card a whole glass dashboard is: it divides the screen into areas, holds the other cards in them, and sets the look, the wallpaper, day or night and the accent for all of them. It rearranges itself for phones, tablets and computers. Dashboard Studio opens when you edit it.
 
-![A dashboard page of big figures](../images/rooms/number.webp)
+![The rooms dashboard: the living room, the places in a dock at the side](../images/rooms/home.webp)
 
-**Good for:** the one card of a full-screen dashboard view.
+## Uses
+
+- **Your main dashboard** – a wall tablet, a computer, a phone; the one card of a **Panel (single card)** view.
+- **Pop-ups and docks for everything** – what floats over the page lives in it too.
+- **Trying cards on a made-up home** – the demo mode.
 
 ## Quick start
 
@@ -34,17 +38,54 @@ main:
           - entity: light.living_room
 ```
 
-Put it in a view of type **Panel (single card)** – it needs the whole screen. Everything about areas, presets and phones is in [Layout](../layout.md); looks and wallpapers in [Look and feel](../appearance.md).
+Put it in a view of type **Panel (single card)** – it needs the whole screen. Areas and panels in detail: [Layout](../layout.md); looks and wallpapers: [Look and feel](../appearance.md).
 
-### Demo mode
+## Layouts
 
-`demo: true` runs every card inside on the made-up home of the [demo dashboard](../demo.md): invented devices, made-up history and forecast. Switching anything changes nothing in your home. Handy for trying a card before you have the device for it.
+`preset` picks the screen's areas; each holds [panels](panel.md) of cards.
 
-### Motion
+### Column left
 
-When the dashboard opens, its cards rise into place one after another – top to bottom, left to right – and the docks slide in from their edge. When a page changes (a [dock](dock.md) or [tabs](tabs.md) picking another one), the page's cards sink away together and the new ones rise in. Small tiles land with a little tilt and spring, big cards just ease up. `motion: false` keeps everything still; it is also off by itself when the system asks for reduced motion, and in Dashboard Studio.
+`preset: classic` (default) – a column at the left for the time, weather and people, a header and the main area for the rooms. The classic demo dashboard.
 
-## Accent colour
+![The classic demo dashboard: a column left, rooms in pictures](../images/look-liquid.webp)
+
+### Main area only
+
+`preset: single` – the whole screen is one area; the pages come from [docks](dock.md) at the side and the bottom. The rooms demo dashboard.
+
+![A page of the rooms dashboard: big figures](../images/rooms/number.webp)
+
+### The others
+
+| `preset` | Areas |
+| --- | --- |
+| `right` | The column at the right |
+| `sidebar` | The column full height, no header |
+| `three` | A column at each side, the main area between |
+| `stacked` | No column: header, top, main under each other |
+
+Your own grid: `grid: { columns, rows, areas }` and the cards of each area in `areas:` – see [Layout](../layout.md#the-dashboard-and-its-areas).
+
+## Features
+
+### Phones, tablets and computers
+
+Below `breakpoints.mobile` (700 px) the areas stack and every card takes its phone settings; above `breakpoints.desktop` (1500 px) the desktop ones. `layout: tablet` keeps one layout whatever the width. Cards show only on some (`visible_on`) – see [Layout](../layout.md#phones-tablets-and-computers).
+
+| Phone | Phone, a pop-up |
+| --- | --- |
+| ![The classic dashboard on a phone](../images/phone-day.webp) | ![The Lights pop-up on a phone](../images/phone-lights.webp) |
+
+### Look, wallpaper, day and night
+
+`look` sets every card's materials at once, `wallpaper` the picture behind (the night one under `dark:`), `appearance` light, dark, by the system or by the sun. All of it: [Look and feel](../appearance.md).
+
+### Pop-ups and docks
+
+What floats over the page – the [docks](dock.md), [pop-ups](popup.md), [notifications](notifications.md) – goes into `overlay:`; or from another dashboard with `overlay_source`, so several dashboards share them.
+
+### Accent colour
 
 `accent` colours the side dock's open button, a thermostat's mode buttons and the tiles that have no colour of their own: `teal` (#0f7f86), `blue` (#3563ea), `rust` (#c4501f), `green` (#2c7a47), `slate` (#56677f) or any CSS colour. A card's own colour comes first; with `accent_first: true` the accent wins over it.
 
@@ -53,21 +94,25 @@ type: custom:glass-dashboard
 accent: teal
 ```
 
-## Tips
+### Demo mode
 
-- `overlay:` holds what floats over everything – the dock, notifications, Bubble Card pop-ups.
-- `left_width` sets the side column's width, e.g. `minmax(340px, 0.34fr)`; or drag the line in Dashboard Studio's Schematic.
-- `dock_space: auto` keeps room at the bottom for a floating dock.
+`demo: true` runs every card inside on the made-up home of the [demo dashboard](../demo.md): invented devices, made-up history and forecast. Switching anything changes nothing in your home. Handy for trying a card before you have the device for it.
+
+### Motion and animations
+
+When the dashboard opens, its cards rise into place one after another – top to bottom, left to right – and the docks slide in from their edge. When a page changes (a [dock](dock.md) or [tabs](tabs.md) picking another one), the page's cards sink away together and the new ones rise in. Small tiles land with a little tilt and spring, big cards just ease up. `motion: false` leaves out this entrance and the page changes; it is also off by itself when the system asks for reduced motion, and in Dashboard Studio.
+
+`animations: false` stops every motion on the dashboard: the entrance, each card's own animations (beams, glowing chips, counting numbers), the dock's highlight, sliding pop-ups and sidebars. For a weak tablet, or a calmer screen. A single card holds still with its own `animations: false`.
 
 ## Options
 
 <!-- options -->
 | Option | Type | What it does |
 | --- | --- | --- |
-| `look` | Look |  |
-| `layout` | "auto" \| "mobile" \| "tablet" \| "desktop" | Layout |
+| `look` | Look | The look: liquid, frosted, light, solid or apple-home – the materials of every card at once. |
+| `layout` | "auto" \| "mobile" \| "tablet" \| "desktop" | auto: by the screen's width; or always the mobile, tablet or desktop layout. |
 | `breakpoint` | number | Legacy single breakpoint = breakpoints.mobile. |
-| `breakpoints` | { mobile?: number; desktop?: number } |  |
+| `breakpoints` | { mobile?: number; desktop?: number } | Widths (px) where the phone layout ends and the desktop one starts: default { mobile: 700, desktop: 1500 }. |
 | `left_width` | string | Left panel width (CSS) |
 | `column_widths` | string \| (string \| number)[] | Exact width of each layout column, as a panel's: "340px 1" (1 = the rest), "30% 1", "300px 1 300px". |
 | `row_heights` | string \| (string \| number)[] | Height of each layout row, as column_widths: "120px 1". Rows not given keep the layout's own. |
@@ -83,9 +128,9 @@ accent: teal
 | `round_button_primary_size` | number | Play / pause – The player's main button (px, default 48) |
 | `accent` | string | Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button, a thermostat's mode, the tiles without a colour of their own |
 | `accent_first` | boolean | the accent wins over the cards' own colours (default false: a card's own colour first) |
-| `preset` | Preset |  |
+| `preset` | Preset | The screen's areas: classic (column left), right, sidebar (column full height), three, stacked or single (main area only). |
 | `grid` | { columns?: string; rows?: string; areas?: string \| string[] } | Lines at values |
-| `areas` | Record<string, BaseCardConfig[]> |  |
+| `areas` | Record<string, BaseCardConfig[]> | Cards of each area of your own `grid:`, by the area's name. |
 | `header` | BaseCardConfig[] | Header (YAML) |
 | `top` | BaseCardConfig[] | Top panel (YAML) |
 | `left` | BaseCardConfig[] | Left panel (YAML) |
@@ -95,8 +140,9 @@ accent: teal
 | `overlay_theme` | string | HA theme whose variables the pop-ups get (their card_mod styles usually read theme variables), independent of the theme the user has selected. A name, or { light, dark } following the dashboard's appearance. |
 | `demo` | boolean | Run every card on the made-up demo home instead of this Home Assistant's devices (src/demo). |
 | `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |
+| `animations` | boolean | false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -108,6 +154,12 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `fill_height` | boolean | Full height |
 | `time_tint` | boolean | Time-of-day tint |
 <!-- /options -->
+
+## Tips
+
+- `overlay:` holds what floats over everything – the dock, notifications, glass pop-ups (or Bubble Card's).
+- `left_width` sets the side column's width, e.g. `minmax(340px, 0.34fr)`; or drag the line in Dashboard Studio's Schematic.
+- `dock_space: auto` keeps room at the bottom for a floating dock.
 
 ---
 

@@ -508,7 +508,7 @@ const ROOM_LAYOUTS = [
 export const roomSpec: EditorSpec = {
   credits: [HONEYCOMB_MENU],
   parts: ROOM_PARTS,
-  defaults: { layout: "stacked", show_icon: true, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto" },
+  defaults: { layout: "stacked", show_icon: true, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto", ink: "auto" },
   form: (c) => {
     const layout = c.layout ?? "stacked";
     const tile = ROOM_TILE.includes(layout);
@@ -648,6 +648,19 @@ export const roomSpec: EditorSpec = {
                   ? [{ name: "image_entities", label: "On means", helper: "Empty = any of the buttons", selector: { entity: { multiple: true } } }]
                   : []),
                 YAML("image_on"),
+                ...(layout === "image-bottom" || layout === "compact"
+                  ? []
+                  : [
+                      {
+                        ...select("ink", [
+                          ["auto", "Automatic – by the photo"],
+                          ["light", "Light"],
+                          ["dark", "Dark"],
+                        ]),
+                        label: "Text and icon colour",
+                        helper: tile ? "The name, status and icons on the bar over the photo." : "The name and values over the photo.",
+                      },
+                    ]),
               ]
             : []),
         ],
@@ -1118,6 +1131,7 @@ export const dashboardSpec: EditorSpec = {
     appearance: "auto",
     time_tint: true,
     motion: true,
+    animations: true,
     // shown on the sliders; keys mirror GLASS_DEFAULTS in core/liquid-gl.ts
     liquid: {
       edge_intensity: 0.06,
@@ -1197,8 +1211,14 @@ export const dashboardSpec: EditorSpec = {
               helper: "When the dashboard opens and when a page changes (a dock or tabs picking another one). Off by itself with the system's reduced motion.",
               selector: { boolean: {} },
             },
+            {
+              name: "animations",
+              label: "Animations",
+              helper: "Off: nothing on the dashboard moves – no card's own animation, no sliding pop-up or sidebar. For a weak tablet, or a calmer screen.",
+              selector: { boolean: {} },
+            },
           ],
-          summary: (c) => t(c.motion === false ? "Off" : "On"),
+          summary: (c) => t(c.animations === false ? "Off" : c.motion === false ? "No entrance" : "On"),
         },
         {
           key: "demo",
@@ -2235,7 +2255,7 @@ export const radarSpec: EditorSpec = {
 export const airQualitySpec: EditorSpec = {
   sidebarSections: ["sensor", "pollutants", "limits"],
   parts: AIR_QUALITY_PARTS,
-  defaults: { image_color: "active", image_fade: true, edge_fade: true, name_backdrop: true, level_style: "dot", layout: "tiles", animations: true, animate_scene: true, animate_rings: true },
+  defaults: { image_color: "active", image_fade: true, edge_fade: true, name_backdrop: true, level_style: "dot", layout: "tiles", show_icon: true, animations: true, animate_scene: true, animate_rings: true },
   form: (c) => {
     const layout = c.layout ?? "tiles";
     const tiles = layout === "tiles";
@@ -2261,6 +2281,7 @@ export const airQualitySpec: EditorSpec = {
             : layout === "bar"
               ? grid({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } })
               : { name: "name", label: "Name", selector: { text: {} } },
+          ...(layout === "bar" ? [{ name: "show_icon", label: "Show the icon", helper: "Off: a low card – the name, the level and the bar", selector: { boolean: {} } }] : []),
         ],
       },
       ...(layout === "bar"

@@ -109,7 +109,7 @@ for (const file of readdirSync(SRC).filter((f) => f.endsWith(".ts"))) {
     const look = list.filter((o) => isLook(o.name)).map(row);
     const table = [
       main.length ? [...head, ...main].join("\n") : "_This card has no options of its own._",
-      look.length ? ["", "#### Look", "", "Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.", "", ...head, ...look].join("\n") : "",
+      look.length ? ["", "## Look", "", "Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.", "", ...head, ...look].join("\n") : "",
     ].join("\n");
     const md = readFileSync(page, "utf8");
     const next = md.replace(/<!-- options -->[\s\S]*?<!-- \/options -->/, `<!-- options -->\n${table}\n<!-- /options -->`);

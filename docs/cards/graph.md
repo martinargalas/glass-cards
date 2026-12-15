@@ -2,11 +2,14 @@
 
 `custom:glass-graph`
 
-A few sensors' last hours, one at a time: their names as tabs at the top right – a switch's look: its clear glass track, its white knob sliding behind the one shown –, the line and its soft fill in the accent colour, the time under it. A finger (or the pointer) on the graph shows the value at that hour in the line under the name.
+A few sensors' last hours, one at a time: their names as tabs at the top right, the line and its soft fill in the accent colour, the time under it. A finger (or the pointer) on the graph shows the value at that hour.
 
-![Graph](../images/graph/air.webp)
+![The air in the Climate pop-up](../images/graph/air.webp)
 
-**Good for:** a room's air (PM2.5, CO₂, humidity), temperatures, anything measured.
+## Uses
+
+- **A room's air** – PM2.5, CO₂, humidity, VOC in one card.
+- **Anything measured** – temperatures, a tank's level, power.
 
 ## Quick start
 
@@ -21,7 +24,17 @@ entities:
   - sensor.office_voc
 ```
 
-Usual sensors get short tab names on their own (PM2.5, PM10, CO₂, VOC, Humidity, Temperature); `name` sets your own. One sensor: no tabs.
+## Features
+
+### Tabs
+
+Each sensor a tab – a switch's look: its clear glass track, its white knob sliding behind the one shown. Usual sensors get short names on their own (PM2.5, PM10, CO₂, VOC, Humidity, Temperature); `name` sets your own. One sensor: no tabs.
+
+### The value at a time
+
+A finger or the pointer on the graph: a dot on the line, and the value and the time in the line under the name.
+
+![The value at 7:00](../images/graph/value.webp)
 
 ## Options
 
@@ -35,7 +48,7 @@ Usual sensors get short tab names on their own (PM2.5, PM10, CO₂, VOC, Humidit
 | `smoothing` | number | Smoothing – 0 – every step as it was … 12 – very calm |
 | `animate_tabs` | boolean | the tabs' knob slides to the one picked (default on) |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 

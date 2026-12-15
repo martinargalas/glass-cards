@@ -4,9 +4,12 @@
 
 The people of the household as round avatars: a badge for home or away, where they are (the zone's name and icon), and their phone's battery as a ring. The idea follows [custom_card_person_info](https://ui-lovelace-minimalist.github.io/UI/usage/custom_cards/custom_card_person_info/) by [Jordan Janzen](https://github.com/jordandrako), from UI Lovelace Minimalist.
 
-![People](../images/cards/people.webp)
+![Alex at home, Sam at work](../images/cards/people.webp)
 
-**Good for:** the side column or the top bar.
+## Uses
+
+- **The top bar** – who's home, at a glance.
+- **The side column** – with names and where they are.
 
 ## Quick start
 
@@ -18,14 +21,48 @@ people:
     battery_state: sensor.alex_phone_battery_state   # shows charging
   - entity: person.sam
     battery: sensor.sam_phone_battery
-show_location: away        # always | away | never
+show_name: true
+show_location: always      # always | away | never
 ```
 
-## Tips
+## Layouts
 
-- `battery_style: text` shows the battery as a number instead of a ring.
-- `zone_icons: { Work: mdi:briefcase }` – your own icon for a zone.
-- `driving: binary_sensor.alex_driving` – a car badge while driving.
+### With names
+
+`show_name: true` – each avatar with the name and where the person is, in a capsule – the picture at the top.
+
+### Avatars only
+
+The default – just the avatars, small enough for a dashboard's top bar (`size`, `gap`).
+
+![In the rooms dashboard's top bar](../images/people/header.webp)
+
+## Features
+
+### Where and the battery
+
+The badge says home or away, with the zone's icon (`zone_icons` for your own). `show_location` – the zone's name always, only while away, or never. The ring is the phone's battery, green while charging (`battery_state`); `battery_style: text` shows a number instead.
+
+### Colour and material
+
+On a panel the capsules take the panel's colours; `liquid: true` gives each person liquid glass even inside a panel – over the wallpaper.
+
+## Options
+
+<!-- options -->
+| Option | Type | What it does |
+| --- | --- | --- |
+| `people` **required** | PersonConfig[] |  |
+| `size` | number | Size (px) |
+| `show_name` | boolean | Show name |
+| `show_location` | "always" \| "away" \| "never" | Show location |
+| `show_battery` | boolean | Show battery |
+| `battery_style` | "text" \| "ring" | `text` – icon + % next to the avatar; `ring` – progress ring around the avatar. |
+| `gap` | number | Gap (px) |
+| `align` | "start" \| "center" \| "end" | Alignment |
+| `liquid` | boolean | Liquid glass (WebGL) around each person even inside a panel – over the wallpaper. |
+
+<!-- /options -->
 
 ## Sidebar
 
@@ -51,22 +88,9 @@ goes in `sidebar:`.
 
 The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
 
-## Options
+## Tips
 
-<!-- options -->
-| Option | Type | What it does |
-| --- | --- | --- |
-| `people` **required** | PersonConfig[] |  |
-| `size` | number | Size (px) |
-| `show_name` | boolean | Show name |
-| `show_location` | "always" \| "away" \| "never" | Show location |
-| `show_battery` | boolean | Show battery |
-| `battery_style` | "text" \| "ring" | `text` – icon + % next to the avatar; `ring` – progress ring around the avatar. |
-| `gap` | number | Gap (px) |
-| `align` | "start" \| "center" \| "end" | Alignment |
-| `liquid` | boolean | Liquid glass (WebGL) around each person even inside a panel – over the wallpaper. |
-
-<!-- /options -->
+- `driving: binary_sensor.alex_driving` – a car badge while driving.
 
 ---
 

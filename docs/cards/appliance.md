@@ -2,56 +2,105 @@
 
 `custom:glass-appliance`
 
-A machine that runs a job – a washing machine, a dishwasher, a robot vacuum, a coffee machine, a
-lawn mower – told the way you'd say it: *Washing · 42 min left*, *Cleaning the kitchen*, *Ready*.
-Its progress fills the card, its controls and readings wait in its sidebar.
+A machine that runs a job, told the way you'd say it: *Washing · 42 min left*, *Cleaning the kitchen*, *Ready*. It reads the machine's sensors by itself, shows how far its job got, and lays out its controls and readings in its sidebar.
 
-![A washing machine](../images/appliance/washer.webp)
+![A Mac mini](../images/cards/appliance.webp) ![A coffee machine](../images/appliance/coffee.webp)
 
-**Good for:** the machines of a home, on a room's page or a devices page.
+## Uses
 
-**Tile or Appliance?** An Appliance *is* a [Tile](tile.md) that knows what the machine does. A tile
-shows one entity; an appliance reads a handful of them (state, progress, time left, door, alerts) and
-lays out its sidebar for its kind. See [Tile or Appliance?](tile.md#tile-or-appliance).
+- **Washers, dryers, dishwashers, ovens** – the program, how far it got, the time left.
+- **Robot vacuums and mowers** – cleaning or mowing, the battery, back to the dock.
+- **Coffee machines** – warming up, the shot, the boilers.
+- **Purifiers and speakers** – the room's air, the music.
+- **Computers, heat pumps, air conditioners** – their health, their set point.
 
-## Kinds
-
-Pick what the machine is with `kind` – each kind is a ready template for the most common machines:
-which sensors it uses, what the card says while it runs, which controls and readings its sidebar has.
-You fill in the entity; the rest is laid out for you.
-
-| | |
-| --- | --- |
-| ![Speaker](../images/appliance/speaker.webp) | ![Air purifier](../images/appliance/purifier.webp) |
-| **Speaker** – plays, pauses, sets the volume | **Purifier** – its speed, the room's air on the bar |
-| ![Vacuum](../images/appliance/vacuum.webp) | ![Coffee machine](../images/appliance/coffee.webp) |
-| **Vacuum, mower** – battery, cleaning, back to its dock | **Coffee machine** – warming up, the shot, steam round it |
-| ![Dishwasher](../images/appliance/dishwasher.webp) | ![Computer](../images/appliance/computer.webp) |
-| **Dishwasher, washer, dryer, oven** – program, progress, time left | **Computer** – its health, one reading on the bar |
-
-Also `heat_pump` and `aircon` (a climate entity, its set point on the bar).
-
-![A heat pump](../images/appliance/heat-pump.webp)
+An appliance looks like a [Tile](tile.md) and takes every tile option. The difference: a tile shows one entity, an appliance reads a handful of them and knows what the machine does. See [Tile or Appliance?](tile.md#uses)
 
 ## Quick start
+
+Give it the machine's kind and its main entity:
 
 ```yaml
 type: custom:glass-appliance
 view: tile
-kind: washer
-entity: sensor.washer_job_state
-remaining: sensor.washer_remaining_time
+kind: dishwasher
+entity: sensor.dishwasher_operation_state
 ```
 
-## Sensors: found, or set by hand
+The card finds the machine's other sensors by itself (see [Sensors](#sensors)). Add `size: large` and `image:` for a picture of the machine.
 
-For machines from the well-known integrations the card finds the other sensors of the same device by
-itself – Home Connect (Bosch, Siemens, Neff), La Marzocco, SmartThings, LG ThinQ, Miele, Electrolux,
-Haier, Whirlpool. You give one entity, it finds the rest.
+## Layouts
 
-**Every kind also has slots you can fill in by hand** – from any integration, a smart plug, a template
-sensor. A sensor set by hand always wins over the one that was found; a slot left empty is simply not
-shown. In Dashboard Studio the slots are in the **Device** section, under the entity.
+`view` picks the layout: a tile (`view: tile`, large or small), or a bar (the default).
+
+### Large tile
+
+A picture of the machine, its switch and a bar of liquid glass with its main reading. `image_mode: cover` lays a photo over the whole tile instead, as on a [tile](tile.md#photo).
+
+![A robot vacuum on a large tile](../images/appliance/large.webp)
+
+```yaml
+view: tile
+size: large
+image: /local/devices/vacuum.png   # a transparent PNG of the machine alone
+```
+
+### Small tile
+
+An icon, the name and the main reading in the corner. While a job runs, the tile fills itself as far as it got.
+
+![A washing machine on a small tile](../images/appliance/small.webp)
+
+### Bar
+
+`view: bar` is a bar of liquid glass with a drawer of controls under it – for a list of machines. A washer's drawer shows the stages of its cycle.
+
+![An appliance as a bar](../images/appliance/bar.webp)
+
+## Features
+
+### Colour and material
+
+While it runs, the card takes the machine's colour or the dashboard's accent; `color:` gives it your own. At rest it wears its material – `glass:` picks it, as on a [tile](tile.md#colour-and-material).
+
+### Level
+
+The bar of a large tile is the machine's level – drag along it: a purifier's speed, a speaker's volume. A heat pump's and an air conditioner's bar has − and + for the set point instead.
+
+![A purifier's speed on its bar](../images/appliance/level.webp)
+
+### Progress
+
+While a job runs, the bar fills as far as it got and says the time left; `program` names it. A small tile shows the time left in its corner and fills itself (`progress_overlay`, on a large tile too if you like). A washer without a progress sensor gets it from when its cycle started and when it ends.
+
+| Large | Small |
+| --- | --- |
+| ![A large tile with progress](../images/appliance/progress.webp) | ![A small tile with progress](../images/appliance/progress-small.webp) |
+
+### The main reading
+
+`primary` picks what the card shows first – a small tile's corner, a large tile's bar: `auto` (the time left while it runs, its state at rest), `progress`, `remaining`, `state`, or `entity` with `primary_entity` (its power, its battery).
+
+### Kinds
+
+`kind` says what the machine is. Each kind is a ready template: which sensors it reads, what the card says while it runs, which controls and readings its sidebar has.
+
+| | |
+| --- | --- |
+| ![Speaker](../images/appliance/speaker.webp) | ![Air purifier](../images/appliance/purifier.webp) |
+| **`speaker`** – plays, pauses, sets the volume | **`purifier`** – its speed, the room's air on the bar |
+| ![Vacuum](../images/appliance/vacuum.webp) | ![Coffee machine](../images/appliance/coffee.webp) |
+| **`vacuum`, `mower`** – cleaning, battery, back to its dock | **`coffee`** – warming up, the shot, steam round it |
+| ![Dishwasher](../images/appliance/dishwasher.webp) | ![Computer](../images/appliance/computer.webp) |
+| **`dishwasher`, `washer`, `dryer`, `oven`** – program, progress, time left | **`computer`** – its health, one reading on the bar |
+| ![Heat pump](../images/appliance/heat-pump.webp) | ![Air conditioner](../images/appliance/aircon.webp) |
+| **`heat_pump`** – the water it heats, its set point | **`aircon`** – cooling or heating, its set point on the bar |
+
+### Sensors
+
+For machines from the well-known integrations the card finds the other sensors of the same device by itself – Home Connect (Bosch, Siemens, Neff), La Marzocco, SmartThings, LG ThinQ, Miele, Electrolux, Haier and Whirlpool. You give one entity; it finds the rest.
+
+Every kind also has slots you can fill in by hand – from any integration, a smart plug or a template sensor. A sensor set by hand wins over a found one; an empty slot is not shown. In **Dashboard Studio** the slots are in the **Device** section.
 
 | Kind | `entity` | Slots |
 | --- | --- | --- |
@@ -63,58 +112,19 @@ shown. In Dashboard Studio the slots are in the **Device** section, under the en
 | `speaker` | `media_player.*` | `alerts` |
 | `heat_pump`, `aircon` | `climate.*` | as the climate gives them |
 
-States it doesn't know: `run_states` / `pause_states` / `done_states`, or `run_above` for a power
-sensor (W).
-
 ```yaml
 type: custom:glass-appliance
 view: tile
 kind: coffee
 entity: switch.coffee_machine
 temperature: sensor.coffee_machine_boiler
-target: number.coffee_machine_target
 brewing: binary_sensor.coffee_machine_brewing
 alerts: [binary_sensor.coffee_machine_water_tank]
 ```
 
-## Layouts
+### Picking it
 
-`view: tile` is the [Tile](tile.md) – large or small, with a picture and every tile option. Without a
-picture the machine's icon sits in a glass circle. The default, `view: bar`, is a bar of liquid glass
-with a drawer of controls under it – for a list of machines; a washer's drawer shows the stages of
-its cycle, lit in the dashboard's accent.
-
-![An appliance as a bar](../images/appliance/bar.webp)
-
-## The main reading
-
-`primary` picks what the card shows first – a small tile's corner, a large tile's bar:
-
-| `primary` | Shows |
-| --- | --- |
-| `auto` (default) | what the kind says – the time left while it runs, its state at rest |
-| `progress` | how far it got (*62 %*) |
-| `remaining` | the time left (*42 min*) |
-| `state` | what it does (*Washing*, *Cleaning*) |
-| `entity` | any reading – `primary_entity`: its power, its battery |
-
-## Progress over the card
-
-`progress_overlay: true` fills the whole card from the left while a job runs – the same % as the bar
-and the ring. A washer without a progress sensor gets it from when its cycle started and when it ends.
-
-## Sidebar
-
-The kind's template lays out the sidebar: a coffee machine's boilers, steam and shot counter, a
-dishwasher's programs and start, a computer's CPU, memory and disk. A row nothing was found for says
-*Not found* – pick its entity or delete it. Add your own rows, or whole cards (a robot's
-[room map](room-map.md)), as on a [tile](tile.md#sidebar). Everything about the window itself is on
-the [Sidebar](../sidebar.md) page.
-
-## Picking it
-
-With `select_group`, tapping the card picks it – cards in the same panel can show for it (a robot's
-map next to the list):
+With `select_group`, a tap on the card picks it, and other cards of the panel can show for it – a robot's [room map](room-map.md) next to the list of machines.
 
 ```yaml
 select_group: devices
@@ -162,7 +172,7 @@ select: vacuum
 | `select` | string | Id |
 | `hold_action` | action | Hold |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -187,6 +197,14 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `current_color` | string | Colour of the current one (a tint of its material). |
 | `overlay_color` | string | the gradient's colour (default: the accent on a bar, white on a lit tile) |
 <!-- /options -->
+
+## Sidebar
+
+The kind lays out the sidebar: a coffee machine's boilers, steam and shot counter, a dishwasher's programs and start, a computer's CPU, memory and disk. A row nothing was found for says *Not found* – pick its entity or delete it. Add your own rows, or whole cards, as on a [tile](tile.md#sidebar). See [Sidebar](../sidebar.md).
+
+## Tips
+
+- States the card doesn't know: list them in `run_states`, `pause_states` and `done_states`, or give a power sensor and `run_above` (W).
 
 ---
 

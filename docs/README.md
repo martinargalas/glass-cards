@@ -32,45 +32,48 @@ YAML is there for when you want to copy, share or fine-tune.
 
 | Card | |
 | --- | --- |
-| [Date header](cards/date-header.md) | The date or a greeting, holidays, name days, one-line facts |
-| [Clock and weather](cards/clock-weather.md) | Big clock, the weather now and a forecast with temperature bars |
-| [Status bar](cards/status-bar.md) | Small chips with values: power, hot water, the alarm… |
-| [People](cards/people.md) | Who is home, where the others are, their phones' battery |
 | [Calendar](cards/calendar.md) | Upcoming events, grouped by day |
+| [Clock and weather](cards/clock-weather.md) | Big clock, the weather now and a forecast with temperature bars |
+| [Date header](cards/date-header.md) | The date or a greeting, holidays, name days, one-line facts |
 | [Full calendar](cards/calendar-view.md) | A full-size calendar – month, week, day, agenda – on a photo of the month: add, change, drag and delete events |
-| [Running now](cards/now.md) | Everything that is on in the home, switched off with one tap |
 | [Notifications](cards/notifications.md) | Messages from automations and alerts, in one pill |
+| [People](cards/people.md) | Who is home, where the others are, their phones' battery |
+| [Radar](cards/radar.md) | Satellite clouds and rain radar, animated over the last hour |
+| [Running now](cards/now.md) | Everything that is on in the home, switched off with one tap |
+| [Status bar](cards/status-bar.md) | Small chips with values: power, hot water, the alarm… |
+
+**Rooms and devices** – control, room by room
+
+| Card | |
+| --- | --- |
+| [Alarm ringing](cards/alarm-ring.md) | The alarm when it rings: Snooze and slide to stop, over the dashboard or in a pop-up, on a morning or a night photo under liquid glass |
+| [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |
+| [Appliance](cards/appliance.md) | A machine that runs a job – washer, dishwasher, robot vacuum, coffee machine: ready templates for the common ones, any sensor set by hand |
+| [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
+| [Lights](cards/light.md) | Scenes and a brightness bar per light |
+| [Media player](cards/media.md) | Made for Music Assistant (and YouTube Music in it), any player too: the cover lights the glass, grouping, the library in rows, search, a player and its library side by side, a screensaver |
+| [Room](cards/room-card.md) | A room's photo or icon with buttons for its devices |
+| [Room map](cards/room-map.md) | Pick rooms or lawn zones on a robot's map and clean or mow just those |
+| [Thermostat](cards/thermostat.md) | Room temperature with a soft graph and the set point |
+| [Tile](cards/tile.md) | One device: a switch, its picture and a level bar you drag; the tile takes its colour when on |
+
+**Security** – who comes in, what the cameras saw
+
+| Card | |
+| --- | --- |
 | [Camera](cards/camera.md) | The live picture and Frigate's recordings: a tap plays one in its place; the camera's light and night vision under it |
 | [Security](cards/security.md) | The alarm: arm modes, the countdown and a keypad – in a pop-up that opens when someone comes in (works best with Alarmo) |
 
-**Rooms** – control
+**Climate and energy** – heat, air, sun and the numbers
 
 | Card | |
 | --- | --- |
-| [Room](cards/room-card.md) | A room's photo or icon with buttons for its devices |
-| [Lights](cards/light.md) | Scenes and a brightness bar per light |
-| [Tile](cards/tile.md) | One device: a switch, its picture and a level bar you drag; the tile takes its colour when on |
-| [Thermostat](cards/thermostat.md) | Room temperature with a soft graph and the set point |
-| [Timer](cards/timer.md) | Kitchen timers on a dial – drag to the minutes, presets, pause, +1 min |
-| [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
-| [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |
-| [Alarm ringing](cards/alarm-ring.md) | The alarm when it rings: Snooze and slide to stop, over the dashboard or in a pop-up, on a morning or a night photo under liquid glass |
-| [Appliance](cards/appliance.md) | A machine that runs a job – washer, dishwasher, robot vacuum, coffee machine: ready templates for the common ones, any sensor set by hand |
-| [Room map](cards/room-map.md) | Pick rooms or lawn zones on a robot's map and clean or mow just those |
-| [Media player](cards/media.md) | Made for Music Assistant (and YouTube Music in it), any player too: the cover lights the glass, grouping, the library in rows, search, a player and its library side by side, a screensaver |
-
-**Climate and energy**
-
-| Card | |
-| --- | --- |
-| [Heat pump](cards/heat-pump.md) | The heat flowing from outside to the house and the hot water tank |
 | [Air quality](cards/air-quality.md) | The air quality index with a picture of the level and every pollutant |
-| [Graph](cards/graph.md) | A few sensors' last hours, one at a time – their names as tabs |
-| [Schedule](cards/schedule.md) | A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system |
-| [Radar](cards/radar.md) | Satellite clouds and rain radar, animated over the last hour |
-| [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward – charts and values follow it ([how](periods.md)) |
 | [Chart](cards/chart.md) | apexcharts-card in the glass look, following the period bar |
-| [Automation switch](cards/automation.md) | An automation on or off, and for how long |
+| [Graph](cards/graph.md) | A few sensors' last hours, one at a time – their names as tabs |
+| [Heat pump](cards/heat-pump.md) | The heat flowing from outside to the house and the hot water tank |
+| [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward – charts and values follow it ([how](periods.md)) |
+| [Schedule](cards/schedule.md) | A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system |
 | [Sun and shading](cards/sun-shading.md) | The sun over a compass with your windows and the shading decision |
 | [Value grid](cards/value-grid.md) | Numbers with − / + in a table, a column per season |
 
@@ -78,13 +81,14 @@ YAML is there for when you want to copy, share or fine-tune.
 
 | Card | |
 | --- | --- |
+| [Automation switch](cards/automation.md) | An automation on or off, and for how long |
 | [Dashboard](cards/dashboard.md) | The full-screen layout every other card lives in |
-| [Panel](cards/panel.md) | A glass frame that arranges cards in a row, column or grid |
-| [Tabs](cards/tabs.md) | A switch that picks which cards of a panel show |
+| [Divider](cards/divider.md) | A rounded line, or a small heading |
 | [Dock](cards/dock.md) | The icon bar at the bottom that opens pages or pop-ups |
+| [Panel](cards/panel.md) | A glass frame that arranges cards in a row, column or grid |
 | [Pop-up](cards/popup.md) | A pop-up opened by its #hash – no Bubble Card needed |
 | [Pop-up header](cards/popup-header.md) | A glass header for a pop-up (glass or Bubble Card's) |
-| [Divider](cards/divider.md) | A rounded line, or a small heading |
+| [Tabs](cards/tabs.md) | A switch that picks which cards of a panel show |
 
 ## Guides
 

@@ -2,11 +2,16 @@
 
 `custom:glass-blind`
 
-A room's blind – or anything else that opens and closes: its position and its slats' tilt as two bars – tap anywhere on a bar or drag it – with quick choices under each, a stop button while it moves and the pause of the room's automation, its time left drawn as a ring.
+Anything that opens and closes: its position and its slats' tilt as bars you tap or drag, quick choices under each, a stop button while it moves, and the pause of the room's automation with its time left as a ring.
 
-![Blind](../images/cards/blind.webp)
+![An office blind half down, its slats half open](../images/cards/blind.webp)
 
-**Good for:** blinds with tilting slats, rollers and shutters, gates, garage doors, windows – any cover.
+## Uses
+
+- **Blinds with tilting slats** – the position and the slats, each with its own bar.
+- **Rollers, shutters, awnings** – the position only.
+- **Gates, garage doors, doors, windows** – open and close, the bar filled while open.
+- **A standing desk** – its height, with the heights it stops at.
 
 ## Quick start
 
@@ -15,42 +20,25 @@ type: custom:glass-blind
 entity: cover.office_blind
 name: Office
 icon: mdi:desk
-pause: switch.office_blind_pause    # optional: the automation's pause for this room
-pause_duration: 3600                # s – for the ring
-positions:                          # quick positions (default: up / down)
-  - { name: Up, icon: mdi:arrow-up, value: 100 }
-  - { name: Down, icon: mdi:arrow-down, value: 0 }
-tilts:                              # quick tilts (default: closed / half / open)
-  - { name: Min, value: 20 }
-  - { name: Mid, value: 50 }
-  - { name: Max, value: 80 }
 ```
 
-A quick choice either sets a value (0–100) or runs a script: `{ name: Mid, script: script.office_tilt_mid }` – handy when your blinds need their own sequence.
+The card reads what the cover is and what it can do – tilt, a position, stop. `kind:` says it yourself, `positions:` and `tilts:` give it your own quick choices.
 
-A tilt without an `icon` shows the slats as that tilt sets them (0 = shut, 100 = flat open; a script's by its place in the list – first shut, last open). In the Studio the three default tilts are listed under **Slats**, ready to change.
+## Layouts
 
-### Glass icons
+### Bars
 
-The cards bring their own icons for blinds, drawn with three slats so they stay bold at small sizes. They work anywhere an icon does – in this card's quick choices, a room card's buttons, any other card – and are in Home Assistant's icon picker (search *glass*):
+The default: the position and the slats as two bars across the card, the quick choices under each.
 
-| Icon | What |
-| --- | --- |
-| `glass:blind` | a blind down |
-| `glass:blind-half` | half way |
-| `glass:blind-open` | pulled up |
-| `glass:slats-shut` | slats from the side, shut |
-| `glass:slats-half` | half open |
-| `glass:slats-open` | flat open |
+![The bars](../images/cards/blind.webp)
 
+### Vertical
 
-### Standing up
-
-`layout: vertical` stands the bars up, for a tall narrow tile (one column, two rows), as the player's volume: the position bar fills from the top as the blind comes down (full = closed; a gate's from the bottom as far as it is open), the narrower slats bar from the bottom as open as they are – the number on each, a round button at the foot showing the state (the blind's goes all the way up or down, or stops it while it moves; the slats' opens or shuts them). Drag either. The fill takes the dashboard's accent – the dock's active colour – unless `active_color` or `fill_color` is set; the number and the button over it turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it). `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
+`layout: vertical` stands the bars up, for a tall narrow tile (one column, two rows): the position bar fills from the top as the blind comes down, the narrower slats bar from the bottom as open as they are, a round button at the foot of each. Drag either.
 
 | A blind | A desk |
 | --- | --- |
-| ![A blind standing up](../images/blind/vertical.webp) | ![A desk with its saved heights](../images/blind/desk.webp) |
+| ![The blind upright](../images/blind/vertical.webp) | ![A desk with its saved heights](../images/blind/desk.webp) |
 
 ```yaml
 type: custom:glass-blind
@@ -59,9 +47,15 @@ layout: vertical
 name: Blinds
 ```
 
-## Kinds
+## Features
+
+### Kinds
 
 `kind` says what the cover is. Left out (or `auto`), the card goes by the entity: a gate, garage door, door, window or damper (its device class) is a gate; a cover with tilting slats – or with your own `tilts` – a blind; anything else a roller.
+
+| Blind | Roller | Gate |
+| --- | --- | --- |
+| ![A blind](../images/cards/blind.webp) | ![A roller](../images/blind/roller.webp) | ![A gate, open](../images/blind/gate.webp) |
 
 | | `blind` | `roller` | `gate` |
 | --- | --- | --- | --- |
@@ -73,21 +67,45 @@ name: Blinds
 | Symbol on the bar | the slats as they hang | the same | the entity's: gate, garage, door, window – open or closed |
 | Slats' drawer | yes (`slats`) | – | – |
 
-```yaml
-type: custom:glass-blind
-entity: cover.gate
-kind: gate
-name: Gate
-```
-
 A cover that can only open and close – no position, as most gates – gets a bar that shows its state and the buttons, not a slider: it is never moved by a slip of the finger.
 
-## While it moves
+### Colour and material
+
+The fill takes the dashboard's accent – the dock's active colour – unless `active_color` or `fill_color` is set; the number and the button over it turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it). `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
+
+### Position and slats
+
+Tap anywhere on a bar or drag it. The button at the start of the position bar goes all the way up or down (a gate: open or closed), or stops the cover while it moves.
+
+Quick choices sit under each bar – by default Up and Down for the position, three tilts for the slats:
+
+```yaml
+positions:                          # quick positions (default: up / down)
+  - { name: Up, icon: mdi:arrow-up, value: 100 }
+  - { name: Down, icon: mdi:arrow-down, value: 0 }
+tilts:                              # quick tilts (default: closed / half / open)
+  - { name: Min, value: 20 }
+  - { name: Mid, value: 50 }
+  - { name: Max, value: 80 }
+```
+
+A quick choice either sets a value (0–100) or runs a script: `{ name: Mid, script: script.office_tilt_mid }` – handy when your blinds need their own sequence. A tilt without an `icon` shows the slats as that tilt sets them (0 = shut, 100 = flat open). In the Studio the three default tilts are listed under **Slats**, ready to change.
+
+### While it moves
 
 - The symbol on the bar blinks and the bar says *Opening* or *Closing* with the position on the way.
 - A position set on the bar (a tap, a drag or a quick choice) shows faintly, uncoloured, from the bar's start to where the blind is going; the fill follows the blind there, and the mark goes when it arrives.
 - The quick choices make way for a **stop** button (when the cover can stop).
 - A cover that doesn't report *opening* / *closing* counts as moving from a tap until it reaches the position sent.
+
+### The automation's pause
+
+`pause` is the switch that pauses the room's automation (for example [following the sun](../automation-cards.md)); the card shows it next to the name, with its time left as a ring (`pause_duration` in seconds). `hide_pause: true` hides it.
+
+```yaml
+pause: switch.office_blind_pause
+pause_duration: 3600
+```
 
 ### A desk
 
@@ -103,39 +121,18 @@ positions:
   - { name: Standing, value: 112 }
 ```
 
-## Tips
+### Glass icons
 
-- Tap the button at the start of the position bar to go all the way up or down (a gate: open or closed) – or to stop it while it moves. With that, `show_positions: false` drops the quick positions from the bar.
-- `slats: bar` – the tilt bar without quick choices; `slats: none` – no drawer, though the blind tilts.
-- `percent_only: true` – both bars say just the number (*45 %*), no *Closed*, *Partially open* or *Closing*; a cover that only opens and closes keeps its words.
-- `show_bar_text: false` – no state or percentage on the position bar; they go under the name. Without the button too (`show_icon: false`), the arrows sit at the bar's two ends.
-- A very narrow tile (three in a row on a phone) does that by itself: the state under the name (*29 %*), the bar with the button alone – a tap goes all the way, a drag sets the position – or, without the button, the arrows at its ends.
-- `show_title: false` – no icon, name and state above the bars; with `hide_pause: true` (or no `pause`) as well, there's no row at all and the card is just its bars – compact, e.g. in a pop-up with its own heading.
-- With the [automation cards](../automation-cards.md) the blinds can follow the sun.
+The cards bring their own icons for blinds, drawn with three slats so they stay bold at small sizes. They work anywhere an icon does – in this card's quick choices, a room card's buttons, any other card – and are in Home Assistant's icon picker (search *glass*):
 
-## Sidebar
-
-The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
-graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
-**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
-dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
-
-```yaml
-sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
-sidebar_title: Living room   # its title (default: the card's name)
-sidebar:
-  switches: [light.floor_lamp]
-  pills: [sensor.living_room_temperature]
-  cards:
-    - type: custom:glass-air-quality
-      entity: sensor.living_room_air_quality
-```
-
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
-goes in `sidebar:`.
-
-The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+| Icon | What |
+| --- | --- |
+| `glass:blind` | a blind down |
+| `glass:blind-half` | half way |
+| `glass:blind-open` | pulled up |
+| `glass:slats-shut` | slats from the side, shut |
+| `glass:slats-half` | half open |
+| `glass:slats-open` | flat open |
 
 ## Options
 
@@ -160,7 +157,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `show_bar_text` | boolean | the state and percentage on the position bar (default shown) – off, they go under the name; a very narrow tile drops them from the bar itself |
 | `color` | string | layout: vertical – the card's own colour, a gradient lighter at the top (default none: the card's glass) |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -189,6 +186,39 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `buttons_glass` | material | layout: vertical – the round buttons at the bars' foot: their material and a tint over it |
 | `buttons_color` | string | Colour of the buttons (a tint of its material). |
 <!-- /options -->
+
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
+goes in `sidebar:`.
+
+The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+
+## Tips
+
+- Tap the button at the start of the position bar to go all the way up or down (a gate: open or closed) – or to stop it while it moves. With that, `show_positions: false` drops the quick positions from the bar.
+- `slats: bar` – the tilt bar without quick choices; `slats: none` – no drawer, though the blind tilts.
+- `percent_only: true` – both bars say just the number (*45 %*), no *Closed*, *Partially open* or *Closing*; a cover that only opens and closes keeps its words.
+- `show_bar_text: false` – no state or percentage on the position bar; they go under the name. Without the button too (`show_icon: false`), the arrows sit at the bar's two ends.
+- A very narrow tile (three in a row on a phone) does that by itself: the state under the name (*29 %*), the bar with the button alone – a tap goes all the way, a drag sets the position – or, without the button, the arrows at its ends.
+- `show_title: false` – no icon, name and state above the bars; with `hide_pause: true` (or no `pause`) as well, there's no row at all and the card is just its bars – compact, e.g. in a pop-up with its own heading.
 
 ---
 

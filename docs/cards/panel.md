@@ -6,7 +6,9 @@ A glass frame that arranges other cards in a row, a column or a grid. The panel 
 
 ![Panel](../images/cards/panel.webp)
 
-**Good for:** grouping cards – a room's controls, the side column, a grid of room cards.
+## Uses
+
+Grouping cards – a room's controls, the side column, a grid of room cards.
 
 ## Quick start
 
@@ -27,7 +29,9 @@ cards:
 
 How each card inside takes its room (`view_layout: grow / basis / span…`) is explained in [Layout → Panels](../layout.md#panels).
 
-## Sections that fold away
+## Features
+
+### Sections that fold away
 
 `collapsible: true` turns the title into a header with an arrow: the cards stay hidden until it's tapped (`open: true` – open to start). `description` adds a short line under the title – what the cards below are for. A pop-up of many parts stays short: each folds away, as the demo's **More** pop-up.
 
@@ -42,9 +46,9 @@ cards:
   - type: custom:glass-alarms
 ```
 
-## Pages
+### Pages
 
-`pages: true` fits the panel to the screen of a tablet (a Nest Hub Max, an iPad on the wall): only as many rows of cards as fit under the header, the rest on the next pages. It is counted on each screen itself – a phone or a big monitor gets its own number of pages; in Glass Studio, the device picked for the preview. A page breaks only between rows that no card spans; a card can start one of its own with `view_layout: { page_break: true }` (Studio: ⋮ → **Start a new page here**).
+`pages: true` fits the panel to the screen of a tablet (a Nest Hub Max, an iPad on the wall): only as many rows of cards as fit under the header, the rest on the next pages. It is counted on each screen itself – a phone or a big monitor gets its own number of pages; in Dashboard Studio, the device picked for the preview. A page breaks only between rows that no card spans; a card can start one of its own with `view_layout: { page_break: true }` (Studio: ⋮ → **Start a new page here**).
 
 The pages turn from the menu: a tap on the room picked in a dock with a `group` (at the bottom or the side) shows the next page, the dots under it pick one. A swipe up / down on the cards and the mouse wheel turn them too. Without such a menu the panel shows its own dots at its right edge (`page_dots`). Another room starts at its first page.
 
@@ -64,11 +68,10 @@ cards: [...]
 
 Pages are for tablets and computers: on a phone the panel keeps scrolling. In Studio's structure the cards of each room are grouped under it – a tap on a room shows it in the preview – and the room shown under its pages.
 
-## Devices by category and room
+### Devices by category and room
 
 A Devices pop-up made of the cards themselves: a panel per category, each card its own – opened, set and moved in the editor like any other. Chips in the pop-up's header pick the category (each panel shows for its own with the visibility condition `select`), a drop-down the room: `room_group` keeps only the cards of the room picked – a card's `room`, else its entity's area – and hides a panel with none left. The drop-down lists the rooms the panels offer.
 ![The Devices pop-up](../images/popup/devices.webp)
-
 
 ```yaml
 type: custom:glass-popup
@@ -115,14 +118,6 @@ cards:
 
 The visibility conditions go on panels inside a panel: a pop-up's own cards always show.
 
-## Tips
-
-- `glass: none` – an invisible panel, just for arranging.
-- `scroll: true` with `layout: row` – a strip you swipe sideways (room cards on a phone). `item_width` sets each card's width.
-- `masonry: true` – a grid without gaps, each card as tall as its content.
-- `role: sidebar` – the look's side-column material (Apple Home's dark sidebar) even when nested.
-- `tile_glass` / `control_glass` – the material of the cards and of the buttons inside.
-
 ## Options
 
 <!-- options -->
@@ -163,7 +158,7 @@ The visibility conditions go on panels inside a panel: a pop-up's own cards alwa
 | `count` | boolean | after the title: how many cards it shows – and how many of them are on |
 | `empty` | string | a line in its place while none of its cards shows – each hidden, or a panel inside with none in the room picked |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -172,6 +167,14 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `tile_glass` | GlassMode | Material of cards inside panels |
 | `control_glass` | GlassMode | Material of the items inside |
 <!-- /options -->
+
+## Tips
+
+- `glass: none` – an invisible panel, just for arranging.
+- `scroll: true` with `layout: row` – a strip you swipe sideways (room cards on a phone). `item_width` sets each card's width.
+- `masonry: true` – a grid without gaps, each card as tall as its content.
+- `role: sidebar` – the look's side-column material (Apple Home's dark sidebar) even when nested.
+- `tile_glass` / `control_glass` – the material of the cards and of the buttons inside.
 
 ---
 

@@ -35,15 +35,16 @@ and saves straight to Home Assistant.
 
 | | |
 | --- | --- |
-| **Phone / Tablet** | Which layout the preview shows |
+| **Mobile / Tablet / desktop** | Which layout the preview shows – the phone one or the one for wider screens |
 | **Preview / Schematic** | The real cards, or a wireframe of the grid where you drag column widths and row heights |
 | Light / dark | The studio's own colours: as Home Assistant, light or dark (kept in this browser). The dashboard keeps its own day / night. |
 | Language | The studio's own language – the cards keep your profile's |
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
 | ↶ ↷ | Undo and redo (⌘Z / Ctrl+Z, ⇧⌘Z) |
-| **Demo dashboard** | Adds the [demo dashboard](demo.md) (standalone studio, administrators) |
-| **Save** | Saves. The clock-arrow button next to it undoes the last save. |
+| **Demo dashboard** | Adds the [demo dashboard](demo.md) – **Classic** (room cards, a dock at the bottom) or **By room** (a dock at the side, rooms at the bottom); standalone studio, administrators |
+| **From your rooms** | A glass dashboard built from your own areas: their lights, blinds and temperatures |
+| **Save** | Saves. The clock-arrow button next to it undoes the last save. Opened from the card editor it reads **Done**: the card editor's **Save** saves. |
 
 ## The preview
 
@@ -58,6 +59,8 @@ Above the preview:
 - **Glass** – on: the glass is drawn as on the device (slower to redraw). Off: a lighter
   stand-in while you arrange things.
 - **Background** – the wallpaper behind the preview, as on the device.
+- **Animations** – off: the preview holds still, no animations or transitions.
+- **Lock cards** – on: the cards in the preview can't be operated (no hover, wheel or typing changes them); only the docks' buttons and the view switches react – handy while you arrange.
 - **Day / night** – follow the dashboard's setting, or force day or night to tune the night look.
 
 ### When it doesn't fit the window
@@ -98,6 +101,14 @@ Copy and paste work between dashboards too – copy in one, open the other, past
 
 **Copy card look** takes the card's materials, colours, fonts and icons – no entities, no texts – and
 **Paste look** puts them on another card. See [Copying a look](appearance.md#copying-a-look).
+
+## The dashboard's settings
+
+Pick **Dashboard** at the top of the structure:
+
+- **Layout** – **Devices**: one layout for every screen, or automatic by width with the width under which the phone layout is used (700 px). **Screen layout**: which areas the screen has – the classic column on the left or right, a side column of full height, three columns, no side column, the main area only (as the rooms dashboard), or your own. **Sizes and spacing** – the columns' widths, the gaps, the margins.
+- **Appearance** – the look, the wallpaper by day and at night, the materials and colours of the whole dashboard.
+- **Credits** – what the dashboard uses that isn't Glass Cards' own.
 
 ## Settings of a card
 

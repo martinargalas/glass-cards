@@ -2,11 +2,14 @@
 
 `custom:glass-tabs`
 
-A segmented switch – Sun · Rain · Wind – that picks which cards of a panel show. The cards listen with a `visibility` condition, so you can switch any cards, not just glass ones.
+A segmented switch – Forecast · Radar · Wind – that picks which cards of a panel show. The cards listen with a `visibility` condition, so you can switch any cards, not just glass ones.
 
-![Tabs](../images/cards/tabs.webp)
+![Segmented tabs](../images/cards/tabs.webp)
 
-**Good for:** several views of one panel: cleaning vs. mowing, today vs. week, cameras vs. map.
+## Uses
+
+- **Several views of one panel** – cleaning or mowing, today or the week, cameras or the map.
+- **A pop-up's header** – categories and rooms to pick from.
 
 ## Quick start
 
@@ -29,22 +32,35 @@ cards:
       - { condition: select, group: garden, id: camera }
 ```
 
-## Styles
+## Layouts
 
-`style` picks how the tabs look: `segmented` (default), `chips` – a row of chips, as the Devices
-pop-up's categories – or `dropdown`, one button that opens the list (the Devices pop-up's rooms).
+`style` picks how the tabs look.
 
-| `chips` | `dropdown` |
-| --- | --- |
-| ![Chips](../images/tabs/chips.webp) | ![Drop-down](../images/tabs/dropdown.webp) |
+### Segmented
 
-A tabs card with no `tabs` of its own and a `group` that a panel's `room_group` uses lists the rooms
-of that panel's cards – see [Panel](panel.md).
+The default – the picture at the top: one capsule, the tab picked lit in it.
 
-## Tips
+### Chips
 
-- The picked tab is remembered per browser tab, not stored in Home Assistant.
-- A [dock](dock.md) with `group:` does the same for whole pages of a dashboard.
+`style: chips` – a row of chips, as the Devices pop-up's categories.
+
+![Chips](../images/tabs/chips.webp)
+
+### Drop-down
+
+`style: dropdown` – one button that opens the list, as the Devices pop-up's rooms.
+
+![Drop-down, open](../images/tabs/dropdown.webp)
+
+## Features
+
+### Rooms from a panel
+
+A tabs card with no `tabs` of its own and a `group` that a panel's `room_group` uses lists the rooms of that panel's cards – see [Panel](panel.md).
+
+### In a pop-up's header
+
+Put it in a [pop-up header's](popup-header.md) `cards:` – chips give way and scroll when the header gets narrow, a drop-down keeps its size.
 
 ## Options
 
@@ -56,7 +72,7 @@ of that panel's cards – see [Panel](panel.md).
 | `tabs` | { id: string; name?: string; icon?: string }[] | the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) |
 | `style` | "segmented" \| "chips" \| "dropdown" | segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent; dropdown: one chip with the picked name – a tap opens the list |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -67,6 +83,11 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `tab_glass` | material | Material of the picked tab – see [Materials](../appearance.md#materials). |
 | `tab_color` | string | Colour of the picked tab (a tint of its material). |
 <!-- /options -->
+
+## Tips
+
+- The picked tab is remembered per browser tab, not stored in Home Assistant.
+- A [dock](dock.md) with `group:` does the same for whole pages of a dashboard.
 
 ---
 

@@ -2,11 +2,16 @@
 
 `custom:glass-thermostat`
 
-A room's temperature as a tile: the last hours as a soft graph that fades out at the sides, over a glass bar with the room's icon (switches the heating), the temperature and the set point with − / +. With a plain sensor it shows the value and the graph only.
+A room's temperature and its set point: a dial to turn, a low stepper, a room's card with the day's graph, or the classic tile. With a plain sensor – CO₂, humidity, the outside – it shows the reading and its graph.
 
-![Thermostat](../images/cards/thermostat.webp)
+![An air conditioner as a dial](../images/cards/thermostat.webp)
 
-**Good for:** a climate page with a tile per room.
+## Uses
+
+- **A room's thermostat** – a radiator, an air conditioner, a heat pump: the set point by a drag.
+- **A climate page** – a room card for each room, with the day's graph.
+- **A low row of a tablet** – the stepper, where the dial doesn't fit.
+- **Sensors** – CO₂, humidity, VOC, the outside temperature: how the reading stands and the day's highest and lowest.
 
 ## Quick start
 
@@ -16,23 +21,21 @@ entity: climate.living_room
 temperature_entity: sensor.living_room_temperature   # optional: the value shown and drawn
 name: Living room
 icon: mdi:sofa
-hours: 12
 ```
 
-### Extras in the graph
+That is the classic tile. `layout:` picks another – `dial`, `stepper` or `room`.
 
-```yaml
-graph_entities:
-  - sensor.living_room_target      # a number: a thin line on the same scale
-  - binary_sensor.heating          # on / off: shaded where it was on
-active: { entity: binary_sensor.heating, state: "on" }   # when the icon lights
-```
+## Layouts
 
 ### Dial
 
-`layout: dial` shows a climate as a dial: a large ring whose centre lies in the card's lower right, so its upper left part shows – a wide recessed band with a scale of ticks. A bead of liquid glass sits in the band on the left and stays there; the scale turns under it, as a wheel without end; the band's edges catch the light – bright where they face it, fading as they turn away, and the value under the bead is the set point. Drag the scale round (flick it and it coasts on, slows down and settles on a step), tap a tick to turn it to the bead, or use the mouse wheel anywhere on the card or the arrow keys – the page doesn't scroll meanwhile; past the lowest and the highest set point the ticks go on faintly and the wheel holds back. The ticks between the room's temperature and the set point light up in the accent colour – the way still to go – and the room's own tick is long and dark (white by night). Whole degrees are a little longer than the halves; the set point's tick, under the bead, is the longest, and the bead's glass magnifies it. The room's temperature is large at the top left ("Cooling" over it, "Set to 21°" under it); while the set point is being set – turned, tapped, scrolled – and a moment after, the set point takes its place (**Target temperature** over it, "Now 23.5°" under it). In glass, each digit that changes rolls over as it changes, as on an odometer (the old one slides out, the new one in: up from below, down from above), quickly at first and settling slowly; one that stays the same stays still, a quick run of taps picks up from wherever the last roll had got to, and the digits never move from their places. The thermostat's switch in the corner, a soft glow of the accent from where the ring comes. The mode – Cooling, Heating, Airflow, Auto – is one pill at the bottom right; tap it for the others in a drop-down (a radiator with only heating shows none). When the dashboard opens, the scale turns up to the set point from the lowest.
+`layout: dial` – a large ring in the card's lower right with a scale of ticks. A bead of liquid glass sits on the left and the scale turns under it; the value under the bead is the set point. Drag the scale (a flick coasts on and settles on a step), tap a tick, or use the mouse wheel or the arrow keys.
 
-![Dial](../images/thermostat/dial.webp)
+![Turning the dial: the scale under the glass bead, the digits rolling](../images/thermostat/turn.webp)
+
+The ticks between the room's temperature and the set point light up – the way still to go. A radiator that only heats shows no mode pill:
+
+![A radiator as a dial](../images/thermostat/dial-heat.webp)
 
 ```yaml
 type: custom:glass-thermostat
@@ -45,31 +48,17 @@ show_modes: true
 
 ### Stepper
 
-`layout: stepper` (Minimal in the editor) is the low one – a single row of a tablet grid, where the dial doesn't fit. One number large in the middle of the card, in light rounded numerals (SF Rounded on Apple devices; the card's Appearance → Big number sets another font): the room's temperature, its digits rolling when it changes – up from below, down from above, as on an odometer. Behind it a soft round glow in the accent colour (the dashboard's, else the mode's), breathing slowly while it heats or cools.
+`layout: stepper` (Minimal in the editor) – one row of a tablet grid. The room's temperature large in the middle, a soft glow behind it, ▲ / ▼ at the ends of a bar filled as far as the set point lies in its range.
 
-![Stepper](../images/thermostat/stepper.webp)
-
-▲ / ▼ sit at the two ends of a bar as the player's volume (and the vertical blind's): a faint track, filled from the bottom in the accent – a touch lighter at the top – as far as the set point lies in its range; ▲ / ▼ are frosted glass – the fill blurred in them – in the other ink where the fill reaches. Each part takes its own material: `pill_glass` / `pill_color` the bar, `buttons_glass` / `buttons_color` ▲ / ▼, `toggle_glass` / `toggle_color` the switch. The number stands close to it, its glow an ellipse reaching towards it. The first tap turns the line under the name to **Target temperature**: the room's temperature slides out, and only then the set point slides in – then it steps, its digits rolling. Each further tap steps again. Three dots while it's on its way; once the thermostat confirms it, **Saved** – and the room's temperature comes back the same way.
-
-```yaml
-type: custom:glass-thermostat
-entity: climate.kitchen
-layout: stepper
-```
+![The stepper](../images/thermostat/stepper.webp)
 
 ### Room
+
+`layout: room` – a room's card: the name and what the thermostat does, the temperature and the humidity, the day's graph, how far the room is from the set point and − / + for it. A sensor gets the same card without the set point.
+
 | A climate | A sensor |
 | --- | --- |
 | ![A room's thermostat](../images/thermostat/room.webp) | ![A CO₂ sensor](../images/thermostat/sensor.webp) |
-
-
-`layout: room` is a room's card. The name at the top left, under it what the thermostat is and what it does ("Air conditioner · Cooling" – `device_name`), its switch at the top right. Then the room's temperature large, its digits rolling as it changes, and the humidity beside it (`humidity_entity`, else the climate's own `current_humidity`; `show_humidity: false` hides it). Under them the day's graph of the room's temperature in the mode's colour, then a divider, then how far the room is from the set point ("2.5° above target", "At the target") and − value + on the right – the set point in the bar, + filled in the mode's colour. An optional link under it (`link_name` + `link_action`) – e.g. to the device's sidebar or more-info.
-
-A sensor (CO₂, humidity, VOC, the outside temperature) in `layout: room` gets the same card without the set point: the name, under it how the reading stands (CO₂, VOC, PM2.5: "Good" / "Elevated" / "High" / "Very high"; humidity: "Too dry" / "Comfortable" / "Humid" / "Too humid"), the reading large with its unit, the day's graph in the accent colour and the day's highest / lowest at the bottom (`min_max: false` hides them).
-
-A finger (or the mouse) on the graph shows the reading then in place of now's, and when it was in a small pill under the name ("Yesterday 20:00"); left be for a few seconds, the card goes back to now. A thermostat switched off greys its graph as well as its number. A sensor card in a low cell (≤ 180 px, a third row's strip) drops its graph and keeps the name, the number and the highest / lowest.
-
-The divider: `line` (default), `fade` (fading out at both ends), `groove` (pressed into the card), `glass` (a strip of glass, `divider_glass` its material) or `none`; `divider_thickness` in px, `divider_color` its colour.
 
 ```yaml
 type: custom:glass-thermostat
@@ -82,35 +71,50 @@ link_action:
   action: more-info
 ```
 
-## Tips
+### Classic
 
-- `min_max: 24` – the highest and lowest of the last 24 h in the bar.
-- `smoothing: 0` … `6` – from every bump to a calm curve.
-- `compact: true` – a low tile for long lists on phones.
+The default (`layout: tile`): the name and the graph over a glass bar with the room's icon (a tap switches the heating) and the temperature. `compact: true` drops the graph – a low tile for long lists on phones.
 
-## Sidebar
+| Classic | Compact |
+| --- | --- |
+| ![The classic tile](../images/thermostat/classic.webp) | ![The compact tile](../images/thermostat/compact.webp) |
 
-The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
-graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
-**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
-dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+## Features
+
+### Colour and material
+
+The card lights in the dashboard's accent, else the mode's colour – `cool_color`, `heat_color` and the rest set them. Each part takes its own material: `number_glass` the big number (`liquid-gl` – the glass numerals of the dial and the stepper), `pill_glass` / `pill_color` the stepper's bar, `buttons_glass` / `buttons_color` its ▲ / ▼, `toggle_glass` / `toggle_color` the switch.
+
+### Set point
+
+- **Dial** – drag, flick, tap a tick, the wheel or the arrow keys; past the lowest and the highest set point the ticks fade and the wheel holds back.
+- **Stepper** – each tap on ▲ / ▼ is one step.
+- **Room** – − / + beside the set point.
+
+While you set it, the set point takes the room's temperature's place (**Target temperature** over it, "Now 23.5°" under it), each changing digit rolls as on an odometer, three dots show while it's on its way and **Saved** once the thermostat confirms it.
+
+### Modes
+
+The dial's pill at the bottom right shows the mode – Cooling, Heating, Airflow, Auto; tap it for the others. `modes:` picks which, `show_modes: false` hides it.
+
+### The graph
+
+The last hours (`hours`, 24 by default) as a soft line in the mode's colour. A finger on it shows the reading then, and when ("Yesterday 20:00"); after a few seconds the card goes back to now. `smoothing: 0` … `6` – from every bump to a calm curve; `min_max: 24` – the highest and lowest of the last 24 h.
 
 ```yaml
-sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
-sidebar_title: Living room   # its title (default: the card's name)
-sidebar:
-  switches: [light.floor_lamp]
-  pills: [sensor.living_room_temperature]
-  cards:
-    - type: custom:glass-air-quality
-      entity: sensor.living_room_air_quality
+graph_entities:
+  - sensor.living_room_target      # a number: a thin line on the same scale
+  - binary_sensor.heating          # on / off: shaded where it was on
+active: { entity: binary_sensor.heating, state: "on" }   # when the icon lights
 ```
 
-Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
-itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
-goes in `sidebar:`.
+### Sensors
 
-The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+A sensor says how its reading stands – CO₂, VOC, PM2.5: "Good" / "Elevated" / "High" / "Very high"; humidity: "Too dry" / "Comfortable" / "Humid" / "Too humid" – with the day's highest / lowest at the bottom (`min_max: false` hides them). In a low cell (180 px or less) it drops its graph.
+
+### The divider
+
+Between the room card's graph and its set point: `line` (default), `fade`, `groove` (pressed into the card), `glass` (`divider_glass` its material) or `none`; `divider_thickness` in px, `divider_color` its colour.
 
 ## Options
 
@@ -168,7 +172,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 | `show_modes` | boolean | dial: false – no mode pill |
 | `modes` | string[] | dial: which modes the drop-down offers and in what order (hvac modes, e.g. [cool, heat, fan_only]); default the thermostat's own |
 
-#### Look
+## Look
 
 Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
 
@@ -204,6 +208,36 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `modes_glass` | material | dial: the mode pill's material (core/materials); default: liquid glass (WebGL) |
 | `modes_color` | string | Colour of the picked mode (a tint of its material). |
 <!-- /options -->
+
+## Sidebar
+
+The card can open a sidebar of your own – rows of entities (switches, buttons, values, choices,
+graphs, gauges) and any card at all (glass, Home Assistant, HACS). Set it in the editor's
+**Sidebar** section, and fill it in Dashboard Studio (**Edit the sidebar**) as you edit the
+dashboard: click a row to change it, drag to reorder, “+” adds a row or a card.
+
+```yaml
+sidebar_opens: hold          # tap | double_tap | hold – none: no sidebar, the card as before
+sidebar_title: Living room   # its title (default: the card's name)
+sidebar:
+  switches: [light.floor_lamp]
+  pills: [sensor.living_room_temperature]
+  cards:
+    - type: custom:glass-air-quality
+      entity: sensor.living_room_air_quality
+```
+
+Everything else – its layout, the side it comes from, its size and header, its look, a footer, closing by
+itself, opening it from another card or a `#link` – is on the [Sidebar](../sidebar.md) page; all of it
+goes in `sidebar:`.
+
+The gesture counts anywhere on the card and takes it over from the card's own action (a tap on a slider then opens the sidebar – dragging still slides). With `double_tap` the first tap still does what it did.
+
+## Tips
+
+- `humidity_entity` shows a humidity sensor's reading beside the temperature on the room card; `show_humidity: false` hides it.
+- A thermostat switched off greys its number and its graph.
+- When the dashboard opens, the dial's scale turns up to the set point from the lowest.
 
 ---
 

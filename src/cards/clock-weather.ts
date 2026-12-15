@@ -1094,6 +1094,16 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
         width: 100%;
         height: 100%;
       }
+      .w-icon ha-icon.mdi {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        --mdc-icon-size: 72%;
+        filter: var(--g-icon-shadow);
+        color: var(--glass-weather-icon-color, var(--glass-accent-icon, currentColor));
+      }
       .w-text {
         min-width: 0;
         display: flex;

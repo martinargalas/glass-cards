@@ -92,16 +92,16 @@ copied until you copy another.
   one material and colour for the whole card.
 - The glass levels of a panel, the dashboard and a sidebar (*This panel*, *Cards inside*, *The
   window*…) have the same two buttons; a part's material and colour paste onto a level and back.
-- In [Glass Studio](studio.md) the card's **⋮** menu has *Copy card look* and *Paste look* too.
+- In [Dashboard Studio](studio.md) the card's **⋮** menu has *Copy card look* and *Paste look* too.
 
-Pasting is one change: in Glass Studio **Undo** takes it back.
+Pasting is one change: in Dashboard Studio **Undo** takes it back.
 
 ## Animations
 
 A card that moves – digits rolling, rings growing, a knob sliding, blocks springing – has an
 **Animations** group in its Appearance: one switch for all of them (`animations: false` holds the
 card still, its CSS transitions too), and under it a switch for each of its own (`animate_…`, see
-the card's options). The system's *reduce motion* and Glass Studio's **Animations** switch hold
+the card's options). The system's *reduce motion* and Dashboard Studio's **Animations** switch hold
 every card still as well; Studio's **Glass** switch draws the preview without the WebGL glass.
 
 ```yaml

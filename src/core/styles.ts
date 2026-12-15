@@ -906,6 +906,9 @@ export const control = css`
   :host([control-glass="home"]) .control.glass {
     background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))))) !important;
     color: var(--glass-home-text, #1c1c1e);
+    /* its secondary text (a message under a title, a ✕) in the home's own colours, not the glass's white */
+    --g-text: var(--glass-home-text, #1c1c1e);
+    --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
     -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
     backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
   }

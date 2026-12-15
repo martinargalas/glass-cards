@@ -1032,6 +1032,14 @@ export class GlassSheet extends LitElement {
         transition: opacity 0.15s ease !important;
         transform: none !important;
       }
+      /* a pop-up centred by left: 50% keeps its half-width shift – only the slide goes */
+      .sheet.pop {
+        transform: translateX(-50%) !important;
+      }
+      :host([fit]) .sheet.pop:not(.narrow),
+      :host([cover]) .sheet.pop:not(.narrow) {
+        transform: none !important;
+      }
     }
     /* its own glass: the window, not a card – the texts its surface sets (--g-text), white on the see-through ones */
     .sheet:not(.surface) {

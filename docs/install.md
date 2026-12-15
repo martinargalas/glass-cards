@@ -53,16 +53,16 @@ You can do without both: the dock can switch **pages** instead of opening pop-up
 3. If you're an administrator, the **bell** (notifications) gets **Glass Cards are installed**.
    It stays there, on every page, until you close it.
 4. Click **Install the demo dashboard →**. The demo home appears in the sidebar as
-   **Glass demo – rooms** and opens in Glass Studio: every card on a made-up home – a tour of
+   **Glass demo – rooms** and opens in Dashboard Studio: every card on a made-up home – a tour of
    everything Glass Cards can do, which never touches your devices. Beside it, hidden from the
-   sidebar, comes **Glass demo** (all the rooms together on one page) – Glass Studio offers
+   sidebar, comes **Glass demo** (all the rooms together on one page) – Dashboard Studio offers
    **Show in the sidebar**; it's also in *Settings → Dashboards*. See [the demo dashboard](demo.md).
 
 Nothing is created until you click. The notification comes once – closed without a click, it
 doesn't come back (updates included), and not at all while you have a Glass dashboard. To get it
 again, add `?glass-setup` to the address of a dashboard.
 
-**Glass Studio** – where you build dashboards – opens with `?glass-studio` at the end of a
+**Dashboard Studio** – where you build dashboards – opens with `?glass-studio` at the end of a
 dashboard's address, e.g. `http://homeassistant.local:8123/map?glass-studio`. The notification
 has a link to it too. The first time it opens, it says what it is and links to the guides,
 training and videos on [the website](https://glass.argalas.org/docs/studio).

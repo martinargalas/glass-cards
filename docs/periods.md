@@ -25,7 +25,7 @@ Works in a [glass pop-up](cards/popup.md) and in a Bubble Card pop-up alike. Onl
 the period (the *Bottom menu*) is the glass pop-up's own – with Bubble Card put a period bar into
 the pop-up or its header instead. See [Glass pop-up or Bubble Card's?](cards/popup.md#glass-pop-up-or-bubble-cards)
 
-## Step by step in Glass Studio
+## Step by step in Dashboard Studio
 
 1. **Add the picker.** In the pop-up (or view) add a *Period bar*. In its settings pick the kinds
    under *Periods* (Day, Week, Month, Year). Want them in the dock instead? Pick the pop-up, open

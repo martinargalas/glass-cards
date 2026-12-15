@@ -86,6 +86,21 @@ const partStyles = css`
     border-top: 0;
     padding-top: 0;
   }
+  /* home tiles on a panel without glass: each card is its own tile (as the calendar) */
+  :host([on-bare][glass="home"]) .frame {
+    --g-text: var(--glass-home-text, #1c1c1e);
+    --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+    --g-text-shadow: none;
+    color: var(--g-text);
+    padding: 16px 20px;
+    border-top: 0;
+    border-radius: var(--g-radius);
+    background: var(--glass-home-surface, rgba(246, 246, 248, 0.8));
+    border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35));
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
+    backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));
+  }
   .gtitle {
     font-size: 12px;
     font-weight: 600;
