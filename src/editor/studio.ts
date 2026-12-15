@@ -117,6 +117,8 @@ const SIZE_KEY = "glass-studio-size";
 const WELCOME_KEY = "glass-studio-welcome";
 /** the website's pages on the studio: guides, training, videos */
 const STUDIO_DOCS = "https://glass.argalas.org/docs/studio";
+/** The YouTube playlist of Glass Cards videos – the install, Dashboard Studio, the cards. */
+const VIDEOS = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o";
 /** Widths of the structure / settings panels, as the user dragged them. */
 const PANES_KEY = "glass-studio-panes";
 /** The preview's scale as picked (none = fit the width). */
@@ -5366,6 +5368,7 @@ export class GlassStudio extends LitElement {
               >${t("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >
+          <a class="quiet" href=${VIDEOS} target="_blank" rel="noopener">${t("Videos")}</a>
           <a class="quiet" href=${STUDIO_DOCS} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${t("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${t("OK")}</button>
         </div>`

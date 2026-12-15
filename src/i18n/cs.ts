@@ -3488,6 +3488,8 @@ export const cs: Dict = {
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Chcete vidět, co umí? Demo domácnost ukazuje všechny karty na vymyšlené domácnosti – nic z ní se nedostane k vašim zařízením.",
   "Install the demo dashboard": "Nainstalovat demo dashboard",
   "Open Dashboard Studio": "Otevřít Dashboard Studio",
+  "Videos": "Videa",
+  "Videos on YouTube": "Videa na YouTube",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "navrhujte vlastní dashboardy; otevřete ho kdykoli přidáním ?glass-studio na konec adresy dashboardu.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Pokud chcete vidět, co umí, je tu demo dashboard, kde je vyzkoušíte na smyšlených entitách a zařízeních.",
   "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Vítejte v Dashboard Studiu – kompletním editoru dashboardů. Vytvářejte a upravujte dashboardy bez znalosti YAML.",

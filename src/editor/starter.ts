@@ -394,13 +394,15 @@ export async function offerStarter() {
     "",
     `**[${tr("Install the demo dashboard")} →](${here}?${INSTALL})**`,
     "",
-    `[${tr("Open Dashboard Studio")}](${here}?glass-studio)`,
+    `[${tr("Open Dashboard Studio")}](${here}?glass-studio) · [${tr("Videos on YouTube")}](${VIDEOS})`,
   ].join("\n");
   await (hass as any).callService?.("persistent_notification", "create", { notification_id: NOTE, title: tr("Glass Cards are installed"), message }).catch(() => undefined);
   await hass.callWS({ type: "frontend/set_user_data", key: SEEN, value: { notified: new Date().toISOString() } }).catch(() => undefined);
 }
 
 const NOTE = "glass_cards_demo";
+/** The YouTube playlist of Glass Cards videos. */
+const VIDEOS = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o";
 const INSTALL = "glass-demo=install";
 /** The hidden demo added along (the studio tells about it once it's open). */
 export const ALSO_KEY = "glass-demo-also";

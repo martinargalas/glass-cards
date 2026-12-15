@@ -3488,6 +3488,8 @@ export const de: Dict = {
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Möchten Sie sehen, was sie können? Das Demo-Zuhause zeigt alle Karten in einem ausgedachten Zuhause – nichts davon erreicht Ihre Geräte.",
   "Install the demo dashboard": "Demo-Dashboard installieren",
   "Open Dashboard Studio": "Dashboard Studio öffnen",
+  "Videos": "Videos",
+  "Videos on YouTube": "Videos auf YouTube",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "gestalten Sie eigene Dashboards; jederzeit mit ?glass-studio am Ende der Adresse eines Dashboards.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Wenn Sie sehen möchten, was sie können: Es gibt ein Demo-Dashboard, auf dem Sie sie mit erfundenen Entitäten und Geräten ausprobieren.",
   "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Willkommen im Dashboard Studio – einem vollständigen Dashboard-Editor. Erstellen und bearbeiten Sie Dashboards ohne YAML-Kenntnisse.",

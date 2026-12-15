@@ -2,7 +2,8 @@
 
 Dashboard Studio is the editor for glass dashboards: a full-screen window laid out like Home
 Assistant's automation editor. [Try it live on the website](https://glass.argalas.org/#studio) –
-it runs there on the demo home.
+it runs there on the demo home. **Videos:** [Glass Cards on YouTube](https://www.youtube.com/playlist?list=PLIpSbG71Ky3o) – the install,
+Dashboard Studio and the cards, recorded live.
 
 ![Dashboard Studio](images/studio.webp)
 

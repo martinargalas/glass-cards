@@ -4005,6 +4005,8 @@ const kk = {
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Chcete vidět, co umí? Demo domácnost ukazuje všechny karty na vymyšlené domácnosti – nic z ní se nedostane k vašim zařízením.",
   "Install the demo dashboard": "Nainstalovat demo dashboard",
   "Open Dashboard Studio": "Otevřít Dashboard Studio",
+  Videos: "Videa",
+  "Videos on YouTube": "Videa na YouTube",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "navrhujte vlastní dashboardy; otevřete ho kdykoli přidáním ?glass-studio na konec adresy dashboardu.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Pokud chcete vidět, co umí, je tu demo dashboard, kde je vyzkoušíte na smyšlených entitách a zařízeních.",
   "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Vítejte v Dashboard Studiu – kompletním editoru dashboardů. Vytvářejte a upravujte dashboardy bez znalosti YAML.",
@@ -7667,6 +7669,8 @@ const kk = {
   "Want to see what they can do? The demo home has every card on a made-up home – nothing it does reaches your devices.": "Möchten Sie sehen, was sie können? Das Demo-Zuhause zeigt alle Karten in einem ausgedachten Zuhause – nichts davon erreicht Ihre Geräte.",
   "Install the demo dashboard": "Demo-Dashboard installieren",
   "Open Dashboard Studio": "Dashboard Studio öffnen",
+  Videos: "Videos",
+  "Videos on YouTube": "Videos auf YouTube",
   "design your own dashboards; open it any time with ?glass-studio at the end of a dashboard's address.": "gestalten Sie eigene Dashboards; jederzeit mit ?glass-studio am Ende der Adresse eines Dashboards.",
   "If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices.": "Wenn Sie sehen möchten, was sie können: Es gibt ein Demo-Dashboard, auf dem Sie sie mit erfundenen Entitäten und Geräten ausprobieren.",
   "Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.": "Willkommen im Dashboard Studio – einem vollständigen Dashboard-Editor. Erstellen und bearbeiten Sie Dashboards ohne YAML-Kenntnisse.",
@@ -70497,16 +70501,16 @@ async function E3() {
   const e = location.pathname, t = [
     v("If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices."),
     "",
-    `**[${v("Install the demo dashboard")} →](${e}?${L3})**`,
+    `**[${v("Install the demo dashboard")} →](${e}?${R3})**`,
     "",
-    `[${v("Open Dashboard Studio")}](${e}?glass-studio)`
+    `[${v("Open Dashboard Studio")}](${e}?glass-studio) · [${v("Videos on YouTube")}](${L3})`
   ].join(`
 `);
   await s.callService?.("persistent_notification", "create", { notification_id: Ju, title: v("Glass Cards are installed"), message: t }).catch(() => {
   }), await s.callWS({ type: "frontend/set_user_data", key: Z0, value: { notified: (/* @__PURE__ */ new Date()).toISOString() } }).catch(() => {
   });
 }
-const Ju = "glass_cards_demo", L3 = "glass-demo=install", Xu = "glass-demo-also";
+const Ju = "glass_cards_demo", L3 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", R3 = "glass-demo=install", Xu = "glass-demo-also";
 async function Vw() {
   const s = new URLSearchParams(location.search);
   if (s.get("glass-demo") !== "install") return;
@@ -70535,7 +70539,7 @@ function Yr(s) {
   const e = s?.visibility, a = (Array.isArray(e) ? e : e ? [e] : []).find((i) => i?.condition === "select" && i.group && i.id !== void 0);
   return a ? { group: String(a.group), id: String(Array.isArray(a.id) ? a.id[0] : a.id) } : void 0;
 }
-const be = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), ia = (s, e) => s.length >= e.length && e.every((t, a) => s[a] === t), ks = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], R3 = {
+const be = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), ia = (s, e) => s.length >= e.length && e.every((t, a) => s[a] === t), ks = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], N3 = {
   left: void 0,
   glass: void 0,
   tint: void 0,
@@ -70552,7 +70556,7 @@ const be = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), ia 
   closeOutside: void 0,
   push: void 0,
   autoClose: void 0
-}, Ft = ["cards", "sidebar_cards"], xs = ["pills", "buttons", "counters"], N3 = { selects: ["selects", "numbers"] }, lh = (s) => s === "numbers" ? "selects" : Ft.includes(s) ? "cards" : s === "programs" ? "top" : s, ch = (s, e) => (N3[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), O3 = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+}, Ft = ["cards", "sidebar_cards"], xs = ["pills", "buttons", "counters"], O3 = { selects: ["selects", "numbers"] }, lh = (s) => s === "numbers" ? "selects" : Ft.includes(s) ? "cards" : s === "programs" ? "top" : s, ch = (s, e) => (O3[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), B3 = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 let hn = 0;
 const ka = (s) => Math.min(hn, Math.max(0, (s.pages?.length ?? 1) - 1)), oa = (s) => s?.type === "custom:glass-popup" && Array.isArray(s.pages) && s.pages.length > 0;
 function It(s) {
@@ -70575,7 +70579,7 @@ const Jr = [
   { name: 'iPad Pro 13"', w: 1376, h: 1032 },
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
-], Zw = "glass-studio-size", Y0 = "glass-studio-welcome", B3 = "https://glass.argalas.org/docs/studio", J0 = "glass-studio-panes", dh = "glass-studio-zoom", X0 = "glass-studio-placement", Yw = "glass-studio-dashboard", Q0 = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], hh = { tree: 280, insp: 420, yaml: 640 }, e_ = { tree: 180, insp: 280, yaml: 360 }, ro = "This window";
+], Zw = "glass-studio-size", Y0 = "glass-studio-welcome", j3 = "https://glass.argalas.org/docs/studio", q3 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", J0 = "glass-studio-panes", dh = "glass-studio-zoom", X0 = "glass-studio-placement", Yw = "glass-studio-dashboard", Q0 = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], hh = { tree: 280, insp: 420, yaml: 640 }, e_ = { tree: 180, insp: 280, yaml: 360 }, ro = "This window";
 function Qu() {
   const s = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
   return { w: window.innerWidth, h: window.innerHeight - s };
@@ -72546,7 +72550,7 @@ const Sc = class Sc extends Qe {
       }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(m);
     }
     const g = !m.opts.title;
-    Object.assign(m.opts, { title: h, icon: p, phone: o, dark: this._sbDark(), host: this._elOf(t), ...R3, ...Dc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
+    Object.assign(m.opts, { title: h, icon: p, phone: o, dark: this._sbDark(), host: this._elOf(t), ...N3, ...Dc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
     const b = this._sidePanel;
     b.hass = this._cardHass, b.selected = this._sbItemKey(this._sel);
     const f = this._sbConfig(i);
@@ -72839,7 +72843,7 @@ const Sc = class Sc extends Qe {
   _sbInspector(e) {
     const t = this._sbCardOf(e), a = U(this._config, t) ?? {}, i = String(a.kind ?? ""), o = u`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${k("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
-      const A = this._sbRows(a).filter((z) => !z.row.entity && !z.row.action && !z.row.home_connect && !z.row.close && !z.row.open_sidebar).length, w = O3[i], $ = a[this._sbPre(t) + "side"] === "left";
+      const A = this._sbRows(a).filter((z) => !z.row.entity && !z.row.action && !z.row.home_connect && !z.row.close && !z.row.open_sidebar).length, w = B3[i], $ = a[this._sbPre(t) + "side"] === "left";
       return u`<div class="pane-title"><ha-icon .icon=${$ ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${k("Sidebar")}</span><span class="grow"></span></div>
         ${o}
         <div class="hint">
@@ -73859,7 +73863,8 @@ const Sc = class Sc extends Qe {
               >${k("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >
-          <a class="quiet" href=${B3} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${k("Learn more")}</a>
+          <a class="quiet" href=${q3} target="_blank" rel="noopener">${k("Videos")}</a>
+          <a class="quiet" href=${j3} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${k("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${k("OK")}</button>
         </div>` : _;
     return u`${l}${e}${r}${o}${i}`;
@@ -76111,7 +76116,7 @@ function Qw() {
 }
 Qw();
 window.addEventListener("location-changed", () => setTimeout(Qw, 0));
-const a_ = "glass-cards-version", i_ = "https://glass.argalas.org/docs/cards/", j3 = [
+const a_ = "glass-cards-version", i_ = "https://glass.argalas.org/docs/cards/", W3 = [
   {
     version: "1.11.7",
     items: [
@@ -76170,7 +76175,7 @@ function ph(s, e) {
   for (let i = 0; i < 3; i++) if ((t[i] ?? 0) !== (a[i] ?? 0)) return (t[i] ?? 0) > (a[i] ?? 0);
   return !1;
 }
-async function q3(s) {
+async function I3(s) {
   if (!/^\d+\.\d+\.\d+$/.test(s)) return;
   let e;
   for (let n = 0; n < 40 && !(e = document.querySelector("home-assistant")?.hass)?.user; n++) await new Promise((r) => setTimeout(r, 500));
@@ -76182,14 +76187,14 @@ async function q3(s) {
   });
   if (!a) return void i();
   if (!ph(s, a)) return;
-  const o = j3.filter((n) => ph(n.version, a) && !ph(n.version, s)).flatMap((n) => n.items);
+  const o = W3.filter((n) => ph(n.version, a) && !ph(n.version, s)).flatMap((n) => n.items);
   if (!o.length) return void i();
-  ts(e), W3(s, o, i);
+  ts(e), F3(s, o, i);
 }
 function Ia(s) {
   return s.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
 }
-function W3(s, e, t) {
+function F3(s, e, t) {
   if (document.querySelector("glass-whats-new")) return;
   const a = document.createElement("glass-whats-new"), i = a.attachShadow({ mode: "open" });
   i.innerHTML = `
@@ -76246,10 +76251,10 @@ const tm = "1.12.1", s_ = {
   /** The made-up demo home (src/demo): a hass for pages without HA, and its changes. */
   demo: { hass: km, onChange: vm, setState: py }
 };
-function I3() {
+function H3() {
   const s = (e, t) => (e.querySelectorAll("hui-error-card").forEach((a) => t.push(a)), e.querySelectorAll("*").forEach((a) => a.shadowRoot && s(a.shadowRoot, t)), t);
   for (const e of s(document, []))
     JSON.stringify(e._config ?? e.config ?? {}).includes("custom:glass-") && e.dispatchEvent(new CustomEvent("ll-rebuild", { bubbles: !0, composed: !0 }));
 }
 Q1();
-window.GlassCards || (window.GlassCards = s_, requestAnimationFrame(I3), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: s_ })), E3(), q3(tm), console.info(`%c GLASS-CARDS %c ${tm} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));
+window.GlassCards || (window.GlassCards = s_, requestAnimationFrame(H3), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: s_ })), E3(), I3(tm), console.info(`%c GLASS-CARDS %c ${tm} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));

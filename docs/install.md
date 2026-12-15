@@ -70,7 +70,8 @@ again, add `?glass-setup` to the address of a dashboard.
 **Dashboard Studio** – where you build dashboards – opens with `?glass-studio` at the end of a
 dashboard's address, e.g. `http://homeassistant.local:8123/map?glass-studio`. The notification
 has a link to it too. The first time it opens, it says what it is and links to the guides,
-training and videos on [the website](https://glass.argalas.org/docs/studio).
+training and videos on [the website](https://glass.argalas.org/docs/studio) – the videos are
+also [on YouTube](https://www.youtube.com/playlist?list=PLIpSbG71Ky3o), the install among them.
 
 ### A dashboard from your own rooms
 

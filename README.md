@@ -10,7 +10,7 @@
 
 <a href="https://buymeacoffee.com/argii" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="44"></a>
 
-**[Website and live demo](https://glass.argalas.org) · [Documentation](docs/README.md)**
+**[Website and live demo](https://glass.argalas.org) · [Documentation](docs/README.md) · [Videos](https://www.youtube.com/playlist?list=PLIpSbG71Ky3o)**
 
 ![Glass Cards on a tablet – the rooms dashboard](docs/images/tablet-rooms.webp)
 <p align="center"><sub>One room at a time – the dock at the side opens the pop-ups, the one at the bottom picks the room</sub></p>
