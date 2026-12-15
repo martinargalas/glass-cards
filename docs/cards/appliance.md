@@ -45,6 +45,8 @@ size: large
 image: /local/devices/vacuum.png   # a transparent PNG of the machine alone
 ```
 
+The picture is used as it is: a transparent PNG cropped tight to the machine. How to make one, with free tools or an AI prompt: [A picture of your device](../device-pictures.md).
+
 ### Small tile
 
 An icon, the name and the main reading in the corner. While a job runs, the tile fills itself as far as it got.

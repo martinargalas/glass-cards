@@ -93,6 +93,7 @@ YAML is there for when you want to copy, share or fine-tune.
 ## Guides
 
 - [Recipes](recipes.md) – a wall tablet, a phone dashboard, energy charts, a quiet night look
+- [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
 - [Blinds that follow the sun](automation-cards.md) – the automation cards, with the helpers and the automation behind them
 - [Questions and answers](faq.md) – performance, themes, card_mod, other cards inside, troubleshooting
 - [For developers: plugin API](plugin-api.md) – build your own glass cards on the same base

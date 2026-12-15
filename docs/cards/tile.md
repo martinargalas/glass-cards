@@ -54,6 +54,8 @@ size: large
 image: /local/devices/speaker.png   # a transparent PNG of the device alone
 ```
 
+The card doesn't cut out or trim the picture – it needs a transparent PNG cropped tight to the device. How to make one, with free tools or an AI prompt: [A picture of your device](../device-pictures.md).
+
 ### Photo
 
 `image_mode: cover` lays a photo over the whole tile. The switch and the bar become liquid glass over it, and the photo turns grey while the device is off.
@@ -220,6 +222,7 @@ switches: [switch.christmas_tree]
 ## Tips
 
 - In **Dashboard Studio** the tile's settings come in sections: **Device**, **Layout**, **Buttons**, **Photo**, **Level**, **Progress**, **Status line**, **Sidebar**, **Colours and motion** and **Actions**.
+- A picture with a box round it, or a device that looks small: see [A picture of your device](../device-pictures.md).
 - `button:` changes the round button at the bar's end – its icon and what a tap does – or hides it (`false`).
 - To turn a tile into an [Appliance](appliance.md), pick **Appliance** in its **Device** section – its look stays.
 
