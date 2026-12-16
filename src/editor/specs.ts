@@ -114,6 +114,7 @@ export const dateHeaderSpec: EditorSpec = {
   defaults: { align: "center" },
   form: [
     select("align", ALIGN),
+    { name: "greeting", label: "Greeting instead of the date", helper: "Good morning, afternoon or evening by the time of day", selector: { boolean: {} } },
     {
       name: "holidays",
       label: "Public holidays",

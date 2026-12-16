@@ -2,7 +2,7 @@ import { LitElement, css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
-import { PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
+import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
 import { language, preview, previewSize, setPreviewMode } from "../core/settings";
 import { LiquidController } from "../core/liquid";
@@ -5078,7 +5078,7 @@ export class GlassStudio extends LitElement {
       const full = await loadConfig(this.hass as any, url);
       const hits = findGlass(full);
       const hit = hits[which] ?? hits[0];
-      const card = hit ? (get(full, hit.path) as Cfg) : { type: "custom:glass-dashboard" };
+      const card = hit ? (get(full, hit.path) as Cfg) : { type: "custom:glass-dashboard", ...structuredClone(DEFAULT_WALLPAPER) };
       this._host = { url, mode: info.mode, full, base: JSON.stringify(full), path: hit?.path ?? [], card: hit ? JSON.stringify(card) : "", newView: !hit, hits, which: hit ? hits.indexOf(hit) : 0 };
       this.lovelace = { config: full, urlPath: url, mode: info.mode, editMode: true, locale: (this.hass as any)?.locale };
       this._closePopup();

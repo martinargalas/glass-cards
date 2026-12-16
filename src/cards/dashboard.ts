@@ -51,7 +51,7 @@ import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
 import { holdStill, setMotion, startIntro } from "../core/motion";
-import { PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
+import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { demoHass, onDemoChange } from "../demo/hass";
 
@@ -217,6 +217,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   }
   static getConfigElement() {
     return makeEditor(dashboardSpec);
+  }
+  /** A new dashboard starts on the living-room wallpaper, by day and at night. */
+  static getStubConfig() {
+    return structuredClone(DEFAULT_WALLPAPER) as unknown as Partial<DashboardConfig>;
   }
 
   static override properties = { ...GlassElement.properties, _mode: { state: true } };

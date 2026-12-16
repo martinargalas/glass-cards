@@ -1,4 +1,8 @@
 /** Named-area grid layouts for glass-dashboard (shared with its editor). */
+
+/** The wallpaper a new glass dashboard starts on: the living room, by day and at night. */
+export const DEFAULT_WALLPAPER = { wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" } } as const;
+
 export type Preset = "classic" | "right" | "sidebar" | "stacked" | "three" | "single";
 /** Built-in layouts: columns (uses `left_width` for side columns), rows, area template. */
 export const PRESETS: Record<

@@ -1837,7 +1837,7 @@ export class GlassCardEditor extends LitElement {
     // by night `c` is the night look (see _config); the look presets are the day's
     const night = this._open.night === 1;
     if (part === "wallpaper")
-      return html`<div class="list-hint">${t("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:hills-day; empty = the HA theme's.")}</div>
+      return html`<div class="list-hint">${t("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: c.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (v) => this._emit({ ...c, wallpaper: v.wallpaper || undefined }))}`;
     if (part === "foreign") {
       const n = dash ? foreignCards(c) : foreign;

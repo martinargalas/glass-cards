@@ -11,6 +11,7 @@
 
 import { syncLang, tr } from "../i18n";
 import { addDemos, saveConfig } from "./store";
+import { DEFAULT_WALLPAPER } from "../core/layout";
 
 type Hass = {
   callWS<T>(m: Record<string, unknown>): Promise<T>;
@@ -312,8 +313,7 @@ export function starterConfig(hass: Hass, bubble: boolean): Cfg {
             appearance: "sun",
             time_tint: false,
             look: "apple-home",
-            wallpaper: "glass:hills-day",
-            dark: { wallpaper: "glass:hills-night-blue-soft" },
+            ...structuredClone(DEFAULT_WALLPAPER),
             liquid: { rim_width: 1.25 },
             styles: {
               room_button_size: "46px",
