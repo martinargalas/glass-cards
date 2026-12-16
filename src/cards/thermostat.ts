@@ -188,6 +188,8 @@ interface ThermostatConfig extends BaseCardConfig {
 
 /** stepper: the swap – the old number out (0.2 s), then the new one in (0.26 s): never both at once. */
 const SWAP_MS = 480;
+/** Container units (cqw, cqmin): missing in older Android WebView (Chrome < 105) and Safari < 16. */
+const CQ_UNITS = typeof CSS === "undefined" || CSS.supports("width", "1cqw");
 
 /**
  * The dial: a large ring whose centre lies in the card's lower right – its upper left part shows,
@@ -208,7 +210,13 @@ interface DialGeo {
   /** degrees of the ring per degree of temperature */
   per: number;
 }
-function dialGeo(w: number, h: number, tx = 0, ty = 0): DialGeo {
+/** The dial's smallest ring (px): its knob (0.78 of the band, 0.24 of this) ~35 px – the scale under it still shows. */
+const DIAL_MIN_R = 190;
+/**
+ * `keep`: a box the knob keeps clear of (the mode pill, x0 y0 x1 y1): on a narrow card the ring's
+ * corner is where the pill lies – the knob moves up along the band, out from under it.
+ */
+function dialGeo(w: number, h: number, tx = 0, ty = 0, keep?: readonly number[]): DialGeo {
   // a wide band: the knob lies within it
   const bandOf = (r: number) => Math.max(22, Math.min(58, r * 0.24));
   // the centre near the right edge: the ring rises at the right, little of it towards the highest shows
@@ -216,19 +224,47 @@ function dialGeo(w: number, h: number, tx = 0, ty = 0): DialGeo {
   // as big as the card allows – yet clear of the number at the top left (its block ends at tx, ty):
   // a small or narrow card has a smaller ring, not one over the number
   let R = Math.max(56, Math.min(w * 0.64, h * 0.5));
-  const clear = (r: number) => {
-    const [x, y] = at(r);
-    return Math.hypot(x - Math.min(x, tx), y - Math.min(y, ty)) >= r + bandOf(r) / 2 + 6;
-  };
-  for (let i = 0; i < 60 && R > 56 && (tx || ty) && !clear(R); i++) R = Math.max(56, R * 0.97);
+  const clearAt = (x: number, y: number, r: number) => !(tx || ty) || Math.hypot(x - Math.min(x, tx), y - Math.min(y, ty)) >= r + bandOf(r) / 2 + 6;
+  const clear = (r: number) => clearAt(...(at(r) as [number, number]), r);
+  for (let i = 0; i < 60 && R > 56 && !clear(R); i++) R = Math.max(56, R * 0.97);
+  let [cx, cy] = at(R);
+  // a narrow or low card: the ring no smaller than DIAL_MIN_R – its knob would be a bead of a few px,
+  // too small to show the scale under it. As big as that, moved right and down instead: it reaches as
+  // far left and up as the smaller one would, a flatter arc of it showing
+  if (R < DIAL_MIN_R) {
+    cx += DIAL_MIN_R - R;
+    cy += DIAL_MIN_R - R;
+    R = DIAL_MIN_R;
+    // its band is wider: a little further still, clear of the number
+    for (let i = 0; i < 40 && !clearAt(cx, cy, R); i++) (cx += 2), (cy += 2);
+  }
+  // a tall card: room left between the number and the ring – the ring comes up into it (at most
+  // 0.3 of its radius), more of its left side showing; still clear of the number
+  if (ty) {
+    const free = cy - R - bandOf(R) / 2 - (ty + 28);
+    let up = Math.max(0, Math.min(free, R * 0.3));
+    while (up > 0 && !clearAt(cx, cy - up, R)) up -= 2;
+    cy -= Math.max(0, up);
+  }
   const band = bandOf(R);
-  const [cx, cy] = at(R);
   // where the band's middle leaves the card: the bottom edge (left), the right edge (top)
   const bottom = 180 - (Math.asin(Math.max(-1, Math.min(1, (h - cy) / R))) * 180) / Math.PI;
   const right = 360 - (Math.acos(Math.max(-1, Math.min(1, (w - cx) / R))) * 180) / Math.PI;
   // a tick about every 11 px along the band (a step of 0.5°)
   const per = 2 * ((11 / R) * 180) / Math.PI;
-  return { cx, cy, R, band, a0: bottom, a1: right, ak: bottom + (right - bottom) * 0.3, per };
+  let ak = bottom + (right - bottom) * 0.3;
+  if (keep?.length === 4) {
+    // the knob's reach: as wide as when held (0.9 of the band), and a little air
+    const reach = band * 0.45 + 4;
+    const hits = (a: number) => {
+      const x = cx + R * Math.cos((a * Math.PI) / 180);
+      const y = cy + R * Math.sin((a * Math.PI) / 180);
+      return Math.hypot(x - Math.max(keep[0], Math.min(x, keep[2])), y - Math.max(keep[1], Math.min(y, keep[3]))) < reach;
+    };
+    const last = bottom + (right - bottom) * 0.75;
+    while (hits(ak) && ak < last) ak += 0.5;
+  }
+  return { cx, cy, R, band, a0: bottom, a1: right, ak, per };
 }
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** A point at `deg` on a circle of radius r around the dial's centre. */
@@ -968,6 +1004,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   /** dial: where the number's block ends (the ring keeps clear of it) – measured with the card's size */
   private _dtx = 0;
   private _dty = 0;
+  /** dial: the mode pill's box in the card (x0 y0 x1 y1) – the knob keeps clear of it */
+  private _dkeep?: number[];
+  private _dfootSeen?: HTMLElement;
+  /** dial: the number's size (px) where the browser has no container units (0 – it has them) */
+  private _dnumFb = 0;
   private _dialRo?: ResizeObserver;
   /** dial: what the svg shows, for the picture under the knob's glass (the same band and ticks) */
   private _dialPaint?: { geo: DialGeo; ticks: { a: number; len: number; wide: number; ink: string; o: number }[]; ref: number; rot: number; key: string };
@@ -1039,9 +1080,24 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       return;
     }
     if (this._dialRo) return;
-    this._dialRo = new ResizeObserver(() => {
+    const measure = () => {
       const w = Math.round(frame.clientWidth);
       const h = Math.round(frame.clientHeight);
+      // a browser without container units (older Android WebView, Safari < 16) drops the number's
+      // size rule and leaves it at the text's 14 px: the same size, worked out here
+      if (!CQ_UNITS) {
+        const cs = getComputedStyle(frame);
+        const cw = w - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+        const ch = h - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+        const fb = Math.round(Math.max(28, Math.min(0.3 * Math.min(cw, ch), (cw - 36) / 2.6, 104)));
+        if (fb !== this._dnumFb) {
+          this._dnumFb = fb;
+          this.requestUpdate();
+          // the ring keeps clear of the number: measured again at its new size
+          this.updateComplete.then(measure);
+          return;
+        }
+      }
       // the number's block: as tall as it is, as wide as the widest number ("00.0°C") – not the one
       // showing, so the ring doesn't move as the number changes
       const val = frame.querySelector<HTMLElement>(".dval");
@@ -1049,6 +1105,12 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       const fs = big ? parseFloat(getComputedStyle(big).fontSize) || 0 : 0;
       const tx = Math.round((parseFloat(getComputedStyle(frame).paddingLeft) || 0) + fs * 2.35);
       const ty = val ? Math.round(val.offsetTop + val.offsetHeight) : 0;
+      const foot = frame.querySelector<HTMLElement>(".dfoot");
+      const fb0 = frame.getBoundingClientRect();
+      const fr = foot?.getBoundingClientRect();
+      const keep = fr?.width ? [fr.left - fb0.left, fr.top - fb0.top, fr.right - fb0.left, fr.bottom - fb0.top].map(Math.round) : undefined;
+      if (keep?.join() !== this._dkeep?.join()) ((this._dkeep = keep), this.requestUpdate());
+      if (foot && foot !== this._dfootSeen) ((this._dfootSeen = foot), this._dialRo?.observe(foot));
       // a small card: the switch goes (it would leave the name a few letters) – the scale still sets it
       const noSw = w < 200;
       if (noSw !== this._noSwitch) ((this._noSwitch = noSw), this.requestUpdate());
@@ -1058,7 +1120,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       this._dtx = tx;
       this._dty = ty;
       this.requestUpdate();
-    });
+    };
+    this._dialRo = new ResizeObserver(measure);
     this._dialRo.observe(frame);
   }
 
@@ -1179,7 +1242,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     if (!st || !this._dw) return;
     const el = e.currentTarget as SVGElement;
     const svgEl = el.ownerSVGElement ?? (el as SVGSVGElement);
-    const geo = dialGeo(this._dw, this._dh, this._dtx, this._dty);
+    const geo = dialGeo(this._dw, this._dh, this._dtx, this._dty, this._dkeep);
     const ang = this._angle(e, svgEl, geo);
     if (e.type === "pointerdown") {
       try {
@@ -1765,7 +1828,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // the ring, laid out in the card's pixels (measured: the first frame draws without it)
     const w = this._dw;
     const h = this._dh;
-    const geo = w && h ? dialGeo(w, h, this._dtx, this._dty) : undefined;
+    const geo = w && h ? dialGeo(w, h, this._dtx, this._dty, this._dkeep) : undefined;
     let ring: unknown = nothing;
     let knob: unknown = nothing;
     if (geo) {
@@ -1865,7 +1928,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       .join("");
     return html`<div
       class="frame surface dialcard ring ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""}"
-      style="--mode:${this._modeColor(st.state)};${dialInks}"
+      style="--mode:${this._modeColor(st.state)};${dialInks}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
       @wheel=${this._dialWheel}
     >
       <i class="dtint" aria-hidden="true"></i>
@@ -2492,6 +2555,23 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         --dset: color-mix(in srgb, var(--mode) 62%, #fff);
         --dnow: #fff;
       }
+      /* no color-mix() (older Android WebView, Safari < 16.2): a colour it can't read leaves the
+         stroke out – the ticks between the room and the set point, and the one under the knob, gone.
+         The same colours, near enough, without it */
+      @supports not (color: color-mix(in srgb, red, blue)) {
+        .dialcard.ring {
+          --dband: rgba(44, 44, 46, 0.11);
+          --dband-solid: #dcdcde;
+          --drim: rgba(44, 44, 46, 0.13);
+          --drim-lo: rgba(44, 44, 46, 0.06);
+          --dtick: rgba(44, 44, 46, 0.3);
+          --dnow: rgba(44, 44, 46, 0.82);
+        }
+        :host([dark]) .dialcard.ring {
+          --dlit: var(--mode);
+          --dset: var(--mode);
+        }
+      }
       /* a soft breath of the accent from where the ring comes from */
       .dtint {
         position: absolute;
@@ -2580,6 +2660,12 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         /* the unit stays beside the number, never under it */
         white-space: nowrap;
         transition: opacity 0.3s ease;
+      }
+      /* no container units: the size the card works out (--gt-dnum-fb), not the inherited 14 px */
+      @supports not (width: 1cqw) {
+        .dbig {
+          font-size: var(--gt-number-size, var(--gt-dnum-fb, 48px));
+        }
       }
       /* a low card: the line under the number goes (the ring needs the room) */
       @container (max-height: 230px) {
