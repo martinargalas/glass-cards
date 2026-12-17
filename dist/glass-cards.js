@@ -23715,7 +23715,16 @@ const r5 = [
   "cooling",
   "cool_down",
   "anti_crease",
-  "wrinkle_prevent"
+  "wrinkle_prevent",
+  // LocalThings writes them run together
+  "weightsensing",
+  "laundrysensing",
+  "delaywash",
+  "airwashing",
+  "aidrying",
+  "predrain",
+  "dryingwithdooropen",
+  "sanitizing"
 ], l5 = ["pause", "paused", "rinse_hold", "action_required", "actionrequired", "interrupted"], c5 = ["finish", "finished", "end", "ended", "program_ended", "complete", "completed", "done", "end_of_cycle"], si = (s) => (s ?? "").toLowerCase().replace(/[\s-]+/g, "_"), Xy = (s, e, t) => {
   const a = (e ?? s).match(/^sensor\.(.+?)_washer_(?:machine|job)_state$/)?.[1];
   return {
@@ -23737,9 +23746,9 @@ function ir(s, e) {
   }
   const r = s?.states[t.machine ?? ""];
   if (r) {
-    if (i === "none") return "off";
+    if (i === "none" || i === "idle") return "off";
     const l = si(r.state);
-    return l === "run" ? "run" : l === "pause" ? "pause" : "off";
+    return l === "run" || l === "active" ? "run" : l === "pause" ? "pause" : "off";
   }
   return o(e.pause_states, l5) ? "pause" : o(e.run_states, r5) ? "run" : "off";
 }
@@ -23748,7 +23757,26 @@ const Om = (s) => {
   return [s.entity, e.machine, e.power].filter((t) => !!t);
 }, Tp = [
   {
-    state: ["weight_sensing", "detecting", "sensing", "pre_wash", "prewash", "main_wash", "wash", "washing", "soak", "soaking", "ai_wash", "air_wash", "delay_wash"],
+    state: [
+      "weight_sensing",
+      "detecting",
+      "sensing",
+      "pre_wash",
+      "prewash",
+      "main_wash",
+      "wash",
+      "washing",
+      "soak",
+      "soaking",
+      "ai_wash",
+      "air_wash",
+      "delay_wash",
+      "weightsensing",
+      "laundrysensing",
+      "delaywash",
+      "airwashing",
+      "predrain"
+    ],
     name: "Washing",
     icon: "mdi:washing-machine"
   },
