@@ -7,7 +7,8 @@ export type WasherPhase = "run" | "pause" | "done" | "off";
  * Where a washer's (or dryer's, dishwasher's) phase comes from:
  *   entity   its job / operation / status sensor – or a binary sensor (on = running),
  *            or a power sensor in W (running above `run_above`)
- *   machine  SmartThings: the machine state (run / pause / stop), next to the job state
+ *   machine  SmartThings: the machine state (run / pause / stop), next to the job state;
+ *            LocalThings: its machine state (active / pause / idle), next to its progress
  *   power    on until switched off (default `binary_sensor.<name>_power` with SmartThings)
  * and, for an integration of its own, the states that mean each phase.
  */
@@ -22,12 +23,14 @@ export interface WasherSource {
   run_above?: number;
 }
 
-// the states of SmartThings, LG ThinQ, Home Connect, Miele, Electrolux, Haier, Whirlpool – lower case, `_` for spaces
+// the states of SmartThings, LocalThings, LG ThinQ, Home Connect, Miele, Electrolux, Haier, Whirlpool – lower case, `_` for spaces
 const RUN = [
   "run", "running", "in_use", "inuse", "on_going", "ongoing", "active", "working",
   "wash", "washing", "pre_wash", "prewash", "main_wash", "soak", "soaking", "weight_sensing", "detecting", "sensing",
   "ai_wash", "air_wash", "delay_wash", "rinse", "rinsing", "ai_rinse", "spin", "spinning", "ai_spin",
   "dry", "drying", "steam", "steaming", "refresh", "refreshing", "cooling", "cool_down", "anti_crease", "wrinkle_prevent",
+  // LocalThings writes them run together
+  "weightsensing", "laundrysensing", "delaywash", "airwashing", "aidrying", "predrain", "dryingwithdooropen", "sanitizing",
 ];
 const PAUSE = ["pause", "paused", "rinse_hold", "action_required", "actionrequired", "interrupted"];
 const DONE = ["finish", "finished", "end", "ended", "program_ended", "complete", "completed", "done", "end_of_cycle"];
@@ -71,10 +74,10 @@ export function washerPhase(hass: HomeAssistant | undefined, src: WasherSource):
   }
   const machine = hass?.states[ids.machine ?? ""];
   if (machine) {
-    // SmartThings: the job state says what, the machine state whether – but a job of none is over
-    if (s === "none") return "off";
+    // SmartThings / LocalThings: the job state says what, the machine state whether – but a job of none (idle) is over
+    if (s === "none" || s === "idle") return "off";
     const m = washerState(machine.state);
-    return m === "run" ? "run" : m === "pause" ? "pause" : "off";
+    return m === "run" || m === "active" ? "run" : m === "pause" ? "pause" : "off";
   }
   if (has(src.pause_states, PAUSE)) return "pause";
   return has(src.run_states, RUN) ? "run" : "off";
@@ -89,7 +92,10 @@ export const washerEntities = (src: WasherSource) => {
 /** A washing machine's cycle; the machine's other states fall into these. `name` is translated (src/i18n). */
 export const WASHER_STAGES: { state: string | string[]; name: string; icon?: string }[] = [
   {
-    state: ["weight_sensing", "detecting", "sensing", "pre_wash", "prewash", "main_wash", "wash", "washing", "soak", "soaking", "ai_wash", "air_wash", "delay_wash"],
+    state: [
+      "weight_sensing", "detecting", "sensing", "pre_wash", "prewash", "main_wash", "wash", "washing", "soak", "soaking", "ai_wash", "air_wash", "delay_wash",
+      "weightsensing", "laundrysensing", "delaywash", "airwashing", "predrain",
+    ],
     name: "Washing",
     icon: "mdi:washing-machine",
   },
