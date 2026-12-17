@@ -31125,7 +31125,7 @@ const Ns = class Ns extends J {
     const e = this._config, t = e.size ?? 36, a = e.pill_height ? `;--glass-pill-height:${e.pill_height}px` : "", i = (o) => this.tile ? u`<div class=${this.tile}>${o}</div>` : o;
     if (e.layout === "bars") {
       const { order: o, other: n } = this._bars(), r = e.other;
-      return i(u`<div class="bars" style=${e.gap !== void 0 ? `gap:${e.gap}px 16px` : ""}>
+      return i(u`<div class="bars ${this._barSub ? "sub" : ""}" style=${e.gap !== void 0 ? `gap:${e.gap}px 16px` : ""}>
         ${qi(
         o,
         (l) => l,
@@ -31542,9 +31542,13 @@ Ns.sidebarCapable = !0, Ns.parts = dv, Ns.properties = { ...J.properties, _menu:
       /* bars: where it went – the name, a bar of its share, the value */
       .bars {
         display: grid;
-        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content auto;
+        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content;
         align-items: center;
         gap: 12px 16px;
+      }
+      /* a 4th column only when a row has a second value: a row is display: contents, its cells fill the grid */
+      .bars.sub {
+        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content auto;
       }
       .brow {
         display: contents;
