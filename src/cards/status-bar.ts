@@ -751,7 +751,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     if (c.layout === "bars") {
       const { order, other } = this._bars();
       const o = c.other;
-      return tiled(html`<div class="bars" style=${c.gap !== undefined ? `gap:${c.gap}px 16px` : ""}>
+      return tiled(html`<div class="bars ${this._barSub ? "sub" : ""}" style=${c.gap !== undefined ? `gap:${c.gap}px 16px` : ""}>
         ${repeat(
           order,
           (i) => i,
@@ -1170,9 +1170,13 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       /* bars: where it went – the name, a bar of its share, the value */
       .bars {
         display: grid;
-        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content auto;
+        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content;
         align-items: center;
         gap: 12px 16px;
+      }
+      /* a 4th column only when a row has a second value: a row is display: contents, its cells fill the grid */
+      .bars.sub {
+        grid-template-columns: minmax(90px, max-content) minmax(0, 1fr) max-content auto;
       }
       .brow {
         display: contents;
