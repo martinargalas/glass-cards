@@ -12,7 +12,7 @@ import { control, liquidBar, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { language, withAccent } from "../core/settings";
 import { LiquidController } from "../core/liquid";
-import { setGlassShape } from "../core/liquid-gl";
+import { setGlassShape, webglAvailable } from "../core/liquid-gl";
 import { fieldShape, glassFont, glassTextField, glassTextWidth, meltField, refitField, rollField, type TextField, type TextLook } from "../core/glass-text";
 import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { curveAt, fetchAttrHistory, fetchHistory, onSpans, resample, smoothPath, stateValue, type Point } from "../core/history";
@@ -302,9 +302,10 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // the dial's switch: liquid glass over the card's own colour (painted into a hidden canvas)
     this._glass = new LiquidController(this, ".dtoggle.liq, .svbar.liq, .sbtn.liq, .dmode.liq, .rset.liq", undefined, undefined, () => this._under.canvas);
     // the dial's handle while held: a drop of liquid glass bending the arc under it
-    this._lensGlass = new LiquidController(this, ".lens.liq", undefined, undefined, () => this._under.canvas);
+    // both only with WebGL: without it the knob magnifies in CSS (.mag) and the number is text
+    this._lensGlass = new LiquidController(this, ".lens.liq", undefined, undefined, () => this._under.canvas, () => webglAvailable);
     // the dial's set point in glass: its digits a shape of their own (core/glass-text)
-    this._numGlass = new LiquidController(this, ".dnum.liq", undefined, undefined, () => this._under.canvas);
+    this._numGlass = new LiquidController(this, ".dnum.liq", undefined, undefined, () => this._under.canvas, () => webglAvailable);
   }
   private _numGlass: LiquidController;
   private _supTimer = 0;
@@ -1159,7 +1160,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const g = this.shadowRoot?.querySelector<SVGGElement>("svg.dial .ticks");
     if (sameStep && p && g) {
       p.rot = -(this._spinV - p.ref) * p.geo.per;
-      g.setAttribute("transform", `rotate(${p.rot} ${p.geo.cx} ${p.geo.cy})`);
+      // the dial's and the knob's (its CSS magnifier, without WebGL)
+      for (const t of this.shadowRoot!.querySelectorAll<SVGGElement>(".ticks")) t.setAttribute("transform", `rotate(${p.rot} ${p.geo.cx} ${p.geo.cy})`);
       this._paintUnder();
       return;
     }
@@ -1549,7 +1551,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const unit = this._unitText(String(hass.config?.unit_system?.temperature ?? "°C"));
     const deg = (cls: string) => (unit ? html`<span class=${cls}>${unit}</span>` : nothing);
     // the number in glass (WebGL; opt-in here): its digits roll in the glass, not as text
-    const numGlass = c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
+    const numGlass = webglAvailable && (c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl");
     // counting in: the number it ends on stands at once after the count – no digit rolling from what showed before
     if (sw !== undefined) ((this._shownSp = text), (this._fromSp = undefined));
     return html`<div
@@ -1807,7 +1809,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const togM = act(liqPart(c.toggle_glass, c.toggle_color), c, "toggle");
     const lensM = act(liqPart(c.handle_glass, c.handle_color), c, "handle");
     // the number: glass (WebGL) or plain text – a CSS material has nothing to show on letters
-    const numGlass = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
+    // only with WebGL: it draws the digits – without it (older tablets) the number is plain text
+    const numGlass = webglAvailable && (!c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl");
     const modeM = act(liqPart(c.modes_glass, c.modes_color), c, "modes");
     // the big number: the room's temperature – the set point while it is being set (turned, dragged,
     // scrolled, sent) and a moment after, as the stepper's
@@ -1867,6 +1870,13 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       };
       const far0 = geo.a0 - 20;
       const far1 = geo.a1 + 20;
+      const tickGroup = svg`<g class="ticks" transform="rotate(${rot} ${geo.cx} ${geo.cy})">
+          ${ticks.map((t) => {
+            const [x0, y0] = dialAt(geo, t.a, geo.R - t.len);
+            const [x1, y1] = dialAt(geo, t.a, geo.R + t.len);
+            return svg`<line class="tk" x1=${x0} y1=${y0} x2=${x1} y2=${y1} style="stroke:var(${t.ink});stroke-width:${t.wide}px;opacity:${t.o}" />`;
+          })}
+        </g>`;
       ring = svg`
         <path class="band" d=${arcPath(geo.R, far0, far1)} style="stroke-width:${geo.band}px" />
         <defs>
@@ -1884,13 +1894,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         </defs>
         <path class="rim" d=${arcPath(geo.R - geo.band / 2, far0, far1)} style="stroke:url(#rimIn)" />
         <path class="rim" d=${arcPath(geo.R + geo.band / 2, far0, far1)} style="stroke:url(#rimOut)" />
-        <g class="ticks" transform="rotate(${rot} ${geo.cx} ${geo.cy})">
-          ${ticks.map((t) => {
-            const [x0, y0] = dialAt(geo, t.a, geo.R - t.len);
-            const [x1, y1] = dialAt(geo, t.a, geo.R + t.len);
-            return svg`<line class="tk" x1=${x0} y1=${y0} x2=${x1} y2=${y1} style="stroke:var(${t.ink});stroke-width:${t.wide}px;opacity:${t.o}" />`;
-          })}
-        </g>
+        ${tickGroup}
         <path
           class="hit"
           d=${arcPath(geo.R, geo.a0 - 6, geo.a1 + 6)}
@@ -1904,11 +1908,23 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       if (shown !== undefined) {
         const [kx, ky] = dialAt(geo, geo.ak);
         const size = Math.round(geo.band * (this._spinV !== undefined ? 0.9 : 0.78));
+        // no WebGL (older tablets): the knob still magnifies – the band and its ticks drawn again in it,
+        // larger round its middle (as the glass would), turning with the scale
+        const zoom = Number(c.handle_zoom) > 0 ? Math.min(2.5, Math.max(1, Number(c.handle_zoom))) : 1.55;
+        const mag =
+          !webglAvailable && /\bliq\b/.test(lensM.cls ?? "")
+            ? html`<svg class="mag" width=${w} height=${h} style="left:${size / 2 - kx}px;top:${size / 2 - ky}px">
+                <g transform="translate(${kx} ${ky}) scale(${zoom}) translate(${-kx} ${-ky})">
+                  <path class="band" d=${arcPath(geo.R, far0, far1)} style="stroke-width:${geo.band}px" />
+                  ${tickGroup}
+                </g>
+              </svg>`
+            : nothing;
         knob = html`<i
           class="lens ${lensM.cls} ${this._spinV !== undefined ? "grab" : ""} ${off ? "dim" : ""}"
           style="left:${kx}px;top:${ky}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;--deg:${geo.ak - 270}deg;${lensM.style ?? ""};${Number(c.handle_zoom) > 0 ? `--glass-liquid-lens:${Math.min(2.5, Math.max(1, Number(c.handle_zoom)))};` : ""}"
           aria-hidden="true"
-          ><b></b
+          >${mag}<b></b
         ></i>`;
       }
     } else this._dialPaint = undefined;
@@ -2814,12 +2830,32 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         opacity: 0.5;
       }
       .lens:not(.lg-on):not(.own) {
-        background: color-mix(in srgb, #fff 34%, transparent);
+        background: rgba(255, 255, 255, 0.34);
         -webkit-backdrop-filter: blur(2px) saturate(170%);
         backdrop-filter: blur(2px) saturate(170%);
         box-shadow:
           inset 0 0 0 1px rgba(255, 255, 255, 0.6),
           0 4px 10px rgba(0, 0, 0, 0.18);
+      }
+      /* no WebGL: the knob's magnifier – the band and its ticks, larger round the knob's middle; the
+         scale under it blurred away (the band's own colour over what it shows) */
+      .lens .mag {
+        position: absolute;
+        z-index: 0;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .lens .mag path {
+        fill: none;
+        stroke: var(--dband);
+      }
+      .lens:not(.lg-on):not(.own):has(.mag) {
+        background: none;
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+      .lens .mag .tk {
+        stroke-linecap: round;
       }
       .lens canvas.lg {
         position: absolute;
