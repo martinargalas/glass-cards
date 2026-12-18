@@ -76353,7 +76353,7 @@ function U3(s, e, t) {
   };
   i.querySelector(".close").addEventListener("click", o), i.querySelector(".ok").addEventListener("click", o), i.querySelectorAll("a.item").forEach((n) => n.addEventListener("click", () => n.getAttribute("href")?.includes("glass-demo=install") ? o() : void t())), document.body.appendChild(a);
 }
-const im = "1.12.2", r_ = {
+const im = "1.12.3", r_ = {
   version: im,
   GlassElement: J,
   lit: { LitElement: et, html: u, css: se, svg: U, nothing: _ },
