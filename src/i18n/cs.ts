@@ -1055,6 +1055,8 @@ export const cs: Dict = {
   "Glass frame": "Skleněný rámeček",
   "Rain bars (off: text only)": "Sloupce srážek (vypnuto: jen text)",
   "Swipe sideways": "Posouvat do strany",
+  "Panel height": "Výška panelu",
+  "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px": "Prázdné = tak vysoký, jak potřebují jeho karty. Karty pruhu s posouváním dostanou tuto výšku; ve sloupci nebo mřížce se o ni dělí – např. 320px",
   "Card width (swipe)": "Šířka karty (posouvání)",
   "Fit the free space (scroll inside)": "Vejít se do volného místa (scroll uvnitř)",
   "Open pop-up": "Otevřený pop-up",

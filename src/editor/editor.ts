@@ -2598,6 +2598,8 @@ export class GlassCardEditor extends LitElement {
             if (x && typeof x === "object" && !Array.isArray(x) && !Object.keys(x).length && this._config?.[k] === undefined) delete v[k];
           const was: Record<string, any> = { ...this.spec.defaults, ...this._config };
           if ([...new Set([...Object.keys(v), ...Object.keys(was)])].every((k) => JSON.stringify(v[k]) === JSON.stringify(was[k]))) return;
+          // a field cleared: a form may drop its key instead of reporting it empty – the setting goes too
+          for (const k of Object.keys(this._config ?? {})) if (!(k in v)) v[k] = undefined;
           this._emit(
             withoutDefaults(
               this.spec.adjust ? this.spec.adjust({ ...this._config, ...v }, this._config!, this.hass) : { ...this._config, ...v },

@@ -1055,6 +1055,8 @@ export const de: Dict = {
   "Glass frame": "Glasrahmen",
   "Rain bars (off: text only)": "Regenbalken (aus: nur Text)",
   "Swipe sideways": "Seitlich wischen",
+  "Panel height": "Panelhöhe",
+  "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px": "Leer = so hoch wie seine Karten. Die Karten eines Wisch-Streifens bekommen diese Höhe; in Spalte oder Raster teilen sie sie sich – z. B. 320px",
   "Card width (swipe)": "Kartenbreite (Wischen)",
   "Fit the free space (scroll inside)": "In den freien Platz einpassen (innen scrollen)",
   "Open pop-up": "Geöffnetes Pop-up",

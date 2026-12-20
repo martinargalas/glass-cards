@@ -1007,6 +1007,12 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
     ...(layout === "row"
       ? [{ name: "wrap", selector: { boolean: {} } }, grid({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } })]
       : []),
+    {
+      name: "height",
+      label: "Panel height",
+      helper: "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px",
+      selector: { text: {} },
+    },
     ...(layout === "row"
       ? []
       : [
