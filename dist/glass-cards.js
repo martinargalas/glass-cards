@@ -1572,6 +1572,8 @@ const Sk = {
   "Glass frame": "Skleněný rámeček",
   "Rain bars (off: text only)": "Sloupce srážek (vypnuto: jen text)",
   "Swipe sideways": "Posouvat do strany",
+  "Panel height": "Výška panelu",
+  "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px": "Prázdné = tak vysoký, jak potřebují jeho karty. Karty pruhu s posouváním dostanou tuto výšku; ve sloupci nebo mřížce se o ni dělí – např. 320px",
   "Card width (swipe)": "Šířka karty (posouvání)",
   "Fit the free space (scroll inside)": "Vejít se do volného místa (scroll uvnitř)",
   "Open pop-up": "Otevřený pop-up",
@@ -5238,6 +5240,8 @@ const Sk = {
   "Glass frame": "Glasrahmen",
   "Rain bars (off: text only)": "Regenbalken (aus: nur Text)",
   "Swipe sideways": "Seitlich wischen",
+  "Panel height": "Panelhöhe",
+  "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px": "Leer = so hoch wie seine Karten. Die Karten eines Wisch-Streifens bekommen diese Höhe; in Spalte oder Raster teilen sie sie sich – z. B. 320px",
   "Card width (swipe)": "Kartenbreite (Wischen)",
   "Fit the free space (scroll inside)": "In den freien Platz einpassen (innen scrollen)",
   "Open pop-up": "Geöffnetes Pop-up",
@@ -22026,13 +22030,16 @@ const gc = class gc extends et {
       for (const [i, o] of Object.entries(t))
         o && typeof o == "object" && !Array.isArray(o) && !Object.keys(o).length && this._config?.[i] === void 0 && delete t[i];
       const a = { ...this.spec.defaults, ...this._config };
-      [.../* @__PURE__ */ new Set([...Object.keys(t), ...Object.keys(a)])].every((i) => JSON.stringify(t[i]) === JSON.stringify(a[i])) || this._emit(
-        Nf(
-          this.spec.adjust ? this.spec.adjust({ ...this._config, ...t }, this._config, this.hass) : { ...this._config, ...t },
-          this._config,
-          this.spec.defaults
-        )
-      );
+      if (![.../* @__PURE__ */ new Set([...Object.keys(t), ...Object.keys(a)])].every((i) => JSON.stringify(t[i]) === JSON.stringify(a[i]))) {
+        for (const i of Object.keys(this._config ?? {})) i in t || (t[i] = void 0);
+        this._emit(
+          Nf(
+            this.spec.adjust ? this.spec.adjust({ ...this._config, ...t }, this._config, this.hass) : { ...this._config, ...t },
+            this._config,
+            this.spec.defaults
+          )
+        );
+      }
     }) : _;
   }
   /**
@@ -26366,6 +26373,12 @@ const Q5 = {
       { name: "min_column_width", selector: { number: { min: 80, max: 800, mode: "box", unit_of_measurement: "px" } } }
     ] : [],
     ...e === "row" ? [{ name: "wrap", selector: { boolean: {} } }, C({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } })] : [],
+    {
+      name: "height",
+      label: "Panel height",
+      helper: "Empty = as tall as its cards. A swipe strip's cards get this height; in a column or grid the cards share it – e.g. 320px",
+      selector: { text: {} }
+    },
     ...e === "row" ? [] : [
       {
         name: "pages",
