@@ -24,8 +24,8 @@ function viewsOf(hass: HomeAssistant, url: string) {
   return p;
 }
 import { lookOf, preview, resolveGlass, setPreviewMode, settings, type Look } from "../core/settings";
-import { editorLangPref, setEditorLang, t, tSchema } from "./i18n";
-import { LANGS, syncLang } from "../i18n";
+import { editorLang, editorLangPref, setEditorLang, t, tSchema } from "./i18n";
+import { LANGS, langReady, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
 import { configForMode } from "../core/container";
 import "./color-field";
@@ -2432,6 +2432,12 @@ export class GlassCardEditor extends LitElement {
       });
     }
     return ed;
+  }
+
+  /** The first drawing waits a moment for the language's texts (i18n langReady). */
+  protected override scheduleUpdate(): void | Promise<unknown> {
+    const wait = langReady(editorLang());
+    return wait ? wait.then(() => super.scheduleUpdate()) : super.scheduleUpdate();
   }
 
   private _onLang = () => this.requestUpdate();

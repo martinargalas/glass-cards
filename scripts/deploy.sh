@@ -14,6 +14,6 @@ if [ -n "$BACKUPS" ] && [ -d "$DEST" ]; then
   echo "backup: $BACKUPS/glass-cards-$stamp"
 fi
 mkdir -p "$DEST"
-# everything flat in dist/: the bundle, the loader, wallpaper-*.jpg and demo-*
+# everything flat in dist/: the bundle, its languages (lang-*.js), the loader, wallpaper-*.jpg and demo-*
 cp dist/* "$DEST/"
 echo "deployed to $DEST: $(cat dist/version.json)"

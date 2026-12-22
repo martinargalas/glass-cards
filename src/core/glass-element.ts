@@ -1,4 +1,4 @@
-import { syncLang } from "../i18n";
+import { langReady, syncLang } from "../i18n";
 import { stillTree } from "./motion";
 import { LitElement, html, nothing, type CSSResultGroup, type PropertyValues } from "lit";
 import type { BaseCardConfig, GlassMode, HassEntity, HomeAssistant } from "./types";
@@ -220,6 +220,12 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   protected get tile(): string {
     const g = this._config?.glass;
     return g && g !== "none" ? "surface own-glass" : "";
+  }
+
+  /** The first drawing waits a moment for the language's texts (i18n langReady). */
+  protected override scheduleUpdate(): void | Promise<unknown> {
+    const wait = langReady();
+    return wait ? wait.then(() => super.scheduleUpdate()) : super.scheduleUpdate();
   }
 
   /** The HA user switched the language: draw the texts anew (states alone would not). */

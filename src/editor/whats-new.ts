@@ -5,7 +5,7 @@
  * person, not once per browser. A fresh install shows nothing (the starter offer greets it).
  */
 
-import { syncLang, tr } from "../i18n";
+import { loadLang, syncLang, tr } from "../i18n";
 
 type Hass = { callWS<T>(m: Record<string, unknown>): Promise<T>; user?: { is_admin?: boolean } };
 
@@ -93,6 +93,7 @@ export async function offerNews(version: string) {
   const items = NEWS.filter((n) => newer(n.version, seen) && !newer(n.version, version)).flatMap((n) => n.items);
   if (!items.length) return void remember();
   syncLang(hass as any);
+  await loadLang();
   showBar(version, items, remember);
 }
 

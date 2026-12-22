@@ -21,8 +21,8 @@ import "../cards/device-panel";
 import { SIDEBAR_PARTS, sidebarLayout, sidebarWindow, withLayout } from "../core/card-sidebar";
 import type { SheetOptions } from "../core/sheet";
 import "../core/sheet";
-import { editorLangPref, setEditorLang, t } from "./i18n";
-import { LANGS, syncLang } from "../i18n";
+import { editorLang, editorLangPref, setEditorLang, t } from "./i18n";
+import { LANGS, langReady, syncLang } from "../i18n";
 import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
@@ -5507,6 +5507,12 @@ export class GlassStudio extends LitElement {
   /** The small editor (HA's dialog behind): for YAML or a quick change. */
   private _quick() {
     this._close();
+  }
+
+  /** The first drawing waits a moment for the language's texts (i18n langReady). */
+  protected override scheduleUpdate(): void | Promise<unknown> {
+    const wait = langReady(editorLang());
+    return wait ? wait.then(() => super.scheduleUpdate()) : super.scheduleUpdate();
   }
 
   private _onLang = () => this.requestUpdate();

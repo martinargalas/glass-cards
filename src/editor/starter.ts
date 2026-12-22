@@ -9,7 +9,7 @@
  * their best, whatever state the home's areas are in. Nothing is created without a click.
  */
 
-import { syncLang, tr } from "../i18n";
+import { loadLang, syncLang, tr } from "../i18n";
 import { addDemos, saveConfig } from "./store";
 import { DEFAULT_WALLPAPER } from "../core/layout";
 
@@ -387,6 +387,7 @@ export async function offerStarter() {
     if (list.some((d) => /glass/i.test(`${d.url_path} ${d.title ?? ""}`))) return;
   }
   syncLang(hass as any);
+  await loadLang();
   // the links lead back here: a dashboard, where Glass Cards run
   const here = location.pathname;
   const message = [
@@ -417,6 +418,7 @@ async function installFromUrl() {
   for (let i = 0; i < 40 && !(hass = haHass())?.user; i++) await new Promise((r) => setTimeout(r, 500));
   if (!hass?.user?.is_admin) return;
   syncLang(hass as any);
+  await loadLang();
   try {
     const { url, also } = await addDemos(hass, "rooms");
     await (hass as any).callService?.("persistent_notification", "dismiss", { notification_id: NOTE }).catch(() => undefined);

@@ -28,8 +28,8 @@ update – click it, read what's new and click **Update**, then reload the brows
 1. Download the source code of the
    [latest release](https://github.com/martinargalas/glass-cards/releases/latest) (**Source code (zip)**).
 2. Copy everything in its `dist` folder into `config/www/glass-cards/` in your Home Assistant
-   configuration – the cards, the wallpapers (`wallpaper-*.jpg`) and the demo's pictures
-   (`demo-*`) lie side by side in that one folder.
+   configuration – the cards, their languages (`lang-*.js`), the wallpapers (`wallpaper-*.jpg`) and the
+   demo's pictures (`demo-*`) lie side by side in that one folder.
 3. **Settings → Dashboards → ⋮ → Resources → Add resource**:
    URL `/local/glass-cards/glass-cards.js`, type **JavaScript module**.
 4. Reload the browser.
@@ -98,5 +98,5 @@ list. Or go straight to [the demo dashboard](demo.md).
 ## Language
 
 The cards follow your Home Assistant profile's language (**Profile → Language**). English,
-Czech, German and Greek are included; anything not translated stays in English. Dashboard Studio can be set to a
+Czech, French, German, Greek and Spanish are included; anything not translated stays in English. Dashboard Studio can be set to a
 different language than the cards – handy when you share a dashboard.
