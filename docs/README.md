@@ -1,6 +1,6 @@
 # Glass Cards documentation
 
-Glass Cards are cards for Home Assistant dashboards with a liquid glass look – and **Glass
+Glass Cards are cards for Home Assistant dashboards with a liquid glass look – and **Dashboard
 Studio**, the editor you build the whole dashboard in, with a live preview on a phone, a
 tablet or a wall display.
 
@@ -22,9 +22,9 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Dashboard Studio](studio.md) | The editor: structure, live preview, drag and drop, pop-ups, saving |
 | [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
 | [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
+| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 | [Actions and conditions](actions-and-conditions.md) | What a tap does, menus, and the rules that colour, animate or hide things |
 | [Day, Week, Month, Year](periods.md) | Values, charts and headings that follow the period picked – energy pages step by step |
-| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 
 ## The cards
 
