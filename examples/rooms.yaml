@@ -149,7 +149,6 @@ views:
                           row_span: 1
                         layout: stepper
                         number_glass: liquid-gl
-                        number_font: classic
                         number_size: 64
                         number_x: 16
                         number_y: -14
@@ -436,7 +435,6 @@ views:
                           order: 1
                         layout: stepper
                         number_glass: liquid-gl
-                        number_font: classic
                         number_size: 64
                         number_x: 16
                         number_y: -14
@@ -745,7 +743,6 @@ views:
                     show_toggle: false
                     view_layout: {}
                     number_glass: liquid-gl
-                    number_font: classic
                     fonts:
                       number:
                         weight: "800"
