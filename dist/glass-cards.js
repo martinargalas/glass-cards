@@ -4221,7 +4221,77 @@ const Bk = {
   "Chip material": "Materiál štítků",
   "Chip colour": "Barva štítků",
   "None (default)": "Žádný (výchozí)",
-  Items: "Položky"
+  Items: "Položky",
+  "Change `type:` in this card's YAML to any card you like.": "Změň `type:` v YAML této karty na libovolnou kartu.",
+  "Mower on the map (device tracker)": "Sekačka na mapě (device tracker)",
+  "Sharpest satellite zoom": "Největší přiblížení satelitu",
+  "Aerial picture (esri, cuzk or a URL)": "Letecký snímek (esri, cuzk nebo URL)",
+  "Before mowing (angle, height, speed, spacing entities)": "Před sečením (entity úhlu, výšky, rychlosti, rozestupu)",
+  "Choices under the map (select entities)": "Volby pod mapou (entity select)",
+  "Strip past the sides (px)": "Pás přes okraje (px)",
+  "Horizontal: a row a day, the hours across (default)": "Vodorovně: den v řádku, hodiny napříč (výchozí)",
+  "Vertical: a column a day, the hours down (a phone)": "Svisle: den ve sloupci, hodiny dolů (telefon)",
+  "For the phone alone: responsive.mobile in the card's YAML": "Jen pro telefon: responsive.mobile v YAML karty",
+  "Days in view": "Viditelné dny",
+  "Fewer than 7: the rest scroll sideways. Default 7": "Méně než 7: zbytek se posouvá do strany. Výchozí 7",
+  "The next day showing": "Kousek dalšího dne",
+  "How much of it, % of a day. Default 35": "Kolik z něj, % dne. Výchozí 35",
+  "The date goes back to now": "Datum vrací na teď",
+  "Tap the period between ‹ › to see today (this month…) again – it lights while you look at another. Then the Now button can go.": "Klepnutí na období mezi ‹ › ukáže zase dnešek (tento měsíc…) – svítí, když se díváš na jiné. Tlačítko Aktuálně pak může pryč.",
+  "Arrows at the ends": "Šipky na krajích",
+  "‹ › at the bar's two ends, the period between them – with the date going back to now, under it where you are (This week) or the way back": "‹ › na obou koncích lišty, období mezi nimi – když datum vrací na teď, je pod ním, kde jsi (Tento týden), nebo cesta zpět",
+  "Header card stays at the top": "Karta hlavičky zůstává nahoře",
+  "Its close button always at hand while the cards scroll under it": "Zavírací tlačítko je vždy po ruce, karty se posouvají pod ní",
+  "The buttons and bars in its cards. Empty: each card's own": "Tlačítka a lišty v jeho kartách. Prázdné: podle každé karty",
+  "Default: apart beside a phone's dock, else with the rest": "Výchozí: na telefonu vedle docku zvlášť, jinak s ostatním",
+  "Apart: a round of its own, like the close button (the name not shown)": "Zvlášť: vlastní kolečko jako zavírací tlačítko (název se neukáže)",
+  "With the rest: in the bar before the name (beside a phone's dock: in its glass)": "S ostatním: v liště před názvem (na telefonu vedle docku: v jeho skle)",
+  "The pop-up's icon": "Ikona pop-upu",
+  "Phone: the pop-up's menu in the header": "Telefon: menu pop-upu v hlavičce",
+  "Its dock menu (periods, pages) becomes the header's row, what the header holds a row under it; no dock over the pop-up": "Menu z docku (období, stránky) tvoří řádek hlavičky, její obsah je v řádku pod ním; přes pop-up není žádný dock",
+  "Default: in the bar liquid glass; apart the bar's material": "Výchozí: v liště tekuté sklo; zvlášť materiál lišty",
+  "Default (dark, as the drop-downs)": "Výchozí (tmavý jako rozbalovací nabídky)",
+  "Phone menu: chosen item material": "Menu na telefonu: materiál vybrané položky",
+  "Phone menu: chosen item colour": "Menu na telefonu: barva vybrané položky",
+  "Fill the width": "Vyplnit šířku",
+  "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone": "V hlavičce pop-upu: na šířku, která v ní zbývá (dělí se s ostatními takto nastavenými záložkami) – např. dvě rozbalovací nabídky přes celý telefon",
+  "Short name": "Krátký název",
+  "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text": "Nastavená teplota. Výchozí: tekuté sklo (WebGL) – skleněné tyčinky ohnuté do číslic; jiný: obyčejný text",
+  "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text": "Číslo. Tekuté sklo (WebGL): skleněné tyčinky ohnuté do číslic; jiný: obyčejný text",
+  "Number size": "Velikost čísla",
+  "px. Empty: as big as the card allows beside its bar": "px. Prázdné: jak velké dovolí karta vedle lišty",
+  "Default: the device's sidebar": "Výchozí: postranní panel zařízení",
+  "A soft breath of the colour from where the ring comes": "Jemný nádech barvy od místa, kde začíná prstenec",
+  "Behind the number": "Za číslem",
+  "The number counts up, the scale turns in": "Číslo se načítá, stupnice se natočí",
+  "The number counts up, the bar fills": "Číslo se načítá, lišta se plní",
+  "Then the room's temperature comes back. Default 2.5": "Pak se vrátí teplota místnosti. Výchozí 2,5",
+  "Then the room's temperature comes back. Default 1.7": "Pak se vrátí teplota místnosti. Výchozí 1,7",
+  "Default: graphite by day, light at night": "Výchozí: ve dne grafitová, v noci světlá",
+  "Frigate's recordings next to the live picture, played in its place.": "Záznamy z Frigate vedle živého obrazu, přehrané na jeho místě.",
+  "At the top of the screen": "Nahoře na obrazovce",
+  "As here": "Jako tady",
+  "At the top": "Nahoře",
+  "Where it floats on a phone's screen; the cards scroll under it": "Kde na telefonu plave; karty se posouvají pod ním",
+  "Status pill": "Stavová pilulka",
+  "A card in a capsule of its own after the buttons – e.g. a status bar with the layout “One at a time” (layout: rotate): secured, the power, one after another. Delete it to remove the pill.": "Karta ve vlastní kapsli za tlačítky – např. stavový řádek s rozložením „Po jedné“ (layout: rotate): zabezpečeno, spotřeba, jedno po druhém. Smazáním karty pilulka zmizí.",
+  "Status card": "Stavová karta",
+  "Status card on a phone": "Stavová karta na telefonu",
+  "The dashboard's accent under the open one": "Zvýraznění dashboardu pod otevřenou",
+  "Smaller buttons; with names they sit small under the icons": "Menší tlačítka; názvy jsou malé pod ikonami",
+  "Small on a phone": "Malý na telefonu",
+  "Names on a phone": "Názvy na telefonu",
+  "The screen's full width": "Celá šířka obrazovky",
+  "Less 16 px a side; the buttons share it": "Bez 16 px po stranách; tlačítka si ji rozdělí",
+  "Full width on a phone": "Celá šířka na telefonu",
+  "The open one's material": "Materiál otevřené položky",
+  "The open one's colour": "Barva otevřené položky",
+  "As the dock": "Jako dock",
+  "Status pill material": "Materiál stavové pilulky",
+  "Status pill colour": "Barva stavové pilulky",
+  "Filter picked in a group": "Filtr podle skupiny",
+  "A Tabs card with this group picks the filter – e.g. a drop-down in the pop-up's header (turn the filters on top off then)": "Filtr vybírá karta Záložky s touto skupinou – např. rozbalovací nabídka v hlavičce pop-upu (filtry nahoře pak vypni)",
+  "The whole screen (default)": "Celá obrazovka (výchozí)"
 }, jk = {
   "Any colour": "Beliebige Farbe",
   Primary: "Primär (Design)",
@@ -7924,7 +7994,77 @@ const Bk = {
   "Chip material": "Chip-Material",
   "Chip colour": "Chip-Farbe",
   "None (default)": "Keins (Standard)",
-  Items: "Elemente"
+  Items: "Elemente",
+  "Change `type:` in this card's YAML to any card you like.": "`type:` im YAML dieser Karte auf eine beliebige Karte ändern.",
+  "Mower on the map (device tracker)": "Mäher auf der Karte (Device Tracker)",
+  "Sharpest satellite zoom": "Schärfster Satelliten-Zoom",
+  "Aerial picture (esri, cuzk or a URL)": "Luftbild (esri, cuzk oder eine URL)",
+  "Before mowing (angle, height, speed, spacing entities)": "Vor dem Mähen (Entitäten für Winkel, Höhe, Tempo, Abstand)",
+  "Choices under the map (select entities)": "Auswahl unter der Karte (Select-Entitäten)",
+  "Strip past the sides (px)": "Streifen über die Seiten hinaus (px)",
+  "Horizontal: a row a day, the hours across (default)": "Waagerecht: eine Zeile pro Tag, die Stunden quer (Standard)",
+  "Vertical: a column a day, the hours down (a phone)": "Senkrecht: eine Spalte pro Tag, die Stunden nach unten (Telefon)",
+  "For the phone alone: responsive.mobile in the card's YAML": "Nur für das Telefon: responsive.mobile im YAML der Karte",
+  "Days in view": "Sichtbare Tage",
+  "Fewer than 7: the rest scroll sideways. Default 7": "Weniger als 7: der Rest scrollt seitwärts. Standard 7",
+  "The next day showing": "Vom nächsten Tag sichtbar",
+  "How much of it, % of a day. Default 35": "Wie viel davon, % eines Tages. Standard 35",
+  "The date goes back to now": "Das Datum führt zu jetzt zurück",
+  "Tap the period between ‹ › to see today (this month…) again – it lights while you look at another. Then the Now button can go.": "Ein Tipp auf den Zeitraum zwischen ‹ › zeigt wieder heute (diesen Monat…) – er leuchtet, solange ein anderer gezeigt wird. Die Jetzt-Taste kann dann weg.",
+  "Arrows at the ends": "Pfeile an den Enden",
+  "‹ › at the bar's two ends, the period between them – with the date going back to now, under it where you are (This week) or the way back": "‹ › an beiden Enden der Leiste, der Zeitraum dazwischen – führt das Datum zu jetzt zurück, steht darunter der aktuelle Stand (Diese Woche) oder der Weg zurück",
+  "Header card stays at the top": "Kopfkarte bleibt oben",
+  "Its close button always at hand while the cards scroll under it": "Die Schließen-Taste bleibt griffbereit, während die Karten darunter scrollen",
+  "The buttons and bars in its cards. Empty: each card's own": "Die Tasten und Leisten in seinen Karten. Leer: wie in jeder Karte",
+  "Default: apart beside a phone's dock, else with the rest": "Standard: neben dem Dock eines Telefons einzeln, sonst beim Rest",
+  "Apart: a round of its own, like the close button (the name not shown)": "Einzeln: ein eigener Kreis wie die Schließen-Taste (ohne Namen)",
+  "With the rest: in the bar before the name (beside a phone's dock: in its glass)": "Beim Rest: in der Leiste vor dem Namen (neben dem Dock eines Telefons: in dessen Glas)",
+  "The pop-up's icon": "Symbol des Pop-ups",
+  "Phone: the pop-up's menu in the header": "Telefon: das Menü des Pop-ups in der Kopfzeile",
+  "Its dock menu (periods, pages) becomes the header's row, what the header holds a row under it; no dock over the pop-up": "Sein Dock-Menü (Zeiträume, Seiten) wird zur Zeile der Kopfzeile, deren Inhalt steht in einer Zeile darunter; kein Dock über dem Pop-up",
+  "Default: in the bar liquid glass; apart the bar's material": "Standard: in der Leiste Liquid Glass; einzeln das Material der Leiste",
+  "Default (dark, as the drop-downs)": "Standard (dunkel, wie die Dropdowns)",
+  "Phone menu: chosen item material": "Telefon-Menü: Material des gewählten Eintrags",
+  "Phone menu: chosen item colour": "Telefon-Menü: Farbe des gewählten Eintrags",
+  "Fill the width": "Breite ausfüllen",
+  "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone": "In einer Pop-up-Kopfzeile: so breit, wie Platz bleibt (geteilt mit anderen so eingestellten Tabs) – z. B. zwei Dropdowns über die Breite eines Telefons",
+  "Short name": "Kurzer Name",
+  "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text": "Der Sollwert. Standard: Liquid Glass (WebGL) – zu Ziffern gebogene Glasstäbe; jedes andere: einfacher Text",
+  "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text": "Die Zahl. Liquid Glass (WebGL): zu Ziffern gebogene Glasstäbe; jedes andere: einfacher Text",
+  "Number size": "Größe der Zahl",
+  "px. Empty: as big as the card allows beside its bar": "px. Leer: so groß, wie die Karte neben der Leiste zulässt",
+  "Default: the device's sidebar": "Standard: die Seitenleiste des Geräts",
+  "A soft breath of the colour from where the ring comes": "Ein sanfter Hauch der Farbe von dort, wo der Ring herkommt",
+  "Behind the number": "Hinter der Zahl",
+  "The number counts up, the scale turns in": "Die Zahl zählt hoch, die Skala dreht sich ein",
+  "The number counts up, the bar fills": "Die Zahl zählt hoch, die Leiste füllt sich",
+  "Then the room's temperature comes back. Default 2.5": "Dann kehrt die Raumtemperatur zurück. Standard 2,5",
+  "Then the room's temperature comes back. Default 1.7": "Dann kehrt die Raumtemperatur zurück. Standard 1,7",
+  "Default: graphite by day, light at night": "Standard: tagsüber graphit, nachts hell",
+  "Frigate's recordings next to the live picture, played in its place.": "Frigates Aufnahmen neben dem Livebild, an seiner Stelle abgespielt.",
+  "At the top of the screen": "Oben am Bildschirm",
+  "As here": "Wie hier",
+  "At the top": "Oben",
+  "Where it floats on a phone's screen; the cards scroll under it": "Wo es auf dem Telefon schwebt; die Karten scrollen darunter",
+  "Status pill": "Status-Pille",
+  "A card in a capsule of its own after the buttons – e.g. a status bar with the layout “One at a time” (layout: rotate): secured, the power, one after another. Delete it to remove the pill.": "Eine Karte in einer eigenen Kapsel nach den Tasten – z. B. eine Statusleiste mit dem Layout „Einzeln“ (layout: rotate): gesichert, die Leistung, eins nach dem anderen. Karte löschen entfernt die Pille.",
+  "Status card": "Statuskarte",
+  "Status card on a phone": "Statuskarte auf dem Telefon",
+  "The dashboard's accent under the open one": "Der Akzent des Dashboards unter der offenen",
+  "Smaller buttons; with names they sit small under the icons": "Kleinere Tasten; Namen stehen klein unter den Symbolen",
+  "Small on a phone": "Klein auf dem Telefon",
+  "Names on a phone": "Namen auf dem Telefon",
+  "The screen's full width": "Ganze Bildschirmbreite",
+  "Less 16 px a side; the buttons share it": "Abzüglich 16 px pro Seite; die Tasten teilen sie sich",
+  "Full width on a phone": "Ganze Breite auf dem Telefon",
+  "The open one's material": "Material der offenen Taste",
+  "The open one's colour": "Farbe der offenen Taste",
+  "As the dock": "Wie das Dock",
+  "Status pill material": "Material der Status-Pille",
+  "Status pill colour": "Farbe der Status-Pille",
+  "Filter picked in a group": "Filter aus einer Gruppe",
+  "A Tabs card with this group picks the filter – e.g. a drop-down in the pop-up's header (turn the filters on top off then)": "Eine Tabs-Karte mit dieser Gruppe wählt den Filter – z. B. ein Dropdown in der Pop-up-Kopfzeile (die Filter oben dann ausschalten)",
+  "The whole screen (default)": "Der ganze Bildschirm (Standard)"
 }, Wk = {
   "Any colour": "Οποιοδήποτε χρώμα",
   Primary: "Κύριο",
@@ -11627,7 +11767,77 @@ const Bk = {
   "Chip material": "Υλικό ετικετών",
   "Chip colour": "Χρώμα ετικετών",
   "None (default)": "Κανένα (προεπιλογή)",
-  Items: "Στοιχεία"
+  Items: "Στοιχεία",
+  "Change `type:` in this card's YAML to any card you like.": "Άλλαξε το `type:` στο YAML αυτής της κάρτας σε όποια κάρτα θέλεις.",
+  "Mower on the map (device tracker)": "Χλοοκοπτικό στον χάρτη (device tracker)",
+  "Sharpest satellite zoom": "Μέγιστη ευκρινής μεγέθυνση δορυφόρου",
+  "Aerial picture (esri, cuzk or a URL)": "Αεροφωτογραφία (esri, cuzk ή URL)",
+  "Before mowing (angle, height, speed, spacing entities)": "Πριν το κούρεμα (οντότητες γωνίας, ύψους, ταχύτητας, απόστασης)",
+  "Choices under the map (select entities)": "Επιλογές κάτω από τον χάρτη (οντότητες select)",
+  "Strip past the sides (px)": "Λωρίδα πέρα από τα πλάγια (px)",
+  "Horizontal: a row a day, the hours across (default)": "Οριζόντια: μια γραμμή ανά ημέρα, οι ώρες κατά πλάτος (προεπιλογή)",
+  "Vertical: a column a day, the hours down (a phone)": "Κατακόρυφα: μια στήλη ανά ημέρα, οι ώρες προς τα κάτω (κινητό)",
+  "For the phone alone: responsive.mobile in the card's YAML": "Μόνο για το κινητό: responsive.mobile στο YAML της κάρτας",
+  "Days in view": "Ορατές ημέρες",
+  "Fewer than 7: the rest scroll sideways. Default 7": "Λιγότερες από 7: οι υπόλοιπες κυλούν στο πλάι. Προεπιλογή 7",
+  "The next day showing": "Τμήμα της επόμενης ημέρας",
+  "How much of it, % of a day. Default 35": "Πόσο από αυτήν, % της ημέρας. Προεπιλογή 35",
+  "The date goes back to now": "Η ημερομηνία επιστρέφει στο τώρα",
+  "Tap the period between ‹ › to see today (this month…) again – it lights while you look at another. Then the Now button can go.": "Πάτα την περίοδο ανάμεσα στα ‹ › για να δεις πάλι το σήμερα (αυτόν τον μήνα…) – ανάβει όσο βλέπεις άλλη. Τότε το κουμπί Τώρα μπορεί να φύγει.",
+  "Arrows at the ends": "Βέλη στα άκρα",
+  "‹ › at the bar's two ends, the period between them – with the date going back to now, under it where you are (This week) or the way back": "‹ › στα δύο άκρα της μπάρας, η περίοδος ανάμεσα – όταν η ημερομηνία επιστρέφει στο τώρα, από κάτω φαίνεται πού βρίσκεσαι (Αυτή η εβδομάδα) ή ο δρόμος πίσω",
+  "Header card stays at the top": "Η κάρτα κεφαλίδας μένει στην κορυφή",
+  "Its close button always at hand while the cards scroll under it": "Το κουμπί κλεισίματος πάντα διαθέσιμο, ενώ οι κάρτες κυλούν από κάτω",
+  "The buttons and bars in its cards. Empty: each card's own": "Τα κουμπιά και οι μπάρες στις κάρτες του. Κενό: της κάθε κάρτας",
+  "Default: apart beside a phone's dock, else with the rest": "Προεπιλογή: ξεχωριστά δίπλα στο dock κινητού, αλλιώς μαζί με τα υπόλοιπα",
+  "Apart: a round of its own, like the close button (the name not shown)": "Ξεχωριστά: δικός του κύκλος, όπως το κουμπί κλεισίματος (χωρίς το όνομα)",
+  "With the rest: in the bar before the name (beside a phone's dock: in its glass)": "Μαζί με τα υπόλοιπα: στην μπάρα πριν από το όνομα (δίπλα στο dock κινητού: μέσα στο γυαλί του)",
+  "The pop-up's icon": "Εικονίδιο του αναδυόμενου",
+  "Phone: the pop-up's menu in the header": "Κινητό: το μενού του αναδυόμενου στην κεφαλίδα",
+  "Its dock menu (periods, pages) becomes the header's row, what the header holds a row under it; no dock over the pop-up": "Το μενού του dock (περίοδοι, σελίδες) γίνεται η γραμμή της κεφαλίδας και το περιεχόμενό της μια γραμμή από κάτω· κανένα dock πάνω από το αναδυόμενο",
+  "Default: in the bar liquid glass; apart the bar's material": "Προεπιλογή: στην μπάρα υγρό γυαλί· ξεχωριστά το υλικό της μπάρας",
+  "Default (dark, as the drop-downs)": "Προεπιλογή (σκούρο, όπως τα αναπτυσσόμενα)",
+  "Phone menu: chosen item material": "Μενού κινητού: υλικό επιλεγμένου στοιχείου",
+  "Phone menu: chosen item colour": "Μενού κινητού: χρώμα επιλεγμένου στοιχείου",
+  "Fill the width": "Γέμισμα πλάτους",
+  "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone": "Σε κεφαλίδα αναδυόμενου: όσο πλάτος αφήνει η κεφαλίδα (μοιρασμένο με άλλες καρτέλες με την ίδια ρύθμιση) – π.χ. δύο αναπτυσσόμενα σε όλο το πλάτος του κινητού",
+  "Short name": "Σύντομο όνομα",
+  "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text": "Η επιθυμητή θερμοκρασία. Προεπιλογή: υγρό γυαλί (WebGL) – γυάλινες ράβδοι λυγισμένες σε ψηφία· οποιοδήποτε άλλο: απλό κείμενο",
+  "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text": "Ο αριθμός. Υγρό γυαλί (WebGL): γυάλινες ράβδοι λυγισμένες σε ψηφία· οποιοδήποτε άλλο: απλό κείμενο",
+  "Number size": "Μέγεθος αριθμού",
+  "px. Empty: as big as the card allows beside its bar": "px. Κενό: όσο μεγάλος επιτρέπει η κάρτα δίπλα στην μπάρα",
+  "Default: the device's sidebar": "Προεπιλογή: το πλαϊνό πάνελ της συσκευής",
+  "A soft breath of the colour from where the ring comes": "Μια απαλή πνοή χρώματος από εκεί που ξεκινά ο δακτύλιος",
+  "Behind the number": "Πίσω από τον αριθμό",
+  "The number counts up, the scale turns in": "Ο αριθμός ανεβαίνει, η κλίμακα στρέφεται στη θέση της",
+  "The number counts up, the bar fills": "Ο αριθμός ανεβαίνει, η μπάρα γεμίζει",
+  "Then the room's temperature comes back. Default 2.5": "Μετά επιστρέφει η θερμοκρασία του δωματίου. Προεπιλογή 2,5",
+  "Then the room's temperature comes back. Default 1.7": "Μετά επιστρέφει η θερμοκρασία του δωματίου. Προεπιλογή 1,7",
+  "Default: graphite by day, light at night": "Προεπιλογή: γραφίτης την ημέρα, ανοιχτό τη νύχτα",
+  "Frigate's recordings next to the live picture, played in its place.": "Οι εγγραφές του Frigate δίπλα στη ζωντανή εικόνα, παίζουν στη θέση της.",
+  "At the top of the screen": "Στην κορυφή της οθόνης",
+  "As here": "Όπως εδώ",
+  "At the top": "Στην κορυφή",
+  "Where it floats on a phone's screen; the cards scroll under it": "Πού αιωρείται στην οθόνη κινητού· οι κάρτες κυλούν από κάτω",
+  "Status pill": "Κάψουλα κατάστασης",
+  "A card in a capsule of its own after the buttons – e.g. a status bar with the layout “One at a time” (layout: rotate): secured, the power, one after another. Delete it to remove the pill.": "Μια κάρτα σε δική της κάψουλα μετά τα κουμπιά – π.χ. γραμμή κατάστασης με διάταξη «Ένα τη φορά» (layout: rotate): ασφαλισμένο, η ισχύς, το ένα μετά το άλλο. Διάγραψέ την για να αφαιρεθεί η κάψουλα.",
+  "Status card": "Κάρτα κατάστασης",
+  "Status card on a phone": "Κάρτα κατάστασης σε κινητό",
+  "The dashboard's accent under the open one": "Το χρώμα έμφασης του πίνακα κάτω από το ανοιχτό",
+  "Smaller buttons; with names they sit small under the icons": "Μικρότερα κουμπιά· τα ονόματα μπαίνουν μικρά κάτω από τα εικονίδια",
+  "Small on a phone": "Μικρό σε κινητό",
+  "Names on a phone": "Ονόματα σε κινητό",
+  "The screen's full width": "Όλο το πλάτος της οθόνης",
+  "Less 16 px a side; the buttons share it": "Μείον 16 px ανά πλευρά· τη μοιράζονται τα κουμπιά",
+  "Full width on a phone": "Όλο το πλάτος σε κινητό",
+  "The open one's material": "Υλικό του ανοιχτού",
+  "The open one's colour": "Χρώμα του ανοιχτού",
+  "As the dock": "Όπως το dock",
+  "Status pill material": "Υλικό κάψουλας κατάστασης",
+  "Status pill colour": "Χρώμα κάψουλας κατάστασης",
+  "Filter picked in a group": "Φίλτρο από ομάδα",
+  "A Tabs card with this group picks the filter – e.g. a drop-down in the pop-up's header (turn the filters on top off then)": "Μια κάρτα Καρτέλες με αυτή την ομάδα επιλέγει το φίλτρο – π.χ. αναπτυσσόμενο στην κεφαλίδα του αναδυόμενου (τότε κλείσε τα φίλτρα επάνω)",
+  "The whole screen (default)": "Όλη η οθόνη (προεπιλογή)"
 }, qk = {
   "{n} lights": { one: "{n} light", other: "{n} lights" },
   "{n} cards": { one: "{n} card", other: "{n} cards" },
@@ -11772,7 +11982,7 @@ function Pa(s) {
   for (let e = s; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e.localName === "glass-studio") return !0;
   return !1;
 }
-const Uk = "cubic-bezier(0.16, 1, 0.3, 1)", Kk = "cubic-bezier(0.34, 1.35, 0.64, 1)", Vk = (s) => s.offsetHeight > 0 && s.offsetHeight < 150;
+const Kk = "cubic-bezier(0.16, 1, 0.3, 1)", Uk = "cubic-bezier(0.34, 1.35, 0.64, 1)", Vk = (s) => s.offsetHeight > 0 && s.offsetHeight < 150;
 let Sr = [];
 const Eh = /* @__PURE__ */ new Map();
 function N_(s, e) {
@@ -11807,7 +12017,7 @@ function id(s, e = 0) {
           { opacity: 0, transform: "translateY(26px) scale(0.988)" },
           { opacity: 1, transform: "none" }
         ];
-        r.style.removeProperty("opacity"), r.animate(h, { duration: l ? 850 : 750, delay: d, easing: l ? Kk : Uk, fill: "backwards" });
+        r.style.removeProperty("opacity"), r.animate(h, { duration: l ? 850 : 750, delay: d, easing: l ? Uk : Kk, fill: "backwards" });
         for (const [p, m] of Eh) Yk(p, r) && m(d);
       }
     }));
@@ -13095,7 +13305,7 @@ function Rg(s, e, t) {
     for (let c = 0; c < e; c++) s[l * e + c] = o[c];
   }
 }
-function U_(s, e, t) {
+function K_(s, e, t) {
   const a = e * t, i = new Float64Array(a), o = new Float64Array(a);
   for (let r = 0; r < a; r++) {
     const l = s(r);
@@ -13106,7 +13316,7 @@ function U_(s, e, t) {
   for (let r = 0; r < a; r++) n[r] = o[r] > 0 ? Math.sqrt(o[r]) - 0.5 : -(Math.sqrt(i[r]) - 0.5);
   return n;
 }
-function K_(s, e, t, a) {
+function U_(s, e, t, a) {
   const i = new Float32Array(Math.max(e, t)), o = (n, r, l) => {
     let c = 0;
     for (let d = -a; d <= a; d++) c += n(Math.min(l - 1, Math.max(0, d)));
@@ -13141,11 +13351,11 @@ function Wh(s, e) {
   for (let z = 0; z < h; z++)
     for (let T = 0; T < d; T++)
       p[(z * d + T) * 4 + 3] > 127 && (Number.isNaN(g[z]) && (g[z] = (T - c) / Je), f[z] = (T + 1 - c) / Je);
-  const _ = d * h, y = U_((z) => p[z * 4 + 3] > 127, d, h);
+  const _ = d * h, y = K_((z) => p[z * 4 + 3] > 127, d, h);
   let v = 0, S = 0;
   for (const z of y) z < 0 && (v -= z, S++);
   const A = S ? 2 * v / S : Je;
-  K_(y, d, h, 1);
+  U_(y, d, h, 1);
   const $ = new Float32Array(_);
   for (let z = 0; z < _; z++) $[z] = y[z] / Je;
   const k = { field: $, w: d, h, pad: c, tube: A / Je, rowL: g, rowR: f };
@@ -13266,8 +13476,8 @@ function jg(s, e, t, a) {
     }
     A[D] = Math.min(n[O], d) * (1 - v) + Math.min(r[O], d) * v - S;
   }
-  const $ = U_((D) => A[D] < 0, f, o);
-  K_($, f, o, 1);
+  const $ = K_((D) => A[D] < 0, f, o);
+  U_($, f, o, 1);
   const k = 1 / e.scale, z = new Float32Array(_);
   for (let D = 0; D < _; D++) {
     if (!a[g + D % f])
@@ -13856,15 +14066,15 @@ function Am(s, e) {
   }
   return null;
 }
-const er = /* @__PURE__ */ new Map(), Ug = /* @__PURE__ */ new Map();
+const er = /* @__PURE__ */ new Map(), Kg = /* @__PURE__ */ new Map();
 function Gh(s, e) {
   const t = `${s.src}|${e ?? ""}`;
-  let a = Ug.get(t);
+  let a = Kg.get(t);
   if (!a) {
     const i = document.createElement("canvas");
     i.width = i.height = 48;
     const o = i.getContext("2d", { willReadFrequently: !0 });
-    hs(o, s, 0, 0, 48, 48, e), a = o.getImageData(0, 0, 48, 48).data, Ug.set(t, a);
+    hs(o, s, 0, 0, 48, 48, e), a = o.getImageData(0, 0, 48, 48).data, Kg.set(t, a);
   }
   return a;
 }
@@ -14073,7 +14283,7 @@ class wx {
     o.video instanceof HTMLVideoElement && g && performance.now() - g.at < 500 ? m = g.shade : (m = this.contrast(e, this.edgeLight(e, l, o.rect) ?? 0, a.contrast), this.styled.set(e, { at: performance.now(), shade: m })), this.canvas.width < h && (this.canvas.width = h), this.canvas.height < p && (this.canvas.height = p), r.viewport(0, 0, h, p), r.clearColor(0, 0, 0, 0), r.clear(r.COLOR_BUFFER_BIT), r.uniform1i(this.loc.u_bg, 0), r.uniform2f(this.loc.u_size, l.width, l.height), r.uniform2f(this.loc.u_origin, l.x, l.y), r.uniform4f(this.loc.u_bgRect, o.rect.x, o.rect.y, o.rect.w, o.rect.h);
     const f = (A, $) => r.uniform1f(this.loc[A], $), _ = i ? Tn(e)?.rect.w : void 0, y = _ ? _ / o.rect.w : 1;
     f("u_radius", a.radius * c), f("u_edgeI", a.edgeIntensity * y), f("u_rimI", a.rimIntensity * y), f("u_baseI", a.baseIntensity * y), f("u_edgeD", a.edgeDistance), f("u_rimD", a.rimDistance), f("u_baseD", a.baseDistance), f("u_corner", a.cornerBoost * y), f("u_ripple", a.ripple), f("u_lens", a.lens ?? 1), f("u_tint", a.tint), f("u_disp", a.dispersion * (i && i !== sa() ? 0.3 : 1)), f("u_spec", a.specular), f("u_rimL", a.rimLight), f("u_rimW", a.rimWidth * c), f("u_dark", a.dark), f("u_sq", a.squircle), f("u_grey", a.grey), f("u_bright", a.bright), f("u_shL", a.shapeLeft * c), f("u_axis", a.shapeAxis), r.uniform4f(this.loc.u_neck, a.shapeRight * c, a.neckLeft, a.neckRight, a.neckK * c), r.uniform1f(this.loc.u_neckKR, (a.neckKRight || a.neckK) * c), r.uniform4f(this.loc.u_blob, a.blobX * c, a.blobY * c, a.blobR * c, a.blobK * c), f("u_shade", m), f("u_tintA", a.tintA ?? 0), r.uniform3f(this.loc.u_tintC, (a.tintR ?? 255) / 255, (a.tintG ?? 255) / 255, (a.tintB ?? 255) / 255), f("u_px", 1 / d);
-    const v = Uh.get(e);
+    const v = Kh.get(e);
     if (f("u_useShape", v ? 1 : 0), r.uniform1i(this.loc.u_shape, 1), v) {
       r.activeTexture(r.TEXTURE1);
       const A = this.shapeTex.get(e);
@@ -14088,9 +14298,9 @@ class wx {
     return S.clearRect(0, 0, h, p), S.drawImage(this.canvas, 0, this.canvas.height - p, h, p, 0, 0, h, p), !0;
   }
 }
-const Uh = /* @__PURE__ */ new WeakMap();
+const Kh = /* @__PURE__ */ new WeakMap();
 function wl(s, e) {
-  e ? Uh.set(s, e) : Uh.delete(s);
+  e ? Kh.set(s, e) : Kh.delete(s);
 }
 let nd;
 function rd() {
@@ -14120,21 +14330,21 @@ function vx(s, e, t = 0) {
   return m ? p / (m * 255) : void 0;
 }
 const gn = /* @__PURE__ */ new Set();
-let ld = 0, Kh = !1;
+let ld = 0, Uh = !1;
 function ty() {
   ld || (ld = requestAnimationFrame(() => {
     ld = 0;
-    const s = !Kh;
-    Kh = !1, gn.forEach((e) => e(s));
+    const s = !Uh;
+    Uh = !1, gn.forEach((e) => e(s));
   }));
 }
 function ci() {
-  Kh = !0, ty();
+  Uh = !0, ty();
 }
-const Kg = () => ty();
+const Ug = () => ty();
 function Vh(s) {
-  return gn.size || (window.addEventListener("resize", ci, { passive: !0 }), window.addEventListener("scroll", Kg, { passive: !0, capture: !0 })), gn.add(s), () => {
-    gn.delete(s), gn.size || (window.removeEventListener("resize", ci), window.removeEventListener("scroll", Kg, { capture: !0 }));
+  return gn.size || (window.addEventListener("resize", ci, { passive: !0 }), window.addEventListener("scroll", Ug, { passive: !0, capture: !0 })), gn.add(s), () => {
+    gn.delete(s), gn.size || (window.removeEventListener("resize", ci), window.removeEventListener("scroll", Ug, { capture: !0 }));
   };
 }
 let kx = 0;
@@ -14425,10 +14635,10 @@ function vo(s, e, t = Mn) {
   const i = JSON.stringify(Il(s));
   e ? (a || Mn.set(s, a = /* @__PURE__ */ new Map()), a.set(t, e)) : a?.delete(t), JSON.stringify(Il(s)) !== i && window.dispatchEvent(new CustomEvent(Jh, { detail: { group: s } }));
 }
-function Uc(s) {
+function Kc(s) {
   return Mn.get(s)?.size ? Il(s) : void 0;
 }
-function Kc(s, e) {
+function Uc(s, e) {
   const t = (a) => {
     a.detail?.group === s && e(Il(s));
   };
@@ -15153,7 +15363,7 @@ function os(s, e = "") {
   }
   return t;
 }
-function Ux(s) {
+function Kx(s) {
   const e = s.gap, t = s.align, a = s.justify, i = {
     gap: typeof e == "number" ? `${e}px` : e ? String(e) : void 0,
     padding: s.padding ? String(s.padding) : void 0,
@@ -15167,16 +15377,16 @@ function Ux(s) {
   return i;
 }
 function hy(s, e) {
-  for (const [t, a] of Object.entries(Ux(e))) a ? s.style.setProperty(t, a) : s.style.removeProperty(t);
+  for (const [t, a] of Object.entries(Kx(e))) a ? s.style.setProperty(t, a) : s.style.removeProperty(t);
 }
 function ko(s, e) {
   return Object.keys(e).length ? s.type === "custom:glass-device-panel" ? { ...s, ...e } : { type: "custom:glass-device-panel", card: s, ...e } : s;
 }
-const Kx = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "footer"];
+const Ux = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "footer"];
 function py(s) {
   if (!s || typeof s != "object") return;
   const e = { type: "custom:glass-device-panel" };
-  for (const t of Kx) Array.isArray(s[t]) && s[t].length && (e[t] = s[t]);
+  for (const t of Ux) Array.isArray(s[t]) && s[t].length && (e[t] = s[t]);
   return Array.isArray(s.cards) && s.cards.length && (e.cards = s.cards), Object.keys(e).length > 1 ? { ...e, ...os(s) } : void 0;
 }
 let lp = !1, ef = 0;
@@ -21462,7 +21672,7 @@ const m1 = {
       friendly_name: "Mower zone By the path 2"
     }
   ]
-}, g1 = { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [13.9999386, 49.9999513] }, properties: { hash: 0, title: "Dock", type_name: "station", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.000143, 50.0001273], [14.000134, 50.000132], [14.0001311, 50.0001324], [14.0001141, 50.0001303], [14.0001132, 50.0001301], [14.0001039, 50.0001273], [14.0000972, 50.0001266], [14.0000949, 50.0001256], [14.0000948, 50.0001253], [14.0000887, 50.0001243], [14.0000771, 50.0001252], [14.0000763, 50.0001252], [14.0000666, 50.0001246], [14.0000658, 50.0001245], [14.0000559, 50.0001222], [14.0000549, 50.0001218], [14.0000514, 50.0001201], [14.00005, 50.0001178], [14.0000512, 50.0001134], [14.0000515, 50.0001128], [14.0000576, 50.0001047], [14.000057, 50.000101], [14.0000541, 50.0000983], [14.0000459, 50.000095], [14.0000376, 50.0000952], [14.0000328, 50.0000969], [14.0000301, 50.0000993], [14.0000284, 50.0001022], [14.0000282, 50.0001052], [14.000029, 50.0001071], [14.0000347, 50.0001118], [14.0000353, 50.0001139], [14.0000335, 50.0001181], [14.0000324, 50.0001192], [14.0000299, 50.0001208], [14.0000272, 50.0001214], [13.9999909, 50.0001194], [13.999988, 50.0001193], [13.9999861, 50.0001189], [13.99998, 50.000116], [13.9999787, 50.0001148], [13.999977, 50.000111], [13.9999775, 50.000109], [13.9999812, 50.0001055], [13.9999831, 50.0001046], [13.9999932, 50.0001025], [13.9999943, 50.0001014], [13.9999943, 50.0001008], [13.9999934, 50.0000996], [13.9999858, 50.0000963], [13.9999847, 50.0000955], [13.9999787, 50.0000893], [13.9999783, 50.0000875], [13.99998, 50.0000835], [13.9999793, 50.0000797], [13.9999795, 50.0000787], [13.9999826, 50.0000726], [13.9999825, 50.0000725], [13.9999743, 50.0000708], [13.9999707, 50.0000716], [13.9999666, 50.000074], [13.9999634, 50.0000745], [13.9999508, 50.0000728], [13.9999499, 50.0000726], [13.9999414, 50.0000698], [13.9999397, 50.0000686], [13.999937, 50.0000645], [13.9999367, 50.0000634], [13.9999411, 50.0000321], [13.9999411, 50.000032], [13.999946, 50.0000067], [13.999946, 50.0000065], [13.9999537, 49.999983], [13.9999537, 49.9999828], [13.999961, 49.9999663], [13.9999628, 49.9999648], [13.9999649, 49.9999641], [13.9999673, 49.9999639], [14.000081, 49.9999789], [14.0000973, 49.9999742], [14.0000977, 49.9999718], [14.000097, 49.999968], [14.0000973, 49.9999667], [14.0001004, 49.9999628], [14.000102, 49.9999618], [14.0001042, 49.9999616], [14.0001245, 49.9999639], [14.0001268, 49.9999634], [14.0001293, 49.9999478], [14.0001307, 49.9999466], [14.0001267, 49.9999427], [14.0001261, 49.9999414], [14.0001261, 49.9999392], [14.0001269, 49.9999377], [14.0001328, 49.999933], [14.0001359, 49.9999322], [14.0001435, 49.9999327], [14.0001455, 49.9999332], [14.0001708, 49.9999473], [14.0001719, 49.9999485], [14.0001752, 49.9999568], [14.0001798, 49.9999635], [14.0001882, 49.99997], [14.0001981, 49.9999753], [14.0002056, 49.9999775], [14.0002197, 49.9999787], [14.0002212, 49.9999791], [14.0002255, 49.9999808], [14.0002264, 49.9999813], [14.0002333, 49.999987], [14.000234, 49.9999883], [14.0002343, 49.9999925], [14.0002342, 49.999993], [14.0002325, 50.0000001], [14.0002322, 50.0000008], [14.0002289, 50.0000048], [14.0002281, 50.0000055], [14.0002242, 50.0000077], [14.0002234, 50.0000081], [14.0002137, 50.0000113], [14.0002123, 50.0000116], [14.000203, 50.000012], [14.000198, 50.0000129], [14.0001961, 50.0000137], [14.0001935, 50.0000164], [14.0001903, 50.0000275], [14.0001901, 50.000028], [14.0001873, 50.0000321], [14.0001872, 50.0000345], [14.0001878, 50.0000352], [14.0001974, 50.0000384], [14.000198, 50.0000387], [14.0002029, 50.0000414], [14.0002042, 50.0000428], [14.0002057, 50.0000493], [14.0002187, 50.0000685], [14.0002236, 50.0000738], [14.0002281, 50.0000754], [14.0002494, 50.0000744], [14.0002501, 50.0000744], [14.0002699, 50.0000759], [14.0002924, 50.0000759], [14.000293, 50.000076], [14.0003106, 50.0000776], [14.0003107, 50.0000776], [14.0003338, 50.0000802], [14.0003345, 50.0000803], [14.0003417, 50.0000821], [14.0003429, 50.0000826], [14.0003489, 50.0000863], [14.00035, 50.0000877], [14.0003494, 50.0000892], [14.0003454, 50.0000934], [14.0003414, 50.0001092], [14.0003397, 50.0001109], [14.0003374, 50.0001117], [14.0003363, 50.000112], [14.0003233, 50.0001137], [14.0003229, 50.0001141], [14.0003207, 50.0001146], [14.0002952, 50.0001144], [14.0002948, 50.0001144], [14.0002857, 50.0001136], [14.0002843, 50.0001141], [14.0002754, 50.0001212], [14.0002743, 50.0001245], [14.0002757, 50.000127], [14.0002804, 50.0001306], [14.0002811, 50.0001329], [14.000274, 50.0001458], [14.0002724, 50.00015], [14.0002722, 50.0001503], [14.0002708, 50.0001526], [14.0002698, 50.0001535], [14.0002661, 50.0001555], [14.0002646, 50.000156], [14.0002612, 50.0001565], [14.0002576, 50.0001586], [14.0002541, 50.0001592], [14.0002488, 50.0001581], [14.0002467, 50.000157], [14.0002432, 50.0001529], [14.0002345, 50.0001499], [14.0002331, 50.000149], [14.0002312, 50.000147], [14.0002307, 50.0001463], [14.0002293, 50.0001426], [14.0002213, 50.000143], [14.0002108, 50.0001465], [14.0002071, 50.0001463], [14.0002051, 50.0001454], [14.0002036, 50.000143], [14.0002171, 50.0001043], [14.0002118, 50.0001029], [14.0001976, 50.0001012], [14.0001974, 50.0001012], [14.0001759, 50.0000974], [14.0001721, 50.0001015], [14.0001633, 50.0001227], [14.0001624, 50.0001237], [14.0001608, 50.0001248], [14.0001594, 50.0001253], [14.0001528, 50.0001269], [14.0001517, 50.0001271], [14.000143, 50.0001273]]] }, properties: { hash: 1, title: "Middle", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9993357, 50.0002443], [13.9993523, 50.0001759], [13.9993523, 50.0001758], [13.9993691, 50.000125], [13.9993692, 50.0001247], [13.9993759, 50.0001123], [13.9993816, 50.0000964], [13.9993922, 50.0000602], [13.9993927, 50.0000593], [13.9993948, 50.0000573], [13.9993965, 50.0000564], [13.999403, 50.0000548], [13.9994057, 50.0000548], [13.9994116, 50.0000564], [13.999422, 50.0000552], [13.9994231, 50.0000552], [13.9994469, 50.0000574], [13.9994547, 50.0000575], [13.9994753, 50.0000532], [13.9994761, 50.0000531], [13.9994844, 50.0000527], [13.9994856, 50.0000527], [13.9994907, 50.0000536], [13.9994929, 50.0000535], [13.9994962, 50.0000521], [13.9995007, 50.0000487], [13.9995016, 50.0000482], [13.9995068, 50.0000463], [13.9995089, 50.000046], [13.9995188, 50.0000466], [13.9995251, 50.0000448], [13.9995265, 50.0000446], [13.9995421, 50.0000443], [13.9995436, 50.0000445], [13.9995492, 50.0000462], [13.9995502, 50.0000466], [13.9995566, 50.0000505], [13.9995598, 50.0000506], [13.9995734, 50.0000474], [13.9995798, 50.0000445], [13.9995813, 50.0000441], [13.9995916, 50.000043], [13.9995918, 50.0000424], [13.9995942, 50.0000414], [13.9996019, 50.0000407], [13.9996031, 50.0000407], [13.9996111, 50.0000417], [13.999613, 50.0000424], [13.9996131, 50.000043], [13.9996138, 50.0000433], [13.9996157, 50.0000476], [13.9996159, 50.0000479], [13.999619, 50.0000625], [13.999619, 50.0000627], [13.9996195, 50.0000675], [13.9996203, 50.0000706], [13.9996221, 50.0000746], [13.9996222, 50.0000749], [13.9996265, 50.0000902], [13.9996265, 50.000091], [13.9996229, 50.0001052], [13.9996246, 50.0001114], [13.9996332, 50.000132], [13.9996333, 50.0001322], [13.9996382, 50.0001515], [13.9996422, 50.0001597], [13.9996423, 50.00016], [13.9996435, 50.0001654], [13.999644, 50.0001656], [13.9996454, 50.0001666], [13.9996475, 50.0001695], [13.9996478, 50.0001704], [13.9996487, 50.0001795], [13.9996486, 50.0001803], [13.9996465, 50.0001846], [13.9996464, 50.0001868], [13.9996513, 50.0001974], [13.9996514, 50.000198], [13.9996526, 50.0002117], [13.999654, 50.0002168], [13.9996592, 50.0002258], [13.999671, 50.000242], [13.9996713, 50.0002428], [13.9996715, 50.0002444], [13.999672, 50.0002472], [13.9996719, 50.0002481], [13.9996699, 50.0002528], [13.9996682, 50.0002542], [13.9996667, 50.0002543], [13.9996637, 50.000255], [13.9996638, 50.0002556], [13.9996634, 50.0002568], [13.9996612, 50.0002596], [13.9996586, 50.0002672], [13.9996583, 50.0002677], [13.999656, 50.000271], [13.9996553, 50.0002748], [13.9996615, 50.0003012], [13.9996629, 50.0003038], [13.9996696, 50.0003095], [13.9996701, 50.0003101], [13.9996732, 50.0003159], [13.9996723, 50.0003184], [13.9996654, 50.0003226], [13.9996628, 50.0003232], [13.999635, 50.0003225], [13.9996334, 50.0003223], [13.9996314, 50.0003216], [13.9996298, 50.0003203], [13.9996277, 50.0003165], [13.9996275, 50.0003155], [13.9996287, 50.000308], [13.9996238, 50.000302], [13.9996126, 50.000299], [13.9996019, 50.0002988], [13.9995915, 50.0003001], [13.9995799, 50.0003057], [13.9995774, 50.0003061], [13.999575, 50.0003053], [13.9995707, 50.000302], [13.9995688, 50.0003022], [13.999561, 50.0003045], [13.9995591, 50.0003047], [13.9995465, 50.0003039], [13.9995459, 50.0003038], [13.9994647, 50.0002896], [13.9994644, 50.0002895], [13.9994478, 50.0002856], [13.9994198, 50.0002815], [13.9993998, 50.0002795], [13.9993995, 50.0002795], [13.9993321, 50.0002687], [13.9993297, 50.0002675], [13.9993288, 50.0002663], [13.9993285, 50.0002648], [13.9993357, 50.0002443]]] }, properties: { hash: 2, title: "Meadow", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0001265, 49.9998736], [14.0001342, 49.9998578], [14.0001413, 49.9998351], [14.000143, 49.9998335], [14.0001469, 49.999832], [14.0001482, 49.9998318], [14.0001541, 49.9998312], [14.0001552, 49.9998312], [14.0001743, 49.9998332], [14.0001748, 49.9998333], [14.0001833, 49.9998351], [14.0001852, 49.999836], [14.0001878, 49.9998385], [14.0001883, 49.9998391], [14.0001925, 49.9998475], [14.0001927, 49.9998483], [14.0001923, 49.9998619], [14.0001922, 49.9998623], [14.0001878, 49.9998781], [14.0001877, 49.9998783], [14.0001814, 49.9998938], [14.0001757, 49.9999125], [14.0001755, 49.9999128], [14.0001706, 49.999921], [14.0001693, 49.999922], [14.0001648, 49.9999241], [14.0001633, 49.9999245], [14.0001517, 49.9999257], [14.0001488, 49.9999252], [14.0001336, 49.9999168], [14.0001308, 49.9999163], [14.0001271, 49.9999168], [14.0001252, 49.9999168], [14.000123, 49.9999163], [14.000122, 49.999916], [14.0001146, 49.9999125], [14.0001098, 49.9999107], [14.0001092, 49.9999105], [14.0001083, 49.99991], [14.0001073, 49.9999091], [14.0001065, 49.9999078], [14.0001063, 49.9999073], [14.0001052, 49.9999031], [14.0001053, 49.9999026], [14.0001051, 49.9999025], [14.0001063, 49.9998939], [14.0001064, 49.9998937], [14.0001095, 49.9998827], [14.0001104, 49.9998816], [14.0001136, 49.9998792], [14.0001143, 49.9998788], [14.0001265, 49.9998736]]] }, properties: { hash: 3, title: "Area 3", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999226, 49.9998488], [13.9999312, 49.999833], [13.9999338, 49.9998231], [13.9999309, 49.9998087], [13.9999309, 49.9998081], [13.9999317, 49.9998026], [13.9999329, 49.999801], [13.9999354, 49.9997997], [13.9999374, 49.9997992], [13.9999481, 49.9997986], [13.9999515, 49.9997997], [13.9999531, 49.9998015], [13.9999536, 49.9998029], [13.9999531, 49.9998065], [13.9999528, 49.9998072], [13.9999465, 49.9998165], [13.9999464, 49.9998206], [13.9999462, 49.9998212], [13.9999387, 49.9998375], [13.9999386, 49.9998377], [13.9999283, 49.9998536], [13.9999185, 49.9998868], [13.9999176, 49.9998879], [13.9999122, 49.9998918], [13.9999115, 49.9998922], [13.9999004, 49.9998967], [13.9998998, 49.9998969], [13.9998968, 49.9998977], [13.9998964, 49.9998977], [13.999893, 49.9998984], [13.9998926, 49.9998984], [13.9998891, 49.9998987], [13.9998884, 49.9998988], [13.999885, 49.9998986], [13.9998828, 49.999898], [13.9998817, 49.9998966], [13.9998813, 49.9998949], [13.9998797, 49.9998906], [13.9998798, 49.9998892], [13.9998799, 49.9998891], [13.9998799, 49.9998891], [13.9998821, 49.9998859], [13.9998847, 49.9998846], [13.99989, 49.9998839], [13.9998907, 49.9998838], [13.9999024, 49.9998838], [13.999907, 49.9998813], [13.9999093, 49.9998759], [13.9999107, 49.9998654], [13.9999109, 49.999865], [13.9999135, 49.9998588], [13.9999139, 49.9998583], [13.9999226, 49.9998488]]] }, properties: { hash: 4, title: "Rockery", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996513, 49.9997271], [13.9996898, 49.9997318], [13.9996904, 49.9997319], [13.9997068, 49.9997358], [13.9997078, 49.9997363], [13.9997081, 49.9997363], [13.9997129, 49.9997395], [13.9997131, 49.9997396], [13.9997166, 49.9997423], [13.9997174, 49.9997444], [13.9997164, 49.9997471], [13.9997143, 49.9997488], [13.999707, 49.9997507], [13.9997043, 49.9997507], [13.9996921, 49.9997474], [13.9996701, 49.9997473], [13.9996698, 49.9997473], [13.9996528, 49.9997462], [13.9996388, 49.9997471], [13.9996372, 49.9997469], [13.9996217, 49.9997432], [13.9996001, 49.9997407], [13.9995999, 49.9997406], [13.9995647, 49.9997349], [13.9995641, 49.9997348], [13.9995576, 49.9997329], [13.9995327, 49.9997307], [13.9995323, 49.9997307], [13.9995079, 49.9997265], [13.9995063, 49.9997258], [13.9995034, 49.9997239], [13.9995024, 49.9997221], [13.9995039, 49.9997104], [13.9995051, 49.9997088], [13.999508, 49.9997072], [13.9995097, 49.9997067], [13.9995135, 49.9997062], [13.9995149, 49.9997062], [13.9996082, 49.9997195], [13.9996083, 49.9997196], [13.9996513, 49.9997271]]] }, properties: { hash: 5, title: "Area 5", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000416, 49.9998131], [14.0000417, 49.9998131], [14.0000751, 49.9998186], [14.000077, 49.9998193], [14.0000828, 49.9998239], [14.0000936, 49.9998262], [14.0000963, 49.999826], [14.0001019, 49.9998234], [14.0001038, 49.999823], [14.0001114, 49.9998227], [14.0001142, 49.9998234], [14.0001152, 49.9998251], [14.0001151, 49.9998278], [14.000115, 49.9998281], [14.0001073, 49.9998554], [14.0001073, 49.9998555], [14.0001053, 49.9998612], [14.0001047, 49.999862], [14.0001019, 49.9998645], [14.000101, 49.999865], [14.0000961, 49.999867], [14.0000941, 49.9998674], [14.0000827, 49.9998672], [14.0000821, 49.9998671], [14.0000549, 49.9998634], [14.0000434, 49.9998625], [14.0000403, 49.9998606], [14.0000377, 49.9998526], [14.0000335, 49.9998495], [14.0000309, 49.9998488], [14.0000267, 49.9998488], [14.0000227, 49.9998504], [14.0000201, 49.9998544], [14.000019, 49.9998553], [14.0000172, 49.9998562], [14.0000154, 49.9998567], [14.0000056, 49.9998572], [14.0000049, 49.9998572], [13.9999745, 49.9998553], [13.9999716, 49.9998538], [13.9999699, 49.9998512], [13.9999696, 49.9998502], [13.9999699, 49.9998472], [13.9999701, 49.9998466], [13.9999776, 49.9998313], [13.9999782, 49.9998306], [13.9999812, 49.999828], [13.9999834, 49.9998226], [13.9999835, 49.9998224], [13.9999836, 49.9998223], [13.9999839, 49.9998218], [13.9999855, 49.9998202], [13.999987, 49.9998169], [13.9999872, 49.9998166], [13.9999899, 49.9998129], [13.9999905, 49.9998115], [13.9999931, 49.9998098], [13.9999984, 49.999809], [13.9999992, 49.9998089], [14.0000048, 49.9998088], [14.0000052, 49.9998088], [14.0000107, 49.9998091], [14.0000111, 49.9998092], [14.0000415, 49.9998131], [14.0000416, 49.9998131]]] }, properties: { hash: 6, title: "Front garden", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996035, 49.9999805], [13.9995973, 49.9999618], [13.9995972, 49.9999613], [13.9995973, 49.9999587], [13.999598, 49.9999573], [13.9996059, 49.9999508], [13.9996072, 49.9999473], [13.9995946, 49.9999006], [13.9995902, 49.9998886], [13.9995874, 49.9998857], [13.9995869, 49.9998848], [13.999586, 49.999881], [13.9995861, 49.99988], [13.9995882, 49.9998756], [13.9995904, 49.9998741], [13.9995959, 49.9998728], [13.9995972, 49.9998727], [13.9996021, 49.9998727], [13.9996028, 49.9998728], [13.999663, 49.9998815], [13.999664, 49.9998818], [13.999674, 49.9998854], [13.9996755, 49.9998864], [13.9996758, 49.9998879], [13.9996751, 49.9998898], [13.9996757, 49.9998928], [13.9996764, 49.9998935], [13.9996994, 49.9998975], [13.9997019, 49.9998974], [13.999705, 49.9998962], [13.9997124, 49.9998913], [13.9997146, 49.9998883], [13.9997145, 49.9998839], [13.9997152, 49.9998825], [13.9997172, 49.9998807], [13.9997196, 49.9998798], [13.9997261, 49.9998791], [13.999727, 49.9998791], [13.9997394, 49.99988], [13.9997398, 49.9998801], [13.9998752, 49.999898], [13.9998759, 49.9998982], [13.9998809, 49.9998995], [13.9998826, 49.9999004], [13.9998831, 49.9999019], [13.9998827, 49.9999048], [13.9998824, 49.9999056], [13.9998779, 49.9999121], [13.9998797, 49.999915], [13.9998811, 49.9999161], [13.9998857, 49.9999178], [13.9998979, 49.9999172], [13.9998995, 49.9999173], [13.9999095, 49.9999198], [13.9999276, 49.9999204], [13.99993, 49.9999211], [13.9999322, 49.9999225], [13.9999332, 49.9999245], [13.9999259, 49.9999529], [13.9999267, 49.9999552], [13.9999378, 49.9999559], [13.9999392, 49.9999562], [13.9999423, 49.9999574], [13.9999435, 49.9999581], [13.9999466, 49.9999609], [13.9999483, 49.9999617], [13.9999684, 49.9999642], [13.9999696, 49.9999645], [13.9999734, 49.9999659], [13.9999751, 49.9999678], [13.9999753, 49.9999716], [13.9999752, 49.9999721], [13.9999592, 50.0000245], [13.9999517, 50.0000602], [13.9999515, 50.0000606], [13.9999489, 50.0000655], [13.9999476, 50.0000666], [13.9999446, 50.0000681], [13.9999425, 50.0000685], [13.9999392, 50.0000686], [13.9999381, 50.0000685], [13.9999241, 50.0000659], [13.9998301, 50.0000551], [13.9998299, 50.0000551], [13.9998205, 50.0000536], [13.9998197, 50.0000548], [13.9998194, 50.0000621], [13.9998194, 50.0000625], [13.9998168, 50.0000712], [13.9998158, 50.0000835], [13.9998154, 50.0000845], [13.9998144, 50.0000858], [13.9998107, 50.000087], [13.9997942, 50.0000856], [13.9997937, 50.0000855], [13.9997697, 50.0000812], [13.9997677, 50.0000803], [13.9997664, 50.0000791], [13.9997657, 50.0000782], [13.9997645, 50.0000738], [13.9997645, 50.000073], [13.9997664, 50.000064], [13.9997655, 50.0000621], [13.9997637, 50.0000617], [13.9997427, 50.0000602], [13.9997424, 50.0000604], [13.9997411, 50.0000657], [13.9997401, 50.0000669], [13.9997328, 50.0000718], [13.9997316, 50.000075], [13.9997316, 50.0000768], [13.9997318, 50.0000781], [13.9997303, 50.0000802], [13.9997286, 50.000081], [13.9997274, 50.0000814], [13.9997244, 50.0000819], [13.9997226, 50.0000819], [13.999716, 50.0000809], [13.999634, 50.0000697], [13.9996321, 50.000069], [13.999628, 50.0000662], [13.9996272, 50.0000653], [13.9996243, 50.000059], [13.9996242, 50.0000587], [13.9996212, 50.0000473], [13.9996213, 50.0000463], [13.9996235, 50.0000412], [13.9996236, 50.000038], [13.9996211, 50.0000318], [13.9996201, 50.0000307], [13.9996198, 50.0000302], [13.999615, 50.0000209], [13.9996149, 50.0000203], [13.9996144, 50.000016], [13.9996145, 50.0000153], [13.9996159, 50.0000118], [13.9996167, 50.0000108], [13.9996224, 50.0000068], [13.9996258, 50.0000003], [13.9996232, 49.9999991], [13.9996118, 49.9999957], [13.9996107, 49.9999952], [13.9996073, 49.999993], [13.9996066, 49.9999922], [13.9996052, 49.9999901], [13.999605, 49.9999895], [13.9996035, 49.9999805]]] }, properties: { hash: 7, title: "Upper", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004296, 50.0000534], [14.0004387, 50.0000558], [14.0004447, 50.0000562], [14.0004557, 50.000054], [14.0004587, 50.0000527], [14.0004646, 50.000043], [14.0004656, 50.0000421], [14.0004702, 50.0000394], [14.0004725, 50.0000368], [14.000473, 50.0000331], [14.0004707, 50.0000208], [14.0004701, 50.0000203], [14.0004622, 50.0000171], [14.000461, 50.0000162], [14.0004593, 50.0000143], [14.0004589, 50.0000132], [14.0004589, 50.0000109], [14.0004593, 50.0000097], [14.0004611, 50.0000077], [14.0004623, 50.0000069], [14.0004655, 50.0000055], [14.0004674, 50.0000051], [14.0004781, 50.000005], [14.0004798, 50.0000053], [14.000484, 50.0000068], [14.0004858, 50.0000083], [14.0004871, 50.000012], [14.0004877, 50.0000124], [14.0004882, 50.0000125], [14.0004887, 50.0000127], [14.00049, 50.0000132], [14.0005127, 50.0000151], [14.0005132, 50.0000151], [14.0005151, 50.0000071], [14.0005154, 50.0000065], [14.0005186, 50.0000019], [14.00052, 50.0000009], [14.0005229, 49.9999997], [14.0005258, 49.9999995], [14.0005352, 50.0000012], [14.0005361, 50.0000014], [14.0005448, 50.0000049], [14.0005464, 50.0000073], [14.000544, 50.0000161], [14.0005448, 50.0000174], [14.0005468, 50.0000173], [14.0005601, 50.0000193], [14.0005809, 50.000021], [14.0005812, 50.000021], [14.0006019, 50.0000239], [14.0006033, 50.0000243], [14.000608, 50.0000267], [14.0006093, 50.0000288], [14.0006076, 50.0000398], [14.0006067, 50.0000607], [14.0006067, 50.000061], [14.0006036, 50.0000742], [14.0006043, 50.0000766], [14.000605, 50.0000779], [14.0006052, 50.0000787], [14.0006041, 50.0000993], [14.000604, 50.0000999], [14.0006004, 50.0001079], [14.0005993, 50.000109], [14.0005882, 50.0001153], [14.0005874, 50.0001229], [14.000591, 50.0001263], [14.0005978, 50.0001288], [14.0005995, 50.0001303], [14.0006009, 50.0001341], [14.000601, 50.0001348], [14.0005977, 50.0001696], [14.0005977, 50.0001698], [14.0005952, 50.0001789], [14.0005948, 50.0001796], [14.0005915, 50.0001835], [14.0005924, 50.0001846], [14.0005911, 50.0001968], [14.0005904, 50.0001979], [14.0005865, 50.0002017], [14.0005827, 50.0002027], [14.0005791, 50.0002022], [14.0005781, 50.0002019], [14.0005732, 50.0002], [14.0005517, 50.0001956], [14.0005425, 50.0001944], [14.0005419, 50.0001943], [14.00052, 50.0001887], [14.0005152, 50.0001885], [14.000502, 50.0001901], [14.0005004, 50.0001901], [14.0004945, 50.0001891], [14.0004934, 50.0001888], [14.0004877, 50.0001862], [14.000481, 50.0001871], [14.0004774, 50.0001863], [14.000473, 50.0001828], [14.0004621, 50.0001846], [14.0004573, 50.000187], [14.0004556, 50.0001875], [14.0004532, 50.0001877], [14.0004518, 50.0001877], [14.0004405, 50.0001858], [14.0004395, 50.0001855], [14.0004302, 50.000182], [14.0004288, 50.0001811], [14.0004258, 50.0001775], [14.0004221, 50.0001754], [14.0004185, 50.0001745], [14.000412, 50.000174], [14.0004101, 50.0001736], [14.0003905, 50.0001636], [14.0003833, 50.0001606], [14.0003742, 50.0001589], [14.0003512, 50.0001568], [14.0003494, 50.0001563], [14.0003353, 50.0001485], [14.0003273, 50.0001515], [14.0003183, 50.0001566], [14.0003172, 50.000157], [14.0003072, 50.0001595], [14.0003006, 50.0001645], [14.0002983, 50.0001654], [14.0002957, 50.0001649], [14.0002887, 50.0001615], [14.0002876, 50.0001608], [14.0002857, 50.0001583], [14.0002733, 50.0001558], [14.0002722, 50.0001555], [14.0002656, 50.0001524], [14.0002641, 50.0001508], [14.000263, 50.0001455], [14.000263, 50.0001446], [14.0002668, 50.0001358], [14.0002671, 50.0001353], [14.0002699, 50.0001321], [14.0002712, 50.0001312], [14.0002777, 50.0001287], [14.0002789, 50.0001285], [14.0002885, 50.0001273], [14.0002916, 50.0001279], [14.0003121, 50.00014], [14.0003244, 50.0001308], [14.0003229, 50.000129], [14.0003226, 50.0001285], [14.0003207, 50.000124], [14.0003207, 50.0001226], [14.0003218, 50.0001207], [14.0003223, 50.0001175], [14.0003224, 50.000117], [14.0003402, 50.0000793], [14.0003397, 50.0000788], [14.0003394, 50.000077], [14.0003411, 50.0000756], [14.0003519, 50.0000715], [14.0003542, 50.00007], [14.0003604, 50.0000488], [14.000361, 50.0000479], [14.0003641, 50.0000451], [14.0003655, 50.0000443], [14.0003743, 50.0000416], [14.0003756, 50.0000413], [14.000384, 50.000041], [14.0003852, 50.000041], [14.000413, 50.0000457], [14.0004137, 50.0000458], [14.0004182, 50.0000473], [14.0004188, 50.0000476], [14.0004296, 50.0000534]]] }, properties: { hash: 8, title: "Lower", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999244, 49.9997925], [13.9999243, 49.9997925], [13.9998962, 49.999788], [13.999894, 49.999787], [13.9998915, 49.9997845], [13.9998909, 49.9997828], [13.9998919, 49.9997793], [13.9998923, 49.9997786], [13.9998967, 49.9997731], [13.9998976, 49.9997724], [13.999903, 49.9997696], [13.9999042, 49.9997692], [13.9999081, 49.9997684], [13.9999097, 49.9997683], [13.9999393, 49.9997713], [13.9999397, 49.9997713], [13.9999596, 49.9997749], [13.9999602, 49.9997751], [13.9999615, 49.9997755], [13.9999623, 49.9997759], [13.9999644, 49.9997771], [13.9999651, 49.9997777], [13.9999669, 49.99978], [13.9999672, 49.9997805], [13.9999679, 49.9997822], [13.999968, 49.999783], [13.9999671, 49.9997892], [13.999967, 49.9997895], [13.9999657, 49.9997929], [13.9999636, 49.9997945], [13.9999585, 49.9997959], [13.9999572, 49.9997961], [13.9999517, 49.9997961], [13.9999511, 49.9997961], [13.9999456, 49.9997956], [13.9999453, 49.9997956], [13.9999244, 49.9997925], [13.9999244, 49.9997925]]] }, properties: { hash: 9, title: "By the path 1", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000003, 49.9997807], [14.0000017, 49.9997802], [14.000006, 49.9997805], [14.0000064, 49.9997806], [14.0000776, 49.9997907], [14.0000778, 49.9997907], [14.0001306, 49.9997999], [14.0001314, 49.9998002], [14.0001533, 49.999808], [14.0001547, 49.9998089], [14.000157, 49.9998117], [14.0001573, 49.9998122], [14.0001594, 49.9998179], [14.000162, 49.9998203], [14.0001644, 49.9998213], [14.000166, 49.9998226], [14.0001665, 49.9998239], [14.0001664, 49.9998255], [14.0001647, 49.9998266], [14.0001607, 49.9998279], [14.0001591, 49.9998281], [14.0001537, 49.9998281], [14.0001528, 49.9998281], [14.0000033, 49.9998049], [14.0000018, 49.9998044], [13.9999971, 49.999802], [13.9999958, 49.9998004], [13.9999948, 49.9997953], [13.9999945, 49.9997946], [13.9999944, 49.999794], [13.9999943, 49.9997905], [13.9999944, 49.9997902], [13.9999948, 49.9997876], [13.9999951, 49.9997869], [13.9999963, 49.9997852], [13.9999969, 49.9997845], [13.9999974, 49.9997842], [13.9999974, 49.9997841], [13.9999977, 49.9997822], [13.9999981, 49.9997817], [13.999998, 49.9997815], [13.9999983, 49.9997814], [13.9999987, 49.9997809], [14.0000003, 49.9997807]]] }, properties: { hash: 10, title: "By the path 2", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9996111, 50.0000457], [13.9996258, 50.0000444]] }, properties: { hash: 11, title: "Path 1", type_name: "path", parent_hash_a: 7, parent_hash_b: 2 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9998843, 49.999893], [13.9998825, 49.9998989], [13.9998785, 49.9999014]] }, properties: { hash: 12, title: "Path 2", type_name: "path", parent_hash_a: 7, parent_hash_b: 4 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[14.0000027, 49.9998112], [13.9999754, 49.999807], [13.9999623, 49.9998073], [13.9999475, 49.9998093]] }, properties: { hash: 13, title: "Path 4", type_name: "path", parent_hash_a: 4, parent_hash_b: 6 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.999926, 49.9999381], [13.9999418, 49.9999398]] }, properties: { hash: 14, title: "Path 5", type_name: "path", parent_hash_a: 0, parent_hash_b: 7 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9997126, 49.9997429], [13.9997507, 49.9997464], [13.9997941, 49.999754], [13.9998382, 49.9997574], [13.9998707, 49.9997613], [13.9999008, 49.9997662], [13.9999048, 49.9997682], [13.9999074, 49.9997709]] }, properties: { hash: 15, title: "Path 6", type_name: "path", parent_hash_a: 9, parent_hash_b: 5 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999639, 49.9997865], [13.9999695, 49.9997903], [13.9999714, 49.9997937], [13.9999665, 49.9998095], [13.9999633, 49.9998125], [13.9999592, 49.999814], [13.9999441, 49.9998144]] }, properties: { hash: 16, title: "Path 7", type_name: "path", parent_hash_a: 4, parent_hash_b: 9 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999999, 49.9997859], [13.9999849, 49.9997826], [13.9999628, 49.99978]] }, properties: { hash: 17, title: "Path 9", type_name: "path", parent_hash_a: 9, parent_hash_b: 10 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004199, 50.0000686], [14.0004178, 50.0000688], [14.0004168, 50.0000706], [14.0004164, 50.0000712], [14.0004142, 50.0000731], [14.0004142, 50.0000734], [14.0004159, 50.0000745], [14.000431, 50.0000762], [14.0004337, 50.0000776], [14.000436, 50.0000813], [14.0004404, 50.0000822], [14.0004446, 50.0000811], [14.0004446, 50.0000797], [14.0004412, 50.0000749], [14.0004344, 50.0000707], [14.0004309, 50.0000705], [14.0004301, 50.0000705], [14.0004199, 50.0000686]]] }, properties: { hash: 18, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002795, 50.0001467], [14.0002807, 50.0001468], [14.0002813, 50.0001464], [14.0002821, 50.0001439], [14.0002818, 50.0001434], [14.0002795, 50.0001416], [14.0002772, 50.0001416], [14.0002762, 50.0001445], [14.0002773, 50.000146], [14.0002795, 50.0001467]]] }, properties: { hash: 19, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003435, 50.0001347], [14.0003446, 50.0001341], [14.0003451, 50.000134], [14.0003451, 50.0001338], [14.0003442, 50.0001327], [14.0003429, 50.0001324], [14.0003414, 50.0001329], [14.0003411, 50.000133], [14.000342, 50.0001339], [14.0003424, 50.0001346], [14.0003435, 50.0001347]]] }, properties: { hash: 20, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002957, 50.0001491], [14.0002992, 50.0001487], [14.0002991, 50.0001485], [14.0002989, 50.0001472], [14.0002997, 50.0001442], [14.0002981, 50.0001437], [14.0002972, 50.0001429], [14.0002963, 50.0001428], [14.000293, 50.0001437], [14.0002919, 50.0001463], [14.0002922, 50.0001477], [14.0002939, 50.0001488], [14.0002957, 50.0001491]]] }, properties: { hash: 21, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999844, 49.9998433], [13.9999855, 49.9998433], [13.9999862, 49.9998421], [13.999986, 49.9998415], [13.9999854, 49.999841], [13.9999827, 49.9998412], [13.9999817, 49.9998423], [13.9999817, 49.9998425], [13.9999844, 49.9998433]]] }, properties: { hash: 22, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000739, 49.9998309], [14.0000711, 49.9998307], [14.0000709, 49.9998312], [14.0000727, 49.9998326], [14.0000746, 49.9998329], [14.0000756, 49.9998325], [14.0000756, 49.999832], [14.0000739, 49.9998309]]] }, properties: { hash: 23, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003634, 50.0001358], [14.0003626, 50.0001353], [14.0003624, 50.0001357], [14.0003628, 50.0001364], [14.0003631, 50.0001366], [14.0003639, 50.0001364], [14.0003634, 50.0001358]]] }, properties: { hash: 24, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000183, 49.9998359], [14.0000251, 49.9998336], [14.0000269, 49.9998324], [14.0000319, 49.9998259], [14.0000334, 49.9998216], [14.000034, 49.9998207], [14.0000355, 49.9998195], [14.0000321, 49.9998187], [14.0000026, 49.9998217], [13.9999989, 49.9998232], [13.9999981, 49.9998248], [13.9999984, 49.9998271], [14.0000071, 49.9998351], [14.0000183, 49.9998359]]] }, properties: { hash: 25, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9997037, 50.0000559], [13.9997025, 50.0000561], [13.9997022, 50.0000563], [13.9997024, 50.0000588], [13.9997024, 50.0000592], [13.9997002, 50.0000695], [13.9997044, 50.0000696], [13.9997051, 50.0000696], [13.9997218, 50.0000719], [13.9997227, 50.0000718], [13.9997265, 50.0000606], [13.9997264, 50.0000586], [13.9997261, 50.0000585], [13.9997181, 50.0000581], [13.9997176, 50.000058], [13.9997037, 50.0000559]]] }, properties: { hash: 26, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999854, 50], [13.9998592, 49.9999965], [13.9998587, 49.9999949], [13.9998556, 49.9999904], [13.9998513, 49.9999899], [13.9998486, 49.9999909], [13.9998476, 49.9999921], [13.9998469, 49.9999952], [13.9998485, 49.9999981], [13.9998508, 49.9999997], [13.999854, 50]]] }, properties: { hash: 27, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999828, 50.0000065], [13.9999786, 50.0000101], [13.9999751, 50.0000184], [13.9999746, 50.0000217], [13.9999772, 50.0000238], [13.9999832, 50.0000245], [13.9999869, 50.0000244], [13.9999883, 50.0000232], [13.9999929, 50.0000116], [13.9999928, 50.0000113], [13.9999887, 50.0000069], [13.9999864, 50.0000058], [13.9999828, 50.0000065]]] }, properties: { hash: 28, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996089, 49.9998909], [13.999614, 49.9998893], [13.9996173, 49.9998874], [13.9996177, 49.9998867], [13.9996177, 49.9998832], [13.9996165, 49.9998824], [13.9996101, 49.9998801], [13.9996063, 49.9998801], [13.9996031, 49.9998812], [13.9996017, 49.9998824], [13.9996006, 49.9998855], [13.9996008, 49.9998878], [13.9996033, 49.9998914], [13.9996035, 49.9998913], [13.9996089, 49.9998909]]] }, properties: { hash: 29, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000917, 50.0000282], [14.0001014, 50.000026], [14.0001019, 50.0000259], [14.0001119, 50.0000246], [14.0001178, 50.0000189], [14.0001192, 50.0000181], [14.000122, 50.0000172], [14.0001215, 50.0000163], [14.0001124, 50.0000113], [14.0001112, 50.0000101], [14.0001104, 50.0000078], [14.0001078, 50.0000055], [14.0001072, 50.0000041], [14.0001072, 50.0000041], [14.0001072, 50.0000026], [14.0001024, 50.0000004], [14.0001009, 49.9999991], [14.0001002, 49.9999975], [14.0000995, 49.9999971], [14.000092, 49.9999984], [14.0000912, 49.9999987], [14.0000899, 50.0000009], [14.0000871, 50.0000023], [14.0000848, 50.0000026], [14.0000823, 50.0000022], [14.0000786, 50.0000007], [14.000076, 50.0000013], [14.0000739, 50.000001], [14.0000712, 49.9999994], [14.0000704, 49.9999979], [14.0000685, 49.9999985], [14.0000672, 49.9999995], [14.0000662, 50.000003], [14.0000658, 50.0000037], [14.0000638, 50.000006], [14.000062, 50.0000071], [14.0000595, 50.0000071], [14.0000591, 50.000007], [14.0000549, 50.0000078], [14.000047, 50.0000148], [14.0000453, 50.000018], [14.0000465, 50.0000189], [14.0000504, 50.0000199], [14.0000619, 50.0000204], [14.0000627, 50.0000205], [14.0000725, 50.0000223], [14.0000731, 50.0000224], [14.0000917, 50.0000282]]] }, properties: { hash: 30, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9998745, 49.9999647], [13.9998744, 49.9999648], [13.9998716, 49.9999746], [13.9998721, 49.9999757], [13.9998867, 49.9999779], [13.9998881, 49.9999776], [13.9998908, 49.9999661], [13.9998893, 49.9999658], [13.9998745, 49.9999647]]] }, properties: { hash: 31, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999749, 49.9999215], [13.9997401, 49.9999227], [13.9997385, 49.9999227], [13.9997278, 49.9999211], [13.9997181, 49.9999212], [13.9997176, 49.9999212], [13.9996967, 49.9999195], [13.9996894, 49.9999222], [13.9996871, 49.9999239], [13.9996837, 49.9999281], [13.9996753, 49.9999453], [13.9996741, 49.9999464], [13.9996568, 49.9999552], [13.999656, 49.9999575], [13.999656, 49.9999629], [13.9996576, 49.9999698], [13.999661, 49.9999722], [13.9996661, 49.9999738], [13.9996849, 49.9999746], [13.9996861, 49.9999747], [13.9996939, 49.9999768], [13.9996955, 49.9999776], [13.9997034, 49.9999852], [13.9997077, 49.999988], [13.9997164, 49.9999917], [13.9997237, 49.9999935], [13.9997303, 49.9999941], [13.9997389, 49.999994], [13.9997551, 49.9999901], [13.9997568, 49.99999], [13.9997972, 49.9999932], [13.9998015, 49.9999928], [13.9998079, 49.9999909], [13.999809, 49.9999907], [13.9998145, 49.9999903], [13.9998157, 49.9999904], [13.9998284, 49.9999922], [13.9998297, 49.999992], [13.9998297, 49.999992], [13.9998402, 49.9999446], [13.9998403, 49.9999444], [13.999843, 49.9999367], [13.9998425, 49.9999364], [13.9997992, 49.9999335], [13.9997985, 49.9999334], [13.9997879, 49.9999313], [13.999773, 49.9999305], [13.999772, 49.9999303], [13.9997556, 49.9999263], [13.9997539, 49.9999255], [13.9997496, 49.9999216], [13.999749, 49.9999215]]] }, properties: { hash: 32, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996405, 49.9999033], [13.9996349, 49.9999039], [13.9996303, 49.9999054], [13.9996265, 49.9999084], [13.9996245, 49.9999113], [13.9996222, 49.9999216], [13.9996229, 49.9999305], [13.9996237, 49.9999322], [13.9996271, 49.9999352], [13.9996301, 49.9999362], [13.999656, 49.999921], [13.9996594, 49.9999149], [13.9996599, 49.9999122], [13.9996564, 49.999909], [13.9996465, 49.9999042], [13.9996405, 49.9999033]]] }, properties: { hash: 33, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004415, 50.000107], [14.0004374, 50.0001104], [14.0004365, 50.0001109], [14.0004328, 50.0001124], [14.0004317, 50.0001132], [14.0004315, 50.0001146], [14.0004329, 50.0001172], [14.0004353, 50.0001186], [14.0004457, 50.0001174], [14.0004474, 50.0001164], [14.0004483, 50.0001144], [14.0004477, 50.0001106], [14.000444, 50.0001078], [14.0004419, 50.000107], [14.0004415, 50.000107]]] }, properties: { hash: 34, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000008, 50.0000491], [13.9999979, 50.0000516], [13.9999973, 50.0000572], [13.9999981, 50.0000596], [14.0000059, 50.0000628], [14.0000085, 50.0000556], [14.0000081, 50.0000533], [14.0000065, 50.0000511], [14.0000008, 50.0000491]]] }, properties: { hash: 35, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }] }, f1 = { "sensor.heat_pump_supply_temperature": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85740, "60.3"], [85680, "59.8"], [85621, "36.8"], [85560, "30.4"], [85380, "29.9"], [84957, "29.9"], [84897, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74756, "41.8"], [74336, "41.3"], [73856, "41.8"], [73796, "39.3"], [73736, "38.8"], [73676, "38.3"], [73196, "37.8"], [72522, "37.3"], [71945, "36.8"], [71434, "36.3"], [70954, "35.8"], [70414, "35.3"], [69934, "34.8"], [69454, "34.3"], [68973, "33.8"], [68434, "33.3"], [67954, "32.8"], [67354, "32.3"], [66874, "31.8"], [66274, "31.3"], [65674, "30.8"], [65074, "30.3"], [64414, "29.8"], [63754, "29.3"], [63094, "28.8"], [62314, "28.3"], [61534, "27.8"], [60694, "27.3"], [59854, "26.8"], [58894, "26.3"], [57874, "25.8"], [56734, "25.3"], [55594, "24.8"], [54394, "24.3"], [52954, "23.8"], [51454, "23.3"], [49774, "22.8"], [47974, "22.3"], [47194, "22.9"], [47134, "32.3"], [47074, "32.8"], [45394, "27.9"], [45334, "23.6"], [45274, "20.7"], [40338, "20.2"], [38238, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35898, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32598, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32298, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29418, "60.4"], [29358, "57.4"], [29298, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.current_water_temperature": [[86186, "47.6"], [78865, "46.6"], [75685, "45.6"], [74758, "45.6"], [74696, "45.6"], [68395, "44.6"], [63175, "43.6"], [58855, "42.6"], [51235, "41.9"], [43915, "40.9"], [40315, "39.9"], [38574, "38.9"], [37974, "37.9"], [37794, "36.9"], [37614, "35.9"], [36234, "34.9"], [34254, "33.9"], [33354, "34.9"], [33114, "35.9"], [32934, "36.9"], [32754, "37.9"], [32454, "38.9"], [31493, "39.9"], [31314, "40.9"], [31299, "40.9"], [31134, "41.9"], [30954, "42.9"], [30714, "43.9"], [30534, "44.9"], [30293, "45.9"], [30137, "46.9"], [29813, "47.9"], [29502, "47.9"], [24773, "46.9"], [17213, "46.5"], [9593, "45.9"], [2873, "44.9"]], "sensor.water_temperature": [[74758, "47"], [74696, "47"], [34254, "47"], [31299, "47"], [29502, "47"]], "sensor.heating_on": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85766, "60.8"], [85740, "60.3"], [84865, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74758, "41.8"], [74696, "41.8"], [74336, "41.3"], [73856, "41.8"], [38214, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36114, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35874, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32574, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32274, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31299, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29453, "60.9"], [29418, "60.4"], [29358, "57.4"], [29273, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.water_heating_on": [[85231, "off"], [74758, "off"], [33138, "on"], [31300, "off"], [31300, "on"], [31299, "on"], [29502, "on"], [28698, "off"]] }, Ui = (s) => new Date(Date.now() + s * 6e4).toISOString();
+}, g1 = { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [13.9999386, 49.9999513] }, properties: { hash: 0, title: "Dock", type_name: "station", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.000143, 50.0001273], [14.000134, 50.000132], [14.0001311, 50.0001324], [14.0001141, 50.0001303], [14.0001132, 50.0001301], [14.0001039, 50.0001273], [14.0000972, 50.0001266], [14.0000949, 50.0001256], [14.0000948, 50.0001253], [14.0000887, 50.0001243], [14.0000771, 50.0001252], [14.0000763, 50.0001252], [14.0000666, 50.0001246], [14.0000658, 50.0001245], [14.0000559, 50.0001222], [14.0000549, 50.0001218], [14.0000514, 50.0001201], [14.00005, 50.0001178], [14.0000512, 50.0001134], [14.0000515, 50.0001128], [14.0000576, 50.0001047], [14.000057, 50.000101], [14.0000541, 50.0000983], [14.0000459, 50.000095], [14.0000376, 50.0000952], [14.0000328, 50.0000969], [14.0000301, 50.0000993], [14.0000284, 50.0001022], [14.0000282, 50.0001052], [14.000029, 50.0001071], [14.0000347, 50.0001118], [14.0000353, 50.0001139], [14.0000335, 50.0001181], [14.0000324, 50.0001192], [14.0000299, 50.0001208], [14.0000272, 50.0001214], [13.9999909, 50.0001194], [13.999988, 50.0001193], [13.9999861, 50.0001189], [13.99998, 50.000116], [13.9999787, 50.0001148], [13.999977, 50.000111], [13.9999775, 50.000109], [13.9999812, 50.0001055], [13.9999831, 50.0001046], [13.9999932, 50.0001025], [13.9999943, 50.0001014], [13.9999943, 50.0001008], [13.9999934, 50.0000996], [13.9999858, 50.0000963], [13.9999847, 50.0000955], [13.9999787, 50.0000893], [13.9999783, 50.0000875], [13.99998, 50.0000835], [13.9999793, 50.0000797], [13.9999795, 50.0000787], [13.9999826, 50.0000726], [13.9999825, 50.0000725], [13.9999743, 50.0000708], [13.9999707, 50.0000716], [13.9999666, 50.000074], [13.9999634, 50.0000745], [13.9999508, 50.0000728], [13.9999499, 50.0000726], [13.9999414, 50.0000698], [13.9999397, 50.0000686], [13.999937, 50.0000645], [13.9999367, 50.0000634], [13.9999411, 50.0000321], [13.9999411, 50.000032], [13.999946, 50.0000067], [13.999946, 50.0000065], [13.9999537, 49.999983], [13.9999537, 49.9999828], [13.999961, 49.9999663], [13.9999628, 49.9999648], [13.9999649, 49.9999641], [13.9999673, 49.9999639], [14.000081, 49.9999789], [14.0000973, 49.9999742], [14.0000977, 49.9999718], [14.000097, 49.999968], [14.0000973, 49.9999667], [14.0001004, 49.9999628], [14.000102, 49.9999618], [14.0001042, 49.9999616], [14.0001245, 49.9999639], [14.0001268, 49.9999634], [14.0001293, 49.9999478], [14.0001307, 49.9999466], [14.0001267, 49.9999427], [14.0001261, 49.9999414], [14.0001261, 49.9999392], [14.0001269, 49.9999377], [14.0001328, 49.999933], [14.0001359, 49.9999322], [14.0001435, 49.9999327], [14.0001455, 49.9999332], [14.0001708, 49.9999473], [14.0001719, 49.9999485], [14.0001752, 49.9999568], [14.0001798, 49.9999635], [14.0001882, 49.99997], [14.0001981, 49.9999753], [14.0002056, 49.9999775], [14.0002197, 49.9999787], [14.0002212, 49.9999791], [14.0002255, 49.9999808], [14.0002264, 49.9999813], [14.0002333, 49.999987], [14.000234, 49.9999883], [14.0002343, 49.9999925], [14.0002342, 49.999993], [14.0002325, 50.0000001], [14.0002322, 50.0000008], [14.0002289, 50.0000048], [14.0002281, 50.0000055], [14.0002242, 50.0000077], [14.0002234, 50.0000081], [14.0002137, 50.0000113], [14.0002123, 50.0000116], [14.000203, 50.000012], [14.000198, 50.0000129], [14.0001961, 50.0000137], [14.0001935, 50.0000164], [14.0001903, 50.0000275], [14.0001901, 50.000028], [14.0001873, 50.0000321], [14.0001872, 50.0000345], [14.0001878, 50.0000352], [14.0001974, 50.0000384], [14.000198, 50.0000387], [14.0002029, 50.0000414], [14.0002042, 50.0000428], [14.0002057, 50.0000493], [14.0002187, 50.0000685], [14.0002236, 50.0000738], [14.0002281, 50.0000754], [14.0002494, 50.0000744], [14.0002501, 50.0000744], [14.0002699, 50.0000759], [14.0002924, 50.0000759], [14.000293, 50.000076], [14.0003106, 50.0000776], [14.0003107, 50.0000776], [14.0003338, 50.0000802], [14.0003345, 50.0000803], [14.0003417, 50.0000821], [14.0003429, 50.0000826], [14.0003489, 50.0000863], [14.00035, 50.0000877], [14.0003494, 50.0000892], [14.0003454, 50.0000934], [14.0003414, 50.0001092], [14.0003397, 50.0001109], [14.0003374, 50.0001117], [14.0003363, 50.000112], [14.0003233, 50.0001137], [14.0003229, 50.0001141], [14.0003207, 50.0001146], [14.0002952, 50.0001144], [14.0002948, 50.0001144], [14.0002857, 50.0001136], [14.0002843, 50.0001141], [14.0002754, 50.0001212], [14.0002743, 50.0001245], [14.0002757, 50.000127], [14.0002804, 50.0001306], [14.0002811, 50.0001329], [14.000274, 50.0001458], [14.0002724, 50.00015], [14.0002722, 50.0001503], [14.0002708, 50.0001526], [14.0002698, 50.0001535], [14.0002661, 50.0001555], [14.0002646, 50.000156], [14.0002612, 50.0001565], [14.0002576, 50.0001586], [14.0002541, 50.0001592], [14.0002488, 50.0001581], [14.0002467, 50.000157], [14.0002432, 50.0001529], [14.0002345, 50.0001499], [14.0002331, 50.000149], [14.0002312, 50.000147], [14.0002307, 50.0001463], [14.0002293, 50.0001426], [14.0002213, 50.000143], [14.0002108, 50.0001465], [14.0002071, 50.0001463], [14.0002051, 50.0001454], [14.0002036, 50.000143], [14.0002171, 50.0001043], [14.0002118, 50.0001029], [14.0001976, 50.0001012], [14.0001974, 50.0001012], [14.0001759, 50.0000974], [14.0001721, 50.0001015], [14.0001633, 50.0001227], [14.0001624, 50.0001237], [14.0001608, 50.0001248], [14.0001594, 50.0001253], [14.0001528, 50.0001269], [14.0001517, 50.0001271], [14.000143, 50.0001273]]] }, properties: { hash: 1, title: "Middle", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9993357, 50.0002443], [13.9993523, 50.0001759], [13.9993523, 50.0001758], [13.9993691, 50.000125], [13.9993692, 50.0001247], [13.9993759, 50.0001123], [13.9993816, 50.0000964], [13.9993922, 50.0000602], [13.9993927, 50.0000593], [13.9993948, 50.0000573], [13.9993965, 50.0000564], [13.999403, 50.0000548], [13.9994057, 50.0000548], [13.9994116, 50.0000564], [13.999422, 50.0000552], [13.9994231, 50.0000552], [13.9994469, 50.0000574], [13.9994547, 50.0000575], [13.9994753, 50.0000532], [13.9994761, 50.0000531], [13.9994844, 50.0000527], [13.9994856, 50.0000527], [13.9994907, 50.0000536], [13.9994929, 50.0000535], [13.9994962, 50.0000521], [13.9995007, 50.0000487], [13.9995016, 50.0000482], [13.9995068, 50.0000463], [13.9995089, 50.000046], [13.9995188, 50.0000466], [13.9995251, 50.0000448], [13.9995265, 50.0000446], [13.9995421, 50.0000443], [13.9995436, 50.0000445], [13.9995492, 50.0000462], [13.9995502, 50.0000466], [13.9995566, 50.0000505], [13.9995598, 50.0000506], [13.9995734, 50.0000474], [13.9995798, 50.0000445], [13.9995813, 50.0000441], [13.9995916, 50.000043], [13.9995918, 50.0000424], [13.9995942, 50.0000414], [13.9996019, 50.0000407], [13.9996031, 50.0000407], [13.9996111, 50.0000417], [13.999613, 50.0000424], [13.9996131, 50.000043], [13.9996138, 50.0000433], [13.9996157, 50.0000476], [13.9996159, 50.0000479], [13.999619, 50.0000625], [13.999619, 50.0000627], [13.9996195, 50.0000675], [13.9996203, 50.0000706], [13.9996221, 50.0000746], [13.9996222, 50.0000749], [13.9996265, 50.0000902], [13.9996265, 50.000091], [13.9996229, 50.0001052], [13.9996246, 50.0001114], [13.9996332, 50.000132], [13.9996333, 50.0001322], [13.9996382, 50.0001515], [13.9996422, 50.0001597], [13.9996423, 50.00016], [13.9996435, 50.0001654], [13.999644, 50.0001656], [13.9996454, 50.0001666], [13.9996475, 50.0001695], [13.9996478, 50.0001704], [13.9996487, 50.0001795], [13.9996486, 50.0001803], [13.9996465, 50.0001846], [13.9996464, 50.0001868], [13.9996513, 50.0001974], [13.9996514, 50.000198], [13.9996526, 50.0002117], [13.999654, 50.0002168], [13.9996592, 50.0002258], [13.999671, 50.000242], [13.9996713, 50.0002428], [13.9996715, 50.0002444], [13.999672, 50.0002472], [13.9996719, 50.0002481], [13.9996699, 50.0002528], [13.9996682, 50.0002542], [13.9996667, 50.0002543], [13.9996637, 50.000255], [13.9996638, 50.0002556], [13.9996634, 50.0002568], [13.9996612, 50.0002596], [13.9996586, 50.0002672], [13.9996583, 50.0002677], [13.999656, 50.000271], [13.9996553, 50.0002748], [13.9996615, 50.0003012], [13.9996629, 50.0003038], [13.9996696, 50.0003095], [13.9996701, 50.0003101], [13.9996732, 50.0003159], [13.9996723, 50.0003184], [13.9996654, 50.0003226], [13.9996628, 50.0003232], [13.999635, 50.0003225], [13.9996334, 50.0003223], [13.9996314, 50.0003216], [13.9996298, 50.0003203], [13.9996277, 50.0003165], [13.9996275, 50.0003155], [13.9996287, 50.000308], [13.9996238, 50.000302], [13.9996126, 50.000299], [13.9996019, 50.0002988], [13.9995915, 50.0003001], [13.9995799, 50.0003057], [13.9995774, 50.0003061], [13.999575, 50.0003053], [13.9995707, 50.000302], [13.9995688, 50.0003022], [13.999561, 50.0003045], [13.9995591, 50.0003047], [13.9995465, 50.0003039], [13.9995459, 50.0003038], [13.9994647, 50.0002896], [13.9994644, 50.0002895], [13.9994478, 50.0002856], [13.9994198, 50.0002815], [13.9993998, 50.0002795], [13.9993995, 50.0002795], [13.9993321, 50.0002687], [13.9993297, 50.0002675], [13.9993288, 50.0002663], [13.9993285, 50.0002648], [13.9993357, 50.0002443]]] }, properties: { hash: 2, title: "Meadow", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0001265, 49.9998736], [14.0001342, 49.9998578], [14.0001413, 49.9998351], [14.000143, 49.9998335], [14.0001469, 49.999832], [14.0001482, 49.9998318], [14.0001541, 49.9998312], [14.0001552, 49.9998312], [14.0001743, 49.9998332], [14.0001748, 49.9998333], [14.0001833, 49.9998351], [14.0001852, 49.999836], [14.0001878, 49.9998385], [14.0001883, 49.9998391], [14.0001925, 49.9998475], [14.0001927, 49.9998483], [14.0001923, 49.9998619], [14.0001922, 49.9998623], [14.0001878, 49.9998781], [14.0001877, 49.9998783], [14.0001814, 49.9998938], [14.0001757, 49.9999125], [14.0001755, 49.9999128], [14.0001706, 49.999921], [14.0001693, 49.999922], [14.0001648, 49.9999241], [14.0001633, 49.9999245], [14.0001517, 49.9999257], [14.0001488, 49.9999252], [14.0001336, 49.9999168], [14.0001308, 49.9999163], [14.0001271, 49.9999168], [14.0001252, 49.9999168], [14.000123, 49.9999163], [14.000122, 49.999916], [14.0001146, 49.9999125], [14.0001098, 49.9999107], [14.0001092, 49.9999105], [14.0001083, 49.99991], [14.0001073, 49.9999091], [14.0001065, 49.9999078], [14.0001063, 49.9999073], [14.0001052, 49.9999031], [14.0001053, 49.9999026], [14.0001051, 49.9999025], [14.0001063, 49.9998939], [14.0001064, 49.9998937], [14.0001095, 49.9998827], [14.0001104, 49.9998816], [14.0001136, 49.9998792], [14.0001143, 49.9998788], [14.0001265, 49.9998736]]] }, properties: { hash: 3, title: "Area 3", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999226, 49.9998488], [13.9999312, 49.999833], [13.9999338, 49.9998231], [13.9999309, 49.9998087], [13.9999309, 49.9998081], [13.9999317, 49.9998026], [13.9999329, 49.999801], [13.9999354, 49.9997997], [13.9999374, 49.9997992], [13.9999481, 49.9997986], [13.9999515, 49.9997997], [13.9999531, 49.9998015], [13.9999536, 49.9998029], [13.9999531, 49.9998065], [13.9999528, 49.9998072], [13.9999465, 49.9998165], [13.9999464, 49.9998206], [13.9999462, 49.9998212], [13.9999387, 49.9998375], [13.9999386, 49.9998377], [13.9999283, 49.9998536], [13.9999185, 49.9998868], [13.9999176, 49.9998879], [13.9999122, 49.9998918], [13.9999115, 49.9998922], [13.9999004, 49.9998967], [13.9998998, 49.9998969], [13.9998968, 49.9998977], [13.9998964, 49.9998977], [13.999893, 49.9998984], [13.9998926, 49.9998984], [13.9998891, 49.9998987], [13.9998884, 49.9998988], [13.999885, 49.9998986], [13.9998828, 49.999898], [13.9998817, 49.9998966], [13.9998813, 49.9998949], [13.9998797, 49.9998906], [13.9998798, 49.9998892], [13.9998799, 49.9998891], [13.9998799, 49.9998891], [13.9998821, 49.9998859], [13.9998847, 49.9998846], [13.99989, 49.9998839], [13.9998907, 49.9998838], [13.9999024, 49.9998838], [13.999907, 49.9998813], [13.9999093, 49.9998759], [13.9999107, 49.9998654], [13.9999109, 49.999865], [13.9999135, 49.9998588], [13.9999139, 49.9998583], [13.9999226, 49.9998488]]] }, properties: { hash: 4, title: "Rockery", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996513, 49.9997271], [13.9996898, 49.9997318], [13.9996904, 49.9997319], [13.9997068, 49.9997358], [13.9997078, 49.9997363], [13.9997081, 49.9997363], [13.9997129, 49.9997395], [13.9997131, 49.9997396], [13.9997166, 49.9997423], [13.9997174, 49.9997444], [13.9997164, 49.9997471], [13.9997143, 49.9997488], [13.999707, 49.9997507], [13.9997043, 49.9997507], [13.9996921, 49.9997474], [13.9996701, 49.9997473], [13.9996698, 49.9997473], [13.9996528, 49.9997462], [13.9996388, 49.9997471], [13.9996372, 49.9997469], [13.9996217, 49.9997432], [13.9996001, 49.9997407], [13.9995999, 49.9997406], [13.9995647, 49.9997349], [13.9995641, 49.9997348], [13.9995576, 49.9997329], [13.9995327, 49.9997307], [13.9995323, 49.9997307], [13.9995079, 49.9997265], [13.9995063, 49.9997258], [13.9995034, 49.9997239], [13.9995024, 49.9997221], [13.9995039, 49.9997104], [13.9995051, 49.9997088], [13.999508, 49.9997072], [13.9995097, 49.9997067], [13.9995135, 49.9997062], [13.9995149, 49.9997062], [13.9996082, 49.9997195], [13.9996083, 49.9997196], [13.9996513, 49.9997271]]] }, properties: { hash: 5, title: "Area 5", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000416, 49.9998131], [14.0000417, 49.9998131], [14.0000751, 49.9998186], [14.000077, 49.9998193], [14.0000828, 49.9998239], [14.0000936, 49.9998262], [14.0000963, 49.999826], [14.0001019, 49.9998234], [14.0001038, 49.999823], [14.0001114, 49.9998227], [14.0001142, 49.9998234], [14.0001152, 49.9998251], [14.0001151, 49.9998278], [14.000115, 49.9998281], [14.0001073, 49.9998554], [14.0001073, 49.9998555], [14.0001053, 49.9998612], [14.0001047, 49.999862], [14.0001019, 49.9998645], [14.000101, 49.999865], [14.0000961, 49.999867], [14.0000941, 49.9998674], [14.0000827, 49.9998672], [14.0000821, 49.9998671], [14.0000549, 49.9998634], [14.0000434, 49.9998625], [14.0000403, 49.9998606], [14.0000377, 49.9998526], [14.0000335, 49.9998495], [14.0000309, 49.9998488], [14.0000267, 49.9998488], [14.0000227, 49.9998504], [14.0000201, 49.9998544], [14.000019, 49.9998553], [14.0000172, 49.9998562], [14.0000154, 49.9998567], [14.0000056, 49.9998572], [14.0000049, 49.9998572], [13.9999745, 49.9998553], [13.9999716, 49.9998538], [13.9999699, 49.9998512], [13.9999696, 49.9998502], [13.9999699, 49.9998472], [13.9999701, 49.9998466], [13.9999776, 49.9998313], [13.9999782, 49.9998306], [13.9999812, 49.999828], [13.9999834, 49.9998226], [13.9999835, 49.9998224], [13.9999836, 49.9998223], [13.9999839, 49.9998218], [13.9999855, 49.9998202], [13.999987, 49.9998169], [13.9999872, 49.9998166], [13.9999899, 49.9998129], [13.9999905, 49.9998115], [13.9999931, 49.9998098], [13.9999984, 49.999809], [13.9999992, 49.9998089], [14.0000048, 49.9998088], [14.0000052, 49.9998088], [14.0000107, 49.9998091], [14.0000111, 49.9998092], [14.0000415, 49.9998131], [14.0000416, 49.9998131]]] }, properties: { hash: 6, title: "Front garden", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996035, 49.9999805], [13.9995973, 49.9999618], [13.9995972, 49.9999613], [13.9995973, 49.9999587], [13.999598, 49.9999573], [13.9996059, 49.9999508], [13.9996072, 49.9999473], [13.9995946, 49.9999006], [13.9995902, 49.9998886], [13.9995874, 49.9998857], [13.9995869, 49.9998848], [13.999586, 49.999881], [13.9995861, 49.99988], [13.9995882, 49.9998756], [13.9995904, 49.9998741], [13.9995959, 49.9998728], [13.9995972, 49.9998727], [13.9996021, 49.9998727], [13.9996028, 49.9998728], [13.999663, 49.9998815], [13.999664, 49.9998818], [13.999674, 49.9998854], [13.9996755, 49.9998864], [13.9996758, 49.9998879], [13.9996751, 49.9998898], [13.9996757, 49.9998928], [13.9996764, 49.9998935], [13.9996994, 49.9998975], [13.9997019, 49.9998974], [13.999705, 49.9998962], [13.9997124, 49.9998913], [13.9997146, 49.9998883], [13.9997145, 49.9998839], [13.9997152, 49.9998825], [13.9997172, 49.9998807], [13.9997196, 49.9998798], [13.9997261, 49.9998791], [13.999727, 49.9998791], [13.9997394, 49.99988], [13.9997398, 49.9998801], [13.9998752, 49.999898], [13.9998759, 49.9998982], [13.9998809, 49.9998995], [13.9998826, 49.9999004], [13.9998831, 49.9999019], [13.9998827, 49.9999048], [13.9998824, 49.9999056], [13.9998779, 49.9999121], [13.9998797, 49.999915], [13.9998811, 49.9999161], [13.9998857, 49.9999178], [13.9998979, 49.9999172], [13.9998995, 49.9999173], [13.9999095, 49.9999198], [13.9999276, 49.9999204], [13.99993, 49.9999211], [13.9999322, 49.9999225], [13.9999332, 49.9999245], [13.9999259, 49.9999529], [13.9999267, 49.9999552], [13.9999378, 49.9999559], [13.9999392, 49.9999562], [13.9999423, 49.9999574], [13.9999435, 49.9999581], [13.9999466, 49.9999609], [13.9999483, 49.9999617], [13.9999684, 49.9999642], [13.9999696, 49.9999645], [13.9999734, 49.9999659], [13.9999751, 49.9999678], [13.9999753, 49.9999716], [13.9999752, 49.9999721], [13.9999592, 50.0000245], [13.9999517, 50.0000602], [13.9999515, 50.0000606], [13.9999489, 50.0000655], [13.9999476, 50.0000666], [13.9999446, 50.0000681], [13.9999425, 50.0000685], [13.9999392, 50.0000686], [13.9999381, 50.0000685], [13.9999241, 50.0000659], [13.9998301, 50.0000551], [13.9998299, 50.0000551], [13.9998205, 50.0000536], [13.9998197, 50.0000548], [13.9998194, 50.0000621], [13.9998194, 50.0000625], [13.9998168, 50.0000712], [13.9998158, 50.0000835], [13.9998154, 50.0000845], [13.9998144, 50.0000858], [13.9998107, 50.000087], [13.9997942, 50.0000856], [13.9997937, 50.0000855], [13.9997697, 50.0000812], [13.9997677, 50.0000803], [13.9997664, 50.0000791], [13.9997657, 50.0000782], [13.9997645, 50.0000738], [13.9997645, 50.000073], [13.9997664, 50.000064], [13.9997655, 50.0000621], [13.9997637, 50.0000617], [13.9997427, 50.0000602], [13.9997424, 50.0000604], [13.9997411, 50.0000657], [13.9997401, 50.0000669], [13.9997328, 50.0000718], [13.9997316, 50.000075], [13.9997316, 50.0000768], [13.9997318, 50.0000781], [13.9997303, 50.0000802], [13.9997286, 50.000081], [13.9997274, 50.0000814], [13.9997244, 50.0000819], [13.9997226, 50.0000819], [13.999716, 50.0000809], [13.999634, 50.0000697], [13.9996321, 50.000069], [13.999628, 50.0000662], [13.9996272, 50.0000653], [13.9996243, 50.000059], [13.9996242, 50.0000587], [13.9996212, 50.0000473], [13.9996213, 50.0000463], [13.9996235, 50.0000412], [13.9996236, 50.000038], [13.9996211, 50.0000318], [13.9996201, 50.0000307], [13.9996198, 50.0000302], [13.999615, 50.0000209], [13.9996149, 50.0000203], [13.9996144, 50.000016], [13.9996145, 50.0000153], [13.9996159, 50.0000118], [13.9996167, 50.0000108], [13.9996224, 50.0000068], [13.9996258, 50.0000003], [13.9996232, 49.9999991], [13.9996118, 49.9999957], [13.9996107, 49.9999952], [13.9996073, 49.999993], [13.9996066, 49.9999922], [13.9996052, 49.9999901], [13.999605, 49.9999895], [13.9996035, 49.9999805]]] }, properties: { hash: 7, title: "Upper", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004296, 50.0000534], [14.0004387, 50.0000558], [14.0004447, 50.0000562], [14.0004557, 50.000054], [14.0004587, 50.0000527], [14.0004646, 50.000043], [14.0004656, 50.0000421], [14.0004702, 50.0000394], [14.0004725, 50.0000368], [14.000473, 50.0000331], [14.0004707, 50.0000208], [14.0004701, 50.0000203], [14.0004622, 50.0000171], [14.000461, 50.0000162], [14.0004593, 50.0000143], [14.0004589, 50.0000132], [14.0004589, 50.0000109], [14.0004593, 50.0000097], [14.0004611, 50.0000077], [14.0004623, 50.0000069], [14.0004655, 50.0000055], [14.0004674, 50.0000051], [14.0004781, 50.000005], [14.0004798, 50.0000053], [14.000484, 50.0000068], [14.0004858, 50.0000083], [14.0004871, 50.000012], [14.0004877, 50.0000124], [14.0004882, 50.0000125], [14.0004887, 50.0000127], [14.00049, 50.0000132], [14.0005127, 50.0000151], [14.0005132, 50.0000151], [14.0005151, 50.0000071], [14.0005154, 50.0000065], [14.0005186, 50.0000019], [14.00052, 50.0000009], [14.0005229, 49.9999997], [14.0005258, 49.9999995], [14.0005352, 50.0000012], [14.0005361, 50.0000014], [14.0005448, 50.0000049], [14.0005464, 50.0000073], [14.000544, 50.0000161], [14.0005448, 50.0000174], [14.0005468, 50.0000173], [14.0005601, 50.0000193], [14.0005809, 50.000021], [14.0005812, 50.000021], [14.0006019, 50.0000239], [14.0006033, 50.0000243], [14.000608, 50.0000267], [14.0006093, 50.0000288], [14.0006076, 50.0000398], [14.0006067, 50.0000607], [14.0006067, 50.000061], [14.0006036, 50.0000742], [14.0006043, 50.0000766], [14.000605, 50.0000779], [14.0006052, 50.0000787], [14.0006041, 50.0000993], [14.000604, 50.0000999], [14.0006004, 50.0001079], [14.0005993, 50.000109], [14.0005882, 50.0001153], [14.0005874, 50.0001229], [14.000591, 50.0001263], [14.0005978, 50.0001288], [14.0005995, 50.0001303], [14.0006009, 50.0001341], [14.000601, 50.0001348], [14.0005977, 50.0001696], [14.0005977, 50.0001698], [14.0005952, 50.0001789], [14.0005948, 50.0001796], [14.0005915, 50.0001835], [14.0005924, 50.0001846], [14.0005911, 50.0001968], [14.0005904, 50.0001979], [14.0005865, 50.0002017], [14.0005827, 50.0002027], [14.0005791, 50.0002022], [14.0005781, 50.0002019], [14.0005732, 50.0002], [14.0005517, 50.0001956], [14.0005425, 50.0001944], [14.0005419, 50.0001943], [14.00052, 50.0001887], [14.0005152, 50.0001885], [14.000502, 50.0001901], [14.0005004, 50.0001901], [14.0004945, 50.0001891], [14.0004934, 50.0001888], [14.0004877, 50.0001862], [14.000481, 50.0001871], [14.0004774, 50.0001863], [14.000473, 50.0001828], [14.0004621, 50.0001846], [14.0004573, 50.000187], [14.0004556, 50.0001875], [14.0004532, 50.0001877], [14.0004518, 50.0001877], [14.0004405, 50.0001858], [14.0004395, 50.0001855], [14.0004302, 50.000182], [14.0004288, 50.0001811], [14.0004258, 50.0001775], [14.0004221, 50.0001754], [14.0004185, 50.0001745], [14.000412, 50.000174], [14.0004101, 50.0001736], [14.0003905, 50.0001636], [14.0003833, 50.0001606], [14.0003742, 50.0001589], [14.0003512, 50.0001568], [14.0003494, 50.0001563], [14.0003353, 50.0001485], [14.0003273, 50.0001515], [14.0003183, 50.0001566], [14.0003172, 50.000157], [14.0003072, 50.0001595], [14.0003006, 50.0001645], [14.0002983, 50.0001654], [14.0002957, 50.0001649], [14.0002887, 50.0001615], [14.0002876, 50.0001608], [14.0002857, 50.0001583], [14.0002733, 50.0001558], [14.0002722, 50.0001555], [14.0002656, 50.0001524], [14.0002641, 50.0001508], [14.000263, 50.0001455], [14.000263, 50.0001446], [14.0002668, 50.0001358], [14.0002671, 50.0001353], [14.0002699, 50.0001321], [14.0002712, 50.0001312], [14.0002777, 50.0001287], [14.0002789, 50.0001285], [14.0002885, 50.0001273], [14.0002916, 50.0001279], [14.0003121, 50.00014], [14.0003244, 50.0001308], [14.0003229, 50.000129], [14.0003226, 50.0001285], [14.0003207, 50.000124], [14.0003207, 50.0001226], [14.0003218, 50.0001207], [14.0003223, 50.0001175], [14.0003224, 50.000117], [14.0003402, 50.0000793], [14.0003397, 50.0000788], [14.0003394, 50.000077], [14.0003411, 50.0000756], [14.0003519, 50.0000715], [14.0003542, 50.00007], [14.0003604, 50.0000488], [14.000361, 50.0000479], [14.0003641, 50.0000451], [14.0003655, 50.0000443], [14.0003743, 50.0000416], [14.0003756, 50.0000413], [14.000384, 50.000041], [14.0003852, 50.000041], [14.000413, 50.0000457], [14.0004137, 50.0000458], [14.0004182, 50.0000473], [14.0004188, 50.0000476], [14.0004296, 50.0000534]]] }, properties: { hash: 8, title: "Lower", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999244, 49.9997925], [13.9999243, 49.9997925], [13.9998962, 49.999788], [13.999894, 49.999787], [13.9998915, 49.9997845], [13.9998909, 49.9997828], [13.9998919, 49.9997793], [13.9998923, 49.9997786], [13.9998967, 49.9997731], [13.9998976, 49.9997724], [13.999903, 49.9997696], [13.9999042, 49.9997692], [13.9999081, 49.9997684], [13.9999097, 49.9997683], [13.9999393, 49.9997713], [13.9999397, 49.9997713], [13.9999596, 49.9997749], [13.9999602, 49.9997751], [13.9999615, 49.9997755], [13.9999623, 49.9997759], [13.9999644, 49.9997771], [13.9999651, 49.9997777], [13.9999669, 49.99978], [13.9999672, 49.9997805], [13.9999679, 49.9997822], [13.999968, 49.999783], [13.9999671, 49.9997892], [13.999967, 49.9997895], [13.9999657, 49.9997929], [13.9999636, 49.9997945], [13.9999585, 49.9997959], [13.9999572, 49.9997961], [13.9999517, 49.9997961], [13.9999511, 49.9997961], [13.9999456, 49.9997956], [13.9999453, 49.9997956], [13.9999244, 49.9997925], [13.9999244, 49.9997925]]] }, properties: { hash: 9, title: "By the path 1", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000003, 49.9997807], [14.0000017, 49.9997802], [14.000006, 49.9997805], [14.0000064, 49.9997806], [14.0000776, 49.9997907], [14.0000778, 49.9997907], [14.0001306, 49.9997999], [14.0001314, 49.9998002], [14.0001533, 49.999808], [14.0001547, 49.9998089], [14.000157, 49.9998117], [14.0001573, 49.9998122], [14.0001594, 49.9998179], [14.000162, 49.9998203], [14.0001644, 49.9998213], [14.000166, 49.9998226], [14.0001665, 49.9998239], [14.0001664, 49.9998255], [14.0001647, 49.9998266], [14.0001607, 49.9998279], [14.0001591, 49.9998281], [14.0001537, 49.9998281], [14.0001528, 49.9998281], [14.0000033, 49.9998049], [14.0000018, 49.9998044], [13.9999971, 49.999802], [13.9999958, 49.9998004], [13.9999948, 49.9997953], [13.9999945, 49.9997946], [13.9999944, 49.999794], [13.9999943, 49.9997905], [13.9999944, 49.9997902], [13.9999948, 49.9997876], [13.9999951, 49.9997869], [13.9999963, 49.9997852], [13.9999969, 49.9997845], [13.9999974, 49.9997842], [13.9999974, 49.9997841], [13.9999977, 49.9997822], [13.9999981, 49.9997817], [13.999998, 49.9997815], [13.9999983, 49.9997814], [13.9999987, 49.9997809], [14.0000003, 49.9997807]]] }, properties: { hash: 10, title: "By the path 2", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9996111, 50.0000457], [13.9996258, 50.0000444]] }, properties: { hash: 11, title: "Path 1", type_name: "path", parent_hash_a: 7, parent_hash_b: 2 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9998843, 49.999893], [13.9998825, 49.9998989], [13.9998785, 49.9999014]] }, properties: { hash: 12, title: "Path 2", type_name: "path", parent_hash_a: 7, parent_hash_b: 4 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[14.0000027, 49.9998112], [13.9999754, 49.999807], [13.9999623, 49.9998073], [13.9999475, 49.9998093]] }, properties: { hash: 13, title: "Path 4", type_name: "path", parent_hash_a: 4, parent_hash_b: 6 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.999926, 49.9999381], [13.9999418, 49.9999398]] }, properties: { hash: 14, title: "Path 5", type_name: "path", parent_hash_a: 0, parent_hash_b: 7 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9997126, 49.9997429], [13.9997507, 49.9997464], [13.9997941, 49.999754], [13.9998382, 49.9997574], [13.9998707, 49.9997613], [13.9999008, 49.9997662], [13.9999048, 49.9997682], [13.9999074, 49.9997709]] }, properties: { hash: 15, title: "Path 6", type_name: "path", parent_hash_a: 9, parent_hash_b: 5 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999639, 49.9997865], [13.9999695, 49.9997903], [13.9999714, 49.9997937], [13.9999665, 49.9998095], [13.9999633, 49.9998125], [13.9999592, 49.999814], [13.9999441, 49.9998144]] }, properties: { hash: 16, title: "Path 7", type_name: "path", parent_hash_a: 4, parent_hash_b: 9 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999999, 49.9997859], [13.9999849, 49.9997826], [13.9999628, 49.99978]] }, properties: { hash: 17, title: "Path 9", type_name: "path", parent_hash_a: 9, parent_hash_b: 10 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004199, 50.0000686], [14.0004178, 50.0000688], [14.0004168, 50.0000706], [14.0004164, 50.0000712], [14.0004142, 50.0000731], [14.0004142, 50.0000734], [14.0004159, 50.0000745], [14.000431, 50.0000762], [14.0004337, 50.0000776], [14.000436, 50.0000813], [14.0004404, 50.0000822], [14.0004446, 50.0000811], [14.0004446, 50.0000797], [14.0004412, 50.0000749], [14.0004344, 50.0000707], [14.0004309, 50.0000705], [14.0004301, 50.0000705], [14.0004199, 50.0000686]]] }, properties: { hash: 18, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002795, 50.0001467], [14.0002807, 50.0001468], [14.0002813, 50.0001464], [14.0002821, 50.0001439], [14.0002818, 50.0001434], [14.0002795, 50.0001416], [14.0002772, 50.0001416], [14.0002762, 50.0001445], [14.0002773, 50.000146], [14.0002795, 50.0001467]]] }, properties: { hash: 19, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003435, 50.0001347], [14.0003446, 50.0001341], [14.0003451, 50.000134], [14.0003451, 50.0001338], [14.0003442, 50.0001327], [14.0003429, 50.0001324], [14.0003414, 50.0001329], [14.0003411, 50.000133], [14.000342, 50.0001339], [14.0003424, 50.0001346], [14.0003435, 50.0001347]]] }, properties: { hash: 20, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002957, 50.0001491], [14.0002992, 50.0001487], [14.0002991, 50.0001485], [14.0002989, 50.0001472], [14.0002997, 50.0001442], [14.0002981, 50.0001437], [14.0002972, 50.0001429], [14.0002963, 50.0001428], [14.000293, 50.0001437], [14.0002919, 50.0001463], [14.0002922, 50.0001477], [14.0002939, 50.0001488], [14.0002957, 50.0001491]]] }, properties: { hash: 21, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999844, 49.9998433], [13.9999855, 49.9998433], [13.9999862, 49.9998421], [13.999986, 49.9998415], [13.9999854, 49.999841], [13.9999827, 49.9998412], [13.9999817, 49.9998423], [13.9999817, 49.9998425], [13.9999844, 49.9998433]]] }, properties: { hash: 22, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000739, 49.9998309], [14.0000711, 49.9998307], [14.0000709, 49.9998312], [14.0000727, 49.9998326], [14.0000746, 49.9998329], [14.0000756, 49.9998325], [14.0000756, 49.999832], [14.0000739, 49.9998309]]] }, properties: { hash: 23, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003634, 50.0001358], [14.0003626, 50.0001353], [14.0003624, 50.0001357], [14.0003628, 50.0001364], [14.0003631, 50.0001366], [14.0003639, 50.0001364], [14.0003634, 50.0001358]]] }, properties: { hash: 24, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000183, 49.9998359], [14.0000251, 49.9998336], [14.0000269, 49.9998324], [14.0000319, 49.9998259], [14.0000334, 49.9998216], [14.000034, 49.9998207], [14.0000355, 49.9998195], [14.0000321, 49.9998187], [14.0000026, 49.9998217], [13.9999989, 49.9998232], [13.9999981, 49.9998248], [13.9999984, 49.9998271], [14.0000071, 49.9998351], [14.0000183, 49.9998359]]] }, properties: { hash: 25, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9997037, 50.0000559], [13.9997025, 50.0000561], [13.9997022, 50.0000563], [13.9997024, 50.0000588], [13.9997024, 50.0000592], [13.9997002, 50.0000695], [13.9997044, 50.0000696], [13.9997051, 50.0000696], [13.9997218, 50.0000719], [13.9997227, 50.0000718], [13.9997265, 50.0000606], [13.9997264, 50.0000586], [13.9997261, 50.0000585], [13.9997181, 50.0000581], [13.9997176, 50.000058], [13.9997037, 50.0000559]]] }, properties: { hash: 26, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999854, 50], [13.9998592, 49.9999965], [13.9998587, 49.9999949], [13.9998556, 49.9999904], [13.9998513, 49.9999899], [13.9998486, 49.9999909], [13.9998476, 49.9999921], [13.9998469, 49.9999952], [13.9998485, 49.9999981], [13.9998508, 49.9999997], [13.999854, 50]]] }, properties: { hash: 27, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999828, 50.0000065], [13.9999786, 50.0000101], [13.9999751, 50.0000184], [13.9999746, 50.0000217], [13.9999772, 50.0000238], [13.9999832, 50.0000245], [13.9999869, 50.0000244], [13.9999883, 50.0000232], [13.9999929, 50.0000116], [13.9999928, 50.0000113], [13.9999887, 50.0000069], [13.9999864, 50.0000058], [13.9999828, 50.0000065]]] }, properties: { hash: 28, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996089, 49.9998909], [13.999614, 49.9998893], [13.9996173, 49.9998874], [13.9996177, 49.9998867], [13.9996177, 49.9998832], [13.9996165, 49.9998824], [13.9996101, 49.9998801], [13.9996063, 49.9998801], [13.9996031, 49.9998812], [13.9996017, 49.9998824], [13.9996006, 49.9998855], [13.9996008, 49.9998878], [13.9996033, 49.9998914], [13.9996035, 49.9998913], [13.9996089, 49.9998909]]] }, properties: { hash: 29, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000917, 50.0000282], [14.0001014, 50.000026], [14.0001019, 50.0000259], [14.0001119, 50.0000246], [14.0001178, 50.0000189], [14.0001192, 50.0000181], [14.000122, 50.0000172], [14.0001215, 50.0000163], [14.0001124, 50.0000113], [14.0001112, 50.0000101], [14.0001104, 50.0000078], [14.0001078, 50.0000055], [14.0001072, 50.0000041], [14.0001072, 50.0000041], [14.0001072, 50.0000026], [14.0001024, 50.0000004], [14.0001009, 49.9999991], [14.0001002, 49.9999975], [14.0000995, 49.9999971], [14.000092, 49.9999984], [14.0000912, 49.9999987], [14.0000899, 50.0000009], [14.0000871, 50.0000023], [14.0000848, 50.0000026], [14.0000823, 50.0000022], [14.0000786, 50.0000007], [14.000076, 50.0000013], [14.0000739, 50.000001], [14.0000712, 49.9999994], [14.0000704, 49.9999979], [14.0000685, 49.9999985], [14.0000672, 49.9999995], [14.0000662, 50.000003], [14.0000658, 50.0000037], [14.0000638, 50.000006], [14.000062, 50.0000071], [14.0000595, 50.0000071], [14.0000591, 50.000007], [14.0000549, 50.0000078], [14.000047, 50.0000148], [14.0000453, 50.000018], [14.0000465, 50.0000189], [14.0000504, 50.0000199], [14.0000619, 50.0000204], [14.0000627, 50.0000205], [14.0000725, 50.0000223], [14.0000731, 50.0000224], [14.0000917, 50.0000282]]] }, properties: { hash: 30, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9998745, 49.9999647], [13.9998744, 49.9999648], [13.9998716, 49.9999746], [13.9998721, 49.9999757], [13.9998867, 49.9999779], [13.9998881, 49.9999776], [13.9998908, 49.9999661], [13.9998893, 49.9999658], [13.9998745, 49.9999647]]] }, properties: { hash: 31, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999749, 49.9999215], [13.9997401, 49.9999227], [13.9997385, 49.9999227], [13.9997278, 49.9999211], [13.9997181, 49.9999212], [13.9997176, 49.9999212], [13.9996967, 49.9999195], [13.9996894, 49.9999222], [13.9996871, 49.9999239], [13.9996837, 49.9999281], [13.9996753, 49.9999453], [13.9996741, 49.9999464], [13.9996568, 49.9999552], [13.999656, 49.9999575], [13.999656, 49.9999629], [13.9996576, 49.9999698], [13.999661, 49.9999722], [13.9996661, 49.9999738], [13.9996849, 49.9999746], [13.9996861, 49.9999747], [13.9996939, 49.9999768], [13.9996955, 49.9999776], [13.9997034, 49.9999852], [13.9997077, 49.999988], [13.9997164, 49.9999917], [13.9997237, 49.9999935], [13.9997303, 49.9999941], [13.9997389, 49.999994], [13.9997551, 49.9999901], [13.9997568, 49.99999], [13.9997972, 49.9999932], [13.9998015, 49.9999928], [13.9998079, 49.9999909], [13.999809, 49.9999907], [13.9998145, 49.9999903], [13.9998157, 49.9999904], [13.9998284, 49.9999922], [13.9998297, 49.999992], [13.9998297, 49.999992], [13.9998402, 49.9999446], [13.9998403, 49.9999444], [13.999843, 49.9999367], [13.9998425, 49.9999364], [13.9997992, 49.9999335], [13.9997985, 49.9999334], [13.9997879, 49.9999313], [13.999773, 49.9999305], [13.999772, 49.9999303], [13.9997556, 49.9999263], [13.9997539, 49.9999255], [13.9997496, 49.9999216], [13.999749, 49.9999215]]] }, properties: { hash: 32, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996405, 49.9999033], [13.9996349, 49.9999039], [13.9996303, 49.9999054], [13.9996265, 49.9999084], [13.9996245, 49.9999113], [13.9996222, 49.9999216], [13.9996229, 49.9999305], [13.9996237, 49.9999322], [13.9996271, 49.9999352], [13.9996301, 49.9999362], [13.999656, 49.999921], [13.9996594, 49.9999149], [13.9996599, 49.9999122], [13.9996564, 49.999909], [13.9996465, 49.9999042], [13.9996405, 49.9999033]]] }, properties: { hash: 33, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004415, 50.000107], [14.0004374, 50.0001104], [14.0004365, 50.0001109], [14.0004328, 50.0001124], [14.0004317, 50.0001132], [14.0004315, 50.0001146], [14.0004329, 50.0001172], [14.0004353, 50.0001186], [14.0004457, 50.0001174], [14.0004474, 50.0001164], [14.0004483, 50.0001144], [14.0004477, 50.0001106], [14.000444, 50.0001078], [14.0004419, 50.000107], [14.0004415, 50.000107]]] }, properties: { hash: 34, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000008, 50.0000491], [13.9999979, 50.0000516], [13.9999973, 50.0000572], [13.9999981, 50.0000596], [14.0000059, 50.0000628], [14.0000085, 50.0000556], [14.0000081, 50.0000533], [14.0000065, 50.0000511], [14.0000008, 50.0000491]]] }, properties: { hash: 35, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }] }, f1 = { "sensor.heat_pump_supply_temperature": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85740, "60.3"], [85680, "59.8"], [85621, "36.8"], [85560, "30.4"], [85380, "29.9"], [84957, "29.9"], [84897, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74756, "41.8"], [74336, "41.3"], [73856, "41.8"], [73796, "39.3"], [73736, "38.8"], [73676, "38.3"], [73196, "37.8"], [72522, "37.3"], [71945, "36.8"], [71434, "36.3"], [70954, "35.8"], [70414, "35.3"], [69934, "34.8"], [69454, "34.3"], [68973, "33.8"], [68434, "33.3"], [67954, "32.8"], [67354, "32.3"], [66874, "31.8"], [66274, "31.3"], [65674, "30.8"], [65074, "30.3"], [64414, "29.8"], [63754, "29.3"], [63094, "28.8"], [62314, "28.3"], [61534, "27.8"], [60694, "27.3"], [59854, "26.8"], [58894, "26.3"], [57874, "25.8"], [56734, "25.3"], [55594, "24.8"], [54394, "24.3"], [52954, "23.8"], [51454, "23.3"], [49774, "22.8"], [47974, "22.3"], [47194, "22.9"], [47134, "32.3"], [47074, "32.8"], [45394, "27.9"], [45334, "23.6"], [45274, "20.7"], [40338, "20.2"], [38238, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35898, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32598, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32298, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29418, "60.4"], [29358, "57.4"], [29298, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.current_water_temperature": [[86186, "47.6"], [78865, "46.6"], [75685, "45.6"], [74758, "45.6"], [74696, "45.6"], [68395, "44.6"], [63175, "43.6"], [58855, "42.6"], [51235, "41.9"], [43915, "40.9"], [40315, "39.9"], [38574, "38.9"], [37974, "37.9"], [37794, "36.9"], [37614, "35.9"], [36234, "34.9"], [34254, "33.9"], [33354, "34.9"], [33114, "35.9"], [32934, "36.9"], [32754, "37.9"], [32454, "38.9"], [31493, "39.9"], [31314, "40.9"], [31299, "40.9"], [31134, "41.9"], [30954, "42.9"], [30714, "43.9"], [30534, "44.9"], [30293, "45.9"], [30137, "46.9"], [29813, "47.9"], [29502, "47.9"], [24773, "46.9"], [17213, "46.5"], [9593, "45.9"], [2873, "44.9"]], "sensor.water_temperature": [[74758, "47"], [74696, "47"], [34254, "47"], [31299, "47"], [29502, "47"]], "sensor.heating_on": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85766, "60.8"], [85740, "60.3"], [84865, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74758, "41.8"], [74696, "41.8"], [74336, "41.3"], [73856, "41.8"], [38214, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36114, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35874, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32574, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32274, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31299, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29453, "60.9"], [29418, "60.4"], [29358, "57.4"], [29273, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.water_heating_on": [[85231, "off"], [74758, "off"], [33138, "on"], [31300, "off"], [31300, "on"], [31299, "on"], [29502, "on"], [28698, "off"]] }, Ki = (s) => new Date(Date.now() + s * 6e4).toISOString();
 function b1() {
   const s = Date.now() / 1e3, e = (o) => s - o * 60, t = (o, n, r) => {
     const l = /* @__PURE__ */ new Date();
@@ -21498,7 +21708,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), fn = up >= 7 && up < 19, _1 
 ], Ns = (s) => `dishcare_dishwasher_program_${s}`, y1 = {
   "sensor.dishwasher_operation_state": ["run", { friendly_name: "Dishwasher Operation state", device_class: "enum", icon: "mdi:dishwasher", options: ["inactive", "ready", "delayedstart", "run", "pause", "actionrequired", "finished", "error", "aborting"] }],
   "sensor.dishwasher_program_progress": ["62", { friendly_name: "Dishwasher Program progress", unit_of_measurement: "%" }],
-  "sensor.dishwasher_program_finish_time": [Ui(84), { friendly_name: "Dishwasher Program finish time", device_class: "timestamp" }],
+  "sensor.dishwasher_program_finish_time": [Ki(84), { friendly_name: "Dishwasher Program finish time", device_class: "timestamp" }],
   "sensor.dishwasher_door": ["closed", { friendly_name: "Dishwasher Door", device_class: "enum", options: ["closed", "locked", "open"] }],
   "select.dishwasher_selected_program": [Ns("eco_50"), { friendly_name: "Dishwasher Selected program", options: mp.map(([s]) => Ns(s)) }],
   "select.dishwasher_active_program": [Ns("eco_50"), { friendly_name: "Dishwasher Active program", options: mp.map(([s]) => Ns(s)) }],
@@ -21552,7 +21762,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), fn = up >= 7 && up < 19, _1 
   "sensor.linea_mini_shot_timer": ["27", { friendly_name: "Linea Mini Shot timer", unit_of_measurement: "s", device_class: "duration" }],
   "sensor.linea_mini_coffee_boiler_ready_time": ["unknown", { friendly_name: "Linea Mini Coffee boiler ready time", device_class: "timestamp" }],
   "sensor.linea_mini_steam_boiler_ready_time": ["unknown", { friendly_name: "Linea Mini Steam boiler ready time", device_class: "timestamp" }],
-  "sensor.linea_mini_last_cleaning_time": [Ui(-4320), { friendly_name: "Linea Mini Last cleaning time", device_class: "timestamp" }],
+  "sensor.linea_mini_last_cleaning_time": [Ki(-4320), { friendly_name: "Linea Mini Last cleaning time", device_class: "timestamp" }],
   "sensor.linea_mini_total_coffees_made": ["2318", { friendly_name: "Linea Mini Total coffees made", state_class: "total_increasing" }],
   "sensor.linea_mini_total_flushes_made": ["164", { friendly_name: "Linea Mini Total flushes made", state_class: "total_increasing" }],
   "button.linea_mini_start_backflush": ["unknown", { friendly_name: "Linea Mini Start backflush" }]
@@ -21569,7 +21779,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), fn = up >= 7 && up < 19, _1 
   "sensor.washer_machine_state": ["run", { friendly_name: "Washer" }],
   "sensor.washer_job_state": ["rinse", { friendly_name: "Washer job" }],
   "sensor.washer_remaining_time": ["0:42", { friendly_name: "Washer time left" }],
-  "sensor.washer_completion_time": [Ui(42), { device_class: "timestamp", friendly_name: "Washer done at" }],
+  "sensor.washer_completion_time": [Ki(42), { device_class: "timestamp", friendly_name: "Washer done at" }],
   "binary_sensor.washer_power": ["on", { friendly_name: "Washer power" }],
   "binary_sensor.heat_pump_compressor": ["on", { friendly_name: "Compressor" }],
   "sensor.glass_notifications": ["1", { friendly_name: "Notifications", notes: b1() }],
@@ -21778,7 +21988,7 @@ const S1 = (s, e) => {
     mp.map(([s, e]) => [
       `select.dishwasher_active_program=${Ns(s)}`,
       (t) => {
-        t.set("select.dishwasher_selected_program", Ns(s)), t.set("sensor.dishwasher_operation_state", "run"), t.set("sensor.dishwasher_program_progress", "0"), t.set("sensor.dishwasher_program_finish_time", Ui(e)), t.set("sensor.dishwasher_door", "locked");
+        t.set("select.dishwasher_selected_program", Ns(s)), t.set("sensor.dishwasher_operation_state", "run"), t.set("sensor.dishwasher_program_progress", "0"), t.set("sensor.dishwasher_program_finish_time", Ki(e)), t.set("sensor.dishwasher_door", "locked");
       }
     ])
   ),
@@ -21799,7 +22009,7 @@ const S1 = (s, e) => {
   ),
   // the espresso machine switched on: its boilers hot in a minute and a half (the demo's quick morning)
   "switch.linea_mini=on": (s) => {
-    s.set("sensor.linea_mini_coffee_boiler_ready_time", Ui(1.5)), s.set("sensor.linea_mini_steam_boiler_ready_time", Ui(2)), s.later(9e4, () => s.set("sensor.linea_mini_coffee_boiler_ready_time", "unknown")), s.later(12e4, () => s.set("sensor.linea_mini_steam_boiler_ready_time", "unknown"));
+    s.set("sensor.linea_mini_coffee_boiler_ready_time", Ki(1.5)), s.set("sensor.linea_mini_steam_boiler_ready_time", Ki(2)), s.later(9e4, () => s.set("sensor.linea_mini_coffee_boiler_ready_time", "unknown")), s.later(12e4, () => s.set("sensor.linea_mini_steam_boiler_ready_time", "unknown"));
   },
   "switch.linea_mini=off": (s) => {
     s.set("sensor.linea_mini_coffee_boiler_ready_time", "unknown"), s.set("sensor.linea_mini_steam_boiler_ready_time", "unknown");
@@ -21808,7 +22018,7 @@ const S1 = (s, e) => {
     const e = String(s.data.entity_id ?? ""), t = (a) => s.set("sensor.dishwasher_operation_state", a);
     if (e === "button.linea_mini_start_backflush") {
       s.set("binary_sensor.linea_mini_backflush_active", "on"), s.later(2e4, () => {
-        s.set("binary_sensor.linea_mini_backflush_active", "off"), s.set("sensor.linea_mini_last_cleaning_time", Ui(0)), s.set("sensor.linea_mini_total_flushes_made", String(Number(s.get("sensor.linea_mini_total_flushes_made")?.state) + 1));
+        s.set("binary_sensor.linea_mini_backflush_active", "off"), s.set("sensor.linea_mini_last_cleaning_time", Ki(0)), s.set("sensor.linea_mini_total_flushes_made", String(Number(s.get("sensor.linea_mini_total_flushes_made")?.state) + 1));
       });
       return;
     }
@@ -21932,14 +22142,14 @@ function A1(s) {
 }
 const bp = {}, _p = /* @__PURE__ */ new Set(), _y = /* @__PURE__ */ new Map(), yp = /* @__PURE__ */ new Map();
 let cf = 0;
-const Gl = (s) => String(s).padStart(2, "0"), Ul = (s) => `${s.getFullYear()}-${Gl(s.getMonth() + 1)}-${Gl(s.getDate())}`, T1 = (s) => {
+const Gl = (s) => String(s).padStart(2, "0"), Kl = (s) => `${s.getFullYear()}-${Gl(s.getMonth() + 1)}-${Gl(s.getDate())}`, T1 = (s) => {
   const [e, t, a] = s.split("-").map(Number);
   return new Date(e, t - 1, a);
-}, Kl = (s) => s.dateTime ? Date.parse(s.dateTime) : T1(s.date).getTime(), M1 = (s, e) => Ul(s).replace(/-/g, "") + (e ? "" : `T${Gl(s.getHours())}${Gl(s.getMinutes())}00`), df = (s) => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +(s.slice(9, 11) || 0), +(s.slice(11, 13) || 0)).getTime();
+}, Ul = (s) => s.dateTime ? Date.parse(s.dateTime) : T1(s.date).getTime(), M1 = (s, e) => Kl(s).replace(/-/g, "") + (e ? "" : `T${Gl(s.getHours())}${Gl(s.getMinutes())}00`), df = (s) => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +(s.slice(9, 11) || 0), +(s.slice(11, 13) || 0)).getTime();
 function C1(s, e, t) {
   const a = /FREQ=(\w+)/.exec(s.rrule ?? "")?.[1];
   if (!a) return [s];
-  const i = !s.start.dateTime, o = new Date(Kl(s.start)), n = Kl(s.end) - o.getTime(), r = Math.round(n / 864e5), l = yp.get(s.uid) ?? 1 / 0, c = [];
+  const i = !s.start.dateTime, o = new Date(Ul(s.start)), n = Ul(s.end) - o.getTime(), r = Math.round(n / 864e5), l = yp.get(s.uid) ?? 1 / 0, c = [];
   for (let d = 0; d < 800; d++) {
     const h = new Date(o);
     a === "DAILY" ? h.setDate(h.getDate() + d) : a === "WEEKLY" ? h.setDate(h.getDate() + 7 * d) : a === "MONTHLY" ? h.setMonth(h.getMonth() + d) : h.setFullYear(h.getFullYear() + d);
@@ -21948,8 +22158,8 @@ function C1(s, e, t) {
     const m = i ? new Date(h.getFullYear(), h.getMonth(), h.getDate() + r) : new Date(p + n);
     m.getTime() <= e || c.push({
       ...s,
-      start: i ? { date: Ul(h) } : { dateTime: h.toISOString() },
-      end: i ? { date: Ul(m) } : { dateTime: m.toISOString() },
+      start: i ? { date: Kl(h) } : { dateTime: h.toISOString() },
+      end: i ? { date: Kl(m) } : { dateTime: m.toISOString() },
       recurrence_id: M1(h, i)
     });
   }
@@ -21958,7 +22168,7 @@ function C1(s, e, t) {
 function P1(s, e, t) {
   const a = (n, r, l = 0) => {
     const c = /* @__PURE__ */ new Date();
-    return c.setDate(c.getDate() + n), r === void 0 ? { date: Ul(c) } : (c.setHours(r, l, 0, 0), { dateTime: c.toISOString() });
+    return c.setDate(c.getDate() + n), r === void 0 ? { date: Kl(c) } : (c.setHours(r, l, 0, 0), { dateTime: c.toISOString() });
   };
   return [...(s === "calendar.utilities" ? [
     { summary: "Paper and plastic", start: a(1), end: a(2) },
@@ -21969,7 +22179,7 @@ function P1(s, e, t) {
     { summary: "Dentist", start: a(1, 9, 0), end: a(1, 9, 45), location: "Main Street 12" },
     { summary: "Grandma's birthday", start: a(2), end: a(3) },
     { summary: "Car service", start: a(3, 8, 0), end: a(3, 10, 0) }
-  ]).map((n, r) => ({ ...n, uid: `${s}-${r}` })), ...bp[s] ?? []].flatMap((n) => C1(n, e, t)).filter((n) => !_p.has(n.uid) && !(n.recurrence_id && _p.has(`${n.uid}|${n.recurrence_id}`))).map((n) => ({ ...n, ..._y.get(n.recurrence_id ? `${n.uid}|${n.recurrence_id}` : n.uid) ?? {} })).filter((n) => Kl(n.start) < t && Kl(n.end) > e);
+  ]).map((n, r) => ({ ...n, uid: `${s}-${r}` })), ...bp[s] ?? []].flatMap((n) => C1(n, e, t)).filter((n) => !_p.has(n.uid) && !(n.recurrence_id && _p.has(`${n.uid}|${n.recurrence_id}`))).map((n) => ({ ...n, ..._y.get(n.recurrence_id ? `${n.uid}|${n.recurrence_id}` : n.uid) ?? {} })).filter((n) => Ul(n.start) < t && Ul(n.end) > e);
 }
 function D1(s) {
   const e = String(s.entity_id), t = String(s.uid ?? ""), a = s.recurrence_id ? String(s.recurrence_id) : void 0, i = s.recurrence_range === "THISANDFUTURE" && !!a, o = s.event ?? {}, n = (c) => c && c.length > 10 ? { dateTime: new Date(c).toISOString() } : { date: c }, r = () => ({
@@ -22295,7 +22505,7 @@ for (const [s, e] of [
   const t = $o["home|"].children.find((a) => a.title === s);
   t && (t.thumbnail = e[0].picture);
 }
-const _n = "media_player.youtube_music", U1 = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], kl = 842303, ff = kl & -524289, K1 = 449471, Ni = (s, e = 0) => {
+const _n = "media_player.youtube_music", K1 = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], kl = 842303, ff = kl & -524289, U1 = 449471, Ni = (s, e = 0) => {
   const t = Ct[s % Ct.length];
   return {
     media_title: t.title,
@@ -22358,7 +22568,7 @@ const _n = "media_player.youtube_music", U1 = ["media_player.kitchen_speaker", "
     "playing",
     { friendly_name: "Bathroom", device_class: "speaker", supported_features: kl, volume_level: 0.18, is_volume_muted: !1, shuffle: !1, repeat: "all", group_members: bf, ...Ni(1, 74) }
   ],
-  "media_player.youtube_music": ["idle", { friendly_name: "YouTube Music", supported_features: K1, shuffle: !0, repeat: "all", remote_player_id: "media_player.kitchen_speaker" }]
+  "media_player.youtube_music": ["idle", { friendly_name: "YouTube Music", supported_features: U1, shuffle: !0, repeat: "all", remote_player_id: "media_player.kitchen_speaker" }]
 };
 function Z1(s) {
   if (s.entity_id !== _n) return;
@@ -22448,7 +22658,7 @@ function Q1(s, e, t, a, i) {
         break;
       }
       case "play_media": {
-        const p = J1(String(t.media_content_id ?? "")), m = c === _n ? String(h.remote_player_id ?? U1[0]) : c, g = String(p?.title ?? "Music"), f = g.lastIndexOf(" - "), _ = {
+        const p = J1(String(t.media_content_id ?? "")), m = c === _n ? String(h.remote_player_id ?? K1[0]) : c, g = String(p?.title ?? "Music"), f = g.lastIndexOf(" - "), _ = {
           ...Ni(Number(h.track ?? 0) + 1),
           media_title: f > 0 ? g.slice(0, f) : g,
           media_artist: f > 0 ? g.slice(f + 3) : "YouTube Music",
@@ -23287,7 +23497,7 @@ function zf(s, e) {
     return !a || Te(a, e);
   }) : s;
 }
-function Ut(s, e) {
+function Kt(s, e) {
   for (const t of s) t.hass = e;
 }
 const $d = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], z2 = (s) => `#${s.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, A2 = (s) => {
@@ -23822,7 +24032,7 @@ const jy = se`
   ["Neutral", 4e3],
   ["Daylight", 5500]
 ];
-function Uo(s) {
+function Ko(s) {
   const e = s / 100, t = e <= 66 ? 255 : 329.7 * (e - 60) ** -0.1332, a = e <= 66 ? 99.47 * Math.log(e) - 161.12 : 288.12 * (e - 60) ** -0.0755, i = e >= 66 ? 255 : e <= 19 ? 0 : 138.52 * Math.log(e - 10) - 305.04, o = (n) => Math.round(Math.max(0, Math.min(255, n)));
   return [o(t), o(a), o(i)];
 }
@@ -23851,7 +24061,7 @@ const Tc = class Tc extends tt {
   /** The light's colour now (for its glow and the bar's fill). */
   _rgb(e) {
     const t = e.attributes;
-    return Array.isArray(t.rgb_color) ? t.rgb_color : Array.isArray(t.hs_color) ? E2(Number(t.hs_color[0]), Number(t.hs_color[1])) : t.color_temp_kelvin ? Uo(Number(t.color_temp_kelvin)) : [255, 196, 120];
+    return Array.isArray(t.rgb_color) ? t.rgb_color : Array.isArray(t.hs_color) ? E2(Number(t.hs_color[0]), Number(t.hs_color[1])) : t.color_temp_kelvin ? Ko(Number(t.color_temp_kelvin)) : [255, 196, 120];
   }
   _value(e, t) {
     if (this._drag?.kind === t) return this._drag.f;
@@ -23940,14 +24150,14 @@ const Tc = class Tc extends tt {
             ${this._bar(
       "ct",
       p,
-      `linear-gradient(90deg, rgb(${Uo(d).join(",")}), rgb(${Uo((d + h) / 2).join(",")}), rgb(${Uo(h).join(",")}))`,
+      `linear-gradient(90deg, rgb(${Ko(d).join(",")}), rgb(${Ko((d + h) / 2).join(",")}), rgb(${Ko(h).join(",")}))`,
       `${Math.round(d + p * (h - d))} K`,
       "mdi:thermometer"
     )}
             <div class="chips">
               ${L2.filter(([, _]) => _ >= d && _ <= h).map(
       ([_, y]) => u`<button class="chip ${f !== void 0 && Math.abs(f - y) < 150 ? "on" : ""}" @click=${() => (H("light"), this.hass.callService("light", "turn_on", { entity_id: this.entity, color_temp_kelvin: y }))}>
-                    <i style="background:rgb(${Uo(y).join(",")})"></i>${w(_)}
+                    <i style="background:rgb(${Ko(y).join(",")})"></i>${w(_)}
                   </button>`
     )}
             </div>
@@ -24249,11 +24459,11 @@ function Lf(s) {
   }).filter(Boolean).join(", ");
 }
 const co = ["mobile", "tablet"];
-function Ki(s, e) {
+function Ui(s, e) {
   return !Array.isArray(s.visible_on) || s.visible_on.includes(e) || e === "tablet" && s.visible_on.includes("desktop");
 }
 function Iy(s, e, t) {
-  const a = co.filter((n) => n === e ? t : Ki(s, n));
+  const a = co.filter((n) => n === e ? t : Ui(s, n));
   if (!a.length) return s;
   const { visible_on: i, ...o } = s;
   return a.length === co.length ? o : { ...o, visible_on: a.includes("tablet") ? [...a, "desktop"] : a };
@@ -24388,7 +24598,7 @@ const tc = {
   "custom:glass-popup-header": "bubble-card",
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera"
-}, j2 = { "bubble-card": "Bubble Card", "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Uy = (s) => !tc[s] || !!customElements.get(tc[s]), Ky = (s) => Uy(s) ? void 0 : `${x("Requires")} ${j2[tc[s]] ?? tc[s]} (HACS) – ${x("install it first")}`, Rs = () => !!customElements.get("bubble-card"), Vy = "https://buymeacoffee.com/argii", Yy = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", Zy = [
+}, j2 = { "bubble-card": "Bubble Card", "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Ky = (s) => !tc[s] || !!customElements.get(tc[s]), Uy = (s) => Ky(s) ? void 0 : `${x("Requires")} ${j2[tc[s]] ?? tc[s]} (HACS) – ${x("install it first")}`, Rs = () => !!customElements.get("bubble-card"), Vy = "https://buymeacoffee.com/argii", Yy = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", Zy = [
   ["custom:glass-room-card", "Room", "mdi:sofa-outline", "Room icon or photo with device buttons"],
   ["custom:glass-panel", "Panel", "mdi:view-dashboard-outline", "Glass frame that holds other cards"],
   ["custom:glass-status-bar", "Status bar", "mdi:dots-horizontal-circle-outline", "Chips with values (temperature, power…)"],
@@ -24449,7 +24659,7 @@ function G2(s) {
   });
   return t(s), [...new Set(e)];
 }
-function U2(s, e, t) {
+function K2(s, e, t) {
   const a = (i) => {
     if (i.name && t.has(String(i.name))) {
       const o = String(i.name), n = o.endsWith("_color") ? o.replace(/_color$/, "_glass") : o;
@@ -24492,13 +24702,13 @@ function Jy(s, e) {
   });
   return e?.length && t.push(...u5(e)), { content: r, look: t, adv: o };
 }
-const K2 = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "fonts"]), V2 = /* @__PURE__ */ new Set(["control_glass", "control_tint", "button_size"]), Y2 = /* @__PURE__ */ new Set(["bar_glass", "bar_tint"]);
+const U2 = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "fonts"]), V2 = /* @__PURE__ */ new Set(["control_glass", "control_tint", "button_size"]), Y2 = /* @__PURE__ */ new Set(["bar_glass", "bar_tint"]);
 function Z2(s) {
   if (s.group) return s.group;
   const e = s.type === "grid" && Array.isArray(s.schema) ? s.schema[0] : s;
   if (e?.group) return e.group;
   const t = e?.name ?? "";
-  return K2.has(t) ? "Card" : V2.has(t) ? "Buttons" : Y2.has(t) ? "Bar" : "Colours";
+  return U2.has(t) ? "Card" : V2.has(t) ? "Buttons" : Y2.has(t) ? "Bar" : "Colours";
 }
 function Xy(s) {
   const e = /* @__PURE__ */ new Map([["Card", []]]);
@@ -24848,7 +25058,7 @@ const iw = {
   "period-bar": "Period buttons",
   "popup-header": "Header buttons"
 }, If = new Set(Object.keys(iw));
-function Ko(s) {
+function Uo(s) {
   const e = [], t = (a) => {
     !a || typeof a != "object" || (e.push(a), Array.isArray(a.cards) && a.cards.forEach(t), a.card && t(a.card));
   };
@@ -25258,7 +25468,7 @@ const Mc = class Mc extends tt {
                   <label class="device-on">
                     <input
                       type="checkbox"
-                      .checked=${Ki(y, S)}
+                      .checked=${Ui(y, S)}
                       @change=${(A) => o(i.map(($, k) => k === v ? Iy($, S, A.target.checked) : $))}
                     />${x(ai[S])}
                   </label>
@@ -25268,7 +25478,7 @@ const Mc = class Mc extends tt {
                     step="1"
                     placeholder=${x("Order")}
                     title=${x("Order among the cards next to it (lower first, empty = as listed)")}
-                    ?disabled=${!Ki(y, S)}
+                    ?disabled=${!Ui(y, S)}
                     .value=${Al(y, S)}
                     @change=${(A) => o(i.map(($, k) => k === v ? Fy($, S, A.target.value) : $))}
                   />
@@ -25322,13 +25532,13 @@ const Mc = class Mc extends tt {
             ${Zy.map(
       ([y, v, S, A]) => u`<button
                 class="pick"
-                ?disabled=${!Uy(y)}
+                ?disabled=${!Ky(y)}
                 @click=${() => {
         o([...i, Rp(y, this.hass)]), this._open = { ...this._open, [n]: i.length, [`pick:${e.name}`]: 0 };
       }}
               >
                 <ha-icon .icon=${S}></ha-icon>
-                <span><b>${x(v)}</b><small>${Ky(y) ?? x(A)}</small></span>
+                <span><b>${x(v)}</b><small>${Uy(y) ?? x(A)}</small></span>
               </button>`
     )}
             <button class="pick other" @click=${() => this._open = { ...this._open, [`pick:${e.name}`]: 0 }}>${x("Cancel")}</button>
@@ -25369,13 +25579,13 @@ const Mc = class Mc extends tt {
     const t = [];
     for (const a of ["tablet", "mobile"]) {
       const i = Mt(e, a) ?? {};
-      for (const n of ga) t.push(...Ko(i[n]));
-      for (const n of Object.values(i.areas ?? {})) t.push(...Ko(n));
-      t.push(...Ko(i.overlay));
+      for (const n of ga) t.push(...Uo(i[n]));
+      for (const n of Object.values(i.areas ?? {})) t.push(...Uo(n));
+      t.push(...Uo(i.overlay));
       const o = i.overlay_source;
       if (o?.dashboard && this.hass) {
         const n = JSON.stringify(o);
-        n in this._popupCards || (this._popupCards[n] = [], Om(this.hass, o).then((r) => (this._popupCards = { ...this._popupCards, [n]: Ko(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[n]);
+        n in this._popupCards || (this._popupCards[n] = [], Om(this.hass, o).then((r) => (this._popupCards = { ...this._popupCards, [n]: Uo(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[n]);
       }
     }
     return t;
@@ -25391,7 +25601,7 @@ const Mc = class Mc extends tt {
       ["Cards inside", "All glass cards in this panel. Empty = as set on the dashboard.", "tile_glass", "tile_tint"],
       ["Buttons, chips and people", "Inside this panel. Empty = as set on the dashboard.", "control_glass", "control_tint"],
       ["Room bars", "Rooms in this panel with a photo and a bar or a low strip. Empty = as set on the dashboard.", "bar_glass", "bar_tint", i]
-    ], n = a ? this._dashCards(t) : Ko(t.cards), r = (k) => String(k?.type ?? "").replace("custom:glass-", ""), l = {
+    ], n = a ? this._dashCards(t) : Uo(t.cards), r = (k) => String(k?.type ?? "").replace("custom:glass-", ""), l = {
       glass: !0,
       tile_glass: a ? n.some((k) => Ff(r(k))) : (t.cards ?? []).some((k) => String(k?.type ?? "").startsWith("custom:glass-")),
       control_glass: n.some((k) => If.has(r(k))),
@@ -25467,9 +25677,9 @@ const Mc = class Mc extends tt {
       </div>`;
     }
     return u`${o.filter(([, , k]) => a ? l[k] || t[k] !== void 0 : l[k] && (k === "glass" || k === "tile_glass" || t[k] !== void 0)).map(([k, z, T, M, C]) => {
-      const E = !a || T !== "glass" && T !== "bar_glass", D = t[M], O = a ? v?.[T] : void 0, N = !a && t[T] === void 0 ? d[T] : void 0, R = T === "control_glass", F = [N ? `${_(void 0, E, R)} – ${N ? x(g(!1, R).find((U) => U.value === N)?.label ?? N) : ""}` : _(t[T] ?? O, E, R), D?.color ? `${x("color")} ${D.strength ?? 30} %` : ""].filter(Boolean).join(" · "), G = (U) => ({ name: U, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), K = [{ name: T, selector: { select: { options: f(E, C, R) } } }, { name: M, tint: !0 }];
+      const E = !a || T !== "glass" && T !== "bar_glass", D = t[M], O = a ? v?.[T] : void 0, N = !a && t[T] === void 0 ? d[T] : void 0, R = T === "control_glass", F = [N ? `${_(void 0, E, R)} – ${N ? x(g(!1, R).find((K) => K.value === N)?.label ?? N) : ""}` : _(t[T] ?? O, E, R), D?.color ? `${x("color")} ${D.strength ?? 30} %` : ""].filter(Boolean).join(" · "), G = (K) => ({ name: K, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), U = [{ name: T, selector: { select: { options: f(E, C, R) } } }, { name: M, tint: !0 }];
       return u`<ha-expansion-panel outlined class="group" .header=${x(k)} .secondary=${F}>
-        ${Dp(x(k), K, t, (U) => this._emit(or(this._config, K, U)))}
+        ${Dp(x(k), U, t, (K) => this._emit(or(this._config, U, K)))}
         <div class="list-hint">${x(z)}</div>
         ${this._form(
         {
@@ -25481,14 +25691,14 @@ const Mc = class Mc extends tt {
           { name: "type", selector: { select: { mode: "dropdown", options: f(E, C, T === "control_glass") } } },
           { type: "grid", name: "", schema: [{ name: "color", selector: { color_rgb: {} } }, G("strength")] }
         ],
-        (U) => {
+        (K) => {
           const oe = { ...t };
-          U.type && U.type !== (O ?? (E ? "" : "liquid")) ? oe[T] = U.type : delete oe[T], oe[M] = Array.isArray(U.color) && Number(U.strength) > 0 ? { color: U.color, strength: Number(U.strength) } : void 0, oe[M] || delete oe[M], this._emit(oe);
+          K.type && K.type !== (O ?? (E ? "" : "liquid")) ? oe[T] = K.type : delete oe[T], oe[M] = Array.isArray(K.color) && Number(K.strength) > 0 ? { color: K.color, strength: Number(K.strength) } : void 0, oe[M] || delete oe[M], this._emit(oe);
         }
       )}
         ${D?.color ? u`<button class="link" @click=${() => {
-        const U = { ...t };
-        delete U[M], this._emit(U);
+        const K = { ...t };
+        delete K[M], this._emit(K);
       }}>${x("Remove color")}</button>` : b}
       </ha-expansion-panel>`;
     })}
@@ -26185,7 +26395,7 @@ const Mc = class Mc extends tt {
     if (!h?.length) {
       const f = Jy(r, this._shownParts()), { content: _, adv: y } = f, v = G2(f.look);
       v.join() !== this._lookKeys.join() && (this._lookKeys = v, queueMicrotask(() => this._shownParts()));
-      const S = this._probe?.drawn, A = S ? U2(f.look, S, new Set(v)) : f.look.filter((C) => !C.autoActive), $ = (C) => C.some((E) => E.name === "glass" || Array.isArray(E.schema) && $(E.schema)), k = this.spec.noGlass || $(A) ? A : [{ ...Le, group: "Card" }, ...A], z = u`
+      const S = this._probe?.drawn, A = S ? K2(f.look, S, new Set(v)) : f.look.filter((C) => !C.autoActive), $ = (C) => C.some((E) => E.name === "glass" || Array.isArray(E.schema) && $(E.schema)), k = this.spec.noGlass || $(A) ? A : [{ ...Le, group: "Card" }, ...A], z = u`
         ${d.map((C) => this._list(C))} ${(this.spec.cards ?? []).map((C) => this._cardList(C))}
         ${d.length || this.spec.cards?.length ? u`<div class="list-title settings-title">${x("Settings")}</div>` : b}
         ${e(_)} ${this._sizeForm()}
@@ -27405,7 +27615,7 @@ const m5 = [
     }
   }
 }, ee = (s) => ({ name: s, selector: { object: {} } });
-function Kt(s, e = ["tap_action", "hold_action", "double_tap_action"]) {
+function Ut(s, e = ["tap_action", "hold_action", "double_tap_action"]) {
   return e.filter((t) => s?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
 }
 const P = (...s) => ({ type: "grid", name: "", schema: s }), He = (s, e) => ({ type: "expandable", name: "", flatten: !0, title: s, schema: e }), L = (s, e) => ({
@@ -27425,7 +27635,7 @@ function nr(s) {
     group: l
   };
 }
-const qp = /* @__PURE__ */ new Set(["run", "pause", "delayedstart", "actionrequired", "aborting", "finished"]), g5 = /(^|_)(power|child_lock|lock|sabbath|light|sound|brightness|display|eco_as_default|cup_warmer)/, Uf = /(^|_)(selected_program|active_program|current_program|start_in|delayed_start|time_format|clock|language|water_hardness|cup_warmer|brightness|color|programs?)$/, f5 = ["extra_dry", "vario_speed", "intensive_zone", "hygiene", "half_load", "silence_on_demand", "brilliance_dry", "eco_dry", "zeolite_dry"], b5 = ["bean_amount", "coffee_temperature", "bean_container", "flow_rate", "coffee_milk_ratio", "hot_water_temperature"], _5 = ["fill_quantity"], y5 = ["bean_container_empty", "water_tank_empty", "drip_tray_full", "empty_milk_tank", "keep_milk_tank_cool", "descaling_in_20_cups", "descaling_in_15_cups", "descaling_in_10_cups", "descaling_in_5_cups", "device_should_be_descaled", "device_descaling_overdue", "device_descaling_blockage", "device_should_be_cleaned", "device_cleaning_overdue", "salt_nearly_empty", "rinse_aid_nearly_empty"], w5 = /(_empty|_full|tank_cool|descal|_cleaned|cleaning_overdue|calc_n_clean|nearly_empty)/, v5 = ["coffee_counter", "espresso_counter", "coffee_and_milk_counter", "milk_counter", "hot_water_counter"], k5 = /counter/, Kf = {
+const qp = /* @__PURE__ */ new Set(["run", "pause", "delayedstart", "actionrequired", "aborting", "finished"]), g5 = /(^|_)(power|child_lock|lock|sabbath|light|sound|brightness|display|eco_as_default|cup_warmer)/, Kf = /(^|_)(selected_program|active_program|current_program|start_in|delayed_start|time_format|clock|language|water_hardness|cup_warmer|brightness|color|programs?)$/, f5 = ["extra_dry", "vario_speed", "intensive_zone", "hygiene", "half_load", "silence_on_demand", "brilliance_dry", "eco_dry", "zeolite_dry"], b5 = ["bean_amount", "coffee_temperature", "bean_container", "flow_rate", "coffee_milk_ratio", "hot_water_temperature"], _5 = ["fill_quantity"], y5 = ["bean_container_empty", "water_tank_empty", "drip_tray_full", "empty_milk_tank", "keep_milk_tank_cool", "descaling_in_20_cups", "descaling_in_15_cups", "descaling_in_10_cups", "descaling_in_5_cups", "device_should_be_descaled", "device_descaling_overdue", "device_descaling_blockage", "device_should_be_cleaned", "device_cleaning_overdue", "salt_nearly_empty", "rinse_aid_nearly_empty"], w5 = /(_empty|_full|tank_cool|descal|_cleaned|cleaning_overdue|calc_n_clean|nearly_empty)/, v5 = ["coffee_counter", "espresso_counter", "coffee_and_milk_counter", "milk_counter", "hot_water_counter"], k5 = /counter/, Uf = {
   state: ["sensor", ["operation_state"]],
   progress: ["sensor", ["program_progress"]],
   finish: ["sensor", ["program_finish_time", "finish_time"]],
@@ -27442,7 +27652,7 @@ function rw(s, e) {
   const t = s?.entities, a = t ? Vf.get(t) ?? Vf.set(t, /* @__PURE__ */ new Map()).get(t) : void 0, i = a?.get(e);
   if (i && s?.states[i.selected]) return { ...i, kind: Yf(s, i) };
   const o = e.includes(".") ? e.split(".")[1].replace(/_(operation_state|program_progress|program_finish_time|door|selected_program|active_program|power)$/, "") : e, n = {}, r = n;
-  for (const [d, [h, p]] of Object.entries(Kf)) r[d] = `${h}.${o}_${p[0]}`;
+  for (const [d, [h, p]] of Object.entries(Uf)) r[d] = `${h}.${o}_${p[0]}`;
   n.options = f5.map((d) => `switch.${o}_${d}`), n.choices = b5.map((d) => `select.${o}_${d}`), n.amounts = _5.map((d) => `number.${o}_${d}`), n.alerts = y5.map((d) => `sensor.${o}_${d}`), n.counters = v5.map((d) => `sensor.${o}_${d}`);
   const l = e.includes(".") ? e : n.state, c = t?.[l]?.device_id;
   if (t && c) {
@@ -27450,8 +27660,8 @@ function rw(s, e) {
     n.options = [], n.choices = [], n.amounts = [], n.alerts = [], n.counters = [];
     for (const [h, p] of d) {
       const m = h.split(".")[0], g = p.translation_key ?? h.split(".")[1].slice(o.length + 1);
-      for (const [f, [_, y]] of Object.entries(Kf)) _ === m && y.some((v) => g === v || g.endsWith("_" + v)) && (r[f] = h);
-      m === "switch" && !g5.test(g) ? n.options.push(h) : m === "select" && !Uf.test(g) ? n.choices.push(h) : m === "number" && !Uf.test(g) ? n.amounts.push(h) : m === "sensor" && k5.test(g) ? n.counters.push(h) : m === "sensor" && w5.test(g) && n.alerts.push(h);
+      for (const [f, [_, y]] of Object.entries(Uf)) _ === m && y.some((v) => g === v || g.endsWith("_" + v)) && (r[f] = h);
+      m === "switch" && !g5.test(g) ? n.options.push(h) : m === "select" && !Kf.test(g) ? n.choices.push(h) : m === "number" && !Kf.test(g) ? n.amounts.push(h) : m === "sensor" && k5.test(g) ? n.counters.push(h) : m === "sensor" && w5.test(g) && n.alerts.push(h);
     }
   }
   return n.kind = Yf(s, n), a?.set(e, n), n;
@@ -27589,7 +27799,7 @@ const eb = {
   lastClean: ["sensor", ["last_cleaning_time"], "last_cleaning_time"],
   flush: ["button", ["start_backflush"], "start_backflush"]
 }, tb = /* @__PURE__ */ new WeakMap();
-function Um(s, e) {
+function Km(s, e) {
   const t = s?.entities, a = t ? tb.get(t) ?? tb.set(t, /* @__PURE__ */ new Map()).get(t) : void 0, i = a?.get(e);
   if (i) return i;
   const o = e.includes(".") ? e.split(".")[1] : e, n = { counters: [`sensor.${o}_total_coffees_made`, `sensor.${o}_total_flushes_made`] }, r = n;
@@ -27678,7 +27888,7 @@ const $5 = [
     machine: e ?? (a ? `sensor.${a}_washer_machine_state` : void 0),
     power: t ?? (a ? `binary_sensor.${a}_power` : void 0)
   };
-}, Km = (s) => /^sensor\..+_washer_job_state$/.test(s);
+}, Um = (s) => /^sensor\..+_washer_job_state$/.test(s);
 function yr(s, e) {
   const t = pw(e.entity, e.machine, e.power), a = s?.states[e.entity];
   if (!a) return "off";
@@ -27884,7 +28094,7 @@ function M5(s, e, t, a, i, o) {
 function rr(s, e) {
   const t = {}, a = (h, p) => (t[h] ??= []).push(p), i = Ws(s, e), o = i.home_connect ? [] : nc[e.kind ?? ""] ?? [];
   i.home_connect && a("programs", { name: w("Programs"), icon: "mdi:format-list-checks", home_connect: i.home_connect });
-  const n = i.la_marzocco ? Um(s, i.la_marzocco) : void 0, r = wr(s, e.entity), l = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
+  const n = i.la_marzocco ? Km(s, i.la_marzocco) : void 0, r = wr(s, e.entity), l = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
   for (const h of o) {
     let p = s ? M5(s, e, h, r, l, n) : "";
     p && s && !T5(s, p, h) && (p = ""), p && p !== e.entity && l.add(p), a(h.list, { entity: p, name: w(h.name), icon: h.icon, ...h.extra ?? {} }), c.add(h.name.toLowerCase()), p && c.add(p);
@@ -28214,13 +28424,13 @@ const Tw = [
 ];
 function Gw(s) {
   const e = {};
-  for (const [t, a, i] of Uw) {
+  for (const [t, a, i] of Kw) {
     const o = s.find((n) => n.startsWith(`${a}.`) && i.test(n.slice(a.length + 1)));
     o && (e[t] = o);
   }
   return e;
 }
-const Uw = [
+const Kw = [
   ["climate", "climate", /heating|_hk1|circuit/],
   ["water_heater", "water_heater", /./],
   ["compressor", "binary_sensor", /compressor$/],
@@ -28287,7 +28497,7 @@ const Uw = [
     const e = this._config, t = {}, a = this._hass?.entities;
     if (this._fromDevice = !!(e?.device && a), e?.device && a) {
       const i = Object.keys(a).filter((o) => a[o].device_id === e.device);
-      for (const [o, n, r] of Uw) {
+      for (const [o, n, r] of Kw) {
         if (t[o]) continue;
         const l = i.find((c) => c.startsWith(`${n}.`) && r.test(c.slice(n.length + 1)));
         l && (t[o] = l);
@@ -28432,16 +28642,16 @@ const Uw = [
               </button>`
     )}
           </div>
-        </div>` : b, K = (W, ae, de, Ce, Be, ot, qe, Oe = 1) => {
+        </div>` : b, U = (W, ae, de, Ce, Be, ot, qe, Oe = 1) => {
       const at = this._pending.get(W) ?? de;
       return u`<div class=${`set ${E.cls}`} style=${E.style}>
         <button aria-label="−" @click=${() => this._nudge(W, ae, de, -Ce, Be, ot, qe)}><ha-icon icon="mdi:minus"></ha-icon></button>
         <span class="sp ${this._pending.has(W) ? "pending" : ""}">${i(at, Oe)}</span>
         <button aria-label="+" @click=${() => this._nudge(W, ae, de, Ce, Be, ot, qe)}><ha-icon icon="mdi:plus"></ha-icon></button>
       </div>`;
-    }, U = this._st("dhw_mode"), oe = r && e.show_dhw_setpoint !== !1 ? u`<div class="row">
+    }, K = this._st("dhw_mode"), oe = r && e.show_dhw_setpoint !== !1 ? u`<div class="row">
           <span class="lbl"><ha-icon icon="mdi:water-boiler"></ha-icon>${w("Hot water")}</span>
-          ${K(
+          ${U(
       "dhw",
       o.water_heater,
       Number(r.attributes.temperature),
@@ -28451,11 +28661,11 @@ const Uw = [
       (W) => this._call("water_heater", "set_temperature", { entity_id: o.water_heater, temperature: W }),
       0
     )}
-        </div>` : b, xe = U || r && e.show_dhw_setpoint === !1 ? u`<div class="group">
+        </div>` : b, xe = K || r && e.show_dhw_setpoint === !1 ? u`<div class="group">
             <span class="gtitle">${w("Water heating")}</span>
             ${r && e.show_dhw_setpoint === !1 ? u`<div class="row">
                   <span class="lbl">${w("Temperature")}</span>
-                  ${K(
+                  ${U(
       "dhw",
       o.water_heater,
       Number(r.attributes.temperature),
@@ -28466,9 +28676,9 @@ const Uw = [
       0
     )}
                 </div>` : b}
-            ${U ? u`<div class=${`seg wide ${M.cls}`} style=${M.style}>
-                  ${U.attributes.options.map(
-      (W) => u`<button class="segb ${U.state === W ? `cur ${C.cls}` : ""}" style=${U.state === W ? C.style : ""} @click=${() => this._call("select", "select_option", { entity_id: o.dhw_mode, option: W })}>
+            ${K ? u`<div class=${`seg wide ${M.cls}`} style=${M.style}>
+                  ${K.attributes.options.map(
+      (W) => u`<button class="segb ${K.state === W ? `cur ${C.cls}` : ""}" style=${K.state === W ? C.style : ""} @click=${() => this._call("select", "select_option", { entity_id: o.dhw_mode, option: W })}>
                       ${a(O5[W], W)}
                     </button>`
     )}
@@ -28479,7 +28689,7 @@ const Uw = [
       const Be = Ce.attributes;
       return u`<div class="row">
         <span class="lbl">${ae}</span>
-        ${K(
+        ${U(
         W,
         o[W],
         this._num(W),
@@ -29059,7 +29269,7 @@ ge("glass-heat-pump", Gp, {
   name: "Glass – heat pump",
   description: "Heat pump: the heat flow like the energy card, heating mode, hot water and the heating curve."
 });
-function Kw(s, e, t) {
+function Uw(s, e, t) {
   if (e === "heat_pump") {
     const o = s.entities?.[t]?.device_id, n = Gw(wr(s, t));
     if (!n.dhw && !o) {
@@ -29113,8 +29323,8 @@ function Na(s, e) {
   if (a.entity) {
     if (a.kind === "coffee") return q5(a);
     if (a.kind === "dishwasher" || a.kind === "dryer" || a.kind === "oven") return rb(a);
-    if (a.kind === "washer" || !a.kind && Km(a.entity)) return rb({ ...a, kind: "washer" });
-    if (a.kind === "computer") return K5(a);
+    if (a.kind === "washer" || !a.kind && Um(a.entity)) return rb({ ...a, kind: "washer" });
+    if (a.kind === "computer") return U5(a);
     if (a.kind === "purifier") return Y5(a);
     if (a.kind === "speaker") return Z5(a);
     if (a.kind === "heat_pump" || a.kind === "aircon") return J5(s, a, a.kind);
@@ -29128,7 +29338,7 @@ function eg(s) {
   return e;
 }
 function W5(s, e) {
-  const t = Um(s, e.la_marzocco);
+  const t = Km(s, e.la_marzocco);
   return Vw(t, e, { type: "custom:glass-espresso-panel", la_marzocco: e.la_marzocco, ...e.shot_time ? { shot_time: e.shot_time } : {}, ...eg(e) });
 }
 function q5(s) {
@@ -29214,13 +29424,13 @@ function kr(s, e, t) {
   for (; i[0] && n < i.length && n < o.length - 1 && o[n] === i[n]; ) n++;
   return o.slice(n).join(" ");
 }
-const Yw = (s) => !!s && !["off", "standby", "unavailable", "unknown", "docked", "idle", "not_home", "closed"].includes(s.state), Up = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers", "footer"];
+const Yw = (s) => !!s && !["off", "standby", "unavailable", "unknown", "docked", "idle", "not_home", "closed"].includes(s.state), Kp = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers", "footer"];
 function H5(s) {
   const e = s;
   return e.type !== "custom:glass-device-panel" || e.card || Array.isArray(e.cards) && e.cards.length ? !0 : Object.entries(e).some(([t, a]) => t !== "type" && Array.isArray(a) && a.some((i) => typeof i == "string" || !!i.entity || !!i.action));
 }
 function ob(s, e) {
-  const t = Up.filter((i) => (e[i] ?? []).length);
+  const t = Kp.filter((i) => (e[i] ?? []).length);
   if (!t.length && !lc(e)) return ko(s, os(e, "panel_"));
   const a = { type: "custom:glass-device-panel", card: s };
   for (const i of t) a[i] = e[i];
@@ -29235,11 +29445,11 @@ function G5(s, e) {
   if (e.sidebar === "lists") {
     const i = { type: "custom:glass-device-panel" }, o = (e.programs ?? [])[0];
     o?.home_connect && (i.card = { type: "custom:glass-program-panel", home_connect: o.home_connect, ...eg(e) });
-    for (const n of Up) (e[n] ?? []).length && (i[n] = e[n]);
+    for (const n of Kp) (e[n] ?? []).length && (i[n] = e[n]);
     return i;
   }
   if (s.panel.type === "custom:glass-device-panel") return s.panel;
-  const t = Up.filter((i) => (e[i] ?? []).length);
+  const t = Kp.filter((i) => (e[i] ?? []).length);
   if (!t.length) return s.panel;
   const a = { type: "custom:glass-device-panel", card: s.panel };
   for (const i of t) a[i] = e[i];
@@ -29254,7 +29464,7 @@ function ps(s) {
   for (const d of Object.keys(c)) Array.isArray(c[d]) && !c[d].length && delete c[d];
   return c;
 }
-function U5(s, e) {
+function K5(s, e) {
   const t = s, a = { type: "custom:glass-appliance", kind: "washer", entity: s.entity };
   for (const n of ["name", "icon", "machine", "remaining", "progress", "power", "run_states", "pause_states", "done_states", "run_above", "stages"]) t[n] !== void 0 && (a[n] = t[n]);
   e && (a.completion = e);
@@ -29268,7 +29478,7 @@ const nb = {
   oven: { icon: "mdi:stove", run: "Baking" }
 };
 function rb(s) {
-  const e = s.kind ?? "dishwasher", t = nb[e] ?? nb.dishwasher, a = s.entity.split(".")[0], i = Ym(s), o = { entity: s.entity, machine: s.machine, power: s.power, run_states: s.run_states, pause_states: s.pause_states, done_states: s.done_states, run_above: s.run_above }, n = e === "washer" ? U5(s, i) : ps(s);
+  const e = s.kind ?? "dishwasher", t = nb[e] ?? nb.dishwasher, a = s.entity.split(".")[0], i = Ym(s), o = { entity: s.entity, machine: s.machine, power: s.power, run_states: s.run_states, pause_states: s.pause_states, done_states: s.done_states, run_above: s.run_above }, n = e === "washer" ? K5(s, i) : ps(s);
   return {
     entity: s.entity,
     icon: t.icon,
@@ -29297,7 +29507,7 @@ function rb(s) {
     }
   };
 }
-function K5(s) {
+function U5(s) {
   return {
     plain: !0,
     entity: s.entity,
@@ -29402,7 +29612,7 @@ function J5(s, e, t) {
     icon: t === "heat_pump" ? "mdi:heat-pump-outline" : "mdi:air-conditioner",
     effect: t === "aircon" ? "air" : "none",
     toggle: !0,
-    panel: s ? Kw(s, t, a) : { type: "custom:glass-device-panel" },
+    panel: s ? Uw(s, t, a) : { type: "custom:glass-device-panel" },
     watch: [a, i ?? "", ...e.alerts ?? []],
     view(o) {
       const n = o.states[a], r = n?.attributes ?? {}, l = !!n && !["off", "unavailable", "unknown"].includes(n.state), c = (v) => r[v] === void 0 || r[v] === null ? "" : o.formatEntityAttributeValue?.(n, v) ?? String(r[v]), d = n ? o.formatEntityState?.(n) ?? n.state : w("Unavailable"), h = l ? [c("hvac_action") || d, c(t === "heat_pump" ? "preset_mode" : "fan_mode")].filter(Boolean).join(" · ") : d, p = (v) => typeof v == "number" ? `${v.toLocaleString(Ee(), { maximumFractionDigits: 1 })}°` : "", m = i ? o.states[i] : void 0, g = m && Number.isFinite(Number(m.state)) ? `${w("Outside")} ${p(Number(m.state))}` : "", f = [p(r.current_temperature), l && typeof r.temperature == "number" ? `→ ${p(r.temperature)}` : ""].filter(Boolean).join(" "), _ = t === "heat_pump" ? g || f || d : f || d, y = vr(o, e.alerts);
@@ -29434,7 +29644,7 @@ const Mo = [
   ["start", "Left / top"],
   ["center", "Center"],
   ["end", "Right / bottom"]
-], Ke = (s) => s ? s.split(".")[1] : "", cb = [
+], Ue = (s) => s ? s.split(".")[1] : "", cb = [
   ["auto", "Automatic by width"],
   ["tablet", "Always tablet"],
   ["mobile", "Always mobile"]
@@ -29522,7 +29732,7 @@ const t$ = {
     {
       name: "lines",
       title: "Lines under the date",
-      label: (s) => s.text ?? Ke(s.entity) ?? "Line",
+      label: (s) => s.text ?? Ue(s.entity) ?? "Line",
       create: () => ({ entity: "", text: "{state}" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
@@ -29757,7 +29967,7 @@ const t$ = {
     {
       name: "items",
       title: "Chips",
-      label: (s) => s.text ?? Ke(s.entity) ?? (s.entities ? s.entities.map(Ke).join(" + ") : "Chip"),
+      label: (s) => s.text ?? Ue(s.entity) ?? (s.entities ? s.entities.map(Ue).join(" + ") : "Chip"),
       create: () => ({ entity: "" }),
       defaults: { hide_unavailable: !0, format: "state" },
       item: (s) => [
@@ -29808,7 +30018,7 @@ const t$ = {
           },
           ee("option_names")
         ]),
-        He("Actions", Kt(s)),
+        He("Actions", Ut(s)),
         He("Visibility and rules", [ee("visible"), ee("rules")])
       ]
     }
@@ -29841,7 +30051,7 @@ const t$ = {
     {
       name: "people",
       title: "People",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Osoba",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Osoba",
       create: () => ({ entity: "" }),
       item: (s) => [
         { name: "entity", selector: { entity: { filter: { domain: "person" } } } },
@@ -29852,11 +30062,11 @@ const t$ = {
         ),
         { name: "driving", selector: { entity: { filter: { domain: "binary_sensor" } } } },
         ee("zone_icons"),
-        He("Actions", Kt(s, ["tap_action", "hold_action"]))
+        He("Actions", Ut(s, ["tap_action", "hold_action"]))
       ]
     }
   ]
-}, h$ = ["image-full", "compact"], p$ = ["image-left", "image-right"], Kp = (s) => [
+}, h$ = ["image-full", "compact"], p$ = ["image-left", "image-right"], Up = (s) => [
   { name: "entity", selector: { entity: {} } },
   P({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
   P(j("active_color"), nw),
@@ -29869,7 +30079,7 @@ const t$ = {
   { name: "count", selector: { entity: { multiple: !0 } } },
   ee("visible"),
   ee("rules"),
-  He("Actions", Kt(s))
+  He("Actions", Ut(s))
 ], Yo = "Icon or photo with buttons", pb = "With a glass bar (name, status, buttons)", ub = [
   { group: Yo, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
   { group: Yo, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
@@ -30032,7 +30242,7 @@ const t$ = {
           { custom: "list", list: "info" }
         ]
       },
-      { custom: "section", key: "actions", title: "Actions", secondary: d ?? "", schema: Kt(s, ["tap_action", "hold_action", "double_tap_action"]) },
+      { custom: "section", key: "actions", title: "Actions", secondary: d ?? "", schema: Ut(s, ["tap_action", "hold_action", "double_tap_action"]) },
       {
         custom: "section",
         key: "advanced",
@@ -30070,21 +30280,21 @@ const t$ = {
     {
       name: "entities",
       title: "Entity buttons",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Entity",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Entity",
       create: () => ({ entity: "" }),
-      item: Kp
+      item: Up
     },
     {
       name: "contextual",
       title: "Contextual buttons",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Entity",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Entity",
       create: () => ({ entity: "" }),
-      item: Kp
+      item: Up
     },
     {
       name: "info",
       title: "Values",
-      label: (s) => s.name ?? Ke(s.entity) ?? s.text ?? "Value",
+      label: (s) => s.name ?? Ue(s.entity) ?? s.text ?? "Value",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
@@ -30265,7 +30475,7 @@ const g$ = {
         )
       ]
     },
-    { custom: "section", key: "actions", title: "Actions", schema: Kt(s, ["tap_action"]) },
+    { custom: "section", key: "actions", title: "Actions", schema: Ut(s, ["tap_action"]) },
     { custom: "section", key: "advanced", title: "Advanced", schema: [ee("styles")] }
   ]
 }, mb = (s) => {
@@ -30678,7 +30888,7 @@ const g$ = {
     {
       name: "entities",
       title: "Sensors (a tab each)",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Sensor",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Sensor",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
@@ -30708,7 +30918,7 @@ const g$ = {
             ["vertical", "Vertical: a column a day, the hours down (a phone)"]
           ]),
           label: "Week",
-          helper: "Set it for the phone alone under Phone / tablet settings"
+          helper: "For the phone alone: responsive.mobile in the card's YAML"
         },
         ...s.orientation === "vertical" ? [
           {
@@ -30851,7 +31061,7 @@ const g$ = {
   { name: "entity", selector: { entity: s ? { domain: s } : {} } },
   P({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   ...e
-], Ga = (s) => (e) => e.name || Ke(e.entity) || s, yt = [
+], Ga = (s) => (e) => e.name || Ue(e.entity) || s, yt = [
   { name: "pills", title: "Values", icon: "mdi:numeric", hint: "A reading in a pill", label: Ga("Value"), create: () => ({ entity: "" }), item: ys() },
   {
     name: "charts",
@@ -30930,10 +31140,10 @@ const g$ = {
   {
     name: "bar_buttons",
     title: "Buttons on the bar",
-    label: (s) => s.name ?? Ke(s.entity) ?? "Entity",
+    label: (s) => s.name ?? Ue(s.entity) ?? "Entity",
     create: () => ({ entity: "" }),
     // as a room card's buttons – without what only a room has (a washer's run, a count of lights, a label under it)
-    item: (s) => Kp(s).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
+    item: (s) => Up(s).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
   },
   {
     name: "presets",
@@ -30948,7 +31158,7 @@ const g$ = {
   {
     name: "scenes",
     title: "Scenes",
-    label: (s) => s.name || Ke(s.entity) || "Scene",
+    label: (s) => s.name || Ue(s.entity) || "Scene",
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", selector: { entity: { domain: "scene" } } },
@@ -31206,7 +31416,7 @@ const S$ = {
         !1,
         "Optional"
       ),
-      _("actions", "Actions", Kt(s)),
+      _("actions", "Actions", Ut(s)),
       // the parts' materials: in the card's Appearance (each part's group; the card's glass the editor adds)
       ...r ? q("Bar", P({ ...f("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...j("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
       ...r && (l || n) ? q(
@@ -31253,7 +31463,7 @@ const S$ = {
     {
       name: "calendars",
       title: "Calendars",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Calendar",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, j()]
     }
@@ -31376,7 +31586,7 @@ const S$ = {
     {
       name: "calendars",
       title: "Calendars",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Calendar",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, { name: "name", selector: { text: {} } }, j()]
     }
@@ -31604,7 +31814,7 @@ const S$ = {
     {
       name: "pollutants",
       title: "Pollutants (empty = automatic)",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Pollutant",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Pollutant",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
@@ -32068,7 +32278,7 @@ const S$ = {
           },
           { name: "confirm", label: "Ask first", helper: "The button turns into ✕ and ✓ for a few seconds", selector: { boolean: {} } }
         ),
-        ...Kt(s, ["tap_action"]),
+        ...Ut(s, ["tap_action"]),
         He("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, ee("active")])
       ]
     }
@@ -32106,7 +32316,7 @@ const S$ = {
     return n === void 0 ? t : { ...t, button: n };
   },
   form: (s, e) => {
-    const t = String(s.entity ?? ""), a = s.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), i = (I, F, G = "sensor") => ({ name: I, label: F, selector: { entity: { domain: G } } }), o = (I, F, G, K) => ({ name: I, label: F, helper: G, selector: { entity: { multiple: !0, ...K ? { domain: K } : {} } } }), n = e ? Ws(e, s) : { la_marzocco: s.la_marzocco, home_connect: s.home_connect }, r = !!n.la_marzocco || !!n.home_connect, l = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(a), c = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(a), d = (I, F, G) => ({ name: I, label: F, helper: G, selector: { ui_action: {} } }), h = {
+    const t = String(s.entity ?? ""), a = s.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), i = (I, F, G = "sensor") => ({ name: I, label: F, selector: { entity: { domain: G } } }), o = (I, F, G, U) => ({ name: I, label: F, helper: G, selector: { entity: { multiple: !0, ...U ? { domain: U } : {} } } }), n = e ? Ws(e, s) : { la_marzocco: s.la_marzocco, home_connect: s.home_connect }, r = !!n.la_marzocco || !!n.home_connect, l = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(a), c = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(a), d = (I, F, G) => ({ name: I, label: F, helper: G, selector: { ui_action: {} } }), h = {
       ...L("kind", [
         ["", "From the entity"],
         ["coffee", "Coffee machine"],
@@ -32225,7 +32435,7 @@ const S$ = {
         // its reading is a slot of its own (a computer's, a purifier's): not again in the tile's Status line
         __hasValue: a === "computer" || a === "purifier",
         __layout: [m, ...Zp(s, R), ...R ? [Yp] : []]
-      }, e), F = I.map((K) => K.key), G = (F.includes("buttons") ? F.indexOf("buttons") : F.indexOf("layout")) + 1;
+      }, e), F = I.map((U) => U.key), G = (F.includes("buttons") ? F.indexOf("buttons") : F.indexOf("layout")) + 1;
       return v ? [...I.slice(0, G), S, ...I.slice(G)] : I;
     }
     return [
@@ -32821,7 +33031,7 @@ const S$ = {
           ]
         }
       ],
-      ...i ? [{ custom: "section", key: "actions", title: "Actions", schema: Kt(s, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
+      ...i ? [{ custom: "section", key: "actions", title: "Actions", schema: Ut(s, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
       { custom: "section", key: "advanced", title: "Advanced", schema: [...i ? [va] : [], ee("styles")] }
     ];
   }
@@ -32831,7 +33041,7 @@ const S$ = {
     {
       name: "speaker_images",
       title: "Speaker photos",
-      label: (s) => s.name || Ke(s.entity) || w("Speaker"),
+      label: (s) => s.name || Ue(s.entity) || w("Speaker"),
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", label: "Speaker", selector: { entity: { domain: "media_player" } } },
@@ -32842,7 +33052,7 @@ const S$ = {
     {
       name: "tv_sources",
       title: "Soundbars",
-      label: (s) => s.speaker ? Ke(s.speaker) : w("The card's player"),
+      label: (s) => s.speaker ? Ue(s.speaker) : w("The card's player"),
       create: () => ({ sources: [] }),
       item: () => [
         { name: "speaker", label: "Soundbar", helper: "Empty: the card's player", selector: { entity: { domain: "media_player" } } },
@@ -32857,7 +33067,7 @@ const S$ = {
     {
       name: "sources",
       title: "Devices on the TV",
-      label: (s) => [Ke(s.entity) || w("Device"), s.input].filter(Boolean).join(" · "),
+      label: (s) => [Ue(s.entity) || w("Device"), s.input].filter(Boolean).join(" · "),
       create: () => ({ entity: "" }),
       item: (s, e) => [
         { name: "entity", label: "Device", helper: "An Apple TV, a PlayStation – or Plex, YouTube on it", selector: { entity: { domain: "media_player" } } },
@@ -33156,12 +33366,12 @@ const S$ = {
               custom: "list",
               list: "sources",
               at: ["tv_sources", r],
-              title: `${w("Devices on the TV")} – ${n.speaker ? Ke(n.speaker) : w("the card's player")}`
+              title: `${w("Devices on the TV")} – ${n.speaker ? Ue(n.speaker) : w("the card's player")}`
             }))
           ]
         }
       ] : [],
-      ...i ? [{ custom: "section", key: "actions", title: "Actions", schema: Kt(s, ["tap_action", "hold_action"]) }] : [],
+      ...i ? [{ custom: "section", key: "actions", title: "Actions", schema: Ut(s, ["tap_action", "hold_action"]) }] : [],
       {
         custom: "section",
         key: "advanced",
@@ -33223,7 +33433,7 @@ const S$ = {
       schema: [
         { custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." },
         // each light's own, then the card's
-        ...(s.lights ?? []).map((e, t) => ({ custom: "list", list: "scenes", at: ["lights", t], title: e.name ?? Ke(e.entity) ?? `${t + 1}` })),
+        ...(s.lights ?? []).map((e, t) => ({ custom: "list", list: "scenes", at: ["lights", t], title: e.name ?? Ue(e.entity) ?? `${t + 1}` })),
         { custom: "list", list: "scenes", title: "Under all the lights" }
       ]
     },
@@ -33295,7 +33505,7 @@ const S$ = {
     {
       name: "lights",
       title: "Lights",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Light",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Light",
       create: () => ({ entity: "" }),
       item: (s) => [
         { name: "entity", selector: { entity: { domain: ["light", "switch", "scene"] } } },
@@ -33310,14 +33520,14 @@ const S$ = {
           { name: "off_scene", label: "Scene that switches it off", helper: "With a scene as the entity: together they act as one switch", selector: { entity: { domain: "scene" } } },
           ee("levels"),
           ee("preset_options"),
-          ...Kt(s, ["hold_action"])
+          ...Ut(s, ["hold_action"])
         ])
       ]
     },
     {
       name: "scenes",
       title: "Scenes",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Scene",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Scene",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "scene" } } },
@@ -33571,14 +33781,14 @@ const F$ = {
   { name: w("Close"), value: 0 },
   { name: w("Half"), value: 50 },
   { name: w("Open"), value: 100 }
-], es = X, U$ = (s) => ({
+], es = X, K$ = (s) => ({
   custom: "section",
   key: "titles",
   title: "Title",
   schema: [
     P({ name: "title", label: "Title", helper: s, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
   ]
-}), K$ = {
+}), U$ = {
   name: "sheet_glass",
   selector: { select: { mode: "dropdown", options: [{ value: "", label: "Its own glass" }, ...Le.selector.select.options.filter((s) => s.value)] } }
 }, V$ = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", Y$ = {
@@ -33713,7 +33923,7 @@ const F$ = {
         ...q("Alarms", { ...j("days_color"), label: "Days it rings on" }),
         ...q("Switches", P({ ...L("switch_glass", [["", "Plain track"], ...X]), label: "Switch material when off" }, { ...j("switch_color"), label: "Switch colour when on" })),
         ...q("+ button", P({ ...L("add_glass", [["", "Default"], ...X]), label: "+ button material" }, { ...j("add_color"), label: "+ button colour" })),
-        ...q("Settings window", P({ ...K$, label: "Window material" }, { ...j("sheet_color"), label: "Window colour" })),
+        ...q("Settings window", P({ ...U$, label: "Window material" }, { ...j("sheet_color"), label: "Window colour" })),
         ...q("Settings window", P({ ...L("controls_glass", [["", "Default"], ...X]), label: "Controls' material" }, { ...j("controls_color"), label: "Controls' colour" }))
       ]
     },
@@ -33970,7 +34180,7 @@ const F$ = {
     {
       name: "cameras",
       title: "Cameras",
-      label: (s) => s.name ?? Ke(s.camera) ?? "Camera",
+      label: (s) => s.name ?? Ue(s.camera) ?? "Camera",
       create: () => ({ camera: "" }),
       item: () => [
         { name: "camera", label: "Camera", selector: { entity: { domain: "camera" } } },
@@ -34024,7 +34234,7 @@ const F$ = {
         )
       ]
     },
-    U$("Empty = the automation's name"),
+    K$("Empty = the automation's name"),
     { custom: "section", key: "advanced", title: "Advanced", schema: [ee("styles")] }
   ]
 }, a9 = {
@@ -34399,7 +34609,7 @@ const F$ = {
           helper: "A number on the button while important messages of this notifications sensor wait (sensor.glass_notifications)",
           selector: { entity: { filter: { domain: "sensor" } } }
         },
-        He("Actions", Kt(s, ["tap_action"]))
+        He("Actions", Ut(s, ["tap_action"]))
       ]
     }
   ]
@@ -34478,7 +34688,7 @@ const F$ = {
     {
       name: "items",
       title: "Devices",
-      label: (s) => s.name ?? Ke(s.entity) ?? "Device",
+      label: (s) => s.name ?? Ue(s.entity) ?? "Device",
       create: () => ({ entity: "" }),
       item: (s) => {
         const e = s.type ?? "entity", t = e === "mower" || e === "vacuum";
@@ -34499,7 +34709,7 @@ const F$ = {
           ...e === "washer" ? [{ name: "completion", helper: "Empty = found from the job state's name.", selector: { entity: {} } }] : [],
           ...t ? [P({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
           ...e === "entity" ? [He("When it counts as on and how it switches off", [ee("active"), ee("off_action")])] : [],
-          He("Actions", Kt(s, ["tap_action"]))
+          He("Actions", Ut(s, ["tap_action"]))
         ];
       }
     }
@@ -36559,16 +36769,16 @@ function A9(s, e) {
   const f = () => s.getBoundingClientRect().width / s.offsetWidth || 1, _ = () => {
     const I = s.querySelector(".pill"), F = uv(s);
     if (!I || !F.length) return;
-    const G = (l - s.getBoundingClientRect().left) / f() + s.scrollLeft, K = (pe) => pe.offsetLeft + pe.offsetWidth / 2;
-    g = F.reduce((pe, ne) => Math.abs(K(ne) - G) < Math.abs(K(pe) - G) ? ne : pe);
-    const U = g.offsetWidth, oe = F[F.length - 1], xe = Math.max(F[0].offsetLeft, Math.min(G - U / 2, oe.offsetLeft + oe.offsetWidth - U));
-    Object.assign(I.style, { left: `${xe}px`, top: `${g.offsetTop}px`, width: `${U}px`, height: `${g.offsetHeight}px` }), I.classList.add("show");
+    const G = (l - s.getBoundingClientRect().left) / f() + s.scrollLeft, U = (pe) => pe.offsetLeft + pe.offsetWidth / 2;
+    g = F.reduce((pe, ne) => Math.abs(U(ne) - G) < Math.abs(U(pe) - G) ? ne : pe);
+    const K = g.offsetWidth, oe = F[F.length - 1], xe = Math.max(F[0].offsetLeft, Math.min(G - K / 2, oe.offsetLeft + oe.offsetWidth - K));
+    Object.assign(I.style, { left: `${xe}px`, top: `${g.offsetTop}px`, width: `${K}px`, height: `${g.offsetHeight}px` }), I.classList.add("show");
     for (const pe of F) pe.classList.toggle("on", pe === g);
   }, y = () => {
     if (!(a !== "grab" || t === void 0)) {
       if (d && Nn(s)) {
-        const I = s.getBoundingClientRect(), F = $9 * f(), G = Math.min(1, Math.max(0, (I.left + F - l) / F)), K = Math.min(1, Math.max(0, (l - (I.right - F)) / F)), U = s.scrollLeft;
-        (G || K) && (s.scrollLeft += (K - G) * 9), s.scrollLeft !== U && _();
+        const I = s.getBoundingClientRect(), F = $9 * f(), G = Math.min(1, Math.max(0, (I.left + F - l) / F)), U = Math.min(1, Math.max(0, (l - (I.right - F)) / F)), K = s.scrollLeft;
+        (G || U) && (s.scrollLeft += (U - G) * 9), s.scrollLeft !== K && _();
       }
       m = requestAnimationFrame(y);
     }
@@ -36821,7 +37031,7 @@ const Gs = class Gs extends Q {
       const m = d[h], g = (D) => ({ left: `${D.offsetLeft}px`, top: `${D.offsetTop}px`, width: `${D.offsetWidth}px`, height: `${D.offsetHeight}px` }), f = this._config?.in_header && this._loan ? this._loan.items.map((D) => D.id).join(`
 `) : void 0;
       let _ = p;
-      if (f && p === void 0 && Ua && Ua.key === f && Ua.i !== h && Date.now() - Ua.t < 2500 && d[Ua.i] && (_ = Ua.i, l.style.transition = "none", Object.assign(l.style, g(d[_])), l.classList.add("show"), l.offsetWidth, l.style.transition = ""), f && (Ua = { key: f, i: h, t: Date.now() }), p = _, !l.classList.contains("show") || p === void 0 || p < 0 || Tt()) {
+      if (f && p === void 0 && Ka && Ka.key === f && Ka.i !== h && Date.now() - Ka.t < 2500 && d[Ka.i] && (_ = Ka.i, l.style.transition = "none", Object.assign(l.style, g(d[_])), l.classList.add("show"), l.offsetWidth, l.style.transition = ""), f && (Ka = { key: f, i: h, t: Date.now() }), p = _, !l.classList.contains("show") || p === void 0 || p < 0 || Tt()) {
         if (n.classList.contains("dividing") && p === void 0) return;
         Object.assign(l.style, g(m)), l.classList.add("show");
         return;
@@ -36976,7 +37186,7 @@ const Gs = class Gs extends Q {
   _handOff(e) {
     if (!this._config?.in_header) return;
     const t = e.current(), a = e.items.findIndex((i) => i.id === t);
-    a >= 0 && (Ua = { key: e.items.map((i) => i.id).join(`
+    a >= 0 && (Ka = { key: e.items.map((i) => i.id).join(`
 `), i: a, t: Date.now() });
   }
   _tap(e, t) {
@@ -37830,7 +38040,7 @@ ge("glass-dock", au, {
   description: "Navigation buttons on one liquid glass capsule at the bottom."
 });
 const T9 = 46, $b = 0.6;
-let Ua;
+let Ka;
 function M9(s) {
   const e = s.match(/[\d.]+/g)?.map(Number);
   if (!(!e || e.length < 3))
@@ -38262,7 +38472,7 @@ const xa = ["on"], N9 = {
   camera: ["streaming", "recording"]
 }, gv = { light: "yellow", binary_sensor: "red", lock: "red", alarm_control_panel: "red" };
 function su(s) {
-  if (!(s.washer === !1 || !s.washer && !Km(s.entity)))
+  if (!(s.washer === !1 || !s.washer && !Um(s.entity)))
     return { ...typeof s.washer == "object" ? s.washer : {}, entity: s.entity };
 }
 function Ma(s, e, t) {
@@ -38601,10 +38811,10 @@ const Hn = class Hn extends Q {
     if (t.layout === "image-full" || t.layout === "compact") {
       const N = { tap_action: t.tap_action, hold_action: t.hold_action, double_tap_action: t.double_tap_action }, R = _t(
         () => N,
-        (K) => Ae(this, e, N, K)
-      ), I = (K) => (U) => {
-        U.composedPath().some((oe) => oe.classList?.contains("btn")) || K(U);
-      }, F = t.entities ?? [], G = t.image_on !== void 0 ? Te(t.image_on, e) : t.image_color === "always" ? !0 : t.image_entities?.length ? t.image_entities.some((K) => Ma({ entity: K }, e.states[K], e)) : F.some((K) => Ma(K, e.states[K.entity], e));
+        (U) => Ae(this, e, N, U)
+      ), I = (U) => (K) => {
+        K.composedPath().some((oe) => oe.classList?.contains("btn")) || U(K);
+      }, F = t.entities ?? [], G = t.image_on !== void 0 ? Te(t.image_on, e) : t.image_color === "always" ? !0 : t.image_entities?.length ? t.image_entities.some((U) => Ma({ entity: U }, e.states[U], e)) : F.some((U) => Ma(U, e.states[U.entity], e));
       return this._renderTile(t, G, R, I);
     }
     const a = (t.entities ?? []).slice(0, t.max_entities ?? 6), i = t.columns ?? Math.max(1, Math.min(a.length, 4)), o = { tap_action: t.tap_action, hold_action: t.hold_action, double_tap_action: t.double_tap_action }, n = _t(
@@ -40107,7 +40317,7 @@ const Rb = {
   wind_gust_speed: "mdi:weather-windy-variant",
   sunrise: "mdi:weather-sunset-up",
   sunset: "mdi:weather-sunset-down"
-}, F9 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], Us = class Us extends Q {
+}, F9 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], Ks = class Ks extends Q {
   constructor() {
     super(), this._unsubs = [], this._monoRo = new ResizeObserver(() => this.hasUpdated && this._mono !== this._wasMono && this.requestUpdate()), new le(this, ".frame");
   }
@@ -40424,7 +40634,7 @@ const Rb = {
     </div>`;
   }
 };
-Us.sidebarCapable = !0, Us.parts = Dw, Us.properties = { ...Q.properties, _forecasts: { state: !0 }, _nowcast: { state: !0 } }, Us.styles = [
+Ks.sidebarCapable = !0, Ks.parts = Dw, Ks.properties = { ...Q.properties, _forecasts: { state: !0 }, _nowcast: { state: !0 } }, Ks.styles = [
   Q.styles,
   We,
   q9,
@@ -40932,12 +41142,12 @@ Us.sidebarCapable = !0, Us.parts = Dw, Us.properties = { ...Q.properties, _forec
       }
     `
 ];
-let nu = Us;
+let nu = Ks;
 ge("glass-clock-weather", nu, {
   name: "Glass – clock & weather",
   description: "Large clock, current weather with an animated icon and a forecast with temperature bars."
 });
-const Ob = /\{([a-z_]+\.[a-z0-9_]+)\}/g, Ks = class Ks extends Q {
+const Ob = /\{([a-z_]+\.[a-z0-9_]+)\}/g, Us = class Us extends Q {
   static getConfigElement() {
     return ke(y$);
   }
@@ -40987,7 +41197,7 @@ const Ob = /\{([a-z_]+\.[a-z0-9_]+)\}/g, Ks = class Ks extends Q {
     ></div>`;
   }
 };
-Ks.popupCapable = !1, Ks.wrapTile = !0, Ks.parts = Ww, Ks.styles = [
+Us.popupCapable = !1, Us.wrapTile = !0, Us.parts = Ww, Us.styles = [
   Q.styles,
   se`
       :host {
@@ -41051,7 +41261,7 @@ Ks.popupCapable = !1, Ks.wrapTile = !0, Ks.parts = Ww, Ks.styles = [
       }
     `
 ];
-let ru = Ks;
+let ru = Us;
 ge("glass-divider", ru, {
   name: "Glass – divider",
   description: "Rounded separator line between cards."
@@ -41506,7 +41716,7 @@ function ur(s, e, t = "short") {
   const a = new Intl.DateTimeFormat(ve(s), { weekday: t }).format(new Date(2024, 0, 1 + st.indexOf(e)));
   return a.charAt(0).toUpperCase() + a.slice(1);
 }
-function U9(s, e) {
+function K9(s, e) {
   return e ? uo(e, st) ? w("Every day") : uo(e, pr) ? w("Weekdays") : uo(e, ls) ? w("Weekends") : mo(s).filter((t) => e.has(t)).map((t) => ur(s, t)).join(", ") : w("Once");
 }
 function og(s) {
@@ -41523,7 +41733,7 @@ function $v(s, e) {
   return typeof i?.hour == "number" ? [i.hour, i.minute ?? 0] : void 0;
 }
 const Sv = (s) => !!s && s.size < 7 && ls.some((e) => s.has(e));
-function K9(s, e, t, a) {
+function U9(s, e, t, a) {
   if (!s) return;
   const i = /* @__PURE__ */ new Date(), o = Sv(t);
   let n;
@@ -42330,7 +42540,7 @@ const Vs = class Vs extends Q {
     const e = this._config, t = this._hass;
     if (!e || !t) return b;
     const a = !!t.user?.is_admin, i = Y9(t, e.skip_calendars, () => this.requestUpdate()), o = e.only_players?.length ? new Set(e.only_players) : void 0, n = (f) => !o || !!f.player && du(t, f).players.some((_) => o.has(_)), r = this._alarms().filter(n).map((f) => {
-      const _ = this._on(f), y = $v(t, f.entity), v = f.days ? vv(t.states[f.days]?.state) : new Set(st), S = !!i && (!f.skip_holidays || t.states[f.skip_holidays]?.state === "on"), A = K9(y, !0, v, S ? i : void 0);
+      const _ = this._on(f), y = $v(t, f.entity), v = f.days ? vv(t.states[f.days]?.state) : new Set(st), S = !!i && (!f.skip_holidays || t.states[f.skip_holidays]?.state === "on"), A = U9(y, !0, v, S ? i : void 0);
       return { a: f, on: _, t: y, days: v, next: _ ? A : void 0, date: A?.at, skipped: _ ? A?.skipped?.name : void 0, dayOff: _ ? A?.dayOff : void 0 };
     }), l = this._soonest(r), c = e.layout === "carousel" && r.length > 1, d = ce(Ht(e.add_glass, e.add_color, "flat"), e, "add"), h = ce(Ht(e.list_glass, e.list_color, "flat"), e, "list"), p = a ? u`<button class="add ${d?.cls ?? ""}" style=${d?.style ?? ""} title=${w("New alarm")} aria-label=${w("New alarm")} @click=${() => this._add()}>
           <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -42372,7 +42582,7 @@ const Vs = class Vs extends Q {
         ${l ? u`<div class="aname">${l}</div>` : b}
         <div class="clock"><span class="time">${r.time}</span>${r.ap ? u`<span class="ap">${r.ap}</span>` : b}</div>
         <div class="when">
-          ${n ? u`<span class="week" aria-label=${U9(t, n)}
+          ${n ? u`<span class="week" aria-label=${K9(t, n)}
                   >${mo(t).map((p) => u`<b class=${n.has(p) ? "lit" : ""} title=${ur(t, p, "long")}>${ur(t, p, "narrow")}</b>`)}</span
                 >` : u`<span class="date">${e.date ? new Intl.DateTimeFormat(h, { weekday: "short", day: "numeric", month: "numeric" }).format(e.date) : w("Once")}</span>`}
           ${e.skipped || e.dayOff ? u`<span class="skip" title=${e.skipped ? w("{name} skipped", { name: e.skipped }) : w("{name}: rings as on a weekend", { name: e.dayOff })}
@@ -42761,7 +42971,7 @@ function l4(s) {
   }
   return !1;
 }
-const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], Hb = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Gb = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, St = 44, Fd = 1, c4 = 2, Ub = 4, Hd = [
+const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], Hb = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Gb = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, St = 44, Fd = 1, c4 = 2, Kb = 4, Hd = [
   ["", "Doesn't repeat"],
   ["FREQ=DAILY", "Every day"],
   ["FREQ=WEEKLY", "Every week"],
@@ -42770,7 +42980,7 @@ const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
 ], d4 = 900 * 1e3, Et = (s) => {
   const [e, t, a] = s.split("-").map(Number);
   return new Date(e, t - 1, a);
-}, ra = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), it = (s, e) => new Date(s.getFullYear(), s.getMonth(), s.getDate() + e), ut = (s, e) => s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate(), Qo = (s) => ls.includes(st[(s.getDay() + 6) % 7]), vs = (s) => s.charAt(0).toUpperCase() + s.slice(1), wi = (s) => String(s).padStart(2, "0"), lt = (s) => `${s.getFullYear()}-${wi(s.getMonth() + 1)}-${wi(s.getDate())}`, Os = (s) => `${wi(s.getHours())}:${wi(s.getMinutes())}`, Ur = (s) => {
+}, ra = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), it = (s, e) => new Date(s.getFullYear(), s.getMonth(), s.getDate() + e), ut = (s, e) => s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate(), Qo = (s) => ls.includes(st[(s.getDay() + 6) % 7]), vs = (s) => s.charAt(0).toUpperCase() + s.slice(1), wi = (s) => String(s).padStart(2, "0"), lt = (s) => `${s.getFullYear()}-${wi(s.getMonth() + 1)}-${wi(s.getDate())}`, Os = (s) => `${wi(s.getHours())}:${wi(s.getMinutes())}`, Kr = (s) => {
   const e = -s.getTimezoneOffset();
   return `${lt(s)}T${Os(s)}:00${e < 0 ? "-" : "+"}${wi(Math.floor(Math.abs(e) / 60))}:${wi(Math.abs(e) % 60)}`;
 }, h4 = (s) => `glass:calendar/${String(s + 1).padStart(2, "0")}.webp`, oi = class oi extends Q {
@@ -43038,8 +43248,8 @@ const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     if (i <= a) return void (this._form = { ...e, error: w("It ends before it starts") });
     const o = {
       summary: e.title.trim(),
-      dtstart: e.allDay ? lt(a) : Ur(a),
-      dtend: e.allDay ? lt(i) : Ur(i)
+      dtstart: e.allDay ? lt(a) : Kr(a),
+      dtend: e.allDay ? lt(i) : Kr(i)
     };
     e.location.trim() && (o.location = e.location.trim()), e.description.trim() && (o.description = e.description.trim());
     const n = !!e.ev?.recurrenceId && e.scope === "one";
@@ -43115,7 +43325,7 @@ const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   }
   /* ---------- dragging: move an event, or stretch it from its corner ---------- */
   _canEdit(e) {
-    return !!e.uid && this._can(this._cals[e.cal]?.entity, Ub);
+    return !!e.uid && this._can(this._cals[e.cal]?.entity, Kb);
   }
   _dragDown(e, t, a) {
     if (a.pointerType === "mouse" && a.button !== 0 || !this._canEdit(e)) return;
@@ -43152,8 +43362,8 @@ const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     if (!i) return;
     const o = {
       summary: e.title,
-      dtstart: e.allDay ? lt(t) : Ur(t),
-      dtend: e.allDay ? lt(a) : Ur(a)
+      dtstart: e.allDay ? lt(t) : Kr(t),
+      dtend: e.allDay ? lt(a) : Kr(a)
     };
     e.location && (o.location = e.location), e.description && (o.description = e.description), e.rrule && !e.recurrenceId && (o.rrule = e.rrule), this._evs = (this._evs ?? []).map((n) => n.id === e.id ? { ...n, start: t, end: a } : n), this._detail?.id === e.id && (this._detail = this._evs.find((n) => n.id === e.id)), H("selection");
     try {
@@ -43456,7 +43666,7 @@ const Fb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   }
   /** the detail's Edit and Delete – where the calendar allows them; a delete asked again */
   _actions(e) {
-    const t = this._cals[e.cal].entity, a = !!e.uid && this._can(t, Ub), i = !!e.uid && this._can(t, c4);
+    const t = this._cals[e.cal].entity, a = !!e.uid && this._can(t, Kb), i = !!e.uid && this._can(t, c4);
     if (!a && !i) return b;
     const o = this._confirm;
     return o && i ? u`<div class="ask">
@@ -45056,10 +45266,10 @@ ge("glass-calendar-view", uu, {
   name: "Glass – full calendar",
   description: "A full-size calendar – month, week, day or agenda: add, edit and drag events. Opens from the Calendar card."
 });
-const Kb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], u4 = 900 * 1e3, Vb = (s) => {
+const Ub = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], u4 = 900 * 1e3, Vb = (s) => {
   const [e, t, a] = s.split("-").map(Number);
   return new Date(e, t - 1, a);
-}, m4 = (s) => `${s.getFullYear()}-${s.getMonth()}-${s.getDate()}`, Kr = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), Ys = class Ys extends Q {
+}, m4 = (s) => `${s.getFullYear()}-${s.getMonth()}-${s.getDate()}`, Ur = (s) => new Date(s.getFullYear(), s.getMonth(), s.getDate()), Ys = class Ys extends Q {
   constructor() {
     super(), this._sources = [], this._loading = !1, new le(this, ".cal");
   }
@@ -45078,7 +45288,7 @@ const Kb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     if (!t.length) throw new Error("`calendars` must list at least one calendar entity");
     return this._sources = t.map((a, i) => {
       const o = typeof a == "string" ? { entity: a } : a;
-      return { entity: o.entity, color: Z(o.color ?? Kb[i % Kb.length]) ?? "#fff" };
+      return { entity: o.entity, color: Z(o.color ?? Ub[i % Ub.length]) ?? "#fff" };
     }), this._events = void 0, this.isConnected && this._fetch(), e;
   }
   watchedEntities() {
@@ -45105,7 +45315,7 @@ const Kb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     const e = this._hass;
     if (!e?.callApi || !this._config || this._loading) return;
     this._loading = !0;
-    const t = Kr(/* @__PURE__ */ new Date()), a = new Date(t.getFullYear(), t.getMonth(), t.getDate() + Math.max(1, this._config.days ?? 5)), i = `start=${encodeURIComponent(t.toISOString())}&end=${encodeURIComponent(a.toISOString())}`;
+    const t = Ur(/* @__PURE__ */ new Date()), a = new Date(t.getFullYear(), t.getMonth(), t.getDate() + Math.max(1, this._config.days ?? 5)), i = `start=${encodeURIComponent(t.toISOString())}&end=${encodeURIComponent(a.toISOString())}`;
     try {
       const o = await Promise.all(
         this._sources.map(async (r) => (await e.callApi("GET", `calendars/${r.entity}?${i}`).catch(() => [])).map((c) => {
@@ -45128,7 +45338,7 @@ const Kb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     }
   }
   _dayLabel(e, t) {
-    const a = Kr(/* @__PURE__ */ new Date()), i = Math.round((Kr(e).getTime() - a.getTime()) / 864e5);
+    const a = Ur(/* @__PURE__ */ new Date()), i = Math.round((Ur(e).getTime() - a.getTime()) / 864e5);
     if (i <= 0 || i === 1) {
       const r = new Intl.RelativeTimeFormat(t, { numeric: "auto" }).format(Math.max(0, i), "day");
       return r.charAt(0).toUpperCase() + r.slice(1);
@@ -45149,7 +45359,7 @@ const Kb = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     if (!this._config || !this._hass) return b;
     const e = this._config, t = this._hass, a = ve(t), i = nt(t), o = (this._events ?? []).slice(0, e.max_events ?? 6);
     if (this._events && !o.length && e.hide_empty) return b;
-    const n = (this._events?.length ?? 0) - o.length, r = Kr(/* @__PURE__ */ new Date()), l = /* @__PURE__ */ new Map();
+    const n = (this._events?.length ?? 0) - o.length, r = Ur(/* @__PURE__ */ new Date()), l = /* @__PURE__ */ new Map();
     for (const h of o) {
       const p = h.start < r ? r : h.start, m = m4(p);
       l.has(m) || l.set(m, { label: this._dayLabel(p, a), events: [] }), l.get(m).events.push(h);
@@ -45346,15 +45556,15 @@ function f4(s) {
   return e;
 }
 const ks = 600, b4 = (s) => Array.from({ length: s }, () => !0), _4 = 600 * 1e3, y4 = 6378137, tn = 2 * Math.PI * y4;
-let an, Ud;
+let an, Kd;
 function w4() {
-  return an && Date.now() - an.at < 300 * 1e3 ? Promise.resolve(an) : (Ud ??= fetch("https://api.rainviewer.com/public/weather-maps.json").then((s) => s.json()).then((s) => an = { at: Date.now(), host: s.host, frames: (s.radar?.past ?? []).map((e) => ({ time: e.time, path: e.path })) }).catch(() => an).finally(() => Ud = void 0), Ud);
+  return an && Date.now() - an.at < 300 * 1e3 ? Promise.resolve(an) : (Kd ??= fetch("https://api.rainviewer.com/public/weather-maps.json").then((s) => s.json()).then((s) => an = { at: Date.now(), host: s.host, frames: (s.radar?.past ?? []).map((e) => ({ time: e.time, path: e.path })) }).catch(() => an).finally(() => Kd = void 0), Kd);
 }
 function v4(s, e, t) {
   const a = 256 * 2 ** t, i = Math.sin(Math.max(-85, Math.min(85, s)) * Math.PI / 180);
   return { x: (e + 180) / 360 * a, y: (0.5 - Math.log((1 + i) / (1 - i)) / (4 * Math.PI)) * a, size: a };
 }
-function Kd(s, e, t, a, i, o, n) {
+function Ud(s, e, t, a, i, o, n) {
   const r = 2 ** (t - a), l = 2 ** a, c = s / r - i / 2 / r, d = e / r - o / 2 / r, h = [];
   for (let p = Math.floor(d / 256); p <= Math.floor((d + o / r) / 256); p++)
     if (!(p < 0 || p >= l))
@@ -45651,21 +45861,21 @@ const Gn = class Gn extends Q {
     this._ready = b4(this._frames.length);
     const g = Ra(e, this);
     this.toggleAttribute("light", !g && this._style !== "satellite");
-    const f = Math.min(i, 7), _ = Number(a.radar_color ?? 2) || 0, y = (F) => (G, K, U) => `https://server.arcgisonline.com/ArcGIS/rest/services/${F}/MapServer/tile/${U}/${K}/${G}`, v = (F) => (G, K, U) => `https://basemaps.cartocdn.com/${F}/${U}/${G}/${K}.png`, S = a.map_provider ?? "esri", A = S === "carto" ? v(g ? "dark_nolabels" : "light_nolabels") : S === "osm" ? (F, G, K) => `https://tile.openstreetmap.org/${K}/${F}/${G}.png` : y(g ? "Canvas/World_Dark_Gray_Base" : "Canvas/World_Light_Gray_Base"), $ = h ? y("Reference/World_Boundaries_and_Places") : S === "carto" ? v(g ? "dark_only_labels" : "light_only_labels") : S === "osm" ? void 0 : y(g ? "Canvas/World_Dark_Gray_Reference" : "Canvas/World_Light_Gray_Reference"), k = Gd(a.controls_glass, a.controls_color, "liquid"), z = Gd(a.play_glass, a.play_color, "liquid"), T = Gd(a.tab_glass, a.tab_color, "liquid"), M = (F, G) => F.map(
-      (K) => u`<img class=${G} crossorigin="anonymous" src=${K.url} style="left:${K.left}px;top:${K.top}px;width:${K.size}px;height:${K.size}px" alt="" draggable="false" @load=${this._composeSoon} />`
+    const f = Math.min(i, 7), _ = Number(a.radar_color ?? 2) || 0, y = (F) => (G, U, K) => `https://server.arcgisonline.com/ArcGIS/rest/services/${F}/MapServer/tile/${K}/${U}/${G}`, v = (F) => (G, U, K) => `https://basemaps.cartocdn.com/${F}/${K}/${G}/${U}.png`, S = a.map_provider ?? "esri", A = S === "carto" ? v(g ? "dark_nolabels" : "light_nolabels") : S === "osm" ? (F, G, U) => `https://tile.openstreetmap.org/${U}/${F}/${G}.png` : y(g ? "Canvas/World_Dark_Gray_Base" : "Canvas/World_Light_Gray_Base"), $ = h ? y("Reference/World_Boundaries_and_Places") : S === "carto" ? v(g ? "dark_only_labels" : "light_only_labels") : S === "osm" ? void 0 : y(g ? "Canvas/World_Dark_Gray_Reference" : "Canvas/World_Light_Gray_Reference"), k = Gd(a.controls_glass, a.controls_color, "liquid"), z = Gd(a.play_glass, a.play_color, "liquid"), T = Gd(a.tab_glass, a.tab_color, "liquid"), M = (F, G) => F.map(
+      (U) => u`<img class=${G} crossorigin="anonymous" src=${U.url} style="left:${U.left}px;top:${U.top}px;width:${U.size}px;height:${U.size}px" alt="" draggable="false" @load=${this._composeSoon} />`
     ), C = this._frames, E = C[this._idx], D = nt(e), O = (F) => new Intl.DateTimeFormat(t, { hour: "numeric", minute: "2-digit", hour12: D }).format(new Date(F * 1e3)), N = E ? Math.round((Date.now() / 1e3 - E.time) / 60) : 0, R = Math.max(1, Math.round(-N / 60)), I = E?.fc ? w("forecast in {n} h", { n: R }) : N < 5 ? w("now") : w("{n} min ago", { n: N });
     return u`<canvas class="glass-src" aria-hidden="true"></canvas>
       <div class="pan">
-      ${h && !p ? b : u`<div class="base ${S}">${M(Kd(l.x, l.y, i, i, c, d, A), "t")}</div>`}
+      ${h && !p ? b : u`<div class="base ${S}">${M(Ud(l.x, l.y, i, i, c, d, A), "t")}</div>`}
       ${C.map(
       (F, G) => u`<div class="frame-layer ${G === this._idx ? "on" : G === this._prev ? "prev" : ""}">
           ${h ? p ? (() => {
-        const K = this._cloudsSrc(this._satUrl(F.time, l.x, l.y, l.size).replace("format=image/jpeg", "format=image/png"), !g);
-        return this._ready[G] = !!K, K ? u`<img class="sat clouds" src=${K} alt="" draggable="false" />` : b;
+        const U = this._cloudsSrc(this._satUrl(F.time, l.x, l.y, l.size).replace("format=image/jpeg", "format=image/png"), !g);
+        return this._ready[G] = !!U, U ? u`<img class="sat clouds" src=${U} alt="" draggable="false" />` : b;
       })() : u`<img class="sat" src=${this._satUrl(F.time, l.x, l.y, l.size)} alt="" draggable="false" />` : b}
           ${F.fc ? (() => {
-        const K = `https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:3857&format=image/png&transparent=true&layers=dwd:Icon-eu_reg00625_fd_sl_TOTPREC01H${this._box(l.x, l.y, l.size)}&time=${new Date(F.time * 1e3).toISOString().slice(0, 13)}:00:00Z`, U = this._forecastSrc(K);
-        return this._ready[G] = !!U, U ? u`<img class="sat" src=${U} alt="" draggable="false" />` : b;
+        const U = `https://maps.dwd.de/geoserver/dwd/wms?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:3857&format=image/png&transparent=true&layers=dwd:Icon-eu_reg00625_fd_sl_TOTPREC01H${this._box(l.x, l.y, l.size)}&time=${new Date(F.time * 1e3).toISOString().slice(0, 13)}:00:00Z`, K = this._forecastSrc(U);
+        return this._ready[G] = !!K, K ? u`<img class="sat" src=${K} alt="" draggable="false" />` : b;
       })() : b}
           ${F.dwd ? u`<img
                 class="sat dwd"
@@ -45676,7 +45886,7 @@ const Gn = class Gn extends Q {
               />` : b}
           ${a.radar !== !1 && F.path ? u`<div class="radar" style="opacity:${a.radar_opacity ?? 0.85}">
                 ${M(
-        Kd(l.x, l.y, i, f, c, d, (K, U, oe) => `${this._host}${F.path}/256/${oe}/${K}/${U}/${_}/1_1.png`),
+        Ud(l.x, l.y, i, f, c, d, (U, K, oe) => `${this._host}${F.path}/256/${oe}/${U}/${K}/${_}/1_1.png`),
         "t"
       )}
               </div>` : b}
@@ -45686,7 +45896,7 @@ const Gn = class Gn extends Q {
       const F = `url("https://view.eumetsat.int/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&styles=&crs=EPSG:3857&format=image/png&transparent=true&layers=osmgray:ne_10m_admin_0_boundary_lines_land${this._box(l.x, l.y, l.size)}")`;
       return u`<div class="borders" style="-webkit-mask-image:${F};mask-image:${F}"></div>`;
     })()}
-      ${a.labels === !1 || !$ ? b : u`<div class="labels">${M(Kd(l.x, l.y, i, Math.min(i, 13), c, d, $), "t")}</div>`}
+      ${a.labels === !1 || !$ ? b : u`<div class="labels">${M(Ud(l.x, l.y, i, Math.min(i, 13), c, d, $), "t")}</div>`}
       ${a.marker === !1 ? b : u`<i class="marker" style="${uc(a.marker_color) ? `--mk:${Z(a.marker_color)};` : ""}left:${c / 2 + (o.x - n.x) * r}px;top:${d / 2 + (o.y - n.y) * r}px"></i>`}
       </div>
       <div class="zoom ${k.cls}" style=${k.style} @click=${(F) => F.stopPropagation()}>
@@ -45699,7 +45909,7 @@ const Gn = class Gn extends Q {
               <ha-icon icon=${this._playing ? "mdi:pause" : "mdi:play"}></ha-icon>
             </button>
             <div class="track">
-              ${C.map((F, G) => u`<span class="tick ${G <= this._idx ? "past" : ""} ${F.fc ? "fc" : ""}" @click=${(K) => this._seek(G, K)}></span>`)}
+              ${C.map((F, G) => u`<span class="tick ${G <= this._idx ? "past" : ""} ${F.fc ? "fc" : ""}" @click=${(U) => this._seek(G, U)}></span>`)}
             </div>
             <span class="time">${E ? O(E.time) : ""} · ${I}</span>
           </div>
@@ -47817,7 +48027,7 @@ function G4(s) {
 function Jd(s) {
   return [...bi].filter((e) => e.owner.isConnected && lg(e.owner, s));
 }
-function U4(s) {
+function K4(s) {
   for (const e of [...bi]) e.owner === s.owner && bi.delete(e);
   return bi.add(s), qv(s.owner), Wv(s.owner);
 }
@@ -47831,7 +48041,7 @@ function Qb(s) {
 function qv(s) {
   for (const e of gr) e.isConnected && lg(e, s) && e.requestUpdate();
 }
-function K4() {
+function U4() {
   return rs.map(
     (s, e) => Array.from({ length: Ye }, (t, a) => {
       const i = a / 2, o = e >= 5;
@@ -47988,7 +48198,7 @@ const Y4 = 10, Z4 = 6, Zr = (s, e) => `${new Intl.NumberFormat(e, { maximumFract
     t && a && (t.style.setProperty("--kx", `${a.offsetLeft}px`), t.style.setProperty("--kw", `${a.offsetWidth}px`)), this._placeBar(), this._todayInView(), this._watchHours(), this._measureSlots();
     const i = !!this._config && this._config.controls_in_header !== !1;
     i || Qb(this);
-    const o = i ? U4({ owner: this, items: () => this._controls() }) : !1;
+    const o = i ? K4({ owner: this, items: () => this._controls() }) : !1;
     o !== this._lentTo ? (this._lentTo = o, this.requestUpdate()) : o && qv(this), this._live || requestAnimationFrame(() => this._paintUnder());
   }
   /** The picked block's bar: under it (above it in the week's lower half), kept inside the card. */
@@ -48250,7 +48460,7 @@ const Y4 = 10, Z4 = 6, Zr = (s, e) => `${new Intl.NumberFormat(e, { maximumFract
       e.busy = !0, this.requestUpdate();
       try {
         if (e.create) {
-          const a = this._item, i = a ? this._weeks[a.id].map((r) => [...r]) : K4(), o = a ? this._modes[a.id] : this._baseModes, n = await B1(t, { name: e.name.trim() || w("Schedule"), targets: e.targets, week: i, modes: o });
+          const a = this._item, i = a ? this._weeks[a.id].map((r) => [...r]) : U4(), o = a ? this._modes[a.id] : this._baseModes, n = await B1(t, { name: e.name.trim() || w("Schedule"), targets: e.targets, week: i, modes: o });
           this._known = "", await this._load(), this._sel = Math.max(0, this._items.findIndex((r) => r.id === n.id));
         } else if (this._item) {
           let a = this._item;
@@ -49485,7 +49695,7 @@ function t0(s, e, t = 0, a = 0, i, o = 0, n = 0) {
   }
   return { cx: p, cy: m, R: c, band: g, a0: f, a1: _, ak: v, per: y };
 }
-const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Number(s) : 0, Ka = (s, e, t = s.R) => [s.cx + t * Math.cos(fc(e)), s.cy + t * Math.sin(fc(e))], Ci = {
+const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Number(s) : 0, Ua = (s, e, t = s.R) => [s.cx + t * Math.cos(fc(e)), s.cy + t * Math.sin(fc(e))], Ci = {
   cool: { icon: "mdi:snowflake", label: "Cooling", color: "#2e9bd6" },
   heat: { icon: "mdi:thermometer", label: "Heating", color: "#ff8a3d" },
   heat_cool: { icon: "mdi:sun-snowflake-variant", label: "Heat / cool", color: "#7e6bd9" },
@@ -49616,14 +49826,14 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
       this._numM = { from: R, to: R, t0: 0, fromW: y, toW: y, boxW: O, sig: v, dir: 1, text: t, moving: new Uint8Array(R.w), changed: /* @__PURE__ */ new Set(), melt: !1, ms: Re.MORPH_MS, now: A }, F && (F.style.transform = N - y > 0.5 ? `translateX(${(y - Math.ceil(N)).toFixed(2)}px)` : ""), wl(e, _l(R, `${t}|${R.w}x${R.h}|${v}`)), this._numGlass.refresh();
       return;
     }
-    const G = (W) => parseFloat(W.replace(",", ".").replace("−", "-")), K = G(t) < G(S.text) ? -1 : 1, U = new Set(M < 1 ? S.changed : []), oe = [...S.text], xe = [...t];
-    for (let W = 0; W < Math.max(oe.length, xe.length); W++) oe[W] !== xe[W] && U.add(W);
+    const G = (W) => parseFloat(W.replace(",", ".").replace("−", "-")), U = G(t) < G(S.text) ? -1 : 1, K = new Set(M < 1 ? S.changed : []), oe = [...S.text], xe = [...t];
+    for (let W = 0; W < Math.max(oe.length, xe.length); W++) oe[W] !== xe[W] && K.add(W);
     const pe = new Uint8Array(R.w), ne = (W) => (g.padX + (W ? Es(xe.slice(0, W).join(""), g) : 0)) * R.scale;
-    for (const W of U) {
+    for (const W of K) {
       const ae = W >= xe.length ? ne(xe.length) : ne(W), de = W >= xe.length - 1 ? R.w : ne(W + 1);
       for (let Ce = Math.max(0, Math.floor(ae)); Ce < Math.min(R.w, Math.ceil(de)); Ce++) pe[Ce] = 1;
     }
-    const J = { from: I, to: R, t0: performance.now(), fromW: C, toW: y, boxW: Math.ceil(N), patW: O, sig: v, dir: K, text: t, moving: pe, changed: U, melt: T, ms: T ? Re.MELT_MS : Re.MORPH_MS, now: A };
+    const J = { from: I, to: R, t0: performance.now(), fromW: C, toW: y, boxW: Math.ceil(N), patW: O, sig: v, dir: U, text: t, moving: pe, changed: K, melt: T, ms: T ? Re.MELT_MS : Re.MORPH_MS, now: A };
     this._numM = J;
     let $e = 0;
     const Ve = () => {
@@ -49721,7 +49931,7 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
       for (const $ of _.ticks) {
         const k = $.a + _.rot;
         if (k < y.a0 - 6 || k > y.a1 + 6) continue;
-        const [z, T] = Ka(y, k, y.R - $.len), [M, C] = Ka(y, k, y.R + $.len);
+        const [z, T] = Ua(y, k, y.R - $.len), [M, C] = Ua(y, k, y.R + $.len);
         m.strokeStyle = A($.ink), m.globalAlpha = (a ? 0.45 : 1) * $.o, m.lineWidth = $.wide, m.beginPath(), m.moveTo(z, T), m.lineTo(M, C), m.stroke();
       }
       m.restore();
@@ -50081,7 +50291,7 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
         @click=${() => this._arrow(pe, m, p)}
       >
         <ha-icon .icon=${pe > 0 ? e.up_icon ?? "mdi:chevron-up" : e.down_icon ?? "mdi:chevron-down"}></ha-icon>
-      </button>`, K = this._swapToSet ? "to-set" : "to-now", U = this._unitText(String(t.config?.unit_system?.temperature ?? "°C")), oe = (pe) => U ? u`<span class=${pe}>${U}</span>` : b, xe = li && (e.number_glass === "liquid-gl" || e.number_glass === "dark-liquid-gl");
+      </button>`, U = this._swapToSet ? "to-set" : "to-now", K = this._unitText(String(t.config?.unit_system?.temperature ?? "°C")), oe = (pe) => K ? u`<span class=${pe}>${K}</span>` : b, xe = li && (e.number_glass === "liquid-gl" || e.number_glass === "dark-liquid-gl");
     return O !== void 0 && (this._shownSp = f, this._fromSp = void 0), u`<div
       class="frame surface dialcard stepper ${e.glow === !1 ? "noglow" : ""} ${e.show_toggle === !1 || this._noSwitch ? "no-toggle" : ""} ${d ? "off" : ""} ${g ? "setting" : ""} ${z ? "working" : ""} ${this._numAt() ? "num-at" : ""}"
       style="--mode:${T};--glow:${T};${this._numAt()}"
@@ -50101,10 +50311,10 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
                 >${O !== void 0 && _ !== void 0 && Number.isFinite(_) && !d ? Re._count(Math.max(n, _ - 5), _, O, f, o, 1, 0) : f}</span
               >${oe("deg wait")}</span
             >` : b}
-        ${xe ? b : this._swapOld !== void 0 ? qt(`o${this._swapKey}`, u`<span class="sbig sout ${K}" style=${this._numStyle()} aria-hidden="true">${this._swapOld}${oe("deg")}</span>`) : b}
+        ${xe ? b : this._swapOld !== void 0 ? qt(`o${this._swapKey}`, u`<span class="sbig sout ${U}" style=${this._numStyle()} aria-hidden="true">${this._swapOld}${oe("deg")}</span>`) : b}
         ${xe ? b : qt(
       `n${this._swapKey}`,
-      u`<span class="sbig ${this._swapOld !== void 0 ? `sin ${K}` : ""}" style=${this._numStyle()}
+      u`<span class="sbig ${this._swapOld !== void 0 ? `sin ${U}` : ""}" style=${this._numStyle()}
             >${O !== void 0 && _ !== void 0 && Number.isFinite(_) && !d ? u`<span class="scount">${Re._count(Math.max(n, _ - 5), _, O, f, o, 1, 0)}</span>` : (g ? e.animate_set === "none" : e.animate_now === "none") ? f : this._roll(f, _)}${oe("deg")}</span
           >`
     )}
@@ -50122,13 +50332,13 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
   ownSidebar() {
     const e = this._config, t = this._hass;
     if (!e?.device_kind || !t) return;
-    const a = Kw(t, e.device_kind, e.device_entity ?? e.entity), i = document.createElement("glass-device-panel");
+    const a = Uw(t, e.device_kind, e.device_entity ?? e.entity), i = document.createElement("glass-device-panel");
     return i.setAttribute("glass-inherited", ""), i.setAttribute("glass", "none"), i.style.setProperty("--g-text", "inherit"), i.style.setProperty("--g-text-2", "inherit"), i.setConfig(a), i.hass = t, { title: e.device_name ?? B5(e.device_kind), el: i };
   }
   _room() {
     const e = this._config, t = this._hass, a = t.states[e.entity];
     if (!a) return u`<div class="frame surface dialcard room"><span class="dname">${e.entity}?</span></div>`;
-    const i = a.attributes, o = ve(t), n = a.state === "off" || a.state === "unavailable", r = Number(i.target_temp_step ?? 0.5), l = r < 1 ? 1 : 0, c = (G, K = l, U = 0) => new Intl.NumberFormat(o, { minimumFractionDigits: U, maximumFractionDigits: K }).format(G), d = this._pending ?? (i.temperature !== void 0 && i.temperature !== null ? Number(i.temperature) : void 0), h = this._graph(), p = this._hoverInfo, m = this._nowText(), g = p ? c(p.v, 1, 1) : m, f = parseFloat(m.replace(",", ".")), _ = e.name ?? i.friendly_name ?? e.entity, y = Re._doing(a, n), v = [e.device_name, y].filter(Boolean).join(" · "), S = this._modeColor(a.state), A = ce(De(e.toggle_glass, e.toggle_color), e, "toggle"), $ = this._unitText(String(t.config?.unit_system?.temperature ?? "°C")), k = e.humidity_entity ? t.states[e.humidity_entity] : void 0, z = e.show_humidity === !1 ? NaN : e.humidity_entity ? parseFloat(k?.state ?? "") : Number(i.current_humidity), T = Number.isFinite(f) && d !== void 0 && !n ? f - d : void 0, M = T === void 0 ? n ? w("Off") : "" : Math.abs(T) < r / 2 ? w("At the target") : w(T > 0 ? "{n} above target" : "{n} below target", { n: `${c(Math.abs(T), 1)}°` }), C = e.buttons_glass || e.buttons_color && e.buttons_color !== "none" ? ce(De(e.buttons_glass ?? "frosted", e.buttons_color), e, "buttons") : void 0, E = e.divider ?? "line", D = E === "glass" ? ce(De(e.divider_glass ?? "frosted", e.divider_color), e, "divider") : void 0, O = e.divider_thickness ?? (E === "glass" ? 4 : 1), N = E !== "glass" ? Z(e.divider_color) : void 0, R = e.link_action ?? (e.device_kind ? "sidebar" : void 0), I = e.link_name ?? (e.device_kind && !e.link_action ? w(e.device_kind === "heat_pump" ? "Heat pump" : "Air conditioner") : void 0), F = !n && (i.hvac_action === "heating" || i.hvac_action === "cooling");
+    const i = a.attributes, o = ve(t), n = a.state === "off" || a.state === "unavailable", r = Number(i.target_temp_step ?? 0.5), l = r < 1 ? 1 : 0, c = (G, U = l, K = 0) => new Intl.NumberFormat(o, { minimumFractionDigits: K, maximumFractionDigits: U }).format(G), d = this._pending ?? (i.temperature !== void 0 && i.temperature !== null ? Number(i.temperature) : void 0), h = this._graph(), p = this._hoverInfo, m = this._nowText(), g = p ? c(p.v, 1, 1) : m, f = parseFloat(m.replace(",", ".")), _ = e.name ?? i.friendly_name ?? e.entity, y = Re._doing(a, n), v = [e.device_name, y].filter(Boolean).join(" · "), S = this._modeColor(a.state), A = ce(De(e.toggle_glass, e.toggle_color), e, "toggle"), $ = this._unitText(String(t.config?.unit_system?.temperature ?? "°C")), k = e.humidity_entity ? t.states[e.humidity_entity] : void 0, z = e.show_humidity === !1 ? NaN : e.humidity_entity ? parseFloat(k?.state ?? "") : Number(i.current_humidity), T = Number.isFinite(f) && d !== void 0 && !n ? f - d : void 0, M = T === void 0 ? n ? w("Off") : "" : Math.abs(T) < r / 2 ? w("At the target") : w(T > 0 ? "{n} above target" : "{n} below target", { n: `${c(Math.abs(T), 1)}°` }), C = e.buttons_glass || e.buttons_color && e.buttons_color !== "none" ? ce(De(e.buttons_glass ?? "frosted", e.buttons_color), e, "buttons") : void 0, E = e.divider ?? "line", D = E === "glass" ? ce(De(e.divider_glass ?? "frosted", e.divider_color), e, "divider") : void 0, O = e.divider_thickness ?? (E === "glass" ? 4 : 1), N = E !== "glass" ? Z(e.divider_color) : void 0, R = e.link_action ?? (e.device_kind ? "sidebar" : void 0), I = e.link_name ?? (e.device_kind && !e.link_action ? w(e.device_kind === "heat_pump" ? "Heat pump" : "Air conditioner") : void 0), F = !n && (i.hvac_action === "heating" || i.hvac_action === "cooling");
     return u`<div class="frame surface dialcard room ${n ? "off" : ""} ${F ? "working" : ""}" style="--mode:${S};--glow:${S}">
       ${this._under.canvas}
       <div class="dhead">
@@ -50210,68 +50420,68 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
     E && (this._dialSetUntil = Date.now() + this._holdMs());
     const D = E || Date.now() < this._dialSetUntil || !Number.isFinite(g);
     !E && D && Number.isFinite(g) && (clearTimeout(this._dialSetTimer), this._dialSetTimer = window.setTimeout(() => this.requestUpdate(), this._dialSetUntil - Date.now() + 20));
-    const O = Re._doing(a, l), N = e.show_saving !== !1, R = N && D && !E && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs(), I = N && E && (this._pending !== void 0 || this._sendTimer !== void 0), F = e.label ?? (R ? w("Saved") : D ? w("Target temperature") : O), G = this._dw, K = this._dh, U = G && K ? t0(G, K, this._dtx, this._dty, this._dkeep, la(e.dial_x), la(e.dial_y)) : void 0;
+    const O = Re._doing(a, l), N = e.show_saving !== !1, R = N && D && !E && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs(), I = N && E && (this._pending !== void 0 || this._sendTimer !== void 0), F = e.label ?? (R ? w("Saved") : D ? w("Target temperature") : O), G = this._dw, U = this._dh, K = G && U ? t0(G, U, this._dtx, this._dty, this._dkeep, la(e.dial_x), la(e.dial_y)) : void 0;
     let oe = b, xe = b;
-    if (U) {
-      const J = this._spinV ?? p ?? (n + r) / 2, $e = n, Ve = -(J - $e) * U.per, W = p === void 0 ? void 0 : Math.round(p / c) * c, ae = Number.isFinite(g) && W !== void 0 ? Math.min(g, W) : 1 / 0, de = Number.isFinite(g) && W !== void 0 ? Math.max(g, W) : -1 / 0, Ce = Number.isFinite(g) ? Math.round(g / 0.5) * 0.5 : void 0, Be = 0.5, ot = Math.ceil((U.a1 - U.a0) / U.per), qe = [];
+    if (K) {
+      const J = this._spinV ?? p ?? (n + r) / 2, $e = n, Ve = -(J - $e) * K.per, W = p === void 0 ? void 0 : Math.round(p / c) * c, ae = Number.isFinite(g) && W !== void 0 ? Math.min(g, W) : 1 / 0, de = Number.isFinite(g) && W !== void 0 ? Math.max(g, W) : -1 / 0, Ce = Number.isFinite(g) ? Math.round(g / 0.5) * 0.5 : void 0, Be = 0.5, ot = Math.ceil((K.a1 - K.a0) / K.per), qe = [];
       for (let Pe = Math.floor((n - ot) / Be) * Be; Pe <= r + ot + 1e-9; Pe += Be) {
         const Ie = Math.round(Pe * 10) / 10;
-        if (U.a1 - U.a0 >= 360 && Math.abs(Ie - J) * U.per > 180) continue;
-        const _e = Ie >= n - 1e-6 && Ie <= r + 1e-6, Ze = Math.abs(Ie - Math.round(Ie)) < 1e-9, rt = _e && Ce !== void 0 && Math.abs(Ie - Ce) < 1e-6, xi = _e && !l && Ie >= ae - 1e-6 && Ie <= de + 1e-6, ka = _e && W !== void 0 && Math.abs(Ie - W) < 1e-6, No = U.band * (ka ? 0.36 : rt ? 0.3 : Ze ? 0.2 : 0.12), ed = ka || rt ? 3.5 : 2;
-        qe.push({ a: U.ak + (Ie - $e) * U.per, len: No, wide: ed, ink: rt ? "--dnow" : ka ? "--dset" : xi ? "--dlit" : "--dtick", o: _e ? 1 : 0.35 });
+        if (K.a1 - K.a0 >= 360 && Math.abs(Ie - J) * K.per > 180) continue;
+        const _e = Ie >= n - 1e-6 && Ie <= r + 1e-6, Ze = Math.abs(Ie - Math.round(Ie)) < 1e-9, rt = _e && Ce !== void 0 && Math.abs(Ie - Ce) < 1e-6, xi = _e && !l && Ie >= ae - 1e-6 && Ie <= de + 1e-6, ka = _e && W !== void 0 && Math.abs(Ie - W) < 1e-6, No = K.band * (ka ? 0.36 : rt ? 0.3 : Ze ? 0.2 : 0.12), ed = ka || rt ? 3.5 : 2;
+        qe.push({ a: K.ak + (Ie - $e) * K.per, len: No, wide: ed, ink: rt ? "--dnow" : ka ? "--dset" : xi ? "--dlit" : "--dtick", o: _e ? 1 : 0.35 });
       }
-      this._dialPaint = { geo: U, ticks: qe, ref: $e, rot: Ve, key: `${G}x${K}|${U.cx},${U.cy}|${W}|${g}|${l}` };
+      this._dialPaint = { geo: K, ticks: qe, ref: $e, rot: Ve, key: `${G}x${U}|${K.cx},${K.cy}|${W}|${g}|${l}` };
       const Oe = (Pe, Ie, _e) => {
-        const [Ze, rt] = Ka(U, Ie, Pe);
+        const [Ze, rt] = Ua(K, Ie, Pe);
         if (_e - Ie >= 360) {
-          const [No, ed] = Ka(U, Ie + 180, Pe);
+          const [No, ed] = Ua(K, Ie + 180, Pe);
           return `M ${Ze} ${rt} A ${Pe} ${Pe} 0 0 1 ${No} ${ed} A ${Pe} ${Pe} 0 0 1 ${Ze} ${rt} Z`;
         }
-        const [xi, ka] = Ka(U, _e, Pe);
+        const [xi, ka] = Ua(K, _e, Pe);
         return `M ${Ze} ${rt} A ${Pe} ${Pe} 0 0 1 ${xi} ${ka}`;
-      }, at = U.a0 - 20, pt = U.a1 + 20, Ia = V`<g class="ticks" transform="rotate(${Ve} ${U.cx} ${U.cy})">
+      }, at = K.a0 - 20, pt = K.a1 + 20, Ia = V`<g class="ticks" transform="rotate(${Ve} ${K.cx} ${K.cy})">
           ${qe.map((Pe) => {
-        const [Ie, _e] = Ka(U, Pe.a, U.R - Pe.len), [Ze, rt] = Ka(U, Pe.a, U.R + Pe.len);
+        const [Ie, _e] = Ua(K, Pe.a, K.R - Pe.len), [Ze, rt] = Ua(K, Pe.a, K.R + Pe.len);
         return V`<line class="tk" x1=${Ie} y1=${_e} x2=${Ze} y2=${rt} style="stroke:var(${Pe.ink});stroke-width:${Pe.wide}px;opacity:${Pe.o}" />`;
       })}
         </g>`;
       if (oe = V`
-        <path class="band" d=${Oe(U.R, at, pt)} style="stroke-width:${U.band}px" />
+        <path class="band" d=${Oe(K.R, at, pt)} style="stroke-width:${K.band}px" />
         <defs>
           <!-- the band's edges catch the light: bright where they face it, fading as they turn away -->
-          <linearGradient id="rimOut" gradientUnits="userSpaceOnUse" x1=${U.cx - U.R * 0.6} y1=${U.cy - U.R * 0.9} x2=${U.cx + U.R * 0.2} y2=${U.cy + U.R * 0.1}>
+          <linearGradient id="rimOut" gradientUnits="userSpaceOnUse" x1=${K.cx - K.R * 0.6} y1=${K.cy - K.R * 0.9} x2=${K.cx + K.R * 0.2} y2=${K.cy + K.R * 0.1}>
             <stop offset="0" stop-color="var(--drim-hi)" />
             <stop offset="0.55" stop-color="var(--drim)" />
             <stop offset="1" stop-color="var(--drim-lo)" />
           </linearGradient>
-          <linearGradient id="rimIn" gradientUnits="userSpaceOnUse" x1=${U.cx + U.R * 0.5} y1=${U.cy - U.R * 0.9} x2=${U.cx - U.R * 0.6} y2=${U.cy + U.R * 0.3}>
+          <linearGradient id="rimIn" gradientUnits="userSpaceOnUse" x1=${K.cx + K.R * 0.5} y1=${K.cy - K.R * 0.9} x2=${K.cx - K.R * 0.6} y2=${K.cy + K.R * 0.3}>
             <stop offset="0" stop-color="var(--drim-hi)" />
             <stop offset="0.6" stop-color="var(--drim)" />
             <stop offset="1" stop-color="var(--drim-lo)" />
           </linearGradient>
         </defs>
-        <path class="rim" d=${Oe(U.R - U.band / 2, at, pt)} style="stroke:url(#rimIn)" />
-        <path class="rim" d=${Oe(U.R + U.band / 2, at, pt)} style="stroke:url(#rimOut)" />
+        <path class="rim" d=${Oe(K.R - K.band / 2, at, pt)} style="stroke:url(#rimIn)" />
+        <path class="rim" d=${Oe(K.R + K.band / 2, at, pt)} style="stroke:url(#rimOut)" />
         ${Ia}
         <path
           class="hit"
-          d=${Oe(U.R, U.a0 - 6, U.a1 + 6)}
-          style="stroke-width:${U.band * 2.6}px"
+          d=${Oe(K.R, K.a0 - 6, K.a1 + 6)}
+          style="stroke-width:${K.band * 2.6}px"
           @pointerdown=${this._dialMove}
           @pointermove=${this._dialMove}
           @pointerup=${this._dialMove}
           @pointercancel=${this._dialMove}
           @touchmove=${this._dialTouch}
         />`, p !== void 0) {
-        const [Pe, Ie] = Ka(U, U.ak), _e = Math.round(U.band * (this._spinV !== void 0 ? 0.9 : 0.78)), Ze = Number(e.handle_zoom) > 0 ? Math.min(2.5, Math.max(1, Number(e.handle_zoom))) : 1.55, rt = !li && /\bliq\b/.test(T.cls ?? "") ? u`<svg class="mag" width=${G} height=${K} style="left:${_e / 2 - Pe}px;top:${_e / 2 - Ie}px">
+        const [Pe, Ie] = Ua(K, K.ak), _e = Math.round(K.band * (this._spinV !== void 0 ? 0.9 : 0.78)), Ze = Number(e.handle_zoom) > 0 ? Math.min(2.5, Math.max(1, Number(e.handle_zoom))) : 1.55, rt = !li && /\bliq\b/.test(T.cls ?? "") ? u`<svg class="mag" width=${G} height=${U} style="left:${_e / 2 - Pe}px;top:${_e / 2 - Ie}px">
                 <g transform="translate(${Pe} ${Ie}) scale(${Ze}) translate(${-Pe} ${-Ie})">
-                  <path class="band" d=${Oe(U.R, at, pt)} style="stroke-width:${U.band}px" />
+                  <path class="band" d=${Oe(K.R, at, pt)} style="stroke-width:${K.band}px" />
                   ${Ia}
                 </g>
               </svg>` : b;
         xe = u`<i
           class="lens ${T.cls} ${this._spinV !== void 0 ? "grab" : ""} ${l ? "dim" : ""}"
-          style="left:${Pe}px;top:${Ie}px;width:${_e}px;height:${_e}px;margin:${-_e / 2}px 0 0 ${-_e / 2}px;--deg:${U.ak - 270}deg;${T.style ?? ""};${Number(e.handle_zoom) > 0 ? `--glass-liquid-lens:${Math.min(2.5, Math.max(1, Number(e.handle_zoom)))};` : ""}"
+          style="left:${Pe}px;top:${Ie}px;width:${_e}px;height:${_e}px;margin:${-_e / 2}px 0 0 ${-_e / 2}px;--deg:${K.ak - 270}deg;${T.style ?? ""};${Number(e.handle_zoom) > 0 ? `--glass-liquid-lens:${Math.min(2.5, Math.max(1, Number(e.handle_zoom)))};` : ""}"
           aria-hidden="true"
           >${rt}<b></b
         ></i>`;
@@ -50293,7 +50503,7 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
       ${this._under.canvas}
       <svg
         class="dial ${this._spinV !== void 0 ? "dragging" : ""}"
-        viewBox="0 0 ${G || 1} ${K || 1}"
+        viewBox="0 0 ${G || 1} ${U || 1}"
         tabindex="0"
         role="slider"
         aria-label=${k}
@@ -50357,7 +50567,7 @@ const fc = (s) => s * Math.PI / 180, la = (s) => Number.isFinite(Number(s)) ? Nu
       const J = typeof e.min_max == "number" ? Math.min(e.min_max, e.hours ?? 24) : e.hours ?? 24, $e = Date.now() - J * 3600 * 1e3, Ve = this._series[z], W = Ve.filter((ae, de) => ae.t >= $e || Ve[de + 1]?.t > $e).map((ae) => ae.v);
       W.length && (k = { hi: Math.max(...W), lo: Math.min(...W) });
     }
-    const T = this._hoverInfo, M = T ? new Intl.DateTimeFormat(i, { hour: "numeric", minute: "2-digit" }).format(new Date(T.t)) : "", C = a?.state === "off", E = (J) => J.stopPropagation(), D = (J) => !!J && J !== "none", O = e.pill_glass ?? (D(e.pill_color) ? "frosted" : void 0), N = e.buttons_glass ?? (D(e.buttons_color) ? "dark" : void 0), R = !!e.icon_background, I = !!m && !R, F = e.icons?.icon_on?.color, G = e.icons?.icon?.color, K = m ? D(F) ? Z(F) : R ? g : void 0 : D(G) ? Z(G) : void 0, U = e.icon_background === "none" ? "transparent" : R ? dt(e.icon_background) : void 0, oe = h ? e.icon_on_glass : e.icon_glass, xe = oe ? `mat mat-${oe} ${I ? "on" : ""}` : `control ${I ? "active" : ""} ${R ? "own-bg" : ""} ${K ? "own-fg" : ""}`, pe = oe ? `${R ? U === "transparent" ? "" : `${he(e.icon_background)};` : I ? `${he(p, 70)};` : ""}${K ? `color:${K};` : ""}` : `${R ? `--bg:${U};${U === "transparent" ? "" : `--sheen:${Lo};`}` : I ? `--bg:${m};--accent:${g};` : ""}${K ? `--fg:${K};` : ""}`, ne = e.show_name === !1 ? void 0 : e.name ?? (a ? void 0 : `${e.entity}?`);
+    const T = this._hoverInfo, M = T ? new Intl.DateTimeFormat(i, { hour: "numeric", minute: "2-digit" }).format(new Date(T.t)) : "", C = a?.state === "off", E = (J) => J.stopPropagation(), D = (J) => !!J && J !== "none", O = e.pill_glass ?? (D(e.pill_color) ? "frosted" : void 0), N = e.buttons_glass ?? (D(e.buttons_color) ? "dark" : void 0), R = !!e.icon_background, I = !!m && !R, F = e.icons?.icon_on?.color, G = e.icons?.icon?.color, U = m ? D(F) ? Z(F) : R ? g : void 0 : D(G) ? Z(G) : void 0, K = e.icon_background === "none" ? "transparent" : R ? dt(e.icon_background) : void 0, oe = h ? e.icon_on_glass : e.icon_glass, xe = oe ? `mat mat-${oe} ${I ? "on" : ""}` : `control ${I ? "active" : ""} ${R ? "own-bg" : ""} ${U ? "own-fg" : ""}`, pe = oe ? `${R ? K === "transparent" ? "" : `${he(e.icon_background)};` : I ? `${he(p, 70)};` : ""}${U ? `color:${U};` : ""}` : `${R ? `--bg:${K};${K === "transparent" ? "" : `--sheen:${Lo};`}` : I ? `--bg:${m};--accent:${g};` : ""}${U ? `--fg:${U};` : ""}`, ne = e.show_name === !1 ? void 0 : e.name ?? (a ? void 0 : `${e.entity}?`);
     return u`<div
       class="frame surface ${h ? "on" : ""} ${_ ? "clickable" : ""} ${e.controls === "top" ? "top" : "bottom"} ${e.compact ? "compact" : ""}"
       @pointerdown=${v(y.down)}
@@ -52121,16 +52331,16 @@ const on = (s, e) => {
     this._sel >= a.length && (this._sel = 0);
     const i = a[this._sel], o = t.states[i.entity], n = this._now(o), r = Math.max(e.max_minutes ?? 60, Math.ceil(n.dur / 60)), l = this._done.get(i.entity);
     l && Date.now() - l > X4 && this._done.delete(i.entity);
-    const c = this._done.has(i.entity) && n.state === "idle", d = n.state === "active", h = n.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : n.dur / 60 : n.left / 60), g = Math.min(1, Math.max(0, m / r)), f = Z(is(e.color, "orange")) ?? "#ff9f0a", [_, y] = on($s, ca), [v, S] = on($s + $a, ca), [A, $] = on($s + $a * g, ca), k = $a * g, z = `M ${_} ${y} A ${ca} ${ca} 0 1 1 ${v} ${S}`, T = g > 1e-3 ? `M ${_} ${y} A ${ca} ${ca} 0 ${k > 180 ? 1 : 0} 1 ${A} ${$}` : "", [M, C] = on($s, ca + 13), [E, D] = on($s + $a, ca + 13), O = ve(t), N = d && o?.attributes.finishes_at ? new Intl.DateTimeFormat(O, { hour: "numeric", minute: "2-digit" }).format(new Date(o.attributes.finishes_at)) : "", R = this._drag !== void 0 ? Xr(this._drag * 60) : d || h ? Xr(n.left) : c ? "0:00" : Xr(n.dur), I = c ? w("Done") : d ? w("left") : h ? w("Paused") : this._drag !== void 0 ? w("Set to") : w("Timer"), F = i0(e.buttons_glass, e.buttons_color), G = i0(e.chips_glass, e.chips_color), K = e.name ?? i.name ?? o?.attributes.friendly_name ?? w("Timer"), U = e.presets ?? [1, 3, 5, 10], oe = (pe, ne, J, $e = "") => u`<button class="tb ${$e} ${$e.includes("go") ? "" : F.cls}" style=${$e.includes("go") ? "" : F.style} aria-label=${ne} title=${ne} @click=${J}>
+    const c = this._done.has(i.entity) && n.state === "idle", d = n.state === "active", h = n.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : n.dur / 60 : n.left / 60), g = Math.min(1, Math.max(0, m / r)), f = Z(is(e.color, "orange")) ?? "#ff9f0a", [_, y] = on($s, ca), [v, S] = on($s + $a, ca), [A, $] = on($s + $a * g, ca), k = $a * g, z = `M ${_} ${y} A ${ca} ${ca} 0 1 1 ${v} ${S}`, T = g > 1e-3 ? `M ${_} ${y} A ${ca} ${ca} 0 ${k > 180 ? 1 : 0} 1 ${A} ${$}` : "", [M, C] = on($s, ca + 13), [E, D] = on($s + $a, ca + 13), O = ve(t), N = d && o?.attributes.finishes_at ? new Intl.DateTimeFormat(O, { hour: "numeric", minute: "2-digit" }).format(new Date(o.attributes.finishes_at)) : "", R = this._drag !== void 0 ? Xr(this._drag * 60) : d || h ? Xr(n.left) : c ? "0:00" : Xr(n.dur), I = c ? w("Done") : d ? w("left") : h ? w("Paused") : this._drag !== void 0 ? w("Set to") : w("Timer"), F = i0(e.buttons_glass, e.buttons_color), G = i0(e.chips_glass, e.chips_color), U = e.name ?? i.name ?? o?.attributes.friendly_name ?? w("Timer"), K = e.presets ?? [1, 3, 5, 10], oe = (pe, ne, J, $e = "") => u`<button class="tb ${$e} ${$e.includes("go") ? "" : F.cls}" style=${$e.includes("go") ? "" : F.style} aria-label=${ne} title=${ne} @click=${J}>
         <ha-icon .icon=${pe}></ha-icon><span>${ne}</span>
-      </button>`, xe = c ? [oe("mdi:check", w("OK"), () => (this._done.delete(i.entity), this.requestUpdate()), "go")] : d ? [oe("mdi:pause", w("Pause"), () => this._call("pause", i.entity)), oe("mdi:plus", w("1 min"), () => this._call("start", i.entity, { duration: s0(Math.round(this._now(t.states[i.entity]).left) + 60) })), oe("mdi:close", w("Cancel"), () => this._call("cancel", i.entity))] : h ? [oe("mdi:play", w("Resume"), () => this._call("start", i.entity), "go"), oe("mdi:close", w("Cancel"), () => this._call("cancel", i.entity))] : U.map(
+      </button>`, xe = c ? [oe("mdi:check", w("OK"), () => (this._done.delete(i.entity), this.requestUpdate()), "go")] : d ? [oe("mdi:pause", w("Pause"), () => this._call("pause", i.entity)), oe("mdi:plus", w("1 min"), () => this._call("start", i.entity, { duration: s0(Math.round(this._now(t.states[i.entity]).left) + 60) })), oe("mdi:close", w("Cancel"), () => this._call("cancel", i.entity))] : h ? [oe("mdi:play", w("Resume"), () => this._call("start", i.entity), "go"), oe("mdi:close", w("Cancel"), () => this._call("cancel", i.entity))] : K.map(
       (pe) => u`<button class="tb pre ${F.cls}" style=${F.style} aria-label=${w("{0} min").replace("{0}", String(pe))} @click=${() => this._start(i.entity, pe)}>
                 <b>${pe}</b><span>${w("min")}</span>
               </button>`
     );
     return u`<div class="frame surface ${c ? "done" : ""} ${d ? "running" : ""}" style="--tc:${f}">
       <div class="head">
-        <span class="name">${a.length > 1 ? w("Timers") : K}</span>
+        <span class="name">${a.length > 1 ? w("Timers") : U}</span>
         ${a.length > 1 ? u`<div class="chips">
               ${a.map((pe, ne) => {
       const J = this._now(t.states[pe.entity]), $e = ne === this._sel, Ve = pe.name ?? t.states[pe.entity]?.attributes.friendly_name ?? pe.entity;
@@ -53011,7 +53221,7 @@ const eh = (s, e) => s ? De(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
   render() {
     const e = this.hass;
     if (!e) return b;
-    const t = this._c, a = rw(e, t.home_connect), i = a.kind === "coffee", o = (G) => e.states[G], n = (G) => !!o(G) && o(G).state !== "unavailable", r = o(a.state), l = r?.state ?? "unavailable", c = qp.has(l) && l !== "finished", d = o(a.selected), h = o(a.active), p = d?.attributes.options ?? [], m = t.programs?.length ? p.filter((G) => t.programs.some((K) => G === K || G.endsWith("_" + K))) : p, g = c && h && !["unknown", "unavailable"].includes(h.state) ? h.state : d?.state, f = o(a.progress), _ = Number(f?.state), y = o(a.finish), v = Gm(y, Ee()), S = y ? Math.max(0, Math.round((Date.parse(y.state) - Date.now()) / 6e4)) : NaN, A = Number.isFinite(S) ? S >= 60 ? `${Math.floor(S / 60)} h ${S % 60} min` : `${S} min` : "", $ = o(a.door), k = o(a.power), z = o(a.remote), T = !z || z.state === "on", M = a.options.filter(n), C = a.choices.filter(n), E = a.amounts.filter(n), D = a.counters.filter(n), O = dw(e, a), N = eh(t.button_glass, t.button_color), R = eh(t.toggle_glass, t.toggle_color), I = () => {
+    const t = this._c, a = rw(e, t.home_connect), i = a.kind === "coffee", o = (G) => e.states[G], n = (G) => !!o(G) && o(G).state !== "unavailable", r = o(a.state), l = r?.state ?? "unavailable", c = qp.has(l) && l !== "finished", d = o(a.selected), h = o(a.active), p = d?.attributes.options ?? [], m = t.programs?.length ? p.filter((G) => t.programs.some((U) => G === U || G.endsWith("_" + U))) : p, g = c && h && !["unknown", "unavailable"].includes(h.state) ? h.state : d?.state, f = o(a.progress), _ = Number(f?.state), y = o(a.finish), v = Gm(y, Ee()), S = y ? Math.max(0, Math.round((Date.parse(y.state) - Date.now()) / 6e4)) : NaN, A = Number.isFinite(S) ? S >= 60 ? `${Math.floor(S / 60)} h ${S % 60} min` : `${S} min` : "", $ = o(a.door), k = o(a.power), z = o(a.remote), T = !z || z.state === "on", M = a.options.filter(n), C = a.choices.filter(n), E = a.amounts.filter(n), D = a.counters.filter(n), O = dw(e, a), N = eh(t.button_glass, t.button_color), R = eh(t.toggle_glass, t.toggle_color), I = () => {
       if (!this._confirm) {
         H("light"), this._confirm = !0, clearTimeout(this._timer), this._timer = window.setTimeout(() => this._confirm = !1, 4e3);
         return;
@@ -53050,12 +53260,12 @@ const eh = (s, e) => s ? De(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
     )}
           </section>` : b}
       ${C.map((G) => {
-      const K = o(G), U = K.attributes.options ?? [];
+      const U = o(G), K = U.attributes.options ?? [];
       return u`<section>
           <h4>${Qf(e, a, G)}</h4>
           ${this._chips(
-        U.map((oe) => ({ value: oe, label: Hm(e, K, oe) })),
-        K.state,
+        K.map((oe) => ({ value: oe, label: Hm(e, U, oe) })),
+        U.state,
         c,
         (oe) => this._call("select", "select_option", { entity_id: G, option: oe })
       )}
@@ -53066,10 +53276,10 @@ const eh = (s, e) => s ? De(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
             <div class="group">
               ${E.map((G) => this._amount(a, G, c))}
               ${M.map((G) => {
-      const K = o(G).state === "on", U = oc(e, a, G);
+      const U = o(G).state === "on", K = oc(e, a, G);
       return u`<div class="row">
-                  <span class="mn">${U}</span>
-                  ${Ba({ on: K, mat: R, label: U, disabled: c, onClick: () => this._call("switch", K ? "turn_off" : "turn_on", { entity_id: G }) })}
+                  <span class="mn">${K}</span>
+                  ${Ba({ on: U, mat: R, label: K, disabled: c, onClick: () => this._call("switch", U ? "turn_off" : "turn_on", { entity_id: G }) })}
                 </div>`;
     })}
             </div>
@@ -53364,7 +53574,7 @@ const d0 = new ResizeObserver((s) => {
       return u`<button class="round side mat-${e.tilts_glass ?? "dark"} ${e.tilts_glass ? "" : "auto"} ${Ve ? "cur" : ""}" style=${he(e.choices_color)} title=${J.name ?? ""} aria-label=${J.name ?? ""} @click=${() => this._choose(ne, J)}>
         ${J.deg !== void 0 && !J.icon ? l0(J.deg) : u`<ha-icon .icon=${J.icon ?? "mdi:circle-small"}></ha-icon>`}
       </button>`;
-    }, I = Qr(e.bar_glass, e.bar_color, "frosted"), F = Qr(e.slats_glass, e.slats_color, "flat"), G = Qr(e.tray_glass, e.tray_color, "flat"), K = this._icon(M, l), U = aS[a.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], oe = (ne) => (J) => this._slide(ne, J), xe = `--c-on:${Z(l) ?? "transparent"};--fill:${ii(e.fill_color) ? Z(e.fill_color) : "var(--c-on)"};--c-pause:${Z(e.pause_color ?? l) ?? "transparent"}`, pe = e.pause && !e.hide_pause ? u`<button
+    }, I = Qr(e.bar_glass, e.bar_color, "frosted"), F = Qr(e.slats_glass, e.slats_color, "flat"), G = Qr(e.tray_glass, e.tray_color, "flat"), U = this._icon(M, l), K = aS[a.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], oe = (ne) => (J) => this._slide(ne, J), xe = `--c-on:${Z(l) ?? "transparent"};--fill:${ii(e.fill_color) ? Z(e.fill_color) : "var(--c-on)"};--c-pause:${Z(e.pause_color ?? l) ?? "transparent"}`, pe = e.pause && !e.hide_pause ? u`<button
             class="round pause mat-${e.pause_glass ?? "dark"} ${c !== void 0 ? "on" : ""}"
             style=${he(e.pause_button_color)}
             title=${c !== void 0 ? w("Automation paused for {n} more min – tap to resume", { n: Math.ceil(c * (e.pause_duration ?? 3600) / 60) }) : w("Pause the automation")}
@@ -53426,7 +53636,7 @@ const d0 = new ResizeObserver((s) => {
                   @pointerdown=${Ia}
                   @click=${(_e) => (_e.stopPropagation(), this._iconTap())}
                 >
-                  ${r && f ? u`<ha-icon .icon=${"mdi:stop"}></ha-icon>` : o ? u`<ha-icon .icon=${e.icon ?? "mdi:desk"}></ha-icon>` : n ? u`<ha-icon .icon=${U[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : u`<ha-icon .icon=${T >= 99 ? "mdi:blinds-horizontal-closed" : "mdi:blinds-horizontal"}></ha-icon>`}
+                  ${r && f ? u`<ha-icon .icon=${"mdi:stop"}></ha-icon>` : o ? u`<ha-icon .icon=${e.icon ?? "mdi:desk"}></ha-icon>` : n ? u`<ha-icon .icon=${K[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : u`<ha-icon .icon=${T >= 99 ? "mdi:blinds-horizontal-closed" : "mdi:blinds-horizontal"}></ha-icon>`}
                 </button>`}
           </div>
           ${ne ? u`<div
@@ -53496,8 +53706,8 @@ const d0 = new ResizeObserver((s) => {
           ${g && E !== void 0 ? u`<i class="target"></i>` : b}
           <i class="fill"></i>
           ${e.show_icon === !1 ? b : u`<div
-                class="btn tap ${K.cls} ${r ? "moving" : ""}"
-                style=${K.style}
+                class="btn tap ${U.cls} ${r ? "moving" : ""}"
+                style=${U.style}
                 role="button"
                 tabindex="0"
                 title=${r && f ? w("Stop") : this._atOpenEnd() ? w(n ? "Close" : "Down") : w(n ? "cover.open" : "Up")}
@@ -53505,7 +53715,7 @@ const d0 = new ResizeObserver((s) => {
                 @click=${() => this._iconTap()}
                 @keydown=${(ne) => (ne.key === "Enter" || ne.key === " ") && (ne.preventDefault(), this._iconTap())}
               >
-                ${n ? u`<ha-icon class="gicon" .icon=${U[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : iS(d ?? 100)}
+                ${n ? u`<ha-icon class="gicon" .icon=${K[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : iS(d ?? 100)}
               </div>`}
           <span class="blabel"
             ><span class="wide-only">${r && S ? `${S}${g && d !== void 0 ? ` · ${d} %` : ""}` : v}</span
@@ -55156,7 +55366,7 @@ function fS(s) {
     }
   return t.sort((a, i) => i.start - a.start);
 }
-const Un = class Un extends Q {
+const Kn = class Kn extends Q {
   constructor() {
     super(), this._events = !1, this._mode = me.mode, this._ctl = [], this._live = /* @__PURE__ */ new Map(), this._fmemo = /* @__PURE__ */ new Map(), this._seenOn = "", this._occ = /* @__PURE__ */ new Map(), this._clipKey = 0, this._onOpen = () => {
       for (const e of [50, 400, 900]) window.setTimeout(this._onFill, e);
@@ -55318,7 +55528,7 @@ const Un = class Un extends Q {
   }
   /* ---------- hass ---------- */
   forwardHass(e) {
-    Ut(this._ctl.filter(Boolean), e);
+    Kt(this._ctl.filter(Boolean), e);
     for (const [a, i] of this._live)
       this._cams()[a] && (i.hass = e);
     const t = this._detections().map((a) => a.id).join(",");
@@ -55963,7 +56173,7 @@ const Un = class Un extends Q {
     return 6;
   }
 };
-Un.parts = qw, Un.properties = {
+Kn.parts = qw, Kn.properties = {
   ...Q.properties,
   _pick: { state: !0 },
   _play: { state: !0 },
@@ -55979,7 +56189,7 @@ Un.parts = qw, Un.properties = {
   _end: { state: !0 },
   _sev: { state: !0 },
   _fs: { state: !0 }
-}, Un.styles = [
+}, Kn.styles = [
   Q.styles,
   We,
   ht,
@@ -56884,7 +57094,7 @@ Un.parts = qw, Un.properties = {
     `,
   Me
 ];
-let Tu = Un;
+let Tu = Kn;
 ge("glass-camera", Tu, {
   requires: "WebRTC Camera",
   name: "Glass – camera",
@@ -56907,7 +57117,7 @@ const bS = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, lh =
   pending: { label: "Enter the code", icon: "mdi:shield-alert-outline", tone: "warn" },
   triggered: { label: "Alarm!", icon: "mdi:alarm-light", tone: "alarm" },
   disarming: { label: "Disarming", icon: "mdi:shield-sync-outline", tone: "wait" }
-}, _S = (s) => s === "disarmed" || !!s?.startsWith("armed_"), Uv = (s) => !!s && s !== "none", _0 = {
+}, _S = (s) => s === "disarmed" || !!s?.startsWith("armed_"), Kv = (s) => !!s && s !== "none", _0 = {
   door: ["mdi:door-closed", "mdi:door-open"],
   garage_door: ["mdi:garage", "mdi:garage-open"],
   opening: ["mdi:door-closed", "mdi:door-open"],
@@ -56926,7 +57136,7 @@ const bS = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, lh =
   environmental: ["mdi:smoke-detector-variant", "mdi:smoke-detector-variant-alert"]
 }, y0 = ["door", "garage_door", "opening", "window"], w0 = ["motion", "occupancy", "presence"];
 function Ya(s, e) {
-  return s ? { cls: `mat mat-${s}`, style: Uv(e) ? he(e) : "" } : { cls: "", style: "" };
+  return s ? { cls: `mat mat-${s}`, style: Kv(e) ? he(e) : "" } : { cls: "", style: "" };
 }
 let ch, v0;
 function yS(s) {
@@ -57046,7 +57256,7 @@ const nn = /* @__PURE__ */ new Set(), As = /* @__PURE__ */ new Map(), Qs = class
   }
   /** the sensors' states changed: draw again (they aren't the card's watched entity) */
   forwardHass(e) {
-    if (this._pills && Ut([this._pills], e), !this._sensors?.length) return;
+    if (this._pills && Kt([this._pills], e), !this._sensors?.length) return;
     const t = this._sensors.map((a) => e.states[a.id]?.state ?? "").join("|");
     t !== this._sensorKey && (this._sensorKey = t, this.requestUpdate());
   }
@@ -57213,7 +57423,7 @@ const nn = /* @__PURE__ */ new Set(), As = /* @__PURE__ */ new Map(), Qs = class
           placeholder=${w("Code")}
         />
       </div>`;
-    const n = (c, d, h = "") => u`<button class="key ${o.cls || "control"} ${h}" style=${h.includes("ok") && o.cls && !Uv(this._config.keys_color) ? he("#30a46c", 70) : o.style} @click=${() => this._press(c)}>${d}</button>`, r = e.state, l = (this._pad || this._armAfter) && r !== "pending" && r !== "triggered" && this._config.layout !== "keypad" && !this._onDemand() ? u`<button
+    const n = (c, d, h = "") => u`<button class="key ${o.cls || "control"} ${h}" style=${h.includes("ok") && o.cls && !Kv(this._config.keys_color) ? he("#30a46c", 70) : o.style} @click=${() => this._press(c)}>${d}</button>`, r = e.state, l = (this._pad || this._armAfter) && r !== "pending" && r !== "triggered" && this._config.layout !== "keypad" && !this._onDemand() ? u`<button
             class="cancel"
             @click=${() => {
       this._pad = !1, this._armAfter = void 0, this._code = "";
@@ -58949,7 +59159,7 @@ ge("glass-sun-shading", Du, {
   name: "Glass – sun and shading",
   description: "The sun over a compass with the windows' band, the light outside and the shading decision."
 });
-const Kn = class Kn extends Q {
+const Un = class Un extends Q {
   constructor() {
     super(...arguments), this._n = new wS({ requestUpdate: () => this.requestUpdate(), hass: () => this._hass });
   }
@@ -59022,7 +59232,7 @@ const Kn = class Kn extends Q {
     </div>`;
   }
 };
-Kn.wrapTile = !0, Kn.parts = Ro, Kn.styles = [
+Un.wrapTile = !0, Un.parts = Ro, Un.styles = [
   Q.styles,
   dg,
   se`
@@ -59067,7 +59277,7 @@ Kn.wrapTile = !0, Kn.parts = Ro, Kn.styles = [
     `,
   Me
 ];
-let Lu = Kn;
+let Lu = Un;
 ge("glass-value-grid", Lu, {
   name: "Glass – value grid",
   description: "Numbers in a table with − / +, a column per mode (season); the current one marked by months or a state."
@@ -59304,7 +59514,7 @@ const al = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
       })}
       </div>`;
     }
-    const K = c === "b" ? u`${G}${I}${F}` : E, U = c === "b" ? G !== b || I !== b || F !== b : E !== b, oe = (W) => l.length > 1 && o ? u`<div class="modes ${W}">
+    const U = c === "b" ? u`${G}${I}${F}` : E, K = c === "b" ? G !== b || I !== b || F !== b : E !== b, oe = (W) => l.length > 1 && o ? u`<div class="modes ${W}">
             ${l.map(
       (ae) => u`<button
                 class="mode ${ae === c ? `cur ${Ve?.cls ?? ""}` : ""}"
@@ -59363,7 +59573,7 @@ const al = (s) => [Number(s.attributes.min_color_temp_kelvin) || 2e3, Number(s.a
       </div>
       ${xe.drawers === "panel" ? b : (
       // the temperatures stay while it's off too (a tap lights it in that white): else the card empties
-      o && (U || l.length > 1) || !o && U && (xe.drawers === "always" || G !== b) ? u`<div class="tray ${U ? "" : "modes-only"} ${o ? "" : "unlit"} ${$e?.cls ?? ""}" style=${$e?.style ?? ""}>${oe("out")}${U ? K : b}</div>` : b
+      o && (K || l.length > 1) || !o && K && (xe.drawers === "always" || G !== b) ? u`<div class="tray ${K ? "" : "modes-only"} ${o ? "" : "unlit"} ${$e?.cls ?? ""}" style=${$e?.style ?? ""}>${oe("out")}${K ? U : b}</div>` : b
     )}
     </div>`;
   }
@@ -60215,7 +60425,7 @@ ge("glass-light", Ru, {
   name: "Glass – lights",
   description: "Room lights tile: scenes as round buttons and a liquid glass brightness bar per light."
 });
-const $S = {}, Kv = /* @__PURE__ */ new WeakMap(), Ou = new EventTarget();
+const $S = {}, Uv = /* @__PURE__ */ new WeakMap(), Ou = new EventTarget();
 function hg(s) {
   let e = s;
   for (let t = 0; t < 40 && e; t++)
@@ -60224,10 +60434,10 @@ function hg(s) {
 }
 function SS(s, e) {
   const t = hg(s);
-  Kv.set(t, e), Ou.dispatchEvent(new CustomEvent("search", { detail: { scope: t, text: e } }));
+  Uv.set(t, e), Ou.dispatchEvent(new CustomEvent("search", { detail: { scope: t, text: e } }));
 }
 function zS(s) {
-  return Kv.get(hg(s)) ?? "";
+  return Uv.get(hg(s)) ?? "";
 }
 const Zi = ["ring", "bars", "orbit"], Rt = 48, we = 32, Vt = Math.PI * 2, zt = (s) => {
   const e = Math.sin(s * 127.1 + 311.7) * 43758.5453;
@@ -60391,8 +60601,8 @@ class CS {
       M[C] = D;
     }
     for (let C = 0; C < Rt; C++) {
-      const E = C / (Rt - 1), D = E * (T - 1), O = Math.floor(D), N = D - O, R = M[O] * (1 - N) + M[Math.min(T - 1, O + 1)] * N, I = 0.85 + 0.3 * il(e * 7 + C * 1.3, this.seed + C), F = Math.max(0, 1 - E / 0.22) * (0.08 + 1.15 * f), G = Math.exp(-((E - 0.45) ** 2) / 0.03) * S * 0.85, K = E ** 1.2 * z * 0.6;
-      this.target[C] = Math.min(1, (F + G + K + R * (0.85 - 0.3 * E)) * h * I);
+      const E = C / (Rt - 1), D = E * (T - 1), O = Math.floor(D), N = D - O, R = M[O] * (1 - N) + M[Math.min(T - 1, O + 1)] * N, I = 0.85 + 0.3 * il(e * 7 + C * 1.3, this.seed + C), F = Math.max(0, 1 - E / 0.22) * (0.08 + 1.15 * f), G = Math.exp(-((E - 0.45) ** 2) / 0.03) * S * 0.85, U = E ** 1.2 * z * 0.6;
+      this.target[C] = Math.min(1, (F + G + U + R * (0.85 - 0.3 * E)) * h * I);
     }
     this.kick = f * h;
   }
@@ -60711,7 +60921,7 @@ function GS(s) {
   } catch {
   }
 }
-function US(s, e, t, a = { cls: "control glass", style: "" }, i) {
+function KS(s, e, t, a = { cls: "control glass", style: "" }, i) {
   return u`<div class="chips" role="tablist" aria-label=${b}>
     ${s.map((o) => {
     const n = o.id === e;
@@ -60729,7 +60939,7 @@ function US(s, e, t, a = { cls: "control glass", style: "" }, i) {
   })}
   </div>`;
 }
-function KS(s) {
+function US(s) {
   s.querySelectorAll(".chips").forEach((e) => {
     const t = e.querySelector(".chip.on");
     if (!t || e.scrollWidth <= e.clientWidth) return;
@@ -60829,7 +61039,7 @@ const ao = class ao extends Q {
   connectedCallback() {
     if (super.connectedCallback(), !this._config) return;
     const e = this._config, t = e.default ?? e.tabs?.[0]?.id;
-    t && br(e.group, t), this._cur = xt(e.group), this._unsub = Pt(e.group, (a) => this._cur = a), this._offered = Uc(e.group), this._unoffer = Kc(e.group, (a) => this._offered = a);
+    t && br(e.group, t), this._cur = xt(e.group), this._unsub = Pt(e.group, (a) => this._cur = a), this._offered = Kc(e.group), this._unoffer = Uc(e.group, (a) => this._offered = a);
   }
   _toggle(e) {
     const t = this.renderRoot.querySelector(".drop-btn");
@@ -60845,7 +61055,7 @@ const ao = class ao extends Q {
   updated(e) {
     super.updated(e), this._fit(), !this._fitRo && this._config?.tabs?.some((i) => i.short_name) && (this._fitRo = new ResizeObserver(this._fit), this._fitRo.observe(this), document.fonts?.ready.then(() => this.isConnected && this._fit()));
     const t = this._config?.style ?? "segmented";
-    this.getAttribute("look") !== t && this.setAttribute("look", t), this.toggleAttribute("stretch", !!this._config?.stretch), t === "chips" && KS(this.renderRoot);
+    this.getAttribute("look") !== t && this.setAttribute("look", t), this.toggleAttribute("stretch", !!this._config?.stretch), t === "chips" && US(this.renderRoot);
     const a = this.renderRoot.querySelector(".menu");
     if (a?.showPopover && !a.matches(":popover-open") && a.showPopover(), a && this._open) {
       const i = window.innerWidth;
@@ -60884,7 +61094,7 @@ const ao = class ao extends Q {
     }
     if (e.style === "chips") {
       const r = ju(e.tab_color) || e.tab_glass ? sl(e.tab_glass, e.tab_color, "dark") : { cls: "control glass", style: "" };
-      return US(a, i, (l) => $t(e.group, l), r);
+      return KS(a, i, (l) => $t(e.group, l), r);
     }
     const o = sl(e.tabs_glass, e.tabs_color, "home"), n = sl(e.tab_glass, e.tab_color, "dark");
     return u`<div class="tabs ${o.cls}" style=${o.style}>
@@ -67449,8 +67659,8 @@ qi.popupCapable = !1, qi.wrapTile = !0, qi.parts = Mw, qi.properties = { ...Q.pr
     `,
   Me
 ];
-let Uu = qi;
-ge("glass-period-bar", Uu, {
+let Ku = qi;
+ge("glass-period-bar", Ku, {
   name: "Glass – period bar",
   description: "Back / forward / now and a day–month–year drop-down for charts, in one liquid glass bar."
 });
@@ -67498,12 +67708,12 @@ function bh(s, e) {
   const a = getComputedStyle(t).color.match(/[\d.]+/g);
   return t.remove(), a && a.length >= 3 ? [Number(a[0]), Number(a[1]), Number(a[2])] : void 0;
 }
-const Ku = (s) => `#${s.map((e) => Math.round(e).toString(16).padStart(2, "0")).join("")}`, h3 = (s) => Ku(s.map((e) => e + (255 - e) * 0.25));
+const Uu = (s) => `#${s.map((e) => Math.round(e).toString(16).padStart(2, "0")).join("")}`, h3 = (s) => Uu(s.map((e) => e + (255 - e) * 0.25));
 function p3(s, e, t, a) {
   const i = bh(Z(e.color) ?? "var(--glass-chart-color, #ff9f0a)", t) ?? [255, 159, 10], o = (Array.isArray(s.series) ? s.series : []).map((d) => {
     if (!aa(d)) return d;
     const h = typeof d.color == "string" ? Z(d.color) : void 0;
-    return { ...d, color: Ku(h && bh(h, t) || i) };
+    return { ...d, color: Uu(h && bh(h, t) || i) };
   }), n = o.map((d) => bh(String(d.color), t) ?? i), r = o.length > 0 && o.every((d) => d.type === "column"), l = e.zero_line !== !1, c = {
     chart: {
       background: "transparent",
@@ -67511,10 +67721,10 @@ function p3(s, e, t, a) {
       // the columns grow in as it opens and as another period comes (animate: false – still)
       animations: e.animate === !1 || Tt() ? { enabled: !1 } : { enabled: !0, easing: "easeout", speed: 700, animateGradually: { enabled: !0, delay: 25 }, dynamicAnimation: { enabled: !0, speed: 450 } },
       ...e.height === "fill" ? { height: Math.max(80, Math.round(t._fillH ?? 214)) } : e.height ? { height: Number(e.height) } : {},
-      dropShadow: { enabled: e.glow !== !1, top: 0, left: 0, blur: 4, color: Ku(n[0] ?? i), opacity: 0.2 },
+      dropShadow: { enabled: e.glow !== !1, top: 0, left: 0, blur: 4, color: Uu(n[0] ?? i), opacity: 0.2 },
       // the line at zero reaches the outer columns' edges (apex ends it where the plot ends)
       // (apexcharts-card copies its config as JSON: functions only as EVAL: strings)
-      ...l ? { events: { mounted: U0, updated: U0 } } : {}
+      ...l ? { events: { mounted: K0, updated: K0 } } : {}
     },
     fill: {
       type: e.gradient === !1 ? "solid" : "gradient",
@@ -67543,7 +67753,7 @@ function u3(s) {
   Number.isFinite(i) && (t.setAttribute("x1", String(Math.min(i, Number(t.getAttribute("x1"))))), t.setAttribute("x2", String(Math.max(o, Number(t.getAttribute("x2"))))));
 }
 window.glassChartZeroLine = u3;
-const U0 = "EVAL:(chart) => window.glassChartZeroLine && window.glassChartZeroLine(chart)", m3 = `
+const K0 = "EVAL:(chart) => window.glassChartZeroLine && window.glassChartZeroLine(chart)", m3 = `
 .apexcharts-legend-series[seriesname="glassspan"] { display: none !important; }
 ha-card { background: none !important; border: 0 !important; box-shadow: none !important; color: inherit !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -67559,7 +67769,7 @@ ha-card { background: none !important; border: 0 !important; box-shadow: none !i
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16) !important;
   -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
 .apexcharts-tooltip-title { background: none !important; border-bottom: 0 !important; color: inherit !important; opacity: 0.7; }
-`, K0 = (s) => !!(s.period || s.group || s.offset_entity), so = class so extends Q {
+`, U0 = (s) => !!(s.period || s.group || s.offset_entity), so = class so extends Q {
   constructor() {
     super(...arguments), this._waiting = !1;
   }
@@ -67583,7 +67793,7 @@ ha-card { background: none !important; border: 0 !important; box-shadow: none !i
     }), this._ro.observe(this));
   }
   _listen(e) {
-    this._unsub?.(), this._unsub = !K0(e) || ti(e) ? void 0 : Pt(ns(e), () => this.requestUpdate());
+    this._unsub?.(), this._unsub = !U0(e) || ti(e) ? void 0 : Pt(ns(e), () => this.requestUpdate());
   }
   connectedCallback() {
     super.connectedCallback(), this._config && !this._unsub && this._listen(this._config);
@@ -67606,7 +67816,7 @@ ha-card { background: none !important; border: 0 !important; box-shadow: none !i
   }
   /** The chart for the current period; the same one until the period (or the day) changes. */
   _chart() {
-    const e = this._config, t = K0(e) ? gi(this._hass, e) : void 0, a = t ? `${t.kind}:${xo(t).getTime()}` : "fixed";
+    const e = this._config, t = U0(e) ? gi(this._hass, e) : void 0, a = t ? `${t.kind}:${xo(t).getTime()}` : "fixed";
     if (a !== this._key || !this._card) {
       this._key = a;
       const i = t ? e[t.kind] : void 0;
@@ -67745,7 +67955,7 @@ const Ii = class Ii extends Q {
     e !== this._mode && (this._mode = e, queueMicrotask(this._onDock), this._config && (this._build(), this.requestUpdate()));
   }
   forwardHass(e) {
-    Ut(this._children, e), this._dockEl && (this._dockEl.hass = e), this._lentEl && (this._lentEl.hass = e);
+    Kt(this._children, e), this._dockEl && (this._dockEl.hass = e), this._lentEl && (this._lentEl.hass = e);
   }
   /** As Bubble Card closes a pop-up: drop the #hash and tell the frontend the location changed. */
   _close() {
@@ -68473,7 +68683,7 @@ function Zu(s, e, t) {
   if (t.liftHead && s.header_sticky !== !1) {
     const r = a[0], l = (d) => d?.type === "custom:glass-popup-header";
     let c;
-    l(r) ? (c = a[0], a = a.slice(1)) : r?.type === "custom:glass-panel" && l(r.cards?.[0]) && (c = r.cards[0], a = [{ ...r, cards: r.cards.slice(1) }, ...a.slice(1)]), c && (i = ya([c], e, { nested: !1, mode: t.mode }), e && Ut(i, e), i[0].style.marginBottom = "0");
+    l(r) ? (c = a[0], a = a.slice(1)) : r?.type === "custom:glass-panel" && l(r.cards?.[0]) && (c = r.cards[0], a = [{ ...r, cards: r.cards.slice(1) }, ...a.slice(1)]), c && (i = ya([c], e, { nested: !1, mode: t.mode }), e && Kt(i, e), i[0].style.marginBottom = "0");
   }
   const o = ya(a, e, {
     nested: !!s.tile_glass,
@@ -68482,7 +68692,7 @@ function Zu(s, e, t) {
     mode: t.mode,
     reuse: t.reuse
   });
-  e && Ut(o, e);
+  e && Kt(o, e);
   const n = document.createElement("div");
   if (n.style.cssText = "display:flex;flex-direction:column;gap:14px", hy(n, s), n.style.gap || (n.style.gap = "14px"), n.append(...o), o[0]?.localName === "glass-popup-header" && (o[0].style.marginBottom = "0"), s.header_sticky !== !1 && n.style.setProperty("--glass-popup-header-pos", "sticky"), t.fill) {
     n.style.height = "100%", n.style.boxSizing = "border-box";
@@ -68537,7 +68747,7 @@ const dl = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
     return [];
   }
   forwardHass(e) {
-    this._sheet?.open && Ut(this._els, e), this._menuCb?.();
+    this._sheet?.open && Kt(this._els, e), this._menuCb?.();
   }
   connectedCallback() {
     super.connectedCallback(), _h.add(this), window.addEventListener("glass-dock-tap", this._onDockTap), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav);
@@ -68643,7 +68853,7 @@ const dl = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
     if (e.kind === "select") {
       const t = e.group, a = () => {
         if (!this._sheet) return;
-        const i = (Uc(t) ?? []).map((o) => ({ id: o.id, name: o.name ?? o.id }));
+        const i = (Kc(t) ?? []).map((o) => ({ id: o.id, name: o.name ?? o.id }));
         ea({
           owner: this,
           hidden: i.length < 2,
@@ -68654,7 +68864,7 @@ const dl = (s) => s === void 0 || s === "" ? void 0 : typeof s == "number" || /^
           },
           pick: (o) => $t(t, o),
           subscribe: (o) => {
-            const n = Pt(t, o), r = Kc(t, () => a());
+            const n = Pt(t, o), r = Uc(t, () => a());
             return () => (n(), r());
           }
         });
@@ -68800,7 +69010,7 @@ const yh = (s, e) => s ? De(s === "liquid-gl" ? "liquid" : s === "dark-liquid-gl
   render() {
     const e = this.hass;
     if (!e) return b;
-    const t = this._c, a = Um(e, t.la_marzocco), i = hw(e, a, t.shot_time ?? 30), o = (_) => e.states[_];
+    const t = this._c, a = Km(e, t.la_marzocco), i = hw(e, a, t.shot_time ?? 30), o = (_) => e.states[_];
     clearTimeout(this._tick), (i.phase === "heating" || i.phase === "brewing") && (this._tick = window.setTimeout(() => this.requestUpdate(), 1e3));
     const n = (_) => {
       const y = Date.parse(o(_)?.state ?? "");
@@ -69174,7 +69384,7 @@ const Ms = {
   }
   /** a washing machine of its own (not a dishwasher, a dryer…): its bar with the stages under it */
   _washerBar(e) {
-    return e.kind === "washer" || !e.kind && Km(e.entity ?? "");
+    return e.kind === "washer" || !e.kind && Um(e.entity ?? "");
   }
   /** What a job on its way is: how far (0–100), paused, and the line under the % – undefined when none runs or nothing says how far. */
   _job(e, t, a) {
@@ -70235,27 +70445,27 @@ const jc = class jc extends Q {
     const a = t.states[e.entity]?.state, i = this._lawn, o = i && hn.includes(a ?? ""), n = a === "cleaning" || a === "returning";
     let r, l;
     if (i) {
-      const k = this._zones(), z = this._jobKeys(), T = z?.length ? k.shapes.filter((K) => z.includes(K.key)) : k.shapes, M = this._lawnView(T.length ? T : k.shapes), C = M && this._zoomed(M);
+      const k = this._zones(), z = this._jobKeys(), T = z?.length ? k.shapes.filter((U) => z.includes(U.key)) : k.shapes, M = this._lawnView(T.length ? T : k.shapes), C = M && this._zoomed(M);
       this._base = M, this._view = C;
-      const [E, D] = C ?? [0, 0], O = ([K, U]) => [K - E, U - D];
-      r = k.shapes.map((K) => ({ ...K, pts: K.pts.map(O) })), this._cur = this._here(r);
-      const N = C ? C[2] / this._box[0] : 1, R = (K) => K.map((U) => O(U).map((oe) => oe.toFixed(1)).join(",")).join(" "), I = k.dock && O(k.dock), F = k.mower && O(k.mower), G = e.satellite === !1 || !C ? void 0 : this._tiles(C);
+      const [E, D] = C ?? [0, 0], O = ([U, K]) => [U - E, K - D];
+      r = k.shapes.map((U) => ({ ...U, pts: U.pts.map(O) })), this._cur = this._here(r);
+      const N = C ? C[2] / this._box[0] : 1, R = (U) => U.map((K) => O(K).map((oe) => oe.toFixed(1)).join(",")).join(" "), I = k.dock && O(k.dock), F = k.mower && O(k.mower), G = e.satellite === !1 || !C ? void 0 : this._tiles(C);
       l = C ? u`<svg
               class=${G ? "" : "plain"}
               viewBox="0 0 ${C[2]} ${C[3]}"
               preserveAspectRatio="xMidYMid slice"
-              @wheel=${(K) => this._wheel(K)}
-              @pointerdown=${(K) => this._point(K)}
-              @pointermove=${(K) => this._point(K)}
-              @pointerup=${(K) => this._point(K)}
-              @pointercancel=${(K) => this._point(K)}
+              @wheel=${(U) => this._wheel(U)}
+              @pointerdown=${(U) => this._point(U)}
+              @pointermove=${(U) => this._point(U)}
+              @pointerup=${(U) => this._point(U)}
+              @pointercancel=${(U) => this._point(U)}
             >
               ${G ?? b}
-            ${r.map((K) => this._poly(K))}
-            ${k.obstacles.map((K) => K.length ? V`<polygon class="obstacle" points=${R(K)}></polygon>` : b)}
-            ${k.paths.map((K) => V`<polyline class="path" points=${R(K)}></polyline>`)}
-            ${this._job?.route.length ? V`${this._job.done.map((K) => V`<polyline class="done" stroke-width=${(this._num(e.settings?.spacing) ?? 25) / 100 * k.perMetre} points=${R(K)}></polyline>`)}
-                  ${this._job.route.map((K) => V`<polyline class="route" points=${R(K)}></polyline>`)}` : this._stripes(this._mowing(r), N, k.perMetre)}
+            ${r.map((U) => this._poly(U))}
+            ${k.obstacles.map((U) => U.length ? V`<polygon class="obstacle" points=${R(U)}></polygon>` : b)}
+            ${k.paths.map((U) => V`<polyline class="path" points=${R(U)}></polyline>`)}
+            ${this._job?.route.length ? V`${this._job.done.map((U) => V`<polyline class="done" stroke-width=${(this._num(e.settings?.spacing) ?? 25) / 100 * k.perMetre} points=${R(U)}></polyline>`)}
+                  ${this._job.route.map((U) => V`<polyline class="route" points=${R(U)}></polyline>`)}` : this._stripes(this._mowing(r), N, k.perMetre)}
             ${this._labels(r, N)}
             ${I ? V`<circle class="dock" cx=${I[0]} cy=${I[1]} r=${5 * N}></circle>` : b}
             ${F ? V`<circle class="mower" cx=${F[0]} cy=${F[1]} r=${7 * N}></circle>` : b}
@@ -73434,7 +73644,7 @@ const xh = /* @__PURE__ */ new Map(), o_ = (s) => xh.get(s) ?? (xh.set(s, {}), x
     const e = zf(this._children, this._hass), t = this._config?.room_group;
     if (!t) return e;
     const a = xt(t) ?? hl;
-    return a === hl || !Uc(t)?.some((i) => i.id === a) ? e : e.filter((i) => this._roomOfCard(i) === a);
+    return a === hl || !Kc(t)?.some((i) => i.id === a) ? e : e.filter((i) => this._roomOfCard(i) === a);
   }
   /** A card's room: its own `room` (a name, or an area's id), else its entity's area. */
   _roomOfCard(e) {
@@ -73486,7 +73696,7 @@ const xh = /* @__PURE__ */ new Map(), o_ = (s) => xh.get(s) ?? (xh.set(s, {}), x
     e !== this._mode && (this._mode = e, this._config && (this._build(), this.requestUpdate()));
   }
   forwardHass(e) {
-    Ut(this._children, e), this._offerRooms();
+    Kt(this._children, e), this._offerRooms();
   }
   getCardSize() {
     return Math.max(1, this._children.length * 2);
@@ -73681,7 +73891,7 @@ const xh = /* @__PURE__ */ new Map(), o_ = (s) => xh.get(s) ?? (xh.set(s, {}), x
     this._undrag?.(), this._undrag = this._dragEl = void 0, super.disconnectedCallback(), this._pagesRo?.disconnect(), this._unpages?.(), this._ungo?.(), this._paged && this._scope && Wo(this._scope, 1, 0), window.removeEventListener("resize", this._onResize), this._unsel?.(), this._unoffer?.(), this._unoffer = void 0, this._flexRo?.disconnect(), this._flexRo = void 0, this._masonryRo?.disconnect();
   }
   connectedCallback() {
-    super.connectedCallback(), window.addEventListener("resize", this._onResize), this._unsel = Do(this._onSelect), this._config?.room_group && (br(this._config.room_group, hl), this._unoffer = Kc(this._config.room_group, () => this.requestUpdate())), this._unpages = xm((e) => this._paged && e === ct(this) && this.requestUpdate()), this._ungo = ex(() => ct(this), this._go), this._scope = ct(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
+    super.connectedCallback(), window.addEventListener("resize", this._onResize), this._unsel = Do(this._onSelect), this._config?.room_group && (br(this._config.room_group, hl), this._unoffer = Uc(this._config.room_group, () => this.requestUpdate())), this._unpages = xm((e) => this._paged && e === ct(this) && this.requestUpdate()), this._ungo = ex(() => ct(this), this._go), this._scope = ct(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
   }
   /** Cards of other authors inside (Mushroom, arr-stack…) read the text colour as an RGB triplet
    *  (HA's --rgb-primary-text-color): the panel's text, day or night – only while there is one. */
@@ -75154,14 +75364,14 @@ function lm(s) {
 const cm = (s) => {
   const { glass_demo: e, ...t } = s;
   return lm(xn(t));
-}, Ue = {
+}, Ke = {
   classic: { kind: "classic", url: "glass-demo", latest: "glass-demo-latest", title: "Glass demo", dash: hf, popups: wp, version: lm(xn(hf) + xn(wp)) },
   rooms: { kind: "rooms", url: "glass-demo-rooms", latest: "glass-demo-rooms-latest", title: "Glass demo – rooms", dash: pf, popups: vp, version: lm(xn(pf) + xn(vp)) }
-}, P3 = Ue.classic.url;
-Ue.classic.latest;
-Ue.classic.version;
+}, P3 = Ke.classic.url;
+Ke.classic.latest;
+Ke.classic.version;
 function fa(s) {
-  return Object.values(Ue).find((e) => e.url === s || e.latest === s);
+  return Object.values(Ke).find((e) => e.url === s || e.latest === s);
 }
 const Oi = (s) => {
   const e = fa(s);
@@ -75190,7 +75400,7 @@ async function xr(s, e, t, a = Oi(t), i = !0) {
   }
 }
 async function xc(s, e = "classic", t = !0) {
-  const a = Ue[e], i = await qa(s);
+  const a = Ke[e], i = await qa(s);
   if (i.some((o) => o.url_path === a.url)) {
     const o = La(a.url);
     return i.some((n) => n.url_path === o) || (await s.callWS({ type: "lovelace/dashboards/create", url_path: o, title: `${a.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await cs(s, o, ak({ ...structuredClone(a.popups), title: `${a.title} – pop-ups` }, a))), a.url;
@@ -75207,19 +75417,19 @@ async function mg(s, e) {
   });
 }
 async function sk(s, e = "rooms") {
-  const t = Ue[e === "rooms" ? "classic" : "rooms"], a = (await qa(s)).some((o) => o.url_path === t.url), i = await xc(s, e);
+  const t = Ke[e === "rooms" ? "classic" : "rooms"], a = (await qa(s)).some((o) => o.url_path === t.url), i = await xc(s, e);
   return a || await xc(s, t.kind, !1), await mg(s, { added: !0 }), { url: i, also: a ? void 0 : t };
 }
 async function D3(s) {
   const e = await qa(s);
-  if (!e.some((a) => a.url_path === Ue.classic.url) || (await ug(s)).added) return !1;
-  const t = e.some((a) => a.url_path === Ue.rooms.url);
+  if (!e.some((a) => a.url_path === Ke.classic.url) || (await ug(s)).added) return !1;
+  const t = e.some((a) => a.url_path === Ke.rooms.url);
   return t || await xc(s, "rooms", !1), await mg(s, { added: !0 }), !t;
 }
 async function L3(s) {
-  return (await qa(s)).some((t) => t.url_path === Ue.classic.url || t.url_path === Ue.rooms.url) ? !1 : (await ug(s)).later !== Ue.rooms.version;
+  return (await qa(s)).some((t) => t.url_path === Ke.classic.url || t.url_path === Ke.rooms.url) ? !1 : (await ug(s)).later !== Ke.rooms.version;
 }
-const E3 = (s) => mg(s, { later: Ue.rooms.version });
+const E3 = (s) => mg(s, { later: Ke.rooms.version });
 async function R3(s, e) {
   const t = (await qa(s)).find((a) => a.url_path === e);
   t && await s.callWS({ type: "lovelace/dashboards/update", dashboard_id: t.id, show_in_sidebar: !0 });
@@ -75236,7 +75446,7 @@ async function O3(s, e) {
 }
 async function ok(s, e) {
   const t = await qa(s).catch(() => []), a = { updated: [], outdated: [] };
-  for (const i of Object.values(Ue)) {
+  for (const i of Object.values(Ke)) {
     const o = t.some((n) => n.url_path === i.latest);
     for (const n of [i.url, i.latest]) {
       if (!t.some((l) => l.url_path === n)) continue;
@@ -75253,14 +75463,14 @@ function B3(s) {
   });
 }
 async function j3(s, e = P3) {
-  const t = fa(e) ?? Ue.classic;
+  const t = fa(e) ?? Ke.classic;
   return await xr(s, t, t.latest), t.latest;
 }
 async function W3(s, e) {
-  return await xr(s, fa(e) ?? Ue.classic, e), e;
+  return await xr(s, fa(e) ?? Ke.classic, e), e;
 }
 async function q3(s, e) {
-  const t = fa(e) ?? Ue.classic, a = await qa(s);
+  const t = fa(e) ?? Ke.classic, a = await qa(s);
   let i = 1;
   for (; a.some((d) => d.url_path === `${t.url}-mine-${i}`); ) i++;
   const o = `${t.url}-mine-${i}`, n = `${t.title} – mine${i > 1 ? ` ${i}` : ""}`, [r, l] = await Promise.all([Ea(s, e), Ea(s, La(e)).catch(() => {
@@ -75328,7 +75538,7 @@ async function G3(s) {
     return;
   }
 }
-async function U3(s) {
+async function K3(s) {
   (await gg()).transaction("backups", "readwrite").objectStore("backups").delete(s);
 }
 const $c = "glass-wallpaper";
@@ -75362,7 +75572,7 @@ const $c = "glass-wallpaper";
   };
   i();
 })();
-const K3 = ["header", "top", "left", "main"];
+const U3 = ["header", "top", "left", "main"];
 let c_ = !1;
 class V3 extends HTMLElement {
   connectedCallback() {
@@ -75480,7 +75690,7 @@ const Zn = class Zn extends Q {
    */
   _areasFor(e) {
     const t = Mt(this._config, e), a = bl(t.look), i = et(t.glass ?? a?.glass), o = {};
-    for (const c of K3) t[c] && (o[c] = t[c]);
+    for (const c of U3) t[c] && (o[c] = t[c]);
     for (const [c, d] of Object.entries(t.areas ?? {})) o[Zc(c)] = d;
     const n = i, r = (c, d) => {
       const h = a?.sidebar && (a.sidebar_areas?.[e] ?? ["left"]).includes(c) ? a.sidebar : n, p = `${h}|${JSON.stringify(d ?? null)}`, m = this._cache.get(`${e}|${c}`);
@@ -75504,7 +75714,7 @@ const Zn = class Zn extends Q {
     const t = e !== this._mode;
     this._mode = e, me.mode = e, this.setAttribute("mode", e);
     const { c: a, g: i, sources: o, areas: n, area: r } = this._areasFor(e);
-    if (this._eff = a, this._areas = n, t && this._hass) for (const R of Object.values(n)) Ut(R, this._hass);
+    if (this._eff = a, this._areas = n, t && this._hass) for (const R of Object.values(n)) Kt(R, this._hass);
     this._prewarm();
     const l = a.overlay_source ? Array.isArray(a.overlay_source) ? a.overlay_source : [a.overlay_source] : [], c = `${e}|${i}|${JSON.stringify(a.overlay ?? null)}|${JSON.stringify(l)}`, d = this._cache.get("overlay");
     Py(a.overlay, "overlay"), !customElements.get("bubble-card") && (a.overlay ?? []).some((R) => Ap(R)) && !c_ && (c_ = !0, console.warn("glass-cards: pop-ups need Bubble Card (HACS) – it is not installed, so they stay empty"));
@@ -75593,7 +75803,7 @@ const Zn = class Zn extends Q {
           return;
         }
         const a = t.flatMap((o) => o ?? []), i = ya([...a, ...e.c.overlay ?? []], this._hass, { nested: !1, glass: e.glass, mode: e.mode });
-        this._cache.set("overlay", { key: e.key, els: i }), this._areas.overlay = i, this._overlayJob = void 0, this._hass && Ut(i, this._hass), this.requestUpdate();
+        this._cache.set("overlay", { key: e.key, els: i }), this._areas.overlay = i, this._overlayJob = void 0, this._hass && Kt(i, this._hass), this.requestUpdate();
       } finally {
         this._overlayBusy = !1;
       }
@@ -75850,7 +76060,7 @@ const Zn = class Zn extends Q {
   }
   forwardHass(e) {
     this._config && (me.dark = this._night(e));
-    for (const t of Object.values(this._areas)) t && Ut(t, e);
+    for (const t of Object.values(this._areas)) t && Kt(t, e);
     this._overlayJob && !this._overlayBusy && this._scheduleOverlay();
   }
   connectedCallback() {
@@ -76294,7 +76504,7 @@ function Q3(s) {
     ]
   };
 }
-function e6(s, e) {
+function ez(s, e) {
   const t = Object.keys(s.states), a = t.find((_) => ta(_) === "weather"), i = t.filter((_) => ta(_) === "person").map((_) => ({ entity: _ })), o = t.filter((_) => ta(_) === "calendar").slice(0, 4).map((_) => ({ entity: _ })), n = J3(s);
   let r = Object.values(s.areas ?? {}).map((_) => dk(s, _, n.get(_.area_id) ?? [])).filter((_) => !!_);
   r.length || (r = X3(s));
@@ -76415,22 +76625,22 @@ function e6(s, e) {
     ]
   };
 }
-async function t6(s) {
+async function tz(s) {
   return customElements.get("bubble-card") ? !0 : (await s.callWS({ type: "lovelace/resources" }).catch(() => [])).some((t) => /bubble-card/i.test(t.url));
 }
-async function a6(s) {
+async function az(s) {
   if ((await s.callWS({ type: "lovelace/dashboards/list" })).some((a) => a.url_path === mn)) return mn;
-  const t = e6(s, await t6(s));
+  const t = ez(s, await tz(s));
   return await s.callWS({ type: "lovelace/dashboards/create", url_path: mn, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await cs(s, mn, t), mn;
 }
 const d_ = "glass-cards-starter";
 function hk() {
   return document.querySelector("home-assistant")?.hass;
 }
-function i6(s) {
+function iz(s) {
   history.pushState(null, "", s), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
 }
-async function s6() {
+async function sz() {
   let s;
   for (let a = 0; a < 40 && !(s = hk())?.user; a++) await new Promise((i) => setTimeout(i, 500));
   if (!s?.user?.is_admin) return;
@@ -76447,16 +76657,16 @@ async function s6() {
   const e = location.pathname, t = [
     w("If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices."),
     "",
-    `**[${w("Install the demo dashboard")} →](${e}?${n6})**`,
+    `**[${w("Install the demo dashboard")} →](${e}?${nz})**`,
     "",
-    `[${w("Open Dashboard Studio")}](${e}?glass-studio) · [${w("Videos on YouTube")}](${o6})`
+    `[${w("Open Dashboard Studio")}](${e}?glass-studio) · [${w("Videos on YouTube")}](${oz})`
   ].join(`
 `);
   await s.callService?.("persistent_notification", "create", { notification_id: hm, title: w("Glass Cards are installed"), message: t }).catch(() => {
   }), await s.callWS({ type: "frontend/set_user_data", key: d_, value: { notified: (/* @__PURE__ */ new Date()).toISOString() } }).catch(() => {
   });
 }
-const hm = "glass_cards_demo", o6 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", n6 = "glass-demo=install", pm = "glass-demo-also";
+const hm = "glass_cards_demo", oz = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", nz = "glass-demo=install", pm = "glass-demo-also";
 async function pk() {
   const s = new URLSearchParams(location.search);
   if (s.get("glass-demo") !== "install") return;
@@ -76468,7 +76678,7 @@ async function pk() {
     try {
       const { url: t, also: a } = await sk(e, "rooms");
       await e.callService?.("persistent_notification", "dismiss", { notification_id: hm }).catch(() => {
-      }), a && sessionStorage.setItem(pm, a.url), i6(`/${t}/0?glass-studio=${t}`);
+      }), a && sessionStorage.setItem(pm, a.url), iz(`/${t}/0?glass-studio=${t}`);
     } catch (t) {
       await e.callService?.("persistent_notification", "create", {
         notification_id: hm,
@@ -76485,7 +76695,7 @@ function ml(s) {
   const e = s?.visibility, a = (Array.isArray(e) ? e : e ? [e] : []).find((i) => i?.condition === "select" && i.group && i.id !== void 0);
   return a ? { group: String(a.group), id: String(Array.isArray(a.id) ? a.id[0] : a.id) } : void 0;
 }
-const ye = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), da = (s, e) => s.length >= e.length && e.every((t, a) => s[a] === t), Ps = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], r6 = {
+const ye = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), da = (s, e) => s.length >= e.length && e.every((t, a) => s[a] === t), Ps = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], rz = {
   left: void 0,
   glass: void 0,
   tint: void 0,
@@ -76502,7 +76712,7 @@ const ye = (s, e) => s.length === e.length && s.every((t, a) => t === e[a]), da 
   closeOutside: void 0,
   push: void 0,
   autoClose: void 0
-}, Jt = ["cards", "sidebar_cards"], Ds = ["pills", "buttons", "counters"], l6 = { selects: ["selects", "numbers"] }, Sh = (s) => s === "numbers" ? "selects" : Jt.includes(s) ? "cards" : s === "programs" ? "top" : s, zh = (s, e) => (l6[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), c6 = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+}, Jt = ["cards", "sidebar_cards"], Ds = ["pills", "buttons", "counters"], lz = { selects: ["selects", "numbers"] }, Sh = (s) => s === "numbers" ? "selects" : Jt.includes(s) ? "cards" : s === "programs" ? "top" : s, zh = (s, e) => (lz[s] ?? [s]).filter((t) => t === s || (e[t] ?? []).length), cz = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 let $n = 0;
 const Ca = (s) => Math.min($n, Math.max(0, (s.pages?.length ?? 1) - 1)), pa = (s) => s?.type === "custom:glass-popup" && Array.isArray(s.pages) && s.pages.length > 0;
 function Zt(s) {
@@ -76525,7 +76735,7 @@ const gl = [
   { name: 'iPad Pro 13"', w: 1376, h: 1032 },
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
-], uk = "glass-studio-size", h_ = "glass-studio-welcome", d6 = "https://glass.argalas.org/docs/studio", h6 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", p_ = "glass-studio-panes", Ah = "glass-studio-zoom", u_ = "glass-studio-placement", mk = "glass-studio-dashboard", m_ = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], Th = { tree: 280, insp: 420, yaml: 640 }, g_ = { tree: 180, insp: 280, yaml: 360 }, _o = "This window";
+], uk = "glass-studio-size", h_ = "glass-studio-welcome", dz = "https://glass.argalas.org/docs/studio", hz = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", p_ = "glass-studio-panes", Ah = "glass-studio-zoom", u_ = "glass-studio-placement", mk = "glass-studio-dashboard", m_ = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], Th = { tree: 280, insp: 420, yaml: 640 }, g_ = { tree: 180, insp: 280, yaml: 360 }, _o = "This window";
 function um() {
   const s = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
   return { w: window.innerWidth, h: window.innerHeight - s };
@@ -76790,7 +77000,7 @@ const Wc = class Wc extends tt {
   /** New states for the pop-up preview and every open card editor. */
   _pushCardHass() {
     const e = this._cardHass;
-    e && this._popEls.length && Ut(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
+    e && this._popEls.length && Kt(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
   }
   /** Demo on: follow the demo home's changes (covers moving, a scene…); off or closed: stop. */
   _syncDemo() {
@@ -78063,7 +78273,7 @@ const Wc = class Wc extends tt {
       O.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", O.textContent = x("This pop-up has no cards yet – add them in its settings."), d.appendChild(O);
     }
     const D = this._cardHass;
-    D && Ut(C, D), this._popEls = C, this._popOpen = e, this._lendPop(e, l), requestAnimationFrame(() => c.isConnected && (this._popTop = Math.max(8, c.getBoundingClientRect().top - 44))), this._popAt = t;
+    D && Kt(C, D), this._popEls = C, this._popOpen = e, this._lendPop(e, l), requestAnimationFrame(() => c.isConnected && (this._popTop = Math.max(8, c.getBoundingClientRect().top - 44))), this._popAt = t;
   }
   /**
    * After the device changed: the same pop-up again, as this device has it (its own view of the
@@ -78136,7 +78346,7 @@ const Wc = class Wc extends tt {
     if (i?.kind === "select") {
       const d = i.group, h = () => {
         if (this._popOpen !== e) return;
-        const p = (Uc(d) ?? []).map((g) => ({ id: g.id, name: g.name ?? g.id })), m = () => {
+        const p = (Kc(d) ?? []).map((g) => ({ id: g.id, name: g.name ?? g.id })), m = () => {
           const g = xt(d);
           return p.some((f) => f.id === g) ? g : p[0]?.id;
         };
@@ -78148,7 +78358,7 @@ const Wc = class Wc extends tt {
           current: m,
           pick: (g) => $t(d, g),
           subscribe: (g) => {
-            const f = Pt(d, g), _ = Kc(d, () => h());
+            const f = Pt(d, g), _ = Uc(d, () => h());
             return () => (f(), _());
           }
         });
@@ -78547,7 +78757,7 @@ const Wc = class Wc extends tt {
       }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(m);
     }
     const g = !m.opts.title;
-    Object.assign(m.opts, { title: h, icon: p, phone: o, dark: this._sbDark(), host: this._elOf(t), ...r6, ...Yc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
+    Object.assign(m.opts, { title: h, icon: p, phone: o, dark: this._sbDark(), host: this._elOf(t), ...rz, ...Yc(i, d) }), g && setTimeout(() => this._placeSelBox(), 420), m.requestUpdate();
     const f = this._sidePanel;
     f.hass = this._cardHass, f.selected = this._sbItemKey(this._sel);
     const _ = this._sbConfig(i);
@@ -78695,8 +78905,8 @@ const Wc = class Wc extends tt {
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
     ], f = (T, M) => x(m.find(([C]) => C === T)?.[1] ?? M), _ = ([T, M, C, E, D]) => {
       const O = r[n + M], N = [f(r[n + T], D), O?.color ? `${x("color")} ${O.strength ?? 30} %` : ""].filter(Boolean).join(" · "), R = { type: r[n + T] ?? "", color: O?.color, strength: O?.strength ?? 30 }, I = [{ name: n + T, selector: { select: { options: [{ value: "" }, ...m.map(([G]) => ({ value: G }))] } } }, { name: n + M, tint: !0 }], F = (G) => {
-        const K = or(r, I, G);
-        this._sbSetKeys(e, { [n + T]: K[n + T], [n + M]: K[n + M] });
+        const U = or(r, I, G);
+        this._sbSetKeys(e, { [n + T]: U[n + T], [n + M]: U[n + M] });
       };
       return u`<ha-expansion-panel outlined class="sblevel" .header=${x(C)} .secondary=${N}>
         ${Dp(x(C), I, r, F)}
@@ -78718,10 +78928,10 @@ const Wc = class Wc extends tt {
           .computeLabel=${(G) => G.label ? x(String(G.label)) : ""}
           @value-changed=${(G) => {
         G.stopPropagation();
-        const K = G.detail.value;
+        const U = G.detail.value;
         this._sbSetKeys(e, {
-          [n + T]: K.type || void 0,
-          [n + M]: Array.isArray(K.color) && Number(K.strength) > 0 ? { color: K.color, strength: Number(K.strength) } : void 0
+          [n + T]: U.type || void 0,
+          [n + M]: Array.isArray(U.color) && Number(U.strength) > 0 ? { color: U.color, strength: Number(U.strength) } : void 0
         });
       }}
         ></ha-form>
@@ -78794,7 +79004,7 @@ const Wc = class Wc extends tt {
             { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
             { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: d([["full", "The whole screen (default)"], ["side", "From the side, as here"], ["bottom", "A sheet from the bottom"]]) } } },
             { name: "id", label: "ID", helper: "Opens it from anywhere: a button's “Open the sidebar”, the action open-sidebar or a link to #id", selector: { text: {} } }
-          ], { scrim: "dim", close_outside: !0, push: !1, phone: "bottom" })
+          ], { scrim: "dim", close_outside: !0, push: !1, phone: "full" })
         )}`
       ],
       ["Appearance", "mdi:palette-outline", () => u`${g.map(_)}`],
@@ -78840,7 +79050,7 @@ const Wc = class Wc extends tt {
   _sbInspector(e) {
     const t = this._sbCardOf(e), a = Y(this._config, t) ?? {}, i = String(a.kind ?? ""), o = u`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${x("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
-      const A = this._sbRows(a).filter((z) => !z.row.entity && !z.row.action && !z.row.home_connect && !z.row.close && !z.row.open_sidebar).length, $ = c6[i], k = a[this._sbPre(t) + "side"] === "left";
+      const A = this._sbRows(a).filter((z) => !z.row.entity && !z.row.action && !z.row.home_connect && !z.row.close && !z.row.open_sidebar).length, $ = cz[i], k = a[this._sbPre(t) + "side"] === "left";
       return u`<div class="pane-title"><ha-icon .icon=${k ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${x("Sidebar")}</span><span class="grow"></span></div>
         ${o}
         <div class="hint">
@@ -79045,7 +79255,7 @@ const Wc = class Wc extends tt {
    * collapsible box with that on its second line (open or closed as left, per browser).
    */
   _placement(e, t) {
-    const a = this._parentLayout(e) === "grid", i = a ? this._gridCols(e) : 0, o = this._spanOf(t), n = (d, h) => this._set(this._with(e, this._withSpan(t, d, h))), r = co.filter((d) => Ki(t, d)), l = [
+    const a = this._parentLayout(e) === "grid", i = a ? this._gridCols(e) : 0, o = this._spanOf(t), n = (d, h) => this._set(this._with(e, this._withSpan(t, d, h))), r = co.filter((d) => Ui(t, d)), l = [
       a ? `${o.span} × ${o.rows}` : "",
       r.length === co.length ? x("everywhere") : r.length ? r.map((d) => x(ai[d])).join(", ") : x("hidden")
     ].filter(Boolean).join(" · "), c = (d, h, p, m) => u`<span class="stepper"
@@ -79071,7 +79281,7 @@ const Wc = class Wc extends tt {
         <span>${x("Shown on")}</span>
         <span class="chips">
           ${co.map(
-      (d) => u`<button class=${Ki(t, d) ? "on" : ""} @click=${() => this._set(this._with(e, Iy(t, d, !Ki(t, d))))}>
+      (d) => u`<button class=${Ui(t, d) ? "on" : ""} @click=${() => this._set(this._with(e, Iy(t, d, !Ui(t, d))))}>
               ${x(ai[d])}
             </button>`
     )}
@@ -79083,7 +79293,7 @@ const Wc = class Wc extends tt {
   }
   _wireBox(e, t, a) {
     const i = be.mode;
-    if (!Ki(e, i)) return b;
+    if (!Ui(e, i)) return b;
     const o = this._resizing && ye(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = a === "grid" ? `grid-column:span ${o.span};grid-row:span ${o.rows}` : "", r = a === "grid" ? u`<span
             class="wresize"
             title=${x("Drag to span more columns or rows")}
@@ -79408,7 +79618,7 @@ const Wc = class Wc extends tt {
         .value=${this._q ?? ""}
         @input=${(p) => this._q = p.target.value}
       />
-      ${h("glass", x("Glass cards"), i.length, i.map(([p, m, g, f]) => d(g, x(m), x(f), () => Rp(p, this._cardHass), Ky(p))))}
+      ${h("glass", x("Glass cards"), i.length, i.map(([p, m, g, f]) => d(g, x(m), x(f), () => Rp(p, this._cardHass), Uy(p))))}
       ${h("ha", x("Home Assistant cards"), r.length, r.map(([, p, m, g]) => d(m, x(p), "", g)))}
       ${h("custom", x("Custom cards (HACS)"), l.length, l.map((p) => d("mdi:puzzle-outline", p.name ?? p.type, p.description ?? "", () => c(p.type))))}
       ${h("import", x("From another dashboard"), -1, this._importGroup(e, a))}
@@ -79647,7 +79857,7 @@ const Wc = class Wc extends tt {
     }
     if (confirm(`${x("Put back the version saved over at")} ${new Date(t.time).toLocaleString()}? ${x("Changes not saved here are lost.")}`))
       try {
-        await cs(this.hass, e.url, t.config), await U3(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: x("The earlier version is back") };
+        await cs(this.hass, e.url, t.config), await K3(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: x("The earlier version is back") };
       } catch (a) {
         this._notice = { kind: "error", text: `${x("Saving failed:")} ${a?.message ?? a}` };
       }
@@ -79692,7 +79902,7 @@ const Wc = class Wc extends tt {
             ${e.hits.map((a, i) => u`<option value=${i} ?selected=${i === e.which}>${a.label}</option>`)}
           </select>` : b}
       ${this.hass?.user?.is_admin ? u`<span class="demo-wrap">
-            <button class="quiet" title=${x("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => this._dashList?.some((a) => a.url === Ue.classic.url || a.url === Ue.rooms.url) ? this._demoPick = !this._demoPick : void this._addDemo("rooms")}>
+            <button class="quiet" title=${x("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => this._dashList?.some((a) => a.url === Ke.classic.url || a.url === Ke.rooms.url) ? this._demoPick = !this._demoPick : void this._addDemo("rooms")}>
               <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${x("Demo dashboard")}</span>
             </button>
             ${this._demoPick ? u`<div class="demo-pick" @pointerdown=${(a) => a.stopPropagation()}>
@@ -79717,7 +79927,7 @@ const Wc = class Wc extends tt {
   async _addStarter() {
     this._busy = !0;
     try {
-      const e = await a6(this.hass);
+      const e = await az(this.hass);
       this._dashList = await Ta(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(e), this._notice = { kind: "ok", text: x("The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.") };
     } catch (e) {
       this._busy = !1, this._notice = { kind: "error", text: `${x("The dashboard could not be created:")} ${e?.message ?? e}` };
@@ -79745,7 +79955,7 @@ const Wc = class Wc extends tt {
     })();
     t && (this._hiddenDemo = { url: t, why: "also" });
     const a = this.hass;
-    await D3(a).catch(() => !1) ? (this._dashList = await Ta(a).catch(() => this._dashList), this._hiddenDemo = { url: Ue.rooms.url, why: "added" }) : this._roomsOffer = await L3(a).catch(() => !1), e.updated.length && (this._dashList = await Ta(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: x("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((i) => {
+    await D3(a).catch(() => !1) ? (this._dashList = await Ta(a).catch(() => this._dashList), this._hiddenDemo = { url: Ke.rooms.url, why: "added" }) : this._roomsOffer = await L3(a).catch(() => !1), e.updated.length && (this._dashList = await Ta(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: x("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((i) => {
       try {
         return localStorage.getItem(`glass-demo-skip:${i.url}`) !== fa(i.url)?.version;
       } catch {
@@ -79844,7 +80054,7 @@ const Wc = class Wc extends tt {
             <button class="done" ?disabled=${this._busy} @click=${() => (this._roomsOffer = !1, void this._addDemo("rooms"))}>${x("Show it")}</button>
             <button class="quiet" @click=${() => this._roomsNotNow()}>${x("Not now")}</button>
           </div>` : b, n = this._hiddenDemo, r = n ? u`<div class="notice demo">
-          <ha-icon .icon=${n.url === Ue.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
+          <ha-icon .icon=${n.url === Ke.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
           <span
             >${n.why === "added" ? x("New: the demo home by room, added beside your demo.") : x("Also added: “{name}” – all the rooms together on one page.", { name: Oi(n.url) })}<small
               >${x("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
@@ -79860,8 +80070,8 @@ const Wc = class Wc extends tt {
               >${x("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >
-          <a class="quiet" href=${h6} target="_blank" rel="noopener">${x("Videos")}</a>
-          <a class="quiet" href=${d6} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${x("Learn more")}</a>
+          <a class="quiet" href=${hz} target="_blank" rel="noopener">${x("Videos")}</a>
+          <a class="quiet" href=${dz} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${x("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${x("OK")}</button>
         </div>` : b;
     return u`${l}${e}${r}${o}${i}`;
@@ -79870,10 +80080,10 @@ const Wc = class Wc extends tt {
   async _addDemo(e) {
     this._demoPick = !1, this._busy = !0;
     try {
-      const t = !this._dashList?.some((o) => o.url === Ue.classic.url || o.url === Ue.rooms.url), { url: a, also: i } = t ? await sk(this.hass, e) : { url: await xc(this.hass, e), also: void 0 };
+      const t = !this._dashList?.some((o) => o.url === Ke.classic.url || o.url === Ke.rooms.url), { url: a, also: i } = t ? await sk(this.hass, e) : { url: await xc(this.hass, e), also: void 0 };
       this._dashList = await Ta(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(a), this._roomsOffer = !1, i && (this._hiddenDemo = { url: i.url, why: "also" }), this._notice = {
         kind: "ok",
-        text: x("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: Ue[e].title })
+        text: x("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: Ke[e].title })
       };
     } catch (t) {
       this._busy = !1, this._notice = { kind: "error", text: `${x("The demo dashboard could not be added:")} ${t?.message ?? t}` };
@@ -82113,7 +82323,7 @@ function bk() {
 }
 bk();
 window.addEventListener("location-changed", () => setTimeout(bk, 0));
-const b_ = "glass-cards-version", __ = "https://glass.argalas.org/docs/cards/", p6 = [
+const b_ = "glass-cards-version", __ = "https://glass.argalas.org/docs/cards/", pz = [
   {
     version: "1.11.7",
     items: [
@@ -82172,7 +82382,7 @@ function Mh(s, e) {
   for (let i = 0; i < 3; i++) if ((t[i] ?? 0) !== (a[i] ?? 0)) return (t[i] ?? 0) > (a[i] ?? 0);
   return !1;
 }
-async function u6(s) {
+async function uz(s) {
   if (!/^\d+\.\d+\.\d+$/.test(s)) return;
   let e;
   for (let n = 0; n < 40 && !(e = document.querySelector("home-assistant")?.hass)?.user; n++) await new Promise((r) => setTimeout(r, 500));
@@ -82184,14 +82394,14 @@ async function u6(s) {
   });
   if (!a) return void i();
   if (!Mh(s, a)) return;
-  const o = p6.filter((n) => Mh(n.version, a) && !Mh(n.version, s)).flatMap((n) => n.items);
+  const o = pz.filter((n) => Mh(n.version, a) && !Mh(n.version, s)).flatMap((n) => n.items);
   if (!o.length) return void i();
-  ds(e), m6(s, o, i);
+  ds(e), mz(s, o, i);
 }
 function Za(s) {
   return s.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`);
 }
-function m6(s, e, t) {
+function mz(s, e, t) {
   if (document.querySelector("glass-whats-new")) return;
   const a = document.createElement("glass-whats-new"), i = a.attachShadow({ mode: "open" });
   i.innerHTML = `
@@ -82248,10 +82458,10 @@ const gm = "1.12.3", y_ = {
   /** The made-up demo home (src/demo): a hass for pages without HA, and its changes. */
   demo: { hass: Em, onChange: Dm, setState: Ty }
 };
-function g6() {
+function gz() {
   const s = (e, t) => (e.querySelectorAll("hui-error-card").forEach((a) => t.push(a)), e.querySelectorAll("*").forEach((a) => a.shadowRoot && s(a.shadowRoot, t)), t);
   for (const e of s(document, []))
     JSON.stringify(e._config ?? e.config ?? {}).includes("custom:glass-") && e.dispatchEvent(new CustomEvent("ll-rebuild", { bubbles: !0, composed: !0 }));
 }
 _2();
-window.GlassCards || (window.GlassCards = y_, requestAnimationFrame(g6), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: y_ })), s6(), u6(gm), console.info(`%c GLASS-CARDS %c ${gm} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));
+window.GlassCards || (window.GlassCards = y_, requestAnimationFrame(gz), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: y_ })), sz(), uz(gm), console.info(`%c GLASS-CARDS %c ${gm} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));
