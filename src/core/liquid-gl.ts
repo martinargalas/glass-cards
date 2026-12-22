@@ -647,7 +647,7 @@ export function blurredBackdrop(el: Element, done: () => void): { url: string; r
 
 class Renderer {
   private canvas = document.createElement("canvas");
-  private gl: WebGLRenderingContext | null;
+  private gl: WebGLRenderingContext | null = null;
   private prog?: WebGLProgram;
   /** Uploaded pictures (the wallpaper, room photos), each pre-blurred and filtered once. */
   private texs = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray }>();
@@ -658,15 +658,73 @@ class Renderer {
   private shapeTex = new WeakMap<HTMLElement, { tex: WebGLTexture; key: string }>();
 
   constructor() {
-    this.gl = this.canvas.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
-    if (this.gl) this.init(this.gl);
+    this.open();
+    // back from the background, where phones take contexts away: a lost one is looked after at once
+    document.addEventListener("visibilitychange", () => !document.hidden && this.lost && this.reviveIn(300));
+  }
+
+  /** the GPU took the context away: nothing is drawn (what was drawn last stays) until it is back */
+  private lost = false;
+  private reviveTimer?: number;
+  private revives = 0;
+
+  /** A canvas and its context, watched for being lost. False when there is none to be had. */
+  private open(): boolean {
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
+    if (!gl) return false;
+    this.canvas = canvas;
+    this.gl = gl;
+    canvas.addEventListener("webglcontextlost", (e) => {
+      if (canvas !== this.canvas) return;
+      e.preventDefault(); // else the browser never gives it back
+      this.lost = true;
+      this.revives = 0;
+      this.reviveIn(1500);
+    });
+    canvas.addEventListener("webglcontextrestored", () => canvas === this.canvas && this.revive());
+    return this.init(gl);
+  }
+
+  /** Not given back by then (Safari may never do it): a new canvas instead – a few tries, further and further apart. */
+  private reviveIn(ms: number) {
+    clearTimeout(this.reviveTimer);
+    this.reviveTimer = window.setTimeout(() => {
+      // in the background it would only be taken again: once the page shows (visibilitychange)
+      if (!this.lost || document.hidden) return;
+      this.forget();
+      if (this.open() && !this.gl!.isContextLost()) this.revived();
+      else if (++this.revives < 6) this.reviveIn(1500 * 2 ** this.revives);
+    }, ms);
+  }
+
+  /** The browser gave the context back, empty: the program and the pictures go up again. */
+  private revive() {
+    this.forget();
+    if (this.init(this.gl!)) this.revived();
+    else this.reviveIn(1500);
+  }
+
+  private revived() {
+    clearTimeout(this.reviveTimer);
+    this.lost = false;
+    scheduleAll();
+  }
+
+  /** What lay on the lost GPU context. */
+  private forget() {
+    this.texs.clear();
+    this.ctex.clear();
+    this.shapeTex = new WeakMap();
+    this.vtex = undefined;
+    this.vkey = "";
   }
 
   get ok() {
     return !!this.gl && !!this.prog;
   }
 
-  private init(gl: WebGLRenderingContext) {
+  private init(gl: WebGLRenderingContext): boolean {
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, src);
@@ -691,8 +749,10 @@ class Renderer {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
+      return true;
     } catch (e) {
       console.warn("glass-cards: WebGL liquid glass unavailable", e);
+      return false;
     }
   }
 
@@ -942,7 +1002,8 @@ class Renderer {
    * background image (a room photo). Returns false when it can't (no picture yet…).
    */
   render(target: HTMLElement, out: HTMLCanvasElement, p: GlassParams, under?: Element): boolean {
-    if (!this.ok) return false;
+    // (lost a moment ago, its event still to come: asked too)
+    if (!this.ok || this.lost || this.gl!.isContextLost()) return false;
     // glass straight on the wallpaper (a compact room, people, the dock) passes HA's wallpaper:
     // in the editor preview that is the preview's own one
     if (under && under === wallpaperElement()) under = undefined;
@@ -1053,6 +1114,8 @@ class Renderer {
       gl.uniform2f(this.loc.u_shapeTex, 1 / sh.w, 1 / sh.h);
     }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // lost while drawing: the last picture stays rather than an empty one
+    if (gl.isContextLost()) return false;
     if (out.width !== W) out.width = W;
     if (out.height !== H) out.height = H;
     const ctx = out.getContext("2d")!;
