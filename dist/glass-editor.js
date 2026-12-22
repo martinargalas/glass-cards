@@ -1,27 +1,27 @@
-import { t as $i, u as Si, i as $o, N as Oe, A as S, b as g, a as Mt, k as Ai, c as pt, n as Ci, d as Oi, e as Re, o as La, r as ut, s as it, f as ao, p as Ke, g as ge, P as re, h as Da, l as Ea, j as za, L as Ra, m as Ti, q as Bo, v as Pi, w as F, x as io, y as Li, z as Di, B as Ei, C as zi, D as So, E as Ri, F as Bi, G as Mi, H as Ni, I as Wi, J as Ii, K as qi, M as Hi, O as ji, Q as Fi, R as Ui, S as Gi, T as Ki, U as Vi, V as Yi, W as Ji, X as Xi, Y as Zi, Z as Qi, _ as es, $ as ts, a0 as os, a1 as as, a2 as is, a3 as ss, a4 as ns, a5 as rs, a6 as ls, a7 as _t, a8 as Je, a9 as so, aa as no, ab as ro, ac as cs, ad as ds, ae as E, af as ps, ag as se, ah as Le, ai as $t, aj as ms, ak as Ba, al as hs, am as Mo, an as No, ao as Pe, ap as us, aq as Ao, ar as Ma, as as Wo, at as ie, au as _s, av as Io, aw as gs, ax as J, ay as It, az as qt, aA as bs, aB as ys, aC as Ht, aD as jt, aE as fs, aF as ws, aG as vs, aH as st, aI as qo, aJ as ks, aK as xs, aL as $s, aM as Ss, aN as As, aO as Ho, aP as Cs, aQ as Os, aR as jo, aS as Ts, aT as Ps, aU as Fo, aV as Uo, aW as Ls, aX as Ds, aY as Go, aZ as Es, a_ as zs, a$ as Rs } from "./glass-core.js?v=3cbf635077";
-import { b0 as gl } from "./glass-core.js?v=3cbf635077";
-const Na = "glass-cards-editor-lang";
-let St = (() => {
+import { t as Ti, u as Pi, i as Ao, N as Oe, A as S, b as g, a as qt, k as Li, c as pt, n as Di, d as Ei, e as Re, o as Ra, r as ut, s as it, f as so, p as Ke, g as ge, P as re, h as Ba, l as Ma, j as Na, L as Wa, m as zi, q as No, v as Ri, w as F, x as no, y as Bi, z as Mi, B as Ni, C as Wi, D as Co, E as Ii, F as qi, G as Hi, H as ji, I as Fi, J as Ui, K as Gi, M as Ki, O as Vi, Q as Yi, R as Ji, S as Xi, T as Zi, U as Qi, V as es, W as ts, X as os, Y as as, Z as is, _ as ss, $ as ns, a0 as rs, a1 as ls, a2 as cs, a3 as ds, a4 as ps, a5 as ms, a6 as hs, a7 as _t, a8 as Je, a9 as ro, aa as lo, ab as co, ac as us, ad as _s, ae as E, af as gs, ag as se, ah as Le, ai as Ct, aj as bs, ak as Ia, al as ys, am as Wo, an as Io, ao as Pe, ap as fs, aq as Oo, ar as qa, as as qo, at as ie, au as ws, av as Ho, aw as vs, ax as J, ay as ks, az as Ft, aA as Ut, aB as xs, aC as $s, aD as gt, aE as bt, aF as Ss, aG as As, aH as Cs, aI as Os, aJ as st, aK as jo, aL as Ts, aM as Ps, aN as Ls, aO as Ds, aP as Es, aQ as Fo, aR as zs, aS as Rs, aT as Uo, aU as Bs, aV as Ms, aW as Go, aX as Ko, aY as Ns, aZ as Ws, a_ as Vo, a$ as Is, b0 as qs, b1 as Hs } from "./glass-core.js?v=42783de6c9";
+import { b2 as kl } from "./glass-core.js?v=42783de6c9";
+const Ha = "glass-cards-editor-lang";
+let Ot = (() => {
   try {
-    return localStorage.getItem(Na) || "auto";
+    return localStorage.getItem(Ha) || "auto";
   } catch {
     return "auto";
   }
 })();
-const At = () => St, Nt = () => St === "auto" ? Si() : St;
-function Wa(i) {
-  St = i;
+const Tt = () => Ot, Ht = () => Ot === "auto" ? Pi() : Ot;
+function ja(i) {
+  Ot = i;
   try {
-    localStorage.setItem(Na, i);
+    localStorage.setItem(Ha, i);
   } catch {
   }
   window.dispatchEvent(new CustomEvent("glass-lang", { detail: i }));
 }
 function c(i, e) {
-  return i ? $i(Nt(), i, e) : "";
+  return i ? Ti(Ht(), i, e) : "";
 }
-function wt(i) {
-  if (Nt() === "en") return i;
+function kt(i) {
+  if (Ht() === "en") return i;
   const e = (t) => {
     if (Array.isArray(t)) return t.map(e);
     if (!t || typeof t != "object") return t;
@@ -31,10 +31,10 @@ function wt(i) {
   };
   return e(i);
 }
-const Ft = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], Bs = (i) => `#${i.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, Ms = (i) => {
+const Gt = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], js = (i) => `#${i.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, Fs = (i) => {
   const e = i.replace("#", "");
   return e.length === 6 ? [0, 2, 4].map((t) => parseInt(e.slice(t, t + 2), 16)) : void 0;
-}, zt = class zt extends $o {
+}, Nt = class Nt extends Ao {
   constructor() {
     super(), this._open = !1;
   }
@@ -46,21 +46,21 @@ const Ft = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
     const e = this.value;
     if (e == null || e === "" || e === "none") return {};
     if (Array.isArray(e)) {
-      const t = Bs(e), o = Ft.find((a) => Oe[a]?.toLowerCase() === t);
+      const t = js(e), o = Gt.find((a) => Oe[a]?.toLowerCase() === t);
       return { css: t, hex: t, name: o };
     }
-    return e === "auto" ? { css: Ko, name: e } : e === "primary" || e === "accent" ? { css: Vo(e), name: e } : Oe[e] ? { css: Oe[e], hex: Oe[e], name: e } : { css: e, hex: /^#[0-9a-f]{6}$/i.test(e) ? e : void 0 };
+    return e === "auto" ? { css: Yo, name: e } : e === "primary" || e === "accent" ? { css: Jo(e), name: e } : Oe[e] ? { css: Oe[e], hex: Oe[e], name: e } : { css: e, hex: /^#[0-9a-f]{6}$/i.test(e) ? e : void 0 };
   }
   _set(e) {
     let t = e;
     if (e && this._rgb) {
       const o = e.startsWith("#") ? e : Oe[e];
-      t = o ? Ms(o) : void 0;
+      t = o ? Fs(o) : void 0;
     }
     this.value = t, this.dispatchEvent(new CustomEvent("value-changed", { detail: { value: t }, bubbles: !0, composed: !0 }));
   }
   render() {
-    const e = this._shown(), t = this._rgb ? Ft.filter((a) => Oe[a]) : Ft, o = e.name ? c(Yo(e.name)) : e.hex ? e.hex.toUpperCase() : c("Default");
+    const e = this._shown(), t = this._rgb ? Gt.filter((a) => Oe[a]) : Gt, o = e.name ? c(Xo(e.name)) : e.hex ? e.hex.toUpperCase() : c("Default");
     return g`<div class="field ${this.disabled ? "off" : ""}">
       <button class="trigger" ?disabled=${this.disabled} @click=${() => this._open = !this._open} aria-expanded=${this._open ? "true" : "false"}>
         <span class="lbl">${this.label ?? ""}</span>
@@ -70,12 +70,12 @@ const Ft = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
       ${this._open ? g`<div class="pop">
             <div class="grid">
               <button class="sw empty ${e.css ? "" : "on"}" title=${c("Default")} @click=${() => this._set(void 0)}></button>
-              ${this.selector?.glass_color?.auto && !this._rgb ? g`<button class="sw ${e.name === "auto" ? "on" : ""}" title=${c("By the background")} style="background:${Ko}" @click=${() => this._set("auto")}></button>` : S}
+              ${this.selector?.glass_color?.auto && !this._rgb ? g`<button class="sw ${e.name === "auto" ? "on" : ""}" title=${c("By the background")} style="background:${Yo}" @click=${() => this._set("auto")}></button>` : S}
               ${t.map(
       (a) => g`<button
                   class="sw ${e.name === a ? "on" : ""}"
-                  title=${c(Yo(a))}
-                  style="background:${Vo(a)}"
+                  title=${c(Xo(a))}
+                  style="background:${Jo(a)}"
                   @click=${() => this._set(a)}
                 ></button>`
     )}
@@ -100,7 +100,7 @@ const Ft = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo
     </div>`;
   }
 };
-zt.properties = {
+Nt.properties = {
   hass: { attribute: !1 },
   selector: { attribute: !1 },
   value: { attribute: !1 },
@@ -108,7 +108,7 @@ zt.properties = {
   helper: {},
   disabled: { type: Boolean },
   _open: { state: !0 }
-}, zt.styles = Mt`
+}, Nt.styles = qt`
     :host {
       display: block;
     }
@@ -229,30 +229,30 @@ zt.properties = {
       color: var(--secondary-text-color);
     }
   `;
-let lo = zt;
-const Ko = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)", Vo = (i) => i === "accent" ? "var(--glass-accent, var(--accent-color))" : i === "primary" ? "var(--primary-color)" : Oe[i];
-function Yo(i) {
+let po = Nt;
+const Yo = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)", Jo = (i) => i === "accent" ? "var(--glass-accent, var(--accent-color))" : i === "primary" ? "var(--primary-color)" : Oe[i];
+function Xo(i) {
   return i === "auto" ? "By the background" : i.replace(/-/g, " ").replace(/^./, (e) => e.toUpperCase());
 }
-customElements.get("ha-selector-glass_color") || customElements.define("ha-selector-glass_color", lo);
-const Ct = "glass-cards-look-clipboard";
+customElements.get("ha-selector-glass_color") || customElements.define("ha-selector-glass_color", po);
+const Pt = "glass-cards-look-clipboard";
 let tt;
 try {
-  tt = JSON.parse(localStorage.getItem(Ct) ?? "null") ?? void 0;
+  tt = JSON.parse(localStorage.getItem(Pt) ?? "null") ?? void 0;
 } catch {
   tt = void 0;
 }
-const Co = () => tt;
-function Oo(i) {
+const To = () => tt;
+function Po(i) {
   tt = i;
   try {
-    i ? localStorage.setItem(Ct, JSON.stringify(i)) : localStorage.removeItem(Ct);
+    i ? localStorage.setItem(Pt, JSON.stringify(i)) : localStorage.removeItem(Pt);
   } catch {
   }
   window.dispatchEvent(new Event("glass-look-clipboard"));
 }
 window.addEventListener("storage", (i) => {
-  if (i.key === Ct) {
+  if (i.key === Pt) {
     try {
       tt = JSON.parse(i.newValue ?? "null") ?? void 0;
     } catch {
@@ -261,29 +261,29 @@ window.addEventListener("storage", (i) => {
     window.dispatchEvent(new Event("glass-look-clipboard"));
   }
 });
-function Ns(i, e) {
+function Us(i, e) {
   const t = i[i.length - 1], o = i.slice(0, -1).some((s) => s.endsWith("_on")) || t.endsWith("_on_glass") ? "@on" : "", a = i[0] === "fonts" ? "font:" : i[0] === "icons" ? "icon:" : "";
   return a ? a + (t === "color" ? "col" : t) + o : t === "glass" || t.endsWith("_glass") ? "mat" + o : e.tint || t.endsWith("_tint") || e.selector?.ui_color || e.selector?.color_rgb || t === "color" || /_(color|background)$/.test(t) ? "col" + o : t.slice(t.lastIndexOf("_") + 1) + o;
 }
-function Wt(i, e = []) {
+function jt(i, e = []) {
   return i.flatMap((t) => {
     if (!t || t.custom === "hint") return [];
-    if (Array.isArray(t.schema)) return Wt(t.schema, t.name ? [...e, t.name] : e);
+    if (Array.isArray(t.schema)) return jt(t.schema, t.name ? [...e, t.name] : e);
     if (!t.name || !t.selector && !t.tint) return [];
     const o = [...e, t.name];
-    return [{ path: o, role: Ns(o, t), field: t }];
+    return [{ path: o, role: Us(o, t), field: t }];
   });
 }
-const Ws = (i, e) => e.reduce((t, o) => t?.[o], i);
-function co(i, e, t) {
-  const [o, ...a] = e, s = { ...i }, n = a.length ? co(s[o] && typeof s[o] == "object" ? s[o] : {}, a, t) : t;
+const Gs = (i, e) => e.reduce((t, o) => t?.[o], i);
+function mo(i, e, t) {
+  const [o, ...a] = e, s = { ...i }, n = a.length ? mo(s[o] && typeof s[o] == "object" ? s[o] : {}, a, t) : t;
   return n === void 0 || n === "" || a.length && !Object.keys(n).length ? delete s[o] : s[o] = n, s;
 }
-function To(i, e) {
-  return Wt(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(Ws(e, t.path)) }));
+function Lo(i, e) {
+  return jt(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(Gs(e, t.path)) }));
 }
-const Be = Symbol("skip"), Is = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
-function Jo(i) {
+const Be = Symbol("skip"), Ks = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
+function Zo(i) {
   if (Array.isArray(i)) return i.map(Number);
   if (typeof i != "string") return;
   const e = (Oe[i.trim().toLowerCase()] ?? i).trim(), t = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e);
@@ -291,18 +291,18 @@ function Jo(i) {
   const o = t[1].length === 3 ? [...t[1]].map((a) => a + a).join("") : t[1];
   return [0, 2, 4].map((a) => parseInt(o.slice(a, a + 2), 16));
 }
-function Xo(i, e, t) {
+function Qo(i, e, t) {
   if (i === void 0 || i === "" || i === null) return;
   const o = e[e.length - 1], a = (r) => !!r && typeof r == "object" && !Array.isArray(r);
   if (t.tint || o.endsWith("_tint")) {
     if (a(i)) return i;
-    const r = Jo(i);
+    const r = Zo(i);
     return r ? { color: r, strength: 30 } : Be;
   }
   if (a(i) && (i = i.color), i === void 0) return;
   const s = t.selector ?? {};
-  if (s.color_rgb) return Jo(i) ?? Be;
-  if (s.ui_color) return Array.isArray(i) ? Is(i) : typeof i == "string" ? i : Be;
+  if (s.color_rgb) return Zo(i) ?? Be;
+  if (s.ui_color) return Array.isArray(i) ? Ks(i) : typeof i == "string" ? i : Be;
   if (s.number) return typeof i == "number" ? i : Be;
   const n = s.select?.options?.map((r) => typeof r == "object" ? r.value : r);
   if (n && typeof i == "string" && !n.includes(i)) {
@@ -313,14 +313,14 @@ function Xo(i, e, t) {
 }
 function mt(i, e, t, o = !1) {
   let a = i;
-  const s = Wt(e);
+  const s = jt(e);
   if (o) {
     const d = new Map(t.map((l) => [l.path.join("."), l.value]));
     for (const l of s) {
       const p = l.path.join(".");
       if (!d.has(p)) continue;
-      const m = Xo(d.get(p), l.path, l.field);
-      m !== Be && (a = co(a, l.path, structuredClone(m)));
+      const m = Qo(d.get(p), l.path, l.field);
+      m !== Be && (a = mo(a, l.path, structuredClone(m)));
     }
     return a;
   }
@@ -332,14 +332,14 @@ function mt(i, e, t, o = !1) {
     if (!l?.length) continue;
     const p = r.get(d.role) ?? 0;
     r.set(d.role, p + 1);
-    const m = Xo(l[Math.min(p, l.length - 1)], d.path, d.field);
-    m !== Be && (a = co(a, d.path, structuredClone(m)));
+    const m = Qo(l[Math.min(p, l.length - 1)], d.path, d.field);
+    m !== Be && (a = mo(a, d.path, structuredClone(m)));
   }
   return a;
 }
-function qs(i, e, t = !1) {
+function Vs(i, e, t = !1) {
   if (!e?.length) return !1;
-  const o = Wt(i);
+  const o = jt(i);
   if (t) {
     const s = new Set(e.map((n) => n.path.join(".")));
     return o.some((n) => s.has(n.path.join(".")));
@@ -347,10 +347,10 @@ function qs(i, e, t = !1) {
   const a = new Set(e.map((s) => s.role));
   return o.some((s) => a.has(s.role));
 }
-function po(i, e, t, o) {
-  const a = Co(), s = !!a && qs(e, a.items), n = (r) => r.stopPropagation();
+function ho(i, e, t, o) {
+  const a = To(), s = !!a && Vs(e, a.items), n = (r) => r.stopPropagation();
   return g`<span slot="icons" class="lookclip" @click=${n} @keydown=${n}>
-    <button class="lookbtn" title=${c("Copy look")} @click=${() => Oo({ kind: "part", title: i, items: To(e, t) })}>
+    <button class="lookbtn" title=${c("Copy look")} @click=${() => Po({ kind: "part", title: i, items: Lo(e, t) })}>
       <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
     </button>
     <button class="lookbtn" ?disabled=${!s} title=${a ? `${c("Paste look")}: ${a.title}` : c("Paste look")} @click=${() => a && o(a.items)}>
@@ -358,7 +358,7 @@ function po(i, e, t, o) {
     </button>
   </span>`;
 }
-const Ia = Mt`
+const Fa = qt`
   .lookclip {
     display: inline-flex;
     gap: 2px;
@@ -407,17 +407,17 @@ const Ia = Mt`
     font-size: 12px;
     color: var(--secondary-text-color);
   }
-`, Zo = /* @__PURE__ */ new Map();
-function Hs(i, e) {
-  let t = Zo.get(e);
+`, ea = /* @__PURE__ */ new Map();
+function Ys(i, e) {
+  let t = ea.get(e);
   return t || (t = i.callWS({ type: "lovelace/config", url_path: e }).then(
     (o) => (o.views ?? []).map((a, s) => {
       const r = [...a.cards ?? [], ...(a.sections ?? []).map((d) => ({ type: "vertical-stack", cards: d.cards ?? [] }))].filter((d) => pt(d) === "popup").length;
       return { value: String(a.path ?? s), label: `${a.title ?? a.path ?? c("View {n}", { n: s + 1 })} – ${r ? c("{n} pop-ups", { n: r }) : c("no pop-ups")}` };
     })
-  ).catch(() => []), Zo.set(e, t)), t;
+  ).catch(() => []), ea.set(e, t)), t;
 }
-const qa = {
+const Ua = {
   entities: ["Entities", "mdi:format-list-bulleted"],
   "vertical-stack": ["Vertical stack", "mdi:view-agenda-outline"],
   "horizontal-stack": ["Horizontal stack", "mdi:view-column-outline"],
@@ -432,16 +432,16 @@ const qa = {
   "custom:layout-card": ["Card layout", "mdi:view-dashboard-outline"],
   "custom:button-card": ["Button (button-card)", "mdi:gesture-tap-button"]
 }, Te = { mobile: "Mobile", tablet: "Tablet / desktop", desktop: "Desktop" };
-function Ha(i, e, t = 0) {
+function Ga(i, e, t = 0) {
   if (!(!i || typeof i != "object" || t > 6)) {
     if (e(i)) return i;
     for (const o of [...Array.isArray(i.cards) ? i.cards : [], i.card].filter(Boolean)) {
-      const a = Ha(o, e, t + 1);
+      const a = Ga(o, e, t + 1);
       if (a) return a;
     }
   }
 }
-function Qo(i) {
+function ta(i) {
   return (i ?? []).map((e) => {
     const t = e.entity ?? e.condition?.entity, o = e.state ?? e.state_not;
     return t === "sun.sun" ? o === "above_horizon" ? c("day") : o === "below_horizon" ? c("night") : `${c("sun")} ${o}` : e.condition === "screen" ? "by screen width" : e.condition === "select" ? `${e.group} = ${[e.id].flat().join(" / ")}` : t ? `${t.split(".")[1]} ${e.state_not !== void 0 ? "≠" : "="} ${o}` : e.condition ?? "";
@@ -451,17 +451,17 @@ const Xe = ["mobile", "tablet"];
 function Me(i, e) {
   return !Array.isArray(i.visible_on) || i.visible_on.includes(e) || e === "tablet" && i.visible_on.includes("desktop");
 }
-function ja(i, e, t) {
+function Ka(i, e, t) {
   const o = Xe.filter((n) => n === e ? t : Me(i, n));
   if (!o.length) return i;
   const { visible_on: a, ...s } = i;
   return o.length === Xe.length ? s : { ...s, visible_on: o.includes("tablet") ? [...o, "desktop"] : o };
 }
-function vt(i, e) {
+function xt(i, e) {
   const t = i.responsive?.[e]?.view_layout?.order ?? i.view_layout?.order;
   return t === void 0 ? "" : String(t);
 }
-function Fa(i, e, t) {
+function Va(i, e, t) {
   const o = t.trim() === "" ? void 0 : Number(t);
   if (o !== void 0 && Number.isNaN(o)) return i;
   const a = { ...i.responsive ?? {} }, s = { ...a[e] ?? {} }, n = { ...s.view_layout ?? {} };
@@ -469,37 +469,37 @@ function Fa(i, e, t) {
   const { responsive: r, ...d } = i;
   return Object.keys(a).length ? { ...d, responsive: a } : d;
 }
-function ea(i, e, t) {
+function oa(i, e, t) {
   const o = { ...i.view_layout ?? {} }, a = { ...o.select ?? {}, [e]: t.trim() };
   a[e] || delete a[e], a.group || a.id ? o.select = a : delete o.select;
   const { view_layout: s, ...n } = i;
   return Object.keys(o).length ? { ...n, view_layout: o } : n;
 }
-function js(i, e) {
+function Ya(i, e) {
   const { visibility: t, ...o } = i;
   return e?.length ? { ...o, visibility: e } : o;
 }
-let ta;
-function Fs() {
-  return customElements.get("ha-card-conditions-editor") ? Promise.resolve() : (ta ??= (async () => {
+let aa;
+function Js() {
+  return customElements.get("ha-card-conditions-editor") ? Promise.resolve() : (aa ??= (async () => {
     (await window.loadCardHelpers?.())?.createCardElement({ type: "conditional", conditions: [], card: { type: "markdown", content: "" } }), await (await customElements.whenDefined("hui-conditional-card"))?.getConfigElement?.(), await customElements.whenDefined("ha-card-conditions-editor");
   })().catch(() => {
-  }), ta);
+  }), aa);
 }
-function Ua(i) {
+function Ja(i) {
   return i.inline || i.side === "inline" ? ["In a panel", "mdi:dock-window"] : i.side === "left" ? ["At the left of the screen", "mdi:dock-left"] : i.side === "right" ? ["At the right of the screen", "mdi:dock-right"] : ["At the bottom of the screen", "mdi:dock-bottom"];
 }
 function V(i) {
   const e = Array.isArray(i.visible_on) ? i.visible_on : void 0, t = e ? e.filter((r) => r !== "desktop" || !e.includes("tablet")).map((r) => c(Te[r] ?? r)) : [];
   if (Array.isArray(i.visibility) && i.visibility.length) {
-    const { visibility: r, ...d } = i, l = V(d), p = Qo(i.visibility);
+    const { visibility: r, ...d } = i, l = V(d), p = ta(i.visibility);
     return { ...l, sub: [p && `${c("Only ")}${p}`, l.sub].filter(Boolean).join(" · ") };
   }
   if (i.type === "conditional") {
-    const r = V(i.card ?? {}), d = Qo(i.conditions);
+    const r = V(i.card ?? {}), d = ta(i.conditions);
     return { ...r, sub: [d && `${c("Only ")}${d}`, r.sub].filter(Boolean).join(" · "), badges: [...t, ...r.badges] };
   }
-  const o = Ha(i, (r) => r.type === "custom:bubble-card" && r.card_type === "pop-up" || r.type === "custom:glass-popup");
+  const o = Ga(i, (r) => r.type === "custom:bubble-card" && r.card_type === "pop-up" || r.type === "custom:glass-popup");
   if (o)
     return {
       title: `${c("Pop-up")}: ${o.name ?? o.hash ?? c("untitled")}`,
@@ -513,14 +513,14 @@ function V(i) {
   }
   const a = String(i.type ?? "");
   if (a === "custom:glass-dock") {
-    const [r, d] = Ua(i);
+    const [r, d] = Ja(i);
     return { title: i.name ?? c("Dock"), sub: c(r), icon: d, badges: t };
   }
   if (a.startsWith("custom:glass-")) {
     const d = (window.customCards?.find((l) => l.type === a.slice(7))?.name ?? a.slice(7)).replace(/^Glass – /, "");
     return n(c(d.charAt(0).toUpperCase() + d.slice(1)), i.icon ?? "mdi:card-outline");
   }
-  const s = qa[a];
+  const s = Ua[a];
   return n(s?.[0] ? c(s[0]) : a.replace("custom:", ""), s?.[1] ?? "mdi:card-outline");
   function n(r, d) {
     const l = i.name ?? i.title, p = Array.isArray(i.cards) ? c("{n} cards", { n: i.cards.length }) : "", m = typeof i.entity == "string" ? i.entity : "";
@@ -528,10 +528,10 @@ function V(i) {
   }
 }
 let ct;
-function oa(i, e) {
+function ia(i, e) {
   ct = { kind: i, keys: e };
 }
-function Ut(i) {
+function Kt(i) {
   const e = String(i.type ?? "");
   if (e === "custom:glass-popup" || e === "custom:bubble-card" && i.card_type === "pop-up") return c("Pop-up");
   if (e === "custom:glass-dock") return c("Dock");
@@ -539,27 +539,27 @@ function Ut(i) {
     const a = (window.customCards?.find((s) => s.type === e.slice(7))?.name ?? e.slice(7)).replace(/^Glass – /, "");
     return c(a.charAt(0).toUpperCase() + a.slice(1));
   }
-  const t = qa[e];
+  const t = Ua[e];
   return t?.[0] ? c(t[0]) : e.replace("custom:", "") || c("Card");
 }
-const aa = [
+const sa = [
   ["wraps", "Wraps"],
   ["requires", "Requires"]
-], Ga = "glass-editor-open";
+], Xa = "glass-editor-open";
 let Ve;
-function mo(i, e) {
+function uo(i, e) {
   if (!Ve)
     try {
-      Ve = JSON.parse(localStorage.getItem(Ga) ?? "{}");
+      Ve = JSON.parse(localStorage.getItem(Xa) ?? "{}");
     } catch {
       Ve = {};
     }
   return Ve[i] ?? e;
 }
-function ia(i, e) {
-  mo(i, e), Ve[i] = e;
+function na(i, e) {
+  uo(i, e), Ve[i] = e;
   try {
-    localStorage.setItem(Ga, JSON.stringify(Ve));
+    localStorage.setItem(Xa, JSON.stringify(Ve));
   } catch {
   }
 }
@@ -570,7 +570,7 @@ const $e = {
   right: ["Second side column", ""],
   main: ["Main area", "Mostly room cards."]
 }, be = ["header", "top", "left", "main"];
-function Us(i, e) {
+function Xs(i, e) {
   const t = [...be.map((s) => i[s]), ...Object.values(i.areas ?? {})], o = (s) => s?.type === "custom:glass-panel" && !(Array.isArray(s.cards) && s.cards.length);
   if (t.some((s) => Array.isArray(s) && s.some((n) => !o(n)))) return i;
   const a = { ...i, areas: {} };
@@ -582,10 +582,10 @@ function Us(i, e) {
   }
   return Object.keys(a.areas).length || delete a.areas, a;
 }
-const Ot = {
+const Lt = {
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera"
-}, Gs = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Ka = (i) => !Ot[i] || !!customElements.get(Ot[i]), Va = (i) => Ka(i) ? void 0 : `${c("Requires")} ${Gs[Ot[i]] ?? Ot[i]} (HACS) – ${c("install it first")}`, Ya = "https://buymeacoffee.com/argii", Ja = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", Xa = [
+}, Zs = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, Za = (i) => !Lt[i] || !!customElements.get(Lt[i]), Qa = (i) => Za(i) ? void 0 : `${c("Requires")} ${Zs[Lt[i]] ?? Lt[i]} (HACS) – ${c("install it first")}`, ei = "https://buymeacoffee.com/argii", ti = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", oi = [
   ["custom:glass-room-card", "Room", "mdi:sofa-outline", "Room icon or photo with device buttons"],
   ["custom:glass-panel", "Panel", "mdi:view-dashboard-outline", "Glass frame that holds other cards"],
   ["custom:glass-status-bar", "Status bar", "mdi:dots-horizontal-circle-outline", "Chips with values (temperature, power…)"],
@@ -626,10 +626,10 @@ const Ot = {
   // any other card (HA's own or from HACS): starts as a Markdown card, change it in the card's YAML
   ["markdown", "Other card (YAML)", "mdi:code-braces", "Any Home Assistant or HACS card – edit its YAML"]
 ];
-function Ks(i) {
+function Qs(i) {
   return /^\s*(\d*\.?\d+(px|%|vh|vw|dvh|svh|lvh|rem|em)?)?\s*$/i.test(i);
 }
-const Vs = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "control_glass", "control_tint", "bar_glass", "bar_tint", "fonts", "icons", "button_size"]), Ys = {
+const en = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "control_glass", "control_tint", "bar_glass", "bar_tint", "fonts", "icons", "button_size"]), tn = {
   top: "Top, across",
   "top-left": "Top left",
   "top-right": "Top right",
@@ -639,15 +639,15 @@ const Vs = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_t
   bottom: "Bottom, across",
   "bottom-left": "Bottom left",
   "bottom-right": "Bottom right"
-}, gt = (i) => `#a1b2${(i + 16).toString(16).padStart(2, "0")}`, Js = (i) => `rgb(161, 178, ${parseInt(i.slice(5), 16)})`, Xs = /active|_on_|^on_|picked|selected|seen|alert|now|current|heat|cool|dry|fan|auto|dhw|rod|idle|night|pause|handle|today|playing|ring|alarm|armed|open|closed|unlock|sheet|menu|settings|options|modes|picker|dialog|popover|presets|choices|add|keys|message|actions|player|switcher|event|timeline|volume|speakers|badge/;
-function Zs(i) {
+}, yt = (i) => `#a1b2${(i + 16).toString(16).padStart(2, "0")}`, on = (i) => `rgb(161, 178, ${parseInt(i.slice(5), 16)})`, an = /active|_on_|^on_|picked|selected|seen|alert|now|current|heat|cool|dry|fan|auto|dhw|rod|idle|night|pause|handle|today|playing|ring|alarm|armed|open|closed|unlock|sheet|menu|settings|options|modes|picker|dialog|popover|presets|choices|add|keys|message|actions|player|switcher|event|timeline|volume|speakers|badge/;
+function sn(i) {
   const e = [], t = (o) => o.forEach((a) => {
     const s = a.selector ?? {};
-    a.name && (a.autoActive || !Xs.test(String(a.name))) && !["glass", "glass_tint", "control_glass", "control_tint", "tile_glass", "tile_tint", "bar_glass", "bar_tint"].includes(a.name) && (s.ui_color || s.glass_color || /_glass$/.test(a.name)) && e.push(String(a.name)), Array.isArray(a.schema) && t(a.schema);
+    a.name && (a.autoActive || !an.test(String(a.name))) && !["glass", "glass_tint", "control_glass", "control_tint", "tile_glass", "tile_tint", "bar_glass", "bar_tint"].includes(a.name) && (s.ui_color || s.glass_color || /_glass$/.test(a.name)) && e.push(String(a.name)), Array.isArray(a.schema) && t(a.schema);
   });
   return t(i), [...new Set(e)];
 }
-function Qs(i, e, t) {
+function nn(i, e, t) {
   const o = (a) => {
     if (a.name && t.has(String(a.name))) {
       const s = String(a.name), n = s.endsWith("_color") ? s.replace(/_color$/, "_glass") : s;
@@ -661,13 +661,13 @@ function Qs(i, e, t) {
   };
   return i.map(o).filter((a) => !!a);
 }
-function Za(i, e) {
+function ai(i, e) {
   const t = [], o = /* @__PURE__ */ new Set(), a = (d) => d.forEach((l) => (l?.name && o.add(String(l.name)), Array.isArray(l?.schema) && a(l.schema)));
   a(i);
   const s = [], n = (d) => d.flatMap((l) => {
     if (l.custom === "section" && l.key === "look" && Array.isArray(l.schema))
       return t.push(...l.schema), [];
-    if (l.name && (Vs.has(l.name) || l.name.endsWith("_glass") || l.selector?.ui_color)) {
+    if (l.name && (en.has(l.name) || l.name.endsWith("_glass") || l.selector?.ui_color)) {
       t.push(l);
       const p = l.name.replace(/_glass$/, "");
       return l.name.endsWith("_glass") && !o.has(`${p}_active_color`) && t.push({
@@ -688,21 +688,21 @@ function Za(i, e) {
     const l = d.type === "expandable" && d.title === "Advanced" || d.custom === "section" && d.key === "advanced";
     return l && s.push(...d.schema), !l;
   });
-  return e?.length && t.push(...kn(e)), { content: r, look: t, adv: s };
+  return e?.length && t.push(...On(e)), { content: r, look: t, adv: s };
 }
-const en = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "fonts"]), tn = /* @__PURE__ */ new Set(["control_glass", "control_tint", "button_size"]), on = /* @__PURE__ */ new Set(["bar_glass", "bar_tint"]);
-function an(i) {
+const rn = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "fonts"]), ln = /* @__PURE__ */ new Set(["control_glass", "control_tint", "button_size"]), cn = /* @__PURE__ */ new Set(["bar_glass", "bar_tint"]);
+function dn(i) {
   if (i.group) return i.group;
   const e = i.type === "grid" && Array.isArray(i.schema) ? i.schema[0] : i;
   if (e?.group) return e.group;
   const t = e?.name ?? "";
-  return en.has(t) ? "Card" : tn.has(t) ? "Buttons" : on.has(t) ? "Bar" : "Colours";
+  return rn.has(t) ? "Card" : ln.has(t) ? "Buttons" : cn.has(t) ? "Bar" : "Colours";
 }
-function Qa(i) {
+function ii(i) {
   const e = /* @__PURE__ */ new Map([["Card", []]]);
   let t = "Card";
   for (const o of i) {
-    const a = o.custom === "hint" ? t : an(o);
+    const a = o.custom === "hint" ? t : dn(o);
     t = a, e.has(a) || e.set(a, []), e.get(a).push(o);
   }
   return [...e].filter(([, o]) => o.length);
@@ -713,12 +713,12 @@ const $ = (i, ...e) => e.map((t) => ({ ...t, group: i })), qe = (i, ...e) => $(
     { name: "animations", label: "Animations", helper: "Off: the card holds still – none of its animations or transitions", selector: { boolean: {} } },
     ...i.animations === !1 ? [] : e
   )
-), ei = (i, e) => Array.isArray(i.schema) ? i.schema.some((t) => ei(t, i.name ? e?.[i.name] : e)) : !!i.name && e?.[i.name] !== void 0 && e?.[i.name] !== "";
-function sn() {
+), si = (i, e) => Array.isArray(i.schema) ? i.schema.some((t) => si(t, i.name ? e?.[i.name] : e)) : !!i.name && e?.[i.name] !== void 0 && e?.[i.name] !== "";
+function pn() {
   return [
     j,
     { name: "glass_tint", tint: !0 },
-    vn,
+    Cn,
     { name: "tile_tint", tint: !0 },
     we,
     { name: "control_tint", tint: !0 },
@@ -726,27 +726,27 @@ function sn() {
     { name: "bar_tint", tint: !0 }
   ];
 }
-function Tt(i, e, t) {
+function Dt(i, e, t) {
   if (t.kind === "card") return mt(i, e, t.items, !0);
   let o = i;
-  for (const [, a] of Qa(e)) o = mt(o, a, t.items);
+  for (const [, a] of ii(e)) o = mt(o, a, t.items);
   return o;
 }
-function nn(i, e) {
+function mn(i, e) {
   const t = String(i?.type ?? "").replace("custom:", "");
   if (!t.startsWith("glass-")) return;
   const a = customElements.get(t)?.getConfigElement?.()?.spec;
   if (!a) return;
-  if (a.tabs?.length) return a.tabs.some((d) => d.glassGroups) ? sn() : void 0;
-  const s = typeof a.form == "function" ? a.form(i ?? {}, e) : a.form, { look: n } = Za(s, a.parts), r = (d) => d.some((l) => l.name === "glass" || Array.isArray(l.schema) && r(l.schema));
+  if (a.tabs?.length) return a.tabs.some((d) => d.glassGroups) ? pn() : void 0;
+  const s = typeof a.form == "function" ? a.form(i ?? {}, e) : a.form, { look: n } = ai(s, a.parts), r = (d) => d.some((l) => l.name === "glass" || Array.isArray(l.schema) && r(l.schema));
   return a.noGlass || r(n) ? n : [j, ...n];
 }
-function ho(i, e) {
+function _o(i, e) {
   if (i === "markdown") return { type: i, content: "Change `type:` in this card's YAML to any card you like." };
   const t = i.replace("custom:", ""), o = customElements.get(t);
   return { type: i, ...o?.getStubConfig?.(e) ?? {} };
 }
-const sa = {
+const ra = {
   device: "Device",
   min_column_width: "Min. column width (as many columns as fit)",
   wallpaper: "Wallpaper",
@@ -985,7 +985,7 @@ const sa = {
   styles: "Styles – CSS variables (YAML)",
   hide_unavailable: "Hide unavailable",
   zone_icons: "Zone icons (YAML)"
-}, na = {
+}, la = {
   limits: "Upper bounds of the levels good, moderate, unhealthy for sensitive, unhealthy and very unhealthy – five numbers, e.g. 50, 100, 150, 200, 300 (US AQI, the default). For a sensor in µg/m³ use its own, e.g. PM2.5: 15, 25, 37.5, 50, 75.",
   preset: "",
   appearance: "When to use the dark (night) glass.",
@@ -1000,41 +1000,41 @@ const sa = {
   rules: "E.g. - { above: 45, color: red }  |  - { entity: sensor.x, state: 'on', animation: glow }",
   visible: "E.g. { state: 'on' } or { or: [ {entity: a, state: x}, {entity: b, state: y} ] }",
   styles: "E.g. radius: 20px, surface: rgba(255,255,255,.1)"
-}, uo = "glass-cards-clipboard";
+}, go = "glass-cards-clipboard";
 let De;
 try {
-  De = JSON.parse(localStorage.getItem(uo) ?? "null") ?? void 0;
+  De = JSON.parse(localStorage.getItem(go) ?? "null") ?? void 0;
 } catch {
   De = void 0;
 }
-const ra = () => De, rn = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
-function Po(i) {
+const ca = () => De, hn = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
+function Do(i) {
   const e = i?.type;
-  return typeof e == "string" && !e.startsWith("custom:glass-") && !rn.includes(e) && pt(i) === "other";
+  return typeof e == "string" && !e.startsWith("custom:glass-") && !hn.includes(e) && pt(i) === "other";
 }
-const Pt = "__auto";
-function ti(i) {
+const Et = "__auto";
+function ni(i) {
   return i.map((e) => {
-    if (e.type === "grid" && Array.isArray(e.schema)) return { ...e, schema: ti(e.schema) };
+    if (e.type === "grid" && Array.isArray(e.schema)) return { ...e, schema: ni(e.schema) };
     const t = e.selector?.select?.options;
     if (!Array.isArray(t) || !t.some((a) => (typeof a == "string" ? a : a?.value) === "")) return e;
-    const o = t.map((a) => typeof a == "string" ? a === "" ? { value: Pt, label: "" } : a : a?.value === "" ? { ...a, value: Pt } : a);
+    const o = t.map((a) => typeof a == "string" ? a === "" ? { value: Et, label: "" } : a : a?.value === "" ? { ...a, value: Et } : a);
     return { ...e, selector: { ...e.selector, select: { ...e.selector.select, options: o } } };
   });
 }
-function oi(i, e = /* @__PURE__ */ new Set()) {
+function ri(i, e = /* @__PURE__ */ new Set()) {
   for (const t of i)
-    t.type === "grid" && Array.isArray(t.schema) ? oi(t.schema, e) : t.name && t.selector?.select?.options?.some((o) => (typeof o == "string" ? o : o?.value) === "") && e.add(t.name);
+    t.type === "grid" && Array.isArray(t.schema) ? ri(t.schema, e) : t.name && t.selector?.select?.options?.some((o) => (typeof o == "string" ? o : o?.value) === "") && e.add(t.name);
   return e;
 }
-const ln = /* @__PURE__ */ new Set(["icon_color", "label_color", "message_color", "text_color", "name_color"]);
-function ai(i) {
+const un = /* @__PURE__ */ new Set(["icon_color", "label_color", "message_color", "text_color", "name_color"]);
+function li(i) {
   return i.map((e) => {
     const t = e.selector;
-    return t?.ui_color ? { ...e, selector: { glass_color: t.ui_color.auto || ln.has(String(e.name)) ? { auto: !0 } : {} } } : t?.color_rgb ? { ...e, selector: { glass_color: { rgb: !0 } } } : Array.isArray(e.schema) ? { ...e, schema: ai(e.schema) } : e;
+    return t?.ui_color ? { ...e, selector: { glass_color: t.ui_color.auto || un.has(String(e.name)) ? { auto: !0 } : {} } } : t?.color_rgb ? { ...e, selector: { glass_color: { rgb: !0 } } } : Array.isArray(e.schema) ? { ...e, schema: li(e.schema) } : e;
   });
 }
-const ii = {
+const ci = {
   "room-card": "Room buttons",
   light: "Light bars and buttons",
   thermostat: "Thermostat buttons",
@@ -1045,31 +1045,32 @@ const ii = {
   "status-bar": "Status chips",
   "period-bar": "Period buttons",
   "popup-header": "Header buttons"
-}, la = new Set(Object.keys(ii));
+}, da = new Set(Object.keys(ci));
 function nt(i) {
   const e = [], t = (o) => {
     !o || typeof o != "object" || (e.push(o), Array.isArray(o.cards) && o.cards.forEach(t), o.card && t(o.card));
   };
   return Array.isArray(i) && i.forEach(t), e;
 }
-function si(i) {
-  const e = (o) => o?.type === "custom:glass-dock", t = i.responsive?.mobile?.overlay;
-  return (i.overlay ?? []).some(e) || Array.isArray(t) && t.some(e);
+const zt = (i) => i?.type === "custom:glass-dock" && !i.inline && (i.side ?? "bottom") === "bottom";
+function di(i) {
+  const e = i.responsive?.mobile?.overlay;
+  return (i.overlay ?? []).some(zt) || Array.isArray(e) && e.some(zt);
 }
-function _o(i, e) {
+function bo(i, e) {
   const t = Re(i, e) ?? {}, o = /* @__PURE__ */ new Set();
   for (const a of be) Array.isArray(t[a]) && t[a].length && o.add(a);
-  for (const [a, s] of Object.entries(t.areas ?? {})) Array.isArray(s) && s.length && o.add(Da(a));
+  for (const [a, s] of Object.entries(t.areas ?? {})) Array.isArray(s) && s.length && o.add(Ba(a));
   return o;
 }
-const cn = /* @__PURE__ */ new Set(["dashboard", "panel", "dock", "tabs"]), ca = (i) => !cn.has(i) && !!window.customCards?.some((e) => e.type === `glass-${i}`), dn = /* @__PURE__ */ new Set(["image-full", "compact"]);
-function Gt(i) {
+const _n = /* @__PURE__ */ new Set(["dashboard", "panel", "dock", "tabs"]), pa = (i) => !_n.has(i) && !!window.customCards?.some((e) => e.type === `glass-${i}`), gn = /* @__PURE__ */ new Set(["image-full", "compact"]);
+function Vt(i) {
   const e = (window.customCards?.find((t) => t.type === `glass-${i}`)?.name ?? i).replace(/^Glass – /, "");
   return c(e.charAt(0).toUpperCase() + e.slice(1));
 }
-function pn(i, e) {
-  if (i === "apple-home") return mn(e);
-  const t = _o(e, "tablet").has("left"), o = {
+function bn(i, e) {
+  if (i === "apple-home") return yn(e);
+  const t = bo(e, "tablet").has("left"), o = {
     liquid: "Liquid glass: panels of liquid glass that bends the wallpaper (WebGL) – the heaviest; cards and buttons inside in the Apple Home material.",
     frosted: "Frosted glass: panels of blurred glass, blurred live by the browser – medium; cards and buttons inside in the Apple Home material.",
     light: "Light glass: looks frosted, but the wallpaper is blurred once and shown under the panels – nearly free; for older tablets and phones. Shows the wallpaper, not what moves behind it.",
@@ -1080,8 +1081,8 @@ function pn(i, e) {
     t ? c("The side column keeps the glass and takes the sidebar's colours: white text, accent icons.") : ""
   ].filter(Boolean).join(" ");
 }
-function mn(i) {
-  const e = _o(i, "tablet").has("left"), t = _o(i, "mobile"), o = t.has("header") || t.has("top");
+function yn(i) {
+  const e = bo(i, "tablet").has("left"), t = bo(i, "mobile"), o = t.has("header") || t.has("top");
   return [
     c("Apple Home: tiles straight on the wallpaper."),
     c(e ? "On tablets and computers the side column becomes the dark glass sidebar." : "This dashboard has no side column, so tablets and computers get no dark sidebar – add cards to the Left column for one."),
@@ -1089,10 +1090,10 @@ function mn(i) {
     e || o ? c("Everything inside takes the sidebar style. A panel with its own glass setting keeps it.") : ""
   ].filter(Boolean).join(" ");
 }
-function Lo(i) {
+function Eo(i) {
   let e = 0;
   const t = (s) => {
-    !s || typeof s != "object" || (Po(s) && e++, o(s.cards), s.card && t(s.card));
+    !s || typeof s != "object" || (Do(s) && e++, o(s.cards), s.card && t(s.card));
   }, o = (s) => Array.isArray(s) && s.forEach(t), a = (s) => {
     for (const n of be) o(s?.[n]);
     for (const n of Object.values(s?.areas ?? {})) o(n);
@@ -1101,10 +1102,10 @@ function Lo(i) {
   for (const s of Object.values(i.responsive ?? {})) a(s);
   return e;
 }
-function hn(i) {
-  return Po(i) ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
+function fn(i) {
+  return Do(i) ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
 }
-function go() {
+function yo() {
   return customElements.get("bubble-card") ? S : g`<div class="bubble-notice">
     <ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>
     <span>
@@ -1116,28 +1117,28 @@ function go() {
 function Ne(i) {
   De = i;
   try {
-    i ? localStorage.setItem(uo, JSON.stringify(i)) : localStorage.removeItem(uo);
+    i ? localStorage.setItem(go, JSON.stringify(i)) : localStorage.removeItem(go);
   } catch {
   }
   window.dispatchEvent(new Event("glass-clipboard"));
 }
 let Ee;
-const da = /* @__PURE__ */ new WeakMap();
-function un(i, e, t) {
-  const o = da.get(i);
+const ma = /* @__PURE__ */ new WeakMap();
+function wn(i, e, t) {
+  const o = ma.get(i);
   if (o) return o;
   const a = t(i, e);
-  return da.set(i, a), a;
+  return ma.set(i, a), a;
 }
-const Rt = class Rt extends $o {
+const Wt = class Wt extends Ao {
   constructor() {
-    super(), this.noCards = !1, this._label = (e) => e.label ?? c(sa[e.name] ?? e.name), this._helper = (e) => e.helper ?? (na[e.name] && (e.name !== "layout" || this.spec.previewSwitch) ? c(na[e.name]) : void 0), this._views = {}, this._popupCards = {}, this._paint = "main", this._painting = !1, this._newArea = "", this._panelEditors = /* @__PURE__ */ new Map(), this._onLang = () => this.requestUpdate(), this._autoOpened = !1, this._lookKeys = [], this._open = {};
+    super(), this.noCards = !1, this._label = (e) => e.label ?? c(ra[e.name] ?? e.name), this._helper = (e) => e.helper ?? (la[e.name] && (e.name !== "layout" || this.spec.previewSwitch) ? c(la[e.name]) : void 0), this._views = {}, this._popupCards = {}, this._paint = "main", this._painting = !1, this._newArea = "", this._panelEditors = /* @__PURE__ */ new Map(), this._onLang = () => this.requestUpdate(), this._autoOpened = !1, this._lookKeys = [], this._open = {};
   }
   /** The config being edited: at night (the Appearance tab's day / night switch) the night look,
    *  `dark:` merged in – what is changed then goes to `dark:` (see _emit). */
   get _config() {
-    const e = this._open?.night === 1 && this._cfg ? Ci(this._cfg, !0) : this._cfg;
-    return e && this.spec?.normalize && this.hass ? un(e, this.hass, this.spec.normalize) : e;
+    const e = this._open?.night === 1 && this._cfg ? Di(this._cfg, !0) : this._cfg;
+    return e && this.spec?.normalize && this.hass ? wn(e, this.hass, this.spec.normalize) : e;
   }
   set _config(e) {
     this._cfg = e;
@@ -1171,24 +1172,24 @@ const Rt = class Rt extends $o {
   _emit(e) {
     let t = Object.fromEntries(Object.entries(e).filter(([, o]) => o !== void 0 && o !== "" && o !== null));
     if (this._open.night === 1) {
-      const { dark: o, ...a } = this._cfg ?? {}, s = Oi(a, t);
+      const { dark: o, ...a } = this._cfg ?? {}, s = Ei(a, t);
       t = { ...a, ...s ? { dark: s } : {} };
     }
     this._cfg = t, this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: t }, bubbles: !0, composed: !0 }));
   }
   _form(e, t, o) {
-    const a = oi(t), s = a.size ? { ...e } : e;
-    for (const n of a) (s[n] === void 0 || s[n] === "") && (s[n] = Pt);
+    const a = ri(t), s = a.size ? { ...e } : e;
+    for (const n of a) (s[n] === void 0 || s[n] === "") && (s[n] = Et);
     return g`<ha-form
       .hass=${this.hass}
       .data=${s}
-      .schema=${wt(ai(a.size ? ti(t) : t))}
+      .schema=${kt(li(a.size ? ni(t) : t))}
       .computeLabel=${this._label}
       .computeHelper=${this._helper}
       @value-changed=${(n) => {
       n.stopPropagation();
       const r = { ...n.detail.value };
-      for (const d of a) r[d] === Pt && (r[d] = void 0);
+      for (const d of a) r[d] === Et && (r[d] = void 0);
       o(r);
     }}
     ></ha-form>`;
@@ -1216,7 +1217,7 @@ const Rt = class Rt extends $o {
                 ${this._form(
         { ...e.defaults, ...d },
         e.item(d, t?.parent ?? this._config),
-        (p) => s(a.map((m, h) => h === l ? pa(Kt(p), d, e.defaults) : m))
+        (p) => s(a.map((m, h) => h === l ? ha(Yt(p), d, e.defaults) : m))
       )}
                 ${/"(tap|hold)_action"/.test(JSON.stringify(e.item(d, t?.parent ?? this._config))) || d.tap_action?.action === "menu" || d.hold_action?.action === "menu" ? ["tap_action", "hold_action"].map(
         (p) => this._menu(d, p, `${e.name}:${l}`, (m) => s(a.map((h, u) => u === l ? m : h)))
@@ -1261,7 +1262,7 @@ const Rt = class Rt extends $o {
       // an item written short (just an entity id) as the form edits it
       items: (n[e.name] ?? []).map((r) => typeof r == "string" ? { entity: r } : r),
       parent: n,
-      set: (r) => this._emit({ ...this._config, [t]: s.map((d, l) => l === o ? Kt({ ...d, [e.name]: r.length ? r : void 0 }) : d) }),
+      set: (r) => this._emit({ ...this._config, [t]: s.map((d, l) => l === o ? Yt({ ...d, [e.name]: r.length ? r : void 0 }) : d) }),
       id: `${t}:${o}:${e.name}`,
       title: a
     }) : S;
@@ -1287,22 +1288,22 @@ const Rt = class Rt extends $o {
           ${c("Names under the icons")}
         </label>
         <button class="del-link" title=${c("Remove the menu")} @click=${() => {
-      const { [t]: u, ...y } = e;
-      a(y);
+      const { [t]: u, ...b } = e;
+      a(b);
     }}>${c("Remove the menu")}</button>
       </div>
       ${r.map(
-      (u, y) => g`<div class="item ${m === y ? "open" : ""}">
-          <div class="item-head" @click=${() => this._open = { ...this._open, [p]: m === y ? -1 : y }}>
+      (u, b) => g`<div class="item ${m === b ? "open" : ""}">
+          <div class="item-head" @click=${() => this._open = { ...this._open, [p]: m === b ? -1 : b }}>
             <ha-icon .icon=${u.icon ?? "mdi:circle-outline"}></ha-icon>
             <span class="item-label">${h(u)}</span>
-            <span class="tools" @click=${(b) => b.stopPropagation()}>
-              <button title=${c("Up")} ?disabled=${y === 0} @click=${() => l(Ce(r, y, y - 1))}>▲</button>
-              <button title=${c("Down")} ?disabled=${y === r.length - 1} @click=${() => l(Ce(r, y, y + 1))}>▼</button>
-              <button title=${c("Remove")} class="del" @click=${() => l(r.filter((b, k) => k !== y))}>✕</button>
+            <span class="tools" @click=${(y) => y.stopPropagation()}>
+              <button title=${c("Up")} ?disabled=${b === 0} @click=${() => l(Ce(r, b, b - 1))}>▲</button>
+              <button title=${c("Down")} ?disabled=${b === r.length - 1} @click=${() => l(Ce(r, b, b + 1))}>▼</button>
+              <button title=${c("Remove")} class="del" @click=${() => l(r.filter((y, k) => k !== b))}>✕</button>
             </span>
           </div>
-          ${m === y ? g`<div class="item-body">
+          ${m === b ? g`<div class="item-body">
                 ${this._form(
         u,
         [
@@ -1313,7 +1314,7 @@ const Rt = class Rt extends $o {
           R("active"),
           R("visible")
         ],
-        (b) => l(r.map((k, w) => w === y ? Kt(b) : k))
+        (y) => l(r.map((k, w) => w === b ? Yt(y) : k))
       )}
               </div>` : S}
         </div>`
@@ -1350,8 +1351,8 @@ const Rt = class Rt extends $o {
   }
   /** "Visible when": the card's visibility conditions, edited as on HA's Visibility tab – ours ("Picked in a group") above it. */
   _visibility(e, t) {
-    const o = Array.isArray(e.visibility) ? e.visibility : [], a = o.filter((m) => m?.condition === "select"), s = o.filter((m) => m?.condition !== "select"), n = (m, h) => t([...m, ...h].length ? [...m, ...h] : void 0), r = (m, h) => n(h ? a.map((u, y) => y === m ? h : u) : a.filter((u, y) => y !== m), s), d = this._pickChoices(), l = `pick-${Math.random().toString(36).slice(2, 8)}`, p = !!customElements.get("ha-card-conditions-editor");
-    return p || Fs().then(() => this.requestUpdate()), g`<div class="visibility">
+    const o = Array.isArray(e.visibility) ? e.visibility : [], a = o.filter((m) => m?.condition === "select"), s = o.filter((m) => m?.condition !== "select"), n = (m, h) => t([...m, ...h].length ? [...m, ...h] : void 0), r = (m, h) => n(h ? a.map((u, b) => b === m ? h : u) : a.filter((u, b) => b !== m), s), d = this._pickChoices(), l = `pick-${Math.random().toString(36).slice(2, 8)}`, p = !!customElements.get("ha-card-conditions-editor");
+    return p || Js().then(() => this.requestUpdate()), g`<div class="visibility">
       <span class="devices-title">${c("Visible when")}</span>
       <span class="vis-hint">${c("Empty = always. A hidden card leaves the page (a camera stops), in the preview too.")}</span>
       <datalist id="${l}-g">${d.groups.map((m) => g`<option value=${m}></option>`)}</datalist>
@@ -1363,19 +1364,19 @@ const Rt = class Rt extends $o {
             placeholder=${c("Group")}
             list="${l}-g"
             .value=${m.group ?? ""}
-            @change=${(y) => r(h, { ...m, group: y.target.value.trim() })}
+            @change=${(b) => r(h, { ...m, group: b.target.value.trim() })}
           />
           <span>=</span>
           <input
             placeholder=${c("Id")}
             list="${l}-${h}"
             .value=${[m.id ?? ""].flat().join(", ")}
-            @change=${(y) => {
-        const b = y.target.value.split(",").map((k) => k.trim()).filter(Boolean);
-        r(h, { ...m, id: b.length > 1 ? b : b[0] ?? "" });
+            @change=${(b) => {
+        const y = b.target.value.split(",").map((k) => k.trim()).filter(Boolean);
+        r(h, { ...m, id: y.length > 1 ? y : y[0] ?? "" });
       }}
           />
-          <datalist id="${l}-${h}">${u.map((y) => g`<option value=${y}></option>`)}</datalist>
+          <datalist id="${l}-${h}">${u.map((b) => g`<option value=${b}></option>`)}</datalist>
           <button title=${c("Remove")} class="del" @click=${() => r(h, void 0)}>✕</button>
         </div>`;
     })}
@@ -1465,7 +1466,7 @@ const Rt = class Rt extends $o {
                     <input
                       type="checkbox"
                       .checked=${Me(w, x)}
-                      @change=${(z) => s(a.map((B, L) => L === C ? ja(B, x, z.target.checked) : B))}
+                      @change=${(z) => s(a.map((B, T) => T === C ? Ka(B, x, z.target.checked) : B))}
                     />${c(Te[x])}
                   </label>
                   <input
@@ -1475,8 +1476,8 @@ const Rt = class Rt extends $o {
                     placeholder=${c("Order")}
                     title=${c("Order among the cards next to it (lower first, empty = as listed)")}
                     ?disabled=${!Me(w, x)}
-                    .value=${vt(w, x)}
-                    @change=${(z) => s(a.map((B, L) => L === C ? Fa(B, x, z.target.value) : B))}
+                    .value=${xt(w, x)}
+                    @change=${(z) => s(a.map((B, T) => T === C ? Va(B, x, z.target.value) : B))}
                   />
                 </div>`
     )}
@@ -1486,17 +1487,17 @@ const Rt = class Rt extends $o {
                 placeholder=${c("Group")}
                 title=${c("The group in which this card picks its id")}
                 .value=${w.view_layout?.select?.group ?? ""}
-                @change=${(x) => s(a.map((z, B) => B === C ? ea(z, "group", x.target.value) : z))}
+                @change=${(x) => s(a.map((z, B) => B === C ? oa(z, "group", x.target.value) : z))}
               />
               <input
                 class="device-order"
                 placeholder=${c("View id")}
                 title=${c("Which of the switch's views a tap on this card shows")}
                 .value=${w.view_layout?.select?.id ?? ""}
-                @change=${(x) => s(a.map((z, B) => B === C ? ea(z, "id", x.target.value) : z))}
+                @change=${(x) => s(a.map((z, B) => B === C ? oa(z, "id", x.target.value) : z))}
               />
             </div>
-            ${r ? this._visibility(w, (x) => s(a.map((z, B) => B === C ? js(z, x) : z))) : S}
+            ${r ? this._visibility(w, (x) => s(a.map((z, B) => B === C ? Ya(z, x) : z))) : S}
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
@@ -1506,11 +1507,11 @@ const Rt = class Rt extends $o {
     }}
             ></hui-card-element-editor>
           </div>` : S}
-    </div>`, y = a.map((w, C) => ({ c: w, i: C })), b = e.grouped ? [
-      ["Navigation bars", "Button bar at the bottom of the screen.", y.filter(({ c: w }) => pt(w) === "nav")],
-      ["Pop-ups", "Opened by a bar button or a #name link.", y.filter(({ c: w }) => pt(w) === "popup")],
-      ["Other", "", y.filter(({ c: w }) => pt(w) === "other")]
-    ].filter(([, , w]) => w.length) : [["", "", y]], k = this._open[`pick:${e.name}`] === 1;
+    </div>`, b = a.map((w, C) => ({ c: w, i: C })), y = e.grouped ? [
+      ["Navigation bars", "Button bar at the bottom of the screen.", b.filter(({ c: w }) => pt(w) === "nav")],
+      ["Pop-ups", "Opened by a bar button or a #name link.", b.filter(({ c: w }) => pt(w) === "popup")],
+      ["Other", "", b.filter(({ c: w }) => pt(w) === "other")]
+    ].filter(([, , w]) => w.length) : [["", "", b]], k = this._open[`pick:${e.name}`] === 1;
     return g`<div
       class="list ${t ? "bare" : ""} ${!a.length && h(0) ? "drop-empty" : ""}"
       @dragover=${(w) => {
@@ -1520,21 +1521,21 @@ const Rt = class Rt extends $o {
     >
       ${t ? S : g`<div class="list-title">${c(e.title)}</div>`}
       ${e.hint ? g`<div class="list-hint">${c(e.hint)}</div>` : S}
-      ${b.map(
+      ${y.map(
       ([w, C, x]) => g`${w ? g`<div class="group-title">${c(w)} <small>${x.length}</small></div>` : S}
           ${C ? g`<div class="list-hint">${c(C)}</div>` : S} ${x.map(({ c: z, i: B }) => u(z, B))}`
     )}
       ${k ? g`<div class="picker">
-            ${Xa.map(
+            ${oi.map(
       ([w, C, x, z]) => g`<button
                 class="pick"
-                ?disabled=${!Ka(w)}
+                ?disabled=${!Za(w)}
                 @click=${() => {
-        s([...a, ho(w, this.hass)]), this._open = { ...this._open, [n]: a.length, [`pick:${e.name}`]: 0 };
+        s([...a, _o(w, this.hass)]), this._open = { ...this._open, [n]: a.length, [`pick:${e.name}`]: 0 };
       }}
               >
                 <ha-icon .icon=${x}></ha-icon>
-                <span><b>${c(C)}</b><small>${Va(w) ?? c(z)}</small></span>
+                <span><b>${c(C)}</b><small>${Qa(w) ?? c(z)}</small></span>
               </button>`
     )}
             <button class="pick other" @click=${() => this._open = { ...this._open, [`pick:${e.name}`]: 0 }}>${c("Cancel")}</button>
@@ -1561,8 +1562,8 @@ const Rt = class Rt extends $o {
     }, n = g`<div class="list-hint">${c("Fine-tune the refraction and edge light. ✕ next to a slider returns the default.")}</div>`, r = g`${e.fields.map(([d, l, p, m]) => {
       const h = a[d] !== void 0 && a[d] !== o[d], u = a[d] ?? o[d] ?? l;
       return g`<div class="tune ${h ? "changed" : ""}">
-          <span class="tune-label">${c(sa[d] ?? d)}</span>
-          <input type="range" min=${l} max=${p} step=${m} .value=${String(u)} @input=${(y) => s(d, Number(y.target.value))} />
+          <span class="tune-label">${c(ra[d] ?? d)}</span>
+          <input type="range" min=${l} max=${p} step=${m} .value=${String(u)} @input=${(b) => s(d, Number(b.target.value))} />
           <span class="tune-value">${u}</span>
           ${h ? g`<button class="tune-reset" title="${c("Reset to default")} (${o[d]})" @click=${() => s(d, void 0)}>✕</button>` : g`<span class="tune-reset"></span>`}
         </div>`;
@@ -1581,7 +1582,7 @@ const Rt = class Rt extends $o {
       const s = a.overlay_source;
       if (s?.dashboard && this.hass) {
         const n = JSON.stringify(s);
-        n in this._popupCards || (this._popupCards[n] = [], La(this.hass, s).then((r) => (this._popupCards = { ...this._popupCards, [n]: nt(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[n]);
+        n in this._popupCards || (this._popupCards[n] = [], Ra(this.hass, s).then((r) => (this._popupCards = { ...this._popupCards, [n]: nt(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[n]);
       }
     }
     return t;
@@ -1597,99 +1598,99 @@ const Rt = class Rt extends $o {
       ["Cards inside", "All glass cards in this panel. Empty = as set on the dashboard.", "tile_glass", "tile_tint"],
       ["Buttons, chips and people", "Inside this panel. Empty = as set on the dashboard.", "control_glass", "control_tint"],
       ["Room bars", "Rooms in this panel with a photo and a bar or a low strip. Empty = as set on the dashboard.", "bar_glass", "bar_tint", a]
-    ], n = o ? this._dashCards(t) : nt(t.cards), r = (L) => String(L?.type ?? "").replace("custom:glass-", ""), d = {
+    ], n = o ? this._dashCards(t) : nt(t.cards), r = (T) => String(T?.type ?? "").replace("custom:glass-", ""), d = {
       glass: !0,
-      tile_glass: o ? n.some((L) => ca(r(L))) : (t.cards ?? []).some((L) => String(L?.type ?? "").startsWith("custom:glass-")),
-      control_glass: n.some((L) => la.has(r(L))),
-      bar_glass: n.some((L) => r(L) === "room-card" && (!o || dn.has(L.layout ?? "stacked")))
+      tile_glass: o ? n.some((T) => pa(r(T))) : (t.cards ?? []).some((T) => String(T?.type ?? "").startsWith("custom:glass-")),
+      control_glass: n.some((T) => da.has(r(T))),
+      bar_glass: n.some((T) => r(T) === "room-card" && (!o || gn.has(T.layout ?? "stacked")))
     }, l = ut(t.glass), p = {
       glass: ut(void 0),
       tile_glass: it.tile_glass ? ut(it.tile_glass) : t.glass ?? l,
       control_glass: it.control_glass ? ut(it.control_glass) : void 0,
       bar_glass: it.bar_glass ?? "liquid"
-    }, m = o ? 0 : n.filter((L) => Po(L)).length, h = [...new Set(n.map(r).filter((L) => la.has(L)))].map((L) => c(ii[L]));
+    }, m = o ? 0 : n.filter((T) => Do(T)).length, h = [...new Set(n.map(r).filter((T) => da.has(T)))].map((T) => c(ci[T]));
     if (h.length)
-      for (const L of s)
-        L[2] === "control_glass" && (L[0] = h.length === 1 ? h[0] : "Buttons and controls", L[1] = `${h.join(", ")}.${o ? "" : ` ${c("Empty = as set on the dashboard.")}`}`);
-    const u = [...new Set(n.map(r).filter(ca))].map(Gt);
+      for (const T of s)
+        T[2] === "control_glass" && (T[0] = h.length === 1 ? h[0] : "Buttons and controls", T[1] = `${h.join(", ")}.${o ? "" : ` ${c("Empty = as set on the dashboard.")}`}`);
+    const u = [...new Set(n.map(r).filter(pa))].map(Vt);
     if (o && u.length)
-      for (const L of s) L[2] === "tile_glass" && (L[1] = `${c("Cards inside the panels and pop-ups:")} ${u.slice(0, 8).join(", ")}${u.length > 8 ? "…" : ""}.`);
-    const y = (L, T = !1) => [
-      ...L ? [{ value: "", label: c(o ? "Same as the level above" : "As on the dashboard") }] : [],
-      { value: "liquid", label: c(T ? "Liquid glass (CSS)" : "Liquid glass (WebGL)") },
-      { value: "dark-liquid", label: c(T ? "Dark liquid glass (CSS)" : "Dark liquid glass (WebGL, Apple Home sidebar)") },
-      ...T ? [{ value: "liquid-gl", label: c("Liquid glass (WebGL)") }, { value: "dark-liquid-gl", label: c("Dark liquid glass (WebGL)") }] : [],
+      for (const T of s) T[2] === "tile_glass" && (T[1] = `${c("Cards inside the panels and pop-ups:")} ${u.slice(0, 8).join(", ")}${u.length > 8 ? "…" : ""}.`);
+    const b = (T, P = !1) => [
+      ...T ? [{ value: "", label: c(o ? "Same as the level above" : "As on the dashboard") }] : [],
+      { value: "liquid", label: c(P ? "Liquid glass (CSS)" : "Liquid glass (WebGL)") },
+      { value: "dark-liquid", label: c(P ? "Dark liquid glass (CSS)" : "Dark liquid glass (WebGL, Apple Home sidebar)") },
+      ...P ? [{ value: "liquid-gl", label: c("Liquid glass (WebGL)") }, { value: "dark-liquid-gl", label: c("Dark liquid glass (WebGL)") }] : [],
       { value: "frosted", label: c("Frosted glass") },
       { value: "light", label: c("Light glass (no live blur)") },
       { value: "flat", label: c("No blur") },
       { value: "solid", label: c("Solid (fastest)") },
       { value: "none", label: c("None (no glass)") },
       { value: "home", label: c("Home (Apple Home look)") }
-    ], b = (L, T, D = !1) => y(L, D).filter((A) => !T || !A.value || T.includes(A.value)), k = (L, T, D = !1) => c(y(T, D).find((A) => A.value === (L ?? (T ? "" : "liquid")))?.label ?? L ?? ""), w = t.look ?? "liquid", C = Li(w), x = ["glass", "tile_glass", "control_glass"].some((L) => t[L] !== void 0 && t[L] !== C[L]) || ot(t).some(
-      ([, L]) => L.some((T) => T && (T.tile_glass !== void 0 || T.control_glass !== void 0 || T.glass !== void 0 && T.glass !== "none"))
+    ], y = (T, P, D = !1) => b(T, D).filter((A) => !P || !A.value || P.includes(A.value)), k = (T, P, D = !1) => c(b(P, D).find((A) => A.value === (T ?? (P ? "" : "liquid")))?.label ?? T ?? ""), w = t.look ?? "liquid", C = Bi(w), x = ["glass", "tile_glass", "control_glass"].some((T) => t[T] !== void 0 && t[T] !== C[T]) || ot(t).some(
+      ([, T]) => T.some((P) => P && (P.tile_glass !== void 0 || P.control_glass !== void 0 || P.glass !== void 0 && P.glass !== "none"))
     ), z = x ? "custom" : w, B = this._open.night === 1;
     if (e === "wallpaper")
       return g`<div class="list-hint">${c("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
-        ${this._form({ wallpaper: t.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (L) => this._emit({ ...t, wallpaper: L.wallpaper || void 0 }))}`;
+        ${this._form({ wallpaper: t.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (T) => this._emit({ ...t, wallpaper: T.wallpaper || void 0 }))}`;
     if (e === "foreign") {
-      const L = o ? Lo(t) : m, T = o ? "on this dashboard" : "in this panel";
-      return L ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${L} ${c(L === 1 ? `card ${T} is not a glass card` : `cards ${T} are not glass cards`)} ${c("(from HA or HACS) – the glass and the colours set here do not reach them; they keep their own look.")}</span></div>` : g`<div class="list-hint">${c("Every card here is a glass card.")}</div>`;
+      const T = o ? Eo(t) : m, P = o ? "on this dashboard" : "in this panel";
+      return T ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${T} ${c(T === 1 ? `card ${P} is not a glass card` : `cards ${P} are not glass cards`)} ${c("(from HA or HACS) – the glass and the colours set here do not reach them; they keep their own look.")}</span></div>` : g`<div class="list-hint">${c("Every card here is a glass card.")}</div>`;
     }
     if (e === "looks") {
-      const L = ot(t).flatMap(
-        ([T, D]) => D.filter((A) => A?.glass === "none").map((A) => {
-          const P = (A.cards ?? []).map((W) => W?.name ?? W?.title ?? (String(W?.type ?? "").startsWith("custom:glass-") ? Gt(String(W.type).slice(13)) : "")).filter(Boolean), N = A.title ?? (P.length ? `${P.slice(0, 3).join(", ")}${P.length > 3 ? "…" : ""}` : c("empty panel")), M = T.includes(":") ? T.split(":")[0] : "";
+      const T = ot(t).flatMap(
+        ([P, D]) => D.filter((A) => A?.glass === "none").map((A) => {
+          const L = (A.cards ?? []).map((q) => q?.name ?? q?.title ?? (String(q?.type ?? "").startsWith("custom:glass-") ? Vt(String(q.type).slice(13)) : "")).filter(Boolean), N = A.title ?? (L.length ? `${L.slice(0, 3).join(", ")}${L.length > 3 ? "…" : ""}` : c("empty panel")), M = P.includes(":") ? P.split(":")[0] : "";
           return M ? `${c(M === "mobile" ? "Mobile" : M === "tablet" ? "Tablet" : "Desktop")}: ${N}` : N;
         })
       );
       return B ? g`<div class="list-hint">${c("The look is picked by day; at night change the levels below.")}</div>` : g`<div class="looks">
         <div class="list-hint">${c("Look – picks the glass for panels, cards and buttons at once, on the dashboard and in its pop-ups (the pop-up window itself is Bubble Card's). Fine-tune each of them below. Panels with their own glass setting are switched to the look; panels without glass stay without.")}</div>
         <div class="look-row">
-          ${gn.map(
-        ([T, D]) => g`<button class="look ${z === D ? "on" : ""}" @click=${() => z !== D && this._emit(yn(t, D, x))}>
-                ${c(T)}
+          ${kn.map(
+        ([P, D]) => g`<button class="look ${z === D ? "on" : ""}" @click=${() => z !== D && this._emit($n(t, D, x))}>
+                ${c(P)}
               </button>`
       )}
           <button
             class="look ${x ? "on" : ""}"
             ?disabled=${!x && !t.custom_look}
             title=${c("Change a level below to customise the look; pick a look to reset it.")}
-            @click=${() => !x && t.custom_look && this._emit(wn(t))}
+            @click=${() => !x && t.custom_look && this._emit(An(t))}
           >
             ${c("Custom")}
           </button>
         </div>
-        ${o ? g`<div class="list-hint">${pn(w, t)}</div>` : S}
-        ${o && L.length && w !== "apple-home" ? g`<div class="bubble-notice bare-notice">
+        ${o ? g`<div class="list-hint">${bn(w, t)}</div>` : S}
+        ${o && T.length && w !== "apple-home" ? g`<div class="bubble-notice bare-notice">
               <ha-icon .icon=${"mdi:information-outline"}></ha-icon>
               <div>
-                <div>${c(L.length === 1 ? "This panel is set to “No glass”, so it stays without glass in this look – only its cards have a background:" : "These panels are set to “No glass”, so they stay without glass in this look – only their cards have a background:")}</div>
+                <div>${c(T.length === 1 ? "This panel is set to “No glass”, so it stays without glass in this look – only its cards have a background:" : "These panels are set to “No glass”, so they stay without glass in this look – only their cards have a background:")}</div>
                 <ul>
-                  ${L.map((T) => g`<li>${T}</li>`)}
+                  ${T.map((P) => g`<li>${P}</li>`)}
                 </ul>
-                <button class="look" @click=${() => this._emit(fn(t))}>${c(L.length === 1 ? "Give it the look's glass" : "Give them the look's glass")}</button>
+                <button class="look" @click=${() => this._emit(Sn(t))}>${c(T.length === 1 ? "Give it the look's glass" : "Give them the look's glass")}</button>
               </div>
             </div>` : S}
       </div>`;
     }
-    return g`${s.filter(([, , L]) => o ? d[L] || t[L] !== void 0 : d[L] && (L === "glass" || L === "tile_glass" || t[L] !== void 0)).map(([L, T, D, A, P]) => {
-      const N = !o || D !== "glass" && D !== "bar_glass", M = t[A], W = o ? C?.[D] : void 0, H = !o && t[D] === void 0 ? p[D] : void 0, I = D === "control_glass", Q = [H ? `${k(void 0, N, I)} – ${H ? c(y(!1, I).find((te) => te.value === H)?.label ?? H) : ""}` : k(t[D] ?? W, N, I), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: b(N, P, I) } } }, { name: A, tint: !0 }];
-      return g`<ha-expansion-panel outlined class="group" .header=${c(L)} .secondary=${Q}>
-        ${po(c(L), ee, t, (te) => this._emit(mt(this._config, ee, te)))}
-        <div class="list-hint">${c(T)}</div>
+    return g`${s.filter(([, , T]) => o ? d[T] || t[T] !== void 0 : d[T] && (T === "glass" || T === "tile_glass" || t[T] !== void 0)).map(([T, P, D, A, L]) => {
+      const N = !o || D !== "glass" && D !== "bar_glass", M = t[A], q = o ? C?.[D] : void 0, U = !o && t[D] === void 0 ? p[D] : void 0, W = D === "control_glass", Z = [U ? `${k(void 0, N, W)} – ${U ? c(b(!1, W).find((te) => te.value === U)?.label ?? U) : ""}` : k(t[D] ?? q, N, W), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Q = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: y(N, L, W) } } }, { name: A, tint: !0 }];
+      return g`<ha-expansion-panel outlined class="group" .header=${c(T)} .secondary=${Z}>
+        ${ho(c(T), ee, t, (te) => this._emit(mt(this._config, ee, te)))}
+        <div class="list-hint">${c(P)}</div>
         ${this._form(
         {
-          type: t[D] ?? W ?? (N ? "" : "liquid"),
+          type: t[D] ?? q ?? (N ? "" : "liquid"),
           color: M?.color,
           strength: M?.strength ?? 30
         },
         [
-          { name: "type", selector: { select: { mode: "dropdown", options: b(N, P, D === "control_glass") } } },
-          { type: "grid", name: "", schema: [{ name: "color", selector: { color_rgb: {} } }, Z("strength")] }
+          { name: "type", selector: { select: { mode: "dropdown", options: y(N, L, D === "control_glass") } } },
+          { type: "grid", name: "", schema: [{ name: "color", selector: { color_rgb: {} } }, Q("strength")] }
         ],
         (te) => {
           const He = { ...t };
-          te.type && te.type !== (W ?? (N ? "" : "liquid")) ? He[D] = te.type : delete He[D], He[A] = Array.isArray(te.color) && Number(te.strength) > 0 ? { color: te.color, strength: Number(te.strength) } : void 0, He[A] || delete He[A], this._emit(He);
+          te.type && te.type !== (q ?? (N ? "" : "liquid")) ? He[D] = te.type : delete He[D], He[A] = Array.isArray(te.color) && Number(te.strength) > 0 ? { color: te.color, strength: Number(te.strength) } : void 0, He[A] || delete He[A], this._emit(He);
         }
       )}
         ${M?.color ? g`<button class="link" @click=${() => {
@@ -1708,8 +1709,8 @@ const Rt = class Rt extends $o {
       class="group section"
       .header=${c(e.title)}
       .secondary=${e.summary?.(t, this.hass) ?? ""}
-      .expanded=${mo(s, !!e.open)}
-      @expanded-changed=${(n) => n.target === n.currentTarget && ia(s, !!n.detail?.expanded)}
+      .expanded=${uo(s, !!e.open)}
+      @expanded-changed=${(n) => n.target === n.currentTarget && na(s, !!n.detail?.expanded)}
     >
       <div class="grp">${a}</div>
     </ha-expansion-panel>`;
@@ -1760,9 +1761,9 @@ const Rt = class Rt extends $o {
   /** A card's Appearance: one group per part (the card, its bar, its icon…), each with its material and colours. */
   /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
   _lookCard(e) {
-    const t = this._config, o = Co(), a = Gt(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(Tt(t, e, o)), n = !!o && JSON.stringify(Tt(t, e, o)) !== JSON.stringify(t);
+    const t = this._config, o = To(), a = Vt(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(Dt(t, e, o)), n = !!o && JSON.stringify(Dt(t, e, o)) !== JSON.stringify(t);
     return g`<div class="lookcard">
-      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => Oo({ kind: "card", title: a, items: To(e, t) })}>
+      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => Po({ kind: "card", title: a, items: Lo(e, t) })}>
         <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy card look")}
       </button>
       <button class="look" ?disabled=${!n} title=${o ? `${c("Copied")}: ${o.title}` : c("Copy a look first – of a card or of one of its parts")} @click=${s}>
@@ -1772,17 +1773,17 @@ const Rt = class Rt extends $o {
     </div>`;
   }
   _lookGroups(e, t = this._config, o) {
-    return Qa(e).map(([a, s]) => {
-      const n = s.some((r) => ei(r, t));
+    return ii(e).map(([a, s]) => {
+      const n = s.some((r) => si(r, t));
       return g`<ha-expansion-panel outlined class="group" .header=${c(a)} .secondary=${c(n ? "Set" : "Automatic – from the panel / dashboard")}>
-        ${po(c(a), s, t, (r) => this._emit(mt(this._config, s, r)))}
+        ${ho(c(a), s, t, (r) => this._emit(mt(this._config, s, r)))}
         <div class="grp">${o ? o(s) : this._blocks(s)}</div>
       </ha-expansion-panel>`;
     });
   }
   /** Pop-up source: the same two drop-downs for every device, mobile optionally different. */
   _popups() {
-    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((d) => d.component_name === "lovelace").map((d) => ({ value: d.url_path, label: `${d.title ?? d.url_path} (${d.url_path})` })).sort((d, l) => d.label.localeCompare(l.label)), a = (d) => d ? (!this._views[d] && this.hass && Hs(this.hass, d).then((l) => (this._views = { ...this._views, [d]: l }, this.requestUpdate())), this._views[d] ?? []) : [], s = (d, l, p) => g`<div class="src-row">
+    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((d) => d.component_name === "lovelace").map((d) => ({ value: d.url_path, label: `${d.title ?? d.url_path} (${d.url_path})` })).sort((d, l) => d.label.localeCompare(l.label)), a = (d) => d ? (!this._views[d] && this.hass && Ys(this.hass, d).then((l) => (this._views = { ...this._views, [d]: l }, this.requestUpdate())), this._views[d] ?? []) : [], s = (d, l, p) => g`<div class="src-row">
         <div class="src-title">${c(d)}</div>
         ${this._form(
       { dashboard: l?.dashboard ?? "", view: l?.view !== void 0 ? String(l.view) : "" },
@@ -1810,7 +1811,7 @@ const Rt = class Rt extends $o {
       const p = { ...e.responsive ?? {}, mobile: l };
       Object.keys(l).length || delete p.mobile, this._emit({ ...e, responsive: Object.keys(p).length ? p : void 0 });
     };
-    return g`${ao({ cards: e.overlay ?? [] }) ? go() : S}
+    return g`${so({ cards: e.overlay ?? [] }) ? yo() : S}
       <div class="list-hint">
         ${c("New pop-ups live in this dashboard (Pop-ups in the tree); they can also come from another dashboard and are saved back there. Pop-ups from YAML dashboards can only be shown.")}
       </div>
@@ -1826,16 +1827,16 @@ const Rt = class Rt extends $o {
   }
   /** The bottom bar: a dock card in the overlay (and in the mobile overlay when it has its own). */
   _dock() {
-    const e = this._config, t = (s) => s?.type === "custom:glass-dock", o = e.responsive?.mobile?.overlay, a = (s) => {
-      if (!s && !confirm(c("Remove the bottom bar with its icons?"))) return this.requestUpdate();
-      const n = (d) => {
-        const l = s ? d?.some(t) ? d : [...d ?? [], ho("custom:glass-dock", this.hass)] : d?.filter((p) => !t(p));
-        return l?.length ? l : void 0;
-      }, r = { ...e, overlay: n(e.overlay) };
-      Array.isArray(o) && (r.responsive = { ...e.responsive, mobile: { ...e.responsive.mobile, overlay: n(o) ?? [] } }), this._emit(r);
+    const e = this._config, t = e.responsive?.mobile?.overlay, o = (a) => {
+      if (!a && !confirm(c("Remove the bottom bar with its icons?"))) return this.requestUpdate();
+      const s = (r) => {
+        const d = a ? r?.some(zt) ? r : [...r ?? [], _o("custom:glass-dock", this.hass)] : r?.filter((l) => !zt(l));
+        return d?.length ? d : void 0;
+      }, n = { ...e, overlay: s(e.overlay) };
+      Array.isArray(t) && (n.responsive = { ...e.responsive, mobile: { ...e.responsive.mobile, overlay: s(t) ?? [] } }), this._emit(n);
     };
     return g`<label class="src-toggle">
-        <ha-switch .checked=${si(e)} @change=${(s) => a(s.target.checked)}></ha-switch>
+        <ha-switch .checked=${di(e)} @change=${(a) => o(a.target.checked)}></ha-switch>
         ${c("Bottom bar (dock)")}
       </label>
       <div class="list-hint">${c("Icons at the bottom of the screen that open pop-ups. Set its icons in the tree under Bottom bar.")}</div>`;
@@ -1866,11 +1867,11 @@ const Rt = class Rt extends $o {
     >
       <span
         class="mini"
-        style="grid-template-columns:${u?.cols ?? `repeat(${Math.max(...l.map((y) => y.length))}, 1fr)`};grid-template-rows:${u?.rows ?? "auto"};grid-template-areas:${l.map((y) => `"${y.join(" ")}"`).join(" ")}"
+        style="grid-template-columns:${u?.cols ?? `repeat(${Math.max(...l.map((b) => b.length))}, 1fr)`};grid-template-rows:${u?.rows ?? "auto"};grid-template-areas:${l.map((b) => `"${b.join(" ")}"`).join(" ")}"
       >
         ${ge(l).map(
-      (y) => g`<i style="grid-area:${y}" class=${y === "main" ? "main" : ""} title=${c($e[y]?.[0] ?? y)}
-            ><ha-icon .icon=${s[y] ?? "mdi:card-outline"}></ha-icon
+      (b) => g`<i style="grid-area:${b}" class=${b === "main" ? "main" : ""} title=${c($e[b]?.[0] ?? b)}
+            ><ha-icon .icon=${s[b] ?? "mdi:card-outline"}></ha-icon
           ></i>`
     )}
       </span>
@@ -1888,7 +1889,7 @@ const Rt = class Rt extends $o {
         o(l),
         !t && (e.preset ?? "classic") === l,
         re[l].label,
-        () => this._emit(Us({ ...e, preset: l === "classic" ? void 0 : l, grid: void 0 }, o(l))),
+        () => this._emit(Xs({ ...e, preset: l === "classic" ? void 0 : l, grid: void 0 }, o(l))),
         re[l].thumb
       )
     )}
@@ -1901,19 +1902,19 @@ const Rt = class Rt extends $o {
       </div>
       ${t ? this._gridWizard(a, r) : S}
       ${d.map((l) => {
-      const p = be.includes(l) ? l : `areas.${l}`, m = this._areaCards(p), h = m.cards.length === 1 && m.cards[0]?.type === "custom:glass-panel" ? m.cards[0] : void 0, u = h ? h.cards ?? [] : m.cards, y = u.length;
+      const p = be.includes(l) ? l : `areas.${l}`, m = this._areaCards(p), h = m.cards.length === 1 && m.cards[0]?.type === "custom:glass-panel" ? m.cards[0] : void 0, u = h ? h.cards ?? [] : m.cards, b = u.length;
       return g`<ha-expansion-panel
           outlined
           class="group"
           .header=${c($e[l]?.[0] ?? l)}
-          .secondary=${`${y} ${c(y === 1 ? "card" : "cards")}${h ? ` · ${c("in a panel")}` : ""}`}
+          .secondary=${`${b} ${c(b === 1 ? "card" : "cards")}${h ? ` · ${c("in a panel")}` : ""}`}
         >
           ${h ? g`${this._cardList({ name: `${p}#panel`, title: l, hint: $e[l]?.[1] || void 0 }, !0, {
         cards: u,
-        set: (b) => m.set([{ ...h, cards: b }])
+        set: (y) => m.set([{ ...h, cards: y }])
       })}
                 <ha-expansion-panel outlined class="sub" .header=${c("Panel settings")} .secondary=${c("Layout, glass and colors of the frame around these cards")}>
-                  ${this._panelEditor(p, h, (b) => m.set([{ ...b, cards: h.cards }]))}
+                  ${this._panelEditor(p, h, (y) => m.set([{ ...y, cards: h.cards }]))}
                 </ha-expansion-panel>` : this._cardList({ name: p, title: l, hint: $e[l]?.[1] || void 0 }, !0)}
         </ha-expansion-panel>`;
     })}
@@ -1924,34 +1925,34 @@ const Rt = class Rt extends $o {
    * row heights – instead of typing `grid-template-areas`. Writes `grid: { areas, columns, rows }`.
    */
   _gridWizard(e, t) {
-    const o = this._config, a = o.grid ?? {}, s = Math.max(1, ...e.map((A) => A.length)), n = e.map((A) => [...A, ...Array(s - A.length).fill(".")]), r = (A) => (A ?? "").match(/(?:[^\s(]+\([^)]*\)|[^\s]+)/g) ?? [], d = o.left_width ?? "minmax(320px, 0.36fr)", l = r(a.columns), p = r(a.rows), m = [...Array(s).keys()].map((A) => l[A] ?? "minmax(0, 1fr)"), h = n.map((A, P) => p[P] ?? (P === n.length - 1 ? "minmax(0, 1fr)" : "auto")), u = (A, P = m, N = h) => t({
+    const o = this._config, a = o.grid ?? {}, s = Math.max(1, ...e.map((A) => A.length)), n = e.map((A) => [...A, ...Array(s - A.length).fill(".")]), r = (A) => (A ?? "").match(/(?:[^\s(]+\([^)]*\)|[^\s]+)/g) ?? [], d = o.left_width ?? "minmax(320px, 0.36fr)", l = r(a.columns), p = r(a.rows), m = [...Array(s).keys()].map((A) => l[A] ?? "minmax(0, 1fr)"), h = n.map((A, L) => p[L] ?? (L === n.length - 1 ? "minmax(0, 1fr)" : "auto")), u = (A, L = m, N = h) => t({
       ...a,
       areas: A.map((M) => `"${M.join(" ")}"`).join(`
 `),
-      columns: P.slice(0, Math.max(1, ...A.map((M) => M.length))).join(" "),
+      columns: L.slice(0, Math.max(1, ...A.map((M) => M.length))).join(" "),
       rows: N.slice(0, A.length).join(" ")
-    }), y = (A, P) => {
+    }), b = (A, L) => {
       let N = n.map((M) => [...M]);
-      A > 0 && (N = N.map((M) => [...M, M[M.length - 1] ?? "."])), A < 0 && s > 1 && (N = N.map((M) => M.slice(0, -1))), P > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), P < 0 && N.length > 1 && (N = N.slice(0, -1)), u(N, A > 0 ? [...m, "minmax(0, 1fr)"] : m, P > 0 ? [...h, "auto"] : h);
-    }, b = (A, P) => {
-      n[A][P] !== this._paint && u(n.map((N, M) => N.map((W, H) => M === A && H === P ? this._paint : W)));
+      A > 0 && (N = N.map((M) => [...M, M[M.length - 1] ?? "."])), A < 0 && s > 1 && (N = N.map((M) => M.slice(0, -1))), L > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), L < 0 && N.length > 1 && (N = N.slice(0, -1)), u(N, A > 0 ? [...m, "minmax(0, 1fr)"] : m, L > 0 ? [...h, "auto"] : h);
+    }, y = (A, L) => {
+      n[A][L] !== this._paint && u(n.map((N, M) => N.map((q, U) => M === A && U === L ? this._paint : q)));
     }, k = ge(n).filter((A) => {
       if (A === ".") return !1;
-      const P = n.flatMap((I, K) => I.map((Q, Z) => Q === A ? [K, Z] : null).filter(Boolean)), N = Math.min(...P.map((I) => I[0])), M = Math.max(...P.map((I) => I[0])), W = Math.min(...P.map((I) => I[1])), H = Math.max(...P.map((I) => I[1]));
-      return P.length !== (M - N + 1) * (H - W + 1);
-    }), w = [.../* @__PURE__ */ new Set([...be, "right", ...ge(n).filter((A) => A !== ".")])], C = { header: 280, top: 30, left: 200, main: 210, right: 160 }, x = (A) => C[A] ?? [...A].reduce((P, N) => (P * 31 + N.charCodeAt(0)) % 360, 7), z = (A) => A === "." ? "" : `--hue:${x(A)}`, B = (A) => c(A === "." ? "Empty" : $e[A]?.[0] ?? A), L = (A) => A === d ? "side" : A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", T = (A) => A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", D = (A, P, N) => {
-      const M = A === "w" ? L(P) : T(P);
+      const L = n.flatMap((W, H) => W.map((Z, Q) => Z === A ? [H, Q] : null).filter(Boolean)), N = Math.min(...L.map((W) => W[0])), M = Math.max(...L.map((W) => W[0])), q = Math.min(...L.map((W) => W[1])), U = Math.max(...L.map((W) => W[1]));
+      return L.length !== (M - N + 1) * (U - q + 1);
+    }), w = [.../* @__PURE__ */ new Set([...be, "right", ...ge(n).filter((A) => A !== ".")])], C = { header: 280, top: 30, left: 200, main: 210, right: 160 }, x = (A) => C[A] ?? [...A].reduce((L, N) => (L * 31 + N.charCodeAt(0)) % 360, 7), z = (A) => A === "." ? "" : `--hue:${x(A)}`, B = (A) => c(A === "." ? "Empty" : $e[A]?.[0] ?? A), T = (A) => A === d ? "side" : A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", P = (A) => A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", D = (A, L, N) => {
+      const M = A === "w" ? T(L) : P(L);
       return g`<span class="gsize">
         <select
-          @change=${(H) => {
-        const I = H.target.value;
-        N(I === "fill" ? "minmax(0, 1fr)" : I === "side" ? d : I === "auto" ? "auto" : I === "px" ? A === "w" ? "360px" : "200px" : P);
+          @change=${(U) => {
+        const W = U.target.value;
+        N(W === "fill" ? "minmax(0, 1fr)" : W === "side" ? d : W === "auto" ? "auto" : W === "px" ? A === "w" ? "360px" : "200px" : L);
       }}
         >
-          ${(A === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([H, I]) => g`<option value=${H} ?selected=${M === H}>${c(I)}</option>`)}
-          ${M === "other" ? g`<option value="other" selected>${P}</option>` : S}
+          ${(A === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([U, W]) => g`<option value=${U} ?selected=${M === U}>${c(W)}</option>`)}
+          ${M === "other" ? g`<option value="other" selected>${L}</option>` : S}
         </select>
-        ${M === "px" ? g`<input type="number" min="40" step="10" .value=${String(parseInt(P))} @change=${(H) => N(`${H.target.value}px`)} />` : S}
+        ${M === "px" ? g`<input type="number" min="40" step="10" .value=${String(parseInt(L))} @change=${(U) => N(`${U.target.value}px`)} />` : S}
       </span>`;
     };
     return g`<div class="wizard" @pointerup=${() => this._painting = !1} @pointerleave=${() => this._painting = !1}>
@@ -1959,17 +1960,17 @@ const Rt = class Rt extends $o {
         <b>1</b>
         <span>${c("Grid size")}</span>
         <span class="grow"></span>
-        <span class="stepper">${c("Columns")} <button @click=${() => y(-1, 0)} ?disabled=${s <= 1}>−</button>${s}<button @click=${() => y(1, 0)} ?disabled=${s >= 6}>+</button></span>
-        <span class="stepper">${c("Rows")} <button @click=${() => y(0, -1)} ?disabled=${n.length <= 1}>−</button>${n.length}<button @click=${() => y(0, 1)} ?disabled=${n.length >= 6}>+</button></span>
+        <span class="stepper">${c("Columns")} <button @click=${() => b(-1, 0)} ?disabled=${s <= 1}>−</button>${s}<button @click=${() => b(1, 0)} ?disabled=${s >= 6}>+</button></span>
+        <span class="stepper">${c("Rows")} <button @click=${() => b(0, -1)} ?disabled=${n.length <= 1}>−</button>${n.length}<button @click=${() => b(0, 1)} ?disabled=${n.length >= 6}>+</button></span>
       </div>
       <div class="wstep">
         <span>${c("Start from")}</span>
         <select
           class="gstart"
           @change=${(A) => {
-      const P = re[A.target.value];
-      A.target.value = "", P && t({ areas: P.areas.map((N) => `"${N}"`).join(`
-`), columns: P.columns(d), rows: P.rows });
+      const L = re[A.target.value];
+      A.target.value = "", L && t({ areas: L.areas.map((N) => `"${N}"`).join(`
+`), columns: L.columns(d), rows: L.rows });
     }}
         >
           <option value="">${c("— a template —")}</option>
@@ -1989,24 +1990,24 @@ const Rt = class Rt extends $o {
             @input=${(A) => this._newArea = A.target.value}
             @keydown=${(A) => {
       if (A.key !== "Enter") return;
-      const P = Da(this._newArea);
-      P && (this._paint = P, this._newArea = "", this.requestUpdate());
+      const L = Ba(this._newArea);
+      L && (this._paint = L, this._newArea = "", this.requestUpdate());
     }}
           />
         </span>
       </div>
       <div class="gpaint" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
         ${n.map(
-      (A, P) => A.map(
+      (A, L) => A.map(
         (N, M) => g`<div
               class="gcell ${N === "." ? "empty" : ""}"
               style=${z(N)}
-              @pointerdown=${(W) => {
-          W.preventDefault(), this._painting = !0, b(P, M);
+              @pointerdown=${(q) => {
+          q.preventDefault(), this._painting = !0, y(L, M);
         }}
-              @pointerenter=${() => this._painting && b(P, M)}
+              @pointerenter=${() => this._painting && y(L, M)}
             >
-              ${(P === 0 || n[P - 1][M] !== N) && (M === 0 || A[M - 1] !== N) ? g`<span>${B(N)}</span>` : S}
+              ${(L === 0 || n[L - 1][M] !== N) && (M === 0 || A[M - 1] !== N) ? g`<span>${B(N)}</span>` : S}
             </div>`
       )
     )}
@@ -2014,12 +2015,12 @@ const Rt = class Rt extends $o {
       ${k.length ? g`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${k.map(B).join(", ")}</div>` : S}
       <div class="wstep"><b>3</b><span>${c("Column widths")}</span></div>
       <div class="gsizes" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
-        ${m.map((A, P) => D("w", A, (N) => u(n, m.map((M, W) => W === P ? N : M))))}
+        ${m.map((A, L) => D("w", A, (N) => u(n, m.map((M, q) => q === L ? N : M))))}
       </div>
       <div class="wstep"><b>4</b><span>${c("Row heights")}</span></div>
       <div class="gsizes rows">
         ${h.map(
-      (A, P) => g`<span class="grow-row">${c("Row")} ${P + 1}</span>${D("h", A, (N) => u(n, m, h.map((M, W) => W === P ? N : M)))}`
+      (A, L) => g`<span class="grow-row">${c("Row")} ${L + 1}</span>${D("h", A, (N) => u(n, m, h.map((M, q) => q === L ? N : M)))}`
     )}
       </div>
       <ha-expansion-panel outlined class="sub" .header=${c("Advanced (CSS grid)")}>
@@ -2045,7 +2046,7 @@ const Rt = class Rt extends $o {
   }
   /** The first drawing waits a moment for the language's texts (i18n langReady). */
   scheduleUpdate() {
-    const e = Ea(Nt());
+    const e = Ma(Ht());
     return e ? e.then(() => super.scheduleUpdate()) : super.scheduleUpdate();
   }
   /** The studio module (loaded by the bundle's entry) answers this with the opened studio. */
@@ -2086,7 +2087,7 @@ const Rt = class Rt extends $o {
   }
   /** Inside the large editor (through any shadow roots). */
   render() {
-    return !this._config || !this.spec ? S : (za(this.hass), g`${this._inStudio() ? S : this._langSwitch()}${this._body()}`);
+    return !this._config || !this.spec ? S : (Na(this.hass), g`${this._inStudio() ? S : this._langSwitch()}${this._body()}`);
   }
   _inStudio() {
     for (let e = this; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e.localName === "glass-studio") return !0;
@@ -2095,9 +2096,9 @@ const Rt = class Rt extends $o {
   _langSwitch() {
     return g`<div class="lang">
       <ha-icon icon="mdi:translate"></ha-icon>
-      <select aria-label=${c("Editor language")} @change=${(e) => Wa(e.target.value)}>
-        <option value="auto" ?selected=${At() === "auto"}>${c("As Home Assistant")}</option>
-        ${Ra.map(([e, t]) => g`<option value=${e} ?selected=${At() === e}>${t}</option>`)}
+      <select aria-label=${c("Editor language")} @change=${(e) => ja(e.target.value)}>
+        <option value="auto" ?selected=${Tt() === "auto"}>${c("As Home Assistant")}</option>
+        ${Wa.map(([e, t]) => g`<option value=${e} ?selected=${Tt() === e}>${t}</option>`)}
       </select>
     </div>`;
   }
@@ -2109,14 +2110,14 @@ const Rt = class Rt extends $o {
   }
   async _runProbe(e, t) {
     const o = /* @__PURE__ */ new Map(), a = { ...t };
-    this._lookKeys.forEach((b, k) => {
-      if (!b.endsWith("_active_color"))
-        if (b.endsWith("_glass")) {
-          (!a[b] || a[b] === "none") && (a[b] = "frosted");
-          const w = b.replace(/_glass$/, "_color");
-          this._lookKeys.includes(w) || (a[w] = gt(k), o.set(b, gt(k)));
+    this._lookKeys.forEach((y, k) => {
+      if (!y.endsWith("_active_color"))
+        if (y.endsWith("_glass")) {
+          (!a[y] || a[y] === "none") && (a[y] = "frosted");
+          const w = y.replace(/_glass$/, "_color");
+          this._lookKeys.includes(w) || (a[w] = yt(k), o.set(y, yt(k)));
         } else
-          a[b] = gt(k), o.set(b, gt(k));
+          a[y] = yt(k), o.set(y, yt(k));
     });
     const s = document.createElement(String(a.type).replace("custom:", ""));
     try {
@@ -2126,15 +2127,15 @@ const Rt = class Rt extends $o {
     }
     s.hass = this.hass;
     const n = document.createElement("div");
-    n.style.cssText = "position:fixed;left:-10000px;top:0;width:520px;visibility:hidden;pointer-events:none", n.appendChild(s), document.body.appendChild(n), await s.updateComplete, await new Promise((b) => setTimeout(b, 1200));
-    const r = s.shadowRoot, d = (b) => {
+    n.style.cssText = "position:fixed;left:-10000px;top:0;width:520px;visibility:hidden;pointer-events:none", n.appendChild(s), document.body.appendChild(n), await s.updateComplete, await new Promise((y) => setTimeout(y, 1200));
+    const r = s.shadowRoot, d = (y) => {
       try {
-        return !!b && !!r?.querySelector(b);
+        return !!y && !!r?.querySelector(y);
       } catch {
         return !1;
       }
-    }, l = (this.spec.parts ?? []).filter((b) => b.always || d(b.sel) || d(b.on)), p = [], m = (b) => {
-      for (const k of b.querySelectorAll("*")) {
+    }, l = (this.spec.parts ?? []).filter((y) => y.always || d(y.sel) || d(y.on)), p = [], m = (y) => {
+      for (const k of y.querySelectorAll("*")) {
         const w = k.getAttribute("style");
         w && p.push(w.toLowerCase());
         const C = getComputedStyle(k);
@@ -2143,10 +2144,10 @@ const Rt = class Rt extends $o {
     };
     r && m(r);
     const h = p.join("|"), u = /* @__PURE__ */ new Set();
-    for (const [b, k] of o) (h.includes(k) || h.includes(Js(k))) && u.add(b);
-    const y = Ti.get(s._config ?? {});
-    for (const b of this._lookKeys) b.endsWith("_active_color") && y?.has(b.replace(/_active_color$/, "")) && u.add(b);
-    for (const b of this._lookKeys) b.endsWith("_glass") && u.has(b.replace(/_glass$/, "_color")) && u.add(b);
+    for (const [y, k] of o) (h.includes(k) || h.includes(on(k))) && u.add(y);
+    const b = zi.get(s._config ?? {});
+    for (const y of this._lookKeys) y.endsWith("_active_color") && b?.has(y.replace(/_active_color$/, "")) && u.add(y);
+    for (const y of this._lookKeys) y.endsWith("_glass") && u.has(y.replace(/_glass$/, "_color")) && u.add(y);
     n.remove(), this._probe?.key === e && (this._probe = { key: e, parts: l, drawn: o.size ? u : void 0 }, this.requestUpdate());
   }
   _specForm(e) {
@@ -2157,7 +2158,7 @@ const Rt = class Rt extends $o {
       if (![.../* @__PURE__ */ new Set([...Object.keys(t), ...Object.keys(o)])].every((a) => JSON.stringify(t[a]) === JSON.stringify(o[a]))) {
         for (const a of Object.keys(this._config ?? {})) a in t || (t[a] = void 0);
         this._emit(
-          pa(
+          ha(
             this.spec.adjust ? this.spec.adjust({ ...this._config, ...t }, this._config, this.hass) : { ...this._config, ...t },
             this._config,
             this._defaults
@@ -2191,7 +2192,7 @@ const Rt = class Rt extends $o {
       }
       if (a(), !(s && n.sidebar))
         if (n.custom === "section") {
-          const r = `sec:${n.key}`, d = `${String(this._config?.type ?? "").replace("custom:glass-", "")}.${n.key}`, l = this._open[r] !== void 0 ? !!this._open[r] : mo(d, !!n.open);
+          const r = `sec:${n.key}`, d = `${String(this._config?.type ?? "").replace("custom:glass-", "")}.${n.key}`, l = this._open[r] !== void 0 ? !!this._open[r] : uo(d, !!n.open);
           t.push(g`<ha-expansion-panel
           outlined
           class="group"
@@ -2199,7 +2200,7 @@ const Rt = class Rt extends $o {
           .secondary=${n.secondary ? c(n.secondary) : ""}
           .expanded=${l}
           @expanded-changed=${(p) => {
-            p.stopPropagation(), !!p.detail.expanded !== l && (this._open = { ...this._open, [r]: p.detail.expanded ? 1 : 0 }, ia(d, !!p.detail.expanded));
+            p.stopPropagation(), !!p.detail.expanded !== l && (this._open = { ...this._open, [r]: p.detail.expanded ? 1 : 0 }, na(d, !!p.detail.expanded));
           }}
           ><div class="sec">${this._blocks(n.schema)}</div></ha-expansion-panel
         >`);
@@ -2237,7 +2238,7 @@ const Rt = class Rt extends $o {
         schema: [
           { custom: "hint", text: "The card opens it by itself. Rows and cards of your own can come under what it shows." },
           { name: "sidebar_title", label: "Sidebar title", selector: { text: {} } },
-          { custom: "sidebar", card: Bo(e.sidebar) }
+          { custom: "sidebar", card: No(e.sidebar) }
         ]
       };
     const s = { tap: "Tap", double_tap: "Double tap", hold: "Press and hold" }, n = o.sidebarGestures ?? ["tap", "double_tap", "hold"], r = e.sidebar_opens, d = o.sidebarZones ? Object.keys(o.sidebarZones) : [], l = { card: "Anywhere on the card", buttons: "Only its buttons" };
@@ -2258,7 +2259,7 @@ const Rt = class Rt extends $o {
           selector: { select: { mode: "dropdown", options: [{ value: "", label: "Never" }, ...n.map((p) => ({ value: p, label: s[p] ?? p }))] } }
         },
         ...d.length && r ? [{ name: "sidebar_zone", label: "Where on the card", selector: { select: { mode: "dropdown", options: [{ value: "", label: "Anywhere on the card" }, ...d.map((p) => ({ value: p, label: l[p] ?? p }))] } } }] : [],
-        ...r ? [{ name: "sidebar_title", label: "Sidebar title", selector: { text: {} } }, { custom: "sidebar", card: Bo(e.sidebar) }] : []
+        ...r ? [{ name: "sidebar_title", label: "Sidebar title", selector: { text: {} } }, { custom: "sidebar", card: No(e.sidebar) }] : []
       ]
     };
   }
@@ -2274,7 +2275,7 @@ const Rt = class Rt extends $o {
       secondary: a || "Optional",
       schema: [
         { custom: "hint", text: "A tap on the card opens a pop-up – a camera in a room the security one. Its own buttons keep working." },
-        { ...Lt("popup_link"), label: "Pop-up", helper: "Pick one, or type its link (#security) or a path (/lovelace/cameras)" },
+        { ...Rt("popup_link"), label: "Pop-up", helper: "Pick one, or type its link (#security) or a path (/lovelace/cameras)" },
         ...a ? [
           {
             name: "popup_opens",
@@ -2301,7 +2302,7 @@ const Rt = class Rt extends $o {
     const n = JSON.stringify(o ?? t);
     if (this._sbPrev?.key !== n) {
       let r;
-      o ? (r = Pi(o, this.hass), r.localName.startsWith("glass-") && (r.setAttribute("glass-inherited", ""), r.setAttribute("glass", "none"))) : r = Object.assign(document.createElement("glass-light-panel"), { entity: t.entity, scenes: t.scenes ?? [] }), this._sbPrev = { key: n, el: r };
+      o ? (r = Ri(o, this.hass), r.localName.startsWith("glass-") && (r.setAttribute("glass-inherited", ""), r.setAttribute("glass", "none"))) : r = Object.assign(document.createElement("glass-light-panel"), { entity: t.entity, scenes: t.scenes ?? [] }), this._sbPrev = { key: n, el: r };
     }
     return this._sbPrev.el.hass = this.hass, g`${s}<div class="sb-prev"><div class="sb-prev-title">${c("In the sidebar now")}</div><div class="sb-prev-body">${this._sbPrev.el}</div></div>`;
   }
@@ -2343,7 +2344,7 @@ const Rt = class Rt extends $o {
         const m = { width: String(p.width ?? ""), height: String(p.height ?? "") }, h = this._sizeDraft ?? { width: String(a.width), height: String(a.height) };
         this._sizeDraft = m;
         const u = {};
-        for (const y of ["width", "height"]) m[y] !== h[y] && Ks(m[y]) && (u[y] = n(m[y]));
+        for (const b of ["width", "height"]) m[b] !== h[b] && Qs(m[b]) && (u[b] = n(m[b]));
         Object.keys(u).length && r(u);
       }
     )}
@@ -2366,7 +2367,7 @@ const Rt = class Rt extends $o {
               role="radio"
               aria-checked=${d}
               class="spot ${d ? "on" : ""} ${n || e.compact ? "side" : "across"}"
-              title=${c(Ys[r] ?? r)}
+              title=${c(tn[r] ?? r)}
               @click=${() => this._emit({ ...this._config, [e.name]: r === e.default ? void 0 : r })}
             >
               ${d ? g`<i></i>` : S}
@@ -2398,53 +2399,53 @@ const Rt = class Rt extends $o {
     );
   }
   _body() {
-    const e = (b) => this._blocks(b);
+    const e = (y) => this._blocks(y);
     let t = typeof this.spec.form == "function" ? this.spec.form(this._config ?? {}, this.hass, this.cardPlace) : this.spec.form;
     const o = String(this._config?.type ?? "").replace("custom:", "");
     if (ct && ct.kind === o) {
-      const b = ct.keys;
-      this._focus = b, ct = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([k]) => !b.some((w) => k === `sec:${w}`)));
+      const y = ct.keys;
+      this._focus = y, ct = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([k]) => !y.some((w) => k === `sec:${w}`)));
     }
     const a = this.firstSections?.length ? this.firstSections : this._focus;
     if (a?.length) {
-      const b = (k) => k.custom === "section" && a.includes(k.key);
-      t = [...t.filter(b).map((k) => ({ ...k, open: !0 })), ...t.filter((k) => !b(k))];
+      const y = (k) => k.custom === "section" && a.includes(k.key);
+      t = [...t.filter(y).map((k) => ({ ...k, open: !0 })), ...t.filter((k) => !y(k))];
     }
-    const s = this._cardSidebarSection(), n = this._cardPopupSection(), r = [...t, ...s ? [s] : [], ...n ? [n] : []], d = /* @__PURE__ */ new Set(), l = (b) => b.forEach((k) => k.custom === "list" ? d.add(k.list) : k.custom === "picks" ? k.lists.forEach((w) => d.add(w)) : k.schema && l(k.schema));
+    const s = this._cardSidebarSection(), n = this._cardPopupSection(), r = [...t, ...s ? [s] : [], ...n ? [n] : []], d = /* @__PURE__ */ new Set(), l = (y) => y.forEach((k) => k.custom === "list" ? d.add(k.list) : k.custom === "picks" ? k.lists.forEach((w) => d.add(w)) : k.schema && l(k.schema));
     l(r);
-    const p = typeof this.spec.form == "function" ? [] : (this.spec.lists ?? []).filter((b) => !d.has(b.name));
-    let m = this.noCards ? this.spec.tabs?.filter((b) => !b.cards?.length || b.form?.length) : this.spec.tabs;
+    const p = typeof this.spec.form == "function" ? [] : (this.spec.lists ?? []).filter((y) => !d.has(y.name));
+    let m = this.noCards ? this.spec.tabs?.filter((y) => !y.cards?.length || y.form?.length) : this.spec.tabs;
     if (!m?.length) {
-      const b = Za(r, this._shownParts()), { content: k, adv: w } = b, C = Zs(b.look);
+      const y = ai(r, this._shownParts()), { content: k, adv: w } = y, C = sn(y.look);
       C.join() !== this._lookKeys.join() && (this._lookKeys = C, queueMicrotask(() => this._shownParts()));
-      const x = this._probe?.drawn, z = x ? Qs(b.look, x, new Set(C)) : b.look.filter((P) => !P.autoActive), B = (P) => P.some((N) => N.name === "glass" || Array.isArray(N.schema) && B(N.schema)), L = this.spec.noGlass || B(z) ? z : [{ ...j, group: "Card" }, ...z], T = g`
-        ${p.map((P) => this._list(P))} ${(this.spec.cards ?? []).map((P) => this._cardList(P))}
+      const x = this._probe?.drawn, z = x ? nn(y.look, x, new Set(C)) : y.look.filter((L) => !L.autoActive), B = (L) => L.some((N) => N.name === "glass" || Array.isArray(N.schema) && B(N.schema)), T = this.spec.noGlass || B(z) ? z : [{ ...j, group: "Card" }, ...z], P = g`
+        ${p.map((L) => this._list(L))} ${(this.spec.cards ?? []).map((L) => this._cardList(L))}
         ${p.length || this.spec.cards?.length ? g`<div class="list-title settings-title">${c("Settings")}</div>` : S}
         ${e(k)} ${this._sizeForm()}
       `, D = [
-        ["Settings", "mdi:tune-variant", () => T],
-        ...L.length || this.spec.tuning ? [["Appearance", "mdi:palette-outline", () => g`${this._standalone()} ${this._dayNight()} ${this._lookCard(L)} ${this._lookGroups(L)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : S}`]] : [],
+        ["Settings", "mdi:tune-variant", () => P],
+        ...T.length || this.spec.tuning ? [["Appearance", "mdi:palette-outline", () => g`${this._standalone()} ${this._dayNight()} ${this._lookCard(T)} ${this._lookGroups(T)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : S}`]] : [],
         ...w.length ? [["Advanced", "mdi:code-braces", () => e(w)]] : [],
         ...this._hasCredits() ? [["Credits", "mdi:heart-outline", () => this._credits()]] : []
       ];
-      if (D.length === 1) return T;
+      if (D.length === 1) return P;
       const A = Math.min(this._open.tab ?? 0, D.length - 1);
       return g`<div class="tabs" role="tablist">
           ${D.map(
-        ([P, N], M) => g`<button
+        ([L, N], M) => g`<button
               role="tab"
               class="tab ${M === A ? "on" : ""}"
               aria-selected=${M === A ? "true" : "false"}
               @click=${() => this._tab(M)}
             >
-              <ha-icon .icon=${N}></ha-icon><span>${c(P)}</span>
+              <ha-icon .icon=${N}></ha-icon><span>${c(L)}</span>
             </button>`
       )}
         </div>
         ${D[A][2]()}`;
     }
     this._hasCredits() && (m = [...m, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }]);
-    const h = m[this._open.tab ?? 0] ?? m[0], u = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", y = this.spec.previewSwitch && !u ? g`<button class="add-card studio-open" @click=${() => this._openStudio()}>
+    const h = m[this._open.tab ?? 0] ?? m[0], u = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", b = this.spec.previewSwitch && !u ? g`<button class="add-card studio-open" @click=${() => this._openStudio()}>
             <ha-icon .icon=${"mdi:arrow-expand-all"}></ha-icon> ${c("Open the large editor")}
           </button>
           <div class="pv">
@@ -2453,44 +2454,44 @@ const Rt = class Rt extends $o {
       ["mobile", "Mobile", "mdi:cellphone"],
       ["tablet", "Tablet / desktop", "mdi:tablet"]
     ].map(
-      ([b, k, w]) => g`<button
-              class=${F.mode === b ? "on" : ""}
+      ([y, k, w]) => g`<button
+              class=${F.mode === y ? "on" : ""}
               @click=${() => {
-        io(b), this.requestUpdate();
+        no(y), this.requestUpdate();
       }}
             >
               <ha-icon .icon=${w}></ha-icon>${k}
             </button>`
     )}
         </div>` : S;
-    return g`${y}
+    return g`${b}
       <div class="tabs" role="tablist">
         ${m.map(
-      (b, k) => g`<button
+      (y, k) => g`<button
             role="tab"
-            class="tab ${b === h ? "on" : ""}"
-            aria-selected=${b === h ? "true" : "false"}
+            class="tab ${y === h ? "on" : ""}"
+            aria-selected=${y === h ? "true" : "false"}
             @click=${() => this._tab(k)}
           >
-            <ha-icon .icon=${b.icon}></ha-icon><span>${c(b.label)}</span>
+            <ha-icon .icon=${y.icon}></ha-icon><span>${c(y.label)}</span>
           </button>`
     )}
       </div>
-      ${h.dayNight ? this._dayNight() : S} ${(h.sections ?? []).map((b) => this._section(b))}
+      ${h.dayNight ? this._dayNight() : S} ${(h.sections ?? []).map((y) => this._section(y))}
       ${e(typeof h.form == "function" ? h.form(this._config ?? {}, this.hass) : h.form ?? [])} ${h.glassGroups ? this._glassGroups() : S} ${h.layout ? this._layout() : S} ${h.popups ? this._popups() : S} ${h.id === "credits" ? this._credits() : S}
       ${h.tuning && this.spec.tuning ? this._tuning(this.spec.tuning) : S}
-      ${(this.spec.lists ?? []).filter((b) => h.lists?.includes(b.name)).map((b) => this._list(b))}
-      ${this.noCards ? S : (this.spec.cards ?? []).filter((b) => h.cards?.includes(b.name)).map((b) => this._cardList(b))}
+      ${(this.spec.lists ?? []).filter((y) => h.lists?.includes(y.name)).map((y) => this._list(y))}
+      ${this.noCards ? S : (this.spec.cards ?? []).filter((y) => h.cards?.includes(y.name)).map((y) => this._cardList(y))}
     `;
   }
   /** A Credits tab: only for a card that wraps or needs another card or integration. */
   _hasCredits() {
-    return (this.spec.credits ?? []).some((e) => aa.some(([t]) => t === e.kind));
+    return (this.spec.credits ?? []).some((e) => sa.some(([t]) => t === e.kind));
   }
   /** The "Credits" tab: what the card wraps and needs, each with its author. */
   _credits() {
     const e = (t, o) => g`<a href=${t} target="_blank" rel="noreferrer">${o}</a>`;
-    return g`${aa.map(([t, o]) => {
+    return g`${sa.map(([t, o]) => {
       const a = (this.spec.credits ?? []).filter((s) => s.kind === t);
       return a.length ? g`<div class="list-title credits-title">${c(o)}</div>
             ${a.map(
@@ -2502,12 +2503,12 @@ const Rt = class Rt extends $o {
     })}
       <div class="support">
         <span><b>${c("Like glass cards?")}</b><small>${c("A coffee keeps them growing.")}</small></span>
-        <a href=${Ya} target="_blank" rel="noreferrer"><img src=${Ja} alt="Buy Me a Coffee" /></a>
+        <a href=${ei} target="_blank" rel="noreferrer"><img src=${ti} alt="Buy Me a Coffee" /></a>
       </div>`;
   }
 };
-Rt.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { state: !0 }, _open: { state: !0 } }, Rt.styles = [
-  Mt`
+Wt.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { state: !0 }, _open: { state: !0 } }, Wt.styles = [
+  qt`
     :host {
       display: block;
     }
@@ -3455,34 +3456,34 @@ Rt.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { 
       font-weight: 500;
     }
   `,
-  Ia
+  Fa
 ];
-let bo = Rt;
+let fo = Wt;
 function Ce(i, e, t) {
   const o = [...i], [a] = o.splice(e, 1);
   return o.splice(t, 0, a), o;
 }
-function pa(i, e, t) {
+function ha(i, e, t) {
   if (!t) return i;
   const o = { ...i }, a = (s, n) => s === n || typeof s == "object" && JSON.stringify(s) === JSON.stringify(n);
   for (const [s, n] of Object.entries(t)) a(o[s], n) && e[s] === void 0 && delete o[s];
   return o;
 }
-function Kt(i) {
+function Yt(i) {
   return Object.fromEntries(Object.entries(i).filter(([, e]) => e !== void 0 && e !== "" && e !== null));
 }
-customElements.get("glass-card-editor") || customElements.define("glass-card-editor", bo);
-function _n(i) {
+customElements.get("glass-card-editor") || customElements.define("glass-card-editor", fo);
+function vn(i) {
   const e = document.createElement("glass-card-editor");
   return e.spec = i, e;
 }
-const U = (i, e) => ({ value: i, label: e }), gn = [
+const G = (i, e) => ({ value: i, label: e }), kn = [
   ["Liquid glass", "liquid"],
   ["Apple Home", "apple-home"],
   ["Frosted glass", "frosted"],
   ["Light glass", "light"],
   ["Solid", "solid"]
-], Do = ["glass", "tile_glass", "control_glass"], ni = ["glass", "tile_glass", "control_glass"];
+], zo = ["glass", "tile_glass", "control_glass"], pi = ["glass", "tile_glass", "control_glass"];
 function ot(i) {
   const e = [], t = (o, a) => {
     if (o) {
@@ -3494,56 +3495,56 @@ function ot(i) {
   for (const [o, a] of Object.entries(i.responsive ?? {})) t(a, `${o}:`);
   return e;
 }
-function bn(i) {
+function xn(i) {
   const e = {};
-  for (const o of Do) i[o] !== void 0 && (e[o] = i[o]);
+  for (const o of zo) i[o] !== void 0 && (e[o] = i[o]);
   const t = {};
   for (const [o, a] of ot(i))
     a.forEach((s, n) => {
       if (!s || typeof s != "object") return;
       const r = {};
-      for (const d of ni) s[d] !== void 0 && (r[d] = s[d]);
+      for (const d of pi) s[d] !== void 0 && (r[d] = s[d]);
       Object.keys(r).length && (t[`${o}[${n}]`] = r);
     });
   return { look: i.look, ...e, panels: t };
 }
-function yn(i, e, t) {
+function $n(i, e, t) {
   const o = structuredClone(i);
-  t && (o.custom_look = bn(i)), e === "liquid" ? delete o.look : o.look = e;
-  for (const a of Do) delete o[a];
+  t && (o.custom_look = xn(i)), e === "liquid" ? delete o.look : o.look = e;
+  for (const a of zo) delete o[a];
   for (const [, a] of ot(o))
     for (const s of a)
       !s || typeof s != "object" || (s.glass !== "none" && delete s.glass, delete s.tile_glass, delete s.control_glass);
   return o;
 }
-function fn(i) {
+function Sn(i) {
   const e = structuredClone(i);
   for (const [, t] of ot(e)) for (const o of t) o?.glass === "none" && delete o.glass;
   return e;
 }
-function wn(i) {
+function An(i) {
   const e = i.custom_look;
   if (!e) return i;
   const t = structuredClone(i);
   e.look ? t.look = e.look : delete t.look;
-  for (const o of Do)
+  for (const o of zo)
     e[o] !== void 0 ? t[o] = e[o] : delete t[o];
   for (const [o, a] of ot(t))
     a.forEach((s, n) => {
       if (!s || typeof s != "object") return;
       const r = e.panels?.[`${o}[${n}]`];
-      for (const d of ni)
+      for (const d of pi)
         r?.[d] !== void 0 ? s[d] = r[d] : d === "glass" && s.glass === "none" || delete s[d];
     });
   return t;
 }
-const Lt = (i) => ({
+const Rt = (i) => ({
   name: i,
   selector: {
     select: {
       mode: "dropdown",
       custom_value: !0,
-      options: [...Ai].map(([e, t]) => ({ value: e, label: `${t.name ?? e} (${e})` }))
+      options: [...Li].map(([e, t]) => ({ value: e, label: `${t.name ?? e} (${e})` }))
     }
   }
 }), j = {
@@ -3551,10 +3552,10 @@ const Lt = (i) => ({
   selector: {
     select: {
       mode: "dropdown",
-      options: [U("", "Automatic – from the panel / dashboard"), U("liquid", "Liquid glass (WebGL)"), U("dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"), U("frosted", "Frosted glass"), U("light", "Light glass (no live blur)"), U("flat", "No blur"), U("solid", "Solid (fastest)"), U("none", "None (no glass)"), U("home", "Home (Apple Home look)")]
+      options: [G("", "Automatic – from the panel / dashboard"), G("liquid", "Liquid glass (WebGL)"), G("dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"), G("frosted", "Frosted glass"), G("light", "Light glass (no live blur)"), G("flat", "No blur"), G("solid", "Solid (fastest)"), G("none", "None (no glass)"), G("home", "Home (Apple Home look)")]
     }
   }
-}, vn = { ...j, name: "tile_glass" }, we = {
+}, Cn = { ...j, name: "tile_glass" }, we = {
   ...j,
   name: "control_glass",
   selector: {
@@ -3562,7 +3563,7 @@ const Lt = (i) => ({
       ...j.selector.select,
       // on a control liquid and dark-liquid are CSS; the WebGL ones are their own options
       options: j.selector.select.options.flatMap(
-        (i) => i.value === "liquid" ? [U("liquid", "Liquid glass (CSS)"), U("dark-liquid", "Dark liquid glass (CSS)"), U("liquid-gl", "Liquid glass (WebGL)"), U("dark-liquid-gl", "Dark liquid glass (WebGL)")] : i.value === "dark-liquid" ? [] : [i]
+        (i) => i.value === "liquid" ? [G("liquid", "Liquid glass (CSS)"), G("dark-liquid", "Dark liquid glass (CSS)"), G("liquid-gl", "Liquid glass (WebGL)"), G("dark-liquid-gl", "Dark liquid glass (WebGL)")] : i.value === "dark-liquid" ? [] : [i]
       )
     }
   }
@@ -3572,14 +3573,14 @@ function le(i, e, t = !1, o = !0) {
     type: "grid",
     name: s,
     schema: [
-      { ...ri, label: n ? "Active colour" : "Colour" },
+      { ...mi, label: n ? "Active colour" : "Colour" },
       ...o ? [{ name: "size", label: n ? "Active size" : "Size", selector: { number: { min: 6, max: 120, mode: "box", unit_of_measurement: "px" } } }] : [],
-      { name: "weight", label: n ? "Active weight" : "Weight", selector: { select: { mode: "dropdown", options: xn.map(([r, d]) => U(r, d)) } } }
+      { name: "weight", label: n ? "Active weight" : "Weight", selector: { select: { mode: "dropdown", options: Tn.map(([r, d]) => G(r, d)) } } }
     ]
   });
   return { type: "expandable", name: "fonts", title: e, schema: [a(i, !1), ...t ? [a(`${i}_on`, !0)] : []] };
 }
-function kn(i) {
+function On(i) {
   return i.map((e) => ({ ...e.kind === "icon" ? me(e.key, e.title, !!e.on) : le(e.key, e.title, !!e.on, e.size !== !1), group: e.group }));
 }
 function me(i, e, t = !1) {
@@ -3587,13 +3588,13 @@ function me(i, e, t = !1) {
     type: "grid",
     name: a,
     schema: [
-      { ...ri, label: s ? "Active colour" : "Colour" },
+      { ...mi, label: s ? "Active colour" : "Colour" },
       { name: "size", label: s ? "Active size" : "Size", selector: { number: { min: 8, max: 96, mode: "box", unit_of_measurement: "px" } } }
     ]
   });
   return { type: "expandable", name: "icons", title: e, schema: [o(i, !1), ...t ? [o(`${i}_on`, !0)] : []] };
 }
-const xn = [
+const Tn = [
   ["100", "100 – Thin"],
   ["200", "200 – Extra light"],
   ["300", "300 – Light"],
@@ -3617,22 +3618,22 @@ const xn = [
       ]
     }
   ]
-}), v = (i = "color") => ({ name: i, selector: { ui_color: { include_none: !0 } } }), ri = { name: "color", selector: { ui_color: { include_none: !0, auto: !0 } } }, li = {
+}), v = (i = "color") => ({ name: i, selector: { ui_color: { include_none: !0 } } }), mi = { name: "color", selector: { ui_color: { include_none: !0, auto: !0 } } }, hi = {
   name: "animation",
   selector: {
     select: {
       mode: "dropdown",
       options: [
-        U("none", "None"),
-        U("pulse", "Pulse"),
-        U("glow", "Glow"),
-        U("blink", "Blink"),
-        U("breathe", "Breathe"),
-        U("bounce", "Bounce"),
-        U("shake", "Shake"),
-        U("ping", "Ping"),
-        U("spin", "Spinning icon"),
-        U("flicker", "Flickering icon")
+        G("none", "None"),
+        G("pulse", "Pulse"),
+        G("glow", "Glow"),
+        G("blink", "Blink"),
+        G("breathe", "Breathe"),
+        G("bounce", "Bounce"),
+        G("shake", "Shake"),
+        G("ping", "Ping"),
+        G("spin", "Spinning icon"),
+        G("flicker", "Flickering icon")
       ]
     }
   }
@@ -3640,78 +3641,78 @@ const xn = [
 function ne(i, e = ["tap_action", "hold_action", "double_tap_action"]) {
   return e.filter((t) => i?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
 }
-const _ = (...i) => ({ type: "grid", name: "", schema: i }), G = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
+const _ = (...i) => ({ type: "grid", name: "", schema: i }), K = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
   name: i,
-  selector: { select: { mode: "dropdown", options: e.map(([t, o]) => U(t, o)) } }
+  selector: { select: { mode: "dropdown", options: e.map(([t, o]) => G(t, o)) } }
 }), at = [
   ["start", "Left / top"],
   ["center", "Center"],
   ["end", "Right / bottom"]
-], Y = (i) => i ? i.split(".")[1] : "", ma = [
+], Y = (i) => i ? i.split(".")[1] : "", ua = [
   ["auto", "Automatic by width"],
   ["tablet", "Always tablet"],
   ["mobile", "Always mobile"]
-], ha = [
+], _a = [
   ["sun", "By the sun (dark at night)"],
   ["auto", "Follow the HA theme"],
   ["light", "Always light"],
   ["dark", "Always dark"]
-], $n = { liquid: "Liquid glass", "apple-home": "Apple Home", frosted: "Frosted glass", light: "Light glass", solid: "Solid" };
-function ua(i, e, t = {}, o = 0) {
+], Pn = { liquid: "Liquid glass", "apple-home": "Apple Home", frosted: "Frosted glass", light: "Light glass", solid: "Solid" };
+function ga(i, e, t = {}, o = 0) {
   const a = e.filter((s) => i[s] !== void 0 && i[s] !== "").length + Object.entries(t).filter(([s, n]) => i[s] !== void 0 && i[s] !== n).length + o;
   return a ? `${a} ${c(a === 1 ? "setting" : "settings")}` : c("Default");
 }
-const Sn = {
+const Ln = {
   kind: "wraps",
   name: "apexcharts-card",
   url: "https://github.com/RomRider/apexcharts-card",
   author: "RomRider",
   author_url: "https://github.com/RomRider",
   note: "Draws the chart; this card sets its span for the period and its look."
-}, An = {
+}, Dn = {
   kind: "wraps",
   name: "Bubble Card",
   url: "https://github.com/Clooos/Bubble-Card",
   author: "Clooos",
   author_url: "https://github.com/Clooos",
   note: "Its pop-ups, for those who prefer them to glass pop-ups: the dashboard places and opens them."
-}, Cn = {
+}, En = {
   kind: "inspired",
   name: "liquid-glass-js",
   url: "https://github.com/dashersw/liquid-glass-js",
   author: "dashersw",
   author_url: "https://github.com/dashersw",
   note: "The liquid glass refraction model and its defaults."
-}, On = {
+}, zn = {
   kind: "inspired",
   name: "clock-weather-card",
   url: "https://github.com/pkissling/clock-weather-card",
   author: "pkissling",
   author_url: "https://github.com/pkissling",
   note: "The clock above the forecast with temperature bars."
-}, Tn = {
+}, Rn = {
   kind: "inspired",
   name: "honeycomb-menu",
   url: "https://github.com/Sian-Lee-SA/honeycomb-menu",
   author: "Sian-Lee-SA",
   author_url: "https://github.com/Sian-Lee-SA",
   note: "The menu that opens from a button (action: menu): related choices around it."
-}, Pn = {
+}, Bn = {
   kind: "inspired",
   name: "atomic-calendar-revive",
   url: "https://github.com/totaldebug/atomic-calendar-revive",
   author: "totaldebug",
   author_url: "https://github.com/totaldebug",
   note: "Upcoming events of several calendars in one list, each calendar in its colour."
-}, Ln = {
+}, Mn = {
   kind: "inspired",
   name: "custom_card_person_info (UI Lovelace Minimalist)",
   url: "https://ui-lovelace-minimalist.github.io/UI/usage/custom_cards/custom_card_person_info/",
   author: "Jordan Janzen",
   author_url: "https://github.com/jordandrako",
   note: "A person's round picture with where they are and their phone's battery."
-}, Dn = {
-  parts: qi,
+}, Nn = {
+  parts: Gi,
   defaults: { align: "center" },
   form: [
     f("align", at),
@@ -3729,7 +3730,7 @@ const Sn = {
       selector: { entity: {} }
     },
     _({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
-    G("Advanced", [R("date_format"), R("styles")])
+    K("Advanced", [R("date_format"), R("styles")])
   ],
   lists: [
     {
@@ -3745,7 +3746,7 @@ const Sn = {
       ]
     }
   ]
-}, Vt = (i = "Over a period") => ({
+}, Jt = (i = "Over a period") => ({
   type: "expandable",
   name: "statistic",
   title: i,
@@ -3777,8 +3778,8 @@ const Sn = {
       { name: "group", label: "Period group", helper: "The period bar's: its group (the same as on the bar). Empty: the default group", selector: { text: {} } }
     )
   ]
-}), En = {
-  parts: ss,
+}), Wn = {
+  parts: ds,
   defaults: { size: 36, gap: 8, wrap: !0, align: "start", pack: !1, pack_animation: !0, layout: "chips", rotate_direction: "up", animations: !0, animate_count: !0, animate_bars: !0 },
   // chips with `rotate` (as a dock's status pill was first set up) are the same as the layout of its own
   normalize: (i) => Number(i.rotate) > 0 && (i.layout ?? "chips") === "chips" ? { ...i, layout: "rotate" } : i,
@@ -3788,7 +3789,7 @@ const Sn = {
     return a;
   },
   form: (i) => {
-    const e = i.layout ?? "chips", t = e === "rotate", o = e === "chips", a = Vt(), s = { chips: "Chips", rotate: "Items", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
+    const e = i.layout ?? "chips", t = e === "rotate", o = e === "chips", a = Jt(), s = { chips: "Chips", rotate: "Items", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
     return [
       {
         custom: "section",
@@ -3993,9 +3994,9 @@ const Sn = {
           { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } },
           { name: "unit", selector: { text: {} } }
         ),
-        _(v("color"), li),
+        _(v("color"), hi),
         _({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
-        G("Several entities at once", [
+        K("Several entities at once", [
           { name: "entities", selector: { entity: { multiple: !0 } } },
           f("aggregate", [
             ["sum", "Sum"],
@@ -4004,10 +4005,10 @@ const Sn = {
             ["avg", "Average"]
           ])
         ]),
-        G("Pills, figures, tiles and bars", [
+        K("Pills, figures, tiles and bars", [
           { name: "dropdown", label: "Tap opens the options", helper: "Pills of a select / input_select", selector: { boolean: {} } },
           { name: "max", label: "Full bar", helper: "Bars: the value a full bar stands for (default: the largest of them)", selector: { number: { mode: "box" } } },
-          Vt(),
+          Jt(),
           {
             type: "expandable",
             name: "secondary",
@@ -4016,19 +4017,19 @@ const Sn = {
               { name: "entity", selector: { entity: {} } },
               _({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
               _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
-              Vt()
+              Jt()
             ]
           },
           R("option_names")
         ]),
-        G("Actions", ne(i)),
-        G("Visibility and rules", [R("visible"), R("rules")])
+        K("Actions", ne(i)),
+        K("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
   ]
-}, zn = {
-  credits: [Ln],
-  parts: Xi,
+}, In = {
+  credits: [Mn],
+  parts: os,
   defaults: { size: 44, gap: 12, show_location: "away", align: "end", show_battery: !0, show_name: !1, battery_style: "ring" },
   form: [
     _(
@@ -4048,7 +4049,7 @@ const Sn = {
       ["text", "Icon and percent"],
       ["ring", "Ring around the photo"]
     ]),
-    G("Advanced", [j, fe("glass_tint", "Glass color"), we, R("styles")])
+    K("Advanced", [j, fe("glass_tint", "Glass color"), we, R("styles")])
   ],
   lists: [
     {
@@ -4065,14 +4066,14 @@ const Sn = {
         ),
         { name: "driving", selector: { entity: { filter: { domain: "binary_sensor" } } } },
         R("zone_icons"),
-        G("Actions", ne(i, ["tap_action", "hold_action"]))
+        K("Actions", ne(i, ["tap_action", "hold_action"]))
       ]
     }
   ]
-}, Rn = ["image-full", "compact"], Bn = ["image-left", "image-right"], yo = (i) => [
+}, qn = ["image-full", "compact"], Hn = ["image-left", "image-right"], wo = (i) => [
   { name: "entity", selector: { entity: {} } },
   _({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
-  _(v("active_color"), li),
+  _(v("active_color"), hi),
   { name: "active_states", selector: { text: { multiple: !0 } } },
   { name: "label", selector: { text: {} } },
   _({ name: "badge", selector: { text: {} } }, v("badge_color")),
@@ -4082,24 +4083,24 @@ const Sn = {
   { name: "count", selector: { entity: { multiple: !0 } } },
   R("visible"),
   R("rules"),
-  G("Actions", ne(i))
-], rt = "Icon or photo with buttons", _a = "With a glass bar (name, status, buttons)", ga = [
+  K("Actions", ne(i))
+], rt = "Icon or photo with buttons", ba = "With a glass bar (name, status, buttons)", ya = [
   { group: rt, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
   { group: rt, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
   { group: rt, value: "image-right", label: "Icon right", rows: [["b", "p"]] },
   { group: rt, value: "image-left", label: "Icon left", rows: [["p", "b"]] },
   { group: rt, value: "image-background", label: "Photo, buttons below", rows: [["p"], ["p"], ["b"]] },
-  { group: _a, value: "image-full", label: "Photo with a bar", rows: [["p", "p"], ["p", "p"], ["n", "b"]] },
-  { group: _a, value: "compact", label: "Low strip", rows: [["p", "n", "n", "b"]] }
-], Mn = {
-  credits: [Tn],
-  parts: ts,
+  { group: ba, value: "image-full", label: "Photo with a bar", rows: [["p", "p"], ["p", "p"], ["n", "b"]] },
+  { group: ba, value: "compact", label: "Low strip", rows: [["p", "n", "n", "b"]] }
+], jn = {
+  credits: [Rn],
+  parts: ns,
   defaults: { layout: "stacked", show_icon: !0, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto", ink: "auto" },
   form: (i) => {
-    const e = i.layout ?? "stacked", t = Rn.includes(e), o = Bn.includes(e), a = e === "image-background", s = (m, h, u, y, b) => ({
+    const e = i.layout ?? "stacked", t = qn.includes(e), o = Hn.includes(e), a = e === "image-background", s = (m, h, u, b, y) => ({
       name: m,
-      label: y,
-      selector: { number: { min: h, max: u, mode: "box", ...b ? { unit_of_measurement: b } : {} } }
+      label: b,
+      selector: { number: { min: h, max: u, mode: "box", ...y ? { unit_of_measurement: y } : {} } }
     }), r = e === "compact" ? 2 : t ? 3 : 6, d = (i.entities ?? []).length, l = (i.info ?? []).length, p = i.tap_action?.action;
     return [
       {
@@ -4123,10 +4124,10 @@ const Sn = {
         custom: "section",
         key: "layout",
         title: "Layout",
-        secondary: ga.find((m) => m.value === e)?.label,
+        secondary: ya.find((m) => m.value === e)?.label,
         open: !0,
         schema: [
-          { custom: "tiles", name: "layout", default: "stacked", options: ga },
+          { custom: "tiles", name: "layout", default: "stacked", options: ya },
           ...e === "image-full" ? [
             _(
               { ...f("bar", [
@@ -4277,7 +4278,7 @@ const Sn = {
   },
   adjust: (i, e, t) => {
     const o = { ...i }, a = o.fill_area;
-    return delete o.fill_area, a && a !== e.fill_area && t ? { ...o, ...Nn(t, a) } : o;
+    return delete o.fill_area, a && a !== e.fill_area && t ? { ...o, ...Fn(t, a) } : o;
   },
   lists: [
     {
@@ -4285,14 +4286,14 @@ const Sn = {
       title: "Entity buttons",
       label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
-      item: yo
+      item: wo
     },
     {
       name: "contextual",
       title: "Contextual buttons",
       label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
-      item: yo
+      item: wo
     },
     {
       name: "info",
@@ -4309,15 +4310,15 @@ const Sn = {
     }
   ]
 };
-function Nn(i, e) {
+function Fn(i, e) {
   const t = i.areas?.[e], o = {};
   t?.name && (o.name = t.name), t?.icon && (o.icon = t.icon);
   const a = ["light", "media_player", "cover", "fan", "climate"], s = Object.values(i.entities ?? {}).filter((n) => !n.hidden && !n.entity_category && (n.area_id ?? i.devices?.[n.device_id]?.area_id) === e).map((n) => n.entity_id).filter((n) => a.includes(n.split(".")[0]) && i.states[n]).sort((n, r) => a.indexOf(n.split(".")[0]) - a.indexOf(r.split(".")[0]));
   return s.length && (o.entities = s.slice(0, 6).map((n) => ({ entity: n }))), o;
 }
-const Wn = {
-  credits: [On],
-  parts: Ii,
+const Un = {
+  credits: [zn],
+  parts: Ui,
   defaults: {
     variant: "full",
     show_clock: !0,
@@ -4481,7 +4482,7 @@ const Wn = {
     { custom: "section", key: "actions", title: "Actions", schema: ne(i, ["tap_action"]) },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
   ]
-}, ba = (i) => {
+}, fa = (i) => {
   const e = i.layout ?? "column";
   return [
     _({ name: "title", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
@@ -4611,7 +4612,7 @@ const Wn = {
         ["space-evenly", "Space evenly"]
       ])
     ),
-    G("More", [
+    K("More", [
       _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "padding", selector: { text: {} } },
       f("role", [
@@ -4622,8 +4623,8 @@ const Wn = {
       R("styles")
     ])
   ];
-}, In = {
-  parts: Ji,
+}, Gn = {
+  parts: ts,
   // columns: 3 – what a grid without the setting uses, shown in the field
   defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3 },
   // own column widths / row heights: the count follows them
@@ -4631,11 +4632,11 @@ const Wn = {
     const t = { ...i }, o = Le(t.column_widths), a = Le(t.row_heights);
     return t.column_widths !== e.column_widths && o.length && (t.columns = o.length), t.row_heights !== e.row_heights && a.length && (t.rows = a.length), t;
   },
-  form: ba,
+  form: fa,
   cards: [{ name: "cards", title: "Cards in the panel", hint: "Arranged by the panel layout (column, row or grid)." }],
   tabs: [
     { id: "cards", label: "Cards", icon: "mdi:card-multiple-outline", cards: ["cards"] },
-    { id: "layout", label: "Layout", icon: "mdi:view-grid-outline", form: (i) => [...ba(i), { custom: "size" }] },
+    { id: "layout", label: "Layout", icon: "mdi:view-grid-outline", form: (i) => [...fa(i), { custom: "size" }] },
     {
       id: "look",
       label: "Appearance",
@@ -4648,15 +4649,15 @@ const Wn = {
           title: "Cards that are not glass",
           blocks: ["foreign"],
           summary: (i) => {
-            const e = Lo(i);
+            const e = Eo(i);
             return e ? `${e} ${c(e === 1 ? "card" : "cards")}` : c("None");
           }
         }
       ]
     }
   ]
-}, ci = {
-  credits: [An, Cn],
+}, ui = {
+  credits: [Dn, En],
   previewSwitch: !0,
   looks: !0,
   defaults: {
@@ -4697,8 +4698,8 @@ const Wn = {
           key: "device",
           title: "Devices",
           open: !0,
-          form: [_(f("layout", ma), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
-          summary: (i) => `${c(ma.find(([e]) => e === (i.layout ?? "auto"))[1])} · ${c("mobile below")} ${i.breakpoint ?? 700} px`
+          form: [_(f("layout", ua), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
+          summary: (i) => `${c(ua.find(([e]) => e === (i.layout ?? "auto"))[1])} · ${c("mobile below")} ${i.breakpoint ?? 700} px`
         },
         {
           key: "screen",
@@ -4719,7 +4720,7 @@ const Wn = {
             _({ name: "padding", selector: { text: {} } }, { name: "offset", selector: { text: {} } }),
             { name: "dock_space", selector: { number: { min: 0, max: 200, mode: "box", unit_of_measurement: "px" } } }
           ],
-          summary: (i) => ua(i, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 })
+          summary: (i) => ga(i, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 })
         },
         {
           key: "accent",
@@ -4730,7 +4731,7 @@ const Wn = {
                 name: "accent",
                 label: "Accent colour",
                 helper: "The side dock's open button, a thermostat's mode, the tiles without a colour of their own. A name or any CSS colour (#0f7f86).",
-                selector: { select: { custom_value: !0, mode: "dropdown", options: [{ value: "", label: c("None") }, ...ps.map(([i, e]) => ({ value: i, label: `${c(i[0].toUpperCase() + i.slice(1))} (${e})` }))] } }
+                selector: { select: { custom_value: !0, mode: "dropdown", options: [{ value: "", label: c("None") }, ...gs.map(([i, e]) => ({ value: i, label: `${c(i[0].toUpperCase() + i.slice(1))} (${e})` }))] } }
               },
               { name: "accent_first", label: "Accent first", helper: "Over the cards' own colours (modes, tiles)", selector: { boolean: {} } }
             )
@@ -4762,7 +4763,7 @@ const Wn = {
           form: [{ name: "demo", label: "Run on the made-up demo home", helper: "Every card here shows invented devices; switching them changes nothing in your home. Off: the cards use your entities.", selector: { boolean: {} } }],
           summary: (i) => c(i.demo ? "On" : "Off")
         },
-        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], summary: (i) => c(si(i) ? "On" : "Off") },
+        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], summary: (i) => c(di(i) ? "On" : "Off") },
         {
           key: "popups",
           title: "Pop-ups",
@@ -4782,11 +4783,11 @@ const Wn = {
           title: "Day and night",
           open: !0,
           day: !0,
-          form: [_(f("appearance", ha), { name: "time_tint", selector: { boolean: {} } })],
-          summary: (i) => c(ha.find(([e]) => e === (i.appearance ?? "auto"))[1])
+          form: [_(f("appearance", _a), { name: "time_tint", selector: { boolean: {} } })],
+          summary: (i) => c(_a.find(([e]) => e === (i.appearance ?? "auto"))[1])
         },
         { key: "background", title: "Background", open: !0, blocks: ["wallpaper"], summary: (i) => i.wallpaper ? String(i.wallpaper).split("/").pop() : c("HA theme") },
-        { key: "glass", title: "Glass", open: !0, blocks: ["looks", "levels"], summary: (i) => c($n[i.look ?? "liquid"] ?? i.look) },
+        { key: "glass", title: "Glass", open: !0, blocks: ["looks", "levels"], summary: (i) => c(Pn[i.look ?? "liquid"] ?? i.look) },
         {
           key: "buttons",
           title: "Round buttons",
@@ -4803,7 +4804,7 @@ const Wn = {
           title: "Cards that are not glass",
           blocks: ["foreign", "popupTheme"],
           summary: (i) => {
-            const e = Lo(i);
+            const e = Eo(i);
             return e ? `${e} ${c(e === 1 ? "card" : "cards")}` : c("None");
           }
         },
@@ -4812,7 +4813,7 @@ const Wn = {
           title: "For advanced users",
           blocks: ["tuning"],
           form: [R("styles")],
-          summary: (i) => ua(i, ["styles"], {}, Object.keys(i.liquid ?? {}).length)
+          summary: (i) => ga(i, ["styles"], {}, Object.keys(i.liquid ?? {}).length)
         }
       ]
     }
@@ -4849,8 +4850,8 @@ const Wn = {
       hint: "Not part of the layout: the bottom navigation bar and pop-ups opened by a button linking to #name. The Tablet / Mobile badge says where an item is used."
     }
   ]
-}, qn = {
-  parts: Fi,
+}, Kn = {
+  parts: Yi,
   defaults: { hours: 24, smoothing: 1, animations: !0, animate_tabs: !0 },
   form: (i) => [
     {
@@ -4896,8 +4897,8 @@ const Wn = {
       ]
     }
   ]
-}, Hn = {
-  parts: os,
+}, Vn = {
+  parts: rs,
   defaults: { animations: !0, animate_drag: !0, animate_tabs: !0, controls_in_header: !0 },
   form: (i) => [
     {
@@ -5002,7 +5003,7 @@ const Wn = {
       title: "Modes",
       label: (i) => i.name || i.id || "Mode",
       create: () => ({ id: "", name: "", temperature: 21 }),
-      initial: () => ms.map((i) => ({ ...i })),
+      initial: () => bs.map((i) => ({ ...i })),
       item: () => [
         _({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
         _(
@@ -5013,8 +5014,8 @@ const Wn = {
       ]
     }
   ]
-}, jn = {
-  parts: Hi,
+}, Yn = {
+  parts: Ki,
   defaults: { width: "92%", thickness: 4, opacity: 0.55, margin: 8, line: !0 },
   form: (i) => {
     const e = !!i.secondary && typeof i.secondary == "object";
@@ -5123,7 +5124,7 @@ const Wn = {
   label: (i) => i.name || "Programs",
   create: () => ({ name: "Programs" }),
   item: () => [_({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })]
-}, Fn = [
+}, Jn = [
   ["coffee", "Coffee machine"],
   ["dishwasher", "Dishwasher"],
   ["washer", "Washer"],
@@ -5136,14 +5137,14 @@ const Wn = {
   ["speaker", "Speaker"],
   ["heat_pump", "Heat pump"],
   ["aircon", "Air conditioner"]
-], di = [
+], _i = [
   {
     name: "bar_buttons",
     title: "Buttons on the bar",
     label: (i) => i.name ?? Y(i.entity) ?? "Entity",
     create: () => ({ entity: "" }),
     // as a room card's buttons – without what only a room has (a washer's run, a count of lights, a label under it)
-    item: (i) => yo(i).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
+    item: (i) => wo(i).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
   },
   {
     name: "presets",
@@ -5166,28 +5167,28 @@ const Wn = {
       { name: "image", label: "Picture", helper: "Instead of the icon: an image URL", selector: { text: {} } }
     ]
   }
-], Un = [
+], Xn = [
   { group: "Tile", value: "large", label: "Picture – a picture and a bar", rows: [["n", "n"], ["p", "p"], ["s", "b"]] },
   { group: "Tile", value: "small", label: "Compact – an icon, the name and its value", rows: [["p", "n", "n"], ["s", "s", "s"]] }
-], Gn = [
+], Zn = [
   { group: "Shown as", value: "bar", label: "Bar – a bar of glass, its drawer under it", rows: [["p", "n", "n", "b"]] },
   { group: "Shown as", value: "tile", label: "Tile – its picture and a bar", rows: [["n", "n"], ["p", "p"], ["s", "b"]] }
-], pi = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"], Kn = (i) => {
+], gi = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"], Qn = (i) => {
   const e = String(i.entity ?? "").split(".")[0];
   return (i.size === "large" || i.size !== "small" && !!i.image) && i.show_bar !== !1 && e !== "climate" && e !== "water_heater";
 };
-function mi(i, e, t = {}) {
-  if (i.button !== void 0 && i.button !== "auto" || !Kn(i) || !i.entity) return i;
-  const o = !!t.panel || !!i.panel || pi.some((a) => (i[a] ?? []).length) || String(i.entity).startsWith("light.");
-  return { ...i, button: t.own ?? hs(i, e?.states[i.entity], { panel: o, machine: t.machine }) };
+function bi(i, e, t = {}) {
+  if (i.button !== void 0 && i.button !== "auto" || !Qn(i) || !i.entity) return i;
+  const o = !!t.panel || !!i.panel || gi.some((a) => (i[a] ?? []).length) || String(i.entity).startsWith("light.");
+  return { ...i, button: t.own ?? ys(i, e?.states[i.entity], { panel: o, machine: t.machine }) };
 }
-function Vn(i) {
+function er(i) {
   if (i.panel) return { card: i.panel };
   if (i.__sidebar) return { card: i.__sidebar };
-  const e = pi.filter((t) => (i[t] ?? []).length);
+  const e = gi.filter((t) => (i[t] ?? []).length);
   return e.length ? { card: { type: "custom:glass-device-panel", ...Object.fromEntries(e.map((t) => [t, i[t]])) } } : String(i.entity ?? "").startsWith("light.") ? { light: { entity: i.entity, scenes: i.scenes } } : {};
 }
-const Yn = {
+const tr = {
   sidebar: "Sidebar",
   power: "Power",
   play_pause: "Play / pause",
@@ -5198,14 +5199,14 @@ const Yn = {
   dialog: "Device details",
   action: "My own action",
   none: "None"
-}, fo = {
-  parts: rs,
-  lists: [...di, ...ae],
+}, vo = {
+  parts: ms,
+  lists: [..._i, ...ae],
   defaults: { size: "auto", ink: "auto", show_toggle: !0, drag_level: !0, show_bar: !0, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar", tap_opens: "toggle" },
   // the round button shown as the card does it – the one it has, not "automatic"
-  normalize: (i, e) => mi(i, e),
+  normalize: (i, e) => bi(i, e),
   form: (i, e) => {
-    const t = String(i.entity ?? "").split(".")[0], o = i.size === "large" || i.size !== "small" && !!i.image, a = o && !!i.image && i.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && i.show_bar !== !1, d = r && !n && i.button !== !1 && i.button !== "none", l = !s && i.show_toggle !== !1, p = !!i.__appliance, m = !!i.__machine, h = !!i.progress || m, u = i.progress_style ?? "bar", y = o && h && u !== "bar", b = (A, P, N = "Default") => ({ ...f(A, [["", N], ...E]), label: P }), k = (A, P, N, M = !1, W) => ({ custom: "section", key: A, title: P, open: M, ...W ? { secondary: W } : {}, schema: N }), w = typeof i.button == "object" && i.button ? i.button.play_pause ? "play_pause" : "action" : i.button === !1 ? "none" : i.button ?? "auto", C = (i.bar_buttons ?? []).length, x = i.image ? String(i.image).split("/").pop().split("?")[0] : "", z = o ? "large" : "small", B = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", L = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", T = t === "light" || t === "media_player" || t === "cover", D = !!i.value;
+    const t = String(i.entity ?? "").split(".")[0], o = i.size === "large" || i.size !== "small" && !!i.image, a = o && !!i.image && i.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && i.show_bar !== !1, d = r && !n && i.button !== !1 && i.button !== "none", l = !s && i.show_toggle !== !1, p = !!i.__appliance, m = !!i.__machine, h = !!i.progress || m, u = i.progress_style ?? "bar", b = o && h && u !== "bar", y = (A, L, N = "Default") => ({ ...f(A, [["", N], ...E]), label: L }), k = (A, L, N, M = !1, q) => ({ custom: "section", key: A, title: L, open: M, ...q ? { secondary: q } : {}, schema: N }), w = typeof i.button == "object" && i.button ? i.button.play_pause ? "play_pause" : "action" : i.button === !1 ? "none" : i.button ?? "auto", C = (i.bar_buttons ?? []).length, x = i.image ? String(i.image).split("/").pop().split("?")[0] : "", z = o ? "large" : "small", B = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", T = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", P = t === "light" || t === "media_player" || t === "cover", D = !!i.value;
     return [
       // what it is: its entity, its name and icon – as a room card's "Room"
       k(
@@ -5225,7 +5226,7 @@ const Yn = {
         "Layout",
         [
           ...i.__layout ?? [],
-          { custom: "tiles", name: "size", default: z, options: Un },
+          { custom: "tiles", name: "size", default: z, options: Xn },
           ...o && !n ? [
             _(
               { ...f("bar_style", [["full", "One bar"], ["split", "Bar and button apart"]]), label: "Bar" },
@@ -5246,7 +5247,7 @@ const Yn = {
             {
               ...f(
                 "button",
-                [.../* @__PURE__ */ new Set([...cs(i, i.entity ? e?.states[i.entity] : void 0, m), w])].filter((A) => A !== "auto").map((A) => [A, Yn[A] ?? A])
+                [.../* @__PURE__ */ new Set([...us(i, i.entity ? e?.states[i.entity] : void 0, m), w])].filter((A) => A !== "auto").map((A) => [A, tr[A] ?? A])
               ),
               label: "Round button",
               helper: "At the bar's end"
@@ -5305,14 +5306,14 @@ const Yn = {
           [
             {
               custom: "hint",
-              text: (o ? c(r ? D ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : T && i.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(B))
+              text: (o ? c(r ? D ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : P && i.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(B))
             },
-            ...!o && T ? [{ name: "drag_level", label: "Drag sets the level", helper: "Off: the tile only switches", selector: { boolean: {} } }] : [],
+            ...!o && P ? [{ name: "drag_level", label: "Drag sets the level", helper: "Off: the tile only switches", selector: { boolean: {} } }] : [],
             ...(r || !o) && !i.progress && !i.__hasValue ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: "Another entity instead", selector: { entity: {} } }] : [],
             ...r && !p && !D ? [{ custom: "list", list: "presets" }] : []
           ],
           !1,
-          L
+          T
         )
       ] : [],
       // a run it goes through (a dishwasher's, an oven's): a sensor with the percent done – both sizes; an
@@ -5339,8 +5340,8 @@ const Yn = {
                   label: "Show progress"
                 }
               ] : [],
-              wo,
-              ...vo(i)
+              ko,
+              ...xo(i)
             ] : []
           ],
           !!i.progress,
@@ -5409,7 +5410,7 @@ const Yn = {
           ...t === "light" && !p && !i.panel ? [{ custom: "list", list: "scenes" }] : [],
           ...i.panel || t === "light" ? [] : [{ custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((A) => A.name)], add: "+ Add to the sidebar", sidebar: !0 }],
           ...i.__sidebarTail ?? [],
-          { custom: "sidebar", ...Vn(i) },
+          { custom: "sidebar", ...er(i) },
           ...o ? [{ ...f("tap_opens", [["toggle", t === "light" ? "Switches the light" : "Switches it"], ["panel", "Opens the sidebar too"]]), label: "A tap on the tile" }] : [],
           { name: "panel_title", label: "Sidebar title", helper: "Default: the name", selector: { text: {} } }
         ],
@@ -5418,29 +5419,29 @@ const Yn = {
       ),
       k("actions", "Actions", ne(i)),
       // the parts' materials: in the card's Appearance (each part's group; the card's glass the editor adds)
-      ...r ? $("Bar", _({ ...b("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...v("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
+      ...r ? $("Bar", _({ ...y("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...v("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
       ...r && (d || n) ? $(
         "Round button",
         _(
-          { ...b("button_glass", n ? "− / + buttons material" : "Round button material"), helper: i.bar_style === "split" && !n ? "Default: the bar's" : "Default: a light fill in the bar" },
+          { ...y("button_glass", n ? "− / + buttons material" : "Round button material"), helper: i.bar_style === "split" && !n ? "Default: the bar's" : "Default: a light fill in the bar" },
           { ...v("button_color"), label: "Button colour", helper: "Tints a CSS material" }
         )
       ) : [],
-      ...y ? $(
+      ...b ? $(
         "Ring",
         _(
-          { ...b("ring_glass", "Ring disc material", a ? "Default" : "None"), helper: a ? "Default: the bar's" : "A disc of glass under the ring" },
+          { ...y("ring_glass", "Ring disc material", a ? "Default" : "None"), helper: a ? "Default: the bar's" : "A disc of glass under the ring" },
           { ...v("ring_color"), label: "Ring disc colour", helper: "Tints a CSS material" }
         ),
         { ...v("ring_arc_color"), label: "Ring arc colour", helper: "Default: the dashboard's accent, with a light gradient" }
       ) : [],
-      ...!o && !i.stats?.length ? $("Icon", _(b("icon_glass", "Icon disc material", "Default (faint)"), { ...v("icon_color"), label: "Icon disc colour" })) : [],
-      ...l ? $("Switch", _({ ...b("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...v("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
+      ...!o && !i.stats?.length ? $("Icon", _(y("icon_glass", "Icon disc material", "Default (faint)"), { ...v("icon_color"), label: "Icon disc colour" })) : [],
+      ...l ? $("Switch", _({ ...y("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...v("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
     ];
   }
-}, Jn = {
-  credits: [Pn],
-  parts: Bi,
+}, or = {
+  credits: [Bn],
+  parts: qi,
   defaults: { days: 5, max_events: 6, show_location: !1, show_title: !1, hide_empty: !1, tap_opens: "glass" },
   form: [
     _(
@@ -5457,7 +5458,7 @@ const Yn = {
       ]),
       label: "A tap opens"
     },
-    G("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, j, R("styles")])
+    K("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, j, R("styles")])
   ],
   lists: [
     {
@@ -5468,13 +5469,13 @@ const Yn = {
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, v()]
     }
   ]
-}, ya = [
+}, wa = [
   ["month", "Month"],
   ["week", "Week"],
   ["day", "Day"],
   ["agenda", "Agenda"]
-].map(([i, e]) => ({ value: i, label: e })), Xn = {
-  parts: Mi,
+].map(([i, e]) => ({ value: i, label: e })), ar = {
+  parts: Hi,
   defaults: { image: "months", hemisphere: "auto", agenda_days: 30, close: !0, weekends: "tint", views: ["month", "week", "day", "agenda"], phone_views: ["day", "agenda"] },
   form: (i) => [
     {
@@ -5498,13 +5499,13 @@ const Yn = {
           name: "views",
           label: "Views on a tablet / computer",
           helper: "Default all four",
-          selector: { select: { multiple: !0, mode: "list", options: ya } }
+          selector: { select: { multiple: !0, mode: "list", options: wa } }
         },
         {
           name: "phone_views",
           label: "Views on a phone",
           helper: "Default Day and Agenda – a month doesn't fit a phone",
-          selector: { select: { multiple: !0, mode: "list", options: ya } }
+          selector: { select: { multiple: !0, mode: "list", options: wa } }
         },
         {
           ...f("weekends", [
@@ -5591,8 +5592,8 @@ const Yn = {
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, { name: "name", selector: { text: {} } }, v()]
     }
   ]
-}, Zn = {
-  parts: es,
+}, ir = {
+  parts: ss,
   defaults: {
     zoom: 7,
     frames: 7,
@@ -5700,9 +5701,9 @@ const Yn = {
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
   ]
-}, Qn = {
+}, sr = {
   sidebarSections: ["sensor", "pollutants", "limits"],
-  parts: Di,
+  parts: Mi,
   defaults: { image_color: "active", image_fade: !0, edge_fade: !0, name_backdrop: !0, level_style: "dot", layout: "tiles", show_icon: !0, animations: !0, animate_scene: !0, animate_rings: !0 },
   form: (i) => {
     const e = i.layout ?? "tiles", t = e === "tiles", o = t && !i.image && !(i.images ?? []).length;
@@ -5823,19 +5824,19 @@ const Yn = {
       ]
     }
   ]
-}, hi = {
+}, yi = {
   name: "group",
   label: "Period group (without helpers)",
   helper: "Only for two independent period bars on one screen; the bar and its charts share it. Not used with helpers.",
   selector: { text: {} }
-}, er = _(
+}, nr = _(
   {
     name: "periods",
     selector: { select: { multiple: !0, options: [{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }] } }
   },
-  hi
-), tr = {
-  parts: Zi,
+  yi
+), rr = {
+  parts: as,
   defaults: { animations: !0, animate_kind: !0, animate_menu: !0 },
   form: (i) => [
     {
@@ -5889,8 +5890,8 @@ const Yn = {
           custom: "hint",
           text: `What follows it: a glass-chart with Period on (its graph per day / week / month / year); a status bar's value with "Over a period" → "The period bar's" (how much a meter went up in the period picked); a divider's {period} (Today, This week…). They share the bar's period group – the same name on each, or all empty. Without helpers the bar keeps the period itself (per browser tab); with them automations and templates can follow it too.`
         },
-        er,
-        G("Home Assistant helpers", [
+        nr,
+        K("Home Assistant helpers", [
           { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
           { name: "select_entity", selector: { entity: { domain: "input_select" } } },
           { name: "label_entity", selector: { entity: {} } },
@@ -5920,14 +5921,14 @@ const Yn = {
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
   ]
-}, or = {
-  credits: [Sn],
-  parts: Wi,
+}, lr = {
+  credits: [Ln],
+  parts: Fi,
   defaults: { values: !0, gradient: !0, glow: !0, zero_line: !0, column_width: 62, radius: 5 },
   form: [
     { custom: "hint", text: "Shows the chart for the period picked in the period bar. Shared look: what all periods have in common (colours, height, tooltip…), without graph_span and span – they are set here. Day / week / month / year: that period's own data (series, update_interval…), added to the shared look; an empty one shows the shared look as it is." },
     R("card"),
-    G("Data per period", [R("day"), R("week"), R("month"), R("year")]),
+    K("Data per period", [R("day"), R("week"), R("month"), R("year")]),
     {
       custom: "section",
       key: "look",
@@ -5941,23 +5942,23 @@ const Yn = {
         { name: "grid", selector: { boolean: {} } }
       ]
     },
-    G("Period", [
+    K("Period", [
       { name: "period", selector: { boolean: {} } },
-      hi,
+      yi,
       { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
       { name: "select_entity", selector: { entity: { domain: "input_select" } } },
       R("kinds")
     ])
   ]
-}, ar = (i) => {
-  const e = $t(i);
-  return e.kind === "pages" ? i.pages.map((t) => t.name ?? "").join(" · ") : e.kind === "popups" ? e.popups.map((t) => t.name || t.hash).join(" · ") : e.kind === "periods" ? e.periods.map((t) => c(t[0].toUpperCase() + t.slice(1))).join(" · ") : e.kind === "buttons" ? e.buttons.map((t) => t.name).join(" · ") : e.kind === "select" ? e.group : e.kind === "hidden" ? c("Hidden") : c("Off");
-}, ir = {
+}, cr = (i) => {
+  const e = Ct(i);
+  return e.kind === "pages" || e.kind === "dots" ? i.pages.map((t) => t.name ?? "").join(" · ") : e.kind === "popups" ? e.popups.map((t) => t.name || t.hash).join(" · ") : e.kind === "periods" ? e.periods.map((t) => c(t[0].toUpperCase() + t.slice(1))).join(" · ") : e.kind === "buttons" ? e.buttons.map((t) => t.name).join(" · ") : e.kind === "select" ? e.group : e.kind === "hidden" ? c("Hidden") : c("Off");
+}, dr = {
   // the older `dock:` (and pages on their own) as the bottom menu's settings – written so with the next change
   normalize: (i) => {
     const e = i.dock, t = e && typeof e == "object" && Object.keys(e).every((s) => ["group", "periods", "pages"].includes(s));
     if (i.bottom_menu && !t) return i;
-    const o = $t(i), a = { ...i, bottom_menu: i.bottom_menu ?? o.kind };
+    const o = Ct(i), a = { ...i, bottom_menu: i.bottom_menu ?? o.kind };
     return t ? (delete a.dock, o.kind === "periods" && (e.periods?.length && (a.periods = e.periods), e.group && (a.period_group = e.group)), o.kind === "popups" && e.pages?.length && (a.menu_popups = e.pages), a) : o.kind === "off" && !i.bottom_menu ? i : a;
   },
   defaults: { bottom_menu: "off", fit: "width", header: !0, close_button: !0, header_sticky: !0, scrim: "dim", close_outside: !0, gap: 14, align: "stretch", justify: "start" },
@@ -5998,13 +5999,14 @@ const Yn = {
       custom: "section",
       key: "bottom_menu",
       title: "Bottom menu",
-      secondary: ar(i),
+      secondary: cr(i),
       schema: [
         { custom: "hint", text: "While it is open, the dock at the bottom of the dashboard shows these instead of its rooms – within thumb's reach. They come back when it closes." },
         {
           ...f("bottom_menu", [
             ["off", "Nothing of its own (the dock as it is)"],
             ["pages", "Its pages"],
+            ["dots", "Its pages as dots on its button"],
             ["periods", "Periods: Day, Week, Month, Year"],
             ["popups", "Other pop-ups (switches between them)"],
             ["buttons", "Buttons of its own (e.g. its cameras)"],
@@ -6013,7 +6015,8 @@ const Yn = {
           ]),
           label: "The dock shows"
         },
-        ...i.bottom_menu === "pages" && !i.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : [],
+        ...(i.bottom_menu === "pages" || i.bottom_menu === "dots") && !i.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : [],
+        ...i.bottom_menu === "dots" ? [{ custom: "hint", text: "The dock keeps its buttons: a tap on the open one again turns to the next page. On a phone the pages show by name." }] : [],
         ...i.bottom_menu === "periods" ? [
           {
             name: "periods",
@@ -6171,8 +6174,8 @@ const Yn = {
       ]
     }
   ]
-}, sr = {
-  parts: Qi,
+}, pr = {
+  parts: is,
   defaults: { close: !0, dock: !0 },
   form: (i) => [
     {
@@ -6279,12 +6282,12 @@ const Yn = {
           { name: "confirm", label: "Ask first", helper: "The button turns into ✕ and ✓ for a few seconds", selector: { boolean: {} } }
         ),
         ...ne(i, ["tap_action"]),
-        G("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, R("active")])
+        K("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, R("active")])
       ]
     }
   ],
   cards: [{ name: "cards", title: "Cards in the header", hint: "Between the name and the close button, e.g. a period bar." }]
-}, wo = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } }, vo = (i, e = !0) => [
+}, ko = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } }, xo = (i, e = !0) => [
   {
     // a run's progress and time left only for what goes through one (their sensors: Progress, Time left)
     ...f("primary", [
@@ -6298,10 +6301,10 @@ const Yn = {
     helper: "Shown first – in the corner, on the bar or under the name"
   },
   ...i.primary === "entity" ? [{ name: "primary_entity", label: "Main reading entity", helper: "Any reading: its power, its battery, its temperature", selector: { entity: {} } }] : []
-], nr = {
+], mr = {
   // the tile view shows the tile's own defaults (its bar on, its button automatic…)
-  defaults: { ...fo.defaults, active_color: "orange", fill_style: "fade", fill_strength: 34, tap_opens: "panel" },
-  lists: [...ae, pe, ...di],
+  defaults: { ...vo.defaults, active_color: "orange", fill_style: "fade", fill_strength: 34, tap_opens: "panel" },
+  lists: [...ae, pe, ..._i],
   // what the card works out shown as set: its kind, and the entity a machine of old was named by (la_marzocco /
   // home_connect – they stay in the docs, not in the form)
   normalize: (i, e) => {
@@ -6311,12 +6314,12 @@ const Yn = {
       r?.entity && (t.entity = i.entity ?? r.entity, t.kind = i.kind ?? (i.la_marzocco || /coffee/.test(r.icon ?? "") ? "coffee" : "dishwasher"), delete t.la_marzocco, delete t.home_connect);
     }
     const o = String(t.entity ?? "");
-    if (t.kind || (t.kind = o.startsWith("lawn_mower.") ? "mower" : o.startsWith("vacuum.") ? "vacuum" : _t(e, t).la_marzocco ? "coffee" : _t(e, t).home_connect ? "dishwasher" : t.kind), !t.panel && t.sidebar !== "lists" && (no[t.kind] || _t(e, t).home_connect) && Object.assign(t, ro(e, t), { sidebar: "lists" }), t.view !== "tile") return t;
-    const a = Je(e, t), s = !!a && Object.keys(a.panel).some((r) => r !== "type"), n = mi({ size: "large", ...t }, e, { panel: s, machine: !!a && !a.plain, own: a?.plain ? a.tile?.button : void 0 }).button;
+    if (t.kind || (t.kind = o.startsWith("lawn_mower.") ? "mower" : o.startsWith("vacuum.") ? "vacuum" : _t(e, t).la_marzocco ? "coffee" : _t(e, t).home_connect ? "dishwasher" : t.kind), !t.panel && t.sidebar !== "lists" && (lo[t.kind] || _t(e, t).home_connect) && Object.assign(t, co(e, t), { sidebar: "lists" }), t.view !== "tile") return t;
+    const a = Je(e, t), s = !!a && Object.keys(a.panel).some((r) => r !== "type"), n = bi({ size: "large", ...t }, e, { panel: s, machine: !!a && !a.plain, own: a?.plain ? a.tile?.button : void 0 }).button;
     return n === void 0 ? t : { ...t, button: n };
   },
   form: (i, e) => {
-    const t = String(i.entity ?? ""), o = i.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), a = (K, Q, Z = "sensor") => ({ name: K, label: Q, selector: { entity: { domain: Z } } }), s = (K, Q, Z, ee) => ({ name: K, label: Q, helper: Z, selector: { entity: { multiple: !0, ...ee ? { domain: ee } : {} } } }), n = e ? _t(e, i) : { la_marzocco: i.la_marzocco, home_connect: i.home_connect }, r = !!n.la_marzocco || !!n.home_connect, d = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), l = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), p = (K, Q, Z) => ({ name: K, label: Q, helper: Z, selector: { ui_action: {} } }), m = {
+    const t = String(i.entity ?? ""), o = i.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), a = (H, Z, Q = "sensor") => ({ name: H, label: Z, selector: { entity: { domain: Q } } }), s = (H, Z, Q, ee) => ({ name: H, label: Z, helper: Q, selector: { entity: { multiple: !0, ...ee ? { domain: ee } : {} } } }), n = e ? _t(e, i) : { la_marzocco: i.la_marzocco, home_connect: i.home_connect }, r = !!n.la_marzocco || !!n.home_connect, d = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), l = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), p = (H, Z, Q) => ({ name: H, label: Z, helper: Q, selector: { ui_action: {} } }), m = {
       ...f("kind", [
         ["", "From the entity"],
         ["coffee", "Coffee machine"],
@@ -6334,11 +6337,11 @@ const Yn = {
       ]),
       label: "Appliance",
       helper: "Lays out its sidebar from a template: the device's entities that fit are filled in"
-    }, h = i.kind ?? "", u = { custom: "tiles", name: "view", default: "bar", options: Gn }, y = [
+    }, h = i.kind ?? "", u = { custom: "tiles", name: "view", default: "bar", options: Zn }, b = [
       m,
       ...h === "coffee" ? [{ name: "shot_time", label: "Shot target (s)", helper: "The ring full at this many seconds (default 30)", selector: { number: { min: 10, max: 90, mode: "box" } } }] : []
-    ], b = { coffee: "Power", dishwasher: "Status", dryer: "Status", oven: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" }, k = [
-      { name: "entity", ...b[o] ? { label: b[o] } : {}, selector: { entity: {} } },
+    ], y = { coffee: "Power", dishwasher: "Status", dryer: "Status", oven: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" }, k = [
+      { name: "entity", ...y[o] ? { label: y[o] } : {}, selector: { entity: {} } },
       ...r ? [{ custom: "hint", text: "Its other entities are found from this one." }] : []
     ], w = {
       coffee: [
@@ -6405,38 +6408,38 @@ const Yn = {
       _(a("battery", "Battery"), a("progress", "Progress")),
       _(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
       s("alerts", "Alerts", o === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor")
-    ], B = e ? Je(e, i) : void 0, L = i.panel ?? (B ? so(B, i) : void 0), T = Fn.find(([K]) => K === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, A = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(T || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], P = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (K, Q) => Ba(Q, K) }] : [], N = {
+    ], B = e ? Je(e, i) : void 0, T = i.panel ?? (B ? ro(B, i) : void 0), P = Jn.find(([H]) => H === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, A = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], L = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (H, Z) => Ia(Z, H) }] : [], N = {
       custom: "section",
       key: "sidebar",
       title: "Sidebar",
       secondary: "Optional",
       schema: [
         ...A,
-        { custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((K) => K.name)], add: "+ Add to the sidebar", sidebar: !0 },
-        ...P,
-        { custom: "sidebar", card: L }
+        { custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((H) => H.name)], add: "+ Add to the sidebar", sidebar: !0 },
+        ...L,
+        { custom: "sidebar", card: T }
       ]
     }, M = n.home_connect ? [
       { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
       _(a("progress", "Progress"), a("remaining", "Time left")),
       _(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
-    ] : [], W = [...z, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], H = r ? M : o === "washer" ? w.washer : C ? W : d ? w[o] : [], I = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
+    ] : [], q = [...z, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], U = r ? M : o === "washer" ? w.washer : C ? q : d ? w[o] : [], W = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
     if (i.view === "tile") {
-      const K = fo.form({
+      const H = vo.form({
         ...i,
-        __sidebar: L,
+        __sidebar: T,
         __sidebarHead: i.panel ? void 0 : A,
-        __sidebarTail: P,
+        __sidebarTail: L,
         __appliance: !0,
         __machine: r || d && !l || C || o === "washer",
         __machineOwn: d || r || C,
-        __device: [...y, ...k],
-        __slots: H,
+        __device: [...b, ...k],
+        __slots: U,
         // its reading is a slot of its own (a computer's, a purifier's): not again in the tile's Status line
         __hasValue: o === "computer" || o === "purifier",
-        __layout: [u, ...vo(i, I), ...I ? [wo] : []]
-      }, e), Q = K.map((ee) => ee.key), Z = (Q.includes("buttons") ? Q.indexOf("buttons") : Q.indexOf("layout")) + 1;
-      return C ? [...K.slice(0, Z), x, ...K.slice(Z)] : K;
+        __layout: [u, ...xo(i, W), ...W ? [ko] : []]
+      }, e), Z = H.map((ee) => ee.key), Q = (Z.includes("buttons") ? Z.indexOf("buttons") : Z.indexOf("layout")) + 1;
+      return C ? [...H.slice(0, Q), x, ...H.slice(Q)] : H;
     }
     return [
       {
@@ -6445,10 +6448,10 @@ const Yn = {
         title: "Device",
         open: !0,
         schema: [
-          ...y,
+          ...b,
           ...k,
           _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-          ...H
+          ...U
         ]
       },
       {
@@ -6459,8 +6462,8 @@ const Yn = {
         open: !0,
         schema: [
           u,
-          ...vo(i, I),
-          ...I ? [wo] : []
+          ...xo(i, W),
+          ...W ? [ko] : []
         ]
       },
       ...d || r ? [N] : [],
@@ -6537,9 +6540,9 @@ const Yn = {
           R("styles")
         ]
       }
-    ].filter((K) => !(r || d) || !["status", "controls"].includes(K.key ?? ""));
+    ].filter((H) => !(r || d) || !["status", "controls"].includes(H.key ?? ""));
   }
-}, rr = {
+}, hr = {
   noGlass: !0,
   form: [
     {
@@ -6592,7 +6595,7 @@ const Yn = {
       ]
     }
   ]
-}, lr = {
+}, ur = {
   defaults: { satellite: !0 },
   form: (i) => {
     const e = String(i.entity ?? "").startsWith("lawn_mower.");
@@ -6661,8 +6664,8 @@ const Yn = {
       { custom: "section", key: "advanced", title: "Advanced", schema: [{ name: "service", selector: { text: {} } }, { ...j, group: "Card" }] }
     ];
   }
-}, cr = {
-  parts: ls,
+}, _r = {
+  parts: hs,
   defaults: { max_minutes: 60 },
   form: () => [
     {
@@ -6685,8 +6688,8 @@ const Yn = {
       _({ ...f("chips_glass", [["", "Default"], ...E]), label: "Picked chip material" }, { ...v("chips_color"), label: "Picked chip colour" })
     )
   ]
-}, dr = {
-  parts: ns,
+}, gr = {
+  parts: ps,
   defaults: {
     hours: 24,
     graph: !0,
@@ -7035,8 +7038,8 @@ const Yn = {
       { custom: "section", key: "advanced", title: "Advanced", schema: [...a ? [we] : [], R("styles")] }
     ];
   }
-}, fa = (i, e) => e === "sidebar" && (i.layout ?? "card") === "card" && i.show !== "library" && i.speaker_panel !== "menu" && (i.sidebar_tabs ?? i.show !== "player"), pr = {
-  parts: Ki,
+}, va = (i, e) => e === "sidebar" && (i.layout ?? "card") === "card" && i.show !== "library" && i.speaker_panel !== "menu" && (i.sidebar_tabs ?? i.show !== "player"), br = {
+  parts: Zi,
   lists: [
     {
       name: "speaker_images",
@@ -7092,10 +7095,10 @@ const Yn = {
     volume_bar: "row",
     sidebar_tabs: i.show !== "player",
     sidebar_player: i.layout === "tile",
-    sidebar_library: fa(i, e) || i.show === "player"
+    sidebar_library: va(i, e) || i.show === "player"
   }),
   form: (i, e, t) => {
-    const o = i.layout === "tile", a = i.layout === "screen", s = o || a ? "player" : i.show ?? "all", n = s !== "library", r = i.speaker_panel !== "menu" && !a, d = fa(i, t), l = r && !d && (i.sidebar_player ?? o), p = r && (d ? i.library !== !1 && i.sidebar_library !== !1 : i.sidebar_library ?? i.show === "player"), m = !o && !a && !d && (s === "library" || s === "all" && i.library !== !1), h = m && s === "all" && i.library_layout === "below", u = new Set([i.entity, ...i.entities ?? []].filter(Boolean)).size > 1;
+    const o = i.layout === "tile", a = i.layout === "screen", s = o || a ? "player" : i.show ?? "all", n = s !== "library", r = i.speaker_panel !== "menu" && !a, d = va(i, t), l = r && !d && (i.sidebar_player ?? o), p = r && (d ? i.library !== !1 && i.sidebar_library !== !1 : i.sidebar_library ?? i.show === "player"), m = !o && !a && !d && (s === "library" || s === "all" && i.library !== !1), h = m && s === "all" && i.library_layout === "below", u = new Set([i.entity, ...i.entities ?? []].filter(Boolean)).size > 1;
     return [
       {
         custom: "section",
@@ -7384,11 +7387,11 @@ const Yn = {
               text: "Order matters: if an app on the Apple TV has its own player in Home Assistant (Plex, YouTube), put it above the Apple TV. The card then takes the poster or the video's picture from it – but only while the Apple TV itself plays."
             },
             // each soundbar's devices
-            ...(i.tv_sources ?? []).map((y, b) => ({
+            ...(i.tv_sources ?? []).map((b, y) => ({
               custom: "list",
               list: "sources",
-              at: ["tv_sources", b],
-              title: `${se("Devices on the TV")} – ${y.speaker ? Y(y.speaker) : se("the card's player")}`
+              at: ["tv_sources", y],
+              title: `${se("Devices on the TV")} – ${b.speaker ? Y(b.speaker) : se("the card's player")}`
             }))
           ]
         }
@@ -7408,8 +7411,8 @@ const Yn = {
       }
     ];
   }
-}, wa = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((i) => [i, i]), mr = {
-  parts: as,
+}, ka = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((i) => [i, i]), yr = {
+  parts: ls,
   // its background is its own (colour, gradient, picture)
   noGlass: !0,
   defaults: (i) => ({
@@ -7464,7 +7467,7 @@ const Yn = {
     ...typeof i.image == "string" && i.image ? { image: { media_content_id: i.image, media_content_type: "image/jpeg", metadata: {} } } : {}
   }),
   form: (i) => {
-    const e = (u, y, b = "Default") => ({ ...f(u, [["", b], ...E]), label: y }), t = (u, y, b, k, w) => ({ name: u, label: y, ...w ? { helper: w } : {}, selector: { number: { min: b, max: k, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = i.layout === "player", a = i.layout === "glass", s = !o && !a, n = i.date ?? (a ? "none" : "panels"), r = i.date === "above" || i.date === "below", d = s || !!i.panel, l = i.background ?? (a ? "radial" : "color"), p = o || !!i.music, m = !!i.sensors?.length, h = !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl";
+    const e = (u, b, y = "Default") => ({ ...f(u, [["", y], ...E]), label: b }), t = (u, b, y, k, w) => ({ name: u, label: b, ...w ? { helper: w } : {}, selector: { number: { min: y, max: k, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = i.layout === "player", a = i.layout === "glass", s = !o && !a, n = i.date ?? (a ? "none" : "panels"), r = i.date === "above" || i.date === "below", d = s || !!i.panel, l = i.background ?? (a ? "radial" : "color"), p = o || !!i.music, m = !!i.sensors?.length, h = !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl";
     return [
       {
         custom: "section",
@@ -7667,8 +7670,8 @@ const Yn = {
             ...a && h && i.number_color && i.number_color !== "none" ? [t("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : [],
             ...a ? [
               _(
-                { ...f("number_weight", wa), label: "Weight at rest" },
-                ...h && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...wa]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
+                { ...f("number_weight", ka), label: "Weight at rest" },
+                ...h && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ka]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
               )
             ] : []
           ),
@@ -7719,13 +7722,13 @@ const Yn = {
         ),
         _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
         _({ ...v("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
-        G("Visibility and rules", [R("visible"), R("rules")])
+        K("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
   ]
-}, hr = {
+}, fr = {
   sidebarSections: ["lights", "scenes"],
-  parts: Gi,
+  parts: Xi,
   defaults: { active_color: "yellow", show_name: !0, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light" },
   form: (i) => [
     {
@@ -7769,8 +7772,8 @@ const Yn = {
       custom: "section",
       key: "scenes",
       title: "Scenes",
-      secondary: Yt(i) ? "" : "Optional",
-      open: !!Yt(i),
+      secondary: Xt(i) ? "" : "Optional",
+      open: !!Xt(i),
       schema: [
         { custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." },
         // each light's own, then the card's
@@ -7827,7 +7830,7 @@ const Yn = {
         ...$("Modes", _({ ...f("modes_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...v("modes_color"), label: "Picked mode colour" })),
         ...$("Presets", _({ ...f("presets_glass", [["", "Default"], ...E]), label: "Picked preset material" }, { ...v("presets_color"), label: "Picked preset colour" })),
         // scene buttons: only when it has scenes (its own or a light's)
-        ...Yt(i) ? $("Scenes", _({ ...f("scenes_glass", [["", "Default"], ...E]), label: "Scene buttons material" }, { ...v("scenes_color"), label: "Scene buttons colour" })) : [],
+        ...Xt(i) ? $("Scenes", _({ ...f("scenes_glass", [["", "Default"], ...E]), label: "Scene buttons material" }, { ...v("scenes_color"), label: "Scene buttons colour" })) : [],
         ...$("Drawer", _({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...v("tray_color"), label: "Drawer colour" }))
       ]
     },
@@ -7853,11 +7856,11 @@ const Yn = {
         _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "presets", selector: { entity: { domain: "select" } } },
         { name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } },
-        G("Several lights as one", [
+        K("Several lights as one", [
           { custom: "hint", text: "On while any is on; a tap switches all of them." },
           { name: "entities", selector: { entity: { domain: ["light", "switch"], multiple: !0 } } }
         ]),
-        G("More", [
+        K("More", [
           { name: "off_scene", label: "Scene that switches it off", helper: "With a scene as the entity: together they act as one switch", selector: { entity: { domain: "scene" } } },
           R("levels"),
           R("preset_options"),
@@ -7878,11 +7881,11 @@ const Yn = {
     }
   ]
 };
-function Yt(i) {
+function Xt(i) {
   return (i.scenes ?? []).length + (i.lights ?? []).reduce((e, t) => e + (t.scenes ?? []).length, 0);
 }
-const ur = {
-  parts: Ui,
+const wr = {
+  parts: Ji,
   defaults: { show_animation: !0, show_modes: !0, show_dhw_setpoint: !0, show_settings: !0 },
   form: [
     {
@@ -7971,10 +7974,10 @@ const ur = {
         j
       ]
     },
-    G("Advanced", [R("styles")])
+    K("Advanced", [R("styles")])
   ]
-}, _r = {
-  parts: Ri,
+}, vr = {
+  parts: Ii,
   defaults: { layout: "bars", kind: "auto", fill_ink: "auto", pause_glass: "dark", positions_glass: "none", tilts_glass: "dark", fill_style: "fade", fill_strength: 34, show_icon: !0, show_bar_text: !0, show_title: !0, show_positions: !0, percent_only: !1 },
   form: (i) => [
     {
@@ -8108,28 +8111,28 @@ const ur = {
     { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...j, group: "Card" }, R("styles")] }
   ],
   lists: [
-    { name: "positions", title: "Positions", label: (i) => i.name ?? i.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: () => ui },
-    { name: "tilts", title: "Slats", label: (i) => i.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => gr, initial: () => ds() }
+    { name: "positions", title: "Positions", label: (i) => i.name ?? i.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: () => fi },
+    { name: "tilts", title: "Slats", label: (i) => i.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => kr, initial: () => _s() }
   ]
-}, ui = [
+}, fi = [
   _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   { name: "script", label: "Script", helper: "Run instead of setting a value", selector: { entity: { domain: "script" } } },
   { name: "value", label: "Value", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } }
-], gr = [
+], kr = [
   _({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
-  ...ui.slice(1)
-], We = E, br = (i) => ({
+  ...fi.slice(1)
+], We = E, xr = (i) => ({
   custom: "section",
   key: "titles",
   title: "Title",
   schema: [
     _({ name: "title", label: "Title", helper: i, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
   ]
-}), yr = {
+}), $r = {
   name: "sheet_glass",
   selector: { select: { mode: "dropdown", options: [{ value: "", label: "Its own glass" }, ...j.selector.select.options.filter((i) => i.value)] } }
-}, fr = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", wr = {
-  parts: Ei,
+}, Sr = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", Ar = {
+  parts: Ni,
   defaults: { display: "modal", style: "photo", snooze: 10 },
   form: (i) => [
     {
@@ -8186,9 +8189,9 @@ const ur = {
       ]
     }
   ]
-}, vr = {
+}, Cr = {
   sidebarSections: ["alarms", "holidays", "sound"],
-  parts: zi,
+  parts: Wi,
   defaults: { show_next: !0, next_place: "below", layout: "list" },
   form: (i) => [
     {
@@ -8235,7 +8238,7 @@ const ur = {
       title: "Days off",
       secondary: (i.skip_calendars ?? []).length ? "" : "Optional",
       schema: [
-        { custom: "hint", text: fr },
+        { custom: "hint", text: Sr },
         { name: "skip_calendars", label: "Calendars with days off", selector: { entity: { domain: "calendar", multiple: !0 } } }
       ]
     },
@@ -8260,27 +8263,27 @@ const ur = {
         ...$("Alarms", { ...v("days_color"), label: "Days it rings on" }),
         ...$("Switches", _({ ...f("switch_glass", [["", "Plain track"], ...E]), label: "Switch material when off" }, { ...v("switch_color"), label: "Switch colour when on" })),
         ...$("+ button", _({ ...f("add_glass", [["", "Default"], ...E]), label: "+ button material" }, { ...v("add_color"), label: "+ button colour" })),
-        ...$("Settings window", _({ ...yr, label: "Window material" }, { ...v("sheet_color"), label: "Window colour" })),
+        ...$("Settings window", _({ ...$r, label: "Window material" }, { ...v("sheet_color"), label: "Window colour" })),
         ...$("Settings window", _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Controls' material" }, { ...v("controls_color"), label: "Controls' colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...j, group: "Card" }, R("styles")] }
   ]
-}, kr = {
+}, Or = {
   kind: "requires",
   name: "WebRTC Camera",
   url: "https://github.com/AlexxIT/WebRTC",
   author: "AlexxIT",
   author_url: "https://github.com/AlexxIT",
   note: "Plays the live picture (RTSP through go2rtc); its settings go through this card."
-}, xr = {
+}, Tr = {
   kind: "inspired",
   name: "Advanced Camera Card (Frigate card)",
   url: "https://github.com/dermotduffy/advanced-camera-card",
   author: "dermotduffy",
   author_url: "https://github.com/dermotduffy",
   note: "Frigate's recordings next to the live picture, played in its place."
-}, va = (i) => [
+}, xa = (i) => [
   ...i ? [] : [{ name: "url", label: "Live picture: RTSP or go2rtc stream", helper: "Played by WebRTC Camera (HACS). Empty: the camera entity's own stream", selector: { text: {} } }],
   {
     name: "poster",
@@ -8305,8 +8308,8 @@ const ur = {
   R("digital_ptz"),
   R("streams"),
   R("style")
-], $r = {
-  parts: is,
+], Pr = {
+  parts: cs,
   defaults: { layout: "card", keypad: "ask", keyboard: !0, close_popup: !0, show_sensors: !0, drawer: !0, drawer_style: "pill", sensor_items: "list" },
   form: [
     { custom: "hint", text: "Any alarm (alarm_control_panel). With Alarmo it also shows which modes can be armed now, the exact countdown and a wrong code, and offers skip delay and arm anyway." },
@@ -8385,11 +8388,11 @@ const ur = {
         ...$("Message", _({ ...f("message_glass", [["", "Default"], ...E]), label: "Message material" }, { ...v("message_color"), label: "Message colour" }))
       ]
     },
-    G("Advanced", [R("styles")])
+    K("Advanced", [R("styles")])
   ]
-}, Sr = {
-  parts: Ni,
-  credits: [kr, xr],
+}, Lr = {
+  parts: ji,
+  credits: [Or, Tr],
   defaults: {
     layout: "auto",
     aspect_ratio: "16/9",
@@ -8510,7 +8513,7 @@ const ur = {
       custom: "section",
       key: "webrtc",
       title: "Live picture (WebRTC Camera)",
-      schema: [{ custom: "hint", text: "WebRTC Camera's settings for every camera – a camera's own (in its list item) win." }, ...va(!0)]
+      schema: [{ custom: "hint", text: "WebRTC Camera's settings for every camera – a camera's own (in its list item) win." }, ...xa(!0)]
     }
   ],
   lists: [
@@ -8526,15 +8529,15 @@ const ur = {
         R("items"),
         { custom: "hint", text: "Optional: shown while a condition holds (switched elsewhere, e.g. a pop-up header's buttons) – { entity: input_boolean.camera_1, state: on }." },
         R("active"),
-        ...va(!1),
+        ...xa(!1),
         { custom: "hint", text: "Optional: any other card as the live picture; Frigate's camera name when it differs." },
         R("live_card"),
         { name: "frigate_camera", label: "Frigate camera name", selector: { text: {} } }
       ]
     }
   ]
-}, Ar = {
-  parts: So,
+}, Dr = {
+  parts: Co,
   defaults: { show_title: !0, show_state: !0 },
   form: (i) => [
     {
@@ -8571,11 +8574,11 @@ const ur = {
         )
       ]
     },
-    br("Empty = the automation's name"),
+    xr("Empty = the automation's name"),
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
   ]
-}, Cr = {
-  parts: So,
+}, Er = {
+  parts: Co,
   defaults: { show_title: !0, show_compass: !0, show_details: !0, layout: "side", compass_glass: "watch", sun_style: "icon", show_letters: !0, show_ticks: !0, size: 124, ring_width: 9 },
   form: (i) => [
     {
@@ -8607,7 +8610,7 @@ const ur = {
           { name: "azimuth_from", label: "From (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } },
           { name: "azimuth_to", label: "To (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } }
         ),
-        G("When the sun is high", [
+        K("When the sun is high", [
           { custom: "hint", text: "A high sun only glances off the glass from the side (a roof overhang, a balcony): above this height a narrower range applies. Leave empty if not needed." },
           { name: "azimuth_high_above", label: "Above (° of height)", selector: { number: { min: 0, max: 90, mode: "slider", unit_of_measurement: "°" } } },
           _(
@@ -8649,8 +8652,8 @@ const ur = {
       ]
     }
   ]
-}, Or = {
-  parts: So,
+}, zr = {
+  parts: Co,
   defaults: { show_title: !0, show_months: !0, current_glass: "dark", field_glass: "flat" },
   form: (i) => [
     {
@@ -8735,9 +8738,9 @@ const ur = {
       ]
     }
   ]
-}, Tr = {
+}, Rr = {
   noGlass: !0,
-  parts: ji,
+  parts: Vi,
   defaults: { indicator: "pill", show_icons: !0, bare: !1, scroll: !1, fade: !1, side: "bottom" },
   // an old `inline: true` is the fourth place: `side: inline` (cards/dock takes both)
   // the phone's own place and size (responsive.mobile) as fields of their own
@@ -8936,7 +8939,7 @@ const ur = {
       create: () => ({ icon: "mdi:circle-outline", link: "#" }),
       item: (i, e) => [
         _({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
-        _(Lt("link"), { name: "home", selector: { boolean: {} } }),
+        _(Rt("link"), { name: "home", selector: { boolean: {} } }),
         // a page id only means something with the dock's page group; a capsule of its own not in a panel
         ...e?.group ? [{ name: "id", label: "Page id", selector: { text: {} } }] : [],
         ...e?.inline || e?.side === "inline" ? [] : [{ name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } }],
@@ -8946,12 +8949,12 @@ const ur = {
           helper: "A number on the button while important messages of this notifications sensor wait (sensor.glass_notifications)",
           selector: { entity: { filter: { domain: "sensor" } } }
         },
-        G("Actions", ne(i, ["tap_action"]))
+        K("Actions", ne(i, ["tap_action"]))
       ]
     }
   ]
-}, Pr = {
-  parts: Yi,
+}, Br = {
+  parts: es,
   // the card hides itself while nothing is on unless told otherwise
   defaults: { hide_empty: !0, density: "normal", dividers: !0 },
   form: (i) => {
@@ -9045,18 +9048,18 @@ const ur = {
           ...e === "entity" ? [{ name: "detail", helper: "A value after the room, e.g. a CPU load.", selector: { entity: {} } }] : [],
           ...e === "washer" ? [{ name: "completion", helper: "Empty = found from the job state's name.", selector: { entity: {} } }] : [],
           ...t ? [_({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
-          ...e === "entity" ? [G("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
-          G("Actions", ne(i, ["tap_action"]))
+          ...e === "entity" ? [K("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
+          K("Actions", ne(i, ["tap_action"]))
         ];
       }
     }
   ]
-}, ka = [
+}, $a = [
   { id: "security", name: "Security", icon: "mdi:shield-home-outline" },
   { id: "devices", name: "Devices", icon: "mdi:devices" },
   { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" }
-], Lr = {
-  parts: Vi,
+], Mr = {
+  parts: Qi,
   defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600, row_style: "lines", icon_tint: "category", badge: "important", badge_style: "count", overlay_position: "top" },
   form: (i, e) => {
     const t = i.place === "list", o = !!e && !e.states[i.entity ?? "sensor.glass_notifications"];
@@ -9183,7 +9186,7 @@ const ur = {
           ]
         }
       ] : [],
-      G("Advanced", [R("styles")])
+      K("Advanced", [R("styles")])
     ];
   },
   lists: [
@@ -9194,7 +9197,7 @@ const ur = {
       label: (i) => i.title || i.condition?.entity || c("New alert"),
       create: () => ({ id: `alert_${Date.now().toString(36)}`, level: "warning", condition: { entity: "", state: "on" } }),
       item: (i, e) => {
-        const t = e?.categories ?? ka;
+        const t = e?.categories ?? $a;
         return [
           {
             type: "grid",
@@ -9223,8 +9226,8 @@ const ur = {
               selector: { select: { mode: "dropdown", custom_value: !0, options: t.map((o) => ({ value: o.id, label: c(o.name ?? o.id) })) } }
             }
           ),
-          _(Lt("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
-          G("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
+          _(Rt("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
+          K("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
         ];
       }
     },
@@ -9233,58 +9236,58 @@ const ur = {
       title: "Categories",
       label: (i) => c(i.name ?? i.id ?? "Category"),
       create: () => ({ id: `cat_${Date.now().toString(36)}`, name: "", icon: "mdi:tag-outline" }),
-      initial: () => ka.map((i) => ({ ...i })),
+      initial: () => $a.map((i) => ({ ...i })),
       item: () => [
         _({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
         _({ name: "icon", selector: { icon: {} } }, v("color")),
-        { ...Lt("link"), helper: "A tap on its messages goes there – those with no link of their own" }
+        { ...Rt("link"), helper: "A tap on its messages goes there – those with no link of their own" }
       ]
     }
   ]
-}, ml = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+}, yl = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   PANEL_LISTS: ae,
   PROGRAMS_LIST: pe,
-  airQualitySpec: Qn,
-  alarmRingSpec: wr,
-  alarmsSpec: vr,
-  applianceSpec: nr,
-  automationSpec: Ar,
-  blindSpec: _r,
-  calendarSpec: Jn,
-  calendarViewSpec: Xn,
-  cameraSpec: Sr,
-  chartSpec: or,
-  clockWeatherSpec: Wn,
-  dashboardSpec: ci,
-  dateHeaderSpec: Dn,
-  dividerSpec: jn,
-  dockSpec: Tr,
-  graphSpec: qn,
-  heatPumpSpec: ur,
-  lightSpec: hr,
-  mediaSpec: pr,
-  notificationsSpec: Lr,
-  nowSpec: Pr,
-  panelSpec: In,
-  peopleSpec: zn,
-  periodBarSpec: tr,
-  popupHeaderSpec: sr,
-  popupSpec: ir,
-  radarSpec: Zn,
-  roomMapSpec: lr,
-  roomSpec: Mn,
-  scheduleSpec: Hn,
-  screensaverSpec: mr,
-  securitySpec: $r,
-  statusBarSpec: En,
-  sunShadingSpec: Cr,
-  tabsSpec: rr,
-  thermostatSpec: dr,
-  tileSpec: fo,
-  timerSpec: cr,
-  valueGridSpec: Or
-}, Symbol.toStringTag, { value: "Module" })), Dr = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, Er = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
+  airQualitySpec: sr,
+  alarmRingSpec: Ar,
+  alarmsSpec: Cr,
+  applianceSpec: mr,
+  automationSpec: Dr,
+  blindSpec: vr,
+  calendarSpec: or,
+  calendarViewSpec: ar,
+  cameraSpec: Lr,
+  chartSpec: lr,
+  clockWeatherSpec: Un,
+  dashboardSpec: ui,
+  dateHeaderSpec: Nn,
+  dividerSpec: Yn,
+  dockSpec: Rr,
+  graphSpec: Kn,
+  heatPumpSpec: wr,
+  lightSpec: fr,
+  mediaSpec: br,
+  notificationsSpec: Mr,
+  nowSpec: Br,
+  panelSpec: Gn,
+  peopleSpec: In,
+  periodBarSpec: rr,
+  popupHeaderSpec: pr,
+  popupSpec: dr,
+  radarSpec: ir,
+  roomMapSpec: ur,
+  roomSpec: jn,
+  scheduleSpec: Vn,
+  screensaverSpec: yr,
+  securitySpec: Pr,
+  statusBarSpec: Wn,
+  sunShadingSpec: Er,
+  tabsSpec: hr,
+  thermostatSpec: gr,
+  tileSpec: vo,
+  timerSpec: _r,
+  valueGridSpec: zr
+}, Symbol.toStringTag, { value: "Module" })), Nr = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, Wr = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
   return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
 });
 `, invert: !0, group_by: { func: "sum" }, opacity: 0.5 }, { entity: "sensor.pnd_data", name: "Export", unit: "kW", type: "column", attribute: "production", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
@@ -9316,7 +9319,7 @@ const ur = {
 `, group_by: { func: "sum" } }], apex_config: { yaxis: [{ labels: { show: !1 }, axisBorder: { show: !1 }, axisTicks: { show: !1 } }] } }, height: 200 }, { type: "custom:glass-divider", name: "Export to the grid", icon: "mdi:transmission-tower-import", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", apex_config: { chart: { type: "area" } }, yaxis: [{ decimals: 0 }] }, day: { series: [{ entity: "sensor.active_power", transform: "return x/1000", unit: "kW", type: "column", group_by: { duration: "15m", func: "max" }, name: "Export" }], update_interval: "15m" }, month: { series: [{ entity: "sensor.pnd_data", unit: "kW", type: "column", attribute: "production", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
   return [new Date(pnd).getTime(), Number(entity.attributes.production[index])];
 });
-`, group_by: { func: "sum" }, name: "Export" }] }, year: { series: [{ entity: "sensor.total_energy_buy", unit: "kWh", type: "column", group_by: { func: "diff", start_with_last: !0 }, name: "Export" }], update_interval: "1h" }, height: 170 }], bar: !0 }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", frigate_camera: "garden", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#more", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:dots-horizontal-circle-outline", name: "More", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "More", icon: "mdi:dots-horizontal-circle-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Security", icon: "mdi:shield-home", description: "Arm and disarm the alarm – the keypad and what's open", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarms", icon: "mdi:alarm", description: "Wake-up alarms – their times, days and sound", cards: [{ type: "custom:glass-alarms", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarm ringing", icon: "mdi:alarm-bell", description: "An alarm over the whole dashboard – snooze it or slide to stop", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Ring an alarm", image: "glass:demo/alarm-morning.jpg", status: "info", info: [{ text: "Kids' room – snooze it or slide to stop" }], tap_action: { action: "perform-action", perform_action: "input_boolean.turn_on", target: { entity_id: "input_boolean.glass_alarm_1_ringing" } }, entities: [{ entity: "input_boolean.glass_alarm_1_ringing", icon: "mdi:alarm-bell", name: "Ring" }], view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Screensaver player", icon: "mdi:monitor-screenshot", description: "The media player as the whole screen – a kiosk's screensaver", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Open the screensaver", image: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj", status: "info", info: [{ text: "What plays, big – a touch for the buttons" }], tap_action: { action: "navigate", navigation_path: "#screensaver" }, view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Calendar", icon: "mdi:calendar-month", description: "The family's month and week – tap a day to add an event", cards: [{ type: "custom:glass-calendar-view", height: "600px", close: !1, days_off: ["calendar.holidays"], calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], view_layout: { height: "auto" } }] }] }], header: !1 }] }] }] }, zr = { title: "Glass demo – rooms", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "row", align: "center", glass: "home", padding: "10px 18px", cards: [{ type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] }, tap_action: { action: "navigate", navigation_path: "#security" } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" }, tap_action: { action: "navigate", navigation_path: "#security" } }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }], tap_action: { action: "navigate", navigation_path: "#energy-overview" } }], size: 42, gap: 5, wrap: !1, pack: !0, styles: { chip_padding: "0 12px 0 10px" }, align: "start", view_layout: { grow: 1, basis: "0px" }, responsive: { mobile: { size: 34 } } }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, visible_on: ["tablet", "desktop"], size: 30, view_layout: { grow: 0, shrink: 0 } }], responsive: { mobile: { padding: "6px 14px" } } }, { type: "custom:glass-panel", layout: "grid", columns: 3, glass: "none", tile_glass: "home", column_widths: "2.8 1 1 1 1", row_heights: "220px 234px 150px 230px auto", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { row_span: 2 }, modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, layout: "stepper", number_glass: "liquid-gl", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.living_room_speaker", entities: ["media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 4 }, follow_playing: !1, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-appliance", entity: "media_player.living_room_speaker", name: "Speaker", size: "large", image: "glass:demo/device-sonos-era-100-white.webp", color: "#7c8cf0", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "speaker", button: "play_pause", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.air_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px" } } } }, { type: "custom:glass-tile", entity: "light.floor_lamp", name: "Floor lamp", icon: "mdi:floor-lamp-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-tile", entity: "light.sofa_lamps", name: "Sofa lamps", icon: "mdi:lamps-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }, popup_link: "#security" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Thermostat", layout: "dial", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_glass: "liquid-gl", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-light", name: "Bedside lamps", icon: "mdi:lamp", lights: [{ entity: "light.bedside_lamps", name: "Left and right", temperatures: !0 }], fill_height: !0, styles: { "--glass-light-button-size": "64px" }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 5 } } } }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", tap_opens: "panel", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, name: "Tablet", size: "large", image: "glass:demo/device-nest-hub-max-store.webp", color: "#7c8cf0", button: "play_pause", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 2 } } } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#5fb3a6", value: "sensor.bedroom_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 3 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px", order: 4 } } } }, { type: "custom:glass-tile", entity: "light.reading_lamp", name: "Reading lamp", icon: "mdi:desk-lamp", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 6 } } } }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", name: "Ceiling fan", icon: "mdi:ceiling-fan", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7 } } } }, { type: "custom:glass-tile", entity: "light.night_light", name: "Night light", icon: "mdi:weather-night", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 8 } } } }, { type: "custom:glass-blind", entity: "cover.balcony", layout: "vertical", name: "Blinds", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, responsive: { mobile: { view_layout: { span: 1, row_span: 2, order: 9 } } } }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", tap_opens: "panel", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, name: "TV", size: "large", image: "https://images.unsplash.com/photo-1721742602789-03cdd4fe42bd?w=1100&q=80&auto=format", image_position: "30% 55%", image_mode: "cover", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, show_state: !0, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 10 } } } }, { type: "custom:glass-alarms", next_place: "head", tap_opens_panel: !0, only_players: ["media_player.bedroom_speaker", "media_player.bedroom_display"], visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 11 } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", name: "Thermostat", layout: "stepper", visibility: [{ condition: "select", group: "room", id: "kitchen" }], compact: !1, show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 4 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 2 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.kitchen", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.dining", name: "Dining" }, { entity: "light.kitchen_led", name: "Counter LED" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], layout: "bars", view_layout: {}, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 6 } } } }, { type: "custom:glass-appliance", entity: "vacuum.vacuum", name: "Vacuum", size: "large", show_state: !0, color: "#7c8cf0", icon: "mdi:robot-vacuum", tap_opens: "panel", panel: { type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }] }, panel_title: "Vacuum", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "glass:demo/device-roborock-saros10.webp", tile_color: "always", battery: "sensor.vacuum_battery", view: "tile", kind: "vacuum", progress: "sensor.vacuum_mission_progress", button: "sidebar", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 3 } } } }, { type: "custom:glass-appliance", name: "Linea Mini", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, size: "large", show_state: !0, color: "#5fb3a6", image: "glass:demo/device-la-marzocco-linea-mini.webp", effect: "steam", view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 4 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px", order: 5 } } } }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", name: "Fridge", icon: "mdi:fridge-outline", color: "#5fb3a6", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 9 } } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 11 } } }, popup_link: "#security" }, { type: "custom:glass-timer", entities: [{ entity: "timer.kitchen", name: "Kitchen" }, { entity: "timer.eggs", name: "Eggs" }], presets: [3, 5, 10, 15], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 10 } } } }, { type: "custom:glass-tile", entity: "switch.oven", name: "Oven", size: "large", show_state: !0, color: "#7c8cf0", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", program: "Hot air 180°", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745402932-4c93d9e76d98?w=1100&q=80&auto=format", image_mode: "cover", image_position: "50% 50%", pause_entity: "input_boolean.oven_paused", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 8 } } } }, { type: "custom:glass-appliance", name: "Dishwasher", size: "large", show_state: !0, color: "#5fb3a6", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745241584-be9b8227e126?w=1100&q=80&auto=format", image_mode: "cover", image_position: "52% 50%", view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7 } } } }, { type: "custom:glass-panel", layout: "grid", glass: "none", tile_glass: "home", columns: 4, column_widths: "2.8 2.3 1.1 0.66", row_heights: "220 234 150", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Thermostat", layout: "stepper", show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.office_speaker", entities: ["media_player.living_room_speaker", "media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, view_layout: { span: 3 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 2 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.office_ceiling", name: "Ceiling" }, { entity: "light.desk_lamp", name: "Desk lamp" }, { entity: "light.office_led", name: "LED strip" }], layout: "bars", view_layout: {}, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 5 } } } }, { type: "custom:glass-panel", layout: "grid", columns: 1, rows: 2, glass: "none", tile_glass: "home", gap: 14, cards: [{ type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", size: "large", status: "sensor.mac_mini_health", icon: "mdi:apple", color: "#7c8cf0", view_layout: {}, tile_color: "always", image: "glass:demo/device-mac-mini.webp", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", responsive: { mobile: { view_layout: { row_span: 1, height: "230px" }, image_scale: 1.05 } } }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", size: "large", status: "switch.gaming_pc", icon: "mdi:desktop-tower", color: "#5fb3a6", view_layout: {}, image: "glass:demo/device-lian-li-q58-white.webp", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", tile_color: "always", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], responsive: { mobile: { view_layout: { row_span: 1, height: "230px" }, image_scale: 1.05 } } }], view_layout: { row_span: 2 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 3 }, column_widths: "1 1", row_heights: "", rows: 1 } } }, { type: "custom:glass-blind", entity: "cover.office", name: "Blinds", view_layout: { row_span: 2 }, layout: "vertical", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 6, height: "300px" } } } }, { type: "custom:glass-blind", entity: "number.desk_height", name: "Desk", view_layout: { row_span: 2 }, positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }], layout: "vertical", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7, height: "300px" } } } }, { type: "custom:glass-air-quality", entity: "sensor.office_co2", name: "Air", layout: "bar", view_layout: {}, pollutants: ["sensor.office_voc", "sensor.office_humidity"], responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 4 } } } }], visibility: [{ condition: "select", group: "room", id: "office" }], view_layout: { span: 5, row_span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, column_widths: "1 1", row_heights: "" } } }], pages: !0, pages_off: ["bedroom"], gap: 14, pages_fill: !0, responsive: { mobile: { column_widths: "1 1", row_heights: "" } } }], gap: 14 }], overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }], responsive: { mobile: { side: "bottom", compact: !0, labels: !0 } } }, { type: "custom:glass-dock", group: "room", indicator: "light", labels: !0, show_icons: !1, styles: { "--g-icon-shadow": "none" }, items: [{ icon: "mdi:sofa-outline", name: "Living room", id: "living" }, { icon: "mdi:bed-outline", name: "Bedroom", id: "bedroom" }, { icon: "mdi:stove", name: "Kitchen", id: "kitchen" }, { icon: "mdi:desk", name: "Office", id: "office" }], responsive: { mobile: { side: "top", scroll: !0, compact: !0, show_icons: !0, labels: !1, stretch: !0 } } }], responsive: { mobile: { padding: "12px 14px 16px" } }, padding: "12px 24px 8px", time_tint: !1 }] }, { title: "Number", path: "number", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 1, glass: "none", tile_glass: "home", column_widths: "1", row_heights: "760px", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, view_layout: {} }], gap: 14 }], gap: 14 }], time_tint: !1 }] }, { title: "Climate", path: "climate", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, gap: 14, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 4, glass: "none", tile_glass: "home", row_heights: "300px", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.heat_pump_heating", name: "Whole house", layout: "room", device_name: "Heat pump", device_kind: "heat_pump", link_name: "Heat pump settings", divider: "fade" }, { type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Living room", layout: "room", device_name: "Air conditioner", link_name: "Air conditioner settings", device_kind: "aircon" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Bedroom", layout: "room", device_name: "Radiator", divider: "fade", link_name: "Radiator settings", link_action: { action: "more-info" } }, { type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Office", layout: "room", device_name: "Radiator", humidity_entity: "sensor.office_humidity", divider: "groove" }] }] }], time_tint: !1 }] }] }, Rr = { title: "Glass demo – rooms – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "1280px", auto_close: 60, icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", pages: [{ name: "Rooms", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-appliance", entity: "climate.heat_pump_heating", kind: "heat_pump", name: "Heat pump", size: "large", show_state: !0, color: "#7c8cf0", view: "tile", button: "sidebar", image: "glass:demo/device-viessmann-vitocal-200-s.webp", image_scale: 0.95, view_layout: { span: 6 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-appliance", entity: "climate.living_room_ac", kind: "aircon", name: "Air conditioner", size: "large", show_state: !0, color: "#5fb3a6", view: "tile", button: "sidebar", view_layout: { span: 6 }, image: "glass:demo/device-midea-elite-indoor.webp", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", temperature_entity: "sensor.radiator_current_temperature_2", name: "Toilet", icon: "mdi:toilet", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }], columns: 20, scroll: !1, row_heights: ["1fr", "1fr"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }] }, { name: "Schedule", hash: "#schedule", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-schedule", view_layout: { span: 20 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "640px" }, orientation: "vertical", visible_days: 5, peek_day: 35 } } }], row_heights: ["1fr"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }], auto_close: 0 }, { name: "Air", hash: "#air", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"], view_layout: { span: 8, row_span: 2 }, layout: "radial", name: "Outside air", responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "260px" } } } }, { type: "custom:glass-graph", hours: 24, entities: [{ entity: "sensor.living_room_pm2_5" }, { entity: "sensor.office_co2", name: "CO₂" }, { entity: "sensor.office_humidity" }, { entity: "sensor.office_voc", name: "VOC" }], view_layout: { span: 12 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "220px" } } } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Bedroom purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#7c8cf0", value: "sensor.bedroom_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Living room purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.living_room_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px" } } }, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] } }, { type: "custom:glass-thermostat", entity: "sensor.office_co2", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "sensor.office_humidity", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "sensor.office_voc", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "210px" } } } }], row_heights: ["minmax(220px, 220fr)", "minmax(234px, 234fr)", "minmax(150px, 150fr)"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#devices", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", cards: [{ type: "custom:glass-popup-header", icon: "mdi:devices", cards: [{ type: "custom:glass-tabs", group: "devices", style: "chips", tabs: [{ id: "all", name: "All devices", short_name: "Devices" }, { id: "lights", name: "Lights", icon: "mdi:lightbulb-group-outline" }, { id: "blinds", name: "Blinds", icon: "mdi:blinds-horizontal" }, { id: "cleaning", name: "Cleaning", icon: "mdi:robot-vacuum" }, { id: "appliances", name: "Appliances", icon: "mdi:washing-machine" }, { id: "other", name: "Other", icon: "mdi:devices" }], responsive: { mobile: { style: "dropdown", stretch: !0 } } }, { type: "custom:glass-tabs", group: "devices_room", style: "dropdown", responsive: { mobile: { stretch: !0 } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", padding: "0 6px", gap: 26, cards: [{ type: "custom:glass-panel", glass: "none", title: "Lights", icon: "mdi:lightbulb-group-outline", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "lights" }] }], cards: [{ type: "custom:glass-tile", entity: "light.floor_lamp", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.sofa_lamps", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.reading_lamp", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.bedside_lamps", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.night_light", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.dining", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.kitchen_led", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Counter LED" }, { type: "custom:glass-tile", entity: "light.office_ceiling", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Ceiling" }, { type: "custom:glass-tile", entity: "light.desk_lamp", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.office_led", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Blinds", icon: "mdi:blinds-horizontal", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "blinds" }] }], cards: [{ type: "custom:glass-tile", entity: "cover.balcony", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.balcony", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.office", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.office", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.kids_room", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.kids_room", show_title: !1, layout: "vertical" } }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Cleaning", icon: "mdi:robot-vacuum", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "cleaning" }] }], cards: [{ type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Kitchen", battery: "sensor.vacuum_battery", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.vacuum", name: "Vacuum", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, progress_overlay: !0, size: "small", room: "Kitchen" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Living room", battery: "sensor.mop_battery", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness" }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", room_names: { "Living room": "Living room", Hallway: "Hallway" }, progress_overlay: !0, size: "small", room: "Living room" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Garden", battery: "sensor.mower_battery", progress: "sensor.mower_progress", remaining: "sensor.mower_time_left", charging: "binary_sensor.mower_charging", sidebar_cards: [{ type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, satellite: !1, room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "lawn_mower.mower", name: "Mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, progress_overlay: !0, size: "small", room: "Garden" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Appliances", icon: "mdi:washing-machine", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "appliances" }] }], cards: [{ type: "custom:glass-tile", entity: "media_player.living_room_speaker", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-tile", entity: "media_player.living_room_tv", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.living_room_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", value: "sensor.air_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Living room", room: "Living room", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Tablet", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, icon: "mdi:tablet" }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", value: "sensor.bedroom_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Ceiling fan", icon: "mdi:ceiling-fan", panel: { type: "custom:glass-device-panel", switches: [{ entity: "fan.ceiling_fan", name: "Power", icon: "mdi:power" }], numbers: [{ entity: "fan.ceiling_fan", name: "Speed" }] } }, { type: "custom:glass-tile", entity: "media_player.kitchen_speaker", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.kitchen_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", name: "Linea Mini", show_state: !0, view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-appliance", name: "Dishwasher", show_state: !0, view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.oven", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.oven", name: "Oven", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", pause_entity: "input_boolean.oven_paused", icon: "mdi:stove", progress_overlay: !0, size: "small", room: "Kitchen", program: "Hot air 180°" }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Fridge", icon: "mdi:fridge-outline", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }] }, { type: "custom:glass-tile", entity: "media_player.office_speaker", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.office_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", status: "sensor.mac_mini_health", icon: "mdi:apple", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", status: "switch.gaming_pc", icon: "mdi:desktop-tower", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-tile", entity: "media_player.bathroom_speaker", size: "small", panel_side: "right", label: "Bathroom", room: "Bathroom", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.bathroom_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Bathroom", entity: "sensor.washer_job_state", name: "Washing machine", kind: "washer", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", progress_overlay: !0, size: "small", room: "Bathroom" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Other", icon: "mdi:devices", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "other" }] }], cards: [{ type: "custom:glass-tile", entity: "number.desk_height", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Desk", icon: "mdi:desk", panel: { type: "custom:glass-blind", entity: "number.desk_height", show_title: !1, layout: "vertical", positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }] } }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.christmas_tree", name: "Power", icon: "mdi:power" }], pills: ["sensor.christmas_tree_power"], charts: [{ entity: "sensor.christmas_tree_power", hours: 12 }] }, value: "sensor.christmas_tree_power", tap_opens: "panel", entity: "switch.christmas_tree", icon: "mdi:pine-tree", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.balcony_heater", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.balcony_heater", icon: "mdi:radiator", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.coffee_grinder", name: "Power", icon: "mdi:power" }], pills: ["sensor.coffee_grinder_power"], charts: [{ entity: "sensor.coffee_grinder_power", hours: 12 }] }, value: "sensor.coffee_grinder_power", tap_opens: "panel", entity: "switch.coffee_grinder", icon: "mdi:coffee-maker-outline", size: "small", room: "Kitchen" }, { type: "custom:glass-tile", entity: "input_boolean.star_projector", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Star projector", icon: "mdi:star-shooting-outline" }, { type: "custom:glass-tile", entity: "input_boolean.kids_radio", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Radio", icon: "mdi:radio" }, { type: "custom:glass-tile", panel_side: "right", label: "Hallway", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.front_door", name: "State", icon: "mdi:lock-outline" }, "sensor.front_door_battery", "binary_sensor.front_door"], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.front_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.front_door" } } }, { name: "Open", icon: "mdi:door-open", action: { action: "perform-action", perform_action: "lock.open", target: { entity_id: "lock.front_door" } } }] }, tap_opens: "panel", entity: "lock.front_door", size: "small", room: "Hallway" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.back_door", name: "State", icon: "mdi:lock-outline" }], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.back_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.back_door" } } }] }, tap_opens: "panel", entity: "lock.back_door", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", entity: "cover.gate", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garage", entity: "cover.garage_door", icon: "mdi:garage", size: "small", room: "Garage" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }], empty: "No devices here", card_size: { height: "auto" } }], bottom_menu: "hidden", responsive: { mobile: { background_opacity: 0, card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "1080px", auto_close: 120, icon: "mdi:bell-outline", name: "Alerts", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Alerts", icon: "mdi:bell-outline", responsive: { mobile: { cards: [{ type: "custom:glass-tabs", group: "alerts-filter", style: "dropdown" }], icon_place: "apart" } } }, { type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list", badge_style: "dot", filter_group: "alerts-filter", responsive: { mobile: { filters: !1 } }, categories: [{ id: "security", name: "Security", icon: "mdi:shield-home-outline", link: "#security" }, { id: "devices", name: "Devices", icon: "mdi:devices", link: "#devices" }, { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a", link: "#energy-overview" }] }], height: "100%", responsive: { mobile: { height: "auto" } } }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", card_radius: "concentric", responsive: { mobile: { card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "1280px", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], keypad_popup: "#alarm-keypad", align: "end", responsive: { mobile: { align: "stretch" } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", height: "100%", glass: "none", padding: 0, cards: [{ type: "custom:glass-camera", layout: "side", list_glass: "home", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], height: "100%", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, timeline_glass: "home", controls_glass: "home", alert_color: "accent", event_color: "accent", severity_position: "bottom", show_today: !1, responsive: { mobile: { layout: "stacked", glass: "home" } }, glass: "none" }] }], header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", menu_buttons: [{ name: "Entrance", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }], bottom_menu: "buttons", card_radius: "concentric", responsive: { mobile: { background_opacity: 0, card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_front", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_garden", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.garden", name: "Garden" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy-overview", fit: "dashboard", background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightning-bolt-outline", name: "Energy", scrim: "none", header: !1, cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:lightning-bolt-outline", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", group: "energy-overview", periods: ["day", "week", "month", "year"], now_label: "Now", parts: ["nav"], accent: !0, center: !0, label_now: !0, responsive: { mobile: { nav_ends: !0 } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-status-bar", layout: "tiles", columns: 4, sidebar_opens: "tap", sidebar: { id: "energy-flow", title: "Energy flow", icon: "mdi:transit-connection-variant", cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.inverter_pv_power", house_consumption: "sensor.inverter_house_consumption", grid_power: "sensor.home_grid_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)", arc_battery_charge_color: "#32D74B", arc_battery_discharge_color: "#32D74B" }, battery_power: "sensor.home_battery_power" }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.home_grid_import_power", name: "Grid", color: "#0084FF", children: ["sensor.inverter_house_consumption"] }, { entity_id: "sensor.inverter_pv_power", name: "Sun", color: "#febc2e", children: ["sensor.inverter_house_consumption", "sensor.home_grid_export_power", "sensor.home_battery_charge_power"] }, { entity_id: "sensor.home_battery_discharge_power", name: "Battery", color: "#32D74B", children: ["sensor.inverter_house_consumption"] }] }, { entities: [{ entity_id: "sensor.inverter_house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.inverter_load_l1", "sensor.inverter_load_l2", "sensor.inverter_load_l3"] }, { entity_id: "sensor.home_grid_export_power", name: "Export", color: "#0084FF" }, { entity_id: "sensor.home_battery_charge_power", name: "Charging", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.inverter_load_l1", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l2", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l3", name: "Phase 3", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); } .card { margin-bottom: -10px !important; }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Today", entity: "sensor.inverter_total_load", statistic: { period: "day" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "day" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.inverter_total_load", statistic: { period: "month" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "month" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Year", entity: "sensor.inverter_total_load", statistic: { period: "year" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "year" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }], graph: { entity: "sensor.inverter_house_consumption", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], glass: "dark-liquid" }, items: [{ name: "Using now", icon: "mdi:lightning-bolt", color: "var(--glass-accent)", entity: "sensor.inverter_house_consumption", format: "power", secondary: { entity: "sensor.inverter_pv_power", format: "power", text: "Solar {value} {unit}" } }, { name: "Used", icon: "mdi:home-lightning-bolt-outline", color: "#5863d6", entity: "sensor.inverter_total_load", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_meter_total_energy_import", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", text: "{value} {unit} without the grid" } }, { name: "Made", icon: "mdi:solar-power-variant-outline", color: "#d4891c", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_total_pv_generation", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "ratio", text: "{value} {unit} of what the home used" } }, { name: "Bought", icon: "mdi:cash", color: "#d4644a", entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "bar", group: "energy-overview" }, unit: "USD", precision: 2, secondary: { entity: "sensor.inverter_meter_total_energy_export", statistic: { period: "bar", group: "energy-overview" }, scale: 0.08, unit: "USD", precision: 2, text: "Sold for {value} {unit}" }, scale: 0.3 }], responsive: { mobile: { columns: 2 } } }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 14, padding: 0, align: "stretch", view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-divider", name: "Used and made", secondary: { day: "Each hour · {period} · kWh", week: "Each day · {period} · kWh", month: "Each day · {period} · kWh", year: "Each month · {period} · kWh" }, margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-chart", period: !0, group: "energy-overview", height: "fill", card: { type: "custom:apexcharts-card", series: [{ entity: "sensor.inverter_total_load", name: "Used", color: "var(--glass-accent)", type: "column", unit: "kWh", statistics: { type: "change" } }, { entity: "sensor.inverter_total_pv_generation", name: "Solar", color: "#d4891c", type: "column", unit: "kWh", statistics: { type: "change" } }] }, legend: !0, grid: !0, time: !0, gradient: !1, glow: !1, column_width: 78, view_layout: { grow: 1, shrink: 1, basis: "0px" } }], responsive: { mobile: { view_layout: { grow: 0, basis: "auto", height: "300px" } } } }, { type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "330px" }, cards: [{ type: "custom:glass-divider", name: "Solar", margin: 0, line: !1, secondary: "{period}", period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 2, ring: { entities: ["sensor.inverter_meter_total_energy_export", "sensor.inverter_total_pv_generation"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", name: "used at home", color: "#d4891c", size: 136, lift: 22 }, items: [{ name: "Made", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Sold back", entity: "sensor.inverter_meter_total_energy_export", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Bought", entity: "sensor.inverter_meter_total_energy_import", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "From battery", entity: "sensor.home_battery_discharged", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }], inline: !0 }], responsive: { mobile: { view_layout: { grow: 0, shrink: 0, basis: "auto" } } } }], responsive: { mobile: { layout: "column", view_layout: { grow: 0, shrink: 0, basis: "auto" } } } }, { type: "custom:glass-panel", layout: "column", gap: 6, padding: "12px 16px", cards: [{ type: "custom:glass-divider", name: "Where it went", secondary: "By room · {period}", margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "bars", sort: !0, top: 3, gap: 6, other: { name: "Always on & other", entity: "sensor.inverter_total_load", statistic: { period: "bar", group: "energy-overview" }, unit: "kWh", precision: 1, secondary: { scale: 0.3, unit: "USD", precision: 2 } }, items: [{ name: "Kitchen", entity: "sensor.home_kitchen_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_kitchen_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Living room", entity: "sensor.home_living_room_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_living_room_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Office", entity: "sensor.home_office_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_office_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Bedroom", entity: "sensor.home_bedroom_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_bedroom_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }] }] }], responsive: { mobile: { height: "auto" } } }], dock: { group: "energy-overview", periods: ["day", "week", "month", "year"] }, background_opacity: 0, card_radius: "concentric" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }, { title: "Mobile", path: "mobile", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "340px", icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, rows: 3, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2", compact: !0 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: {}, min_max: 24, compact: !0 }], min_column_width: 180 }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#devices", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", cards: [{ type: "custom:glass-popup-header", icon: "mdi:devices", cards: [{ type: "custom:glass-tabs", group: "devices", style: "chips", tabs: [{ id: "all", name: "All devices", short_name: "Devices" }, { id: "lights", name: "Lights", icon: "mdi:lightbulb-group-outline" }, { id: "blinds", name: "Blinds", icon: "mdi:blinds-horizontal" }, { id: "cleaning", name: "Cleaning", icon: "mdi:robot-vacuum" }, { id: "appliances", name: "Appliances", icon: "mdi:washing-machine" }, { id: "other", name: "Other", icon: "mdi:devices" }] }, { type: "custom:glass-tabs", group: "devices_room", style: "dropdown" }] }, { type: "custom:glass-panel", glass: "none", padding: "0 6px", gap: 26, cards: [{ type: "custom:glass-panel", glass: "none", title: "Lights", icon: "mdi:lightbulb-group-outline", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "lights" }] }], cards: [{ type: "custom:glass-tile", entity: "light.floor_lamp", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.sofa_lamps", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.reading_lamp", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.bedside_lamps", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.night_light", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.dining", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.kitchen_led", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Counter LED" }, { type: "custom:glass-tile", entity: "light.office_ceiling", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Ceiling" }, { type: "custom:glass-tile", entity: "light.desk_lamp", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.office_led", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }] }, { type: "custom:glass-panel", glass: "none", title: "Blinds", icon: "mdi:blinds-horizontal", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "blinds" }] }], cards: [{ type: "custom:glass-tile", entity: "cover.balcony", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.balcony", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.office", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.office", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.kids_room", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.kids_room", show_title: !1, layout: "vertical" } }] }, { type: "custom:glass-panel", glass: "none", title: "Cleaning", icon: "mdi:robot-vacuum", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "cleaning" }] }], cards: [{ type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Kitchen", battery: "sensor.vacuum_battery", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.vacuum", name: "Vacuum", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, progress_overlay: !0, size: "small", room: "Kitchen" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Living room", battery: "sensor.mop_battery", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness" }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", room_names: { "Living room": "Living room", Hallway: "Hallway" }, progress_overlay: !0, size: "small", room: "Living room" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Garden", battery: "sensor.mower_battery", progress: "sensor.mower_progress", remaining: "sensor.mower_time_left", charging: "binary_sensor.mower_charging", sidebar_cards: [{ type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, satellite: !1, room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "lawn_mower.mower", name: "Mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, progress_overlay: !0, size: "small", room: "Garden" }] }, { type: "custom:glass-panel", glass: "none", title: "Appliances", icon: "mdi:washing-machine", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "appliances" }] }], cards: [{ type: "custom:glass-tile", entity: "media_player.living_room_speaker", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-tile", entity: "media_player.living_room_tv", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.living_room_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", value: "sensor.air_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Living room", room: "Living room", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Tablet", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, icon: "mdi:tablet" }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", value: "sensor.bedroom_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Ceiling fan", icon: "mdi:ceiling-fan", panel: { type: "custom:glass-device-panel", switches: [{ entity: "fan.ceiling_fan", name: "Power", icon: "mdi:power" }], numbers: [{ entity: "fan.ceiling_fan", name: "Speed" }] } }, { type: "custom:glass-tile", entity: "media_player.kitchen_speaker", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.kitchen_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", name: "Linea Mini", show_state: !0, view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-appliance", name: "Dishwasher", show_state: !0, view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.oven", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.oven", name: "Oven", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", pause_entity: "input_boolean.oven_paused", icon: "mdi:stove", progress_overlay: !0, size: "small", room: "Kitchen", program: "Hot air 180°" }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Fridge", icon: "mdi:fridge-outline", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }] }, { type: "custom:glass-tile", entity: "media_player.office_speaker", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.office_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", status: "sensor.mac_mini_health", icon: "mdi:apple", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", status: "switch.gaming_pc", icon: "mdi:desktop-tower", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-tile", entity: "media_player.bathroom_speaker", size: "small", panel_side: "right", label: "Bathroom", room: "Bathroom", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.bathroom_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Bathroom", entity: "sensor.washer_job_state", name: "Washing machine", kind: "washer", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", progress_overlay: !0, size: "small", room: "Bathroom" }] }, { type: "custom:glass-panel", glass: "none", title: "Other", icon: "mdi:devices", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "other" }] }], cards: [{ type: "custom:glass-tile", entity: "number.desk_height", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Desk", icon: "mdi:desk", panel: { type: "custom:glass-blind", entity: "number.desk_height", show_title: !1, layout: "vertical", positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }] } }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.christmas_tree", name: "Power", icon: "mdi:power" }], pills: ["sensor.christmas_tree_power"], charts: [{ entity: "sensor.christmas_tree_power", hours: 12 }] }, value: "sensor.christmas_tree_power", tap_opens: "panel", entity: "switch.christmas_tree", icon: "mdi:pine-tree", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.balcony_heater", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.balcony_heater", icon: "mdi:radiator", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.coffee_grinder", name: "Power", icon: "mdi:power" }], pills: ["sensor.coffee_grinder_power"], charts: [{ entity: "sensor.coffee_grinder_power", hours: 12 }] }, value: "sensor.coffee_grinder_power", tap_opens: "panel", entity: "switch.coffee_grinder", icon: "mdi:coffee-maker-outline", size: "small", room: "Kitchen" }, { type: "custom:glass-tile", entity: "input_boolean.star_projector", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Star projector", icon: "mdi:star-shooting-outline" }, { type: "custom:glass-tile", entity: "input_boolean.kids_radio", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Radio", icon: "mdi:radio" }, { type: "custom:glass-tile", panel_side: "right", label: "Hallway", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.front_door", name: "State", icon: "mdi:lock-outline" }, "sensor.front_door_battery", "binary_sensor.front_door"], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.front_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.front_door" } } }, { name: "Open", icon: "mdi:door-open", action: { action: "perform-action", perform_action: "lock.open", target: { entity_id: "lock.front_door" } } }] }, tap_opens: "panel", entity: "lock.front_door", size: "small", room: "Hallway" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.back_door", name: "State", icon: "mdi:lock-outline" }], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.back_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.back_door" } } }] }, tap_opens: "panel", entity: "lock.back_door", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", entity: "cover.gate", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garage", entity: "cover.garage_door", icon: "mdi:garage", size: "small", room: "Garage" }] }], empty: "No devices here", card_size: { height: "auto" } }], bottom_menu: "hidden" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "340px", scrim: "none", icon: "mdi:bell-outline", name: "Alerts", cards: [{ type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list", categories: [{ id: "security", name: "Security", icon: "mdi:shield-home-outline", link: "#security" }, { id: "devices", name: "Devices", icon: "mdi:devices", link: "#devices" }, { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a", link: "#energy-overview" }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], alert_color: "accent", event_color: "accent" }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }] }, Br = "glass-demo-popups", _i = [
+`, group_by: { func: "sum" }, name: "Export" }] }, year: { series: [{ entity: "sensor.total_energy_buy", unit: "kWh", type: "column", group_by: { func: "diff", start_with_last: !0 }, name: "Export" }], update_interval: "1h" }, height: 170 }], bar: !0 }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", frigate_camera: "garden", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", dropdown: !0, rules: [{ state_not: "Off", icon_color: "orange" }], option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }] }] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#more", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "340px", scrim: "none", icon: "mdi:dots-horizontal-circle-outline", name: "More", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "More", icon: "mdi:dots-horizontal-circle-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Security", icon: "mdi:shield-home", description: "Arm and disarm the alarm – the keypad and what's open", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.hub_security", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarms", icon: "mdi:alarm", description: "Wake-up alarms – their times, days and sound", cards: [{ type: "custom:glass-alarms", view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Alarm ringing", icon: "mdi:alarm-bell", description: "An alarm over the whole dashboard – snooze it or slide to stop", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Ring an alarm", image: "glass:demo/alarm-morning.jpg", status: "info", info: [{ text: "Kids' room – snooze it or slide to stop" }], tap_action: { action: "perform-action", perform_action: "input_boolean.turn_on", target: { entity_id: "input_boolean.glass_alarm_1_ringing" } }, entities: [{ entity: "input_boolean.glass_alarm_1_ringing", icon: "mdi:alarm-bell", name: "Ring" }], view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Screensaver player", icon: "mdi:monitor-screenshot", description: "The media player as the whole screen – a kiosk's screensaver", cards: [{ type: "custom:glass-room-card", layout: "compact", name: "Open the screensaver", image: "https://yt3.googleusercontent.com/93wEzW_3yAmPTCz4Ifov5EMT27W1_u1VRL0BpPtx14nAaDn1Cc_0xOZF6S0tJlXVymXLUy_mQZXPfLme5g=w544-h544-l90-rj", status: "info", info: [{ text: "What plays, big – a touch for the buttons" }], tap_action: { action: "navigate", navigation_path: "#screensaver" }, view_layout: { height: "auto" } }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, collapsible: !0, title: "Calendar", icon: "mdi:calendar-month", description: "The family's month and week – tap a day to add an event", cards: [{ type: "custom:glass-calendar-view", height: "600px", close: !1, days_off: ["calendar.holidays"], calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], view_layout: { height: "auto" } }] }] }], header: !1 }] }] }] }, Ir = { title: "Glass demo – rooms", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "row", align: "center", glass: "home", padding: "10px 18px", cards: [{ type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] }, tap_action: { action: "navigate", navigation_path: "#security" } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" }, tap_action: { action: "navigate", navigation_path: "#security" } }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }], tap_action: { action: "navigate", navigation_path: "#energy-overview" } }], size: 42, gap: 5, wrap: !1, pack: !0, styles: { chip_padding: "0 12px 0 10px" }, align: "start", view_layout: { grow: 1, basis: "0px" }, responsive: { mobile: { size: 34 } } }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, visible_on: ["tablet", "desktop"], size: 30, view_layout: { grow: 0, shrink: 0 } }], responsive: { mobile: { padding: "6px 14px" } } }, { type: "custom:glass-panel", layout: "grid", columns: 3, glass: "none", tile_glass: "home", column_widths: "2.8 1 1 1 1", row_heights: "220px 234px 150px 230px auto", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { row_span: 2 }, modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, layout: "stepper", number_glass: "liquid-gl", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.living_room_speaker", entities: ["media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 4 }, follow_playing: !1, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-appliance", entity: "media_player.living_room_speaker", name: "Speaker", size: "large", image: "glass:demo/device-sonos-era-100-white.webp", color: "#7c8cf0", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "speaker", button: "play_pause", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.air_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px" } } } }, { type: "custom:glass-tile", entity: "light.floor_lamp", name: "Floor lamp", icon: "mdi:floor-lamp-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-tile", entity: "light.sofa_lamps", name: "Sofa lamps", icon: "mdi:lamps-outline", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1 } } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "living" }], view_layout: { span: 2 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }, popup_link: "#security" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Thermostat", layout: "dial", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_glass: "liquid-gl", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-light", name: "Bedside lamps", icon: "mdi:lamp", lights: [{ entity: "light.bedside_lamps", name: "Left and right", temperatures: !0 }], fill_height: !0, styles: { "--glass-light-button-size": "64px" }, visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 5 } } } }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", tap_opens: "panel", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, name: "Tablet", size: "large", image: "glass:demo/device-nest-hub-max-store.webp", color: "#7c8cf0", button: "play_pause", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 2 } } } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#5fb3a6", value: "sensor.bedroom_purifier_airflow", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 2 }, show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 3 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px", order: 4 } } } }, { type: "custom:glass-tile", entity: "light.reading_lamp", name: "Reading lamp", icon: "mdi:desk-lamp", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 6 } } } }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", name: "Ceiling fan", icon: "mdi:ceiling-fan", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7 } } } }, { type: "custom:glass-tile", entity: "light.night_light", name: "Night light", icon: "mdi:weather-night", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 8 } } } }, { type: "custom:glass-blind", entity: "cover.balcony", layout: "vertical", name: "Blinds", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { row_span: 2 }, responsive: { mobile: { view_layout: { span: 1, row_span: 2, order: 9 } } } }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", tap_opens: "panel", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, name: "TV", size: "large", image: "https://images.unsplash.com/photo-1721742602789-03cdd4fe42bd?w=1100&q=80&auto=format", image_position: "30% 55%", image_mode: "cover", visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: {}, show_state: !0, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 10 } } } }, { type: "custom:glass-alarms", next_place: "head", tap_opens_panel: !0, only_players: ["media_player.bedroom_speaker", "media_player.bedroom_display"], visibility: [{ condition: "select", group: "room", id: "bedroom" }], view_layout: { span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 11 } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", name: "Thermostat", layout: "stepper", visibility: [{ condition: "select", group: "room", id: "kitchen" }], compact: !1, show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.office_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 4 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 2 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.kitchen", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.dining", name: "Dining" }, { entity: "light.kitchen_led", name: "Counter LED" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], layout: "bars", view_layout: {}, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 6 } } } }, { type: "custom:glass-appliance", entity: "vacuum.vacuum", name: "Vacuum", size: "large", show_state: !0, color: "#7c8cf0", icon: "mdi:robot-vacuum", tap_opens: "panel", panel: { type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }] }, panel_title: "Vacuum", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "glass:demo/device-roborock-saros10.webp", tile_color: "always", battery: "sensor.vacuum_battery", view: "tile", kind: "vacuum", progress: "sensor.vacuum_mission_progress", button: "sidebar", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 3 } } } }, { type: "custom:glass-appliance", name: "Linea Mini", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, size: "large", show_state: !0, color: "#5fb3a6", image: "glass:demo/device-la-marzocco-linea-mini.webp", effect: "steam", view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 4 } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px", order: 5 } } } }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", name: "Fridge", icon: "mdi:fridge-outline", color: "#5fb3a6", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 9 } } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", frigate_camera: "frontdoor", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [] }], show_live: !0, show_events: !1, show_timeline: !1, show_switcher: !1, show_controls: !1, show_detections: !1, show_severity: !1, show_fullscreen: !1, zoom: !1, fit: "cover", aspect_ratio: "9/4", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 11 } } }, popup_link: "#security" }, { type: "custom:glass-timer", entities: [{ entity: "timer.kitchen", name: "Kitchen" }, { entity: "timer.eggs", name: "Eggs" }], presets: [3, 5, 10, 15], visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: {}, responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 10 } } } }, { type: "custom:glass-tile", entity: "switch.oven", name: "Oven", size: "large", show_state: !0, color: "#7c8cf0", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", program: "Hot air 180°", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745402932-4c93d9e76d98?w=1100&q=80&auto=format", image_mode: "cover", image_position: "50% 50%", pause_entity: "input_boolean.oven_paused", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 8 } } } }, { type: "custom:glass-appliance", name: "Dishwasher", size: "large", show_state: !0, color: "#5fb3a6", visibility: [{ condition: "select", group: "room", id: "kitchen" }], view_layout: { span: 2 }, image: "https://images.unsplash.com/photo-1769745241584-be9b8227e126?w=1100&q=80&auto=format", image_mode: "cover", image_position: "52% 50%", view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7 } } } }, { type: "custom:glass-panel", layout: "grid", glass: "none", tile_glass: "home", columns: 4, column_widths: "2.8 2.3 1.1 0.66", row_heights: "220 234 150", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Thermostat", layout: "stepper", show_toggle: !1, view_layout: {}, number_glass: "liquid-gl", fonts: { number: { weight: "800" } }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 1 }, layout: "stepper", number_size: 64, number_x: 16, number_y: -14 } } }, { type: "custom:glass-media", entity: "media_player.office_speaker", entities: ["media_player.living_room_speaker", "media_player.kitchen_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player", art_background: !1, controls_glass: "flat", accent_color: "#1c1c1e", volume_bar: "vertical", follow_playing: !1, view_layout: { span: 3 }, speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }], speaker_panel: "sidebar", responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 2 }, layout: "tile", accent_color: "accent", play_color: "accent" } } }, { type: "custom:glass-light", name: "Lights", drawers: "panel", lights: [{ entity: "light.office_ceiling", name: "Ceiling" }, { entity: "light.desk_lamp", name: "Desk lamp" }, { entity: "light.office_led", name: "LED strip" }], layout: "bars", view_layout: {}, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 5 } } } }, { type: "custom:glass-panel", layout: "grid", columns: 1, rows: 2, glass: "none", tile_glass: "home", gap: 14, cards: [{ type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", size: "large", status: "sensor.mac_mini_health", icon: "mdi:apple", color: "#7c8cf0", view_layout: {}, tile_color: "always", image: "glass:demo/device-mac-mini.webp", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", responsive: { mobile: { view_layout: { row_span: 1, height: "230px" }, image_scale: 1.05 } } }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", size: "large", status: "switch.gaming_pc", icon: "mdi:desktop-tower", color: "#5fb3a6", view_layout: {}, image: "glass:demo/device-lian-li-q58-white.webp", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", tile_color: "always", effect: "edge", image_scale: 1.25, view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], responsive: { mobile: { view_layout: { row_span: 1, height: "230px" }, image_scale: 1.05 } } }], view_layout: { row_span: 2 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 3 }, column_widths: "1 1", row_heights: "", rows: 1 } } }, { type: "custom:glass-blind", entity: "cover.office", name: "Blinds", view_layout: { row_span: 2 }, layout: "vertical", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 6, height: "300px" } } } }, { type: "custom:glass-blind", entity: "number.desk_height", name: "Desk", view_layout: { row_span: 2 }, positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }], layout: "vertical", responsive: { mobile: { view_layout: { span: 1, row_span: 1, order: 7, height: "300px" } } } }, { type: "custom:glass-air-quality", entity: "sensor.office_co2", name: "Air", layout: "bar", view_layout: {}, pollutants: ["sensor.office_voc", "sensor.office_humidity"], responsive: { mobile: { view_layout: { span: 2, row_span: 1, order: 4 } } } }], visibility: [{ condition: "select", group: "room", id: "office" }], view_layout: { span: 5, row_span: 3 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1 }, column_widths: "1 1", row_heights: "" } } }], pages: !0, pages_off: ["bedroom"], gap: 14, pages_fill: !0, responsive: { mobile: { column_widths: "1 1", row_heights: "" } } }], gap: 14 }], overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }], responsive: { mobile: { side: "bottom", compact: !0, labels: !0 } } }, { type: "custom:glass-dock", group: "room", indicator: "light", labels: !0, show_icons: !1, styles: { "--g-icon-shadow": "none" }, items: [{ icon: "mdi:sofa-outline", name: "Living room", id: "living" }, { icon: "mdi:bed-outline", name: "Bedroom", id: "bedroom" }, { icon: "mdi:stove", name: "Kitchen", id: "kitchen" }, { icon: "mdi:desk", name: "Office", id: "office" }], responsive: { mobile: { side: "top", scroll: !0, compact: !0, show_icons: !0, labels: !1, stretch: !0 } } }], responsive: { mobile: { padding: "12px 14px 16px" } }, padding: "12px 24px 8px", time_tint: !1 }] }, { title: "Number", path: "number", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 1, glass: "none", tile_glass: "home", column_widths: "1", row_heights: "760px", cards: [{ type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Air conditioner", layout: "dial", modes: ["cool", "heat", "fan_only"], fonts: { number: { weight: "800" } }, view_layout: {} }], gap: 14 }], gap: 14 }], time_tint: !1 }] }, { title: "Climate", path: "climate", type: "panel", cards: [{ type: "custom:glass-dashboard", preset: "single", fill_height: !1, demo: !0, look: "apple-home", appearance: "sun", wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" }, accent: "teal", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "tablet", nav: !1 }, overlay: [{ type: "custom:glass-alarm-ring", display: "popup", popup: "#alarm" }, { type: "custom:glass-dock", side: "left", items: [{ icon: "mdi:home-variant-outline", name: "Home", home: !0 }, { icon: "mdi:lightning-bolt-outline", name: "Energy", link: "#energy-overview" }, { icon: "mdi:bell-outline", name: "Alerts", link: "#alerts", badge: "sensor.glass_notifications" }, { icon: "mdi:devices", name: "Devices", link: "#devices", break: !0 }, { icon: "mdi:home-thermometer-outline", name: "Climate", link: "#heating" }, { icon: "mdi:cctv", name: "Security", link: "#security" }] }], responsive: { mobile: { padding: "12px 14px 16px", overlay_source: { dashboard: "glass-demo-rooms-popups", view: "mobile", nav: !1 } } }, padding: "12px 24px 8px", main: [{ type: "custom:glass-panel", layout: "column", glass: "frosted", tile_glass: "home", padding: 12, styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))", "--glass-frosted-saturate": "100%" }, dark: { styles: { "--glass-frosted-panel": "linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))", "--glass-frosted-saturate": "100%" } }, gap: 14, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 4, glass: "none", tile_glass: "home", row_heights: "300px", gap: 14, cards: [{ type: "custom:glass-thermostat", entity: "climate.heat_pump_heating", name: "Whole house", layout: "room", device_name: "Heat pump", device_kind: "heat_pump", link_name: "Heat pump settings", divider: "fade" }, { type: "custom:glass-thermostat", entity: "climate.living_room_ac", name: "Living room", layout: "room", device_name: "Air conditioner", link_name: "Air conditioner settings", device_kind: "aircon" }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", name: "Bedroom", layout: "room", device_name: "Radiator", divider: "fade", link_name: "Radiator settings", link_action: { action: "more-info" } }, { type: "custom:glass-thermostat", entity: "climate.office_radiator", name: "Office", layout: "room", device_name: "Radiator", humidity_entity: "sensor.office_humidity", divider: "groove" }] }] }], time_tint: !1 }] }] }, qr = { title: "Glass demo – rooms – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "1280px", auto_close: 60, icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", pages: [{ name: "Rooms", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-appliance", entity: "climate.heat_pump_heating", kind: "heat_pump", name: "Heat pump", size: "large", show_state: !0, color: "#7c8cf0", view: "tile", button: "sidebar", image: "glass:demo/device-viessmann-vitocal-200-s.webp", image_scale: 0.95, view_layout: { span: 6 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-appliance", entity: "climate.living_room_ac", kind: "aircon", name: "Air conditioner", size: "large", show_state: !0, color: "#5fb3a6", view: "tile", button: "sidebar", view_layout: { span: 6 }, image: "glass:demo/device-midea-elite-indoor.webp", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", temperature_entity: "sensor.radiator_current_temperature_2", name: "Toilet", icon: "mdi:toilet", hours: 24, layout: "room", view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }], columns: 20, scroll: !1, row_heights: ["1fr", "1fr"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }] }, { name: "Schedule", hash: "#schedule", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-schedule", view_layout: { span: 20 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "640px" }, orientation: "vertical", visible_days: 5, peek_day: 35 } } }], row_heights: ["1fr"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }], auto_close: 0 }, { name: "Air", hash: "#air", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" }, responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 20, scroll: !1, gap: 14, padding: 0, view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"], view_layout: { span: 8, row_span: 2 }, layout: "radial", name: "Outside air", responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "260px" } } } }, { type: "custom:glass-graph", hours: 24, entities: [{ entity: "sensor.living_room_pm2_5" }, { entity: "sensor.office_co2", name: "CO₂" }, { entity: "sensor.office_humidity" }, { entity: "sensor.office_voc", name: "VOC" }], view_layout: { span: 12 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "220px" } } } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Bedroom purifier", size: "large", image: "glass:demo/device-purifier.webp", color: "#7c8cf0", value: "sensor.bedroom_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Living room purifier", size: "large", image: "glass:demo/device-dyson-big-quiet.webp", color: "#5fb3a6", value: "sensor.living_room_pm2_5", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], view_layout: { span: 6 }, value_scale: "air", responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-clock-weather", weather: "weather.home", variant: "tile", icon_style: "realistic", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "116px" } } }, sidebar_opens: "tap", sidebar: { title: "Weather", own: !1, width: 420, cards: [{ type: "custom:glass-tabs", group: "weather_side", default: "forecast", tabs: [{ id: "forecast", name: "Forecast", icon: "mdi:weather-partly-cloudy" }, { id: "radar", name: "Radar", icon: "mdi:radar" }] }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 5, hourly_forecast: 5, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, dividers: !0, tap_action: { action: "none" }, temperature_entity: "sensor.heat_pump_outside_temperature", visibility: [{ condition: "select", group: "weather_side", id: "forecast" }], icon_style: "realistic", divider_style: "fade" }, { type: "custom:glass-radar", zoom: 7, frames: 7, height: 560, style: "rain", styles: ["rain", "clouds"], forecast: 3, visibility: [{ condition: "select", group: "weather_side", id: "radar" }] }] } }, { type: "custom:glass-thermostat", entity: "sensor.office_co2", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "sensor.office_humidity", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 1, row_span: 1, height: "210px" } } } }, { type: "custom:glass-thermostat", entity: "sensor.office_voc", layout: "room", view_layout: { span: 5 }, responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: "210px" } } } }], row_heights: ["minmax(220px, 220fr)", "minmax(234px, 234fr)", "minmax(150px, 150fr)"], responsive: { mobile: { column_widths: "1 1", row_heights: "", view_layout: { grow: 0, basis: "auto" } } } }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#devices", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", cards: [{ type: "custom:glass-popup-header", icon: "mdi:devices", cards: [{ type: "custom:glass-tabs", group: "devices", style: "chips", tabs: [{ id: "all", name: "All devices", short_name: "Devices" }, { id: "lights", name: "Lights", icon: "mdi:lightbulb-group-outline" }, { id: "blinds", name: "Blinds", icon: "mdi:blinds-horizontal" }, { id: "cleaning", name: "Cleaning", icon: "mdi:robot-vacuum" }, { id: "appliances", name: "Appliances", icon: "mdi:washing-machine" }, { id: "other", name: "Other", icon: "mdi:devices" }], responsive: { mobile: { style: "dropdown", stretch: !0 } } }, { type: "custom:glass-tabs", group: "devices_room", style: "dropdown", responsive: { mobile: { stretch: !0 } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", glass: "none", padding: "0 6px", gap: 26, cards: [{ type: "custom:glass-panel", glass: "none", title: "Lights", icon: "mdi:lightbulb-group-outline", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "lights" }] }], cards: [{ type: "custom:glass-tile", entity: "light.floor_lamp", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.sofa_lamps", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.reading_lamp", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.bedside_lamps", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.night_light", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.dining", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.kitchen_led", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Counter LED" }, { type: "custom:glass-tile", entity: "light.office_ceiling", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Ceiling" }, { type: "custom:glass-tile", entity: "light.desk_lamp", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.office_led", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Blinds", icon: "mdi:blinds-horizontal", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "blinds" }] }], cards: [{ type: "custom:glass-tile", entity: "cover.balcony", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.balcony", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.office", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.office", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.kids_room", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.kids_room", show_title: !1, layout: "vertical" } }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Cleaning", icon: "mdi:robot-vacuum", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "cleaning" }] }], cards: [{ type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Kitchen", battery: "sensor.vacuum_battery", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.vacuum", name: "Vacuum", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, progress_overlay: !0, size: "small", room: "Kitchen" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Living room", battery: "sensor.mop_battery", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness" }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", room_names: { "Living room": "Living room", Hallway: "Hallway" }, progress_overlay: !0, size: "small", room: "Living room" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Garden", battery: "sensor.mower_battery", progress: "sensor.mower_progress", remaining: "sensor.mower_time_left", charging: "binary_sensor.mower_charging", sidebar_cards: [{ type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, satellite: !1, room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "lawn_mower.mower", name: "Mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, progress_overlay: !0, size: "small", room: "Garden" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Appliances", icon: "mdi:washing-machine", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "appliances" }] }], cards: [{ type: "custom:glass-tile", entity: "media_player.living_room_speaker", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-tile", entity: "media_player.living_room_tv", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.living_room_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", value: "sensor.air_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Living room", room: "Living room", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Tablet", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, icon: "mdi:tablet" }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", value: "sensor.bedroom_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Ceiling fan", icon: "mdi:ceiling-fan", panel: { type: "custom:glass-device-panel", switches: [{ entity: "fan.ceiling_fan", name: "Power", icon: "mdi:power" }], numbers: [{ entity: "fan.ceiling_fan", name: "Speed" }] } }, { type: "custom:glass-tile", entity: "media_player.kitchen_speaker", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.kitchen_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", name: "Linea Mini", show_state: !0, view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-appliance", name: "Dishwasher", show_state: !0, view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.oven", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.oven", name: "Oven", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", pause_entity: "input_boolean.oven_paused", icon: "mdi:stove", progress_overlay: !0, size: "small", room: "Kitchen", program: "Hot air 180°" }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Fridge", icon: "mdi:fridge-outline", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }] }, { type: "custom:glass-tile", entity: "media_player.office_speaker", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.office_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", status: "sensor.mac_mini_health", icon: "mdi:apple", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", status: "switch.gaming_pc", icon: "mdi:desktop-tower", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-tile", entity: "media_player.bathroom_speaker", size: "small", panel_side: "right", label: "Bathroom", room: "Bathroom", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.bathroom_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Bathroom", entity: "sensor.washer_job_state", name: "Washing machine", kind: "washer", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", progress_overlay: !0, size: "small", room: "Bathroom" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }, { type: "custom:glass-panel", glass: "none", title: "Other", icon: "mdi:devices", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "other" }] }], cards: [{ type: "custom:glass-tile", entity: "number.desk_height", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Desk", icon: "mdi:desk", panel: { type: "custom:glass-blind", entity: "number.desk_height", show_title: !1, layout: "vertical", positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }] } }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.christmas_tree", name: "Power", icon: "mdi:power" }], pills: ["sensor.christmas_tree_power"], charts: [{ entity: "sensor.christmas_tree_power", hours: 12 }] }, value: "sensor.christmas_tree_power", tap_opens: "panel", entity: "switch.christmas_tree", icon: "mdi:pine-tree", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.balcony_heater", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.balcony_heater", icon: "mdi:radiator", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.coffee_grinder", name: "Power", icon: "mdi:power" }], pills: ["sensor.coffee_grinder_power"], charts: [{ entity: "sensor.coffee_grinder_power", hours: 12 }] }, value: "sensor.coffee_grinder_power", tap_opens: "panel", entity: "switch.coffee_grinder", icon: "mdi:coffee-maker-outline", size: "small", room: "Kitchen" }, { type: "custom:glass-tile", entity: "input_boolean.star_projector", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Star projector", icon: "mdi:star-shooting-outline" }, { type: "custom:glass-tile", entity: "input_boolean.kids_radio", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Radio", icon: "mdi:radio" }, { type: "custom:glass-tile", panel_side: "right", label: "Hallway", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.front_door", name: "State", icon: "mdi:lock-outline" }, "sensor.front_door_battery", "binary_sensor.front_door"], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.front_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.front_door" } } }, { name: "Open", icon: "mdi:door-open", action: { action: "perform-action", perform_action: "lock.open", target: { entity_id: "lock.front_door" } } }] }, tap_opens: "panel", entity: "lock.front_door", size: "small", room: "Hallway" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.back_door", name: "State", icon: "mdi:lock-outline" }], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.back_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.back_door" } } }] }, tap_opens: "panel", entity: "lock.back_door", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", entity: "cover.gate", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garage", entity: "cover.garage_door", icon: "mdi:garage", size: "small", room: "Garage" }], responsive: { mobile: { layout: "row", scroll: !0, item_width: 150, scroll_bleed: 19 } } }], empty: "No devices here", card_size: { height: "auto" } }], bottom_menu: "hidden", responsive: { mobile: { background_opacity: 0, card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "1080px", auto_close: 120, icon: "mdi:bell-outline", name: "Alerts", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Alerts", icon: "mdi:bell-outline", responsive: { mobile: { cards: [{ type: "custom:glass-tabs", group: "alerts-filter", style: "dropdown" }], icon_place: "apart" } } }, { type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list", badge_style: "dot", filter_group: "alerts-filter", responsive: { mobile: { filters: !1 } }, categories: [{ id: "security", name: "Security", icon: "mdi:shield-home-outline", link: "#security" }, { id: "devices", name: "Devices", icon: "mdi:devices", link: "#devices" }, { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a", link: "#energy-overview" }] }], height: "100%", responsive: { mobile: { height: "auto" } } }], header: !1, background_opacity: 0, background_blur: 90, fit: "dashboard", card_radius: "concentric", responsive: { mobile: { card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "1280px", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], keypad_popup: "#alarm-keypad", align: "end", responsive: { mobile: { align: "stretch" } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-panel", height: "100%", glass: "none", padding: 0, cards: [{ type: "custom:glass-camera", layout: "side", list_glass: "home", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], height: "100%", player_glass: "liquid-gl", badge_glass: "liquid-gl", show_timeline: !0, timeline_glass: "home", controls_glass: "home", alert_color: "accent", event_color: "accent", severity_position: "bottom", show_today: !1, responsive: { mobile: { layout: "stacked", glass: "home" } }, glass: "none" }] }], header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", menu_buttons: [{ name: "Entrance", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }], bottom_menu: "buttons", card_radius: "concentric", responsive: { mobile: { background_opacity: 0, card_radius: 30 } } }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_front", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.front_door", name: "Entrance" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security_garden", auto_close: 60, icon: "mdi:cctv", name: "Security", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-camera", cameras: [{ camera: "camera.garden", name: "Garden" }], height: "100%", show_events: !1, show_switcher: !1, show_timeline: !1 }], header: !1, background_opacity: 0, background_blur: 90, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy-overview", fit: "dashboard", background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightning-bolt-outline", name: "Energy", scrim: "none", header: !1, cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:lightning-bolt-outline", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", group: "energy-overview", periods: ["day", "week", "month", "year"], now_label: "Now", parts: ["nav"], accent: !0, center: !0, label_now: !0, responsive: { mobile: { nav_ends: !0 } } }], responsive: { mobile: { icon_place: "apart" } } }, { type: "custom:glass-status-bar", layout: "tiles", columns: 4, sidebar_opens: "tap", sidebar: { id: "energy-flow", title: "Energy flow", icon: "mdi:transit-connection-variant", cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.inverter_pv_power", house_consumption: "sensor.inverter_house_consumption", grid_power: "sensor.home_grid_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)", arc_battery_charge_color: "#32D74B", arc_battery_discharge_color: "#32D74B" }, battery_power: "sensor.home_battery_power" }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.home_grid_import_power", name: "Grid", color: "#0084FF", children: ["sensor.inverter_house_consumption"] }, { entity_id: "sensor.inverter_pv_power", name: "Sun", color: "#febc2e", children: ["sensor.inverter_house_consumption", "sensor.home_grid_export_power", "sensor.home_battery_charge_power"] }, { entity_id: "sensor.home_battery_discharge_power", name: "Battery", color: "#32D74B", children: ["sensor.inverter_house_consumption"] }] }, { entities: [{ entity_id: "sensor.inverter_house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.inverter_load_l1", "sensor.inverter_load_l2", "sensor.inverter_load_l3"] }, { entity_id: "sensor.home_grid_export_power", name: "Export", color: "#0084FF" }, { entity_id: "sensor.home_battery_charge_power", name: "Charging", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.inverter_load_l1", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l2", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.inverter_load_l3", name: "Phase 3", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); } .card { margin-bottom: -10px !important; }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Today", entity: "sensor.inverter_total_load", statistic: { period: "day" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "day" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.inverter_total_load", statistic: { period: "month" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "month" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }, { name: "Year", entity: "sensor.inverter_total_load", statistic: { period: "year" }, unit: "kWh", precision: 1, secondary: { entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "year" }, scale: 0.3, unit: "USD", precision: 2, text: "{value} {unit} bought" }, tap_action: { action: "none" } }], graph: { entity: "sensor.inverter_house_consumption", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], glass: "dark-liquid" }, items: [{ name: "Using now", icon: "mdi:lightning-bolt", color: "var(--glass-accent)", entity: "sensor.inverter_house_consumption", format: "power", secondary: { entity: "sensor.inverter_pv_power", format: "power", text: "Solar {value} {unit}" } }, { name: "Used", icon: "mdi:home-lightning-bolt-outline", color: "#5863d6", entity: "sensor.inverter_total_load", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_meter_total_energy_import", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", text: "{value} {unit} without the grid" } }, { name: "Made", icon: "mdi:solar-power-variant-outline", color: "#d4891c", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, secondary: { entities: ["sensor.inverter_total_pv_generation", "sensor.inverter_total_load"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "ratio", text: "{value} {unit} of what the home used" } }, { name: "Bought", icon: "mdi:cash", color: "#d4644a", entity: "sensor.inverter_meter_total_energy_import", statistic: { period: "bar", group: "energy-overview" }, unit: "USD", precision: 2, secondary: { entity: "sensor.inverter_meter_total_energy_export", statistic: { period: "bar", group: "energy-overview" }, scale: 0.08, unit: "USD", precision: 2, text: "Sold for {value} {unit}" }, scale: 0.3 }], responsive: { mobile: { columns: 2 } } }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 14, padding: 0, align: "stretch", view_layout: { grow: 1, shrink: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-divider", name: "Used and made", secondary: { day: "Each hour · {period} · kWh", week: "Each day · {period} · kWh", month: "Each day · {period} · kWh", year: "Each month · {period} · kWh" }, margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-chart", period: !0, group: "energy-overview", height: "fill", card: { type: "custom:apexcharts-card", series: [{ entity: "sensor.inverter_total_load", name: "Used", color: "var(--glass-accent)", type: "column", unit: "kWh", statistics: { type: "change" } }, { entity: "sensor.inverter_total_pv_generation", name: "Solar", color: "#d4891c", type: "column", unit: "kWh", statistics: { type: "change" } }] }, legend: !0, grid: !0, time: !0, gradient: !1, glow: !1, column_width: 78, view_layout: { grow: 1, shrink: 1, basis: "0px" } }], responsive: { mobile: { view_layout: { grow: 0, basis: "auto", height: "300px" } } } }, { type: "custom:glass-panel", layout: "column", gap: 8, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "330px" }, cards: [{ type: "custom:glass-divider", name: "Solar", margin: 0, line: !1, secondary: "{period}", period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 2, ring: { entities: ["sensor.inverter_meter_total_energy_export", "sensor.inverter_total_pv_generation"], statistic: { period: "bar", group: "energy-overview" }, aggregate: "rest", name: "used at home", color: "#d4891c", size: 136, lift: 22 }, items: [{ name: "Made", entity: "sensor.inverter_total_pv_generation", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Sold back", entity: "sensor.inverter_meter_total_energy_export", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "Bought", entity: "sensor.inverter_meter_total_energy_import", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }, { name: "From battery", entity: "sensor.home_battery_discharged", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" } }], inline: !0 }], responsive: { mobile: { view_layout: { grow: 0, shrink: 0, basis: "auto" } } } }], responsive: { mobile: { layout: "column", view_layout: { grow: 0, shrink: 0, basis: "auto" } } } }, { type: "custom:glass-panel", layout: "column", gap: 6, padding: "12px 16px", cards: [{ type: "custom:glass-divider", name: "Where it went", secondary: "By room · {period}", margin: 0, line: !1, period: { group: "energy-overview" } }, { type: "custom:glass-status-bar", layout: "bars", sort: !0, top: 3, gap: 6, other: { name: "Always on & other", entity: "sensor.inverter_total_load", statistic: { period: "bar", group: "energy-overview" }, unit: "kWh", precision: 1, secondary: { scale: 0.3, unit: "USD", precision: 2 } }, items: [{ name: "Kitchen", entity: "sensor.home_kitchen_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_kitchen_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Living room", entity: "sensor.home_living_room_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_living_room_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Office", entity: "sensor.home_office_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_office_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }, { name: "Bedroom", entity: "sensor.home_bedroom_energy", color: "var(--glass-accent)", unit: "kWh", precision: 1, statistic: { period: "bar", group: "energy-overview" }, tap_action: { action: "none" }, secondary: { entity: "sensor.home_bedroom_energy", statistic: { period: "bar", group: "energy-overview" }, scale: 0.3, unit: "USD", precision: 2 } }] }] }], responsive: { mobile: { height: "auto" } } }], dock: { group: "energy-overview", periods: ["day", "week", "month", "year"] }, background_opacity: 0, card_radius: "concentric" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }, { title: "Mobile", path: "mobile", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", width: "340px", icon: "mdi:home-thermometer-outline", name: "Climate", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Climate", icon: "mdi:home-thermometer-outline", view_layout: { height: "auto" } }, { type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 1, rows: 3, gap: 16, padding: 0, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4", compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24, compact: !0 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2", compact: !0 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: {}, min_max: 24, compact: !0 }], min_column_width: 180 }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#devices", width: "1280px", auto_close: 60, icon: "mdi:devices", name: "Devices", scrim: "none", header: !1, background_opacity: 60, background_blur: 90, fit: "dashboard", cards: [{ type: "custom:glass-popup-header", icon: "mdi:devices", cards: [{ type: "custom:glass-tabs", group: "devices", style: "chips", tabs: [{ id: "all", name: "All devices", short_name: "Devices" }, { id: "lights", name: "Lights", icon: "mdi:lightbulb-group-outline" }, { id: "blinds", name: "Blinds", icon: "mdi:blinds-horizontal" }, { id: "cleaning", name: "Cleaning", icon: "mdi:robot-vacuum" }, { id: "appliances", name: "Appliances", icon: "mdi:washing-machine" }, { id: "other", name: "Other", icon: "mdi:devices" }] }, { type: "custom:glass-tabs", group: "devices_room", style: "dropdown" }] }, { type: "custom:glass-panel", glass: "none", padding: "0 6px", gap: 26, cards: [{ type: "custom:glass-panel", glass: "none", title: "Lights", icon: "mdi:lightbulb-group-outline", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "lights" }] }], cards: [{ type: "custom:glass-tile", entity: "light.floor_lamp", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.sofa_lamps", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.reading_lamp", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.bedside_lamps", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.night_light", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.dining", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.kitchen_led", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Counter LED" }, { type: "custom:glass-tile", entity: "light.office_ceiling", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Ceiling" }, { type: "custom:glass-tile", entity: "light.desk_lamp", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }, { type: "custom:glass-tile", entity: "light.office_led", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel" }] }, { type: "custom:glass-panel", glass: "none", title: "Blinds", icon: "mdi:blinds-horizontal", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "blinds" }] }], cards: [{ type: "custom:glass-tile", entity: "cover.balcony", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.balcony", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.office", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.office", show_title: !1, layout: "vertical" } }, { type: "custom:glass-tile", entity: "cover.kids_room", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", panel: { type: "custom:glass-blind", entity: "cover.kids_room", show_title: !1, layout: "vertical" } }] }, { type: "custom:glass-panel", glass: "none", title: "Cleaning", icon: "mdi:robot-vacuum", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "cleaning" }] }], cards: [{ type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Kitchen", battery: "sensor.vacuum_battery", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.vacuum", name: "Vacuum", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, progress_overlay: !0, size: "small", room: "Kitchen" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Living room", battery: "sensor.mop_battery", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", sidebar_cards: [{ type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness" }], view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", room_names: { "Living room": "Living room", Hallway: "Hallway" }, progress_overlay: !0, size: "small", room: "Living room" }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Garden", battery: "sensor.mower_battery", progress: "sensor.mower_progress", remaining: "sensor.mower_time_left", charging: "binary_sensor.mower_charging", sidebar_cards: [{ type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, satellite: !1, room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, view_layout: { height: "380px" } }], panel_order: ["cards", "pills", "selects", "buttons"], entity: "lawn_mower.mower", name: "Mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, progress_overlay: !0, size: "small", room: "Garden" }] }, { type: "custom:glass-panel", glass: "none", title: "Appliances", icon: "mdi:washing-machine", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "appliances" }] }], cards: [{ type: "custom:glass-tile", entity: "media_player.living_room_speaker", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.living_room_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-tile", entity: "media_player.living_room_tv", size: "small", panel_side: "right", label: "Living room", room: "Living room", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.living_room_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.air_purifier", name: "Air purifier", value: "sensor.air_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.air_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.air_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.air_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Living room", room: "Living room", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "media_player.bedroom_display", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Tablet", panel: { type: "custom:glass-media", entity: "media_player.bedroom_display", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] }, icon: "mdi:tablet" }, { type: "custom:glass-tile", entity: "media_player.bedroom_tv", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "TV", panel: { type: "custom:glass-media", entity: "media_player.bedroom_tv", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "fan.bedroom_purifier", name: "Air purifier", value: "sensor.bedroom_purifier_airflow", show_state: !0, view: "tile", kind: "purifier", button: "sidebar", sidebar: "lists", switches: [{ entity: "fan.bedroom_purifier", name: "Power", icon: "mdi:power" }], pills: [{ name: "Air quality", icon: "mdi:air-filter" }, { name: "Filter", icon: "mdi:air-filter" }], numbers: [{ entity: "fan.bedroom_purifier", name: "Speed", icon: "mdi:fan" }], selects: [{ entity: "fan.bedroom_purifier", name: "Mode", icon: "mdi:tune-variant" }], size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", icon: "mdi:weather-windy" }, { type: "custom:glass-tile", entity: "fan.ceiling_fan", size: "small", panel_side: "right", label: "Bedroom", room: "Bedroom", tap_opens: "panel", name: "Ceiling fan", icon: "mdi:ceiling-fan", panel: { type: "custom:glass-device-panel", switches: [{ entity: "fan.ceiling_fan", name: "Power", icon: "mdi:power" }], numbers: [{ entity: "fan.ceiling_fan", name: "Speed" }] } }, { type: "custom:glass-tile", entity: "media_player.kitchen_speaker", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.kitchen_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", name: "Linea Mini", show_state: !0, view: "tile", entity: "switch.linea_mini", kind: "coffee", button: "sidebar", sidebar: "lists", switches: [{ entity: "switch.linea_mini", name: "Power", icon: "mdi:power" }, { entity: "switch.linea_mini_steam_boiler", name: "Steam boiler", icon: "mdi:kettle-steam-outline" }], pills: [{ entity: "sensor.linea_mini_coffee_boiler_ready_time", name: "Ready at", icon: "mdi:clock-check-outline" }, { entity: "sensor.linea_mini_shot_timer", name: "Last shot", icon: "mdi:timer-outline" }, { entity: "binary_sensor.linea_mini_water_tank_empty", name: "Water tank", icon: "mdi:cup-water" }, { entity: "sensor.linea_mini_last_cleaning_time", name: "Cleaned", icon: "mdi:broom" }, { entity: "sensor.linea_mini_total_coffees_made", name: "Coffees", icon: "mdi:coffee" }, { entity: "sensor.linea_mini_total_flushes_made", name: "Flushes", icon: "mdi:water-sync" }], numbers: [{ entity: "number.linea_mini_coffee_target_temperature", name: "Coffee temperature", icon: "mdi:thermometer" }], selects: [{ entity: "select.linea_mini_steam_level", name: "Steam", icon: "mdi:weather-windy" }, { entity: "select.linea_mini_prebrew_infusion_mode", name: "Prebrew", icon: "mdi:water-outline" }], buttons: [{ entity: "button.linea_mini_start_backflush", name: "Backflush", icon: "mdi:water-sync" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-appliance", name: "Dishwasher", show_state: !0, view: "tile", entity: "sensor.dishwasher_operation_state", kind: "dishwasher", button: "sidebar", sidebar: "lists", programs: [{ name: "Programs", icon: "mdi:format-list-checks", home_connect: "sensor.dishwasher_operation_state" }], size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.oven", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.oven", name: "Oven", progress: "sensor.oven_progress", remaining: "sensor.oven_remaining", pause_entity: "input_boolean.oven_paused", icon: "mdi:stove", progress_overlay: !0, size: "small", room: "Kitchen", program: "Hot air 180°" }, { type: "custom:glass-tile", entity: "binary_sensor.fridge_door", size: "small", panel_side: "right", label: "Kitchen", room: "Kitchen", tap_opens: "panel", name: "Fridge", icon: "mdi:fridge-outline", stats: [{ entity: "sensor.fridge_temperature", name: "", icon: "mdi:fridge-bottom" }, { entity: "sensor.freezer_temperature", name: "", icon: "mdi:snowflake" }] }, { type: "custom:glass-tile", entity: "media_player.office_speaker", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.office_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", entity: "binary_sensor.mac_mini", name: "Mac mini", status: "sensor.mac_mini_health", icon: "mdi:apple", status_icon: "mdi:server", value: "sensor.mac_mini_cpu", view: "tile", kind: "computer", pills: [{ entity: "sensor.mac_mini_uptime", name: "Uptime", icon: "mdi:clock-outline" }, { entity: "sensor.mac_mini_temperature", name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.mac_mini", name: "Network", icon: "mdi:lan" }, { entity: "sensor.mac_mini_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.mac_mini_upload", name: "Upload", icon: "mdi:arrow-up" }], charts: [{ entity: "sensor.mac_mini_cpu", name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { entity: "sensor.mac_mini_memory", name: "Memory", icon: "mdi:memory", hours: 24 }], meters: [{ entity: "sensor.mac_mini_disk", name: "Disk", icon: "mdi:harddisk", max: 100 }], button: "sidebar", sidebar: "lists", size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-appliance", entity: "switch.gaming_pc", name: "PC", status: "switch.gaming_pc", icon: "mdi:desktop-tower", status_icon: "mdi:desktop-tower", value: "sensor.gaming_pc_power", view: "tile", kind: "computer", pills: [{ name: "Uptime", icon: "mdi:clock-outline" }, { name: "Temperature", icon: "mdi:thermometer" }, { entity: "binary_sensor.gaming_pc", name: "Network", icon: "mdi:lan" }, { entity: "sensor.gaming_pc_download", name: "Download", icon: "mdi:arrow-down" }, { entity: "sensor.gaming_pc_upload", name: "Upload", icon: "mdi:arrow-up" }, { entity: "sensor.gaming_pc_energy_today", name: "Today", icon: "mdi:lightning-bolt" }, { entity: "sensor.gaming_pc_last_on", name: "Last on", icon: "mdi:history" }], charts: [{ name: "CPU", icon: "mdi:cpu-64-bit", hours: 24 }, { name: "Memory", icon: "mdi:memory", hours: 24 }, { entity: "sensor.gaming_pc_power", name: "Power draw", icon: "mdi:flash" }], button: "sidebar", sidebar: "lists", meters: [{ name: "Disk", icon: "mdi:harddisk", max: 100 }], size: "small", panel_side: "right", label: "Office", room: "Office" }, { type: "custom:glass-tile", entity: "media_player.bathroom_speaker", size: "small", panel_side: "right", label: "Bathroom", room: "Bathroom", tap_opens: "panel", name: "Speaker", panel: { type: "custom:glass-media", entity: "media_player.bathroom_speaker", library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", art_background: !1, controls_glass: "flat", speaker_images: [{ entity: "media_player.kitchen_speaker", image: "glass:demo/device-sonos-era-100-white.webp" }, { entity: "media_player.living_room_speaker", image: "glass:demo/device-sonos-arc-ultra-era-300-set.webp" }, { entity: "media_player.bathroom_speaker", image: "glass:demo/device-sonos-roam.webp" }, { entity: "media_player.office_speaker", image: "glass:demo/device-google-nest-mini.webp" }, { entity: "media_player.bedroom_display", image: "glass:demo/device-nest-hub-max-store.webp" }] } }, { type: "custom:glass-appliance", view: "tile", panel_side: "right", label: "Bathroom", entity: "sensor.washer_job_state", name: "Washing machine", kind: "washer", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", progress_overlay: !0, size: "small", room: "Bathroom" }] }, { type: "custom:glass-panel", glass: "none", title: "Other", icon: "mdi:devices", count: !0, layout: "grid", min_column_width: 168, row_height: 150, gap: 14, room_group: "devices_room", visibility: [{ condition: "or", conditions: [{ condition: "select", group: "devices", id: "all" }, { condition: "select", group: "devices", id: "other" }] }], cards: [{ type: "custom:glass-tile", entity: "number.desk_height", size: "small", panel_side: "right", label: "Office", room: "Office", tap_opens: "panel", name: "Desk", icon: "mdi:desk", panel: { type: "custom:glass-blind", entity: "number.desk_height", show_title: !1, layout: "vertical", positions: [{ name: "Sitting", value: 72, icon: "mdi:chair-rolling" }, { name: "Standing", value: 112, icon: "mdi:human-handsup" }] } }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.christmas_tree", name: "Power", icon: "mdi:power" }], pills: ["sensor.christmas_tree_power"], charts: [{ entity: "sensor.christmas_tree_power", hours: 12 }] }, value: "sensor.christmas_tree_power", tap_opens: "panel", entity: "switch.christmas_tree", icon: "mdi:pine-tree", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Living room", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.balcony_heater", name: "Power", icon: "mdi:power" }] }, tap_opens: "panel", entity: "switch.balcony_heater", icon: "mdi:radiator", size: "small", room: "Living room" }, { type: "custom:glass-tile", panel_side: "right", label: "Kitchen", panel: { type: "custom:glass-device-panel", switches: [{ entity: "switch.coffee_grinder", name: "Power", icon: "mdi:power" }], pills: ["sensor.coffee_grinder_power"], charts: [{ entity: "sensor.coffee_grinder_power", hours: 12 }] }, value: "sensor.coffee_grinder_power", tap_opens: "panel", entity: "switch.coffee_grinder", icon: "mdi:coffee-maker-outline", size: "small", room: "Kitchen" }, { type: "custom:glass-tile", entity: "input_boolean.star_projector", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Star projector", icon: "mdi:star-shooting-outline" }, { type: "custom:glass-tile", entity: "input_boolean.kids_radio", size: "small", panel_side: "right", label: "Kids' room", room: "Kids' room", tap_opens: "panel", name: "Radio", icon: "mdi:radio" }, { type: "custom:glass-tile", panel_side: "right", label: "Hallway", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.front_door", name: "State", icon: "mdi:lock-outline" }, "sensor.front_door_battery", "binary_sensor.front_door"], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.front_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.front_door" } } }, { name: "Open", icon: "mdi:door-open", action: { action: "perform-action", perform_action: "lock.open", target: { entity_id: "lock.front_door" } } }] }, tap_opens: "panel", entity: "lock.front_door", size: "small", room: "Hallway" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", panel: { type: "custom:glass-device-panel", order: ["pills", "buttons"], pills: [{ entity: "lock.back_door", name: "State", icon: "mdi:lock-outline" }], buttons: [{ name: "Lock", icon: "mdi:lock-outline", action: { action: "perform-action", perform_action: "lock.lock", target: { entity_id: "lock.back_door" } } }, { name: "Unlock", icon: "mdi:lock-open-variant-outline", action: { action: "perform-action", perform_action: "lock.unlock", target: { entity_id: "lock.back_door" } } }] }, tap_opens: "panel", entity: "lock.back_door", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garden", entity: "cover.gate", size: "small", room: "Garden" }, { type: "custom:glass-tile", panel_side: "right", label: "Garage", entity: "cover.garage_door", icon: "mdi:garage", size: "small", room: "Garage" }] }], empty: "No devices here", card_size: { height: "auto" } }], bottom_menu: "hidden" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alerts", width: "340px", scrim: "none", icon: "mdi:bell-outline", name: "Alerts", cards: [{ type: "custom:glass-panel", padding: 0, glass: "none", cards: [{ type: "custom:glass-notifications", entity: "sensor.glass_notifications", place: "list", categories: [{ id: "security", name: "Security", icon: "mdi:shield-home-outline", link: "#security" }, { id: "devices", name: "Devices", icon: "mdi:devices", link: "#devices" }, { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a", link: "#energy-overview" }] }] }] }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#security", width: "340px", scrim: "none", icon: "mdi:cctv", name: "Security", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 14, padding: 0, cards: [{ type: "custom:glass-popup-header", name: "Security", icon: "mdi:cctv", view_layout: { height: "auto" } }, { type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "header", modes: ["home", "away", "night"], align: "stretch" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", justify: "start", gap: 10, padding: 12, view_layout: { height: "auto" }, cards: [{ type: "custom:glass-popup-header", close: !1, view_layout: { height: "auto" }, buttons: [{ name: "Entrance", icon: "mdi:door", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_2" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_1" }] } }, active: { entity: "input_boolean.switch_security_camera_1", state: "on" } }, { name: "Garden", icon: "mdi:tree-outline", tap_action: { action: "perform-action", perform_action: "script.multi_tap_action", data: { actions: [{ service: "input_boolean.turn_off", entity_id: "input_boolean.switch_security_camera_1" }, { service: "input_boolean.turn_on", entity_id: "input_boolean.switch_security_camera_2" }] } }, active: { entity: "input_boolean.switch_security_camera_2", state: "on" } }] }, { type: "custom:glass-camera", layout: "stacked", list_glass: "dark-liquid", cameras: [{ camera: "camera.front_door", name: "Entrance", icon: "mdi:door", active: { entity: "input_boolean.switch_security_camera_1", state: "on" }, items: [{ entity: "switch.front_door_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.front_door_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "frontdoor" }, { camera: "camera.garden", name: "Garden", icon: "mdi:tree-outline", active: { entity: "input_boolean.switch_security_camera_2", state: "on" }, items: [{ entity: "switch.garden_light", name: "Light", icon: "mdi:lightbulb-outline", text: "Off", rules: [{ state: "on", text: "On", icon_color: "accent" }] }, { entity: "select.garden_nightvision", name: "Night vision", icon: "mdi:weather-night", rules: [{ state_not: "Off", icon_color: "accent" }], dropdown: !0, option_names: { Off: "Off", "B&W Night Vision": "Black and white", "Color Night Vision": "Colour" } }], frigate_camera: "garden" }], alert_color: "accent", event_color: "accent" }] }] }], header: !1, background_opacity: 0, background_blur: 50, fit: "dashboard" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm-keypad", name: "Code", icon: "mdi:dialpad", header: !1, cards: [{ type: "custom:glass-security", entity: "alarm_control_panel.home_alarm", layout: "keypad", glass: "home", height: "100%" }], background_opacity: 0, background_blur: 60, fit: "screen" }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#alarm", name: "Alarm ringing", icon: "mdi:alarm-bell", header: !1, close_outside: !1, cards: [{ type: "custom:glass-alarm-ring", display: "card", height: "100%" }], background_opacity: 0, background_blur: 90, fit: "screen" }] }] }] }, Hr = "glass-demo-popups", wi = [
   "Camera – the live picture and Frigate's recordings, zoom and swipe: in the Security pop-up",
   "Alarms – your alarm clocks with their days, speakers and sound: in the new More pop-up",
   "Alarm ringing – Snooze and slide to stop over the whole dashboard, by day and at night: ring one from the More pop-up",
@@ -9350,9 +9353,9 @@ function Ie(i, e, t) {
   return i.callWS({ type: "lovelace/config/save", url_path: e, config: t });
 }
 const X = {
-  classic: { kind: "classic", ...No.classic, title: "Glass demo", dash: Dr, popups: Er, version: Mo.classic },
-  rooms: { kind: "rooms", ...No.rooms, title: "Glass demo – rooms", dash: zr, popups: Rr, version: Mo.rooms }
-}, Mr = X.classic.url;
+  classic: { kind: "classic", ...Io.classic, title: "Glass demo", dash: Nr, popups: Wr, version: Wo.classic },
+  rooms: { kind: "rooms", ...Io.rooms, title: "Glass demo – rooms", dash: Ir, popups: qr, version: Wo.rooms }
+}, jr = X.classic.url;
 X.classic.latest;
 X.classic.version;
 function ye(i) {
@@ -9362,15 +9365,15 @@ const ze = (i) => {
   const e = ye(i);
   return e ? i === e.latest ? `${e.title} – newest` : e.title : i;
 };
-function Dt(i, e, t) {
-  return i === e ? t : Array.isArray(i) ? i.map((o) => Dt(o, e, t)) : i && typeof i == "object" ? Object.fromEntries(Object.entries(i).map(([o, a]) => [o, Dt(a, e, t)])) : i;
+function Bt(i, e, t) {
+  return i === e ? t : Array.isArray(i) ? i.map((o) => Bt(o, e, t)) : i && typeof i == "object" ? Object.fromEntries(Object.entries(i).map(([o, a]) => [o, Bt(a, e, t)])) : i;
 }
-const gi = (i, e) => ({ ...i, glass_demo: { v: e.version, k: e.kind, sum: Ao(i), news: _i.length } });
+const vi = (i, e) => ({ ...i, glass_demo: { v: e.version, k: e.kind, sum: Oo(i), news: wi.length } });
 async function Se(i) {
   return i.callWS({ type: "lovelace/dashboards/list" });
 }
 async function ht(i, e, t, o = ze(t), a = !0) {
-  const s = await Se(i), n = Pe(t), r = { ...Dt(structuredClone(e.dash), Br, n), title: o }, d = { ...structuredClone(e.popups), title: `${o} – pop-ups` };
+  const s = await Se(i), n = Pe(t), r = { ...Bt(structuredClone(e.dash), Hr, n), title: o }, d = { ...structuredClone(e.popups), title: `${o} – pop-ups` };
   for (const [l, p, m] of [
     [n, d, !1],
     [t, r, !0]
@@ -9378,74 +9381,74 @@ async function ht(i, e, t, o = ze(t), a = !0) {
     if (s.some((h) => h.url_path === l)) {
       const h = await xe(i, l).catch(() => {
       });
-      h?.views?.length && await kt(l, h);
+      h?.views?.length && await $t(l, h);
     } else
       await i.callWS({ type: "lovelace/dashboards/create", url_path: l, title: m ? o : `${o} – pop-ups`, icon: m ? e.kind === "rooms" ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline" : "mdi:window-restore", show_in_sidebar: m && a, require_admin: !1, mode: "storage" });
-    await Ie(i, l, gi(p, e));
+    await Ie(i, l, vi(p, e));
   }
 }
-async function Et(i, e = "classic", t = !0) {
+async function Mt(i, e = "classic", t = !0) {
   const o = X[e], a = await Se(i);
   if (a.some((s) => s.url_path === o.url)) {
     const s = Pe(o.url);
-    return a.some((n) => n.url_path === s) || (await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, s, gi({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
+    return a.some((n) => n.url_path === s) || (await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, s, vi({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
   }
   return await ht(i, o, o.url, o.title, t), o.url;
 }
-const bi = "glass-rooms-demo";
-async function Eo(i) {
-  return (await i.callWS({ type: "frontend/get_user_data", key: bi }).catch(() => {
+const ki = "glass-rooms-demo";
+async function Ro(i) {
+  return (await i.callWS({ type: "frontend/get_user_data", key: ki }).catch(() => {
   }))?.value ?? {};
 }
-async function zo(i, e) {
-  await i.callWS({ type: "frontend/set_user_data", key: bi, value: { ...await Eo(i), ...e } }).catch(() => {
+async function Bo(i, e) {
+  await i.callWS({ type: "frontend/set_user_data", key: ki, value: { ...await Ro(i), ...e } }).catch(() => {
   });
 }
-async function Nr(i, e = "rooms") {
-  const t = X[e === "rooms" ? "classic" : "rooms"], o = (await Se(i)).some((s) => s.url_path === t.url), a = await Et(i, e);
-  return o || await Et(i, t.kind, !1), await zo(i, { added: !0 }), { url: a, also: o ? void 0 : t };
+async function Fr(i, e = "rooms") {
+  const t = X[e === "rooms" ? "classic" : "rooms"], o = (await Se(i)).some((s) => s.url_path === t.url), a = await Mt(i, e);
+  return o || await Mt(i, t.kind, !1), await Bo(i, { added: !0 }), { url: a, also: o ? void 0 : t };
 }
-async function Wr(i) {
+async function Ur(i) {
   const e = await Se(i);
-  if (!e.some((o) => o.url_path === X.classic.url) || (await Eo(i)).added) return !1;
+  if (!e.some((o) => o.url_path === X.classic.url) || (await Ro(i)).added) return !1;
   const t = e.some((o) => o.url_path === X.rooms.url);
-  return t || await Et(i, "rooms", !1), await zo(i, { added: !0 }), !t;
+  return t || await Mt(i, "rooms", !1), await Bo(i, { added: !0 }), !t;
 }
-async function Ir(i) {
-  return (await Se(i)).some((t) => t.url_path === X.classic.url || t.url_path === X.rooms.url) ? !1 : (await Eo(i)).later !== X.rooms.version;
+async function Gr(i) {
+  return (await Se(i)).some((t) => t.url_path === X.classic.url || t.url_path === X.rooms.url) ? !1 : (await Ro(i)).later !== X.rooms.version;
 }
-const qr = (i) => zo(i, { later: X.rooms.version });
-async function Hr(i, e) {
+const Kr = (i) => Bo(i, { later: X.rooms.version });
+async function Vr(i, e) {
   const t = (await Se(i)).find((o) => o.url_path === e);
   t && await i.callWS({ type: "lovelace/dashboards/update", dashboard_id: t.id, show_in_sidebar: !0 });
 }
-async function jr(i, e) {
+async function Yr(i, e) {
   const t = ye(e);
   if (!t) return;
-  const o = await us(i, t.kind, e);
-  return o && { url: e, outdated: o.outdated, changed: o.changed, news: _i.slice(o.news) };
+  const o = await fs(i, t.kind, e);
+  return o && { url: e, outdated: o.outdated, changed: o.changed, news: wi.slice(o.news) };
 }
-async function Fr(i, e) {
+async function Jr(i, e) {
   const t = await Se(i).catch(() => []), o = { updated: [], outdated: [] };
   for (const a of Object.values(X)) {
     const s = t.some((n) => n.url_path === a.latest);
     for (const n of [a.url, a.latest]) {
       if (!t.some((d) => d.url_path === n)) continue;
-      const r = await jr(i, n).catch(() => {
+      const r = await Yr(i, n).catch(() => {
       });
       r?.outdated && (r.changed ? (n !== a.url || !s) && o.outdated.push(r) : n !== e && (await ht(i, a, n), o.updated.push(n)));
     }
   }
   return o;
 }
-async function Ur(i, e = Mr) {
+async function Xr(i, e = jr) {
   const t = ye(e) ?? X.classic;
   return await ht(i, t, t.latest), t.latest;
 }
-async function Gr(i, e) {
+async function Zr(i, e) {
   return await ht(i, ye(e) ?? X.classic, e), e;
 }
-async function Kr(i, e) {
+async function Qr(i, e) {
   const t = ye(e) ?? X.classic, o = await Se(i);
   let a = 1;
   for (; o.some((p) => p.url_path === `${t.url}-mine-${a}`); ) a++;
@@ -9454,16 +9457,16 @@ async function Kr(i, e) {
     const { glass_demo: m, ...h } = p;
     return h;
   };
-  return d?.views?.length && (await i.callWS({ type: "lovelace/dashboards/create", url_path: Pe(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, Pe(s), { ...l(d), title: `${n} – pop-ups` })), await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ie(i, s, { ...Dt(l(r), Pe(e), Pe(s)), title: n }), await ht(i, t, e), { url: s, title: n };
+  return d?.views?.length && (await i.callWS({ type: "lovelace/dashboards/create", url_path: Pe(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, Pe(s), { ...l(d), title: `${n} – pop-ups` })), await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ie(i, s, { ...Bt(l(r), Pe(e), Pe(s)), title: n }), await ht(i, t, e), { url: s, title: n };
 }
-async function Vr(i, e) {
+async function el(i, e) {
   const t = await Se(i);
   for (const o of [e, Pe(e)]) {
     const a = t.find((s) => s.url_path === o);
     a && await i.callWS({ type: "lovelace/dashboards/delete", dashboard_id: a.id });
   }
 }
-function bt(i) {
+function ft(i) {
   const e = [], t = (o, a, s) => {
     if (!(!o || typeof o != "object")) {
       if (o.type === "custom:glass-dashboard") {
@@ -9478,45 +9481,45 @@ function bt(i) {
     (o.cards ?? []).forEach((n, r) => t(n, ["views", a, "cards", r], s)), (o.sections ?? []).forEach((n, r) => (n.cards ?? []).forEach((d, l) => t(d, ["views", a, "sections", r, "cards", l], s)));
   }), e;
 }
-function xa(i, e, t) {
+function Sa(i, e, t) {
   const o = structuredClone(i);
   let a = o;
   for (const s of e.slice(0, -1)) a = a[s] ??= {};
   return a[e[e.length - 1]] = t, o;
 }
-const Yr = 5;
-function Ro() {
+const tl = 5;
+function Mo() {
   return new Promise((i, e) => {
     const t = indexedDB.open("glass-studio", 1);
     t.onupgradeneeded = () => t.result.createObjectStore("backups", { keyPath: "id", autoIncrement: !0 }).createIndex("url", "url"), t.onsuccess = () => i(t.result), t.onerror = () => e(t.error);
   });
 }
-const Jr = (i, e) => i.over === void 0 ? void 0 : i.over === Ao(e);
-async function yi(i) {
-  const e = await Ro();
+const ol = (i, e) => i.over === void 0 ? void 0 : i.over === Oo(e);
+async function xi(i) {
+  const e = await Mo();
   return new Promise((t, o) => {
     const a = e.transaction("backups").objectStore("backups").index("url").getAll(i ?? "");
     a.onsuccess = () => t(a.result.sort((s, n) => n.time - s.time)), a.onerror = () => o(a.error);
   });
 }
-async function kt(i, e, t) {
+async function $t(i, e, t) {
   try {
-    const o = await yi(i), s = (await Ro()).transaction("backups", "readwrite").objectStore("backups");
-    s.add({ url: i ?? "", time: Date.now(), config: e, ...t ? { over: Ao(t) } : {} });
-    for (const n of o.slice(Yr - 1)) s.delete(n.id);
+    const o = await xi(i), s = (await Mo()).transaction("backups", "readwrite").objectStore("backups");
+    s.add({ url: i ?? "", time: Date.now(), config: e, ...t ? { over: Oo(t) } : {} });
+    for (const n of o.slice(tl - 1)) s.delete(n.id);
   } catch (o) {
     console.warn("glass-studio: backup", o);
   }
 }
-async function Xr(i) {
+async function al(i) {
   try {
-    return (await yi(i))[0];
+    return (await xi(i))[0];
   } catch {
     return;
   }
 }
-async function Zr(i) {
-  (await Ro()).transaction("backups", "readwrite").objectStore("backups").delete(i);
+async function il(i) {
+  (await Mo()).transaction("backups", "readwrite").objectStore("backups").delete(i);
 }
 const lt = "glass-home", Ze = [
   { name: "Living room", re: /living|lounge|obyv|wohn/i, icon: "mdi:sofa", image: "photo-1631679706909-1844bbd07221", position: "center 92%" },
@@ -9538,8 +9541,8 @@ const lt = "glass-home", Ze = [
   { name: "Garage", re: /garage|gar[aá][zž]/i, icon: "mdi:garage" },
   // i18n-ok
   { name: "Garden", re: /garden|yard|terrace|zahrad|terasa|garten|terrasse/i, icon: "mdi:flower-outline" }
-], Qr = (i) => `https://images.unsplash.com/${i}?w=1100&q=80&auto=format&fit=crop`, fi = ["unavailable", "unknown"];
-function el(i) {
+], sl = (i) => `https://images.unsplash.com/${i}?w=1100&q=80&auto=format&fit=crop`, $i = ["unavailable", "unknown"];
+function nl(i) {
   const e = /* @__PURE__ */ new Map();
   for (const t of Object.values(i.entities ?? {})) {
     if (t.hidden || t.entity_category || !i.states[t.entity_id]) continue;
@@ -9549,8 +9552,8 @@ function el(i) {
   return e;
 }
 const he = (i) => i.split(".")[0], Ye = (i, e) => i.states[e]?.attributes.device_class;
-function wi(i, e, t) {
-  const o = t.filter((m) => he(m) === "light"), a = t.filter((m) => he(m) === "cover" && Ye(i, m) !== "garage" && Ye(i, m) !== "gate"), s = t.filter((m) => he(m) === "climate"), n = t.filter((m) => he(m) === "media_player" && !i.states[m].attributes.entity_id), r = t.find((m) => he(m) === "sensor" && Ye(i, m) === "temperature" && !fi.includes(i.states[m].state)) ?? s.find((m) => i.states[m].attributes.current_temperature !== void 0);
+function Si(i, e, t) {
+  const o = t.filter((m) => he(m) === "light"), a = t.filter((m) => he(m) === "cover" && Ye(i, m) !== "garage" && Ye(i, m) !== "gate"), s = t.filter((m) => he(m) === "climate"), n = t.filter((m) => he(m) === "media_player" && !i.states[m].attributes.entity_id), r = t.find((m) => he(m) === "sensor" && Ye(i, m) === "temperature" && !$i.includes(i.states[m].state)) ?? s.find((m) => i.states[m].attributes.current_temperature !== void 0);
   if (!o.length && !a.length && !s.length && !n.length && !r) return;
   const d = [
     // a light group first: the button then counts its members
@@ -9558,7 +9561,7 @@ function wi(i, e, t) {
     ...a.slice(0, 1).map((m) => ({ entity: m, icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" } })),
     ...s.slice(0, 1).map((m) => ({ entity: m, icon: "mdi:radiator", active_states: ["heat", "cool", "heat_cool", "auto"] })),
     ...n.slice(0, 1).map((m) => ({ entity: m, icon: Ye(i, m) === "tv" ? "mdi:television" : "mdi:speaker", active: { state_not: ["off", "standby", "idle", "unavailable", "unknown"] } }))
-  ], l = Ze.find((m) => m.re.test(e.name) || se(m.name) === e.name), p = e.picture || (l?.image ? Qr(l.image) : void 0);
+  ], l = Ze.find((m) => m.re.test(e.name) || se(m.name) === e.name), p = e.picture || (l?.image ? sl(l.image) : void 0);
   return {
     type: "custom:glass-room-card",
     name: e.name,
@@ -9572,10 +9575,10 @@ function wi(i, e, t) {
     ...o.length ? { image_entities: o.slice(0, 2) } : {}
   };
 }
-function tl(i) {
+function rl(i) {
   const e = Object.keys(i.states).filter((r) => {
     const d = i.entities?.[r];
-    if (d?.hidden || d?.entity_category || fi.includes(i.states[r].state)) return !1;
+    if (d?.hidden || d?.entity_category || $i.includes(i.states[r].state)) return !1;
     const l = he(r);
     return l === "light" || l === "climate" || l === "media_player" || l === "cover" && !["garage", "gate"].includes(Ye(i, r) ?? "") || l === "sensor" && Ye(i, r) === "temperature";
   }), t = (r) => `${r.split(".")[1].replace(/_/g, " ")} ${i.states[r].attributes.friendly_name ?? ""}`, o = /* @__PURE__ */ new Map(), a = [];
@@ -9589,9 +9592,9 @@ function tl(i) {
       const p = s[l % s.length];
       o.set(p, [...o.get(p) ?? [], d]);
     });
-  return Ze.filter((r) => o.has(r)).map((r) => wi(i, { name: se(r.name) }, o.get(r))).filter((r) => !!r);
+  return Ze.filter((r) => o.has(r)).map((r) => Si(i, { name: se(r.name) }, o.get(r))).filter((r) => !!r);
 }
-function ol(i) {
+function ll(i) {
   return {
     type: "custom:glass-popup",
     hash: "#weather",
@@ -9642,11 +9645,11 @@ function ol(i) {
     ]
   };
 }
-function al(i) {
-  const e = Object.keys(i.states), t = e.find((b) => he(b) === "weather"), o = e.filter((b) => he(b) === "person").map((b) => ({ entity: b })), a = e.filter((b) => he(b) === "calendar").slice(0, 4).map((b) => ({ entity: b })), s = el(i);
-  let n = Object.values(i.areas ?? {}).map((b) => wi(i, b, s.get(b.area_id) ?? [])).filter((b) => !!b);
-  n.length || (n = tl(i));
-  const r = n.findIndex((b) => Ze[0].re.test(b.name) || b.name === se(Ze[0].name)), d = r >= 0 ? r : n.reduce((b, k, w) => k.entities.length > (n[b]?.entities.length ?? -1) ? w : b, -1), l = n.map((b, k) => k === d && n.length > 2 ? { ...b, view_layout: { span: 2 } } : b), p = [
+function cl(i) {
+  const e = Object.keys(i.states), t = e.find((y) => he(y) === "weather"), o = e.filter((y) => he(y) === "person").map((y) => ({ entity: y })), a = e.filter((y) => he(y) === "calendar").slice(0, 4).map((y) => ({ entity: y })), s = nl(i);
+  let n = Object.values(i.areas ?? {}).map((y) => Si(i, y, s.get(y.area_id) ?? [])).filter((y) => !!y);
+  n.length || (n = rl(i));
+  const r = n.findIndex((y) => Ze[0].re.test(y.name) || y.name === se(Ze[0].name)), d = r >= 0 ? r : n.reduce((y, k, w) => k.entities.length > (n[y]?.entities.length ?? -1) ? w : y, -1), l = n.map((y, k) => k === d && n.length > 2 ? { ...y, view_layout: { span: 2 } } : y), p = [
     {
       type: "custom:glass-panel",
       layout: "row",
@@ -9692,7 +9695,7 @@ function al(i) {
       t ? { type: "custom:glass-clock-weather", variant: "compact", weather: t, glass: "none", view_layout: { grow: 1 }, tap_action: { action: "navigate", navigation_path: "#weather" } } : { type: "custom:glass-date-header", align: "start", view_layout: { grow: 1 } },
       ...o.length ? [{ type: "custom:glass-people", people: o, size: 34, gap: 6, view_layout: { shrink: 0 } }] : []
     ]
-  }, h = t ? [ol(t)] : [], u = h.length ? [{ type: "custom:glass-dock", items: [{ icon: "mdi:weather-partly-cloudy", link: "#weather" }], indicator: "dot", bare: !0, fade: !0 }] : [], y = { type: "markdown", content: se("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
+  }, h = t ? [ll(t)] : [], u = h.length ? [{ type: "custom:glass-dock", items: [{ icon: "mdi:weather-partly-cloudy", link: "#weather" }], indicator: "dot", bare: !0, fade: !0 }] : [], b = { type: "markdown", content: se("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
   return {
     title: "Glass",
     views: [
@@ -9713,7 +9716,7 @@ function al(i) {
                 gap: 14,
                 padding: 20,
                 cards: [
-                  n.length ? { type: "custom:glass-panel", layout: "grid", columns: 3, gap: 14, padding: 0, glass: "none", view_layout: { grow: 1, basis: "0" }, responsive: { mobile: { columns: 2, gap: 8 } }, cards: l } : y
+                  n.length ? { type: "custom:glass-panel", layout: "grid", columns: 3, gap: 14, padding: 0, glass: "none", view_layout: { grow: 1, basis: "0" }, responsive: { mobile: { columns: 2, gap: 8 } }, cards: l } : b
                 ]
               }
             ],
@@ -9732,7 +9735,7 @@ function al(i) {
                     cards: [
                       m,
                       { type: "custom:glass-divider", name: se("Rooms"), line: !1 },
-                      n.length ? { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: n } : y
+                      n.length ? { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: n } : b
                     ]
                   }
                 ],
@@ -9743,7 +9746,7 @@ function al(i) {
             appearance: "sun",
             time_tint: !1,
             look: "apple-home",
-            ...structuredClone(Ma),
+            ...structuredClone(qa),
             liquid: { rim_width: 1.25 },
             styles: {
               room_button_size: "46px",
@@ -9763,16 +9766,16 @@ function al(i) {
     ]
   };
 }
-async function il(i) {
+async function dl(i) {
   if ((await i.callWS({ type: "lovelace/dashboards/list" })).some((o) => o.url_path === lt)) return lt;
-  const t = al(i);
+  const t = cl(i);
   return await i.callWS({ type: "lovelace/dashboards/create", url_path: lt, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ie(i, lt, t), lt;
 }
-const Ge = (i) => !!i && typeof i == "object" && !Array.isArray(i), Qe = (i) => JSON.stringify(i, (e, t) => Ge(t) ? Object.fromEntries(Object.entries(t).sort(([o], [a]) => o < a ? -1 : 1)) : t) ?? "", oe = (i, e) => i === e || Qe(i) === Qe(e), sl = (i) => {
+const Ge = (i) => !!i && typeof i == "object" && !Array.isArray(i), Qe = (i) => JSON.stringify(i, (e, t) => Ge(t) ? Object.fromEntries(Object.entries(t).sort(([o], [a]) => o < a ? -1 : 1)) : t) ?? "", oe = (i, e) => i === e || Qe(i) === Qe(e), pl = (i) => {
   const e = ["hash", "path", "id"].filter((t) => typeof i[t] == "string" && i[t]);
   return ["type", ...e.length ? e : ["entity", "name", "title"]].map((t) => `${t}=${Qe(i[t])}`).join();
 };
-function $a(i, e) {
+function Aa(i, e) {
   const t = Array.from({ length: i.length + 1 }, () => new Array(e.length + 1).fill(0));
   for (let a = i.length - 1; a >= 0; a--) for (let s = e.length - 1; s >= 0; s--) t[a][s] = i[a] === e[s] ? t[a + 1][s + 1] + 1 : Math.max(t[a + 1][s], t[a][s + 1]);
   const o = /* @__PURE__ */ new Map();
@@ -9780,54 +9783,59 @@ function $a(i, e) {
     i[a] === e[s] ? o.set(a++, s++) : t[a + 1][s] >= t[a][s + 1] ? a++ : s++;
   return o;
 }
-function Jt(i, e, t) {
-  const o = [], a = (h, u) => (o.includes(h) || o.push(h), u), s = (h, u, y, b) => {
-    if (oe(u, y) || oe(y, h)) return u;
-    if (oe(u, h)) return y;
-    if (Ge(h) && Ge(u) && Ge(y)) {
-      if (h.type !== u.type || h.type !== y.type) return a(b, u);
-      const k = typeof u.type == "string" || Array.isArray(u.cards) ? u : b, w = {};
-      for (const C of /* @__PURE__ */ new Set([...Object.keys(u), ...Object.keys(y)])) {
-        const x = s(h[C], u[C], y[C], k);
+function Zt(i, e, t) {
+  const o = [], a = (h, u) => (o.includes(h) || o.push(h), u), s = (h, u, b, y) => {
+    if (oe(u, b) || oe(b, h)) return u;
+    if (oe(u, h)) return b;
+    if (Ge(h) && Ge(u) && Ge(b)) {
+      if (h.type !== u.type || h.type !== b.type) return a(y, u);
+      const k = typeof u.type == "string" || Array.isArray(u.cards) ? u : y, w = {};
+      for (const C of /* @__PURE__ */ new Set([...Object.keys(u), ...Object.keys(b)])) {
+        const x = s(h[C], u[C], b[C], k);
         x !== void 0 && (w[C] = x);
       }
       return w;
     }
-    return Array.isArray(h) && Array.isArray(u) && Array.isArray(y) && [...h, ...u, ...y].every(Ge) ? n(h, u, y, b) : a(b, u);
-  }, n = (h, u, y, b) => {
-    const k = h.map(Qe), w = $a(k, u.map(Qe)), C = $a(k, y.map(Qe)), x = [];
-    let [z, B, L] = [0, 0, 0];
-    for (let T = 0; T <= h.length; T++) {
-      const D = T === h.length;
-      if (!D && !(w.has(T) && C.has(T))) continue;
-      const A = D ? u.length : w.get(T), P = D ? y.length : C.get(T);
-      x.push(...r(h.slice(z, T), u.slice(B, A), y.slice(L, P), b)), D || x.push(u[A]), [z, B, L] = [T + 1, A + 1, P + 1];
+    return Array.isArray(h) && Array.isArray(u) && Array.isArray(b) && [...h, ...u, ...b].every(Ge) ? n(h, u, b, y) : a(y, u);
+  }, n = (h, u, b, y) => {
+    const k = h.map(Qe), w = Aa(k, u.map(Qe)), C = Aa(k, b.map(Qe)), x = [];
+    let [z, B, T] = [0, 0, 0];
+    for (let P = 0; P <= h.length; P++) {
+      const D = P === h.length;
+      if (!D && !(w.has(P) && C.has(P))) continue;
+      const A = D ? u.length : w.get(P), L = D ? b.length : C.get(P);
+      x.push(...r(h.slice(z, P), u.slice(B, A), b.slice(T, L), y)), D || x.push(u[A]), [z, B, T] = [P + 1, A + 1, L + 1];
     }
     return x;
-  }, r = (h, u, y, b) => {
-    if (oe(u, y) || oe(y, h)) return u;
-    if (oe(u, h)) return y;
-    const [k, w, C] = [h, u, y].map((L) => L.map(sl));
-    if (!h.length && !w.some((L) => C.includes(L))) return [...y, ...u];
-    const x = [k, w, C].every((L) => new Set(L).size === L.length), z = oe(w, k) ? { ids: C, from: y } : oe(C, k) || oe(w, C) ? { ids: w, from: u } : void 0;
+  }, r = (h, u, b, y) => {
+    if (oe(u, b) || oe(b, h)) return u;
+    if (oe(u, h)) return b;
+    const [k, w, C] = [h, u, b].map((T) => T.map(pl));
+    if (!h.length && !w.some((T) => C.includes(T))) return [...b, ...u];
+    const x = [k, w, C].every((T) => new Set(T).size === T.length), z = oe(w, k) ? { ids: C, from: b } : oe(C, k) || oe(w, C) ? { ids: w, from: u } : void 0;
     if (x && z) {
-      const L = z.from === u ? { ids: C, l: y } : { ids: w, l: u };
-      return k.some((D, A) => !z.ids.includes(D) && !oe(L.l[L.ids.indexOf(D)], h[A])) ? a(b, u) : z.ids.map((D, A) => {
-        const [P, N, M] = [k, w, C].map((W) => W.indexOf(D));
-        return P < 0 ? z.from[A] : s(h[P], u[N], y[M], b);
+      const T = z.from === u ? { ids: C, l: b } : { ids: w, l: u };
+      return k.some((D, A) => !z.ids.includes(D) && !oe(T.l[T.ids.indexOf(D)], h[A])) ? a(y, u) : z.ids.map((D, A) => {
+        const [L, N, M] = [k, w, C].map((q) => q.indexOf(D));
+        return L < 0 ? z.from[A] : s(h[L], u[N], b[M], y);
       });
     }
-    const B = (L) => L.some((T, D) => h.some((A, P) => D !== P && oe(T, A)));
-    return h.length === u.length && h.length === y.length && !B(u) && !B(y) && h.every((L, T) => oe(u[T], L) || oe(y[T], L) || k[T] === w[T] && k[T] === C[T]) ? h.map((L, T) => s(L, u[T], y[T], b)) : a(b, u);
+    const B = (T) => T.some((P, D) => h.some((A, L) => D !== L && oe(P, A)));
+    return h.length === u.length && h.length === b.length && !B(u) && !B(b) && h.every((T, P) => oe(u[P], T) || oe(b[P], T) || k[P] === w[P] && k[P] === C[P]) ? h.map((T, P) => s(T, u[P], b[P], y)) : a(y, u);
   }, d = (h) => JSON.parse(JSON.stringify(h)), [l, p, m] = [d(i), d(e), d(t)];
   return { value: s(l, p, m, Ge(p) ? p : {}), conflicts: o };
 }
-const Xt = "__glass_here", Zt = ["header", "top", "left", "main", "right"], O = (i, e) => e.reduce((t, o) => t?.[o], i);
-function yt(i) {
+const Qt = "__glass_here", eo = ["header", "top", "left", "main", "right"], O = (i, e) => e.reduce((t, o) => t?.[o], i);
+function wt(i) {
   const e = i?.visibility, o = (Array.isArray(e) ? e : e ? [e] : []).find((a) => a?.condition === "select" && a.group && a.id !== void 0);
   return o ? { group: String(o.group), id: String(Array.isArray(o.id) ? o.id[0] : o.id) } : void 0;
 }
-const q = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), ue = (i, e) => i.length >= e.length && e.every((t, o) => i[o] === t), Fe = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], nl = {
+const Ca = (i) => Array.isArray(i) ? i.find((e) => e?.type === "custom:glass-tabs" && Array.isArray(e.tabs) && e.tabs.length > 1) : void 0, St = (i) => String(i.group ?? "main");
+function Oa(i, e, t) {
+  const o = St(e), a = [i.visibility ?? []].flat().filter((s) => !(s?.condition === "select" && String(s.group) === o));
+  return Ya(i, t === void 0 ? a : [{ condition: "select", group: o, id: t }, ...a]);
+}
+const I = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), ue = (i, e) => i.length >= e.length && e.every((t, o) => i[o] === t), Fe = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], ml = {
   left: void 0,
   glass: void 0,
   tint: void 0,
@@ -9844,7 +9852,7 @@ const q = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), ue =
   closeOutside: void 0,
   push: void 0,
   autoClose: void 0
-}, de = ["cards", "sidebar_cards"], Ue = ["pills", "buttons", "counters"], rl = { selects: ["selects", "numbers"] }, Qt = (i) => i === "numbers" ? "selects" : de.includes(i) ? "cards" : i === "programs" ? "top" : i, eo = (i, e) => (rl[i] ?? [i]).filter((t) => t === i || (e[t] ?? []).length), ll = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+}, de = ["cards", "sidebar_cards"], Ue = ["pills", "buttons", "counters"], hl = { selects: ["selects", "numbers"] }, to = (i) => i === "numbers" ? "selects" : de.includes(i) ? "cards" : i === "programs" ? "top" : i, oo = (i, e) => (hl[i] ?? [i]).filter((t) => t === i || (e[t] ?? []).length), ul = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 let dt = 0;
 const ke = (i) => Math.min(dt, Math.max(0, (i.pages?.length ?? 1) - 1)), _e = (i) => i?.type === "custom:glass-popup" && Array.isArray(i.pages) && i.pages.length > 0;
 function ce(i) {
@@ -9854,7 +9862,7 @@ function ce(i) {
   }
   if (Array.isArray(i?.cards)) return { at: ["cards"], list: i.cards };
 }
-const ft = [
+const vt = [
   { name: "Phone – small (iPhone SE)", w: 375, h: 667 },
   { name: "Phone (Galaxy S24)", w: 360, h: 780 },
   { name: "Phone (iPhone 16)", w: 393, h: 852 },
@@ -9867,22 +9875,22 @@ const ft = [
   { name: 'iPad Pro 13"', w: 1376, h: 1032 },
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
-], vi = "glass-studio-size", Sa = "glass-studio-welcome", cl = "https://glass.argalas.org/docs/studio", dl = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", Aa = "glass-studio-panes", to = "glass-studio-zoom", Ca = "glass-studio-placement", ki = "glass-studio-dashboard", Oa = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], oo = { tree: 280, insp: 420, yaml: 640 }, Ta = { tree: 180, insp: 280, yaml: 360 }, et = "This window";
-function ko() {
+], Ai = "glass-studio-size", Ta = "glass-studio-welcome", _l = "https://glass.argalas.org/docs/studio", gl = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", Pa = "glass-studio-panes", ao = "glass-studio-zoom", La = "glass-studio-placement", Ci = "glass-studio-dashboard", Da = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], io = { tree: 280, insp: 420, yaml: 640 }, Ea = { tree: 180, insp: 280, yaml: 360 }, et = "This window";
+function $o() {
   const i = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
   return { w: window.innerWidth, h: window.innerHeight - i };
 }
-function xt() {
+function At() {
   let i = {};
   try {
-    i = JSON.parse(localStorage.getItem(vi) ?? "{}");
+    i = JSON.parse(localStorage.getItem(Ai) ?? "{}");
   } catch {
   }
-  const e = ko();
+  const e = $o();
   for (const t of ["mobile", "tablet"]) i[t]?.name === et && (i[t] = { ...e, name: et });
   return !i.tablet && e.w >= 700 && (i.tablet = { ...e, name: et }), i;
 }
-const Bt = class Bt extends $o {
+const It = class It extends Ao {
   constructor() {
     super(), this._yamlRev = 0, this.standalone = !1, this._demoChecked = !1, this._srcBase = {}, this._past = [], this._future = [], this._demoRev = 0, this._demoWas = !1, this._json = /* @__PURE__ */ new WeakMap(), this._dragged = !1, this._overStage = !1, this._space = !1, this._panned = !1, this._onSpace = (e) => {
       if (e.code !== "Space" && e.key !== " " || e.composedPath()[0]?.matches?.("input, textarea, select, [contenteditable], ha-code-editor, .cm-content") || !this.isConnected) return;
@@ -9942,14 +9950,14 @@ const Bt = class Bt extends $o {
         return;
       }
       if (e.composedPath().some((l) => l.classList?.contains("grid-grip") || l.classList?.contains("flex-grip")) || e.composedPath().some((l) => l.hasAttribute?.("data-studio-live"))) return;
-      if (!this._lock || Pa(e.composedPath())) {
+      if (!this._lock || za(e.composedPath())) {
         if (e.type === "click" && !this._dragged) {
           const l = this._cards(e)[0];
           l && (this._sel = l.path);
         }
         return;
       }
-      const s = Wo(e.composedPath());
+      const s = qo(e.composedPath());
       if (s && e.type !== "click" && e.type !== "contextmenu" || (e.stopPropagation(), e.preventDefault(), s?.hasAttribute("data-dragged"))) return;
       if (e.type === "pointerdown") {
         const l = e;
@@ -9972,7 +9980,7 @@ const Bt = class Bt extends $o {
       if (e.composedPath().some((l) => l.localName === "glass-dock" && l._loan)) {
         if (this._dockNav(e), this._popAt) {
           const l = O(this._config, this._popAt), p = l?.type === "custom:glass-popup" ? -1 : (l?.cards ?? []).findIndex((u) => u.type === "custom:glass-popup"), m = p < 0 ? this._popAt : [...this._popAt, "cards", p], h = O(this._config, m);
-          this._keepPop = !0, this._sel = m, h?.type === "custom:glass-popup" && oa("glass-popup", $t(h).kind === "pages" ? ["bottom_menu", "pages"] : ["bottom_menu"]);
+          this._keepPop = !0, this._sel = m, h?.type === "custom:glass-popup" && ia("glass-popup", ["pages", "dots"].includes(Ct(h).kind) ? ["bottom_menu", "pages"] : ["bottom_menu"]);
         }
         return;
       }
@@ -10006,7 +10014,7 @@ const Bt = class Bt extends $o {
       this._gapEvent = { clientX: e.clientX, clientY: e.clientY, composedPath: () => s }, !this._addAt && !this._gapRaf && (this._gapRaf = requestAnimationFrame(() => {
         this._gapRaf = 0;
         const n = this._gapEvent && this._gapAt(this._gapEvent);
-        n ? (!this._plus || !q(n.list, this._plus.list) || n.i !== this._plus.i || Math.abs(n.x - this._plus.x) > 1 || Math.abs(n.y - this._plus.y) > 1) && (this._plus = n) : this._plus = void 0;
+        n ? (!this._plus || !I(n.list, this._plus.list) || n.i !== this._plus.i || Math.abs(n.x - this._plus.x) > 1 || Math.abs(n.y - this._plus.y) > 1) && (this._plus = n) : this._plus = void 0;
       }));
     }, this._gapRaf = 0, this._foldKeys = /* @__PURE__ */ new Set(), this._tclick = !1, this._onWinMove = (e) => {
       const t = this._wpress;
@@ -10029,7 +10037,7 @@ const Bt = class Bt extends $o {
         const s = this.renderRoot.querySelector(".chip");
         s && (s.style.left = `${e.clientX + 14}px`, s.style.top = `${e.clientY + 10}px`);
         const n = this._treeTarget(e), r = this._drop;
-        (!n != !r || n && r && (!q(n.list, r.list) || n.i !== r.i || !!n.into != !!r.into)) && (this._drop = n), this._autoScroll(e);
+        (!n != !r || n && r && (!I(n.list, r.list) || n.i !== r.i || !!n.into != !!r.into)) && (this._drop = n), this._autoScroll(e);
         return;
       }
       const a = this._press;
@@ -10042,7 +10050,7 @@ const Bt = class Bt extends $o {
       t && (this._sel = [...t, "__sidebar"]);
     }, this._placeOpen = (() => {
       try {
-        return localStorage.getItem(Ca) === "1";
+        return localStorage.getItem(La) === "1";
       } catch {
         return !1;
       }
@@ -10065,7 +10073,7 @@ const Bt = class Bt extends $o {
       this._gapEvent = { clientX: e.clientX, clientY: e.clientY, composedPath: () => t }, this._gapRaf || (this._gapRaf = requestAnimationFrame(() => {
         this._gapRaf = 0;
         const o = this._gapEvent && this._wireGapAt(this._gapEvent);
-        o ? (!this._plus || !q(o.list, this._plus.list) || o.i !== this._plus.i || Math.abs(o.x - this._plus.x) > 1 || Math.abs(o.y - this._plus.y) > 1) && (this._plus = o) : this._plus = void 0;
+        o ? (!this._plus || !I(o.list, this._plus.list) || o.i !== this._plus.i || Math.abs(o.x - this._plus.x) > 1 || Math.abs(o.y - this._plus.y) > 1) && (this._plus = o) : this._plus = void 0;
       }));
     }, this._onWireLeave = (e) => {
       e.relatedTarget?.closest?.(".plus") || (this._plus = void 0);
@@ -10088,14 +10096,14 @@ const Bt = class Bt extends $o {
     }
     this._fast = localStorage.getItem("glass-studio-fast") !== "0", this._anim = localStorage.getItem("glass-studio-anim") !== "0", this._lock = localStorage.getItem("glass-studio-lock") !== "0", this.studioTheme = localStorage.getItem("glass-studio-theme") ?? "", this._pvBg = localStorage.getItem("glass-studio-bg") !== "0", this._hideTree = !1, this._hideInspector = !1;
     try {
-      this._panes = { ...oo, ...JSON.parse(localStorage.getItem(Aa) ?? "{}") };
+      this._panes = { ...io, ...JSON.parse(localStorage.getItem(Pa) ?? "{}") };
     } catch {
-      this._panes = { ...oo };
+      this._panes = { ...io };
     }
     this._pvZoom = 1;
     try {
-      const e = Number(localStorage.getItem(to));
-      this._zoomPick = Oa.includes(e) ? e : void 0;
+      const e = Number(localStorage.getItem(ao));
+      this._zoomPick = Da.includes(e) ? e : void 0;
     } catch {
     }
     this._yaml = !1, this._guiAvail = !0, this._confirmCancel = !1;
@@ -10114,7 +10122,7 @@ const Bt = class Bt extends $o {
   /** New states go straight to the preview and the open editor (no re-render of the studio). */
   set hass(e) {
     const t = !this._hass;
-    za(e), this._hass = e, this._dash && (this._dash.hass = e), this._pushCardHass(), t && this.requestUpdate();
+    Na(e), this._hass = e, this._dash && (this._dash.hass = e), this._pushCardHass(), t && this.requestUpdate();
   }
   get hass() {
     return this._hass;
@@ -10127,17 +10135,17 @@ const Bt = class Bt extends $o {
    */
   get _cardHass() {
     const e = this._hass;
-    return !e || !this._main()?.demo ? e : ((this._demoOf?.real !== e || this._demoOf.rev !== this._demoRev) && (this._demoOf = { real: e, rev: this._demoRev, hass: _s(e) }), this._demoOf.hass);
+    return !e || !this._main()?.demo ? e : ((this._demoOf?.real !== e || this._demoOf.rev !== this._demoRev) && (this._demoOf = { real: e, rev: this._demoRev, hass: ws(e) }), this._demoOf.hass);
   }
   /** New states for the pop-up preview and every open card editor. */
   _pushCardHass() {
     const e = this._cardHass;
-    e && this._popEls.length && Io(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
+    e && this._popEls.length && Ho(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
   }
   /** Demo on: follow the demo home's changes (covers moving, a scene…); off or closed: stop. */
   _syncDemo() {
     const e = !!this._main()?.demo && this.isConnected;
-    e && !this._demoUnsub && (this._demoUnsub = gs(() => {
+    e && !this._demoUnsub && (this._demoUnsub = vs(() => {
       this._demoRev++, this._pushCardHass();
     })), !e && this._demoUnsub && (this._demoUnsub(), this._demoUnsub = void 0), e !== this._demoWas && (this._demoWas = e, this._demoOf = void 0, this._pushCardHass());
   }
@@ -10190,10 +10198,10 @@ const Bt = class Bt extends $o {
   }
   /** The areas shown for the device being previewed: its own (responsive) list if it has one. */
   _areas() {
-    const e = this._config, t = F.mode, o = e.responsive?.[t] ?? {}, a = ge(Ke((o.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !Zt.includes(r) && !(r in (e.areas ?? {}))), s = [...Zt, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...a.map((r) => `areas.${r}`), "overlay"], n = [];
+    const e = this._config, t = F.mode, o = e.responsive?.[t] ?? {}, a = ge(Ke((o.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !eo.includes(r) && !(r in (e.areas ?? {}))), s = [...eo, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...a.map((r) => `areas.${r}`), "overlay"], n = [];
     for (const r of s) {
       const d = r.startsWith("areas.") ? ["areas", r.slice(6)] : [r], l = r.startsWith("areas.") ? o.areas?.[r.slice(6)] : o[r];
-      l !== null && (Array.isArray(l) ? n.push({ name: r, path: ["responsive", t, ...d], own: !0 }) : (Array.isArray(O(e, d)) || r === "overlay" || r.startsWith("areas.") && a.includes(r.slice(6)) || Zt.includes(r) && ge(Ke((o.grid ?? e.grid)?.areas)).includes(r)) && n.push({ name: r, path: d, own: !1 }));
+      l !== null && (Array.isArray(l) ? n.push({ name: r, path: ["responsive", t, ...d], own: !0 }) : (Array.isArray(O(e, d)) || r === "overlay" || r.startsWith("areas.") && a.includes(r.slice(6)) || eo.includes(r) && ge(Ke((o.grid ?? e.grid)?.areas)).includes(r)) && n.push({ name: r, path: d, own: !1 }));
     }
     return n;
   }
@@ -10206,17 +10214,17 @@ const Bt = class Bt extends $o {
     let o = this._index;
     if (!o || o.cfg !== this._config || o.mode !== F.mode) {
       o = { cfg: this._config, mode: F.mode, byObj: /* @__PURE__ */ new Map(), byJson: /* @__PURE__ */ new Map() };
-      const u = (b, k) => {
-        o.byObj.set(b, k);
-        const w = this._jsonOf(b);
+      const u = (y, k) => {
+        o.byObj.set(y, k);
+        const w = this._jsonOf(y);
         o.byJson.set(w, [...o.byJson.get(w) ?? [], k]);
-        const C = ce(b);
-        C && y(C.list, [...k, ...C.at]);
-      }, y = (b, k) => b.forEach((w, C) => u(w, [...k, C]));
-      for (const b of this._areas()) y(O(this._config, b.path) ?? [], b.path);
-      for (const b of this._srcLists())
-        b.list.forEach((k, w) => {
-          J(k) && u(k, [...b.path, w]);
+        const C = ce(y);
+        C && b(C.list, [...k, ...C.at]);
+      }, b = (y, k) => y.forEach((w, C) => u(w, [...k, C]));
+      for (const y of this._areas()) b(O(this._config, y.path) ?? [], y.path);
+      for (const y of this._srcLists())
+        y.list.forEach((k, w) => {
+          J(k) && u(k, [...y.path, w]);
         });
       this._index = o;
     }
@@ -10224,11 +10232,11 @@ const Bt = class Bt extends $o {
     if (a) return a;
     const s = o.byJson.get(this._jsonOf(e)) ?? [];
     if (s.length < 2 || !t) return s[0];
-    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], d = this._areas().find((u) => u.name === r || u.name === `areas.${r}`), l = d ? s.filter((u) => q(u.slice(0, d.path.length), d.path)) : s;
+    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], d = this._areas().find((u) => u.name === r || u.name === `areas.${r}`), l = d ? s.filter((u) => I(u.slice(0, d.path.length), d.path)) : s;
     if (l.length < 2 || !n) return l[0] ?? s[0];
-    const p = this._jsonOf(e), m = [], h = (u, y) => {
-      for (const b of u.querySelectorAll("*"))
-        ie.has(b) && this._jsonOf(ie.get(b)) === p && m.push(b), b.shadowRoot && y < 8 && h(b.shadowRoot, y + 1);
+    const p = this._jsonOf(e), m = [], h = (u, b) => {
+      for (const y of u.querySelectorAll("*"))
+        ie.has(y) && this._jsonOf(ie.get(y)) === p && m.push(y), y.shadowRoot && b < 8 && h(y.shadowRoot, b + 1);
     };
     return h(n, 0), l[m.indexOf(t)] ?? l[0];
   }
@@ -10251,7 +10259,7 @@ const Bt = class Bt extends $o {
   }
   /** Wraps the card at `anchor` and the dragged one into a new row / column panel. */
   _group(e, t, o, a) {
-    if (ue(t, e) || q(t, e)) return;
+    if (ue(t, e) || I(t, e)) return;
     const s = this._draft(e.slice(0, -1), t.slice(0, -1)), n = O(s, e), r = O(s, t), { view_layout: d, ...l } = r, p = {
       type: "custom:glass-panel",
       layout: o,
@@ -10310,12 +10318,12 @@ const Bt = class Bt extends $o {
    */
   _reorder(e, t, o) {
     const a = F.mode, s = O(this._config, e), n = this._sel.length ? O(this._config, this._sel) : void 0;
-    if (!s || !n || !s.some((u) => vt(u, a) !== "")) return;
-    const r = (u, y) => (vt(u, a) === "" ? 0 : Number(vt(u, a))) * 1e3 + y, l = s.map((u, y) => ({ c: u, k: r(u, y) })).sort((u, y) => u.k - y.k).map((u) => u.c).filter((u) => u !== n), p = l.findIndex((u) => this._jsonOf(u) === this._jsonOf(t));
+    if (!s || !n || !s.some((u) => xt(u, a) !== "")) return;
+    const r = (u, b) => (xt(u, a) === "" ? 0 : Number(xt(u, a))) * 1e3 + b, l = s.map((u, b) => ({ c: u, k: r(u, b) })).sort((u, b) => u.k - b.k).map((u) => u.c).filter((u) => u !== n), p = l.findIndex((u) => this._jsonOf(u) === this._jsonOf(t));
     if (p < 0) return;
     l.splice(o ? p + 1 : p, 0, n);
     const m = this._draft(e), h = O(m, e);
-    s.forEach((u, y) => h[y] = Fa(h[y], a, String(l.indexOf(u) + 1))), this._set(m, !1);
+    s.forEach((u, b) => h[b] = Va(h[b], a, String(l.indexOf(u) + 1))), this._set(m, !1);
   }
   /** Moves the node at `from` into list `to` before index `i`. */
   _move(e, t, o) {
@@ -10328,7 +10336,7 @@ const Bt = class Bt extends $o {
       s.splice(0, s.length, ...m), this._set(a), this._sel = [...t, o > r ? o - 1 : o];
       return;
     }
-    const [d] = s.splice(r, 1), l = q(t.slice(0, e.length - 1), e.slice(0, -1)) && typeof t[e.length - 1] == "number" && t[e.length - 1] > r;
+    const [d] = s.splice(r, 1), l = I(t.slice(0, e.length - 1), e.slice(0, -1)) && typeof t[e.length - 1] == "number" && t[e.length - 1] > r;
     n.splice(o, 0, d), this._set(a);
     const p = l ? [...t.slice(0, e.length - 1), t[e.length - 1] - 1, ...t.slice(e.length)] : t;
     this._sel = [...p, o];
@@ -10368,10 +10376,10 @@ const Bt = class Bt extends $o {
       const s = this._pagedPanel(a), n = s?._starts;
       if (!s || !n) return;
       const r = (u) => {
-        let y = 0;
-        for (; y + 1 < n.length && u >= n[y + 1]; ) y++;
-        return y;
-      }, d = (u) => s._children.find((y) => ie.get(y) === u && y.isConnected && y.offsetHeight), l = d(t), p = a.slice(0, a.indexOf(t)).reverse().map(d).find(Boolean);
+        let b = 0;
+        for (; b + 1 < n.length && u >= n[b + 1]; ) b++;
+        return b;
+      }, d = (u) => s._children.find((b) => ie.get(b) === u && b.isConnected && b.offsetHeight), l = d(t), p = a.slice(0, a.indexOf(t)).reverse().map(d).find(Boolean);
       if (!l || !p) return;
       const m = r(p.offsetTop), h = r(l.offsetTop);
       h <= m || (this._pageAsk = { list: e, card: t, page: m, rows: this._fitRows(s, m, l), text: `${c("The card didn't fit on page")} ${m + 1} – ${c("it is on page")} ${h + 1}.` });
@@ -10388,10 +10396,10 @@ const Bt = class Bt extends $o {
     const l = (x) => r.findIndex((z, B) => x >= z - 1 && x < (r[B + 1] ?? 1 / 0) - 1), p = l(e._starts[t]), m = l(o.offsetTop + o.offsetHeight - 1);
     if (p < 0 || m < p) return;
     const h = Le(e._config?.row_heights).map(String), u = (x) => /^\d*\.?\d+px$/.test(h[x] ?? "");
-    let y = 0, b = 0;
-    for (let x = p; x <= m; x++) u(x) ? y += s[x] : b += s[x];
-    const w = (e._pageH - b - (m - p) * n) / y;
-    if (!y || w >= 1 || w < 0.6) return;
+    let b = 0, y = 0;
+    for (let x = p; x <= m; x++) u(x) ? b += s[x] : y += s[x];
+    const w = (e._pageH - y - (m - p) * n) / b;
+    if (!b || w >= 1 || w < 0.6) return;
     const C = s.map((x, z) => h[z] ?? `${Math.round(x)}px`);
     for (let x = p; x <= m; x++) u(x) && (C[x] = `${Math.floor(s[x] * w)}px`);
     return C.slice(0, Math.max(h.length, m + 1)).join(" ");
@@ -10448,22 +10456,22 @@ const Bt = class Bt extends $o {
       if (this._sbCardOf(t)) return this._sbTargetAt(e, t, r, d) ?? void 0;
       const l = this._rect(r), p = O(this._config, d), m = ce(p), h = e.clientX > l.left + s && e.clientX < l.right - s && e.clientY > l.top + s && e.clientY < l.bottom - s;
       if (m && h) return { list: [...d, ...m.at], i: m.list.length, into: this._box(l), label: `${c("Into")} ${a(d)}` };
-      const u = d.slice(0, -1), y = d[d.length - 1], b = this._parentLayout(d), k = b === "row" || b === "grid", w = (e.clientX - l.left) / l.width, C = (e.clientY - l.top) / l.height;
-      if (!m && b !== "grid" && !this._sbCardOf(d)) {
+      const u = d.slice(0, -1), b = d[d.length - 1], y = this._parentLayout(d), k = y === "row" || y === "grid", w = (e.clientX - l.left) / l.width, C = (e.clientY - l.top) / l.height;
+      if (!m && y !== "grid" && !this._sbCardOf(d)) {
         const B = k ? C < 0.25 ? "before" : C > 0.75 ? "after" : "" : w < 0.25 ? "before" : w > 0.75 ? "after" : "";
         if (B) {
-          const L = B === "after", T = k ? this._box(new DOMRect(l.left, (L ? l.bottom : l.top) - 2, l.width, 4)) : this._box(new DOMRect((L ? l.right : l.left) - 2, l.top, 4, l.height));
+          const T = B === "after", P = k ? this._box(new DOMRect(l.left, (T ? l.bottom : l.top) - 2, l.width, 4)) : this._box(new DOMRect((T ? l.right : l.left) - 2, l.top, 4, l.height));
           return {
             list: u,
-            i: y,
-            line: T,
-            group: { anchor: d, layout: k ? "column" : "row", after: L },
-            label: `${c(k ? L ? "Below" : "Above" : L ? "Right of" : "Left of")} ${a(d)} (${c(k ? "new column" : "new row")})`
+            i: b,
+            line: P,
+            group: { anchor: d, layout: k ? "column" : "row", after: T },
+            label: `${c(k ? T ? "Below" : "Above" : T ? "Right of" : "Left of")} ${a(d)} (${c(k ? "new column" : "new row")})`
           };
         }
       }
       const x = k ? w > 0.5 : C > 0.5, z = k ? this._box(new DOMRect((x ? l.right : l.left) - 2, l.top, 4, l.height)) : this._box(new DOMRect(l.left, (x ? l.bottom : l.top) - 2, l.width, 4));
-      return { list: u, i: x ? y + 1 : y, line: z, anchor: p, after: x, label: `${c(x ? "After" : "Before")} ${a(d)}` };
+      return { list: u, i: x ? b + 1 : b, line: z, anchor: p, after: x, label: `${c(x ? "After" : "Before")} ${a(d)}` };
     }
     if (this._sbCardOf(t)) return;
     const n = this._areaAt(e);
@@ -10491,12 +10499,12 @@ const Bt = class Bt extends $o {
    * leaving the studio (a link to another dashboard is not followed: the edits would be lost).
    */
   _dockNav(e) {
-    const t = e.composedPath(), o = t.find((p) => p.dataset?.i !== void 0 && p.localName === "button"), a = o && t.find((p) => p.localName === "glass-dock");
+    const t = e.composedPath(), o = t.find((m) => m.dataset?.i !== void 0 && m.localName === "button"), a = o && t.find((m) => m.localName === "glass-dock");
     if (!o || !a?._config) return;
     const s = a._loan;
     if (s) {
-      const p = s.items[Number(o.dataset.i)];
-      p && s.pick(p.id);
+      const m = s.items[Number(o.dataset.i)];
+      m && s.pick(m.id);
       return;
     }
     const n = a._config.items?.[Number(o.dataset.i)];
@@ -10504,14 +10512,16 @@ const Bt = class Bt extends $o {
     const r = a._config;
     if (r.group && n.id && !n.tap_action)
       return a._tap?.(n, e), this._revealRoom(String(r.group), String(n.id));
-    const d = String(n.link ?? (n.tap_action?.action === "navigate" ? n.tap_action.navigation_path : "") ?? ""), l = (p) => {
-      a._hash = p ?? "", a.requestUpdate();
+    const d = String(n.link ?? (n.tap_action?.action === "navigate" ? n.tap_action.navigation_path : "") ?? ""), l = a._dots;
+    if (l && d === l.dots) return ks(l);
+    const p = (m) => {
+      a._hash = m ?? "", a.requestUpdate();
     };
     if (n.home || d === "#" || !d && !n.tap_action)
-      return this._closePopup(), this._dash && It(qt(this._dash), 0), l("");
-    if (d.startsWith("#") && (this._popPath(d) || this._srcPops?.some((p) => p.items.some((m) => m.hash === d)))) {
-      const p = this._popPath(d);
-      p ? this._sel = p : this._selShown = this._sel, this._showPopup(d), l(d), p && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(p))}"]`);
+      return this._closePopup(), this._dash && Ft(Ut(this._dash), 0), p("");
+    if (d.startsWith("#") && (this._popPath(d) || this._srcPops?.some((m) => m.items.some((h) => h.hash === d)))) {
+      const m = this._popPath(d);
+      m ? this._sel = m : this._selShown = this._sel, this._showPopup(d), p(d), m && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(m))}"]`);
     }
   }
   _autoScroll(e) {
@@ -10539,7 +10549,7 @@ const Bt = class Bt extends $o {
       for (const r of s.querySelectorAll("*")) {
         if (ie.has(r)) {
           const d = this._find(ie.get(r), r);
-          d && d.length === e.length + 1 && q(d.slice(0, -1), e) && o.set(d[d.length - 1], r);
+          d && d.length === e.length + 1 && I(d.slice(0, -1), e) && o.set(d[d.length - 1], r);
           continue;
         }
         r.shadowRoot && n < 8 && a(r.shadowRoot, n + 1);
@@ -10557,10 +10567,10 @@ const Bt = class Bt extends $o {
     if (n) {
       const p = O(this._config, n.path), m = ce(p);
       if (!m) {
-        const h = t.slice(1).find((y) => ce(O(this._config, y.path))) ?? this._areaAt(e), u = () => {
+        const h = t.slice(1).find((b) => ce(O(this._config, b.path))) ?? this._areaAt(e), u = () => {
           if (!h) return [];
-          const y = n.path.slice(0, -1), b = this._childEls(y, h.el.shadowRoot ?? h.el), k = (O(this._config, y) ?? []).length;
-          return [...Array(k).keys()].map((w) => b.get(w) ? this._rect(b.get(w)) : void 0);
+          const b = n.path.slice(0, -1), y = this._childEls(b, h.el.shadowRoot ?? h.el), k = (O(this._config, b) ?? []).length;
+          return [...Array(k).keys()].map((w) => y.get(w) ? this._rect(y.get(w)) : void 0);
         };
         return this._edgeAt(e, n, void 0, u);
       }
@@ -10618,7 +10628,7 @@ const Bt = class Bt extends $o {
       let h = O(r, o.path);
       if (!Array.isArray(h)) {
         let u = r;
-        for (const y of o.path.slice(0, -1)) u = u[y] ??= {};
+        for (const b of o.path.slice(0, -1)) u = u[b] ??= {};
         h = u[o.path[o.path.length - 1]] = [];
       }
       h.push({ type: "custom:glass-popup", ...m });
@@ -10628,30 +10638,30 @@ const Bt = class Bt extends $o {
   /** The "+" between the cards of a container: the insertion index before the pointer and its spot. */
   _gapPlus(e, t, o, a, s) {
     if (a === "masonry") {
-      const y = o.flatMap((b, k) => b && e.clientX >= b.left && e.clientX <= b.right ? [{ r: b, k }] : []).sort((b, k) => b.r.top - k.r.top);
-      if (y.length) {
-        const b = y.filter((B) => B.r.top + B.r.height / 2 < e.clientY), k = b[b.length - 1], w = y[b.length], C = (k ?? w).r, x = k && w ? (k.r.bottom + w.r.top) / 2 : k ? k.r.bottom + 8 : w.r.top - 8, z = this._box(new DOMRect(C.left + C.width / 2, x, 0, 0));
+      const b = o.flatMap((y, k) => y && e.clientX >= y.left && e.clientX <= y.right ? [{ r: y, k }] : []).sort((y, k) => y.r.top - k.r.top);
+      if (b.length) {
+        const y = b.filter((B) => B.r.top + B.r.height / 2 < e.clientY), k = y[y.length - 1], w = b[y.length], C = (k ?? w).r, x = k && w ? (k.r.bottom + w.r.top) / 2 : k ? k.r.bottom + 8 : w.r.top - 8, z = this._box(new DOMRect(C.left + C.width / 2, x, 0, 0));
         return { list: t, i: k ? k.k + 1 : w.k, x: z.x, y: z.y };
       }
       a = "grid";
     }
     const n = a === "row", r = a === "grid";
     let d = 0;
-    o.forEach((y, b) => {
-      if (!y) return;
-      (n ? e.clientX > y.left + y.width / 2 : r ? e.clientY > y.bottom || e.clientY >= y.top && e.clientX > y.left + y.width / 2 : e.clientY > y.top + y.height / 2) && (d = b + 1);
+    o.forEach((b, y) => {
+      if (!b) return;
+      (n ? e.clientX > b.left + b.width / 2 : r ? e.clientY > b.bottom || e.clientY >= b.top && e.clientX > b.left + b.width / 2 : e.clientY > b.top + b.height / 2) && (d = y + 1);
     });
     const l = o[d - 1], p = o[d];
     let m, h;
     if (!l && !p) {
-      const y = s();
-      m = y.left + y.width / 2, h = y.top + y.height / 2;
+      const b = s();
+      m = b.left + b.width / 2, h = b.top + b.height / 2;
     } else if (n || r && l && p && Math.abs(l.top - p.top) < 4 || r && l && !p) {
-      const y = l ?? p;
-      m = l && p ? (l.right + p.left) / 2 : l ? l.right + 8 : p.left - 8, h = y.top + y.height / 2;
+      const b = l ?? p;
+      m = l && p ? (l.right + p.left) / 2 : l ? l.right + 8 : p.left - 8, h = b.top + b.height / 2;
     } else {
-      const y = l ?? p;
-      m = y.left + y.width / 2, h = l && p ? (l.bottom + p.top) / 2 : l ? l.bottom + 8 : p.top - 8;
+      const b = l ?? p;
+      m = b.left + b.width / 2, h = l && p ? (l.bottom + p.top) / 2 : l ? l.bottom + 8 : p.top - 8;
     }
     const u = this._box(new DOMRect(m, h, 0, 0));
     return { list: t, i: d, x: u.x, y: u.y };
@@ -10665,15 +10675,15 @@ const Bt = class Bt extends $o {
     const n = o ?? this._rect(t.el), r = t.path.slice(0, -1), d = t.path[t.path.length - 1], l = this._parentLayout(t.path), p = l === "row" || l === "grid", m = e.clientX < n.left + 16 ? -1 : e.clientX > n.right - 16 ? 1 : 0, h = e.clientY < n.top + 16 ? -1 : e.clientY > n.bottom - 16 ? 1 : 0, u = (k, w) => {
       const C = this._box(new DOMRect(k === "x" ? w > 0 ? n.right : n.left : n.left + n.width / 2, k === "y" ? w > 0 ? n.bottom : n.top : n.top + n.height / 2, 0, 0));
       return { x: C.x, y: C.y };
-    }, y = p ? m : h;
-    if (y) return { list: r, i: y > 0 ? d + 1 : d, ...u(p ? "x" : "y", y) };
+    }, b = p ? m : h;
+    if (b) return { list: r, i: b > 0 ? d + 1 : d, ...u(p ? "x" : "y", b) };
     if (l === "grid" && h > 0 && a) {
-      const k = a(), w = k.flatMap((T, D) => T && D !== d && T.top >= n.bottom - 1 ? [{ s: T, k: D }] : []), C = Math.min(...w.map((T) => T.s.top)), x = w.filter((T) => Math.abs(T.s.top - C) < 4).sort((T, D) => T.s.left - D.s.left), z = x.find((T) => T.s.right > n.left + 1), B = z ? z.k : x.length ? x[x.length - 1].k + 1 : k.length, L = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
-      return { list: r, i: B, x: L.x, y: L.y, below: !0 };
+      const k = a(), w = k.flatMap((P, D) => P && D !== d && P.top >= n.bottom - 1 ? [{ s: P, k: D }] : []), C = Math.min(...w.map((P) => P.s.top)), x = w.filter((P) => Math.abs(P.s.top - C) < 4).sort((P, D) => P.s.left - D.s.left), z = x.find((P) => P.s.right > n.left + 1), B = z ? z.k : x.length ? x[x.length - 1].k + 1 : k.length, T = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
+      return { list: r, i: B, x: T.x, y: T.y, below: !0 };
     }
-    const b = p ? h : m;
-    if (b && l !== "grid")
-      return { list: r, i: d, ...u(p ? "y" : "x", b), group: { anchor: t.path, layout: p ? "column" : "row", after: b > 0 } };
+    const y = p ? h : m;
+    if (y && l !== "grid")
+      return { list: r, i: d, ...u(p ? "y" : "x", y), group: { anchor: t.path, layout: p ? "column" : "row", after: y > 0 } };
   }
   _mountPreview() {
     const e = this.renderRoot.querySelector(".stage-inner");
@@ -10693,7 +10703,7 @@ const Bt = class Bt extends $o {
           n,
           (r) => {
             const d = r.composedPath();
-            !this._lock || Pa(d) || (n === "wheel" || n === "pointermove") && Wo(d) || d.some((l) => l instanceof Element && (l.classList.contains("grid-grip") || l.classList.contains("flex-grip") || l.hasAttribute("data-studio-live"))) || (n === "pointermove" && this._onPreviewMove(r), r.stopPropagation());
+            !this._lock || za(d) || (n === "wheel" || n === "pointermove") && qo(d) || d.some((l) => l instanceof Element && (l.classList.contains("grid-grip") || l.classList.contains("flex-grip") || l.hasAttribute("data-studio-live"))) || (n === "pointermove" && this._onPreviewMove(r), r.stopPropagation());
           },
           { capture: !0 }
         );
@@ -10726,7 +10736,7 @@ const Bt = class Bt extends $o {
     const a = this._popOpen, s = this._shownKey !== o;
     this._shown = this._config, this._shownKey = o, this._dash.hass = this.hass;
     try {
-      this._dash.style.setProperty("--glass-blur-scale", this._fast ? "0" : "1"), this._dash.toggleAttribute("glass-fast", this._fast), s && bs.refreshPreview(), this._dash.setConfig(this._main()), a && requestAnimationFrame(() => this._popOpen === a && this._showPopup(a));
+      this._dash.style.setProperty("--glass-blur-scale", this._fast ? "0" : "1"), this._dash.toggleAttribute("glass-fast", this._fast), s && xs.refreshPreview(), this._dash.setConfig(this._main()), a && requestAnimationFrame(() => this._popOpen === a && this._showPopup(a));
       const n = this._sideOpen;
       n && requestAnimationFrame(() => this._sideOpen === n && this._showSidebar(n));
     } catch (n) {
@@ -10775,7 +10785,7 @@ const Bt = class Bt extends $o {
   _cardActions(e) {
     const t = O(this._config, e);
     if (!t || typeof e[e.length - 1] != "number") return [];
-    const o = e.slice(0, -1), a = e[e.length - 1], s = (O(this._config, o) ?? []).length, n = ra(), r = Co(), d = nn(t, this._cardHass), l = ce(t), p = () => {
+    const o = e.slice(0, -1), a = e[e.length - 1], s = (O(this._config, o) ?? []).length, n = ca(), r = To(), d = mn(t, this._cardHass), l = ce(t), p = () => {
       this._set(this._with(e, void 0)), ue(this._sel, e) && (this._sel = s > 1 ? [...o, Math.min(a, s - 2)] : o);
     }, m = (h, u) => {
       n && (this._insert(h, structuredClone(n.card), u), n.cut && Ne(void 0));
@@ -10795,8 +10805,8 @@ const Bt = class Bt extends $o {
       },
       ...n ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => m(o, a + 1) }] : [],
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
-      ...d ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => Oo({ kind: "card", title: V(t).title, items: To(d, t) }) }] : [],
-      ...d && r && JSON.stringify(Tt(t, d, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, Tt(t, d, r))) }] : [],
+      ...d ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => Po({ kind: "card", title: V(t).title, items: Lo(d, t) }) }] : [],
+      ...d && r && JSON.stringify(Dt(t, d, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, Dt(t, d, r))) }] : [],
       ...n && l ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => m([...e, ...l.at]) }] : [],
       // in a paged panel: this card starts a page of its own (or not any more)
       ...(() => {
@@ -10826,7 +10836,7 @@ const Bt = class Bt extends $o {
       @click=${(o) => {
       o.stopPropagation();
       const a = o.currentTarget.getBoundingClientRect();
-      this._menu = this._menu && q(this._menu.path, e) ? void 0 : { path: e, x: a.right, y: a.bottom + 4 };
+      this._menu = this._menu && I(this._menu.path, e) ? void 0 : { path: e, x: a.right, y: a.bottom + 4 };
     }}
     >
       <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
@@ -10864,7 +10874,7 @@ const Bt = class Bt extends $o {
       for (const a of o.querySelectorAll("*")) {
         if (ie.has(a)) {
           const s = this._find(ie.get(a), a);
-          if (s && q(s, e)) return a;
+          if (s && I(s, e)) return a;
         }
         if (a.shadowRoot) {
           const s = t(a.shadowRoot);
@@ -10882,7 +10892,7 @@ const Bt = class Bt extends $o {
       const a = new Set(this._collapsed), s = (n, r) => {
         if (!n || typeof n != "object") return;
         if (Array.isArray(n)) return n.forEach((l, p) => s(l, [...r, p]));
-        const d = yt(n);
+        const d = wt(n);
         if (d && d.group === e && d.id === t) {
           for (let l = 1; l < r.length; l++) a.delete(JSON.stringify(r.slice(0, l)));
           a.delete(`${JSON.stringify(r.slice(0, -1))}${o}`);
@@ -10928,7 +10938,7 @@ const Bt = class Bt extends $o {
       const t = new Set(this._collapsed);
       for (let o = 1; o < e.length; o++)
         if (t.delete(JSON.stringify(e.slice(0, o))), typeof e[o] == "number") {
-          const a = yt(O(this._config, e.slice(0, o + 1)));
+          const a = wt(O(this._config, e.slice(0, o + 1)));
           a && t.delete(`${JSON.stringify(e.slice(0, o))}#${a.group}:${a.id}`);
         }
       e[0] === "overlay" && ["bar", "pops"].forEach((o) => t.delete(o)), t.size !== this._collapsed.size && (this._collapsed = t);
@@ -10974,7 +10984,7 @@ const Bt = class Bt extends $o {
     const o = t.currentTarget, a = o.parentElement;
     o.setPointerCapture(t.pointerId), o.classList.add("on");
     const s = t.clientX, n = this._panes[e], r = (l) => {
-      const p = e === "tree" ? this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"] : this._hideTree ? 0 : this._panes.tree, m = Math.max(Ta[e], a.clientWidth - p - 360), h = l.clientX - s, u = Math.round(Math.min(m, Math.max(Ta[e], n + (e === "tree" ? h : -h))));
+      const p = e === "tree" ? this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"] : this._hideTree ? 0 : this._panes.tree, m = Math.max(Ea[e], a.clientWidth - p - 360), h = l.clientX - s, u = Math.round(Math.min(m, Math.max(Ea[e], n + (e === "tree" ? h : -h))));
       this._panes[e] = u, a.style.setProperty(e === "tree" ? "--tree-w" : "--insp-w", `${u}px`);
     }, d = () => {
       o.removeEventListener("pointermove", r), o.removeEventListener("pointerup", d), o.removeEventListener("pointercancel", d), o.classList.remove("on"), this._savePanes();
@@ -11007,40 +11017,40 @@ const Bt = class Bt extends $o {
     this._set(this._with(t, r)), this._sel = t, this.requestUpdate();
   }
   _resetPane(e) {
-    this._panes[e] = oo[e], this._savePanes(), this.requestUpdate();
+    this._panes[e] = io[e], this._savePanes(), this.requestUpdate();
   }
   _savePanes() {
     try {
-      localStorage.setItem(Aa, JSON.stringify(this._panes));
+      localStorage.setItem(Pa, JSON.stringify(this._panes));
     } catch {
     }
   }
   _device(e) {
     const t = this._popOpen, o = t && this._popAt && ue(this._sel, this._popAt);
-    io(e, xt()[e]), t && this._reopen(t, !!o), this._sel.length && O(this._config, this._sel) === void 0 && (this._sel = []), this.requestUpdate();
+    no(e, At()[e]), t && this._reopen(t, !!o), this._sel.length && O(this._config, this._sel) === void 0 && (this._sel = []), this.requestUpdate();
   }
   /** A screen size: mobile below the dashboard's mobile breakpoint, tablet / computer above. */
   _setSize(e, t, o) {
     e = Math.round(Math.min(3840, Math.max(240, e || 0))), t = Math.round(Math.min(2400, Math.max(240, t || 0)));
     const a = this._config, s = e < (a.breakpoints?.mobile ?? a.breakpoint ?? 700) ? "mobile" : "tablet";
     try {
-      localStorage.setItem(vi, JSON.stringify({ ...xt(), [s]: { w: e, h: t, name: o } }));
+      localStorage.setItem(Ai, JSON.stringify({ ...At(), [s]: { w: e, h: t, name: o } }));
     } catch {
     }
-    s !== F.mode ? this._device(s) : (io(s, { w: e, h: t }), this.requestUpdate());
+    s !== F.mode ? this._device(s) : (no(s, { w: e, h: t }), this.requestUpdate());
   }
   _sizeBar() {
-    const { w: e, h: t } = ys(F.mode), o = xt()[F.mode]?.name, a = (p) => p.w === e && p.h === t, s = ft.findIndex((p) => a(p) && p.name === o), n = ko(), r = o === et && n.w === e && n.h === t, d = r ? -2 : s >= 0 ? s : ft.findIndex(a), l = (p, m, h) => g`<input type="number" title=${c(h)} .value=${String(p)} min="240" max="3840" @change=${(u) => m(Number(u.target.value))} />`;
+    const { w: e, h: t } = $s(F.mode), o = At()[F.mode]?.name, a = (p) => p.w === e && p.h === t, s = vt.findIndex((p) => a(p) && p.name === o), n = $o(), r = o === et && n.w === e && n.h === t, d = r ? -2 : s >= 0 ? s : vt.findIndex(a), l = (p, m, h) => g`<input type="number" title=${c(h)} .value=${String(p)} min="240" max="3840" @change=${(u) => m(Number(u.target.value))} />`;
     return g`<span class="size">
       <select
         title=${c("Device")}
         @change=${(p) => {
-      const m = Number(p.target.value), h = m === -2 ? { ...ko(), name: et } : ft[m];
+      const m = Number(p.target.value), h = m === -2 ? { ...$o(), name: et } : vt[m];
       h && this._setSize(h.w, h.h, h.name);
     }}
       >
         <option value="-2" ?selected=${r}>${c(et)} (${n.w} × ${n.h})</option>
-        ${ft.map((p, m) => g`<option value=${m} ?selected=${m === d}>${c(p.name)}</option>`)}
+        ${vt.map((p, m) => g`<option value=${m} ?selected=${m === d}>${c(p.name)}</option>`)}
         <option value="-1" ?selected=${d === -1} disabled>${c("Custom size")}</option>
       </select>
       ${l(e, (p) => this._setSize(p, t), "Width (px)")}<span class="x">×</span>${l(t, (p) => this._setSize(e, p), "Height (px)")}
@@ -11051,7 +11061,7 @@ const Bt = class Bt extends $o {
         @change=${(p) => this._setZoom(p.target.value)}
       >
         <option value="fit" ?selected=${this._zoomPick === void 0}>${c("Fit")} (${Math.round(this._pvZoom * 100)} %)</option>
-        ${Oa.map((p) => g`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
+        ${Da.map((p) => g`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
       </select>
     </span>`;
   }
@@ -11059,7 +11069,7 @@ const Bt = class Bt extends $o {
   _setZoom(e) {
     this._zoomPick = e === "fit" ? void 0 : Number(e);
     try {
-      this._zoomPick === void 0 ? localStorage.removeItem(to) : localStorage.setItem(to, String(this._zoomPick));
+      this._zoomPick === void 0 ? localStorage.removeItem(ao) : localStorage.setItem(ao, String(this._zoomPick));
     } catch {
     }
     this._dash?.setPreviewZoom(this._zoomPick), this.requestUpdate();
@@ -11088,7 +11098,7 @@ const Bt = class Bt extends $o {
   _showPage(e, t) {
     const o = O(this._config, e);
     if (!o || !_e(o)) return;
-    dt = t, this._index = void 0, oa("glass-popup", ["pages"]);
+    dt = t, this._index = void 0, ia("glass-popup", ["pages"]);
     const a = this._popOfSel(e);
     a && a === this._popOpen && this._showPopup(a), this._sel = e, this.requestUpdate();
   }
@@ -11137,9 +11147,9 @@ const Bt = class Bt extends $o {
     </button>`;
   }
   _row(e, t, o, a, s, n) {
-    const r = q(a, this._sel), d = typeof a[a.length - 1] == "number", l = d ? a.slice(0, -1) : void 0, p = d ? a[a.length - 1] : 0, m = l ? O(this._config, l)?.length ?? 0 : 0, h = l && this._drop && q(this._drop.list, l) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "";
+    const r = I(a, this._sel), d = typeof a[a.length - 1] == "number", l = d ? a.slice(0, -1) : void 0, p = d ? a[a.length - 1] : 0, m = l ? O(this._config, l)?.length ?? 0 : 0, h = l && this._drop && I(this._drop.list, l) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "";
     return g`<div
-      class="node ${r ? "on" : ""} ${h} ${this._tdrag && q(this._tdrag.path, a) ? "dragging" : ""}"
+      class="node ${r ? "on" : ""} ${h} ${this._tdrag && I(this._tdrag.path, a) ? "dragging" : ""}"
       style="--depth:${s}"
       data-path=${JSON.stringify(a)}
       @click=${() => {
@@ -11159,9 +11169,9 @@ const Bt = class Bt extends $o {
                   class="menubtn ${u.danger ? "warn" : ""}"
                   title=${c(u.label)}
                   ?disabled=${u.disabled}
-                  @pointerdown=${(y) => y.stopPropagation()}
-                  @click=${(y) => {
-        y.stopPropagation(), u.run();
+                  @pointerdown=${(b) => b.stopPropagation()}
+                  @click=${(b) => {
+        b.stopPropagation(), u.run();
       }}
                 >
                   <ha-icon .icon=${u.icon}></ha-icon>
@@ -11214,53 +11224,53 @@ const Bt = class Bt extends $o {
     const d = /* @__PURE__ */ new Map(), l = /* @__PURE__ */ new Set();
     for (const p of n._children) {
       if (!p.isConnected || !p.offsetHeight) continue;
-      const m = ie.get(p), h = m && JSON.stringify(m), u = e.find((b) => !l.has(b) && (b === m || JSON.stringify(b) === h));
+      const m = ie.get(p), h = m && JSON.stringify(m), u = e.find((y) => !l.has(y) && (y === m || JSON.stringify(y) === h));
       if (!u) continue;
       l.add(u);
-      let y = 0;
-      for (; y + 1 < r.length && p.offsetTop >= r[y + 1]; ) y++;
-      d.set(u, y);
+      let b = 0;
+      for (; b + 1 < r.length && p.offsetTop >= r[b + 1]; ) b++;
+      d.set(u, b);
     }
     return d;
   }
   /** A picked card of another room (or page): the preview switches to it. */
   _showRoomOf(e) {
     for (let a = e.length; a > 0; a--) {
-      const s = yt(O(this._config, e.slice(0, a)));
-      s && Ht(s.group) !== s.id && jt(s.group, s.id);
+      const s = wt(O(this._config, e.slice(0, a)));
+      s && gt(s.group) !== s.id && bt(s.group, s.id);
     }
     const t = O(this._config, e), o = O(this._config, e.slice(0, -1));
     !t || !Array.isArray(o) || setTimeout(() => {
       this._pgCache = /* @__PURE__ */ new WeakMap();
       const a = this._pagesOf(o)?.get(t);
-      a !== void 0 && this._dash && It(qt(this._dash), a);
+      a !== void 0 && this._dash && Ft(Ut(this._dash), a);
     }, 650);
   }
   _tree() {
     const e = (t, o, a, s) => {
-      const n = t.map((d) => yt(d)), r = n.find(Boolean)?.group;
+      const n = t.map((d) => wt(d)), r = n.find(Boolean)?.group;
       if (!s && r && n.filter((d) => d?.group === r).length >= 2) {
-        const d = this._roomNames(r), l = [...new Set(n.filter((u) => u?.group === r).map((u) => u.id))].sort((u, y) => {
-          const b = d.findIndex((w) => w.id === u), k = d.findIndex((w) => w.id === y);
-          return (b < 0 ? 999 : b) - (k < 0 ? 999 : k);
-        }), p = Ht(r) ?? d[0]?.id, m = this._pagesOf(t), h = t.filter((u, y) => n[y]?.group !== r);
+        const d = this._roomNames(r), l = [...new Set(n.filter((u) => u?.group === r).map((u) => u.id))].sort((u, b) => {
+          const y = d.findIndex((w) => w.id === u), k = d.findIndex((w) => w.id === b);
+          return (y < 0 ? 999 : y) - (k < 0 ? 999 : k);
+        }), p = gt(r) ?? d[0]?.id, m = this._pagesOf(t), h = t.filter((u, b) => n[b]?.group !== r);
         return [
           ...l.map((u) => {
-            const y = d.find((x) => x.id === u), b = t.filter((x, z) => n[z]?.group === r && n[z].id === u), k = `${JSON.stringify(o)}#${r}:${u}`, w = u === p, C = w && m ? [...new Set(b.map((x) => m.get(x) ?? 0))].sort((x, z) => x - z) : [];
+            const b = d.find((x) => x.id === u), y = t.filter((x, z) => n[z]?.group === r && n[z].id === u), k = `${JSON.stringify(o)}#${r}:${u}`, w = u === p, C = w && m ? [...new Set(y.map((x) => m.get(x) ?? 0))].sort((x, z) => x - z) : [];
             return g`<div class="branch room">
-              <div class="node group ${w ? "shown" : ""}" data-room=${`${r}:${u}`} style="--depth:${a}" @click=${() => jt(r, u)} title=${c("Show it in the preview")}>
+              <div class="node group ${w ? "shown" : ""}" data-room=${`${r}:${u}`} style="--depth:${a}" @click=${() => bt(r, u)} title=${c("Show it in the preview")}>
                 ${this._twisty(k)}
-                <ha-icon .icon=${y?.icon ?? "mdi:door"}></ha-icon>
-                <span class="label"><b>${y?.name ?? u}</b><small>${b.length} ${c(b.length === 1 ? "card" : "cards")}</small></span>
+                <ha-icon .icon=${b?.icon ?? "mdi:door"}></ha-icon>
+                <span class="label"><b>${b?.name ?? u}</b><small>${y.length} ${c(y.length === 1 ? "card" : "cards")}</small></span>
                 ${w ? g`<span class="badge">${c("Shown")}</span>` : S}
               </div>
               ${this._isOpen(k) ? C.length > 1 ? C.map(
-              (x) => g`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && It(qt(this._dash), x)}>
+              (x) => g`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && Ft(Ut(this._dash), x)}>
                           <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
                           <span class="label"><b>${c("Page")} ${x + 1}</b></span>
                         </div>
-                        ${e(t, o, a + 2, (z) => b.includes(z) && (m.get(z) ?? 0) === x)}`
-            ) : e(t, o, a + 1, (x) => b.includes(x)) : S}
+                        ${e(t, o, a + 2, (z) => y.includes(z) && (m.get(z) ?? 0) === x)}`
+            ) : e(t, o, a + 1, (x) => y.includes(x)) : S}
             </div>`;
           }),
           ...h.length ? e(t, o, a, (u) => h.includes(u)) : []
@@ -11268,11 +11278,11 @@ const Bt = class Bt extends $o {
       }
       return t.map((d, l) => {
         if (s && !s(d)) return S;
-        const p = [...o, l], m = V(d), h = ce(d), u = this._drop?.into && h && q(this._drop.list, [...p, ...h.at]) ? "into" : "", y = this._sbTree(d, p, a + 1), b = h || y !== S ? JSON.stringify(p) : void 0, k = !b || this._isOpen(b);
+        const p = [...o, l], m = V(d), h = ce(d), u = this._drop?.into && h && I(this._drop.list, [...p, ...h.at]) ? "into" : "", b = this._sbTree(d, p, a + 1), y = h || b !== S ? JSON.stringify(p) : void 0, k = !y || this._isOpen(y);
         return g`<div class="branch ${u}">
-          ${this._row(d.name ? String(d.name) : m.title, d.name ? J(d) ? m.title : Ut(d) : m.sub, m.icon, p, a, { badges: m.badges, draggable: !0, fold: b })}
+          ${this._row(d.name ? String(d.name) : m.title, d.name ? J(d) ? m.title : Kt(d) : m.sub, m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
           ${h && k ? _e(d) ? this._pageNodes(d, p, a + 1, e) : e(h.list, [...p, ...h.at], a + 1) : S}
-          ${k ? y : S}
+          ${k ? b : S}
         </div>`;
       });
     };
@@ -11313,7 +11323,7 @@ const Bt = class Bt extends $o {
     this._dashList ??= await ve(this.hass).catch(() => []);
     const s = {};
     for (const n of e) {
-      const r = await La(this.hass, n).catch(() => {
+      const r = await Ra(this.hass, n).catch(() => {
       }) ?? [], d = this._dashList.find((l) => l.url === n.dashboard)?.mode === "storage" && n.dashboard !== a;
       if (d && !this._config.__sources?.[n.dashboard]) {
         const l = await xe(this.hass, n.dashboard).catch(() => {
@@ -11377,35 +11387,35 @@ const Bt = class Bt extends $o {
       const W = document.createElement("div");
       W.className = "pop-body", W.style.cssText = "display:flex;flex-direction:column;gap:14px", l.appendChild(W), getComputedStyle(n).position === "static" && (n.style.position = "relative"), this._dash.style.setProperty("--glass-grips", "none"), l.style.setProperty("--glass-grips", "block"), n.appendChild(l);
     }
-    const p = l.querySelector(":scope > .pop-body"), m = d.type === "custom:glass-popup", h = (W, H) => W === void 0 || W === "" ? H : /^-?\d+(\.\d+)?$/.test(String(W)) ? `${W}px` : String(W), u = m ? h(d.top, "0px") : String((a ? d.margin_top_mobile : d.margin_top_desktop) ?? "0px"), y = a ? "100%" : `min(100%, ${m ? h(d.width, "540px") : d.width_desktop ?? "540px"})`, b = Math.min(100, Math.max(0, Number(d.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100, k = m ? this._sbDark() ? `rgba(36, 36, 40, ${b})` : `rgba(255, 255, 255, ${b})` : `color-mix(in srgb, ${d.bg_color ?? "var(--card-background-color, #fff)"} ${d.bg_opacity ?? 88}%, transparent)`, w = m ? `${Number(d.background_blur ?? 30) || 0}px` : `${parseFloat(d.bg_blur ?? 10) || 0}px`, C = m && d.fit === "screen" && !a ? { l: 0, t: n.scrollTop, w: n.offsetWidth, h: n.clientHeight, radius: "0px", pad: void 0 } : void 0;
-    this._dash?.toggleAttribute("pv-cover", !!C);
-    const x = C ?? (m && d.fit === "dashboard" && !a ? this._popFit(n) : void 0), z = m ? h(d.radius, x?.radius ?? "30px") : d.border_radius ?? "32px", B = x ? `left:${x.l}px;top:${x.t}px;width:${x.w}px;height:${x.h}px;padding:${x.pad ?? "18px"};border-radius:${z};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(u) ? `${u}px` : u});bottom:0;transform:translateX(-50%);width:${y};padding:18px;border-radius:${z} ${z} 0 0;`;
-    l.style.cssText = `position:absolute;z-index:50;${B}box-sizing:border-box;overflow:auto;scrollbar-width:none;background:${k};-webkit-backdrop-filter:blur(${w});backdrop-filter:blur(${w});border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${m ? this._sbDark() ? "#fff" : "#1c1c1e" : "var(--primary-text-color)"}`;
-    const L = a && m ? n.querySelector(":scope > .pv-bar:not(.pv-top)") : null;
-    L && (l.style.paddingBottom = `${18 + L.offsetHeight}px`);
-    const T = this._popContent(o), D = x, A = m ? fs(_e(d) ? { ...d, cards: T } : d, this._cardHass, { mode: F.mode, fill: !!D, reuse: this._popEls }) : void 0, P = A?.els ?? ws(T, this._cardHass, { nested: !1, glass: "frosted", mode: F.mode, reuse: this._popEls });
-    if (A && (p.style.cssText = A.box.style.cssText, D || (p.style.height = "")), m && d.header_sticky !== !1) {
-      const W = T[0], H = W?.type !== "custom:glass-popup-header", I = parseFloat(H ? String(W?.gap ?? 14) : p.style.gap) || 0;
-      !H && P[0] && (P[0].style.marginBottom = ""), l.style.setProperty("--glass-popup-header-gap", `${6 - I}px`);
+    const p = l.querySelector(":scope > .pop-body"), m = d.type === "custom:glass-popup", h = (W, H) => W === void 0 || W === "" ? H : /^-?\d+(\.\d+)?$/.test(String(W)) ? `${W}px` : String(W), u = m ? h(d.top, "0px") : String((a ? d.margin_top_mobile : d.margin_top_desktop) ?? "0px"), b = a ? "100%" : `min(100%, ${m ? h(d.width, "540px") : d.width_desktop ?? "540px"})`, y = Math.min(100, Math.max(0, Number(d.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100, k = m ? this._sbDark() ? `rgba(36, 36, 40, ${y})` : `rgba(255, 255, 255, ${y})` : `color-mix(in srgb, ${d.bg_color ?? "var(--card-background-color, #fff)"} ${d.bg_opacity ?? 88}%, transparent)`, w = m ? Ss(d.glass_tint) : void 0, C = w ? `linear-gradient(rgba(${w.rgb}, ${w.a}), rgba(${w.rgb}, ${w.a})), `.repeat(d.glass ? 2 : 1) : "", x = m ? `${Number(d.background_blur ?? 30) || 0}px` : `${parseFloat(d.bg_blur ?? 10) || 0}px`, z = m && d.fit === "screen" && !a ? { l: 0, t: n.scrollTop, w: n.offsetWidth, h: n.clientHeight, radius: "0px", pad: void 0 } : void 0;
+    this._dash?.toggleAttribute("pv-cover", !!z);
+    const B = z ?? (m && d.fit === "dashboard" && !a ? this._popFit(n) : void 0), T = m ? h(d.radius, B?.radius ?? "30px") : d.border_radius ?? "32px", P = B ? `left:${B.l}px;top:${B.t}px;width:${B.w}px;height:${B.h}px;padding:${B.pad ?? "18px"};border-radius:${T};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(u) ? `${u}px` : u});bottom:0;transform:translateX(-50%);width:${b};padding:18px;border-radius:${T} ${T} 0 0;`;
+    l.style.cssText = `position:absolute;z-index:50;${P}box-sizing:border-box;overflow:auto;scrollbar-width:none;background:${C}${k};-webkit-backdrop-filter:blur(${x});backdrop-filter:blur(${x});border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${m ? this._sbDark() ? "#fff" : "#1c1c1e" : "var(--primary-text-color)"}`;
+    const D = a && m ? n.querySelector(":scope > .pv-bar:not(.pv-top)") : null;
+    D && (l.style.paddingBottom = `${18 + D.offsetHeight}px`);
+    const A = this._popContent(o), L = B, N = m ? As(_e(d) ? { ...d, cards: A } : d, this._cardHass, { mode: F.mode, fill: !!L, reuse: this._popEls }) : void 0, M = N?.els ?? Cs(A, this._cardHass, { nested: !1, glass: "frosted", mode: F.mode, reuse: this._popEls });
+    if (N && (p.style.cssText = N.box.style.cssText, L || (p.style.height = "")), m && d.header_sticky !== !1) {
+      const W = A[0], H = W?.type !== "custom:glass-popup-header", Z = parseFloat(H ? String(W?.gap ?? 14) : p.style.gap) || 0;
+      !H && M[0] && (M[0].style.marginBottom = ""), l.style.setProperty("--glass-popup-header-gap", `${6 - Z}px`);
     }
     l.glassPopup = this;
-    const N = new Set(P);
-    for (const W of [...p.children]) N.has(W) || W.remove();
-    if ((m ? d.header !== !1 : d.show_header !== !1) && !JSON.stringify(T).includes('"custom:glass-popup-header"')) {
+    const q = new Set(M);
+    for (const W of [...p.children]) q.has(W) || W.remove();
+    if ((m ? d.header !== !1 : d.show_header !== !1) && !JSON.stringify(A).includes('"custom:glass-popup-header"')) {
       const W = document.createElement("div");
       W.className = "pop-head", W.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600";
       const H = document.createElement("ha-icon");
       H.icon = r.icon ?? "mdi:window-maximize";
-      const I = document.createElement("span");
-      I.textContent = r.name ?? e, W.append(H, I), p.appendChild(W);
+      const Z = document.createElement("span");
+      Z.textContent = r.name ?? e, W.append(H, Z), p.appendChild(W);
     }
-    for (const W of P) p.appendChild(W);
-    if (!P.length) {
+    for (const W of M) p.appendChild(W);
+    if (!M.length) {
       const W = document.createElement("div");
       W.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", W.textContent = c("This pop-up has no cards yet – add them in its settings."), p.appendChild(W);
     }
-    const M = this._cardHass;
-    M && Io(P, M), this._popEls = P, this._popOpen = e, this._lendPop(e, d), requestAnimationFrame(() => l.isConnected && (this._popTop = Math.max(8, l.getBoundingClientRect().top - 44))), this._popAt = t;
+    const U = this._cardHass;
+    U && Ho(M, U), this._popEls = M, this._popOpen = e, this._lendPop(e, d), requestAnimationFrame(() => l.isConnected && (this._popTop = Math.max(8, l.getBoundingClientRect().top - 44))), this._popAt = t;
   }
   /**
    * After the device changed: the same pop-up again, as this device has it (its own view of the
@@ -11460,15 +11470,15 @@ const Bt = class Bt extends $o {
   /** The preview's bottom dock lent to the shown pop-up, as on the dashboard: its pages (picked: that
    *  page shown and edited here), or the pop-ups of its theme (bottom_menu: popups – that one shown). */
   _lendPop(e, t) {
-    const a = t.type === "custom:glass-popup" ? $t(t) : void 0, s = a?.kind === "pages", n = a?.kind === "popups";
+    const a = t.type === "custom:glass-popup" ? Ct(t) : void 0, s = a?.kind === "pages" || a?.kind === "dots", n = a?.kind === "popups";
     if (a?.kind === "periods")
-      return vs(this._cardHass), st({
+      return Os(this._cardHass), st({
         owner: this,
         studio: !0,
-        items: a.periods.map((p) => ({ id: p, name: Ss(p) })),
-        current: () => $s(this._cardHass, a.source, a.periods).kind,
-        pick: (p) => xs(a.source, { kind: p, offset: 0 }),
-        subscribe: (p) => qo(ks(a.source), p)
+        items: a.periods.map((p) => ({ id: p, name: Ds(p) })),
+        current: () => Ls(this._cardHass, a.source, a.periods).kind,
+        pick: (p) => Ps(a.source, { kind: p, offset: 0 }),
+        subscribe: (p) => jo(Ts(a.source), p)
       });
     const r = { current: () => {
     }, pick: () => {
@@ -11478,9 +11488,9 @@ const Bt = class Bt extends $o {
     if (a?.kind === "select") {
       const p = a.group, m = () => {
         if (this._popOpen !== e) return;
-        const h = (Es(p) ?? []).map((y) => ({ id: y.id, name: y.name ?? y.id })), u = () => {
-          const y = Ht(p);
-          return h.some((b) => b.id === y) ? y : h[0]?.id;
+        const h = (Is(p) ?? []).map((b) => ({ id: b.id, name: b.name ?? b.id })), u = () => {
+          const b = gt(p);
+          return h.some((y) => y.id === b) ? b : h[0]?.id;
         };
         st({
           owner: this,
@@ -11488,10 +11498,10 @@ const Bt = class Bt extends $o {
           hidden: h.length < 2,
           items: h,
           current: u,
-          pick: (y) => jt(p, y),
-          subscribe: (y) => {
-            const b = qo(p, y), k = zs(p, () => m());
-            return () => (b(), k());
+          pick: (b) => bt(p, b),
+          subscribe: (b) => {
+            const y = jo(p, b), k = qs(p, () => m());
+            return () => (y(), k());
           }
         });
       };
@@ -11504,7 +11514,7 @@ const Bt = class Bt extends $o {
         studio: !0,
         items: a.buttons.map((m, h) => ({ id: String(h), name: m.name })),
         current: () => {
-          const m = p() ? a.buttons.findIndex((h) => h.active !== void 0 && As(h.active, p())) : -1;
+          const m = p() ? a.buttons.findIndex((h) => h.active !== void 0 && Es(h.active, p())) : -1;
           return m < 0 ? void 0 : String(m);
         },
         pick: () => {
@@ -11513,12 +11523,13 @@ const Bt = class Bt extends $o {
         }
       });
     }
-    if (!s && !n) return Ho(this);
+    if (!s && !n) return Fo(this);
     const d = (p) => `#${String(p).replace(/^#/, "")}`;
     let l;
     st({
       owner: this,
       studio: !0,
+      dots: a?.kind === "dots" && F.mode !== "mobile" ? d(e) : void 0,
       items: s ? t.pages.map((p, m) => ({ id: String(m), name: String(p.name ?? m + 1) })) : a.popups.map((p) => ({ id: d(p.hash), name: String(p.name ?? p.hash) })),
       current: () => s ? String(ke(t)) : e,
       pick: (p) => {
@@ -11534,7 +11545,7 @@ const Bt = class Bt extends $o {
     });
   }
   _closePopup() {
-    Ho(this), this._popOpen = void 0, this._popAt = void 0, this._popEls = [], this._dash?.style.removeProperty("--glass-grips"), this._dash?.removeAttribute("pv-cover"), this._dash?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((e) => e.remove());
+    Fo(this), this._popOpen = void 0, this._popAt = void 0, this._popEls = [], this._dash?.style.removeProperty("--glass-grips"), this._dash?.removeAttribute("pv-cover"), this._dash?.shadowRoot?.querySelectorAll(".glass-studio-pop").forEach((e) => e.remove());
   }
   /** The card a node belongs to when it is that card's sidebar ([…card, "__sidebar"]) or one of its rows ([…card, "pills", 2]). */
   /**
@@ -11577,7 +11588,7 @@ const Bt = class Bt extends $o {
   }
   /** What its list of whole cards is called: a glass card's own sidebar "cards", an appliance's / a tile's "sidebar_cards". */
   _sbCardsKey(e) {
-    return q(this._sbOwner(e), e) ? "sidebar_cards" : "cards";
+    return I(this._sbOwner(e), e) ? "sidebar_cards" : "cards";
   }
   /** A row the template had and no entity was found for (whole cards never are). */
   _sbMissing(e, t) {
@@ -11595,7 +11606,7 @@ const Bt = class Bt extends $o {
   }
   /** The kind's template not laid out yet (a card written by hand): offered in its sidebar's settings. */
   _sbTemplate(e) {
-    return String(e.type).endsWith("glass-appliance") && e.sidebar !== "lists" && !!no[e.kind ?? ""];
+    return String(e.type).endsWith("glass-appliance") && e.sidebar !== "lists" && !!lo[e.kind ?? ""];
   }
   /**
    * What the sidebar shows, as the dashboard shows it – and what its card on top is picked as: a card of its own or
@@ -11604,7 +11615,7 @@ const Bt = class Bt extends $o {
    */
   _sbConfig(e) {
     const t = this._sbConfigBase(e);
-    return { ...t, config: Cs(t.config, Os(e, e.type ? "panel_" : "")) };
+    return { ...t, config: zs(t.config, Rs(e, e.type ? "panel_" : "")) };
   }
   _sbConfigBase(e) {
     const t = {};
@@ -11616,14 +11627,14 @@ const Bt = class Bt extends $o {
     const s = String(e.type).endsWith("glass-appliance");
     if (s && e.sidebar === "lists") {
       const n = Je(this._cardHass, e);
-      if (n) return { config: { ...so(n, e), ...o.length ? { cards: o } : {} }, top: "programs:0" };
+      if (n) return { config: { ...ro(n, e), ...o.length ? { cards: o } : {} }, top: "programs:0" };
     }
     if (s) {
       const n = { ...e };
       for (const d of Fe) delete n[d];
       delete n.sidebar_cards;
       const r = Je(this._cardHass, n);
-      if (r) return { config: { type: a, card: so(r, n), ...t }, top: "__panel" };
+      if (r) return { config: { type: a, card: ro(r, n), ...t }, top: "__panel" };
     }
     return { config: { type: a, ...t }, top: "programs:0" };
   }
@@ -11633,8 +11644,8 @@ const Bt = class Bt extends $o {
   }
   /** Its parts top to bottom, as it shows them (its `order`, the rest after in their usual order). */
   _sbOrder(e) {
-    const o = ((O(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((a) => jo.includes(a));
-    return [.../* @__PURE__ */ new Set([...o, ...jo])];
+    const o = ((O(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((a) => Uo.includes(a));
+    return [.../* @__PURE__ */ new Set([...o, ...Uo])];
   }
   /** The parts a sidebar shows, in its order: what the card shows by itself, each group of rows, its cards. */
   _sbParts(e) {
@@ -11665,7 +11676,7 @@ const Bt = class Bt extends $o {
   }
   /** The "Move up / down" of a sidebar's part (its own part, a group of rows) in the menus. */
   _sbPartMoves(e, t) {
-    const o = this._sbParts(e), a = o.findIndex((n) => q(n.path, t) || n.part === "selects" && q([...e, "selects"], t) || n.part === "selects" && q([...e, "numbers"], t));
+    const o = this._sbParts(e), a = o.findIndex((n) => I(n.path, t) || n.part === "selects" && I([...e, "selects"], t) || n.part === "selects" && I([...e, "numbers"], t));
     if (a < 0 || o.length < 2) return [];
     const s = o[a].part;
     return [
@@ -11778,13 +11789,13 @@ const Bt = class Bt extends $o {
     if (!this._sbCardOf(a)) return null;
     const s = t.slice(0, -1), n = a[a.length - 1];
     if (typeof n != "number") {
-      if (!q(a, s)) return;
+      if (!I(a, s)) return;
       const m = this._gapPlus(e, s, this._sbRects(s), Ue.includes(String(n)) ? "grid" : "column", () => this._rect(o));
       if (!m) return;
-      const h = this._rect(o), u = this._box(h), y = Ue.includes(String(n)) ? { x: m.x - 2, y: m.y - 12, w: 4, h: 24 } : { x: u.x, y: m.y - 2, w: u.w, h: 4 };
-      return { list: s, i: m.i, line: y, label: `${c("Into")} ${this._sbLabel(a)}` };
+      const h = this._rect(o), u = this._box(h), b = Ue.includes(String(n)) ? { x: m.x - 2, y: m.y - 12, w: 4, h: 24 } : { x: u.x, y: m.y - 2, w: u.w, h: 4 };
+      return { list: s, i: m.i, line: b, label: `${c("Into")} ${this._sbLabel(a)}` };
     }
-    if (!q(a.slice(0, -1), s)) return;
+    if (!I(a.slice(0, -1), s)) return;
     const r = this._rect(o), d = this._parentLayout(a) === "row", l = d ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5, p = d ? this._box(new DOMRect((l ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (l ? r.bottom : r.top) - 2, r.width, 4));
     return { list: s, i: l ? n + 1 : n, line: p, label: `${c(l ? "After" : "Before")} ${this._sbLabel(a)}` };
   }
@@ -11795,7 +11806,7 @@ const Bt = class Bt extends $o {
       delete a.panel, this._set(this._with(e, a)), this._sel = [...e, "__sidebar"];
       return;
     }
-    for (const s of eo(t, o)) delete a[s];
+    for (const s of oo(t, o)) delete a[s];
     String(o.type).endsWith("glass-appliance") && (a.sidebar = "lists"), this._set(this._with(e, a)), this._sel = [...e, "__sidebar"];
   }
   /** A new row of a sidebar's list at `i`, picked. */
@@ -11840,8 +11851,8 @@ const Bt = class Bt extends $o {
   _sbChoices(e) {
     const t = this._sbCardOf([...e.list, 0]), o = e.i >= 0 ? String(e.list[e.list.length - 1]) : "", a = O(this._config, t) ?? {}, s = this._sbCardsKey(t), n = (d) => {
       this._addAt = void 0, this._plus = void 0;
-      const l = [...a[s] ?? []], p = o === s ? e.i : l.length;
-      l.splice(p, 0, d), this._sbSet(t, s, l, [...t, s, p]);
+      const l = [...a[s] ?? []], p = o === s ? e.i : l.length, m = Ca(l), h = m && (gt(St(m), m.default) ?? m.tabs[0]?.id);
+      l.splice(p, 0, m && h && !d.visibility && d.type !== "custom:glass-tabs" ? Oa(d, m, String(h)) : d), this._sbSet(t, s, l, [...t, s, p]);
     };
     if (de.includes(o)) return g`${this._choices((d) => n(d))}`;
     const r = [...ae].sort((d, l) => d.name === o ? -1 : l.name === o ? 1 : 0);
@@ -11870,7 +11881,7 @@ const Bt = class Bt extends $o {
     this._popOpen && this._closePopup();
     const l = this._sbOwnTop(e) ? this._sbOwnPart(t) : void 0, p = this._sbPre(e), m = String(a[`${p}title`] ?? (p ? void 0 : o.sidebar_title) ?? l?.title ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? c("Sidebar")), h = a[`${p}icon`];
     let u = r.querySelector(":scope > glass-sheet.glass-studio-side");
-    if (!u || !q(this._sideOpen ?? [], e)) {
+    if (!u || !I(this._sideOpen ?? [], e)) {
       u?.remove();
       const w = document.createElement("glass-device-panel");
       w.studio = !0, w.setAttribute("glass-inherited", ""), w.setAttribute("glass", "none"), w.style.setProperty("--g-text", "inherit"), w.style.setProperty("--g-text-2", "inherit"), this._sidePanel = w, u = document.createElement("glass-sheet"), u.className = "glass-studio-side", u.opts = {
@@ -11888,12 +11899,12 @@ const Bt = class Bt extends $o {
         }
       }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(u);
     }
-    const y = !u.opts.title;
-    Object.assign(u.opts, { title: m, icon: h, phone: s, dark: this._sbDark(), host: this._elOf(t), ...nl, ...Ts(a, p) }), y && setTimeout(() => this._placeSelBox(), 420), u.requestUpdate();
-    const b = this._sidePanel;
-    b.hass = this._cardHass, b.selected = this._sbItemKey(this._sel);
+    const b = !u.opts.title;
+    Object.assign(u.opts, { title: m, icon: h, phone: s, dark: this._sbDark(), host: this._elOf(t), ...ml, ...Bs(a, p) }), b && setTimeout(() => this._placeSelBox(), 420), u.requestUpdate();
+    const y = this._sidePanel;
+    y.hass = this._cardHass, y.selected = this._sbItemKey(this._sel);
     const k = this._sbConfig(a);
-    b.topKey = l?.el ? "__panel" : k.top, b.topEl = l?.el, b.cardsKey = this._sbCardsKey(e), b.setConfig(k.config), b.requestUpdate(), this._sideOpen = e;
+    y.topKey = l?.el ? "__panel" : k.top, y.topEl = l?.el, y.cardsKey = this._sbCardsKey(e), y.setConfig(k.config), y.requestUpdate(), this._sideOpen = e;
   }
   /** Night in the preview (its day / night switch, else the dashboard's own). */
   _sbDark() {
@@ -11917,17 +11928,17 @@ const Bt = class Bt extends $o {
     const a = this._sbHolderOf(t);
     if (!a) return S;
     const s = O(this._config, a) ?? {}, n = this._sbOwnTop(a);
-    if (!q(a, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(a)) return S;
+    if (!I(a, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(a)) return S;
     const r = this._sbRows(s), d = String(s.type).endsWith("glass-appliance"), l = this._sbHasTop(s) || n;
-    if (q(a, t) && !r.length && !l && !(d && this._sbTemplate(s))) return S;
-    const p = `sb:${JSON.stringify(a)}`, h = !!this._sbCardOf(this._sel) && ue(this._sel, a) || !!this._collapsed?.has(p), u = r.filter((b) => this._sbMissing(b.list, b.row)).length, y = [...a, "__sidebar"];
+    if (I(a, t) && !r.length && !l && !(d && this._sbTemplate(s))) return S;
+    const p = `sb:${JSON.stringify(a)}`, h = !!this._sbCardOf(this._sel) && ue(this._sel, a) || !!this._collapsed?.has(p), u = r.filter((y) => this._sbMissing(y.list, y.row)).length, b = [...a, "__sidebar"];
     return g`<div class="branch sb">
-      <div class="node ${q(this._sel, y) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(y)} @click=${() => this._sel = y}>
+      <div class="node ${I(this._sel, b) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(b)} @click=${() => this._sel = b}>
         <button
           class="tw"
           title=${c(h ? "Collapse" : "Expand")}
-          @click=${(b) => {
-      b.stopPropagation(), this._toggle(p);
+          @click=${(y) => {
+      y.stopPropagation(), this._toggle(p);
     }}
         >
           <ha-icon .icon=${h ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
@@ -11936,31 +11947,31 @@ const Bt = class Bt extends $o {
         <span class="label"><b>${c("Sidebar")}</b><small>${l && !r.length ? this._sbLabel([...a, "__panel"]) : `${r.length} ${c(r.length === 1 ? "row" : "rows")}`}</small></span>
         ${u ? g`<span class="badge warn">${u} ${c("not found")}</span>` : S}
       </div>
-      ${h ? this._sbTreeSeq(a, r, l).map((b) => {
-      if (b === "top")
-        return g`<div class="node sbrow ${q(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
+      ${h ? this._sbTreeSeq(a, r, l).map((y) => {
+      if (y === "top")
+        return g`<div class="node sbrow ${I(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
                 <span class="tw"></span>
                 <ha-icon .icon=${s.panel ? V(s.panel).icon : "mdi:dock-right"}></ha-icon>
                 <span class="label"><b>${this._sbLabel([...a, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               </div>`;
-      const { list: k, i: w, row: C } = b, x = [...a, k, w], z = this._sbMissing(k, C), B = [...ae, pe].find((T) => T.name === k), L = this._sbDrag && q(this._sbDrag.card, a) && this._sbDrag.list === k;
+      const { list: k, i: w, row: C } = y, x = [...a, k, w], z = this._sbMissing(k, C), B = [...ae, pe].find((P) => P.name === k), T = this._sbDrag && I(this._sbDrag.card, a) && this._sbDrag.list === k;
       return g`<div
-              class="node sbrow ${q(this._sel, x) ? "on" : ""}"
+              class="node sbrow ${I(this._sel, x) ? "on" : ""}"
               style="--depth:${o + 1}"
               data-sbpath=${JSON.stringify(x)}
               draggable="true"
               @click=${() => this._sel = x}
-              @dragstart=${(T) => {
-        this._sbDrag = { card: a, list: k, i: w }, T.dataTransfer?.setData("text/plain", "");
+              @dragstart=${(P) => {
+        this._sbDrag = { card: a, list: k, i: w }, P.dataTransfer?.setData("text/plain", "");
       }}
               @dragend=${() => this._sbDrag = void 0}
-              @dragover=${(T) => L && T.preventDefault()}
-              @drop=${(T) => {
-        T.preventDefault();
+              @dragover=${(P) => T && P.preventDefault()}
+              @drop=${(P) => {
+        P.preventDefault();
         const D = this._sbDrag;
-        if (this._sbDrag = void 0, !D || !L || D.i === w) return;
-        const A = [...s[k] ?? []], [P] = A.splice(D.i, 1);
-        A.splice(w, 0, P), this._sbSet(a, k, A, [...a, k, w]);
+        if (this._sbDrag = void 0, !D || !T || D.i === w) return;
+        const A = [...s[k] ?? []], [L] = A.splice(D.i, 1);
+        A.splice(w, 0, L), this._sbSet(a, k, A, [...a, k, w]);
       }}
             >
               <span class="tw"></span>
@@ -11968,9 +11979,9 @@ const Bt = class Bt extends $o {
               <span class="label"><b>${this._sbLabel(x)}</b><small>${c(B?.title ?? (de.includes(k) ? "Card" : k))}</small></span>
               ${z ? g`<span class="badge warn">${c("Not found")}</span>` : S}
               <span class="rowtools">
-                <button class="menubtn" title=${c("Up")} ?disabled=${w === 0} @click=${(T) => (T.stopPropagation(), this._sbMove(a, k, w, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
-                <button class="menubtn" title=${c("Down")} ?disabled=${w === (s[k] ?? []).length - 1} @click=${(T) => (T.stopPropagation(), this._sbMove(a, k, w, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
-                <button class="menubtn warn" title=${c("Remove")} @click=${(T) => (T.stopPropagation(), this._sbRemove(a, k, w))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+                <button class="menubtn" title=${c("Up")} ?disabled=${w === 0} @click=${(P) => (P.stopPropagation(), this._sbMove(a, k, w, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+                <button class="menubtn" title=${c("Down")} ?disabled=${w === (s[k] ?? []).length - 1} @click=${(P) => (P.stopPropagation(), this._sbMove(a, k, w, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+                <button class="menubtn warn" title=${c("Remove")} @click=${(P) => (P.stopPropagation(), this._sbRemove(a, k, w))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
               </span>
             </div>`;
     }) : S}
@@ -12003,23 +12014,23 @@ const Bt = class Bt extends $o {
   _sbPartsView(e, t, o = S) {
     const a = this._sbParts(e), s = a.filter((D) => D.part !== "footer").length, n = this._sbPre(e), r = O(this._config, e) ?? {}, d = (D) => D.part === "top" ? this._actions(D.path).some((A) => A.danger) : D.part !== "cards", l = (D) => {
       D.part === "top" ? this._actions(D.path).find((A) => A.danger)?.run() : this._sbRemoveGroup(e, String(D.path[D.path.length - 1]));
-    }, p = (D) => D.map(([A, P]) => ({ value: A, label: c(P) })), m = (D, A, P = {}) => {
-      const N = { ...P };
+    }, p = (D) => D.map(([A, L]) => ({ value: A, label: c(L) })), m = (D, A, L = {}) => {
+      const N = { ...L };
       for (const M of D) r[n + M] !== void 0 && (N[M] = r[n + M]);
       return g`<ha-form
         .hass=${this._cardHass}
         .data=${N}
-        .schema=${wt(A)}
+        .schema=${kt(A)}
         .computeLabel=${(M) => M.label ? c(String(M.label)) : ""}
         .computeHelper=${(M) => M.helper ? c(String(M.helper)) : ""}
         @value-changed=${(M) => {
         M.stopPropagation();
-        const W = M.detail.value, H = {};
-        for (const I of D) JSON.stringify(W[I]) !== JSON.stringify(N[I]) && (H[n + I] = W[I] === "" || W[I] === P[I] ? void 0 : W[I]);
-        Object.keys(H).length && this._sbSetKeys(e, H);
+        const q = M.detail.value, U = {};
+        for (const W of D) JSON.stringify(q[W]) !== JSON.stringify(N[W]) && (U[n + W] = q[W] === "" || q[W] === L[W] ? void 0 : q[W]);
+        Object.keys(U).length && this._sbSetKeys(e, U);
       }}
       ></ha-form>`;
-    }, h = (D, A, P, N, M = !1) => g`<ha-expansion-panel outlined class="sbsec" .header=${c(D)} .secondary=${P} ?expanded=${M}>
+    }, h = (D, A, L, N, M = !1) => g`<ha-expansion-panel outlined class="sbsec" .header=${c(D)} .secondary=${L} ?expanded=${M}>
         <ha-icon slot="leading-icon" .icon=${A}></ha-icon>
         <div class="sbsec-body">${N}</div>
       </ha-expansion-panel>`, u = [
@@ -12031,22 +12042,22 @@ const Bt = class Bt extends $o {
       ["solid", "Solid (fastest)"],
       ["home", "Home (Apple Home look)"],
       ["none", "None (no glass)"]
-    ], y = [
+    ], b = [
       ["glass", "glass_tint", "The window", "The sidebar's own glass, behind everything in it.", "Its own glass"],
       ["tile_glass", "tile_tint", "Cards and groups", "The cards in it and the boxes around groups of rows and graphs.", "On the window"],
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
-    ], b = (D, A) => c(u.find(([P]) => P === D)?.[1] ?? A), k = ([D, A, P, N, M]) => {
-      const W = r[n + A], H = [b(r[n + D], M), W?.color ? `${c("color")} ${W.strength ?? 30} %` : ""].filter(Boolean).join(" · "), I = { type: r[n + D] ?? "", color: W?.color, strength: W?.strength ?? 30 }, K = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Z]) => ({ value: Z }))] } } }, { name: n + A, tint: !0 }], Q = (Z) => {
-        const ee = mt(r, K, Z);
+    ], y = (D, A) => c(u.find(([L]) => L === D)?.[1] ?? A), k = ([D, A, L, N, M]) => {
+      const q = r[n + A], U = [y(r[n + D], M), q?.color ? `${c("color")} ${q.strength ?? 30} %` : ""].filter(Boolean).join(" · "), W = { type: r[n + D] ?? "", color: q?.color, strength: q?.strength ?? 30 }, H = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Q]) => ({ value: Q }))] } } }, { name: n + A, tint: !0 }], Z = (Q) => {
+        const ee = mt(r, H, Q);
         this._sbSetKeys(e, { [n + D]: ee[n + D], [n + A]: ee[n + A] });
       };
-      return g`<ha-expansion-panel outlined class="sblevel" .header=${c(P)} .secondary=${H}>
-        ${po(c(P), K, r, Q)}
+      return g`<ha-expansion-panel outlined class="sblevel" .header=${c(L)} .secondary=${U}>
+        ${ho(c(L), H, r, Z)}
         <div class="hint">${c(N)}</div>
         <ha-form
           .hass=${this._cardHass}
-          .data=${I}
-          .schema=${wt([
+          .data=${W}
+          .schema=${kt([
         { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(M) }, ...p(u)] } } },
         {
           type: "grid",
@@ -12057,27 +12068,27 @@ const Bt = class Bt extends $o {
           ]
         }
       ])}
-          .computeLabel=${(Z) => Z.label ? c(String(Z.label)) : ""}
-          @value-changed=${(Z) => {
-        Z.stopPropagation();
-        const ee = Z.detail.value;
+          .computeLabel=${(Q) => Q.label ? c(String(Q.label)) : ""}
+          @value-changed=${(Q) => {
+        Q.stopPropagation();
+        const ee = Q.detail.value;
         this._sbSetKeys(e, {
           [n + D]: ee.type || void 0,
           [n + A]: Array.isArray(ee.color) && Number(ee.strength) > 0 ? { color: ee.color, strength: Number(ee.strength) } : void 0
         });
       }}
         ></ha-form>
-        ${W?.color ? g`<button class="link" @click=${() => this._sbSetKeys(e, { [n + A]: void 0 })}>${c("Remove color")}</button>` : S}
+        ${q?.color ? g`<button class="link" @click=${() => this._sbSetKeys(e, { [n + A]: void 0 })}>${c("Remove color")}</button>` : S}
       </ha-expansion-panel>`;
     }, w = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], C = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], x = r[n + "gap"], z = r[n + "side"] === "left" ? "left" : "right", B = g`${o}
       ${a.length ? g`<div class="sbparts">
             ${a.map(
-      (D, A) => g`<div class="sbpart ${q(t, D.path) ? "on" : ""}" @click=${() => this._sel = D.path}>
+      (D, A) => g`<div class="sbpart ${I(t, D.path) ? "on" : ""}" @click=${() => this._sel = D.path}>
                 <ha-icon .icon=${D.icon}></ha-icon>
                 <span class="label"><b>${D.label}</b><small>${D.sub}</small></span>
-                <button class="menubtn" title=${c("Up")} ?disabled=${A === 0 || D.part === "footer"} @click=${(P) => (P.stopPropagation(), this._sbMovePart(e, D.part, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
-                <button class="menubtn" title=${c("Down")} ?disabled=${A >= s - 1 || D.part === "footer"} @click=${(P) => (P.stopPropagation(), this._sbMovePart(e, D.part, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
-                ${d(D) ? g`<button class="menubtn warn" title=${c("Remove")} @click=${(P) => (P.stopPropagation(), l(D))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : g`<span class="menubtn-sp"></span>`}
+                <button class="menubtn" title=${c("Up")} ?disabled=${A === 0 || D.part === "footer"} @click=${(L) => (L.stopPropagation(), this._sbMovePart(e, D.part, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+                <button class="menubtn" title=${c("Down")} ?disabled=${A >= s - 1 || D.part === "footer"} @click=${(L) => (L.stopPropagation(), this._sbMovePart(e, D.part, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+                ${d(D) ? g`<button class="menubtn warn" title=${c("Remove")} @click=${(L) => (L.stopPropagation(), l(D))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : g`<span class="menubtn-sp"></span>`}
               </div>`
     )}
           </div>` : g`<div class="hint">${c("Nothing in it yet.")}</div>`}
@@ -12085,7 +12096,7 @@ const Bt = class Bt extends $o {
             <ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${c("Show what the card shows by itself")}
           </button>` : S}
       <div class="pane-title sub">${c("+ Add to the sidebar")}</div>
-      ${this._sbPicks(e, r)}`, L = [
+      ${this._sbPicks(e, r)}`, T = [
       [
         "Settings",
         "mdi:tune-variant",
@@ -12139,7 +12150,7 @@ const Bt = class Bt extends $o {
           ], { scrim: "dim", close_outside: !0, push: !1, phone: "full" })
         )}`
       ],
-      ["Appearance", "mdi:palette-outline", () => g`${y.map(k)}`],
+      ["Appearance", "mdi:palette-outline", () => g`${b.map(k)}`],
       [
         "Advanced",
         "mdi:code-braces",
@@ -12153,21 +12164,21 @@ const Bt = class Bt extends $o {
           { type: "grid", name: "", schema: [{ name: "align", label: "Align", selector: { select: { mode: "dropdown", options: p(w) } } }, { name: "justify", label: "Justify", selector: { select: { mode: "dropdown", options: p(C) } } }] }
         ])}`
       ]
-    ], T = Math.min(this._sbTab ?? 0, L.length - 1);
+    ], P = Math.min(this._sbTab ?? 0, T.length - 1);
     return g`<div class="sbtabs" role="tablist">
-        ${L.map(
-      ([D, A], P) => g`<button role="tab" class="sbtab ${P === T ? "on" : ""}" aria-selected=${P === T ? "true" : "false"} @click=${() => this._sbTab = P}>
+        ${T.map(
+      ([D, A], L) => g`<button role="tab" class="sbtab ${L === P ? "on" : ""}" aria-selected=${L === P ? "true" : "false"} @click=${() => this._sbTab = L}>
             <ha-icon .icon=${A}></ha-icon><span>${c(D)}</span>
           </button>`
     )}
       </div>
-      ${L[T][2]()}`;
+      ${T[P][2]()}`;
   }
   /** The sidebar's tree in its order: its own part ("top") where it shows, each list's rows where their part does. */
   _sbTreeSeq(e, t, o) {
     const a = [];
     for (const s of this._sbOrder(e))
-      s === "top" && o && a.push("top"), a.push(...t.filter((n) => Qt(n.list) === s));
+      s === "top" && o && a.push("top"), a.push(...t.filter((n) => to(n.list) === s));
     return a.push(...t.filter((s) => s.list === "footer")), a;
   }
   _sbMove(e, t, o, a) {
@@ -12182,8 +12193,8 @@ const Bt = class Bt extends $o {
   _sbInspector(e) {
     const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, a = String(o.kind ?? ""), s = g`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
-      const z = this._sbRows(o).filter((T) => !T.row.entity && !T.row.action && !T.row.home_connect && !T.row.close && !T.row.open_sidebar).length, B = ll[a], L = o[this._sbPre(t) + "side"] === "left";
-      return g`<div class="pane-title"><ha-icon .icon=${L ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
+      const z = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, B = ul[a], T = o[this._sbPre(t) + "side"] === "left";
+      return g`<div class="pane-title"><ha-icon .icon=${T ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
         ${s}
         <div class="hint">
           ${B && o.sidebar === "lists" ? c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(B)) : c("A panel the card opens at the side. Click a part in the preview to change it.")}
@@ -12191,10 +12202,10 @@ const Bt = class Bt extends $o {
         ${this._sbPartsView(
         t,
         e,
-        g`${this._sbTemplate(o) ? g`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...ro(this._cardHass, o), sidebar: "lists" }))}>
+        g`${this._sbTemplate(o) ? g`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...co(this._cardHass, o), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Lay it out from the template")}
               </button>` : S}
-          ${z && no[a] ? g`<button class="link" @click=${() => this._set(this._with(t, Ba(this._cardHass, o)))}>
+          ${z && lo[a] ? g`<button class="link" @click=${() => this._set(this._with(t, Ia(this._cardHass, o)))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Fill in again from the device")}
               </button>` : S}`
       )}`;
@@ -12210,36 +12221,36 @@ const Bt = class Bt extends $o {
           ${o.panel ? c("Shows a card of your own – its settings below.") : this._sbOwnTop(t) ? c("What the card shows by itself, as on the dashboard. Rows and cards you add come under it.") : c("What the appliance shows by itself, from its entities. Rows you add come under it.")}
         </div>
         ${!o.panel && this._sbTemplate(o) ? g`<div class="hint">${c("Laid out from the template instead, every row is yours to change, move or delete.")}</div>
-              <button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...ro(this._cardHass, o), sidebar: "lists" }))}>
+              <button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...co(this._cardHass, o), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Lay it out from the template")}
               </button>` : S}
         ${o.panel ? this._ownSidebarEditor([...t, "panel"]) : this._sbOwnTop(t) ? this._ownSidebarEditor(t.slice(0, -1)) : this._sbHasTop(o) ? this._ownSidebarEditor(t) : S}`;
     if (typeof e[e.length - 1] != "number") {
-      const x = String(e[e.length - 1]), z = eo(x, o), B = (T) => [...ae, pe].find((D) => D.name === T), L = B(x);
+      const x = String(e[e.length - 1]), z = oo(x, o), B = (P) => [...ae, pe].find((D) => D.name === P), T = B(x);
       return g`<div class="pane-title">
-          <ha-icon .icon=${L?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${z.map((T) => c(B(T)?.title ?? T)).join(" · ")}</span>
+          <ha-icon .icon=${T?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${z.map((P) => c(B(P)?.title ?? P)).join(" · ")}</span>
           <span class="grow"></span>
           <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, x)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
         </div>
         <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")}</button>
-        ${z.map((T) => {
-        const D = B(T), A = this._sbRows(o).filter((P) => P.list === T);
-        return g`${z.length > 1 ? g`<div class="pane-title sub">${c(D?.title ?? T)}</div>` : S}
+        ${z.map((P) => {
+        const D = B(P), A = this._sbRows(o).filter((L) => L.list === P);
+        return g`${z.length > 1 ? g`<div class="pane-title sub">${c(D?.title ?? P)}</div>` : S}
             ${D?.hint ? g`<div class="hint">${c(D.hint)}</div>` : S}
             <div class="sbgroup">
               ${A.map(
-          (P) => g`<button class="sbgrow" @click=${() => this._sel = [...t, T, P.i]}>
-                  <ha-icon .icon=${P.row.icon ?? D?.icon ?? "mdi:circle-small"}></ha-icon><span>${this._sbLabel([...t, T, P.i])}</span>
-                  ${!P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar ? g`<span class="badge warn">${c("Not found")}</span>` : S}
+          (L) => g`<button class="sbgrow" @click=${() => this._sel = [...t, P, L.i]}>
+                  <ha-icon .icon=${L.row.icon ?? D?.icon ?? "mdi:circle-small"}></ha-icon><span>${this._sbLabel([...t, P, L.i])}</span>
+                  ${!L.row.entity && !L.row.action && !L.row.home_connect && !L.row.close && !L.row.open_sidebar ? g`<span class="badge warn">${c("Not found")}</span>` : S}
                 </button>`
         )}
             </div>
-            <button class="link" @click=${() => this._sbAddAt([...t, T], A.length)}><ha-icon .icon=${"mdi:plus"}></ha-icon> ${c("Add a row")}</button>`;
+            <button class="link" @click=${() => this._sbAddAt([...t, P], A.length)}><ha-icon .icon=${"mdi:plus"}></ha-icon> ${c("Add a row")}</button>`;
       })}`;
     }
     const n = String(e[e.length - 2]), r = e[e.length - 1], d = o[n] ?? [], l = d[r];
     if (l === void 0) return g`${s}`;
-    const p = typeof l == "string" ? { entity: l } : l, m = [...ae, pe].find((x) => x.name === n), h = m ? m.item(p) : [], u = h.find((x) => x.name === "entity")?.selector?.entity?.domain ?? void 0, y = !p.entity && !p.action && !p.home_connect && !p.close && !p.open_sidebar, b = this._cardHass, k = new Set(this._sbRows(o).map((x) => x.row.entity).filter(Boolean)), w = n === "programs" ? [] : Ps(b, o.entity).filter((x) => (!u || u.includes(x.split(".")[0])) && x !== p.entity && !k.has(x)).slice(0, 12), C = (x) => {
+    const p = typeof l == "string" ? { entity: l } : l, m = [...ae, pe].find((x) => x.name === n), h = m ? m.item(p) : [], u = h.find((x) => x.name === "entity")?.selector?.entity?.domain ?? void 0, b = !p.entity && !p.action && !p.home_connect && !p.close && !p.open_sidebar, y = this._cardHass, k = new Set(this._sbRows(o).map((x) => x.row.entity).filter(Boolean)), w = n === "programs" ? [] : Ms(y, o.entity).filter((x) => (!u || u.includes(x.split(".")[0])) && x !== p.entity && !k.has(x)).slice(0, 12), C = (x) => {
       const z = [...d];
       z[r] = x, this._sbSet(t, n, z);
     };
@@ -12261,19 +12272,19 @@ const Bt = class Bt extends $o {
         <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemove(t, n, r)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
       </div>
       <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")} · ${c(m?.title ?? n)}</button>
-      ${y ? g`<div class="hint warn">${c("Not found on the device – pick its entity, or delete the row.")}</div>` : S}
+      ${b ? g`<div class="hint warn">${c("Not found on the device – pick its entity, or delete the row.")}</div>` : S}
       ${w.length ? g`<div class="pane-title sub">${c("On this device")}</div>
             <div class="sbnear">
               ${w.map(
       (x) => g`<button class="sbchip" title=${x} @click=${() => C({ ...p, entity: x })}>
-                  ${b?.states[x]?.attributes.friendly_name ?? x}
+                  ${y?.states[x]?.attributes.friendly_name ?? x}
                 </button>`
     )}
             </div>` : S}
       <ha-form
-        .hass=${b}
+        .hass=${y}
         .data=${p}
-        .schema=${wt(h)}
+        .schema=${kt(h)}
         .computeLabel=${(x) => x.label ?? c(String(x.name).charAt(0).toUpperCase() + String(x.name).slice(1))}
         .computeHelper=${(x) => x.helper}
         @value-changed=${(x) => {
@@ -12299,7 +12310,7 @@ const Bt = class Bt extends $o {
   _overlayTree(e) {
     const t = this._areas().find((u) => u.name === "overlay");
     if (!t) return S;
-    const o = O(this._config, t.path) ?? [], a = o.filter((u) => !J(u)), s = [...new Set(a.filter((u) => u.type === "custom:glass-dock").map((u) => Ua(u)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], d = o.filter((u) => J(u)), l = this._srcPops ?? [], p = this._usedLinks(), m = (u) => p.has(u) ? [] : [c("unused")], h = t.own ? [c(Te[F.mode])] : [];
+    const o = O(this._config, t.path) ?? [], a = o.filter((u) => !J(u)), s = [...new Set(a.filter((u) => u.type === "custom:glass-dock").map((u) => Ja(u)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], d = o.filter((u) => J(u)), l = this._srcPops ?? [], p = this._usedLinks(), m = (u) => p.has(u) ? [] : [c("unused")], h = t.own ? [c(Te[F.mode])] : [];
     return g`${a.length ? g`<div class="area">
             <div class="node static" style="--depth:0">
               ${this._twisty("bar")}
@@ -12310,8 +12321,8 @@ const Bt = class Bt extends $o {
             ${this._isOpen("bar") ? e(o, t.path, 1, (u) => !J(u)) : S}
           </div>` : S}
       ${g`<div class="area">
-        ${this._row(c("Pop-ups"), `${d.length + l.reduce((u, y) => u + y.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
-        ${customElements.get("bubble-card") || !d.some((u) => ao(u)) ? S : g`<div class="tree-notice">${go()}</div>`}
+        ${this._row(c("Pop-ups"), `${d.length + l.reduce((u, b) => u + b.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
+        ${customElements.get("bubble-card") || !d.some((u) => so(u)) ? S : g`<div class="tree-notice">${yo()}</div>`}
         ${this._isOpen("pops") ? g`${e(o, t.path, 1, (u) => !!J(u))}
         ${l.map(
       (u) => u.editable ? g`<div class="node static" style="--depth:1">
@@ -12320,13 +12331,13 @@ const Bt = class Bt extends $o {
                   <span class="label"><b>${u.label}</b><small>${c("Pop-ups from another dashboard")} · ${c("saved there with Save")}</small></span>
                   <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
                 </div>
-                ${this._srcLists(u.src).map((y) => e(y.list, y.path, 2, (b) => !!J(b)))}` : u.items.map(
-        (y) => g`<div class="node ${this._popOpen === y.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(y.hash)}>
+                ${this._srcLists(u.src).map((b) => e(b.list, b.path, 2, (y) => !!J(y)))}` : u.items.map(
+        (b) => g`<div class="node ${this._popOpen === b.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(b.hash)}>
               ${this._twisty()}
-              <ha-icon .icon=${y.icon ?? "mdi:window-maximize"}></ha-icon>
-              <span class="label"><b>${y.name ?? y.hash}</b><small>${y.hash} · ${c("edited in")} ${u.label}</small></span>
-              ${m(y.hash).map((b) => g`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${b}</span>`)}
-              <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")} @click=${(b) => b.stopPropagation()}
+              <ha-icon .icon=${b.icon ?? "mdi:window-maximize"}></ha-icon>
+              <span class="label"><b>${b.name ?? b.hash}</b><small>${b.hash} · ${c("edited in")} ${u.label}</small></span>
+              ${m(b.hash).map((y) => g`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${y}</span>`)}
+              <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")} @click=${(y) => y.stopPropagation()}
                 ><ha-icon .icon=${"mdi:open-in-new"}></ha-icon
               ></a>
             </div>`
@@ -12387,23 +12398,26 @@ const Bt = class Bt extends $o {
    * collapsible box with that on its second line (open or closed as left, per browser).
    */
   _placement(e, t) {
-    const o = this._parentLayout(e) === "grid", a = o ? this._gridCols(e) : 0, s = this._spanOf(t), n = (p, m) => this._set(this._with(e, this._withSpan(t, p, m))), r = Xe.filter((p) => Me(t, p)), d = [
+    const o = this._parentLayout(e) === "grid", a = o ? this._gridCols(e) : 0, s = this._spanOf(t), n = (b, y) => this._set(this._with(e, this._withSpan(t, b, y))), r = Xe.filter((b) => Me(t, b)), d = t.type === "custom:glass-tabs" ? void 0 : Ca(O(this._config, e.slice(0, -1))), l = d ? [t.visibility ?? []].flat().filter((b) => b?.condition === "select" && String(b.group) === St(d)).flatMap((b) => [b.id].flat().map(String)) : [], p = (b) => String(b.name ?? b.id), m = (b) => {
+      this._set(this._with(e, Oa(t, d, b))), b !== void 0 && bt(St(d), b);
+    }, h = [
+      d && l.length ? d.tabs.filter((b) => l.includes(String(b.id))).map(p).join(", ") : "",
       o ? `${s.span} × ${s.rows}` : "",
-      r.length === Xe.length ? c("everywhere") : r.length ? r.map((p) => c(Te[p])).join(", ") : c("hidden")
-    ].filter(Boolean).join(" · "), l = (p, m, h, u) => g`<span class="stepper"
-        >${c(p)} <button ?disabled=${m <= 1} @click=${() => u(m - 1)}>−</button><b>${m}</b><button ?disabled=${m >= h} @click=${() => u(m + 1)}>+</button></span
+      r.length === Xe.length ? c("everywhere") : r.length ? r.map((b) => c(Te[b])).join(", ") : c("hidden")
+    ].filter(Boolean).join(" · "), u = (b, y, k, w) => g`<span class="stepper"
+        >${c(b)} <button ?disabled=${y <= 1} @click=${() => w(y - 1)}>−</button><b>${y}</b><button ?disabled=${y >= k} @click=${() => w(y + 1)}>+</button></span
       >`;
     return g`<ha-expansion-panel
       outlined
       class="place"
       .header=${c("Placement")}
-      .secondary=${d}
+      .secondary=${h}
       .expanded=${this._placeOpen}
-      @expanded-changed=${(p) => {
-      if (p.target === p.currentTarget) {
-        this._placeOpen = !!p.detail?.expanded;
+      @expanded-changed=${(b) => {
+      if (b.target === b.currentTarget) {
+        this._placeOpen = !!b.detail?.expanded;
         try {
-          localStorage.setItem(Ca, this._placeOpen ? "1" : "0");
+          localStorage.setItem(La, this._placeOpen ? "1" : "0");
         } catch {
         }
       }
@@ -12413,20 +12427,25 @@ const Bt = class Bt extends $o {
         <span>${c("Shown on")}</span>
         <span class="chips">
           ${Xe.map(
-      (p) => g`<button class=${Me(t, p) ? "on" : ""} @click=${() => this._set(this._with(e, ja(t, p, !Me(t, p))))}>
-              ${c(Te[p])}
+      (b) => g`<button class=${Me(t, b) ? "on" : ""} @click=${() => this._set(this._with(e, Ka(t, b, !Me(t, b))))}>
+              ${c(Te[b])}
             </button>`
     )}
         </span>
+        ${d ? g`<span>${c("Shown in tab")}</span>
+              <span class="chips">
+                <button class=${l.length ? "" : "on"} @click=${() => m(void 0)}>${c("All")}</button>
+                ${d.tabs.map((b) => g`<button class=${l.includes(String(b.id)) ? "on" : ""} @click=${() => m(String(b.id))}>${p(b)}</button>`)}
+              </span>` : S}
         ${o ? g`<span>${c("Size in the grid")}</span>
-              <span class="steppers">${l("Width", s.span, a, (p) => n(p, s.rows))} ${l("Height", s.rows, 6, (p) => n(s.span, p))}</span>` : S}
+              <span class="steppers">${u("Width", s.span, a, (b) => n(b, s.rows))} ${u("Height", s.rows, 6, (b) => n(s.span, b))}</span>` : S}
       </div>
     </ha-expansion-panel>`;
   }
   _wireBox(e, t, o) {
     const a = F.mode;
     if (!Me(e, a)) return S;
-    const s = this._resizing && q(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? g`<span
+    const s = this._resizing && I(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? g`<span
             class="wresize"
             title=${c("Drag to span more columns or rows")}
             @click=${(w) => w.stopPropagation()}
@@ -12435,12 +12454,12 @@ const Bt = class Bt extends $o {
       const C = w.currentTarget.parentElement.getBoundingClientRect(), x = this._spanOf(e);
       this._rz = { path: t, x: w.clientX, y: w.clientY, w: C.width, h: C.height, span: x.span, rows: x.rows, cols: this._gridCols(t) || 3 }, window.addEventListener("pointermove", this._onResizeMove), window.addEventListener("pointerup", this._onResizeUp);
     }}
-          ></span>${s.span > 1 || s.rows > 1 ? g`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, d = V(e), l = ce(e), p = q(t, this._sel), m = e.name ? String(e.name) : d.title, h = this._wdrag && q(this._wdrag.path, t), u = (w) => `wbox ${w} ${p ? "on" : ""} ${h ? "dragging" : ""}`, y = (w) => {
+          ></span>${s.span > 1 || s.rows > 1 ? g`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, d = V(e), l = ce(e), p = I(t, this._sel), m = e.name ? String(e.name) : d.title, h = this._wdrag && I(this._wdrag.path, t), u = (w) => `wbox ${w} ${p ? "on" : ""} ${h ? "dragging" : ""}`, b = (w) => {
       if (w.button !== 0) return;
       w.stopPropagation();
       const C = w.currentTarget, x = C.getBoundingClientRect();
       this._wpress = { path: t, label: m, x: w.clientX, y: w.clientY, el: C, dx: w.clientX - x.left, dy: w.clientY - x.top, w: x.width, h: x.height };
-    }, b = (w) => {
+    }, y = (w) => {
       w.stopPropagation(), this._dragged || (this._sel = t);
     }, k = g`<span class="wtools">
       ${this._menuBtn(t, "plain")}
@@ -12452,7 +12471,7 @@ const Bt = class Bt extends $o {
     </span>`;
     if (l) {
       const w = e.layout ?? "column", C = e.columns ?? 3, x = w === "grid" ? `display:grid;grid-template-columns:repeat(${a === "mobile" && e.responsive?.mobile?.columns ? e.responsive.mobile.columns : C},minmax(0,1fr))` : `display:flex;flex-direction:${w === "row" ? "row" : "column"}`;
-      return g`<div class=${u("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${w} @pointerdown=${y} @click=${b}>
+      return g`<div class=${u("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${w} @pointerdown=${b} @click=${y}>
         <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${m}<small>${c(w === "grid" ? "Grid" : w === "row" ? "Line" : "Column")}${w === "grid" ? ` ${C}` : ""}</small>${k}</div>
         <div class="wbody" style=${x}>
           ${l.list.map((z, B) => this._wireBox(z, [...t, ...l.at, B], w))}
@@ -12461,9 +12480,9 @@ const Bt = class Bt extends $o {
         ${r}
       </div>`;
     }
-    return g`<div class=${u("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${y} @click=${b}>
+    return g`<div class=${u("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${b} @click=${y}>
       <ha-icon .icon=${d.icon}></ha-icon>
-      <span class="wname"><b>${m}</b>${e.name ? g`<small>${J(e) ? d.title : Ut(e)}</small>` : d.sub ? g`<small>${d.sub}</small>` : S}</span>
+      <span class="wname"><b>${m}</b>${e.name ? g`<small>${J(e) ? d.title : Kt(e)}</small>` : d.sub ? g`<small>${d.sub}</small>` : S}</span>
       ${k} ${r}
     </div>`;
   }
@@ -12523,29 +12542,29 @@ const Bt = class Bt extends $o {
    */
   _sbWire(e) {
     const t = O(this._config, e) ?? {}, o = O(this._config, this._sbOwner(e)) ?? {}, a = this._sbRows(t), s = (l, p, m) => {
-      const h = [...e, l, p], u = [...ae, pe].find((k) => k.name === l), y = this._sbLabel(h), b = this._sbMissing(l, m);
+      const h = [...e, l, p], u = [...ae, pe].find((k) => k.name === l), b = this._sbLabel(h), y = this._sbMissing(l, m);
       return g`<div
-        class="wbox wcard ${q(h, this._sel) ? "on" : ""} ${this._wdrag && q(this._wdrag.path, h) ? "dragging" : ""}"
+        class="wbox wcard ${I(h, this._sel) ? "on" : ""} ${this._wdrag && I(this._wdrag.path, h) ? "dragging" : ""}"
         data-path=${JSON.stringify(h)}
-        @pointerdown=${(k) => this._wirePress(k, h, y)}
+        @pointerdown=${(k) => this._wirePress(k, h, b)}
         @click=${(k) => (k.stopPropagation(), !this._dragged && (this._sel = h))}
       >
         <ha-icon .icon=${this._sbIcon(l, m)}></ha-icon>
-        <span class="wname"><b>${y}</b><small>${c(u?.title ?? (de.includes(l) ? "Card" : l))}</small></span>
-        ${b ? g`<span class="badge warn">${c("Not found")}</span>` : S}
-        ${this._wireTools(h, y)}
+        <span class="wname"><b>${b}</b><small>${c(u?.title ?? (de.includes(l) ? "Card" : l))}</small></span>
+        ${y ? g`<span class="badge warn">${c("Not found")}</span>` : S}
+        ${this._wireTools(h, b)}
       </div>`;
     }, n = [];
     for (const l of Fe)
-      (t[l] ?? []).length && (l === "numbers" && (t.selects ?? []).length || n.push(l === "charts" || l === "programs" || de.includes(l) ? { lists: [l] } : { group: l, lists: eo(l, t) }));
+      (t[l] ?? []).length && (l === "numbers" && (t.selects ?? []).length || n.push(l === "charts" || l === "programs" || de.includes(l) ? { lists: [l] } : { group: l, lists: oo(l, t) }));
     const r = this._sbOrder(e);
-    n.sort((l, p) => r.indexOf(Qt(l.lists[0])) - r.indexOf(Qt(p.lists[0])));
+    n.sort((l, p) => r.indexOf(to(l.lists[0])) - r.indexOf(to(p.lists[0])));
     const d = String(t[`${this._sbPre(e)}title`] ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? "");
     return g`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
       <section class="warea" data-path=${JSON.stringify([...e, "__sidebar"])} data-layout="column">
         <div class="wlabel">${c("Sidebar")}${d ? `: ${d}` : ""}</div>
         ${this._sbHasTop(t) || this._sbOwnTop(e) ? g`<div
-              class="wbox wcard ${q([...e, "__panel"], this._sel) ? "on" : ""}"
+              class="wbox wcard ${I([...e, "__panel"], this._sel) ? "on" : ""}"
               data-path=${JSON.stringify([...e, "__panel"])}
               @click=${(l) => (l.stopPropagation(), this._sel = [...e, "__panel"])}
             >
@@ -12554,18 +12573,18 @@ const Bt = class Bt extends $o {
               ${t.panel ? this._wireTools([...e, "__panel"], this._sbLabel([...e, "__panel"])) : S}
             </div>` : S}
         ${n.map(({ group: l, lists: p }) => {
-      const m = a.filter((b) => p.includes(b.list));
-      if (!l) return m.map((b) => s(b.list, b.i, b.row));
-      const h = [...e, l], u = Ue.includes(l), y = this._sbLabel(h);
+      const m = a.filter((y) => p.includes(y.list));
+      if (!l) return m.map((y) => s(y.list, y.i, y.row));
+      const h = [...e, l], u = Ue.includes(l), b = this._sbLabel(h);
       return g`<div
-            class="wbox wpanel ${q(h, this._sel) ? "on" : ""}"
+            class="wbox wpanel ${I(h, this._sel) ? "on" : ""}"
             data-path=${JSON.stringify(h)}
             data-layout=${u ? "grid" : "column"}
-            @click=${(b) => (b.stopPropagation(), !this._dragged && (this._sel = h))}
+            @click=${(y) => (y.stopPropagation(), !this._dragged && (this._sel = h))}
           >
-            <div class="whead"><ha-icon .icon=${"mdi:view-agenda-outline"}></ha-icon>${p.map((b) => this._sbLabel([...e, b])).join(" · ")}${this._wireTools(h, y)}</div>
+            <div class="whead"><ha-icon .icon=${"mdi:view-agenda-outline"}></ha-icon>${p.map((y) => this._sbLabel([...e, y])).join(" · ")}${this._wireTools(h, b)}</div>
             <div class="wbody" style=${u ? "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" : "display:flex;flex-direction:column"}>
-              ${m.map((b) => s(b.list, b.i, b.row))} ${this._wireAdd([...e, l], (t[l] ?? []).length)}
+              ${m.map((y) => s(y.list, y.i, y.row))} ${this._wireAdd([...e, l], (t[l] ?? []).length)}
             </div>
           </div>`;
     })}
@@ -12608,8 +12627,8 @@ const Bt = class Bt extends $o {
       if (typeof p != "number") {
         const h = [];
         for (const u of t.querySelectorAll("[data-path]")) {
-          const y = JSON.parse(u.dataset.path);
-          y[y.length - 2] === p && !u.classList.contains("wclone") && (h[y[y.length - 1]] = u.getBoundingClientRect());
+          const b = JSON.parse(u.dataset.path);
+          b[b.length - 2] === p && !u.classList.contains("wclone") && (h[b[b.length - 1]] = u.getBoundingClientRect());
         }
         return h.length = (O(this._config, o) ?? []).length, this._gapPlus(e, o, h, Ue.includes(String(p)) ? "grid" : "column", () => t.getBoundingClientRect());
       }
@@ -12620,10 +12639,10 @@ const Bt = class Bt extends $o {
     if (!a && !n) {
       const p = () => {
         const m = o.slice(0, -1), h = t.parentElement?.closest("[data-path]"), u = [];
-        for (const y of h?.querySelectorAll("[data-path]") ?? []) {
-          if (y.classList.contains("wclone")) continue;
-          const b = JSON.parse(y.dataset.path);
-          b.length === m.length + 1 && q(b.slice(0, -1), m) && (u[b[b.length - 1]] = y.getBoundingClientRect());
+        for (const b of h?.querySelectorAll("[data-path]") ?? []) {
+          if (b.classList.contains("wclone")) continue;
+          const y = JSON.parse(b.dataset.path);
+          y.length === m.length + 1 && I(y.slice(0, -1), m) && (u[y[y.length - 1]] = b.getBoundingClientRect());
         }
         return u.length = (O(this._config, m) ?? []).length, u;
       };
@@ -12633,7 +12652,7 @@ const Bt = class Bt extends $o {
     for (const p of t.querySelectorAll("[data-path]")) {
       if (p.classList.contains("wclone")) continue;
       const m = JSON.parse(p.dataset.path);
-      m.length === r.length + 1 && q(m.slice(0, -1), r) && (d[m[m.length - 1]] = p.getBoundingClientRect());
+      m.length === r.length + 1 && I(m.slice(0, -1), r) && (d[m[m.length - 1]] = p.getBoundingClientRect());
     }
     const l = (O(this._config, r) ?? []).length;
     return d.length = l, this._gapPlus(e, r, d, a ? "column" : s.layout === "grid" && s.masonry ? "masonry" : s.layout ?? "column", () => t.getBoundingClientRect());
@@ -12646,20 +12665,20 @@ const Bt = class Bt extends $o {
     if (this._sbCardOf(t)) {
       const C = t.slice(0, -1), x = a[a.length - 1];
       if (typeof x != "number") {
-        const T = C.slice(0, -1), D = String(C[C.length - 1]), A = D === "numbers" && (O(this._config, [...T, "selects"]) ?? []).length ? "selects" : D;
-        return q(a, [...T, A]) ? { list: C, i: (O(this._config, C) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
+        const P = C.slice(0, -1), D = String(C[C.length - 1]), A = D === "numbers" && (O(this._config, [...P, "selects"]) ?? []).length ? "selects" : D;
+        return I(a, [...P, A]) ? { list: C, i: (O(this._config, C) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
       }
-      if (!q(a.slice(0, -1), C)) return;
-      const z = this._parentLayout(a) === "row", B = z ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, L = z ? this._box(new DOMRect((B ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (B ? s.bottom : s.top) - 2, s.width, 4));
-      return { list: C, i: B ? x + 1 : x, line: L, label: `${c(B ? "After" : "Before")} ${this._sbLabel(a)}` };
+      if (!I(a.slice(0, -1), C)) return;
+      const z = this._parentLayout(a) === "row", B = z ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, T = z ? this._box(new DOMRect((B ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (B ? s.bottom : s.top) - 2, s.width, 4));
+      return { list: C, i: B ? x + 1 : x, line: T, label: `${c(B ? "After" : "Before")} ${this._sbLabel(a)}` };
     }
     const n = o.classList.contains("warea"), r = n ? void 0 : O(this._config, a), d = r && ce(r), l = e.clientX > s.left + 16 && e.clientX < s.right - 16 && e.clientY > s.top + 16 && e.clientY < s.bottom - 16;
     if (n || d && l) {
       const C = n ? a : [...a, ...d.at], x = (O(this._config, C) ?? []).length;
       return { list: C, i: x, into: this._box(s), label: `${c("Into")} ${n ? c($e[String(a[a.length - 1])]?.[0] ?? "") : r.name ?? V(r).title}` };
     }
-    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", y = u === "row" || u === "grid", b = y ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, k = y ? this._box(new DOMRect((b ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (b ? s.bottom : s.top) - 2, s.width, 4)), w = r?.name ?? (r ? V(r).title : "");
-    return { list: p, i: b ? m + 1 : m, line: k, label: `${c(b ? "After" : "Before")} ${w}` };
+    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", b = u === "row" || u === "grid", y = b ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, k = b ? this._box(new DOMRect((y ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (y ? s.bottom : s.top) - 2, s.width, 4)), w = r?.name ?? (r ? V(r).title : "");
+    return { list: p, i: y ? m + 1 : m, line: k, label: `${c(y ? "After" : "Before")} ${w}` };
   }
   /** Every card of a dashboard (also inside stacks, panels and areas), for importing one. */
   async _loadImport(e) {
@@ -12715,7 +12734,7 @@ const Bt = class Bt extends $o {
    * custom cards installed (HACS) – the ones the user already has elsewhere.
    */
   _choices(e) {
-    const t = (this._q ?? "").trim().toLowerCase(), o = (...h) => !t || h.some((u) => u?.toLowerCase().includes(t)), a = Xa.filter(([h, u, , y]) => h !== "markdown" && o(h, c(u), c(y), u)), s = (h) => Object.keys(this._cardHass?.states ?? {}).find((u) => u.startsWith(`${h}.`)) ?? "", r = [
+    const t = (this._q ?? "").trim().toLowerCase(), o = (...h) => !t || h.some((u) => u?.toLowerCase().includes(t)), a = oi.filter(([h, u, , b]) => h !== "markdown" && o(h, c(u), c(b), u)), s = (h) => Object.keys(this._cardHass?.states ?? {}).find((u) => u.startsWith(`${h}.`)) ?? "", r = [
       ["tile", "Tile", "mdi:card-outline", () => ({ type: "tile", entity: s("light") || s("switch") })],
       ["entities", "Entities", "mdi:format-list-bulleted", () => ({ type: "entities", entities: [s("light") || s("sensor")].filter(Boolean) })],
       ["button", "Button", "mdi:gesture-tap-button", () => ({ type: "button", entity: s("light") || s("switch") })],
@@ -12735,12 +12754,12 @@ const Bt = class Bt extends $o {
       } catch {
         return { type: `custom:${h}` };
       }
-    }, p = (h, u, y, b, k) => g`<button class="pick" ?disabled=${!!k} @click=${() => e(b())}>
+    }, p = (h, u, b, y, k) => g`<button class="pick" ?disabled=${!!k} @click=${() => e(y())}>
       <ha-icon .icon=${h}></ha-icon>
-      <span><b>${u}</b>${k ? g`<small class="missing">${k}</small>` : y ? g`<small>${y}</small>` : S}</span>
-    </button>`, m = (h, u, y, b) => y === 0 ? S : g`<details class="pick-fold" ?open=${!!t && y > 0}>
-            <summary class="pick-group">${u}${y > 0 ? g`<span class="count">${y}</span>` : S}</summary>
-            <div class="picker">${b}</div>
+      <span><b>${u}</b>${k ? g`<small class="missing">${k}</small>` : b ? g`<small>${b}</small>` : S}</span>
+    </button>`, m = (h, u, b, y) => b === 0 ? S : g`<details class="pick-fold" ?open=${!!t && b > 0}>
+            <summary class="pick-group">${u}${b > 0 ? g`<span class="count">${b}</span>` : S}</summary>
+            <div class="picker">${y}</div>
           </details>`;
     return g`<div class="picker">
       <input
@@ -12750,8 +12769,8 @@ const Bt = class Bt extends $o {
         .value=${this._q ?? ""}
         @input=${(h) => this._q = h.target.value}
       />
-      ${m("glass", c("Glass cards"), a.length, a.map(([h, u, y, b]) => p(y, c(u), c(b), () => ho(h, this._cardHass), Va(h))))}
-      ${m("ha", c("Home Assistant cards"), r.length, r.map(([, h, u, y]) => p(u, c(h), "", y)))}
+      ${m("glass", c("Glass cards"), a.length, a.map(([h, u, b, y]) => p(b, c(u), c(y), () => _o(h, this._cardHass), Qa(h))))}
+      ${m("ha", c("Home Assistant cards"), r.length, r.map(([, h, u, b]) => p(u, c(h), "", b)))}
       ${m("custom", c("Custom cards (HACS)"), d.length, d.map((h) => p("mdi:puzzle-outline", h.name ?? h.type, h.description ?? "", () => l(h.type))))}
       ${m("import", c("From another dashboard"), -1, this._importGroup(e, o))}
       ${m("other", c("Anything else"), -1, p("mdi:code-braces", c("Other card (YAML)"), c("Any card by its YAML – switch the editor to code after adding"), () => ({ type: "markdown", content: "Change `type:` in this card's YAML to any card you like." })))}
@@ -12786,7 +12805,7 @@ const Bt = class Bt extends $o {
         if (!h || typeof h != "object" || Array.isArray(h) || o.length && !h.type && n?.type) return void (this._yamlErr = !0);
         this._yamlShown = JSON.stringify(h), this._set(o.length ? this._with(o, h) : a ? { ...h, __sources: a } : h);
       }, 350);
-    }, p = e.card ? V(O(this._config, e.card)) : void 0, m = (h, u, y) => g`<button class=${t === h ? "on" : ""} ?disabled=${!y} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
+    }, p = e.card ? V(O(this._config, e.card)) : void 0, m = (h, u, b) => g`<button class=${t === h ? "on" : ""} ?disabled=${!b} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
     return g`<div class="pane-title">
         <ha-icon .icon=${"mdi:code-json"}></ha-icon><span>${c("YAML")}</span>
         <span class="grow"></span>
@@ -12800,7 +12819,7 @@ const Bt = class Bt extends $o {
         ${c("The preview follows as you type; YAML that doesn't parse is not applied.")}
       </div>
       ${this._yamlErr ? g`<div class="yaml-err"><ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>${c("Not valid YAML for this – the last valid version stays.")}</div>` : S}
-      ${customElements.get("ha-yaml-editor") ? Fo(
+      ${customElements.get("ha-yaml-editor") ? Go(
       `${d}|${this._yamlRev}`,
       g`<ha-yaml-editor
               .hass=${this._cardHass}
@@ -12814,7 +12833,7 @@ const Bt = class Bt extends $o {
   _inspector() {
     const e = this._sel;
     if (!e.length)
-      return this._dashEditor || (this._dashEditor = _n(ci), this._dashEditor.addEventListener("config-changed", (n) => {
+      return this._dashEditor || (this._dashEditor = vn(ui), this._dashEditor.addEventListener("config-changed", (n) => {
         n.stopPropagation();
         const r = n.detail?.config;
         r && this._set(this._config.__sources ? { ...r, __sources: this._config.__sources } : r);
@@ -12846,7 +12865,7 @@ const Bt = class Bt extends $o {
         <ha-icon .icon=${a.icon}></ha-icon
         ><span class="pt-name"
           >${a.title}<small class="pane-kind" title=${String(o.type ?? "")}
-            >${Ut(o)}${o.layout ? g` · ${c(String(o.layout).charAt(0).toUpperCase() + String(o.layout).slice(1))}` : S}<code>${String(o.type ?? "")}</code></small
+            >${Kt(o)}${o.layout ? g` · ${c(String(o.layout).charAt(0).toUpperCase() + String(o.layout).slice(1))}` : S}<code>${String(o.type ?? "")}</code></small
           ></span
         >
         <span class="grow"></span>
@@ -12867,7 +12886,7 @@ const Bt = class Bt extends $o {
           <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
         </button>
       </div>
-      ${J(o) ? ao(o) ? go() : S : hn(o)}
+      ${J(o) ? so(o) ? yo() : S : fn(o)}
       ${J(o) ? g`<div class="popline">
             <ha-icon .icon=${"mdi:link-variant"}></ha-icon><code>${J(o).hash}</code>
             <span class="grow"></span>
@@ -12876,9 +12895,9 @@ const Bt = class Bt extends $o {
       ${this._placement(e, o)}
       ${s ? g`<div class="sub-add">
             ${this._paste([...e, ...s.at])}
-            ${this._picker && q(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : g`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
+            ${this._picker && I(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : g`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
           </div>` : S}
-      ${customElements.get("hui-card-element-editor") ? g`${Fo(
+      ${customElements.get("hui-card-element-editor") ? g`${Go(
       // a fresh editor per card: one without a visual editor leaves HA's editor in YAML for the next
       `${JSON.stringify(e)}|${o.type}`,
       g`<hui-card-element-editor
@@ -12899,7 +12918,7 @@ const Bt = class Bt extends $o {
   }
   /** "Paste: …" for the card on the clipboard (shared with the small editor and other dashboards). */
   _paste(e, t) {
-    const o = ra();
+    const o = ca();
     return o ? g`<button
       class="link paste"
       title=${c(o.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
@@ -12945,26 +12964,26 @@ const Bt = class Bt extends $o {
         s.set(r, { now: l, cfg: m, path: d.card, merged: !1 });
         continue;
       }
-      d.card && (O(m, d.card)[Xt] = !0);
-      const { value: h, conflicts: u } = Jt(p, m, l), y = d.card && bt(h).find((b) => O(h, b.path)[Xt])?.path;
-      y && delete O(h, y)[Xt];
-      for (const b of u) {
-        const k = typeof b.type == "string" && b.type.startsWith("custom:") ? V(b).title : String(b.title ?? b.path ?? r ?? c("Overview"));
+      d.card && (O(m, d.card)[Qt] = !0);
+      const { value: h, conflicts: u } = Zt(p, m, l), b = d.card && ft(h).find((y) => O(h, y.path)[Qt])?.path;
+      b && delete O(h, b)[Qt];
+      for (const y of u) {
+        const k = typeof y.type == "string" && y.type.startsWith("custom:") ? V(y).title : String(y.title ?? y.path ?? r ?? c("Overview"));
         n.includes(k) || n.push(k);
       }
-      s.set(r, { now: l, cfg: h, path: y, merged: !0 });
+      s.set(r, { now: l, cfg: h, path: b, merged: !0 });
     }
     if (n.length && !o) {
       this._askConflict(`${c("Someone else changed the same place meanwhile – nothing was saved yet:")} ${n.slice(0, 3).join(", ")}${n.length > 3 ? "…" : ""}.`, t);
       return;
     }
     for (const [r, d] of s) {
-      await kt(r, d.now, d.cfg);
+      await $t(r, d.now, d.cfg);
       const l = e.get(r).save;
       if (await (l ? l(d.cfg) : Ie(a, r, d.cfg)), r !== null && this._srcBase[r] !== void 0) {
         this._srcBase[r] = JSON.stringify(d.cfg);
         const p = this._config.__sources?.[r];
-        d.merged && p && this._attachSources({ [r]: Jt(e.get(r).next, p, d.cfg).value });
+        d.merged && p && this._attachSources({ [r]: Zt(e.get(r).next, p, d.cfg).value });
       }
     }
     return s;
@@ -12993,10 +13012,10 @@ const Bt = class Bt extends $o {
       if (r !== t.card || t.newView) {
         const p = a.get(t.url) ?? { base: t.base, next: t.full };
         let m, h = t.path;
-        if (t.newView ? (m = structuredClone(p.next), m.views = [...m.views ?? [], { title: "Glass", path: "glass", type: "panel", cards: [n] }], h = ["views", m.views.length - 1, "cards", 0]) : m = xa(p.next, t.path, n), a.set(t.url, { base: p.base, next: m, card: h }), !(d = await this._write(a, o, e))) return;
-        const u = d.get(t.url), y = u.path ?? h, b = O(u.cfg, y), k = bt(u.cfg);
-        if (this._host = { ...t, full: u.cfg, base: JSON.stringify(u.cfg), path: y, card: JSON.stringify(b), newView: !1, hits: k, which: Math.max(0, k.findIndex((w) => q(w.path, y))) }, u.merged) {
-          const { __sources: w } = this._config, C = Jt(n, this._main(), b).value;
+        if (t.newView ? (m = structuredClone(p.next), m.views = [...m.views ?? [], { title: "Glass", path: "glass", type: "panel", cards: [n] }], h = ["views", m.views.length - 1, "cards", 0]) : m = Sa(p.next, t.path, n), a.set(t.url, { base: p.base, next: m, card: h }), !(d = await this._write(a, o, e))) return;
+        const u = d.get(t.url), b = u.path ?? h, y = O(u.cfg, b), k = ft(u.cfg);
+        if (this._host = { ...t, full: u.cfg, base: JSON.stringify(u.cfg), path: b, card: JSON.stringify(y), newView: !1, hits: k, which: Math.max(0, k.findIndex((w) => I(w.path, b))) }, u.merged) {
+          const { __sources: w } = this._config, C = Zt(n, this._main(), y).value;
           this._config = w ? { ...C, __sources: w } : C, this._sent = this._main(), this._sel = [];
         }
         t.url !== null && this._config.__sources?.[t.url] && (this._attachSources({ [t.url]: u.cfg }), this._srcBase[t.url] = JSON.stringify(u.cfg));
@@ -13021,15 +13040,15 @@ const Bt = class Bt extends $o {
   async _restore() {
     const e = this._host;
     if (!e || e.mode === "yaml") return;
-    const t = await Xr(e.url);
+    const t = await al(e.url);
     if (!t) {
       this._notice = { kind: "warn", text: c("No earlier version of this dashboard is kept in this browser.") };
       return;
     }
     try {
-      const o = await xe(this.hass, e.url), a = Jr(t, o), s = a === !1 ? ` ${c("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
+      const o = await xe(this.hass, e.url), a = ol(t, o), s = a === !1 ? ` ${c("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
       if (!confirm(`${c("Put back the version saved over at")} ${new Date(t.time).toLocaleString()}?${s} ${c("Changes not saved here are lost.")}`)) return;
-      a || await kt(e.url, o, t.config), await Ie(this.hass, e.url, t.config), await Zr(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
+      a || await $t(e.url, o, t.config), await Ie(this.hass, e.url, t.config), await il(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
     } catch (o) {
       this._notice = { kind: "error", text: `${c("Saving failed:")} ${o?.message ?? o}` };
     }
@@ -13043,10 +13062,10 @@ const Bt = class Bt extends $o {
     this._busy = !0;
     try {
       this._dashList ??= await ve(this.hass);
-      const o = this._dashList.find((d) => d.url === e) ?? { url: e, title: e ?? "Overview", mode: "storage" }, a = await xe(this.hass, e), s = bt(a), n = s[t] ?? s[0], r = n ? O(a, n.path) : { type: "custom:glass-dashboard", ...structuredClone(Ma) };
+      const o = this._dashList.find((d) => d.url === e) ?? { url: e, title: e ?? "Overview", mode: "storage" }, a = await xe(this.hass, e), s = ft(a), n = s[t] ?? s[0], r = n ? O(a, n.path) : { type: "custom:glass-dashboard", ...structuredClone(qa) };
       this._host = { url: e, mode: o.mode, full: a, base: JSON.stringify(a), path: n?.path ?? [], card: n ? JSON.stringify(r) : "", newView: !n, hits: s, which: n ? s.indexOf(n) : 0 }, this.lovelace = { config: a, urlPath: e, mode: o.mode, editMode: !0, locale: this.hass?.locale }, this._closePopup(), this._conflict = void 0, this._srcKey = void 0, this._srcBase = {}, this._srcPops = [], this._config = structuredClone(r), this._past = [], this._future = [], this._sel = [], this._notice = o.mode === "yaml" ? { kind: "warn", text: c("This dashboard is kept in YAML files – the editor shows it but cannot save it.") } : n ? void 0 : { kind: "warn", text: c("This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.") };
       try {
-        localStorage.setItem(ki, JSON.stringify(e));
+        localStorage.setItem(Ci, JSON.stringify(e));
       } catch {
       }
     } catch (o) {
@@ -13099,7 +13118,7 @@ const Bt = class Bt extends $o {
   async _addStarter() {
     this._busy = !0;
     try {
-      const e = await il(this.hass);
+      const e = await dl(this.hass);
       this._dashList = await ve(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(e), this._notice = { kind: "ok", text: c("The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.") };
     } catch (e) {
       this._busy = !1, this._notice = { kind: "error", text: `${c("The dashboard could not be created:")} ${e?.message ?? e}` };
@@ -13112,22 +13131,22 @@ const Bt = class Bt extends $o {
   }
   /** Demos older than the cards': unchanged ones brought up to date, changed ones offered the newest. */
   async _checkDemo() {
-    const e = await Fr(this.hass, this._editedUrl()).catch(() => {
+    const e = await Jr(this.hass, this._editedUrl()).catch(() => {
     });
     if (!e) return;
-    this.hass?.callWS({ type: "frontend/get_user_data", key: Sa }).then((a) => this._welcome = !a?.value).catch(() => {
+    this.hass?.callWS({ type: "frontend/get_user_data", key: Ta }).then((a) => this._welcome = !a?.value).catch(() => {
     });
     const t = (() => {
       try {
-        const a = sessionStorage.getItem(Uo);
-        return sessionStorage.removeItem(Uo), a;
+        const a = sessionStorage.getItem(Ko);
+        return sessionStorage.removeItem(Ko), a;
       } catch {
         return null;
       }
     })();
     t && (this._hiddenDemo = { url: t, why: "also" });
     const o = this.hass;
-    await Wr(o).catch(() => !1) ? (this._dashList = await ve(o).catch(() => this._dashList), this._hiddenDemo = { url: X.rooms.url, why: "added" }) : this._roomsOffer = await Ir(o).catch(() => !1), e.updated.length && (this._dashList = await ve(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((a) => {
+    await Ur(o).catch(() => !1) ? (this._dashList = await ve(o).catch(() => this._dashList), this._hiddenDemo = { url: X.rooms.url, why: "added" }) : this._roomsOffer = await Gr(o).catch(() => !1), e.updated.length && (this._dashList = await ve(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((a) => {
       try {
         return localStorage.getItem(`glass-demo-skip:${a.url}`) !== ye(a.url)?.version;
       } catch {
@@ -13149,13 +13168,13 @@ const Bt = class Bt extends $o {
       this._busy = !0;
       try {
         if (t === "newest") {
-          const o = await Ur(this.hass, e.url);
+          const o = await Xr(this.hass, e.url);
           this._busy = !1, await this._showDemo(o, c("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: ze(o) }));
         } else if (t === "replace") {
-          const o = await Gr(this.hass, e.url);
+          const o = await Zr(this.hass, e.url);
           this._busy = !1, await this._showDemo(o, c("The demo is the newest one now."));
         } else {
-          const o = await Kr(this.hass, e.url);
+          const o = await Qr(this.hass, e.url);
           this._busy = !1, await this._showDemo(e.url, c("Yours is kept as “{name}” in the sidebar; this is the newest demo now.", { name: o.title }));
         }
       } catch (o) {
@@ -13171,7 +13190,7 @@ const Bt = class Bt extends $o {
     if (confirm(c("Delete “{name}” and its pop-ups from Home Assistant?", { name: t }))) {
       this._busy = !0;
       try {
-        await Vr(this.hass, e.latest), this._dashList = await ve(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(this._dashList?.some((o) => o.url === e.url) ? e.url : null), this._notice = { kind: "ok", text: c("“{name}” was removed. Your own dashboards weren't touched.", { name: t }) };
+        await el(this.hass, e.latest), this._dashList = await ve(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(this._dashList?.some((o) => o.url === e.url) ? e.url : null), this._notice = { kind: "ok", text: c("“{name}” was removed. Your own dashboards weren't touched.", { name: t }) };
       } catch (o) {
         this._busy = !1, this._notice = { kind: "error", text: `${o?.message ?? o}` };
       }
@@ -13179,18 +13198,18 @@ const Bt = class Bt extends $o {
   }
   /** The welcome read: not shown again. */
   _welcomeSeen() {
-    this._welcome = !1, this.hass?.callWS({ type: "frontend/set_user_data", key: Sa, value: { at: (/* @__PURE__ */ new Date()).toISOString() } }).catch(() => {
+    this._welcome = !1, this.hass?.callWS({ type: "frontend/set_user_data", key: Ta, value: { at: (/* @__PURE__ */ new Date()).toISOString() } }).catch(() => {
     });
   }
   /** "Not now" to the rooms demo: asked again with a newer one. */
   _roomsNotNow() {
-    this._roomsOffer = !1, qr(this.hass);
+    this._roomsOffer = !1, Kr(this.hass);
   }
   /** The hidden demo shown in the sidebar too. */
   async _showHidden(e) {
     this._busy = !0;
     try {
-      await Hr(this.hass, e), this._hiddenDemo = void 0, this._notice = { kind: "ok", text: c("“{name}” is in the sidebar now.", { name: ze(e) }) };
+      await Vr(this.hass, e), this._hiddenDemo = void 0, this._notice = { kind: "ok", text: c("“{name}” is in the sidebar now.", { name: ze(e) }) };
     } catch (t) {
       this._notice = { kind: "error", text: `${t?.message ?? t}` };
     } finally {
@@ -13242,8 +13261,8 @@ const Bt = class Bt extends $o {
               >${c("Guides, training and videos are on the Glass Cards website.")}</small
             ></span
           >
-          <a class="quiet" href=${dl} target="_blank" rel="noopener">${c("Videos")}</a>
-          <a class="quiet" href=${cl} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${c("Learn more")}</a>
+          <a class="quiet" href=${gl} target="_blank" rel="noopener">${c("Videos")}</a>
+          <a class="quiet" href=${_l} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${c("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${c("OK")}</button>
         </div>` : S;
     return g`${d}${e}${r}${s}${a}`;
@@ -13252,7 +13271,7 @@ const Bt = class Bt extends $o {
   async _addDemo(e) {
     this._demoPick = !1, this._busy = !0;
     try {
-      const t = !this._dashList?.some((s) => s.url === X.classic.url || s.url === X.rooms.url), { url: o, also: a } = t ? await Nr(this.hass, e) : { url: await Et(this.hass, e), also: void 0 };
+      const t = !this._dashList?.some((s) => s.url === X.classic.url || s.url === X.rooms.url), { url: o, also: a } = t ? await Fr(this.hass, e) : { url: await Mt(this.hass, e), also: void 0 };
       this._dashList = await ve(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(o), this._roomsOffer = !1, a && (this._hiddenDemo = { url: a.url, why: "also" }), this._notice = {
         kind: "ok",
         text: c("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: X[e].title })
@@ -13280,10 +13299,10 @@ const Bt = class Bt extends $o {
       const s = () => void this._save(!0), n = this._sourceTargets(), r = t && this._panel()?.lovelace, d = r?.rawConfig;
       let l;
       if (r && d && r.mode === "storage" && !d.strategy) {
-        const p = r.urlPath ?? null, m = await xe(this.hass, p), h = t._params?.cardConfig, u = bt(d), y = u.filter((w) => oe(O(d, w.path), h)), b = (u.find((w) => O(d, w.path) === h) ?? (y.length === 1 ? y[0] : void 0))?.path, k = b && xa(d, b, t._cardConfig ?? this._main());
+        const p = r.urlPath ?? null, m = await xe(this.hass, p), h = t._params?.cardConfig, u = ft(d), b = u.filter((w) => oe(O(d, w.path), h)), y = (u.find((w) => O(d, w.path) === h) ?? (b.length === 1 ? b[0] : void 0))?.path, k = y && Sa(d, y, t._cardConfig ?? this._main());
         if (oe(m, d)) l = { url: p, now: m, next: k };
         else if (k)
-          o = !0, n.set(p, { base: JSON.stringify(d), next: k, card: b, save: (w) => r.saveConfig(w) });
+          o = !0, n.set(p, { base: JSON.stringify(d), next: k, card: y, save: (w) => r.saveConfig(w) });
         else if (e) l = { url: p, now: m };
         else {
           this._askConflict(c("The dashboard was changed elsewhere meanwhile and the two versions can't be put together – nothing was saved yet."), s);
@@ -13291,7 +13310,7 @@ const Bt = class Bt extends $o {
         }
       }
       if (n.size && !await this._write(n, s, e)) return;
-      l && await kt(l.url, l.now, l.next), o && r.showToast?.({ message: c("Saved – together with what was changed elsewhere meanwhile") });
+      l && await $t(l.url, l.now, l.next), o && r.showToast?.({ message: c("Saved – together with what was changed elsewhere meanwhile") });
     } catch (s) {
       this._notice = { kind: "error", text: `${c("Saving failed:")} ${s?.message ?? s}` };
       return;
@@ -13330,13 +13349,13 @@ const Bt = class Bt extends $o {
   }
   /** The first drawing waits a moment for the language's texts (i18n langReady). */
   scheduleUpdate() {
-    const e = Ea(Nt());
+    const e = Ma(Ht());
     return e ? e.then(() => super.scheduleUpdate()) : super.scheduleUpdate();
   }
   connectedCallback() {
     super.connectedCallback(), window.addEventListener("glass-clipboard", this._onClip), window.addEventListener("glass-look-clipboard", this._onClip), this.addEventListener("glass-edit-sidebar", this._onEditSidebar), window.addEventListener("glass-lang", this._onLang), window.addEventListener("pointermove", this._onWinMove), window.addEventListener("pointerup", this._onWinUp), window.addEventListener("pointerdown", this._onWinDown, !0), window.addEventListener("keydown", this._onSpace, !0), window.addEventListener("keyup", this._onSpace, !0), window.addEventListener("blur", this._onBlur), window.addEventListener("glass-preview-dark", this._onPreviewDark);
     const e = () => (this._pgCache = /* @__PURE__ */ new WeakMap(), this.requestUpdate());
-    this._unRooms = Ls(e), this._unPages = Ds(e), this._syncDemo();
+    this._unRooms = Ns(e), this._unPages = Ws(e), this._syncDemo();
   }
   /**
    * Animations on or off in the preview: off holds code-driven motion (entrances, visualizer,
@@ -13345,9 +13364,9 @@ const Bt = class Bt extends $o {
    */
   _applyAnim() {
     const e = this.isConnected && !this._anim;
-    Rs(e), clearInterval(this._stillTimer), this._stillTimer = void 0;
+    Hs(e), clearInterval(this._stillTimer), this._stillTimer = void 0;
     const t = this._dash;
-    t && Go(t, e), e && (this._stillTimer = window.setInterval(() => this._dash && Go(this._dash, !0), 1e3));
+    t && Vo(t, e), e && (this._stillTimer = window.setInterval(() => this._dash && Vo(this._dash, !0), 1e3));
   }
   disconnectedCallback() {
     super.disconnectedCallback(), this._applyAnim(), window.removeEventListener("glass-clipboard", this._onClip), window.removeEventListener("glass-look-clipboard", this._onClip), window.removeEventListener("glass-lang", this._onLang), window.removeEventListener("pointermove", this._onWinMove), this._popOpen && this._closePopup(), window.removeEventListener("pointerup", this._onWinUp), window.removeEventListener("pointerdown", this._onWinDown, !0), window.removeEventListener("keydown", this._onSpace, !0), window.removeEventListener("keyup", this._onSpace, !0), window.removeEventListener("blur", this._onBlur), window.removeEventListener("glass-preview-dark", this._onPreviewDark), this._unRooms?.(), this._unPages?.(), this._autoScroll(void 0), this._syncDemo();
@@ -13432,13 +13451,13 @@ const Bt = class Bt extends $o {
         </button>
         <label class="lang" title=${c("Language of the studio – the cards follow your HA profile")}>
           <ha-icon .icon=${"mdi:translate"}></ha-icon>
-          <select @change=${(t) => Wa(t.target.value)}>
-            <option value="auto" ?selected=${At() === "auto"}>${c("As Home Assistant")}</option>
-            ${Ra.map(([t, o]) => g`<option value=${t} ?selected=${At() === t}>${o}</option>`)}
+          <select @change=${(t) => ja(t.target.value)}>
+            <option value="auto" ?selected=${Tt() === "auto"}>${c("As Home Assistant")}</option>
+            ${Wa.map(([t, o]) => g`<option value=${t} ?selected=${Tt() === t}>${o}</option>`)}
           </select>
         </label>
-        ${this.hass?.demo ? S : g`<a class="coffee" href=${Ya} target="_blank" rel="noreferrer" title=${c("Support glass cards")}>
-              <img src=${Ja} alt="Buy Me a Coffee" />
+        ${this.hass?.demo ? S : g`<a class="coffee" href=${ei} target="_blank" rel="noreferrer" title=${c("Support glass cards")}>
+              <img src=${ti} alt="Buy Me a Coffee" />
             </a>`}
         <button class="icon ${this._hideTree ? "" : "on"}" title=${c("Structure panel")} @click=${() => this._hideTree = !this._hideTree}>
           <ha-icon .icon=${"mdi:file-tree-outline"}></ha-icon>
@@ -13658,7 +13677,7 @@ const Bt = class Bt extends $o {
       ${this.haDialog || this.standalone || this.footer === "" ? S : g`<div class="foot">${this.footer ?? c("Changes go to the card editor behind this window – save them there with Save.")}</div>`}`;
   }
 };
-Bt.properties = {
+It.properties = {
   studioTheme: { type: String, reflect: !0, attribute: "studio-theme" },
   _config: { state: !0 },
   _sel: { state: !0 },
@@ -13710,8 +13729,8 @@ Bt.properties = {
   _hideInspector: { state: !0 },
   _wide: { state: !0 },
   _yamlErr: { state: !0 }
-}, Bt.styles = [
-  Mt`
+}, It.styles = [
+  qt`
     /* the studio's own light / dark (studioTheme): Home Assistant's colours set anew for all inside it –
        its panes, the card editors, HA's fields. The dashboard previewed keeps its own day / night. */
     :host([studio-theme="dark"]) {
@@ -15484,13 +15503,13 @@ Bt.properties = {
       }
     }
   `,
-  Ia
+  Fa
 ];
-let xo = Bt;
-customElements.get("glass-studio") || customElements.define("glass-studio", xo);
-function xi(i) {
+let So = It;
+customElements.get("glass-studio") || customElements.define("glass-studio", So);
+function Oi(i) {
   i.mode && (F.mode = i.mode), F.mode === "desktop" && (F.mode = "tablet");
-  const e = xt()[F.mode];
+  const e = At()[F.mode];
   F.w = e?.w, F.h = e?.h;
   const t = document.createElement("dialog");
   t.className = "glass-studio-dialog", t.style.cssText = "position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:transparent;overflow:hidden";
@@ -15505,12 +15524,12 @@ function xi(i) {
 }
 window.addEventListener("glass-open-studio", (i) => {
   const e = i.detail;
-  e.studio = xi(e);
+  e.studio = Oi(e);
 });
-function Pa(i) {
+function za(i) {
   return i.some((e) => e instanceof Element && (e.getAttribute("role") === "tab" || e.hasAttribute("data-view-switch")));
 }
-async function hl(i) {
+async function fl(i) {
   const e = document.querySelector("home-assistant");
   if (!e?.hass || document.querySelector("home-assistant")?.shadowRoot?.querySelector("dialog.glass-studio-dialog")) return;
   (async () => {
@@ -15522,11 +15541,11 @@ async function hl(i) {
   })();
   let t;
   try {
-    t = JSON.parse(localStorage.getItem(ki) ?? "undefined");
+    t = JSON.parse(localStorage.getItem(Ci) ?? "undefined");
   } catch {
     t = void 0;
   }
-  const o = location.pathname.split("/")[1], a = i !== void 0 ? i : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = xi({ config: {}, hass: e.hass, onChange: () => {
+  const o = location.pathname.split("/")[1], a = i !== void 0 ? i : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = Oi({ config: {}, hass: e.hass, onChange: () => {
   }, standalone: !0 });
   customElements.whenDefined("hui-card-element-editor").then(() => s.requestUpdate());
   const n = window.setInterval(() => {
@@ -15536,13 +15555,13 @@ async function hl(i) {
   return await s.openDashboard(a), s;
 }
 export {
-  Er as DEMO_POPUPS,
-  Rr as ROOMS_POPUPS,
-  Nr as addDemos,
-  Fr as checkDemos,
-  gl as loadEditor,
-  _n as makeEditor,
-  hl as openStandaloneStudio,
-  xi as openStudio,
-  ml as specs
+  Wr as DEMO_POPUPS,
+  qr as ROOMS_POPUPS,
+  Fr as addDemos,
+  Jr as checkDemos,
+  kl as loadEditor,
+  vn as makeEditor,
+  fl as openStandaloneStudio,
+  Oi as openStudio,
+  yl as specs
 };
