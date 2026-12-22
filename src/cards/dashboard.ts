@@ -808,6 +808,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /** --glass-view-l / -r: the screen's room left and right of the dashboard (the docks are fixed to the screen). */
   private _measureView() {
+    if (this._pushed) return;
     let l = 0;
     let r = 0;
     if (!this._preview) {
@@ -832,6 +833,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /** Tablet/desktop: end the layout at the dock's top edge, so it sits centred between screen top and dock. */
   private _measureDock() {
+    if (this._pushed) return;
     const c = this._eff ?? this._config;
     let top: number | undefined;
     // preview: the dock drawn on the device's bottom edge, measured in the device's own px
@@ -1068,19 +1070,62 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (this._overlayJob && !this._overlayBusy) this._scheduleOverlay();
   }
 
-  /** A sidebar with push: the dashboard slides aside for it, as it is (a narrower one would lay its cards out anew –
-   *  the card whose sidebar it is might be gone). */
+  /** A sidebar has the dashboard moved aside: its place on the screen isn't measured meanwhile (the docks would
+   *  move a second time). */
+  private _pushed = false;
+  private _pushEnd?: number;
+
+  /** A sidebar with push: the whole dashboard, its docks too, shrinks into the room the sidebar leaves. As a picture:
+   *  a narrower one would lay its cards out anew, and the card whose sidebar it is might be gone. */
   private _onPush = (e: Event) => {
     if (this._preview) return;
     const d = (e as CustomEvent<{ side: "left" | "right"; size: number }>).detail;
-    this.style.transition = "translate 0.34s cubic-bezier(0.2, 0.9, 0.3, 1)";
-    // only as far as the sidebar would cover it (HA's own sidebar may already keep it off that edge)
+    const st = this.style;
+    const was = [st.translate, st.scale];
+    const docks = ([...(this._areas.overlay ?? [])] as HTMLElement[]).filter((x) => x.localName === "glass-dock");
+    // where it is without a push
+    st.transition = "none";
+    st.translate = st.scale = "";
+    const held = docks.map((x) => x.style.translate);
+    for (const x of docks) x.style.translate = "";
     const r = this.getBoundingClientRect();
-    const t = parseFloat(this.style.translate) || 0;
-    const left = r.left - t;
-    const right = r.right - t;
-    const by = !d.size ? 0 : d.side === "left" ? Math.max(0, d.size - left) : -Math.max(0, right - (window.innerWidth - d.size));
-    this.style.translate = by ? `${Math.round(by)}px 0` : "";
+    const at = docks.map((x) => x.getBoundingClientRect());
+    const back = docks.map(() => "");
+    if (d.size) {
+      // moved, it is what its docks are fixed to: on a page longer than the screen they would go to the page's end
+      st.translate = "0 0";
+      docks.forEach((x, i) => {
+        const b = x.getBoundingClientRect();
+        const [dx, dy] = [Math.round(at[i].left - b.left), Math.round(at[i].top - b.top)];
+        if (dx || dy) back[i] = `${dx}px ${dy}px`;
+      });
+    }
+    [st.translate, st.scale] = was;
+    void this.offsetWidth;
+    st.transition = "translate 0.34s cubic-bezier(0.2, 0.9, 0.3, 1), scale 0.34s cubic-bezier(0.2, 0.9, 0.3, 1)";
+    st.transformOrigin = "0 0";
+    // only as far as the sidebar would cover it (HA's own sidebar may already keep it off that edge)
+    const from = d.side === "left" ? Math.max(r.left, d.size) : r.left;
+    const to = d.side === "left" ? r.right : Math.min(r.right, window.innerWidth - d.size);
+    clearTimeout(this._pushEnd);
+    if (!d.size || !r.width || to - from >= r.width - 1) {
+      st.translate = st.scale = "";
+      // the docks are the screen's again once it is back
+      docks.forEach((x, i) => (x.style.translate = held[i]));
+      this._pushEnd = window.setTimeout(() => {
+        this._pushed = false;
+        for (const x of docks) x.style.translate = "";
+      }, 350);
+      return;
+    }
+    this._pushed = true;
+    docks.forEach((x, i) => (x.style.translate = back[i]));
+    // no smaller than half: on a narrow screen the rest slides out behind the edge
+    const k = Math.max(0.5, (to - from) / r.width);
+    const x = d.side === "left" ? from - r.left : to - k * r.width - r.left;
+    // the middle of the screen stays where it is
+    st.translate = `${Math.round(x)}px ${Math.round((1 - k) * (window.innerHeight / 2 - r.top))}px`;
+    st.scale = k.toFixed(4);
   };
 
   override connectedCallback() {
@@ -1119,7 +1164,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // Toolbars get hidden/shown after load (WallPanel, kiosk-mode); re-measuring
     // the space above once a second costs one getBoundingClientRect.
     const measure = () => {
-      if (this._config?.offset) return;
+      if (this._config?.offset || this._pushed) return;
       const top = Math.max(0, Math.round(this.getBoundingClientRect().top + window.scrollY));
       const v = `${top}px`;
       if (this.style.getPropertyValue("--auto-offset") !== v) this.style.setProperty("--auto-offset", v);
@@ -1154,6 +1199,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._unloan?.();
     this._unloan = undefined;
     window.removeEventListener("glass-sheet-push", this._onPush);
+    clearTimeout(this._pushEnd);
+    this._pushed = false;
     window.removeEventListener("hashchange", this._onPopHash);
     window.removeEventListener("location-changed", this._onPopHash);
     this._demoUnsub?.();

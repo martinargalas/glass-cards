@@ -192,14 +192,15 @@ A tint is `{ color: [r, g, b], strength: 0–100 }`. At 100 it is about 60 % col
 sidebar:
   scrim: blur           # behind it: dim (default) | blur | none
   close_outside: false  # a tap beside it doesn't close it
-  push: true            # the dashboard slides aside for it instead of lying under it
+  push: true            # the dashboard shrinks into the room beside it instead of lying under it
   auto_close: 30        # closes after 30 seconds untouched
 ```
 
 - **`scrim: none`** leaves the page usable while the sidebar is open. You can still tap cards and drag
   sliders. A tap beside it then closes it only with `close_outside: true`.
-- **`push`** slides the dashboard aside, only as far as the sidebar would cover it. Like `scrim: none`,
-  the page stays usable. On a phone it does nothing.
+- **`push`** makes room for the sidebar: the whole dashboard, its dock too, shrinks into the space left
+  beside it, only as far as the sidebar would cover it. Like `scrim: none`, the page stays usable. On a
+  phone it does nothing.
 - **`auto_close`** is meant for a wall tablet, so a sidebar isn't left open all day. Any touch inside it
   starts the count again.
 
@@ -405,7 +406,7 @@ Written in `sidebar:` on a glass card, and with `panel_` at the top level on an 
 | `control_glass`, `control_tint` | glass, tint | as they are | its buttons, chips, values, switches, − / + |
 | `scrim` | string | dim | dim / blur / none |
 | `close_outside` | boolean | true (false with `scrim: none` or `push`) | a tap beside it closes it |
-| `push` | boolean | false | the dashboard slides aside |
+| `push` | boolean | false | the dashboard shrinks into the room beside it |
 | `auto_close` | number | – | seconds untouched |
 | `switches`, `buttons`, `pills`, `selects`, `numbers`, `counters`, `charts`, `meters` | list | – | its rows |
 | `footer` | list | – | buttons at the bottom, always in view |

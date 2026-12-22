@@ -2593,7 +2593,7 @@ export const chartSpec: EditorSpec = {
 /** A pop-up's bottom menu in a few words (its section's line). */
 const menuSummary = (c: Record<string, any>) => {
   const m = popupMenu(c);
-  if (m.kind === "pages") return (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ");
+  if (m.kind === "pages" || m.kind === "dots") return (c.pages as { name?: string }[]).map((p) => p.name ?? "").join(" · ");
   if (m.kind === "popups") return m.popups.map((p) => p.name || p.hash).join(" · ");
   if (m.kind === "periods") return m.periods.map((k) => t(k[0].toUpperCase() + k.slice(1))).join(" · ");
   if (m.kind === "buttons") return m.buttons.map((b) => b.name).join(" · ");
@@ -2667,6 +2667,7 @@ export const popupSpec: EditorSpec = {
           ...select("bottom_menu", [
             ["off", "Nothing of its own (the dock as it is)"],
             ["pages", "Its pages"],
+            ["dots", "Its pages as dots on its button"],
             ["periods", "Periods: Day, Week, Month, Year"],
             ["popups", "Other pop-ups (switches between them)"],
             ["buttons", "Buttons of its own (e.g. its cameras)"],
@@ -2675,7 +2676,8 @@ export const popupSpec: EditorSpec = {
           ]),
           label: "The dock shows",
         },
-        ...(c.bottom_menu === "pages" && !c.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : []),
+        ...((c.bottom_menu === "pages" || c.bottom_menu === "dots") && !c.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : []),
+        ...(c.bottom_menu === "dots" ? [{ custom: "hint", text: "The dock keeps its buttons: a tap on the open one again turns to the next page. On a phone the pages show by name." }] : []),
         ...(c.bottom_menu === "periods"
           ? [
               {

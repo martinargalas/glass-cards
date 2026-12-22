@@ -12,14 +12,14 @@ import { ALSO_KEY } from "./offer";
 import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { merge, same as equal } from "./merge";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, missingFor,
-  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, type CardPlace } from "./editor";
+  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, withVisibility, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
 import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
 import { tSchema } from "./i18n";
 import { machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { SIDEBAR_TEMPLATES, deviceEntities, fillSidebar, refillSidebar } from "../core/sidebar-template";
 import "../cards/device-panel";
-import { SIDEBAR_PARTS, sidebarLayout, sidebarWindow, withLayout } from "../core/card-sidebar";
+import { SIDEBAR_PARTS, sidebarLayout, sidebarWindow, tintRgb, withLayout } from "../core/card-sidebar";
 import type { SheetOptions } from "../core/sheet";
 import "../core/sheet";
 import { editorLang, editorLangPref, setEditorLang, t } from "./i18n";
@@ -28,7 +28,7 @@ import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
 import { evalCondition } from "../core/conditions";
-import { lendDock, returnDock } from "../core/dock-lend";
+import { lendDock, pickNext, returnDock, type DockLoan } from "../core/dock-lend";
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
 import { getOptions, onOptions, onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
@@ -66,6 +66,16 @@ function roomOf(c: Cfg | undefined): { group: string; id: string } | undefined {
   const conds = Array.isArray(v) ? v : v ? [v] : [];
   const s = conds.find((x: any) => x?.condition === "select" && x.group && x.id !== undefined);
   return s ? { group: String(s.group), id: String(Array.isArray(s.id) ? s.id[0] : s.id) } : undefined;
+}
+/** The tabs among `list` (glass-tabs with tabs of its own): what a card beside them can be shown for. */
+const tabsAmong = (list: unknown): Cfg | undefined =>
+  Array.isArray(list) ? (list as Cfg[]).find((c) => c?.type === "custom:glass-tabs" && Array.isArray(c.tabs) && c.tabs.length > 1) : undefined;
+const tabsGroup = (tabs: Cfg) => String(tabs.group ?? "main");
+/** `card` shown for one tab of `tabs` (undefined: for all of them); its other conditions stay. */
+function withTab(card: Cfg, tabs: Cfg, id: string | undefined): Cfg {
+  const group = tabsGroup(tabs);
+  const rest = [card.visibility ?? []].flat().filter((v: any) => !(v?.condition === "select" && String(v.group) === group));
+  return withVisibility(card, id === undefined ? rest : [{ condition: "select", group, id }, ...rest]) as Cfg;
 }
 const same = (a: Path, b: Path) => a.length === b.length && a.every((k, i) => k === b[i]);
 const within = (p: Path, root: Path) => p.length >= root.length && root.every((k, i) => p[i] === k);
@@ -1143,7 +1153,7 @@ export class GlassStudio extends LitElement {
         this._keepPop = true;
         this._sel = at;
         // its pages in the dock: they are edited under Pages – both first
-        if (pc?.type === "custom:glass-popup") focusSections("glass-popup", popupMenu(pc as never).kind === "pages" ? ["bottom_menu", "pages"] : ["bottom_menu"]);
+        if (pc?.type === "custom:glass-popup") focusSections("glass-popup", ["pages", "dots"].includes(popupMenu(pc as never).kind) ? ["bottom_menu", "pages"] : ["bottom_menu"]);
       }
       return;
     }
@@ -1198,6 +1208,9 @@ export class GlassStudio extends LitElement {
       return this._revealRoom(String(c.group), String(it.id));
     }
     const link = String(it.link ?? (it.tap_action?.action === "navigate" ? it.tap_action.navigation_path : "") ?? "");
+    // the shown pop-up's pages as dots on its button: the next one
+    const dots = (dock as unknown as { _dots?: DockLoan })._dots;
+    if (dots && link === dots.dots) return pickNext(dots);
     const shown = (h: string | undefined) => {
       dock._hash = h ?? "";
       (dock as unknown as { requestUpdate: () => void }).requestUpdate();
@@ -2754,6 +2767,9 @@ export class GlassStudio extends LitElement {
         ? `rgba(36, 36, 40, ${ga})`
         : `rgba(255, 255, 255, ${ga})`
       : `color-mix(in srgb, ${p.bg_color ?? "var(--card-background-color, #fff)"} ${p.bg_opacity ?? 88}%, transparent)`;
+    // … and its colour (glass_tint), laid over it as the window has it: a glass of its own takes it twice (its fill and over it)
+    const tc = glassPop ? tintRgb(p.glass_tint) : undefined;
+    const coat = tc ? `linear-gradient(rgba(${tc.rgb}, ${tc.a}), rgba(${tc.rgb}, ${tc.a})), `.repeat(p.glass ? 2 : 1) : "";
     const blur = glassPop ? `${Number(p.background_blur ?? 30) || 0}px` : `${parseFloat(p.bg_blur ?? 10) || 0}px`;
     // fit: screen – the whole preview, over the dashboard's docks too
     const screenBox = glassPop && p.fit === "screen" && !phone ? { l: 0, t: dash.scrollTop, w: dash.offsetWidth, h: dash.clientHeight, radius: "0px", pad: undefined as string | undefined } : undefined;
@@ -2766,7 +2782,7 @@ export class GlassStudio extends LitElement {
       : `left:50%;top:max(0px, ${/^-?\d+$/.test(top) ? `${top}px` : top});bottom:0;transform:translateX(-50%);width:${width};padding:18px;border-radius:${r} ${r} 0 0;`;
     sheet.style.cssText =
       `position:absolute;z-index:50;${place}box-sizing:border-box;overflow:auto;scrollbar-width:none;` +
-      `background:${bg};-webkit-backdrop-filter:blur(${blur});backdrop-filter:blur(${blur});` +
+      `background:${coat}${bg};-webkit-backdrop-filter:blur(${blur});backdrop-filter:blur(${blur});` +
       `border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${glassPop ? (this._sbDark() ? "#fff" : "#1c1c1e") : "var(--primary-text-color)"}`;
     // a phone: its last card scrolls clear of the bottom dock over it
     const bar = phone && glassPop ? dash.querySelector<HTMLElement>(":scope > .pv-bar:not(.pv-top)") : null;
@@ -2912,7 +2928,7 @@ export class GlassStudio extends LitElement {
   private _lendPop(hash: string, p: Cfg) {
     const glass = p.type === "custom:glass-popup";
     const m = glass ? popupMenu(p) : undefined;
-    const own = m?.kind === "pages";
+    const own = m?.kind === "pages" || m?.kind === "dots";
     const theme = m?.kind === "popups";
     // its periods (an energy pop-up): picked here, its charts in the preview follow, as on the dashboard
     if (m?.kind === "periods") {
@@ -2975,6 +2991,7 @@ export class GlassStudio extends LitElement {
     lendDock({
       owner: this,
       studio: true,
+      dots: m?.kind === "dots" && preview.mode !== "mobile" ? id(hash) : undefined,
       items: own ? (p.pages as Cfg[]).map((pg, i) => ({ id: String(i), name: String(pg.name ?? i + 1) })) : (m!.popups as Cfg[]).map((pg) => ({ id: id(pg.hash), name: String(pg.name ?? pg.hash) })),
       current: () => (own ? String(pageOf(p)) : hash),
       pick: (v) => {
@@ -3451,7 +3468,10 @@ export class GlassStudio extends LitElement {
       this._plus = undefined;
       const items = [...((c[key] ?? []) as Cfg[])];
       const i = here === key ? at.i : items.length;
-      items.splice(i, 0, cfg);
+      // beside tabs it belongs to the tab that is open (Placement changes it)
+      const tabs = tabsAmong(items);
+      const tab = tabs && (getSelected(tabsGroup(tabs), tabs.default) ?? tabs.tabs[0]?.id);
+      items.splice(i, 0, tabs && tab && !cfg.visibility && cfg.type !== "custom:glass-tabs" ? withTab(cfg, tabs, String(tab)) : cfg);
       this._sbSet(card, key, items, [...card, key, i]);
     };
     if (SB_CARDS.includes(here)) return html`${this._choices((cfg) => addCard(cfg as Cfg))}`;
@@ -4240,7 +4260,15 @@ export class GlassStudio extends LitElement {
     const cur = this._spanOf(card);
     const setS = (span: number, rows: number) => this._set(this._with(sel, this._withSpan(card, span, rows)));
     const on = DEVICE_MODES.filter((m) => shownOn(card, m));
+    const tabs = card.type === "custom:glass-tabs" ? undefined : tabsAmong(get(this._config, sel.slice(0, -1)));
+    const picks = tabs ? [card.visibility ?? []].flat().filter((v: any) => v?.condition === "select" && String(v.group) === tabsGroup(tabs)).flatMap((v: any) => [v.id].flat().map(String)) : [];
+    const tabName = (x: Cfg) => String(x.name ?? x.id);
+    const pickTab = (id: string | undefined) => {
+      this._set(this._with(sel, withTab(card, tabs!, id)));
+      if (id !== undefined) setSelected(tabsGroup(tabs!), id);
+    };
     const summary = [
+      tabs && picks.length ? (tabs.tabs as Cfg[]).filter((x) => picks.includes(String(x.id))).map(tabName).join(", ") : "",
       grid ? `${cur.span} × ${cur.rows}` : "",
       on.length === DEVICE_MODES.length ? t("everywhere") : on.length ? on.map((m) => t(MODE_NAMES[m])).join(", ") : t("hidden"),
     ]
@@ -4275,6 +4303,13 @@ export class GlassStudio extends LitElement {
             </button>`,
           )}
         </span>
+        ${tabs
+          ? html`<span>${t("Shown in tab")}</span>
+              <span class="chips">
+                <button class=${picks.length ? "" : "on"} @click=${() => pickTab(undefined)}>${t("All")}</button>
+                ${(tabs.tabs as Cfg[]).map((x) => html`<button class=${picks.includes(String(x.id)) ? "on" : ""} @click=${() => pickTab(String(x.id))}>${tabName(x)}</button>`)}
+              </span>`
+          : nothing}
         ${grid
           ? html`<span>${t("Size in the grid")}</span>
               <span class="steppers">${step("Width", cur.span, cols, (n) => setS(n, cur.rows))} ${step("Height", cur.rows, 6, (n) => setS(cur.span, n))}</span>`

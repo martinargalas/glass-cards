@@ -1027,11 +1027,13 @@ function deepCards(list: any): Record<string, any>[] {
 }
 
 /** Cards from HA / HACS on the dashboard, outside pop-ups: they keep their own look. */
-/** Whether the dashboard has its bottom bar (a dock card in the overlay or the mobile one). */
+/** A dock floating at the screen's bottom – one at a side, at the top or in a panel is not the bottom bar. */
+const isBottomDock = (x: any) => x?.type === "custom:glass-dock" && !x.inline && (x.side ?? "bottom") === "bottom";
+
+/** Whether the dashboard has its bottom bar (a dock at the bottom, in the overlay or the mobile one). */
 export function hasDock(c: Record<string, any>): boolean {
-  const isDock = (x: any) => x?.type === "custom:glass-dock";
   const mob = c.responsive?.mobile?.overlay;
-  return (c.overlay ?? []).some(isDock) || (Array.isArray(mob) && mob.some(isDock));
+  return (c.overlay ?? []).some(isBottomDock) || (Array.isArray(mob) && mob.some(isBottomDock));
 }
 
 /** Which areas of a dashboard have cards on a device (after its responsive overrides). */
@@ -2123,12 +2125,11 @@ export class GlassCardEditor extends LitElement {
   /** The bottom bar: a dock card in the overlay (and in the mobile overlay when it has its own). */
   private _dock() {
     const c = this._config!;
-    const isDock = (x: any) => x?.type === "custom:glass-dock";
     const mobOverlay = c.responsive?.mobile?.overlay;
     const setDock = (on: boolean) => {
       if (!on && !confirm(t("Remove the bottom bar with its icons?"))) return this.requestUpdate();
       const fix = (list?: any[]) => {
-        const next = on ? (list?.some(isDock) ? list : [...(list ?? []), stubFor("custom:glass-dock", this.hass)]) : list?.filter((x) => !isDock(x));
+        const next = on ? (list?.some(isBottomDock) ? list : [...(list ?? []), stubFor("custom:glass-dock", this.hass)]) : list?.filter((x) => !isBottomDock(x));
         return next?.length ? next : undefined;
       };
       const next: Record<string, any> = { ...c, overlay: fix(c.overlay) };

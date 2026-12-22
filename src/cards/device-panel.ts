@@ -14,7 +14,7 @@ import { haptic } from "../core/actions";
 import { locale, tr } from "../i18n";
 import { choiceName, programName } from "../core/home-connect";
 import { evalCondition, type Condition } from "../core/conditions";
-import { onAnySelected } from "../core/select";
+import { getSelected, onAnySelected } from "../core/select";
 
 /**
  * A device's side panel (a server's, a PC's): what a tile keeps off itself. Pills of its state at
@@ -577,9 +577,11 @@ class GlassDevicePanel extends LitElement {
       cards: () =>
         (c.cards ?? []).length
           ? this._cardEls(c.cards!).map((el, i) => {
-              // a card's visibility (as in a panel: a tabs card's pick, a state) – Glass Studio shows them all to edit
+              // a card's visibility (as in a panel: a tabs card's pick, a state) – Glass Studio shows them all to edit,
+              // only a card of another tab of the tabs beside it waits for that tab
               const cond = (c.cards![i] as { visibility?: Condition }).visibility;
               if (!studio && cond && this.hass && !evalCondition(cond, this.hass)) return nothing;
+              if (studio && this._otherTab(c.cards!, cond)) return nothing;
               return studio ? html`<div class="srow kid" data-row=${`${this.cardsKey ?? "cards"}:${i}`}>${el}</div>` : html`<div class="kid">${el}</div>`;
             })
           : nothing,
@@ -588,6 +590,15 @@ class GlassDevicePanel extends LitElement {
     // the footer: always last, at the bottom of the sidebar, in view while the rest scrolls
     const foot = footer.length ? html`<div class="btns foot" data-group=${g("footer")}>${footer.map((o) => w("footer", o, (x) => this._button(x)))}</div>` : nothing;
     return html`${[...new Set(order)].map((k) => parts[k]())}${foot}`;
+  }
+
+  /** Whether `cond` asks for a tab (of glass-tabs in the same list) that is not the open one. */
+  private _otherTab(cards: unknown[], cond: unknown): boolean {
+    return [cond ?? []].flat().some((v: any) => {
+      if (v?.condition !== "select") return false;
+      const tabs = (cards as any[]).find((x) => x?.type === "custom:glass-tabs" && x.group === v.group && x.tabs?.length);
+      return !!tabs && ![v.id].flat().map(String).includes(String(getSelected(v.group, tabs.default ?? tabs.tabs[0]?.id)));
+    });
   }
 
   static override styles = [
@@ -612,6 +623,10 @@ class GlassDevicePanel extends LitElement {
       }
       .srow > * {
         pointer-events: none;
+      }
+      /* (its tabs switch here too: what shows for each is edited) */
+      .srow.kid > glass-tabs {
+        pointer-events: auto;
       }
       .missing {
         display: flex;

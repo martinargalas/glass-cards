@@ -711,9 +711,9 @@ class GlassRadar extends GlassElement<RadarConfig> {
     const res = WORLD / size; // metres per css px
     const mx = (cx / size) * WORLD - WORLD / 2;
     const my = WORLD / 2 - (cy / size) * WORLD;
-    const q = Math.min(1.5, window.devicePixelRatio || 1);
-    const pw = Math.min(1280, Math.round(w * q));
-    const ph = Math.min(1280, Math.round(h * q));
+    const q = Math.min(2, window.devicePixelRatio || 1);
+    const pw = Math.min(1600, Math.round(w * q));
+    const ph = Math.min(1600, Math.round(h * q));
     const bbox = [mx - (w / 2) * res, my - (h / 2) * res, mx + (w / 2) * res, my + (h / 2) * res].map((v) => v.toFixed(0)).join(",");
     return `&bbox=${bbox}&width=${pw}&height=${ph}`;
   }
@@ -768,10 +768,12 @@ class GlassRadar extends GlassElement<RadarConfig> {
     const dark = isDark(hass, this);
     // light map by day, dark at night – like the room cards (the satellite picture is always dark)
     this.toggleAttribute("light", !dark && this._style !== "satellite");
+    // a fine display (a tablet, a phone): twice the pixels – else the map and the rain are blurred there
+    const fine = (window.devicePixelRatio || 1) > 1.25;
     const rz = Math.min(z, 7); // RainViewer's free tiles stop at zoom 7
     const color = Number(c.radar_color ?? 2) || 0;
     const esri = (service: string) => (x: number, y: number, zz: number) => `https://server.arcgisonline.com/ArcGIS/rest/services/${service}/MapServer/tile/${zz}/${y}/${x}`;
-    const carto = (layer: string) => (x: number, y: number, zz: number) => `https://basemaps.cartocdn.com/${layer}/${zz}/${x}/${y}.png`;
+    const carto = (layer: string) => (x: number, y: number, zz: number) => `https://basemaps.cartocdn.com/${layer}/${zz}/${x}/${y}${fine ? "@2x" : ""}.png`;
     const mp = c.map_provider ?? "esri";
     const baseUrl =
       mp === "carto"
@@ -807,7 +809,7 @@ class GlassRadar extends GlassElement<RadarConfig> {
       <div class="pan">
       ${sat && !clouds
         ? nothing
-        : html`<div class="base ${mp}">${tileEls(tiles(p.x, p.y, z, z, w, h, baseUrl), "t")}</div>`}
+        : html`<div class="base ${mp}">${tileEls(tiles(p.x, p.y, z, fine && mp === "esri" ? z + 1 : z, w, h, baseUrl), "t")}</div>`}
       ${frames.map(
         (f, i) => html`<div class="frame-layer ${i === this._idx ? "on" : i === this._prev ? "prev" : ""}">
           ${!sat
@@ -839,7 +841,7 @@ class GlassRadar extends GlassElement<RadarConfig> {
           ${c.radar !== false && f.path
             ? html`<div class="radar" style="opacity:${c.radar_opacity ?? 0.85}">
                 ${tileEls(
-                  tiles(p.x, p.y, z, rz, w, h, (x, y, zz) => `${this._host}${f.path}/256/${zz}/${x}/${y}/${color}/1_1.png`),
+                  tiles(p.x, p.y, z, rz, w, h, (x, y, zz) => `${this._host}${f.path}/${fine ? 512 : 256}/${zz}/${x}/${y}/${color}/1_1.png`),
                   "t",
                 )}
               </div>`

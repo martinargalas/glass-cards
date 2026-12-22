@@ -71,6 +71,7 @@ While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's
 |---|---|---|
 | `off` | nothing of its own – the dock as it is | – |
 | `pages` | its `pages` (each with its own cards), switched in place | `pages` |
+| `dots` | its `pages` as dots on the pop-up's own button, the rooms stay – a tap on that button again turns to the next page, a dot picks one (a phone, or a dock without its button: the pages by name) | `pages` |
 | `periods` | Day, Week, Month, Year – picked for the cards of one period group (a [period bar](period-bar.md), charts, figures – [how they follow it](../periods.md)) | `periods`, `period_group` (optional) |
 | `popups` | other pop-ups – a tap opens that one, the open one lit (a theme: heating, schedule, air) | `menu_popups`, the same list in each of them |
 | `buttons` | buttons of its own – each runs its `tap_action`, the one whose `active` holds lit (the cameras of a security pop-up) | `menu_buttons` |
@@ -193,7 +194,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `radius` | number | Its top corners, px (`30`) |
 | `card_radius` | `concentric` \| number | Its cards' corners: `concentric` – the window's corners less the room around the cards; a number – px. Empty: each card's own (the dashboard's `--glass-radius` / `--glass-radius-large`) |
 | `pages` | list | Its pages in one window: `{ name, hash?, auto_close?, cards }` – `cards` stay on top of each, the page's own below |
-| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods`, `popups`, `buttons`, `select` or `hidden` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
+| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `dots`, `periods`, `popups`, `buttons`, `select` or `hidden` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
 | `periods` | list | `bottom_menu: periods`: the kinds, of `day`, `week`, `month`, `year` (all four) |
 | `period_group` | string | `bottom_menu: periods`: the period group its cards follow (the default group) |
 | `menu_popups` | list | `bottom_menu: popups`: `{ name, hash }` of each pop-up in the menu |
