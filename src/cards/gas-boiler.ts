@@ -4,8 +4,7 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, HassEntity } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { gasBoilerSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { cssColor } from "../core/colors";
 import { matTint, type Material } from "../core/materials";
 import { HEAT_PUMP_PARTS } from "../core/card-parts";
@@ -64,7 +63,7 @@ class GlassGasBoiler extends GlassElement<GasBoilerConfig> {
   static override sidebarCapable = true;
   constructor() { super(); new LiquidController(this, ".frame"); }
   static override parts = HEAT_PUMP_PARTS;
-  static getConfigElement() { return makeEditor(gasBoilerSpec); }
+  static getConfigElement() { return cardEditor("gasBoilerSpec"); }
   static getStubConfig() { return { entities: { boiler_switch: "switch.shellycaldera", outside: "sensor.avamet_temperatura", indoor: "sensor.temperatura_media_de_casa" } }; }
   private _ids: Partial<Record<Role, string>> = {};
 
