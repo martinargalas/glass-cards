@@ -1934,6 +1934,7 @@ const e = {
   "From your rooms": "A partir de tus habitaciones",
   "The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.": "El dashboard está en la barra lateral como «Glass». Se omitieron las habitaciones sin luces, persianas ni temperatura.",
   "The dashboard could not be created:": "No se pudo crear el dashboard:",
+  "The editor could not be loaded. Reload the page and try again.": "No se pudo cargar el editor. Recarga la página e inténtalo de nuevo.",
   "Glass Cards are installed": "Glass Cards está instalado",
   "No, thanks": "No, gracias",
   "No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.": "Aún no se han encontrado luces, persianas ni termostatos. Añade algunos a Home Assistant y vuelve a añadir este dashboard en Dashboard Studio.",

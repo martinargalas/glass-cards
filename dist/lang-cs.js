@@ -1935,6 +1935,7 @@ const e = {
   "From your rooms": "Z tvých místností",
   "The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.": "Dashboard je v postranním panelu jako „Glass“. Místnosti bez světel, žaluzií a teploty jsou vynechané.",
   "The dashboard could not be created:": "Dashboard se nepodařilo vytvořit:",
+  "The editor could not be loaded. Reload the page and try again.": "Editor se nepodařilo načíst. Obnovte stránku a zkuste to znovu.",
   "Glass Cards are installed": "Glass Cards jsou nainstalované",
   "No, thanks": "Ne, díky",
   "No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.": "Zatím tu nejsou žádná světla, žaluzie ani termostaty. Přidej je do Home Assistantu a pak dashboard přidej znovu v Dashboard Studiu.",
