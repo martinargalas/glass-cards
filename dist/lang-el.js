@@ -3860,7 +3860,26 @@ const e = {
   "Upload one, pick it in the media library or enter its address, e.g. /local/wallpapers/night.jpg": "Ανεβάστε μία, επιλέξτε την από τη βιβλιοθήκη πολυμέσων ή δώστε τη διεύθυνσή της, π.χ. /local/wallpapers/night.jpg",
   "Weight at rest": "Πάχος σε ηρεμία",
   "Weight while changing": "Πάχος κατά την αλλαγή",
-  "When the night look is used – set it in Appearance, At night": "Πότε χρησιμοποιείται η νυχτερινή εμφάνιση – ορίζεται στην Εμφάνιση, Τη νύχτα"
+  "When the night look is used – set it in Appearance, At night": "Πότε χρησιμοποιείται η νυχτερινή εμφάνιση – ορίζεται στην Εμφάνιση, Τη νύχτα",
+  "After a pause this long; within 3 s when nothing is left to play": "Μετά από τόση παύση· μέσα σε 3 δ. όταν δεν μένει τίποτα για αναπαραγωγή",
+  "Automatic by the place": "Αυτόματα ανάλογα με τη θέση",
+  "Before the value": "Πριν από την τιμή",
+  "Clock and player change": "Εναλλαγή ρολογιού και αναπαραγωγής",
+  "Fade – one into the other": "Ξεθώριασμα – το ένα στο άλλο",
+  "In the middle: right under the clock": "Στη μέση: ακριβώς κάτω από το ρολόι",
+  "None: the text alone": "Κανένα: μόνο το κείμενο",
+  "Of the screen's shorter side": "Της μικρότερης πλευράς της οθόνης",
+  "Of their text's size": "Του μεγέθους του κειμένου τους",
+  "Over the player too": "Και πάνω από την αναπαραγωγή",
+  "Sensor name": "Όνομα αισθητήρα",
+  "Sensor value": "Τιμή αισθητήρα",
+  Takes: "Διάρκεια",
+  "Through black": "Μέσα από μαύρο",
+  "Under each other": "Το ένα κάτω από το άλλο",
+  "Values shown with the clock – the temperature outside, the power, what the doors say.": "Τιμές μαζί με το ρολόι – η θερμοκρασία έξω, η κατανάλωση, η κατάσταση των θυρών.",
+  "none: without one": "none: χωρίς εικονίδιο",
+  "Colour strength": "Ένταση χρώματος",
+  "Low: a light tint in the glass": "Χαμηλή: ελαφριά απόχρωση στο γυαλί"
 };
 export {
   e as el

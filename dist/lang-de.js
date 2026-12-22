@@ -3860,7 +3860,26 @@ const e = {
   "Upload one, pick it in the media library or enter its address, e.g. /local/wallpapers/night.jpg": "Hochladen, aus der Mediathek wählen oder die Adresse angeben, z. B. /local/wallpapers/night.jpg",
   "Weight at rest": "Stärke in Ruhe",
   "Weight while changing": "Stärke beim Wechsel",
-  "When the night look is used – set it in Appearance, At night": "Wann der Nachtlook gilt – einstellbar unter Darstellung, Nachts"
+  "When the night look is used – set it in Appearance, At night": "Wann der Nachtlook gilt – einstellbar unter Darstellung, Nachts",
+  "After a pause this long; within 3 s when nothing is left to play": "Nach so langer Pause; binnen 3 s, wenn nichts mehr zu spielen ist",
+  "Automatic by the place": "Automatisch nach Position",
+  "Before the value": "Vor dem Wert",
+  "Clock and player change": "Wechsel zwischen Uhr und Player",
+  "Fade – one into the other": "Überblenden – ineinander",
+  "In the middle: right under the clock": "In der Mitte: direkt unter der Uhr",
+  "None: the text alone": "Keines: nur der Text",
+  "Of the screen's shorter side": "Von der kürzeren Bildschirmseite",
+  "Of their text's size": "Von ihrer Textgröße",
+  "Over the player too": "Auch über dem Player",
+  "Sensor name": "Sensorname",
+  "Sensor value": "Sensorwert",
+  Takes: "Dauer",
+  "Through black": "Über Schwarz",
+  "Under each other": "Untereinander",
+  "Values shown with the clock – the temperature outside, the power, what the doors say.": "Werte neben der Uhr – die Außentemperatur, der Verbrauch, der Zustand der Türen.",
+  "none: without one": "none: ohne Symbol",
+  "Colour strength": "Farbstärke",
+  "Low: a light tint in the glass": "Niedrig: ein leichter Ton im Glas"
 };
 export {
   e as de

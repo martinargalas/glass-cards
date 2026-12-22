@@ -3860,7 +3860,26 @@ const e = {
   "Upload one, pick it in the media library or enter its address, e.g. /local/wallpapers/night.jpg": "Nahraj ho, vyber v knihovně médií nebo zadej jeho adresu, např. /local/wallpapers/night.jpg",
   "Weight at rest": "Tloušťka v klidu",
   "Weight while changing": "Tloušťka při morphingu",
-  "When the night look is used – set it in Appearance, At night": "Kdy se použije noční vzhled – nastavíš ho ve Vzhledu pod V noci"
+  "When the night look is used – set it in Appearance, At night": "Kdy se použije noční vzhled – nastavíš ho ve Vzhledu pod V noci",
+  "After a pause this long; within 3 s when nothing is left to play": "Po tak dlouhé pauze; do 3 s, když už není co hrát",
+  "Automatic by the place": "Automaticky podle místa",
+  "Before the value": "Před hodnotou",
+  "Clock and player change": "Přechod mezi hodinami a přehrávačem",
+  "Fade – one into the other": "Prolnutí – jedno do druhého",
+  "In the middle: right under the clock": "Uprostřed: hned pod hodinami",
+  "None: the text alone": "Žádný: jen text",
+  "Of the screen's shorter side": "Z kratší strany obrazovky",
+  "Of their text's size": "Z velikosti jejich textu",
+  "Over the player too": "I přes přehrávač",
+  "Sensor name": "Název senzoru",
+  "Sensor value": "Hodnota senzoru",
+  Takes: "Trvá",
+  "Through black": "Přes černou",
+  "Under each other": "Pod sebou",
+  "Values shown with the clock – the temperature outside, the power, what the doors say.": "Hodnoty zobrazené s hodinami – venkovní teplota, spotřeba, stav dveří.",
+  "none: without one": "none: bez ikony",
+  "Colour strength": "Síla barvy",
+  "Low: a light tint in the glass": "Nízká: lehký nádech ve skle"
 };
 export {
   e as cs

@@ -1,18 +1,18 @@
-import { t as Si, u as Ai, i as So, N as Oe, A as S, b as g, a as Nt, k as Ci, c as mt, n as Oi, d as Ti, e as Re, o as Ea, r as _t, s as st, p as Ve, f as ge, P as re, g as za, l as Ra, h as Ba, L as Ma, j as Pi, m as Mo, q as Li, v as F, w as io, x as Di, y as Ei, z as zi, B as Ri, C as Ao, D as Bi, E as Mi, F as Ni, G as Wi, H as qi, I as Ii, J as Hi, K as ji, M as Fi, O as Ui, Q as Gi, R as Ki, S as Vi, T as Yi, U as Ji, V as Xi, W as Zi, X as Qi, Y as es, Z as ts, _ as os, $ as as, a0 as is, a1 as ss, a2 as ns, a3 as rs, a4 as ls, a5 as cs, a6 as gt, a7 as Xe, a8 as so, a9 as no, aa as ro, ab as ds, ac as ps, ad as E, ae as ms, af as se, ag as Le, ah as St, ai as hs, aj as Na, ak as us, al as No, am as Wo, an as Pe, ao as _s, ap as Co, aq as Wa, ar as qo, as as ie, at as gs, au as Io, av as bs, aw as Y, ax as It, ay as Ht, az as ys, aA as fs, aB as jt, aC as Ft, aD as ws, aE as vs, aF as ks, aG as nt, aH as Ho, aI as xs, aJ as $s, aK as Ss, aL as As, aM as Cs, aN as jo, aO as Os, aP as Ts, aQ as Fo, aR as Ps, aS as Ls, aT as Uo, aU as Go, aV as Ko, aW as Ds, aX as Es, aY as Vo, aZ as zs, a_ as Rs, a$ as Bs } from "./glass-core.js?v=557ba5e0f6";
-import { b0 as yl } from "./glass-core.js?v=557ba5e0f6";
-const qa = "glass-cards-editor-lang";
+import { t as Si, u as Ai, i as So, N as Oe, A as S, b as g, a as Nt, k as Ci, c as mt, n as Oi, d as Ti, e as Re, o as Ea, r as _t, s as st, p as Ve, f as ge, P as re, g as za, l as Ra, h as Ba, L as Ma, j as Pi, m as Mo, q as Li, v as F, w as io, x as Di, y as Ei, z as zi, B as Ri, C as Ao, D as Bi, E as Mi, F as Ni, G as Wi, H as Ii, I as qi, J as Hi, K as ji, M as Fi, O as Ui, Q as Gi, R as Ki, S as Vi, T as Yi, U as Ji, V as Xi, W as Zi, X as Qi, Y as es, Z as ts, _ as os, $ as as, a0 as is, a1 as ss, a2 as ns, a3 as rs, a4 as ls, a5 as cs, a6 as gt, a7 as Xe, a8 as so, a9 as no, aa as ro, ab as ds, ac as ps, ad as E, ae as ms, af as se, ag as Le, ah as St, ai as hs, aj as Na, ak as us, al as No, am as Wo, an as Pe, ao as _s, ap as Co, aq as Wa, ar as Io, as as ie, at as gs, au as qo, av as bs, aw as J, ax as qt, ay as Ht, az as ys, aA as fs, aB as jt, aC as Ft, aD as ws, aE as vs, aF as ks, aG as nt, aH as Ho, aI as xs, aJ as $s, aK as Ss, aL as As, aM as Cs, aN as jo, aO as Os, aP as Ts, aQ as Fo, aR as Ps, aS as Ls, aT as Uo, aU as Go, aV as Ko, aW as Ds, aX as Es, aY as Vo, aZ as zs, a_ as Rs, a$ as Bs } from "./glass-core.js?v=686063efb6";
+import { b0 as yl } from "./glass-core.js?v=686063efb6";
+const Ia = "glass-cards-editor-lang";
 let At = (() => {
   try {
-    return localStorage.getItem(qa) || "auto";
+    return localStorage.getItem(Ia) || "auto";
   } catch {
     return "auto";
   }
 })();
 const Ct = () => At, Wt = () => At === "auto" ? Ai() : At;
-function Ia(i) {
+function qa(i) {
   At = i;
   try {
-    localStorage.setItem(qa, i);
+    localStorage.setItem(Ia, i);
   } catch {
   }
   window.dispatchEvent(new CustomEvent("glass-lang", { detail: i }));
@@ -265,24 +265,24 @@ function Ws(i, e) {
   const t = i[i.length - 1], o = i.slice(0, -1).some((s) => s.endsWith("_on")) || t.endsWith("_on_glass") ? "@on" : "", a = i[0] === "fonts" ? "font:" : i[0] === "icons" ? "icon:" : "";
   return a ? a + (t === "color" ? "col" : t) + o : t === "glass" || t.endsWith("_glass") ? "mat" + o : e.tint || t.endsWith("_tint") || e.selector?.ui_color || e.selector?.color_rgb || t === "color" || /_(color|background)$/.test(t) ? "col" + o : t.slice(t.lastIndexOf("_") + 1) + o;
 }
-function qt(i, e = []) {
+function It(i, e = []) {
   return i.flatMap((t) => {
     if (!t || t.custom === "hint") return [];
-    if (Array.isArray(t.schema)) return qt(t.schema, t.name ? [...e, t.name] : e);
+    if (Array.isArray(t.schema)) return It(t.schema, t.name ? [...e, t.name] : e);
     if (!t.name || !t.selector && !t.tint) return [];
     const o = [...e, t.name];
     return [{ path: o, role: Ws(o, t), field: t }];
   });
 }
-const qs = (i, e) => e.reduce((t, o) => t?.[o], i);
+const Is = (i, e) => e.reduce((t, o) => t?.[o], i);
 function co(i, e, t) {
   const [o, ...a] = e, s = { ...i }, n = a.length ? co(s[o] && typeof s[o] == "object" ? s[o] : {}, a, t) : t;
   return n === void 0 || n === "" || a.length && !Object.keys(n).length ? delete s[o] : s[o] = n, s;
 }
 function Po(i, e) {
-  return qt(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(qs(e, t.path)) }));
+  return It(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(Is(e, t.path)) }));
 }
-const Be = Symbol("skip"), Is = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
+const Be = Symbol("skip"), qs = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
 function Zo(i) {
   if (Array.isArray(i)) return i.map(Number);
   if (typeof i != "string") return;
@@ -302,7 +302,7 @@ function Qo(i, e, t) {
   if (a(i) && (i = i.color), i === void 0) return;
   const s = t.selector ?? {};
   if (s.color_rgb) return Zo(i) ?? Be;
-  if (s.ui_color) return Array.isArray(i) ? Is(i) : typeof i == "string" ? i : Be;
+  if (s.ui_color) return Array.isArray(i) ? qs(i) : typeof i == "string" ? i : Be;
   if (s.number) return typeof i == "number" ? i : Be;
   const n = s.select?.options?.map((r) => typeof r == "object" ? r.value : r);
   if (n && typeof i == "string" && !n.includes(i)) {
@@ -313,7 +313,7 @@ function Qo(i, e, t) {
 }
 function ht(i, e, t, o = !1) {
   let a = i;
-  const s = qt(e);
+  const s = It(e);
   if (o) {
     const d = new Map(t.map((l) => [l.path.join("."), l.value]));
     for (const l of s) {
@@ -339,7 +339,7 @@ function ht(i, e, t, o = !1) {
 }
 function Hs(i, e, t = !1) {
   if (!e?.length) return !1;
-  const o = qt(i);
+  const o = It(i);
   if (t) {
     const s = new Set(e.map((n) => n.path.join(".")));
     return o.some((n) => s.has(n.path.join(".")));
@@ -489,14 +489,14 @@ function Us() {
 function Ka(i) {
   return i.inline || i.side === "inline" ? ["In a panel", "mdi:dock-window"] : i.side === "left" ? ["At the left of the screen", "mdi:dock-left"] : i.side === "right" ? ["At the right of the screen", "mdi:dock-right"] : ["At the bottom of the screen", "mdi:dock-bottom"];
 }
-function K(i) {
+function V(i) {
   const e = Array.isArray(i.visible_on) ? i.visible_on : void 0, t = e ? e.filter((r) => r !== "desktop" || !e.includes("tablet")).map((r) => c(Te[r] ?? r)) : [];
   if (Array.isArray(i.visibility) && i.visibility.length) {
-    const { visibility: r, ...d } = i, l = K(d), p = ta(i.visibility);
+    const { visibility: r, ...d } = i, l = V(d), p = ta(i.visibility);
     return { ...l, sub: [p && `${c("Only ")}${p}`, l.sub].filter(Boolean).join(" · ") };
   }
   if (i.type === "conditional") {
-    const r = K(i.card ?? {}), d = ta(i.conditions);
+    const r = V(i.card ?? {}), d = ta(i.conditions);
     return { ...r, sub: [d && `${c("Only ")}${d}`, r.sub].filter(Boolean).join(" · "), badges: [...t, ...r.badges] };
   }
   const o = Fa(i, (r) => r.type === "custom:bubble-card" && r.card_type === "pop-up" || r.type === "custom:glass-popup");
@@ -709,7 +709,7 @@ function ti(i) {
   }
   return [...e].filter(([, o]) => o.length);
 }
-const $ = (i, ...e) => e.map((t) => ({ ...t, group: i })), Ie = (i, ...e) => $(
+const $ = (i, ...e) => e.map((t) => ({ ...t, group: i })), qe = (i, ...e) => $(
   "Animations",
   _(
     { name: "animations", label: "Animations", helper: "Off: the card holds still – none of its animations or transitions", selector: { boolean: {} } },
@@ -1424,7 +1424,7 @@ const Bt = class Bt extends So {
       >
         <ha-icon class="grip" .icon=${"mdi:drag-vertical"}></ha-icon>
         ${(() => {
-      const x = K(w);
+      const x = V(w);
       return g`<ha-icon .icon=${x.icon}></ha-icon>
             <span class="item-text">
               <span class="item-label">${x.title}</span>
@@ -1550,7 +1550,7 @@ const Bt = class Bt extends So {
       s([...a, structuredClone(w.card)]), this._open = { ...this._open, [n]: a.length }, w.cut && Ne(void 0);
     }}
                 >
-                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${K(De.card).title}
+                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${V(De.card).title}
                 </button>` : S}
           </div>`}
     </div>`;
@@ -1675,7 +1675,7 @@ const Bt = class Bt extends So {
       </div>`;
     }
     return g`${s.filter(([, , L]) => o ? d[L] || t[L] !== void 0 : d[L] && (L === "glass" || L === "tile_glass" || t[L] !== void 0)).map(([L, T, D, A, P]) => {
-      const N = !o || D !== "glass" && D !== "bar_glass", M = t[A], W = o ? C?.[D] : void 0, H = !o && t[D] === void 0 ? p[D] : void 0, q = D === "control_glass", Q = [H ? `${v(void 0, N, q)} – ${H ? c(b(!1, q).find((te) => te.value === H)?.label ?? H) : ""}` : v(t[D] ?? W, N, q), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: y(N, P, q) } } }, { name: A, tint: !0 }];
+      const N = !o || D !== "glass" && D !== "bar_glass", M = t[A], W = o ? C?.[D] : void 0, H = !o && t[D] === void 0 ? p[D] : void 0, I = D === "control_glass", Q = [H ? `${v(void 0, N, I)} – ${H ? c(b(!1, I).find((te) => te.value === H)?.label ?? H) : ""}` : v(t[D] ?? W, N, I), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: y(N, P, I) } } }, { name: A, tint: !0 }];
       return g`<ha-expansion-panel outlined class="group" .header=${c(L)} .secondary=${Q}>
         ${po(c(L), ee, t, (te) => this._emit(ht(this._config, ee, te)))}
         <div class="list-hint">${c(T)}</div>
@@ -1939,18 +1939,18 @@ const Bt = class Bt extends So {
       n[A][P] !== this._paint && u(n.map((N, M) => N.map((W, H) => M === A && H === P ? this._paint : W)));
     }, v = ge(n).filter((A) => {
       if (A === ".") return !1;
-      const P = n.flatMap((q, G) => q.map((Q, Z) => Q === A ? [G, Z] : null).filter(Boolean)), N = Math.min(...P.map((q) => q[0])), M = Math.max(...P.map((q) => q[0])), W = Math.min(...P.map((q) => q[1])), H = Math.max(...P.map((q) => q[1]));
+      const P = n.flatMap((I, K) => I.map((Q, Z) => Q === A ? [K, Z] : null).filter(Boolean)), N = Math.min(...P.map((I) => I[0])), M = Math.max(...P.map((I) => I[0])), W = Math.min(...P.map((I) => I[1])), H = Math.max(...P.map((I) => I[1]));
       return P.length !== (M - N + 1) * (H - W + 1);
     }), w = [.../* @__PURE__ */ new Set([...be, "right", ...ge(n).filter((A) => A !== ".")])], C = { header: 280, top: 30, left: 200, main: 210, right: 160 }, x = (A) => C[A] ?? [...A].reduce((P, N) => (P * 31 + N.charCodeAt(0)) % 360, 7), z = (A) => A === "." ? "" : `--hue:${x(A)}`, B = (A) => c(A === "." ? "Empty" : $e[A]?.[0] ?? A), L = (A) => A === d ? "side" : A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", T = (A) => A === "minmax(0, 1fr)" || A === "1fr" ? "fill" : A === "auto" ? "auto" : /^\d+px$/.test(A) ? "px" : "other", D = (A, P, N) => {
       const M = A === "w" ? L(P) : T(P);
       return g`<span class="gsize">
         <select
           @change=${(H) => {
-        const q = H.target.value;
-        N(q === "fill" ? "minmax(0, 1fr)" : q === "side" ? d : q === "auto" ? "auto" : q === "px" ? A === "w" ? "360px" : "200px" : P);
+        const I = H.target.value;
+        N(I === "fill" ? "minmax(0, 1fr)" : I === "side" ? d : I === "auto" ? "auto" : I === "px" ? A === "w" ? "360px" : "200px" : P);
       }}
         >
-          ${(A === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([H, q]) => g`<option value=${H} ?selected=${M === H}>${c(q)}</option>`)}
+          ${(A === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([H, I]) => g`<option value=${H} ?selected=${M === H}>${c(I)}</option>`)}
           ${M === "other" ? g`<option value="other" selected>${P}</option>` : S}
         </select>
         ${M === "px" ? g`<input type="number" min="40" step="10" .value=${String(parseInt(P))} @change=${(H) => N(`${H.target.value}px`)} />` : S}
@@ -2097,7 +2097,7 @@ const Bt = class Bt extends So {
   _langSwitch() {
     return g`<div class="lang">
       <ha-icon icon="mdi:translate"></ha-icon>
-      <select aria-label=${c("Editor language")} @change=${(e) => Ia(e.target.value)}>
+      <select aria-label=${c("Editor language")} @change=${(e) => qa(e.target.value)}>
         <option value="auto" ?selected=${Ct() === "auto"}>${c("As Home Assistant")}</option>
         ${Ma.map(([e, t]) => g`<option value=${e} ?selected=${Ct() === e}>${t}</option>`)}
       </select>
@@ -3642,14 +3642,14 @@ const $n = [
 function ne(i, e = ["tap_action", "hold_action", "double_tap_action"]) {
   return e.filter((t) => i?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
 }
-const _ = (...i) => ({ type: "grid", name: "", schema: i }), V = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
+const _ = (...i) => ({ type: "grid", name: "", schema: i }), G = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
   name: i,
   selector: { select: { mode: "dropdown", options: e.map(([t, o]) => U(t, o)) } }
 }), it = [
   ["start", "Left / top"],
   ["center", "Center"],
   ["end", "Right / bottom"]
-], X = (i) => i ? i.split(".")[1] : "", ua = [
+], Y = (i) => i ? i.split(".")[1] : "", ua = [
   ["auto", "Automatic by width"],
   ["tablet", "Always tablet"],
   ["mobile", "Always mobile"]
@@ -3731,13 +3731,13 @@ const An = {
       selector: { entity: {} }
     },
     _({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
-    V("Advanced", [R("date_format"), R("styles")])
+    G("Advanced", [R("date_format"), R("styles")])
   ],
   lists: [
     {
       name: "lines",
       title: "Lines under the date",
-      label: (i) => i.text ?? X(i.entity) ?? "Line",
+      label: (i) => i.text ?? Y(i.entity) ?? "Line",
       create: () => ({ entity: "", text: "{state}" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
@@ -3957,7 +3957,7 @@ const An = {
               { ...k("icon_background"), label: "Icon background" }
             )
           ] : [],
-          ...Ie(
+          ...qe(
             i,
             ...o && i.wrap !== !1 && i.pack ? [{ name: "pack_animation", label: "Chips glide to their place", selector: { boolean: {} } }] : [],
             ...o || t ? [] : [{ name: "animate_count", label: "Numbers count up", helper: "When it shows", selector: { boolean: {} } }],
@@ -3972,7 +3972,7 @@ const An = {
     {
       name: "items",
       title: "Chips",
-      label: (i) => i.text ?? X(i.entity) ?? (i.entities ? i.entities.map(X).join(" + ") : "Chip"),
+      label: (i) => i.text ?? Y(i.entity) ?? (i.entities ? i.entities.map(Y).join(" + ") : "Chip"),
       create: () => ({ entity: "" }),
       defaults: { hide_unavailable: !0, format: "state" },
       item: (i) => [
@@ -3997,7 +3997,7 @@ const An = {
         ),
         _(k("color"), ci),
         _({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
-        V("Several entities at once", [
+        G("Several entities at once", [
           { name: "entities", selector: { entity: { multiple: !0 } } },
           f("aggregate", [
             ["sum", "Sum"],
@@ -4006,7 +4006,7 @@ const An = {
             ["avg", "Average"]
           ])
         ]),
-        V("Pills, figures, tiles and bars", [
+        G("Pills, figures, tiles and bars", [
           { name: "dropdown", label: "Tap opens the options", helper: "Pills of a select / input_select", selector: { boolean: {} } },
           { name: "max", label: "Full bar", helper: "Bars: the value a full bar stands for (default: the largest of them)", selector: { number: { mode: "box" } } },
           Yt(),
@@ -4023,8 +4023,8 @@ const An = {
           },
           R("option_names")
         ]),
-        V("Actions", ne(i)),
-        V("Visibility and rules", [R("visible"), R("rules")])
+        G("Actions", ne(i)),
+        G("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
   ]
@@ -4050,13 +4050,13 @@ const An = {
       ["text", "Icon and percent"],
       ["ring", "Ring around the photo"]
     ]),
-    V("Advanced", [j, fe("glass_tint", "Glass color"), we, R("styles")])
+    G("Advanced", [j, fe("glass_tint", "Glass color"), we, R("styles")])
   ],
   lists: [
     {
       name: "people",
       title: "People",
-      label: (i) => i.name ?? X(i.entity) ?? "Osoba",
+      label: (i) => i.name ?? Y(i.entity) ?? "Osoba",
       create: () => ({ entity: "" }),
       item: (i) => [
         { name: "entity", selector: { entity: { filter: { domain: "person" } } } },
@@ -4067,7 +4067,7 @@ const An = {
         ),
         { name: "driving", selector: { entity: { filter: { domain: "binary_sensor" } } } },
         R("zone_icons"),
-        V("Actions", ne(i, ["tap_action", "hold_action"]))
+        G("Actions", ne(i, ["tap_action", "hold_action"]))
       ]
     }
   ]
@@ -4084,7 +4084,7 @@ const An = {
   { name: "count", selector: { entity: { multiple: !0 } } },
   R("visible"),
   R("rules"),
-  V("Actions", ne(i))
+  G("Actions", ne(i))
 ], lt = "Icon or photo with buttons", ba = "With a glass bar (name, status, buttons)", ya = [
   { group: lt, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
   { group: lt, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
@@ -4285,21 +4285,21 @@ const An = {
     {
       name: "entities",
       title: "Entity buttons",
-      label: (i) => i.name ?? X(i.entity) ?? "Entity",
+      label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
       item: fo
     },
     {
       name: "contextual",
       title: "Contextual buttons",
-      label: (i) => i.name ?? X(i.entity) ?? "Entity",
+      label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
       item: fo
     },
     {
       name: "info",
       title: "Values",
-      label: (i) => i.name ?? X(i.entity) ?? i.text ?? "Value",
+      label: (i) => i.name ?? Y(i.entity) ?? i.text ?? "Value",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
@@ -4317,9 +4317,9 @@ function Wn(i, e) {
   const a = ["light", "media_player", "cover", "fan", "climate"], s = Object.values(i.entities ?? {}).filter((n) => !n.hidden && !n.entity_category && (n.area_id ?? i.devices?.[n.device_id]?.area_id) === e).map((n) => n.entity_id).filter((n) => a.includes(n.split(".")[0]) && i.states[n]).sort((n, r) => a.indexOf(n.split(".")[0]) - a.indexOf(r.split(".")[0]));
   return s.length && (o.entities = s.slice(0, 6).map((n) => ({ entity: n }))), o;
 }
-const qn = {
+const In = {
   credits: [Tn],
-  parts: Ii,
+  parts: qi,
   defaults: {
     variant: "full",
     show_clock: !0,
@@ -4613,7 +4613,7 @@ const qn = {
         ["space-evenly", "Space evenly"]
       ])
     ),
-    V("More", [
+    G("More", [
       _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "padding", selector: { text: {} } },
       f("role", [
@@ -4624,7 +4624,7 @@ const qn = {
       R("styles")
     ])
   ];
-}, In = {
+}, qn = {
   parts: Xi,
   // columns: 3 – what a grid without the setting uses, shown in the field
   defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3 },
@@ -4884,7 +4884,7 @@ const qn = {
         { ...j, group: "Card" },
         ...$("Line", { ...k("color"), label: "Line colour", helper: "Default: the dashboard's accent; each sensor can have its own" }),
         ...$("Tabs", _({ ...f("tabs_glass", [["", "Default"], ...E]), label: "Tabs material" }, { ...k("tabs_color"), label: "Tabs colour" })),
-        ...Ie(i, ...(i.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])
+        ...qe(i, ...(i.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -4893,7 +4893,7 @@ const qn = {
     {
       name: "entities",
       title: "Sensors (a tab each)",
-      label: (i) => i.name ?? X(i.entity) ?? "Sensor",
+      label: (i) => i.name ?? Y(i.entity) ?? "Sensor",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
@@ -4992,7 +4992,7 @@ const qn = {
           )
         ),
         ...$("Blocks", { ...f("bars_glass", [["", "Default (liquid glass)"], ...E]), label: "Material", helper: "Liquid glass over a glow of the mode's colour; another material: its look, the glow on it" }),
-        ...Ie(
+        ...qe(
           i,
           { name: "animate_drag", label: "Blocks spring and melt", helper: "Dragged edges spring to the half hour and melt into a neighbour of the same mode", selector: { boolean: {} } },
           { name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }
@@ -5066,7 +5066,7 @@ const qn = {
   { name: "entity", selector: { entity: i ? { domain: i } : {} } },
   _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   ...e
-], Ae = (i) => (e) => e.name || X(e.entity) || i, ae = [
+], Ae = (i) => (e) => e.name || Y(e.entity) || i, ae = [
   { name: "pills", title: "Values", icon: "mdi:numeric", hint: "A reading in a pill", label: Ae("Value"), create: () => ({ entity: "" }), item: je() },
   {
     name: "charts",
@@ -5145,7 +5145,7 @@ const qn = {
   {
     name: "bar_buttons",
     title: "Buttons on the bar",
-    label: (i) => i.name ?? X(i.entity) ?? "Entity",
+    label: (i) => i.name ?? Y(i.entity) ?? "Entity",
     create: () => ({ entity: "" }),
     // as a room card's buttons – without what only a room has (a washer's run, a count of lights, a label under it)
     item: (i) => fo(i).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
@@ -5163,7 +5163,7 @@ const qn = {
   {
     name: "scenes",
     title: "Scenes",
-    label: (i) => i.name || X(i.entity) || "Scene",
+    label: (i) => i.name || Y(i.entity) || "Scene",
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", selector: { entity: { domain: "scene" } } },
@@ -5462,13 +5462,13 @@ const Jn = {
       ]),
       label: "A tap opens"
     },
-    V("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, j, R("styles")])
+    G("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, j, R("styles")])
   ],
   lists: [
     {
       name: "calendars",
       title: "Calendars",
-      label: (i) => i.name ?? X(i.entity) ?? "Calendar",
+      label: (i) => i.name ?? Y(i.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, k()]
     }
@@ -5591,7 +5591,7 @@ const Jn = {
     {
       name: "calendars",
       title: "Calendars",
-      label: (i) => i.name ?? X(i.entity) ?? "Calendar",
+      label: (i) => i.name ?? Y(i.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, { name: "name", selector: { text: {} } }, k()]
     }
@@ -5805,7 +5805,7 @@ const Jn = {
             { custom: "hint", text: 'Own colours of the six levels (good … hazardous), e.g. [green, yellow, orange, red, purple, "#a2324a"].' },
             R("level_colors")
           ),
-          ...Ie(
+          ...qe(
             i,
             ...o ? [{ name: "animate_scene", label: "Moving landscape", helper: "Clouds, birds and haze drift", selector: { boolean: {} } }] : [],
             ...e === "radial" ? [{ name: "animate_rings", label: "Rings grow", helper: "When it shows and as the air changes", selector: { boolean: {} } }] : []
@@ -5819,7 +5819,7 @@ const Jn = {
     {
       name: "pollutants",
       title: "Pollutants (empty = automatic)",
-      label: (i) => i.name ?? X(i.entity) ?? "Pollutant",
+      label: (i) => i.name ?? Y(i.entity) ?? "Pollutant",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
@@ -5895,7 +5895,7 @@ const Jn = {
           text: `What follows it: a glass-chart with Period on (its graph per day / week / month / year); a status bar's value with "Over a period" → "The period bar's" (how much a meter went up in the period picked); a divider's {period} (Today, This week…). They share the bar's period group – the same name on each, or all empty. Without helpers the bar keeps the period itself (per browser tab); with them automations and templates can follow it too.`
         },
         tr,
-        V("Home Assistant helpers", [
+        G("Home Assistant helpers", [
           { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
           { name: "select_entity", selector: { entity: { domain: "input_select" } } },
           { name: "label_entity", selector: { entity: {} } },
@@ -5916,7 +5916,7 @@ const Jn = {
           _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Arrows and drop-down material" }, { ...k("buttons_color"), label: "Arrows and drop-down colour" }),
           _({ ...f("now_glass", [["", "Default"], ...E]), label: '"Now" button material' }, { ...k("now_color"), label: '"Now" button colour' })
         ),
-        ...Ie(
+        ...qe(
           i,
           { name: "animate_kind", label: "The lit kind flows over", helper: "Side by side: the light divides into the kind picked", selector: { boolean: {} } },
           { name: "animate_menu", label: "Drop-down pops in", selector: { boolean: {} } }
@@ -5927,12 +5927,12 @@ const Jn = {
   ]
 }, ar = {
   credits: [An],
-  parts: qi,
+  parts: Ii,
   defaults: { values: !0, gradient: !0, glow: !0, zero_line: !0, column_width: 62, radius: 5 },
   form: [
     { custom: "hint", text: "Shows the chart for the period picked in the period bar. Shared look: what all periods have in common (colours, height, tooltip…), without graph_span and span – they are set here. Day / week / month / year: that period's own data (series, update_interval…), added to the shared look; an empty one shows the shared look as it is." },
     R("card"),
-    V("Data per period", [R("day"), R("week"), R("month"), R("year")]),
+    G("Data per period", [R("day"), R("week"), R("month"), R("year")]),
     {
       custom: "section",
       key: "look",
@@ -5946,7 +5946,7 @@ const Jn = {
         { name: "grid", selector: { boolean: {} } }
       ]
     },
-    V("Period", [
+    G("Period", [
       { name: "period", selector: { boolean: {} } },
       ui,
       { name: "offset_entity", selector: { entity: { domain: "input_number" } } },
@@ -6284,7 +6284,7 @@ const Jn = {
           { name: "confirm", label: "Ask first", helper: "The button turns into ✕ and ✓ for a few seconds", selector: { boolean: {} } }
         ),
         ...ne(i, ["tap_action"]),
-        V("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, R("active")])
+        G("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, R("active")])
       ]
     }
   ],
@@ -6321,7 +6321,7 @@ const Jn = {
     return n === void 0 ? t : { ...t, button: n };
   },
   form: (i, e) => {
-    const t = String(i.entity ?? ""), o = i.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), a = (G, Q, Z = "sensor") => ({ name: G, label: Q, selector: { entity: { domain: Z } } }), s = (G, Q, Z, ee) => ({ name: G, label: Q, helper: Z, selector: { entity: { multiple: !0, ...ee ? { domain: ee } : {} } } }), n = e ? gt(e, i) : { la_marzocco: i.la_marzocco, home_connect: i.home_connect }, r = !!n.la_marzocco || !!n.home_connect, d = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), l = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), p = (G, Q, Z) => ({ name: G, label: Q, helper: Z, selector: { ui_action: {} } }), m = {
+    const t = String(i.entity ?? ""), o = i.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), a = (K, Q, Z = "sensor") => ({ name: K, label: Q, selector: { entity: { domain: Z } } }), s = (K, Q, Z, ee) => ({ name: K, label: Q, helper: Z, selector: { entity: { multiple: !0, ...ee ? { domain: ee } : {} } } }), n = e ? gt(e, i) : { la_marzocco: i.la_marzocco, home_connect: i.home_connect }, r = !!n.la_marzocco || !!n.home_connect, d = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), l = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), p = (K, Q, Z) => ({ name: K, label: Q, helper: Z, selector: { ui_action: {} } }), m = {
       ...f("kind", [
         ["", "From the entity"],
         ["coffee", "Coffee machine"],
@@ -6410,14 +6410,14 @@ const Jn = {
       _(a("battery", "Battery"), a("progress", "Progress")),
       _(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
       s("alerts", "Alerts", o === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor")
-    ], B = e ? Xe(e, i) : void 0, L = i.panel ?? (B ? so(B, i) : void 0), T = Un.find(([G]) => G === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, A = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(T || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], P = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (G, Q) => Na(Q, G) }] : [], N = {
+    ], B = e ? Xe(e, i) : void 0, L = i.panel ?? (B ? so(B, i) : void 0), T = Un.find(([K]) => K === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, A = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(T || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], P = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (K, Q) => Na(Q, K) }] : [], N = {
       custom: "section",
       key: "sidebar",
       title: "Sidebar",
       secondary: "Optional",
       schema: [
         ...A,
-        { custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((G) => G.name)], add: "+ Add to the sidebar", sidebar: !0 },
+        { custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((K) => K.name)], add: "+ Add to the sidebar", sidebar: !0 },
         ...P,
         { custom: "sidebar", card: L }
       ]
@@ -6425,9 +6425,9 @@ const Jn = {
       { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
       _(a("progress", "Progress"), a("remaining", "Time left")),
       _(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
-    ] : [], W = [...z, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], H = r ? M : o === "washer" ? w.washer : C ? W : d ? w[o] : [], q = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
+    ] : [], W = [...z, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], H = r ? M : o === "washer" ? w.washer : C ? W : d ? w[o] : [], I = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
     if (i.view === "tile") {
-      const G = wo.form({
+      const K = wo.form({
         ...i,
         __sidebar: L,
         __sidebarHead: i.panel ? void 0 : A,
@@ -6439,9 +6439,9 @@ const Jn = {
         __slots: H,
         // its reading is a slot of its own (a computer's, a purifier's): not again in the tile's Status line
         __hasValue: o === "computer" || o === "purifier",
-        __layout: [u, ...ko(i, q), ...q ? [vo] : []]
-      }, e), Q = G.map((ee) => ee.key), Z = (Q.includes("buttons") ? Q.indexOf("buttons") : Q.indexOf("layout")) + 1;
-      return C ? [...G.slice(0, Z), x, ...G.slice(Z)] : G;
+        __layout: [u, ...ko(i, I), ...I ? [vo] : []]
+      }, e), Q = K.map((ee) => ee.key), Z = (Q.includes("buttons") ? Q.indexOf("buttons") : Q.indexOf("layout")) + 1;
+      return C ? [...K.slice(0, Z), x, ...K.slice(Z)] : K;
     }
     return [
       {
@@ -6464,8 +6464,8 @@ const Jn = {
         open: !0,
         schema: [
           u,
-          ...ko(i, q),
-          ...q ? [vo] : []
+          ...ko(i, I),
+          ...I ? [vo] : []
         ]
       },
       ...d || r ? [N] : [],
@@ -6542,7 +6542,7 @@ const Jn = {
           R("styles")
         ]
       }
-    ].filter((G) => !(r || d) || !["status", "controls"].includes(G.key ?? ""));
+    ].filter((K) => !(r || d) || !["status", "controls"].includes(K.key ?? ""));
   }
 }, lr = {
   noGlass: !0,
@@ -6994,7 +6994,7 @@ const Jn = {
               )
             )
           ],
-          ...Ie(
+          ...qe(
             i,
             ...a || o === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: o === "dial" ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }],
             {
@@ -7046,7 +7046,7 @@ const Jn = {
     {
       name: "speaker_images",
       title: "Speaker photos",
-      label: (i) => i.name || X(i.entity) || se("Speaker"),
+      label: (i) => i.name || Y(i.entity) || se("Speaker"),
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", label: "Speaker", selector: { entity: { domain: "media_player" } } },
@@ -7057,7 +7057,7 @@ const Jn = {
     {
       name: "tv_sources",
       title: "Soundbars",
-      label: (i) => i.speaker ? X(i.speaker) : se("The card's player"),
+      label: (i) => i.speaker ? Y(i.speaker) : se("The card's player"),
       create: () => ({ sources: [] }),
       item: () => [
         { name: "speaker", label: "Soundbar", helper: "Empty: the card's player", selector: { entity: { domain: "media_player" } } },
@@ -7072,7 +7072,7 @@ const Jn = {
     {
       name: "sources",
       title: "Devices on the TV",
-      label: (i) => [X(i.entity) || se("Device"), i.input].filter(Boolean).join(" · "),
+      label: (i) => [Y(i.entity) || se("Device"), i.input].filter(Boolean).join(" · "),
       create: () => ({ entity: "" }),
       item: (i, e) => [
         { name: "entity", label: "Device", helper: "An Apple TV, a PlayStation – or Plex, YouTube on it", selector: { entity: { domain: "media_player" } } },
@@ -7393,7 +7393,7 @@ const Jn = {
               custom: "list",
               list: "sources",
               at: ["tv_sources", y],
-              title: `${se("Devices on the TV")} – ${b.speaker ? X(b.speaker) : se("the card's player")}`
+              title: `${se("Devices on the TV")} – ${b.speaker ? Y(b.speaker) : se("the card's player")}`
             }))
           ]
         }
@@ -7444,7 +7444,15 @@ const Jn = {
     clock: !0,
     visualizer: !0,
     follow_playing: !0,
-    animations: !0
+    animations: !0,
+    number_tint: 55,
+    transition: "fade",
+    transition_time: 1.2,
+    sensors_position: "bottom",
+    sensors_direction: "auto",
+    sensors_size: 3.5,
+    sensors_gap: i.sensors_glass && i.sensors_glass !== "none" ? 60 : 140,
+    sensors_on_player: !1
   }),
   adjust: (i, e) => {
     const t = { ...i };
@@ -7461,7 +7469,7 @@ const Jn = {
     ...typeof i.image == "string" && i.image ? { image: { media_content_id: i.image, media_content_type: "image/jpeg", metadata: {} } } : {}
   }),
   form: (i) => {
-    const e = (h, u, b = "Default") => ({ ...f(h, [["", b], ...E]), label: u }), t = (h, u, b, y, v) => ({ name: h, label: u, ...v ? { helper: v } : {}, selector: { number: { min: b, max: y, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = i.layout === "player", a = i.layout === "glass", s = !o && !a, n = i.date ?? (a ? "none" : "panels"), r = i.date === "above" || i.date === "below", d = s || !!i.panel, l = i.background ?? (a ? "radial" : "color"), p = o || !!i.music, m = !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl";
+    const e = (u, b, y = "Default") => ({ ...f(u, [["", y], ...E]), label: b }), t = (u, b, y, v, w) => ({ name: u, label: b, ...w ? { helper: w } : {}, selector: { number: { min: y, max: v, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = i.layout === "player", a = i.layout === "glass", s = !o && !a, n = i.date ?? (a ? "none" : "panels"), r = i.date === "above" || i.date === "below", d = s || !!i.panel, l = i.background ?? (a ? "radial" : "color"), p = o || !!i.music, m = !!i.sensors?.length, h = !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl";
     return [
       {
         custom: "section",
@@ -7521,7 +7529,7 @@ const Jn = {
             ),
             ...a ? [
               { name: "panel", label: "Panels behind the digits", helper: "As the flip clock has", selector: { boolean: {} } },
-              ...m ? [
+              ...h ? [
                 {
                   ...f("animate_number", [
                     ["melt", "Melt (default)"],
@@ -7590,8 +7598,47 @@ const Jn = {
               { name: "follow_playing", label: "Move to the one playing", selector: { boolean: {} } },
               { name: "clock", label: "Time and date", selector: { boolean: {} } },
               { name: "visualizer", label: "Visualizer", helper: "A tap on the cover shows its colours moving to the music", selector: { boolean: {} } },
-              ...o ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "Once the music stops", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]
-            )
+              ...o ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "After a pause this long; within 3 s when nothing is left to play", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]
+            ),
+            ...o ? [] : [
+              _(
+                {
+                  ...f("transition", [
+                    ["fade", "Fade – one into the other"],
+                    ["black", "Through black"],
+                    ["none", "None"]
+                  ]),
+                  label: "Clock and player change"
+                },
+                ...(i.transition ?? "fade") === "none" ? [] : [{ name: "transition_time", label: "Takes", selector: { number: { min: 0.2, max: 5, step: 0.1, mode: "box", unit_of_measurement: "s" } } }]
+              )
+            ]
+          ] : []
+        ]
+      },
+      {
+        custom: "section",
+        key: "sensors",
+        title: "Sensors",
+        secondary: m ? `${i.sensors.length}` : "Optional",
+        schema: [
+          { custom: "hint", text: "Values shown with the clock – the temperature outside, the power, what the doors say." },
+          { custom: "list", list: "sensors" },
+          ...m ? [
+            { custom: "spot", name: "sensors_position", label: "Position on the screen", default: "bottom", compact: !0, helper: o ? "" : "In the middle: right under the clock" },
+            _(
+              {
+                ...f("sensors_direction", [
+                  ["auto", "Automatic by the place"],
+                  ["row", "Side by side"],
+                  ["column", "Under each other"]
+                ]),
+                label: "Direction"
+              },
+              ...!o && i.music ? [{ name: "sensors_on_player", label: "Over the player too", selector: { boolean: {} } }] : []
+            ),
+            { ...t("sensors_size", "Size", 1, 12, "Of the screen's shorter side"), selector: { number: { min: 1, max: 12, step: 0.5, mode: "slider", unit_of_measurement: "%" } } },
+            t("sensors_gap", "Gap", 0, 400, "Of their text's size")
           ] : []
         ]
       },
@@ -7622,15 +7669,22 @@ const Jn = {
             "Digits",
             ...a ? [{ ...e("number_glass", "Digits material", "Default (liquid glass)"), helper: "Liquid glass (WebGL): rods of glass bent into the digits; any other: plain digits" }] : [],
             { ...k("number_color"), label: "Digits colour" },
+            ...a && h && i.number_color && i.number_color !== "none" ? [t("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : [],
             ...a ? [
               _(
                 { ...f("number_weight", ka), label: "Weight at rest" },
-                ...m && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ka]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
+                ...h && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ka]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
               )
             ] : []
           ),
           ...o || !d ? [] : $("Panels", e("panel_glass", "Panels material", "Default (plain colour)"), { ...k("panel_color"), label: "Panels colour" }, t("panel_opacity", "Panels opacity", 0, 100), t("panel_radius", "Rounded corners", 0, 40)),
           ...o || n === "none" && (i.seconds ?? "none") !== "small" ? [] : $("Date", ...r ? [e("date_glass", "Date material", "None")] : [], { ...k("date_color"), label: "Date and small seconds colour" }),
+          ...m ? $(
+            "Sensors",
+            { ...e("sensors_glass", "Pill material", "None (default)"), helper: "None: the text alone" },
+            ...i.sensors_glass && i.sensors_glass !== "none" ? [{ ...k("sensors_color"), label: "Pill colour" }] : [],
+            { ...k("sensors_text_color"), label: "Text colour" }
+          ) : [],
           ...p ? $(
             "Player",
             { ...e("controls_glass", "Buttons and bars material") },
@@ -7639,13 +7693,41 @@ const Jn = {
             { ...k("play_color"), label: "Play button colour" }
           ) : [],
           ...i.fullscreen ? $("Close button", e("close_glass", "Close button material", "Default (dark glass)"), { ...k("close_color"), label: "Close button colour" }) : [],
-          ...Ie(i)
+          ...qe(i)
         ]
       },
       ...o ? [] : [{ custom: "section", key: "actions", title: "Actions", schema: ne(i, ["tap_action"]) }],
       { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
     ];
-  }
+  },
+  lists: [
+    {
+      name: "sensors",
+      title: "Sensors",
+      label: (i) => i.name ?? i.text ?? Y(i.entity) ?? "Sensor",
+      create: () => ({ entity: "" }),
+      defaults: { hide_unavailable: !0, format: "state" },
+      item: () => [
+        { name: "entity", selector: { entity: {} } },
+        _({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
+        _(
+          f("format", [
+            ["state", "State (default)"],
+            ["number", "Number"],
+            ["power", "Power W/kW"],
+            ["energy", "Energy Wh/kWh"],
+            ["data_rate", "Speed kB/s, MB/s"],
+            ["duration", "Duration"],
+            ["none", "Icon only"]
+          ]),
+          { name: "text", selector: { text: {} } }
+        ),
+        _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
+        _({ ...k("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        G("Visibility and rules", [R("visible"), R("rules")])
+      ]
+    }
+  ]
 }, ur = {
   sidebarSections: ["lights", "scenes"],
   parts: Ki,
@@ -7697,7 +7779,7 @@ const Jn = {
       schema: [
         { custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." },
         // each light's own, then the card's
-        ...(i.lights ?? []).map((e, t) => ({ custom: "list", list: "scenes", at: ["lights", t], title: e.name ?? X(e.entity) ?? `${t + 1}` })),
+        ...(i.lights ?? []).map((e, t) => ({ custom: "list", list: "scenes", at: ["lights", t], title: e.name ?? Y(e.entity) ?? `${t + 1}` })),
         { custom: "list", list: "scenes", title: "Under all the lights" }
       ]
     },
@@ -7769,18 +7851,18 @@ const Jn = {
     {
       name: "lights",
       title: "Lights",
-      label: (i) => i.name ?? X(i.entity) ?? "Light",
+      label: (i) => i.name ?? Y(i.entity) ?? "Light",
       create: () => ({ entity: "" }),
       item: (i) => [
         { name: "entity", selector: { entity: { domain: ["light", "switch", "scene"] } } },
         _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "presets", selector: { entity: { domain: "select" } } },
         { name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } },
-        V("Several lights as one", [
+        G("Several lights as one", [
           { custom: "hint", text: "On while any is on; a tap switches all of them." },
           { name: "entities", selector: { entity: { domain: ["light", "switch"], multiple: !0 } } }
         ]),
-        V("More", [
+        G("More", [
           { name: "off_scene", label: "Scene that switches it off", helper: "With a scene as the entity: together they act as one switch", selector: { entity: { domain: "scene" } } },
           R("levels"),
           R("preset_options"),
@@ -7791,7 +7873,7 @@ const Jn = {
     {
       name: "scenes",
       title: "Scenes",
-      label: (i) => i.name ?? X(i.entity) ?? "Scene",
+      label: (i) => i.name ?? Y(i.entity) ?? "Scene",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "scene" } } },
@@ -7894,7 +7976,7 @@ const _r = {
         j
       ]
     },
-    V("Advanced", [R("styles")])
+    G("Advanced", [R("styles")])
   ]
 }, gr = {
   parts: Bi,
@@ -8308,7 +8390,7 @@ const _r = {
         ...$("Message", _({ ...f("message_glass", [["", "Default"], ...E]), label: "Message material" }, { ...k("message_color"), label: "Message colour" }))
       ]
     },
-    V("Advanced", [R("styles")])
+    G("Advanced", [R("styles")])
   ]
 }, Ar = {
   parts: Wi,
@@ -8440,7 +8522,7 @@ const _r = {
     {
       name: "cameras",
       title: "Cameras",
-      label: (i) => i.name ?? X(i.camera) ?? "Camera",
+      label: (i) => i.name ?? Y(i.camera) ?? "Camera",
       create: () => ({ camera: "" }),
       item: () => [
         { name: "camera", label: "Camera", selector: { entity: { domain: "camera" } } },
@@ -8530,7 +8612,7 @@ const _r = {
           { name: "azimuth_from", label: "From (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } },
           { name: "azimuth_to", label: "To (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } }
         ),
-        V("When the sun is high", [
+        G("When the sun is high", [
           { custom: "hint", text: "A high sun only glances off the glass from the side (a roof overhang, a balcony): above this height a narrower range applies. Leave empty if not needed." },
           { name: "azimuth_high_above", label: "Above (° of height)", selector: { number: { min: 0, max: 90, mode: "slider", unit_of_measurement: "°" } } },
           _(
@@ -8869,7 +8951,7 @@ const _r = {
           helper: "A number on the button while important messages of this notifications sensor wait (sensor.glass_notifications)",
           selector: { entity: { filter: { domain: "sensor" } } }
         },
-        V("Actions", ne(i, ["tap_action"]))
+        G("Actions", ne(i, ["tap_action"]))
       ]
     }
   ]
@@ -8948,7 +9030,7 @@ const _r = {
     {
       name: "items",
       title: "Devices",
-      label: (i) => i.name ?? X(i.entity) ?? "Device",
+      label: (i) => i.name ?? Y(i.entity) ?? "Device",
       create: () => ({ entity: "" }),
       item: (i) => {
         const e = i.type ?? "entity", t = e === "mower" || e === "vacuum";
@@ -8968,8 +9050,8 @@ const _r = {
           ...e === "entity" ? [{ name: "detail", helper: "A value after the room, e.g. a CPU load.", selector: { entity: {} } }] : [],
           ...e === "washer" ? [{ name: "completion", helper: "Empty = found from the job state's name.", selector: { entity: {} } }] : [],
           ...t ? [_({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
-          ...e === "entity" ? [V("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
-          V("Actions", ne(i, ["tap_action"]))
+          ...e === "entity" ? [G("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
+          G("Actions", ne(i, ["tap_action"]))
         ];
       }
     }
@@ -9106,7 +9188,7 @@ const _r = {
           ]
         }
       ] : [],
-      V("Advanced", [R("styles")])
+      G("Advanced", [R("styles")])
     ];
   },
   lists: [
@@ -9147,7 +9229,7 @@ const _r = {
             }
           ),
           _(Dt("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
-          V("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
+          G("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
         ];
       }
     },
@@ -9178,7 +9260,7 @@ const _r = {
   calendarViewSpec: Zn,
   cameraSpec: Ar,
   chartSpec: ar,
-  clockWeatherSpec: qn,
+  clockWeatherSpec: In,
   dashboardSpec: di,
   dateHeaderSpec: En,
   dividerSpec: Fn,
@@ -9189,7 +9271,7 @@ const _r = {
   mediaSpec: mr,
   notificationsSpec: Dr,
   nowSpec: Lr,
-  panelSpec: In,
+  panelSpec: qn,
   peopleSpec: Rn,
   periodBarSpec: or,
   popupHeaderSpec: nr,
@@ -9269,17 +9351,17 @@ async function xe(i, e) {
     throw t;
   }
 }
-function qe(i, e, t) {
+function Ie(i, e, t) {
   return i.callWS({ type: "lovelace/config/save", url_path: e, config: t });
 }
-const J = {
+const X = {
   classic: { kind: "classic", ...Wo.classic, title: "Glass demo", dash: Er, popups: zr, version: No.classic },
   rooms: { kind: "rooms", ...Wo.rooms, title: "Glass demo – rooms", dash: Rr, popups: Br, version: No.rooms }
-}, Nr = J.classic.url;
-J.classic.latest;
-J.classic.version;
+}, Nr = X.classic.url;
+X.classic.latest;
+X.classic.version;
 function ye(i) {
-  return Object.values(J).find((e) => e.url === i || e.latest === i);
+  return Object.values(X).find((e) => e.url === i || e.latest === i);
 }
 const ze = (i) => {
   const e = ye(i);
@@ -9304,14 +9386,14 @@ async function ut(i, e, t, o = ze(t), a = !0) {
       h?.views?.length && await xt(l, h);
     } else
       await i.callWS({ type: "lovelace/dashboards/create", url_path: l, title: m ? o : `${o} – pop-ups`, icon: m ? e.kind === "rooms" ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline" : "mdi:window-restore", show_in_sidebar: m && a, require_admin: !1, mode: "storage" });
-    await qe(i, l, bi(p, e));
+    await Ie(i, l, bi(p, e));
   }
 }
 async function zt(i, e = "classic", t = !0) {
-  const o = J[e], a = await Se(i);
+  const o = X[e], a = await Se(i);
   if (a.some((s) => s.url_path === o.url)) {
     const s = Pe(o.url);
-    return a.some((n) => n.url_path === s) || (await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await qe(i, s, bi({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
+    return a.some((n) => n.url_path === s) || (await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, s, bi({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
   }
   return await ut(i, o, o.url, o.title, t), o.url;
 }
@@ -9325,19 +9407,19 @@ async function Ro(i, e) {
   });
 }
 async function Wr(i, e = "rooms") {
-  const t = J[e === "rooms" ? "classic" : "rooms"], o = (await Se(i)).some((s) => s.url_path === t.url), a = await zt(i, e);
+  const t = X[e === "rooms" ? "classic" : "rooms"], o = (await Se(i)).some((s) => s.url_path === t.url), a = await zt(i, e);
   return o || await zt(i, t.kind, !1), await Ro(i, { added: !0 }), { url: a, also: o ? void 0 : t };
 }
-async function qr(i) {
+async function Ir(i) {
   const e = await Se(i);
-  if (!e.some((o) => o.url_path === J.classic.url) || (await zo(i)).added) return !1;
-  const t = e.some((o) => o.url_path === J.rooms.url);
+  if (!e.some((o) => o.url_path === X.classic.url) || (await zo(i)).added) return !1;
+  const t = e.some((o) => o.url_path === X.rooms.url);
   return t || await zt(i, "rooms", !1), await Ro(i, { added: !0 }), !t;
 }
-async function Ir(i) {
-  return (await Se(i)).some((t) => t.url_path === J.classic.url || t.url_path === J.rooms.url) ? !1 : (await zo(i)).later !== J.rooms.version;
+async function qr(i) {
+  return (await Se(i)).some((t) => t.url_path === X.classic.url || t.url_path === X.rooms.url) ? !1 : (await zo(i)).later !== X.rooms.version;
 }
-const Hr = (i) => Ro(i, { later: J.rooms.version });
+const Hr = (i) => Ro(i, { later: X.rooms.version });
 async function jr(i, e) {
   const t = (await Se(i)).find((o) => o.url_path === e);
   t && await i.callWS({ type: "lovelace/dashboards/update", dashboard_id: t.id, show_in_sidebar: !0 });
@@ -9350,7 +9432,7 @@ async function Fr(i, e) {
 }
 async function Ur(i, e) {
   const t = await Se(i).catch(() => []), o = { updated: [], outdated: [] };
-  for (const a of Object.values(J)) {
+  for (const a of Object.values(X)) {
     const s = t.some((n) => n.url_path === a.latest);
     for (const n of [a.url, a.latest]) {
       if (!t.some((d) => d.url_path === n)) continue;
@@ -9362,14 +9444,14 @@ async function Ur(i, e) {
   return o;
 }
 async function Gr(i, e = Nr) {
-  const t = ye(e) ?? J.classic;
+  const t = ye(e) ?? X.classic;
   return await ut(i, t, t.latest), t.latest;
 }
 async function Kr(i, e) {
-  return await ut(i, ye(e) ?? J.classic, e), e;
+  return await ut(i, ye(e) ?? X.classic, e), e;
 }
 async function Vr(i, e) {
-  const t = ye(e) ?? J.classic, o = await Se(i);
+  const t = ye(e) ?? X.classic, o = await Se(i);
   let a = 1;
   for (; o.some((p) => p.url_path === `${t.url}-mine-${a}`); ) a++;
   const s = `${t.url}-mine-${a}`, n = `${t.title} – mine${a > 1 ? ` ${a}` : ""}`, [r, d] = await Promise.all([xe(i, e), xe(i, Pe(e)).catch(() => {
@@ -9377,7 +9459,7 @@ async function Vr(i, e) {
     const { glass_demo: m, ...h } = p;
     return h;
   };
-  return d?.views?.length && (await i.callWS({ type: "lovelace/dashboards/create", url_path: Pe(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await qe(i, Pe(s), { ...l(d), title: `${n} – pop-ups` })), await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await qe(i, s, { ...Et(l(r), Pe(e), Pe(s)), title: n }), await ut(i, t, e), { url: s, title: n };
+  return d?.views?.length && (await i.callWS({ type: "lovelace/dashboards/create", url_path: Pe(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ie(i, Pe(s), { ...l(d), title: `${n} – pop-ups` })), await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ie(i, s, { ...Et(l(r), Pe(e), Pe(s)), title: n }), await ut(i, t, e), { url: s, title: n };
 }
 async function Yr(i, e) {
   const t = await Se(i);
@@ -9695,7 +9777,7 @@ async function sl(i) {
 async function nl(i) {
   if ((await i.callWS({ type: "lovelace/dashboards/list" })).some((o) => o.url_path === ct)) return ct;
   const t = il(i, await sl(i));
-  return await i.callWS({ type: "lovelace/dashboards/create", url_path: ct, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await qe(i, ct, t), ct;
+  return await i.callWS({ type: "lovelace/dashboards/create", url_path: ct, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ie(i, ct, t), ct;
 }
 const Ke = (i) => !!i && typeof i == "object" && !Array.isArray(i), et = (i) => JSON.stringify(i, (e, t) => Ke(t) ? Object.fromEntries(Object.entries(t).sort(([o], [a]) => o < a ? -1 : 1)) : t) ?? "", oe = (i, e) => i === e || et(i) === et(e), rl = (i) => {
   const e = ["hash", "path", "id"].filter((t) => typeof i[t] == "string" && i[t]);
@@ -9756,7 +9838,7 @@ function ft(i) {
   const e = i?.visibility, o = (Array.isArray(e) ? e : e ? [e] : []).find((a) => a?.condition === "select" && a.group && a.id !== void 0);
   return o ? { group: String(o.group), id: String(Array.isArray(o.id) ? o.id[0] : o.id) } : void 0;
 }
-const I = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), ue = (i, e) => i.length >= e.length && e.every((t, o) => i[o] === t), Fe = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], ll = {
+const q = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), ue = (i, e) => i.length >= e.length && e.every((t, o) => i[o] === t), Fe = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], ll = {
   left: void 0,
   glass: void 0,
   tint: void 0,
@@ -9878,7 +9960,7 @@ const Mt = class Mt extends So {
         }
         return;
       }
-      const s = qo(e.composedPath());
+      const s = Io(e.composedPath());
       if (s && e.type !== "click" && e.type !== "contextmenu" || (e.stopPropagation(), e.preventDefault(), s?.hasAttribute("data-dragged"))) return;
       if (e.type === "pointerdown") {
         const l = e;
@@ -9935,7 +10017,7 @@ const Mt = class Mt extends So {
       this._gapEvent = { clientX: e.clientX, clientY: e.clientY, composedPath: () => s }, !this._addAt && !this._gapRaf && (this._gapRaf = requestAnimationFrame(() => {
         this._gapRaf = 0;
         const n = this._gapEvent && this._gapAt(this._gapEvent);
-        n ? (!this._plus || !I(n.list, this._plus.list) || n.i !== this._plus.i || Math.abs(n.x - this._plus.x) > 1 || Math.abs(n.y - this._plus.y) > 1) && (this._plus = n) : this._plus = void 0;
+        n ? (!this._plus || !q(n.list, this._plus.list) || n.i !== this._plus.i || Math.abs(n.x - this._plus.x) > 1 || Math.abs(n.y - this._plus.y) > 1) && (this._plus = n) : this._plus = void 0;
       }));
     }, this._gapRaf = 0, this._foldKeys = /* @__PURE__ */ new Set(), this._tclick = !1, this._onWinMove = (e) => {
       const t = this._wpress;
@@ -9958,7 +10040,7 @@ const Mt = class Mt extends So {
         const s = this.renderRoot.querySelector(".chip");
         s && (s.style.left = `${e.clientX + 14}px`, s.style.top = `${e.clientY + 10}px`);
         const n = this._treeTarget(e), r = this._drop;
-        (!n != !r || n && r && (!I(n.list, r.list) || n.i !== r.i || !!n.into != !!r.into)) && (this._drop = n), this._autoScroll(e);
+        (!n != !r || n && r && (!q(n.list, r.list) || n.i !== r.i || !!n.into != !!r.into)) && (this._drop = n), this._autoScroll(e);
         return;
       }
       const a = this._press;
@@ -9994,7 +10076,7 @@ const Mt = class Mt extends So {
       this._gapEvent = { clientX: e.clientX, clientY: e.clientY, composedPath: () => t }, this._gapRaf || (this._gapRaf = requestAnimationFrame(() => {
         this._gapRaf = 0;
         const o = this._gapEvent && this._wireGapAt(this._gapEvent);
-        o ? (!this._plus || !I(o.list, this._plus.list) || o.i !== this._plus.i || Math.abs(o.x - this._plus.x) > 1 || Math.abs(o.y - this._plus.y) > 1) && (this._plus = o) : this._plus = void 0;
+        o ? (!this._plus || !q(o.list, this._plus.list) || o.i !== this._plus.i || Math.abs(o.x - this._plus.x) > 1 || Math.abs(o.y - this._plus.y) > 1) && (this._plus = o) : this._plus = void 0;
       }));
     }, this._onWireLeave = (e) => {
       e.relatedTarget?.closest?.(".plus") || (this._plus = void 0);
@@ -10061,7 +10143,7 @@ const Mt = class Mt extends So {
   /** New states for the pop-up preview and every open card editor. */
   _pushCardHass() {
     const e = this._cardHass;
-    e && this._popEls.length && Io(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
+    e && this._popEls.length && qo(this._popEls, e), this._dashEditor && (this._dashEditor.hass = e), this._own && (this._own.el.hass = e), this.renderRoot?.querySelectorAll?.("hui-card-element-editor").forEach((t) => t.hass = e);
   }
   /** Demo on: follow the demo home's changes (covers moving, a scene…); off or closed: stop. */
   _syncDemo() {
@@ -10145,7 +10227,7 @@ const Mt = class Mt extends So {
       for (const y of this._areas()) b(O(this._config, y.path) ?? [], y.path);
       for (const y of this._srcLists())
         y.list.forEach((v, w) => {
-          Y(v) && u(v, [...y.path, w]);
+          J(v) && u(v, [...y.path, w]);
         });
       this._index = o;
     }
@@ -10153,7 +10235,7 @@ const Mt = class Mt extends So {
     if (a) return a;
     const s = o.byJson.get(this._jsonOf(e)) ?? [];
     if (s.length < 2 || !t) return s[0];
-    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], d = this._areas().find((u) => u.name === r || u.name === `areas.${r}`), l = d ? s.filter((u) => I(u.slice(0, d.path.length), d.path)) : s;
+    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], d = this._areas().find((u) => u.name === r || u.name === `areas.${r}`), l = d ? s.filter((u) => q(u.slice(0, d.path.length), d.path)) : s;
     if (l.length < 2 || !n) return l[0] ?? s[0];
     const p = this._jsonOf(e), m = [], h = (u, b) => {
       for (const y of u.querySelectorAll("*"))
@@ -10180,7 +10262,7 @@ const Mt = class Mt extends So {
   }
   /** Wraps the card at `anchor` and the dragged one into a new row / column panel. */
   _group(e, t, o, a) {
-    if (ue(t, e) || I(t, e)) return;
+    if (ue(t, e) || q(t, e)) return;
     const s = this._draft(e.slice(0, -1), t.slice(0, -1)), n = O(s, e), r = O(s, t), { view_layout: d, ...l } = r, p = {
       type: "custom:glass-panel",
       layout: o,
@@ -10257,7 +10339,7 @@ const Mt = class Mt extends So {
       s.splice(0, s.length, ...m), this._set(a), this._sel = [...t, o > r ? o - 1 : o];
       return;
     }
-    const [d] = s.splice(r, 1), l = I(t.slice(0, e.length - 1), e.slice(0, -1)) && typeof t[e.length - 1] == "number" && t[e.length - 1] > r;
+    const [d] = s.splice(r, 1), l = q(t.slice(0, e.length - 1), e.slice(0, -1)) && typeof t[e.length - 1] == "number" && t[e.length - 1] > r;
     n.splice(o, 0, d), this._set(a);
     const p = l ? [...t.slice(0, e.length - 1), t[e.length - 1] - 1, ...t.slice(e.length)] : t;
     this._sel = [...p, o];
@@ -10367,7 +10449,7 @@ const Mt = class Mt extends So {
   }
   /** Where a drop at the pointer would go. */
   _targetAt(e) {
-    const t = this._press.path, o = (r) => K(O(this._config, r)), a = (r) => {
+    const t = this._press.path, o = (r) => V(O(this._config, r)), a = (r) => {
       if (this._sbCardOf(r)) return this._sbLabel(r);
       const d = o(r);
       return d.sub && d.title === c("Room") ? d.sub : d.sub ? `${d.title} ${d.sub}` : d.title;
@@ -10437,7 +10519,7 @@ const Mt = class Mt extends So {
       a._hash = p ?? "", a.requestUpdate();
     };
     if (n.home || d === "#" || !d && !n.tap_action)
-      return this._closePopup(), this._dash && It(Ht(this._dash), 0), l("");
+      return this._closePopup(), this._dash && qt(Ht(this._dash), 0), l("");
     if (d.startsWith("#") && (this._popPath(d) || this._srcPops?.some((p) => p.items.some((m) => m.hash === d)))) {
       const p = this._popPath(d);
       p ? this._sel = p : this._selShown = this._sel, this._showPopup(d), l(d), p && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(p))}"]`);
@@ -10468,7 +10550,7 @@ const Mt = class Mt extends So {
       for (const r of s.querySelectorAll("*")) {
         if (ie.has(r)) {
           const d = this._find(ie.get(r), r);
-          d && d.length === e.length + 1 && I(d.slice(0, -1), e) && o.set(d[d.length - 1], r);
+          d && d.length === e.length + 1 && q(d.slice(0, -1), e) && o.set(d[d.length - 1], r);
           continue;
         }
         r.shadowRoot && n < 8 && a(r.shadowRoot, n + 1);
@@ -10519,7 +10601,7 @@ const Mt = class Mt extends So {
   }
   /** The pop-ups a dock button can open: this dashboard's and those from another one. */
   _allPops() {
-    const e = this._areas().find((a) => a.name === "overlay"), o = ((e ? O(this._config, e.path) : []) ?? []).map((a) => Y(a)).filter(Boolean);
+    const e = this._areas().find((a) => a.name === "overlay"), o = ((e ? O(this._config, e.path) : []) ?? []).map((a) => J(a)).filter(Boolean);
     for (const a of this._srcPops ?? []) for (const s of a.items) o.some((n) => n.hash === s.hash) || o.push(s);
     return o;
   }
@@ -10622,7 +10704,7 @@ const Mt = class Mt extends So {
           n,
           (r) => {
             const d = r.composedPath();
-            !this._lock || Da(d) || (n === "wheel" || n === "pointermove") && qo(d) || d.some((l) => l instanceof Element && (l.classList.contains("grid-grip") || l.classList.contains("flex-grip") || l.hasAttribute("data-studio-live"))) || (n === "pointermove" && this._onPreviewMove(r), r.stopPropagation());
+            !this._lock || Da(d) || (n === "wheel" || n === "pointermove") && Io(d) || d.some((l) => l instanceof Element && (l.classList.contains("grid-grip") || l.classList.contains("flex-grip") || l.hasAttribute("data-studio-live"))) || (n === "pointermove" && this._onPreviewMove(r), r.stopPropagation());
           },
           { capture: !0 }
         );
@@ -10724,7 +10806,7 @@ const Mt = class Mt extends So {
       },
       ...n ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => m(o, a + 1) }] : [],
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
-      ...d ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => To({ kind: "card", title: K(t).title, items: Po(d, t) }) }] : [],
+      ...d ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => To({ kind: "card", title: V(t).title, items: Po(d, t) }) }] : [],
       ...d && r && JSON.stringify(Pt(t, d, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, Pt(t, d, r))) }] : [],
       ...n && l ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => m([...e, ...l.at]) }] : [],
       // in a paged panel: this card starts a page of its own (or not any more)
@@ -10755,7 +10837,7 @@ const Mt = class Mt extends So {
       @click=${(o) => {
       o.stopPropagation();
       const a = o.currentTarget.getBoundingClientRect();
-      this._menu = this._menu && I(this._menu.path, e) ? void 0 : { path: e, x: a.right, y: a.bottom + 4 };
+      this._menu = this._menu && q(this._menu.path, e) ? void 0 : { path: e, x: a.right, y: a.bottom + 4 };
     }}
     >
       <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
@@ -10793,7 +10875,7 @@ const Mt = class Mt extends So {
       for (const a of o.querySelectorAll("*")) {
         if (ie.has(a)) {
           const s = this._find(ie.get(a), a);
-          if (s && I(s, e)) return a;
+          if (s && q(s, e)) return a;
         }
         if (a.shadowRoot) {
           const s = t(a.shadowRoot);
@@ -11066,9 +11148,9 @@ const Mt = class Mt extends So {
     </button>`;
   }
   _row(e, t, o, a, s, n) {
-    const r = I(a, this._sel), d = typeof a[a.length - 1] == "number", l = d ? a.slice(0, -1) : void 0, p = d ? a[a.length - 1] : 0, m = l ? O(this._config, l)?.length ?? 0 : 0, h = l && this._drop && I(this._drop.list, l) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "";
+    const r = q(a, this._sel), d = typeof a[a.length - 1] == "number", l = d ? a.slice(0, -1) : void 0, p = d ? a[a.length - 1] : 0, m = l ? O(this._config, l)?.length ?? 0 : 0, h = l && this._drop && q(this._drop.list, l) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "";
     return g`<div
-      class="node ${r ? "on" : ""} ${h} ${this._tdrag && I(this._tdrag.path, a) ? "dragging" : ""}"
+      class="node ${r ? "on" : ""} ${h} ${this._tdrag && q(this._tdrag.path, a) ? "dragging" : ""}"
       style="--depth:${s}"
       data-path=${JSON.stringify(a)}
       @click=${() => {
@@ -11162,7 +11244,7 @@ const Mt = class Mt extends So {
     !t || !Array.isArray(o) || setTimeout(() => {
       this._pgCache = /* @__PURE__ */ new WeakMap();
       const a = this._pagesOf(o)?.get(t);
-      a !== void 0 && this._dash && It(Ht(this._dash), a);
+      a !== void 0 && this._dash && qt(Ht(this._dash), a);
     }, 650);
   }
   _tree() {
@@ -11184,7 +11266,7 @@ const Mt = class Mt extends So {
                 ${w ? g`<span class="badge">${c("Shown")}</span>` : S}
               </div>
               ${this._isOpen(v) ? C.length > 1 ? C.map(
-              (x) => g`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && It(Ht(this._dash), x)}>
+              (x) => g`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && qt(Ht(this._dash), x)}>
                           <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
                           <span class="label"><b>${c("Page")} ${x + 1}</b></span>
                         </div>
@@ -11197,9 +11279,9 @@ const Mt = class Mt extends So {
       }
       return t.map((d, l) => {
         if (s && !s(d)) return S;
-        const p = [...o, l], m = K(d), h = ce(d), u = this._drop?.into && h && I(this._drop.list, [...p, ...h.at]) ? "into" : "", b = this._sbTree(d, p, a + 1), y = h || b !== S ? JSON.stringify(p) : void 0, v = !y || this._isOpen(y);
+        const p = [...o, l], m = V(d), h = ce(d), u = this._drop?.into && h && q(this._drop.list, [...p, ...h.at]) ? "into" : "", b = this._sbTree(d, p, a + 1), y = h || b !== S ? JSON.stringify(p) : void 0, v = !y || this._isOpen(y);
         return g`<div class="branch ${u}">
-          ${this._row(d.name ? String(d.name) : m.title, d.name ? Y(d) ? m.title : Gt(d) : m.sub, m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
+          ${this._row(d.name ? String(d.name) : m.title, d.name ? J(d) ? m.title : Gt(d) : m.sub, m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
           ${h && v ? _e(d) ? this._pageNodes(d, p, a + 1, e) : e(h.list, [...p, ...h.at], a + 1) : S}
           ${v ? b : S}
         </div>`;
@@ -11255,7 +11337,7 @@ const Mt = class Mt extends So {
         dashboard: n.dashboard,
         src: n,
         editable: d && !!(s[n.dashboard] ?? this._config.__sources?.[n.dashboard]),
-        items: r.map((l) => Y(l) ? { ...Y(l), card: l } : void 0).filter(Boolean)
+        items: r.map((l) => J(l) ? { ...J(l), card: l } : void 0).filter(Boolean)
       });
     }
     t === this._srcKey && (Object.keys(s).length && this._attachSources(s), this._srcPops = o);
@@ -11279,14 +11361,14 @@ const Mt = class Mt extends So {
   }
   /** "#hash" links used anywhere but in the pop-ups themselves (dock, actions, menus). */
   _usedLinks() {
-    const e = (t) => Array.isArray(t) ? t.map(e) : !t || typeof t != "object" ? t : Y(t) ? null : Object.fromEntries(Object.entries(t).map(([o, a]) => [o, e(a)]));
+    const e = (t) => Array.isArray(t) ? t.map(e) : !t || typeof t != "object" ? t : J(t) ? null : Object.fromEntries(Object.entries(t).map(([o, a]) => [o, e(a)]));
     return new Set(JSON.stringify(e(this._main())).match(/#[A-Za-z0-9_-]+/g) ?? []);
   }
   /** What a pop-up shows: a standalone pop-up's own `cards`, or the cards after it in its stack. */
   _popContent(e) {
     if (_e(e)) return [...e.cards ?? [], ...e.pages[ke(e)]?.cards ?? []];
     if ((e.type === "custom:bubble-card" || e.type === "custom:glass-popup") && Array.isArray(e.cards)) return e.cards;
-    const t = Array.isArray(e.cards) ? e.cards : [], o = t.findIndex((s) => Y(s));
+    const t = Array.isArray(e.cards) ? e.cards : [], o = t.findIndex((s) => J(s));
     if (o < 0) return [];
     const a = t[o];
     return _e(a) ? this._popContent(a) : (a.type === "custom:bubble-card" || a.type === "custom:glass-popup") && Array.isArray(a.cards) ? a.cards : t.slice(o + 1);
@@ -11299,7 +11381,7 @@ const Mt = class Mt extends So {
   _showPopup(e) {
     const t = this._popPath(e), o = (t ? O(this._config, t) : void 0) ?? this._srcPops?.flatMap((W) => W.items).find((W) => W.hash === e)?.card, a = F.mode === "mobile", s = this._dash?.shadowRoot, n = s?.querySelector(a ? ".pv-frame.phone" : ".pv-screen") ?? s?.querySelector(".dash");
     if (!o || !n) return;
-    const r = Y(o), d = r.card;
+    const r = J(o), d = r.card;
     let l = this._popOpen === e ? n.querySelector(":scope > .glass-studio-pop") : null;
     if (!l) {
       this._popOpen !== e && (pt = 0), this._closePopup(), l = document.createElement("div"), l.className = "glass-studio-pop";
@@ -11314,8 +11396,8 @@ const Mt = class Mt extends So {
     L && (l.style.paddingBottom = `${18 + L.offsetHeight}px`);
     const T = this._popContent(o), D = x, A = m ? ws(_e(d) ? { ...d, cards: T } : d, this._cardHass, { mode: F.mode, fill: !!D, reuse: this._popEls }) : void 0, P = A?.els ?? vs(T, this._cardHass, { nested: !1, glass: "frosted", mode: F.mode, reuse: this._popEls });
     if (A && (p.style.cssText = A.box.style.cssText, D || (p.style.height = "")), m && d.header_sticky !== !1) {
-      const W = T[0], H = W?.type !== "custom:glass-popup-header", q = parseFloat(H ? String(W?.gap ?? 14) : p.style.gap) || 0;
-      !H && P[0] && (P[0].style.marginBottom = ""), l.style.setProperty("--glass-popup-header-gap", `${6 - q}px`);
+      const W = T[0], H = W?.type !== "custom:glass-popup-header", I = parseFloat(H ? String(W?.gap ?? 14) : p.style.gap) || 0;
+      !H && P[0] && (P[0].style.marginBottom = ""), l.style.setProperty("--glass-popup-header-gap", `${6 - I}px`);
     }
     l.glassPopup = this;
     const N = new Set(P);
@@ -11325,8 +11407,8 @@ const Mt = class Mt extends So {
       W.className = "pop-head", W.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600";
       const H = document.createElement("ha-icon");
       H.icon = r.icon ?? "mdi:window-maximize";
-      const q = document.createElement("span");
-      q.textContent = r.name ?? e, W.append(H, q), p.appendChild(W);
+      const I = document.createElement("span");
+      I.textContent = r.name ?? e, W.append(H, I), p.appendChild(W);
     }
     for (const W of P) p.appendChild(W);
     if (!P.length) {
@@ -11334,7 +11416,7 @@ const Mt = class Mt extends So {
       W.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", W.textContent = c("This pop-up has no cards yet – add them in its settings."), p.appendChild(W);
     }
     const M = this._cardHass;
-    M && Io(P, M), this._popEls = P, this._popOpen = e, this._lendPop(e, d), requestAnimationFrame(() => l.isConnected && (this._popTop = Math.max(8, l.getBoundingClientRect().top - 44))), this._popAt = t;
+    M && qo(P, M), this._popEls = P, this._popOpen = e, this._lendPop(e, d), requestAnimationFrame(() => l.isConnected && (this._popTop = Math.max(8, l.getBoundingClientRect().top - 44))), this._popAt = t;
   }
   /**
    * After the device changed: the same pop-up again, as this device has it (its own view of the
@@ -11363,10 +11445,10 @@ const Mt = class Mt extends So {
   }
   /** A pop-up's place: this dashboard's own overlay, else an opened pop-up dashboard. */
   _popPath(e) {
-    const t = this._areas().find((s) => s.name === "overlay"), a = (t ? O(this._config, t.path) ?? [] : []).findIndex((s) => Y(s)?.hash === e);
+    const t = this._areas().find((s) => s.name === "overlay"), a = (t ? O(this._config, t.path) ?? [] : []).findIndex((s) => J(s)?.hash === e);
     if (t && a >= 0) return [...t.path, a];
     for (const s of this._sources().flatMap((n) => this._srcLists(n))) {
-      const n = s.list.findIndex((r) => Y(r)?.hash === e);
+      const n = s.list.findIndex((r) => J(r)?.hash === e);
       if (n >= 0) return [...s.path, n];
     }
   }
@@ -11375,7 +11457,7 @@ const Mt = class Mt extends So {
     const t = O(this._config, e);
     if (_e(t)) return [...e, "pages", ke(t), "cards"];
     if ((t?.type === "custom:bubble-card" || t?.type === "custom:glass-popup") && Array.isArray(t.cards)) return [...e, "cards"];
-    const o = Array.isArray(t?.cards) ? t.cards : [], a = o.findIndex((n) => Y(n)), s = o[a];
+    const o = Array.isArray(t?.cards) ? t.cards : [], a = o.findIndex((n) => J(n)), s = o[a];
     return _e(s) ? [...e, "cards", a, "pages", ke(s), "cards"] : (s?.type === "custom:bubble-card" || s?.type === "custom:glass-popup") && Array.isArray(s.cards) ? [...e, "cards", a, "cards"] : [...e, "cards"];
   }
   /** The pop-up a picked node belongs to (the pop-up itself or anything in it). */
@@ -11384,7 +11466,7 @@ const Mt = class Mt extends So {
     if (!o && !a) return;
     const s = o ? t.path.length + 1 : 6;
     if (!(e.length < s))
-      return Y(O(this._config, e.slice(0, s)) ?? {})?.hash;
+      return J(O(this._config, e.slice(0, s)) ?? {})?.hash;
   }
   /** The preview's bottom dock lent to the shown pop-up, as on the dashboard: its pages (picked: that
    *  page shown and edited here), or the pop-ups of its theme (bottom_menu: popups – that one shown). */
@@ -11506,7 +11588,7 @@ const Mt = class Mt extends So {
   }
   /** What its list of whole cards is called: a glass card's own sidebar "cards", an appliance's / a tile's "sidebar_cards". */
   _sbCardsKey(e) {
-    return I(this._sbOwner(e), e) ? "sidebar_cards" : "cards";
+    return q(this._sbOwner(e), e) ? "sidebar_cards" : "cards";
   }
   /** A row the template had and no entity was found for (whole cards never are). */
   _sbMissing(e, t) {
@@ -11514,7 +11596,7 @@ const Mt = class Mt extends So {
   }
   /** A row's icon. */
   _sbIcon(e, t) {
-    return de.includes(e) ? K(t).icon : t.icon ?? [...ae, pe].find((o) => o.name === e)?.icon ?? "mdi:circle-small";
+    return de.includes(e) ? V(t).icon : t.icon ?? [...ae, pe].find((o) => o.name === e)?.icon ?? "mdi:circle-small";
   }
   /** Its rows: [list, index, row] in the order the sidebar shows them. */
   _sbRows(e) {
@@ -11570,7 +11652,7 @@ const Mt = class Mt extends So {
     const t = O(this._config, e) ?? {}, o = [], a = (n) => (t[n] ?? []).length, s = (n) => `${n} ${c(n === 1 ? "row" : "rows")}`;
     for (const n of this._sbOrder(e))
       if (n === "top")
-        this._sbHasTop(t) || this._sbOwnTop(e) ? o.push({ part: n, path: [...e, "__panel"], label: this._sbLabel([...e, "__panel"]), sub: c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself"), icon: t.panel ? K(t.panel).icon : "mdi:dock-right" }) : this._sbConfigBase(t).top === "programs:0" && a("programs") && o.push({ part: n, path: [...e, "programs", 0], label: this._sbLabel([...e, "programs", 0]), sub: c(pe.title), icon: pe.icon ?? "mdi:play-box-outline" });
+        this._sbHasTop(t) || this._sbOwnTop(e) ? o.push({ part: n, path: [...e, "__panel"], label: this._sbLabel([...e, "__panel"]), sub: c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself"), icon: t.panel ? V(t.panel).icon : "mdi:dock-right" }) : this._sbConfigBase(t).top === "programs:0" && a("programs") && o.push({ part: n, path: [...e, "programs", 0], label: this._sbLabel([...e, "programs", 0]), sub: c(pe.title), icon: pe.icon ?? "mdi:play-box-outline" });
       else if (n === "cards") {
         const r = this._sbCardsKey(e);
         a(r) && o.push({ part: n, path: [...e, r, 0], label: c("Cards"), sub: `${a(r)} ${c(a(r) === 1 ? "card" : "cards")}`, icon: "mdi:card-multiple-outline" });
@@ -11594,7 +11676,7 @@ const Mt = class Mt extends So {
   }
   /** The "Move up / down" of a sidebar's part (its own part, a group of rows) in the menus. */
   _sbPartMoves(e, t) {
-    const o = this._sbParts(e), a = o.findIndex((n) => I(n.path, t) || n.part === "selects" && I([...e, "selects"], t) || n.part === "selects" && I([...e, "numbers"], t));
+    const o = this._sbParts(e), a = o.findIndex((n) => q(n.path, t) || n.part === "selects" && q([...e, "selects"], t) || n.part === "selects" && q([...e, "numbers"], t));
     if (a < 0 || o.length < 2) return [];
     const s = o[a].part;
     return [
@@ -11669,12 +11751,12 @@ const Mt = class Mt extends So {
     const t = e[e.length - 1];
     if (t === "__panel") {
       const r = O(this._config, e.slice(0, -1));
-      return r?.panel ? K(r.panel).title : this._sbOwnTop(e.slice(0, -1)) && this._sbOwnPart(e.slice(0, -2)).title || c("Its own sidebar");
+      return r?.panel ? V(r.panel).title : this._sbOwnTop(e.slice(0, -1)) && this._sbOwnPart(e.slice(0, -2)).title || c("Its own sidebar");
     }
     const o = String(typeof t == "number" ? e[e.length - 2] : t), a = [...ae, pe].find((r) => r.name === o);
     if (typeof t != "number") return c(a?.title ?? (de.includes(o) ? "Cards" : o));
     const s = O(this._config, e);
-    if (de.includes(o) && s && typeof s == "object") return String(s.name ?? s.title ?? K(s).title);
+    if (de.includes(o) && s && typeof s == "object") return String(s.name ?? s.title ?? V(s).title);
     const n = typeof s == "string" ? { entity: s } : s ?? {};
     return String(n.name ?? (n.entity ? this._cardHass?.states[n.entity]?.attributes.friendly_name ?? n.entity : c(a?.title ?? o)));
   }
@@ -11707,13 +11789,13 @@ const Mt = class Mt extends So {
     if (!this._sbCardOf(a)) return null;
     const s = t.slice(0, -1), n = a[a.length - 1];
     if (typeof n != "number") {
-      if (!I(a, s)) return;
+      if (!q(a, s)) return;
       const m = this._gapPlus(e, s, this._sbRects(s), Ue.includes(String(n)) ? "grid" : "column", () => this._rect(o));
       if (!m) return;
       const h = this._rect(o), u = this._box(h), b = Ue.includes(String(n)) ? { x: m.x - 2, y: m.y - 12, w: 4, h: 24 } : { x: u.x, y: m.y - 2, w: u.w, h: 4 };
       return { list: s, i: m.i, line: b, label: `${c("Into")} ${this._sbLabel(a)}` };
     }
-    if (!I(a.slice(0, -1), s)) return;
+    if (!q(a.slice(0, -1), s)) return;
     const r = this._rect(o), d = this._parentLayout(a) === "row", l = d ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5, p = d ? this._box(new DOMRect((l ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (l ? r.bottom : r.top) - 2, r.width, 4));
     return { list: s, i: l ? n + 1 : n, line: p, label: `${c(l ? "After" : "Before")} ${this._sbLabel(a)}` };
   }
@@ -11799,7 +11881,7 @@ const Mt = class Mt extends So {
     this._popOpen && this._closePopup();
     const l = this._sbOwnTop(e) ? this._sbOwnPart(t) : void 0, p = this._sbPre(e), m = String(a[`${p}title`] ?? (p ? void 0 : o.sidebar_title) ?? l?.title ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? c("Sidebar")), h = a[`${p}icon`];
     let u = r.querySelector(":scope > glass-sheet.glass-studio-side");
-    if (!u || !I(this._sideOpen ?? [], e)) {
+    if (!u || !q(this._sideOpen ?? [], e)) {
       u?.remove();
       const w = document.createElement("glass-device-panel");
       w.studio = !0, w.setAttribute("glass-inherited", ""), w.setAttribute("glass", "none"), w.style.setProperty("--g-text", "inherit"), w.style.setProperty("--g-text-2", "inherit"), this._sidePanel = w, u = document.createElement("glass-sheet"), u.className = "glass-studio-side", u.opts = {
@@ -11846,12 +11928,12 @@ const Mt = class Mt extends So {
     const a = this._sbHolderOf(t);
     if (!a) return S;
     const s = O(this._config, a) ?? {}, n = this._sbOwnTop(a);
-    if (!I(a, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(a)) return S;
+    if (!q(a, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(a)) return S;
     const r = this._sbRows(s), d = String(s.type).endsWith("glass-appliance"), l = this._sbHasTop(s) || n;
-    if (I(a, t) && !r.length && !l && !(d && this._sbTemplate(s))) return S;
+    if (q(a, t) && !r.length && !l && !(d && this._sbTemplate(s))) return S;
     const p = `sb:${JSON.stringify(a)}`, h = !!this._sbCardOf(this._sel) && ue(this._sel, a) || !!this._collapsed?.has(p), u = r.filter((y) => this._sbMissing(y.list, y.row)).length, b = [...a, "__sidebar"];
     return g`<div class="branch sb">
-      <div class="node ${I(this._sel, b) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(b)} @click=${() => this._sel = b}>
+      <div class="node ${q(this._sel, b) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(b)} @click=${() => this._sel = b}>
         <button
           class="tw"
           title=${c(h ? "Collapse" : "Expand")}
@@ -11867,14 +11949,14 @@ const Mt = class Mt extends So {
       </div>
       ${h ? this._sbTreeSeq(a, r, l).map((y) => {
       if (y === "top")
-        return g`<div class="node sbrow ${I(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
+        return g`<div class="node sbrow ${q(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
                 <span class="tw"></span>
-                <ha-icon .icon=${s.panel ? K(s.panel).icon : "mdi:dock-right"}></ha-icon>
+                <ha-icon .icon=${s.panel ? V(s.panel).icon : "mdi:dock-right"}></ha-icon>
                 <span class="label"><b>${this._sbLabel([...a, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               </div>`;
-      const { list: v, i: w, row: C } = y, x = [...a, v, w], z = this._sbMissing(v, C), B = [...ae, pe].find((T) => T.name === v), L = this._sbDrag && I(this._sbDrag.card, a) && this._sbDrag.list === v;
+      const { list: v, i: w, row: C } = y, x = [...a, v, w], z = this._sbMissing(v, C), B = [...ae, pe].find((T) => T.name === v), L = this._sbDrag && q(this._sbDrag.card, a) && this._sbDrag.list === v;
       return g`<div
-              class="node sbrow ${I(this._sel, x) ? "on" : ""}"
+              class="node sbrow ${q(this._sel, x) ? "on" : ""}"
               style="--depth:${o + 1}"
               data-sbpath=${JSON.stringify(x)}
               draggable="true"
@@ -11944,7 +12026,7 @@ const Mt = class Mt extends So {
         @value-changed=${(M) => {
         M.stopPropagation();
         const W = M.detail.value, H = {};
-        for (const q of D) JSON.stringify(W[q]) !== JSON.stringify(N[q]) && (H[n + q] = W[q] === "" || W[q] === P[q] ? void 0 : W[q]);
+        for (const I of D) JSON.stringify(W[I]) !== JSON.stringify(N[I]) && (H[n + I] = W[I] === "" || W[I] === P[I] ? void 0 : W[I]);
         Object.keys(H).length && this._sbSetKeys(e, H);
       }}
       ></ha-form>`;
@@ -11965,16 +12047,16 @@ const Mt = class Mt extends So {
       ["tile_glass", "tile_tint", "Cards and groups", "The cards in it and the boxes around groups of rows and graphs.", "On the window"],
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
     ], y = (D, A) => c(u.find(([P]) => P === D)?.[1] ?? A), v = ([D, A, P, N, M]) => {
-      const W = r[n + A], H = [y(r[n + D], M), W?.color ? `${c("color")} ${W.strength ?? 30} %` : ""].filter(Boolean).join(" · "), q = { type: r[n + D] ?? "", color: W?.color, strength: W?.strength ?? 30 }, G = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Z]) => ({ value: Z }))] } } }, { name: n + A, tint: !0 }], Q = (Z) => {
-        const ee = ht(r, G, Z);
+      const W = r[n + A], H = [y(r[n + D], M), W?.color ? `${c("color")} ${W.strength ?? 30} %` : ""].filter(Boolean).join(" · "), I = { type: r[n + D] ?? "", color: W?.color, strength: W?.strength ?? 30 }, K = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Z]) => ({ value: Z }))] } } }, { name: n + A, tint: !0 }], Q = (Z) => {
+        const ee = ht(r, K, Z);
         this._sbSetKeys(e, { [n + D]: ee[n + D], [n + A]: ee[n + A] });
       };
       return g`<ha-expansion-panel outlined class="sblevel" .header=${c(P)} .secondary=${H}>
-        ${po(c(P), G, r, Q)}
+        ${po(c(P), K, r, Q)}
         <div class="hint">${c(N)}</div>
         <ha-form
           .hass=${this._cardHass}
-          .data=${q}
+          .data=${I}
           .schema=${vt([
         { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(M) }, ...p(u)] } } },
         {
@@ -12001,7 +12083,7 @@ const Mt = class Mt extends So {
     }, w = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], C = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], x = r[n + "gap"], z = r[n + "side"] === "left" ? "left" : "right", B = g`${o}
       ${a.length ? g`<div class="sbparts">
             ${a.map(
-      (D, A) => g`<div class="sbpart ${I(t, D.path) ? "on" : ""}" @click=${() => this._sel = D.path}>
+      (D, A) => g`<div class="sbpart ${q(t, D.path) ? "on" : ""}" @click=${() => this._sel = D.path}>
                 <ha-icon .icon=${D.icon}></ha-icon>
                 <span class="label"><b>${D.label}</b><small>${D.sub}</small></span>
                 <button class="menubtn" title=${c("Up")} ?disabled=${A === 0 || D.part === "footer"} @click=${(P) => (P.stopPropagation(), this._sbMovePart(e, D.part, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
@@ -12130,7 +12212,7 @@ const Mt = class Mt extends So {
     }
     if (e[e.length - 1] === "__panel")
       return g`<div class="pane-title">
-          <ha-icon .icon=${o.panel ? K(o.panel).icon : "mdi:dock-right"}></ha-icon><span>${this._sbLabel(e)}</span>
+          <ha-icon .icon=${o.panel ? V(o.panel).icon : "mdi:dock-right"}></ha-icon><span>${this._sbLabel(e)}</span>
           <span class="grow"></span>
           ${o.panel ? g`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, "__panel")}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : this._sbOwnTop(t) ? g`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbSetOwn(t, !1)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : S}
         </div>
@@ -12228,7 +12310,7 @@ const Mt = class Mt extends So {
   _overlayTree(e) {
     const t = this._areas().find((u) => u.name === "overlay");
     if (!t) return S;
-    const o = O(this._config, t.path) ?? [], a = o.filter((u) => !Y(u)), s = [...new Set(a.filter((u) => u.type === "custom:glass-dock").map((u) => Ka(u)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], d = o.filter((u) => Y(u)), l = this._srcPops ?? [], p = this._usedLinks(), m = (u) => p.has(u) ? [] : [c("unused")], h = t.own ? [c(Te[F.mode])] : [];
+    const o = O(this._config, t.path) ?? [], a = o.filter((u) => !J(u)), s = [...new Set(a.filter((u) => u.type === "custom:glass-dock").map((u) => Ka(u)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], d = o.filter((u) => J(u)), l = this._srcPops ?? [], p = this._usedLinks(), m = (u) => p.has(u) ? [] : [c("unused")], h = t.own ? [c(Te[F.mode])] : [];
     return g`${a.length ? g`<div class="area">
             <div class="node static" style="--depth:0">
               ${this._twisty("bar")}
@@ -12236,12 +12318,12 @@ const Mt = class Mt extends So {
               <span class="label"><b>${c(n)}</b><small>${c("Over the whole dashboard")}</small></span>
               ${h.map((u) => g`<span class="badge">${u}</span>`)}
             </div>
-            ${this._isOpen("bar") ? e(o, t.path, 1, (u) => !Y(u)) : S}
+            ${this._isOpen("bar") ? e(o, t.path, 1, (u) => !J(u)) : S}
           </div>` : S}
       ${g`<div class="area">
         ${this._row(c("Pop-ups"), `${d.length + l.reduce((u, b) => u + b.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
         ${Ge() || !d.some((u) => Uo(u)) ? S : g`<div class="tree-notice">${bo()}</div>`}
-        ${this._isOpen("pops") ? g`${e(o, t.path, 1, (u) => !!Y(u))}
+        ${this._isOpen("pops") ? g`${e(o, t.path, 1, (u) => !!J(u))}
         ${l.map(
       (u) => u.editable ? g`<div class="node static" style="--depth:1">
                   ${this._twisty()}
@@ -12249,7 +12331,7 @@ const Mt = class Mt extends So {
                   <span class="label"><b>${u.label}</b><small>${c("Pop-ups from another dashboard")} · ${c("saved there with Save")}</small></span>
                   <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
                 </div>
-                ${this._srcLists(u.src).map((b) => e(b.list, b.path, 2, (y) => !!Y(y)))}` : u.items.map(
+                ${this._srcLists(u.src).map((b) => e(b.list, b.path, 2, (y) => !!J(y)))}` : u.items.map(
         (b) => g`<div class="node ${this._popOpen === b.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(b.hash)}>
               ${this._twisty()}
               <ha-icon .icon=${b.icon ?? "mdi:window-maximize"}></ha-icon>
@@ -12355,7 +12437,7 @@ const Mt = class Mt extends So {
   _wireBox(e, t, o) {
     const a = F.mode;
     if (!Me(e, a)) return S;
-    const s = this._resizing && I(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? g`<span
+    const s = this._resizing && q(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? g`<span
             class="wresize"
             title=${c("Drag to span more columns or rows")}
             @click=${(w) => w.stopPropagation()}
@@ -12364,7 +12446,7 @@ const Mt = class Mt extends So {
       const C = w.currentTarget.parentElement.getBoundingClientRect(), x = this._spanOf(e);
       this._rz = { path: t, x: w.clientX, y: w.clientY, w: C.width, h: C.height, span: x.span, rows: x.rows, cols: this._gridCols(t) || 3 }, window.addEventListener("pointermove", this._onResizeMove), window.addEventListener("pointerup", this._onResizeUp);
     }}
-          ></span>${s.span > 1 || s.rows > 1 ? g`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, d = K(e), l = ce(e), p = I(t, this._sel), m = e.name ? String(e.name) : d.title, h = this._wdrag && I(this._wdrag.path, t), u = (w) => `wbox ${w} ${p ? "on" : ""} ${h ? "dragging" : ""}`, b = (w) => {
+          ></span>${s.span > 1 || s.rows > 1 ? g`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, d = V(e), l = ce(e), p = q(t, this._sel), m = e.name ? String(e.name) : d.title, h = this._wdrag && q(this._wdrag.path, t), u = (w) => `wbox ${w} ${p ? "on" : ""} ${h ? "dragging" : ""}`, b = (w) => {
       if (w.button !== 0) return;
       w.stopPropagation();
       const C = w.currentTarget, x = C.getBoundingClientRect();
@@ -12392,7 +12474,7 @@ const Mt = class Mt extends So {
     }
     return g`<div class=${u("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${b} @click=${y}>
       <ha-icon .icon=${d.icon}></ha-icon>
-      <span class="wname"><b>${m}</b>${e.name ? g`<small>${Y(e) ? d.title : Gt(e)}</small>` : d.sub ? g`<small>${d.sub}</small>` : S}</span>
+      <span class="wname"><b>${m}</b>${e.name ? g`<small>${J(e) ? d.title : Gt(e)}</small>` : d.sub ? g`<small>${d.sub}</small>` : S}</span>
       ${v} ${r}
     </div>`;
   }
@@ -12417,7 +12499,7 @@ const Mt = class Mt extends So {
     if (this._popOpen) {
       const d = this._popAt;
       if (!d) return g`<div class="hint">${c("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")}</div>`;
-      const l = this._popList(d), p = O(this._config, l) ?? [], m = Y(O(this._config, d) ?? {});
+      const l = this._popList(d), p = O(this._config, l) ?? [], m = J(O(this._config, d) ?? {});
       return g`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
         <section class="warea" data-path=${JSON.stringify(l)} data-layout="column">
           <div class="wlabel">${c("Pop-up")}: ${m?.name ?? this._popOpen}</div>
@@ -12454,7 +12536,7 @@ const Mt = class Mt extends So {
     const t = O(this._config, e) ?? {}, o = O(this._config, this._sbOwner(e)) ?? {}, a = this._sbRows(t), s = (l, p, m) => {
       const h = [...e, l, p], u = [...ae, pe].find((v) => v.name === l), b = this._sbLabel(h), y = this._sbMissing(l, m);
       return g`<div
-        class="wbox wcard ${I(h, this._sel) ? "on" : ""} ${this._wdrag && I(this._wdrag.path, h) ? "dragging" : ""}"
+        class="wbox wcard ${q(h, this._sel) ? "on" : ""} ${this._wdrag && q(this._wdrag.path, h) ? "dragging" : ""}"
         data-path=${JSON.stringify(h)}
         @pointerdown=${(v) => this._wirePress(v, h, b)}
         @click=${(v) => (v.stopPropagation(), !this._dragged && (this._sel = h))}
@@ -12474,11 +12556,11 @@ const Mt = class Mt extends So {
       <section class="warea" data-path=${JSON.stringify([...e, "__sidebar"])} data-layout="column">
         <div class="wlabel">${c("Sidebar")}${d ? `: ${d}` : ""}</div>
         ${this._sbHasTop(t) || this._sbOwnTop(e) ? g`<div
-              class="wbox wcard ${I([...e, "__panel"], this._sel) ? "on" : ""}"
+              class="wbox wcard ${q([...e, "__panel"], this._sel) ? "on" : ""}"
               data-path=${JSON.stringify([...e, "__panel"])}
               @click=${(l) => (l.stopPropagation(), this._sel = [...e, "__panel"])}
             >
-              <ha-icon .icon=${t.panel ? K(t.panel).icon : "mdi:dock-right"}></ha-icon>
+              <ha-icon .icon=${t.panel ? V(t.panel).icon : "mdi:dock-right"}></ha-icon>
               <span class="wname"><b>${this._sbLabel([...e, "__panel"])}</b><small>${c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               ${t.panel ? this._wireTools([...e, "__panel"], this._sbLabel([...e, "__panel"])) : S}
             </div>` : S}
@@ -12487,7 +12569,7 @@ const Mt = class Mt extends So {
       if (!l) return m.map((y) => s(y.list, y.i, y.row));
       const h = [...e, l], u = Ue.includes(l), b = this._sbLabel(h);
       return g`<div
-            class="wbox wpanel ${I(h, this._sel) ? "on" : ""}"
+            class="wbox wpanel ${q(h, this._sel) ? "on" : ""}"
             data-path=${JSON.stringify(h)}
             data-layout=${u ? "grid" : "column"}
             @click=${(y) => (y.stopPropagation(), !this._dragged && (this._sel = h))}
@@ -12552,7 +12634,7 @@ const Mt = class Mt extends So {
         for (const b of h?.querySelectorAll("[data-path]") ?? []) {
           if (b.classList.contains("wclone")) continue;
           const y = JSON.parse(b.dataset.path);
-          y.length === m.length + 1 && I(y.slice(0, -1), m) && (u[y[y.length - 1]] = b.getBoundingClientRect());
+          y.length === m.length + 1 && q(y.slice(0, -1), m) && (u[y[y.length - 1]] = b.getBoundingClientRect());
         }
         return u.length = (O(this._config, m) ?? []).length, u;
       };
@@ -12562,7 +12644,7 @@ const Mt = class Mt extends So {
     for (const p of t.querySelectorAll("[data-path]")) {
       if (p.classList.contains("wclone")) continue;
       const m = JSON.parse(p.dataset.path);
-      m.length === r.length + 1 && I(m.slice(0, -1), r) && (d[m[m.length - 1]] = p.getBoundingClientRect());
+      m.length === r.length + 1 && q(m.slice(0, -1), r) && (d[m[m.length - 1]] = p.getBoundingClientRect());
     }
     const l = (O(this._config, r) ?? []).length;
     return d.length = l, this._gapPlus(e, r, d, a ? "column" : s.layout === "grid" && s.masonry ? "masonry" : s.layout ?? "column", () => t.getBoundingClientRect());
@@ -12576,18 +12658,18 @@ const Mt = class Mt extends So {
       const C = t.slice(0, -1), x = a[a.length - 1];
       if (typeof x != "number") {
         const T = C.slice(0, -1), D = String(C[C.length - 1]), A = D === "numbers" && (O(this._config, [...T, "selects"]) ?? []).length ? "selects" : D;
-        return I(a, [...T, A]) ? { list: C, i: (O(this._config, C) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
+        return q(a, [...T, A]) ? { list: C, i: (O(this._config, C) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
       }
-      if (!I(a.slice(0, -1), C)) return;
+      if (!q(a.slice(0, -1), C)) return;
       const z = this._parentLayout(a) === "row", B = z ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, L = z ? this._box(new DOMRect((B ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (B ? s.bottom : s.top) - 2, s.width, 4));
       return { list: C, i: B ? x + 1 : x, line: L, label: `${c(B ? "After" : "Before")} ${this._sbLabel(a)}` };
     }
     const n = o.classList.contains("warea"), r = n ? void 0 : O(this._config, a), d = r && ce(r), l = e.clientX > s.left + 16 && e.clientX < s.right - 16 && e.clientY > s.top + 16 && e.clientY < s.bottom - 16;
     if (n || d && l) {
       const C = n ? a : [...a, ...d.at], x = (O(this._config, C) ?? []).length;
-      return { list: C, i: x, into: this._box(s), label: `${c("Into")} ${n ? c($e[String(a[a.length - 1])]?.[0] ?? "") : r.name ?? K(r).title}` };
+      return { list: C, i: x, into: this._box(s), label: `${c("Into")} ${n ? c($e[String(a[a.length - 1])]?.[0] ?? "") : r.name ?? V(r).title}` };
     }
-    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", b = u === "row" || u === "grid", y = b ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, v = b ? this._box(new DOMRect((y ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (y ? s.bottom : s.top) - 2, s.width, 4)), w = r?.name ?? (r ? K(r).title : "");
+    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", b = u === "row" || u === "grid", y = b ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, v = b ? this._box(new DOMRect((y ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (y ? s.bottom : s.top) - 2, s.width, 4)), w = r?.name ?? (r ? V(r).title : "");
     return { list: p, i: y ? m + 1 : m, line: v, label: `${c(y ? "After" : "Before")} ${w}` };
   }
   /** Every card of a dashboard (also inside stacks, panels and areas), for importing one. */
@@ -12618,7 +12700,7 @@ const Mt = class Mt extends So {
   _importGroup(e, t) {
     this._dashList || ve(this.hass).then((a) => this._dashList = a).catch(() => this._dashList = []);
     const o = Array.isArray(this._impCards) ? this._impCards.filter((a) => {
-      const s = K(a.card);
+      const s = V(a.card);
       return t(s.title, s.sub, a.card.type, a.where);
     }) : [];
     return g`<select
@@ -12632,7 +12714,7 @@ const Mt = class Mt extends So {
         ${(this._dashList ?? []).map((a) => g`<option value=${a.url ?? ""} ?selected=${this._impDash === (a.url ?? "")}>${a.title}</option>`)}
       </select>
       ${this._impCards === "loading" ? g`<div class="hint">${c("Loading…")}</div>` : this._impCards === "error" ? g`<div class="hint">${c("The dashboard could not be loaded.")}</div>` : this._impCards && !o.length ? g`<div class="hint">${c("No cards")}</div>` : o.map(({ card: a, depth: s, where: n }) => {
-      const r = K(a);
+      const r = V(a);
       return g`<button class="pick" style=${s ? `margin-left:${Math.min(s, 4) * 14}px` : ""} @click=${() => e(structuredClone(a))}>
                   <ha-icon .icon=${r.icon}></ha-icon>
                   <span><b>${r.title}</b><small>${[n, r.sub].filter(Boolean).join(" · ")}</small></span>
@@ -12715,7 +12797,7 @@ const Mt = class Mt extends So {
         if (!h || typeof h != "object" || Array.isArray(h) || o.length && !h.type && n?.type) return void (this._yamlErr = !0);
         this._yamlShown = JSON.stringify(h), this._set(o.length ? this._with(o, h) : a ? { ...h, __sources: a } : h);
       }, 350);
-    }, p = e.card ? K(O(this._config, e.card)) : void 0, m = (h, u, b) => g`<button class=${t === h ? "on" : ""} ?disabled=${!b} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
+    }, p = e.card ? V(O(this._config, e.card)) : void 0, m = (h, u, b) => g`<button class=${t === h ? "on" : ""} ?disabled=${!b} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
     return g`<div class="pane-title">
         <ha-icon .icon=${"mdi:code-json"}></ha-icon><span>${c("YAML")}</span>
         <span class="grow"></span>
@@ -12770,7 +12852,7 @@ const Mt = class Mt extends So {
         <div class="hint">${c("Drag cards in the tree on the left to reorder them or move them to another area or panel.")}</div>
         ${this._paste(e)} ${this._addPicker(e)}`;
     }
-    const o = t, a = K(o), s = ce(o);
+    const o = t, a = V(o), s = ce(o);
     return g`<div class="pane-title">
         <ha-icon .icon=${a.icon}></ha-icon
         ><span class="pt-name"
@@ -12796,16 +12878,16 @@ const Mt = class Mt extends So {
           <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
         </button>
       </div>
-      ${Y(o) ? Uo(o) ? bo() : S : un(o)}
-      ${Y(o) ? g`<div class="popline">
-            <ha-icon .icon=${"mdi:link-variant"}></ha-icon><code>${Y(o).hash}</code>
+      ${J(o) ? Uo(o) ? bo() : S : un(o)}
+      ${J(o) ? g`<div class="popline">
+            <ha-icon .icon=${"mdi:link-variant"}></ha-icon><code>${J(o).hash}</code>
             <span class="grow"></span>
-            <button class="link" @click=${() => this._showPopup(Y(o).hash)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${c("Show in the preview")}</button>
+            <button class="link" @click=${() => this._showPopup(J(o).hash)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${c("Show in the preview")}</button>
           </div>` : S}
       ${this._placement(e, o)}
       ${s ? g`<div class="sub-add">
             ${this._paste([...e, ...s.at])}
-            ${this._picker && I(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : g`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
+            ${this._picker && q(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : g`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
           </div>` : S}
       ${customElements.get("hui-card-element-editor") ? g`${Go(
       // a fresh editor per card: one without a visual editor leaves HA's editor in YAML for the next
@@ -12836,7 +12918,7 @@ const Mt = class Mt extends So {
       this._addAt = void 0, this._insert(e, structuredClone(o.card), t), o.cut && Ne(void 0);
     }}
     >
-      <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${K(o.card).title}${o.card.name ? ` ${o.card.name}` : ""}
+      <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${V(o.card).title}${o.card.name ? ` ${o.card.name}` : ""}
     </button>` : S;
   }
   _setWire(e) {
@@ -12878,7 +12960,7 @@ const Mt = class Mt extends So {
       const { value: h, conflicts: u } = Xt(p, m, l), b = d.card && yt(h).find((y) => O(h, y.path)[Zt])?.path;
       b && delete O(h, b)[Zt];
       for (const y of u) {
-        const v = typeof y.type == "string" && y.type.startsWith("custom:") ? K(y).title : String(y.title ?? y.path ?? r ?? c("Overview"));
+        const v = typeof y.type == "string" && y.type.startsWith("custom:") ? V(y).title : String(y.title ?? y.path ?? r ?? c("Overview"));
         n.includes(v) || n.push(v);
       }
       s.set(r, { now: l, cfg: h, path: b, merged: !0 });
@@ -12890,7 +12972,7 @@ const Mt = class Mt extends So {
     for (const [r, d] of s) {
       await xt(r, d.now, d.cfg);
       const l = e.get(r).save;
-      if (await (l ? l(d.cfg) : qe(a, r, d.cfg)), r !== null && this._srcBase[r] !== void 0) {
+      if (await (l ? l(d.cfg) : Ie(a, r, d.cfg)), r !== null && this._srcBase[r] !== void 0) {
         this._srcBase[r] = JSON.stringify(d.cfg);
         const p = this._config.__sources?.[r];
         d.merged && p && this._attachSources({ [r]: Xt(e.get(r).next, p, d.cfg).value });
@@ -12924,7 +13006,7 @@ const Mt = class Mt extends So {
         let m, h = t.path;
         if (t.newView ? (m = structuredClone(p.next), m.views = [...m.views ?? [], { title: "Glass", path: "glass", type: "panel", cards: [n] }], h = ["views", m.views.length - 1, "cards", 0]) : m = Sa(p.next, t.path, n), a.set(t.url, { base: p.base, next: m, card: h }), !(d = await this._write(a, o, e))) return;
         const u = d.get(t.url), b = u.path ?? h, y = O(u.cfg, b), v = yt(u.cfg);
-        if (this._host = { ...t, full: u.cfg, base: JSON.stringify(u.cfg), path: b, card: JSON.stringify(y), newView: !1, hits: v, which: Math.max(0, v.findIndex((w) => I(w.path, b))) }, u.merged) {
+        if (this._host = { ...t, full: u.cfg, base: JSON.stringify(u.cfg), path: b, card: JSON.stringify(y), newView: !1, hits: v, which: Math.max(0, v.findIndex((w) => q(w.path, b))) }, u.merged) {
           const { __sources: w } = this._config, C = Xt(n, this._main(), y).value;
           this._config = w ? { ...C, __sources: w } : C, this._sent = this._main(), this._sel = [];
         }
@@ -12958,7 +13040,7 @@ const Mt = class Mt extends So {
     try {
       const o = await xe(this.hass, e.url), a = Xr(t, o), s = a === !1 ? ` ${c("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
       if (!confirm(`${c("Put back the version saved over at")} ${new Date(t.time).toLocaleString()}?${s} ${c("Changes not saved here are lost.")}`)) return;
-      a || await xt(e.url, o, t.config), await qe(this.hass, e.url, t.config), await Qr(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
+      a || await xt(e.url, o, t.config), await Ie(this.hass, e.url, t.config), await Qr(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
     } catch (o) {
       this._notice = { kind: "error", text: `${c("Saving failed:")} ${o?.message ?? o}` };
     }
@@ -13003,7 +13085,7 @@ const Mt = class Mt extends So {
             ${e.hits.map((o, a) => g`<option value=${a} ?selected=${a === e.which}>${o.label}</option>`)}
           </select>` : S}
       ${this.hass?.user?.is_admin ? g`<span class="demo-wrap">
-            <button class="quiet" title=${c("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => this._dashList?.some((o) => o.url === J.classic.url || o.url === J.rooms.url) ? this._demoPick = !this._demoPick : void this._addDemo("rooms")}>
+            <button class="quiet" title=${c("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() => this._dashList?.some((o) => o.url === X.classic.url || o.url === X.rooms.url) ? this._demoPick = !this._demoPick : void this._addDemo("rooms")}>
               <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${c("Demo dashboard")}</span>
             </button>
             ${this._demoPick ? g`<div class="demo-pick" @pointerdown=${(o) => o.stopPropagation()}>
@@ -13056,7 +13138,7 @@ const Mt = class Mt extends So {
     })();
     t && (this._hiddenDemo = { url: t, why: "also" });
     const o = this.hass;
-    await qr(o).catch(() => !1) ? (this._dashList = await ve(o).catch(() => this._dashList), this._hiddenDemo = { url: J.rooms.url, why: "added" }) : this._roomsOffer = await Ir(o).catch(() => !1), e.updated.length && (this._dashList = await ve(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((a) => {
+    await Ir(o).catch(() => !1) ? (this._dashList = await ve(o).catch(() => this._dashList), this._hiddenDemo = { url: X.rooms.url, why: "added" }) : this._roomsOffer = await qr(o).catch(() => !1), e.updated.length && (this._dashList = await ve(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((a) => {
       try {
         return localStorage.getItem(`glass-demo-skip:${a.url}`) !== ye(a.url)?.version;
       } catch {
@@ -13155,7 +13237,7 @@ const Mt = class Mt extends So {
             <button class="done" ?disabled=${this._busy} @click=${() => (this._roomsOffer = !1, void this._addDemo("rooms"))}>${c("Show it")}</button>
             <button class="quiet" @click=${() => this._roomsNotNow()}>${c("Not now")}</button>
           </div>` : S, n = this._hiddenDemo, r = n ? g`<div class="notice demo">
-          <ha-icon .icon=${n.url === J.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
+          <ha-icon .icon=${n.url === X.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
           <span
             >${n.why === "added" ? c("New: the demo home by room, added beside your demo.") : c("Also added: “{name}” – all the rooms together on one page.", { name: ze(n.url) })}<small
               >${c("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
@@ -13181,10 +13263,10 @@ const Mt = class Mt extends So {
   async _addDemo(e) {
     this._demoPick = !1, this._busy = !0;
     try {
-      const t = !this._dashList?.some((s) => s.url === J.classic.url || s.url === J.rooms.url), { url: o, also: a } = t ? await Wr(this.hass, e) : { url: await zt(this.hass, e), also: void 0 };
+      const t = !this._dashList?.some((s) => s.url === X.classic.url || s.url === X.rooms.url), { url: o, also: a } = t ? await Wr(this.hass, e) : { url: await zt(this.hass, e), also: void 0 };
       this._dashList = await ve(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(o), this._roomsOffer = !1, a && (this._hiddenDemo = { url: a.url, why: "also" }), this._notice = {
         kind: "ok",
-        text: c("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: J[e].title })
+        text: c("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: X[e].title })
       };
     } catch (t) {
       this._busy = !1, this._notice = { kind: "error", text: `${c("The demo dashboard could not be added:")} ${t?.message ?? t}` };
@@ -13361,7 +13443,7 @@ const Mt = class Mt extends So {
         </button>
         <label class="lang" title=${c("Language of the studio – the cards follow your HA profile")}>
           <ha-icon .icon=${"mdi:translate"}></ha-icon>
-          <select @change=${(t) => Ia(t.target.value)}>
+          <select @change=${(t) => qa(t.target.value)}>
             <option value="auto" ?selected=${Ct() === "auto"}>${c("As Home Assistant")}</option>
             ${Ma.map(([t, o]) => g`<option value=${t} ?selected=${Ct() === t}>${o}</option>`)}
           </select>
@@ -13526,7 +13608,7 @@ const Mt = class Mt extends So {
                 style="left:${this._toolsRight(this._hover, this._hoverPath) - 40}px;top:${this._toolsTop(this._hover)}px"
                 title=${c("Remove")}
                 @click=${() => {
-      const t = this._hoverPath, o = O(this._config, t), a = this._sbCardOf(t) ? this._sbLabel(t) : o.name ? String(o.name) : K(o).title;
+      const t = this._hoverPath, o = O(this._config, t), a = this._sbCardOf(t) ? this._sbLabel(t) : o.name ? String(o.name) : V(o).title;
       this._del = { path: t, x: this._toolsRight(this._hover, t) - 20, y: this._toolsTop(this._hover) + 36, label: a };
     }}
               >
