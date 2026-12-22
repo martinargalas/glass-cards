@@ -784,7 +784,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         min-width: 0;
       }
       /* a phone: the bar's drop-downs (a pop-up's filters) as its menu's choices – as tall, 5 px in from the bar
-         all round, 2 px apart, sharing its whole width */
+         all round, 6 px apart like the bar's buttons (the alarm's Home · Away · Night), sharing its whole width */
       :host([phone]) .bar.tabs {
         padding: 0 5px;
       }
@@ -802,7 +802,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) {
         padding: 0;
-        gap: 2px;
+        gap: 6px;
         overflow: visible;
         -webkit-mask-image: none;
         mask-image: none;
@@ -816,9 +816,6 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         --glass-tabs-drop-max: none;
       }
       /* …and the buttons beside a drop-down (a schedule's settings, +): as tall, the last one concentric with the bar's end */
-      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]):has(> .act) {
-        gap: 6px;
-      }
       :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act {
         height: calc(var(--h) - 10px);
         margin: 0;
