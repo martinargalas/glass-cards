@@ -4297,6 +4297,7 @@ export const screensaverSpec: EditorSpec = {
     date: c.layout === "glass" ? "none" : "panels", date_style: "long", date_size: (c.date ?? "panels") === "panels" && c.layout !== "glass" ? 6 : 14, date_gap: c.layout === "glass" && !c.panel ? 14 : 8, date_align: "center", shift: !!c.fullscreen,
     background: c.layout === "glass" ? "radial" : "color", background_angle: 160, image_dim: 20, dim: 0, panel_opacity: 100, panel_radius: 7, number_weight: "600", animate_number: "melt",
     music_delay: 30, clock: true, visualizer: true, follow_playing: true, animations: true,
+    number_tint: 55, transition: "fade", transition_time: 1.2, sensors_position: "bottom", sensors_direction: "auto", sensors_size: 3.5, sensors_gap: c.sensors_glass && c.sensors_glass !== "none" ? 60 : 140, sensors_on_player: false,
   }),
   adjust: (next, prev) => {
     const out = { ...next };
@@ -4327,6 +4328,7 @@ export const screensaverSpec: EditorSpec = {
     const panels = flip || !!c.panel;
     const bg = c.background ?? (glass ? "radial" : "color");
     const playerShown = player || !!c.music;
+    const sensors = !!c.sensors?.length;
     const glassDigits = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
     return [
       {
@@ -4465,8 +4467,51 @@ export const screensaverSpec: EditorSpec = {
                   { name: "follow_playing", label: "Move to the one playing", selector: { boolean: {} } },
                   { name: "clock", label: "Time and date", selector: { boolean: {} } },
                   { name: "visualizer", label: "Visualizer", helper: "A tap on the cover shows its colours moving to the music", selector: { boolean: {} } },
-                  ...(player ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "Once the music stops", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]),
+                  ...(player ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "After a pause this long; within 3 s when nothing is left to play", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]),
                 ),
+                ...(player
+                  ? []
+                  : [
+                      grid(
+                        {
+                          ...select("transition", [
+                            ["fade", "Fade – one into the other"],
+                            ["black", "Through black"],
+                            ["none", "None"],
+                          ]),
+                          label: "Clock and player change",
+                        },
+                        ...((c.transition ?? "fade") === "none" ? [] : [{ name: "transition_time", label: "Takes", selector: { number: { min: 0.2, max: 5, step: 0.1, mode: "box", unit_of_measurement: "s" } } }]),
+                      ),
+                    ]),
+              ]
+            : []),
+        ],
+      },
+      {
+        custom: "section",
+        key: "sensors",
+        title: "Sensors",
+        secondary: sensors ? `${c.sensors.length}` : "Optional",
+        schema: [
+          { custom: "hint", text: "Values shown with the clock – the temperature outside, the power, what the doors say." },
+          { custom: "list", list: "sensors" },
+          ...(sensors
+            ? [
+                { custom: "spot", name: "sensors_position", label: "Position on the screen", default: "bottom", compact: true, helper: player ? "" : "In the middle: right under the clock" },
+                grid(
+                  {
+                    ...select("sensors_direction", [
+                      ["auto", "Automatic by the place"],
+                      ["row", "Side by side"],
+                      ["column", "Under each other"],
+                    ]),
+                    label: "Direction",
+                  },
+                  ...(!player && c.music ? [{ name: "sensors_on_player", label: "Over the player too", selector: { boolean: {} } }] : []),
+                ),
+                { ...pct("sensors_size", "Size", 1, 12, "Of the screen's shorter side"), selector: { number: { min: 1, max: 12, step: 0.5, mode: "slider", unit_of_measurement: "%" } } },
+                pct("sensors_gap", "Gap", 0, 400, "Of their text's size"),
               ]
             : []),
         ],
@@ -4503,6 +4548,7 @@ export const screensaverSpec: EditorSpec = {
                 "Digits",
                 ...(glass ? [{ ...mat("number_glass", "Digits material", "Default (liquid glass)"), helper: "Liquid glass (WebGL): rods of glass bent into the digits; any other: plain digits" }] : []),
                 { ...COLOR_FIELD("number_color"), label: "Digits colour" },
+                ...(glass && glassDigits && c.number_color && c.number_color !== "none" ? [pct("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : []),
                 ...(glass
                   ? [
                       grid(
@@ -4518,6 +4564,14 @@ export const screensaverSpec: EditorSpec = {
           ...(player || date === "none" && (c.seconds ?? "none") !== "small"
             ? []
             : part("Date", ...(outside ? [mat("date_glass", "Date material", "None")] : []), { ...COLOR_FIELD("date_color"), label: "Date and small seconds colour" })),
+          ...(sensors
+            ? part(
+                "Sensors",
+                { ...mat("sensors_glass", "Pill material", "None (default)"), helper: "None: the text alone" },
+                ...(c.sensors_glass && c.sensors_glass !== "none" ? [{ ...COLOR_FIELD("sensors_color"), label: "Pill colour" }] : []),
+                { ...COLOR_FIELD("sensors_text_color"), label: "Text colour" },
+              )
+            : []),
           ...(playerShown
             ? part(
                 "Player",
@@ -4535,6 +4589,34 @@ export const screensaverSpec: EditorSpec = {
       { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
     ];
   },
+  lists: [
+    {
+      name: "sensors",
+      title: "Sensors",
+      label: (it) => it.name ?? it.text ?? shortId(it.entity) ?? "Sensor",
+      create: () => ({ entity: "" }),
+      defaults: { hide_unavailable: true, format: "state" },
+      item: () => [
+        { name: "entity", selector: { entity: {} } },
+        grid({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
+        grid(
+          select("format", [
+            ["state", "State (default)"],
+            ["number", "Number"],
+            ["power", "Power W/kW"],
+            ["energy", "Energy Wh/kWh"],
+            ["data_rate", "Speed kB/s, MB/s"],
+            ["duration", "Duration"],
+            ["none", "Icon only"],
+          ]),
+          { name: "text", selector: { text: {} } },
+        ),
+        grid({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
+        grid({ ...COLOR_FIELD("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        expandable("Visibility and rules", [YAML("visible"), YAML("rules")]),
+      ],
+    },
+  ],
 };
 
 export const lightSpec: EditorSpec = {

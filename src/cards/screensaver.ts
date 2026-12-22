@@ -17,6 +17,8 @@ import { hasAction, runAction } from "../core/actions";
 import { canMove } from "../core/motion";
 import { inEditor } from "../core/overlay";
 import { SCREENSAVER_PARTS } from "../core/card-parts";
+import { applyRules, conditionEntities, evalCondition, ruleEntities, type Condition, type Rule } from "../core/conditions";
+import { displayText, isUnavailable, type ValueOptions } from "../core/format";
 import { tr } from "../i18n";
 
 /**
@@ -32,8 +34,22 @@ import { tr } from "../i18n";
  *   appearance: sun              # when the night look (dark:) is used
  *   dark: { dim: 40 }            # at night: any of the settings again
  *   entity: media_player.kitchen # layout player – or, with `music`, shown over the clock while it plays
+ *   transition: fade             # clock ↔ player: fade, black – through black, none
+ *   sensors:                     # a few values beside the clock
+ *     - entity: sensor.outside_temperature
+ *       icon: mdi:thermometer
+ *   sensors_position: bottom     # top-left … bottom-right; middle – right under the clock
  */
 type Spot = "top-left" | "top" | "top-right" | "middle-left" | "middle" | "middle-right" | "bottom-left" | "bottom" | "bottom-right";
+
+interface SensorItem extends ValueOptions {
+  icon?: string;
+  color?: string;
+  hide_unavailable?: boolean;
+  hidden?: boolean;
+  visible?: Condition;
+  rules?: Rule[];
+}
 
 interface ScreensaverConfig extends BaseCardConfig {
   /** flip (default) – a flip clock; glass – digits in liquid glass; player – what plays, with its cover */
@@ -84,6 +100,8 @@ interface ScreensaverConfig extends BaseCardConfig {
   image_dim?: number;
   /** The digits' colour (glass digits: a tint) */
   number_color?: string;
+  /** How strongly the colour tints glass digits, % (default 55) */
+  number_tint?: number;
   /** Material of the glass clock's digits: liquid-gl (default) or dark-liquid-gl; any other – plain digits */
   number_glass?: Material;
   /** The glass digits' weight at rest, 100–900 (default 600) */
@@ -117,8 +135,30 @@ interface ScreensaverConfig extends BaseCardConfig {
   follow_playing?: boolean;
   /** Clocks: the player shows over them while music plays */
   music?: boolean;
-  /** Seconds after the music stops before the clock comes back (default 30) */
+  /** Seconds after a pause before the clock comes back (default 30); with nothing left to play, a player switched off or lost, at most 3 */
   music_delay?: number;
+  /** Between the clock and the player: fade (default) – one into the other; black – through black; none */
+  transition?: "fade" | "black" | "none";
+  /** How long the transition takes, seconds (default 1.2) */
+  transition_time?: number;
+  /** Values shown with the clock: `entity`, `name`, `icon` (none – no icon), `text`, `precision`, `unit`, `format`, `color`, `visible`, `rules` – as the status bar's chips */
+  sensors?: (SensorItem | string)[];
+  /** Where the sensors stand (default bottom); middle – right under the clock */
+  sensors_position?: Spot;
+  /** auto (default) – side by side, at the middle of a side under each other; row, column */
+  sensors_direction?: "auto" | "row" | "column";
+  /** The sensors' text, % of the screen's shorter side (default 3.5) */
+  sensors_size?: number;
+  /** Room between the sensors, % of their text's size (default 60, without a pill 140) */
+  sensors_gap?: number;
+  /** The sensors over the player too, while it covers the clock (default false) */
+  sensors_on_player?: boolean;
+  /** Material of the sensors' pills (default none – the text alone) */
+  sensors_glass?: Material;
+  /** The pills' colour, a tint of their material */
+  sensors_color?: string;
+  /** The sensors' text colour */
+  sensors_text_color?: string;
   /** The time and date in the player's corner (default true) */
   clock?: boolean;
   /** A tap on the cover shows its colours moving to the music (default true) */
@@ -138,6 +178,10 @@ interface ScreensaverConfig extends BaseCardConfig {
 const RATIO = 1.28;
 /** between the panels, in panel heights */
 const GAP = 0.026;
+const ALONG: Record<string, string> = { top: "flex-start", middle: "center", bottom: "flex-end", left: "flex-start", center: "center", right: "flex-end" };
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** the media player as it is shown over a clock (see keepFace there) */
+type FacePlayer = HTMLElement & { keepFace?: boolean; resting?: boolean; onFace?: () => void; updateComplete?: Promise<boolean> };
 /** the glass clock's digits without panels: their font size in clock heights (a digit is 0.7 em tall) */
 const BARE = 1.4;
 /** room for the small seconds and AM / PM beside the glass clock, in clock heights */
@@ -195,7 +239,8 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
   }
 
   protected watchedEntities(c: ScreensaverConfig) {
-    return [...(this._usesPlayer(c) ? this._players(c) : []), "sun.sun"];
+    const own = this._sensors(c).flatMap((s) => [s.entity, ...(s.entities ?? []), ...conditionEntities(s.visible, s.entity), ...ruleEntities(s.rules, s.entity)]);
+    return [...(this._usesPlayer(c) ? this._players(c) : []), ...own.filter((x): x is string => !!x), "sun.sun"];
   }
   private _players(c = this._config) {
     return [...new Set([c.entity, ...(c.entities ?? [])].filter((x): x is string => !!x))];
@@ -206,6 +251,7 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
 
   override setConfig(config: ScreensaverConfig) {
     super.setConfig(config);
+    this._dropPlayer();
     this._player = undefined;
     this._flips.clear();
     this._bgKey = "";
@@ -251,7 +297,8 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     document.removeEventListener("visibilitychange", this._onSeen);
     clearTimeout(this._timer);
     clearTimeout(this._calmT);
-    clearTimeout(this._musicT);
+    // off the page nothing is kept: shown again it starts with the clock and looks at the player anew
+    this._dropPlayer();
   }
   private _onResize = () => this._measure();
   private _onSeen = () => {
@@ -340,6 +387,9 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
 
   private _w = 0;
   private _h = 0;
+  /** the sensors' */
+  private _sw = 0;
+  private _sh = 0;
   private _fillH?: number;
   private _measure() {
     const stage = this.renderRoot?.querySelector<HTMLElement>(".stage");
@@ -349,7 +399,12 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
       if (h !== this._fillH) ((this._fillH = h), this.requestUpdate());
     }
     const [w, h] = [stage.clientWidth, stage.clientHeight];
-    if (w === this._w && h === this._h) return;
+    const s = stage.querySelector<HTMLElement>(".sensors");
+    const [sw, sh] = [s?.offsetWidth ?? 0, s?.offsetHeight ?? 0];
+    if (w === this._w && h === this._h && sw === this._sw && sh === this._sh) return;
+    if (sw !== this._sw || sh !== this._sh) this.partsGl.refresh();
+    this._sw = sw;
+    this._sh = sh;
     this._w = w;
     this._h = h;
     this.requestUpdate();
@@ -360,9 +415,17 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     const c = this._config;
     const flip = c.layout !== "glass";
     const panels = flip || !!c.panel;
-    const W = this._w;
-    const H = this._h;
-    const column = c.direction === "column" || (c.direction !== "row" && H > W * 1.05);
+    const column = c.direction === "column" || (c.direction !== "row" && this._h > this._w * 1.05);
+    // the sensors' place is left free: on both sides of a clock in the middle, so it stays there
+    const [cv] = this._spot(c.position ?? "middle");
+    const [sv, sh] = this._sensorsAt();
+    const has = this._sh > 0;
+    const edge = this._w * 0.025;
+    const rh = this._sh * 1.4 + edge;
+    const rw = this._sw + 2 * edge;
+    const under = has && sv === "clock" ? this._sh * 1.9 : 0;
+    const W = this._w - (has && sv === "middle" && cv === "middle" ? (/left|right/.test(c.position ?? "") ? rw : 2 * rw) : 0);
+    const H = this._h - under - (has && (sv === "top" || sv === "bottom") ? (cv === "middle" ? 2 * rh : rh) : 0);
     const n = groups.length;
     let gw = RATIO;
     let gap = GAP;
@@ -379,7 +442,17 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     const date = outside ? (this._dateSize() * 1.25 + clamp(c.date_gap, 0, 100, c.layout === "glass" && !c.panel ? 14 : 8)) / 100 : 0;
     const size = clamp(c.size, 10, 100, flip ? 100 : 80) / 100;
     const u = Math.max(8, Math.min((W * 0.95) / w, (H * 0.92) / (h + date)) * size);
-    return { column, panels, flip, u, gap: gap * u, side: /right/.test(c.position ?? "") ? side * u : 0 };
+    // at the same edge, with no room beside each other: the clock stands further in
+    const ch = this._spot(c.position ?? "middle")[1];
+    const pad = { top: 0, bottom: 0, left: 0, right: 0 };
+    if (has && sv === cv && sv !== "middle" && (sh === ch || w * u + this._sw + 4 * edge > this._w)) pad[sv as "top" | "bottom"] = rh;
+    if (has && sv === "middle" && cv === "middle" && sh === ch && ch !== "center") pad[sh as "left" | "right"] = rw;
+    return { column, panels, flip, u, pad, gap: gap * u, side: /right/.test(c.position ?? "") ? side * u : 0 };
+  }
+  /** "top-left" → top, left; "top" → top, center */
+  private _spot(at: string): [string, string] {
+    const [v, h] = at.split("-");
+    return [v, h ?? "center"];
   }
   private _dateAt() {
     const c = this._config;
@@ -579,28 +652,187 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
       for (const k of pass) if (c[k] !== undefined) cfg[k] = c[k];
       if (!cfg.entity && this._players().length) cfg.entity = this._players()[0];
       this._player = createCard(cfg, this._hass);
+      if (c.layout !== "player") {
+        const p = this._player as FacePlayer;
+        p.keepFace = true;
+        p.onFace = () => this.requestUpdate();
+      }
       // edge to edge: its corners are the stage's
       this._player.style.setProperty("--g-radius", "0px");
     }
     return this._player;
   }
-  /** clocks with `music`: the player shows while something plays, and a while after */
+  /** clocks with `music`: the player is on the page (`_on`) – on its way in or out too – and covers the clock (`_music`) */
+  private _on = false;
   private _music = false;
+  private _leaving = false;
   private _musicT = 0;
+  /** since when nothing plays */
+  private _quiet = 0;
+  /** what the players said when there turned out to be nothing to show: not tried again until it changes */
+  private _dud = "";
+  /** a transition begun later makes the ones before it void */
+  private _swapN = 0;
+
+  /** It plays, by what Home Assistant says – unless the song is long over and nothing was heard of it since (a player lost in the middle). */
+  private _plays(id: string) {
+    const st = this._hass?.states[id];
+    if (!st || !PLAYING.has(st.state)) return false;
+    const a = st.attributes;
+    const from = Date.parse(a.media_position_updated_at ?? "");
+    const left = Number(a.media_duration) - Number(a.media_position);
+    if (!(Number(a.media_duration) > 0) || !Number.isFinite(left) || !Number.isFinite(from)) return true;
+    return Date.now() < Math.max(from + left * 1000, Date.parse(st.last_updated)) + 120000;
+  }
+  private _told() {
+    return this._players().map((id) => {
+      const st = this._hass?.states[id];
+      return [st?.state, st?.last_changed, st?.attributes.media_title, st?.attributes.media_artist, st?.attributes.media_channel].join();
+    }).join("|");
+  }
   private _followMusic() {
     const c = this._config;
     if (c.layout === "player" || !c.music) {
-      this._music = false;
+      if (this._on) this._dropPlayer();
       return;
     }
-    const plays = this._players().some((id) => PLAYING.has(this._hass?.states[id]?.state ?? ""));
+    clearTimeout(this._musicT);
+    const player = this._player as FacePlayer | undefined;
+    const rest = this._on && player?.resting === true;
+    const plays = !rest && this._players().some((id) => this._plays(id));
     if (plays) {
-      clearTimeout(this._musicT);
-      this._musicT = 0;
-      this._music = true;
-    } else if (this._music && !this._musicT) {
-      this._musicT = window.setTimeout(() => ((this._musicT = 0), (this._music = false), this.requestUpdate()), clamp(c.music_delay, 0, 3600, 30) * 1000);
+      this._quiet = 0;
+      if ((!this._on || this._leaving) && this._dud !== this._told()) this._enter();
+      return;
     }
+    if (!this._on || this._leaving) return;
+    this._quiet ||= Date.now();
+    // a pause may go on; with nothing to play there is nothing to wait for (a moment: some say so between two songs)
+    const paused = !rest && this._players().some((id) => this._hass?.states[id]?.state === "paused");
+    const wait = clamp(c.music_delay, 0, 3600, 30);
+    const left = this._quiet + (paused ? wait : Math.min(wait, 3)) * 1000 - Date.now();
+    if (left <= 0) this._leave();
+    else this._musicT = window.setTimeout(() => this.requestUpdate(), left + 20);
+  }
+  private _dropPlayer() {
+    clearTimeout(this._musicT);
+    this._swapN++;
+    this._on = this._music = this._leaving = false;
+    this._quiet = 0;
+    this._dud = "";
+  }
+
+  /** The player comes over the clock: drawn unseen first, its cover loaded – never an empty one. */
+  private async _enter() {
+    const n = ++this._swapN;
+    this._on = true;
+    this._leaving = false;
+    this.requestUpdate();
+    await new Promise((r) => setTimeout(r));
+    await this.updateComplete;
+    const p = this._player as FacePlayer | undefined;
+    await Promise.race([p?.updateComplete, pause(1500)]);
+    if (n !== this._swapN) return;
+    if (p?.resting !== false) {
+      this._dud = this._told();
+      this._on = this._music = false;
+      this.requestUpdate();
+      return;
+    }
+    const covers = [...(p.shadowRoot?.querySelectorAll("img") ?? [])].map((i) => i.decode().catch(() => undefined));
+    await Promise.race([Promise.all(covers), pause(1500)]);
+    if (n !== this._swapN || !(await this._swap(true, n))) return;
+    this._music = true;
+    this.requestUpdate();
+  }
+  private async _leave() {
+    const n = ++this._swapN;
+    this._leaving = true;
+    this._music = false;
+    this._dud = this._told();
+    this.requestUpdate();
+    await new Promise((r) => setTimeout(r));
+    await this.updateComplete;
+    if (n !== this._swapN || !(await this._swap(false, n))) return;
+    this._on = this._leaving = false;
+    this._quiet = 0;
+    this.requestUpdate();
+  }
+  /** One into the other as `transition` says; false when another one began meanwhile. */
+  private async _swap(show: boolean, n: number) {
+    const el = this.renderRoot.querySelector<HTMLElement>(".player.over-clock");
+    const veil = this.renderRoot.querySelector<HTMLElement>(".veil");
+    if (!el || !veil) return n === this._swapN;
+    const kind = document.hidden || this._config.animations === false ? "none" : (this._config.transition ?? "fade");
+    const ms = clamp(this._config.transition_time, 0.1, 10, 1.2) * 1000;
+    const to = async (x: HTMLElement, v: number, t: number) => {
+      const from = getComputedStyle(x).opacity;
+      x.getAnimations().forEach((a) => a.cancel());
+      x.style.opacity = String(v);
+      if (Number(from) === v) return;
+      await Promise.race([x.animate({ opacity: [from, String(v)] }, { duration: t, easing: "ease-in-out" }).finished.catch(() => undefined), pause(t + 200)]);
+    };
+    if (kind === "black") {
+      await to(veil, 1, ms / 2);
+      if (n !== this._swapN) return false;
+      el.style.opacity = show ? "1" : "0";
+      await to(veil, 0, ms / 2);
+    } else {
+      veil.style.opacity = "0";
+      if (kind === "none") el.style.opacity = show ? "1" : "0";
+      else await to(el, show ? 1 : 0, ms);
+    }
+    return n === this._swapN;
+  }
+
+  /* ── the sensors ─────────────────────────────────────────────────────── */
+
+  private _sensors(c = this._config): SensorItem[] {
+    return (c.sensors ?? []).map((s) => (typeof s === "string" ? { entity: s } : s)).filter((s) => s && (s.entity || s.entities?.length || s.text));
+  }
+  /** their place: clock – right under it (a player alone has none: at the bottom) */
+  private _sensorsAt(): [string, string] {
+    const at = this._config.sensors_position ?? "bottom";
+    if (at === "middle") return this._config.layout === "player" ? ["bottom", "center"] : ["clock", "center"];
+    return this._spot(at);
+  }
+  private _sensorsEl() {
+    const c = this._config;
+    const hass = this._hass!;
+    const mat = c.sensors_glass && c.sensors_glass !== "none" ? act({ cls: `mat mat-${c.sensors_glass}`, style: matTint(c.sensors_color) }, c, "sensors") : undefined;
+    const items = this._sensors().map((s) => {
+      if (!evalCondition(s.visible, hass, s.entity)) return nothing;
+      const x = applyRules(s, s.rules, hass, s.entity);
+      const st = x.entity ? hass.states[x.entity] : undefined;
+      if (x.hidden || ((x.hide_unavailable ?? true) && x.entity && !x.entities && isUnavailable(st))) return nothing;
+      const { text } = displayText(hass, x);
+      const col = cssColor(x.color);
+      const own = x.icon ?? (st?.attributes.icon as string | undefined);
+      const icon =
+        own === "none"
+          ? nothing
+          : own
+            ? html`<ha-icon .icon=${own} style=${col ? `color:${col}` : ""}></ha-icon>`
+            : st
+              ? html`<ha-state-icon .hass=${hass} .stateObj=${st} style=${col ? `color:${col}` : ""}></ha-state-icon>`
+              : nothing;
+      return html`<span class="sensor ${mat?.cls ?? ""}" style=${mat?.style ?? ""}>${icon}${x.name ? html`<span class="sname">${x.name}</span>` : nothing}${text ? html`<span class="sval">${text}</span>` : nothing}</span>`;
+    });
+    if (items.every((i) => i === nothing)) return nothing;
+    const [v, h] = this._sensorsAt();
+    const column = c.sensors_direction === "column" || (c.sensors_direction !== "row" && v === "middle");
+    const fs = Math.max(9, (clamp(c.sensors_size, 1, 20, 3.5) / 100) * Math.min(this._w, this._h));
+    const tc = cssColor(c.sensors_text_color);
+    const style = `font-size:${fs.toFixed(1)}px;gap:${(clamp(c.sensors_gap, 0, 400, mat ? 60 : 140) / 100).toFixed(2)}em${column ? "" : `;max-width:${(this._w * 0.95).toFixed(0)}px`}${tc ? `;--sens:${tc}` : ""}`;
+    const el = html`<div class="sensors ${column ? "column" : ""} ${h}" style=${style}>${items}</div>`;
+    if (v === "clock") return el;
+    const move = this._shift();
+    return html`<div class="sholder" style="align-items:${ALONG[v]};justify-content:${ALONG[h]}${move ? `;transform:${move}` : ""}">${el}</div>`;
+  }
+  /** against burn-in: a few px every minute, a round of 35 minutes */
+  private _shift() {
+    const d = new Date();
+    return (this._config.shift ?? this._full) ? `translate(${(((d.getMinutes() % 7) - 3) * 0.005 * this._w).toFixed(1)}px, ${(((d.getMinutes() % 5) - 2) * 0.007 * this._h).toFixed(1)}px)` : "";
   }
 
   /* ── drawing ─────────────────────────────────────────────────────────── */
@@ -702,7 +934,7 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
   private _glassDigits(text: string, extra: unknown = nothing) {
     const c = this._config;
     const gl = this._numGl;
-    const m = gl ? liqPart(c.number_glass, c.number_color) : { cls: "plain", style: "" };
+    const m = gl ? { ...liqPart(c.number_glass ?? "liquid-gl"), style: matTint(c.number_color, clamp(c.number_tint, 5, 100, 55)) } : { cls: "plain", style: "" };
     const col = cssColor(c.number_color);
     return html`<span class="digits" style=${!gl && col ? `color:${col}` : ""}
       >${[...text].map((ch) => html`<span class="gd ${m.cls}" style=${m.style} data-ch=${ch}>${gl ? nothing : ch}</span>`)}${extra}</span
@@ -749,11 +981,9 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
       this._dateAt() === "above" || this._dateAt() === "below"
         ? html`<div class="dline ${c.date_align ?? "center"}"><span class="date ${dm ? `pill ${dm.cls}` : ""}" style=${dm?.style ?? ""}>${this._date()}</span></div>`
         : nothing;
-    const [v, hz] = (c.position ?? "middle").split("-");
-    const at = { top: "flex-start", middle: "center", bottom: "flex-end", left: "flex-start", right: "flex-end" } as Record<string, string>;
-    const d = new Date();
-    // a few px every minute, a round of 35 minutes
-    const shift = c.shift ?? this._full ? `translate(${(((d.getMinutes() % 7) - 3) * 0.005 * this._w).toFixed(1)}px, ${(((d.getMinutes() % 5) - 2) * 0.007 * this._h).toFixed(1)}px)` : "";
+    const [v, hz] = this._spot(c.position ?? "middle");
+    const shift = this._shift();
+    const pads = Object.entries(f.pad).filter(([, x]) => x).map(([k, x]) => `;padding-${k}:${x.toFixed(1)}px`).join("");
     const col = cssColor(c.number_color);
     const dc = cssColor(c.date_color);
     const vars = [
@@ -768,11 +998,11 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
       dc ? `--date:${dc}` : "",
       shift ? `transform:${shift}` : "",
     ];
-    return html`<div class="holder" style="align-items:${at[v] ?? "center"};justify-content:${at[hz] ?? "center"}">
+    return html`<div class="holder" style="align-items:${ALONG[v] ?? "center"};justify-content:${ALONG[hz] ?? "center"}${pads}">
       <div class="clock ${f.flip ? "flip" : "glass"} ${f.column ? "column" : ""}" style=${vars.filter(Boolean).join(";")} @transitionend=${this._settled} role="img" aria-label="${groups.map((g) => g.text).join(":")} ${ap}">
         ${this._dateAt() === "above" ? date : nothing}
         ${keyed(`${f.panels}${f.column}`, html`<div class="row">${body}</div>`)}
-        ${this._dateAt() === "below" ? date : nothing}
+        ${this._dateAt() === "below" ? date : nothing} ${this._sensorsAt()[0] === "clock" ? this._sensorsEl() : nothing}
       </div>
     </div>`;
   }
@@ -787,7 +1017,8 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     const c = this._config;
     if (!c || !this._hass) return nothing;
     const only = c.layout === "player";
-    const player = only || this._music;
+    const player = only || this._on;
+    const sens = this._w && this._sensors().length && (only || this._sensorsAt()[0] !== "clock") ? this._sensorsEl() : nothing;
     const fill = c.fill_height !== false;
     const height = this._full ? "" : fill ? `height:${this._fillH ?? 320}px;min-height:0` : `min-height:${clamp(c.height, 80, 4000, 260)}px`;
     const cm = act({ cls: `mat mat-${c.close_glass ?? "dark"}`, style: matTint(c.close_color) }, c, "close");
@@ -795,7 +1026,8 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     const none = only && !this._players().length;
     return html`<div class="stage ${this._awake ? "awake" : ""}" style="${height};${this._bgStyle()}" @pointermove=${this._wake} @pointerdown=${this._wake} @click=${this._tap}>
       ${this._under.canvas} ${only || !this._w ? nothing : this._clock()}
-      ${none ? html`<div class="pick">${tr("Pick a media player")}</div>` : player ? html`<div class="player ${only ? "" : "over-clock"}" data-fill>${this._playerEl()}</div>` : nothing}
+      ${none ? html`<div class="pick">${tr("Pick a media player")}</div>` : player ? html`<div class="player ${only ? "" : `over-clock ${this._music ? "shown" : ""}`}" data-fill>${this._playerEl()}</div>${only ? nothing : html`<div class="veil"></div>`}` : nothing}
+      ${sens === nothing ? nothing : html`<div class="sensors-at ${only || c.sensors_on_player ? "over" : ""}">${sens}</div>`}
       ${dim ? html`<div class="dim" style="opacity:${dim}"></div>` : nothing}
       ${this._canFull
         ? html`<button class="full-btn ${cm.cls}" style=${cm.style} aria-label=${this._full ? tr("Close") : tr("Fullscreen")} @click=${() => this._setClosed(!this._closed)}>
@@ -812,6 +1044,12 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     this._place(stage);
     if (!this._w) this._measure();
     this._ro.observe(stage);
+    const sens = stage.querySelector<HTMLElement>(".sensors");
+    if (sens !== this._sensEl) {
+      if (this._sensEl) this._ro.unobserve(this._sensEl);
+      if ((this._sensEl = sens)) this._ro.observe(sens);
+      this._measure();
+    }
     this._player?.refill?.();
     const c = this._config;
     if (c.layout === "player") return;
@@ -830,6 +1068,7 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     stage.querySelectorAll<HTMLElement>(".turn").forEach((x) => this._turn(x));
     this._glass(stage);
   }
+  private _sensEl: HTMLElement | null = null;
   private static _font = false;
 
   /** The glass digits: laid out, their shapes set (or sent on their way to the next), the glass painted. */
@@ -1189,12 +1428,87 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
         z-index: 5;
       }
       .player.over-clock {
-        animation: come 1.2s ease both;
+        opacity: 0;
       }
-      @keyframes come {
-        from {
-          opacity: 0;
-        }
+      .player.over-clock:not(.shown) {
+        pointer-events: none;
+      }
+      .veil {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* ---- sensors ---- */
+      .sensors-at {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .sensors-at.over {
+        z-index: 6;
+      }
+      .sholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        padding: 2.5%;
+        transition: transform 3s ease-in-out;
+      }
+      .sensors {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        row-gap: 0.5em;
+        width: max-content;
+        color: var(--sens, var(--g-text));
+      }
+      .sensors.left {
+        justify-content: flex-start;
+      }
+      .sensors.right {
+        justify-content: flex-end;
+      }
+      .sensors.column {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      .sensors.column.left {
+        align-items: flex-start;
+      }
+      .sensors.column.right {
+        align-items: flex-end;
+      }
+      .clock .sensors {
+        align-self: center;
+        margin: 0.9em -100vw 0;
+      }
+      .sensor {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.4em;
+        line-height: 1.25;
+        white-space: nowrap;
+        font-weight: var(--gt-sensor-weight, 500);
+        font-variant-numeric: tabular-nums;
+      }
+      .sensor.mat {
+        padding: 0.42em 0.85em;
+        border-radius: 99em;
+        color: var(--sens, var(--g-text));
+      }
+      .sensor :is(ha-icon, ha-state-icon) {
+        --mdc-icon-size: 1.25em;
+        display: flex;
+      }
+      .sname {
+        opacity: 0.7;
       }
       .dim {
         position: absolute;
@@ -1239,7 +1553,7 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
 }
 
 /** panels or the date in a WebGL material: their glass follows the background too */
-const glassParts = (c: ScreensaverConfig) => [c.panel_glass, c.date_glass, c.close_glass].some((m) => /liquid-gl$/.test(m ?? ""));
+const glassParts = (c: ScreensaverConfig) => [c.panel_glass, c.date_glass, c.close_glass, c.sensors_glass].some((m) => /liquid-gl$/.test(m ?? ""));
 
 registerCard("glass-screensaver", GlassScreensaver, {
   name: "Glass – screensaver",

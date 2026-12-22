@@ -1,7 +1,7 @@
 import type { SidebarGesture } from "../core/card-sidebar";
 import { act } from "../core/materials";
 import { tr } from "../i18n";
-import { css, html, nothing } from "lit";
+import { css, html, noChange, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -3409,6 +3409,15 @@ class GlassMedia extends GlassElement<MediaConfig> {
     </div>`;
   }
 
+  /**
+   * Set by the screensaver, which shows this over its clock: with nothing to show the last song stays
+   * as it was drawn (never the big clock of a resting player) and `resting` says so.
+   */
+  keepFace = false;
+  resting?: boolean;
+  onFace?: () => void;
+  private _faced = false;
+
   /** layout: screen – the whole screen: the cover big over itself blurred, the song, the time. */
   private _screen(st: HassEntity | undefined) {
     const c = this._config;
@@ -3421,6 +3430,14 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const title = a.media_title ?? a.media_series_title ?? "";
     const artist = a.media_artist ?? a.media_album_artist ?? a.app_name ?? a.source ?? "";
     const album = a.media_album_name && a.media_album_name !== title ? a.media_album_name : "";
+    if (this.keepFace) {
+      // "playing" with no song told (a soundbar on its TV input, a player lost in an error): nothing to show either
+      const was = this.resting;
+      this.resting = idle || !(title || a.media_artist || a.media_album_artist || a.media_channel);
+      if (was !== this.resting) queueMicrotask(() => this.onFace?.());
+      if (this.resting) return this._faced ? noChange : nothing;
+      this._faced = true;
+    }
     const now = new Date();
     const lang = language(this._hass);
     const time = now.toLocaleTimeString(lang, { hour: "numeric", minute: "2-digit", hour12: hour12(this._hass) });

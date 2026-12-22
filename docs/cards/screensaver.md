@@ -4,7 +4,7 @@
 
 A clock across the whole screen of a wall tablet – a flip clock or digits in liquid glass – or what plays, with its cover. It works as an ordinary card on a dashboard too.
 
-![Digits in liquid glass over a picture](../images/screensaver/glass.webp)
+![Digits in lightly tinted liquid glass over a picture](../images/screensaver/glass.webp)
 
 ## Uses
 
@@ -36,7 +36,9 @@ Two panels (three with `seconds: panel`); a number turns over when it changes. !
 
 ### Liquid glass clock
 
-Digits bent from rods of glass, as on the [Thermostat](thermostat.md) dial: they bend the background behind them, and a changing digit melts into the next. `panel: true` puts panels behind them. ![](../images/screensaver/glass-panel.webp)
+Digits bent from rods of glass, as on the [Thermostat](thermostat.md) dial: they bend the background behind them, and a changing digit melts into the next. Clear by default: ![](../images/screensaver/glass-clear.webp)
+
+`number_color` tints them, `number_tint` says how strongly – the picture at the top of this page is a light tint. `panel: true` puts panels behind them. ![](../images/screensaver/glass-panel.webp)
 
 ```yaml
 type: custom:glass-screensaver
@@ -44,6 +46,8 @@ layout: glass
 date: below
 number_weight: 500    # at rest
 morph_weight: 800     # half-way through a change
+number_color: "#5fb3a6"
+number_tint: 22       # a light tint
 ```
 
 ### Media player
@@ -96,16 +100,41 @@ dark:
 
 ### The player over the clock
 
-With `music: true` a clock gives way to the player while `entity` (or one of `entities`) plays, and comes back `music_delay` seconds after it stops.
+With `music: true` a clock gives way to the player while `entity` (or one of `entities`) plays, and comes back `music_delay` seconds after a pause. With nothing left to play – the queue at its end, a speaker switched off, lost, or "playing" with no song – the clock is back within three seconds, and the last song stays on the screen until then.
+
+`transition` is how one takes the other's place: `fade` (default), `black` – through black, or `none`; `transition_time` is its length in seconds.
 
 ```yaml
 type: custom:glass-screensaver
 layout: flip
 music: true
 music_delay: 30
+transition: fade
+transition_time: 1.2
 entities:
   - media_player.living_room_speaker
   - media_player.kitchen_speaker
+```
+
+### Sensors
+
+A few values with the clock – the temperature outside, the power, a door left open. ![](../images/screensaver/sensors.webp)
+
+`sensors_position` is one of nine places; `middle` puts them right under the clock, which makes room for them. They are plain text, or each in a pill of its own material (`sensors_glass`). Each sensor takes a name, an icon, a colour and a format; `visible` and `rules` work as on the [Status bar](status-bar.md), so one can show only when it matters. While the player covers the clock they are hidden, unless `sensors_on_player: true`.
+
+```yaml
+type: custom:glass-screensaver
+layout: glass
+sensors_position: bottom
+sensors_glass: liquid-gl
+sensors:
+  - entity: sensor.outside_temperature
+    name: Outside
+    icon: mdi:thermometer
+  - entity: sensor.house_consumption
+    format: power
+  - entity: binary_sensor.front_door
+    visible: { state: "on" }    # only while it is open
 ```
 
 ### Burn-in
@@ -161,7 +190,15 @@ Other kiosk apps that open a web page as the screensaver take the view's address
 | `entities` | string[] | More players: the one playing shows |
 | `follow_playing` | boolean | Move to the player that plays (default true) |
 | `music` | boolean | Clocks: the player shows over them while music plays |
-| `music_delay` | number | Seconds after the music stops before the clock comes back (default 30) |
+| `music_delay` | number | Seconds after a pause before the clock comes back (default 30); with nothing left to play, a player switched off or lost, at most 3 |
+| `transition` | "fade" \| "black" \| "none" | Between the clock and the player: fade (default) – one into the other; black – through black; none |
+| `transition_time` | number | How long the transition takes, seconds (default 1.2) |
+| `sensors` | (SensorItem \| string)[] | Values shown with the clock: `entity`, `name`, `icon` (none – no icon), `text`, `precision`, `unit`, `format`, `color`, `visible`, `rules` – as the status bar's chips |
+| `sensors_position` | Spot | Where the sensors stand (default bottom); middle – right under the clock |
+| `sensors_direction` | "auto" \| "row" \| "column" | auto (default) – side by side, at the middle of a side under each other; row, column |
+| `sensors_size` | number | The sensors' text, % of the screen's shorter side (default 3.5) |
+| `sensors_gap` | number | Room between the sensors, % of their text's size (default 60, without a pill 140) |
+| `sensors_on_player` | boolean | The sensors over the player too, while it covers the clock (default false) |
 | `clock` | boolean | The time and date in the player's corner (default true) |
 | `visualizer` | boolean | A tap on the cover shows its colours moving to the music (default true) |
 | `tap_action` | action | What a tap on the clock does (default: only shows the button) |
@@ -175,6 +212,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `fill_height` | boolean | As tall as the room down to the dock or the screen's bottom (default true) – off: `height` |
 | `background_color` | string | The background's colour, a gradient's first (radial: in the middle) |
 | `number_color` | string | The digits' colour (glass digits: a tint) |
+| `number_tint` | number | How strongly the colour tints glass digits, % (default 55) |
 | `number_glass` | material | Material of the glass clock's digits: liquid-gl (default) or dark-liquid-gl; any other – plain digits |
 | `panel_glass` | material | The panels' material; none picked: their plain colour |
 | `panel_color` | string | The panels' colour |
@@ -182,6 +220,9 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `date_color` | string | The date's and the small seconds' colour |
 | `close_glass` | material | Material of the round button that closes fullscreen |
 | `close_color` | string | Colour of the close (a tint of its material). |
+| `sensors_glass` | material | Material of the sensors' pills (default none – the text alone) |
+| `sensors_color` | string | The pills' colour, a tint of their material |
+| `sensors_text_color` | string | The sensors' text colour |
 | `controls_glass` | material | Material of the player's buttons and bars |
 | `controls_color` | string | Colour of the controls (a tint of its material). |
 | `accent_color` | string | Colour of the player's bars |

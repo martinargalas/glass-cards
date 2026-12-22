@@ -247,6 +247,9 @@ export const DATE_HEADER_PARTS: PartDef[] = [
 
 export const SCREENSAVER_PARTS: PartDef[] = [
   { ...text("date", ".date, .side", "Date", "Date"), size: false },
+  { ...text("sensor", ".sval", "Sensor value", "Sensors"), size: false },
+  { ...text("sensor_name", ".sname", "Sensor name", "Sensors"), size: false },
+  icon("sensor", ".sensor ha-icon, .sensor ha-state-icon", "Sensor icons", "Sensors"),
   icon("close", ".full-btn ha-icon", "Close icon", "Close button"),
 ];
 
