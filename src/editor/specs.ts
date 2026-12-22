@@ -3972,7 +3972,7 @@ export const mediaSpec: EditorSpec = {
               key: "controls",
               title: "Controls",
               schema: [
-                ...(tile ? [] : [{ name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } }]),
+                { name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } },
                 ...(tile
                   ? []
                   : [
@@ -3985,9 +3985,32 @@ export const mediaSpec: EditorSpec = {
                         helper: "Where the players to pick and the speakers to group show",
                       },
                     ]),
-                ...(tile || c.speaker_panel === "menu" || c.layout === "screen"
+                ...(c.speaker_panel === "menu" || screen
                   ? []
                   : [
+                      {
+                        ...select("sidebar_tab", [
+                          ["", "Automatic"],
+                          ...((c.sidebar_player ?? tile) || (!tile && show === "all" && c.sidebar_tabs !== false) ? ([["player", "Player"]] as [string, string][]) : []),
+                          ["play", "Speakers"],
+                          ...(c.speakers === false ? [] : ([["group", "Play together"]] as [string, string][])),
+                          // (in another card's sidebar the library is a tab by default)
+                          ...((c.sidebar_library ?? (c.show === "player" || (!tile && show === "all" && c.library !== false && c.sidebar_tabs !== false))) ? ([["library", "Library"]] as [string, string][]) : []),
+                        ]),
+                        label: "Sidebar opens on",
+                        helper: "The tab shown first. Automatic: Player where there is one, Library after a tap on the player, else Speakers",
+                      },
+                      // the tile always has it: its pill can't skip or seek
+                      ...(tile
+                        ? []
+                        : [
+                            {
+                              name: "sidebar_player",
+                              label: "Player in the sidebar",
+                              helper: "A tab with the whole player: the cover, seeking, previous and next, the volume",
+                              selector: { boolean: {} },
+                            },
+                          ]),
                       {
                         name: "sidebar_library",
                         label: "Library in the sidebar",
@@ -3995,7 +4018,7 @@ export const mediaSpec: EditorSpec = {
                         selector: { boolean: {} },
                       },
                       // the player or the library alone: no tabs by themselves
-                      ...(c.show === "player" || c.show === "library"
+                      ...(tile || c.show === "player" || c.show === "library"
                         ? []
                         : [
                             {
@@ -4161,7 +4184,7 @@ export const mediaSpec: EditorSpec = {
                       )
                     : []),
                 ]),
-            ...(c.speaker_panel === "menu" || c.layout === "tile"
+            ...(c.speaker_panel === "menu"
               ? []
               : part(
                   "Speaker tiles",
@@ -4173,7 +4196,7 @@ export const mediaSpec: EditorSpec = {
           ),
         ],
       },
-      ...(hasPlayer && c.layout !== "tile" && c.speaker_panel !== "menu"
+      ...(hasPlayer && c.speaker_panel !== "menu"
         ? [
             {
               custom: "section",

@@ -53,7 +53,7 @@ By default (`show: all`) the library lies over the player. While nothing plays i
 
 ### Tile
 
-`layout: tile` – one pill with the cover, what plays and play / pause. The pill is the volume: drag along it.
+`layout: tile` – one pill with the cover, what plays and play / pause. The pill is the volume: drag along it. A tap on the cover opens the [sidebar](#the-sidebar) on the whole player – seeking, previous and next, shuffle and repeat.
 
 ![The player as a pill](../images/media/tile.webp)
 
@@ -193,13 +193,22 @@ A tablet that lives in one room can stay with that room's speaker instead: with 
 
 ### The sidebar
 
-A tap on the player's name – or the speakers button – opens the card's sidebar: **Speakers** to pick the shown player, **Play together** to group speakers, **Library** for the shown player's library.
+A tap on the player's name – or the speakers button – opens the card's sidebar: **Speakers** to pick the shown player, **Play together** to group speakers, **Library** for the shown player's library. The tile's sidebar starts with one more, **Player**: the whole player with everything its pill has no room for (`sidebar_player: true` adds it to any card). In a sidebar the volume is filled in the dashboard's accent colour.
+
+`sidebar_tab` picks the tab the sidebar opens on:
+
+```yaml
+type: custom:glass-media
+entity: media_player.living_room
+layout: tile
+sidebar_tab: player         # player | play (Speakers) | group (Play together) | library
+```
 
 | Speakers | Play together | Library |
 | --- | --- | --- |
 | ![The players to pick from](../images/media/players.webp) | ![Speakers to group](../images/media/speakers.webp) | ![The library in the sidebar](../images/media/sidebar-library.webp) |
 
-A tap on a speaker under **Speakers** shows it and closes the sidebar; under **Play together** each speaker has its tick and volume. **Library** is on by default with `show: player`; `sidebar_library: true` adds it to any card, `false` leaves it out – with it, a tap anywhere on the player opens the sidebar on the library. `speaker_panel: menu` shows the lists over the card instead.
+A tap on a speaker under **Speakers** shows it and closes the sidebar (with a **Player** tab: shows it there); under **Play together** each speaker has its tick and volume. **Library** is on by default with `show: player`; `sidebar_library: true` adds it to any card, `false` leaves it out – with it, a tap anywhere on the player opens the sidebar on the library. `speaker_panel: menu` shows the lists over the card instead.
 
 Give each speaker its photo with `speaker_images`. A photo without a background (a PNG or WebP with transparency) stands on its tile best; shoot them all from the same angle – the front, slightly from above – so they look alike. Without a photo the speaker shows its icon.
 
@@ -351,6 +360,8 @@ To sign the integration in, follow [ytmusicapi's browser setup](https://ytmusica
 | `speaker_panel` | "sidebar" \| "menu" | where the players to pick from (a tap on the player's name) and the speakers to group show: the card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a list over the card (menu) |
 | `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) |
 | `sidebar_tabs` | boolean | opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play together and Library as its tabs (default: on, off with `show: player`) |
+| `sidebar_player` | boolean | the sidebar's Player tab: the whole player – cover, seeking, previous / next, volume (default: on with `layout: tile`) |
+| `sidebar_tab` | "player" \| "play" \| "group" \| "library" | the tab the sidebar opens on (default: Player where there is one, Library after a tap on the player, else Speakers) – also with `sidebar_tabs` |
 | `speaker_images` | { entity: string; image?: string; name?: string }[] | each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) – and its name there |
 | `library` | boolean | show: all – the player's library (playlists, albums, artists in rows): open while nothing plays, a handle on top while it does (default true) |
 | `library_close` | number | opened while something plays: down again after this many seconds without a touch (default 8; 0 = stays) |

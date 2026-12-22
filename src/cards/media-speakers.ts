@@ -6,7 +6,7 @@ import { onSelected, setSelected } from "../core/select";
 import "./tabs";
 import type { HomeAssistant } from "../core/types";
 
-/** What the speakers' sidebar shows: the player itself (in another card's sidebar, drawn by its owner), the players to pick from, the speakers to play along with the shown one,
+/** What the speakers' sidebar shows: the player itself (in another card's sidebar: drawn by its owner), the players to pick from, the speakers to play along with the shown one,
  *  or the shown player's library. */
 export type SpeakerMode = "player" | "play" | "group" | "library";
 
@@ -43,6 +43,8 @@ export interface SpeakerOwner {
   speakerVolume(id: string): { down: (e: PointerEvent) => void; move: (e: PointerEvent) => void; up: (e: PointerEvent) => void; cancel: (e: PointerEvent) => void };
   /** the tiles' material (`speakers_glass`, `speakers_color`) */
   speakerTile(): { cls: string; style: string };
+  /** the player tab in the card's own sidebar: the whole player (a glass-media of its own, `show: player`) */
+  speakerPlayer(): HTMLElement | undefined;
   /** the library tab: the shown player's library (a glass-media of its own, `show: library`) */
   speakerLibrary(): HTMLElement | undefined;
   /** what's typed in the library's search field: its rows give way to what matches and what the player's search finds */
@@ -157,7 +159,7 @@ export class GlassMediaSpeakers extends LitElement {
     const t = o.speakerTile();
     return html`
       ${modes.length > 1 ? this._tabsFor(modes, mode) : nothing}
-      ${mode === "player" ? nothing : mode === "library" ? html`${this._searchField()}<div class="lib">${o.speakerLibrary() ?? nothing}</div>` : this._speakers(o, mode, t)}
+      ${mode === "player" ? (o.speakerPlayer() ?? nothing) : mode === "library" ? html`${this._searchField()}<div class="lib">${o.speakerLibrary() ?? nothing}</div>` : this._speakers(o, mode, t)}
     `;
   }
 
