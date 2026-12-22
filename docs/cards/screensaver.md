@@ -1,0 +1,195 @@
+# Screensaver
+
+`custom:glass-screensaver`
+
+A clock across the whole screen of a wall tablet – a flip clock or digits in liquid glass – or what plays, with its cover. It works as an ordinary card on a dashboard too.
+
+![Digits in liquid glass over a picture](../images/screensaver/glass.webp)
+
+## Uses
+
+- **A wall tablet's screensaver** – point the kiosk app at a view with this card, e.g. [Kiosk Satellite](#kiosk-satellite).
+- **A bedside clock** – dimmed at night, nothing moving but the minutes.
+- **A clock on a dashboard** – as a card of its own height, without fullscreen.
+- **The living room's player** – the cover while music plays, the clock when it stops.
+
+## Quick start
+
+A dashboard view of the type *Panel (single card)* with this card on it:
+
+```yaml
+type: custom:glass-screensaver
+layout: flip
+seconds: small
+fullscreen: true
+```
+
+The flip clock over the whole screen, with the date and the weekday on its panels. Everything below is in the card's editor as well.
+
+## Layouts
+
+`layout:` picks the look; the flip clock is the default.
+
+### Flip clock
+
+Two panels (three with `seconds: panel`); a number turns over when it changes. ![](../images/screensaver/flip.webp)
+
+### Liquid glass clock
+
+Digits bent from rods of glass, as on the [Thermostat](thermostat.md) dial: they bend the background behind them, and a changing digit melts into the next. `panel: true` puts panels behind them. ![](../images/screensaver/glass-panel.webp)
+
+```yaml
+type: custom:glass-screensaver
+layout: glass
+date: below
+number_weight: 500    # at rest
+morph_weight: 800     # half-way through a change
+```
+
+### Media player
+
+The [Media player](media.md) card's whole-screen look: the cover, the song, its progress and the time. ![](../images/screensaver/player.webp)
+
+```yaml
+type: custom:glass-screensaver
+layout: player
+entity: media_player.living_room_speaker
+```
+
+## Features
+
+### Fullscreen
+
+`fullscreen: true` covers Home Assistant's header and sidebar too. A touch or a move of the mouse shows a cross in the corner that closes it for a while; on a computer **Esc** does the same. The same button opens it again, and so does coming back to the view. While you edit the dashboard it stays off.
+
+### Date and seconds
+
+On the flip clock the date stands small on the hours' panel and the weekday on the minutes' (`date: panels`). `above` and `below` put one line by the clock: `date_size` and `date_gap` set its size and distance, `date_align` its side. The language, the order of a numeric date and 12 or 24 hours follow your Home Assistant profile.
+
+Seconds are off, small by the minutes, or as big as the minutes.
+
+### Size and position
+
+`size` is a share of the largest clock that fits the screen. `position` is one of nine places; the date moves with the clock. In the middle, the digits themselves are centred – AM / PM and the small seconds stand beside them. On an upright screen the hours go above the minutes; `direction` keeps them one way.
+
+### Background
+
+One colour, a linear gradient, a gradient from the middle, or a picture – uploaded in the editor, picked in the media library, or an address. `none` lets the dashboard show through the card (black in fullscreen).
+
+```yaml
+background: linear
+background_color: "#2f4858"
+background_color_2: "#0b1113"
+background_angle: 160
+```
+
+### Day and night
+
+Any setting can differ at night: in the editor under **Appearance → At night**, in YAML under `dark:`. `appearance` says when night is – as the dashboard, by the sun, or always one. `dim` darkens the whole screen.
+
+```yaml
+appearance: sun
+dark:
+  dim: 50
+  number_color: "#8a4b3a"
+```
+
+### The player over the clock
+
+With `music: true` a clock gives way to the player while `entity` (or one of `entities`) plays, and comes back `music_delay` seconds after it stops.
+
+```yaml
+type: custom:glass-screensaver
+layout: flip
+music: true
+music_delay: 30
+entities:
+  - media_player.living_room_speaker
+  - media_player.kitchen_speaker
+```
+
+### Burn-in
+
+In fullscreen the clock moves by a few pixels every minute, so nothing burns into the display. `shift` turns it on or off anywhere.
+
+## Kiosk Satellite
+
+[Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) shows a dashboard view as its screensaver:
+
+1. In Home Assistant make a view for it – on any dashboard – of the type *Panel (single card)*, with this card and **Fullscreen** on.
+2. In Kiosk Satellite open **Settings → Screensaver** and turn **Screensaver** on.
+3. Set **Screensaver mode** to **Home Assistant Dashboard** and pick the view under **Dashboard view**.
+4. Set **Idle timeout** – how long the tablet waits before it starts.
+
+A tap anywhere goes back to your dashboard. For the player's buttons turn on **Double tap to dismiss**: single taps then work the player, a double tap leaves. **Pixel shift** can stay off, the card moves by itself.
+
+Other kiosk apps that open a web page as the screensaver take the view's address, e.g. `http://homeassistant.local:8123/dashboard-tablet/clock`.
+
+## Options
+
+<!-- options -->
+| Option | Type | What it does |
+| --- | --- | --- |
+| `layout` | "flip" \| "glass" \| "player" | flip (default) – a flip clock; glass – digits in liquid glass; player – what plays, with its cover |
+| `appearance` | "auto" \| "sun" \| "light" \| "dark" | When the night look (`dark:`) is used: auto (default) – as the glass dashboard, else Home Assistant's theme; sun – after sunset; light, dark – always one |
+| `dim` | number | Darkens the whole card, % (default 0) – for a dark room set it for the night |
+| `fullscreen` | boolean | Over the whole screen, Home Assistant's header and sidebar too. A touch shows a cross that closes it, so does Esc. Off while the dashboard is edited. |
+| `height` | number | The card's height in px without fill_height (default 260) |
+| `size` | number | The clock's size, % of the largest that fits (default 100, glass 80) |
+| `number_size` | number | The digits in their panels, % of the largest that fit (default 100) |
+| `position` | Spot | Where the clock stands with its date (default middle) |
+| `direction` | "auto" \| "row" \| "column" | Hours above minutes: auto (default) – on a screen taller than wide; row, column – always so |
+| `seconds` | "none" \| "small" \| "panel" | none (default); small – beside the minutes; panel – as big as the minutes |
+| `date` | "none" \| "above" \| "below" \| "panels" | panels (the flip clock's default) – small on its panels: the date on the hours, the weekday on the minutes; above or below the clock; none (the glass clock's default) |
+| `date_style` | "long" \| "numeric" | long (default) – Tuesday 22 December; numeric – 22/12/2026, in the format of your Home Assistant profile |
+| `date_size` | number | The date's size, % of the clock's height (default 14, on the panels 6) |
+| `date_gap` | number | Room between the clock and the date, % of the clock's height (default 8, glass digits without panels 14) |
+| `date_align` | "left" \| "center" \| "right" | The date across the clock's width: left, center (default), right |
+| `shift` | boolean | Moves the clock a little every minute, so nothing burns into the display (default: on in fullscreen) |
+| `background` | "color" \| "linear" \| "radial" \| "image" \| "none" | color – one colour (the flip clock's default); linear, radial – a gradient of two (radial: the glass clock's default); image; none – the dashboard shows through |
+| `background_color_2` | string | The gradient's second colour |
+| `background_angle` | number | The linear gradient's direction, degrees (default 160) |
+| `image` | string \| { media_content_id?: string } | The background picture: an address (/local/…), one uploaded or picked in the media library (media-source://…), or one of the cards' wallpapers (glass:hills-night-blue-soft) |
+| `image_dim` | number | Darkens the picture, % (default 20) |
+| `number_weight` | number | The glass digits' weight at rest, 100–900 (default 600) |
+| `morph_weight` | number | Their weight half-way through a change, 100–900 (default: as at rest) |
+| `animate_number` | "melt" \| "roll" \| "none" | How a glass digit changes: melt (default) – flows into the next; roll – as an odometer; none |
+| `panel` | boolean | Panels behind the glass clock's digits, as the flip clock has (default false) |
+| `panel_opacity` | number | The panels' opacity, % (default 100) |
+| `panel_radius` | number | The panels' corners, % of their width (default 7) |
+| `entity` | string | The player shown (layout player), or watched for `music` |
+| `entities` | string[] | More players: the one playing shows |
+| `follow_playing` | boolean | Move to the player that plays (default true) |
+| `music` | boolean | Clocks: the player shows over them while music plays |
+| `music_delay` | number | Seconds after the music stops before the clock comes back (default 30) |
+| `clock` | boolean | The time and date in the player's corner (default true) |
+| `visualizer` | boolean | A tap on the cover shows its colours moving to the music (default true) |
+| `tap_action` | action | What a tap on the clock does (default: only shows the button) |
+
+## Look
+
+Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
+
+| Option | Type | What it does |
+| --- | --- | --- |
+| `fill_height` | boolean | As tall as the room down to the dock or the screen's bottom (default true) – off: `height` |
+| `background_color` | string | The background's colour, a gradient's first (radial: in the middle) |
+| `number_color` | string | The digits' colour (glass digits: a tint) |
+| `number_glass` | material | Material of the glass clock's digits: liquid-gl (default) or dark-liquid-gl; any other – plain digits |
+| `panel_glass` | material | The panels' material; none picked: their plain colour |
+| `panel_color` | string | The panels' colour |
+| `date_glass` | material | Material of the date's own pill (default none) |
+| `date_color` | string | The date's and the small seconds' colour |
+| `close_glass` | material | Material of the round button that closes fullscreen |
+| `close_color` | string | Colour of the close (a tint of its material). |
+| `controls_glass` | material | Material of the player's buttons and bars |
+| `controls_color` | string | Colour of the controls (a tint of its material). |
+| `accent_color` | string | Colour of the player's bars |
+| `play_color` | string | Colour of the player's play button |
+<!-- /options -->
+
+## Tips
+
+- On an OLED display keep the background black: the flip clock then lights only its panels.
+- Glass needs something to bend. Over one plain colour only the digits' edges show; a gradient or a picture suits them better.
+- On a slow tablet pick the flip clock, or set `animate_number: none`.

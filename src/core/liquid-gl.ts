@@ -224,7 +224,7 @@ vec4 bg(vec2 uv) {
 // the shape's distance (screen px, − inside)
 float shapeSd(vec2 uv) {
   vec4 t = texture2D(u_shape, uv);
-  return (t.r - 0.502) * (255.0 / 127.0) * ${RANGE.toFixed(1)} * u_k;
+  return (t.r + t.b / 256.0 - 0.50196) * (255.0 / 127.0) * ${RANGE.toFixed(1)} * u_k;
 }
 
 // what the glass's edge mirrors: a room's light – brighter above (a ceiling, windows top left and
@@ -1108,9 +1108,11 @@ class Renderer {
       } else gl.bindTexture(gl.TEXTURE_2D, own.tex);
       gl.activeTexture(gl.TEXTURE0);
       set("u_morph", sh.morph ?? 0);
-      set("u_tube", sh.tube * k);
+      // drawn bigger than its field was made (sh.fit – a clock across a whole screen): the field's px on the screen
+      const fk = sh.fit ? r.width / (sh.w / sh.scale) : k;
+      set("u_tube", sh.tube * fk);
       set("u_bend", p.bend ?? 0);
-      set("u_k", k);
+      set("u_k", fk);
       gl.uniform2f(this.loc.u_shapeTex, 1 / sh.w, 1 / sh.h);
     }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

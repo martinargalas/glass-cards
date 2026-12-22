@@ -7,7 +7,8 @@
  * drawn finer than the screen (GS per CSS px) so the outline is smooth at any size.
  *
  * The field is in the element's own CSS px (± RANGE px, 8 bits: 1/16 px – the rods' slope comes from it) in red; green
- * is how thick the rod is there, of its full width (a number turning into another has thinner parts on the way).
+ * is how thick the rod is there, of its full width (a number turning into another has thinner parts on the way);
+ * blue the field's next 8 bits, where it is drawn enlarged (TextLook.fine).
  */
 import { digitAdvance, drawDigit, hasDigits } from "./glass-digits";
 
@@ -24,6 +25,8 @@ export interface GlassShape {
   tube: number;
   /** changes whenever the data does: the GPU uploads it again then */
   key: string;
+  /** the element is as many times bigger than the field as it happens to be (a clock across the screen): the glass scales with it */
+  fit?: boolean;
 }
 
 export interface TextLook {
@@ -47,12 +50,18 @@ export interface TextLook {
    * (the gap of "00"), so a narrow one (1, the point) doesn't stand in a tabular figure's empty room
    */
   optical?: boolean;
+  /**
+   * for glass drawn many times larger than its field (GlassShape.fit): the outline taken between
+   * the cells (the letters' antialiasing), not as cells in or out, and the field stored in 16 bits – enlarged, the
+   * cells' steps would show as teeth along the edge
+   */
+  fine?: boolean;
 }
 
 const INF = 1e20;
 
 /** Felzenszwalb & Huttenlocher's squared distance transform, one line. */
-function edt1d(f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Float64Array) {
+function edt1d(f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Float64Array, from?: Int32Array) {
   let k = 0;
   v[0] = 0;
   z[0] = -INF;
@@ -72,6 +81,7 @@ function edt1d(f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Fl
   for (let q = 0; q < n; q++) {
     while (z[k + 1] < q) k++;
     d[q] = (q - v[k]) * (q - v[k]) + f[v[k]];
+    if (from) from[q] = v[k];
   }
 }
 
@@ -110,6 +120,69 @@ function sdf(on: (i: number) => boolean, w: number, h: number): Float32Array {
   const f = new Float32Array(n);
   // cell centres: half a cell to the outline either way
   for (let i = 0; i < n; i++) f[i] = outside[i] > 0 ? Math.sqrt(outside[i]) - 0.5 : -(Math.sqrt(inside[i]) - 0.5);
+  return f;
+}
+
+/**
+ * The same, true to a few hundredths of a cell, from any smooth `v` that is 0 on the outline (− inside):
+ * the outline's own points are found between the cells, then each cell's distance to the nearest of them.
+ */
+function sdfFine(v: Float32Array, w: number, h: number): Float32Array {
+  const n = w * h;
+  // the outline's point nearest to each cell beside it (NaN: the cell isn't beside it)
+  const px = new Float32Array(n).fill(NaN);
+  const py = new Float32Array(n);
+  const grid = new Float64Array(n).fill(INF);
+  let any = false;
+  for (let y = 1; y < h - 1; y++)
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const neg = v[i] < 0;
+      if (v[i - 1] < 0 === neg && v[i + 1] < 0 === neg && v[i - w] < 0 === neg && v[i + w] < 0 === neg) continue;
+      const gx = (v[i + 1] - v[i - 1]) / 2;
+      const gy = (v[i + w] - v[i - w]) / 2;
+      const g2 = gx * gx + gy * gy;
+      if (g2 < 1e-9) continue;
+      // no further than the neighbour the outline runs before
+      const k = Math.max(-1, Math.min(1, v[i] / Math.sqrt(g2))) / Math.sqrt(g2);
+      px[i] = x - gx * k;
+      py[i] = y - gy * k;
+      grid[i] = 0;
+      any = true;
+    }
+  const f = new Float32Array(n);
+  if (!any) return f.fill(v[0] < 0 ? -INF : INF);
+  // which cell beside the outline is the nearest: down the columns, then along the rows
+  const m = Math.max(w, h);
+  const line = new Float64Array(m);
+  const d = new Float64Array(m);
+  const hull = new Int32Array(m);
+  const z = new Float64Array(m + 1);
+  const from = new Int32Array(m);
+  const srcY = new Int32Array(n);
+  for (let x = 0; x < w; x++) {
+    for (let y = 0; y < h; y++) line[y] = grid[y * w + x];
+    edt1d(line, h, d, hull, z, from);
+    for (let y = 0; y < h; y++) ((grid[y * w + x] = d[y]), (srcY[y * w + x] = from[y]));
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) line[x] = grid[y * w + x];
+    edt1d(line, w, d, hull, z, from);
+    for (let x = 0; x < w; x++) {
+      const sx = from[x];
+      const sy = srcY[y * w + sx];
+      let best = INF;
+      for (let b = Math.max(0, sy - 1); b <= Math.min(h - 1, sy + 1); b++)
+        for (let a = Math.max(0, sx - 1); a <= Math.min(w - 1, sx + 1); a++) {
+          const j = b * w + a;
+          if (px[j] !== px[j]) continue;
+          const q = (px[j] - x) * (px[j] - x) + (py[j] - y) * (py[j] - y);
+          if (q < best) best = q;
+        }
+      const i = y * w + x;
+      f[i] = v[i] < 0 ? -Math.sqrt(best) : Math.sqrt(best);
+    }
+  }
   return f;
 }
 
@@ -157,7 +230,7 @@ const GS = 3;
 
 /** One character's field (cached: a number is put together from its digits), GS cells per CSS px. */
 function glyph(ch: string, look: TextLook): Glyph | null {
-  const key = `${ch}|${!!look.digits && hasDigits(ch)}|${look.weight}|${look.family}|${look.size}|${look.lineHeight}`;
+  const key = `${ch}|${!!look.digits && hasDigits(ch)}|${look.weight}|${look.family}|${look.size}|${look.lineHeight}|${!!look.fine}`;
   const hit = glyphs.get(key);
   if (hit !== undefined) return hit;
   const font = `${look.weight} ${look.size}px ${look.family}`;
@@ -193,7 +266,15 @@ function glyph(ch: string, look: TextLook): Glyph | null {
         rowR[y] = (x + 1 - pad) / GS;
       }
   const n = w * h;
-  const f = sdf((i) => px[i * 4 + 3] > 127, w, h);
+  let f: Float32Array;
+  if (look.fine) {
+    // how much of each cell the letter covers, a little blurred: its half is the outline, smooth between the cells
+    const v = new Float32Array(n);
+    for (let i = 0; i < n; i++) v[i] = 0.5 - px[i * 4 + 3] / 255;
+    smooth(v, w, h, 1);
+    smooth(v, w, h, 1);
+    f = sdfFine(v, w, h);
+  } else f = sdf((i) => px[i * 4 + 3] > 127, w, h);
   // a stroke's typical half: twice the mean depth inside
   let sum = 0;
   let cnt = 0;
@@ -320,7 +401,7 @@ const cache = new Map<string, { field: Float32Array; tube: number }>();
 
 /** The text's field (CSS px, − inside), w × h canvas px: its characters' put side by side as CSS lays them. */
 function field(text: string, look: TextLook, w: number, h: number, scale: number) {
-  const key = `${text}|${!!look.digits}|${!!look.optical}|${look.weight} ${fontOf(look)}|${look.letterSpacing}|${look.lineHeight}|${look.padX}|${look.padY}|${w}x${h}@${scale}`;
+  const key = `${text}|${!!look.fine}|${!!look.digits}|${!!look.optical}|${look.weight} ${fontOf(look)}|${look.letterSpacing}|${look.lineHeight}|${look.padX}|${look.padY}|${w}x${h}@${scale}`;
   const hit = cache.get(key);
   if (hit) return hit;
   measurer ??= document.createElement("canvas").getContext("2d")!;
@@ -382,15 +463,16 @@ export interface TextField {
   thick?: Float32Array;
   /** how far out the field is true (CSS px): past a glyph's box it isn't, so a blend caps both there */
   cap: number;
+  /** see TextLook.fine */
+  fine?: boolean;
 }
 
-export function glassTextField(text: string, look: TextLook, cssW: number, cssH: number): TextField | undefined {
+export function glassTextField(text: string, look: TextLook, cssW: number, cssH: number, scale = Math.min(window.devicePixelRatio || 1, 2)): TextField | undefined {
   if (!cssW || !cssH) return undefined;
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.max(2, Math.round(cssW * scale));
   const h = Math.max(2, Math.round(cssH * scale));
   const f = field(text, look, w, h, scale);
-  return { field: f.field, w, h, scale, tube: f.tube, cap: look.size * 0.1 };
+  return { field: f.field, w, h, scale, tube: f.tube, cap: look.size * 0.1, fine: look.fine };
 }
 
 /** `a` laid into `w` × `h` (the same height and scale; the text starts at the left, so wider is more outside). */
@@ -458,7 +540,7 @@ export function blendField(a: TextField, b: TextField, t: number, dir: 1 | -1, m
   }
   // the blend's depth measured again – a true distance, so the rods stay round at every step of the way –
   // but its outline the blend's own (smooth, between pixels); where the two are the same just that
-  const g = sdf((i) => mix[i] < 0, w, h);
+  const g = b.fine ? sdfFine(mix, w, h) : sdf((i) => mix[i] < 0, w, h);
   smooth(g, w, h, 1);
   const px = 1 / b.scale;
   for (let i = 0; i < n; i++) {
@@ -468,7 +550,7 @@ export function blendField(a: TextField, b: TextField, t: number, dir: 1 | -1, m
       continue;
     }
     const d = g[i] * px;
-    const kk = Math.min(1, Math.max(0, (Math.abs(d) - px) / (2 * px)));
+    const kk = b.fine ? 1 : Math.min(1, Math.max(0, (Math.abs(d) - px) / (2 * px)));
     g[i] = mix[i] + (d - mix[i]) * kk * kk * (3 - 2 * kk);
   }
   // how thick the rod is round each place (the deepest inside within a rod's width): thin parts on the
@@ -491,8 +573,9 @@ export function blendField(a: TextField, b: TextField, t: number, dir: 1 | -1, m
  * The field `t` of the way from `a` to `b` (the same size), melting in place: in the `moving` columns
  * the one digit's glass flows into the other's where it stands – no sliding, nothing gone on the way
  * (a little fuller mid-way, so the strokes never thin out). For a change that is never quick.
+ * `swell`: how much thicker its strokes are half-way (CSS px each side; − thinner).
  */
-export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Array): TextField {
+export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Array, swell = 0): TextField {
   if (t >= 1) return b;
   const { w: W, h } = b;
   const fa = a.field;
@@ -506,7 +589,9 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
     }
   if (hi < 0) return b;
   const cap = Math.min(a.cap, b.cap);
-  const tube = Math.max(a.tube, b.tube);
+  const tube0 = Math.max(a.tube, b.tube);
+  // the rod's full width: wider while it swells (what stays keeps its own, as a part of it)
+  const tube = tube0 + Math.max(0, swell) * Math.sin(Math.PI * t);
   const r = Math.max(1, Math.round(tube * 0.6 * b.scale));
   const m = Math.ceil(cap * b.scale) + r + 2;
   const x0 = Math.max(0, lo - m);
@@ -514,7 +599,8 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
   const n = w * h;
   const at = (i: number) => Math.floor(i / w) * W + x0 + (i % w);
   const s = t * t * (3 - 2 * t);
-  const bulge = tube * 0.35 * Math.sin(Math.PI * t);
+  // (thinner only as far as its strokes hold together)
+  const bulge = Math.min(cap * 0.85, Math.max(tube0 * 0.35 + swell, tube0 * 0.2)) * Math.sin(Math.PI * t);
   const mix = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     const o = at(i);
@@ -525,7 +611,7 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
     mix[i] = Math.min(fa[o], cap) * (1 - s) + Math.min(fb[o], cap) * s - bulge;
   }
   // measured again: a true distance, so the glass stays round all the way
-  const g = sdf((i) => mix[i] < 0, w, h);
+  const g = b.fine ? sdfFine(mix, w, h) : sdf((i) => mix[i] < 0, w, h);
   smooth(g, w, h, 1);
   const px = 1 / b.scale;
   const depth = new Float32Array(n);
@@ -534,7 +620,7 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
       g[i] = fb[at(i)];
     } else {
       const d = g[i] * px;
-      const kk = Math.min(1, Math.max(0, (Math.abs(d) - px) / (2 * px)));
+      const kk = b.fine ? 1 : Math.min(1, Math.max(0, (Math.abs(d) - px) / (2 * px)));
       g[i] = mix[i] + (d - mix[i]) * kk * kk * (3 - 2 * kk);
     }
     depth[i] = g[i] < 0 ? -g[i] : 0;
@@ -542,10 +628,11 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
   const deep = maxFilter(depth, w, h, r);
   const pace = Math.sin(Math.PI * t);
   const field = Float32Array.from(fb);
-  const thick = new Float32Array(W * h).fill(1);
+  const thick = new Float32Array(W * h).fill(tube0 / tube);
   for (let i = 0; i < n; i++) {
     const o = at(i);
     field[o] = g[i];
+    if (swell && !moving[x0 + (i % w)]) continue;
     thick[o] = 1 + (Math.min(1, Math.max(0.3, deep[i] / tube)) - 1) * pace;
   }
   return { ...b, field, tube, thick };
@@ -555,7 +642,12 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
 export function fieldShape(a: TextField, key: string): GlassShape {
   const data = new Uint8Array(a.w * a.h * 4);
   for (let i = 0; i < a.w * a.h; i++) {
-    data[i * 4] = enc(a.field[i]);
+    if (a.fine) {
+      // 16 bits: the whole steps in red, the rest of one in blue (both blend evenly between texels)
+      const v = Math.max(0, Math.min(65535, Math.round((128 + (a.field[i] * 127) / RANGE) * 256)));
+      data[i * 4] = v >> 8;
+      data[i * 4 + 2] = v & 255;
+    } else data[i * 4] = enc(a.field[i]);
     data[i * 4 + 1] = a.thick ? Math.round(a.thick[i] * 255) : 255;
     data[i * 4 + 3] = 255;
   }

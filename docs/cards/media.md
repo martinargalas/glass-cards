@@ -116,7 +116,7 @@ One card does both jobs. With `fill_height: true` it fills the screen down to th
 
 ![The screensaver, right after a touch](../images/media/screen-touch.webp)
 
-Put the card on its own in a dashboard (a panel view) and point your kiosk app's screensaver at that dashboard – whenever music plays, the screensaver shows it.
+Put the card on its own in a dashboard (a panel view) and point your kiosk app's screensaver at that dashboard – whenever music plays, the screensaver shows it. The [Screensaver](screensaver.md) card shows the same over the tablet's whole screen, or a clock until something plays.
 
 ```yaml
 type: custom:glass-media

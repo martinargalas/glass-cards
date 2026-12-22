@@ -1432,12 +1432,19 @@ class GlassMedia extends GlassElement<MediaConfig> {
       if (this._fillH !== undefined) ((this._fillH = undefined), this.requestUpdate());
       return;
     }
-    const h = this._config.layout === "screen" ? roomToDock(this, 320, 0) : roomToDock(this, 360);
+    // in the screensaver card (core: data-fill): as tall as that shows it, whatever dock lies under it
+    const own = this.parentElement?.hasAttribute("data-fill") ? this.parentElement.clientHeight : 0;
+    const h = own || (this._config.layout === "screen" ? roomToDock(this, 320, 0) : roomToDock(this, 360));
     if (h !== this._fillH) {
       this._fillH = h;
       this.requestUpdate();
     }
   };
+
+  /** measured again (the screensaver card's stage changed its size) */
+  refill() {
+    this._onFill();
+  }
 
   private get _libOn() {
     const c = this._config;
@@ -6921,7 +6928,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
           padding-top: 0;
         }
         .scov {
-          --cs: min(78cqw, 44cqh);
+          /* (low: room for the time above it) */
+          --cs: max(110px, min(78cqw, 44cqh, 100cqh - 530px));
         }
         .sinfo {
           flex: none;

@@ -474,6 +474,7 @@ export const NEW_CARDS: [string, string, string, string][] = [
   ["custom:glass-security", "Security", "mdi:shield-home", "Alarm panel: modes, countdown, keypad (Alarmo or any alarm)"],
   ["custom:glass-alarms", "Alarms", "mdi:alarm", "Alarms with their days, speakers and sound"],
   ["custom:glass-alarm-ring", "Alarm ringing", "mdi:alarm-bell", "Snooze and slide to stop when an alarm rings – over the dashboard or in a pop-up"],
+  ["custom:glass-screensaver", "Screensaver", "mdi:clock-digital", "Flip clock, liquid glass clock or what plays – over a tablet's whole screen"],
   ["custom:glass-notifications", "Notifications", "mdi:bell-outline", "Messages and alerts in a pill from the top"],
   ["custom:glass-air-quality", "Air quality", "mdi:air-filter", "Air quality index and every pollutant"],
   ["custom:glass-radar", "Radar", "mdi:radar", "Clouds and precipitation radar over the last hour"],
@@ -2648,6 +2649,7 @@ export class GlassCardEditor extends LitElement {
    *   { custom: "tiles", name, options: [{ value, label, rows }], default? } – pictures to pick from
    *   { custom: "list", list }  – one of the spec's `lists`, here instead of at the top
    *   { custom: "list", list, at: [key, i], title } – that list kept in item i of list `key`
+   *   { custom: "spot", name, label?, helper?, default?, compact? } – one of nine places on a picture of the panel (compact: nothing in the middle column runs across it)
    *   { custom: "hint", text }  – a line of explanation
    *   { custom: "picks", lists, add } – several lists behind one "add" button: only those with items show
    *   { custom: "sidebar", card?, light? } – what the card's sidebar shows now, live (a card's config, or a light's settings), behind a toggle
@@ -2911,7 +2913,7 @@ export class GlassCardEditor extends LitElement {
             return html`<button
               role="radio"
               aria-checked=${on}
-              class="spot ${on ? "on" : ""} ${c ? "side" : "across"}"
+              class="spot ${on ? "on" : ""} ${c || s.compact ? "side" : "across"}"
               title=${t(SPOT_NAMES[v] ?? v)}
               @click=${() => this._emit({ ...this._config, [s.name]: v === s.default ? undefined : v })}
             >

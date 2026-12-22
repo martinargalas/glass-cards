@@ -40,6 +40,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [People](cards/people.md) | Who is home, where the others are, their phones' battery |
 | [Radar](cards/radar.md) | Satellite clouds and rain radar, animated over the last hour |
 | [Running now](cards/now.md) | Everything that is on in the home, switched off with one tap |
+| [Screensaver](cards/screensaver.md) | A flip clock, a clock in liquid glass or what plays, across a whole wall tablet |
 | [Status bar](cards/status-bar.md) | Small chips with values: power, hot water, the alarm… |
 
 **Rooms and devices** – control, room by room

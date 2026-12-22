@@ -48,7 +48,7 @@ app – or, for older tablets, the same look at almost no cost.
 | [Notifications](docs/cards/notifications.md) | [Media player](docs/cards/media.md) | [Period bar](docs/cards/period-bar.md) | [Divider](docs/cards/divider.md) |
 | [Camera](docs/cards/camera.md) | [Room map](docs/cards/room-map.md) | [Value grid](docs/cards/value-grid.md) |  |
 | [Security](docs/cards/security.md) | [Alarms](docs/cards/alarms.md) | [Sun and shading](docs/cards/sun-shading.md) |  |
-|  | [Alarm ringing](docs/cards/alarm-ring.md) | [Automation switch](docs/cards/automation.md) |  |
+| [Screensaver](docs/cards/screensaver.md) | [Alarm ringing](docs/cards/alarm-ring.md) | [Automation switch](docs/cards/automation.md) |  |
 
 ## Install
 

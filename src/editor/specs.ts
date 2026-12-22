@@ -9,7 +9,7 @@ import { MATERIALS } from "../core/materials";
 import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
-import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
+import { SCREENSAVER_PARTS, AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
 import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type CardPlace, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
@@ -4281,6 +4281,258 @@ export const mediaSpec: EditorSpec = {
           YAML("styles"),
         ],
       },
+    ];
+  },
+};
+
+/** The clock's weights, as numbers (the glass digits take any). */
+const DIGIT_WEIGHTS: [string, string][] = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((w) => [w, w]);
+
+export const screensaverSpec: EditorSpec = {
+  parts: SCREENSAVER_PARTS,
+  // its background is its own (colour, gradient, picture)
+  noGlass: true,
+  defaults: (c) => ({
+    layout: "flip", appearance: "auto", fill_height: true, height: 260, size: c.layout === "glass" ? 80 : 100, number_size: 100, direction: "auto", seconds: "none",
+    date: c.layout === "glass" ? "none" : "panels", date_style: "long", date_size: (c.date ?? "panels") === "panels" && c.layout !== "glass" ? 6 : 14, date_gap: c.layout === "glass" && !c.panel ? 14 : 8, date_align: "center", shift: !!c.fullscreen,
+    background: c.layout === "glass" ? "radial" : "color", background_angle: 160, image_dim: 20, dim: 0, panel_opacity: 100, panel_radius: 7, number_weight: "600", animate_number: "melt",
+    music_delay: 30, clock: true, visualizer: true, follow_playing: true, animations: true,
+  }),
+  adjust: (next, prev) => {
+    const out = { ...next };
+    // the weights as numbers
+    for (const k of ["number_weight", "morph_weight"]) if (typeof out[k] === "string" && out[k] !== "") out[k] = Number(out[k]);
+    // what the other clock doesn't have
+    if (out.layout !== prev.layout && out.layout === "glass" && out.date === "panels") out.date = undefined;
+    // small on the panels and beside the clock are different sizes: start from the default
+    const small = (x: Record<string, any>) => (x.date ?? "panels") === "panels" && x.layout !== "glass";
+    if (small(out) !== small(prev)) out.date_size = undefined;
+    return out;
+  },
+  normalize: (c) => ({
+    ...c,
+    ...(c.number_weight ? { number_weight: String(c.number_weight) } : {}),
+    ...(c.morph_weight ? { morph_weight: String(c.morph_weight) } : {}),
+    // HA's media picker keeps a picture as an object
+    ...(typeof c.image === "string" && c.image ? { image: { media_content_id: c.image, media_content_type: "image/jpeg", metadata: {} } } : {}),
+  }),
+  form: (c) => {
+    const mat = (key: string, label: string, def = "Default") => ({ ...select(key, [["", def], ...MATERIALS]), label });
+    const pct = (name: string, label: string, min: number, max: number, helper?: string) => ({ name, label, ...(helper ? { helper } : {}), selector: { number: { min, max, step: 1, mode: "slider", unit_of_measurement: "%" } } });
+    const player = c.layout === "player";
+    const glass = c.layout === "glass";
+    const flip = !player && !glass;
+    const date = c.date ?? (glass ? "none" : "panels");
+    const outside = c.date === "above" || c.date === "below";
+    const panels = flip || !!c.panel;
+    const bg = c.background ?? (glass ? "radial" : "color");
+    const playerShown = player || !!c.music;
+    const glassDigits = !c.number_glass || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
+    return [
+      {
+        custom: "section",
+        key: "screensaver",
+        title: "Screensaver",
+        open: true,
+        schema: [
+          {
+            ...select("layout", [
+              ["flip", "Flip clock"],
+              ["glass", "Liquid glass clock"],
+              ["player", "Media player"],
+            ]),
+            label: "Layout",
+            helper: "",
+          },
+          {
+            name: "fullscreen",
+            label: "Fullscreen",
+            helper: "Over Home Assistant's header and sidebar too. A touch shows a cross that closes it, on a computer Esc does. Off while you edit the dashboard.",
+            selector: { boolean: {} },
+          },
+          grid(
+            { name: "fill_height", label: "Fill the screen's height", helper: "Off: a card of its own height", selector: { boolean: {} } },
+            ...(c.fill_height === false ? [{ name: "height", selector: { number: { min: 80, max: 2000, mode: "box", unit_of_measurement: "px" } } }] : []),
+          ),
+          { ...select("appearance", [["auto", "Follow the dashboard or the HA theme"], ["sun", "By the sun (dark at night)"], ["light", "Always light"], ["dark", "Always dark"]]), label: "Day / night", helper: "When the night look is used – set it in Appearance, At night" },
+        ],
+      },
+      ...(player
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "clock",
+              title: "Clock",
+              open: true,
+              schema: [
+                pct("size", "Clock size", 10, 100, "Of the largest that fits the screen"),
+                ...(panels ? [pct("number_size", "Digits in the panels", 30, 120, "100 %: as large as their panel allows")] : []),
+                { custom: "spot", name: "position", label: "Position on the screen", default: "middle", compact: true, helper: "The clock with its date" },
+                grid(
+                  {
+                    ...select("seconds", [
+                      ["none", "None"],
+                      ["small", "Small, beside the minutes"],
+                      ["panel", "As big as the minutes"],
+                    ]),
+                    label: "Seconds",
+                  },
+                  {
+                    ...select("direction", [
+                      ["auto", "Automatic by the screen"],
+                      ["row", "Side by side"],
+                      ["column", "Hours above minutes"],
+                    ]),
+                    label: "Direction",
+                  },
+                ),
+                ...(glass
+                  ? [
+                      { name: "panel", label: "Panels behind the digits", helper: "As the flip clock has", selector: { boolean: {} } },
+                      ...(glassDigits
+                        ? [
+                            {
+                              ...select("animate_number", [
+                                ["melt", "Melt (default)"],
+                                ["roll", "Roll over"],
+                                ["none", "None"],
+                              ]),
+                              label: "Digits changing",
+                              helper: "Melt: the glass flows into the next digit",
+                            },
+                          ]
+                        : []),
+                    ]
+                  : []),
+                { name: "shift", label: "Move a little every minute", helper: "Nothing burns into the display", selector: { boolean: {} } },
+              ],
+            },
+            {
+              custom: "section",
+              key: "date",
+              title: "Date",
+              schema: [
+                grid(
+                  {
+                    ...select("date", [
+                      ...(flip ? ([["panels", "Small, on the panels"]] as [string, string][]) : []),
+                      ["above", "Above the clock"],
+                      ["below", "Below the clock"],
+                      ["none", "None"],
+                    ]),
+                    label: "Date",
+                  },
+                  ...(outside
+                    ? [
+                        {
+                          ...select("date_style", [
+                            ["long", "Long – with the weekday"],
+                            ["numeric", "Numeric"],
+                          ]),
+                          label: "Date format",
+                          helper: "In the language and format of your Home Assistant profile",
+                        },
+                        {
+                          ...select("date_align", [
+                            ["left", "Left"],
+                            ["center", "Center"],
+                            ["right", "Right"],
+                          ]),
+                          label: "Date alignment",
+                          helper: "Across the clock's width",
+                        },
+                      ]
+                    : []),
+                ),
+                ...(date !== "none" ? [pct("date_size", "Date size", 2, date === "panels" ? 10 : 60, "Of the clock's height")] : []),
+                ...(outside ? [pct("date_gap", "Distance from the clock", 0, 100, "Of the clock's height")] : []),
+              ],
+            },
+          ]),
+      {
+        custom: "section",
+        key: "player",
+        title: "Media player",
+        open: player,
+        schema: [
+          ...(player ? [] : [{ name: "music", label: "Show the player while music plays", helper: "It takes the clock's place", selector: { boolean: {} } }]),
+          ...(playerShown
+            ? [
+                { name: "entity", label: "Player", selector: { entity: { domain: "media_player" } } },
+                { name: "entities", label: "More players", helper: "The one playing shows", selector: { entity: { domain: "media_player", multiple: true } } },
+                grid(
+                  { name: "follow_playing", label: "Move to the one playing", selector: { boolean: {} } },
+                  { name: "clock", label: "Time and date", selector: { boolean: {} } },
+                  { name: "visualizer", label: "Visualizer", helper: "A tap on the cover shows its colours moving to the music", selector: { boolean: {} } },
+                  ...(player ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "Once the music stops", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]),
+                ),
+              ]
+            : []),
+        ],
+      },
+      {
+        custom: "section",
+        key: "look",
+        title: "Look",
+        schema: [
+          ...(player
+            ? []
+            : part(
+                "Background",
+                {
+                  ...select("background", [
+                    ["color", "One colour"],
+                    ["linear", "Gradient – linear"],
+                    ["radial", "Gradient – from the middle"],
+                    ["image", "Picture"],
+                    ["none", "None – the dashboard shows through"],
+                  ]),
+                  label: "Background",
+                },
+                // (named here, not by the probe: a picture has no colour of its own)
+                ...(bg === "color" || bg === "linear" || bg === "radial" ? [{ ...COLOR_FIELD("background_color"), label: bg === "color" ? "Background colour" : bg === "radial" ? "Colour in the middle" : "First colour" }] : []),
+                ...(bg === "linear" || bg === "radial" ? [{ ...COLOR_FIELD("background_color_2"), label: bg === "radial" ? "Colour at the edges" : "Second colour" }] : []),
+                ...(bg === "linear" ? [{ name: "background_angle", label: "Direction", selector: { number: { min: 0, max: 360, step: 5, mode: "slider", unit_of_measurement: "°" } } }] : []),
+                ...(bg === "image" ? [{ name: "image", label: "Picture", helper: "Upload one, pick it in the media library or enter its address, e.g. /local/wallpapers/night.jpg", selector: { media: { accept: ["image/*"], image_upload: true, clearable: true, hide_content_type: true } } }, pct("image_dim", "Darken the picture", 0, 90)] : []),
+              )),
+          ...part("Background", pct("dim", "Dim the whole screen", 0, 95, "For the night: set it under At night")),
+          ...(player
+            ? []
+            : part(
+                "Digits",
+                ...(glass ? [{ ...mat("number_glass", "Digits material", "Default (liquid glass)"), helper: "Liquid glass (WebGL): rods of glass bent into the digits; any other: plain digits" }] : []),
+                { ...COLOR_FIELD("number_color"), label: "Digits colour" },
+                ...(glass
+                  ? [
+                      grid(
+                        { ...select("number_weight", DIGIT_WEIGHTS), label: "Weight at rest" },
+                        ...(glassDigits && (c.animate_number ?? "melt") === "melt" ? [{ ...select("morph_weight", [["", "As at rest"], ...DIGIT_WEIGHTS]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []),
+                      ),
+                    ]
+                  : []),
+              )),
+          ...(player || !panels
+            ? []
+            : part("Panels", mat("panel_glass", "Panels material", "Default (plain colour)"), { ...COLOR_FIELD("panel_color"), label: "Panels colour" }, pct("panel_opacity", "Panels opacity", 0, 100), pct("panel_radius", "Rounded corners", 0, 40))),
+          ...(player || date === "none" && (c.seconds ?? "none") !== "small"
+            ? []
+            : part("Date", ...(outside ? [mat("date_glass", "Date material", "None")] : []), { ...COLOR_FIELD("date_color"), label: "Date and small seconds colour" })),
+          ...(playerShown
+            ? part(
+                "Player",
+                { ...mat("controls_glass", "Buttons and bars material") },
+                { ...COLOR_FIELD("controls_color"), label: "Buttons colour" },
+                { ...COLOR_FIELD("accent_color"), label: "Bars' fill colour", helper: "Default: the cover's colour" },
+                { ...COLOR_FIELD("play_color"), label: "Play button colour" },
+              )
+            : []),
+          ...(c.fullscreen ? part("Close button", mat("close_glass", "Close button material", "Default (dark glass)"), { ...COLOR_FIELD("close_color"), label: "Close button colour" }) : []),
+          ...animationsPart(c),
+        ],
+      },
+      ...(player ? [] : [{ custom: "section", key: "actions", title: "Actions", schema: actionFields(c, ["tap_action"]) }]),
+      { custom: "section", key: "advanced", title: "Advanced", schema: [YAML("styles")] },
     ];
   },
 };
