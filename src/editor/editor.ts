@@ -278,17 +278,22 @@ export interface TuningSpec {
   fields: [string, number, number, number][];
 }
 
+/** Where the edited card sits, as Glass Studio knows it: right on a sidebar's window (`sidebar`), deeper in one
+ *  (`inner`: in a panel there, on a tile glass of its own) – or anywhere else (undefined). */
+export type CardPlace = "sidebar" | "inner" | undefined;
+
 export interface EditorSpec {
   /** The settings; a function of the config shows only what applies (e.g. per layout). Besides
    *  ha-form fields it takes `custom:` blocks – see GlassCardEditor._blocks. */
-  form: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant) => Schema[]);
+  form: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant, place?: CardPlace) => Schema[]);
   /** The config as the form shows it: what the card works out on its own written in (an appliance's kind,
    *  the entity a machine of old was named by) – saved with the next change. */
   normalize?: (c: Record<string, any>, hass: HomeAssistant) => Record<string, any>;
   /** The card's texts and icons (core/card-parts): their fields go to its Appearance. */
   parts?: PartDef[];
   tuning?: TuningSpec;
-  defaults?: Record<string, any>;
+  /** What a setting not in the config counts as – a function where that depends on the others or on the card's place. */
+  defaults?: Record<string, any> | ((c: Record<string, any>, place?: CardPlace) => Record<string, any>);
   lists?: ListSpec[];
   cards?: CardListSpec[];
   /** Optional tabs; each shows part of the form plus named lists / card lists / tuning. */
@@ -1172,7 +1177,15 @@ export class GlassCardEditor extends LitElement {
   /** Shown inside a dashboard area that lists the panel's cards itself: no card tab. */
   noCards = false;
   /** Glass Studio: the card sits in a sidebar – no Sidebar section of its own (no sidebar in a sidebar) */
-  inSidebar = false;
+  get inSidebar() {
+    return !!this.cardPlace;
+  }
+  /** Glass Studio: where the card sits – told by it, or by HA's card editor around this one (`glassPlace`). */
+  cardPlace: CardPlace;
+  private get _defaults(): Record<string, any> | undefined {
+    const d = this.spec.defaults;
+    return typeof d === "function" ? d(this._config ?? {}, this.cardPlace) : d;
+  }
   /** Glass Studio: these sections of the form first and open (what shapes the card's own sidebar, picked there). */
   firstSections?: string[];
   private _focus?: string[];
@@ -1712,7 +1725,7 @@ export class GlassCardEditor extends LitElement {
 
   /** Sliders with the current value and a ✕ that resets a changed value to its default. */
   private _tuning(tu: TuningSpec, flat = false) {
-    const defaults = (this.spec.defaults?.[tu.name] ?? {}) as Record<string, number>;
+    const defaults = (this._defaults?.[tu.name] ?? {}) as Record<string, number>;
     const values = (this._config?.[tu.name] ?? {}) as Record<string, number>;
     const set = (key: string, v: number | undefined) => {
       const next = { ...values };
@@ -2464,6 +2477,15 @@ export class GlassCardEditor extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
+    // in HA's card editor inside Glass Studio: the studio marks that one with the card's place
+    for (let n: Node | null = this, i = 0; n && i < 30; i++) {
+      n = (n as Element).parentNode ?? (n as unknown as ShadowRoot).host ?? null;
+      if (n && "glassPlace" in n) {
+        this.cardPlace = (n as unknown as { glassPlace: CardPlace }).glassPlace;
+        this.requestUpdate();
+        break;
+      }
+    }
     window.addEventListener("glass-lang", this._onLang);
     window.addEventListener("glass-clipboard", this._onLang);
     window.addEventListener("glass-look-clipboard", this._onLang);
@@ -2595,11 +2617,11 @@ export class GlassCardEditor extends LitElement {
 
   private _specForm(schema: Schema[]) {
     return schema.length
-      ? this._form({ ...this.spec.defaults, ...this._config }, schema, (v) => {
+      ? this._form({ ...this._defaults, ...this._config }, schema, (v) => {
           // an empty YAML field reports {} as soon as it shows: not a change, don't write it
           for (const [k, x] of Object.entries(v))
             if (x && typeof x === "object" && !Array.isArray(x) && !Object.keys(x).length && this._config?.[k] === undefined) delete v[k];
-          const was: Record<string, any> = { ...this.spec.defaults, ...this._config };
+          const was: Record<string, any> = { ...this._defaults, ...this._config };
           if ([...new Set([...Object.keys(v), ...Object.keys(was)])].every((k) => JSON.stringify(v[k]) === JSON.stringify(was[k]))) return;
           // a field cleared: a form may drop its key instead of reporting it empty – the setting goes too
           for (const k of Object.keys(this._config ?? {})) if (!(k in v)) v[k] = undefined;
@@ -2607,7 +2629,7 @@ export class GlassCardEditor extends LitElement {
             withoutDefaults(
               this.spec.adjust ? this.spec.adjust({ ...this._config, ...v }, this._config!, this.hass) : { ...this._config, ...v },
               this._config!,
-              this.spec.defaults,
+              this._defaults,
             ),
           );
         })
@@ -2691,8 +2713,23 @@ export class GlassCardEditor extends LitElement {
     const c = this._config ?? {};
     const tag = String(c.type ?? "").replace(/^custom:/, "");
     if (this.inSidebar || !tag.startsWith("glass-") || tag === "glass-tile" || tag === "glass-appliance") return undefined;
-    const cls = customElements.get(tag) as unknown as { sidebarCapable?: boolean; sidebarGestures?: string[]; sidebarZones?: Record<string, string>; sidebarZone?: string } | undefined;
+    const cls = customElements.get(tag) as unknown as { sidebarCapable?: boolean; sidebarGestures?: string[]; sidebarZones?: Record<string, string>; sidebarZone?: string; sidebarTrigger?: (c: Record<string, any>) => "own" | "gesture" | undefined } | undefined;
     if (!cls?.sidebarCapable) return undefined;
+    // a card that opens it by itself (the media player's name) has no gesture to pick; nothing on it opens one: no section
+    const trigger = cls.sidebarTrigger ? cls.sidebarTrigger(c) : "gesture";
+    if (!trigger) return undefined;
+    if (trigger === "own")
+      return {
+        custom: "section",
+        key: "card-sidebar",
+        title: "Sidebar",
+        secondary: "Optional",
+        schema: [
+          { custom: "hint", text: "The card opens it by itself. Rows and cards of your own can come under what it shows." },
+          { name: "sidebar_title", label: "Sidebar title", selector: { text: {} } },
+          { custom: "sidebar", card: sidebarPanel(c.sidebar as CardSidebar | undefined) },
+        ],
+      } as Schema;
     const labels: Record<string, string> = { tap: "Tap", double_tap: "Double tap", hold: "Press and hold" };
     const gestures = cls.sidebarGestures ?? ["tap", "double_tap", "hold"];
     const opens = c.sidebar_opens as string | undefined;
@@ -2908,7 +2945,7 @@ export class GlassCardEditor extends LitElement {
 
   private _body() {
     const form = (schema: Schema[]) => this._blocks(schema);
-    let ownForm = typeof this.spec.form === "function" ? this.spec.form(this._config ?? {}, this.hass) : this.spec.form;
+    let ownForm = typeof this.spec.form === "function" ? this.spec.form(this._config ?? {}, this.hass, this.cardPlace) : this.spec.form;
     // asked for from Glass Studio (the pop-up's lent dock clicked): taken once, opened whatever it was left as
     const kind = String(this._config?.type ?? "").replace("custom:", "");
     if (focusReq && focusReq.kind === kind) {

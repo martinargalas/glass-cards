@@ -210,7 +210,7 @@ sidebar_tab: player         # player | play (Speakers) | group (Play together) |
 | --- | --- | --- |
 | ![The players to pick from](../images/media/players.webp) | ![Speakers to group](../images/media/speakers.webp) | ![The library in the sidebar](../images/media/sidebar-library.webp) |
 
-A tap on a speaker under **Speakers** shows it and closes the sidebar (with a **Player** tab: shows it there); under **Play together** each speaker has its tick and volume. **Library** is on by default with `show: player`; `sidebar_library: true` adds it to any card, `false` leaves it out – with it, a tap anywhere on the player opens the sidebar on the library. `speaker_panel: menu` shows the lists over the card instead.
+A tap on a speaker under **Speakers** shows it and closes the sidebar (with a **Player** tab: shows it there); under **Play together** each speaker has its tick and volume. **Library** is on by default with `show: player`, and in another card's sidebar (`sidebar_tabs`); `sidebar_library: true` adds it to any card, `false` leaves it out – with it, a tap anywhere on the player opens the sidebar on the library. `speaker_panel: menu` shows the lists over the card instead.
 
 Give each speaker its photo with `speaker_images`. A photo without a background (a PNG or WebP with transparency) stands on its tile best; shoot them all from the same angle – the front, slightly from above – so they look alike. Without a photo the speaker shows its icon.
 
@@ -360,7 +360,7 @@ To sign the integration in, follow [ytmusicapi's browser setup](https://ytmusica
 | `volume_bar` | "row" \| "vertical" | the card's volume: a bar under the player (row, default) or a slim upright one at its right (vertical) – the card and its player layout only, not stacked on a phone |
 | `speakers` | boolean | the button of the speakers to group with the one shown (default true) |
 | `speaker_panel` | "sidebar" \| "menu" | where the players to pick from (a tap on the player's name) and the speakers to group show: the card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a list over the card (menu) |
-| `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) |
+| `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: on with `show: player` and as one of the tabs in another card's sidebar, see `sidebar_tabs`) |
 | `sidebar_tabs` | boolean | opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play together and Library as its tabs (default: on, off with `show: player`) |
 | `sidebar_player` | boolean | the sidebar's Player tab: the whole player – cover, seeking, previous / next, volume (default: on with `layout: tile`) |
 | `sidebar_tab` | "player" \| "play" \| "group" \| "library" | the tab the sidebar opens on: Player, Speakers (play), Play together (group) or Library (default: Player where there is one, Library after a tap on the player, else Speakers) – also with `sidebar_tabs` |

@@ -9,7 +9,7 @@ import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../c
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
 import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
-import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
+import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type CardPlace, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
   ["start", "Left / top"],
@@ -3862,6 +3862,10 @@ export const thermostatSpec: EditorSpec = {
   },
 };
 
+/** The player right in another card's sidebar shows Player, Play together and Library as its tabs (glass-media's _tabbed). */
+const mediaTabbed = (c: Record<string, any>, place?: CardPlace): boolean =>
+  place === "sidebar" && (c.layout ?? "card") === "card" && c.show !== "library" && c.speaker_panel !== "menu" && (c.sidebar_tabs ?? c.show !== "player");
+
 export const mediaSpec: EditorSpec = {
   parts: MEDIA_PARTS,
   lists: [
@@ -3904,13 +3908,29 @@ export const mediaSpec: EditorSpec = {
       ],
     },
   ],
-  defaults: { layout: "card", show: "all", art_background: true, speakers: true, speaker_panel: "sidebar", sidebar_tabs: true, library: true, library_layout: "sheet", library_close: 8, visualizer: true, clock: true, follow_playing: true },
-  form: (c) => {
+  sidebarSections: ["controls"],
+  // what the card does with a setting left out – some of it depends on where it sits and on its other settings
+  defaults: (c, place) => ({
+    layout: "card", show: "all", art_background: true, speakers: true, speaker_panel: "sidebar", library: true, library_layout: "sheet", library_close: 8, visualizer: true, clock: true, follow_playing: true, volume_bar: "row",
+    sidebar_tabs: c.show !== "player",
+    sidebar_player: c.layout === "tile",
+    sidebar_library: mediaTabbed(c, place) || c.show === "player",
+  }),
+  form: (c, _hass, place) => {
     const tile = c.layout === "tile";
     const screen = c.layout === "screen";
     const show = tile || screen ? "player" : (c.show ?? "all");
     const hasPlayer = show !== "library";
-    const hasLibrary = !tile && !screen && (show === "library" || (show === "all" && c.library !== false));
+    // its speakers and library open in the sidebar (not a menu over the card; the screen has none)
+    const sb = c.speaker_panel !== "menu" && !screen;
+    // in another card's sidebar: Player, Play together and Library are its tabs
+    const tabbed = mediaTabbed(c, place);
+    const sbPlayer = sb && !tabbed && (c.sidebar_player ?? tile);
+    const sbLibrary = sb && (tabbed ? c.library !== false && c.sidebar_library !== false : (c.sidebar_library ?? c.show === "player"));
+    // a library of the card's own: a sheet over the player, below it, or alone
+    const ownLibrary = !tile && !screen && !tabbed && (show === "library" || (show === "all" && c.library !== false));
+    const below = ownLibrary && show === "all" && c.library_layout === "below";
+    const more = new Set([c.entity, ...(c.entities ?? [])].filter(Boolean)).size > 1;
     return [
       {
         custom: "section",
@@ -3925,12 +3945,16 @@ export const mediaSpec: EditorSpec = {
             helper: "It shows the one playing; a tap on the player's name picks another",
             selector: { entity: { domain: "media_player", multiple: true } },
           },
-          {
-            name: "follow_playing",
-            label: "Move to the one playing",
-            helper: "Off: always the player above – another one only while you picked it",
-            selector: { boolean: {} },
-          },
+          ...(more
+            ? [
+                {
+                  name: "follow_playing",
+                  label: "Move to the one playing",
+                  helper: "Off: always the player above – another one only while you picked it",
+                  selector: { boolean: {} },
+                },
+              ]
+            : []),
           grid(
             { name: "name", label: "Name", selector: { text: {} } },
             {
@@ -3964,15 +3988,13 @@ export const mediaSpec: EditorSpec = {
               ]),
         ],
       },
-      ...(hasPlayer
-        ? [
             {
               custom: "section",
               key: "controls",
               title: "Controls",
               schema: [
-                { name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } },
-                ...(tile
+                // (the tile has no menu of its own: only to get back from one)
+                ...(screen || (tile && sb)
                   ? []
                   : [
                       {
@@ -3984,51 +4006,55 @@ export const mediaSpec: EditorSpec = {
                         helper: "Where the players to pick and the speakers to group show",
                       },
                     ]),
-                ...(c.speaker_panel === "menu" || screen
-                  ? []
-                  : [
+                // right in another card's sidebar: its tabs there (the player or the library alone has none by itself)
+                ...(sb && place === "sidebar" && !tile && show !== "library"
+                  ? [
+                      {
+                        name: "sidebar_tabs",
+                        label: "Tabs in a sidebar",
+                        helper: "The player is the first tab, the ones switched on below come after it. Off: the player without tabs",
+                        selector: { boolean: {} },
+                      },
+                    ]
+                  : []),
+                ...(sb && !tabbed && !tile
+                  ? [
+                      {
+                        name: "sidebar_player",
+                        label: "Player in the sidebar",
+                        helper: "A tab with the whole player: the cover, seeking, previous and next, the volume",
+                        selector: { boolean: {} },
+                      },
+                    ]
+                  : []),
+                ...(sb
+                  ? [{ name: "speakers", label: "Play together in the sidebar", helper: "A tab with the speakers of the same kind to play along", selector: { boolean: {} } }]
+                  : screen || tile || show === "library"
+                    ? []
+                    : [{ name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } }]),
+                ...(sb
+                  ? [
+                      {
+                        // (`library: false` takes the tab away too: that one is switched then)
+                        name: tabbed && c.library === false ? "library" : "sidebar_library",
+                        label: "Library in the sidebar",
+                        helper: tabbed || tile || !hasPlayer ? "A tab with the player's playlists, albums and artists" : "A tab with the player's playlists, albums and artists – a tap on the player opens it",
+                        selector: { boolean: {} },
+                      },
                       {
                         ...select("sidebar_tab", [
                           ["", "Automatic"],
-                          ...((c.sidebar_player ?? tile) || (!tile && show === "all" && c.sidebar_tabs !== false) ? ([["player", "Player"]] as [string, string][]) : []),
-                          ["play", "Speakers"],
+                          ...(tabbed || sbPlayer ? ([["player", "Player"]] as [string, string][]) : []),
+                          ...(!tabbed || more ? ([["play", "Speakers"]] as [string, string][]) : []),
                           ...(c.speakers === false ? [] : ([["group", "Play together"]] as [string, string][])),
-                          // (in another card's sidebar the library is a tab by default)
-                          ...((c.sidebar_library ?? (c.show === "player" || (!tile && show === "all" && c.library !== false && c.sidebar_tabs !== false))) ? ([["library", "Library"]] as [string, string][]) : []),
+                          ...(sbLibrary ? ([["library", "Library"]] as [string, string][]) : []),
                         ]),
                         label: "Sidebar opens on",
-                        helper: "The tab shown first. Automatic: Player where there is one, Library after a tap on the player, else Speakers",
+                        helper: tabbed ? "The tab shown first. Automatic: Player" : "The tab shown first. Automatic: Player where there is one, Library after a tap on the player, else Speakers",
                       },
-                      // the tile always has it: its pill can't skip or seek
-                      ...(tile
-                        ? []
-                        : [
-                            {
-                              name: "sidebar_player",
-                              label: "Player in the sidebar",
-                              helper: "A tab with the whole player: the cover, seeking, previous and next, the volume",
-                              selector: { boolean: {} },
-                            },
-                          ]),
-                      {
-                        name: "sidebar_library",
-                        label: "Library in the sidebar",
-                        helper: "A third tab beside Speakers and Play together: the player's library – a tap on the player opens it. Default: on with the player alone",
-                        selector: { boolean: {} },
-                      },
-                      // the player or the library alone: no tabs by themselves
-                      ...(tile || c.show === "player" || c.show === "library"
-                        ? []
-                        : [
-                            {
-                              name: "sidebar_tabs",
-                              label: "Tabs in a sidebar",
-                              helper: "Opened in another card's sidebar (a speaker's tile): Player, Play together and Library as its tabs",
-                              selector: { boolean: {} },
-                            },
-                          ]),
-                    ]),
-                ...(tile
+                    ]
+                  : []),
+                ...(tile || !hasPlayer
                   ? []
                   : [
                       {
@@ -4038,17 +4064,19 @@ export const mediaSpec: EditorSpec = {
                         selector: { boolean: {} },
                       },
                     ]),
-                {
-                  name: "media_keys",
-                  label: "Keyboard media keys",
-                  helper: "Play / pause, next and previous on a computer's keyboard play on this player – also with the window minimised or the pop-up closed. The tab plays silence for it (a speaker on the tab); after loading, one click on the page",
-                  selector: { boolean: {} },
-                },
+                ...(hasPlayer
+                  ? [
+                      {
+                        name: "media_keys",
+                        label: "Keyboard media keys",
+                        helper: "Play / pause, next and previous on a computer's keyboard play on this player – also with the window minimised or the pop-up closed. The tab plays silence for it (a speaker on the tab); after loading, one click on the page",
+                        selector: { boolean: {} },
+                      },
+                    ]
+                  : []),
               ],
             },
-          ]
-        : []),
-      ...(tile || screen || show === "player"
+      ...(!sbLibrary && (tile || screen || tabbed || show === "player")
         ? []
         : [
             {
@@ -4056,7 +4084,7 @@ export const mediaSpec: EditorSpec = {
               key: "library",
               title: "Library",
               schema: [
-                ...(show === "all"
+                ...(show === "all" && !tabbed
                   ? [
                       {
                         name: "library",
@@ -4066,7 +4094,7 @@ export const mediaSpec: EditorSpec = {
                       },
                     ]
                   : []),
-                ...(show === "all" && c.library !== false
+                ...(show === "all" && ownLibrary
                   ? [
                       grid(
                         {
@@ -4076,16 +4104,20 @@ export const mediaSpec: EditorSpec = {
                           ]),
                           label: "Library layout",
                         },
-                        {
-                          name: "library_close",
-                          label: "Hide the library after",
-                          helper: "Opened while something plays (0 = it stays open)",
-                          selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "s" } },
-                        },
+                        ...(below
+                          ? []
+                          : [
+                              {
+                                name: "library_close",
+                                label: "Hide the library after",
+                                helper: "Opened while something plays (0 = it stays open)",
+                                selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "s" } },
+                              }
+                            ]),
                       ),
                     ]
                   : []),
-                ...(hasLibrary
+                ...(ownLibrary || sbLibrary
                   ? [
                       {
                         name: "library_from",
@@ -4157,7 +4189,8 @@ export const mediaSpec: EditorSpec = {
                 label: "Play button colour",
                 helper: "Default: graphite by day, light at night", },
             ),
-            ...(screen || c.layout === "tile"
+            // (upright only beside a player of its own height: not with the library below it, nor filling the screen)
+            ...(screen || tile || !hasPlayer || below || c.fill_height
               ? []
               : [
                   { ...select("volume_bar", [["row", "Under the player"], ["vertical", "Upright at the right"]]), label: "Volume bar", helper: "Upright: not on a phone, where the card stacks" },
@@ -4183,7 +4216,7 @@ export const mediaSpec: EditorSpec = {
                       )
                     : []),
                 ]),
-            ...(c.speaker_panel === "menu"
+            ...(!sb
               ? []
               : part(
                   "Speaker tiles",
@@ -4195,7 +4228,7 @@ export const mediaSpec: EditorSpec = {
           ),
         ],
       },
-      ...(hasPlayer && c.speaker_panel !== "menu"
+      ...(sb
         ? [
             {
               custom: "section",
@@ -4234,7 +4267,11 @@ export const mediaSpec: EditorSpec = {
             },
           ]
         : []),
-      ...(hasPlayer ? [{ custom: "section", key: "actions", title: "Actions", schema: actionFields(c, ["tap_action", "hold_action"]) }] : []),
+      ...(hasPlayer ? [{ custom: "section", key: "actions", title: "Actions", schema: [
+              // the visualizer takes the cover's tap: the tap action is left with the icon of a player at rest
+              ...(!tile && c.visualizer !== false ? [{ custom: "hint", text: screen ? "A tap on the cover shows the visualizer – switch it off in Controls to use a tap action." : "While something plays, a tap on the cover shows the visualizer – the tap action works only with nothing playing. Switch the visualizer off in Controls to use it always." }] : []),
+              ...actionFields(c, screen && c.visualizer !== false ? ["hold_action"] : ["tap_action", "hold_action"]),
+            ] }] : []),
       {
         custom: "section",
         key: "advanced",

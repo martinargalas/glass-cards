@@ -1567,7 +1567,13 @@ class GlassMedia extends GlassElement<MediaConfig> {
   }
 
   static override hasOwnSidebar(c: Record<string, unknown>) {
-    return c.speaker_panel !== "menu";
+    return c.speaker_panel !== "menu" && c.layout !== "screen";
+  }
+
+  /** What opens a sidebar on it, for its editor: the player's name by itself, the speakers button (a gesture, sidebarZone), or nothing. */
+  static sidebarTrigger(c: Record<string, unknown>): "own" | "gesture" | undefined {
+    if (GlassMedia.hasOwnSidebar(c)) return "own";
+    return (c.layout ?? "card") === "card" && c.show !== "library" && c.speakers !== false ? "gesture" : undefined;
   }
 
   /** the speakers' sidebar while it is open (it renders anew with the card) */

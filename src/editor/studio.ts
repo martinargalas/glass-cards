@@ -11,7 +11,7 @@ import { addStarterDashboard } from "./starter";
 import { ALSO_KEY } from "./starter";
 import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
-  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown } from "./editor";
+  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
 import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
 import { tSchema } from "./i18n";
@@ -4974,6 +4974,7 @@ export class GlassStudio extends LitElement {
                 .hass=${this._cardHass}
                 .lovelace=${this.lovelace}
                 .value=${card}
+                .glassPlace=${this._placeOf(sel)}
                 @GUImode-changed=${(e: CustomEvent) => {
                   e.stopPropagation();
                   this._yaml = !e.detail?.guiMode;
@@ -5634,13 +5635,13 @@ export class GlassStudio extends LitElement {
     }
     this._ownSb.owner = owner;
     // the card's whole editor, as on the dashboard – what shapes this part of its sidebar first and open
-    const el = this._ownSb.el as EditorEl & { spec?: { sidebarSections?: string[] }; firstSections?: string[]; inSidebar?: boolean; requestUpdate?: () => void };
+    const el = this._ownSb.el as EditorEl & { spec?: { sidebarSections?: string[] }; firstSections?: string[]; cardPlace?: CardPlace; requestUpdate?: () => void };
     const first = el.spec?.sidebarSections ?? [];
     if (el.firstSections !== first) el.firstSections = first;
     // a card of its own in the sidebar (an appliance's `panel`): no sidebar of its own to offer
-    const inSb = owner[owner.length - 1] === "panel";
-    if (el.inSidebar !== inSb) {
-      el.inSidebar = inSb;
+    const place = this._placeOf(owner);
+    if (el.cardPlace !== place) {
+      el.cardPlace = place;
       el.requestUpdate?.();
     }
     el.hass = this._cardHass;
@@ -5650,6 +5651,19 @@ export class GlassStudio extends LitElement {
       el.setConfig(card);
     }
     return html`<div class="pane-title sub">${t("The card's settings")}</div>${el}`;
+  }
+  /** Where a card sits for its editor: right on a sidebar's window, deeper in one, or not in one (undefined). */
+  private _placeOf(p: Path): CardPlace {
+    const n = p.length;
+    const top = p[n - 1] === "panel";
+    const row = typeof p[n - 1] === "number" && (p[n - 2] === "sidebar_cards" || (p[n - 2] === "cards" && p[n - 3] === "sidebar"));
+    if (top || row) {
+      const holder = p.slice(0, top ? -1 : -2);
+      const h = (get(this._config, holder) as Cfg | undefined) ?? {};
+      // on a glass of its own there (the sidebar's tile_glass, a row's own glass) it is a tile, as in a panel
+      return h[`${this._sbPre(holder)}tile_glass`] || (row && (get(this._config, p) as Cfg | undefined)?.glass) ? "inner" : "sidebar";
+    }
+    return p.includes("sidebar_cards") || p.some((x, i) => (x === "sidebar" && p[i + 1] === "cards") || (x === "panel" && i < n - 1)) ? "inner" : undefined;
   }
   private _ownEditor(card: Cfg, sel: Path) {
     const tag = String(card.type ?? "").replace(/^custom:/, "");
@@ -5669,9 +5683,9 @@ export class GlassStudio extends LitElement {
     el.hass = this._cardHass;
     el.lovelace = this.lovelace;
     // a card inside a sidebar opens no sidebar of its own
-    const inSidebar = sel.includes("sidebar_cards") || sel.some((p, i) => p === "sidebar" && sel[i + 1] === "cards");
-    if ((el as any).inSidebar !== inSidebar) {
-      (el as any).inSidebar = inSidebar;
+    const place = this._placeOf(sel);
+    if ((el as any).cardPlace !== place) {
+      (el as any).cardPlace = place;
       (el as any).requestUpdate?.();
     }
     if ((el as any)._studioCfg !== card) {
