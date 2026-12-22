@@ -3871,7 +3871,16 @@ const e = {
   "Values shown with the clock – the temperature outside, the power, what the doors say.": "Des valeurs avec l'horloge – la température dehors, la consommation, l'état des portes.",
   "none: without one": "none : sans icône",
   "Colour strength": "Intensité de la couleur",
-  "Low: a light tint in the glass": "Faible : une légère teinte dans le verre"
+  "Low: a light tint in the glass": "Faible : une légère teinte dans le verre",
+  "Rooms on a phone": "Les pièces sur téléphone",
+  "The rooms dashboard made for your phone too: rooms at the top, pop-ups at the bottom, sidebars over the whole screen. Click to add it.": "Le tableau de bord par pièce, désormais aussi pour le téléphone : pièces en haut, pop-ups en bas, barres latérales en plein écran. Cliquez pour l'ajouter.",
+  "A flip clock, digits in liquid glass or what plays, over the whole screen of a wall tablet.": "Une horloge à volets, des chiffres en verre liquide ou ce qui joue, sur tout l'écran d'une tablette murale.",
+  "A dock that does more": "Un dock qui en fait plus",
+  "At the top on a phone, and a pop-up's pages as dots on its button – tap it again for the next one.": "En haut sur un téléphone, et les pages d'un pop-up en points sur son bouton – touchez-le encore pour la suivante.",
+  "Sidebars that make room": "Des barres latérales qui font de la place",
+  "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Tout le tableau de bord peut rétrécir à côté d'une barre latérale ouverte, pour utiliser les deux.",
+  "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "Le dock et les pop-ups sans Bubble Card, et les modifications faites ailleurs sont conservées à l'enregistrement.",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Les pièces sur téléphone – la démo par pièce adaptée au téléphone : les pièces en haut, les pop-ups en bas, les barres latérales en plein écran"
 };
 export {
   e as fr

@@ -554,11 +554,11 @@ const Eb = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Qc = {
-  cs: () => import("./lang-cs.js?v=9646c9e8f5").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=7f18425cd3").then((n) => n.de),
-  el: () => import("./lang-el.js?v=4fcc81ea64").then((n) => n.el),
-  es: () => import("./lang-es.js?v=958088a1eb").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=15b254e77c").then((n) => n.fr)
+  cs: () => import("./lang-cs.js?v=64b41042e5").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=133b05735e").then((n) => n.de),
+  el: () => import("./lang-el.js?v=3c6b2beb1f").then((n) => n.el),
+  es: () => import("./lang-es.js?v=4a91bd113e").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=aece6945bc").then((n) => n.fr)
 }, tk = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -10993,7 +10993,7 @@ function Aw(n) {
 let nr, Mf;
 const zf = () => document.querySelector("home-assistant");
 function ms() {
-  return Mf ??= import("./glass-editor.js?v=42783de6c9").then(
+  return Mf ??= import("./glass-editor.js?v=fec59fd9be").then(
     (n) => {
       if (n.loadEditor !== ms) throw Vu();
       return nr = n;
@@ -57337,6 +57337,41 @@ const Tg = "glass-cards-version", Ag = "https://glass.argalas.org/docs/cards/", 
         icon: "mdi:window-restore"
       }
     ]
+  },
+  {
+    version: "1.12.4",
+    items: [
+      {
+        name: "Rooms on a phone",
+        text: "The rooms dashboard made for your phone too: rooms at the top, pop-ups at the bottom, sidebars over the whole screen. Click to add it.",
+        install: !0,
+        icon: "mdi:cellphone"
+      },
+      {
+        name: "Screensaver",
+        text: "A flip clock, digits in liquid glass or what plays, over the whole screen of a wall tablet.",
+        doc: "screensaver",
+        icon: "mdi:clock-digital"
+      },
+      {
+        name: "A dock that does more",
+        text: "At the top on a phone, and a pop-up's pages as dots on its button – tap it again for the next one.",
+        doc: "dock",
+        icon: "mdi:dock-bottom"
+      },
+      {
+        name: "Sidebars that make room",
+        text: "The whole dashboard can shrink beside an open sidebar, so you can use both.",
+        doc: "/sidebar",
+        icon: "mdi:dock-right"
+      },
+      {
+        name: "Dashboard Studio",
+        text: "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.",
+        doc: "/studio",
+        icon: "mdi:pencil-ruler"
+      }
+    ]
   }
 ];
 function Vc(n, t) {
@@ -57377,7 +57412,8 @@ function G9(n, t, e) {
       .head .text { flex: 1; }
       b { display: block; font-weight: 600; font-size: 15px; }
       .head span { opacity: 0.72; font-size: 13px; }
-      .items { display: grid; gap: 8px; }
+      /* several versions at once: the list scrolls, the buttons stay in view */
+      .items { display: grid; gap: 8px; max-height: calc(100dvh - 220px); overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; }
       a.item { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; border-radius: 16px; padding: 12px 14px; background: rgba(127,127,127,0.16); }
       a.item:hover { background: rgba(127,127,127,0.26); }
       a.item ha-icon { --mdc-icon-size: 26px; flex: none; color: var(--primary-color, #0a84ff); }
@@ -57404,7 +57440,7 @@ function G9(n, t, e) {
   };
   s.querySelector(".close").addEventListener("click", a), s.querySelector(".ok").addEventListener("click", a), s.querySelectorAll("a.item").forEach((o) => o.addEventListener("click", () => o.getAttribute("href")?.includes("glass-demo=install") ? a() : void e())), document.body.appendChild(i);
 }
-const lp = "1.12.3", Eg = {
+const lp = "1.12.4", Eg = {
   version: lp,
   GlassElement: G,
   lit: { LitElement: Ht, html: u, css: J, svg: j, nothing: f },

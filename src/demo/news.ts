@@ -14,4 +14,5 @@ export const DEMO_NEWS: string[] = [
   "Pop-ups without Bubble Card – the demo's pop-ups are glass pop-ups now, so the whole demo works with Glass Cards alone",
   "The same home by room – a second demo: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Pick By room under Demo dashboard",
   "Devices – every device of the rooms demo by category and room, in a pop-up of its own; drag across a small lamp's tile to set its brightness",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen",
 ];

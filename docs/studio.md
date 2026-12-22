@@ -123,7 +123,8 @@ Glass cards have their settings in tabs:
   apexcharts-card, WebRTC Camera).
 
 Above the tabs, **Placement** sets **Shown on** (phone / tablet / computer) and when the card shows
-(visibility conditions).
+(visibility conditions). Beside a [tabs card](cards/tabs.md) it also has **Shown in tab**: *All*, or the tab
+the card belongs to. A card you add goes to the tab that is open; click a tab in the preview to open it.
 
 Other cards (Home Assistant's, from the Marketplace) get Home Assistant's own editor here, or their YAML.
 

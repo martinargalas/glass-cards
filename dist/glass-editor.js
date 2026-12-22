@@ -1,5 +1,5 @@
-import { t as Ti, u as Pi, i as Ao, N as Oe, A as S, b as g, a as qt, k as Li, c as pt, n as Di, d as Ei, e as Re, o as Ra, r as ut, s as it, f as so, p as Ke, g as ge, P as re, h as Ba, l as Ma, j as Na, L as Wa, m as zi, q as No, v as Ri, w as F, x as no, y as Bi, z as Mi, B as Ni, C as Wi, D as Co, E as Ii, F as qi, G as Hi, H as ji, I as Fi, J as Ui, K as Gi, M as Ki, O as Vi, Q as Yi, R as Ji, S as Xi, T as Zi, U as Qi, V as es, W as ts, X as os, Y as as, Z as is, _ as ss, $ as ns, a0 as rs, a1 as ls, a2 as cs, a3 as ds, a4 as ps, a5 as ms, a6 as hs, a7 as _t, a8 as Je, a9 as ro, aa as lo, ab as co, ac as us, ad as _s, ae as E, af as gs, ag as se, ah as Le, ai as Ct, aj as bs, ak as Ia, al as ys, am as Wo, an as Io, ao as Pe, ap as fs, aq as Oo, ar as qa, as as qo, at as ie, au as ws, av as Ho, aw as vs, ax as J, ay as ks, az as Ft, aA as Ut, aB as xs, aC as $s, aD as gt, aE as bt, aF as Ss, aG as As, aH as Cs, aI as Os, aJ as st, aK as jo, aL as Ts, aM as Ps, aN as Ls, aO as Ds, aP as Es, aQ as Fo, aR as zs, aS as Rs, aT as Uo, aU as Bs, aV as Ms, aW as Go, aX as Ko, aY as Ns, aZ as Ws, a_ as Vo, a$ as Is, b0 as qs, b1 as Hs } from "./glass-core.js?v=42783de6c9";
-import { b2 as kl } from "./glass-core.js?v=42783de6c9";
+import { t as Ti, u as Pi, i as Ao, N as Oe, A as S, b as g, a as qt, k as Li, c as pt, n as Di, d as Ei, e as Re, o as Ra, r as ut, s as it, f as so, p as Ke, g as ge, P as re, h as Ba, l as Ma, j as Na, L as Wa, m as zi, q as No, v as Ri, w as F, x as no, y as Bi, z as Mi, B as Ni, C as Wi, D as Co, E as Ii, F as qi, G as Hi, H as ji, I as Fi, J as Ui, K as Gi, M as Ki, O as Vi, Q as Yi, R as Ji, S as Xi, T as Zi, U as Qi, V as es, W as ts, X as os, Y as as, Z as is, _ as ss, $ as ns, a0 as rs, a1 as ls, a2 as cs, a3 as ds, a4 as ps, a5 as ms, a6 as hs, a7 as _t, a8 as Je, a9 as ro, aa as lo, ab as co, ac as us, ad as _s, ae as E, af as gs, ag as se, ah as Le, ai as Ct, aj as bs, ak as Ia, al as ys, am as Wo, an as Io, ao as Pe, ap as fs, aq as Oo, ar as qa, as as qo, at as ie, au as ws, av as Ho, aw as vs, ax as J, ay as ks, az as Ft, aA as Ut, aB as xs, aC as $s, aD as gt, aE as bt, aF as Ss, aG as As, aH as Cs, aI as Os, aJ as st, aK as jo, aL as Ts, aM as Ps, aN as Ls, aO as Ds, aP as Es, aQ as Fo, aR as zs, aS as Rs, aT as Uo, aU as Bs, aV as Ms, aW as Go, aX as Ko, aY as Ns, aZ as Ws, a_ as Vo, a$ as Is, b0 as qs, b1 as Hs } from "./glass-core.js?v=fec59fd9be";
+import { b2 as kl } from "./glass-core.js?v=fec59fd9be";
 const Ha = "glass-cards-editor-lang";
 let Ot = (() => {
   try {
@@ -9329,7 +9329,8 @@ const wr = {
   "More pop-up – each part folds away under its header, with a line on what it's for; and the media player as a screensaver: open it from the More pop-up",
   "Pop-ups without Bubble Card – the demo's pop-ups are glass pop-ups now, so the whole demo works with Glass Cards alone",
   "The same home by room – a second demo: a dock at the side opens the pop-ups, the dock at the bottom picks the room. Pick By room under Demo dashboard",
-  "Devices – every device of the rooms demo by category and room, in a pop-up of its own; drag across a small lamp's tile to set its brightness"
+  "Devices – every device of the rooms demo by category and room, in a pop-up of its own; drag across a small lamp's tile to set its brightness",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen"
 ];
 async function ve(i) {
   const [e, t] = await Promise.all([

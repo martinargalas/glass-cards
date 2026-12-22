@@ -3875,4 +3875,13 @@ export const es: Dict = {
   "none: without one": "none: sin icono",
   "Colour strength": "Intensidad del color",
   "Low: a light tint in the glass": "Baja: un tono ligero en el cristal",
+  "Rooms on a phone": "Habitaciones en el teléfono",
+  "The rooms dashboard made for your phone too: rooms at the top, pop-ups at the bottom, sidebars over the whole screen. Click to add it.": "El dashboard por habitaciones, ahora también para el teléfono: habitaciones arriba, pop-ups abajo, barras laterales a pantalla completa. Haz clic para añadirlo.",
+  "A flip clock, digits in liquid glass or what plays, over the whole screen of a wall tablet.": "Un reloj de láminas, dígitos de vidrio líquido o lo que suena, a pantalla completa en una tablet de pared.",
+  "A dock that does more": "Un dock que hace más",
+  "At the top on a phone, and a pop-up's pages as dots on its button – tap it again for the next one.": "Arriba en el teléfono, y las páginas de un pop-up como puntos en su botón: tócalo otra vez para la siguiente.",
+  "Sidebars that make room": "Barras laterales que hacen sitio",
+  "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Todo el dashboard puede encogerse junto a una barra lateral abierta, para usar los dos.",
+  "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "El dock y los pop-ups sin Bubble Card, y los cambios hechos en otro sitio se conservan al guardar.",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Habitaciones en el teléfono – la demo por habitaciones adaptada al teléfono: las habitaciones arriba, los pop-ups abajo, las barras laterales a pantalla completa",
 };

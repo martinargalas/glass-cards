@@ -3880,7 +3880,16 @@ const e = {
   "Values shown with the clock – the temperature outside, the power, what the doors say.": "Hodnoty zobrazené s hodinami – venkovní teplota, spotřeba, stav dveří.",
   "none: without one": "none: bez ikony",
   "Colour strength": "Síla barvy",
-  "Low: a light tint in the glass": "Nízká: lehký nádech ve skle"
+  "Low: a light tint in the glass": "Nízká: lehký nádech ve skle",
+  "Rooms on a phone": "Místnosti na telefonu",
+  "The rooms dashboard made for your phone too: rooms at the top, pop-ups at the bottom, sidebars over the whole screen. Click to add it.": "Dashboard po místnostech je teď i pro telefon: místnosti nahoře, pop-upy dole, sidebary přes celou obrazovku. Kliknutím ho přidáte.",
+  "A flip clock, digits in liquid glass or what plays, over the whole screen of a wall tablet.": "Překlápěcí hodiny, číslice z tekutého skla nebo to, co hraje – přes celou obrazovku nástěnného tabletu.",
+  "A dock that does more": "Dock, který umí víc",
+  "At the top on a phone, and a pop-up's pages as dots on its button – tap it again for the next one.": "Na telefonu nahoře a stránky pop-upu jako tečky na jeho tlačítku – dalším klepnutím přejdete na další.",
+  "Sidebars that make room": "Sidebary, které si udělají místo",
+  "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Celý dashboard se může zmenšit vedle otevřeného sidebaru, takže používáte obojí.",
+  "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "Dock a pop-upy bez Bubble Card a změny provedené jinde při uložení zůstanou.",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Místnosti na telefonu – demo po místnostech rozložené pro telefon: místnosti nahoře, pop-upy dole, sidebary přes celou obrazovku"
 };
 export {
   e as cs

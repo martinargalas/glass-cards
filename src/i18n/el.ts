@@ -3885,4 +3885,13 @@ export const el: Dict = {
   "none: without one": "none: χωρίς εικονίδιο",
   "Colour strength": "Ένταση χρώματος",
   "Low: a light tint in the glass": "Χαμηλή: ελαφριά απόχρωση στο γυαλί",
+  "Rooms on a phone": "Δωμάτια στο κινητό",
+  "The rooms dashboard made for your phone too: rooms at the top, pop-ups at the bottom, sidebars over the whole screen. Click to add it.": "Ο πίνακας ανά δωμάτιο και για το κινητό: δωμάτια επάνω, αναδυόμενα κάτω, πλαϊνά πάνελ σε όλη την οθόνη. Κάντε κλικ για προσθήκη.",
+  "A flip clock, digits in liquid glass or what plays, over the whole screen of a wall tablet.": "Ρολόι με πτυσσόμενα ψηφία, ψηφία από υγρό γυαλί ή ό,τι παίζει, σε όλη την οθόνη ενός tablet τοίχου.",
+  "A dock that does more": "Ένα dock που κάνει περισσότερα",
+  "At the top on a phone, and a pop-up's pages as dots on its button – tap it again for the next one.": "Επάνω στο κινητό, και οι σελίδες ενός αναδυόμενου ως κουκκίδες στο κουμπί του – πατήστε το ξανά για την επόμενη.",
+  "Sidebars that make room": "Πλαϊνά πάνελ που κάνουν χώρο",
+  "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Όλος ο πίνακας μπορεί να μικρύνει δίπλα σε ένα ανοιχτό πλαϊνό πάνελ, ώστε να χρησιμοποιείτε και τα δύο.",
+  "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "Το dock και τα αναδυόμενα χωρίς Bubble Card, και οι αλλαγές που έγιναν αλλού διατηρούνται όταν αποθηκεύετε.",
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Δωμάτια στο κινητό – η επίδειξη ανά δωμάτιο στημένη για κινητό: τα δωμάτια επάνω, τα αναδυόμενα κάτω, τα πλαϊνά πάνελ σε όλη την οθόνη",
 };
