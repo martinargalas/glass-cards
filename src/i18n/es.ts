@@ -3885,8 +3885,6 @@ export const es: Dict = {
   "Runtime today (h)": "Tiempo de funcionamiento hoy (h)",
   "Temperatures": "Temperaturas",
   "Indoor average temperature": "Temperatura interior media",
-  "Gas total (m³)": "Gas total (m³)",
-  "Gas total (kWh)": "Gas total (kWh)",
   "Gas day (m³)": "Gas diario (m³)",
   "Gas day (kWh)": "Gas diario (kWh)",
   "Gas cost day (€)": "Coste diario del gas (€)",

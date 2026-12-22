@@ -73,6 +73,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Chart](cards/chart.md) | apexcharts-card in the glass look, following the period bar |
 | [Graph](cards/graph.md) | A few sensors' last hours, one at a time – their names as tabs |
 | [Heat pump](cards/heat-pump.md) | The heat flowing from outside to the house and the hot water tank |
+| [Gas boiler](cards/gas-boiler.md) | A gas boiler diagram with daily and monthly gas use, cost and configured runtime sensors |
 | [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward – charts and values follow it ([how](periods.md)) |
 | [Schedule](cards/schedule.md) | A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system |
 | [Sun and shading](cards/sun-shading.md) | The sun over a compass with your windows and the shading decision |

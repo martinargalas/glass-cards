@@ -19,7 +19,6 @@ type Role =
   | "boiler_switch" | "blocked" | "manual_hold"
   | "outside" | "indoor"
   | "demand" | "pump"
-  | "gas_m3_total" | "gas_kwh_total"
   | "gas_m3_day" | "gas_kwh_day" | "gas_m3_month" | "gas_kwh_month"
   | "gas_cost_day" | "gas_cost_month" | "runtime_today" | "runtime_month";
 

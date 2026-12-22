@@ -4840,8 +4840,6 @@ export const gasBoilerSpec: EditorSpec = {
           name: "entities",
           title: "Gas counter",
           schema: [
-            { name: "gas_m3_total", label: "Gas total (m³)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_kwh_total", label: "Gas total (kWh)", selector: { entity: { domain: "sensor" } } },
             { name: "gas_m3_day", label: "Gas day (m³)", selector: { entity: { domain: "sensor" } } },
             { name: "gas_kwh_day", label: "Gas day (kWh)", selector: { entity: { domain: "sensor" } } },
             { name: "gas_cost_day", label: "Gas cost day (€)", selector: { entity: { domain: "sensor" } } },
