@@ -1,9 +1,10 @@
 import { cs } from "./cs";
 import { de } from "./de";
+import { el } from "./el";
 
 /**
  * One dictionary for the cards and the editor. The source language is English: a text's
- * key is its English wording. Other languages are packs keyed by that text (./cs.ts, ./de.ts);
+ * key is its English wording. Other languages are packs keyed by that text (./cs.ts, ./de.ts, ./el.ts);
  * a text missing in a pack stays English. The language is the HA user's (Profile →
  * Language) – there is no other place to set it.
  *
@@ -52,12 +53,13 @@ const en: Dict = {
   "cover.closing": "Closing",
 };
 
-const PACKS: Record<string, Dict> = { cs, de };
+const PACKS: Record<string, Dict> = { cs, de, el };
 /** The languages there is a pack for, by their own name (the editor's language picker). */
 export const LANGS: [string, string][] = [
   ["en", "English"],
   ["cs", "Čeština"], // i18n-ok
   ["de", "Deutsch"],
+  ["el", "Ελληνικά"], // i18n-ok
 ];
 const packOf = (l: string) => PACKS[l] ?? PACKS[l.split("-")[0]];
 

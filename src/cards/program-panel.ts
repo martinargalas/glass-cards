@@ -254,7 +254,7 @@ class GlassProgramPanel extends LitElement {
         ${alerts.filter((a) => a.urgent).map((a) => this._pill("mdi:alert-circle-outline", a.name, "", "warn"))}
         ${this._pill(s === "run" ? "mdi:play-circle-outline" : s === "pause" ? "mdi:pause-circle-outline" : s === "finished" ? "mdi:check-circle-outline" : devIcon, stateWord(hass, st, hc.kind), tr("State"))}
         ${active && Number.isFinite(pct) ? this._pill("mdi:progress-clock", `${Math.round(pct)} %`, tr("Progress")) : nothing}
-        ${active && left ? this._pill("mdi:timer-outline", left, tr("Left")) : nothing}
+        ${active && left ? this._pill("mdi:timer-outline", left, tr("left")) : nothing}
         ${active && at ? this._pill("mdi:flag-checkered", at, tr("Ends")) : nothing}
         ${door ? this._pill(door.state === "open" ? "mdi:door-open" : "mdi:door-closed", door.state === "open" ? tr("Open") : door.state === "locked" ? tr("Locked") : tr("Closed"), tr("Door")) : nothing}
         ${alerts.filter((a) => !a.urgent).map((a) => this._pill("mdi:information-outline", a.name, ""))}

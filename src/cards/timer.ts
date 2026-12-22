@@ -247,7 +247,7 @@ class GlassTimer extends GlassElement<TimerConfig> {
     const lang = language(hass);
     const endsAt = running && st?.attributes.finishes_at ? new Intl.DateTimeFormat(lang, { hour: "numeric", minute: "2-digit" }).format(new Date(st.attributes.finishes_at)) : "";
     const big = this._drag !== undefined ? clock(this._drag * 60) : running || paused ? clock(now.left) : done ? "0:00" : clock(now.dur);
-    const cap = done ? tr("Done") : running ? tr("Left") : paused ? tr("Paused") : this._drag !== undefined ? tr("Set to") : tr("Timer");
+    const cap = done ? tr("Done") : running ? tr("left") : paused ? tr("Paused") : this._drag !== undefined ? tr("Set to") : tr("Timer");
     const btn = part(c.buttons_glass, c.buttons_color);
     const chip = part(c.chips_glass, c.chips_color);
     const name = c.name ?? item.name ?? st?.attributes.friendly_name ?? tr("Timer");
