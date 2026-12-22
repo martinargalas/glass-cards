@@ -4,8 +4,7 @@ import { keyed } from "lit/directives/keyed.js";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { thermostatSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { cssColor, tint } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
@@ -320,7 +319,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   static override sidebarCapable = true;
   static override parts = THERMOSTAT_PARTS;
   static getConfigElement() {
-    return makeEditor(thermostatSpec);
+    return cardEditor("thermostatSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

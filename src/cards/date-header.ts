@@ -3,8 +3,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { dateHeaderSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { evalCondition, type Condition } from "../core/conditions";
 import { displayText, type ValueOptions } from "../core/format";
 import { language } from "../core/settings";
@@ -49,7 +48,7 @@ class GlassDateHeader extends GlassElement<DateHeaderConfig> {
   static override wrapTile = true;
   static override parts = DATE_HEADER_PARTS;
   static getConfigElement() {
-    return makeEditor(dateHeaderSpec);
+    return cardEditor("dateHeaderSpec");
   }
 
   private _timer?: number;

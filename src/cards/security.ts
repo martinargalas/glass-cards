@@ -6,8 +6,7 @@ import { LiquidController, PART_GL } from "../core/liquid";
 import { wallpaperElement } from "../core/liquid-gl";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { securitySpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { control, liquidBar, surface } from "../core/styles";
 import { materials, matTint, type Material } from "../core/materials";
@@ -291,7 +290,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(securitySpec);
+    return cardEditor("securitySpec");
   }
 
   static getStubConfig(hass?: HomeAssistant) {

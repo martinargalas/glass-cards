@@ -4,8 +4,7 @@ import { css, html, nothing, svg, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { graphSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { UnderCanvas, surfaceColor } from "../core/under-canvas";
@@ -63,7 +62,7 @@ const SHORT: [RegExp, string][] = [
 class GlassGraph extends GlassElement<GraphConfig> {
   static override parts = GRAPH_PARTS;
   static getConfigElement() {
-    return makeEditor(graphSpec);
+    return cardEditor("graphSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

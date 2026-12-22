@@ -3,8 +3,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { createCard, registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { chartSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { onSelected } from "../core/select";
 import { partsCss } from "../core/parts";
 import { cssColor } from "../core/colors";
@@ -270,7 +269,7 @@ class GlassChart extends GlassElement<ChartConfig> {
   private _unsub?: () => void;
 
   static getConfigElement() {
-    return makeEditor(chartSpec);
+    return cardEditor("chartSpec");
   }
 
   static getStubConfig() {

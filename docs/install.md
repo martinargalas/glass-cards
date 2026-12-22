@@ -28,7 +28,7 @@ update – click it, read what's new and click **Update**, then reload the brows
 1. Download the source code of the
    [latest release](https://github.com/martinargalas/glass-cards/releases/latest) (**Source code (zip)**).
 2. Copy everything in its `dist` folder into `config/www/glass-cards/` in your Home Assistant
-   configuration – the cards, their languages (`lang-*.js`), the wallpapers (`wallpaper-*.jpg`) and the
+   configuration – the cards (`glass-*.js`), their languages (`lang-*.js`), the wallpapers (`wallpaper-*.jpg`) and the
    demo's pictures (`demo-*`) lie side by side in that one folder.
 3. **Settings → Dashboards → ⋮ → Resources → Add resource**:
    URL `/local/glass-cards/glass-cards.js`, type **JavaScript module**.

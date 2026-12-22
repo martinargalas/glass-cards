@@ -49,8 +49,8 @@ import "./cards/tile";
 import "./cards/panel";
 import "./cards/notifications";
 import "./cards/dashboard";
-import "./editor/studio";
-import { offerStarter } from "./editor/starter";
+import "./editor/lazy";
+import { offerStarter } from "./editor/offer";
 import { offerNews } from "./editor/whats-new";
 
 declare const __VERSION__: string;

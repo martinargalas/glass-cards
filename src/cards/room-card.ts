@@ -3,8 +3,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { roomSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { applyRules, conditionEntities, evalCondition, ruleEntities, type Condition, type Rule } from "../core/conditions";
 import { displayText, type ValueOptions } from "../core/format";
 import { cssColor, tint } from "../core/colors";
@@ -385,7 +384,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(roomSpec);
+    return cardEditor("roomSpec");
   }
 
   constructor() {

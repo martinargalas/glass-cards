@@ -4,8 +4,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { panelSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { gridGrips, selectable, sideDayVars, sideFrostedVars, sideMonoVars, sideVars, surface } from "../core/styles";
 import { buildChildren, cardSource, forward, visibleChildren, type ChildEl, type Mode } from "../core/container";
 import { announcePages, hasIndicator, onPageGo, onPages, pageScope } from "../core/pages";
@@ -134,7 +133,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   static override popupCapable = false;
   static override parts = PANEL_PARTS;
   static getConfigElement() {
-    return makeEditor(panelSpec);
+    return cardEditor("panelSpec");
   }
 
   private _children: ChildEl[] = [];

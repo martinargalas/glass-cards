@@ -5,8 +5,7 @@ import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types"
 import { buildChildren, type ChildEl } from "../core/container";
 import { settings } from "../core/settings";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { dockSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { LiquidController } from "../core/liquid";
 import { lightnessBehind, registerJob, wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
@@ -152,7 +151,7 @@ class GlassDock extends GlassElement<DockConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(dockSpec);
+    return cardEditor("dockSpec");
   }
 
   static getStubConfig() {

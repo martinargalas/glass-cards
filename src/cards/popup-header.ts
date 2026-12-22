@@ -3,8 +3,7 @@ import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { popupHeaderSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { control, liquidBar } from "../core/styles";
 import { materials, matTint, type Material } from "../core/materials";
 import { cssColor } from "../core/colors";
@@ -167,7 +166,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(popupHeaderSpec);
+    return cardEditor("popupHeaderSpec");
   }
 
   static getStubConfig() {

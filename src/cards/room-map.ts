@@ -4,8 +4,7 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { roomMapSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { control, surface } from "../core/styles";
 import { haptic } from "../core/actions";
 import { isDark } from "../core/settings";
@@ -288,7 +287,7 @@ class GlassRoomMap extends GlassElement<RoomMapConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(roomMapSpec);
+    return cardEditor("roomMapSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

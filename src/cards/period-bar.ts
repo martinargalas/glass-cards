@@ -3,8 +3,7 @@ import { css, html, nothing, unsafeCSS } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { periodBarSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { control, liquidBar } from "../core/styles";
 import { divide, GOO_CSS, GOO_FILTER } from "../core/divide";
 import { haptic } from "../core/actions";
@@ -99,7 +98,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
   private _unsub?: () => void;
 
   static getConfigElement() {
-    return makeEditor(periodBarSpec);
+    return cardEditor("periodBarSpec");
   }
 
   static getStubConfig() {

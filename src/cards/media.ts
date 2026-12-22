@@ -5,8 +5,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { mediaSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { LiquidController } from "../core/liquid";
@@ -668,7 +667,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
   static override sidebarZone = ".spk";
   static override parts = MEDIA_PARTS;
   static getConfigElement() {
-    return makeEditor(mediaSpec);
+    return cardEditor("mediaSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

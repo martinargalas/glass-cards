@@ -3,8 +3,7 @@ import { GlassElement } from "../core/glass-element";
 import { control, selectable } from "../core/styles";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { tabsSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { getOptions, getSelected, onOptions, onSelected, setDefault, setSelected, type SelectOption } from "../core/select";
 import { haptic } from "../core/actions";
 import { materials, matTint, type Material } from "../core/materials";
@@ -65,7 +64,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
   private _unsub?: () => void;
 
   static getConfigElement() {
-    return makeEditor(tabsSpec);
+    return cardEditor("tabsSpec");
   }
 
   static getStubConfig() {

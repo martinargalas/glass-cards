@@ -5,8 +5,7 @@ import { PERIOD_KINDS, periodName, readPeriod, type PeriodKind, type PeriodSourc
 import { onAnySelected } from "../core/select";
 import { language } from "../core/settings";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { dividerSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { DIVIDER_PARTS } from "../core/card-parts";
 
 /**
@@ -49,7 +48,7 @@ class GlassDivider extends GlassElement<DividerConfig> {
   static override wrapTile = true;
   static override parts = DIVIDER_PARTS;
   static getConfigElement() {
-    return makeEditor(dividerSpec);
+    return cardEditor("dividerSpec");
   }
 
   static getStubConfig() {

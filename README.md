@@ -103,7 +103,8 @@ main:
 
 ```bash
 npm install
-npm run build        # dist/glass-cards.js, a file per language (lang-*.js), the wallpapers
+npm run build        # dist/glass-cards.js with the cards (glass-core.js), their editor
+                     # (glass-editor.js) and languages (lang-*.js) beside it, the wallpapers
 npm run web          # the live demo on http://localhost:5174 (no Home Assistant needed;
                      # Bubble Card and the demo's other HACS cards go in web/vendor/)
 npm run build:web    # the live demo for the web site → dist-web/

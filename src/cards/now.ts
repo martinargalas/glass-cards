@@ -8,8 +8,7 @@ import type {
   HomeAssistant,
 } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { nowSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import {
   conditionEntities,
   evalCondition,
@@ -167,7 +166,7 @@ class GlassNow extends GlassElement<NowConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(nowSpec);
+    return cardEditor("nowSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

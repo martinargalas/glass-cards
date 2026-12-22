@@ -4,8 +4,8 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { blindSpec, defaultTilts } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
+import { defaultTilts } from "../core/tilts";
 import { haptic } from "../core/actions";
 import { watchWidth } from "../core/width";
 import { control, liquidBar, surface } from "../core/styles";
@@ -218,7 +218,7 @@ class GlassBlind extends GlassElement<BlindConfig> {
 
   static override parts = BLIND_PARTS;
   static getConfigElement() {
-    return makeEditor(blindSpec);
+    return cardEditor("blindSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

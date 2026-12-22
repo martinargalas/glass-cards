@@ -7,6 +7,10 @@
 
 import { DEMO_DASHBOARD, DEMO_POPUPS, DEMO_POPUPS_URL, ROOMS_DASHBOARD, ROOMS_POPUPS } from "../demo/dashboard";
 import { DEMO_NEWS } from "../demo/news";
+import { DEMO_URLS, popupsOf, stampState, sumOf, type DemoKind, type Stamp } from "../demo/stamp";
+import { DEMO_VERSIONS } from "../demo/versions";
+
+export { popupsOf, type DemoKind };
 
 type WS = { callWS<T>(m: Record<string, unknown>): Promise<T> };
 type Cfg = Record<string, any>;
@@ -55,8 +59,6 @@ export function saveConfig(hass: WS, url: string | null, config: Cfg) {
  * a stamp (`glass_demo` at its root): which demo it is and a sum of what was written, so a later
  * version sees whether it is older and whether the user changed it. */
 
-export type DemoKind = "classic" | "rooms";
-
 /** A demo the cards bring. */
 export interface DemoDef {
   kind: DemoKind;
@@ -71,39 +73,12 @@ export interface DemoDef {
   version: string;
 }
 
-/** A demo dashboard's pop-ups: a hidden dashboard beside it. */
-export const popupsOf = (url: string) => `${url}-popups`;
 /** Any demo's pop-ups dashboard (the demo hass serves its pictures from the bundle). */
 export const isDemoPopups = (url: unknown) => typeof url === "string" && /^glass-demo(-[\w-]+)?-popups$/.test(url);
 
-interface Stamp {
-  /** which demo (its version) */
-  v: string;
-  /** which of the demos (none: classic, from before there were two) */
-  k?: DemoKind;
-  /** what was written: its sum, without the stamp */
-  sum: string;
-  /** how many lines DEMO_NEWS had then */
-  news: number;
-}
-
-/** The same JSON whatever order its keys come back in. */
-function stable(v: unknown): string {
-  return JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
-}
-function hash(text: string): string {
-  let h = 5381;
-  for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
-  return h.toString(36);
-}
-const sumOf = (cfg: Cfg) => {
-  const { glass_demo: _, ...rest } = cfg;
-  return hash(stable(rest));
-};
-
 export const DEMOS: Record<DemoKind, DemoDef> = {
-  classic: { kind: "classic", url: "glass-demo", latest: "glass-demo-latest", title: "Glass demo", dash: DEMO_DASHBOARD, popups: DEMO_POPUPS, version: hash(stable(DEMO_DASHBOARD) + stable(DEMO_POPUPS)) },
-  rooms: { kind: "rooms", url: "glass-demo-rooms", latest: "glass-demo-rooms-latest", title: "Glass demo – rooms", dash: ROOMS_DASHBOARD, popups: ROOMS_POPUPS, version: hash(stable(ROOMS_DASHBOARD) + stable(ROOMS_POPUPS)) },
+  classic: { kind: "classic", ...DEMO_URLS.classic, title: "Glass demo", dash: DEMO_DASHBOARD, popups: DEMO_POPUPS, version: DEMO_VERSIONS.classic },
+  rooms: { kind: "rooms", ...DEMO_URLS.rooms, title: "Glass demo – rooms", dash: ROOMS_DASHBOARD, popups: ROOMS_POPUPS, version: DEMO_VERSIONS.rooms },
 };
 
 /** Where the classic demo lives once added. */
@@ -246,13 +221,8 @@ export interface DemoState {
 async function demoState(hass: WS, url: string): Promise<DemoState | undefined> {
   const d = demoOf(url);
   if (!d) return undefined;
-  const [dash, pops] = await Promise.all([loadConfig(hass, url).catch(() => undefined), loadConfig(hass, popupsOf(url)).catch(() => undefined)]);
-  if (!dash?.views?.length) return undefined;
-  const st = dash.glass_demo as Stamp | undefined;
-  const pst = pops?.glass_demo as Stamp | undefined;
-  const outdated = st?.v !== d.version;
-  const changed = !st || st.sum !== sumOf(dash) || (!!pops?.views?.length && (!pst || pst.sum !== sumOf(pops)));
-  return { url, outdated, changed, news: DEMO_NEWS.slice(st?.news ?? 0) };
+  const s = await stampState(hass, d.kind, url);
+  return s && { url, outdated: s.outdated, changed: s.changed, news: DEMO_NEWS.slice(s.news) };
 }
 
 /**
@@ -281,12 +251,6 @@ export async function checkDemos(hass: WS, skip?: string | null): Promise<{ upda
     }
   }
   return out;
-}
-
-/** Once per page: an administrator opening a demo brings an unchanged older one up to date. */
-let checked: Promise<unknown> | undefined;
-export function checkDemosOnce(hass: WS) {
-  return (checked ??= checkDemos(hass).catch(() => undefined));
 }
 
 /** The newest demo beside the user's `url`: written (over an older newest one) and its url. */

@@ -4,8 +4,7 @@ import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { alarmRingSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { surface } from "../core/styles";
 import { materials, type Material } from "../core/materials";
@@ -127,7 +126,7 @@ class GlassAlarmRing extends GlassElement<RingConfig> {
    *  itself there (else invisible until an alarm rings) */
   declare preview: boolean;
   static getConfigElement() {
-    return makeEditor(alarmRingSpec);
+    return cardEditor("alarmRingSpec");
   }
   static getStubConfig() {
     return { display: "modal" };

@@ -8,7 +8,7 @@ import { popupBody, popupMenu } from "../cards/popup";
 import { language, preview, previewSize, setPreviewMode } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
-import { ALSO_KEY } from "./starter";
+import { ALSO_KEY } from "./offer";
 import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
   foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, type CardPlace } from "./editor";
@@ -7876,22 +7876,3 @@ export async function openStandaloneStudio(url?: string | null) {
   await st.openDashboard(want);
   return st;
 }
-(window as any).glassStudio = openStandaloneStudio;
-
-function studioFromUrl() {
-  const q = new URLSearchParams(location.search);
-  if (!q.has("glass-studio")) return;
-  const v = q.get("glass-studio");
-  q.delete("glass-studio");
-  history.replaceState(history.state, "", `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`);
-  // HA's frontend may still be starting: wait for it (up to ~20 s)
-  let tries = 0;
-  const go = () => {
-    const ha = document.querySelector("home-assistant") as (HTMLElement & { hass?: HomeAssistant }) | null;
-    if (ha?.hass) void openStandaloneStudio(v ? v : undefined);
-    else if (++tries < 40) setTimeout(go, 500);
-  };
-  go();
-}
-studioFromUrl();
-window.addEventListener("location-changed", () => setTimeout(studioFromUrl, 0));

@@ -6,8 +6,7 @@ import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { createCard, registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { cameraSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { control, surface } from "../core/styles";
 import { materials, matTint, type Material } from "../core/materials";
@@ -415,7 +414,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(cameraSpec);
+    return cardEditor("cameraSpec");
   }
 
   static getStubConfig(hass?: HomeAssistant) {

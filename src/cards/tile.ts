@@ -5,8 +5,7 @@ import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { createCard, registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { tileSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { LiquidController } from "../core/liquid";
 import { assetUrl } from "../core/liquid-gl";
 import { watchWidth } from "../core/width";
@@ -597,7 +596,7 @@ class GlassTile extends GlassElement<TileConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(tileSpec);
+    return cardEditor("tileSpec");
   }
 
   static getStubConfig(hass?: HomeAssistant) {

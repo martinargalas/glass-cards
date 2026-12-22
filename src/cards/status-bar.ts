@@ -4,8 +4,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { statusBarSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { applyRules, conditionEntities, evalCondition, ruleEntities, type Condition, type Rule } from "../core/conditions";
 import { computeValue, displayText, isUnavailable, type ValueOptions } from "../core/format";
 import { cssColor, tint } from "../core/colors";
@@ -365,7 +364,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(statusBarSpec);
+    return cardEditor("statusBarSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

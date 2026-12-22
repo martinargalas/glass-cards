@@ -1,4 +1,4 @@
-import { checkDemosOnce } from "../editor/store";
+import { checkDemosOnce } from "../demo/stamp";
 import { scheduleAll, setWallpaper, wallpaperUrl } from "../core/liquid-gl";
 
 /** The wallpaper last shown: put back as soon as the page loads, before the dashboard
@@ -45,8 +45,7 @@ import { GlassElement } from "../core/glass-element";
 import { dayVars, gridGrips, nightVars, selectable, sideDayVars, sideFrostedVars, sideMonoVars, sideVars } from "../core/styles";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { dashboardSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
@@ -218,7 +217,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (this._realHass && !!(this._hass as { demo?: unknown } | undefined)?.demo !== on) this.hass = this._realHass;
   }
   static getConfigElement() {
-    return makeEditor(dashboardSpec);
+    return cardEditor("dashboardSpec");
   }
   /** A new dashboard starts on the living-room wallpaper, by day and at night. */
   static getStubConfig() {

@@ -9,8 +9,7 @@ import { leftOf, machineOf, panelWithLists, sidebarOf, sidebarShows, type Machin
 // a machine's side panels (its programs, its espresso settings)
 import "./program-panel";
 import "./espresso-panel";
-import { makeEditor } from "../editor/editor";
-import { applianceSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { control, liquidBar, surface } from "../core/styles";
 import { cssColor, tint } from "../core/colors";
 import { SHEEN, materials, matTint, type Material } from "../core/materials";
@@ -213,7 +212,7 @@ class GlassAppliance extends GlassElement<ApplianceConfig> {
   private _unsub?: () => void;
 
   static getConfigElement() {
-    return makeEditor(applianceSpec);
+    return cardEditor("applianceSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

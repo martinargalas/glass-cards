@@ -4,6 +4,7 @@ import { t } from "./i18n";
 import { popupMenu } from "../core/popup-menu";
 import { DEFAULT_MODES } from "../core/schedule-model";
 import { tr } from "../i18n";
+import { defaultTilts } from "../core/tilts";
 import { MATERIALS } from "../core/materials";
 import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
@@ -4705,13 +4706,6 @@ const CHOICE: Schema[] = [
 const TILT_CHOICE: Schema[] = [
   grid({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
   ...CHOICE.slice(1),
-];
-
-/** The quick tilts a blind has when none are set: shut, half, open. */
-export const defaultTilts = () => [
-  { name: tr("Close"), value: 0 },
-  { name: tr("Half"), value: 50 },
-  { name: tr("Open"), value: 100 },
 ];
 
 /** An element's own material (core/materials). */

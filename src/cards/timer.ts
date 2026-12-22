@@ -3,8 +3,7 @@ import { css, html, nothing, svg } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { timerSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { LiquidController } from "../core/liquid";
 import { haptic } from "../core/actions";
 import { cssColor } from "../core/colors";
@@ -100,7 +99,7 @@ const at = (deg: number, r: number) => {
 class GlassTimer extends GlassElement<TimerConfig> {
   static override parts = TIMER_PARTS;
   static getConfigElement() {
-    return makeEditor(timerSpec);
+    return cardEditor("timerSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

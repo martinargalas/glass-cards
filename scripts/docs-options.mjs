@@ -45,7 +45,7 @@ const isLook = (n) => /_(glass|color|background|tint)$/.test(n) || /^fill_/.test
 
 function cardsIn(file) {
   const text = readFileSync(new URL(file, SRC), "utf8");
-  const specNames = [...(text.match(/import \{([^}]+)\} from "\.\.\/editor\/specs"/)?.[1] ?? "").matchAll(/(\w+Spec)\b/g)].map((m) => m[1]);
+  const specNames = [...text.matchAll(/cardEditor\("(\w+Spec)"\)/g)].map((m) => m[1]);
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   const ifaces = new Map();
   const classes = new Map(); // class name → config interface

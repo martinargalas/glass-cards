@@ -3,8 +3,7 @@ import { css, html, nothing, svg } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { automationSpec, sunShadingSpec, valueGridSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { cssColor } from "../core/colors";
 import { materials, matTint, type Material } from "../core/materials";
@@ -209,7 +208,7 @@ class GlassAutomation extends GlassElement<AutomationConfig> {
   declare _menu: boolean;
 
   static getConfigElement() {
-    return makeEditor(automationSpec);
+    return cardEditor("automationSpec");
   }
 
   static getStubConfig(hass?: HomeAssistant) {
@@ -529,7 +528,7 @@ class GlassSunShading extends GlassElement<SunShadingConfig> {
   static override wrapTile = true;
   static override parts = AUTOMATION_PARTS;
   static getConfigElement() {
-    return makeEditor(sunShadingSpec);
+    return cardEditor("sunShadingSpec");
   }
 
   static getStubConfig() {
@@ -880,7 +879,7 @@ class GlassValueGrid extends GlassElement<ValueGridConfig> {
   private _n = new Nudger({ requestUpdate: () => this.requestUpdate(), hass: () => this._hass });
 
   static getConfigElement() {
-    return makeEditor(valueGridSpec);
+    return cardEditor("valueGridSpec");
   }
 
   static getStubConfig() {

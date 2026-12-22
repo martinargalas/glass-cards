@@ -5,8 +5,7 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { alarmsSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { surface } from "../core/styles";
 import { cssColor } from "../core/colors";
@@ -132,7 +131,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
   static override sidebarSkip = ".sw, .add";
   static override parts = ALARMS_PARTS;
   static getConfigElement() {
-    return makeEditor(alarmsSpec);
+    return cardEditor("alarmsSpec");
   }
 
   static getStubConfig() {

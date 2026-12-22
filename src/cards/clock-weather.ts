@@ -3,8 +3,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { clockWeatherSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { hour12, language } from "../core/settings";
 import { isUnavailable } from "../core/format";
 import { surface } from "../core/styles";
@@ -178,7 +177,7 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
   static override sidebarCapable = true;
   static override parts = CLOCK_WEATHER_PARTS;
   static getConfigElement() {
-    return makeEditor(clockWeatherSpec);
+    return cardEditor("clockWeatherSpec");
   }
 
   static override properties = { ...GlassElement.properties, _forecasts: { state: true }, _nowcast: { state: true } };

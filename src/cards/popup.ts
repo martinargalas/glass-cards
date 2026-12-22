@@ -2,8 +2,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { popupSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { resolveGlass, settings } from "../core/settings";
 import { openSheet, type SheetHandle } from "../core/sheet";
@@ -211,7 +210,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(popupSpec);
+    return cardEditor("popupSpec");
   }
 
   static getStubConfig() {

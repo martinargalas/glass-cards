@@ -2,8 +2,7 @@ import { css, html, nothing, svg } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { peopleSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { isUnavailable } from "../core/format";
 import { cssColor } from "../core/colors";
 import { control, surface } from "../core/styles";
@@ -75,7 +74,7 @@ class GlassPeople extends GlassElement<PeopleConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(peopleSpec);
+    return cardEditor("peopleSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

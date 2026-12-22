@@ -1939,6 +1939,7 @@ export const el: Dict = {
   "From your rooms": "Από τα δωμάτιά σας",
   "The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.": "Ο πίνακας βρίσκεται στην πλαϊνή στήλη ως «Glass». Δωμάτια χωρίς φώτα, ρολά ή θερμοκρασία παραλείφθηκαν.",
   "The dashboard could not be created:": "Δεν ήταν δυνατή η δημιουργία του πίνακα:",
+  "The editor could not be loaded. Reload the page and try again.": "Δεν ήταν δυνατή η φόρτωση του επεξεργαστή. Ανανεώστε τη σελίδα και δοκιμάστε ξανά.",
   "Glass Cards are installed": "Οι Glass Cards εγκαταστάθηκαν",
   "No, thanks": "Όχι, ευχαριστώ",
   "No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.": "Δεν βρέθηκαν ακόμη φώτα, ρολά ή θερμοστάτες. Προσθέστε μερικά στο Home Assistant και προσθέστε ξανά τον πίνακα από το Dashboard Studio.",

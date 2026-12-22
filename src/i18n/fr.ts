@@ -1937,6 +1937,7 @@ export const fr: Dict = {
   "From your rooms": "À partir de vos pièces",
   "The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.": "Le tableau de bord est dans la barre latérale sous le nom « Glass ». Les pièces sans lumières, stores ni température ont été omises.",
   "The dashboard could not be created:": "Le tableau de bord n'a pas pu être créé :",
+  "The editor could not be loaded. Reload the page and try again.": "L'éditeur n'a pas pu être chargé. Rechargez la page et réessayez.",
   "Glass Cards are installed": "Glass Cards est installé",
   "No, thanks": "Non merci",
   "No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.": "Aucune lumière, aucun store ni thermostat trouvé pour l'instant. Ajoutez-en à Home Assistant, puis ajoutez de nouveau ce tableau de bord dans Dashboard Studio.",

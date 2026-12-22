@@ -3,8 +3,7 @@ import { css, html, nothing } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { radarSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { canvasChanged } from "../core/liquid-gl";
@@ -311,7 +310,7 @@ function shadeClouds(url: string, light: boolean): Promise<string> {
 class GlassRadar extends GlassElement<RadarConfig> {
   static override parts = RADAR_PARTS;
   static getConfigElement() {
-    return makeEditor(radarSpec);
+    return cardEditor("radarSpec");
   }
 
   static getStubConfig() {

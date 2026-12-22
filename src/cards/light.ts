@@ -5,8 +5,7 @@ import { assetUrl } from "../core/liquid-gl";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { lightSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { cssColor, tint } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
@@ -174,7 +173,7 @@ class GlassLight extends GlassElement<LightConfig> {
   static override sidebarCapable = true;
   static override parts = LIGHT_PARTS;
   static getConfigElement() {
-    return makeEditor(lightSpec);
+    return cardEditor("lightSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

@@ -4,8 +4,7 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { heatPumpSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { haptic } from "../core/actions";
 import { cssColor } from "../core/colors";
 import { materials, matTint, type Material } from "../core/materials";
@@ -197,7 +196,7 @@ class GlassHeatPump extends GlassElement<HeatPumpConfig> {
 
   static override parts = HEAT_PUMP_PARTS;
   static getConfigElement() {
-    return makeEditor(heatPumpSpec);
+    return cardEditor("heatPumpSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

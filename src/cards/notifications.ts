@@ -10,8 +10,7 @@ import { registerCard } from "../core/registry";
 import { conditionEntities, type Condition } from "../core/conditions";
 import { control } from "../core/styles";
 import { haptic } from "../core/actions";
-import { makeEditor } from "../editor/editor";
-import { notificationsSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { NOTIFICATIONS_PARTS } from "../core/card-parts";
 import { liqPart, materials, type Material } from "../core/materials";
 import { cssColor } from "../core/colors";
@@ -169,7 +168,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   }
 
   static getConfigElement() {
-    return makeEditor(notificationsSpec);
+    return cardEditor("notificationsSpec");
   }
 
   static getStubConfig() {

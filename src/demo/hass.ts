@@ -1,7 +1,7 @@
 import type { ActionConfig, HassEntity, HomeAssistant } from "../core/types";
 import { MOWER_GEO } from "./home.generated";
 import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoStatistics, type DemoState } from "./world";
-import { DEMO_POPUPS, DEMO_POPUPS_URL, ROOMS_POPUPS } from "./dashboard";
+import { loadEditor } from "../editor/lazy";
 import { demoScheduleApi, demoScheduleWS } from "./schedules";
 import { MEDIA_PLATFORMS, MEDIA_STATES, browseDemoMedia, demoMaCommand, demoMediaService } from "./media";
 
@@ -656,7 +656,9 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       // any demo's pop-ups (glass-demo-popups, glass-demo-latest-popups, a kept copy's)
       if (msg.type === "lovelace/config" && typeof msg.url_path === "string" && /^glass-demo(-[\w-]+)?-popups$/.test(msg.url_path)) {
         const own = base?.callWS ? await base.callWS<T>(msg).catch(() => undefined) : undefined;
-        const cfg = own ?? (msg.url_path === DEMO_POPUPS_URL ? structuredClone(DEMO_POPUPS) : msg.url_path === "glass-demo-rooms-popups" ? structuredClone(ROOMS_POPUPS) : undefined);
+        const bundled = msg.url_path === "glass-demo-popups" ? "DEMO_POPUPS" : msg.url_path === "glass-demo-rooms-popups" ? "ROOMS_POPUPS" : undefined;
+        // (the bundled ones come with the editor's file)
+        const cfg = own ?? (bundled && structuredClone((await loadEditor())[bundled]));
         if (!cfg) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
         return bundledFiles(cfg) as T;
       }

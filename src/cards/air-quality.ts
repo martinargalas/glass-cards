@@ -5,8 +5,7 @@ import { canMove } from "../core/motion";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { airQualitySpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { photoMask } from "./room-card";
@@ -142,7 +141,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
   static override sidebarCapable = true;
   static override parts = AIR_QUALITY_PARTS;
   static getConfigElement() {
-    return makeEditor(airQualitySpec);
+    return cardEditor("airQualitySpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

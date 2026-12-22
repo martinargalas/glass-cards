@@ -4,8 +4,7 @@ import { GlassElement } from "../core/glass-element";
 import { LiquidController } from "../core/liquid";
 import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { calendarSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { cssColor } from "../core/colors";
 import { hour12, language } from "../core/settings";
 import { pressHandlers, runAction, type ActionKind } from "../core/actions";
@@ -112,7 +111,7 @@ class GlassCalendar extends GlassElement<CalendarConfig> {
   private _loading = false;
 
   static getConfigElement() {
-    return makeEditor(calendarSpec);
+    return cardEditor("calendarSpec");
   }
 
   static getStubConfig(hass: HomeAssistant) {

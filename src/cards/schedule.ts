@@ -4,8 +4,7 @@ import { LitElement, css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { scheduleSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { UnderCanvas, surfaceColor, resolveColor } from "../core/under-canvas";
@@ -143,7 +142,7 @@ const fmtT = (t: number, lang: string) => `${new Intl.NumberFormat(lang, { maxim
 class GlassSchedule extends GlassElement<ScheduleConfig> {
   static override parts = SCHEDULE_PARTS;
   static getConfigElement() {
-    return makeEditor(scheduleSpec);
+    return cardEditor("scheduleSpec");
   }
   static getStubConfig() {
     return {};

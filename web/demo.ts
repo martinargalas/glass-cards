@@ -11,7 +11,7 @@ import "./editor-shims";
 import "../src/index";
 import { DEMO_DASHBOARD, ROOMS_DASHBOARD } from "../src/demo/dashboard";
 import { demoHass, onDemoChange } from "../src/demo/hass";
-import { openStudio } from "../src/editor/studio";
+import { loadEditor } from "../src/editor/lazy";
 
 type Dash = HTMLElement & { setConfig(c: unknown): void; hass: unknown };
 
@@ -86,7 +86,8 @@ apply();
 root.appendChild(dash);
 
 /** Dashboard Studio on this dashboard: changes show on it, nothing is saved anywhere. */
-function studio() {
+async function studio() {
+  const { openStudio } = await loadEditor();
   if (document.querySelector("dialog.glass-studio-dialog")) return;
   openStudio({
     config: structuredClone(edited ?? { ...base, look: state.look }),

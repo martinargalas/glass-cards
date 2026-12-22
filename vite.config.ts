@@ -4,30 +4,63 @@ import { readFileSync } from "node:fs";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
+const ENTRY = "glass-cards.js";
+const CORE = "glass-core.js";
+const EDITOR = "glass-editor.js";
+const sha = (...texts: string[]) => {
+  const h = createHash("sha256");
+  texts.forEach((t) => h.update(t));
+  return h.digest("hex").slice(0, 10);
+};
+
 /**
- * The language packs (dist/lang-<code>.js) keep one name, so an update replaces them; the bundle asks
- * for each with a hash of its content, or a browser would go on using the old one from its cache.
+ * What is in dist/: glass-cards.js – the resource's address, only an import of glass-core.js; the
+ * cards in glass-core.js; glass-editor.js – the editors, Dashboard Studio and the demo dashboards,
+ * downloaded when someone edits; lang-<code>.js – a language each.
+ *
+ * The files keep their names, so an update replaces them; each is asked for with a hash, or a browser
+ * would go on using the old one from its cache. The core has the same address everywhere (one hash
+ * for the core and the editor together): under two a browser would run the cards twice. That is also
+ * why nothing may import glass-cards.js – the address of the resource has a version only HA knows.
  */
-const langHashes = (): Plugin => ({
-  name: "lang-hashes",
+const fileHashes = (): Plugin => ({
+  name: "file-hashes",
   generateBundle(_, bundle) {
-    const main = bundle["glass-cards.js"];
-    if (main?.type !== "chunk") return this.error("no glass-cards.js in the bundle");
+    const code = (name: string) => {
+      const f = bundle[name];
+      if (f?.type !== "chunk") return this.error(`no ${name} in the bundle`);
+      return f;
+    };
+    const [entry, core, editor] = [ENTRY, CORE, EDITOR].map(code);
+    const point = (f: typeof core, to: string, hash: string) => {
+      const ref = `"./${to}"`;
+      if (!f.code.includes(ref)) this.error(`${f.fileName}: no import of ${ref}`);
+      f.code = f.code.replaceAll(ref, `"./${to}?v=${hash}"`);
+    };
+    const only = (f: typeof core, ...from: string[]) => {
+      if (f.imports.join() !== from.join()) this.error(`${f.fileName} imports ${f.imports}, not just ${from.join() || "nothing"}`);
+    };
+    only(entry, CORE);
+    only(core);
+    only(editor, CORE);
+    // the cards alone: whatever pulls the editor or the demos in makes every phone download them
+    const strays = Object.keys(core.modules).filter((m) => /\/src\/(editor\/(editor|specs|studio|store|starter|color-field|look-clip)|demo\/dashboard)\.ts$/.test(m));
+    if (strays.length) this.error(`${CORE} has the editor's modules in it: ${strays}`);
     for (const f of Object.values(bundle)) {
-      if (f === main) continue;
-      if (f.type !== "chunk" || !/^lang-\w+\.js$/.test(f.fileName)) this.error(`unexpected file ${f.fileName}: only the language packs are split off`);
+      if (f === entry || f === core || f === editor) continue;
+      if (f.type !== "chunk" || !/^lang-\w+\.js$/.test(f.fileName)) this.error(`unexpected file ${f.fileName}: only the editor and the language packs are split off`);
       else if (f.imports.length) this.error(`${f.fileName} imports ${f.imports}: a pack may import only types`);
-      else {
-        const ref = `"./${f.fileName}"`;
-        if (main.code.split(ref).length !== 2) this.error(`${ref} is not imported exactly once`);
-        main.code = main.code.replace(ref, `"./${f.fileName}?v=${createHash("sha256").update(f.code).digest("hex").slice(0, 10)}"`);
-      }
+      else point(core, f.fileName, sha(f.code));
     }
+    const both = sha(core.code, editor.code);
+    point(entry, CORE, both);
+    point(core, EDITOR, both);
+    point(editor, CORE, both);
   },
 });
 
 export default defineConfig({
-  plugins: [langHashes()],
+  plugins: [fileHashes()],
   define: { __VERSION__: JSON.stringify(pkg.version) },
   build: {
     target: "es2021",
@@ -35,12 +68,15 @@ export default defineConfig({
     emptyOutDir: false,
     sourcemap: false,
     lib: {
-      entry: "src/index.ts",
+      entry: "src/bundle.ts",
       formats: ["es"],
       fileName: () => "glass-cards.js",
     },
     rollupOptions: {
-      output: { chunkFileNames: "lang-[name].js" },
+      output: {
+        manualChunks: { core: ["src/index.ts"] },
+        chunkFileNames: (c) => (c.name === "core" ? CORE : c.facadeModuleId?.endsWith("/src/editor/index.ts") ? EDITOR : "lang-[name].js"),
+      },
     },
   },
 });

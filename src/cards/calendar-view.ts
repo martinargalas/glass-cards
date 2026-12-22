@@ -4,8 +4,7 @@ import { css, html, nothing, type PropertyValues, type TemplateResult } from "li
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { makeEditor } from "../editor/editor";
-import { calendarViewSpec } from "../editor/specs";
+import { cardEditor } from "../editor/lazy";
 import { CALENDAR_VIEW_PARTS } from "../core/card-parts";
 import { cssColor } from "../core/colors";
 import { hour12, isDark, language } from "../core/settings";
@@ -252,7 +251,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   static override parts = CALENDAR_VIEW_PARTS;
 
   static getConfigElement() {
-    return makeEditor(calendarViewSpec);
+    return cardEditor("calendarViewSpec");
   }
   static getStubConfig() {
     return {};
