@@ -13,7 +13,7 @@ import { materials, matTint, type Material } from "../core/materials";
 import { cssColor } from "../core/colors";
 import { CAMERA_PARTS } from "../core/card-parts";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
-import { hour12, language, resolveGlass, settings } from "../core/settings";
+import { hour12, isDark, language, resolveGlass, settings } from "../core/settings";
 import { screenUnits } from "../core/layout";
 import { webglAvailable } from "../core/liquid-gl";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
@@ -354,7 +354,7 @@ function demoRecs(list: { i: number; cam: string }[]): Rec[] {
   for (const { i, cam } of list)
     for (const [n, ago, len, labels, alert] of DEMO_RECS[cam]) {
       const start = Math.floor(now - ago * 60);
-      out.push({ id: `demo-${cam}-${n}`, cam: i, fcam: cam, start, end: start + len, labels, alert, thumb: demoFile(`event-${cam}-${n}.jpg`), clip: "" });
+      out.push({ id: `demo-${cam}-${n}`, cam: i, fcam: cam, start, end: start + len, labels, alert, thumb: demoFile(`event-${cam}-${n}.webp`), clip: "" });
     }
   return out.sort((a, b) => b.start - a.start);
 }
@@ -1134,7 +1134,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
       @dblclick=${this._onDbl}
     >
       ${demoPics(this._hass, d) && (p?.rec || (!p && showLive))
-        ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p?.rec ? p.rec.thumb : demoFile(`camera-${demoCam(d!)}.jpg`))}></video>`
+        ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p?.rec ? p.rec.thumb : demoFile(`camera-${demoCam(d!)}${isDark(this._hass, this) ? "-night" : ""}.jpg`))}></video>`
         : p
         ? html`<video
             class="clip"

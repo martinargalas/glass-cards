@@ -82,11 +82,19 @@ Seconds are off, small by the minutes, or as big as the minutes.
 
 One colour, a linear gradient, a gradient from the middle, or a picture – uploaded in the editor, picked in the media library, or an address. `none` lets the dashboard show through the card (black in fullscreen).
 
+The glass clock on a linear gradient, with darker colours at night: ![](../images/screensaver/glass-gradient.webp)
+
 ```yaml
+type: custom:glass-screensaver
+layout: glass
+date: below
 background: linear
-background_color: "#2f4858"
-background_color_2: "#0b1113"
+background_color: "#f8cf9a"
+background_color_2: "#b9503c"
 background_angle: 160
+dark:
+  background_color: "#a4573f"
+  background_color_2: "#0e2a30"
 ```
 
 ### Day and night
