@@ -4,7 +4,7 @@
 
 A clock across the whole screen of a wall tablet – a flip clock or digits in liquid glass – or what plays, with its cover. It works as an ordinary card on a dashboard too.
 
-![Digits in lightly tinted liquid glass over a picture](../images/screensaver/glass.webp)
+![Digits in clear liquid glass over a picture](../images/screensaver/glass-clear.webp)
 
 ## Uses
 
@@ -36,9 +36,11 @@ Two panels (three with `seconds: panel`); a number turns over when it changes. !
 
 ### Liquid glass clock
 
-Digits bent from rods of glass, as on the [Thermostat](thermostat.md) dial: they bend the background behind them, and a changing digit melts into the next. Clear by default: ![](../images/screensaver/glass-clear.webp)
+Digits bent from rods of glass, as on the [Thermostat](thermostat.md) dial: they bend the background behind them, and a changing digit melts into the next. The glass is clear, as in the picture at the top of this page.
 
-`number_color` tints them, `number_tint` says how strongly – the picture at the top of this page is a light tint. `panel: true` puts panels behind them. ![](../images/screensaver/glass-panel.webp)
+`number_color` gives it a colour, `number_tint` says how strong – here a light one: ![](../images/screensaver/glass.webp)
+
+`panel: true` puts panels behind the digits. ![](../images/screensaver/glass-panel.webp)
 
 ```yaml
 type: custom:glass-screensaver
