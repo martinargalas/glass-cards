@@ -18,6 +18,7 @@ import { dockClaimed, dockLoan, onDockLoan, type DockLoan } from "../core/dock-l
 import { popupOfHash } from "../core/popup-hashes";
 import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
 import { materials, matTint, type Material } from "../core/materials";
+import { measureStrip, showInStrip, stripGestures } from "../core/dock-strip";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -30,13 +31,14 @@ import { materials, matTint, type Material } from "../core/materials";
  *     - icon: mdi:radiator
  *       tap_action: { action: navigate, navigation_path: "#heating" }
  *
- * The button of the open pop-up (its hash) is highlighted.
+ * The button of the open pop-up (its hash) is highlighted. More buttons than fit scroll inside the capsule;
+ * the highlight, held, can be dragged to another button (core/dock-strip).
  *
  *   inline: true     # in a panel (the side column) instead of floating at the bottom (or side: inline)
  *   columns: 5       # inline: buttons per row; more rows make one rounded panel
  *   align: main      # floating: centred under this dashboard area instead of the screen
  *   bare: true       # icons only, no glass capsule
- *   scroll: true     # the full width, swiped sideways when the buttons don't fit (phones)
+ *   scroll: true     # the full width (phones)
  *   items: [{ icon: mdi:home, home: true }, …]   # home: closes any pop-up, lit while none is open
  *   fade: true       # what scrolls under the dock fades into the wallpaper above it (or the fade's height, px)
  *   indicator: dot   # the open pop-up: pill (dark segment, default), light (a white segment, dark icon)
@@ -229,24 +231,102 @@ class GlassDock extends GlassElement<DockConfig> {
     this._sizeRo.observe(nav);
   }
 
-  /** A scrolling dock: whether its buttons run past its ends (then they fade there). */
-  private _overRo?: ResizeObserver;
-  private _overSeen?: HTMLElement;
-  private _watchOver() {
-    const nav = this.shadowRoot?.querySelector<HTMLElement>("nav.dock.scroll");
-    if (nav === this._overSeen) return;
-    this._overRo?.disconnect();
-    this._overSeen = nav ?? undefined;
-    if (!nav) return;
-    const check = () => nav.classList.toggle("over", nav.scrollWidth > nav.clientWidth + 1);
-    this._overRo = new ResizeObserver(check);
-    this._overRo.observe(nav);
-    for (const b of nav.querySelectorAll(".btn")) this._overRo.observe(b);
+  /** Each capsule's strip of buttons (not inline, not at a side): it scrolls when they don't fit, its highlight can be dragged. */
+  private _stripRo?: ResizeObserver;
+  private _strips: HTMLElement[] = [];
+  private _stripOff: (() => void)[] = [];
+  /** the highlight is held: it stands where the pointer has it */
+  private _grab = false;
+  private _syncTimer?: number;
+  /** the lit button last brought into view, by strip */
+  private _shown = new WeakMap<HTMLElement, HTMLElement>();
+  private _watchStrips() {
+    const row = !this._config?.inline && !this._side();
+    const strips = row ? [...(this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock > .strip") ?? [])] : [];
+    if (strips.length !== this._strips.length || strips.some((x, i) => x !== this._strips[i])) {
+      this._dropStrips();
+      this._strips = strips;
+      this._stripOff = strips.map((strip) =>
+        stripGestures(strip, {
+          off: () => this._mini,
+          grab: () => this._grabPill(strip),
+          drop: (to, moved) => this._dropPill(strip, to, moved),
+        }),
+      );
+    }
+    if (!strips.length) return;
+    this._stripRo ??= new ResizeObserver(this._measureStrips);
+    // (observing again what is observed changes nothing)
+    for (const strip of strips) for (const el of [strip, ...strip.querySelectorAll(".btn")]) this._stripRo.observe(el);
+    this._measureStrips();
   }
+  private _measureStrips = () => {
+    for (const strip of this._strips) {
+      // springing to a new width (a loan): measured once it is there
+      if (strip.parentElement?.style.width) continue;
+      measureStrip(strip);
+      const on = strip.querySelector<HTMLElement>(".btn.on");
+      if (!on || this._grab || this._shown.get(strip) === on || !strip.classList.contains("over")) continue;
+      showInStrip(strip, on, this._shown.has(strip) && !reducedMotion());
+      this._shown.set(strip, on);
+    }
+  };
+  private _dropStrips() {
+    this._stripOff.forEach((off) => off());
+    this._stripRo?.disconnect();
+    this._stripRo = undefined;
+    this._strips = [];
+    this._stripOff = [];
+  }
+
+  private _grabPill(strip: HTMLElement) {
+    this._grab = true;
+    clearTimeout(this._miniTimer);
+    clearTimeout(this._syncTimer);
+    const nav = strip.parentElement!;
+    // a division still under way ends here
+    const parts = [...strip.querySelectorAll<HTMLElement>(".pill, .drop")];
+    for (const el of parts) {
+      el.getAnimations().forEach((x) => x.cancel());
+      el.style.removeProperty("background-color");
+      el.style.removeProperty("box-shadow");
+    }
+    strip.querySelector<HTMLElement>(".goo")?.style.removeProperty("opacity");
+    nav.classList.remove("dividing");
+    nav.classList.add("held");
+  }
+
+  private _dropPill(strip: HTMLElement, to: HTMLElement | undefined, moved: boolean) {
+    this._grab = false;
+    strip.parentElement?.classList.remove("held");
+    const btns = [...strip.querySelectorAll<HTMLElement>(".btn")];
+    const lit = btns.find((b) => b.hasAttribute("data-on"));
+    const at = moved ? (to ?? lit) : lit;
+    const pill = strip.querySelector<HTMLElement>(".pill");
+    if (pill && at) {
+      const from = { left: pill.style.left, width: pill.style.width };
+      Object.assign(pill.style, { left: `${at.offsetLeft}px`, top: `${at.offsetTop}px`, width: `${at.offsetWidth}px`, height: `${at.offsetHeight}px` });
+      if (moved && !reducedMotion())
+        pill.animate([from, { left: pill.style.left, width: pill.style.width }], { duration: 300, easing: "cubic-bezier(0.34, 1.3, 0.64, 1)" });
+      this._pillAt.set([...this.shadowRoot!.querySelectorAll("nav.dock")].indexOf(strip.parentElement!), btns.indexOf(at));
+    }
+    for (const b of btns) b.classList.toggle("on", b === at);
+    this._arm();
+    if (!moved || !to || to === lit) return this._syncLit();
+    to.click();
+    // a button that opens nothing here (a service, a pop-up refused): the highlight goes back
+    this._syncTimer = window.setTimeout(this._syncLit, 700);
+  }
+
+  /** The lit button as the dock has it (data-on), after the highlight was moved by hand. */
+  private _syncLit = () => {
+    if (this._grab) return;
+    for (const b of this.shadowRoot?.querySelectorAll<HTMLElement>(".btn") ?? []) b.classList.toggle("on", b.hasAttribute("data-on"));
+    this._movePill();
+  };
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
-    this._watchOver();
     this._watchSize();
     this.toggleAttribute("inline", !!this._config?.inline);
     this.toggleAttribute("in-header", !!this._config?.in_header);
@@ -289,9 +369,8 @@ class GlassDock extends GlassElement<DockConfig> {
     }
     this._copyWallpaper();
     if (changed.has("_loan" as any)) void this._springLoan();
-    // the open one in view
-    if ((changed.has("_hash" as any) || changed.has("_picked" as any)) && this._config?.scroll)
-      this.shadowRoot?.querySelector<HTMLElement>(".btn.on")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    // more buttons than fit: they scroll, the open one in view
+    this._watchStrips();
     if (changed.has("_config" as any) || !this._ro) this._align();
     this._movePill();
     this._inkAuto = !getComputedStyle(this).getPropertyValue("--glass-dock-icon").trim();
@@ -354,7 +433,7 @@ class GlassDock extends GlassElement<DockConfig> {
    */
   private _movePill() {
     const root = this.shadowRoot;
-    if (!root) return;
+    if (!root || this._grab) return;
     const navs = [...root.querySelectorAll<HTMLElement>("nav.dock")];
     // the open button moved from one capsule to another (side docks with a break): the highlight leaves
     // the one and flies over into the other – not just fading out there and in here
@@ -458,7 +537,7 @@ class GlassDock extends GlassElement<DockConfig> {
       old.finished
         .then(() => new Promise((r) => setTimeout(r, T * 0.15)))
         .then(() => {
-          if (this._pillAt.get(n) !== i) return;
+          if (this._grab || this._pillAt.get(n) !== i || !nav.classList.contains("dividing")) return;
           Object.assign(pill.style, place(to));
           pill.getAnimations().forEach((x) => x.cancel());
           drop.getAnimations().forEach((x) => x.cancel());
@@ -602,6 +681,7 @@ class GlassDock extends GlassElement<DockConfig> {
       nav.style.width = "";
       nav.style.overflow = "";
       nav.style.boxSizing = "";
+      this._measureStrips();
     };
     if (Math.abs(to - from) <= 1) return done();
     const a = nav.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: 520, easing: "cubic-bezier(0.32, 1.18, 0.6, 1)" });
@@ -646,6 +726,8 @@ class GlassDock extends GlassElement<DockConfig> {
   override connectedCallback() {
     super.connectedCallback();
     this._offInk = registerJob(this._ink);
+    // put elsewhere: its strips watched again
+    if (this.hasUpdated) this.requestUpdate();
     // a pop-up with a notifications card came (or changed): its button's badge, its entities watched
     this._offBadges = onBadgeSources(() => this._rawConfig && this.setConfig(this._rawConfig));
     window.addEventListener("location-changed", this._onNav);
@@ -708,6 +790,7 @@ class GlassDock extends GlassElement<DockConfig> {
     if (!name || this._config?.inline) {
       this.style.removeProperty("left");
       this.style.removeProperty("top");
+      this.style.removeProperty("--dock-max");
       return;
     }
     const root = this.getRootNode() as ShadowRoot;
@@ -717,7 +800,12 @@ class GlassDock extends GlassElement<DockConfig> {
     const place = () => {
       const r = area.getBoundingClientRect();
       if (side && r.height) this.style.top = `${r.top + r.height / 2}px`;
-      else if (!side && r.width) this.style.left = `${r.left + r.width / 2}px`;
+      else if (!side && r.width) {
+        const mid = r.left + r.width / 2;
+        this.style.left = `${mid}px`;
+        // centred off the screen's middle: as wide as the nearer edge lets it
+        this.style.setProperty("--dock-max", `${2 * Math.min(mid, window.innerWidth - mid) - 32}px`);
+      }
     };
     this._ro = new ResizeObserver(place);
     this._ro.observe(area);
@@ -734,10 +822,10 @@ class GlassDock extends GlassElement<DockConfig> {
     window.removeEventListener("popstate", this._onNav);
     window.removeEventListener("hashchange", this._onNav);
     this._unsel?.();
-    this._overRo?.disconnect();
+    this._dropStrips();
+    clearTimeout(this._syncTimer);
     this._sizeRo?.disconnect();
     this._sizeSeen = undefined;
-    this._overRo = this._overSeen = undefined;
     this._unloan?.();
     this._unlit?.();
     this._unloan = this._unlit = undefined;
@@ -827,16 +915,16 @@ class GlassDock extends GlassElement<DockConfig> {
       const cur = loan.current();
       // many choices (a home's rooms): one row that scrolls sideways
       const many = loan.items.length > 5;
-      return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""} ${many ? "scroll many" : ""}">
+      return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""} ${many ? "many" : ""}"><div class="strip">
           <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
           ${c.in_header && c.lead_icon ? html`<span class="lead" aria-hidden="true"><ha-icon .icon=${c.lead_icon}></ha-icon></span>` : nothing}
           ${loan.items.map(
             (it, i) =>
-              html`<button class="btn lab ${it.id === cur ? "on" : ""}" aria-pressed=${it.id === cur ? "true" : "false"} data-i=${i} @click=${() => (this._arm(), this._handOff(loan), loan.pick(it.id))}>
+              html`<button class="btn lab ${it.id === cur ? "on" : ""}" aria-pressed=${it.id === cur ? "true" : "false"} data-i=${i} ?data-on=${it.id === cur} @click=${() => (this._arm(), this._handOff(loan), loan.pick(it.id))}>
                 <span class="name">${it.name}</span>
               </button>`,
           )}
-        </nav><svg class="defs" aria-hidden="true">
+        </div></nav><svg class="defs" aria-hidden="true">
           <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
             <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
@@ -871,6 +959,7 @@ class GlassDock extends GlassElement<DockConfig> {
         data-tip=${side && it.name ? it.name : nothing}
         aria-label=${it.name ?? link ?? it.icon}
         data-i=${c.items!.indexOf(it)}
+        ?data-on=${on}
         @click=${(ev: Event) => this._tap(it, ev)}
       >
         ${lab && c.show_icons === false ? nothing : html`<ha-icon .icon=${it.icon}></ha-icon>`}
@@ -890,10 +979,10 @@ class GlassDock extends GlassElement<DockConfig> {
     };
     return html`${c.fade && !c.inline && !side && !this._top() && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
       (items) =>
-        html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${c.scroll && !c.inline && !side ? "scroll" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}>
+        html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}><div class="strip">
           <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
           ${items.map(btn)}
-        </nav>`,
+        </div></nav>`,
     )}${this._status()}<svg class="defs" aria-hidden="true">
         <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
@@ -959,6 +1048,11 @@ class GlassDock extends GlassElement<DockConfig> {
         overflow: hidden;
         justify-content: center;
         text-align: center;
+      }
+      /* many choices (a home's rooms): their names whole, the row scrolls */
+      :host([in-header]) nav.dock.many .btn.lab {
+        flex: 1 0 auto;
+        padding: 0 12px;
       }
       :host([in-header]) nav.dock .btn.lab .name {
         min-width: 0;
@@ -1089,7 +1183,8 @@ class GlassDock extends GlassElement<DockConfig> {
         display: flex;
         --dock-btn: var(--glass-dock-button, 52px);
         gap: 6px;
-        padding: var(--glass-dock-padding, 7px);
+        --dock-pad: var(--glass-dock-padding, 7px);
+        padding: var(--dock-pad);
         border-radius: 999px;
         --glass-liquid-squircle: 0;
         /* more lens than the panels: it floats above everything */
@@ -1108,6 +1203,72 @@ class GlassDock extends GlassElement<DockConfig> {
         box-shadow:
           0 12px 32px rgba(0, 0, 0, 0.16),
           0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      /* the buttons' strip: in a column or a panel only its buttons count… */
+      .strip {
+        display: contents;
+      }
+      /* …in a row it fills the capsule, whose glass stays put while the strip scrolls in it, cut by its round ends */
+      :host(:not([inline]):not([side])) nav.dock {
+        padding: 0;
+        min-width: 0;
+      }
+      :host(:not([inline]):not([side])) .strip {
+        position: relative;
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: inherit;
+        padding: var(--dock-pad);
+        border-radius: inherit;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .strip::-webkit-scrollbar {
+        display: none;
+      }
+      .strip .btn {
+        flex: none;
+      }
+      /* more buttons than fit: an end with more of them fades – the buttons only, not the glass */
+      :host(:not([inline]):not([side])) .strip.over {
+        overflow-x: auto;
+        overflow-y: hidden;
+        --strip-mask: linear-gradient(
+          90deg,
+          transparent calc(var(--fade-l, 0px) * 0.2),
+          #000 var(--fade-l, 0px),
+          #000 calc(100% - var(--fade-r, 0px)),
+          transparent calc(100% - var(--fade-r, 0px) * 0.2)
+        );
+        -webkit-mask-image: var(--strip-mask);
+        mask-image: var(--strip-mask);
+      }
+      .strip.over .goo {
+        width: var(--strip-w, auto);
+      }
+      /* a floating row is never wider than the screen less 16 px a side */
+      :host(:not([inline]):not([side]):not([in-header]):not([scroll]):not([fade]):not([stretch])) {
+        width: max-content;
+        max-width: var(--dock-max, calc(100vw - var(--glass-view-l, 0px) - var(--glass-view-r, 0px) - 32px));
+      }
+      :host([fade]:not([scroll]):not([stretch])) {
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+      /* the highlight held: a little larger, it lies under the pointer */
+      .pill {
+        scale: 1;
+      }
+      .dock.held .pill {
+        scale: 1.07;
+      }
+      .dock.held .btn {
+        cursor: grabbing;
+        transform: none;
       }
       /* the highlight's layer: gooey while it divides (the drop and the old one blur into one) */
       .goo {
@@ -1136,7 +1297,9 @@ class GlassDock extends GlassElement<DockConfig> {
           inset 0 0.5px 0 rgba(255, 255, 255, 0.25);
         opacity: 0;
         transform-origin: center;
-        transition: opacity 0.25s;
+        transition:
+          opacity 0.25s,
+          scale 0.2s ease;
         pointer-events: none;
       }
       .pill.show {
@@ -1261,22 +1424,6 @@ class GlassDock extends GlassElement<DockConfig> {
         padding: 0 var(--glass-dock-scroll-inset, 16px);
         box-sizing: border-box;
       }
-      .dock.scroll {
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-        scrollbar-width: none;
-        overscroll-behavior-x: contain;
-        padding-left: 14px;
-        padding-right: 14px;
-        /* the dot sits below the buttons; a scroller clips both ways */
-        padding-bottom: 8px;
-        margin-bottom: -8px;
-      }
-      /* its ends fade only while its buttons run past them */
-      .dock.scroll.over {
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
-      }
       :host([scroll]) .dock {
         flex: 1;
         min-width: 0;
@@ -1287,13 +1434,6 @@ class GlassDock extends GlassElement<DockConfig> {
       :host([scroll]) .dock.lent:not(.many) {
         flex: 0 1 auto;
         margin: 0 auto;
-      }
-      .dock.scroll::-webkit-scrollbar {
-        display: none;
-      }
-      .dock.scroll .btn {
-        flex: none;
-        scroll-snap-align: center;
       }
       :host nav.dock {
         transition:
@@ -1524,7 +1664,7 @@ class GlassDock extends GlassElement<DockConfig> {
       :host([compact]) .dock {
         --dock-btn: var(--glass-dock-compact-button, 44px);
         gap: 2px;
-        padding: var(--glass-dock-compact-padding, 5px);
+        --dock-pad: var(--glass-dock-compact-padding, 5px);
       }
       :host([compact]) .btn ha-icon {
         --mdc-icon-size: 22px;
@@ -1550,7 +1690,8 @@ class GlassDock extends GlassElement<DockConfig> {
       :host([stack]:not([scroll])) .btn.lab {
         flex: 0 1 auto;
         width: 56px;
-        min-width: 0;
+        /* …down to a finger's width: more still scroll */
+        min-width: 44px;
         padding: 0 3px;
       }
       :host([stack]:not([scroll])) .btn.lab .name {
@@ -1580,7 +1721,7 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       :host([mini]) .dock {
         --dock-btn: var(--glass-dock-mini-button, 38px);
-        padding: var(--glass-dock-mini-padding, 4px);
+        --dock-pad: var(--glass-dock-mini-padding, 4px);
       }
       :host([mini]) .btn ha-icon {
         --mdc-icon-size: 20px;

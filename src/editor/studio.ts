@@ -1,3 +1,4 @@
+import { scrollingStrip } from "../core/dock-strip";
 import { LitElement, css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import type { HomeAssistant } from "../core/types";
@@ -1086,9 +1087,13 @@ export class GlassStudio extends LitElement {
       }
       return;
     }
+    // a dock with more buttons than fit: dragged and swiped here too (the click still picks its button – not the one a drag ends with)
+    const strip = scrollingStrip(e.composedPath());
+    if (strip && e.type !== "click" && e.type !== "contextmenu") return;
     // design mode: a click picks the card instead of switching a light
     e.stopPropagation();
     e.preventDefault();
+    if (strip?.hasAttribute("data-dragged")) return;
     if (e.type === "pointerdown") {
       const pe = e as PointerEvent;
       if (pe.button !== 0) return;
@@ -1550,7 +1555,7 @@ export class GlassStudio extends LitElement {
           (e) => {
             // the layout's own grips (dragged columns, rows) and controls meant for the editor keep working
             const path = e.composedPath();
-            if (!this._lock || viewSwitch(path) || path.some((n) => n instanceof Element && (n.classList.contains("grid-grip") || n.classList.contains("flex-grip") || n.hasAttribute("data-studio-live")))) return;
+            if (!this._lock || viewSwitch(path) || ((ev === "wheel" || ev === "pointermove") && scrollingStrip(path)) || path.some((n) => n instanceof Element && (n.classList.contains("grid-grip") || n.classList.contains("flex-grip") || n.hasAttribute("data-studio-live")))) return;
             if (ev === "pointermove") this._onPreviewMove(e as PointerEvent);
             e.stopPropagation();
           },

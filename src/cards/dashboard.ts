@@ -1469,6 +1469,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
       /* a dock across the screen (stretch – a phone's rooms): as on the phone, the screen's width less its
          inset a side, not the width of its buttons */
+      .pv-bar > glass-dock:not([stretch]):not([scroll]):not([fade]) {
+        max-width: calc(100% - 32px);
+      }
       .pv-bar > glass-dock[stretch] {
         flex: 1 1 auto;
         margin: 0 var(--glass-dock-inset, 16px);

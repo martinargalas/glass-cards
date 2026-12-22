@@ -5446,7 +5446,7 @@ export const dockSpec: EditorSpec = {
                 { name: "fade", label: "Fade what scrolls under it", helper: "The page fades into the wallpaper above the dock", selector: { boolean: {} } },
                     ]
                   : []),
-                { name: "scroll", label: "Swipe sideways when the buttons don't fit", helper: "The full width – for phones", selector: { boolean: {} } },
+                { name: "scroll", label: "The full width – for phones", selector: { boolean: {} } },
               ],
             },
           ]

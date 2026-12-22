@@ -60,6 +60,12 @@ overlay:
 
 When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part. To a button in another capsule the drop flies over the gap. A pop-up's pages with addresses of their own (its Schedule page's `#schedule`) keep its button lit.
 
+Hold the highlight and drag it: it follows your finger and picks the button you let it go on. With a mouse just drag it, no holding.
+
+### More buttons than fit
+
+The dock is never wider than the screen. The buttons that don't fit scroll inside the capsule – swipe them, turn the mouse wheel over them or drag them with a mouse – and fade out at an end that has more. The highlight dragged to such an end scrolls on to them by itself. The current button comes into view.
+
 ### Badges and pages
 
 `badge: sensor.glass_notifications` on a button shows how many important messages wait – see [Notifications → A number on the dock's button](notifications.md#a-number-on-the-docks-button).
@@ -96,7 +102,7 @@ items:
 | `side` | "bottom" \| "left" \| "right" \| "inline" | at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) |
 | `align` | string | Centred under the area – A dashboard area's name (e.g. main); empty = the screen |
 | `bare` | boolean | Icons only, no glass capsule |
-| `scroll` | boolean | Swipe sideways when the buttons don't fit – The full width – for phones |
+| `scroll` | boolean | The full width – for phones |
 | `fade` | boolean \| number | Fade what scrolls under it – The page fades into the wallpaper above the dock |
 | `collapse` | number | at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again |
 
@@ -104,7 +110,7 @@ items:
 
 ## Tips
 
-- `scroll: true` – full width, swiped sideways when the buttons don't fit (phones). Only at the bottom.
+- `scroll: true` – the full width (phones). Only at the bottom. Buttons that don't fit scroll with or without it.
 - `fade: true` – what scrolls under the dock dissolves into the wallpaper. Only at the bottom.
 - `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
 - `bare: true` – icons only, no capsule.
