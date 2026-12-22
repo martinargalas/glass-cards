@@ -34,6 +34,24 @@ current_entity: input_boolean.chart_now         # optional: on with "now"
 - `center: true` puts ‹ the period › in the middle of the [pop-up header](popup-header.md) it sits in (else its own middle), "now" and the kinds at the right end.
 - `accent: true` – the arrows, the drop-down and the lit kind filled with the dashboard's accent; "now" a ring of it instead – faint while it is now, strong with a glow while another period is shown.
 
+### Back to now from the date
+
+`label_now: true` – a tap on the period between ‹ › goes back to today, this month and so on. It lights while you look at another period, so **Now** can go: `parts: [nav]`.
+
+### On a phone
+
+`nav_ends: true` puts ‹ and › at the two ends of the bar, the period between them. With `label_now: true` a line under it says where you are.
+
+![The period bar in a phone's header](../images/popup-header/phone.webp "phone")
+
+```yaml
+type: custom:glass-period-bar
+parts: [nav]
+label_now: true
+responsive:
+  mobile: { nav_ends: true }
+```
+
 ## Options
 
 <!-- options -->
@@ -43,6 +61,8 @@ current_entity: input_boolean.chart_now         # optional: on with "now"
 | `label_entity` | string | Period name |
 | `current_entity` | string | On while showing now |
 | `now_label` | string | Now button text – Default: Now |
+| `label_now` | boolean | a tap on the period's name goes back to now (today, this month…); it lights while you look at another |
+| `nav_ends` | boolean | ‹ › at the bar's two ends, the period's name between them – for a phone |
 | `compact` | boolean | Compact – Smaller controls – on a phone |
 | `spread` | boolean | Spread – Now at the left edge, the kind at the right, ‹ the period › between |
 | `center` | boolean | Centred in the header – ‹ the period › in the middle of the pop-up header it sits in |

@@ -26,6 +26,29 @@ schedules:                  # schedule helpers made elsewhere, shown too (never 
   - schedule.heating
 ```
 
+## Layouts
+
+`orientation` turns the week; horizontal is the default.
+
+### Horizontal
+
+A row a day, the hours across – the picture at the top.
+
+### Vertical
+
+`orientation: vertical` – a column a day, the hours down, for a phone. `visible_days` sets how many days are in view, `peek_day` how much of the next one shows; swipe sideways for the rest.
+
+![The week on a phone](../images/schedule/phone.webp "phone")
+
+```yaml
+type: custom:glass-schedule
+responsive:
+  mobile:
+    orientation: vertical
+    visible_days: 5
+    peek_day: 35          # % of a day
+```
+
 ## Features
 
 ### Change a block
@@ -59,6 +82,9 @@ Each block is liquid glass over a glow of the dashboard's accent – as strong a
 | `title` | Weekly schedule | the heading |
 | `modes` | Comfort, Eco, Away | `id`, `name`, `temperature`, `preset`, `icon` |
 | `schedules` | – | schedule helpers not made by the card, shown as tabs too |
+| `orientation` | horizontal | `horizontal` or `vertical` |
+| `visible_days` | 7 | vertical: the days in view, 1–7 |
+| `peek_day` | 35 | vertical: how much of the next day shows, % of a day (0–90) |
 | `tabs_glass`, `tabs_color` | liquid glass, accent | the tabs' and buttons' material |
 | `bars_glass` | liquid glass | the blocks: glass over a glow of the accent (another material: its look, the glow in it) |
 

@@ -7,7 +7,7 @@ import ts from "typescript";
 const SRC = new URL("../src/cards/", import.meta.url);
 const DOCS = new URL("../docs/cards/", import.meta.url);
 // options every card has (BaseCardConfig) or that only the editor writes
-const SKIP = new Set(["type", "view_layout", "dark", "visible_on", "responsive", "visibility", "styles", "fonts", "icons"]);
+const SKIP = new Set(["type", "view_layout", "dark", "visible_on", "responsive", "visibility", "styles", "fonts", "icons", "in_header", "lead_icon", "popup_link", "popup_opens"]);
 
 const clean = (s) => s.replace(/\s+/g, " ").replace(/\|/g, "\\|").trim();
 

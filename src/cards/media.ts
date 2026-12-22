@@ -215,14 +215,15 @@ interface MediaConfig extends BaseCardConfig {
   /** the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on
    *  its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) */
   sidebar_library?: boolean;
-  /** opened in another card's sidebar (a speaker's tile: its `panel`): Player, Play together and Library as its
-   *  tabs (default: true, with show: player false) */
+  /** opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play
+   *  together and Library as its tabs (default: on, off with `show: player`) */
   sidebar_tabs?: boolean;
-  /** the sidebar's Player tab: the whole player – cover, seeking, previous / next, volume (default: with layout: tile,
-   *  whose pill has none of that) */
+  /** the sidebar's Player tab: the whole player – cover, seeking, previous / next, volume (default: on with
+   *  `layout: tile`) */
   sidebar_player?: boolean;
-  /** the tab its sidebar opens on (default: Player with layout: tile, Library after a tap on the player, else Speakers) */
-  sidebar_tab?: SpeakerMode;
+  /** the tab the sidebar opens on: Player, Speakers (play), Play together (group) or Library (default: Player where
+   *  there is one, Library after a tap on the player, else Speakers) – also with `sidebar_tabs` */
+  sidebar_tab?: "player" | "play" | "group" | "library";
   /** each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) –
    *  and its name there */
   speaker_images?: { entity: string; image?: string; name?: string }[];
@@ -266,7 +267,7 @@ interface MediaConfig extends BaseCardConfig {
   controls_color?: string;
   /** the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) */
   accent_color?: string;
-  /** the play / pause button in this colour (accent: the dashboard's), its icon white – not the graphite pill */
+  /** the play / pause button in this colour, its icon white (`accent`: the dashboard's; default: graphite by day, light at night) */
   play_color?: string;
   /** the keyboard's media keys (play / pause, next, previous) play on this card's player – also with
    *  the window minimised or the card in a closed pop-up (default false) */

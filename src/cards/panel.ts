@@ -68,7 +68,7 @@ interface PanelConfig extends BaseCardConfig {
   scroll?: boolean;
   /** scroll: each card's width (px or CSS); its height is the panel's `height` / the row's */
   item_width?: number | string;
-  /** scroll: the strip runs this far past the panel's sides (px; e.g. to the screen's edges), its first card still in line */
+  /** scroll: the strip runs this many px past the panel's sides, e.g. to the screen's edges; its first card stays in line */
   scroll_bleed?: number;
   columns?: number;
   rows?: number;

@@ -84,7 +84,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Automation switch](cards/automation.md) | An automation on or off, and for how long |
 | [Dashboard](cards/dashboard.md) | The full-screen layout every other card lives in |
 | [Divider](cards/divider.md) | A rounded line, or a small heading |
-| [Dock](cards/dock.md) | The icon bar at the bottom that opens pages or pop-ups |
+| [Dock](cards/dock.md) | The icon bar at the bottom, top or side that opens pages or pop-ups |
 | [Panel](cards/panel.md) | A glass frame that arranges cards in a row, column or grid |
 | [Pop-up](cards/popup.md) | A pop-up opened by its #hash – no Bubble Card needed |
 | [Pop-up header](cards/popup-header.md) | A glass header for a pop-up (glass or Bubble Card's) |

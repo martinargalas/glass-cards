@@ -9,6 +9,7 @@ A row of values with their icons – the alarm, the power from the grid, a runni
 ## Uses
 
 - **The top of a dashboard** – the home's state at a glance.
+- **A dock's status pill** – one item at a time, where there is little room.
 - **A page's key numbers** – energy used, made and bought, each on a tile of its own colour.
 - **Shares** – how much of the solar power the home used, as a ring.
 - **Where it went** – a bar per room, as long as its share.
@@ -38,6 +39,26 @@ items:
 The default: a row of chips.
 
 ![Chips](../images/cards/status-bar.webp)
+
+### One at a time
+
+`layout: rotate` – one item at a time: the next slides in after a few seconds. The bar is as wide as its widest item, and an item hidden by `visible` is skipped.
+
+![One item at a time](../images/status-bar/rotate.webp)
+
+```yaml
+type: custom:glass-status-bar
+layout: rotate
+rotate: 4                  # seconds each item stays (default 4)
+rotate_direction: up       # up (default) | left
+pill_glass: frosted        # the capsule around the items (default: none)
+pill_color: accent
+items:
+  - { entity: alarm_control_panel.home_alarm, icon: mdi:shield-check-outline, text: Secured }
+  - { entity: sensor.active_power, icon: mdi:arrow-down-bold, format: power, abs: true }
+```
+
+In a [dock](dock.md#a-status-pill) leave `pill_glass` out: the dock draws the capsule.
 
 ### Tiles
 
@@ -82,6 +103,10 @@ items:
 ```
 
 Rules and conditions are explained in [Actions and conditions](../actions-and-conditions.md).
+
+### Material and colour
+
+`pill_glass` and `pill_color` set the chips' material and colour, or the capsule's with `layout: rotate`. In the editor: **Appearance → Chips** or **Capsule**; the text, the icons and the night look are there too.
 
 ### A sidebar from a tile
 
@@ -148,11 +173,13 @@ items:
 | `items` **required** | ChipConfig[] |  |
 | `wrap` | boolean | Wrap to more rows |
 | `pack` | boolean | wrap: reorder the chips so each row is as full as it can be (order kept within a row) |
+| `rotate` | number | layout: rotate – seconds each item stays (default 4, at least 1.5) |
+| `rotate_direction` | "up" \| "left" | layout: rotate – where the next one slides: `up` (default) or `left` |
 | `pack_animation` | boolean | pack: chips glide to their new place (default true) |
 | `gap` | number | Gap |
 | `align` | "start" \| "center" \| "end" | Alignment |
-| `size` | number | chips: their height in px (default 36) – the text and icon grow with it |
-| `layout` | "chips" \| "list" \| "pills" \| "figures" \| "tiles" \| "bars" | Layout |
+| `size` | number | chips, one at a time: their height in px (default 36) – the text and icon grow with it |
+| `layout` | "chips" \| "rotate" \| "list" \| "pills" \| "figures" \| "tiles" \| "bars" | Layout |
 | `ring` | RingConfig | a ring over the items: a share, its value and name inside |
 | `sort` | boolean | bars: the largest first |
 | `top` | number | bars: only the largest this many (sorted) |
@@ -160,7 +187,7 @@ items:
 | `inline` | boolean | figures: a row each – the name left, the value right |
 | `detail` | string | Pills: an attribute of each item's entity on the right (times are shown relative). |
 | `columns` | number | Columns |
-| `pill_height` | number | Pill height |
+| `pill_height` | number | pills: their height in px |
 | `graph` | GraphConfig | A soft history line under the items (figures). |
 | `animate_count` | boolean | figures, tiles, bars, ring: the numbers count up when it shows (default on) |
 | `animate_bars` | boolean | bars and ring: they grow to a new value (default on) |
@@ -173,10 +200,10 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | --- | --- | --- |
 | `tile_glass` | material | tiles: their material (frosted) |
 | `bar_glass` | material | bars: their track's material (flat) |
-| `pill_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
-| `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
-| `icon_background` | string |  |
-| `pill_color` | string | pills: a tint over the pill (a colour alone gives it frosted glass), its height in px |
+| `pill_glass` | material | chips, pills: their material; one at a time: the capsule the items slide in (default: none) |
+| `icon_glass` | material | pills: the round icon's material |
+| `icon_background` | string | pills: the round icon's own background |
+| `pill_color` | string | chips, one at a time, pills: a colour over their material (a colour alone gives them frosted glass) |
 | `icon_on_glass` | material | pills: the icon's material while on (icon_glass is the one while off) |
 <!-- /options -->
 

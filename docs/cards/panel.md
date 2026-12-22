@@ -46,6 +46,39 @@ cards:
   - type: custom:glass-alarms
 ```
 
+### A strip you swipe
+
+A row can scroll sideways: the cards keep their width, the ones that don't fit wait past the edge and a swipe brings them in. Each stops in line with the panel's left side; with a mouse you drag the strip. It keeps a long list short on a phone – in the demo's **Devices** each category is one strip.
+
+![Devices on a phone, a strip for each category](../images/rooms/phone-devices.webp "phone")
+
+In the editor pick the **Line** layout and turn on **Swipe sideways**. **Card width (swipe)** sets how wide each card is – choose it so that a piece of the next card shows, a sign there is more. **Strip past the sides** lets the cards run to the edge of the screen instead of ending at the panel's margin.
+
+A grid on a tablet and a strip on a phone:
+
+```yaml
+type: custom:glass-panel
+glass: none
+title: Lights
+icon: mdi:lightbulb-group-outline
+count: true
+layout: grid
+min_column_width: 168
+row_height: 150
+responsive:
+  mobile:
+    layout: row
+    scroll: true
+    item_width: 150
+    scroll_bleed: 19      # the panel's distance from the screen's edge
+cards:
+  - { type: custom:glass-tile, entity: light.floor_lamp, size: small }
+  - { type: custom:glass-tile, entity: light.sofa_lamps, size: small }
+  - { type: custom:glass-tile, entity: light.reading_lamp, size: small }
+```
+
+A grid scrolls too, up and down: set its **Row height** and **Panel height** and turn on **Scroll up and down** – the rows that don't fit scroll inside the panel.
+
 ### Pages
 
 `pages: true` fits the panel to the screen of a tablet (a Nest Hub Max, an iPad on the wall): only as many rows of cards as fit under the header, the rest on the next pages. It is counted on each screen itself – a phone or a big monitor gets its own number of pages; in Dashboard Studio, the device picked for the preview. A page breaks only between rows that no card spans; a card can start one of its own with `view_layout: { page_break: true }` (Studio: ⋮ → **Start a new page here**).
@@ -70,7 +103,8 @@ Pages are for tablets and computers: on a phone the panel keeps scrolling. In St
 
 ### Devices by category and room
 
-A Devices pop-up made of the cards themselves: a panel per category, each card its own – opened, set and moved in the editor like any other. Chips in the pop-up's header pick the category (each panel shows for its own with the visibility condition `select`), a drop-down the room: `room_group` keeps only the cards of the room picked – a card's `room`, else its entity's area – and hides a panel with none left. The drop-down lists the rooms the panels offer.
+A Devices pop-up made of the cards themselves: a panel per category, each card its own – opened, set and moved in the editor like any other. Chips in the pop-up's header pick the category (each panel shows for its own with the visibility condition `select`), a drop-down the room: `room_group` keeps only the cards of the room picked – a card's `room`, else its entity's area – and hides a panel with none left. The drop-down lists the rooms the panels offer. On a phone each category can be [a strip you swipe](#a-strip-you-swipe).
+
 ![The Devices pop-up](../images/popup/devices.webp)
 
 ```yaml
@@ -132,6 +166,7 @@ The visibility conditions go on panels inside a panel: a pop-up's own cards alwa
 | `wrap` | boolean | Wrap rows |
 | `scroll` | boolean | Row: a strip that scrolls sideways (swipe), the cards snapping to its start – e.g. rooms on a phone. |
 | `item_width` | number \| string | scroll: each card's width (px or CSS); its height is the panel's `height` / the row's |
+| `scroll_bleed` | number | scroll: the strip runs this many px past the panel's sides, e.g. to the screen's edges; its first card stays in line |
 | `columns` | number | Columns |
 | `rows` | number | Rows |
 | `column_widths` | string \| (string \| number)[] | grid: own column widths, e.g. "2 1" (shares), "60% 40%", "300px 1" – the number of columns follows. |
@@ -171,7 +206,6 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 ## Tips
 
 - `glass: none` – an invisible panel, just for arranging.
-- `scroll: true` with `layout: row` – a strip you swipe sideways (room cards on a phone). `item_width` sets each card's width.
 - `masonry: true` – a grid without gaps, each card as tall as its content.
 - `role: sidebar` – the look's side-column material (Apple Home's dark sidebar) even when nested.
 - `tile_glass` / `control_glass` – the material of the cards and of the buttons inside.

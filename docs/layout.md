@@ -25,7 +25,7 @@ A [panel](cards/panel.md) is a glass frame that arranges cards:
 | `layout` | |
 | --- | --- |
 | `column` (default) | under each other |
-| `row` | side by side; `wrap: true` to wrap, `scroll: true` to swipe sideways |
+| `row` | side by side; `wrap: true` to wrap, `scroll: true` for [a strip you swipe](cards/panel.md#a-strip-you-swipe) |
 | `grid` | `columns` × `rows`; or `min_column_width` for as many columns as fit; `masonry` for no gaps |
 
 How much room a card takes is its `view_layout`:
@@ -78,6 +78,8 @@ Three tools adapt the dashboard:
       scroll: true
       columns: null     # null removes a setting
 ```
+
+A [dock](cards/dock.md#another-place-on-a-phone) can move too: at the side of a tablet, at the bottom or the top of a phone.
 
 **3. A different arrangement of areas** – `responsive.mobile` on the dashboard can replace whole
 areas (`left: null` hides the side column on phones, `main: [...]` gives phones their own cards).

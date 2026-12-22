@@ -204,6 +204,8 @@ layout: tile
 sidebar_tab: player         # player | play (Speakers) | group (Play together) | library
 ```
 
+![The tile's sidebar: the whole player](../images/media/tile-sidebar.webp "phone")
+
 | Speakers | Play together | Library |
 | --- | --- | --- |
 | ![The players to pick from](../images/media/players.webp) | ![Speakers to group](../images/media/speakers.webp) | ![The library in the sidebar](../images/media/sidebar-library.webp) |
@@ -361,7 +363,7 @@ To sign the integration in, follow [ytmusicapi's browser setup](https://ytmusica
 | `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) |
 | `sidebar_tabs` | boolean | opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play together and Library as its tabs (default: on, off with `show: player`) |
 | `sidebar_player` | boolean | the sidebar's Player tab: the whole player – cover, seeking, previous / next, volume (default: on with `layout: tile`) |
-| `sidebar_tab` | "player" \| "play" \| "group" \| "library" | the tab the sidebar opens on (default: Player where there is one, Library after a tap on the player, else Speakers) – also with `sidebar_tabs` |
+| `sidebar_tab` | "player" \| "play" \| "group" \| "library" | the tab the sidebar opens on: Player, Speakers (play), Play together (group) or Library (default: Player where there is one, Library after a tap on the player, else Speakers) – also with `sidebar_tabs` |
 | `speaker_images` | { entity: string; image?: string; name?: string }[] | each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) – and its name there |
 | `library` | boolean | show: all – the player's library (playlists, albums, artists in rows): open while nothing plays, a handle on top while it does (default true) |
 | `library_close` | number | opened while something plays: down again after this many seconds without a touch (default 8; 0 = stays) |
@@ -395,6 +397,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `volume_buttons_color` | string | Colour of the volume buttons (a tint of its material). |
 | `controls_color` | string | Colour of the controls (a tint of its material). |
 | `accent_color` | string | the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) |
+| `play_color` | string | the play / pause button in this colour, its icon white (`accent`: the dashboard's; default: graphite by day, light at night) |
 <!-- /options -->
 
 ## Sidebar

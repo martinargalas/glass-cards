@@ -121,6 +121,11 @@ All the others' work Glass Cards build on: [Credits](credits.md).
 - In **Energy**, pick **Day**, **Week**, **Month** or **Year** in the dock at the bottom: the
   figures and charts follow the period ([how it works](periods.md)).
 - Start a **timer** in the kitchen – it counts down and rings off by itself.
+- On a phone the rooms are at the top and the pop-ups at the bottom. Tap the player's cover for the whole player.
+
+| A room | Energy | Schedule |
+| --- | --- | --- |
+| ![The living room on a phone](images/rooms/phone-home.webp "phone") | ![The Energy pop-up on a phone](images/rooms/phone-energy.webp "phone") | ![The weekly schedule on a phone](images/schedule/phone.webp "phone") |
 
 **In Dashboard Studio**
 

@@ -90,31 +90,35 @@ interface DockConfig extends BaseCardConfig {
   items?: DockItem[];
   /** the select group the buttons' `id`s pick in (core/select) */
   group?: string;
+  /** in a panel instead of floating */
   inline?: boolean;
   /** (set by a pop-up's header on a phone) the dock drawn in that header: it shows the pop-up's lent menu only */
   in_header?: boolean;
   /** in a header: the pop-up's icon at the start of the dock's glass, before its items (not a button) */
   lead_icon?: string;
-  /** a card in a capsule of its own after the buttons – a phone's top dock: the home's status
-   *  (a glass-status-bar with `rotate`: one item at a time); not lent to a pop-up's header */
+  /** a card in a capsule of its own after the buttons (at the bottom or top) – e.g. a status bar with
+   *  `layout: rotate` */
   status?: BaseCardConfig;
-  /** the status capsule's material (default: the dock's own glass) and colour */
+  /** the status capsule's material (default: the dock's own glass) */
   status_glass?: Material;
+  /** the status capsule's colour */
   status_color?: string;
-  /** the open item's highlight in a material of its own (a header's: as its drop-downs, dark by default) */
+  /** the open button's highlight: its material */
   pill_glass?: Material;
+  /** the open button's highlight: its colour */
   pill_color?: string;
   columns?: number;
+  /** the open button: a dark segment (pill, default), a white one (light), one in the accent colour (accent), or a dot */
   indicator?: "pill" | "light" | "dot" | "accent";
   /** the names beside the icons (at the bottom or inline; at the side they are tips) */
   labels?: boolean;
   /** with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) */
   show_icons?: boolean;
-  /** at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) */
+  /** at the screen's bottom (default) or top, a column at its left or right edge, or `inline` (in a panel) */
   side?: "bottom" | "top" | "left" | "right" | "inline";
-  /** the small variant: smaller buttons, the names (labels) small under the icons */
+  /** smaller buttons; with `labels` the names stand small under the icons */
   compact?: boolean;
-  /** at the screen's top or bottom: as wide as the screen less 16 px a side (a phone's tab bar), its buttons sharing it */
+  /** at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width */
   stretch?: boolean;
   align?: string;
   bare?: boolean;

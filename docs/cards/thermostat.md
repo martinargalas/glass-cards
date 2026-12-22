@@ -93,6 +93,19 @@ The card lights in the dashboard's accent, else the mode's colour – `cool_colo
 
 While you set it, the set point takes the room's temperature's place (**Target temperature** over it, "Now 23.5°" under it), each changing digit rolls as on an odometer, three dots show while it's on its way and **Saved** once the thermostat confirms it.
 
+### The number's and the dial's place
+
+On the dial and the stepper `number_x` and `number_y` move the big number, in px from its place: right and down, with a minus left and up. `dial_x` and `dial_y` move the dial's scale with its knob. `number_size` is the stepper's number, in px. In the editor: **Appearance**.
+
+```yaml
+type: custom:glass-thermostat
+entity: climate.living_room_ac
+layout: stepper
+number_size: 64
+number_x: 16
+number_y: -14
+```
+
 ### Modes
 
 The dial's pill at the bottom right shows the mode – Cooling, Heating, Airflow, Auto; tap it for the others. `modes:` picks which, `show_modes: false` hides it.
@@ -143,14 +156,17 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | `double_tap_action` | action | Double tap |
 | `number_digits` | "font" \| "even" | the glass set point's figures: the bundled SF Pro Rounded (default), or the card's own – one even rod all along |
 | `number_font` | "rounded" \| "classic" | the set point's font: rounded – SF Pro Rounded (bundled), default; classic – the system's (SF Pro, Segoe UI, Roboto) |
-| `number_x`, `number_y` | number | dial and stepper: the big number moved from its place, in px – right / down (a minus: left / up) |
+| `number_size` | number | stepper: the number's size in px (default: as big as the card allows beside its bar) |
+| `number_x` | number | dial and stepper: the big number moved from its place, in px: right, with a minus left |
+| `number_y` | number | the same up and down: down, with a minus up |
 | `number_unit` | "unit" \| "degree" \| "none" | the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none |
 | `number_decimals` | "auto" \| "fixed" | the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) |
 | `number_spacing` | "optical" \| "tabular" | the glass number: optical spacing (default) or tabular (each digit as wide) |
 | `color_source` | "accent" \| "mode" | where the card's colour comes from (dial and stepper): accent – the dashboard's, else the mode's (default); mode – the mode's own |
 | `glow` | boolean | dial and stepper: the soft glow of the card's colour; default on |
 | `dial_rims` | boolean | dial: the band's edges catching the light; default on |
-| `dial_x`, `dial_y` | number | dial: the whole scale with its knob moved from its place, in px – right / down (a minus: left / up) |
+| `dial_x` | number | dial: the whole scale with its knob moved from its place, in px: right, with a minus left |
+| `dial_y` | number | the same up and down: down, with a minus up |
 | `handle_zoom` | number | dial: how much the knob's glass magnifies (1 – not at all … 2.5); default 1.55 |
 | `up_icon` | string | ▲ icon |
 | `down_icon` | string | ▼ icon |

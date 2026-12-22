@@ -175,12 +175,20 @@ const STAT_FIELD = (title = "Over a period"): Schema => ({
 
 export const statusBarSpec: EditorSpec = {
   parts: STATUS_PARTS,
-  defaults: { size: 36, gap: 8, wrap: true, align: "start", pack: false, pack_animation: true, layout: "chips", animations: true, animate_count: true, animate_bars: true },
+  defaults: { size: 36, gap: 8, wrap: true, align: "start", pack: false, pack_animation: true, layout: "chips", rotate_direction: "up", animations: true, animate_count: true, animate_bars: true },
+  // chips with `rotate` (as a dock's status pill was first set up) are the same as the layout of its own
+  normalize: (c) => (Number(c.rotate) > 0 && (c.layout ?? "chips") === "chips" ? { ...c, layout: "rotate" } : c),
+  adjust: (next, prev) => {
+    if (next.layout === "rotate" || prev.layout !== "rotate") return next;
+    const { rotate: _s, rotate_direction: _d, ...rest } = next;
+    return rest;
+  },
   form: (c) => {
     const layout = c.layout ?? "chips";
+    const rotate = layout === "rotate";
     const chips = layout === "chips";
     const STAT = STAT_FIELD();
-    const itemsTitle: Record<string, string> = { chips: "Chips", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
+    const itemsTitle: Record<string, string> = { chips: "Chips", rotate: "Items", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
     return [
       {
         custom: "section",
@@ -191,6 +199,7 @@ export const statusBarSpec: EditorSpec = {
           {
             ...select("layout", [
               ["chips", "Chips (default)"],
+              ["rotate", "One at a time – they take turns"],
               ["list", "List – icon and text"],
               ["pills", "Pills – equal, in a grid"],
               ["figures", "Figures – name over value"],
@@ -211,41 +220,29 @@ export const statusBarSpec: EditorSpec = {
               ]
             : []),
           grid(
-            ...(chips ? [{ name: "size", label: "Size", helper: "The chips' height – text and icon grow with it", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }] : []),
-            { name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } },
+            ...(chips || rotate ? [{ name: "size", label: "Size", helper: "The chips' height – text and icon grow with it", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }] : []),
+            ...(rotate
+              ? [{ ...select("align", ALIGN), label: "Alignment" }]
+              : [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }]),
           ),
+          ...(rotate
+            ? [
+                grid(
+                  { name: "rotate", label: "Each stays (s)", helper: "Default 4", selector: { number: { min: 1.5, max: 60, step: 0.5, mode: "box", unit_of_measurement: "s" } } },
+                  {
+                    ...select("rotate_direction", [
+                      ["up", "Up"],
+                      ["left", "Sideways"],
+                    ]),
+                    label: "Slides",
+                  },
+                ),
+              ]
+            : []),
           ...(chips
             ? [
-                grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } },
-                ),
-                grid(
-                  {
-                    name: "rotate",
-                    label: "One at a time (s)",
-                    helper:
-                      "The next one slides in every this many seconds, in the room of the widest – a dock's status pill. Empty: all at once",
-                    selector: {
-                      number: {
-                        min: 0,
-                        max: 60,
-                        step: 0.5,
-                        mode: "box",
-                        unit_of_measurement: "s",
-                      },
-                    },
-                  },
-                  ...(Number(c.rotate) > 0
-                    ? [
-                        {
-                          ...select("rotate_direction", [
-                            ["up", "Up"],
-                            ["left", "Sideways"],
-                          ]),
-                          label: "Slides",
-                        },
-                      ]
-                    : []),),
-                ...(c.wrap !== false && !(Number(c.rotate) > 0) ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []),
+                grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
+                ...(c.wrap !== false ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []),
               ]
             : []),
         ],
@@ -305,7 +302,7 @@ export const statusBarSpec: EditorSpec = {
             },
           ]
         : []),
-      ...(chips
+      ...(chips || rotate
         ? []
         : [
             {
@@ -352,7 +349,9 @@ export const statusBarSpec: EditorSpec = {
         schema: [
           { ...GLASS_FIELD, group: "Card" },
           { ...TINT_FIELD("glass_tint", "Glass color"), group: "Card" },
-          { ...CONTROL_GLASS_FIELD, group: "Buttons" },
+          ...(rotate ? [] : [{ ...CONTROL_GLASS_FIELD, group: "Buttons" }]),
+          ...(chips ? part("Chips", grid({ ...select("pill_glass", [["", "Control glass (default)"], ...MATERIALS]), label: "Chip material" }, { ...COLOR_FIELD("pill_color"), label: "Chip colour" })) : []),
+          ...(rotate ? part("Capsule", grid({ ...select("pill_glass", [["", "None (default)"], ...MATERIALS]), label: "Capsule material" }, { ...COLOR_FIELD("pill_color"), label: "Capsule colour" })) : []),
           ...(layout === "tiles" ? part("Tiles", { ...select("tile_glass", [["", "Frosted (default)"], ...MATERIALS]), label: "Tile material" }) : []),
           ...(layout === "bars" ? part("Bars", { ...select("bar_glass", [["", "Flat (default)"], ...MATERIALS]), label: "Track material" }) : []),
           ...(layout === "pills"
@@ -375,7 +374,7 @@ export const statusBarSpec: EditorSpec = {
           ...animationsPart(
             c,
             ...(chips && c.wrap !== false && c.pack ? [{ name: "pack_animation", label: "Chips glide to their place", selector: { boolean: {} } }] : []),
-            ...(chips ? [] : [{ name: "animate_count", label: "Numbers count up", helper: "When it shows", selector: { boolean: {} } }]),
+            ...(chips || rotate ? [] : [{ name: "animate_count", label: "Numbers count up", helper: "When it shows", selector: { boolean: {} } }]),
             ...(layout === "bars" || c.ring ? [{ name: "animate_bars", label: "Bars and ring grow", selector: { boolean: {} } }] : []),
           ),
         ],
@@ -5462,7 +5461,7 @@ export const dockSpec: EditorSpec = {
               schema: [
                 {
                   custom: "hint",
-                  text: "A card in a capsule of its own after the buttons – e.g. a status bar with “One at a time” (rotate: 4): secured, the power, one after another. Delete it to remove the pill.",
+                  text: "A card in a capsule of its own after the buttons – e.g. a status bar with the layout “One at a time” (layout: rotate): secured, the power, one after another. Delete it to remove the pill.",
                 },
                 { ...YAML("status"), label: "Status card" },
                 { ...YAML("mobile_status"), label: "Status card on a phone" },

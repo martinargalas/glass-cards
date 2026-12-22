@@ -73,9 +73,9 @@ Your own grid: `grid: { columns, rows, areas }` and the cards of each area in `a
 
 Below `breakpoints.mobile` (700 px) the areas stack and every card takes its phone settings; above `breakpoints.desktop` (1500 px) the desktop ones. `layout: tablet` keeps one layout whatever the width. Cards show only on some (`visible_on`) – see [Layout](../layout.md#phones-tablets-and-computers).
 
-| Phone | Phone, a pop-up |
-| --- | --- |
-| ![The classic dashboard on a phone](../images/phone-day.webp) | ![The Lights pop-up on a phone](../images/phone-lights.webp) |
+| A room | Another room | A pop-up |
+| --- | --- | --- |
+| ![The living room on a phone](../images/rooms/phone-home.webp "phone") | ![The bedroom on a phone](../images/rooms/phone-bedroom.webp "phone") | ![The Energy pop-up on a phone](../images/rooms/phone-energy.webp "phone") |
 
 ### Look, wallpaper, day and night
 

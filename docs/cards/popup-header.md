@@ -39,6 +39,14 @@ Set the pop-up's own header off – `header: false` on a [glass pop-up](popup.md
 
 ![The Devices pop-up's header: chips and a drop-down](../images/popup-header/devices.webp)
 
+### On a phone
+
+A phone's header shows the pop-up's [bottom menu](popup.md#the-bottom-menu) – its periods or pages – and puts the header's cards in a row under it. The icon and the close button stand at its sides. `dock: false` leaves the menu in the dock.
+
+![The Energy pop-up's header on a phone](../images/popup-header/phone.webp "phone")
+
+`icon_place` says where the icon goes: `inline` in the bar, `apart` in a round of its own, or `none`. `menu_glass` and `menu_color` are the look of the picked item.
+
 ### Buttons
 
 `buttons:` – round icons, or capsules with a `name`, each with its own `tap_action`. `confirm: true` asks first: the button turns into ✕ / ✓.
@@ -56,7 +64,7 @@ search_placeholder: Search music
 title_width: calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)   # right above the library
 ```
 
-With `title_width` the field starts where the content under it starts (e.g. the library beside a side panel) and takes that column's width. See [A player and its library side by side](media.md#a-player-and-its-library-side-by-side).
+With `title_width` the field starts where the content under it starts (e.g. the library beside a side panel) and takes that column's width. See [A tablet pop-up](media.md#a-tablet-pop-up).
 
 ## Options
 
@@ -68,6 +76,8 @@ With `title_width` the field starts where the content under it starts (e.g. the 
 | `cards` | BaseCardConfig[] | Cards (YAML) |
 | `title_width` | string | Where the cards start – e.g. 352px or 30cqw – in line with the content under a side panel |
 | `close` | boolean | Close button |
+| `dock` | boolean | on a phone: the pop-up's bottom menu (its periods, its pages) shown in the header, the header's cards in a row under it (default true) |
+| `icon_place` | "none" \| "apart" \| "inline" \| "" | the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without the name; `none`. Default: apart when the header shows the menu on a phone, else inline |
 | `search` | boolean | a search field: what's typed searches the library of a media player card in the same pop-up |
 | `search_placeholder` | string | the search field's text (default Search) |
 | `buttons` | { name?: string; icon?: string; tap_action?: action; active?: condition; align?: "start" \| "end"; confirm?: boolean }[] | Buttons (name, icon, tap_action) |
@@ -78,6 +88,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 
 | Option | Type | What it does |
 | --- | --- | --- |
+| `menu_glass` | material | the menu in a phone's header: the material of its open item (default: dark) |
+| `menu_color` | string | the menu in a phone's header: the colour of its open item |
 | `bar_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
 | `bar_color` | string | Colour of the bar (a tint of its material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |

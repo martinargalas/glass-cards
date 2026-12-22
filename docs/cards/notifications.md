@@ -52,7 +52,7 @@ cards:
         entity: sensor.glass_notifications
         place: list
         categories:                      # optional – the default is these three
-          - { id: security, name: Security, icon: mdi:shield-home-outline, link: "#security" }   # link: a tap on its messages goes there (those without their own)
+          - { id: security, name: Security, icon: mdi:shield-home-outline, link: "#security" }
           - { id: devices, name: Devices, icon: mdi:devices }
           - { id: energy, name: Energy, icon: mdi:lightning-bolt-outline, color: "#e0a43a" }
 ```
@@ -138,6 +138,29 @@ Messages send their category, and may send a link and `important`:
 The list keeps every message a week (`keep`, in seconds) or until dismissed; the bar's pill still
 shows info messages only for their `ttl` (15 min).
 
+### Where a message leads
+
+A tap on a message opens its own `link`. Without one it opens the `link` of its category – a security message the Security pop-up.
+
+### The filter in the pop-up's header
+
+On a phone the filters can move to the header as a drop-down: give the list a `filter_group` and put [tabs](tabs.md) with the same `group` in the [pop-up header](popup-header.md).
+
+![Alerts on a phone, the filter in the header](../images/rooms/phone-alerts.webp "phone")
+
+```yaml
+- type: custom:glass-popup-header
+  name: Alerts
+  icon: mdi:bell-outline
+  cards:
+    - { type: custom:glass-tabs, group: alerts-filter, style: dropdown }
+- type: custom:glass-notifications
+  place: list
+  entity: sensor.glass_notifications
+  filter_group: alerts-filter
+  filters: false            # no filters over the list itself
+```
+
 ### Alerts from your sensors
 
 **Where the alerts come from** holds both sources: the sensor of messages from automations (with a
@@ -169,6 +192,7 @@ icon_glass: frosted     # the round icons: a material of their own (default: a t
 | `snooze` | number | Dismissed alert hidden for |
 | `categories` | CategoryConfig[] | list: the categories' names, icons and colours (the filters on top, a message's tint) |
 | `filters` | boolean | list: the filters on top (default on) |
+| `filter_group` | string | list: the filter is picked by a Tabs card with this `group` – e.g. a drop-down in the pop-up's header; with `filters: false` the list has none of its own |
 | `row_style` | "lines" \| "tiles" | list: its rows – lines between them (default) or each a glass tile of its own (row_glass / row_color) |
 
 ## Look

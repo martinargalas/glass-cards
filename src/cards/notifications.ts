@@ -101,8 +101,8 @@ interface NotificationsConfig extends BaseCardConfig {
   categories?: CategoryConfig[];
   /** list: the filters on top (default on) */
   filters?: boolean;
-  /** list: the filter is picked in this select group (a Tabs card with it – e.g. a drop-down in the pop-up's header)
-   *  – the card offers it its filters; `filters: false` then leaves the chips out */
+  /** list: the filter is picked by a Tabs card with this `group` – e.g. a drop-down in the pop-up's header; with
+   *  `filters: false` the list has none of its own */
   filter_group?: string;
   /** list: the filters' material and colour */
   filter_glass?: Material;

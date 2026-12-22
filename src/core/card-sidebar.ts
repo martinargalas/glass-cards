@@ -35,7 +35,7 @@ import type { Material } from "./materials";
  *     position: center             # with height auto: top | center | bottom
  *     inset: 16                    # its distance from the screen's edges (px, default 12)
  *     radius: 24                   # its corners (px, default 30)
- *     phone: full                  # on a phone: bottom (a sheet from the bottom, default) | side | full
+ *     phone: full                  # on a phone: full (the whole screen, default) | side | bottom (a sheet from the bottom)
  *     scrim: blur                  # behind it: dim (default) | blur | none (the dashboard stays usable)
  *     close_outside: false         # a tap beside it doesn't close it
  *     push: true                   # the dashboard moves aside for it instead of lying under it

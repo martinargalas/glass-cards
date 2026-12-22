@@ -60,7 +60,16 @@ A tabs card with no `tabs` of its own and a `group` that a panel's `room_group` 
 
 ### In a pop-up's header
 
-Put it in a [pop-up header's](popup-header.md) `cards:` – chips give way and scroll when the header gets narrow, a drop-down keeps its size.
+Put it in a [pop-up header's](popup-header.md) `cards:` – chips give way and scroll when the header gets narrow, a drop-down keeps its size. `stretch: true` makes the tabs fill the width left; two drop-downs set so share a phone's header.
+
+### Short names
+
+`short_name` on a tab shows where its name doesn't fit:
+
+```yaml
+tabs:
+  - { id: all, name: All devices, short_name: Devices }
+```
 
 ## Options
 
@@ -69,8 +78,9 @@ Put it in a [pop-up header's](popup-header.md) `cards:` – chips give way and s
 | --- | --- | --- |
 | `group` **required** | string | Group |
 | `default` | string | Picked at first |
-| `tabs` | { id: string; name?: string; icon?: string }[] | the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) |
+| `tabs` | { id: string; name?: string; short_name?: string; icon?: string }[] | the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) |
 | `style` | "segmented" \| "chips" \| "dropdown" | segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent; dropdown: one chip with the picked name – a tap opens the list |
+| `stretch` | boolean | in a pop-up's header: fills the width left, shared with other tabs set so |
 
 ## Look
 

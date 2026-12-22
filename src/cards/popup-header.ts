@@ -55,15 +55,15 @@ interface PopupHeaderConfig extends BaseCardConfig {
   cards?: BaseCardConfig[];
   title_width?: string;
   close?: boolean;
-  /** a phone: the menu the pop-up lends the dock (its periods, its pages) shown here instead – what the header holds
-   *  moves to a row under it, and no dock floats over the pop-up (default true) */
+  /** on a phone: the pop-up's bottom menu (its periods, its pages) shown in the header, the header's cards in a row
+   *  under it (default true) */
   dock?: boolean;
-  /** the pop-up's icon: none; apart – a round of its own before the bar, like the close button after it (the name
-   *  not shown); inline – in the bar before the rest (beside a phone's dock: in the dock's glass before its items).
-   *  Default: apart beside a phone's dock, else inline. */
+  /** the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without
+   *  the name; `none`. Default: apart when the header shows the menu on a phone, else inline */
   icon_place?: "none" | "apart" | "inline" | "";
-  /** a phone's dock in the header: its open item's material and colour (default: dark, as the header's drop-downs) */
+  /** the menu in a phone's header: the material of its open item (default: dark) */
   menu_glass?: Material;
+  /** the menu in a phone's header: the colour of its open item */
   menu_color?: string;
   /** a search field: what's typed searches the library of a media player card in the same pop-up */
   search?: boolean;

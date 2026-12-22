@@ -62,6 +62,10 @@ function whenText(iso: string | undefined, hass: HomeAssistant, lang: string): s
  *       visible: { state: "on" }
  *       animation: spin
  *
+ *   layout: rotate    # one item at a time in one capsule, the next sliding in
+ *   rotate: 4         #   seconds each stays;  rotate_direction: up | left
+ *   pill_glass: frosted, pill_color: teal   # the capsule (chips: each chip) – its material and colour
+ *
  *   layout: list      # plain rows (icon + text, no pills), e.g. in a side panel
  *   layout: pills     # equal pills in a grid: icon in a round button, `name` over the text
  *   columns: 2        # list / pills: side by side
@@ -152,17 +156,17 @@ interface StatusBarConfig extends BaseCardConfig {
   wrap?: boolean;
   /** wrap: reorder the chips so each row is as full as it can be (order kept within a row) */
   pack?: boolean;
-  /** chips: one at a time, the next sliding in every this many seconds, all in the room of the widest (a dock's status pill) */
+  /** layout: rotate – seconds each item stays (default 4, at least 1.5) */
   rotate?: number;
-  /** rotate: the slide's direction */
+  /** layout: rotate – where the next one slides: `up` (default) or `left` */
   rotate_direction?: "up" | "left";
   /** pack: chips glide to their new place (default true) */
   pack_animation?: boolean;
   gap?: number;
   align?: "start" | "center" | "end";
-  /** chips: their height in px (default 36) – the text and icon grow with it */
+  /** chips, one at a time: their height in px (default 36) – the text and icon grow with it */
   size?: number;
-  layout?: "chips" | "list" | "pills" | "figures" | "tiles" | "bars";
+  layout?: "chips" | "rotate" | "list" | "pills" | "figures" | "tiles" | "bars";
   /** tiles: their material (frosted) */
   tile_glass?: Material;
   /** bars: their track's material (flat) */
@@ -180,11 +184,15 @@ interface StatusBarConfig extends BaseCardConfig {
   /** Pills: an attribute of each item's entity on the right (times are shown relative). */
   detail?: string;
   columns?: number;
+  /** chips, pills: their material; one at a time: the capsule the items slide in (default: none) */
   pill_glass?: Material;
+  /** pills: the round icon's material */
   icon_glass?: Material;
+  /** pills: the round icon's own background */
   icon_background?: string;
-  /** pills: a tint over the pill (a colour alone gives it frosted glass), its height in px */
+  /** chips, one at a time, pills: a colour over their material (a colour alone gives them frosted glass) */
   pill_color?: string;
+  /** pills: their height in px */
   pill_height?: number;
   /** pills: the icon's material while on (icon_glass is the one while off) */
   icon_on_glass?: Material;
@@ -216,13 +224,21 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     this.toggleAttribute("no-grow", this._config?.animate_bars === false);
     super.updated(changed);
     this._pack();
-    if (this._rotFor !== this._config?.rotate) {
-      this._rotFor = this._config?.rotate;
+    if (this._rotFor !== this._secs()) {
+      this._rotFor = this._secs();
       this._rotate();
     }
     this._turn();
   }
   private _rotFor?: number;
+
+  /** one at a time: the seconds each item stays (0: all shown). `rotate` on chips is the same as `layout: rotate` */
+  private _secs() {
+    const c = this._config;
+    const s = Number(c?.rotate) || 0;
+    if (c?.layout === "rotate") return s > 0 ? s : 4;
+    return (c?.layout ?? "chips") === "chips" && s > 0 ? s : 0;
+  }
 
   /** rotate: the chip shown – the n-th of those drawn (the hidden ones aren't), the one before it sliding out */
   private _at = 0;
@@ -242,7 +258,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
   }
   private _rotate() {
     clearInterval(this._rot);
-    const s = Number(this._config?.rotate);
+    const s = this._secs();
     if (s > 0 && this.isConnected) this._rot = window.setInterval(() => !document.hidden && this._turn(1), Math.max(1.5, s) * 1000);
   }
 
@@ -256,7 +272,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     const bar = this.shadowRoot?.querySelector<HTMLElement>(".bar");
     if (!bar) return;
     const kids = [...bar.children] as HTMLElement[];
-    if (!c?.pack || c.wrap === false || (c.layout ?? "chips") !== "chips") {
+    if (!c?.pack || c.wrap === false || this._secs() || (c.layout ?? "chips") !== "chips") {
       kids.forEach((k) => k.style.removeProperty("order"));
       return;
     }
@@ -436,6 +452,12 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     </div>`;
   }
 
+  /** the material of the chips, or of the capsule they take turns in: a colour alone gives it frosted glass */
+  private _capsule(): Material | undefined {
+    const { pill_glass: m, pill_color: col } = this._config;
+    return m ?? (col && col !== "none" ? "frosted" : undefined);
+  }
+
   private _chip(item: ChipConfig, index: number) {
     const hass = this._hass!;
     if (!evalCondition(item.visible, hass, item.entity)) return nothing;
@@ -601,14 +623,14 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
 
     // a background colour means "on" (the selected period, a running mode): the look's lit control
     const on = cssColor(c.background);
-    // chips: their own material when set (rotating in a dock's pill: none – the pill is the glass)
-    const cm = this._config.pill_glass ?? (Number(this._config.rotate) > 0 ? "none" : undefined);
+    // chips: their own material when set (one at a time: none – the capsule around them is the glass)
+    const cm = this._secs() ? "none" : this._capsule();
     return html`<div
       class="chip ${cm ? `mat mat-${cm}` : "control glass"} appear ${anim.cls} ${iconOnly ? "icon-only" : ""} ${on ? "active" : ""}"
       role="button"
       tabindex="0"
       data-i=${index}
-      style="${on ? `--bg:${tint(c.background, 80)};--accent:${on};--fg:#fff;` : ""}${anim.glow ? `--glow:${cssColor(anim.glow)};` : ""}"
+      style="${on ? `--bg:${tint(c.background, 80)};--accent:${on};--fg:#fff;` : cm && cm !== "none" ? `${matTint(this._config.pill_color)};` : ""}${anim.glow ? `--glow:${cssColor(anim.glow)};` : ""}"
       @pointerdown=${h.down}
       @pointermove=${h.move}
       @pointerup=${h.up}
@@ -805,10 +827,11 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
           )}
         </div>
         ${this._graph()}`);
-    const rot = Number(c.rotate) > 0;
+    const rot = this._secs() > 0;
+    const cap = rot ? this._capsule() : undefined;
     return tiled(html`<div
-      class="bar ${rot ? `rotate ${c.rotate_direction === "left" ? "left" : ""}` : c.wrap === false ? "scroll" : ""}"
-      style="--chip:${size}px;gap:${c.gap ?? 8}px;flex-wrap:${c.wrap === false ? "nowrap" : "wrap"};justify-content:${c.align ?? "start"}"
+      class="bar ${rot ? `rotate ${c.rotate_direction === "left" ? "left" : ""} ${cap ? `mat mat-${cap}` : ""}` : c.wrap === false ? "scroll" : ""}"
+      style="--chip:${size}px;gap:${c.gap ?? 8}px;flex-wrap:${c.wrap === false ? "nowrap" : "wrap"};justify-content:${c.align ?? "start"}${rot ? `;--at:${c.align ?? "start"};${cap ? matTint(c.pill_color) : ""}` : ""}"
     >
       ${repeat(
         c.items,
@@ -837,13 +860,38 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       /* rotate: the chips on one spot, as wide as the widest – the one shown in, the one before sliding out */
       .bar.rotate {
         display: grid;
-        place-items: center start;
+        place-items: center var(--at, start);
         overflow: hidden;
         border-radius: 999px;
         padding: 0;
       }
+      /* its own capsule: as wide as the widest item, placed by align */
+      .bar.rotate.mat {
+        position: relative;
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+      }
+      .bar.rotate.mat[style*="--at:start"] {
+        margin-left: 0;
+      }
+      .bar.rotate.mat[style*="--at:end"] {
+        margin-right: 0;
+      }
+      /* the capsule is the glass: its colour isn't drawn again under the item */
+      .bar.rotate > .chip:not(.active) {
+        background: none;
+      }
+      /* an item lit by its background (a rule's colour) */
+      .bar.rotate > .chip.active,
+      .chip.mat.active {
+        background: var(--bg);
+        color: var(--fg);
+      }
       .bar.rotate > * {
         grid-area: 1 / 1;
+        box-shadow: none;
         opacity: 0;
         transform: translateY(70%);
         transition:

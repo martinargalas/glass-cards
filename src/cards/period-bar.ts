@@ -58,9 +58,9 @@ interface PeriodBarConfig extends BaseCardConfig, PeriodSource {
   label_entity?: string;
   current_entity?: string;
   now_label?: string;
-  /** the period's name between ‹ › takes you back to now (today, this month…): lit while you look at another */
+  /** a tap on the period's name goes back to now (today, this month…); it lights while you look at another */
   label_now?: boolean;
-  /** ‹ › at the bar's two ends, the period's name across the room between them (a phone's header row) */
+  /** ‹ › at the bar's two ends, the period's name between them – for a phone */
   nav_ends?: boolean;
   compact?: boolean;
   spread?: boolean;

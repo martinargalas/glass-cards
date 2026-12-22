@@ -672,7 +672,8 @@ export class GlassSheet extends LitElement {
       z-index: 2;
     }
     .sheet .body.under-head {
-      padding-top: 14px;
+      /* (over the window's own paddings: those of fit / cover and a phone's) – the content starts below the fade */
+      padding-top: 14px !important;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
       mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
     }

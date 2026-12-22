@@ -8,7 +8,7 @@ opens its brightness, colour and scenes. A coffee machine opens its boilers and 
 ![The office with the Mac mini's sidebar open: its readings and graphs from the right](images/sidebar/office.webp)
 
 It behaves like a [panel](cards/panel.md) with exactly one column. Its parts sit one under another, and
-its look has the same three levels of glass a panel has. On a phone it comes up from the bottom by
+its look has the same three levels of glass a panel has. On a phone it takes the whole screen by
 default.
 
 - [Which cards have one](#which-cards-have-one)
@@ -147,7 +147,7 @@ sidebar:
   position: center      # with height: auto – top | center | bottom
   inset: 16             # px from the screen's edges, default 12
   radius: 24            # px, its corners, default 30
-  phone: full           # on a phone: bottom (a sheet from the bottom, default) | side | full (the whole screen)
+  phone: bottom         # on a phone: full (the whole screen, default) | side | bottom (a sheet from the bottom)
 ```
 
 **Its header.** By default the sidebar has a title bar with its title, its icon and a × to close it. The
@@ -396,7 +396,7 @@ Written in `sidebar:` on a glass card, and with `panel_` at the top level on an 
 | `position` | string | center | with `height: auto`: top / center / bottom |
 | `inset` | number / string | 12 | px from the screen's edges |
 | `radius` | number | 30 | px, its corners |
-| `phone` | string | bottom | bottom / side / full |
+| `phone` | string | full | full / side / bottom |
 | `header` | boolean | true | false: no title bar |
 | `close_button` | boolean | true | false: no × |
 | `header_sticky` | boolean | true | false: the title scrolls away |

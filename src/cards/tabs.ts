@@ -41,7 +41,7 @@ interface TabsConfig extends BaseCardConfig {
   /** segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent;
    *  dropdown: one chip with the picked name – a tap opens the list */
   style?: "segmented" | "chips" | "dropdown";
-  /** in a row (a pop-up's header): as wide as the row leaves, shared with the other stretched ones */
+  /** in a pop-up's header: fills the width left, shared with other tabs set so */
   stretch?: boolean;
 }
 

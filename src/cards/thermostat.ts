@@ -102,8 +102,9 @@ interface ThermostatConfig extends BaseCardConfig {
   number_font?: "rounded" | "classic";
   /** stepper: the number's size in px (default: as big as the card allows beside its bar) */
   number_size?: number;
-  /** dial and stepper: the big number moved from its place, in px – right / down (a minus: left / up) */
+  /** dial and stepper: the big number moved from its place, in px: right, with a minus left */
   number_x?: number;
+  /** the same up and down: down, with a minus up */
   number_y?: number;
   /** the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none */
   number_unit?: "unit" | "degree" | "none";
@@ -129,8 +130,9 @@ interface ThermostatConfig extends BaseCardConfig {
   dial_now_color?: string;
   /** dial: the band's edges catching the light; default on */
   dial_rims?: boolean;
-  /** dial: the whole scale with its knob moved from its place, in px – right / down (a minus: left / up) */
+  /** dial: the whole scale with its knob moved from its place, in px: right, with a minus left */
   dial_x?: number;
+  /** the same up and down: down, with a minus up */
   dial_y?: number;
   /** dial: how much the knob's glass magnifies (1 – not at all … 2.5); default 1.55 */
   handle_zoom?: number;

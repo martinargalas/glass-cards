@@ -58,6 +58,8 @@ On a phone, add `align: stretch`. The buttons then fill the row, and if the name
 
 ![On a phone: Night arming, 15 seconds left](../images/security/header-mobile.webp)
 
+![The Security pop-up on a phone](../images/rooms/phone-security.webp "phone")
+
 ### The keypad in a pop-up of its own
 
 By default the keypad opens over the screen. To open it in a pop-up of its own instead, set `keypad_popup` to that pop-up's #hash. This works for the card and for the header. Then put a card with `layout: keypad` in that pop-up:

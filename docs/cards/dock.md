@@ -2,13 +2,14 @@
 
 `custom:glass-dock`
 
-An icon bar floating at the bottom, on one capsule of liquid glass – like the macOS Dock. Its buttons switch the dashboard's pages, or open pop-ups by their `#link` – [glass pop-ups](popup.md) or Bubble Card's. The current one is lit.
+An icon bar floating at the bottom, the top or a side of the screen, on one capsule of liquid glass – like the macOS Dock. Its buttons switch the dashboard's pages, or open pop-ups by their `#link` – [glass pop-ups](popup.md) or Bubble Card's. The current one is lit.
 
 ![The rooms dashboard's dock: its rooms](../images/cards/dock.webp)
 
 ## Uses
 
 - **Navigation on a wall tablet or a phone** – rooms at the bottom, places at the side.
+- **A phone's two bars** – rooms at the top, pages at the bottom.
 - **A pop-up's periods** – lent to a pop-up while it is open.
 
 ## Quick start
@@ -30,6 +31,12 @@ Put it in the dashboard's `overlay:` so it floats over everything. Cards show fo
 ### At the bottom
 
 The default – the picture at the top: one capsule floating at the bottom of the screen. `labels: true` with `show_icons: false` gives names instead of icons.
+
+### At the top
+
+`side: top` – the same capsule at the top of the screen. The cards start below it and scroll under it.
+
+![The rooms at the top of a phone](../images/dock/top.webp "phone")
 
 ### At the side
 
@@ -56,6 +63,44 @@ overlay:
 
 ## Features
 
+### Another place on a phone
+
+One dock can sit at the side of a tablet and at the bottom of a phone. In Dashboard Studio: **On a phone**, **Small on a phone**, **Names on a phone** and **Full width on a phone**; in YAML the phone's settings go under `responsive`:
+
+```yaml
+type: custom:glass-dock
+side: left
+items: [...]
+responsive:
+  mobile:
+    side: bottom
+    compact: true         # smaller buttons, the names small under the icons
+    labels: true
+```
+
+`stretch: true` makes the dock as wide as the screen, the buttons sharing the width.
+
+![The rooms dashboard on a phone: rooms at the top, pages at the bottom](../images/rooms/phone-home.webp "phone")
+
+### A status pill
+
+`status` puts a card in a capsule of its own after the buttons, at the bottom or the top. A [status bar](status-bar.md#one-at-a-time) with `layout: rotate` fits best: the alarm, the power from the grid, one after another.
+
+![Rooms with a status pill](../images/dock/status.webp)
+
+```yaml
+type: custom:glass-dock
+side: top
+group: room
+items: [...]
+status:
+  type: custom:glass-status-bar
+  layout: rotate
+  items:
+    - { entity: alarm_control_panel.home_alarm, icon: mdi:shield-check-outline, text: Secured }
+    - { entity: sensor.active_power, icon: mdi:arrow-down-bold, format: power, abs: true }
+```
+
 ### The highlight
 
 When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part. To a button in another capsule the drop flies over the gap. A pop-up's pages with addresses of their own (its Schedule page's `#schedule`) keep its button lit.
@@ -68,7 +113,7 @@ The dock is never wider than the screen. The buttons that don't fit scroll insid
 
 ### Badges and pages
 
-`badge: sensor.glass_notifications` on a button shows how many important messages wait – see [Notifications → A number on the dock's button](notifications.md#a-number-on-the-docks-button).
+`badge: sensor.glass_notifications` on a button shows how many important messages wait – see [Notifications → A mark on the dock's button](notifications.md#a-mark-on-the-docks-button).
 
 With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
 
@@ -76,7 +121,7 @@ With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the ro
 
 ![The dock lent to the Energy pop-up](../images/dock/popup.webp)
 
-A [glass pop-up](popup.md#the-bottom-menu) with `bottom_menu: periods` borrows the dock at the bottom while it is open: the capsule springs to its new size and shows the pop-up's periods (Day, Week, Month, Year) instead of the rooms, the highlight dividing between them as it does between rooms. Closing the pop-up – its ×, Home or another button at the side – gives the rooms back the same way. A dock at a side or in a panel is never lent.
+A [glass pop-up](popup.md#the-bottom-menu) with `bottom_menu: periods` borrows the dock at the bottom while it is open: the capsule springs to its new size and shows the pop-up's periods (Day, Week, Month, Year) instead of the rooms, the highlight dividing between them as it does between rooms. Closing the pop-up – its ×, Home or another button at the side – gives the rooms back the same way. A dock at a side or in a panel is never lent. On a phone a [pop-up header](popup-header.md#on-a-phone) shows the menu itself.
 
 ### With pop-ups
 
@@ -94,23 +139,36 @@ items:
 | --- | --- | --- |
 | `items` | DockItem[] |  |
 | `group` | string | the select group the buttons' `id`s pick in (core/select) |
-| `inline` | boolean | In a panel instead of floating |
+| `inline` | boolean | in a panel instead of floating |
+| `status` | BaseCardConfig | a card in a capsule of its own after the buttons (at the bottom or top) – e.g. a status bar with `layout: rotate` |
 | `columns` | number | Buttons per row – More buttons make more rows in one rounded panel |
-| `indicator` | "pill" \| "light" \| "dot" | Open pop-up |
+| `indicator` | "pill" \| "light" \| "dot" \| "accent" | the open button: a dark segment (pill, default), a white one (light), one in the accent colour (accent), or a dot |
 | `labels` | boolean | the names beside the icons (at the bottom or inline; at the side they are tips) |
 | `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
-| `side` | "bottom" \| "left" \| "right" \| "inline" | at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) |
+| `side` | "bottom" \| "top" \| "left" \| "right" \| "inline" | at the screen's bottom (default) or top, a column at its left or right edge, or `inline` (in a panel) |
+| `compact` | boolean | smaller buttons; with `labels` the names stand small under the icons |
+| `stretch` | boolean | at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width |
 | `align` | string | Centred under the area – A dashboard area's name (e.g. main); empty = the screen |
 | `bare` | boolean | Icons only, no glass capsule |
 | `scroll` | boolean | The full width – for phones |
 | `fade` | boolean \| number | Fade what scrolls under it – The page fades into the wallpaper above the dock |
 | `collapse` | number | at the bottom: after this many seconds untouched it shrinks to the picked button alone (its name, its pages) – a tap opens it again |
 
+## Look
+
+Materials and colours of the card's parts – set them in the card's **Appearance** tab, or here.
+
+| Option | Type | What it does |
+| --- | --- | --- |
+| `status_glass` | material | the status capsule's material (default: the dock's own glass) |
+| `status_color` | string | the status capsule's colour |
+| `pill_glass` | material | the open button's highlight: its material |
+| `pill_color` | string | the open button's highlight: its colour |
 <!-- /options -->
 
 ## Tips
 
-- `scroll: true` – the full width (phones). Only at the bottom. Buttons that don't fit scroll with or without it.
+- `scroll: true` – the full width (phones). At the bottom or the top. Buttons that don't fit scroll with or without it.
 - `fade: true` – what scrolls under the dock dissolves into the wallpaper. Only at the bottom.
 - `collapse: 6` – left alone 6 s, the bottom dock shrinks to the open button (its name and page dots stay); a tap opens it again. A paged panel with `pages_avoid_dock` keeps its cards above the shrunk dock.
 - `bare: true` – icons only, no capsule.

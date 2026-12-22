@@ -39,6 +39,14 @@ loads them from (see [Layout → Pop-ups](../layout.md#pop-ups)). In
 
 ## Features
 
+### On a phone
+
+A pop-up takes the whole screen, and its [header](popup-header.md#on-a-phone) holds its menu.
+
+| Energy | Devices | Climate |
+| --- | --- | --- |
+| ![Energy on a phone](../images/rooms/phone-energy.webp "phone") | ![Devices on a phone](../images/rooms/phone-devices.webp "phone") | ![Climate on a phone](../images/rooms/phone-heating.webp "phone") |
+
 ### Its own header
 
 The window has a title bar with the icon, the name and ×. For a glass bar with buttons instead, turn
@@ -168,7 +176,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `top` | length | Its distance from the screen's top (`0`) |
 | `header` | boolean | The title bar (default `true`) |
 | `close_button` | boolean | The × in the title bar (default `true`) |
-| `header_sticky` | boolean | `false`: the title scrolls away with the content |
+| `header_sticky` | boolean | The title bar, or a pop-up header card on top, stays while the cards scroll under it (default `true`) |
 | `gap` | number | Between its cards, px (`14`: a glass dashboard's between its header and its cards; a `glass-popup-header` on top has no room of its own under it then) |
 | `padding` | string | Around its cards, e.g. `0 4px` |
 | `align` | string | Its cards across the column: `stretch` (default), `start`, `center`, `end` |
@@ -185,7 +193,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `radius` | number | Its top corners, px (`30`) |
 | `card_radius` | `concentric` \| number | Its cards' corners: `concentric` – the window's corners less the room around the cards; a number – px. Empty: each card's own (the dashboard's `--glass-radius` / `--glass-radius-large`) |
 | `pages` | list | Its pages in one window: `{ name, hash?, auto_close?, cards }` – `cards` stay on top of each, the page's own below |
-| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods`, `popups` or `buttons` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
+| `bottom_menu` | string | While open, the dock at the bottom shows: `off`, `pages`, `periods`, `popups`, `buttons`, `select` or `hidden` (see [The bottom menu](#the-bottom-menu)). Default: `pages` when it has pages, else `off` |
 | `periods` | list | `bottom_menu: periods`: the kinds, of `day`, `week`, `month`, `year` (all four) |
 | `period_group` | string | `bottom_menu: periods`: the period group its cards follow (the default group) |
 | `menu_popups` | list | `bottom_menu: popups`: `{ name, hash }` of each pop-up in the menu |

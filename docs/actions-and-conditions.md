@@ -33,7 +33,7 @@ popup_opens: tap          # tap (default) | double_tap | hold
 ```
 
 The card's own buttons, switches and sliders keep working. With a `sidebar_opens` on the same gesture the sidebar
-goes first. In the editor: **Goes to a pop-up**. A message in the notifications has its own `link`.
+goes first. In the editor: **Goes to a pop-up**. Messages in the [notifications](cards/notifications.md#where-a-message-leads) have a `link` of their own.
 
 ### Menus
 
