@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | ![](docs/images/popup-energy.webp) | ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
 
-Glass Cards is a set of 36 cards and a full-screen dashboard for Home Assistant, in a liquid
+Glass Cards is a set of 38 cards and a full-screen dashboard for Home Assistant, in a liquid
 glass look: panels that really refract the wallpaper, soft tiles, a dark sidebar like the Home
 app – or, for older tablets, the same look at almost no cost.
 
