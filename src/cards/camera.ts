@@ -15,7 +15,7 @@ import { CAMERA_PARTS } from "../core/card-parts";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
 import { hour12, isDark, language, resolveGlass, settings } from "../core/settings";
 import { screenUnits } from "../core/layout";
-import { webglAvailable } from "../core/liquid-gl";
+import { assetUrl, webglAvailable } from "../core/liquid-gl";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import type { ChipConfig } from "./status-bar";
 
@@ -295,11 +295,8 @@ async function clipBlob(url: string): Promise<string> {
 
 /* ---------- demo mode (the made-up home): its pictures instead of Frigate and a stream ---------- */
 const isDemo = (h?: HomeAssistant) => !!(h as { demo?: unknown } | undefined)?.demo;
-/** a picture beside the bundle (dist/demo-<file>) – the address in a variable, so Vite leaves it be */
-function demoFile(f: string): string {
-  const bundle = import.meta.url;
-  return new URL(`./demo-${f}`, bundle).href;
-}
+/** a picture beside the bundle (dist/demo-<file>) */
+const demoFile = (f: string) => assetUrl(`glass:demo/${f}`)!;
 /** which of the demo's two cameras a camera of the card is */
 /** the demo's pictures stand in only for a camera with nothing of its own to show: no stream
  *  (url, streams, live_card) and no Frigate named – a demo dashboard can still show real cameras */

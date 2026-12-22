@@ -1,6 +1,7 @@
 import type { ActionConfig, HassEntity, HomeAssistant } from "../core/types";
 import { MOWER_GEO } from "./home.generated";
 import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoStatistics, type DemoState } from "./world";
+import { assetUrl } from "../core/liquid-gl";
 import { loadEditor } from "../editor/lazy";
 import { demoScheduleApi, demoScheduleWS } from "./schedules";
 import { MEDIA_PLATFORMS, MEDIA_STATES, browseDemoMedia, demoMaCommand, demoMediaService } from "./media";
@@ -458,11 +459,7 @@ const WORLD_EFFECTS: Record<string, (data: Attrs) => void> = Object.fromEntries(
  * picture card shows the cameras' views and events, and it knows no `glass:`.
  */
 function bundledFiles(node: unknown): unknown {
-  if (typeof node === "string") {
-    // the bundle's address in a variable: Vite would turn `new URL(…, import.meta.url)` into a file lookup
-    const bundle = import.meta.url;
-    return /^glass:demo\/[\w.-]+$/.test(node) ? new URL(`./demo-${node.slice(11)}`, bundle).href : node;
-  }
+  if (typeof node === "string") return /^glass:demo\/[\w.-]+$/.test(node) ? assetUrl(node) : node;
   if (Array.isArray(node)) return node.map(bundledFiles);
   if (node && typeof node === "object") return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, bundledFiles(v)]));
   return node;
