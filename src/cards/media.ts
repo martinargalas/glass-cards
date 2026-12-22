@@ -206,14 +206,15 @@ interface MediaConfig extends BaseCardConfig {
   /** the glass the cover's colours light: liquid (light) or dark-liquid; default by day and night
    *  (in a panel: by the panel) */
   art_glass?: "liquid" | "dark-liquid";
-  /** the button of the speakers to group with the one shown (default true) */
+  /** the speakers to group with the one shown: the button by the volume and the sidebar's Play together tab (default true) */
   speakers?: boolean;
   /** where the players to pick from (a tap on the player's name) and the speakers to group show: the
    *  card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a
    *  list over the card (menu) */
   speaker_panel?: "sidebar" | "menu";
   /** the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on
-   *  its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) */
+   *  its buttons, bars or cover) opens the sidebar on it (default: on with `show: player`
+   *  and as one of the tabs in another card's sidebar, see `sidebar_tabs`) */
   sidebar_library?: boolean;
   /** opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play
    *  together and Library as its tabs (default: on, off with `show: player`) */

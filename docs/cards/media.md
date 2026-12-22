@@ -149,7 +149,7 @@ A title or an artist too long for the card drifts slowly to its end, glides back
 
 Tap the cover and it turns into the cover's own colours moving to the music; tap again for the cover. Swipe sideways to switch between three looks: **Ring** (blocks around the centre pushed out by the beat), **Bars** (bars up and down from a middle line) and **Orbit** (the cover breathing in a circle with dots of its colours around it). Your browser remembers your choice for every media card.
 
-Home Assistant never gives the card the actual sound – the speaker plays it, not the browser – so the visualizer composes its own: a beat, hi-hats and a melody based on the song, following where you are in it. It pauses when you pause and takes almost no power. If you'd rather the tap did something else, set `visualizer: false` and the cover uses `tap_action` instead.
+Home Assistant never gives the card the actual sound – the speaker plays it, not the browser – so the visualizer composes its own: a beat, hi-hats and a melody based on the song, following where you are in it. It pauses when you pause and takes almost no power. While something plays, that tap belongs to the visualizer. If you'd rather it did something else, set `visualizer: false` (**Visualizer** under **Controls** in the editor) and the cover uses `tap_action` instead.
 
 ### The library
 
@@ -195,7 +195,7 @@ A tablet that lives in one room can stay with that room's speaker instead: with 
 
 A tap on the player's name – or the speakers button – opens the card's sidebar: **Speakers** to pick the shown player, **Play together** to group speakers, **Library** for the shown player's library. The tile's sidebar starts with one more, **Player**: the whole player with everything its pill has no room for (`sidebar_player: true` adds it to any card). In a sidebar the volume is filled in the dashboard's accent colour.
 
-`sidebar_tab` picks the tab the sidebar opens on:
+In the editor the tabs are switches under **Controls**: **Player in the sidebar**, **Play together in the sidebar** and **Library in the sidebar**; **Sidebar opens on** (`sidebar_tab`) picks the first one shown. The editor offers only what the chosen layout uses. In YAML:
 
 ```yaml
 type: custom:glass-media
@@ -228,7 +228,7 @@ speakers_glass: frosted     # the tiles' material (optional), speakers_color the
 
 The button to the right of the volume bar lets you group speakers, so they all play the same thing. Tick a speaker and it joins, untick it and it leaves; each one keeps its own volume bar, and the button shows how many play along (`+1`).
 
-You can only group players of the same kind – Sonos with Sonos, Chromecast with Chromecast – because that's what the speakers themselves can do. The card offers exactly those, from your whole home, not just the card's `entities`. `speakers: false` hides the button.
+You can only group players of the same kind – Sonos with Sonos, Chromecast with Chromecast – because that's what the speakers themselves can do. The card offers exactly those, from your whole home, not just the card's `entities`. `speakers: false` hides the button and the sidebar's **Play together** tab.
 
 When you look at a silent speaker while others play together, a bar at the top shows what plays where, with **Join** to add this speaker.
 
@@ -358,7 +358,7 @@ To sign the integration in, follow [ytmusicapi's browser setup](https://ytmusica
 | `clock` | boolean | layout screen: the time and the date (default true) |
 | `show` | "all" \| "player" \| "library" | all (default): the player with its library; player: the player alone; library: the library alone, as a card of its own (beside the player, as in a pop-up's two sides) |
 | `volume_bar` | "row" \| "vertical" | the card's volume: a bar under the player (row, default) or a slim upright one at its right (vertical) – the card and its player layout only, not stacked on a phone |
-| `speakers` | boolean | the button of the speakers to group with the one shown (default true) |
+| `speakers` | boolean | the speakers to group with the one shown: the button by the volume and the sidebar's Play together tab (default true) |
 | `speaker_panel` | "sidebar" \| "menu" | where the players to pick from (a tap on the player's name) and the speakers to group show: the card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a list over the card (menu) |
 | `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: on with `show: player` and as one of the tabs in another card's sidebar, see `sidebar_tabs`) |
 | `sidebar_tabs` | boolean | opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play together and Library as its tabs (default: on, off with `show: player`) |
