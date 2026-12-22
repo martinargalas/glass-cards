@@ -4783,6 +4783,87 @@ function scenesOf(c: any): number {
   return (c.scenes ?? []).length + (c.lights ?? []).reduce((n: number, l: any) => n + (l.scenes ?? []).length, 0);
 }
 
+export const gasBoilerSpec: EditorSpec = {
+  parts: HEAT_PUMP_PARTS,
+  defaults: { show_animation: true, show_modes: true, show_gas: true },
+  form: [
+    {
+      custom: "section",
+      key: "main",
+      title: "Gas boiler",
+      open: true,
+      schema: [
+        { name: "name", selector: { text: {} } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "show",
+      title: "Show",
+      schema: [
+        grid({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Modes (visual)", selector: { boolean: {} } }),
+        { name: "show_gas", label: "Gas counter", selector: { boolean: {} } },
+      ],
+    },
+    {
+      custom: "section",
+      key: "entities",
+      title: "Entities",
+      secondary: "Optional",
+      schema: [
+        { custom: "hint", text: "Gas boiler: map real entities only. Pump/flow/pressure/return/DHW not available unless you have real sensors. Modes are visual placeholders (no service calls)." },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Boiler / demand",
+          schema: [
+            { name: "boiler_switch", label: "Boiler relay/switch", selector: { entity: { domain: ["switch","input_boolean","binary_sensor"] } } },
+            { name: "demand", label: "Heating demand (any)", selector: { entity: { domain: ["binary_sensor","input_boolean","sensor"] } } },
+            { name: "blocked", label: "Manual block", selector: { entity: { domain: ["input_boolean","binary_sensor","switch"] } } },
+            { name: "manual_hold", label: "Manual hold", selector: { entity: { domain: ["input_boolean","binary_sensor","switch"] } } },
+            { name: "pump", label: "Pump/circulation (only if real)", selector: { entity: { domain: ["binary_sensor","switch","sensor"] } } },
+            { name: "runtime_today", label: "Runtime today (h)", selector: { entity: { domain: ["sensor","input_number"] } } },
+            { name: "runtime_month", label: "Runtime month (h)", selector: { entity: { domain: ["sensor","input_number"] } } },
+          ],
+        },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Temperatures",
+          schema: [
+            { name: "outside", label: "Outside temperature", selector: { entity: { domain: "sensor" } } },
+            { name: "indoor", label: "Indoor average temperature", selector: { entity: { domain: "sensor" } } },
+          ],
+        },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Gas counter",
+          schema: [
+            { name: "gas_m3_total", label: "Gas total (m³)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_kwh_total", label: "Gas total (kWh)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_m3_day", label: "Gas day (m³)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_kwh_day", label: "Gas day (kWh)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_cost_day", label: "Gas cost day (€)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_m3_month", label: "Gas month (m³)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_kwh_month", label: "Gas month (kWh)", selector: { entity: { domain: "sensor" } } },
+            { name: "gas_cost_month", label: "Gas cost month (€)", selector: { entity: { domain: "sensor" } } },
+          ],
+        },
+      ],
+    },
+    {
+      custom: "section",
+      key: "colors",
+      title: "Colours",
+      schema: [
+        grid({ name: "outside_color", label: "Outside", selector: { text: {} } }, { name: "heating_color", label: "Heating", selector: { text: {} } }),
+        grid({ name: "gas_color", label: "Gas", selector: { text: {} } }, { name: "idle_color", label: "Idle", selector: { text: {} } }),
+      ],
+    },
+  ],
+};
+
 export const heatPumpSpec: EditorSpec = {
   parts: HEAT_PUMP_PARTS,
   defaults: { show_animation: true, show_modes: true, show_dhw_setpoint: true, show_settings: true },

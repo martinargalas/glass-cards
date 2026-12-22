@@ -30,6 +30,7 @@ import "./cards/timer";
 import "./cards/device-panel";
 import "./cards/program-panel";
 import "./cards/heat-pump";
+import "./cards/gas-boiler";
 import "./cards/blind";
 import "./cards/alarms";
 import "./cards/alarm-ring";
