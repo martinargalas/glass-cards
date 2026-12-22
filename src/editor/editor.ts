@@ -2,7 +2,7 @@ import type { PartDef } from "../core/parts";
 import { activeParts } from "../core/materials";
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import type { HomeAssistant } from "../core/types";
-import { PRESETS, areaOrder, cardKind, ident, overlayCards, parseAreas, type Preset } from "../core/layout";
+import { PRESETS, areaOrder, cardKind, ident, knownPopups, overlayCards, parseAreas, type Preset } from "../core/layout";
 
 /** Views of a dashboard with the number of pop-ups each holds (for the source picker). */
 const viewCache = new Map<string, Promise<{ value: string; label: string }[]>>();
@@ -473,6 +473,9 @@ export const NEW_CARDS: [string, string, string, string][] = [
   ["custom:glass-air-quality", "Air quality", "mdi:air-filter", "Air quality index and every pollutant"],
   ["custom:glass-radar", "Radar", "mdi:radar", "Clouds and precipitation radar over the last hour"],
   ["custom:glass-chart", "Chart", "mdi:chart-areaspline", "apexcharts-card in the dashboard's look"],
+  ["custom:glass-tile", "Device tile", "mdi:toggle-switch-outline", "One device on a tile: a switch, its photo and a level bar"],
+  ["custom:glass-graph", "Graph", "mdi:chart-bell-curve-cumulative", "A few sensors' last hours, one at a time, their names as tabs"],
+  ["custom:glass-schedule", "Weekly schedule", "mdi:calendar-clock", "Heating schedule by day – modes or temperatures, across or down a phone"],
   ["custom:glass-period-bar", "Period bar", "mdi:calendar-range", "Day, month or year for the charts"],
   ["custom:glass-popup-header", "Pop-up header", "mdi:page-layout-header", "Icon, name and a close button for a pop-up"],
   // any other card (HA's own or from HACS): starts as a Markdown card, change it in the card's YAML
@@ -2719,6 +2722,36 @@ export class GlassCardEditor extends LitElement {
     } as Schema;
   }
 
+  /** The Pop-up section of a glass card: a gesture on it goes to a pop-up (GlassElement.popupCapable). */
+  private _cardPopupSection(): Schema | undefined {
+    const c = this._config ?? {};
+    const tag = String(c.type ?? "").replace(/^custom:/, "");
+    if (!tag.startsWith("glass-")) return undefined;
+    const cls = customElements.get(tag) as unknown as { popupCapable?: boolean } | undefined;
+    if (!cls?.popupCapable) return undefined;
+    const link = c.popup_link as string | undefined;
+    return {
+      custom: "section",
+      key: "card-popup",
+      title: "Goes to a pop-up",
+      secondary: link || "Optional",
+      schema: [
+        { custom: "hint", text: "A tap on the card opens a pop-up – a camera in a room the security one. Its own buttons keep working." },
+        { ...POPUP_LINK("popup_link"), label: "Pop-up", helper: "Pick one, or type its link (#security) or a path (/lovelace/cameras)" },
+        ...(link
+          ? [
+              {
+                name: "popup_opens",
+                label: "Opens on",
+                helper: "The sidebar goes first when both use the same gesture",
+                selector: { select: { mode: "dropdown", options: [{ value: "", label: "Tap" }, { value: "double_tap", label: "Double tap" }, { value: "hold", label: "Press and hold" }] } },
+              },
+            ]
+          : []),
+      ],
+    } as Schema;
+  }
+
   /** The sidebar's card, made once per its config (re-made when it changes). */
   private _sbPrev?: { key: string; el: HTMLElement & { hass?: HomeAssistant } };
 
@@ -2891,7 +2924,8 @@ export class GlassCardEditor extends LitElement {
     }
     // a glass card that can open a sidebar of its own (core/card-sidebar): how it opens, and what is in it
     const sbSection = this._cardSidebarSection();
-    const specForm = sbSection ? [...ownForm, sbSection] : ownForm;
+    const popSection = this._cardPopupSection();
+    const specForm = [...ownForm, ...(sbSection ? [sbSection] : []), ...(popSection ? [popSection] : [])];
     // lists the form places itself are not repeated at the top
     const placed = new Set<string>();
     const walk = (sc: Schema[]) =>
@@ -4097,6 +4131,18 @@ function restoreCustom(c: Record<string, any>): Record<string, any> {
     });
   return next;
 }
+
+/** A "#pop-up" link: picked from the pop-ups known on this page, or typed. */
+export const POPUP_LINK = (name: string): Schema => ({
+  name,
+  selector: {
+    select: {
+      mode: "dropdown",
+      custom_value: true,
+      options: [...knownPopups].map(([hash, p]) => ({ value: hash, label: `${p.name ?? hash} (${hash})` })),
+    },
+  },
+});
 
 export const GLASS_FIELD: Schema = {
   name: "glass",

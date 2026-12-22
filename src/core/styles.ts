@@ -94,6 +94,10 @@ export const nightVars = unsafeCSS(`
  * cards from their theme YAML (or `styles:` in card config) instead of card_mod.
  */
 export const tokens = css`
+  /* a tap on the card goes to a pop-up (popup_link) */
+  :host([popup-link]) {
+    cursor: pointer;
+  }
   :host {
     /* a control (button, picked tab, period): dark glass by day; by night that reads as
        switched off, so it turns to a lighter graphite glass there – a step above the tiles */

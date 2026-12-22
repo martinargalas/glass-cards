@@ -37,6 +37,18 @@ export function dockLoan(): DockLoan | undefined {
   return loan;
 }
 
+/** The lender's own header holding the loan (a phone: the pop-up's header becomes its dock) – no dock takes it then. */
+let taker: object | undefined;
+export function claimDock(by: object, on: boolean) {
+  const next = on ? by : taker === by ? undefined : taker;
+  if (next === taker) return;
+  taker = next;
+  listeners.forEach((cb) => cb());
+}
+export function dockClaimed(): boolean {
+  return !!taker && !!loan;
+}
+
 /** A dock told when it is lent or given back. */
 export function onDockLoan(cb: () => void): () => void {
   listeners.add(cb);

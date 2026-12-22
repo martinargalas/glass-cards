@@ -468,6 +468,8 @@ class GlassTile extends GlassElement<TileConfig> {
   private _unwidth?: () => void;
 
   override disconnectedCallback() {
+    this._fitRo?.disconnect();
+    this._fitRo = undefined;
     super.disconnectedCallback();
     this._offEnter?.();
     this._ro?.disconnect();
@@ -484,6 +486,32 @@ class GlassTile extends GlassElement<TileConfig> {
     if (this._mv()?.tick) this._tick = window.setTimeout(() => this.requestUpdate(), 1000);
     this._paintUnder();
     this._greyTo(this.shadowRoot?.querySelector(".frame.grey") ? 1 : 0);
+    this._fitBars();
+  }
+
+  /**
+   * A bar's value never cut: what goes with it gives way first – its icon, then its unit (23 °C: 23°) –
+   * the value itself stays (a small tile, a phone's two in a row).
+   */
+  private _fitRo?: ResizeObserver;
+  private _fitBars() {
+    const root = this.shadowRoot;
+    if (!root) return;
+    if (!this._fitRo) {
+      this._fitRo = new ResizeObserver(() => this._fitBars());
+      this._fitRo.observe(this);
+    }
+    for (const bar of root.querySelectorAll<HTMLElement>(".bar")) {
+      bar.classList.remove("fit-noicon", "fit-nounit", "fit-tight");
+      const val = [...bar.querySelectorAll<HTMLElement>(".val")].find((v) => v.offsetParent && v.clientWidth > 0);
+      if (!val) continue;
+      const over = () => val.scrollWidth > val.clientWidth + 1;
+      if (!over()) continue;
+      bar.classList.add("fit-noicon");
+      if (over() && val.querySelector(".tu")) bar.classList.add("fit-nounit");
+      // …and still not whole: its round buttons smaller, closer – the number stays
+      if (over()) bar.classList.add("fit-tight");
+    }
   }
 
   private _tick?: number;
@@ -1053,7 +1081,7 @@ class GlassTile extends GlassElement<TileConfig> {
       const unit = hass.config?.unit_system?.temperature ?? "°C";
       return html`<div class="bar ${m.cls} temp" style=${m.style} @pointerdown=${(e: Event) => e.stopPropagation()} @pointerup=${(e: Event) => e.stopPropagation()} @click=${(e: Event) => e.stopPropagation()}>
         ${this._roundBtn("mdi:minus", tr("Colder"), (e) => this._nudge(st, -1, e), false)}
-        <span class="val mid"><ha-icon class="bicon" .icon=${d === "water_heater" ? "mdi:thermometer-water" : "mdi:thermometer"}></ha-icon>${t === undefined || t === null ? "–" : `${Number(t)} ${unit}`}</span>
+        <span class="val mid"><ha-icon class="bicon" .icon=${d === "water_heater" ? "mdi:thermometer-water" : "mdi:thermometer"}></ha-icon>${t === undefined || t === null ? "–" : html`<span class="tnum">${Number(t)}<span class="tu">&nbsp;${unit}</span><span class="tdeg">°</span></span>`}</span>
         ${this._roundBtn("mdi:plus", tr("Warmer"), (e) => this._nudge(st, 1, e), false)}
       </div>`;
     }
@@ -2021,6 +2049,27 @@ class GlassTile extends GlassElement<TileConfig> {
         --mdc-icon-size: 18px;
         display: flex;
       }
+      /* the value too wide for its bar (_fitBars): the icon goes, then the unit – the number and ° stay */
+      .bar.fit-noicon .bicon {
+        display: none !important;
+      }
+      .tdeg {
+        display: none;
+      }
+      .bar.fit-nounit .tu {
+        display: none;
+      }
+      .bar.fit-nounit .tdeg {
+        display: inline;
+      }
+      .bar.fit-tight {
+        padding: 0 5px;
+        gap: 2px;
+      }
+      .bar.fit-tight .bbtn {
+        width: 30px;
+        height: 30px;
+      }
       /* value_scale air: the glass as the air quality card's bar – not deepened over the bright scale;
          by night clear (no smoke, no milk), the edge bends it */
       .bar.airbar {
@@ -2144,6 +2193,14 @@ class GlassTile extends GlassElement<TileConfig> {
         gap: 4px;
         justify-content: space-between;
       }
+      /* a round button at an end of the bar: concentric with it, as far in as from its top and bottom */
+      .frame .bar.temp:not(.fit-tight),
+      .frame .bar:not(.fit-tight):has(> .bbtn:first-child) {
+        padding-left: calc((var(--glass-room-bar-height, 48px) - var(--g-round)) / 2);
+      }
+      .frame .bar:not(.fit-tight):has(> .bbtn:last-child) {
+        padding-right: calc((var(--glass-room-bar-height, 48px) - var(--g-round)) / 2);
+      }
       :host([narrow]) .bar .val:not(.mid) {
         display: none;
       }
@@ -2181,7 +2238,7 @@ class GlassTile extends GlassElement<TileConfig> {
         height: 30px;
       }
       /* … and as far from the ends as from the top and bottom (30 px in the 48 px bar) */
-      :host([tiny]) .bar.temp {
+      :host([tiny]) .frame .bar.temp.temp {
         padding: 0 9px;
       }
       /* a cut-out device: as big as the tile allows, reaching behind its bar and switch (they stay over it) */
@@ -2291,14 +2348,15 @@ class GlassTile extends GlassElement<TileConfig> {
       }
 
       /* − / + the temperature: the number between the two round buttons – as far from the bar's
-         ends as from its top and bottom (a 36 px button in the 48 px bar: 6 px all round) */
+         ends as from its top and bottom (a 40 px button in the 48 px bar: 4 px all round) */
       .bar.temp {
         padding: 0 6px;
       }
       .val.mid {
         display: flex;
         align-items: center;
-        justify-content: center;
+        /* (too wide: it runs out to the end, where it is measured – core of _fitBars) */
+        justify-content: safe center;
         gap: 6px;
         text-align: center;
       }

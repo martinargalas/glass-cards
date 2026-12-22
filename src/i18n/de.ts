@@ -3670,4 +3670,10 @@ export const de: Dict = {
   "A select group, e.g. devices_room: only the cards of the room picked in it (a card's room, else its entity's area) – the panel hidden while none is left. A tabs card of that group without tabs shows the rooms.": "Eine Auswahlgruppe, z. B. devices_room: nur die Karten des dort gewählten Raums (der Raum der Karte, sonst der Bereich ihrer Entität) – das Panel verschwindet, solange keine übrig ist. Eine Tabs-Karte dieser Gruppe ohne Tabs zeigt die Räume.",
   "When empty": "Wenn leer",
   "A line in its place while none of its cards shows, e.g. No devices here": "Eine Zeile an seiner Stelle, solange keine seiner Karten zu sehen ist, z. B. Keine Geräte",
+  "Goes to a pop-up": "Führt zu einem Pop-up",
+  "A tap on the card opens a pop-up – a camera in a room the security one. Its own buttons keep working.": "Ein Tippen auf die Karte öffnet ein Pop-up – eine Kamera im Raum etwa das der Sicherheit. Ihre eigenen Tasten funktionieren weiter.",
+  "Pick one, or type its link (#security) or a path (/lovelace/cameras)": "Wähle eines oder gib seinen Link (#security) oder einen Pfad (/lovelace/cameras) ein",
+  "Opens on": "Öffnet bei",
+  "The sidebar goes first when both use the same gesture": "Bei gleicher Geste hat die Seitenleiste Vorrang",
+  "A tap on its messages goes there – those with no link of their own": "Ein Tippen auf ihre Meldungen führt dorthin – bei Meldungen ohne eigenen Link",
 };

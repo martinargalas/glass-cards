@@ -100,6 +100,8 @@ interface ThermostatConfig extends BaseCardConfig {
   number_digits?: "font" | "even";
   /** the set point's font: rounded – SF Pro Rounded (bundled), default; classic – the system's (SF Pro, Segoe UI, Roboto) */
   number_font?: "rounded" | "classic";
+  /** stepper: the number's size in px (default: as big as the card allows beside its bar) */
+  number_size?: number;
   /** the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none */
   number_unit?: "unit" | "degree" | "none";
   /** the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) */
@@ -363,6 +365,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     };
     if (fit) {
       const box = sb!.parentElement!;
+      box.style.paddingTop = "";
+      (box.parentElement as HTMLElement | null)?.style.removeProperty("min-height");
       const deg = el.nextElementSibling as HTMLElement | null;
       const avail = box.clientWidth - (parseFloat(getComputedStyle(box).paddingRight) || 0) - (deg?.offsetWidth ?? 0) - 4;
       // as wide as the widest number of as many digits, with a decimal (20.9 turning 21 stays the same size)
@@ -370,7 +374,30 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       const need = glassTextWidth(/[.,]/.test(sample) ? sample : `${sample}.0`, look) + 2 * look.padX;
       // …and no taller than its row leaves it (a low card: under the name)
       const availH = box.clientHeight - (parseFloat(getComputedStyle(box).paddingTop) || 0) - (parseFloat(getComputedStyle(box).paddingBottom) || 0);
-      const r = Math.min(avail > 0 ? avail / need : 1, availH > 0 ? availH / look.lineHeight : 1);
+      let r = Math.min(1, avail > 0 ? avail / need : 1, availH > 0 ? availH / look.lineHeight : 1);
+      // a narrow card (a small phone): a number reaching left under the name and the line under it sits below them
+      // instead, as big as the room left there
+      const at = box.getBoundingClientRect();
+      const words = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".stepper .dhead .dname, .stepper .dhead .ssub") ?? [])].map((w) => w.getBoundingClientRect()).filter((w) => w.width > 0);
+      if (words.length) {
+        // in the card's own px (the editor's preview draws the device scaled)
+        const k = box.offsetWidth ? at.width / box.offsetWidth || 1 : 1;
+        const textR = (Math.max(...words.map((w) => w.right)) - at.left) / k;
+        const headB = (Math.max(...words.map((w) => w.bottom)) - at.top) / k;
+        const numL = box.clientWidth - (parseFloat(getComputedStyle(box).paddingRight) || 0) - need * r - (deg?.offsetWidth ?? 0);
+        const moved = numL < textR + 6;
+        box.parentElement?.classList.toggle("moved", moved);
+        if (moved) {
+          // the same size, only lower: its top under the line under the name (the card grows if it must)
+          const h = look.lineHeight * r;
+          const H = box.clientHeight;
+          const frame = box.parentElement as HTMLElement | null;
+          const need2 = headB + h + 6;
+          if (frame && need2 > H) frame.style.minHeight = `${Math.ceil(frame.offsetHeight + need2 - H)}px`;
+          const H2 = Math.max(H, need2);
+          box.style.paddingTop = `${Math.max(0, Math.round(2 * headB + h - H2))}px`;
+        }
+      }
       if (r < 1) {
         sb!.style.fontSize = `${(size * r).toFixed(2)}px`;
         look.size *= r;
@@ -515,7 +542,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
   /** the set point's font and weight as the config sets them (plain text; the glass reads them in _numShape) */
   private _numStyle() {
     const c = this._config;
-    return c.number_font === "classic" ? `font-family:${GlassThermostat.CLASSIC_FONT};` : "";
+    const n = Number(c.number_size);
+    return (c.number_font === "classic" ? `font-family:${GlassThermostat.CLASSIC_FONT};` : "") + (n > 0 ? `--gt-number-size:${n}px;` : "");
   }
   /** the picture under the knob's glass, canvas px per CSS px: the glass magnifies it, so finer than the screen */
   static _underK(frame: HTMLElement) {
@@ -799,7 +827,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // its height (room): a low cell of a grid – the bar alone at the bottom, the target's words left out. A card that a
     // column sizes by its content is as tall as that, so it never shrinks itself into it.
     this._unheight = new ResizeObserver(() => {
-      const h = this.getBoundingClientRect().height;
+      const h = this.offsetHeight || this.getBoundingClientRect().height;
       if (h) (this.toggleAttribute("short", h <= 250), this.toggleAttribute("low", h <= 180));
     });
     this._unheight.observe(this);
@@ -2332,7 +2360,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       /* − value +: a quiet pill, + in the card's colour */
       /* − value +: the same space between the buttons as round them, top, bottom and at the ends */
       .room .rset {
-        --rp: 6px;
+        --rp: calc((var(--glass-room-bar-height, 48px) - var(--g-round, 40px)) / 2);
         height: var(--glass-room-bar-height, 48px);
         box-sizing: border-box;
         padding: var(--rp);
@@ -2347,8 +2375,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       }
       /* one bar height with the room and appliance cards: the buttons fill it but for the inset */
       .room .rset button {
-        width: calc(var(--glass-room-bar-height, 48px) - 2 * var(--rp));
-        height: calc(var(--glass-room-bar-height, 48px) - 2 * var(--rp));
+        width: var(--g-round, 40px);
+        height: var(--g-round, 40px);
         /* always round: never squeezed into an oval by a narrow bar */
         flex: none;
         aspect-ratio: 1;
@@ -2996,7 +3024,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         /* light, rounded numerals (SF Rounded on Apple devices); the card's Appearance can set another */
         font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);
         /* as big as the screen allows – and never more than the card leaves it beside its bar */
-        font-size: max(28px, min(clamp(52px, 7.4vw, 80px), calc((var(--card-w, 1000px) - 118px) / 1.6)));
+        font-size: var(--gt-number-size, max(28px, min(clamp(52px, 7.4vw, 80px), calc((var(--card-w, 1000px) - 118px) / 1.6))));
         font-weight: var(--gt-number-weight, 300);
         line-height: 1.2;
         letter-spacing: -0.04em;
@@ -3086,10 +3114,12 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         padding-right: calc(var(--sbar) + 10px);
       }
       /* a low card (two rows): the padding a little less, the number under the name */
-      :host([low]) .frame.stepper {
+      :host([low]) .frame.stepper:not(.moved) {
         --sp: 15px;
       }
-      :host([low]) .stepper .snum {
+      /* (moved: the fit below put the number under the name's lines itself – the card's height follows from
+         that, so it doesn't flip the card into low and back) */
+      :host([low]) .stepper:not(.moved) .snum {
         top: 36px;
         bottom: 4px;
       }

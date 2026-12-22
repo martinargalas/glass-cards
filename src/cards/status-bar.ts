@@ -152,6 +152,10 @@ interface StatusBarConfig extends BaseCardConfig {
   wrap?: boolean;
   /** wrap: reorder the chips so each row is as full as it can be (order kept within a row) */
   pack?: boolean;
+  /** chips: one at a time, the next sliding in every this many seconds, all in the room of the widest (a dock's status pill) */
+  rotate?: number;
+  /** rotate: the slide's direction */
+  rotate_direction?: "up" | "left";
   /** pack: chips glide to their new place (default true) */
   pack_animation?: boolean;
   gap?: number;
@@ -212,6 +216,34 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     this.toggleAttribute("no-grow", this._config?.animate_bars === false);
     super.updated(changed);
     this._pack();
+    if (this._rotFor !== this._config?.rotate) {
+      this._rotFor = this._config?.rotate;
+      this._rotate();
+    }
+    this._turn();
+  }
+  private _rotFor?: number;
+
+  /** rotate: the chip shown – the n-th of those drawn (the hidden ones aren't), the one before it sliding out */
+  private _at = 0;
+  private _rot?: number;
+  private _turn(step = 0) {
+    const bar = this.shadowRoot?.querySelector<HTMLElement>(".bar.rotate");
+    if (!bar) return;
+    const kids = [...bar.children].filter((k) => k instanceof HTMLElement) as HTMLElement[];
+    if (!kids.length) return;
+    const was = this._at % kids.length;
+    this._at = (this._at + step) % kids.length;
+    kids.forEach((k, i) => {
+      k.classList.toggle("now", i === this._at);
+      k.classList.toggle("was", step > 0 && i === was && was !== this._at);
+      k.toggleAttribute("inert", i !== this._at);
+    });
+  }
+  private _rotate() {
+    clearInterval(this._rot);
+    const s = Number(this._config?.rotate);
+    if (s > 0 && this.isConnected) this._rot = window.setInterval(() => !document.hidden && this._turn(1), Math.max(1.5, s) * 1000);
   }
 
   /**
@@ -569,8 +601,10 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
 
     // a background colour means "on" (the selected period, a running mode): the look's lit control
     const on = cssColor(c.background);
+    // chips: their own material when set (rotating in a dock's pill: none – the pill is the glass)
+    const cm = this._config.pill_glass ?? (Number(this._config.rotate) > 0 ? "none" : undefined);
     return html`<div
-      class="chip control glass appear ${anim.cls} ${iconOnly ? "icon-only" : ""} ${on ? "active" : ""}"
+      class="chip ${cm ? `mat mat-${cm}` : "control glass"} appear ${anim.cls} ${iconOnly ? "icon-only" : ""} ${on ? "active" : ""}"
       role="button"
       tabindex="0"
       data-i=${index}
@@ -716,6 +750,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
     // values from statistics: drawn again when they come, and when a period bar picks another period
     window.addEventListener(STAT_EVENT, this._onStats);
     this._unsel = onAnySelected(this._onPicked);
+    this._rotate();
     // shown anew (a pop-up opening): counting up from nothing
     this._countUp(120);
   }
@@ -732,6 +767,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     clearInterval(this._tick);
+    clearInterval(this._rot);
     window.removeEventListener(STAT_EVENT, this._onStats);
     this._unsel?.();
     this._openMenu(undefined);
@@ -769,8 +805,9 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
           )}
         </div>
         ${this._graph()}`);
+    const rot = Number(c.rotate) > 0;
     return tiled(html`<div
-      class="bar ${c.wrap === false ? "scroll" : ""}"
+      class="bar ${rot ? `rotate ${c.rotate_direction === "left" ? "left" : ""}` : c.wrap === false ? "scroll" : ""}"
       style="--chip:${size}px;gap:${c.gap ?? 8}px;flex-wrap:${c.wrap === false ? "nowrap" : "wrap"};justify-content:${c.align ?? "start"}"
     >
       ${repeat(
@@ -796,6 +833,37 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         display: flex;
         align-items: center;
         padding: 2px 0;
+      }
+      /* rotate: the chips on one spot, as wide as the widest – the one shown in, the one before sliding out */
+      .bar.rotate {
+        display: grid;
+        place-items: center start;
+        overflow: hidden;
+        border-radius: 999px;
+        padding: 0;
+      }
+      .bar.rotate > * {
+        grid-area: 1 / 1;
+        opacity: 0;
+        transform: translateY(70%);
+        transition:
+          opacity 0.35s ease,
+          transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+        pointer-events: none;
+      }
+      .bar.rotate > .was {
+        transform: translateY(-70%);
+      }
+      .bar.rotate.left > * {
+        transform: translateX(40%);
+      }
+      .bar.rotate.left > .was {
+        transform: translateX(-40%);
+      }
+      .bar.rotate > .now {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
       }
       .bar.scroll {
         overflow-x: auto;
@@ -899,15 +967,17 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         gap: 10px;
         min-width: 0;
         height: var(--glass-pill-height, 52px);
-        padding: 0 14px 0 6px;
+        /* its icon and arrow as far in from the ends as from the top and bottom: 6 px, less in a low pill */
+        --pi: clamp(4px, calc(var(--glass-pill-height, 52px) / 2 - 20px), 6px);
+        padding: 0 14px 0 var(--pi);
       }
       .pill:active {
         transform: translateZ(0) scale(0.97);
       }
       .ico {
         flex: none;
-        width: calc(var(--glass-pill-height, 52px) - 12px);
-        height: calc(var(--glass-pill-height, 52px) - 12px);
+        width: calc(var(--glass-pill-height, 52px) - 2 * var(--pi, 6px));
+        height: calc(var(--glass-pill-height, 52px) - 2 * var(--pi, 6px));
         display: grid;
         place-items: center;
         cursor: inherit;
@@ -977,7 +1047,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       /* the drop-down's chevron: a plain arrow; its tap area as large as the icon on the left */
       /* only the chevron opens the list: the pill itself does nothing */
       .pill.has-drop {
-        padding-right: 6px;
+        padding-right: var(--pi);
         cursor: default;
       }
       .pill.has-drop:active {
@@ -985,8 +1055,8 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       }
       .chev {
         flex: none;
-        width: calc(var(--glass-pill-height, 52px) - 12px);
-        height: calc(var(--glass-pill-height, 52px) - 12px);
+        width: calc(var(--glass-pill-height, 52px) - 2 * var(--pi, 6px));
+        height: calc(var(--glass-pill-height, 52px) - 2 * var(--pi, 6px));
         border-radius: 50%;
         display: grid;
         place-items: center;

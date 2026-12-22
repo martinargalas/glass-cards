@@ -48,6 +48,10 @@ export interface BaseCardConfig {
   dark?: Record<string, any>;
   /** false: the card holds still – none of its animations or transitions (each card's own switches pick some) */
   animations?: boolean;
+  /** a tap on the card (not on its own buttons) goes to this pop-up: "#security" – or a path, "/lovelace/cameras" */
+  popup_link?: string;
+  /** the gesture for it (default tap) */
+  popup_opens?: "tap" | "double_tap" | "hold";
   [key: string]: any;
 }
 

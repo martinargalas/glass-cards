@@ -48,6 +48,7 @@ import type { GlassMediaSpeakers, SpeakerMode, SpeakerRow } from "./media-speake
  *   art_background: true                  # the art blurred behind the glass (default true)
  *   volume_bar: vertical                  # the volume upright at the player's right (default row)
  *   accent_color: "#1c1c1e"               # the volume / progress fill in this colour, not the cover's
+ *   play_color: accent                    # the play / pause button in this colour (default graphite / light)
  *   speakers: true                        # the speakers drawer (players that can be grouped)
  *   library: true                         # the card (not the tile): the player's library in rows –
  *                                         #   open while nothing plays, down to a handle while it
@@ -257,6 +258,8 @@ interface MediaConfig extends BaseCardConfig {
   controls_color?: string;
   /** the volume and progress bars' fill in this colour instead of the cover's (e.g. a calm grey on a light tile) */
   accent_color?: string;
+  /** the play / pause button in this colour (accent: the dashboard's), its icon white – not the graphite pill */
+  play_color?: string;
   /** the keyboard's media keys (play / pause, next, previous) play on this card's player – also with
    *  the window minimised or the card in a closed pop-up (default false) */
   media_keys?: boolean;
@@ -3357,7 +3360,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const vol = this._volume(id);
     const [t1, t2] = this._what(st);
     const ev = vol !== undefined ? this._volEvents(id) : undefined;
-    const p = this._press(st);
+    // the cover: the speakers' sidebar (the whole player, its speakers), as the card's name does
+    const p = this._press(st, this._sbSpeakers() && !this._config.tap_action ? () => this._openSpeakers("play") : undefined);
     const playing = this._isPlaying(st);
     return html`<div class="frame surface tilef ${playing ? "playing" : ""} ${this._tone(st)}">
       ${this._bg(st)}
@@ -3750,7 +3754,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
       if (was && was.text === text && was.w === room) continue;
       was?.anim?.cancel();
       box.classList.remove("mq");
-      const dist = Math.ceil(el.getBoundingClientRect().width - room);
+      // in layout px, as room (the editor's preview draws the device scaled)
+      const bw = box.getBoundingClientRect().width;
+      const dist = Math.ceil(el.getBoundingClientRect().width * (bw ? room / bw : 1) - room);
       if (!room || dist < 3) {
         marquees.set(el, { text, w: room });
         continue;
@@ -3886,7 +3892,9 @@ class GlassMedia extends GlassElement<MediaConfig> {
       if (!this._fillAsked) ((this._fillAsked = true), this._onOpen());
     }
     const fill = this._fills && this._fillH ? `;height:${this._fillH}px` : "";
-    return html`<div class="host" style="--art:${accent}${on}${fill}">${body}</div>`;
+    const pc = cssColor(c.play_color);
+    const play = pc ? `;--glass-media-play:${pc};--glass-media-play-dark:${pc};--glass-media-play-ink:#fff;--glass-media-play-ink-dark:#fff` : "";
+    return html`<div class="host" style="--art:${accent}${on}${fill}${play}">${body}</div>`;
   }
 
   override getCardSize() {
@@ -4477,7 +4485,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         width: var(--g-round-primary);
         height: var(--g-round-primary);
         background: var(--glass-media-play, rgba(28, 28, 30, 0.86)) !important;
-        color: #fff !important;
+        color: var(--glass-media-play-ink, #fff) !important;
         border: 0 !important;
         box-shadow:
           0 6px 18px rgba(0, 0, 0, 0.22),
@@ -4486,7 +4494,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       :host([dark]) .cbtn.main,
       :host([dark][control-glass]) .cbtn.control.main {
         background: var(--glass-media-play-dark, rgba(255, 255, 255, 0.9)) !important;
-        color: #1c1c1e !important;
+        color: var(--glass-media-play-ink-dark, #1c1c1e) !important;
       }
       .cbtn.main::before {
         display: none;
@@ -5328,10 +5336,15 @@ class GlassMedia extends GlassElement<MediaConfig> {
       .lbar.tile .artbtn {
         align-self: center;
       }
+      /* the cover as big as the play button at the other end: both as far in from the pill's rounds */
+      .lbar.tile .art.round {
+        width: var(--g-round-primary, 48px);
+        height: var(--g-round-primary, 48px);
+      }
       /* the volume fills from the cover's edge (as a light's brightness from its bulb),
          only while it plays or is dragged – idle, the pill stays clear */
       .lbar.tile .fill {
-        clip-path: inset(0 calc(100% - 50px - (100% - 50px) * var(--pct) / 100) 0 0 round 999px);
+        clip-path: inset(0 calc(100% - 56px - (100% - 56px) * var(--pct) / 100) 0 0 round 999px);
       }
       .lbar.tile:not(.lit) .fill {
         opacity: 0;

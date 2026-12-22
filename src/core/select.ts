@@ -57,6 +57,8 @@ export function onSelected(group: string, fn: (id: string) => void): () => void 
 export interface SelectOption {
   id: string;
   name?: string;
+  /** a narrow drop-down's shorter word for it (All rooms: Rooms) */
+  short?: string;
   icon?: string;
 }
 const OPTIONS = "glass-select-options";

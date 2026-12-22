@@ -145,6 +145,7 @@ function pump() {
 
 export class LiquidController implements ReactiveController {
   private ro?: ResizeObserver;
+  private wasLive = false;
   private svg?: SVGSVGElement;
   private lenses = new Map<HTMLElement, Lens>();
   /** WebGL path: one canvas per target, re-rendered on resize / scroll. */
@@ -171,6 +172,12 @@ export class LiquidController implements ReactiveController {
     private under?: (el: HTMLElement) => Element | null | undefined,
     /** Only while this holds (a material picked on the host, say); else no glass is drawn. */
     private when?: () => boolean,
+    /**
+     * While this holds the glass bends what really lies under it, live (the SVG lens in
+     * `backdrop-filter`; frosted where that isn't supported) instead of the WebGL copy of the
+     * wallpaper – for a dock that cards scroll under (a phone's).
+     */
+    private live?: () => boolean,
   ) {
     host.addController(this);
   }
@@ -212,7 +219,11 @@ export class LiquidController implements ReactiveController {
       this.teardown();
       return;
     }
-    if (getRenderer()) {
+    const live = !!this.live?.();
+    // switched between the WebGL copy and the live lens: the other one's glass taken down first
+    if (live !== this.wasLive) this.teardown();
+    this.wasLive = live;
+    if (getRenderer() && !live) {
       this.updateGl(root);
       return;
     }

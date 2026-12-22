@@ -1,5 +1,5 @@
 import { ACCENTS } from "../core/settings";
-import { PRESETS, knownPopups, trackList } from "../core/layout";
+import { PRESETS, trackList } from "../core/layout";
 import { t } from "./i18n";
 import { popupMenu } from "../core/popup-menu";
 import { DEFAULT_MODES } from "../core/schedule-model";
@@ -9,7 +9,7 @@ import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../c
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
 import { AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
-import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
+import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
   ["start", "Left / top"],
@@ -18,18 +18,6 @@ const ALIGN: [string, string][] = [
 ];
 
 const shortId = (id?: string) => (id ? id.split(".")[1] : "");
-
-/** A "#pop-up" link: picked from the pop-ups known on this page, or typed. */
-const POPUP_LINK = (name: string): Schema => ({
-  name,
-  selector: {
-    select: {
-      mode: "dropdown",
-      custom_value: true,
-      options: [...knownPopups].map(([hash, p]) => ({ value: hash, label: `${p.name ?? hash} (${hash})` })),
-    },
-  },
-});
 
 const LAYOUT_MODES: [string, string][] = [
   ["auto", "Automatic by width"],
@@ -228,8 +216,36 @@ export const statusBarSpec: EditorSpec = {
           ),
           ...(chips
             ? [
-                grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
-                ...(c.wrap !== false ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []),
+                grid({ ...select("align", ALIGN), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } },
+                ),
+                grid(
+                  {
+                    name: "rotate",
+                    label: "One at a time (s)",
+                    helper:
+                      "The next one slides in every this many seconds, in the room of the widest – a dock's status pill. Empty: all at once",
+                    selector: {
+                      number: {
+                        min: 0,
+                        max: 60,
+                        step: 0.5,
+                        mode: "box",
+                        unit_of_measurement: "s",
+                      },
+                    },
+                  },
+                  ...(Number(c.rotate) > 0
+                    ? [
+                        {
+                          ...select("rotate_direction", [
+                            ["up", "Up"],
+                            ["left", "Sideways"],
+                          ]),
+                          label: "Slides",
+                        },
+                      ]
+                    : []),),
+                ...(c.wrap !== false && !(Number(c.rotate) > 0) ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []),
               ]
             : []),
         ],
@@ -1005,7 +1021,16 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
         ]
       : []),
     ...(layout === "row"
-      ? [{ name: "wrap", selector: { boolean: {} } }, grid({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } })]
+      ? [{ name: "wrap", selector: { boolean: {} } }, grid({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } }),
+          ...(c.scroll
+            ? [
+                {
+                  name: "scroll_bleed",
+                  label: "Strip past the sides (px)",
+                  selector: { number: { min: 0, max: 60, mode: "box" } },
+                },
+              ]
+            : []),]
       : []),
     {
       name: "height",
@@ -1393,6 +1418,44 @@ export const scheduleSpec: EditorSpec = {
           text: "Each schedule is a Home Assistant schedule helper with an automation that sets its thermostats. An administrator creates, edits and deletes them on the card itself: + for a new one, the sliders for the shown one's name and thermostats.",
         },
         { name: "title", label: "Title", helper: "Default: Weekly schedule", selector: { text: {} } },
+        {
+          ...select("orientation", [
+            ["", "Horizontal: a row a day, the hours across (default)"],
+            ["vertical", "Vertical: a column a day, the hours down (a phone)"],
+          ]),
+          label: "Week",
+          helper: "Set it for the phone alone under Phone / tablet settings",
+        },
+        ...(c.orientation === "vertical"
+          ? [
+              {
+                name: "visible_days",
+                label: "Days in view",
+                helper: "Fewer than 7: the rest scroll sideways. Default 7",
+                selector: {
+                  number: { min: 1, max: 7, step: 1, mode: "slider" },
+                },
+              },
+              ...(Number(c.visible_days ?? 7) < 7
+                ? [
+                    {
+                      name: "peek_day",
+                      label: "The next day showing",
+                      helper: "How much of it, % of a day. Default 35",
+                      selector: {
+                        number: {
+                          min: 0,
+                          max: 90,
+                          step: 5,
+                          unit_of_measurement: "%",
+                          mode: "slider",
+                        },
+                      },
+                    },
+                  ]
+                : []),
+            ]
+          : []),
         { name: "schedules", label: "Schedule helpers made elsewhere", helper: "Shown too, a tab each – never deleted here", selector: { entity: { domain: "schedule", multiple: true } } },
       ],
     },
@@ -2370,7 +2433,7 @@ export const airQualitySpec: EditorSpec = {
                   },
                 ]
               : []),
-            { custom: "hint", text: "Own colours of the six levels (good … hazardous), e.g. [green, yellow, orange, red, purple, \"#a2324a\"]." },
+            { custom: "hint", text: 'Own colours of the six levels (good … hazardous), e.g. [green, yellow, orange, red, purple, "#a2324a"].', },
             YAML("level_colors"),
           ),
           ...animationsPart(
@@ -2439,7 +2502,21 @@ export const periodBarSpec: EditorSpec = {
           { name: "spread", label: "Spread", helper: "Now at the left edge, the kind at the right, ‹ the period › between", selector: { boolean: {} } },
           { name: "center", label: "Centred in the header", helper: "‹ the period › in the middle of the pop-up header it sits in", selector: { boolean: {} } },
         ),
-        { name: "now_label", label: "Now button text", helper: "Default: Now", selector: { text: {} } },
+        { name: "now_label", label: "Now button text", helper: "Default: Now", selector: { text: {} },
+        },
+        {
+          name: "label_now",
+          label: "The date goes back to now",
+          helper:
+            "Tap the period between ‹ › to see today (this month…) again – it lights while you look at another. Then the Now button can go.",
+          selector: { boolean: {} },
+        },
+        {
+          name: "nav_ends",
+          label: "Arrows at the ends",
+          helper:
+            "‹ › at the bar's two ends, the period between them – with the date going back to now, under it where you are (This week) or the way back",
+          selector: { boolean: {} }, },
       ],
     },
     {
@@ -2472,7 +2549,7 @@ export const periodBarSpec: EditorSpec = {
           "Buttons",
           { name: "accent", label: "In the accent colour", helper: "Now, ‹ › and the kind in the dock's accent colour, white text", selector: { boolean: {} } },
           grid({ ...select("buttons_glass", [["", "Default"], ...MATERIALS]), label: "Arrows and drop-down material" }, { ...COLOR_FIELD("buttons_color"), label: "Arrows and drop-down colour" }),
-          grid({ ...select("now_glass", [["", "Default"], ...MATERIALS]), label: "\"Now\" button material" }, { ...COLOR_FIELD("now_color"), label: "\"Now\" button colour" }),
+          grid({ ...select("now_glass", [["", "Default"], ...MATERIALS]), label: '"Now" button material', }, { ...COLOR_FIELD("now_color"), label: '"Now" button colour' }),
         ),
         ...animationsPart(
           c,
@@ -2561,7 +2638,14 @@ export const popupSpec: EditorSpec = {
         grid({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
         { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (a pop-up header – its × closes it)", selector: { boolean: {} } },
         ...(c.header === false
-          ? []
+          ? [
+              {
+                name: "header_sticky",
+                label: "Header card stays at the top",
+                helper:
+                  "Its close button always at hand while the cards scroll under it",
+                selector: { boolean: {} },
+              },]
           : [grid({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]),
       ],
     },
@@ -2697,6 +2781,7 @@ export const popupSpec: EditorSpec = {
               ]),
         ),
         ...part("Cards and groups", { ...GLASS_FIELD, name: "tile_glass", helper: "The cards in it. Empty: each card as it is" }, TINT_FIELD("tile_tint", "Glass color")),
+        ...part("Cards and groups", { ...GLASS_FIELD, name: "control_glass", label: "Controls material", helper: "The buttons and bars in its cards. Empty: each card's own" }),
         ...part("Cards and groups", {
           ...select("card_radius", [
             ["", "Each card's own"],
@@ -2768,7 +2853,7 @@ export const popupSpec: EditorSpec = {
 
 export const popupHeaderSpec: EditorSpec = {
   parts: POPUP_HEADER_PARTS,
-  defaults: { close: true },
+  defaults: { close: true, dock: true },
   form: (c) => [
     {
       custom: "section",
@@ -2778,6 +2863,27 @@ export const popupHeaderSpec: EditorSpec = {
       schema: [
         grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "close", label: "Close button", selector: { boolean: {} } },
+        {
+          ...select("icon_place", [
+            ["", "Default: apart beside a phone's dock, else with the rest"],
+            ["none", "None"],
+            [
+              "apart",
+              "Apart: a round of its own, like the close button (the name not shown)",
+            ],
+            [
+              "inline",
+              "With the rest: in the bar before the name (beside a phone's dock: in its glass)",
+            ],
+          ]),
+          label: "The pop-up's icon",
+        },
+        {
+          name: "dock",
+          label: "Phone: the pop-up's menu in the header",
+          helper:
+            "Its dock menu (periods, pages) becomes the header's row, what the header holds a row under it; no dock over the pop-up",
+          selector: { boolean: {} }, },
         {
           name: "search",
           label: "Search field",
@@ -2801,7 +2907,25 @@ export const popupHeaderSpec: EditorSpec = {
       title: "Look",
       schema: [
         ...part("Bar", grid({ ...select("bar_glass", [["", "Default"], ...MATERIALS]), label: "Background material" }, { ...COLOR_FIELD("bar_color"), label: "Bar colour" })),
-        ...part("Icon", grid({ ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: "Icon material" }, { ...COLOR_FIELD("icon_background"), label: "Icon background" })),
+        ...part("Icon", grid({ ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: "Icon material",
+              helper:
+                "Default: in the bar liquid glass; apart the bar's material", }, { ...COLOR_FIELD("icon_background"), label: "Icon background" }),
+        ),
+        ...part(
+          "Bar",
+          grid(
+            {
+              ...select("menu_glass", [
+                ["", "Default (dark, as the drop-downs)"],
+                ...MATERIALS,
+              ]),
+              label: "Phone menu: chosen item material",
+            },
+            {
+              ...COLOR_FIELD("menu_color"),
+              label: "Phone menu: chosen item colour",
+            },
+          ),),
         ...part("Buttons", grid({ ...select("buttons_glass", [["", "Default"], ...MATERIALS]), label: "Chosen buttons material" }, { ...COLOR_FIELD("buttons_color"), label: "Chosen buttons colour" })),
         // "not chosen": only buttons with an `active` condition are ever chosen or not
         ...((c.buttons ?? []).some((b: any) => b?.active !== undefined) ? part("Buttons", grid({ ...select("off_glass", [["", "Default"], ...MATERIALS]), label: "Not chosen buttons material" }, { ...COLOR_FIELD("off_color"), label: "Not chosen buttons colour" })) : []),
@@ -2830,7 +2954,7 @@ export const popupHeaderSpec: EditorSpec = {
           { name: "confirm", label: "Ask first", helper: "The button turns into ✕ and ✓ for a few seconds", selector: { boolean: {} } },
         ),
         ...actionFields(b, ["tap_action"]),
-        expandable("Shown as chosen while", [{ custom: "hint", text: "A condition, e.g. { entity: input_boolean.camera_1, state: \"on\" } – dark while it holds." }, YAML("active")]),
+        expandable("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.', }, YAML("active")]),
       ],
     },
   ],
@@ -3110,7 +3234,7 @@ export const applianceSpec: EditorSpec = {
       title: "Picking",
       secondary: c.select_group ? "" : "Optional",
       schema: [
-        { custom: "hint", text: "A tap on the bar picks its id in the group: cards in a panel show for it with the visibility condition \"Picked in a group\"." },
+        { custom: "hint", text: 'A tap on the bar picks its id in the group: cards in a panel show for it with the visibility condition "Picked in a group".', },
         grid({ name: "select_group", label: "Group", selector: { text: {} } }, { name: "select", label: "Id", selector: { text: {} } }),
         { name: "picked_first", label: "Picked at first", selector: { boolean: {} } },
       ],
@@ -3194,7 +3318,7 @@ export const tabsSpec: EditorSpec = {
       title: "Tabs",
       open: true,
       schema: [
-        { custom: "hint", text: "Picks one id in the group. Cards in a panel show for it with the visibility condition \"Picked in a group\"." },
+        { custom: "hint", text: 'Picks one id in the group. Cards in a panel show for it with the visibility condition "Picked in a group".', },
         grid({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
         {
           ...select("style", [
@@ -3203,6 +3327,13 @@ export const tabsSpec: EditorSpec = {
             ["dropdown", "One chip, the list opens under it"],
           ]),
           label: "Style",
+        },
+        {
+          name: "stretch",
+          label: "Fill the width",
+          helper:
+            "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone",
+          selector: { boolean: {} },
         },
         { custom: "hint", text: "No tabs listed: it shows what the group's cards offer – the rooms of panels with this group as their room filter." },
         { custom: "list", list: "tabs" },
@@ -3225,7 +3356,11 @@ export const tabsSpec: EditorSpec = {
       title: "Tabs",
       label: (t) => t.name ?? t.id ?? "Tab",
       create: () => ({ id: "" }),
-      item: () => [{ name: "id", selector: { text: {} } }, grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })],
+      item: () => [
+        { name: "id", selector: { text: {} } },
+        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        { name: "short_name", label: "Short name", helper: "A narrow drop-down shows this instead (All devices: Devices)", selector: { text: {} } },
+      ],
     },
   ],
 };
@@ -3377,6 +3512,24 @@ export const thermostatSpec: EditorSpec = {
             label: "Glass digits",
             helper: "The font's own figures, or one rod of the same width all along each digit (glass only)",
           },
+          ...(dial
+            ? []
+            : [
+                {
+                  name: "number_size",
+                  label: "Number size",
+                  helper: "px. Empty: as big as the card allows beside its bar",
+                  selector: {
+                    number: {
+                      min: 24,
+                      max: 140,
+                      step: 2,
+                      mode: "box",
+                      unit_of_measurement: "px",
+                    },
+                  },
+                },
+              ]),
           {
             ...select("number_unit", [
               ["", "°C / °F (default)"],
@@ -3960,7 +4113,12 @@ export const mediaSpec: EditorSpec = {
             grid(
               { ...select("controls_glass", [["", "Default"], ...MATERIALS]), label: "Buttons and bars material", helper: "Default: liquid glass (WebGL) over the blurred cover; dark at night" },
               { ...COLOR_FIELD("controls_color"), label: "Buttons colour" },
-              { ...COLOR_FIELD("accent_color"), label: "Bars' fill colour", helper: "Default: the cover's colour" },
+              { ...COLOR_FIELD("accent_color"), label: "Bars' fill colour", helper: "Default: the cover's colour",
+              },
+              {
+                ...COLOR_FIELD("play_color"),
+                label: "Play button colour",
+                helper: "Default: graphite by day, light at night", },
             ),
             ...(screen || c.layout === "tile"
               ? []
@@ -4865,7 +5023,7 @@ export const cameraSpec: EditorSpec = {
           : [{ ...select("severity_position", [["top", "Above the recordings"], ["bottom", "Under the recordings"]]), label: "Where the switch sits" }]),
         grid(
           { name: "zoom", label: "Zoom into the picture", helper: "Mouse wheel or two fingers; a double tap back", selector: { boolean: {} } },
-          { name: "show_today", label: "\"Today\" heading", helper: "Off: today's recordings start right at the top", selector: { boolean: {} } },
+          { name: "show_today", label: '"Today" heading', helper: "Off: today's recordings start right at the top", selector: { boolean: {} } },
         ),
       ],
     },
@@ -5149,18 +5307,53 @@ export const dockSpec: EditorSpec = {
   parts: DOCK_PARTS,
   defaults: { indicator: "pill", show_icons: true, bare: false, scroll: false, fade: false, side: "bottom" },
   // an old `inline: true` is the fourth place: `side: inline` (cards/dock takes both)
-  normalize: (c) => (c.inline && c.side !== "inline" ? { ...c, side: "inline" } : c),
+  // the phone's own place and size (responsive.mobile) as fields of their own
+  normalize: (c) => {
+    const out: Record<string, any> =c.inline && c.side !== "inline" ? { ...c, side: "inline" } : { ...c };
+    const m = c.responsive?.mobile ?? {};
+    out.mobile_side = m.side ?? "same";
+    if (m.compact !== undefined) out.mobile_compact = m.compact;
+    if (m.labels !== undefined) out.mobile_labels = m.labels;
+    if (m.status !== undefined) out.mobile_status = m.status;
+    if (m.stretch !== undefined) out.mobile_stretch = m.stretch;
+    return out;
+  },
   adjust: (next) => {
-    const { inline: _old, ...rest } = next;
+    const { inline: _old,
+      mobile_side,
+      mobile_compact,
+      mobile_labels,
+      mobile_stretch,
+      mobile_status, ...rest } = next;
+    const resp = { ...(rest.responsive ?? {}) };
+    const m = { ...(resp.mobile ?? {}) };
+    if (mobile_side && mobile_side !== "same") m.side = mobile_side;
+    else delete m.side;
+    if (mobile_compact !== undefined) m.compact = mobile_compact;
+    if (mobile_labels !== undefined) m.labels = mobile_labels;
+    if (mobile_stretch !== undefined) m.stretch = mobile_stretch;
+    if (
+      mobile_status &&
+      typeof mobile_status === "object" &&
+      Object.keys(mobile_status).length
+    )
+      m.status = mobile_status;
+    else delete m.status;
+    if (Object.keys(m).length) resp.mobile = m;
+    else delete resp.mobile;
+    if (Object.keys(resp).length) rest.responsive = resp;
+    else delete rest.responsive;
     return rest;
   },
   // only what applies where it is: at a side the names are tips and nothing scrolls under it,
   // in a panel it neither floats, shrinks nor fades
   form: (c) => {
-    const where = c.inline || c.side === "inline" ? "inline" : c.side === "left" || c.side === "right" ? c.side : "bottom";
+    const where = c.inline || c.side === "inline" ? "inline" : c.side === "left" || c.side === "right" || c.side === "top" ? c.side : "bottom";
     const bottom = where === "bottom";
+    const floating = bottom || where === "top";
     const PLACES: [string, string][] = [
       ["bottom", "At the bottom of the screen"],
+      ["top", "At the top of the screen"],
       ["left", "A column at the left edge"],
       ["right", "A column at the right edge"],
       ["inline", "In a panel"],
@@ -5186,10 +5379,23 @@ export const dockSpec: EditorSpec = {
                 },
               ]
             : []),
+          ...(where === "inline"
+            ? []
+            : [
+                {
+                  ...select("mobile_side", [
+                    ["same", "As here"],
+                    ["bottom", "At the bottom"],
+                    ["top", "At the top"],
+                  ]),
+                  label: "On a phone",
+                  helper:
+                    "Where it floats on a phone's screen; the cards scroll under it",
+                },]),
         ],
       },
       { custom: "section", key: "buttons", title: "Buttons", secondary: `${n}`, open: true, schema: [{ custom: "list", list: "items" }] },
-      ...(bottom
+      ...(floating
         ? [
             {
               custom: "section",
@@ -5197,12 +5403,33 @@ export const dockSpec: EditorSpec = {
               title: "Scrolling",
               secondary: c.fade || c.scroll ? "" : "Optional",
               schema: [
+                ...(bottom
+                  ? [
                 { name: "fade", label: "Fade what scrolls under it", helper: "The page fades into the wallpaper above the dock", selector: { boolean: {} } },
+                    ]
+                  : []),
                 { name: "scroll", label: "Swipe sideways when the buttons don't fit", helper: "The full width – for phones", selector: { boolean: {} } },
               ],
             },
           ]
         : []),
+      ...(where === "inline" || where === "left" || where === "right"
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "status",
+              title: "Status pill",
+              secondary: c.status || c.mobile_status ? "" : "Optional",
+              schema: [
+                {
+                  custom: "hint",
+                  text: "A card in a capsule of its own after the buttons – e.g. a status bar with “One at a time” (rotate: 4): secured, the power, one after another. Delete it to remove the pill.",
+                },
+                { ...YAML("status"), label: "Status card" },
+                { ...YAML("mobile_status"), label: "Status card on a phone" },
+              ],
+            },]),
       {
         custom: "section",
         key: "pages",
@@ -5217,17 +5444,26 @@ export const dockSpec: EditorSpec = {
         custom: "section",
         key: "look",
         title: "Look",
-        schema: part(
+        schema: [
+          ...part(
           "Dock",
           {
             ...select("indicator", [
               ["pill", "Dark segment under the open one"],
               ["light", "White segment under the open one"],
               ["dot", "White dot under the open one"],
+              ["accent", "The dashboard's accent under the open one"],
             ]),
             label: "The open one",
           },
-          { name: "bare", label: "Icons only, no glass capsule", selector: { boolean: {} } },
+          { name: "bare", label: "Icons only, no glass capsule", selector: { boolean: {} },
+            },
+            {
+              name: "compact",
+              label: "Small",
+              helper:
+                "Smaller buttons; with names they sit small under the icons",
+              selector: { boolean: {} }, },
           // at a side the names are tips
           ...(where === "left" || where === "right"
             ? []
@@ -5235,7 +5471,58 @@ export const dockSpec: EditorSpec = {
                 { name: "labels", label: "Names beside the icons", selector: { boolean: {} } },
                 ...(c.labels ? [{ name: "show_icons", label: "Icons with the names", selector: { boolean: {} } }] : []),
               ]),
+            ...(where === "inline"
+              ? []
+              : [
+                  grid(
+                    {
+                      name: "mobile_compact",
+                      label: "Small on a phone",
+                      selector: { boolean: {} },
+                    },
+                    {
+                      name: "mobile_labels",
+                      label: "Names on a phone",
+                      selector: { boolean: {} },
+                    },
         ),
+                  ...(where === "top" || where === "bottom" || c.mobile_side === "top" || c.mobile_side === "bottom"
+                    ? [grid(
+                        { name: "stretch", label: "The screen's full width", helper: "Less 16 px a side; the buttons share it", selector: { boolean: {} } },
+                        { name: "mobile_stretch", label: "Full width on a phone", selector: { boolean: {} } },
+                      )]
+                    : []),
+                ]),
+          ),
+          ...part(
+            "Dock",
+            grid(
+              {
+                ...select("pill_glass", [["", "Default"], ...MATERIALS]),
+                label: "The open one's material",
+              },
+              { ...COLOR_FIELD("pill_color"), label: "The open one's colour" },
+            ),
+          ),
+          ...(c.status || c.mobile_status
+            ? part(
+                "Status pill",
+                grid(
+                  {
+                    ...select("status_glass", [
+                      ["", "As the dock"],
+                      ...MATERIALS,
+                    ]),
+                    label: "Status pill material",
+                  },
+                  {
+                    ...COLOR_FIELD("status_color"),
+                    label: "Status pill colour",
+                  },
+                ),
+              )
+            : []),
+        ],
       },
       {
         custom: "section",
@@ -5500,6 +5787,13 @@ export const notificationsSpec: EditorSpec = {
               label: "Icon colour",
             }),
             {
+              name: "filter_group",
+              label: "Filter picked in a group",
+              helper:
+                "A Tabs card with this group picks the filter – e.g. a drop-down in the pop-up's header (turn the filters on top off then)",
+              selector: { text: {} },
+            },
+            {
               custom: "section",
               key: "look",
               schema: [
@@ -5579,6 +5873,7 @@ export const notificationsSpec: EditorSpec = {
       item: () => [
         grid({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
         grid({ name: "icon", selector: { icon: {} } }, COLOR_FIELD("color")),
+        { ...POPUP_LINK("link"), helper: "A tap on its messages goes there – those with no link of their own" },
       ],
     },
   ],

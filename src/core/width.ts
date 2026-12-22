@@ -5,7 +5,8 @@
  */
 export function watchWidth(host: HTMLElement, marks: Record<string, number>): () => void {
   const set = () => {
-    const w = host.getBoundingClientRect().width;
+    // layout px: the editor's preview draws the device scaled (CSS zoom), the card is as wide as on it
+    const w = host.offsetWidth || host.getBoundingClientRect().width;
     if (!w) return;
     host.style.setProperty("--card-w", `${Math.round(w)}px`);
     for (const [name, max] of Object.entries(marks)) host.toggleAttribute(name, w <= max);

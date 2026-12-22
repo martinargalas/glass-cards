@@ -120,6 +120,7 @@ let onPage: Element | undefined;
 
 
 class GlassAlarmRing extends GlassElement<RingConfig> {
+  static override popupCapable = false;
   static override parts = ALARM_RING_PARTS;
   static override properties = { ...GlassElement.properties, preview: { type: Boolean } };
   /** set by Home Assistant in the card editor and while the dashboard is edited: the card shows

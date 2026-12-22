@@ -1,7 +1,9 @@
 import { css, html, nothing, type PropertyValues } from "lit";
 import { cssColor } from "../core/colors";
 import { GlassElement } from "../core/glass-element";
-import type { ActionConfig, BaseCardConfig } from "../core/types";
+import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
+import { buildChildren, type ChildEl } from "../core/container";
+import { settings } from "../core/settings";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { dockSpec } from "../editor/specs";
@@ -12,10 +14,10 @@ import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
-import { dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
+import { dockClaimed, dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
 import { popupOfHash } from "../core/popup-hashes";
 import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
-import { materials, matTint } from "../core/materials";
+import { materials, matTint, type Material } from "../core/materials";
 
 /**
  * Navigation dock: one liquid glass capsule floating at the bottom, the
@@ -51,6 +53,14 @@ import { materials, matTint } from "../core/materials";
  *     - { icon: mdi:home, id: home }       # the first one is picked until another is
  *     - { icon: mdi:lightbulb-group, id: lights }
  *
+ * At the screen's top instead (a phone's rooms over its cards): `side: top` – a row as at the bottom.
+ *
+ *   compact: true    # the small variant (a phone's tab bar): smaller buttons, with labels their names
+ *                    #   small under the icons; without, the icons alone; one capsule (no breaks)
+ *
+ * On a phone a floating dock's liquid glass bends the cards scrolling under it, live.
+ * Per screen with `responsive: { mobile: { side: bottom, compact: true, labels: true } }`.
+ *
  * At the screen's side instead of its bottom – a column of buttons, their names as tips:
  *
  *   side: left       # or right
@@ -79,14 +89,31 @@ interface DockConfig extends BaseCardConfig {
   /** the select group the buttons' `id`s pick in (core/select) */
   group?: string;
   inline?: boolean;
+  /** (set by a pop-up's header on a phone) the dock drawn in that header: it shows the pop-up's lent menu only */
+  in_header?: boolean;
+  /** in a header: the pop-up's icon at the start of the dock's glass, before its items (not a button) */
+  lead_icon?: string;
+  /** a card in a capsule of its own after the buttons – a phone's top dock: the home's status
+   *  (a glass-status-bar with `rotate`: one item at a time); not lent to a pop-up's header */
+  status?: BaseCardConfig;
+  /** the status capsule's material (default: the dock's own glass) and colour */
+  status_glass?: Material;
+  status_color?: string;
+  /** the open item's highlight in a material of its own (a header's: as its drop-downs, dark by default) */
+  pill_glass?: Material;
+  pill_color?: string;
   columns?: number;
-  indicator?: "pill" | "light" | "dot";
+  indicator?: "pill" | "light" | "dot" | "accent";
   /** the names beside the icons (at the bottom or inline; at the side they are tips) */
   labels?: boolean;
   /** with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) */
   show_icons?: boolean;
   /** at the screen's bottom (default), a column at its left or right edge, or `inline` (in a panel) */
-  side?: "bottom" | "left" | "right" | "inline";
+  side?: "bottom" | "top" | "left" | "right" | "inline";
+  /** the small variant: smaller buttons, the names (labels) small under the icons */
+  compact?: boolean;
+  /** at the screen's top or bottom: as wide as the screen less 16 px a side (a phone's tab bar), its buttons sharing it */
+  stretch?: boolean;
   align?: string;
   bare?: boolean;
   scroll?: boolean;
@@ -96,6 +123,7 @@ interface DockConfig extends BaseCardConfig {
 }
 
 class GlassDock extends GlassElement<DockConfig> {
+  static override popupCapable = false;
   static override parts = DOCK_PARTS;
   static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true } };
   /** lent to an open pop-up (core/dock-lend): its choices instead of the dock's own buttons */
@@ -114,7 +142,7 @@ class GlassDock extends GlassElement<DockConfig> {
     super();
     this._hash = location.hash;
     this._mini = false;
-    new LiquidController(this, ".dock:not(.bare)", undefined, undefined, () => wallpaperElement());
+    new LiquidController(this, ".dock:not(.bare)", undefined, undefined, () => wallpaperElement(), undefined, () => this._live());
   }
 
   static getConfigElement() {
@@ -164,7 +192,7 @@ class GlassDock extends GlassElement<DockConfig> {
     const c = this._config;
     if (!c || c.inline || !inIntro() || inStudio(this) || (this.parentNode as Element | null)?.classList?.contains("pv-bar")) return;
     const side = this._side();
-    const from = side === "left" ? "translateX(-40px)" : side === "right" ? "translateX(40px)" : "translateY(50px)";
+    const from = side === "left" ? "translateX(-40px)" : side === "right" ? "translateX(40px)" : this._top() ? "translateY(-50px)" : "translateY(50px)";
     const at = side ? 200 : 500;
     this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, i) =>
       nav.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 850, delay: at + i * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }),
@@ -181,17 +209,75 @@ class GlassDock extends GlassElement<DockConfig> {
     });
   }
 
+  /** In a header its width settles after it is drawn (the icon beside it, the window opening): the highlight follows. */
+  private _sizeRo?: ResizeObserver;
+  private _sizeSeen?: HTMLElement;
+  private _sizeW = 0;
+  private _watchSize() {
+    const nav = this._config?.in_header ? this.shadowRoot?.querySelector<HTMLElement>("nav.dock") : undefined;
+    if (nav === this._sizeSeen) return;
+    this._sizeRo?.disconnect();
+    this._sizeSeen = nav ?? undefined;
+    if (!nav) return;
+    this._sizeRo = new ResizeObserver(() => {
+      const w = Math.round(nav.getBoundingClientRect().width);
+      if (w === this._sizeW) return;
+      this._sizeW = w;
+      this._pillAt.clear();
+      this.requestUpdate();
+    });
+    this._sizeRo.observe(nav);
+  }
+
+  /** A scrolling dock: whether its buttons run past its ends (then they fade there). */
+  private _overRo?: ResizeObserver;
+  private _overSeen?: HTMLElement;
+  private _watchOver() {
+    const nav = this.shadowRoot?.querySelector<HTMLElement>("nav.dock.scroll");
+    if (nav === this._overSeen) return;
+    this._overRo?.disconnect();
+    this._overSeen = nav ?? undefined;
+    if (!nav) return;
+    const check = () => nav.classList.toggle("over", nav.scrollWidth > nav.clientWidth + 1);
+    this._overRo = new ResizeObserver(check);
+    this._overRo.observe(nav);
+    for (const b of nav.querySelectorAll(".btn")) this._overRo.observe(b);
+  }
+
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this._watchOver();
+    this._watchSize();
     this.toggleAttribute("inline", !!this._config?.inline);
+    this.toggleAttribute("in-header", !!this._config?.in_header);
+    // the status card: built once per config, kept while it stays the same
+    const sc = this._config?.in_header ? undefined : this._config?.status;
+    const key = sc ? JSON.stringify(sc) : "";
+    if (key !== this._statusKey) {
+      this._statusKey = key;
+      this._statusEl = sc ? buildChildren(sc, this._hass, { nested: true, mode: settings.mode, reuse: this._statusEl ? [this._statusEl] : [] })[0] : undefined;      this.requestUpdate();
+    }
+    // a highlight of its own material: drawn by its inner layer; a light one keeps the open item's ink dark
+    const pm = this._config?.pill_glass;
+    this.toggleAttribute("pill-mat", !!pm || !!this._config?.pill_color);
+    this.toggleAttribute("pill-light", !!pm && !["dark", "dark-liquid", "dark-liquid-gl"].includes(pm));
     const side = this._side();
     if (side) this.setAttribute("side", side);
     else this.removeAttribute("side");
+    this.toggleAttribute("top", this._top());
+    // at the top a pop-up's own header would lie under it: it steps aside while one is open
+    // (unless the pop-up lends it its menu: its periods, cameras, pages – the pop-up then opens below it)
+    this.toggleAttribute("away", this._top() && !this._loan && !!this._hash && this._hash !== "#" && !!popupOfHash(this._hash));
+    this.toggleAttribute("compact", !!this._config?.compact);
+    this.toggleAttribute("stretch", !!this._config?.stretch && !this._config?.inline && !this._config?.in_header && !this._side());
+    this.toggleAttribute("live", this._live());
+    this.toggleAttribute("stack", !!this._config?.compact && !!this._config?.labels && !side);
     this.toggleAttribute("dot", this._config?.indicator === "dot");
     this.toggleAttribute("light", this._config?.indicator === "light");
+    this.toggleAttribute("accent", this._config?.indicator === "accent");
     // scroll and fade belong to a dock at the bottom: at a side (or in a panel) they would stretch it across the screen
     this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline && !side);
-    this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline && !side);
+    this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline && !side && !this._top());
     if (changed.has("_config" as any)) this._arm();
     if (changed.has("_mini" as any) && changed.get("_mini" as any) !== undefined) {
       this.toggleAttribute("mini", this._mini);
@@ -210,6 +296,45 @@ class GlassDock extends GlassElement<DockConfig> {
     this._movePill();
     this._inkAuto = !getComputedStyle(this).getPropertyValue("--glass-dock-icon").trim();
     this._ink();
+  }
+
+  /** At the screen's top (a row, as at the bottom) – not in a panel. */
+  private _top() {
+    const c = this._config;
+    return !!c && !c.inline && c.side === "top";
+  }
+
+  /**
+   * Live glass: a floating dock on a phone's dashboard – the cards scroll under it, so its glass
+   * bends them as they pass (the WebGL glass shows the wallpaper alone).
+   */
+  /** A dock at the top of the same dashboard (a phone's rooms): it takes the pop-ups' menus, not this one. */
+  private _topDockBeside(): boolean {
+    let dash: Element | undefined;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      if ((n as Element).localName === "glass-dashboard") {
+        dash = n as Element;
+        break;
+      }
+    }
+    const find = (r: ParentNode | null | undefined, depth: number): boolean => {
+      if (!r || depth > 4) return false;
+      for (const el of r.querySelectorAll<HTMLElement>("*")) {
+        if (el !== this && el.localName === "glass-dock" && el.hasAttribute("top")) return true;
+        if (el.shadowRoot && el.localName !== "glass-dock" && find(el.shadowRoot, depth + 1)) return true;
+      }
+      return false;
+    };
+    return !!dash && find(dash.shadowRoot, 0);
+  }
+
+  private _live(): boolean {
+    const c = this._config;
+    if (!c || c.inline || (this.parentNode as Element | null)?.classList?.contains("pv-bar")) return false;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      if ((n as Element).localName === "glass-dashboard") return (n as Element).getAttribute("mode") === "mobile";
+    }
+    return false;
   }
 
   /** left / right: a column at that edge (never inline – a panel's dock stays a row) */
@@ -249,7 +374,7 @@ class GlassDock extends GlassElement<DockConfig> {
       if (!pill) return;
       const btns = [...nav.querySelectorAll<HTMLElement>(".btn")];
       const i = btns.findIndex((b) => b.classList.contains("on"));
-      const prev = this._pillAt.get(n);
+      let prev = this._pillAt.get(n);
       if (i === prev) return;
       this._pillAt.set(n, i);
       if (i < 0) {
@@ -258,8 +383,24 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       const to = btns[i];
       const place = (b: HTMLElement) => ({ left: `${b.offsetLeft}px`, top: `${b.offsetTop}px`, width: `${b.offsetWidth}px`, height: `${b.offsetHeight}px` });
+      // a header's dock: remembered, so the next pop-up's header (another pop-up of the same menu) takes the
+      // highlight over from here – it divides across, as in one dock, instead of just standing there
+      const key = this._config?.in_header && this._loan ? this._loan.items.map((x) => x.id).join("\n") : undefined;
+      let from0 = prev;
+      if (key && prev === undefined && handoff && handoff.key === key && handoff.i !== i && Date.now() - handoff.t < 2500 && btns[handoff.i]) {
+        from0 = handoff.i;
+        pill.style.transition = "none";
+        Object.assign(pill.style, place(btns[from0]));
+        pill.classList.add("show");
+        void pill.offsetWidth;
+        pill.style.transition = "";
+      }
+      if (key) handoff = { key, i, t: Date.now() };
+      prev = from0;
       const shown = pill.classList.contains("show");
       if (!shown || prev === undefined || prev < 0 || reducedMotion()) {
+        // re-measured while it divides (a new header's dock, its first size): the division ends where it is going
+        if (nav.classList.contains("dividing") && prev === undefined) return;
         Object.assign(pill.style, place(to));
         pill.classList.add("show");
         return;
@@ -283,7 +424,9 @@ class GlassDock extends GlassElement<DockConfig> {
       const goo = nav.querySelector<HTMLElement>(".goo");
       // (a division still under way: its own colour first)
       for (const el of [pill, drop]) (el.style.removeProperty("background-color"), el.style.removeProperty("box-shadow"));
-      const solid = opaque(getComputedStyle(pill).backgroundColor);
+      // (a highlight of its own material: its colour is the inner layer's)
+      const pm = this.hasAttribute("pill-mat") ? pill.querySelector<HTMLElement>(".pm") : null;
+      const solid = opaque(getComputedStyle(pm ?? pill).backgroundColor);
       if (goo && solid) {
         goo.style.opacity = String(solid.a);
         for (const el of [pill, drop]) Object.assign(el.style, { backgroundColor: solid.rgb, boxShadow: "none" });
@@ -371,7 +514,7 @@ class GlassDock extends GlassElement<DockConfig> {
   private _collapses() {
     const c = this._config;
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
-    return !!c && Number(c.collapse) > 0 && !c.inline && !this._side() && !preview && !inStudio(this);
+    return !!c && Number(c.collapse) > 0 && !c.inline && !this._side() && !this._top() && !preview && !inStudio(this);
   }
 
   /** Shrinks again after `collapse` seconds untouched. */
@@ -405,9 +548,19 @@ class GlassDock extends GlassElement<DockConfig> {
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
     // the studio's preview takes only the studio's loans (a pop-up it shows), the dashboard only its own
     const l = dockLoan();
-    const next = c && !c.inline && !this._side() && (l?.studio ? inStudio(this) : !preview && !inStudio(this)) ? l : undefined;
+    // on a phone with a dock at the top, that one takes it: the tab bar at the bottom stays as it is
+    // …unless the pop-up's own header shows it (a phone): then no dock at all at the top while it is open
+    const mine = !dockClaimed() && (this._top() ? !l?.hidden : !this._topDockBeside());
+    const next = c?.in_header
+      ? l && !l.hidden
+        ? l
+        : undefined
+      : c && !c.inline && !this._side() && mine && (l?.studio ? inStudio(this) : !preview && !inStudio(this))
+        ? l
+        : undefined;
     if (next === this._loan) return;
-    this._fromW = this.shadowRoot?.querySelector<HTMLElement>("nav.dock")?.getBoundingClientRect().width;
+    // (a header's dock comes with its pop-up: no capsule springing from the dashboard's dock's size)
+    this._fromW = c?.in_header ? undefined : this.shadowRoot?.querySelector<HTMLElement>("nav.dock")?.getBoundingClientRect().width;
     this._unlit?.();
     this._unlit = next?.subscribe(() => this.requestUpdate());
     this._pillAt.clear();
@@ -475,6 +628,12 @@ class GlassDock extends GlassElement<DockConfig> {
     const k = this.hasAttribute("dark") ? 0.55 : 1;
     root.querySelectorAll<HTMLElement>(".dock:not(.bare)").forEach((nav) => {
       if (!this._inkAuto) return nav.removeAttribute("data-ink");
+      // live glass (a phone's): the cards under it, not the wallpaper – light ones by day, dark by night
+      if (this._live()) {
+        const ink = this.hasAttribute("dark") ? "light" : "dark";
+        if (nav.dataset.ink !== ink) nav.dataset.ink = ink;
+        return;
+      }
       const raw = lightnessBehind(nav, undefined, 24);
       if (raw === undefined) return;
       const L = raw * k;
@@ -575,6 +734,10 @@ class GlassDock extends GlassElement<DockConfig> {
     window.removeEventListener("popstate", this._onNav);
     window.removeEventListener("hashchange", this._onNav);
     this._unsel?.();
+    this._overRo?.disconnect();
+    this._sizeRo?.disconnect();
+    this._sizeSeen = undefined;
+    this._overRo = this._overSeen = undefined;
     this._unloan?.();
     this._unlit?.();
     this._unloan = this._unlit = undefined;
@@ -583,6 +746,14 @@ class GlassDock extends GlassElement<DockConfig> {
     this._unindicate?.();
     this._unpages?.();
     this._unindicate = this._unpages = undefined;
+  }
+
+  /** A header's choice tapped: the lit one remembered now, for the pop-up that may open in its place. */
+  private _handOff(loan: DockLoan) {
+    if (!this._config?.in_header) return;
+    const cur = loan.current();
+    const i = loan.items.findIndex((x) => x.id === cur);
+    if (i >= 0) handoff = { key: loan.items.map((x) => x.id).join("\n"), i, t: Date.now() };
   }
 
   private _tap(it: DockItem, ev: Event) {
@@ -613,6 +784,28 @@ class GlassDock extends GlassElement<DockConfig> {
     setTimeout(this._onNav, 50);
   }
 
+  private _statusKey = "";
+  private _statusEl?: ChildEl;
+  protected override forwardHass(hass: HomeAssistant) {
+    if (this._statusEl) this._statusEl.hass = hass;
+  }
+
+  /** the status capsule after the buttons: the dock's glass, or its own material */
+  private _status() {
+    const c = this._config;
+    if (!this._statusEl || !c || this._side()) return nothing;
+    const own = c.status_glass;
+    return html`<div class="stat ${own ? `mat mat-${own}` : `dock ${c.bare ? "bare" : ""}`}" style=${matTint(c.status_color)}>${this._statusEl}</div>`;
+  }
+
+  /** the highlight's material, an inner layer (the highlight itself is moved by hand: its own class and style stay) */
+  private _pillMat() {
+    const c = this._config;
+    if (!c?.pill_glass && !c?.pill_color) return nothing;
+    const m = c.pill_glass ?? "dark";
+    return html`<i class="pm mat mat-${m}" style=${matTint(c.pill_color)}></i>`;
+  }
+
   protected override render() {
     if (!this._config) return nothing;
     const c = this._config;
@@ -623,7 +816,8 @@ class GlassDock extends GlassElement<DockConfig> {
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
     // capsules: a new one from each button with break (inline: one panel)
     const caps: DockItem[][] = [];
-    c.items!.forEach((it, i) => (i && it.break && !c.inline ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
+    // compact (a phone's tab bar): one capsule, the breaks ignored
+    c.items!.forEach((it, i) => (i && it.break && !c.inline && !c.compact ? caps.push([it]) : (caps[caps.length - 1] ?? caps[caps.push([]) - 1]).push(it)));
     // lent to an open pop-up: its choices, names only, in one capsule
     // lent to a pop-up that wants no dock: its own buttons, unseen and untouchable while it is open – still
     // laid out, so the dashboard's room for it (and a fitted pop-up's bottom edge) stays where it is
@@ -634,10 +828,11 @@ class GlassDock extends GlassElement<DockConfig> {
       // many choices (a home's rooms): one row that scrolls sideways
       const many = loan.items.length > 5;
       return html`${c.fade && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}<nav class="dock lent ${c.bare ? "bare" : ""} ${many ? "scroll many" : ""}">
-          <div class="goo"><i class="pill"></i><i class="drop"></i></div>
+          <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
+          ${c.in_header && c.lead_icon ? html`<span class="lead" aria-hidden="true"><ha-icon .icon=${c.lead_icon}></ha-icon></span>` : nothing}
           ${loan.items.map(
             (it, i) =>
-              html`<button class="btn lab ${it.id === cur ? "on" : ""}" aria-pressed=${it.id === cur ? "true" : "false"} data-i=${i} @click=${() => (this._arm(), loan.pick(it.id))}>
+              html`<button class="btn lab ${it.id === cur ? "on" : ""}" aria-pressed=${it.id === cur ? "true" : "false"} data-i=${i} @click=${() => (this._arm(), this._handOff(loan), loan.pick(it.id))}>
                 <span class="name">${it.name}</span>
               </button>`,
           )}
@@ -693,13 +888,13 @@ class GlassDock extends GlassElement<DockConfig> {
           : nothing}
       </button>`;
     };
-    return html`${c.fade && !c.inline && !side && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
+    return html`${c.fade && !c.inline && !side && !this._top() && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
       (items) =>
         html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${c.scroll && !c.inline && !side ? "scroll" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}>
-          <div class="goo"><i class="pill"></i><i class="drop"></i></div>
+          <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
           ${items.map(btn)}
         </nav>`,
-    )}<svg class="defs" aria-hidden="true">
+    )}${this._status()}<svg class="defs" aria-hidden="true">
         <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
           <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
@@ -733,6 +928,137 @@ class GlassDock extends GlassElement<DockConfig> {
         position: static;
         transform: none;
         margin-top: auto;
+      }
+      /* in a pop-up's header (a phone): the header's row, as wide as it leaves beside the close button */
+      :host([in-header]) {
+        position: static;
+        transform: none;
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0;
+      }
+      :host([in-header]) nav.dock {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      :host([in-header]) nav.dock .btn {
+        flex: 1 1 0;
+        min-width: 0;
+        /* as tall as the header's bar (and its close button), its buttons as far in from each end */
+        height: calc(var(--h, 56px) - 10px);
+      }
+      /* a narrow phone: the names share what is left – less room round them, smaller, cut short last */
+      :host([in-header]) {
+        container-type: inline-size;
+      }
+      :host([in-header]) nav.dock .btn.lab {
+        padding: 0 6px;
+        overflow: hidden;
+        justify-content: center;
+        text-align: center;
+      }
+      :host([in-header]) nav.dock .btn.lab .name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @container (max-width: 240px) {
+        :host([in-header]) nav.dock .btn.lab {
+          padding: 0 3px;
+        }
+        :host([in-header]) nav.dock .btn.lab .name {
+          font-size: 12.5px;
+        }
+      }
+      /* the status capsule: as tall as the buttons' capsule, its card's one item in it; it stays put
+         while the buttons beside it scroll */
+      .stat {
+        flex: none;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 0 var(--glass-dock-status-padding, 12px);
+        border-radius: 999px;
+        color: var(--glass-dock-ink-dark, rgba(28, 28, 30, 0.85));
+        min-width: 0;
+      }
+      :host([dark]) .stat {
+        color: #fff;
+      }
+      .stat > * {
+        --g-text: currentColor;
+      }
+      /* a highlight of its own material: its inner layer paints it */
+      :host([pill-mat]) .goo .pill,
+      :host([pill-mat]) .goo .drop {
+        background: none;
+        box-shadow: none;
+      }
+      :host([pill-mat]:not([pill-light])) .btn.btn.on {
+        color: #fff;
+      }
+      .pm {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      :host([pill-light]) .btn.btn.on {
+        color: var(--glass-home-text, #1c1c1e);
+      }
+      :host([pill-light]) .btn.on ha-icon {
+        filter: none;
+      }
+      /* in a header: on the header's own glass (its bar's material, on this element) – the items in its ink */
+      :host([in-header]) {
+        border-radius: 999px;
+      }
+      :host([in-header]) .btn:not(.on) {
+        color: var(--glass-home-text, #1c1c1e);
+      }
+      :host([in-header]) .btn:not(.on) ha-icon {
+        filter: none;
+      }
+      :host([in-header][dark]) .btn:not(.on) {
+        color: #fff;
+      }
+      /* the pop-up's icon in the dock's glass: as wide as the buttons are tall, before them */
+      :host([in-header]) .lead {
+        flex: none;
+        width: calc(var(--h, 56px) - 10px);
+        height: calc(var(--h, 56px) - 10px);
+        display: grid;
+        place-items: center;
+        color: var(--glass-home-text, #1c1c1e);
+        --mdc-icon-size: 22px;
+      }
+      :host([dark][in-header]) .lead {
+        color: #fff;
+      }
+      /* top: the same row at the screen's top edge (below HA's header, if it shows) */
+      :host([top]) {
+        bottom: auto;
+        top: calc(var(--glass-dock-top, 8px) + var(--glass-view-t, 0px) + env(safe-area-inset-top, 0px));
+      }
+      :host([top]) nav.dock,
+      :host([top]) .stat {
+        transition:
+          opacity 0.25s ease,
+          transform 0.3s ease;
+      }
+      :host([away]) {
+        pointer-events: none;
+      }
+      :host([away]) nav.dock,
+      :host([away]) .stat,
+      :host([lent-hidden]) .stat {
+        opacity: 0;
+        transform: translateY(-24px);
+        pointer-events: none;
       }
       /* side: a column at the screen's left or right edge, centred on it */
       :host([side]) {
@@ -792,6 +1118,9 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       .dock.dividing .goo {
         filter: url(#dock-goo);
+      }
+      .dock.dividing .goo .pm {
+        visibility: hidden;
       }
       .pill,
       .drop {
@@ -928,6 +1257,9 @@ class GlassDock extends GlassElement<DockConfig> {
         left: var(--glass-view-l, 0px);
         right: var(--glass-view-r, 0px);
         transform: none;
+        /* its capsule's round ends clear of the screen's edges – as far in as a phone's tab bar */
+        padding: 0 var(--glass-dock-scroll-inset, 16px);
+        box-sizing: border-box;
       }
       .dock.scroll {
         overflow-x: auto;
@@ -939,12 +1271,22 @@ class GlassDock extends GlassElement<DockConfig> {
         /* the dot sits below the buttons; a scroller clips both ways */
         padding-bottom: 8px;
         margin-bottom: -8px;
+      }
+      /* its ends fade only while its buttons run past them */
+      .dock.scroll.over {
         -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
         mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
       }
       :host([scroll]) .dock {
         flex: 1;
         min-width: 0;
+      }
+      /* a scrolling dock holding a pop-up's few choices (its periods, cameras), or at a phone's top: a capsule
+         as wide as its buttons, in the middle – scrolling only when they don't fit */
+      :host([scroll][top]) .dock,
+      :host([scroll]) .dock.lent:not(.many) {
+        flex: 0 1 auto;
+        margin: 0 auto;
       }
       .dock.scroll::-webkit-scrollbar {
         display: none;
@@ -1048,7 +1390,9 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       /* at the side: the dashboard's accent under the open one, if it has one */
       :host([side]) .pill,
-      :host([side]) .drop {
+      :host([side]) .drop,
+      :host([accent]) .pill,
+      :host([accent]) .drop {
         background:
           linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
           var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
@@ -1134,6 +1478,102 @@ class GlassDock extends GlassElement<DockConfig> {
       .btn:active {
         transform: scale(0.92);
       }
+      /* live glass (a phone's, over the cards): the same clear liquid glass as the WebGL one – no milk,
+         the lens bends what lies under it, a lit rim and a soft shadow round it */
+      :host([live]) .dock:not(.bare) {
+        background: var(--glass-dock-surface-live, linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)));
+        --glass-liquid-blur: 2.5px;
+        --glass-liquid-saturate: 170%;
+        --glass-liquid-brightness: 1.04;
+        box-shadow:
+          inset 0 1px 0.5px rgba(255, 255, 255, 0.7),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+          inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
+          0 10px 28px rgba(0, 0, 0, 0.16),
+          0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      :host([live][dark]) .dock:not(.bare) {
+        background: var(--glass-dock-surface-live-night, linear-gradient(180deg, rgba(40, 42, 50, 0.34), rgba(24, 26, 32, 0.42)));
+        box-shadow:
+          inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+          inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+          0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      /* stretch: the screen's width less 16 px a side, the buttons sharing it (more than fit: they scroll) */
+      :host([stretch][stretch]) {
+        left: calc(var(--glass-view-l, 0px) + var(--glass-dock-inset, 16px));
+        right: calc(var(--glass-view-r, 0px) + var(--glass-dock-inset, 16px));
+        transform: none;
+        padding: 0;
+      }
+      :host([stretch][stretch]) nav.dock {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+      }
+      :host([stretch]) nav.dock .btn {
+        flex: 1 0 var(--dock-btn);
+      }
+      /* compact: the small variant – smaller buttons; with labels the name small under the icon */
+      /* a phone's docks (its tab bar, its rooms): never wider than the screen less 16 px a side – the two alike */
+      :host([compact]) nav.dock {
+        max-width: calc(100vw - var(--glass-view-l, 0px) - var(--glass-view-r, 0px) - 32px);
+        box-sizing: border-box;
+      }
+      :host([compact]) .dock {
+        --dock-btn: var(--glass-dock-compact-button, 44px);
+        gap: 2px;
+        padding: var(--glass-dock-compact-padding, 5px);
+      }
+      :host([compact]) .btn ha-icon {
+        --mdc-icon-size: 22px;
+      }
+      :host([compact]) .btn.lab {
+        padding: 0 14px 0 11px;
+        gap: 6px;
+      }
+      :host([compact]) .btn.lab .name {
+        font-size: 13.5px;
+      }
+      :host([stack]) .dock {
+        --dock-btn: var(--glass-dock-compact-button, 50px);
+      }
+      :host([stack]) .btn.lab {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        min-width: 56px;
+        padding: 0 8px;
+      }
+      /* more of them than the screen's width holds at 56 px (six on a small phone): narrower, all of them in view */
+      :host([stack]:not([scroll])) .btn.lab {
+        flex: 0 1 auto;
+        width: 56px;
+        min-width: 0;
+        padding: 0 3px;
+      }
+      :host([stack]:not([scroll])) .btn.lab .name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      :host([stack]) .btn.lab ha-icon {
+        --mdc-icon-size: 21px;
+      }
+      :host([stack]) .btn.lab .name {
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      /* the small tab bar: the open one on the dashboard's accent, as the side dock it stands in for */
+      :host([compact]:not([light]):not([dot])) .pill,
+      :host([compact]:not([light]):not([dot])) .drop {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
+          var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
+      }
       /* collapse: shrunk to the open button – smaller, its name and pages still there */
       :host([mini]) .btn:not(.keep) {
         display: none;
@@ -1174,6 +1614,9 @@ const MINI_H = 46;
 const INK_DARK = 0.6;
 
 /** A CSS rgb()/rgba() colour as its opaque rgb() and its alpha. */
+/** The last header dock's lit choice (cards/popup-header): the next pop-up's header springs from it. */
+let handoff: { key: string; i: number; t: number } | undefined;
+
 function opaque(css: string): { rgb: string; a: number } | undefined {
   const n = css.match(/[\d.]+/g)?.map(Number);
   if (!n || n.length < 3) return undefined;

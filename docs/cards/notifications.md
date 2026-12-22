@@ -52,7 +52,7 @@ cards:
         entity: sensor.glass_notifications
         place: list
         categories:                      # optional – the default is these three
-          - { id: security, name: Security, icon: mdi:shield-home-outline }
+          - { id: security, name: Security, icon: mdi:shield-home-outline, link: "#security" }   # link: a tap on its messages goes there (those without their own)
           - { id: devices, name: Devices, icon: mdi:devices }
           - { id: energy, name: Energy, icon: mdi:lightning-bolt-outline, color: "#e0a43a" }
 ```

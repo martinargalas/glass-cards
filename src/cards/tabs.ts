@@ -33,7 +33,7 @@ interface TabsConfig extends BaseCardConfig {
   group: string;
   default?: string;
   /** the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) */
-  tabs?: { id: string; name?: string; icon?: string }[];
+  tabs?: { id: string; name?: string; short_name?: string; icon?: string }[];
   tabs_glass?: Material;
   tabs_color?: string;
   tab_glass?: Material;
@@ -41,6 +41,8 @@ interface TabsConfig extends BaseCardConfig {
   /** segmented (default): one track, the picked tab in it; chips: a row of filter chips, the picked one in the accent;
    *  dropdown: one chip with the picked name – a tap opens the list */
   style?: "segmented" | "chips" | "dropdown";
+  /** in a row (a pop-up's header): as wide as the row leaves, shared with the other stretched ones */
+  stretch?: boolean;
 }
 
 const has = (v?: string) => !!v && v !== "none";
@@ -51,6 +53,7 @@ function part(m: Material | undefined, color: string | undefined, def: Material)
 }
 
 class GlassTabs extends GlassElement<TabsConfig> {
+  static override popupCapable = false;
   /** no tile of its own: with `glass` set, it gets one (liquid glass included) */
   static override wrapTile = true;
   static override properties = { ...GlassElement.properties, _cur: { state: true }, _offered: { state: true }, _open: { state: true } };
@@ -119,14 +122,30 @@ class GlassTabs extends GlassElement<TabsConfig> {
     super.updated(changed);
     const style = this._config?.style ?? "segmented";
     if (this.getAttribute("look") !== style) this.setAttribute("look", style);
+    this.toggleAttribute("stretch", !!this._config?.stretch);
     if (style === "chips") revealPicked(this.renderRoot);
     // the list in the top layer: over the header's glass, which clips what leaves it
     const menu = this.renderRoot.querySelector<HTMLElement & { showPopover?: () => void }>(".menu");
     if (menu?.showPopover && !menu.matches(":popover-open")) menu.showPopover();
+    // …all of it on the screen: under its button, its right edge on the button's, unless that runs it off the
+    // left (a drop-down at the start of a phone's header): then from 8 px in, as wide as the screen allows
+    if (menu && this._open) {
+      const vw = window.innerWidth;
+      menu.style.maxWidth = `${vw - 16}px`;
+      // (its layout width: the opening animation scales it)
+      const w = menu.offsetWidth;
+      const right = Math.min(this._open.right, vw - 8 - w);
+      if (Math.abs(right - this._open.right) > 0.5) {
+        menu.style.right = `${Math.max(8, right)}px`;
+        menu.style.transformOrigin = "top left";
+      }
+    }
   }
 
   protected override render() {
     const c = this._config;
+    // a narrow drop-down's word for a choice (All devices: Devices)
+    const short = (t?: { short_name?: string; short?: string }) => t?.short_name ?? t?.short;
     if (!c) return nothing;
     const tabs = c.tabs ?? this._offered ?? [];
     const v = this._cur ?? c.default ?? tabs[0]?.id;
@@ -142,7 +161,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
           aria-expanded=${open ? "true" : "false"}
           @click=${() => (haptic("selection"), this._toggle(!open))}
         >
-          <span>${picked?.name ?? ""}</span><ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
+          <span class="nm">${picked?.name ?? ""}</span>${short(picked) ? html`<span class="nm short">${short(picked)}</span>` : nothing}<ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
         </button>
         ${open
           ? html`<div class="menu" role="listbox" popover="manual" style="top:${open.top}px;right:${open.right}px">
@@ -200,14 +219,59 @@ class GlassTabs extends GlassElement<TabsConfig> {
         flex: none;
         margin-left: 8px;
       }
+      /* stretch: the row's room shared out (two drop-downs across a phone's header) */
+      :host([stretch]) {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      :host([stretch]) .drop {
+        width: 100%;
+        max-width: none;
+        justify-content: space-between;
+      }
+      /* stretched into a narrow share (two side by side on a phone, beside the header's icon and close): the
+         short name if it has one (All devices: Devices), a size smaller, closer to its ends – the chevron stays */
+      :host([stretch]) {
+        container-type: inline-size;
+      }
+      .drop .nm {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .drop .short {
+        display: none;
+      }
+      @container (max-width: 130px) {
+        :host([stretch]) .drop {
+          min-width: 0;
+          padding: 0 6px 0 12px;
+          font-size: 14px;
+        }
+        :host([stretch]) .drop .chev {
+          --mdc-icon-size: 18px;
+        }
+        :host([stretch]) .drop:has(.short) .nm:not(.short) {
+          display: none;
+        }
+        :host([stretch]) .drop .short {
+          display: block;
+        }
+      }
       /* the period bar's drop-down: dark liquid glass, like the thermostat's − / + */
       .drop {
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
         gap: 4px;
         height: var(--glass-period-btn, 40px);
-        max-width: 220px;
+        /* a short pick (All) still a drop-down's width: the word at the start, the chevron at the end */
+        min-width: var(--glass-tabs-drop-min, 120px);
+        max-width: var(--glass-tabs-drop-max, 220px);
+        /* (a phone's header: the bar's share – cards/popup-header) */
+        width: var(--glass-tabs-drop-width, auto);
+        box-sizing: border-box;
         padding: 0 8px 0 14px;
         border: 0;
         border-radius: 999px;
@@ -223,7 +287,8 @@ class GlassTabs extends GlassElement<TabsConfig> {
       }
       .drop:not(.mat) {
         color: var(--glass-home-side-text, #fff);
-        background: var(--glass-control-bg);
+        /* (a schedule's rooms in a pop-up's header: the accent, set there) */
+        background: var(--glass-tabs-drop-bg, var(--glass-control-bg));
         box-shadow: var(--glass-control-shadow);
         -webkit-backdrop-filter: var(--glass-control-backdrop, none);
         backdrop-filter: var(--glass-control-backdrop, none);
@@ -338,6 +403,17 @@ class GlassTabs extends GlassElement<TabsConfig> {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      /* a narrow track (a phone's sidebar: Speakers · Play together · Library): each tab as wide as its name
+         asks, the room left shared out – a long name whole rather than three equal shares cutting it */
+      :host([in-sidebar]:not([look="chips"]):not([look="dropdown"])) {
+        container-type: inline-size;
+      }
+      @container (max-width: 380px) {
+        .tabs .tab {
+          flex: 1 1 auto;
+          padding: 0 8px;
+        }
       }
       .tab ha-icon {
         flex: none;

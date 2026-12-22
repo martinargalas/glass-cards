@@ -1,3 +1,5 @@
+import { knownPopups } from "../core/layout";
+import { getSelected, onSelected, setDefault, setOptions, setSelected, type SelectOption } from "../core/select";
 import { tr } from "../i18n";
 import { act } from "../core/materials";
 import { css, html, nothing, render as litRender, type CSSResult, type TemplateResult } from "lit";
@@ -43,6 +45,7 @@ import { currentNotes, type Note } from "../core/notes";
  *     - { id: security, name: Security, icon: mdi:shield-home-outline }
  *     - { id: devices, name: Devices, icon: mdi:devices }
  *     - { id: energy, name: Energy, icon: mdi:lightning-bolt-outline, color: "#e0a43a" }
+ *                           #   link: "#security" – where a tap on its messages goes when they have no link of their own
  *   row_style: lines        # list: lines between the rows (default) | tiles – each a glass tile (row_glass, row_color)
  *   icon_glass: frosted     # list: the round icons' material (default: a tinted circle), icon_color
  *   alerts:
@@ -75,6 +78,8 @@ interface CategoryConfig {
   name?: string;
   icon?: string;
   color?: string;
+  /** a tap on its messages goes there (a pop-up's #hash, a view) – those with no link of their own */
+  link?: string;
 }
 
 interface NotificationsConfig extends BaseCardConfig {
@@ -96,6 +101,9 @@ interface NotificationsConfig extends BaseCardConfig {
   categories?: CategoryConfig[];
   /** list: the filters on top (default on) */
   filters?: boolean;
+  /** list: the filter is picked in this select group (a Tabs card with it – e.g. a drop-down in the pop-up's header)
+   *  – the card offers it its filters; `filters: false` then leaves the chips out */
+  filter_group?: string;
   /** list: the filters' material and colour */
   filter_glass?: Material;
   filter_color?: string;
@@ -229,6 +237,20 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     window.addEventListener("scroll", this._shut, { capture: true, passive: true });
     window.addEventListener("resize", this._float);
     if (this._config?.place === "list") void this._loadSeen();
+    this._watchGroup();
+  }
+  private _ungroup?: () => void;
+  private _groupOf?: string;
+  private _offer?: SelectOption[];
+  /** filter_group: the group's pick is this card's filter */
+  private _watchGroup() {
+    const g = this.isConnected ? this._config?.filter_group : undefined;
+    if (g === this._groupOf) return;
+    this._ungroup?.();
+    if (this._groupOf) setOptions(this._groupOf, undefined, this);
+    this._groupOf = g;
+    this._ungroup = g ? onSelected(g, () => this.requestUpdate()) : undefined;
+    if (g) setDefault(g, "all");
   }
 
   /** list: when this user looked last (HA's user data, else this browser) – and now they have. */
@@ -252,11 +274,17 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     this._float();
   };
 
+  private _rowsRo?: ResizeObserver;
+  private _rowsSeen?: HTMLElement;
+
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._watchGroup();
     clearInterval(this._tick);
     this._ro?.disconnect();
     this._ro = undefined;
+    this._rowsRo?.disconnect();
+    this._rowsRo = this._rowsSeen = undefined;
     document.removeEventListener("pointerdown", this._outside, true);
     window.removeEventListener("scroll", this._shut, { capture: true });
     window.removeEventListener("resize", this._float);
@@ -366,7 +394,18 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   };
 
   protected override updated(changed: Map<PropertyKey, unknown>) {
+    this._watchGroup();
+    if (this._groupOf && this._offer) setOptions(this._groupOf, this._offer, this);
     super.updated(changed);
+    // the list holds the scroll only while it scrolls itself: run its whole length (a phone's pop-up),
+    // the swipe goes on to the window around it
+    const rows = this.shadowRoot?.querySelector<HTMLElement>(".rows");
+    if (rows && rows !== this._rowsSeen) {
+      this._rowsRo?.disconnect();
+      this._rowsSeen = rows;
+      this._rowsRo = new ResizeObserver(() => rows.classList.toggle("scrolls", rows.scrollHeight > rows.clientHeight + 1));
+      this._rowsRo.observe(rows);
+    }
     if (this._floatTpl || this._floatHost) {
       const root = this._floatRoot();
       this._floatHost!.toggleAttribute("dark", this.hasAttribute("dark"));
@@ -424,12 +463,20 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
   }
 
   /** list: a tap on a message goes where its link says (another pop-up's #hash, a view). */
+  /** Where a message leads: its own link, else its category's – also when its own names a pop-up this dashboard doesn't have. */
+  private _linkOf(n: Note): string | undefined {
+    const cat = (this._config.categories ?? []).find((x) => x.id === n.category)?.link;
+    const missing = !!n.link?.startsWith("#") && knownPopups.size > 0 && !knownPopups.has(n.link);
+    return n.link && !(missing && cat) ? n.link : cat || undefined;
+  }
+
   private _go(n: Note) {
     // an important one tapped: seen – no longer counted on the dock (it stays in the list)
     if (n.important) this._ack(n);
-    if (!n.link) return;
+    const link = this._linkOf(n);
+    if (!link) return;
     haptic("selection");
-    runAction(this, this._hass, { tap_action: { action: "navigate", navigation_path: n.link } }, "tap");
+    runAction(this, this._hass, { tap_action: { action: "navigate", navigation_path: link } }, "tap");
   }
 
   /** An important message seen: the dock's number goes down (a card's own alert: snoozed like a dismissed one, but kept in view here). */
@@ -456,7 +503,8 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     const present = [...new Set(notes.map((n) => n.category).filter((x): x is string => !!x))].sort(
       (a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99),
     );
-    let filter = this._filter;
+    const g = c.filter_group;
+    let filter = g ? (getSelected(g) ?? "all") : this._filter;
     if (filter !== "all" && filter !== "unread" && !present.includes(filter)) filter = "all";
     const shown = notes.filter((n) => (filter === "all" ? true : filter === "unread" ? unread(n) : n.category === filter));
     // the filters: the bar's control glass, or a material of their own
@@ -466,6 +514,8 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
       ["unread", tr("Unread")],
       ...present.map((id): [string, string] => [id, tr(this._category(id)?.name ?? id)]),
     ];
+    // offered to the group's pickers (once laid out: see updated)
+    this._offer = g ? chips.map(([id, name]) => ({ id, name })) : undefined;
     const tintOf = (n: Note) => {
       const t = c.icon_tint ?? "category";
       if (t === "none") return undefined;
@@ -485,7 +535,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
                 style=${id === filter ? "" : chip.style}
                 role="tab"
                 aria-selected=${id === filter ? "true" : "false"}
-                @click=${() => (haptic("selection"), (this._filter = id))}
+                @click=${() => (haptic("selection"), g ? setSelected(g, id) : (this._filter = id))}
               >
                 ${name}
               </button>`,
@@ -497,7 +547,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
               const color = tintOf(n);
               const icon = n.icon || this._category(n.category)?.icon || ICON[n.level as Level] || ICON.info;
               return html`<div
-                class="row ${tile?.cls ?? ""} ${n.level} ${unread(n) ? "unread" : ""} ${n.important ? "important" : ""} ${n.link ? "link" : ""} ${this._leaving.includes(n.id) ? "gone" : ""}"
+                class="row ${tile?.cls ?? ""} ${n.level} ${unread(n) ? "unread" : ""} ${n.important ? "important" : ""} ${this._linkOf(n) ? "link" : ""} ${this._leaving.includes(n.id) ? "gone" : ""}"
                 style=${tile?.style ?? ""}
                 @click=${() => this._go(n)}
               >
@@ -1041,10 +1091,12 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        overscroll-behavior: contain;
         scrollbar-width: none;
         margin: 0 -18px;
         padding: 0 18px;
+      }
+      :host([list]) .rows.scrolls {
+        overscroll-behavior: contain;
       }
       :host([list]) .rows::-webkit-scrollbar {
         display: none;

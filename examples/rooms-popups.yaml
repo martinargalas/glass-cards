@@ -36,6 +36,9 @@ views:
                         icon: mdi:home-thermometer-outline
                         view_layout:
                           height: auto
+                        responsive:
+                          mobile:
+                            icon_place: apart
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -59,6 +62,12 @@ views:
                             image_scale: 0.95
                             view_layout:
                               span: 6
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-appliance
                             entity: climate.living_room_ac
                             kind: aircon
@@ -71,6 +80,12 @@ views:
                             view_layout:
                               span: 6
                             image: glass:demo/device-midea-elite-indoor.webp
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_6
                             temperature_entity: sensor.room_temperature_4
@@ -80,6 +95,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_5
                             temperature_entity: sensor.room_temperature_4
@@ -89,6 +110,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator
                             temperature_entity: sensor.room_temperature
@@ -98,6 +125,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_7
                             temperature_entity: sensor.room_temperature_3
@@ -107,6 +140,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_4
                             name: Kids' room
@@ -116,6 +155,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_3
                             temperature_entity: sensor.room_temperature_2
@@ -125,6 +170,12 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: climate.radiator_2
                             temperature_entity: sensor.radiator_current_temperature_2
@@ -134,11 +185,24 @@ views:
                             layout: room
                             view_layout:
                               span: 4
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                         columns: 20
                         scroll: false
                         row_heights:
                           - 1fr
                           - 1fr
+                        responsive:
+                          mobile:
+                            column_widths: 1 1
+                            row_heights: ""
+                            view_layout:
+                              grow: 0
+                              basis: auto
               - name: Schedule
                 hash: "#schedule"
                 cards:
@@ -154,6 +218,9 @@ views:
                         icon: mdi:home-thermometer-outline
                         view_layout:
                           height: auto
+                        responsive:
+                          mobile:
+                            icon_place: apart
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -169,8 +236,24 @@ views:
                           - type: custom:glass-schedule
                             view_layout:
                               span: 20
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 2
+                                  row_span: 1
+                                  height: 640px
+                                orientation: vertical
+                                visible_days: 5
+                                peek_day: 35
                         row_heights:
                           - 1fr
+                        responsive:
+                          mobile:
+                            column_widths: 1 1
+                            row_heights: ""
+                            view_layout:
+                              grow: 0
+                              basis: auto
                 auto_close: 0
               - name: Air
                 hash: "#air"
@@ -187,6 +270,9 @@ views:
                         icon: mdi:home-thermometer-outline
                         view_layout:
                           height: auto
+                        responsive:
+                          mobile:
+                            icon_place: apart
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -212,6 +298,12 @@ views:
                               row_span: 2
                             layout: radial
                             name: Outside air
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 2
+                                  row_span: 1
+                                  height: 260px
                           - type: custom:glass-graph
                             hours: 24
                             entities:
@@ -223,6 +315,12 @@ views:
                                 name: VOC
                             view_layout:
                               span: 12
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 2
+                                  row_span: 1
+                                  height: 220px
                           - type: custom:glass-appliance
                             entity: fan.bedroom_purifier
                             name: Bedroom purifier
@@ -255,6 +353,12 @@ views:
                             view_layout:
                               span: 6
                             value_scale: air
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-appliance
                             entity: fan.air_purifier
                             name: Living room purifier
@@ -287,31 +391,124 @@ views:
                             view_layout:
                               span: 6
                             value_scale: air
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-clock-weather
                             weather: weather.home
                             variant: tile
                             icon_style: realistic
                             view_layout:
-                              span: 8
+                              span: 5
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 2
+                                  row_span: 1
+                                  height: 116px
+                            sidebar_opens: tap
+                            sidebar:
+                              title: Weather
+                              own: false
+                              width: 420
+                              cards:
+                                - type: custom:glass-tabs
+                                  group: weather_side
+                                  default: forecast
+                                  tabs:
+                                    - id: forecast
+                                      name: Forecast
+                                      icon: mdi:weather-partly-cloudy
+                                    - id: radar
+                                      name: Radar
+                                      icon: mdi:radar
+                                - type: custom:glass-clock-weather
+                                  weather: weather.home
+                                  show_clock: false
+                                  show_date: false
+                                  show_condition: true
+                                  daily_forecast: 5
+                                  hourly_forecast: 5
+                                  details:
+                                    - humidity
+                                    - pressure
+                                    - wind
+                                    - apparent_temperature
+                                    - cloud_coverage
+                                    - precipitation
+                                    - sunrise
+                                    - sunset
+                                  details_columns: 2
+                                  dividers: true
+                                  tap_action:
+                                    action: none
+                                  temperature_entity: sensor.heat_pump_outside_temperature
+                                  visibility:
+                                    - condition: select
+                                      group: weather_side
+                                      id: forecast
+                                  icon_style: realistic
+                                  divider_style: fade
+                                - type: custom:glass-radar
+                                  zoom: 7
+                                  frames: 7
+                                  height: 560
+                                  style: rain
+                                  styles:
+                                    - rain
+                                    - clouds
+                                  forecast: 3
+                                  visibility:
+                                    - condition: select
+                                      group: weather_side
+                                      id: radar
                           - type: custom:glass-thermostat
                             entity: sensor.office_co2
                             layout: room
                             view_layout:
-                              span: 4
+                              span: 5
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: sensor.office_humidity
                             layout: room
                             view_layout:
-                              span: 4
+                              span: 5
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 1
+                                  row_span: 1
+                                  height: 210px
                           - type: custom:glass-thermostat
                             entity: sensor.office_voc
                             layout: room
                             view_layout:
-                              span: 4
+                              span: 5
+                            responsive:
+                              mobile:
+                                view_layout:
+                                  span: 2
+                                  row_span: 1
+                                  height: 210px
                         row_heights:
                           - minmax(220px, 220fr)
                           - minmax(234px, 234fr)
                           - minmax(150px, 150fr)
+                        responsive:
+                          mobile:
+                            column_widths: 1 1
+                            row_heights: ""
+                            view_layout:
+                              grow: 0
+                              basis: auto
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -335,6 +532,7 @@ views:
                     tabs:
                       - id: all
                         name: All devices
+                        short_name: Devices
                       - id: lights
                         name: Lights
                         icon: mdi:lightbulb-group-outline
@@ -350,9 +548,19 @@ views:
                       - id: other
                         name: Other
                         icon: mdi:devices
+                    responsive:
+                      mobile:
+                        style: dropdown
+                        stretch: true
                   - type: custom:glass-tabs
                     group: devices_room
                     style: dropdown
+                    responsive:
+                      mobile:
+                        stretch: true
+                responsive:
+                  mobile:
+                    icon_place: apart
               - type: custom:glass-panel
                 glass: none
                 padding: 0 6px
@@ -450,6 +658,12 @@ views:
                         label: Office
                         room: Office
                         tap_opens: panel
+                    responsive:
+                      mobile:
+                        layout: row
+                        scroll: true
+                        item_width: 150
+                        scroll_bleed: 19
                   - type: custom:glass-panel
                     glass: none
                     title: Blinds
@@ -506,6 +720,12 @@ views:
                           entity: cover.kids_room
                           show_title: false
                           layout: vertical
+                    responsive:
+                      mobile:
+                        layout: row
+                        scroll: true
+                        item_width: 150
+                        scroll_bleed: 19
                   - type: custom:glass-panel
                     glass: none
                     title: Cleaning
@@ -646,6 +866,12 @@ views:
                         progress_overlay: true
                         size: small
                         room: Garden
+                    responsive:
+                      mobile:
+                        layout: row
+                        scroll: true
+                        item_width: 150
+                        scroll_bleed: 19
                   - type: custom:glass-panel
                     glass: none
                     title: Appliances
@@ -1035,6 +1261,12 @@ views:
                         progress_overlay: true
                         size: small
                         room: Bathroom
+                    responsive:
+                      mobile:
+                        layout: row
+                        scroll: true
+                        item_width: 150
+                        scroll_bleed: 19
                   - type: custom:glass-panel
                     glass: none
                     title: Other
@@ -1232,10 +1464,20 @@ views:
                         icon: mdi:garage
                         size: small
                         room: Garage
+                    responsive:
+                      mobile:
+                        layout: row
+                        scroll: true
+                        item_width: 150
+                        scroll_bleed: 19
                 empty: No devices here
                 card_size:
                   height: auto
             bottom_menu: hidden
+            responsive:
+              mobile:
+                background_opacity: 0
+                card_radius: 30
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1249,6 +1491,13 @@ views:
               - type: custom:glass-popup-header
                 name: Alerts
                 icon: mdi:bell-outline
+                responsive:
+                  mobile:
+                    cards:
+                      - type: custom:glass-tabs
+                        group: alerts-filter
+                        style: dropdown
+                    icon_place: apart
               - type: custom:glass-panel
                 padding: 0
                 glass: none
@@ -1257,12 +1506,36 @@ views:
                     entity: sensor.glass_notifications
                     place: list
                     badge_style: dot
+                    filter_group: alerts-filter
+                    responsive:
+                      mobile:
+                        filters: false
+                    categories:
+                      - id: security
+                        name: Security
+                        icon: mdi:shield-home-outline
+                        link: "#security"
+                      - id: devices
+                        name: Devices
+                        icon: mdi:devices
+                        link: "#devices"
+                      - id: energy
+                        name: Energy
+                        icon: mdi:lightning-bolt-outline
+                        color: "#e0a43a"
+                        link: "#energy-overview"
                 height: 100%
+                responsive:
+                  mobile:
+                    height: auto
             header: false
             background_opacity: 0
             background_blur: 90
             fit: dashboard
             card_radius: concentric
+            responsive:
+              mobile:
+                card_radius: 30
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1286,74 +1559,90 @@ views:
                       - night
                     keypad_popup: "#alarm-keypad"
                     align: end
-              - type: custom:glass-camera
-                layout: side
-                list_glass: home
-                cameras:
-                  - camera: camera.front_door
-                    name: Entrance
-                    icon: mdi:door
-                    active:
-                      entity: input_boolean.switch_security_camera_1
-                      state: on
-                    items:
-                      - entity: switch.front_door_light
-                        name: Light
-                        icon: mdi:lightbulb-outline
-                        text: Off
-                        rules:
-                          - state: on
-                            text: On
-                            icon_color: accent
-                      - entity: select.front_door_nightvision
-                        name: Night vision
-                        icon: mdi:weather-night
-                        rules:
-                          - state_not: Off
-                            icon_color: accent
-                        dropdown: true
-                        option_names:
-                          Off: Off
-                          B&W Night Vision: Black and white
-                          Color Night Vision: Colour
-                    frigate_camera: frontdoor
-                  - camera: camera.garden
-                    name: Garden
-                    icon: mdi:tree-outline
-                    active:
-                      entity: input_boolean.switch_security_camera_2
-                      state: on
-                    items:
-                      - entity: switch.garden_light
-                        name: Light
-                        icon: mdi:lightbulb-outline
-                        text: Off
-                        rules:
-                          - state: on
-                            text: On
-                            icon_color: accent
-                      - entity: select.garden_nightvision
-                        name: Night vision
-                        icon: mdi:weather-night
-                        rules:
-                          - state_not: Off
-                            icon_color: accent
-                        dropdown: true
-                        option_names:
-                          Off: Off
-                          B&W Night Vision: Black and white
-                          Color Night Vision: Colour
-                    frigate_camera: garden
+                    responsive:
+                      mobile:
+                        align: stretch
+                responsive:
+                  mobile:
+                    icon_place: apart
+              - type: custom:glass-panel
                 height: 100%
-                player_glass: liquid-gl
-                badge_glass: liquid-gl
-                show_timeline: true
-                timeline_glass: home
-                controls_glass: home
-                alert_color: accent
-                event_color: accent
-                severity_position: bottom
-                show_today: false
+                glass: none
+                padding: 0
+                cards:
+                  - type: custom:glass-camera
+                    layout: side
+                    list_glass: home
+                    cameras:
+                      - camera: camera.front_door
+                        name: Entrance
+                        icon: mdi:door
+                        active:
+                          entity: input_boolean.switch_security_camera_1
+                          state: on
+                        items:
+                          - entity: switch.front_door_light
+                            name: Light
+                            icon: mdi:lightbulb-outline
+                            text: Off
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: accent
+                          - entity: select.front_door_nightvision
+                            name: Night vision
+                            icon: mdi:weather-night
+                            rules:
+                              - state_not: Off
+                                icon_color: accent
+                            dropdown: true
+                            option_names:
+                              Off: Off
+                              B&W Night Vision: Black and white
+                              Color Night Vision: Colour
+                        frigate_camera: frontdoor
+                      - camera: camera.garden
+                        name: Garden
+                        icon: mdi:tree-outline
+                        active:
+                          entity: input_boolean.switch_security_camera_2
+                          state: on
+                        items:
+                          - entity: switch.garden_light
+                            name: Light
+                            icon: mdi:lightbulb-outline
+                            text: Off
+                            rules:
+                              - state: on
+                                text: On
+                                icon_color: accent
+                          - entity: select.garden_nightvision
+                            name: Night vision
+                            icon: mdi:weather-night
+                            rules:
+                              - state_not: Off
+                                icon_color: accent
+                            dropdown: true
+                            option_names:
+                              Off: Off
+                              B&W Night Vision: Black and white
+                              Color Night Vision: Colour
+                        frigate_camera: garden
+                    height: 100%
+                    player_glass: liquid-gl
+                    badge_glass: liquid-gl
+                    show_timeline: true
+                    timeline_glass: home
+                    controls_glass: home
+                    alert_color: accent
+                    event_color: accent
+                    severity_position: bottom
+                    show_today: false
+                    responsive:
+                      mobile:
+                        layout: stacked
+                        glass: home
+                    glass: none
             header: false
             background_opacity: 60
             background_blur: 90
@@ -1387,6 +1676,10 @@ views:
                   state: on
             bottom_menu: buttons
             card_radius: concentric
+            responsive:
+              mobile:
+                background_opacity: 0
+                card_radius: 30
       - type: grid
         cards:
           - type: custom:glass-popup
@@ -1399,6 +1692,9 @@ views:
               - type: custom:glass-popup-header
                 name: Security
                 icon: mdi:cctv
+                responsive:
+                  mobile:
+                    icon_place: apart
               - type: custom:glass-camera
                 cameras:
                   - camera: camera.front_door
@@ -1423,6 +1719,9 @@ views:
               - type: custom:glass-popup-header
                 name: Security
                 icon: mdi:cctv
+                responsive:
+                  mobile:
+                    icon_place: apart
               - type: custom:glass-camera
                 cameras:
                   - camera: camera.garden
@@ -1486,10 +1785,16 @@ views:
                           - year
                         now_label: Now
                         parts:
-                          - now
                           - nav
                         accent: true
                         center: true
+                        label_now: true
+                        responsive:
+                          mobile:
+                            nav_ends: true
+                    responsive:
+                      mobile:
+                        icon_place: apart
                   - type: custom:glass-status-bar
                     layout: tiles
                     columns: 4
@@ -1694,6 +1999,9 @@ views:
                           precision: 2
                           text: Sold for {value} {unit}
                         scale: 0.3
+                    responsive:
+                      mobile:
+                        columns: 2
                   - type: custom:glass-panel
                     glass: none
                     layout: row
@@ -1755,6 +2063,12 @@ views:
                               grow: 1
                               shrink: 1
                               basis: 0px
+                        responsive:
+                          mobile:
+                            view_layout:
+                              grow: 0
+                              basis: auto
+                              height: 300px
                       - type: custom:glass-panel
                         layout: column
                         gap: 8
@@ -1824,6 +2138,19 @@ views:
                                 tap_action:
                                   action: none
                             inline: true
+                        responsive:
+                          mobile:
+                            view_layout:
+                              grow: 0
+                              shrink: 0
+                              basis: auto
+                    responsive:
+                      mobile:
+                        layout: column
+                        view_layout:
+                          grow: 0
+                          shrink: 0
+                          basis: auto
                   - type: custom:glass-panel
                     layout: column
                     gap: 6
@@ -1926,6 +2253,9 @@ views:
                               scale: 0.3
                               unit: USD
                               precision: 2
+                responsive:
+                  mobile:
+                    height: auto
             dock:
               group: energy-overview
               periods:
@@ -2135,6 +2465,7 @@ views:
                     tabs:
                       - id: all
                         name: All devices
+                        short_name: Devices
                       - id: lights
                         name: Lights
                         icon: mdi:lightbulb-group-outline
@@ -3052,6 +3383,20 @@ views:
                   - type: custom:glass-notifications
                     entity: sensor.glass_notifications
                     place: list
+                    categories:
+                      - id: security
+                        name: Security
+                        icon: mdi:shield-home-outline
+                        link: "#security"
+                      - id: devices
+                        name: Devices
+                        icon: mdi:devices
+                        link: "#devices"
+                      - id: energy
+                        name: Energy
+                        icon: mdi:lightning-bolt-outline
+                        color: "#e0a43a"
+                        link: "#energy-overview"
       - type: grid
         cards:
           - type: custom:glass-popup

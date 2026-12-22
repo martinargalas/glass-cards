@@ -274,6 +274,13 @@ class GlassBlind extends GlassElement<BlindConfig> {
       const col = vb.closest(".toned") ? "#fff" : fill ? getComputedStyle(fill).getPropertyValue("--fill").trim() : "";
       const dark = want === "dark" ? true : want === "light" ? false : !!fill && !!col && darkInk(fill, col);
       vb.style.setProperty("--vink", dark ? "#1c1c1e" : "#fff");
+      // a saved place high up: its icon would run into the number at the top – it hangs under its line instead
+      const num = vb.querySelector<HTMLElement>(".vnum");
+      const foot = num ? num.offsetTop + num.offsetHeight : 0;
+      vb.querySelectorAll<HTMLElement>(".vdet").forEach((el) => {
+        const line = vb.clientHeight * (1 - (parseFloat(el.style.getPropertyValue("--at")) || 0) / 100);
+        el.classList.toggle("low", line - ((el.querySelector("ha-icon") as HTMLElement | null)?.offsetHeight ?? 0) - 4 < foot);
+      });
       vb.querySelectorAll<HTMLElement>(".vnum, .vbtn, .vdet").forEach((el) => el.classList.toggle("on-fill", covered(el)));
     }
   }
@@ -1641,6 +1648,13 @@ class GlassBlind extends GlassElement<BlindConfig> {
       }
       .vdet ha-icon {
         display: flex;
+      }
+      .vdet.low {
+        flex-direction: column-reverse;
+        bottom: auto;
+        top: calc((100 - var(--at)) * 1%);
+        margin: -9px 0 0;
+        padding: 8px 0 0;
       }
       /* a hairline across the bar, fading out to both sides – a thin, wide ellipse */
       .vhandle {

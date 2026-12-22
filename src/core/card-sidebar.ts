@@ -162,7 +162,7 @@ export function sidebarWindow(c: Record<string, unknown> | undefined, prefix = "
     position: (["top", "center", "bottom"] as const).find((x) => x === v("position")),
     inset: len(v("inset")),
     radius: len(v("radius")),
-    phoneMode: (["side", "full"] as const).find((x) => x === v("phone")),
+    phoneMode: (["side", "full", "bottom"] as const).find((x) => x === v("phone")),
     scrim: (["blur", "none"] as const).find((x) => x === v("scrim")),
     closeOutside: v("close_outside") === false ? false : undefined,
     push: v("push") === true || undefined,

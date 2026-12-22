@@ -62,6 +62,9 @@ import {
  *   tabs_glass: liquid-gl      # the tabs (core/materials) – in a pop-up with a header they go there, with the buttons
  *   controls_in_header: false  # keep the tabs and buttons over the week, even under a pop-up header
  *   bars_glass: liquid-gl      # the blocks: glass over a glow of the accent (another material: its look, the glow on it)
+ *   orientation: vertical      # the days across, the hours down (a phone's screen); default horizontal
+ *   visible_days: 5            # vertical: this many days in view, a little of the next one too – the rest scrolled to
+ *   peek_day: 35               # how much of that next day shows, % of a day (0–90)
  */
 interface ScheduleConfig extends BaseCardConfig {
   title?: string;
@@ -71,6 +74,12 @@ interface ScheduleConfig extends BaseCardConfig {
   /** in a glass pop-up with a header: its tabs, undo, settings and + go up into the header (default) – false keeps them over the week */
   controls_in_header?: boolean;
   bars_glass?: Material;
+  /** horizontal (default): a row a day, the hours across; vertical: a column a day, the hours down – for a phone */
+  orientation?: "horizontal" | "vertical";
+  /** vertical: the days in view (1–7, default all 7); fewer: a little of the next one shows, the rest scroll sideways */
+  visible_days?: number;
+  /** how much of the next day shows beside them, in % of a day (0–90, default 35) */
+  peek_day?: number;
   tabs_color?: string;
   /** a block's edges spring to the half hour and melt into a neighbour of the same mode (default on) */
   animate_drag?: boolean;
@@ -126,6 +135,8 @@ function fillCss(modes: ScheduleMode[], s: Slot): string {
 
 /** The air between the days (px) – the blocks' glow reaches half of it. */
 const ROW_GAP = 10;
+/** vertical: the air between the days' columns */
+const VCOL_GAP = 6;
 
 const fmtT = (t: number, lang: string) => `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(t)}°`;
 
@@ -163,6 +174,8 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     kind: "tap" | "l" | "r" | "m" | "none";
     day: number;
     x0: number;
+    /** where it went down along the hours (x, or y when vertical) */
+    a0?: number;
     y0: number;
     slot: number;
     day0: Slot[];
@@ -268,6 +281,9 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._hoursRo?.disconnect();
+    this._hoursRo = undefined;
+    this._hoursEl = undefined;
     if (this._raf) cancelAnimationFrame(this._raf);
     this._raf = 0;
     this._live = undefined;
@@ -299,6 +315,9 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
       tabs.style.setProperty("--kw", `${on.offsetWidth}px`);
     }
     this._placeBar();
+    this._todayInView();
+    this._watchHours();
+    this._measureSlots();
     // the tabs and buttons in the pop-up's header (when it has one, unless kept on the card)
     const up = !!this._config && this._config.controls_in_header !== false;
     if (!up) returnHeader(this);
@@ -323,7 +342,9 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const bh = bar.offsetHeight;
     const left = Math.min(f.width - bw - 12, Math.max(12, r.left - f.left + r.width / 2 - bw / 2));
     const below = r.bottom - f.top + 8;
-    const top = below + bh > f.height - 8 ? r.top - f.top - bh - 8 : below;
+    const above = r.top - f.top - bh - 8;
+    // a tall block (vertical): beside neither end – over its middle, kept in the card
+    const top = below + bh <= f.height - 8 ? below : above >= 8 ? above : Math.max(8, Math.min(f.height - bh - 8, r.top - f.top + r.height / 2 - bh / 2));
     bar.style.left = `${left}px`;
     bar.style.top = `${top}px`;
   }
@@ -361,7 +382,15 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
       const [r1, g1, b1] = h < 1 ? [q, x, 0] : h < 2 ? [x, q, 0] : h < 3 ? [0, q, x] : h < 4 ? [0, x, q] : h < 5 ? [x, 0, q] : [q, 0, x];
       return [r1, g1, b1].map((v) => Math.round((v + m) * 255));
     };
+    const days = this._scrolls ? frame.querySelector<HTMLElement>(".days")?.getBoundingClientRect() : undefined;
     const glows = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {
+      // scrolled days: the glow only where they show (never under the hours beside them)
+      g.save();
+      if (days) {
+        g.beginPath();
+        g.rect((days.left - box.left) * k, 0, days.width * k, box.height * k);
+        g.clip();
+      }
       runs.forEach((el, i) => {
         const r = rects[i];
         const raw = (resolveColor(el, el.dataset.glow!) ?? "").match(/[\d.]+/g)?.slice(0, 3).map(Number);
@@ -369,30 +398,35 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
         const rgb = (night ? neon(raw) : raw).join(",");
         const a = Math.min(1, (Number(el.dataset.a) || 1) * (night ? 1.25 : 1));
         const c = `rgba(${rgb}, ${a})`;
-        const x = (r.left - box.left) * k;
+        const x0 = (r.left - box.left) * k;
+        const y0 = (r.top - box.top) * k;
         const w = r.width * k;
         const h = r.height * k;
-        // up and down only to the middle of the air between the days: never into the next day's blocks
-        const bleed = (ROW_GAP / 2) * k;
-        const y = (r.top - box.top) * k - bleed;
-        const cx = x + w / 2;
-        const cy = y + bleed + h / 2;
-        const ry = h / 2 + bleed;
-        const rx = Math.max(w / 2 + h * 0.2, ry);
+        // across only to the middle of the air between the days: never into the next day's blocks
+        // (vertical: the days side by side, so the glow spreads sideways)
+        const v = this._vert;
+        const bleed = ((v ? VCOL_GAP : ROW_GAP) / 2) * k;
+        const cx = x0 + w / 2;
+        const cy = y0 + h / 2;
+        const ry = v ? Math.max(h / 2 + w * 0.2, w / 2 + bleed) : h / 2 + bleed;
+        const rx = v ? w / 2 + bleed : Math.max(w / 2 + h * 0.2, ry);
         g.save();
         g.beginPath();
-        g.rect(x, y, w, h + bleed * 2);
+        if (v) g.rect(x0 - bleed, y0, w + bleed * 2, h);
+        else g.rect(x0, y0 - bleed, w, h + bleed * 2);
         g.clip();
         g.translate(cx, cy);
-        g.scale(rx / ry, 1);
-        const grad = g.createRadialGradient(0, 0, 0, 0, 0, ry);
+        const rr = Math.min(rx, ry);
+        g.scale(rx / rr, ry / rr);
+        const grad = g.createRadialGradient(0, 0, 0, 0, 0, rr);
         grad.addColorStop(0, c);
         grad.addColorStop(0.7, c);
         grad.addColorStop(1, `rgba(${rgb}, ${a * 0.45})`);
         g.fillStyle = grad;
-        g.fillRect(-ry * 2, -ry * 2, ry * 4, ry * 4);
+        g.fillRect(-rr * 2, -rr * 2, rr * 4, rr * 4);
         g.restore();
       });
+      g.restore();
     };
     if (this._under.paint(frame, [col], [], runs.length ? glows : undefined) && !live) this._glass.refresh();
   }
@@ -428,14 +462,98 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     }
     const now = frame.querySelector<HTMLElement>(".now");
     if (now) {
-      const x = now.getBoundingClientRect().left + (parseFloat(now.style.getPropertyValue("--x")) / 100) * now.getBoundingClientRect().width;
+      const nb = now.getBoundingClientRect();
+      const v = this._vert;
+      const x = (v ? nb.top : nb.left) + (parseFloat(now.style.getPropertyValue("--x")) / 100) * (v ? nb.height : nb.width);
       const run = [...(now.parentElement?.querySelectorAll<HTMLElement>(".run") ?? [])].find((r) => {
         const b = r.getBoundingClientRect();
-        return x >= b.left && x < b.right;
+        return v ? x >= b.top && x < b.bottom : x >= b.left && x < b.right;
       });
       const k = (run && under.get(run)) ?? ink(bg);
       if (now.dataset.ink !== k) now.dataset.ink = k;
     }
+  }
+
+  /** vertical: the days in view – fewer than 7 show a little of the next one too, the rest scroll */
+  private get _visDays() {
+    const n = Math.round(Number(this._config?.visible_days) || 7);
+    const k = Math.min(7, Math.max(1, n));
+    const peek = Math.min(90, Math.max(0, Number(this._config?.peek_day ?? 35) || 0)) / 100;
+    return k >= 7 ? 7 : k + peek;
+  }
+  private get _scrolls() {
+    return this._vert && this._visDays < 7;
+  }
+  /** the days scrolled: the glow under the blocks (and the glass over it) follows */
+  private _onDaysScroll = () => {
+    this._placeBar();
+    this._paintUnder();
+  };
+  /** once a schedule is shown: today in view (a Saturday scrolled to) */
+  private _shownDay?: string;
+  private _todayInView() {
+    if (!this._scrolls) return;
+    const box = this.shadowRoot?.querySelector<HTMLElement>(".days");
+    const key = this._item?.id;
+    if (!box || !key || this._shownDay === key) return;
+    this._shownDay = key;
+    const today = (new Date().getDay() + 6) % 7;
+    const col = box.querySelectorAll<HTMLElement>(".track")[today];
+    if (col && col.offsetLeft + col.offsetWidth > box.clientWidth) box.scrollLeft = col.offsetLeft + col.offsetWidth - box.clientWidth;
+  }
+
+  /** vertical: every hour named when they fit (13 px an hour), else every 2nd, 3rd, 4th, 6th */
+  private _hourStep = 1;
+  private _hoursRo?: ResizeObserver;
+  private _hoursEl?: HTMLElement;
+  private _watchHours() {
+    const el = (this._vert ? this.shadowRoot?.querySelector<HTMLElement>(".week.vert .hours") : undefined) ?? undefined;
+    if (el === this._hoursEl) return;
+    this._hoursRo?.disconnect();
+    this._hoursRo = undefined;
+    this._hoursEl = el;
+    if (!el) return;
+    this._hoursRo = new ResizeObserver(() => {
+      const per = el.getBoundingClientRect().height / 24;
+      const step = [1, 2, 3, 4, 6, 12].find((k) => k * per >= 13) ?? 12;
+      if (step !== this._hourStep) {
+        this._hourStep = step;
+        this.requestUpdate();
+      }
+    });
+    this._hoursRo.observe(el);
+  }
+
+  /** a block's size along the hours per half hour, and across (px, from the last layout) */
+  private _slotPx = 0;
+  private _thickPx = 0;
+  /** a neck's melt beside a block `span` half hours long: 19 px – a short block melts into both neighbours
+   *  the same, a half hour one squeezed between them like a neck of its own */
+  private _neckK(_span: number) {
+    return 19;
+  }
+  private _measureSlots() {
+    const tr = this.shadowRoot?.querySelector<HTMLElement>(".track");
+    if (!tr) return;
+    const r = tr.getBoundingClientRect();
+    const slot = (this._vert ? r.height : r.width) / SLOTS;
+    const thick = this._vert ? r.width : r.height;
+    if (Math.abs(slot - this._slotPx) > 0.3 || Math.abs(thick - this._thickPx) > 0.5) {
+      this._slotPx = slot;
+      this._thickPx = thick;
+      // the necks' melt changes with it: their glass drawn anew
+      this._painted = "";
+      this.requestUpdate();
+    }
+  }
+
+  /** the days across, the hours down */
+  private get _vert() {
+    return this._config?.orientation === "vertical";
+  }
+  /** a pointer's place along the hours */
+  private _along(e: PointerEvent) {
+    return this._vert ? e.clientY : e.clientX;
   }
 
   private get _admin() {
@@ -453,19 +571,23 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const rows = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".track") ?? [])];
     if (!rows.length) return undefined;
     const r0 = rows[0].getBoundingClientRect();
-    const w = r0.width / SLOTS;
+    const v = this._vert;
+    const w = (v ? r0.height : r0.width) / SLOTS;
     let day = this._drag?.day ?? -1;
     let best = Infinity;
+    // the day: the row (vertical: the column) nearest across the hours
+    const c = v ? e.clientX : e.clientY;
     rows.forEach((row, i) => {
       const r = row.getBoundingClientRect();
-      const d = e.clientY < r.top ? r.top - e.clientY : e.clientY > r.bottom ? e.clientY - r.bottom : 0;
-      if (d < best && d <= 14) {
+      const [a, b] = v ? [r.left, r.right] : [r.top, r.bottom];
+      const d = c < a ? a - c : c > b ? c - b : 0;
+      if (d < best && d <= (v ? 4 : 14)) {
         best = d;
         day = i;
       }
     });
     if (day < 0) return undefined;
-    return { day, x: (e.clientX - r0.left) / w, w, h: r0.height };
+    return { day, x: (this._along(e) - (v ? r0.top : r0.left)) / w, w, h: v ? r0.width : r0.height };
   }
 
   /** The run of the same mode around a slot. */
@@ -508,7 +630,7 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const day0 = [...this._weeks[it.id][p.day]];
     const b = this._blk;
-    const base = { day: p.day, x0: e.clientX, y0: e.clientY, slot, day0, f0: 0, t0: 0, s: day0[slot] };
+    const base = { day: p.day, x0: e.clientX, y0: e.clientY, a0: this._along(e), slot, day0, f0: 0, t0: 0, s: day0[slot] };
     if (b && b.day === p.day) {
       // the picked block: its rounded ends (their grips in the middle of the round, a finger's
       // width around them, a little past the end too) resize it, its middle moves it
@@ -549,7 +671,7 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     }
     if (!p) return;
     if (d.kind === "l" || d.kind === "r" || d.kind === "m") {
-      this._reshape(d, p.x, (e.clientX - d.x0) / p.w);
+      this._reshape(d, p.x, (this._along(e) - (d.a0 ?? d.x0)) / p.w);
       // the edges spring to the half hours they snapped to
       const L = this._live;
       const b = this._blk;
@@ -604,21 +726,25 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const track = L && b ? this.shadowRoot?.querySelectorAll<HTMLElement>(".track")[L.day] : undefined;
     const sel = track?.querySelector<HTMLElement>(".run.sel");
     if (L && b && track && sel) {
-      const w = track.getBoundingClientRect().width / SLOTS;
+      const v = this._vert;
+      const w = (v ? track.getBoundingClientRect().height : track.getBoundingClientRect().width) / SLOTS;
       const l = b.from * w;
       const r = b.to * w;
-      sel.style.marginLeft = `${L.cl - l}px`;
-      sel.style.marginRight = `${r - L.cr}px`;
+      // vertical: its top and bottom (its 2 px of air kept)
+      const [mL, mR] = v ? ["margin-top", "margin-bottom"] : ["margin-left", "margin-right"];
+      sel.style.setProperty(mL, `${L.cl - l}px`);
+      sel.style.setProperty(mR, `${r - L.cr}px`);
       set.add(sel);
       // the neck at a moving edge: the two glasses pulled apart by its speed, the neck between
       // them longer and thinner – back as it stops
       // reached a block of its own mode (the one between squeezed out): the two melt into one –
       // their ends run on past the seam, the round gone, one glass
-      const R = sel.getBoundingClientRect().height / 2;
+      const R = (v ? sel.getBoundingClientRect().width : sel.getBoundingClientRect().height) / 2;
       const neck = (a: HTMLElement, sideA: "left" | "right", bEl: HTMLElement, sideB: "left" | "right", v: number, f: number) => {
         const e = Math.min(14, Math.abs(v) * 1.4) * (1 - f);
         const inset = `${(3 + e / 2) * (1 - f) - R * f}`;
-        const k = `${19 + e * 1.15}`;
+        const base = parseFloat(getComputedStyle(a).getPropertyValue(sideA === "left" ? "--neck-kl" : "--neck-kr")) || 19;
+        const k = `${base + e * 1.15}`;
         a.style.setProperty(`--glass-liquid-shape-${sideA}`, inset);
         bEl.style.setProperty(`--glass-liquid-shape-${sideB}`, inset);
         // each neck its own melt: the end not dragged keeps its own
@@ -628,21 +754,21 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
       L.gl = L.gr = 0;
       const prev = sel.previousElementSibling as HTMLElement | null;
       if (prev?.classList.contains("run") && Number(sel.style.getPropertyValue("--neck-l")) > 0) {
-        prev.style.marginRight = `${l - L.cl}px`;
+        prev.style.setProperty(mR, `${l - L.cl}px`);
         L.gl = prev.dataset.s === sel.dataset.s ? 1 : 0;
         neck(sel, "left", prev, "right", L.vl, L.fl);
         set.add(prev);
       }
       const next = sel.nextElementSibling as HTMLElement | null;
       if (next?.classList.contains("run") && Number(sel.style.getPropertyValue("--neck-r")) > 0) {
-        next.style.marginLeft = `${L.cr - r}px`;
+        next.style.setProperty(mL, `${L.cr - r}px`);
         L.gr = next.dataset.s === sel.dataset.s ? 1 : 0;
         neck(sel, "right", next, "left", L.vr, L.fr);
         set.add(next);
       }
       // the glass beside each neighbour drawn from its width as it is now (each draws the other's
       // half of their neck from it): the moved ones and theirs beside them
-      const W = (e: Element) => Math.max(1, e.getBoundingClientRect().width);
+      const W = (e: Element) => Math.max(1, v ? e.getBoundingClientRect().height : e.getBoundingClientRect().width);
       const joined = (e: HTMLElement | null, v: "l" | "r") => (e && Number(e.style.getPropertyValue(`--neck-${v}`)) > 0 ? e : null);
       for (const el of [...set]) {
         const p = joined(el, "l") && (el.previousElementSibling as HTMLElement | null);
@@ -659,13 +785,14 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     }
     for (const el of this._liveEls) {
       if (set.has(el)) continue;
-      for (const k of ["margin-left", "margin-right", "--glass-liquid-shape-left", "--glass-liquid-shape-right", "--glass-liquid-neck-k", "--glass-liquid-neck-k-right", "--glass-liquid-neck-left", "--glass-liquid-neck-right"]) el.style.removeProperty(k);
+      for (const k of ["margin-left", "margin-right", "margin-top", "margin-bottom", "--glass-liquid-shape-left", "--glass-liquid-shape-right", "--glass-liquid-neck-k", "--glass-liquid-neck-k-right", "--glass-liquid-neck-left", "--glass-liquid-neck-right"]) el.style.removeProperty(k);
     }
     // the time axis rides with the drawn edges
     if (L) {
       const ax = this.shadowRoot?.querySelector<HTMLElement>(".axis");
-      ax?.querySelector<HTMLElement>(".ax.l")?.style.setProperty("left", `${L.cl}px`);
-      ax?.querySelector<HTMLElement>(".ax.r")?.style.setProperty("left", `${L.cr}px`);
+      const side = this._vert ? "top" : "left";
+      ax?.querySelector<HTMLElement>(".ax.l")?.style.setProperty(side, `${L.cl}px`);
+      ax?.querySelector<HTMLElement>(".ax.r")?.style.setProperty(side, `${L.cr}px`);
     }
     const gone = [...this._liveEls].filter((el) => !set.has(el));
     this._liveEls = set;
@@ -733,7 +860,7 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const nb = this._blk;
     const track = L ? this.shadowRoot?.querySelectorAll<HTMLElement>(".track")[L.day] : undefined;
     if (L && nb && track && d.kind !== "tap") {
-      const w = track.getBoundingClientRect().width / SLOTS;
+      const w = (this._vert ? track.getBoundingClientRect().height : track.getBoundingClientRect().width) / SLOTS;
       L.on = false;
       // merged into one: nothing left to melt
       L.fl = L.fr = L.gl = L.gr = 0;
@@ -968,6 +1095,42 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
       return out;
     };
     const ctl = this._lentTo ? [] : this._controls();
+    // the days' columns (vertical: in a box of their own, scrolled sideways when not all in view)
+    const dayCols = () => html`
+              ${DAYS.map(
+                (_, d) => html`<span class="day ${d === today ? "today" : ""}" style=${this._vert ? `grid-column:${d + 1}` : `grid-row:${d + 2}`}>${dayName(d)}</span>
+                  <div class="track" style=${this._vert ? `grid-column:${d + 1}` : `grid-row:${d + 2}`}>
+                    ${runs(d).map((r, i, all) => {
+                      const l = label(r.s);
+                      // glass touching glass: a neck to the block right before / after it
+                      // (its width to this one's: the neck's other half drawn from the same shapes)
+                      const span = r.to - r.from;
+                      const nl = i > 0 && all[i - 1].to === r.from ? +((all[i - 1].to - all[i - 1].from) / span).toFixed(3) : 0;
+                      const nr = i < all.length - 1 && all[i + 1].from === r.to ? +((all[i + 1].to - all[i + 1].from) / span).toFixed(3) : 0;
+                      // each neck's melt: the shorter of its two blocks decides
+                      const kl = nl ? this._neckK(Math.min(span, all[i - 1].to - all[i - 1].from)) : 19;
+                      const kr = nr ? this._neckK(Math.min(span, all[i + 1].to - all[i + 1].from)) : 19;
+                      const b = this._blk;
+                      const sel = !!b && b.day === d && r.from <= b.from && b.from < r.to;
+                      return html`<span class="run ${barM.cls} ${sel ? "sel" : ""}" data-s=${r.s} data-glow=${glowOf(modes, r.s)?.c ?? nothing} data-a=${glowOf(modes, r.s)?.a ?? nothing} style="${this._vert ? "grid-row" : "grid-column"}:${r.from + 1} / ${r.to + 1};--heat:${fillCss(modes, r.s)};--neck-l:${nl};--neck-r:${nr};--neck-kl:${kl};--neck-kr:${kr};${barM.style}">
+                        ${span >= (this._vert ? 6 : 5) && l.name ? html`<b>${l.name}</b>` : nothing}${span >= (this._vert ? 3 : 2) || !l.name ? html`<em>${l.t}</em>` : nothing}
+                        ${sel ? html`<i class="hd l ${this._drag?.kind === "l" ? "on" : ""}"></i><i class="hd r ${this._drag?.kind === "r" ? "on" : ""}"></i>` : nothing}
+                      </span>`;
+                    })}
+                    ${d === today ? html`<i class="now" style="--x:${(nowH / 24) * 100}%"></i>` : nothing}
+                  </div>`,
+              )}
+              ${dragging && this._blk
+                ? // the dragged edge's time: an axis from the hours down to its day, the time at the top
+                  html`<div class="axis" style=${this._vert ? "" : `grid-row:1 / ${this._blk.day + 3}`}>
+                    ${(["l", "r"] as const)
+                      .filter((k) => this._drag?.kind === k || this._drag?.kind === "m")
+                      .map((k) => {
+                        const at = k === "l" ? this._blk!.from : this._blk!.to;
+                        return html`<i class="ax ${k}" style="${this._vert ? "top" : "left"}:${(at / SLOTS) * 100}%"><b>${at === SLOTS ? "24:00" : slotTime(at)}</b></i>`;
+                      })}
+                  </div>`
+                : nothing}`;
     return html`<div class="frame surface">
       ${this._under.canvas}
       <div class="head">
@@ -995,46 +1158,20 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
           : nothing}
       </div>
       ${week
-          ? html`<div class="week ${dragging ? "dragging" : ""}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._up} ?data-edit=${admin}>
+          ? html`<div class="week ${this._vert ? "vert" : ""} ${dragging ? "dragging" : ""}" @pointerdown=${this._down} @pointermove=${this._move} @pointerup=${this._up} @pointercancel=${this._up} ?data-edit=${admin}>
               <div class="hours">
                 ${Array.from({ length: 24 }, (_, h) => {
                   // while a block's end is dragged: the hours it reaches lit
                   const b = this._blk;
                   const lit = !!b && dragging && (Math.floor(b.from / 2) === h || Math.floor((b.to - 1) / 2) === h);
+                  // vertical: every other hour named (the rows are short), at the top of its hour
+                  if (this._vert) return html`<span class="hl ${lit ? "lit" : ""}" style="grid-row:${h * 2 + 1} / span 2">${h % this._hourStep === 0 || lit ? h : ""}</span>`;
                   return html`<span class="hl ${lit ? "lit" : ""}" style="grid-column:${h * 2 + 1} / span 2">${h}</span>`;
                 })}
               </div>
-              ${DAYS.map(
-                (_, d) => html`<span class="day ${d === today ? "today" : ""}" style="grid-row:${d + 2}">${dayName(d)}</span>
-                  <div class="track" style="grid-row:${d + 2}">
-                    ${runs(d).map((r, i, all) => {
-                      const l = label(r.s);
-                      // glass touching glass: a neck to the block right before / after it
-                      // (its width to this one's: the neck's other half drawn from the same shapes)
-                      const span = r.to - r.from;
-                      const nl = i > 0 && all[i - 1].to === r.from ? +((all[i - 1].to - all[i - 1].from) / span).toFixed(3) : 0;
-                      const nr = i < all.length - 1 && all[i + 1].from === r.to ? +((all[i + 1].to - all[i + 1].from) / span).toFixed(3) : 0;
-                      const b = this._blk;
-                      const sel = !!b && b.day === d && r.from <= b.from && b.from < r.to;
-                      return html`<span class="run ${barM.cls} ${sel ? "sel" : ""}" data-s=${r.s} data-glow=${glowOf(modes, r.s)?.c ?? nothing} data-a=${glowOf(modes, r.s)?.a ?? nothing} style="grid-column:${r.from + 1} / ${r.to + 1};--heat:${fillCss(modes, r.s)};--neck-l:${nl};--neck-r:${nr};${barM.style}">
-                        ${span >= 5 && l.name ? html`<b>${l.name}</b>` : nothing}${span >= 2 || !l.name ? html`<em>${l.t}</em>` : nothing}
-                        ${sel ? html`<i class="hd l ${this._drag?.kind === "l" ? "on" : ""}"></i><i class="hd r ${this._drag?.kind === "r" ? "on" : ""}"></i>` : nothing}
-                      </span>`;
-                    })}
-                    ${d === today ? html`<i class="now" style="--x:${(nowH / 24) * 100}%"></i>` : nothing}
-                  </div>`,
-              )}
-              ${dragging && this._blk
-                ? // the dragged edge's time: an axis from the hours down to its day, the time at the top
-                  html`<div class="axis" style="grid-row:1 / ${this._blk.day + 3}">
-                    ${(["l", "r"] as const)
-                      .filter((k) => this._drag?.kind === k || this._drag?.kind === "m")
-                      .map((k) => {
-                        const at = k === "l" ? this._blk!.from : this._blk!.to;
-                        return html`<i class="ax ${k}" style="left:${(at / SLOTS) * 100}%"><b>${at === SLOTS ? "24:00" : slotTime(at)}</b></i>`;
-                      })}
-                  </div>`
-                : nothing}
+              ${this._vert
+                ? html`<div class="days ${this._scrolls ? "scrolls" : ""}" style="--vis:${this._visDays}" @scroll=${this._onDaysScroll}>${dayCols()}</div>`
+                : dayCols()}
             </div>`
           : html`<div class="empty">
               ${!this._loaded
@@ -1414,8 +1551,9 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
         background: none;
         --glass-liquid-shape-left: 3;
         --glass-liquid-shape-right: 3;
-        --glass-liquid-neck-k: 19;
-        --glass-liquid-neck-k-right: 19;
+        /* the melt: 19 px, a short block's too (squeezed between its neighbours) */
+        --glass-liquid-neck-k: var(--neck-kl, 19);
+        --glass-liquid-neck-k-right: var(--neck-kr, 19);
         --glass-liquid-neck-left: var(--neck-l, 0);
         --glass-liquid-neck-right: var(--neck-r, 0);
         --glass-liquid-contrast: 0;
@@ -1595,15 +1733,163 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
       .week.dragging {
         cursor: grabbing;
       }
+      /* vertical: a column a day, the hours down – a phone's screen tall */
+      .week.vert {
+        column-gap: 6px;
+        row-gap: 8px;
+        min-height: var(--glass-schedule-height, 460px);
+      }
+      /* the days' columns in a box of their own: the hours stay, the days scroll past them */
+      .week.vert {
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: 22px minmax(0, 1fr);
+      }
+      .days {
+        grid-row: 1;
+        grid-column: 2;
+        min-width: 0;
+        display: grid;
+        grid-template-columns: repeat(7, calc((100% - 6px * (var(--vis) - 1)) / var(--vis)));
+        grid-template-rows: 18px minmax(0, 1fr);
+        column-gap: 6px;
+        row-gap: 8px;
+      }
+      .days.scrolls {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        /* a swipe sideways scrolls the days; up and down drags a block's ends */
+        touch-action: pan-x;
+      }
+      .days.scrolls::-webkit-scrollbar {
+        display: none;
+      }
+      .days.scrolls .track {
+        scroll-snap-align: start;
+      }
+      .week.vert .hours {
+        grid-row: 1;
+        grid-column: 1;
+        margin-top: 26px;
+        grid-template-columns: none;
+        grid-template-rows: repeat(48, minmax(0, 1fr));
+        padding: 0;
+      }
+      .week.vert .hl {
+        font-size: 10px;
+        line-height: 10px;
+        text-align: right;
+        transform: translateY(-5px);
+      }
+      .week.vert .day {
+        grid-row: 1;
+        align-self: end;
+        text-align: center;
+        font-size: 12px;
+      }
+      .week.vert .track {
+        grid-row: 2;
+        grid-template-columns: none;
+        grid-template-rows: repeat(48, minmax(0, 1fr));
+      }
+      .week.vert .run {
+        margin: 2px 0;
+      }
+      /* the glass on its side: its ends (3 px in) and the necks to the blocks above and below */
+      .week.vert .run.liq {
+        margin: 0;
+        --glass-liquid-shape-axis: 1;
+      }
+      .week.vert .run,
+      .week.vert .run.liq {
+        padding: 4px 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1px;
+        font-size: 10px;
+        min-height: 0;
+      }
+      .week.vert .run b {
+        max-width: 100%;
+        font-size: 10px;
+      }
+      .week.vert .axis {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+      .week.vert .ax {
+        top: 0;
+        bottom: auto;
+        left: -4px;
+        right: 0;
+        width: auto;
+        height: 0;
+      }
+      .week.vert .ax::after {
+        top: -1px;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 2px;
+      }
+      .week.vert .ax b {
+        top: 0;
+        left: 0;
+        transform: translate(-70%, -50%);
+      }
+      .week.vert .now::after {
+        left: -3px;
+        right: -3px;
+        top: var(--x);
+        bottom: auto;
+        width: auto;
+        height: 2px;
+        margin: -1px 0 0;
+      }
+      /* the grips at its top and bottom: a capsule lying down – drag it up or down */
+      .week.vert .hd {
+        --hd-w: max(14px, min(100cqw, 25%));
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: auto;
+        width: auto;
+        height: var(--hd-w);
+      }
+      .week.vert .hd::before {
+        width: 54%;
+        height: 8px;
+      }
+      .week.vert .hd.on::before {
+        width: 70%;
+        height: 12px;
+      }
+      .week.vert .hd.l,
+      .week.vert .run.liq .hd.l {
+        left: 0;
+        top: min(0px, calc(50% - var(--hd-w) - 1px));
+      }
+      .week.vert .hd.r,
+      .week.vert .run.liq .hd.r {
+        right: 0;
+        bottom: min(0px, calc(50% - var(--hd-w) - 1px));
+      }
       /* the picked block's bar */
       .selbar {
         position: absolute;
         z-index: 6;
         display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         align-items: center;
         gap: 4px;
         padding: 5px;
         border-radius: 16px;
+        /* a narrow card (a phone): never wider than it – its parts wrap to a second line */
+        box-sizing: border-box;
+        max-width: calc(100% - 24px);
         /* its own surface: legible on any card (a dark-glass card's light text is not for it) */
         --g-text: #1c1c1e;
         --g-text-2: rgba(60, 60, 67, 0.6);
@@ -1908,7 +2194,7 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
           grid-template-columns: 30px minmax(0, 1fr);
           column-gap: 6px;
         }
-        .hl:nth-of-type(even) {
+        .week:not(.vert) .hl:nth-of-type(even) {
           visibility: hidden;
         }
         .hl {

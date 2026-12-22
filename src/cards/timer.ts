@@ -352,6 +352,12 @@ class GlassTimer extends GlassElement<TimerConfig> {
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      /* a narrow card: the timers' own names say it – the heading would only be cut */
+      @container timer (max-width: 220px) {
+        .head:has(> .chips) .name {
+          display: none;
+        }
+      }
       .chips {
         display: flex;
         gap: 6px;

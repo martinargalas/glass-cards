@@ -25,9 +25,10 @@ import { LANGS, syncLang } from "../i18n";
 import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
+import { evalCondition } from "../core/conditions";
 import { lendDock, returnDock } from "../core/dock-lend";
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
-import { onSelected } from "../core/select";
+import { getOptions, onOptions, onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
 
 /**
@@ -2751,6 +2752,9 @@ export class GlassStudio extends LitElement {
       `position:absolute;z-index:50;${place}box-sizing:border-box;overflow:auto;scrollbar-width:none;` +
       `background:${bg};-webkit-backdrop-filter:blur(${blur});backdrop-filter:blur(${blur});` +
       `border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${glassPop ? (this._sbDark() ? "#fff" : "#1c1c1e") : "var(--primary-text-color)"}`;
+    // a phone: its last card scrolls clear of the bottom dock over it
+    const bar = phone && glassPop ? dash.querySelector<HTMLElement>(":scope > .pv-bar:not(.pv-top)") : null;
+    if (bar) sheet.style.paddingBottom = `${18 + bar.offsetHeight}px`;
     const content = this._popContent(card);
     // a glass-popup: built as it opens on the dashboard (its column, its levels of glass – cards/popup popupBody)
     const fit = fitBox;
@@ -2761,6 +2765,16 @@ export class GlassStudio extends LitElement {
       body.style.cssText = built.box.style.cssText;
       if (!fit) body.style.height = "";
     }
+    // its header card stands above its scrolling cards on the dashboard (header_sticky), 6 px over them (core/sheet)
+    if (glassPop && p.header_sticky !== false) {
+      const first = (content as Cfg[])[0];
+      const inPanel = first?.type !== "custom:glass-popup-header";
+      const gap = parseFloat(inPanel ? String(first?.gap ?? 14) : body.style.gap) || 0;
+      if (!inPanel && els[0]) els[0].style.marginBottom = "";
+      sheet.style.setProperty("--glass-popup-header-gap", `${6 - gap}px`);
+    }
+    // whose drawing this is: its header takes the menu lent to it, as on a phone
+    (sheet as HTMLElement & { glassPopup?: object }).glassPopup = this;
     const keep = new Set<Element>(els);
     for (const n of [...body.children]) if (!keep.has(n)) n.remove();
     // Bubble's header as Bubble draws it: not when hidden (show_header: false), nor when the
@@ -2894,6 +2908,49 @@ export class GlassStudio extends LitElement {
         current: () => readPeriod(this._cardHass as any, m.source, m.periods).kind,
         pick: (k) => writePeriod(m.source, { kind: k as PeriodKind, offset: 0 }),
         subscribe: (cb) => onSelected(periodGroup(m.source), cb),
+      });
+    }
+    const none = { current: () => undefined, pick: () => {}, subscribe: () => () => {} };
+    if (m?.kind === "hidden") return lendDock({ owner: this, studio: true, hidden: true, items: [], ...none });
+    // a group's choices (the rooms of its panels), offered by its cards in the preview
+    if (m?.kind === "select") {
+      const g = m.group;
+      const lend = () => {
+        if (this._popOpen !== hash) return;
+        const items = (getOptions(g) ?? []).map((o) => ({ id: o.id, name: o.name ?? o.id }));
+        const lit = () => {
+          const cur = getSelected(g);
+          return items.some((x) => x.id === cur) ? cur : items[0]?.id;
+        };
+        lendDock({
+          owner: this,
+          studio: true,
+          hidden: items.length < 2,
+          items,
+          current: lit,
+          pick: (v) => setSelected(g, v),
+          subscribe: (f) => {
+            const a = onSelected(g, f);
+            const b = onOptions(g, () => lend());
+            return () => (a(), b());
+          },
+        });
+      };
+      return lend();
+    }
+    // its own buttons (its cameras): shown, the one in force lit – a tap runs nothing in the studio
+    if (m?.kind === "buttons") {
+      const hass = () => this._cardHass as any;
+      return lendDock({
+        owner: this,
+        studio: true,
+        items: m.buttons.map((b, i) => ({ id: String(i), name: b.name })),
+        current: () => {
+          const i = hass() ? m.buttons.findIndex((b) => b.active !== undefined && evalCondition(b.active, hass())) : -1;
+          return i < 0 ? undefined : String(i);
+        },
+        pick: () => {},
+        subscribe: () => () => {},
       });
     }
     if (!own && !theme) return returnDock(this);
@@ -3787,7 +3844,7 @@ export class GlassStudio extends LitElement {
                 { name: "push", label: "Pushes the dashboard aside", selector: { boolean: {} } },
               ] },
               { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
-              { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: opt([["bottom", "A sheet from the bottom"], ["side", "From the side, as here"], ["full", "The whole screen"]]) } } },
+              { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: opt([["full", "The whole screen (default)"], ["side", "From the side, as here"], ["bottom", "A sheet from the bottom"]]) } } },
               { name: "id", label: "ID", helper: "Opens it from anywhere: a button's “Open the sidebar”, the action open-sidebar or a link to #id", selector: { text: {} } },
             ], { scrim: "dim", close_outside: true, push: false, phone: "bottom" }),
           )}`,

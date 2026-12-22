@@ -899,10 +899,10 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     const target = (s === "arming" || s === "pending" || s === "triggered" ? String(st.attributes.arm_mode ?? "") : s).replace(/^armed_/, "");
     const b = withActive(matPart(this._config.buttons_glass, this._config.buttons_color), this._config, "buttons");
     const act = withActive(matPart(this._config.active_glass, this._config.active_color), this._config, "active");
-    // stretched across: every button with its name when they fit (about 92 px each), else the one
-    // in force grows with its name and the others stay round
+    // stretched across: every button the same width with its name when they fit (about 78 px each),
+    // else the one in force grows with its name and the others stay round
     const stretch = this._config.align === "stretch";
-    const fits = stretch && this._width >= (modes.length + 1) * 92;
+    const fits = stretch && this._width >= (modes.length + 1) * 78;
     const namedFor = (on: boolean) => (stretch ? fits || on : this._config.labels !== false && (this._hl === 0 || (this._hl === 1 && on)));
     const pill = (key: string, icon: string, label: string, on: boolean, tap: () => void, extra = "") => {
       const named = namedFor(on);
@@ -1638,6 +1638,8 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         flex: 1 1 0;
         min-width: 0;
         justify-content: center;
+        gap: 5px;
+        padding: 0 8px;
       }
       .hb.grow span {
         overflow: hidden;
@@ -1650,7 +1652,8 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         display: flex;
         align-items: center;
         gap: 7px;
-        height: calc(var(--h, 56px) - 20px);
+        /* the pop-up header's controls' size, else the tiles' round buttons' */
+        height: var(--ctl, var(--g-round, 40px));
         padding: 0 15px 0 12px;
         border: 0;
         border-radius: 999px;
@@ -1662,10 +1665,13 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         -webkit-tap-highlight-color: transparent;
         transition: transform 0.15s ease;
       }
+      /* the one in force: the dashboard's accent (active_color / active_glass: its own look) */
       .hb:not(.mat).sel {
-        color: var(--glass-home-side-text, #fff);
-        background: var(--glass-control-bg);
-        box-shadow: var(--glass-control-shadow);
+        color: #fff;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
+          var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       }
       .hb:not(.mat).off {
         color: var(--glass-home-text, #1c1c1e);
@@ -1679,7 +1685,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         transform: scale(0.94);
       }
       .hb.round {
-        width: calc(var(--h, 56px) - 20px);
+        width: var(--ctl, var(--g-round, 40px));
         padding: 0;
         justify-content: center;
       }

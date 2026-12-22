@@ -28,6 +28,8 @@ export interface SheetOptions {
   dark?: boolean;
   accent?: string;
   render: () => TemplateResult | typeof nothing;
+  /** above the scrolling content, still (a pop-up's own header card): the content scrolls away below it */
+  head?: () => TemplateResult | typeof nothing;
   /** the buttons at the bottom; none = one Done that closes it */
   actions?: () => TemplateResult | typeof nothing;
   onClose?: () => void;
@@ -63,7 +65,7 @@ export interface SheetOptions {
   /** auto: as tall as its content, at `position` (top | center | bottom); default the whole height */
   height?: "full" | "auto";
   position?: "top" | "center" | "bottom";
-  /** on a phone: bottom (the sheet from the bottom, default) | side | full (the whole screen) */
+  /** on a phone: full (the whole screen, default – its height never jumps) | side | bottom (the sheet from the bottom) */
   phoneMode?: "bottom" | "side" | "full";
   /** behind it: dim (default) | blur | none – none and push leave the page usable */
   scrim?: "dim" | "blur" | "none";
@@ -305,17 +307,24 @@ export class GlassSheet extends LitElement {
     setTimeout(() => (this.remove(), openSheets.delete(this)), 240);
   }
 
+  /** a phone's docks' edges, measured once it opens (dockEdges) */
+  private _docks?: { top: number; bottom: number; x: number };
+
   override render() {
     const o = this.opts;
     const narrow = o.phone ?? window.innerWidth < PHONE;
     const pop = !!o.popup;
-    // a phone: the sheet from the bottom, unless the side panel stays one there (phone: side / full)
-    const phone = !pop && narrow && !(o.side && (o.phoneMode === "side" || o.phoneMode === "full"));
+    // a phone: a side panel takes the whole screen (one height, whatever it shows), or stays one (side), or is
+    // the sheet from the bottom (bottom) – as any other sheet there
+    const phone = !pop && narrow && !(o.side && o.phoneMode !== "bottom");
     const side = !!o.side && !phone && !pop;
-    const full = side && narrow && o.phoneMode === "full";
+    const full = side && narrow && o.phoneMode !== "side";
     const auto = side && !full && o.height === "auto";
     const cardR = o.cardRadius === "concentric" ? "max(12px, calc(var(--sb-r, var(--glass-area-radius, 30px)) - var(--pop-pad, 18px)))" : o.cardRadius;
-    const geo = [o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
+    // the whole screen of a phone: from the top dock's top to the bottom dock's bottom, as far in as they are –
+    // over them both, the same edges
+    const db = full ? (this._docks ??= dockEdges()) : undefined;
+    const geo = [db ? `--sb-top:${db.top}px;--sb-bottom:${db.bottom}px;--sb-x:${db.x}px;` : "", o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
     const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
     const head = (side || pop) && o.header !== false ? html`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span></span>${close}</div>` : nothing;
     const sticky = o.headerSticky !== false;
@@ -342,7 +351,8 @@ export class GlassSheet extends LitElement {
           : o.title && o.header !== false
             ? html`<div class="title">${o.title}</div>`
             : nothing}
-        <div class="body" @scroll=${() => this._parts.refresh()}>${(side || pop) && !sticky ? head : nothing}${o.render()}</div>
+        ${o.head ? html`<div class="head">${o.head()}</div>` : nothing}
+        <div class="body ${o.head ? "under-head" : ""}" @scroll=${() => this._parts.refresh()}>${(side || pop) && !sticky ? head : nothing}${o.render()}</div>
         ${(o.side || pop) && !o.actions
           ? nothing
           : html`<div class="actions">${o.actions ? o.actions() : html`<button class="primary" @click=${() => this.close()}>${tr("Done")}</button>`}</div>`}
@@ -380,7 +390,7 @@ export class GlassSheet extends LitElement {
       width: min(var(--sb-w, 400px), calc(100% - 2 * var(--sb-inset, 12px)));
     }
     :host([inline]) .sheet.side.full {
-      width: 100%;
+      width: auto;
     }
     /* the page usable beside it: only the window takes the pointer */
     dialog.top.free {
@@ -522,19 +532,16 @@ export class GlassSheet extends LitElement {
     .sheet.side.auto.at-bottom {
       margin: auto 0 0;
     }
-    /* a phone: the whole screen */
+    /* a phone: the whole screen – as far in from its edges and as round as at the side of a tablet's */
     .sheet.side.full {
-      inset: 0;
-      width: 100%;
-      border-radius: 0;
-      padding-top: calc(18px + env(safe-area-inset-top));
-      padding-bottom: calc(18px + env(safe-area-inset-bottom));
+      top: var(--sb-top, calc(var(--sb-inset, 12px) + env(safe-area-inset-top)));
+      bottom: var(--sb-bottom, calc(var(--sb-inset, 12px) + env(safe-area-inset-bottom)));
+      left: var(--sb-x, var(--sb-inset, 12px));
+      right: var(--sb-x, var(--sb-inset, 12px));
+      width: auto;
     }
     .sheet.side.surface {
       border-radius: var(--sb-r, 30px);
-    }
-    .sheet.side.full.surface {
-      border-radius: 0;
     }
     /* scrim: blur – the page behind blurred as well as dimmed */
     .scrim.blur.open {
@@ -584,6 +591,11 @@ export class GlassSheet extends LitElement {
     }
     /* its bottom edge the dashboard's (--glass-pop-b: above the screen's), its lower corners rounded then too */
     :host([within]) .sheet.pop {
+      /* a phone's top dock holding its menu stays over it: it starts below */
+      top: max(env(safe-area-inset-top), var(--pop-top, 0px), var(--glass-pop-t, 0px));
+      transition:
+        transform 0.36s cubic-bezier(0.2, 0.9, 0.3, 1),
+        top 0.3s ease;
       --pop-b: var(--glass-pop-b, 0px);
       bottom: var(--pop-b);
       border-bottom-left-radius: min(var(--sb-r, 30px), calc(var(--pop-b) * 100));
@@ -653,6 +665,21 @@ export class GlassSheet extends LitElement {
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
       mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
     }
+    /* a header card above the content: the content scrolls away under its bottom edge, fading out there */
+    .head {
+      flex: none;
+      position: relative;
+      z-index: 2;
+    }
+    .sheet .body.under-head {
+      padding-top: 14px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 14px);
+    }
+    :host([within]) .sheet.pop.narrow .body.under-head {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
+      mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
+    }
     :host([inline]) .sheet.pop {
       position: absolute;
       width: min(var(--sb-w, 540px), 100%);
@@ -661,7 +688,7 @@ export class GlassSheet extends LitElement {
        as wide as the ✕'s on its other side */
     .side-title {
       display: grid;
-      grid-template-columns: minmax(32px, 1fr) minmax(0, auto) minmax(32px, 1fr);
+      grid-template-columns: minmax(34px, 1fr) minmax(0, auto) minmax(34px, 1fr);
       align-items: center;
       gap: 12px;
       text-align: center;
@@ -684,16 +711,19 @@ export class GlassSheet extends LitElement {
       --mdc-icon-size: 20px;
       flex: none;
     }
+    /* a big ✕ in the corner, concentric with the panel's round (8 px in from both its edges): the row stays
+       as tall as the title (its 44 px reach out into the panel's padding) */
     .side-title .x {
       justify-self: end;
       flex: none;
-      width: 32px;
-      height: 32px;
+      width: 44px;
+      height: 44px;
+      margin: -10px -10px -10px 0;
       border: 0;
       border-radius: 50%;
       background: var(--band);
       cursor: pointer;
-      font-size: 13px;
+      font-size: 16px;
       line-height: 1;
     }
     .sheet.side .body,
@@ -1161,4 +1191,34 @@ export function openSheet(opts: SheetOptions): SheetHandle {
       return el.isConnected;
     },
   };
+}
+
+/** A phone's floating docks (the rooms at the top, the tab bar at the bottom): where a full-screen side panel
+ *  starts and ends, and how far in from the sides they stand – each edge 12 px where there is no dock. */
+function dockEdges(): { top: number; bottom: number; x: number } {
+  const docks: Element[] = [];
+  const walk = (r: ParentNode, depth: number) => {
+    if (depth > 12) return;
+    for (const el of r.querySelectorAll("*")) {
+      if (el.localName === "glass-dock") docks.push(el);
+      if (el.shadowRoot) walk(el.shadowRoot, depth + 1);
+    }
+  };
+  walk(document, 0);
+  const box = (d: Element) => (d.shadowRoot?.querySelector("nav.dock") ?? d).getBoundingClientRect();
+  // (one moved away – a pop-up open over it – stands off the screen: left out)
+  const shown = docks.filter((d) => {
+    if (d.hasAttribute("in-header") || d.hasAttribute("inline") || d.hasAttribute("side") || d.hasAttribute("away")) return false;
+    const b = box(d);
+    return b.width > 0 && b.top >= 0 && b.bottom <= window.innerHeight;
+  });
+  const tops = shown.filter((d) => d.hasAttribute("top")).map(box);
+  const bottoms = shown.filter((d) => !d.hasAttribute("top")).map(box);
+  const H = window.innerHeight;
+  const top = tops.length ? Math.min(...tops.map((b) => b.top)) : 12;
+  const bottom = bottoms.length ? H - Math.max(...bottoms.map((b) => b.bottom)) : 12;
+  const all = [...tops, ...bottoms];
+  // (at most 16: a narrow dock in the middle – under a pop-up often the only one – does not narrow the sidebar)
+  const x = all.length ? Math.min(16, Math.max(0, Math.min(...all.map((b) => b.left)))) : 12;
+  return { top: Math.max(0, Math.round(top)), bottom: Math.max(0, Math.round(bottom)), x: Math.round(x) };
 }

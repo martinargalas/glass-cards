@@ -5,6 +5,7 @@ import type { BaseCardConfig, GlassMode, HassEntity, HomeAssistant } from "./typ
 import { resolveGlass, isDark, language, settings } from "./settings";
 import { surface, tokens } from "./styles";
 import { LiquidController, PART_GL } from "./liquid";
+import { runAction } from "./actions";
 import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
 import { applyAutoContrast, autoParts, partsCss, type PartDef } from "./parts";
@@ -91,6 +92,8 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   static sidebarZone?: string;
   static sidebarZones?: Record<string, string>;
   static sidebarSkip?: string;
+  /** It can lead to a pop-up (`popup_link: "#security"`, on `popup_opens`: tap by default) – not the containers, docks and bars. */
+  static popupCapable = true;
 
   constructor() {
     super();
@@ -273,8 +276,39 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     return inZone;
   }
 
-  private _sbPress?: { x: number; y: number; t: number; target: EventTarget | null; timer?: number; fired?: boolean };
-  private _sbTap?: { t: number; x: number; y: number };
+  /** the pop-up it leads to (`popup_link`) and the gesture for it, if it can and has one */
+  protected popupLink(): { path: string; on: SidebarGesture } | undefined {
+    const c = this._config as { popup_link?: string; popup_opens?: SidebarGesture } | undefined;
+    const link = String(c?.popup_link ?? "").trim();
+    if (!link || link === "#" || !(this.constructor as typeof GlassElement).popupCapable) return undefined;
+    const on = c?.popup_opens;
+    return { path: /^[#/]/.test(link) ? link : `#${link}`, on: on === "double_tap" || on === "hold" ? on : "tap" };
+  }
+
+  /** Anywhere on the card but its own controls (a button, a switch, a slider): a control as big as the card is the card. */
+  private _popWhere(e: Event): boolean {
+    const skip = ["button", "a", "input", "textarea", "select", "ha-textfield", "ha-switch", '[role="button"]', '[role="switch"]', '[role="slider"]', (this.constructor as typeof GlassElement).sidebarSkip].filter(Boolean).join(",");
+    const card = this.offsetWidth * this.offsetHeight;
+    for (const n of e.composedPath()) {
+      if (n === this) break;
+      if (n instanceof HTMLElement && n.matches(skip) && n.offsetWidth * n.offsetHeight < card * 0.6) return false;
+    }
+    return true;
+  }
+
+  /** What each gesture does where it began: its sidebar, its pop-up (the sidebar first when both want the same one). */
+  private _sbActs(e: Event): Partial<Record<SidebarGesture, () => void>> {
+    const acts: Partial<Record<SidebarGesture, () => void>> = {};
+    const link = this.popupLink();
+    if (link && this._popWhere(e))
+      acts[link.on] = () => runAction(this, this._hass, { tap_action: { action: "navigate", navigation_path: link.path } }, "tap");
+    const kind = this.sidebarGesture();
+    if (kind && this._sbWhere(e)) acts[kind] = () => this.openSidebar();
+    return acts;
+  }
+
+  private _sbPress?: { x: number; y: number; t: number; target: EventTarget | null; acts: Partial<Record<SidebarGesture, () => void>>; timer?: number; fired?: boolean };
+  private _sbTap?: { t: number; x: number; y: number; timer?: number };
   private _sbSwallow = false;
 
   /** What the card itself started on the press (its own hold, say) is called off: the sidebar has it. */
@@ -284,8 +318,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   }
 
   private _sbGesture = (e: Event) => {
-    const kind = this.sidebarGesture();
-    if (!kind) return;
+    if (!this.sidebarGesture() && !this.popupLink()) return;
     const pe = e as PointerEvent;
     const stop = () => {
       e.stopImmediatePropagation();
@@ -296,17 +329,18 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     switch (e.type) {
       case "pointerdown": {
         this._sbSwallow = false;
-        if (pe.button !== 0 || !this._sbWhere(e)) {
+        const acts = pe.button === 0 ? this._sbActs(e) : {};
+        if (!acts.tap && !acts.double_tap && !acts.hold) {
           this._sbPress = undefined;
           return;
         }
-        const p: NonNullable<typeof this._sbPress> = { x: pe.clientX, y: pe.clientY, t: performance.now(), target: e.composedPath()[0] ?? null };
+        const p: NonNullable<typeof this._sbPress> = { x: pe.clientX, y: pe.clientY, t: performance.now(), target: e.composedPath()[0] ?? null, acts };
         this._sbPress = p;
-        if (kind === "hold")
+        if (acts.hold)
           p.timer = window.setTimeout(() => {
             p.fired = true;
             this._sbCancelInner(p.target);
-            this.openSidebar();
+            acts.hold!();
           }, 450);
         return;
       }
@@ -333,20 +367,28 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
         }
         if (far(p)) return;
         const now = performance.now();
-        if (kind === "tap" && now - p.t < 450) {
+        const { tap, double_tap } = p.acts;
+        const take = () => {
           stop();
           this._sbSwallow = true;
           this._sbCancelInner(p.target);
-          this.openSidebar();
-        } else if (kind === "double_tap") {
+        };
+        if (double_tap) {
           const last = this._sbTap;
           if (last && now - last.t < 320 && Math.abs(pe.clientX - last.x) < 24 && Math.abs(pe.clientY - last.y) < 24) {
+            clearTimeout(last.timer);
             this._sbTap = undefined;
-            stop();
-            this._sbSwallow = true;
-            this._sbCancelInner(p.target);
-            this.openSidebar();
-          } else this._sbTap = { t: now, x: pe.clientX, y: pe.clientY };
+            take();
+            double_tap();
+            return;
+          }
+          this._sbTap = { t: now, x: pe.clientX, y: pe.clientY };
+        }
+        if (tap && now - p.t < 450) {
+          take();
+          // a double tap does something else: the tap waits to see whether it is one
+          if (double_tap) this._sbTap!.timer = window.setTimeout(tap, 320);
+          else tap();
         }
         return;
       }
@@ -357,7 +399,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
         }
         return;
       case "contextmenu":
-        if (kind === "hold" && this._sbWhere(e)) e.preventDefault();
+        if (this._sbActs(e).hold) e.preventDefault();
         return;
     }
   };
@@ -450,6 +492,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     super.willUpdate(changed);
     // Containers set `glass` explicitly; standalone cards resolve their own.
     this.toggleAttribute("dark", isDark(this._hass, this));
+    this.toggleAttribute("popup-link", this.popupLink()?.on === "tap");
     // day turned to night (or back): the config again, with or without its `dark:`
     const raw = this._rawConfig;
     if (raw?.dark && this.nightNow() !== this._configNight) queueMicrotask(() => this._rawConfig === raw && this.setConfig(raw));

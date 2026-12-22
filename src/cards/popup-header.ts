@@ -1,5 +1,5 @@
 import { tr } from "../i18n";
-import { css, html, nothing } from "lit";
+import { css, html, nothing, type PropertyValues } from "lit";
 import { GlassElement } from "../core/glass-element";
 import type { BaseCardConfig, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -12,6 +12,8 @@ import { buildChildren, forward, type ChildEl, type Mode } from "../core/contain
 import { resolveGlass, settings } from "../core/settings";
 import { haptic, runAction } from "../core/actions";
 import { loansFor, registerHeader, type HeaderItem } from "../core/header-lend";
+import { claimDock, dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
+import { onSelected, setOptions, setSelected } from "../core/select";
 import type { ActionConfig } from "../core/types";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { POPUP_HEADER_PARTS } from "../core/card-parts";
@@ -53,6 +55,16 @@ interface PopupHeaderConfig extends BaseCardConfig {
   cards?: BaseCardConfig[];
   title_width?: string;
   close?: boolean;
+  /** a phone: the menu the pop-up lends the dock (its periods, its pages) shown here instead – what the header holds
+   *  moves to a row under it, and no dock floats over the pop-up (default true) */
+  dock?: boolean;
+  /** the pop-up's icon: none; apart – a round of its own before the bar, like the close button after it (the name
+   *  not shown); inline – in the bar before the rest (beside a phone's dock: in the dock's glass before its items).
+   *  Default: apart beside a phone's dock, else inline. */
+  icon_place?: "none" | "apart" | "inline" | "";
+  /** a phone's dock in the header: its open item's material and colour (default: dark, as the header's drop-downs) */
+  menu_glass?: Material;
+  menu_color?: string;
   /** a search field: what's typed searches the library of a media player card in the same pop-up */
   search?: boolean;
   /** the search field's text (default Search) */
@@ -85,6 +97,7 @@ try {
 }
 
 class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
+  static override popupCapable = false;
   static override wrapTile = true;
   static override parts = POPUP_HEADER_PARTS;
   static override properties = { ...GlassElement.properties, _ask: { state: true }, _q: { state: true } };
@@ -115,6 +128,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
   override connectedCallback() {
     super.connectedCallback();
     this._unreg = registerHeader(this);
+    this._undock = onDockLoan(this._onDock);
+    queueMicrotask(this._onDock);
     window.addEventListener("location-changed", this._onLoc);
     window.addEventListener("popstate", this._onLoc);
   }
@@ -184,6 +199,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
   setMode(mode: Mode) {
     if (mode === this._mode) return;
     this._mode = mode;
+    queueMicrotask(this._onDock);
     if (this._config) {
       this._build();
       this.requestUpdate();
@@ -192,6 +208,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
 
   protected override forwardHass(hass: HomeAssistant) {
     forward(this._children, hass);
+    if (this._dockEl) this._dockEl.hass = hass;
+    if (this._lentEl) this._lentEl.hass = hass;
   }
 
   /** As Bubble Card closes a pop-up: drop the #hash and tell the frontend the location changed. */
@@ -220,6 +238,15 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     window.removeEventListener("popstate", this._onLoc);
     this._unreg?.();
     this._unreg = undefined;
+    this._undock?.();
+    this._undock = undefined;
+    this._dock = undefined;
+    this._dockEl = undefined;
+    this._unlentSel?.();
+    this._unlentSel = undefined;
+    this._lentEl = undefined;
+    setOptions(this._lentGroup, undefined, this);
+    claimDock(this, false);
     clearTimeout(this._askTimer);
     this._ask = -1;
   }
@@ -265,6 +292,60 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     });
   }
 
+  private _undock?: () => void;
+  /** a phone: the menu its pop-up lent to the dock (its periods, its pages) – drawn here, as the header's own row */
+  private _dock?: DockLoan;
+  private _onDock = () => {
+    if (!this.isConnected) return;
+    const l = dockLoan();
+    // lent by the pop-up this header is in (its owner an ancestor, across shadow roots)
+    let n: Node | null = this;
+    let inside = false;
+    // (Dashboard Studio's drawing of a pop-up says whose it is itself – the studio is around everything else too)
+    while (n && l) {
+      if ((!l.studio && n === l.owner) || (n as Node & { glassPopup?: object }).glassPopup === l.owner) inside = true;
+      n = n.parentNode ?? (n as ShadowRoot).host ?? null;
+    }
+    const next = this._mode === "mobile" && this._config?.dock !== false && l && !l.hidden && l.items.length > 1 && inside ? l : undefined;
+    if (next !== this._dock) {
+      this._dock = next;
+      if (next && !this._dockEl) this._dockEl = this._makeDock();
+      if (!next) this._dockEl = undefined;
+      this.toggleAttribute("docked", !!next);
+      this.requestUpdate();
+    }
+    claimDock(this, !!next);
+  };
+
+  /** The dock drawn in the header: the dashboard's own (the top one on a phone, else the first) – its glass, colours,
+   *  its highlight springing between the choices – showing the pop-up's lent menu. */
+  private _dockEl?: HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant };
+  private _makeDock() {
+    let dash: Element | undefined;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      if ((n as Element).localName === "glass-dashboard") {
+        dash = n as Element;
+        break;
+      }
+    }
+    const docks: (HTMLElement & { _config?: Record<string, unknown> })[] = [];
+    const find = (r: ParentNode | null | undefined, depth: number) => {
+      if (!r || depth > 4) return;
+      for (const el of r.querySelectorAll<HTMLElement>("*")) {
+        if (el.localName === "glass-dock") docks.push(el);
+        else if (el.shadowRoot) find(el.shadowRoot, depth + 1);
+      }
+    };
+    find(dash?.shadowRoot, 0);
+    const src = docks.find((d) => d.hasAttribute("top")) ?? docks.find((d) => !d.hasAttribute("in-header"));
+    const base = src?._config ?? { items: [{ icon: "mdi:circle" }] };
+    const el = document.createElement("glass-dock") as NonNullable<typeof this._dockEl>;
+    // on the header's glass (its bar's material, set on this element): none of its own
+    el.setConfig?.({ ...base, side: undefined, inline: false, in_header: true, bare: true, scroll: false, fade: false, collapse: undefined, responsive: undefined });
+    if (this._hass) el.hass = this._hass;
+    return el;
+  }
+
   /** A card's controls lent to the header (a schedule's tabs and buttons): its choices together, then its round buttons. */
   private _lent() {
     // each item with the card that lent it (Glass Studio picks that card on a click)
@@ -278,9 +359,9 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     const btn = (it: HeaderItem & { owner?: HTMLElement }) => {
       const off = it.tab && !it.on;
       const own = !off && (it.glass || it.color);
-      const m = off ? mat(c.off_glass, c.off_color, "home") : own ? mat(it.glass as Material | undefined, it.color, "dark") : mat(c.buttons_glass, c.buttons_color, "dark");
+      const m = off ? mat(c.off_glass, c.off_color, "home") : own ? mat(it.glass as Material | undefined, it.color, "dark") : mat(undefined, undefined, "dark");
       return html`<button
-        class="act ${it.name ? "" : "round"} ${off ? "off" : ""} ${m.cls}"
+        class="act ${it.name ? "" : "round"} ${off ? "off" : ""} ${off ? "" : "picked"} ${m.cls}"
         style=${m.style}
         title=${it.title ?? ""}
         aria-label=${it.name ?? it.title ?? ""}
@@ -290,27 +371,72 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         ${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : nothing}${it.name ? html`<span>${it.name}</span>` : nothing}
       </button>`;
     };
-    return html`${items.filter((i) => i.tab).map(btn)}${items.some((i) => i.tab) ? html`<span class="spacer"></span>` : nothing}${items.filter((i) => !i.tab).map(btn)}`;
+    const tabs = items.filter((i) => i.tab);
+    // a phone: the choices (a schedule's rooms) one drop-down across what the buttons leave – never two lines, never cut
+    if (this._mode === "mobile" && tabs.length > 1) return html`${this._lentDrop(tabs)}${items.filter((i) => !i.tab).map(btn)}`;
+    return html`${tabs.map(btn)}${tabs.length ? html`<span class="spacer"></span>` : nothing}${items.filter((i) => !i.tab).map(btn)}`;
+  }
+
+  /** The lent choices as a Tabs drop-down: its own group, offered the choices; a pick runs the choice. */
+  private _lentGroup = `glass-header-lent-${Math.random().toString(36).slice(2, 8)}`;
+  private _lentEl?: HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant };
+  private _lentItems: HeaderItem[] = [];
+  private _lentLook?: string;
+  private _unlentSel?: () => void;
+  private _lentDrop(tabs: HeaderItem[]) {
+    const g = this._lentGroup;
+    this._lentItems = tabs;
+    setOptions(g, tabs.map((t) => ({ id: t.id, name: t.name ?? t.title ?? t.id })), this);
+    const on = tabs.find((t) => t.on);
+    if (on) setSelected(g, on.id);
+    if (!this._lentEl) {
+      this._unlentSel = onSelected(g, (id) => {
+        const it = this._lentItems.find((t) => t.id === id);
+        if (it && !it.on) it.act();
+      });
+      const el = document.createElement("glass-tabs") as HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant };
+      // the dashboard's accent, as its buttons beside it (.act.picked) – the lending card's own material instead
+      el.style.setProperty(
+        "--glass-tabs-drop-bg",
+        "linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)))",
+      );
+      if (this._hass) el.hass = this._hass;
+      this._lentEl = el;
+      this._lentLook = undefined;
+    }
+    const look = JSON.stringify([tabs[0]?.glass, tabs[0]?.color]);
+    if (look !== this._lentLook) {
+      this._lentLook = look;
+      this._lentEl.setConfig?.({ type: "custom:glass-tabs", group: g, style: "dropdown", stretch: true, tab_glass: tabs[0]?.glass, tab_color: tabs[0]?.color });
+    }
+    return this._lentEl;
   }
 
   protected override render() {
     const c = this._config;
     if (!c) return nothing;
-    const plain = !c.icon && !c.name;
+    const place = this._iconPlace();
+    const apart = place === "apart";
+    // apart: the round is its title – no name beside it
+    const name = apart ? undefined : c.name;
+    const plain = place !== "inline" && !name;
     const bar = mat(c.bar_glass, c.bar_color, "frosted");
     const ico = mat(c.icon_glass, undefined, "liquid");
     const icoBg = has(c.icon_background) ? (ico.cls ? matTint(c.icon_background, 70) : `background:${cssColor(c.icon_background)};`) : "";
-    const close = mat(c.close_glass, c.close_color, "frosted");
-    return html`<div class="bar ${bar.cls || "lbar control"} ${plain ? "plain" : ""} ${c.search ? "searching" : ""}" style=${bar.style}>
+    // a card's tabs lent to it (a schedule's rooms): on a phone they take the bar, the title its icon alone
+    // … and so do cards inside it (a period bar): the name gives way first
+    const tabs = this._children.length > 0 || loansFor(this).some((l) => l.items().some((i) => i.tab));
+    const dock = this._dock;
+    return html`${apart ? this._iconBtn() : nothing}${dock ? this._dockEl : nothing}${dock ? this._closeBtn() : nothing}<div class="bar ${dock ? "sub" : ""} ${dock && !this._subHas() ? "gone" : ""} ${bar.cls || "lbar control"} ${plain || dock ? "plain" : ""} ${c.search ? "searching" : ""} ${tabs ? "tabs" : ""}" style=${bar.style}>
         ${plain
           ? nothing
           : html`<span class="title" style=${c.title_width ? `width:${c.title_width}` : ""}>
-              ${c.icon
+              ${place === "inline"
                 ? html`<span class="ico ${ico.cls} ${icoBg ? "own-bg" : ""}" style=${icoBg}
                     ><ha-icon .icon=${c.icon}></ha-icon
                   ></span>`
                 : nothing}
-              ${c.name ? html`<span class="name">${c.name}</span>` : nothing}
+              ${name ? html`<span class="name">${name}</span>` : nothing}
             </span>`}
         <div class="mid">
           ${c.search ? this._searchField() : nothing}
@@ -321,11 +447,55 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
           ${this._buttons(c.buttons?.filter((b) => b.align !== "start"))}
         </div>
       </div>
-      ${c.close === false
-        ? nothing
-        : html`<button class="close ${close.cls || "lbar control"}" style=${close.style} aria-label=${tr("Close")} @click=${() => this._close()}>
-            <ha-icon icon="mdi:close"></ha-icon>
-          </button>`}`;
+      ${dock ? nothing : this._closeBtn()}`;
+  }
+
+  /** inline beside a phone's dock: the icon in the dock's glass, before its items */
+  protected override willUpdate(changed: PropertyValues) {
+    super.willUpdate(changed);
+    this.toggleAttribute("phone", this._mode === "mobile");
+    const el = this._dockEl as (HTMLElement & { setConfig?(c: unknown): void; _config?: Record<string, unknown> }) | undefined;
+    const c = this._config;
+    const want = { lead_icon: this._dock && this._iconPlace() === "inline" ? c.icon : undefined, pill_glass: c.menu_glass ?? "dark", pill_color: has(c.menu_color) ? c.menu_color : undefined };
+    if (el?._config && (Object.keys(want) as (keyof typeof want)[]).some((k) => el._config![k] !== want[k])) el.setConfig?.({ ...el._config, ...want });
+    // the dock's glass: the header bar's material, on its element (the header's styles reach it)
+    if (el) {
+      const bar = mat(c.bar_glass, c.bar_color, "frosted");
+      const cls = `dockbar ${bar.cls || "lbar control"}`;
+      if (el.className !== cls) el.className = cls;
+      if ((el.getAttribute("style") ?? "") !== bar.style) el.setAttribute("style", bar.style);
+    }
+  }
+
+  /** Where the pop-up's icon goes (the editor's choice, else apart beside a phone's dock, in the bar otherwise). */
+  private _iconPlace(): "none" | "apart" | "inline" {
+    const v = this._config.icon_place;
+    if (!this._config.icon) return "none";
+    return v === "none" || v === "apart" || v === "inline" ? v : this._dock ? "apart" : "inline";
+  }
+
+  /** Under a header turned dock: a row only for what it holds besides its title (cards, buttons, lent controls, search). */
+  private _subHas() {
+    const c = this._config;
+    return !!c.search || !!c.buttons?.length || this._children.length > 0 || loansFor(this).some((l) => l.items().length > 0);
+  }
+
+  /** A header turned dock keeps the pop-up's icon: a round of the close button's glass at its start. */
+  private _iconBtn() {
+    const c = this._config;
+    // the round behind the icon: the header bar's material (its dock's, its drop-downs' bar) – the icon's own when set
+    const m = c.icon_glass || has(c.icon_background) ? mat(c.icon_glass, c.icon_background, "liquid") : mat(c.bar_glass, c.bar_color, "frosted");
+    return html`<span class="close pico ${m.cls || "lbar control"}" style=${m.style} aria-hidden="true"><ha-icon .icon=${c.icon}></ha-icon></span>`;
+  }
+
+  private _closeBtn() {
+    const c = this._config;
+    const close = mat(c.close_glass, c.close_color, "frosted");
+    return c.close === false
+      ? nothing
+      : html`<button class="close ${close.cls || "lbar control"}" style=${close.style} aria-label=${tr("Close")} @click=${() => this._close()}>
+          <ha-icon icon="mdi:close"></ha-icon>
+        </button>`;
   }
 
   override getCardSize() {
@@ -345,17 +515,71 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         display: flex;
         align-items: center;
         gap: 12px;
-        position: relative;
+        /* a glass pop-up with header_sticky (default): it stays at the window's top while its cards scroll */
+        position: var(--glass-popup-header-pos, relative);
+        top: 0;
         z-index: 3;
         /* a glass dashboard's pop-up: as tall as the dashboard's own header (dashboard _fitPopups) */
         --h: var(--glass-popup-header-h, 56px);
-        /* controls inside: concentric with the bar – 10 px in from its rounded ends */
-        --glass-period-btn: calc(var(--h) - 20px);
-        --glass-period-inset: 10px;
+        /* controls inside: concentric with the bar – as far in from its rounded ends as from its top and bottom */
+        --ctl: calc(var(--h) - 20px);
+        --in: calc((var(--h) - var(--ctl)) / 2);
+        --glass-period-btn: var(--ctl);
+        --glass-period-inset: var(--in);
         /* title_width may use cqw: a share of the header's width, like the panels under it */
         container-type: inline-size;
         /* the content starts where it did under Bubble Card's own header */
-        margin-bottom: 4px;
+        margin-bottom: var(--glass-popup-header-gap, 4px);
+      }
+      /* a phone: they are the tiles' round buttons' size */
+      :host([phone]) {
+        --ctl: var(--g-round, 40px);
+      }
+      /* a phone: the pop-up's dock menu is the header's row, what the header had a row of its own under it */
+      :host([docked]) {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+      .bar.sub {
+        flex: 1 0 100%;
+        order: 3;
+      }
+      .bar.sub.gone {
+        display: none;
+      }
+      /* the dock in the header: on the bar's glass (classes set on it), in the row – not where a floating dock sits */
+      .dockbar {
+        /* never wider than the row leaves it: the close button stays beside it, not on a row of its own */
+        flex: 1 1 0;
+        min-width: 0;
+        position: relative;
+        inset: auto;
+        transform: none;
+        margin: 0;
+        padding: 0;
+      }
+      /* the row's ends concentric with its rounded ends: as from its top */
+      .bar.sub .mid,
+      .bar.sub.tabs .mid {
+        padding: 0 calc(var(--in) - 6px);
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .bar.sub .mid > :not(.act):not(.spacer):not(.search):first-child,
+      .bar.sub .mid > :not(.act):not(.spacer):not(.search):last-child {
+        margin-left: 0;
+        margin-right: 0;
+      }
+      /* its icon is up in the header now: the row under it starts with what it holds */
+      .bar.sub .title {
+        display: none;
+      }
+      .close.pico {
+        cursor: default;
+      }
+      .close.pico:active {
+        transform: none;
       }
       .title {
         flex: none;
@@ -408,11 +632,43 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       .mid > .search {
         flex: 0 1 440px;
         min-width: 120px;
-        margin: 0 10px 0 18px;
+        margin: 0 var(--in) 0 18px;
       }
       /* lined up with the content under it (title_width): it takes that column's width */
       .mid > .search.wide {
         flex: 1 1 auto;
+      }
+      /* a phone: lent tabs (a schedule's rooms) or cards inside it take the bar – the title keeps its icon, and what
+         doesn't fit is swiped sideways (pushed to the end while it fits) */
+      @container (max-width: 560px) {
+        /* …unless all it holds is one drop-down of its own width: the name stays beside it */
+        .bar.tabs:not(:has(> .mid > glass-tabs[look="dropdown"]:not([stretch]):only-child)) .name {
+          display: none;
+        }
+        .bar.tabs .mid {
+          justify-content: flex-start;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+          padding: 0 6px;
+        }
+        .bar.tabs .mid::-webkit-scrollbar {
+          display: none;
+        }
+        .bar.tabs .mid > * {
+          flex-shrink: 0;
+        }
+        .bar.tabs .mid > :first-child {
+          margin-left: auto;
+        }
+      }
+      /* a phone: its choices (two dropdowns, a row of chips) take the whole bar – the icon gives way too */
+      @container (max-width: 400px) {
+        .bar.tabs:has(> .mid > glass-tabs[stretch]) .title,
+        .bar.tabs:has(> .mid > :not(glass-tabs[look="dropdown"])) .title {
+          display: none;
+        }
       }
       /* a phone: the search field takes the whole bar – the title gives way */
       @container (max-width: 560px) {
@@ -429,7 +685,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         display: flex;
         align-items: center;
         gap: 8px;
-        height: calc(var(--h) - 20px);
+        height: var(--ctl);
         padding: 0 6px 0 14px;
         border-radius: 999px;
         box-sizing: border-box;
@@ -516,17 +772,116 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         padding: 0 8px;
         justify-content: center;
       }
+      /* an icon alone stays round: the words beside it (a drop-down) take the rest */
+      .plain .act.round {
+        flex: none;
+        aspect-ratio: 1;
+        width: auto;
+        padding: 0;
+      }
       .mid > :not(.act):not(.spacer) {
         flex: 1;
         min-width: 0;
+      }
+      /* a phone: the bar's drop-downs (a pop-up's filters) as its menu's choices – as tall, 5 px in from the bar
+         all round, 2 px apart, sharing its whole width */
+      :host([phone]) .bar.tabs {
+        padding: 0 5px;
+      }
+      /* …and a period bar's ‹ › (a row of its own under the menu): as big, as far in from the bar's ends */
+      :host([phone]) .bar:not(.sub):has(> .mid > glass-period-bar) {
+        padding: 0;
+      }
+      :host([phone]) .bar .mid:has(> glass-period-bar) {
+        padding: 0 5px;
+      }
+      :host([phone]) .bar .mid > glass-period-bar {
+        margin: 0;
+        --glass-period-btn: calc(var(--h) - 10px);
+        --glass-period-inset: 5px;
+      }
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) {
+        padding: 0;
+        gap: 2px;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      :host([phone]) .bar.tabs .mid > glass-tabs[look="dropdown"] {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0;
+        --glass-period-btn: calc(var(--h) - 10px);
+        --glass-tabs-drop-width: 100%;
+        --glass-tabs-drop-max: none;
+      }
+      /* …and the buttons beside a drop-down (a schedule's settings, +): as tall, the last one concentric with the bar's end */
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]):has(> .act) {
+        gap: 6px;
+      }
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act {
+        height: calc(var(--h) - 10px);
+        margin: 0;
+      }
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act.round {
+        width: calc(var(--h) - 10px);
+      }
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act ha-icon {
+        --mdc-icon-size: 20px;
+      }
+      /* the row under the menu: whatever it holds (the alarm's buttons, a period bar, a schedule's rooms) sits alike –
+         as far in from the bar all round */
+      :host([phone]) .bar.sub,
+      :host([phone]) .bar.sub.tabs {
+        padding: 0 6px;
+      }
+      :host([phone]) .bar.sub .mid,
+      :host([phone]) .bar.sub .mid:has(> glass-period-bar),
+      :host([phone]) .bar.sub.tabs .mid:has(> glass-tabs[look="dropdown"]) {
+        padding: 0 calc(var(--in) - 6px);
+      }
+      :host([phone]) .bar.sub .mid > glass-period-bar {
+        --glass-period-btn: var(--ctl);
+        --glass-period-inset: 0px;
+      }
+      :host([phone]) .bar.sub.tabs .mid > glass-tabs[look="dropdown"] {
+        --glass-period-btn: var(--ctl);
+      }
+      :host([phone]) .bar.sub.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act {
+        height: var(--ctl);
+      }
+      :host([phone]) .bar.sub.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act.round {
+        width: var(--ctl);
+      }
+      :host([phone]) .bar.sub.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act ha-icon {
+        --mdc-icon-size: 18px;
       }
       /* a drop-down (glass-tabs style: dropdown – a pop-up's rooms): its own width, at the end of the bar */
       .mid > glass-tabs[look="dropdown"]:not(.act):not(.spacer) {
         flex: none;
       }
+      /* …unless it fills the width (stretch): the bar's room shared with the other stretched ones */
+      .mid > glass-tabs[stretch]:not(.act):not(.spacer),
+      .bar.tabs .mid > glass-tabs[stretch] {
+        flex: 1 1 0;
+        min-width: 0;
+        margin-left: 0;
+      }
+      /* …side by side with a gap, nothing to scroll – so no faded edges either */
+      .bar .mid:has(> glass-tabs[stretch]) {
+        gap: 8px;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+        padding: 0 var(--in) 0 calc(var(--in) - 6px);
+      }
+      /* the end ones concentric with the bar's rounded ends: as far from them as from its top and bottom */
+      .mid > glass-tabs[stretch]:not(.act):not(.spacer):last-child {
+        margin-right: 0;
+      }
       /* a card inside (e.g. the alarm's buttons, aligned to the end): as far from the bar's end as the search field */
       .mid > :not(.act):not(.spacer):not(.search):last-child {
-        margin-right: 10px;
+        margin-right: var(--in);
       }
       /* buttons: the dark liquid glass of the period bar's controls, concentric with the bar */
       .act {
@@ -534,7 +889,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         display: flex;
         align-items: center;
         gap: 7px;
-        height: calc(var(--h) - 20px);
+        height: var(--ctl);
         margin-left: 6px;
         padding: 0 15px 0 12px;
         border: 0;
@@ -572,8 +927,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       .yn {
         flex: none;
-        width: calc(var(--h) - 20px);
-        height: calc(var(--h) - 20px);
+        width: var(--ctl);
+        height: var(--ctl);
         padding: 0;
         border: 0;
         border-radius: 50%;
@@ -613,6 +968,16 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         --mdc-icon-size: 20px;
         display: flex;
       }
+      /* a card's lent controls (a schedule's tab picked, its settings, +): the dashboard's accent – the card's own material (tabs_glass / tabs_color) instead */
+      .act.picked:not(.mat) {
+        color: #fff;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%),
+          var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
       /* a choice that isn't selected: the light pill of the period bar's "now" */
       .act.off {
         color: var(--glass-home-text, #1c1c1e);
@@ -628,7 +993,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         box-shadow: none;
       }
       .act.round {
-        width: calc(var(--h) - 20px);
+        width: var(--ctl);
         padding: 0;
         justify-content: center;
       }
@@ -640,18 +1005,22 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         display: flex;
       }
       .act:last-child {
-        margin-right: 10px;
+        margin-right: var(--in);
       }
       /* the left group starts a little after the name */
       .mid > .act:first-child {
         margin-left: 18px;
       }
-      /* a plain bar has no name: the row sits evenly, 10 px from both ends (6 px of the bar's padding + 4) */
+      /* a plain bar has no name: the row sits evenly, as far from both ends as from its top */
       .plain .mid > .act:first-child {
-        margin-left: 4px;
+        margin-left: calc(var(--in) - 6px);
       }
       .plain .act:last-child {
-        margin-right: 10px;
+        margin-right: var(--in);
+      }
+      /* the row under a phone's header: its mid already in from its rounds */
+      .bar.sub .mid > .act:last-child {
+        margin-right: 0;
       }
       .close {
         flex: none;
@@ -685,9 +1054,9 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       .ico.mat,
       .ico.own-bg {
-        width: calc(var(--h) - 20px);
-        height: calc(var(--h) - 20px);
-        margin: 0 4px;
+        width: var(--ctl);
+        height: var(--ctl);
+        margin: 0 calc(var(--in) - 6px);
       }
       .close.mat {
         border: 0;

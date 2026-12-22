@@ -17,6 +17,7 @@ import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn } from "../core/motion";
 import { dragGridLine, dragResult, screenUnits, splitTracks, trackCss as tracks, trackList, trackOne } from "../core/layout";
 import { PANEL_PARTS } from "../core/card-parts";
+import { dragScroll } from "../core/drag-scroll";
 
 /**
  * Glass container that composes other cards. The panel owns the only backdrop blur;
@@ -67,6 +68,8 @@ interface PanelConfig extends BaseCardConfig {
   scroll?: boolean;
   /** scroll: each card's width (px or CSS); its height is the panel's `height` / the row's */
   item_width?: number | string;
+  /** scroll: the strip runs this far past the panel's sides (px; e.g. to the screen's edges), its first card still in line */
+  scroll_bleed?: number;
   columns?: number;
   rows?: number;
   /** grid: own column widths, e.g. "2 1" (shares), "60% 40%", "300px 1" – the number of columns follows. */
@@ -128,6 +131,7 @@ const ALL_ROOMS = "all";
 const OFF_STATES = ["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "locked", "paused"];
 
 class GlassPanel extends GlassElement<PanelConfig> {
+  static override popupCapable = false;
   static override parts = PANEL_PARTS;
   static getConfigElement() {
     return makeEditor(panelSpec);
@@ -216,7 +220,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     const key = (this._keyOf ??= `${g}|${JSON.stringify(this._config.cards)}`);
     if (this._offerKey && this._offerKey !== key) setOptions(this._offerKey.split("|")[0], undefined, offerKey(this._offerKey));
     this._offerKey = key;
-    setOptions(g, [{ id: ALL_ROOMS, name: tr("All rooms") }, ...rooms.map((r) => ({ id: r, name: r }))], offerKey(key));
+    setOptions(g, [{ id: ALL_ROOMS, name: tr("All rooms"), short: tr("Rooms") }, ...rooms.map((r) => ({ id: r, name: r }))], offerKey(key));
   }
 
   /** The children shown at the last render (motion: who came, who left). */
@@ -466,7 +470,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _dockTop(): number | undefined {
     const find = (root: Document | ShadowRoot, depth: number): HTMLElement | undefined => {
       for (const el of root.querySelectorAll<HTMLElement>("*")) {
-        if (el.localName === "glass-dock" && !el.hasAttribute("side") && !el.hasAttribute("inline")) return el;
+        // the bottom one (a phone's rooms at the top are not it), one drawn (not a hidden one of another dashboard)
+        if (el.localName === "glass-dock" && !el.hasAttribute("side") && !el.hasAttribute("inline") && !el.hasAttribute("top") && el.getClientRects().length) return el;
         if (el.shadowRoot && depth < 6) {
           const f = find(el.shadowRoot, depth + 1);
           if (f) return f;
@@ -474,7 +479,15 @@ class GlassPanel extends GlassElement<PanelConfig> {
       }
       return undefined;
     };
-    const dock = find(document, 0) as (HTMLElement & { restTop?: () => number | undefined }) | undefined;
+    // its own dashboard's first (the editor's preview: the device's dock, not one of the page behind it)
+    let own: ShadowRoot | undefined;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      if ((n as Element).localName === "glass-dashboard") {
+        own = (n as Element).shadowRoot ?? undefined;
+        break;
+      }
+    }
+    const dock = ((own && find(own, 0)) ?? find(document, 0)) as (HTMLElement & { restTop?: () => number | undefined }) | undefined;
     // a dock that shrinks when left alone: where it rests (not where it is while open)
     const rest = dock?.restTop?.();
     if (rest !== undefined) return rest;
@@ -718,6 +731,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
   }
 
   override disconnectedCallback() {
+    this._undrag?.();
+    this._undrag = this._dragEl = undefined;
     super.disconnectedCallback();
     this._pagesRo?.disconnect();
     this._unpages?.();
@@ -759,7 +774,19 @@ class GlassPanel extends GlassElement<PanelConfig> {
     if (rgb && el.style.getPropertyValue("--rgb-primary-text-color") !== rgb) el.style.setProperty("--rgb-primary-text-color", rgb);
   }
 
+  /** the sideways strip (scroll) dragged too – a mouse, a finger on a card that keeps it (core/drag-scroll) */
+  private _dragEl?: HTMLElement;
+  private _undrag?: () => void;
+  private _dragStrip() {
+    const el = (this.shadowRoot?.querySelector<HTMLElement>(".body.scroll") ?? undefined) as HTMLElement | undefined;
+    if (el === this._dragEl) return;
+    this._undrag?.();
+    this._dragEl = el;
+    this._undrag = el ? dragScroll(el) : undefined;
+  }
+
   protected override updated(changed: PropertyValues) {
+    this._dragStrip();
     super.updated(changed);
     // motion: the dashboard's entrance (the top panel of an area moves all its cards), and the
     // cards of a new page
@@ -1026,7 +1053,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
         @pointerdown=${this._onDown}
         @pointerup=${this._onUp}
         @wheel=${this._onWheel}
-        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? (this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;") : ""}${this._paged && this._fillRows ? body.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
+        style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? (this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;") : ""}${this._paged && this._fillRows ? body.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.scroll && layout === "row" && Number(c.scroll_bleed) > 0 ? `--bleed:${Number(c.scroll_bleed)}px;` : ""}${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
       >
         ${none ? html`<div class="none">${c.empty}</div>` : nothing}${this._children.length || !this._inEditor()
           ? shown
@@ -1240,9 +1267,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
         scroll-snap-type: x mandatory;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
-        /* room for the cards' shadows inside the clipping box */
-        padding: 4px 0 10px;
-        margin: -4px 0 -10px;
+        /* room for the cards' shadows inside the clipping box (--glass-shadow: 18 px down, 30 px soft – about
+           12 px above a card, 44 below), given back by the margins: the strip lies where it did */
+        padding: 14px var(--bleed, 0px) 44px;
+        margin: -14px calc(-1 * var(--bleed, 0px)) -44px;
+        scroll-padding-inline: var(--bleed, 0px);
       }
       /* scroll, a grid: its rows past the panel's height scroll up and down inside it – the page
          and what holds the panel (a pop-up) stay put */

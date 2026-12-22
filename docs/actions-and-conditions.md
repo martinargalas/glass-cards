@@ -21,6 +21,20 @@ tap_action:
 Lights, switches, fans and similar toggle on a tap by default; everything else opens its
 more-info dialog on a hold.
 
+### A card that goes to a pop-up
+
+Any card (not the containers, docks and bars) can lead to a pop-up, on a phone as on a tablet – a room's camera to
+the security one:
+
+```yaml
+type: custom:glass-camera
+popup_link: "#security"   # a pop-up's #hash, or a path (/lovelace/cameras)
+popup_opens: tap          # tap (default) | double_tap | hold
+```
+
+The card's own buttons, switches and sliders keep working. With a `sidebar_opens` on the same gesture the sidebar
+goes first. In the editor: **Goes to a pop-up**. A message in the notifications has its own `link`.
+
 ### Menus
 
 `action: menu` opens a small glass menu next to the button – a few related choices without a

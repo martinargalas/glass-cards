@@ -471,7 +471,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     this._fetchKey = undefined;
     this._cover = undefined;
     // a new layout counts at once, not only on the next resize
-    if (this.isConnected) this._layoutBy(this.getBoundingClientRect().width);
+    if (this.isConnected) this._layoutBy(this.offsetWidth || this.getBoundingClientRect().width);
   }
 
   /** side or stacked, and narrow: by the layout asked for and the card's width */
@@ -491,6 +491,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
       const cfg: Record<string, unknown> = {
         type: "custom:glass-status-bar",
         layout: "pills",
+        // as high as the tiles' round buttons
+        pill_height: 40,
         columns: Math.min(items.length, 4),
         items,
         ...(c.controls_glass ? { pill_glass: c.controls_glass } : {}),

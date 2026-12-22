@@ -3670,4 +3670,10 @@ export const cs: Dict = {
   "A select group, e.g. devices_room: only the cards of the room picked in it (a card's room, else its entity's area) – the panel hidden while none is left. A tabs card of that group without tabs shows the rooms.": "Skupina výběru, např. devices_room: jen karty místnosti v ní vybrané (místnost karty, jinak oblast její entity) – panel se skryje, když žádná nezbude. Místnosti ukáže karta záložek té skupiny bez vlastních záložek.",
   "When empty": "Když je prázdný",
   "A line in its place while none of its cards shows, e.g. No devices here": "Řádek na jeho místě, dokud se neukazuje žádná z jeho karet, např. Žádná zařízení",
+  "Goes to a pop-up": "Proklik do vyskakovacího okna",
+  "A tap on the card opens a pop-up – a camera in a room the security one. Its own buttons keep working.": "Klepnutí na kartu otevře vyskakovací okno – třeba kamera v pokoji to se zabezpečením. Vlastní tlačítka karty fungují dál.",
+  "Pick one, or type its link (#security) or a path (/lovelace/cameras)": "Vyber ho, nebo napiš jeho odkaz (#security) či cestu (/lovelace/cameras)",
+  "Opens on": "Otevře ho",
+  "The sidebar goes first when both use the same gesture": "Když mají stejné gesto, přednost má sidebar",
+  "A tap on its messages goes there – those with no link of their own": "Klepnutí na její zprávy vede sem – u těch, které nemají vlastní odkaz",
 };

@@ -58,6 +58,10 @@ interface PeriodBarConfig extends BaseCardConfig, PeriodSource {
   label_entity?: string;
   current_entity?: string;
   now_label?: string;
+  /** the period's name between ‹ › takes you back to now (today, this month…): lit while you look at another */
+  label_now?: boolean;
+  /** ‹ › at the bar's two ends, the period's name across the room between them (a phone's header row) */
+  nav_ends?: boolean;
   compact?: boolean;
   spread?: boolean;
   center?: boolean;
@@ -79,7 +83,11 @@ function part(m: Material | undefined, color: string | undefined, def: Material)
   return use ? { cls: `mat mat-${use}`, style: hasColor(color) ? matTint(color) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
 
+/** the current period by kind, in words */
+const NOW_NAME: Record<string, string> = { day: "Today", week: "This week", month: "This month", year: "This year" };
+
 class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
+  static override popupCapable = false;
   static override wrapTile = true;
   static override parts = PERIOD_PARTS;
   static override properties = { ...GlassElement.properties, _open: { state: true }, _hit: { state: true } };
@@ -292,6 +300,10 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     // kinds first: they stand at the start, the rest at the end
     const kindsFirst = order[0] === "kind" && order.length > 1 && !c.spread;
     const centred = !!c.center && !c.spread;
+    if (c.nav_ends && has("nav")) {
+      // the arrows at the ends, the name (and the way back to now) between – the rest left out
+      return html`<div class="bar lbar ends ${bar.cls || "control"}" style=${bar.style}>${this._nav(value, min, atNow, label, cs, period.kind)}</div>`;
+    }
     return html`<div class="bar lbar ${bar.cls || "control"} ${c.spread ? "spread" : ""} ${centred ? "center" : ""} ${segOnly ? "seg-only" : ""}" style=${bar.style}>
         ${centred
           ? html`<span class="mid">${has("nav") ? this._nav(value, min, atNow, label, cs) : nothing}</span>${has("now") || has("kind")
@@ -307,12 +319,22 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
   }
 
   /** ‹ the period's name › */
-  private _nav(value: number, min: number, atNow: boolean, label: unknown, cs: boolean) {
+  /* (the name of now in the period's kind, under the period: where you are, or where a tap takes you back) */
+  private _nav(value: number, min: number, atNow: boolean, label: unknown, cs: boolean, kind?: string) {
     const btn = this._btn ?? { cls: "", style: "" };
     return html`<button class="nav ${this._hit === -1 ? "hit" : ""} ${btn.cls}" style=${btn.style} aria-label=${tr("Previous")} ?disabled=${!(value > min)} @click=${() => this._step(-1)}>
           <ha-icon icon="mdi:chevron-left"></ha-icon>
         </button>
-        ${label ? html`<span class="label">${label}</span>` : nothing}
+        ${label
+          ? this._config?.label_now
+            ? html`<button class="label to-now ${atNow ? "" : "away"} ${kind ? "two" : ""}" aria-label=${this._config.now_label ?? tr("Now")} ?disabled=${atNow} @click=${() => this._now()}>
+                ${kind
+                  ? // two lines: the period, under it where you are – this week; looking at another: ↩ back to it
+                    html`<span class="main">${label}</span><span class="cap">${atNow ? nothing : html`<ha-icon icon="mdi:arrow-u-left-top"></ha-icon>`}${tr(NOW_NAME[kind] ?? "Now")}</span>`
+                  : label}
+              </button>`
+            : html`<span class="label">${label}</span>`
+          : nothing}
         <button class="nav ${this._hit === 1 ? "hit" : ""} ${btn.cls}" style=${btn.style} aria-label=${tr("Next")} ?disabled=${atNow} @click=${() => this._step(1)}>
           <ha-icon icon="mdi:chevron-right"></ha-icon>
         </button>`;
@@ -519,6 +541,75 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
         font-weight: 600;
         white-space: nowrap;
         font-variant-numeric: tabular-nums;
+      }
+      /* nav_ends: the arrows at the bar's ends (as far in as from its top), the name across the room between */
+      .bar.ends {
+        height: 100%;
+        min-height: var(--btn);
+        padding: 0;
+        gap: 6px;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .bar.ends .label {
+        flex: 1 1 auto;
+      }
+      /* two lines: the period, and under it now's name – the accent while you are there, a way back when not */
+      .label.to-now.two {
+        height: var(--btn);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        line-height: 1.1;
+      }
+      .label.to-now.two.away {
+        background: none;
+        color: inherit;
+      }
+      .two .main {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .two .cap {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--glass-accent, #0a84ff);
+      }
+      .two.away .cap {
+        padding: 1px 7px 1px 5px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--glass-accent, #0a84ff) 16%, transparent);
+      }
+      .two .cap ha-icon {
+        --mdc-icon-size: 12px;
+      }
+      /* label_now: the period's name a button back to now – plain while it is now, lit while another is shown */
+      .label.to-now {
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        height: calc(var(--btn) - 8px);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .label.to-now:disabled {
+        cursor: default;
+      }
+      .label.to-now.away {
+        background: color-mix(in srgb, var(--glass-accent, #0a84ff) 18%, transparent);
+        color: var(--glass-accent, #0a84ff);
       }
       /* accent: the buttons in the dashboard's accent, a touch lighter at the top (as a coloured tile) */
       :host([accent]) .nav.nav,

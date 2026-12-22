@@ -74,6 +74,8 @@ export interface GlassParams {
   /** The melt at the right neck, when it differs from the left's (0: neckK) – one end dragged, the
    *  other kept as it was. */
   neckKRight: number;
+  /** 1: the ends and necks above and below, not left and right (a vertical schedule's blocks) */
+  shapeAxis: number;
   blobX: number;
   blobY: number;
   blobR: number;
@@ -121,6 +123,7 @@ export const GLASS_DEFAULTS: Omit<GlassParams, "radius"> = {
   neckRight: 0,
   neckK: 0,
   neckKRight: 0,
+  shapeAxis: 0,
   blobX: 0,
   blobY: 0,
   blobR: 0,
@@ -151,6 +154,7 @@ uniform vec3 u_tintC;
 uniform vec4 u_blob;  // drop: centre (px from top left), radius (0 = none), melt
 uniform float u_shL;  // body starts this many px from the left
 uniform float u_neckKR; // the right neck's melt (px)
+uniform float u_axis;   // 1: "left" / "right" above / below – the shape turned on its side
 uniform vec4 u_neck;  // body ends this many px before the right; a neighbour's glass left, right (1); their melt (px)
 // a shape of its own (core/glass-text: a number in glass): its distance field instead of the rounded rect
 uniform sampler2D u_shape;
@@ -170,12 +174,28 @@ float smin(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.0) / max(k, 1e-3);
   return min(a, b) - h * h * k * 0.25;
 }
+// a body far shorter than it is thick (a schedule's half hour) narrower across too: a waist its neighbours
+// melt into, drawn the same in its own glass and in theirs
+float squeezed(float len, float thick) {
+  return thick * mix(0.55, 1.0, clamp(len / (thick * 0.3), 0.0, 1.0));
+}
 // the glass's outline: the body (from u_shL on), with a drop melted into it while one buds off
 float sdShape(vec2 c, vec2 b, float r) {
   // (an end past the box, < 0: the glass runs on into the next one's, its round out of sight)
   if (u_blob.z <= 0.0 && u_shL == 0.0 && u_neck.x == 0.0) return sdRoundRect(c, b, r);
+  // on its side: the same outline with the axes swapped (its start and end at the top and bottom)
+  if (u_axis > 0.5) {
+    c = c.yx;
+    b = b.yx;
+  }
   vec2 bb = vec2(max(0.5, b.x - (u_shL + u_neck.x) * 0.5), b.y);
-  float rr = min(r, min(bb.x, bb.y));
+  // a body much shorter than it is thick between two neighbours (a schedule's half hour): squeezed
+  // across as well – a waist the two melt into, not a flat slab
+  if (u_neck.y > 0.0 || u_neck.z > 0.0) bb.y = squeezed(bb.x, b.y);
+  // the rounds from the glass's own radius, not from this cell's size: a short cell would round its
+  // neighbours' ends tighter than they round them themselves, and the two halves of a neck wouldn't meet
+  float R = u_radius;
+  float rr = min(R, min(bb.x, bb.y));
   float d = sdRoundRect(c - vec2((u_shL - u_neck.x) * 0.5, 0.0), bb, rr);
   // the neighbours' glass just past the air (as tall as this one, as wide as theirs: u_neck.y / .z
   // their cell's width to this one's), melted into this – a neck between the two, as between drops
@@ -184,11 +204,13 @@ float sdShape(vec2 c, vec2 b, float r) {
     float ins = (u_shL + u_neck.x) * 0.5;
     if (u_neck.y > 0.0) {
       vec2 nb = vec2(max(1.0, u_neck.y * b.x - ins), b.y);
-      d = smin(d, sdRoundRect(c + vec2(b.x + u_shL + nb.x, 0.0), nb, min(r, min(nb.x, nb.y))), max(u_neck.w, 1e-3));
+      nb.y = squeezed(nb.x, b.y);
+      d = smin(d, sdRoundRect(c + vec2(b.x + u_shL + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neck.w, 1e-3));
     }
     if (u_neck.z > 0.0) {
       vec2 nb = vec2(max(1.0, u_neck.z * b.x - ins), b.y);
-      d = smin(d, sdRoundRect(c - vec2(b.x + u_neck.x + nb.x, 0.0), nb, min(r, min(nb.x, nb.y))), max(u_neckKR, 1e-3));
+      nb.y = squeezed(nb.x, b.y);
+      d = smin(d, sdRoundRect(c - vec2(b.x + u_neck.x + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neckKR, 1e-3));
     }
   }
   if (u_blob.z > 0.0) d = smin(d, length(c + b - u_blob.xy) - u_blob.z, u_blob.w);
@@ -665,7 +687,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_neck", "u_neckKR", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -992,6 +1014,7 @@ class Renderer {
     set("u_grey", p.grey);
     set("u_bright", p.bright);
     set("u_shL", p.shapeLeft * k);
+    set("u_axis", p.shapeAxis);
     gl.uniform4f(this.loc.u_neck, p.shapeRight * k, p.neckLeft, p.neckRight, p.neckK * k);
     gl.uniform1f(this.loc.u_neckKR, (p.neckKRight || p.neckK) * k);
     gl.uniform4f(this.loc.u_blob, p.blobX * k, p.blobY * k, p.blobR * k, p.blobK * k);

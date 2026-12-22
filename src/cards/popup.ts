@@ -4,7 +4,7 @@ import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { makeEditor } from "../editor/editor";
 import { popupSpec } from "../editor/specs";
-import { buildChildren, cardSource, forward, type ChildEl, type Mode } from "../core/container";
+import { buildChildren, cardSource, configForMode, forward, type ChildEl, type Mode } from "../core/container";
 import { resolveGlass, settings } from "../core/settings";
 import { openSheet, type SheetHandle } from "../core/sheet";
 import { setColumnStyle, type Tint } from "../core/card-sidebar";
@@ -35,6 +35,7 @@ import type { MenuButton } from "../core/popup-menu";
  *   top: 40px            # its distance from the screen's top (default 0)
  *   fit: dashboard       # over the glass dashboard's own box instead (beside its docks, within its edges)
  *   header: false        # no title bar – e.g. with a glass-popup-header card as the first card
+ *   header_sticky: false # the title bar (or that header card) scrolls away with the cards (default: it stays)
  *   glass: frosted       # its own glass (default: the window's dark / light glass)
  *   background_opacity: 0  # the window's own glass: its colour 0–100 (80 by day, 74 by night) –
  *   background_blur: 50    #   0 and a blur: only the page behind it, blurred (as Bubble's bg_opacity / bg_blur)
@@ -126,10 +127,32 @@ const hashOf = (h: string | undefined) => (h ? `#${String(h).replace(/^#/, "")}`
 /**
  * A glass pop-up's content: its cards in one column (its gap, padding, align, justify), on its levels
  * of glass (tile_glass / control_glass and their colours, as a sidebar's). `fill`: as tall as the
- * pop-up, a card with `height: 100%` taking what the others leave. Glass Studio draws its preview with it.
+ * pop-up, a card with `height: 100%` taking what the others leave (not on a phone: there its cards run
+ * as long as they are and the pop-up scrolls). Glass Studio draws its preview with it.
  */
-export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { mode?: Mode; fill?: boolean; reuse?: ChildEl[] }) {
-  const els = buildChildren(c.cards ?? [], hass, {
+export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { mode?: Mode; fill?: boolean; reuse?: ChildEl[]; liftHead?: boolean }) {
+  // liftHead (header_sticky): its header card – on top, or the first in a panel on top – taken out, to stand
+  // above the scrolling cards (the window's `head`): they scroll away under it, never over its ×
+  let cards = c.cards ?? [];
+  let head: ChildEl[] = [];
+  if (o.liftHead && c.header_sticky !== false) {
+    const first = cards[0] as { type?: string; cards?: BaseCardConfig[] } | undefined;
+    const isHead = (x: unknown) => (x as { type?: string } | undefined)?.type === "custom:glass-popup-header";
+    let hc: BaseCardConfig | undefined;
+    if (isHead(first)) {
+      hc = cards[0];
+      cards = cards.slice(1);
+    } else if (first?.type === "custom:glass-panel" && isHead(first.cards?.[0])) {
+      hc = first.cards![0];
+      cards = [{ ...(first as BaseCardConfig), cards: first.cards!.slice(1) } as BaseCardConfig, ...cards.slice(1)];
+    }
+    if (hc) {
+      head = buildChildren([hc], hass, { nested: false, mode: o.mode });
+      if (hass) forward(head, hass);
+      head[0].style.marginBottom = "0";
+    }
+  }
+  const els = buildChildren(cards, hass, {
     nested: !!c.tile_glass,
     glass: c.tile_glass ? resolveGlass(c.tile_glass) : undefined,
     controlGlass: c.control_glass ? resolveGlass(c.control_glass) : undefined,
@@ -144,7 +167,12 @@ export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { 
   if (!box.style.gap) box.style.gap = "14px";
   box.append(...els);
   // a glass-popup-header on top: the gap is all the room under it (its own 4 px are for Bubble Card's pop-up)
-  if (els[0]?.localName === "glass-popup-header") els[0].style.marginBottom = "0";
+  if (els[0]?.localName === "glass-popup-header") {
+    els[0].style.marginBottom = "0";
+  }
+  // header_sticky (default): its header card – on top or in a panel – stays at the window's top, its × always
+  // at hand, while the cards scroll under it
+  if (c.header_sticky !== false) box.style.setProperty("--glass-popup-header-pos", "sticky");
   if (o.fill) {
     box.style.height = "100%";
     box.style.boxSizing = "border-box";
@@ -153,7 +181,7 @@ export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { 
       if (String(h ?? "").trim() === "100%") el.style.cssText += ";flex:1 1 0;min-height:0";
     }
   }
-  return { box, els };
+  return { box, els, head };
 }
 
 const len = (v: number | string | undefined) => (v === undefined || v === "" ? undefined : typeof v === "number" || /^-?\d+(\.\d+)?$/.test(String(v)) ? `${v}px` : String(v));
@@ -162,11 +190,14 @@ const len = (v: number | string | undefined) => (v === undefined || v === "" ? u
 const livePopups = new Set<GlassPopup>();
 
 class GlassPopup extends GlassElement<PopupConfig> {
+  static override popupCapable = false;
   private _sheet?: SheetHandle;
   private _els: ChildEl[] = [];
   /** pages: the one shown, and the column it is drawn in (swapped in place) */
   private _page = 0;
   private _box?: HTMLElement;
+  /** header_sticky: the window's still header, its header card in it */
+  private _headBox?: HTMLElement;
 
   /** pages: each page's hash (the first: the pop-up's own) */
   private _pageHashes(): string[] {
@@ -281,9 +312,11 @@ class GlassPopup extends GlassElement<PopupConfig> {
     if (!c?.pages?.[i] || !this._sheet?.open || !this._box) return;
     if (i === this._page) return;
     this._page = i;
-    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && !!this._overlay() });
+    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && settings.mode !== "mobile" && !!this._overlay(), liftHead: true });
     this._box.replaceChildren(...box.childNodes);
-    this._els = els;
+    // a page's own header (its tabs) in place of the last one's
+    this._headBox?.replaceChildren(...head);
+    this._els = [...head, ...els];
     if (!reducedMotion()) this._box.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
     const h = this._pageHashes()[i];
     if (decodeURIComponent(location.hash) !== h) {
@@ -302,7 +335,8 @@ class GlassPopup extends GlassElement<PopupConfig> {
 
   /** Its cards, made when it opens and dropped when it closes: an unopened pop-up costs nothing. */
   override openSidebar() {
-    const c = this._config;
+    // its settings for this device (responsive.mobile: a lighter or clearer window, other corners…)
+    const c = this._config ? ((configForMode(this._config, settings.mode) as typeof this._config | null) ?? this._config) : undefined;
     if (!c) return;
     // pages: open already – a page's hash (its own address, as the dock switched it) turns to that page
     const at = this._pageHashes().indexOf(decodeURIComponent(location.hash));
@@ -314,9 +348,17 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const within = this._overlay();
     // pages: the one its address names (the first otherwise)
     this._page = at > 0 ? at : 0;
-    const { box, els } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && !!within });
-    this._els = els;
+    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && settings.mode !== "mobile" && !!within, liftHead: true });
+    this._els = [...head, ...els];
     this._box = box;
+    // its header card above the scrolling cards (header_sticky)
+    const headBox = document.createElement("div");
+    headBox.style.cssText = "display:flex;flex-direction:column";
+    headBox.append(...head);
+    // whose cards these are (the window is drawn elsewhere: the dashboard's overlay) – a header in them knows its pop-up
+    (headBox as HTMLElement & { glassPopup?: object }).glassPopup = this;
+    (box as HTMLElement & { glassPopup?: object }).glassPopup = this;
+    this._headBox = head.length ? headBox : undefined;
     this._sheet = openSheet({
       popup: true,
       title: c.name ?? "",
@@ -327,6 +369,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       width: len(c.width),
       top: len(c.top),
       radius: len(c.radius),
+      // the cards' corners may differ by device (responsive.mobile: card_radius)
       cardRadius: c.card_radius === "concentric" ? "concentric" : len(c.card_radius as number | string | undefined),
       glass: c.glass,
       tint: c.glass_tint,
@@ -342,6 +385,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       host: this,
       dark: this.nightNow(),
       render: () => html`${box}`,
+      head: head.length ? () => html`${headBox}` : undefined,
       onClose: () => {
         returnDock(this);
         this._els = [];
