@@ -9,7 +9,8 @@ import { language, preview, previewSize, setPreviewMode } from "../core/settings
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
 import { ALSO_KEY } from "./offer";
-import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { merge, same as equal } from "./merge";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
   foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
@@ -45,6 +46,13 @@ import { setStill, stillTree } from "../core/motion";
 type Cfg = Record<string, any>;
 /** Keys from the dashboard config down to a node: ["main", 0, "cards", 2]. */
 type Path = (string | number)[];
+
+/** A dashboard to write: what it was when loaded, what it should be, where the edited card sits in it. */
+type Target = { base: string; next: Cfg; card?: Path; save?: (cfg: Cfg) => Promise<unknown> };
+/** What was written: merged – with changes made elsewhere in it, the edited card now at `path`. */
+type Written = { cfg: Cfg; path?: Path; merged: boolean };
+/** Marks the edited card while two versions are merged. */
+const HERE = "__glass_here";
 type DashEl = HTMLElement & { setConfig(c: Cfg): void; hass?: HomeAssistant; preview?: boolean };
 type EditorEl = HTMLElement & { setConfig(c: Cfg): void; hass?: HomeAssistant; lovelace?: unknown };
 
@@ -186,6 +194,7 @@ export class GlassStudio extends LitElement {
     _host: { state: true },
     _dashList: { state: true },
     _notice: { state: true },
+    _conflict: { state: true },
     _pageAsk: { state: true },
     _busy: { state: true },
     _demoOffer: { state: true },
@@ -286,6 +295,8 @@ export class GlassStudio extends LitElement {
   private _demoChecked = false;
   /** A message over the preview: saved, a conflict, an error. */
   declare _notice?: { text: string; kind: "ok" | "warn" | "error" };
+  /** Someone else changed the same place: asked whose version stays. */
+  declare _conflict?: { text: string; again: () => void };
   /** A card added to a paged panel landed on the next page: fit it on the page it was added to, or leave it. */
   declare _pageAsk?: { list: Path; card: Cfg; page: number; rows?: string; text: string };
   declare _busy: boolean;
@@ -2617,7 +2628,7 @@ export class GlassStudio extends LitElement {
     const out: GlassStudio["_srcPops"] = [];
     // pop-up dashboards made in the UI open for editing here; YAML ones are only shown.
     // From HA's card dialog the dashboard it saves is left out: its Save would write its own old copy over ours.
-    const here = this.standalone ? undefined : (this.lovelace as any)?.urlPath;
+    const here = this.standalone ? undefined : ((this.lovelace as any)?.urlPath ?? (this.haDialog && this._panel()?.lovelace?.urlPath));
     this._dashList ??= await listDashboards(this.hass as any).catch(() => []);
     const open: Record<string, Cfg> = {};
     for (const src of srcs) {
@@ -5030,40 +5041,81 @@ export class GlassStudio extends LitElement {
 
   declare _confirmCancel: boolean;
 
-  /** Pop-up dashboards changed here: what to write to each (checked against what was loaded). */
-  private _sourceTargets(): Map<string | null, { base: string; next: Cfg }> {
-    const out = new Map<string | null, { base: string; next: Cfg }>();
+  /** Pop-up dashboards changed here: what to write to each (merged with what was saved there meanwhile). */
+  private _sourceTargets(): Map<string | null, Target> {
+    const out = new Map<string | null, Target>();
     for (const [url, cfg] of Object.entries((this._config.__sources ?? {}) as Record<string, Cfg>))
       if (this._srcBase[url] !== undefined && JSON.stringify(cfg) !== this._srcBase[url]) out.set(url, { base: this._srcBase[url], next: cfg });
     return out;
   }
 
   /**
-   * Writes dashboards straight to HA. Each is read again first: if it is not what was
-   * loaded here, someone saved it meanwhile and nothing is written. The version saved
-   * over is kept in this browser (Undo the last save).
+   * Writes dashboards straight to HA. Each is read again first: what someone saved there
+   * meanwhile is merged in. Where both changed the same place nothing is written and the
+   * user is asked (`again` saves with their version there). The version saved over is kept
+   * in this browser (Undo the last save).
    */
-  private async _write(targets: Map<string | null, { base: string; next: Cfg }>): Promise<boolean> {
+  private async _write(targets: Map<string | null, Target>, again: () => void, force = false): Promise<Map<string | null, Written> | undefined> {
     const hass = this.hass as any;
-    const fresh = new Map<string | null, Cfg>();
+    const out = new Map<string | null, Written & { now: Cfg }>();
+    const places: string[] = [];
     for (const [url, tg] of targets) {
       const now = await loadConfig(hass, url);
-      if (JSON.stringify(now) !== tg.base) {
-        this._notice = { kind: "error", text: `${t("The dashboard was changed elsewhere after it was opened here – nothing was saved:")} ${url ?? "Overview"}. ${t("Reopen it to see the change.")}` };
-        return false;
+      const base = JSON.parse(tg.base) as Cfg;
+      const next = JSON.parse(JSON.stringify(tg.next)) as Cfg;
+      if (equal(now, base)) {
+        out.set(url, { now, cfg: next, path: tg.card, merged: false });
+        continue;
       }
-      fresh.set(url, now);
+      // the edited card is marked: cards added before it may have moved it
+      if (tg.card) (get(next, tg.card) as Cfg)[HERE] = true;
+      const { value: cfg, conflicts } = merge(base, next, now);
+      const path = tg.card && findGlass(cfg).find((x) => (get(cfg, x.path) as Cfg)[HERE])?.path;
+      if (path) delete (get(cfg, path) as Cfg)[HERE];
+      for (const c of conflicts) {
+        const place = typeof c.type === "string" && c.type.startsWith("custom:") ? describeCard(c).title : String(c.title ?? c.path ?? url ?? t("Overview"));
+        if (!places.includes(place)) places.push(place);
+      }
+      out.set(url, { now, cfg, path, merged: true });
     }
-    for (const [url, tg] of targets) {
-      await backup(url, fresh.get(url)!);
-      await saveConfig(hass, url, tg.next);
-      if (url !== null && this._srcBase[url] !== undefined) this._srcBase[url] = JSON.stringify(tg.next);
+    if (places.length && !force) {
+      this._askConflict(`${t("Someone else changed the same place meanwhile – nothing was saved yet:")} ${places.slice(0, 3).join(", ")}${places.length > 3 ? "…" : ""}.`, again);
+      return undefined;
     }
-    return true;
+    for (const [url, w] of out) {
+      await backup(url, w.now, w.cfg);
+      const save = targets.get(url)!.save;
+      await (save ? save(w.cfg) : saveConfig(hass, url, w.cfg));
+      if (url !== null && this._srcBase[url] !== undefined) {
+        this._srcBase[url] = JSON.stringify(w.cfg);
+        // edits made while it was saving stay on top
+        const open = this._config.__sources?.[url];
+        if (w.merged && open) this._attachSources({ [url]: merge(targets.get(url)!.next, open, w.cfg).value });
+      }
+    }
+    return out;
+  }
+
+  /** Both sides changed the same place: whose version stays is the user's choice. */
+  private _askConflict(text: string, again: () => void) {
+    this._notice = undefined;
+    this._conflict = { text, again };
+  }
+
+  /** Conflict: takes the version in HA; what was changed here goes. */
+  private async _loadTheirs() {
+    this._conflict = undefined;
+    if (this.standalone && this._host) {
+      this._past = [];
+      await this.openDashboard(this._host.url, this._host.which);
+    } else {
+      this._cancel(true);
+      await this._panel()?._fetchConfig?.(false);
+    }
   }
 
   /** Standalone Save: the pop-up dashboards changed here and the dashboard with the edited card. */
-  private async _saveDirect() {
+  private async _saveDirect(force = false) {
     const h = this._host;
     if (!h || this._busy) return;
     if (h.mode === "yaml") {
@@ -5071,10 +5123,14 @@ export class GlassStudio extends LitElement {
       return;
     }
     this._busy = true;
+    this._conflict = undefined;
+    const again = () => void this._saveDirect(true);
     try {
       const targets = this._sourceTargets();
+      const before = this._config;
       const main = this._main();
       const json = JSON.stringify(main);
+      let done: Map<string | null, Written> | undefined;
       if (json !== h.card || h.newView) {
         // the dashboard may be a pop-up source of its own: one write with both changes
         const own = targets.get(h.url) ?? { base: h.base, next: h.full };
@@ -5085,21 +5141,42 @@ export class GlassStudio extends LitElement {
           next.views = [...(next.views ?? []), { title: "Glass", path: "glass", type: "panel", cards: [main] }];
           path = ["views", next.views.length - 1, "cards", 0];
         } else next = putAt(own.next, h.path, main);
-        targets.set(h.url, { base: own.base, next });
-        if (!(await this._write(targets))) return;
-        this._host = { ...h, full: next, base: JSON.stringify(next), path, card: json, newView: false, hits: findGlass(next) };
+        targets.set(h.url, { base: own.base, next, card: path });
+        if (!(done = await this._write(targets, again, force))) return;
+        const w = done.get(h.url)!;
+        const at = w.path ?? path;
+        const saved = get(w.cfg, at) as Cfg;
+        const hits = findGlass(w.cfg);
+        this._host = { ...h, full: w.cfg, base: JSON.stringify(w.cfg), path: at, card: JSON.stringify(saved), newView: false, hits, which: Math.max(0, hits.findIndex((x) => same(x.path, at))) };
+        if (w.merged) {
+          // what others changed shows here too; edits made while it was saving stay on top
+          const { __sources } = this._config;
+          const card = merge(main, this._main(), saved).value;
+          this._config = __sources ? { ...card, __sources } : card;
+          this._sent = this._main();
+          this._sel = [];
+        }
         // a pop-up source that is this dashboard: its copy carries the saved card too
-        if (h.url !== null && this._config.__sources?.[h.url]) this._attachSources({ [h.url]: next });
+        if (h.url !== null && this._config.__sources?.[h.url]) {
+          this._attachSources({ [h.url]: w.cfg });
+          this._srcBase[h.url] = JSON.stringify(w.cfg);
+        }
       } else {
         if (!targets.size) {
           this._notice = { kind: "ok", text: t("Nothing to save") };
           return;
         }
-        if (!(await this._write(targets))) return;
+        if (!(done = await this._write(targets, again, force))) return;
+        // pop-ups of this very dashboard: the next save starts from what is there now
+        const w = done.get(h.url);
+        if (w && !w.merged) this._host = { ...h, full: w.cfg, base: JSON.stringify(w.cfg) };
       }
-      this._past = [];
-      this._future = [];
-      this._notice = { kind: "ok", text: t("Saved") };
+      const merged = [...done.values()].some((w) => w.merged);
+      if (merged || this._config === before) {
+        this._past = [];
+        this._future = [];
+      }
+      this._notice = { kind: "ok", text: t(merged ? "Saved – together with what was changed elsewhere meanwhile" : "Saved") };
     } catch (e: any) {
       this._notice = { kind: "error", text: `${t("Saving failed:")} ${e?.message ?? e}` };
     } finally {
@@ -5116,8 +5193,13 @@ export class GlassStudio extends LitElement {
       this._notice = { kind: "warn", text: t("No earlier version of this dashboard is kept in this browser.") };
       return;
     }
-    if (!confirm(`${t("Put back the version saved over at")} ${new Date(b.time).toLocaleString()}? ${t("Changes not saved here are lost.")}`)) return;
     try {
+      const now = await loadConfig(this.hass as any, h.url);
+      const mine = untouchedSince(b, now);
+      const newer = mine === false ? ` ${t("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
+      if (!confirm(`${t("Put back the version saved over at")} ${new Date(b.time).toLocaleString()}?${newer} ${t("Changes not saved here are lost.")}`)) return;
+      // not (surely) what was saved from here: keep it before it goes
+      if (!mine) await backup(h.url, now, b.config);
       await saveConfig(this.hass as any, h.url, b.config);
       await dropBackup(b.id!);
       this._past = [];
@@ -5145,6 +5227,7 @@ export class GlassStudio extends LitElement {
       this._host = { url, mode: info.mode, full, base: JSON.stringify(full), path: hit?.path ?? [], card: hit ? JSON.stringify(card) : "", newView: !hit, hits, which: hit ? hits.indexOf(hit) : 0 };
       this.lovelace = { config: full, urlPath: url, mode: info.mode, editMode: true, locale: (this.hass as any)?.locale };
       this._closePopup();
+      this._conflict = undefined;
       this._srcKey = undefined;
       this._srcBase = {};
       this._srcPops = [];
@@ -5462,22 +5545,63 @@ export class GlassStudio extends LitElement {
     }
   }
 
-  /** Save: the change goes to HA's dialog, which saves the dashboard as its own Save button does. */
-  private async _save() {
-    // pop-up dashboards changed here are written first: a conflict stops before anything else
-    const targets = this._sourceTargets();
-    if (targets.size) {
-      try {
-        if (!(await this._write(targets))) return;
-      } catch (e: any) {
-        this._notice = { kind: "error", text: `${t("Saving failed:")} ${e?.message ?? e}` };
-        return;
-      }
-    }
-    this.flush();
+  /** HA's dashboard panel behind its card dialog. */
+  private _panel(): (HTMLElement & Record<string, any>) | undefined {
+    const main = document.querySelector("home-assistant")?.shadowRoot?.querySelector("home-assistant-main");
+    return (main?.shadowRoot?.querySelector("ha-panel-lovelace") as (HTMLElement & Record<string, any>) | null) ?? undefined;
+  }
+
+  /**
+   * Save: the change goes to HA's dialog, which saves the dashboard as its own Save button does.
+   * That writes the whole dashboard as this page once loaded it, over anything saved since – so
+   * when HA has another version by now, the change is merged into that one and written here.
+   */
+  private async _save(force = false) {
+    if (this._busy) return;
+    this._busy = true;
+    this._conflict = undefined;
     const d = this.haDialog;
-    // let the dialog take the last change before saving
-    await new Promise((r) => setTimeout(r, 50));
+    let own = false;
+    try {
+      this.flush();
+      // let the dialog take the last change before saving
+      await new Promise((r) => setTimeout(r, 50));
+      const again = () => void this._save(true);
+      const targets = this._sourceTargets();
+      const ll = d && this._panel()?.lovelace;
+      const raw = ll?.rawConfig as Cfg | undefined;
+      let keep: { url: string | null; now: Cfg; next?: Cfg } | undefined;
+      if (ll && raw && ll.mode === "storage" && !raw.strategy) {
+        const url = (ll.urlPath ?? null) as string | null;
+        const now = await loadConfig(this.hass as any, url);
+        const orig = d._params?.cardConfig;
+        const hits = findGlass(raw);
+        const twins = hits.filter((x) => equal(get(raw, x.path), orig));
+        const path = (hits.find((x) => get(raw, x.path) === orig) ?? (twins.length === 1 ? twins[0] : undefined))?.path;
+        const next = path && putAt(raw, path, d._cardConfig ?? this._main());
+        if (equal(now, raw)) keep = { url, now, next };
+        else if (next) {
+          own = true;
+          targets.set(url, { base: JSON.stringify(raw), next, card: path, save: (cfg) => ll.saveConfig(cfg) });
+        } else if (force) keep = { url, now };
+        else {
+          this._askConflict(t("The dashboard was changed elsewhere meanwhile and the two versions can't be put together – nothing was saved yet."), again);
+          return;
+        }
+      }
+      if (targets.size && !(await this._write(targets, again, force))) return;
+      if (keep) await backup(keep.url, keep.now, keep.next);
+      if (own) ll.showToast?.({ message: t("Saved – together with what was changed elsewhere meanwhile") });
+    } catch (e: any) {
+      this._notice = { kind: "error", text: `${t("Saving failed:")} ${e?.message ?? e}` };
+      return;
+    } finally {
+      this._busy = false;
+    }
+    if (own) {
+      this._cancel(true);
+      return;
+    }
     const save = d && (typeof d._save === "function" ? d._save : undefined);
     this.onClose?.();
     if (!save) return; // not in HA's dialog (or HA changed it): the change waits there for its Save
@@ -5498,6 +5622,7 @@ export class GlassStudio extends LitElement {
     this.onClose?.();
     const d = this.haDialog;
     try {
+      d?._discardDirtyStateChanges?.();
       d?.closeDialog?.();
     } catch (e) {
       console.warn("glass-studio: close", e);
@@ -5758,7 +5883,7 @@ export class GlassStudio extends LitElement {
                 <ha-icon .icon=${"mdi:dock-window"}></ha-icon>${t("Classic editor")}
               </button>
               <button class="quiet" @click=${() => this._cancel()}>${t("Cancel")}</button>
-              <button class="done" @click=${() => this._save()}>${t("Save")}</button>`
+              <button class="done" ?disabled=${this._busy} @click=${() => this._save()}>${t(this._busy ? "Saving…" : "Save")}</button>`
           : this.standalone
             ? html`<button class="icon" title=${t("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
                   <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
@@ -5779,6 +5904,19 @@ export class GlassStudio extends LitElement {
             <ha-icon .icon=${this._notice.kind === "ok" ? "mdi:check-circle-outline" : this._notice.kind === "warn" ? "mdi:information-outline" : "mdi:alert-circle-outline"}></ha-icon>
             <span>${this._notice.text}</span>
             <button class="icon small" title=${t("Close")} @click=${() => (this._notice = undefined)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
+          </div>`
+        : nothing}
+      ${this._conflict
+        ? html`<div class="notice warn conflict">
+            <ha-icon .icon=${"mdi:source-merge"}></ha-icon>
+            <span
+              >${this._conflict.text}<small
+                >${t("Save mine: your version stays there, the other one is kept in this browser. Load theirs: your unsaved changes are lost.")}</small
+              ></span
+            >
+            <button class="done" ?disabled=${this._busy} @click=${() => this._conflict?.again()}>${t("Save mine")}</button>
+            <button class="quiet" ?disabled=${this._busy} @click=${() => void this._loadTheirs()}>${t("Load theirs")}</button>
+            <button class="icon small" title=${t("Keep editing")} @click=${() => (this._conflict = undefined)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
           </div>`
         : nothing}
       ${this._pageAsk

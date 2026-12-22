@@ -1,8 +1,8 @@
 /*
  * The large editor outside HA's card dialog: lists dashboards, finds their
- * glass-dashboard cards and saves straight to HA (lovelace/config/save) – after
- * checking nobody changed the dashboard meanwhile and keeping the previous
- * version in the browser (IndexedDB), to put back with "Undo the last save".
+ * glass-dashboard cards and saves straight to HA (lovelace/config/save) – with what
+ * others changed meanwhile merged in (./merge) and the previous version kept in the
+ * browser (IndexedDB), to put back with "Undo the last save".
  */
 
 import { DEMO_DASHBOARD, DEMO_POPUPS, DEMO_POPUPS_URL, ROOMS_DASHBOARD, ROOMS_POPUPS } from "../demo/dashboard";
@@ -344,7 +344,17 @@ function db(): Promise<IDBDatabase> {
   });
 }
 
-type Backup = { id?: number; url: string; time: number; config: Cfg };
+type Backup = {
+  id?: number;
+  url: string;
+  time: number;
+  config: Cfg;
+  /** the sum of what was saved over it: anything else in HA was saved by someone after that */
+  over?: string;
+};
+
+/** Whether the dashboard is still what was saved over the backup; undefined: a backup from before that was kept. */
+export const untouchedSince = (b: Backup, now: Cfg): boolean | undefined => (b.over === undefined ? undefined : b.over === sumOf(now));
 
 async function backups(url: string | null): Promise<Backup[]> {
   const d = await db();
@@ -355,13 +365,13 @@ async function backups(url: string | null): Promise<Backup[]> {
   });
 }
 
-/** Keeps `config` (the version about to be saved over); the oldest beyond KEEP go. */
-export async function backup(url: string | null, config: Cfg) {
+/** Keeps `config` (the version about to be saved over, by `next`); the oldest beyond KEEP go. */
+export async function backup(url: string | null, config: Cfg, next?: Cfg) {
   try {
     const old = await backups(url);
     const d = await db();
     const st = d.transaction("backups", "readwrite").objectStore("backups");
-    st.add({ url: url ?? "", time: Date.now(), config });
+    st.add({ url: url ?? "", time: Date.now(), config, ...(next ? { over: sumOf(next) } : {}) });
     for (const b of old.slice(KEEP - 1)) st.delete(b.id!);
   } catch (e) {
     console.warn("glass-studio: backup", e);

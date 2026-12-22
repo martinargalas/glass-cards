@@ -170,7 +170,9 @@ follows as you type; YAML that doesn't parse is not applied – the last valid v
 
 ## Saving safely
 
-- Before saving, Dashboard Studio checks the dashboard wasn't changed elsewhere since you opened it
-  (another browser, another person). If it was, nothing is overwritten and you're told.
+- Before saving, Dashboard Studio checks whether the dashboard was changed elsewhere since you opened
+  it (another browser, another person). If it was, both sets of changes are put together and saved.
+- If you both changed the same place, nothing is saved until you choose: **Save mine** keeps your
+  version there (the other one is kept in your browser), **Load theirs** drops your unsaved changes.
 - The version before each save is kept **in your browser** – **Undo the last save** puts it back.
 - Dashboards kept in YAML files can be shown and explored, not saved.
