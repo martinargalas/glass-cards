@@ -137,7 +137,17 @@ export class GlassMediaSpeakers extends LitElement {
     }
     if (key !== this._tabsKey) {
       this._tabsKey = key;
-      const tab = { player: { name: tr("Player") }, play: { name: tr("Speakers") }, group: { name: tr("Play together"), short_name: tr("Group") }, library: { name: tr("Library") } };
+      // a language with long names has shorter ones for a phone ("Speakers|short"); without one the name stays
+      const short = (name: string) => {
+        const s = tr(`${name}|short`);
+        return s === `${name}|short` ? {} : { short_name: s };
+      };
+      const tab = {
+        player: { name: tr("Player"), ...short("Player") },
+        play: { name: tr("Speakers"), ...short("Speakers") },
+        group: { name: tr("Play together"), short_name: tr("Group") },
+        library: { name: tr("Library"), ...short("Library") },
+      };
       this._tabs.setConfig({ type: "custom:glass-tabs", group: this._group, default: mode, tabs: modes.map((m) => ({ id: m, ...tab[m] })) });
     }
     this._tabs.hass = this.hass;

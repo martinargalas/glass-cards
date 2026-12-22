@@ -3377,6 +3377,8 @@ export const cs: Dict = {
   "The tab shown first. Automatic: Player where there is one, Library after a tap on the player, else Speakers": "Záložka, která se ukáže první. Automaticky: Přehrávač, pokud tam je, Knihovna po klepnutí na přehrávač, jinak Reproduktory",
   "Player in the sidebar": "Přehrávač v postranním panelu",
   "A tab with the whole player: the cover, seeking, previous and next, the volume": "Záložka s celým přehrávačem: obal, posun ve skladbě, předchozí a další, hlasitost",
+  "Player|short": "Hraje",
+  "Speakers|short": "Repro",
   "Tabs in a sidebar": "Záložky v postranním panelu",
   "Opened in another card's sidebar (a speaker's tile): Player, Play together and Library as its tabs": "Otevřený v postranním panelu jiné karty (dlaždice reproduktoru): záložky Přehrávač, Hrát spolu a Knihovna",
   "Shown instead where the name doesn't fit (All devices: Devices)": "Ukáže se tam, kde se název nevejde (Všechna zařízení: Zařízení)",

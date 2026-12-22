@@ -121,15 +121,19 @@ class GlassTabs extends GlassElement<TabsConfig> {
   }
 
   /** a row of tabs on a small phone: a name that would be cut gives way to its short one (short_name) – measured, so
-   *  it holds in any language and font */
+   *  it holds in any language and font. Still too long (320 px): smaller letters closer together (tighter) */
   private _fitRo?: ResizeObserver;
   private _fit = () => {
     const row = this.renderRoot.querySelector<HTMLElement>(".tabs");
-    if (!row?.querySelector(".short")) return this.removeAttribute("tight");
-    if (!row.clientWidth) return;
+    if (row && !row.clientWidth) return;
     this.removeAttribute("tight");
-    const cut = [...row.querySelectorAll<HTMLElement>(".tab span:not(.short)")].some((s) => s.scrollWidth > s.clientWidth) || row.scrollWidth > row.clientWidth;
-    this.toggleAttribute("tight", cut);
+    this.removeAttribute("tighter");
+    if (!row?.querySelector(".short")) return;
+    // (a hidden name measures 0 × 0: never cut)
+    const cut = () => [...row.querySelectorAll<HTMLElement>(".tab span")].some((s) => s.scrollWidth > s.clientWidth) || row.scrollWidth > row.clientWidth;
+    if (!cut()) return;
+    this.setAttribute("tight", "");
+    this.toggleAttribute("tighter", cut());
   };
 
   protected override updated(changed: PropertyValues) {
@@ -443,6 +447,13 @@ class GlassTabs extends GlassElement<TabsConfig> {
           flex: 1 1 auto;
           padding: 0 8px;
         }
+      }
+      :host([tighter]) .tabs {
+        gap: 2px;
+      }
+      :host([tighter]) .tabs .tab {
+        padding: 0 5px;
+        font-size: min(var(--gt-tab-size, 14px), 12.5px);
       }
       .tab ha-icon {
         flex: none;
