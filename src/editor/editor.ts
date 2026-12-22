@@ -2,7 +2,7 @@ import type { PartDef } from "../core/parts";
 import { activeParts } from "../core/materials";
 import { LitElement, css, html, nothing, type TemplateResult } from "lit";
 import type { HomeAssistant } from "../core/types";
-import { PRESETS, areaOrder, cardKind, ident, knownPopups, overlayCards, parseAreas, type Preset } from "../core/layout";
+import { PRESETS, areaOrder, bubblePopupIn, cardKind, ident, knownPopups, overlayCards, parseAreas, type Preset } from "../core/layout";
 
 /** Views of a dashboard with the number of pop-ups each holds (for the source picker). */
 const viewCache = new Map<string, Promise<{ value: string; label: string }[]>>();
@@ -363,9 +363,6 @@ export interface SectionSpec {
   blocks?: SectionBlock[];
   /** Set by day only (e.g. when it is night): at night it says so instead. */
   day?: boolean;
-  /** Shown only with this card installed (e.g. "bubble-card") – or while `keep` says it is in use. */
-  requires?: string;
-  keep?: (c: Record<string, any>) => boolean;
   /** The line under the title: what is set (translated). */
   summary?: (c: Record<string, any>, hass?: HomeAssistant) => string;
 }
@@ -427,19 +424,15 @@ function withEmptyPanels(c: Record<string, any>, rows: string[][]): Record<strin
 /** Cards offered by "+ Add card": type, name, icon, one-line description. */
 /** Glass cards that need another card installed: not offered without it. */
 const REQUIRES: Record<string, string> = {
-  "custom:glass-dock": "bubble-card",
-  "custom:glass-popup-header": "bubble-card",
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera",
 };
-const REQUIRED_NAMES: Record<string, string> = { "bubble-card": "Bubble Card", "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" };
+const REQUIRED_NAMES: Record<string, string> = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" };
 /** Whether a card can be added: what it needs is installed. */
 export const cardAvailable = (type: string) => !REQUIRES[type] || !!customElements.get(REQUIRES[type]);
-/** What to install first, for a card that cannot be added yet: "Requires Bubble Card (HACS)". */
+/** What to install first, for a card that cannot be added yet: "Requires apexcharts-card (HACS)". */
 export const missingFor = (type: string): string | undefined =>
   cardAvailable(type) ? undefined : `${t("Requires")} ${REQUIRED_NAMES[REQUIRES[type]] ?? REQUIRES[type]} (HACS) – ${t("install it first")}`;
-/** Bubble Card installed: the pop-ups, the dock and their settings are offered. */
-export const hasBubble = () => !!customElements.get("bubble-card");
 
 /** Where people can support the project (the studio's top bar, every card's Credits tab). */
 export const SUPPORT_URL = "https://buymeacoffee.com/argii";
@@ -1120,15 +1113,15 @@ export function foreignNotice(card: Record<string, any> | undefined) {
 }
 
 /**
- * Pop-ups are Bubble Card's: the glass cards only place and open them, they don't
- * contain Bubble Card. Without it installed (HACS) pop-ups stay empty – say so.
+ * For Bubble Card's pop-ups on the dashboard (new ones are Glass Cards' own, cards/popup):
+ * without Bubble Card installed (HACS) they stay empty – say so.
  */
 export function bubbleNotice() {
   if (customElements.get("bubble-card")) return nothing;
   return html`<div class="bubble-notice">
     <ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>
     <span>
-      ${t("Pop-ups need Bubble Card – it is not installed. Install it from HACS (Frontend → Bubble Card), then reload the page.")}
+      ${t("These pop-ups are Bubble Card's – it is not installed. Install it from HACS (Frontend → Bubble Card), then reload the page.")}
       <a href="https://github.com/Clooos/Bubble-Card" target="_blank" rel="noreferrer">Bubble Card</a>
     </span>
   </div>`;
@@ -1988,8 +1981,6 @@ export class GlassCardEditor extends LitElement {
       case "popups":
         return this._popups();
       case "popupTheme":
-        // pop-ups are Bubble Card's: without it nothing to theme (unless one is set already)
-        if (!hasBubble() && !this._config?.overlay_theme) return nothing;
         return this._popupTheme();
       case "tuning":
         return this.spec.tuning ? this._tuning(this.spec.tuning, true) : nothing;
@@ -2114,9 +2105,9 @@ export class GlassCardEditor extends LitElement {
       if (!Object.keys(mobile).length) delete responsive.mobile;
       this._emit({ ...c, responsive: Object.keys(responsive).length ? responsive : undefined });
     };
-    return html`${bubbleNotice()}
+    return html`${bubblePopupIn({ cards: c.overlay ?? [] }) ? bubbleNotice() : nothing}
       <div class="list-hint">
-        ${t("Pop-ups are Bubble Card pop-ups. New ones live in this dashboard (Pop-ups in the tree); they can also come from another dashboard and are saved back there. Pop-ups from YAML dashboards can only be shown.")}
+        ${t("New pop-ups live in this dashboard (Pop-ups in the tree); they can also come from another dashboard and are saved back there. Pop-ups from YAML dashboards can only be shown.")}
       </div>
       ${row("Tablet and desktop", c.overlay_source, (v) => this._emit({ ...c, overlay_source: v }))}
       <label class="src-toggle">
@@ -3066,7 +3057,7 @@ export class GlassCardEditor extends LitElement {
           </button>`,
         )}
       </div>
-      ${current.dayNight ? this._dayNight() : nothing} ${(current.sections ?? []).filter((s) => !s.requires || customElements.get(s.requires) || s.keep?.(this._config ?? {})).map((s) => this._section(s))}
+      ${current.dayNight ? this._dayNight() : nothing} ${(current.sections ?? []).map((s) => this._section(s))}
       ${form(typeof current.form === "function" ? current.form(this._config ?? {}, this.hass) : (current.form ?? []))} ${current.glassGroups ? this._glassGroups() : nothing} ${current.layout ? this._layout() : nothing} ${current.popups ? this._popups() : nothing} ${current.id === "credits" ? this._credits() : nothing}
       ${current.tuning && this.spec.tuning ? this._tuning(this.spec.tuning) : nothing}
       ${(this.spec.lists ?? []).filter((l) => current.lists?.includes(l.name)).map((l) => this._list(l))}

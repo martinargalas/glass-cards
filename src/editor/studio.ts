@@ -11,7 +11,7 @@ import { addStarterDashboard } from "./starter";
 import { ALSO_KEY } from "./offer";
 import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { merge, same as equal } from "./merge";
-import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, hasBubble, missingFor,
+import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, missingFor,
   foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
 import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
@@ -1393,7 +1393,7 @@ export class GlassStudio extends LitElement {
         for (const k of ov.path.slice(0, -1)) parent = parent[k] ??= {};
         arr = parent[ov.path[ov.path.length - 1]] = [];
       }
-      arr!.push(hasBubble() ? { type: "custom:bubble-card", card_type: "pop-up", ...base } : { type: "custom:glass-popup", ...base });
+      arr!.push({ type: "custom:glass-popup", ...base });
     }
     d.items = [...((d.items ?? []) as Cfg[]), { icon: icon ?? "mdi:window-maximize", name: name ?? hash, link: hash }];
     this._newPop = "";
@@ -3419,7 +3419,7 @@ export class GlassStudio extends LitElement {
     const d = get(this._config, dock) as Cfg;
     const linked = new Set(((d?.items ?? []) as Cfg[]).map((it) => String(it.link ?? it.tap_action?.navigation_path ?? "")));
     const free = d?.group ? [] : this._allPops().filter((p) => !linked.has(p.hash));
-    return html`<div class="hint">${t(d?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : hasBubble() ? "A new Bubble Card pop-up and its button in the dock." : "A new glass pop-up and its button in the dock.")}</div>
+    return html`<div class="hint">${t(d?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : "A new glass pop-up and its button in the dock.")}</div>
       <div class="newpop">
         <input
           placeholder=${t("Name, e.g. Kitchen")}
@@ -4084,8 +4084,7 @@ export class GlassStudio extends LitElement {
       .replace(/^-|-$/g, "");
     this._newPop = "";
     const base = { hash: `#${slug || "popup"}`, name, icon: "mdi:window-maximize", cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
-    // Bubble Card's pop-up where it is installed, else Glass Cards' own (cards/popup)
-    this._insert(list, hasBubble() ? { type: "custom:bubble-card", card_type: "pop-up", ...base } : { type: "custom:glass-popup", ...base });
+    this._insert(list, { type: "custom:glass-popup", ...base });
   }
 
   /**
@@ -4125,7 +4124,7 @@ export class GlassStudio extends LitElement {
         : nothing}
       ${html`<div class="area">
         ${this._row(t("Pop-ups"), `${own.length + srcs.reduce((n, s) => n + s.items.length, 0)} · ${t("opened by a #link")}`, "mdi:window-maximize", ov.path, 0, { badges, fold: "pops" })}
-        ${hasBubble() || !own.some((c) => bubblePopupIn(c)) ? nothing : html`<div class="tree-notice">${bubbleNotice()}</div>`}
+        ${customElements.get("bubble-card") || !own.some((c) => bubblePopupIn(c)) ? nothing : html`<div class="tree-notice">${bubbleNotice()}</div>`}
         ${this._isOpen("pops")
           ? html`${nodes(list, ov.path, 1, (c) => !!popupOf(c))}
         ${srcs.map((src) =>
@@ -4914,7 +4913,7 @@ export class GlassStudio extends LitElement {
       return html`${isOverlay
           ? html`<div class="pane-title">${t("New pop-up")}</div>
               <div class="hint">
-                ${t(hasBubble() ? "A Bubble Card pop-up opened by a #link – from the dock, a room or a radial menu." : "A glass pop-up opened by a #link – from the dock, a room or a radial menu. With Bubble Card installed it would be Bubble Card's.")}
+                ${t("A glass pop-up opened by a #link – from the dock, a room or a radial menu.")}
               </div>
               <div class="newpop">
                 <input

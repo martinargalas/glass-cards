@@ -1258,14 +1258,11 @@ export const dashboardSpec: EditorSpec = {
           form: [{ name: "demo", label: "Run on the made-up demo home", helper: "Every card here shows invented devices; switching them changes nothing in your home. Off: the cards use your entities.", selector: { boolean: {} } }],
           summary: (c) => t(c.demo ? "On" : "Off"),
         },
-        // both need Bubble Card: without it they are not offered, unless already set up
-        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], requires: "bubble-card", keep: hasDock, summary: (c) => t(hasDock(c) ? "On" : "Off") },
+        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], summary: (c) => t(hasDock(c) ? "On" : "Off") },
         {
           key: "popups",
           title: "Pop-ups",
           blocks: ["popups"],
-          requires: "bubble-card",
-          keep: (c) => !!(c.overlay_source || c.responsive?.mobile?.overlay_source || JSON.stringify(c.overlay ?? []).includes('"pop-up"')),
           summary: (c) =>
             [c.overlay_source?.dashboard ? `${t("from")} ${c.overlay_source.dashboard}` : t("from this dashboard"), c.responsive?.mobile?.overlay_source ? t("other on mobile") : ""]
               .filter(Boolean)

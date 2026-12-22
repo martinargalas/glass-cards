@@ -35,7 +35,7 @@ cards:
 
 Put it where the dashboard's pop-ups are – its `overlay`, or the hidden dashboard `overlay_source`
 loads them from (see [Layout → Pop-ups](../layout.md#pop-ups)). In
-[Dashboard Studio](../studio.md#pop-ups) **New pop-up** makes one when Bubble Card isn't installed.
+[Dashboard Studio](../studio.md#pop-ups) **New pop-up** makes one.
 
 ## Features
 
@@ -140,8 +140,8 @@ pop-up:
 | Bubble Card's own extras in its header (its buttons, sub-buttons, sliders) | – | ✓ |
 
 With Bubble Card the period bar still drives the cards – it just sits in the header or in the
-pop-up itself instead of the dock. Moving to a glass pop-up: Dashboard Studio's **New pop-up** makes one
-(when Bubble Card isn't installed); copy the cards into its `cards`.
+pop-up itself instead of the dock. Moving to a glass pop-up: Dashboard Studio's **New pop-up** makes one;
+copy the cards into its `cards`.
 
 ### Costs nothing until it opens
 

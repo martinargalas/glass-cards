@@ -44,11 +44,9 @@ Most cards need nothing else. A few build on other community cards (from the Mar
 
 | You want | Install | Used by |
 | --- | --- | --- |
-| Pop-up windows (a room's lights, the energy page…) | [Bubble Card](https://github.com/Clooos/Bubble-Card) | Dashboard, Dock, Pop-up header |
 | Energy and history charts | [apexcharts-card](https://github.com/RomRider/apexcharts-card) | Chart |
 
-You can do without both: the dock can switch **pages** instead of opening pop-ups – see
-[Layout → Pages](layout.md#pages-without-pop-ups).
+Pop-ups need nothing else: Glass Cards have [their own](cards/popup.md).
 
 ## Your first Glass dashboard
 
@@ -87,8 +85,7 @@ your own home, as **Glass** in the sidebar:
   devices into areas first for the real thing.
 - **The left column** shows the time, your people, the weather and your calendars – whatever
   your home has.
-- **One pop-up as an example**: the weather, opened from the dock – only with
-  [Bubble Card](https://github.com/Clooos/Bubble-Card) installed.
+- **One pop-up as an example**: the weather, opened from the dock.
 
 ## Check it works
 

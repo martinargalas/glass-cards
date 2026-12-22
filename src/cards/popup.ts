@@ -57,7 +57,7 @@ import type { MenuButton } from "../core/popup-menu";
  *     - { name: Air, hash: "#air", cards: [ … ] }   #   a page's hash opens the pop-up on that page
  *     - { name: Schedule, auto_close: 0, cards: [ … ] }   #   a page's own auto_close (0: stays open)
  *
- * Bubble Card's pop-ups keep working as they did: this is the one for a dashboard without it.
+ * Bubble Card's pop-ups keep working as they did: this is the one Dashboard Studio makes.
  */
 interface PopupConfig extends BaseCardConfig {
   hash: string;

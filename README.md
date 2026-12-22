@@ -96,7 +96,7 @@ main:
 
 ## Optional companions
 
-- [Bubble Card](https://github.com/Clooos/Bubble-Card) – for pop-up windows (or use pages without it).
+- [Bubble Card](https://github.com/Clooos/Bubble-Card) – only if you prefer its pop-ups to Glass Cards' own.
 - [apexcharts-card](https://github.com/RomRider/apexcharts-card) – for the Chart card.
 
 ## Development

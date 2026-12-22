@@ -1,8 +1,8 @@
 /*
  * The starter dashboard: the demo's layout built from the user's own home. Rooms come from
  * HA's areas – each with the lights, blinds and climate found in it and a temperature – the
- * left column from what the home has (people, weather, calendars). With Bubble Card there is
- * one pop-up as an example: the weather.
+ * left column from what the home has (people, weather, calendars). One
+ * pop-up as an example: the weather.
  *
  * Dashboard Studio adds it on request ("From your rooms"). After an install an admin is offered
  * the demo home instead, once, in a Home Assistant notification – it always shows the cards at
@@ -130,19 +130,16 @@ function guessedRooms(hass: Hass): Cfg[] {
 /** The weather pop-up of the demo, on the user's weather entity. */
 function weatherPopup(weather: string): Cfg {
   return {
-    type: "custom:bubble-card",
-    card_type: "pop-up",
+    type: "custom:glass-popup",
     hash: "#weather",
-    margin_top_desktop: "-7%",
-    width_desktop: "1080px",
-    bg_blur: 90,
-    bg_opacity: 0,
-    is_sidebar_hidden: true,
-    auto_close: 60000,
+    width: "1080px",
+    background_blur: 90,
+    background_opacity: 0,
+    auto_close: 60,
     icon: "mdi:weather-partly-cloudy",
     name: tr("Weather"),
-    hide_backdrop: true,
-    show_header: false,
+    scrim: "none",
+    header: false,
     cards: [
       { type: "custom:glass-popup-header", name: tr("Weather"), icon: "mdi:weather-partly-cloudy" },
       {
@@ -184,7 +181,7 @@ function weatherPopup(weather: string): Cfg {
 }
 
 /** The dashboard: the demo's layout with the user's rooms, people, weather and calendars. */
-export function starterConfig(hass: Hass, bubble: boolean): Cfg {
+export function starterConfig(hass: Hass): Cfg {
   const ids = Object.keys(hass.states);
   const weather = ids.find((id) => domain(id) === "weather");
   const people = ids.filter((id) => domain(id) === "person").map((entity) => ({ entity }));
@@ -233,7 +230,7 @@ export function starterConfig(hass: Hass, bubble: boolean): Cfg {
             rain_bars: false,
             now_align: "center",
             icons: { weather: { color: "rgba(255,255,255,0.92)" } },
-            ...(bubble ? { tap_action: { action: "navigate", navigation_path: "#weather" } } : {}),
+            tap_action: { action: "navigate", navigation_path: "#weather" },
           },
         ]
       : []),
@@ -249,13 +246,13 @@ export function starterConfig(hass: Hass, bubble: boolean): Cfg {
     padding: 0,
     cards: [
       weather
-        ? { type: "custom:glass-clock-weather", variant: "compact", weather, glass: "none", view_layout: { grow: 1 }, ...(bubble ? { tap_action: { action: "navigate", navigation_path: "#weather" } } : {}) }
+        ? { type: "custom:glass-clock-weather", variant: "compact", weather, glass: "none", view_layout: { grow: 1 }, tap_action: { action: "navigate", navigation_path: "#weather" } }
         : { type: "custom:glass-date-header", align: "start", view_layout: { grow: 1 } },
       ...(people.length ? [{ type: "custom:glass-people", people, size: 34, gap: 6, view_layout: { shrink: 0 } }] : []),
     ],
   };
 
-  const popups = bubble && weather ? [weatherPopup(weather)] : [];
+  const popups = weather ? [weatherPopup(weather)] : [];
   const dock = popups.length ? [{ type: "custom:glass-dock", items: [{ icon: "mdi:weather-partly-cloudy", link: "#weather" }], indicator: "dot", bare: true, fade: true }] : [];
   const noRooms = { type: "markdown", content: tr("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
 
@@ -334,18 +331,11 @@ export function starterConfig(hass: Hass, bubble: boolean): Cfg {
   };
 }
 
-/** Bubble Card is installed: its element is defined or a dashboard resource loads it. */
-async function hasBubble(hass: Hass): Promise<boolean> {
-  if (customElements.get("bubble-card")) return true;
-  const res = await hass.callWS<{ url: string }[]>({ type: "lovelace/resources" }).catch(() => []);
-  return res.some((r) => /bubble-card/i.test(r.url));
-}
-
 /** Adds the starter dashboard (once – later only its url); the user's changes are never overwritten. */
 export async function addStarterDashboard(hass: Hass): Promise<string> {
   const list = await hass.callWS<any[]>({ type: "lovelace/dashboards/list" });
   if (list.some((d) => d.url_path === STARTER_URL)) return STARTER_URL;
-  const config = starterConfig(hass, await hasBubble(hass));
+  const config = starterConfig(hass);
   await hass.callWS({ type: "lovelace/dashboards/create", url_path: STARTER_URL, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: true, require_admin: false, mode: "storage" });
   await saveConfig(hass, STARTER_URL, config);
   return STARTER_URL;

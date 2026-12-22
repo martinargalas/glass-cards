@@ -1746,7 +1746,6 @@ class GlassDock extends GlassElement<DockConfig> {
 }
 
 registerCard("glass-dock", GlassDock, {
-  requires: "Bubble Card",
   name: "Glass – dock",
   description: "Navigation buttons on one liquid glass capsule at the bottom.",
 });

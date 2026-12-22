@@ -140,10 +140,9 @@ distance from the edges, corners). The whole page: [Sidebar](sidebar.md).
 
 The structure has a **Pop-ups** section:
 
-- **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`. With
-  [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos) installed
-  it is Bubble Card's, otherwise a [glass pop-up](cards/popup.md). Pages, the bottom menu and a
-  card's controls in the header are the glass pop-up's own – see
+- **New pop-up** creates one; open it from a dock button, a room card or a menu with its `#link`. It is
+  a [glass pop-up](cards/popup.md). Pop-ups made with
+  [Bubble Card](https://github.com/Clooos/Bubble-Card) by [Clooos](https://github.com/Clooos) keep working – see
   [Glass pop-up or Bubble Card's?](cards/popup.md#glass-pop-up-or-bubble-cards)
 - A glass pop-up with pages: each page is a branch of the tree (*Shown* on the one in the preview);
   a click on a page or one of its cards shows that page. A click on the pop-up's dock (its bottom
