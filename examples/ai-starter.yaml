@@ -49,6 +49,8 @@ views:
             layout: grid
             columns: 4
             row_height: 230
+            pages: true                 # rows that don't fit go to the room's next page …
+            pages_avoid_dock: true      # … not under the dock
             gap: 12
             padding: 12
             responsive:

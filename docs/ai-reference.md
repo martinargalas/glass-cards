@@ -18,7 +18,7 @@ People: start with [Build with AI](build-with-ai.md).
 4. **Start small**: one room, right, then the others. The [starter](../examples/ai-starter.yaml) is the
    structure to copy.
 5. **Read each card's page** in `docs/cards/` before you use it. Its *Options* and *Look* tables list
-   everything the card takes. An option that isn't there does nothing.
+   everything the card takes (for an appliance the *Sensors* table too). An option that isn't there does nothing.
 6. **Change only what was asked.** Read the dashboard again before every change: the user may have
    edited it in Dashboard Studio meanwhile.
 7. **Look at the result**, or ask the user for a screenshot, by day and on a phone.
@@ -40,10 +40,24 @@ view (type: panel)
 ```
 
 - `preset: single` has the area `main` only – best with rooms picked in a dock.
-- `preset: sidebar` adds a full-height column, `left` – best for a wall tablet with weather and calendar.
+- `preset: sidebar` adds a full-height column, `left` – for weather and a calendar always in sight. Asked for
+  one room at a time? `single`, on a wall tablet too.
 - Cards go in a `glass-panel`, not in Home Assistant's grid or stacks.
 - In a grid a card's size is `view_layout: { span: 2, row_span: 2 }`; the row's height is the panel's
-  `row_height`.
+  `row_height`, or `row_heights: 205px 205px 230px` for each row.
+
+### Height
+
+A tablet's screen is 800 px high, about 690 of them free above the dock: three rows of 205–230 px at most. Set
+`pages: true` and `pages_avoid_dock: true` on the rooms' panel: rows that don't fit go to the room's next page
+instead of under the dock. On a phone the panel scrolls.
+
+| Card | Room it needs |
+| --- | --- |
+| Large tile, appliance | 1 column, a row of 190 px |
+| Thermostat, `layout: dial` | 2 columns, 2 rows |
+| Blind, `layout: vertical` | 1 column, 2 rows |
+| Media player, `show: player` | 2 columns, a row of 230 px |
 
 ### Rooms
 
@@ -60,6 +74,9 @@ A dock with a `group` picks a room; a card shows for its room with a condition. 
   visibility: [{ condition: select, group: room, id: kitchen }]
 ```
 
+The first item shows until another is picked; after that the browser tab remembers.
+The dashboard keeps room for the docks by itself: leave `dock_space` out.
+
 ### Pop-ups
 
 A `glass-popup` in `overlay` has a `hash`. A dock item opens it with `link: "#lights"`, any other card
@@ -68,7 +85,13 @@ with `popup_link: "#lights"`. Quote it: in YAML an unquoted `#` starts a comment
 ### Phones
 
 The same dashboard serves the phone. Put what differs under `responsive: { mobile: { … } }` of a card or
-a panel – at least fewer `columns` for each grid.
+a panel – at least fewer `columns` for each grid. A `span` larger than the phone's `columns` breaks the grid:
+give that card its own.
+
+```yaml
+view_layout: { span: 4 }
+responsive: { mobile: { view_layout: { span: 2 } } }
+```
 
 ## Which card
 
@@ -93,7 +116,8 @@ All of them: [the cards](README.md#the-cards).
 
 - Six to eight cards a room. The rest belongs in a card's [sidebar](sidebar.md) or a pop-up.
 - One large card a room – the climate or the player – and smaller ones round it.
-- Fill the grid's rows: spans in a row add up to its `columns`.
+- Fill the grid's rows: spans in a row add up to its `columns`. A room with one or two devices is the
+  exception: `span: 2` each and leave the rest empty, rather than one card across the whole screen.
 - One `accent` for the dashboard. Leave out `color` on the cards unless the user asks.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet.
