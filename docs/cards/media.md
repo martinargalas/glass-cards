@@ -350,6 +350,7 @@ To sign the integration in, follow [ytmusicapi's browser setup](https://ytmusica
 | `speakers` | boolean | the button of the speakers to group with the one shown (default true) |
 | `speaker_panel` | "sidebar" \| "menu" | where the players to pick from (a tap on the player's name) and the speakers to group show: the card's sidebar – each speaker a tile with its photo and what it plays (sidebar, default) – or a list over the card (menu) |
 | `sidebar_library` | boolean | the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) |
+| `sidebar_tabs` | boolean | opened in another card's sidebar (a speaker's tile or appliance with the player as its `panel`): Player, Play together and Library as its tabs (default: on, off with `show: player`) |
 | `speaker_images` | { entity: string; image?: string; name?: string }[] | each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) – and its name there |
 | `library` | boolean | show: all – the player's library (playlists, albums, artists in rows): open while nothing plays, a handle on top while it does (default true) |
 | `library_close` | number | opened while something plays: down again after this many seconds without a touch (default 8; 0 = stays) |

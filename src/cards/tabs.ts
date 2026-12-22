@@ -114,12 +114,33 @@ class GlassTabs extends GlassElement<TabsConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this._toggle(false);
+    this._fitRo?.disconnect();
+    this._fitRo = undefined;
     this._unsub?.();
     this._unoffer?.();
   }
 
+  /** a row of tabs on a small phone: a name that would be cut gives way to its short one (short_name) – measured, so
+   *  it holds in any language and font */
+  private _fitRo?: ResizeObserver;
+  private _fit = () => {
+    const row = this.renderRoot.querySelector<HTMLElement>(".tabs");
+    if (!row?.querySelector(".short")) return this.removeAttribute("tight");
+    if (!row.clientWidth) return;
+    this.removeAttribute("tight");
+    const cut = [...row.querySelectorAll<HTMLElement>(".tab span:not(.short)")].some((s) => s.scrollWidth > s.clientWidth) || row.scrollWidth > row.clientWidth;
+    this.toggleAttribute("tight", cut);
+  };
+
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this._fit();
+    if (!this._fitRo && this._config?.tabs?.some((t) => t.short_name)) {
+      this._fitRo = new ResizeObserver(this._fit);
+      this._fitRo.observe(this);
+      // the font may come later than the first measure
+      void document.fonts?.ready.then(() => this.isConnected && this._fit());
+    }
     const style = this._config?.style ?? "segmented";
     if (this.getAttribute("look") !== style) this.setAttribute("look", style);
     this.toggleAttribute("stretch", !!this._config?.stretch);
@@ -189,9 +210,10 @@ class GlassTabs extends GlassElement<TabsConfig> {
         (t) => html`<button
           class="tab ${t.id === v ? `on ${cur.cls}` : ""}"
           style=${t.id === v ? cur.style : ""}
+          aria-label=${short(t) ? (t.name ?? nothing) : nothing}
           @click=${() => (haptic("selection"), setSelected(c.group, t.id))}
         >
-          ${t.icon ? html`<ha-icon .icon=${t.icon}></ha-icon>` : nothing}${t.name ? html`<span>${t.name}</span>` : nothing}
+          ${t.icon ? html`<ha-icon .icon=${t.icon}></ha-icon>` : nothing}${t.name ? html`<span>${t.name}</span>` : nothing}${t.name && short(t) ? html`<span class="short">${short(t)}</span>` : nothing}
         </button>`,
       )}
     </div>`;
@@ -403,6 +425,13 @@ class GlassTabs extends GlassElement<TabsConfig> {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      .tab .short,
+      :host([tight]) .tab:has(.short) span:not(.short) {
+        display: none;
+      }
+      :host([tight]) .tab .short {
+        display: block;
       }
       /* a narrow track (a phone's sidebar: Speakers · Play together · Library): each tab as wide as its name
          asks, the room left shared out – a long name whole rather than three equal shares cutting it */

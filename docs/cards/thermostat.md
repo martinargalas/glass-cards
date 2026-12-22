@@ -143,12 +143,14 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | `double_tap_action` | action | Double tap |
 | `number_digits` | "font" \| "even" | the glass set point's figures: the bundled SF Pro Rounded (default), or the card's own – one even rod all along |
 | `number_font` | "rounded" \| "classic" | the set point's font: rounded – SF Pro Rounded (bundled), default; classic – the system's (SF Pro, Segoe UI, Roboto) |
+| `number_x`, `number_y` | number | dial and stepper: the big number moved from its place, in px – right / down (a minus: left / up) |
 | `number_unit` | "unit" \| "degree" \| "none" | the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none |
 | `number_decimals` | "auto" \| "fixed" | the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) |
 | `number_spacing` | "optical" \| "tabular" | the glass number: optical spacing (default) or tabular (each digit as wide) |
 | `color_source` | "accent" \| "mode" | where the card's colour comes from (dial and stepper): accent – the dashboard's, else the mode's (default); mode – the mode's own |
 | `glow` | boolean | dial and stepper: the soft glow of the card's colour; default on |
 | `dial_rims` | boolean | dial: the band's edges catching the light; default on |
+| `dial_x`, `dial_y` | number | dial: the whole scale with its knob moved from its place, in px – right / down (a minus: left / up) |
 | `handle_zoom` | number | dial: how much the knob's glass magnifies (1 – not at all … 2.5); default 1.55 |
 | `up_icon` | string | ▲ icon |
 | `down_icon` | string | ▼ icon |

@@ -102,6 +102,9 @@ interface ThermostatConfig extends BaseCardConfig {
   number_font?: "rounded" | "classic";
   /** stepper: the number's size in px (default: as big as the card allows beside its bar) */
   number_size?: number;
+  /** dial and stepper: the big number moved from its place, in px – right / down (a minus: left / up) */
+  number_x?: number;
+  number_y?: number;
   /** the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none */
   number_unit?: "unit" | "degree" | "none";
   /** the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) */
@@ -126,6 +129,9 @@ interface ThermostatConfig extends BaseCardConfig {
   dial_now_color?: string;
   /** dial: the band's edges catching the light; default on */
   dial_rims?: boolean;
+  /** dial: the whole scale with its knob moved from its place, in px – right / down (a minus: left / up) */
+  dial_x?: number;
+  dial_y?: number;
   /** dial: how much the knob's glass magnifies (1 – not at all … 2.5); default 1.55 */
   handle_zoom?: number;
   /** stepper: the bar's fill (default: the card's colour) and ▲ / ▼'s icons */
@@ -217,8 +223,9 @@ const DIAL_MIN_R = 190;
 /**
  * `keep`: a box the knob keeps clear of (the mode pill, x0 y0 x1 y1): on a narrow card the ring's
  * corner is where the pill lies – the knob moves up along the band, out from under it.
+ * `dx`, `dy`: the ring and its knob moved by so much (dial_x, dial_y) – the size stays the one worked out here.
  */
-function dialGeo(w: number, h: number, tx = 0, ty = 0, keep?: readonly number[]): DialGeo {
+function dialGeo(w: number, h: number, tx = 0, ty = 0, keep?: readonly number[], dx = 0, dy = 0): DialGeo {
   // a wide band: the knob lies within it
   const bandOf = (r: number) => Math.max(22, Math.min(58, r * 0.24));
   // the centre near the right edge: the ring rises at the right, little of it towards the highest shows
@@ -255,20 +262,41 @@ function dialGeo(w: number, h: number, tx = 0, ty = 0, keep?: readonly number[])
   // a tick about every 11 px along the band (a step of 0.5°)
   const per = 2 * ((11 / R) * 180) / Math.PI;
   let ak = bottom + (right - bottom) * 0.3;
-  if (keep?.length === 4) {
-    // the knob's reach: as wide as when held (0.9 of the band), and a little air
-    const reach = band * 0.45 + 4;
-    const hits = (a: number) => {
-      const x = cx + R * Math.cos((a * Math.PI) / 180);
-      const y = cy + R * Math.sin((a * Math.PI) / 180);
-      return Math.hypot(x - Math.max(keep[0], Math.min(x, keep[2])), y - Math.max(keep[1], Math.min(y, keep[3]))) < reach;
+  // the knob's reach: as wide as when held (0.9 of the band), and a little air
+  const reach = band * 0.45 + 4;
+  const point = (a: number) => [cx + R * Math.cos((a * Math.PI) / 180), cy + R * Math.sin((a * Math.PI) / 180)];
+  const hits = (a: number) => {
+    if (keep?.length !== 4) return false;
+    const [x, y] = point(a);
+    return Math.hypot(x - Math.max(keep[0], Math.min(x, keep[2])), y - Math.max(keep[1], Math.min(y, keep[3]))) < reach;
+  };
+  if (dx || dy) {
+    cx += dx;
+    cy += dy;
+    // the knob goes along – unless that takes it off the card or under the mode pill: then the nearest place that doesn't
+    const inside = (a: number) => {
+      const [x, y] = point(a);
+      return x >= reach && y >= reach && x <= w - reach && y <= h - reach;
     };
+    for (let d = 0; d <= 180; d += 0.5) {
+      const at = [ak + d, ak - d].find((a) => inside(a) && !hits(a));
+      if (at !== undefined) {
+        ak = at;
+        break;
+      }
+    }
+    // any part of the ring may show now: all of it is drawn, the card cuts it
+    return { cx, cy, R, band, a0: ak - 180, a1: ak + 180, ak, per };
+  }
+  if (keep?.length === 4) {
     const last = bottom + (right - bottom) * 0.75;
     while (hits(ak) && ak < last) ak += 0.5;
   }
   return { cx, cy, R, band, a0: bottom, a1: right, ak, per };
 }
 const rad = (deg: number) => (deg * Math.PI) / 180;
+/** An offset from the config, in px (nothing set, or no number: 0). */
+const px = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 /** A point at `deg` on a circle of radius r around the dial's centre. */
 const dialAt = (g: DialGeo, deg: number, r = g.R): [number, number] => [g.cx + r * Math.cos(rad(deg)), g.cy + r * Math.sin(rad(deg))];
 
@@ -382,8 +410,9 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       if (words.length) {
         // in the card's own px (the editor's preview draws the device scaled)
         const k = box.offsetWidth ? at.width / box.offsetWidth || 1 : 1;
-        const textR = (Math.max(...words.map((w) => w.right)) - at.left) / k;
-        const headB = (Math.max(...words.map((w) => w.bottom)) - at.top) / k;
+        // (measured from the number's own place: number_x / number_y only move what comes out of this)
+        const textR = (Math.max(...words.map((w) => w.right)) - at.left) / k + px(this._config.number_x);
+        const headB = (Math.max(...words.map((w) => w.bottom)) - at.top) / k + px(this._config.number_y);
         const numL = box.clientWidth - (parseFloat(getComputedStyle(box).paddingRight) || 0) - need * r - (deg?.offsetWidth ?? 0);
         const moved = numL < textR + 6;
         box.parentElement?.classList.toggle("moved", moved);
@@ -544,6 +573,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const c = this._config;
     const n = Number(c.number_size);
     return (c.number_font === "classic" ? `font-family:${GlassThermostat.CLASSIC_FONT};` : "") + (n > 0 ? `--gt-number-size:${n}px;` : "");
+  }
+  /** number_x / number_y: the number's place, moved – on the card's frame (the glass is painted again as it changes) */
+  private _numAt() {
+    const c = this._config;
+    return px(c.number_x) || px(c.number_y) ? `--num-x:${px(c.number_x)}px;--num-y:${px(c.number_y)}px;` : "";
   }
   /** the picture under the knob's glass, canvas px per CSS px: the glass magnifies it, so finer than the screen */
   static _underK(frame: HTMLElement) {
@@ -1272,7 +1306,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     if (!st || !this._dw) return;
     const el = e.currentTarget as SVGElement;
     const svgEl = el.ownerSVGElement ?? (el as SVGSVGElement);
-    const geo = dialGeo(this._dw, this._dh, this._dtx, this._dty, this._dkeep);
+    const geo = dialGeo(this._dw, this._dh, this._dtx, this._dty, this._dkeep, px(this._config.dial_x), px(this._config.dial_y));
     const ang = this._angle(e, svgEl, geo);
     if (e.type === "pointerdown") {
       try {
@@ -1583,8 +1617,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // counting in: the number it ends on stands at once after the count – no digit rolling from what showed before
     if (sw !== undefined) ((this._shownSp = text), (this._fromSp = undefined));
     return html`<div
-      class="frame surface dialcard stepper ${c.glow === false ? "noglow" : ""} ${c.show_toggle === false || this._noSwitch ? "no-toggle" : ""} ${off ? "off" : ""} ${setting ? "setting" : ""} ${working ? "working" : ""}"
-      style="--mode:${glow};--glow:${glow}"
+      class="frame surface dialcard stepper ${c.glow === false ? "noglow" : ""} ${c.show_toggle === false || this._noSwitch ? "no-toggle" : ""} ${off ? "off" : ""} ${setting ? "setting" : ""} ${working ? "working" : ""} ${this._numAt() ? "num-at" : ""}"
+      style="--mode:${glow};--glow:${glow};${this._numAt()}"
     >
       ${this._under.canvas}
       <div class="dhead">
@@ -1859,7 +1893,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     // the ring, laid out in the card's pixels (measured: the first frame draws without it)
     const w = this._dw;
     const h = this._dh;
-    const geo = w && h ? dialGeo(w, h, this._dtx, this._dty, this._dkeep) : undefined;
+    const geo = w && h ? dialGeo(w, h, this._dtx, this._dty, this._dkeep, px(c.dial_x), px(c.dial_y)) : undefined;
     let ring: unknown = nothing;
     let knob: unknown = nothing;
     if (geo) {
@@ -1878,6 +1912,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       const ticks: { a: number; len: number; wide: number; ink: string; o: number }[] = [];
       for (let v = Math.floor((min - extra) / each) * each; v <= max + extra + 1e-9; v += each) {
         const tv = Math.round(v * 10) / 10;
+        // the whole ring drawn (moved by dial_x / dial_y): once round it, no tick over another
+        if (geo.a1 - geo.a0 >= 360 && Math.abs(tv - under) * geo.per > 180) continue;
         const inside = tv >= min - 1e-6 && tv <= max + 1e-6;
         // whole degrees a little longer than the halves between them – nothing else to learn
         const whole = Math.abs(tv - Math.round(tv)) < 1e-9;
@@ -1890,9 +1926,14 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         const wide = isSet || isNow ? 3.5 : 2;
         ticks.push({ a: geo.ak + (tv - ref) * geo.per, len, wide, ink: isNow ? "--dnow" : isSet ? "--dset" : lit ? "--dlit" : "--dtick", o: inside ? 1 : 0.35 });
       }
-      this._dialPaint = { geo, ticks, ref, rot, key: `${w}x${h}|${set}|${now}|${off}` };
+      this._dialPaint = { geo, ticks, ref, rot, key: `${w}x${h}|${geo.cx},${geo.cy}|${set}|${now}|${off}` };
       const arcPath = (r: number, from: number, to: number) => {
         const [x0, y0] = dialAt(geo, from, r);
+        // all the way round: two halves (an arc can't end where it starts)
+        if (to - from >= 360) {
+          const [xm, ym] = dialAt(geo, from + 180, r);
+          return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${xm} ${ym} A ${r} ${r} 0 0 1 ${x0} ${y0} Z`;
+        }
         const [x1, y1] = dialAt(geo, to, r);
         return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`;
       };
@@ -1971,8 +2012,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       .map(([k, v]) => (cssColor(v) ? `${k}:${cssColor(v)};` : ""))
       .join("");
     return html`<div
-      class="frame surface dialcard ring ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""}"
-      style="--mode:${this._modeColor(st.state)};${dialInks}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
+      class="frame surface dialcard ring ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""} ${this._numAt() ? "num-at" : ""}"
+      style="--mode:${this._modeColor(st.state)};${this._numAt()}${dialInks}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
       @wheel=${this._dialWheel}
     >
       <i class="dtint" aria-hidden="true"></i>
@@ -2692,6 +2733,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         gap: 2px;
         margin-top: 4px;
         pointer-events: none;
+      }
+      /* number_x / number_y: moved from its place */
+      .num-at .dval,
+      .num-at .snum {
+        transform: translate(var(--num-x, 0), var(--num-y, 0));
       }
       .dbig {
         font-family: var(--gt-number-font, ui-rounded, "SF Pro Rounded", system-ui, sans-serif);

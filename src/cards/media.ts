@@ -215,6 +215,9 @@ interface MediaConfig extends BaseCardConfig {
   /** the speakers' sidebar: a third tab with the shown player's library, and a tap on the player (not on
    *  its buttons, bars or cover) opens the sidebar on it (default: with show: player – a card without a library of its own) */
   sidebar_library?: boolean;
+  /** opened in another card's sidebar (a speaker's tile: its `panel`): Player, Play together and Library as its
+   *  tabs (default: true, with show: player false) */
+  sidebar_tabs?: boolean;
   /** each speaker's photo in the sidebar – best without a background (a PNG / WebP with transparency) –
    *  and its name there */
   speaker_images?: { entity: string; image?: string; name?: string }[];
@@ -1206,6 +1209,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /** A tap on the player's name opens something: the players to pick from, or the speakers' sidebar (its switch to grouping is always there). */
   private _canPick() {
+    if (this._tabbed) return this._ids.length > 1;
     return this._ids.length > 1 || (this._sbSpeakers() && this._config?.speakers !== false);
   }
 
@@ -1426,7 +1430,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   private get _libOn() {
     const c = this._config;
-    return !!c && c.layout !== "tile" && c.layout !== "screen" && c.show !== "player" && (c.show === "library" || c.library !== false);
+    return !!c && !this._tabbed && c.layout !== "tile" && c.layout !== "screen" && c.show !== "player" && (c.show === "library" || c.library !== false);
   }
 
   private _choose(id: string) {
@@ -1520,6 +1524,32 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /* ── the speakers in the card's sidebar (media-speakers) ─────────────── */
 
+  /** In another card's sidebar (a speaker's tile, an appliance): Player, Play together and Library as its tabs
+   *  (sidebar_tabs) – not a sheet over it, nor a second sidebar. */
+  private get _tabbed() {
+    const c = this._config;
+    if (!c || !this.hasAttribute("in-sidebar") || this.hasAttribute("nested")) return false;
+    if ((c.layout ?? "card") !== "card" || c.show === "library" || !this._sbSpeakers()) return false;
+    return c.sidebar_tabs ?? c.show !== "player";
+  }
+
+  /** its tabs (sidebar_tabs), kept while the sidebar is open */
+  private _tabsEl?: GlassMediaSpeakers;
+  private _tabsBar() {
+    const modes = this.speakerModes();
+    if (!this._tabsEl) {
+      const el = document.createElement("glass-media-speakers") as GlassMediaSpeakers;
+      el.mode = modes[0];
+      el.owner = this;
+      // the player shows on its own tab only
+      el.onMode = (mode) => this.setAttribute("tab", mode);
+      this._tabsEl = el;
+    }
+    this._tabsEl.hass = this._hass;
+    this._spkEl = this._tabsEl;
+    return this._tabsEl;
+  }
+
   /** The players to pick from and the speakers to group show in the sidebar (speaker_panel), not over the card. */
   private _sbSpeakers() {
     return this._config?.speaker_panel !== "menu";
@@ -1534,7 +1564,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /** Its sidebar: the speakers – the players to pick from (`play`) or to group with the shown one (`group`). */
   override ownSidebar(arg?: unknown) {
-    if (!this._config || !this._hass || !this._sbSpeakers()) return undefined;
+    if (!this._config || !this._hass || !this._sbSpeakers() || this._tabbed) return undefined;
     const el = document.createElement("glass-media-speakers") as GlassMediaSpeakers;
     const modes = this.speakerModes();
     el.mode = arg === "group" || arg === "play" || arg === "library" ? arg : (modes[0] ?? "play");
@@ -1548,6 +1578,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
   /** The library in the sidebar (sidebar_library): with show: player by default – a card with a library of its own needn't. */
   private _sbLibrary() {
     const c = this._config;
+    if (this._tabbed) return c.library !== false && c.sidebar_library !== false;
     return !!c && this._sbSpeakers() && c.layout !== "screen" && (c.sidebar_library ?? c.show === "player");
   }
 
@@ -1591,7 +1622,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
 
   /** A tap on the player – not on its buttons, bars, cover or name: the sidebar on its library (sidebar_library). */
   private _onFrameTap = (e: Event) => {
-    if (!this._sbLibrary()) return;
+    if (this._tabbed || !this._sbLibrary()) return;
     for (const n of e.composedPath()) {
       if (n === e.currentTarget) break;
       if (n instanceof Element && n.matches("button, a, input, [role=slider], .art, .artwrap, .prog, .ctrls, .vcol, .sheet, .handle, .spks, .scrim, .who")) return;
@@ -1604,12 +1635,19 @@ class GlassMedia extends GlassElement<MediaConfig> {
     haptic("light");
     this._pickOpen = false;
     this._open = false;
+    // its tabs are right there: that one shows
+    if (this._tabbed) {
+      if (this._tabsEl) this._tabsEl.mode = mode;
+      return;
+    }
     this.openSidebar(this.ownSidebar(mode));
   }
 
   /** The sidebar's views: the players, and grouping – always there (it says when there is nothing to group), unless `speakers: false`. */
   speakerModes(): SpeakerMode[] {
-    const modes: SpeakerMode[] = this._config?.speakers === false ? ["play"] : ["play", "group"];
+    const group: SpeakerMode[] = this._config?.speakers === false ? [] : ["group"];
+    // (in another card's sidebar: the player itself first, the players to pick from only when there are more)
+    const modes: SpeakerMode[] = this._tabbed ? ["player", ...(this._ids.length > 1 ? (["play"] as const) : []), ...group] : ["play", ...group];
     return this._sbLibrary() ? [...modes, "library"] : modes;
   }
 
@@ -1690,7 +1728,8 @@ class GlassMedia extends GlassElement<MediaConfig> {
   /** A player picked in the sidebar: the card shows it, the sidebar closes. */
   pickSpeaker(id: string) {
     this._choose(id);
-    this.closeSidebar();
+    if (this._tabbed && this._tabsEl) this._tabsEl.mode = "player";
+    else this.closeSidebar();
   }
 
   groupSpeaker(id: string) {
@@ -3517,7 +3556,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       : nothing;
     const sheet = below ? nothing : this._sheet(id, idle, !upright && (vol !== undefined || hasSpk) ? 12 + 42 : 12);
     return html`<div
-      class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._sbLibrary() ? "taps" : ""} ${this._tone(st)}"
+      class="frame surface cardf ${playing ? "playing" : ""} ${idle ? "rest" : ""} ${below ? "stacked" : ""} ${this._fillH ? "filled" : ""} ${upright ? "upright" : ""} ${this._sbLibrary() && !this._tabbed ? "taps" : ""} ${this._tone(st)}"
       @click=${this._onFrameTap}
     >
       ${this._bg(st)} ${this._handleTpl} ${upright ? this._under.canvas : nothing}
@@ -3874,6 +3913,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     super.willUpdate(changed);
     this.setAttribute("layout", this._config?.layout ?? "card");
     this.setAttribute("show", this._config?.show ?? "all");
+    this.toggleAttribute("tabbed", this._tabbed);
     const g = this._config?.art_glass;
     if (g) this.setAttribute("art-glass", g === "dark-liquid" ? "dark" : "light");
     else this.removeAttribute("art-glass");
@@ -3894,7 +3934,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const fill = this._fills && this._fillH ? `;height:${this._fillH}px` : "";
     const pc = cssColor(c.play_color);
     const play = pc ? `;--glass-media-play:${pc};--glass-media-play-dark:${pc};--glass-media-play-ink:#fff;--glass-media-play-ink-dark:#fff` : "";
-    return html`<div class="host" style="--art:${accent}${on}${fill}${play}">${body}</div>`;
+    return html`<div class="host" style="--art:${accent}${on}${fill}${play}">${this._tabbed ? this._tabsBar() : nothing}${body}</div>`;
   }
 
   override getCardSize() {
@@ -4978,6 +5018,23 @@ class GlassMedia extends GlassElement<MediaConfig> {
       :host([in-sidebar]) .grid {
         overflow-y: visible;
         overscroll-behavior: auto;
+      }
+      /* its tabs over the player (sidebar_tabs): as tall as they are, the sidebar scrolls them */
+      :host([tabbed]) {
+        height: auto;
+      }
+      :host([tabbed]) .host {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      :host([tabbed]) .frame.cardf {
+        height: auto;
+        flex: none;
+      }
+      :host([tabbed][tab]:not([tab="player"])) .frame.cardf {
+        display: none;
       }
       /* show: library – the library as a card of its own, filling the room it gets */
       .frame.libf {
