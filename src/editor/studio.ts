@@ -3851,7 +3851,7 @@ export class GlassStudio extends LitElement {
               { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
               { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: opt([["full", "The whole screen (default)"], ["side", "From the side, as here"], ["bottom", "A sheet from the bottom"]]) } } },
               { name: "id", label: "ID", helper: "Opens it from anywhere: a button's “Open the sidebar”, the action open-sidebar or a link to #id", selector: { text: {} } },
-            ], { scrim: "dim", close_outside: true, push: false, phone: "bottom" }),
+            ], { scrim: "dim", close_outside: true, push: false, phone: "full" }),
           )}`,
       ],
       ["Appearance", "mdi:palette-outline", () => html`${levels.map(level)}`],

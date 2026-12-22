@@ -1423,7 +1423,7 @@ export const scheduleSpec: EditorSpec = {
             ["vertical", "Vertical: a column a day, the hours down (a phone)"],
           ]),
           label: "Week",
-          helper: "Set it for the phone alone under Phone / tablet settings",
+          helper: "For the phone alone: responsive.mobile in the card's YAML",
         },
         ...(c.orientation === "vertical"
           ? [
