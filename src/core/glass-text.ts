@@ -280,7 +280,8 @@ export function glassTextWidth(text: string, look: TextLook) {
   return advance(text, look, measurer) - (look.digits && hasDigits(text) ? look.letterSpacing : 0);
 }
 
-/** The glass number's font, shipped beside the bundle: SF Pro Rounded (a variable font: any weight). */
+/** The glass number's font, shipped beside the bundle: SF Pro Rounded (a variable font: any weight), only the
+ *  characters a number needs (scripts/subset-font.py). */
 const FONT = "Glass Rounded";
 let fontState: "idle" | "loading" | "ready" | "failed" = "idle";
 const fontWaiting = new Set<() => void>();
@@ -297,7 +298,7 @@ export function glassFont(ready: () => void): string | undefined {
     fontState = "loading";
     // the bundle's own address in a variable: Vite would turn `new URL(…, import.meta.url)` into a lookup of files beside the source
     const bundle = import.meta.url;
-    const url = new URL("./font-sf-pro-rounded.ttf", bundle);
+    const url = new URL("./font-sf-pro-rounded.woff2", bundle);
     url.search = new URL(bundle).search;
     new FontFace(FONT, `url("${url.href}")`, { weight: "1 1000" })
       .load()

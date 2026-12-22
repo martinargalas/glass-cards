@@ -374,7 +374,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const fit = !!sb?.classList.contains("sglass");
     if (fit) sb!.style.fontSize = "";
     const size = parseFloat(cs.fontSize) || 80;
-    // the font (1.7 MB) fetched only when it is used: the card's own digits need none
+    // the font fetched only when it is used: the card's own digits need none
     const even = this._config.number_digits === "even";
     const classic = this._config.number_font === "classic";
     const font = !even && !classic ? glassFont(() => ((this._numKey = ""), this._numShape())) : undefined;
