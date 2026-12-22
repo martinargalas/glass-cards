@@ -323,7 +323,8 @@ export class GlassSheet extends LitElement {
     const cardR = o.cardRadius === "concentric" ? "max(12px, calc(var(--sb-r, var(--glass-area-radius, 30px)) - var(--pop-pad, 18px)))" : o.cardRadius;
     // the whole screen of a phone: from the top dock's top to the bottom dock's bottom, as far in as they are –
     // over them both, the same edges
-    const db = full ? (this._docks ??= dockEdges()) : undefined;
+    // (Glass Studio's preview: the drawn phone's own docks, measured anew – they may be edited under it)
+    const db = full ? (o.inline && this.parentElement ? dockEdges(this.parentElement) : (this._docks ??= dockEdges())) : undefined;
     const geo = [db ? `--sb-top:${db.top}px;--sb-bottom:${db.bottom}px;--sb-x:${db.x}px;` : "", o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
     const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
     const head = (side || pop) && o.header !== false ? html`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span></span>${close}</div>` : nothing;
@@ -1195,8 +1196,9 @@ export function openSheet(opts: SheetOptions): SheetHandle {
 }
 
 /** A phone's floating docks (the rooms at the top, the tab bar at the bottom): where a full-screen side panel
- *  starts and ends, and how far in from the sides they stand – each edge 12 px where there is no dock. */
-function dockEdges(): { top: number; bottom: number; x: number } {
+ *  starts and ends, and how far in from the sides they stand – each edge 12 px where there is no dock.
+ *  `frame`: a phone drawn in the page (Glass Studio's preview) – its docks, from its edges, in its own (zoomed) px. */
+function dockEdges(frame?: HTMLElement): { top: number; bottom: number; x: number } {
   const docks: Element[] = [];
   const walk = (r: ParentNode, depth: number) => {
     if (depth > 12) return;
@@ -1205,21 +1207,23 @@ function dockEdges(): { top: number; bottom: number; x: number } {
       if (el.shadowRoot) walk(el.shadowRoot, depth + 1);
     }
   };
-  walk(document, 0);
+  walk(frame ?? document, 0);
+  const f = frame?.getBoundingClientRect();
+  const z = (f && frame!.offsetHeight && f.height / frame!.offsetHeight) || 1;
+  const screen = f ? { top: f.top, bottom: f.bottom, left: f.left } : { top: 0, bottom: window.innerHeight, left: 0 };
   const box = (d: Element) => (d.shadowRoot?.querySelector("nav.dock") ?? d).getBoundingClientRect();
   // (one moved away – a pop-up open over it – stands off the screen: left out)
   const shown = docks.filter((d) => {
     if (d.hasAttribute("in-header") || d.hasAttribute("inline") || d.hasAttribute("side") || d.hasAttribute("away")) return false;
     const b = box(d);
-    return b.width > 0 && b.top >= 0 && b.bottom <= window.innerHeight;
+    return b.width > 0 && b.top >= screen.top && b.bottom <= screen.bottom;
   });
   const tops = shown.filter((d) => d.hasAttribute("top")).map(box);
   const bottoms = shown.filter((d) => !d.hasAttribute("top")).map(box);
-  const H = window.innerHeight;
-  const top = tops.length ? Math.min(...tops.map((b) => b.top)) : 12;
-  const bottom = bottoms.length ? H - Math.max(...bottoms.map((b) => b.bottom)) : 12;
+  const top = tops.length ? (Math.min(...tops.map((b) => b.top)) - screen.top) / z : 12;
+  const bottom = bottoms.length ? (screen.bottom - Math.max(...bottoms.map((b) => b.bottom))) / z : 12;
   const all = [...tops, ...bottoms];
   // (at most 16: a narrow dock in the middle – under a pop-up often the only one – does not narrow the sidebar)
-  const x = all.length ? Math.min(16, Math.max(0, Math.min(...all.map((b) => b.left)))) : 12;
+  const x = all.length ? Math.min(16, Math.max(0, (Math.min(...all.map((b) => b.left)) - screen.left) / z)) : 12;
   return { top: Math.max(0, Math.round(top)), bottom: Math.max(0, Math.round(bottom)), x: Math.round(x) };
 }
