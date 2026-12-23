@@ -1,0 +1,279 @@
+# A finished look: the "rooms" dashboard – one frosted panel, a bar on top, one big card a room and smaller
+# ones round it. docs/ai-changes.md explains the choices; docs/ai-reference.md how a dashboard is put together.
+# `demo: true` runs it on a made-up home: remove that line once the entities are your own.
+title: Home
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:glass-dashboard
+        demo: true
+        preset: single
+        look: apple-home
+        appearance: sun
+        accent: teal
+        wallpaper: glass:room-brown-day
+        dark: { wallpaper: glass:room-brown-night }
+        padding: 12px 24px 8px
+        responsive:
+          mobile: { padding: 12px 14px 16px }
+        overlay:
+          # The docks are liquid glass (WebGL) by themselves – no material to set
+          - type: custom:glass-dock
+            side: left
+            items:
+              - { icon: mdi:home-variant-outline, name: Home, home: true }
+              - { icon: mdi:cctv, name: Security, link: "#security" }
+            responsive:
+              mobile: { side: bottom, compact: true, labels: true }
+          - type: custom:glass-dock
+            group: home_room            # a name of its own: dashboards with the same one share the picked room
+            indicator: light
+            labels: true
+            show_icons: false
+            items:
+              - { icon: mdi:sofa-outline, name: Living room, id: living }
+              - { icon: mdi:stove, name: Kitchen, id: kitchen }
+            responsive:
+              mobile: { side: top, scroll: true, compact: true, show_icons: true, labels: false, stretch: true }
+          - type: custom:glass-popup
+            hash: "#security"
+            name: Security
+            icon: mdi:cctv
+            fit: dashboard                # as large as the dashboard's panel
+            scrim: none
+            header: false                 # the glass-popup-header below instead
+            background_opacity: 60
+            background_blur: 90
+            cards:
+              - type: custom:glass-popup-header
+                name: Security
+                icon: mdi:cctv
+                cards:
+                  - type: custom:glass-security
+                    entity: alarm_control_panel.home_alarm
+                    layout: header
+                    modes: [home, away, night]
+                    align: end
+              - type: custom:glass-panel
+                glass: none
+                padding: 0
+                height: 100%
+                cards:
+                  - type: custom:glass-camera
+                    layout: side
+                    fit: cover
+                    height: 100%
+                    glass: home
+                    list_glass: home
+                    switcher_glass: home
+                    # recordings need Frigate; without it: show_events: false, show_timeline: false, aspect_ratio: 2/1
+                    badge_glass: liquid-gl    # over a picture: the real lens
+                    player_glass: liquid-gl
+                    cameras:
+                      - { camera: camera.front_door, name: Entrance, icon: mdi:door }
+                      - { camera: camera.garden, name: Garden, icon: mdi:tree-outline }
+        main:
+          # The one panel that blurs. Everything in it is a matte tile (`home`)
+          - type: custom:glass-panel
+            layout: column
+            glass: frosted
+            tile_glass: home
+            padding: 12
+            gap: 14
+            # a lighter, denser frost than the default: the tiles read as one surface
+            styles:
+              --glass-frosted-panel: linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))
+              --glass-frosted-saturate: 100%
+            dark:
+              styles:
+                --glass-frosted-panel: linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))
+                --glass-frosted-saturate: 100%
+            cards:
+              # --- The bar on top: the same in every room
+              - type: custom:glass-panel
+                layout: row
+                glass: home
+                align: center
+                padding: 10px 18px
+                responsive:
+                  mobile: { padding: 6px 14px }
+                cards:
+                  - type: custom:glass-status-bar
+                    size: 42
+                    view_layout: { grow: 1, basis: 0px }
+                    responsive:
+                      mobile: { size: 34 }
+                    items:
+                      - entity: alarm_control_panel.home_alarm
+                        icon: mdi:shield-check-outline
+                        text: Secured
+                        visible: { state: [armed_home, armed_away, armed_night, armed_vacation] }
+                        tap_action: { action: navigate, navigation_path: "#security" }
+                      - entity: alarm_control_panel.home_alarm
+                        icon: mdi:shield-off-outline
+                        text: Not secured
+                        visible: { state: disarmed }
+                        tap_action: { action: navigate, navigation_path: "#security" }
+                      - entity: alarm_control_panel.home_alarm     # never "Secured" while it rings
+                        icon: mdi:alarm-light-outline
+                        text: Alarm
+                        color: red
+                        visible: { state: [triggered, pending] }
+                        tap_action: { action: navigate, navigation_path: "#security" }
+                      - { entity: sensor.active_power, format: power, abs: true, icon: mdi:transmission-tower }
+                  - type: custom:glass-people
+                    size: 30
+                    view_layout: { grow: 0, shrink: 0 }
+                    people:
+                      - { entity: person.alex, battery: sensor.alex_phone_battery }
+                      - { entity: person.sam, battery: sensor.sam_phone_battery }
+              # --- The rooms: a wide column for the big card, four narrow ones
+              - type: custom:glass-panel
+                layout: grid
+                glass: none
+                tile_glass: home
+                gap: 14
+                column_widths: 2.8 1 1 1 1
+                row_heights: 184px 198px 128px   # fits under Home Assistant's header too
+                pages: true
+                pages_fill: true          # the rows grow to fill a taller screen
+                responsive:
+                  mobile: { column_widths: 1 1, row_heights: "" }
+                cards:
+                  # Living room
+                  - type: custom:glass-thermostat
+                    entity: climate.living_room_ac
+                    name: Air conditioner
+                    layout: dial              # number, knob, switch and mode pill are WebGL glass by themselves
+                    view_layout: { row_span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                    responsive:
+                      mobile: { layout: stepper, number_glass: liquid-gl, number_size: 64, view_layout: { span: 2, row_span: 1 } }
+                  - type: custom:glass-media
+                    entity: media_player.living_room_speaker
+                    show: player
+                    art_background: false     # a calm white card; true: the cover's colours
+                    controls_glass: flat
+                    accent_color: "#1c1c1e"
+                    dark: { accent_color: "#f2f2f7" }
+                    volume_bar: vertical
+                    view_layout: { span: 4 }
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                    responsive:
+                      mobile: { layout: tile, accent_color: accent, view_layout: { span: 2 } }
+                  - type: custom:glass-appliance
+                    view: tile
+                    kind: speaker
+                    entity: media_player.living_room_speaker
+                    name: Speaker
+                    size: large
+                    show_state: true
+                    image: glass:demo/device-sonos-era-100-white.webp
+                    color: "#7c8cf0"
+                    button: play_pause
+                    view_layout: { span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                    responsive:
+                      mobile: { view_layout: { span: 1 } }
+                  - type: custom:glass-appliance
+                    view: tile
+                    kind: purifier
+                    entity: fan.air_purifier
+                    name: Air purifier
+                    size: large
+                    show_state: true
+                    image: glass:demo/device-dyson-big-quiet.webp
+                    color: "#5fb3a6"
+                    view_layout: { span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                    responsive:
+                      mobile: { view_layout: { span: 1 } }
+                  - type: custom:glass-clock-weather
+                    weather: weather.home
+                    variant: tile
+                    icon_style: realistic
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                    responsive:
+                      mobile: { view_layout: { span: 2, height: 116px } }
+                  - type: custom:glass-tile
+                    entity: light.floor_lamp
+                    name: Floor lamp
+                    icon: mdi:floor-lamp-outline
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                  - type: custom:glass-tile
+                    entity: light.sofa_lamps
+                    name: Sofa lamps
+                    icon: mdi:lamps-outline
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                  - type: custom:glass-camera
+                    cameras: [{ camera: camera.front_door, name: Entrance }]
+                    show_events: false
+                    show_timeline: false
+                    show_switcher: false
+                    show_controls: false
+                    show_fullscreen: false
+                    zoom: false
+                    fit: cover
+                    aspect_ratio: 9/4
+                    popup_link: "#security"
+                    view_layout: { span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: living }]
+                  # Kitchen: the same shape, other devices
+                  - type: custom:glass-thermostat
+                    entity: climate.radiator_5
+                    name: Thermostat
+                    layout: stepper           # one row high
+                    number_glass: liquid-gl   # the stepper's number is plain text without it
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { view_layout: { span: 2 } }
+                  - type: custom:glass-media
+                    entity: media_player.kitchen_speaker
+                    show: player
+                    art_background: false
+                    controls_glass: flat
+                    accent_color: "#1c1c1e"
+                    dark: { accent_color: "#f2f2f7" }
+                    volume_bar: vertical
+                    view_layout: { span: 4 }
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { layout: tile, accent_color: accent, view_layout: { span: 2 } }
+                  - type: custom:glass-light
+                    name: Lights
+                    layout: bars
+                    lights:
+                      - { entity: light.kitchen, name: Ceiling }
+                      - { entity: light.dining, name: Dining }
+                      - { entity: light.kitchen_led, name: Counter LED }
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { view_layout: { span: 2 } }
+                  - type: custom:glass-appliance
+                    view: tile
+                    kind: coffee
+                    entity: switch.linea_mini
+                    name: Coffee machine
+                    size: large
+                    show_state: true
+                    image: glass:demo/device-la-marzocco-linea-mini.webp
+                    color: "#7c8cf0"
+                    view_layout: { span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { view_layout: { span: 1 } }
+                  - type: custom:glass-appliance
+                    view: tile
+                    kind: dishwasher
+                    entity: sensor.dishwasher_operation_state
+                    name: Dishwasher
+                    size: large
+                    show_state: true
+                    image: glass:demo/device-dishwasher.webp
+                    color: "#5fb3a6"
+                    view_layout: { span: 2 }
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { view_layout: { span: 1 } }

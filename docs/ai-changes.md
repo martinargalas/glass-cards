@@ -1,0 +1,169 @@
+# Changing a dashboard, for AI assistants
+
+What people say, and what to change. For the first version see the [reference](ai-reference.md); the
+[rooms example](../examples/ai-rooms.yaml) is the finished look these changes lead to – copy from it.
+
+## One change at a time
+
+1. Read the dashboard again: the user may have moved something in Dashboard Studio.
+2. Change what was asked, in the smallest place that does it: one card before the panel, the panel before the
+   dashboard. Keep every other option as it is, the ones you don't know too.
+3. Save, then say in a sentence what changed, in plain words. Name an option only if the user has to find it.
+4. *"Like this one"* means the whole look of that card or room: sizes, materials, colours, phone settings.
+
+With a screenshot: say what you see that is wrong before you fix it. Compare size, order, material, colour, cut-off edges.
+
+## What people say
+
+| They say | They mean | Change |
+| --- | --- | --- |
+| Bigger, the main thing | more columns and rows | `view_layout: { span, row_span }`; a wide first column: the panel's `column_widths: 2.8 1 1 1 1` |
+| Everything looks the same | no order | one big card, two middle ones, small tiles in the last row – see [Sizes](#sizes-that-work) |
+| Put it together, one block | one surface | one `glass-panel` with `glass: frosted`, `tile_glass: home` round everything |
+| Calmer, too colourful (the player) | no album colours | `art_background: false`, `controls_glass: flat`, `accent_color: "#1c1c1e"` and for the night `dark: { accent_color: "#f2f2f7" }` |
+| More glass, like Apple's | liquid glass | [where it belongs](#where-liquid-glass-belongs) |
+| I can't read it | too little contrast | that part `home` or `frosted`; white text only on dark glass |
+| Show my real device | a picture | `image` on a large tile or appliance – see [Pictures](#pictures-and-colours) |
+| Another colour | when it is on | `color` on the card; `accent` for the whole dashboard |
+| It's cut off / under the dock | rows too high | lower `row_heights`; `pages: true` with `pages_fill: true` or `pages_avoid_dock: true` |
+| Put it back, I liked it before | your last change, or a part of it | only what you changed in that step; the rest stays. Note the old values before every change |
+| Nicer, prettier, modern | nothing you can name yet | don't rebuild: improve one or two visible things, say which, and offer examples of a more precise wish (*too much white*, *the heating is too big*) |
+| Wrong on my phone | the phone's layout | `responsive: { mobile: … }` – nothing else |
+| An empty place on my phone | a wide card follows a narrow one | another order on the phone: `view_layout: { order: 3 }` in the `mobile` of **every** card of that grid. Of an odd number of cards one takes both columns |
+| Darker at night | the night look | `dark: { … }` on the dashboard, a panel or a card |
+| Open it when I tap | a pop-up or a sidebar | `popup_link: "#name"`; details of one device: its [sidebar](sidebar.md) |
+
+## Layouts have names
+
+One card has several layouts, and the user may name one from the documentation (*"the dial"*, *"bars"*) or send a
+link to a card's page. Use exactly that layout. If they only describe it, pick from the card's page and say its
+name, with a link to the page: it has a picture of each, so they can ask for another.
+
+| Card | `layout` |
+| --- | --- |
+| [Thermostat](cards/thermostat.md) | `dial` the large ring, `stepper` one low row, `room` a room with its graph, `tile` |
+| [Lights](cards/light.md) | `bars` a bar to dim each light (default), `buttons` round ones that only switch |
+| [Blind](cards/blind.md) | `bars` side by side (default), `vertical` a tall tile, the blind coming down it |
+| [Camera](cards/camera.md) | `side` recordings beside the picture, `stacked` under it |
+| [Security](cards/security.md) | `card` the whole panel (default), `header` a slim one for a pop-up's title, `keypad` |
+
+## Where liquid glass belongs
+
+`liquid-gl` is the real lens, drawn by WebGL: it bends what is behind it. It needs something behind it to bend,
+and each one costs drawing. So the large areas are quiet and the small parts you touch are liquid.
+
+| Part | Material | Set it? |
+| --- | --- | --- |
+| The wallpaper's panel, one for the whole room | `frosted` | yes: `glass: frosted` |
+| Cards in it | `home` (matte) | yes: `tile_glass: home` on the panel |
+| Panels in that panel | `none`; the bar on top `home` | yes – a second blurred panel in a panel looks muddy |
+| Docks | liquid glass | no, they are by themselves |
+| Switches, the level bar of a large tile, the dial's knob, number and mode pill | liquid glass (WebGL) | no, they are by themselves |
+| The stepper's number | `liquid-gl` | **yes: `number_glass: liquid-gl`** – plain text without it |
+| Labels and controls over a camera's picture | `liquid-gl` | **yes: `badge_glass`, `player_glass`** |
+| The player's buttons | over the cover `liquid-gl`, by itself; on a white card `flat` | `controls_glass: flat` with `art_background: false` |
+
+Don't set a plain `toggle_glass`, `bar_glass` or `handle_glass`: any other material takes the liquid glass away.
+On a weak tablet choose `look: light` instead of removing it card by card.
+
+By day `home` and `frosted` carry dark text, `dark` and `dark-liquid` white. By night the materials turn dark by
+themselves with `appearance: sun`; only colours you wrote yourself need a night one:
+
+```yaml
+accent_color: "#1c1c1e"
+dark: { accent_color: "#f2f2f7" }
+```
+
+All materials: [Look and feel](appearance.md#materials).
+
+## Sizes that work
+
+A room on a tablet, in one grid with `column_widths: 2.8 1 1 1 1` and `row_heights: 184px 198px 128px` (with
+`pages_fill: true` they grow on a taller screen):
+
+```
+┌────────────────┬───────────────────────────┐
+│                │  player             span 4│ 184
+│  thermostat    ├─────────────┬─────────────┤
+│  row_span: 2   │  device     │  device     │ 198   span 2 each
+├────────────────┼──────┬──────┼─────────────┤
+│  weather       │ lamp │ lamp │  camera     │ 128   small tiles, span 2
+└────────────────┴──────┴──────┴─────────────┘
+```
+
+- `row_span: 2` for `layout: dial`; a thermostat in one row is `layout: stepper`.
+- The low last row is for small tiles (no `size: large`), `variant: tile` weather and a camera.
+- Every room uses the same grid: only its cards change. Asked for one room first? Give it a panel of its own with
+  the new grid, the others follow when the user likes it.
+- Cards fill the grid in the order they are written.
+- `pages_fill: true` stretches the rows to the screen's bottom, it never shrinks them: what doesn't fit goes to a
+  second page. A room with more rows on purpose: put its id in `pages_off` and it scrolls.
+- On the phone: `column_widths: 1 1`, `row_heights: ""`, and each wide card its own
+  `responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }`.
+
+## Pictures and colours
+
+Large tiles and appliances take a picture of the device, cut out. These come with Glass Cards; use one only for
+that device or one that looks like it, and tell the user which is a stand-in:
+
+| `image: glass:demo/…` | |
+| --- | --- |
+| `device-sonos-era-100-white.webp`, `device-sonos-arc-ultra-era-300-set.webp`, `device-sonos-roam.webp`, `device-google-nest-mini.webp`, `device-nest-hub-max-store.webp` | speakers, a display |
+| `device-dyson-big-quiet.webp`, `device-purifier.webp` | air purifiers |
+| `device-roborock-saros10.webp` | a robot vacuum |
+| `device-dishwasher.webp`, `device-oven.webp`, `device-la-marzocco-linea-mini.webp` | the kitchen |
+| `device-midea-elite-indoor.webp`, `device-viessmann-vitocal-200-s.webp` | an air conditioner, a heat pump |
+| `device-mac-mini.webp`, `device-lian-li-q58-white.webp` | computers |
+
+Another device: [make its picture](device-pictures.md), or leave `image` out and the card shows an icon.
+
+Two colours are enough: `#7c8cf0` and `#5fb3a6` side by side, the accent for lights and switches (amber only if the user asks: beside these two it stands out). A tile takes its
+colour while on; `tile_color: always` keeps it for a machine that is off most of the day.
+
+## The bar on top
+
+A row panel with `glass: home`: short facts on the left, people on the right. An item can change with its state –
+write it once per state, each with its own `visible`. For an alarm list the armed states, never "not disarmed": it
+would say *Secured* while the alarm rings. *How much power we use* is the house's consumption, not the grid's flow.
+The bar takes about 80 px: lower the `row_heights` by as much. The whole bar is in the [rooms example](../examples/ai-rooms.yaml).
+
+## Pop-ups in the same style
+
+`fit: dashboard` makes the window as large as the dashboard's panel; `header: false` with a
+[`glass-popup-header`](cards/popup-header.md) as its first card gives it a title that can hold buttons. The
+panels inside have `glass: none`: the window is the glass. The security pop-up in the example is the pattern. A link like `#security` needs its
+pop-up in `overlay`; without one use `more-info`.
+
+- **The title on the phone**: `icon_place: apart` drops the window's name. Use it only when the header holds a menu or
+  buttons, else the bar stays empty.
+- **Two cameras at once**, one big and one small: two camera cards in a grid instead of one with a switch.
+- **Climate**: a `glass-thermostat` with `layout: room` per room, up to five in a row on a tablet.
+- **Energy**: four coloured tiles (solar, battery, grid, used today), under them a graph and today's sums. Look
+  whether a negative grid number means buying or selling before you name it.
+
+Recordings need Frigate: without it set `show_events: false` and `show_timeline: false`, and
+`aspect_ratio: 2/1` so that the picture and the cameras' switch fit the window.
+Cameras need the WebRTC Camera integration for a live picture. If the integration isn't installed the picture says
+*Configuration error*: give each camera a `live_card` until it is.
+
+```yaml
+cameras:
+  - camera: camera.front_door
+    name: Entrance
+    live_card: { type: picture-entity, entity: camera.front_door, show_name: false, show_state: false, camera_view: auto }
+```
+
+## Dashboard Studio and you
+
+The user edits the same dashboard by hand in [Dashboard Studio](studio.md) (`?glass-studio` after its address).
+
+| Quicker by hand | Quicker for you |
+| --- | --- |
+| dragging a card, its size, a column's width | a new room, a pop-up, a dozen cards alike |
+| trying materials and colours on one card | the same change in every room |
+| the phone's order of cards | finding the right entities |
+
+- **"I changed it in the Studio"**: read the dashboard, say what is different, keep it.
+- Tell the user to save in the Studio before you write, and to reload the page after. If both changed the same
+  place, the Studio asks which version to keep.
+- To point at a setting, say where it is: *click the card → Appearance → …*.

@@ -1,7 +1,7 @@
 # Reference for AI assistants
 
 For an AI assistant that builds or changes a Glass Cards dashboard in someone's Home Assistant.
-People: start with [Build with AI](build-with-ai.md).
+People: start with [Build with AI](build-with-ai.md). Asked to change a look, a size or a material: [Changing a dashboard](ai-changes.md).
 
 > General Home Assistant guides – the one your connection to Home Assistant may bring too – tell you to use
 > *sections* views, `tile` cards and `grid_options`. Inside a glass dashboard this page comes first: one
@@ -16,9 +16,11 @@ People: start with [Build with AI](build-with-ai.md).
 3. **Make a new dashboard** unless you were asked to change an existing one. Its address needs a hyphen
    (`glass-ai`). Never overwrite the user's current dashboard to try something.
 4. **Start small**: one room, right, then the others. The [starter](../examples/ai-starter.yaml) is the
-   structure to copy.
+   structure to copy; the [rooms example](../examples/ai-rooms.yaml) a finished look, for when they want it refined.
 5. **Read each card's page** in `docs/cards/` before you use it. Its *Options* and *Look* tables list
    everything the card takes (for an appliance the *Sensors* table too). An option that isn't there does nothing.
+   Two exceptions: an appliance takes every option of the [tile](cards/tile.md) too (`size`, `image`, `color`…), and a
+   panel or card takes `glass`, its own [material](appearance.md#materials).
 6. **Change only what was asked.** Read the dashboard again before every change: the user may have
    edited it in Dashboard Studio meanwhile.
 7. **Look at the result**, or ask the user for a screenshot, by day and on a phone.
@@ -48,16 +50,22 @@ view (type: panel)
 
 ### Height
 
-A tablet's screen is 800 px high, about 690 of them free above the dock: three rows of 205–230 px at most. Set
+A tablet's screen is about 800 px high. Home Assistant's header takes 56 and the bottom dock 90, so about 620 are
+left for the rows and gaps: three rows of 190 px, or 184 / 198 / 128 with a bar on top. Without the header 56 more. Set
 `pages: true` and `pages_avoid_dock: true` on the rooms' panel: rows that don't fit go to the room's next page
 instead of under the dock. On a phone the panel scrolls.
 
 | Card | Room it needs |
 | --- | --- |
 | Large tile, appliance | 1 column, a row of 190 px |
-| Thermostat, `layout: dial` | 2 columns, 2 rows |
+| Thermostat, `layout: dial` | 2 columns (or a wide one, `2.8` beside `1`s), 2 rows |
 | Blind, `layout: vertical` | 1 column, 2 rows |
-| Media player, `show: player` | 2 columns, a row of 230 px |
+| Media player, `show: player` | 2 columns, a row of 230 px; 184 px with `volume_bar: vertical` (lower, it shows only a cut-off cover) |
+| Lights, `layout: bars` | about 65 px a light and 45 for the title: three lights need 240 px |
+| Small tile, weather `variant: tile`, a camera's picture | a row of 128 px |
+| Alarm, the whole panel | 2 columns, 2 rows |
+
+A dock with names holds about six rooms on a tablet; more of them scroll. Ask which rooms matter, or put the rest in a pop-up.
 
 ### Rooms
 
@@ -74,7 +82,9 @@ A dock with a `group` picks a room; a card shows for its room with a condition. 
   visibility: [{ condition: select, group: room, id: kitchen }]
 ```
 
-The first item shows until another is picked; after that the browser tab remembers.
+The first item shows until another is picked; after that the browser tab remembers. Up to version 1.12.4 it remembers by
+the group's name for every dashboard: if the user has another glass dashboard, give yours a group of its own
+(`home_ai_room`), or it can open empty.
 The dashboard keeps room for the docks by itself: leave `dock_space` out.
 
 ### Pop-ups
@@ -120,7 +130,7 @@ All of them: [the cards](README.md#the-cards).
   exception: `span: 2` each and leave the rest empty, rather than one card across the whole screen.
 - One `accent` for the dashboard. Leave out `color` on the cards unless the user asks.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
-  `light` for a weak tablet.
+  `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
 - Short names: the room is already picked, so *Floor lamp*, not *Living room floor lamp*.
 - Leave out entities that are `unavailable`, diagnostic ones and duplicates.
 
@@ -134,6 +144,9 @@ All of them: [the cards](README.md#the-cards).
 | `link: #lights` | `link: "#lights"` |
 | Weather straight in a pop-up: white text on light glass by day | in a `glass-panel` with `role: sidebar` |
 | A picture path that doesn't exist | leave `image` out: the card shows an icon. The user can [make one](device-pictures.md) |
+| A camera says *Configuration error* | the WebRTC Camera integration is missing: `live_card`, see [Pop-ups in the same style](ai-changes.md#pop-ups-in-the-same-style) |
+| A vacuum's switch does nothing (up to version 1.12.4) | `tap_action: { action: perform-action, perform_action: vacuum.start, target: { entity_id: vacuum.roomba } }`; later versions start it and send it home |
+| A lock or a valve on a wall tablet switches with one tap | `tap_action: { action: more-info }` |
 | `demo: true` left in | remove it, or the cards show the made-up home, not the user's |
 | A dishwasher as a `glass-tile` | `glass-appliance`, which knows its program and time left |
 
