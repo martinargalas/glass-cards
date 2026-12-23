@@ -129,7 +129,11 @@ No player (a bedroom)
   is cut off there and goes to the last row as a small tile (three in one card need 240 px). Lights that only
   switch: small tiles, one column each, half the width of a device.
 - Two large devices a screen, one of each [colour](#pictures-and-colours). The third and fourth make a row on the
-  room's next page, the same height as on the first (about 200 px), not one device across half the screen; if everything must be on one screen, the third is a small tile.
+  room's next page, the same height as on the first (about 200 px), not one device across half the screen; only if the user wants everything on one screen is the third a small tile.
+- **The device that matters or looks good is large**: a `glass-appliance`, `size: large`, `span: 2`, with its picture. A
+  coffee machine, a robot vacuum, a purifier, an oven, a dishwasher, a washer, a speaker, a computer; first those used
+  every day and those with a [picture](#pictures-and-colours). Never shrink one to a small tile while a window or a
+  motion sensor beside it takes the room: the sensors go. In a room with one such device it is the room's centre.
 - Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
 - `layout: vertical` blinds and a standing desk are one column and two rows each, side by side.
 - A device over two rows needs a tall picture; without one, put two devices above each other instead.
@@ -156,7 +160,7 @@ Another device: [make its picture](device-pictures.md), or leave `image` out and
 **On one screen of a room: at most one device in `#7c8cf0` and one in `#5fb3a6`.** Two coloured devices are the
 eye's rest point, a third one of either colour makes a patchwork. A room with more devices has them on its next
 page (`pages: true`: a further row, again one of each) or, where the panel scrolls, below the first screen. Tell the
-user where they went. If all must stay on one screen, the third is a small tile.
+user where they went.
 
 **The side dock wears the accent.** With a dock of rooms at the bottom and one of windows at the side, the open item
 at the side is in the dashboard's accent (`indicator: accent`), the picked room at the bottom stays white
@@ -173,12 +177,109 @@ write it once per state, each with its own `visible`. For an alarm list the arme
 would say *Secured* while the alarm rings. *How much power we use* is the house's consumption, not the grid's flow.
 The bar takes about 80 px: lower the `row_heights` by as much. The whole bar is in the [rooms example](../examples/ai-rooms.yaml).
 
+## Sidebars
+
+A panel that comes in from the right on a tablet (on a phone it takes the screen) with what didn't fit on the card.
+**It holds the device you tapped, nothing else**: the vacuum's card opens the vacuum, never a *Housework* window with
+the washer and the bins. So no `popup_link` on a device's card. Make sidebars with the first version, for these cards:
+
+- **The weather tile**: the forecast and the details. In every room that has the tile, the same one.
+- **An appliance** (washer, dishwasher, oven, coffee machine, purifier, mower) has one by itself, laid out from its
+  `kind`: a tap or its round button opens it. Your part is to fill the card's slots (`program`, `progress`,
+  `remaining`, `door`, `filter`…) and to leave out `tap_action`: `more-info` replaces the sidebar with a plain dialog.
+  Then look at the device's other entities and add what is missing as rows: `pills` (readings), `charts` (a
+  temperature, the power), `switches`, `numbers`, `selects`. A sidebar with two or three pills looks empty:
+
+  ```yaml
+  type: custom:glass-appliance
+  entity: sensor.oven_operation_state
+  view: tile
+  kind: oven
+  program: sensor.oven_active_program
+  progress: sensor.oven_program_progress
+  remaining: sensor.oven_remaining_time
+  door: binary_sensor.oven_door
+  pills:
+    - { entity: sensor.oven_target_temperature, name: Set to, icon: mdi:thermometer }
+  charts:
+    - { entity: sensor.oven_temperature, name: Temperature, hours: 6 }
+  ```
+
+  A vacuum: `pills` for the area cleaned today and the last run, `meters` for its filter, brushes and dust bag (`max` in
+  the sensor's own unit: a new filter's hours, or 100 for %). What a slot already holds (`battery`, `remaining`, `door`)
+  is shown by itself, don't list it again; with a map of the rooms, `panel: { type: custom:glass-room-map, … }`.
+- **A dimmable lamp as a small tile** has its brightness, white and colour there: `tap_opens: panel` when the tap should
+  open them instead of switching.
+- **A computer or a server**: `kind: computer`, its load as `charts`, the disk as `meters`.
+
+**A tap on a small tile never opens Home Assistant's own dialog.** It breaks out of the dashboard's look, and a sensor
+does it by default, so set every small tile that doesn't switch something:
+
+| Small tile | A tap |
+| --- | --- |
+| a lamp, a plug, a fan, a scene | switches it: leave `tap_action` out |
+| a number (humidity, power, temperature) | its own sidebar with a graph: `charts`, no `tap_action` |
+| yes / no (a window, motion, smoke, a door) | nothing: `tap_action: { action: none }` |
+| a lock, a gate, a garage door, a valve, a fireplace | its own sidebar with `buttons`, and `show_toggle: false`: a stray tap moves nothing |
+
+```yaml
+- type: custom:glass-tile
+  entity: sensor.bedroom_humidity
+  name: Humidity
+  charts:
+    - { entity: sensor.bedroom_humidity, name: Humidity, hours: 24 }
+  panel_height: auto            # as tall as what is in it
+- type: custom:glass-tile
+  entity: lock.front_door
+  name: Lock
+  show_toggle: false
+  panel_height: auto
+  buttons:
+    - name: Unlock
+      icon: mdi:lock-open-variant
+      close: true
+      action: { action: perform-action, perform_action: lock.unlock, target: { entity_id: lock.front_door } }
+    - name: Lock
+      icon: mdi:lock
+      close: true
+      action: { action: perform-action, perform_action: lock.lock, target: { entity_id: lock.front_door } }
+```
+
+A sidebar belongs to **one device**; a whole topic (security, energy) is a pop-up from the side dock.
+
+The weather tile with its sidebar:
+
+```yaml
+type: custom:glass-clock-weather
+weather: weather.home
+variant: tile
+icon_style: realistic
+sidebar_opens: tap
+sidebar:
+  title: Weather
+  own: false
+  width: 420
+  cards:
+    - type: custom:glass-clock-weather
+      weather: weather.home
+      show_clock: false
+      show_date: false
+      show_condition: true
+      icon_style: realistic
+      hourly_forecast: 5
+      daily_forecast: 5
+      details: [humidity, wind, sunrise, sunset]
+      details_columns: 2
+      dividers: true
+      tap_action: { action: none }
+```
+
 ## Pop-ups in the same style
 
 `fit: dashboard` makes the window as large as the dashboard's panel; `header: false` with a
 [`glass-popup-header`](cards/popup-header.md) as its first card gives it a title that can hold buttons. The
 panels inside have `glass: none`: the window is the glass. The security pop-up in the example is the pattern. A link like `#security` needs its
-pop-up in `overlay`; without one use `more-info`.
+pop-up in `overlay`.
 
 - **The title on the phone**: `icon_place: apart` drops the window's name. Use it only when the header holds a menu or
   buttons, else the bar stays empty.

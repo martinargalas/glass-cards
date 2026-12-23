@@ -126,6 +126,8 @@ All of them: [the cards](README.md#the-cards).
 ## Taste
 
 - Six to eight cards a room. The rest belongs in a card's [sidebar](sidebar.md) or a pop-up.
+- **The weather and the appliances open a sidebar** without being asked for: the card stays small, the details are one
+  tap away. A device's card opens **that device's** sidebar, not a window of a whole topic. What to put in each: [Sidebars](ai-changes.md#sidebars).
 - One large card a room – the climate or the player – and smaller ones round it.
 - **Mix the sizes.** Each room has something tall (`row_span: 2`), something wide, and at least two small
   tiles. A room of equal rectangles looks heavy, however tidy it is: [Rooms to copy](ai-changes.md#rooms-to-copy).
@@ -135,6 +137,8 @@ All of them: [the cards](README.md#the-cards).
   A room with **one** light has no lights' card (it would be half empty): the light is a small tile.
 - One or two sensor readings a room (humidity, a window). A small tile with a number is filled with the accent as if it
   were on, a row of them shouts.
+- **An important or good-looking appliance is large**, with its picture: a coffee machine, a vacuum, a purifier, an oven.
+  Small tiles are for lamps, plugs and sensors.
 - **Two coloured devices on a screen**, one `#7c8cf0` and one `#5fb3a6`. More of them go to the room's next page or
   below the first screen: [Pictures and colours](ai-changes.md#pictures-and-colours).
 - Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
@@ -161,8 +165,10 @@ All of them: [the cards](README.md#the-cards).
 | A picture path that doesn't exist | leave `image` out: the card shows an icon. The user can [make one](device-pictures.md) |
 | A camera says *Configuration error* | the WebRTC Camera integration is missing: `live_card`, see [Pop-ups in the same style](ai-changes.md#pop-ups-in-the-same-style) |
 | A vacuum's switch does nothing (up to version 1.12.4) | `tap_action: { action: perform-action, perform_action: vacuum.start, target: { entity_id: vacuum.roomba } }`; later versions start it and send it home |
-| A lock, a gate, a garage door, a valve or a fireplace on a wall tablet acts with one tap | **both** `tap_action: { action: more-info }` and `show_toggle: false`: the small switch in the corner acts by itself, it would unlock the door |
-| An alarm as a `glass-tile`: it says *On* while disarmed | [`glass-security`](cards/security.md) |
+| A lock, a gate, a garage door, a valve or a fireplace on a wall tablet acts with one tap | `show_toggle: false` and `buttons` in its [sidebar](ai-changes.md#sidebars); hiding only the tap leaves the small switch in the corner, it would unlock the door |
+| A tap on a small tile opens Home Assistant's own dialog (a sensor does by default) | a number: `charts`, its own sidebar; yes / no: `tap_action: { action: none }` |
+| An alarm as a `glass-tile` (up to version 1.12.4 it says *On* while disarmed) | [`glass-security`](cards/security.md) |
+| `tap_action: { action: more-info }` on an appliance: Home Assistant's plain dialog instead of its sidebar | leave `tap_action` out |
 | `demo: true` left in | remove it, or the cards show the made-up home, not the user's |
 | A dishwasher as a `glass-tile` | `glass-appliance`, which knows its program and time left |
 | `text: "{value}° outside"` shows `60.8 °F° outside` | `{value}` brings its unit by itself; with `precision: 0` it is a bare number and `{value}°` is right |

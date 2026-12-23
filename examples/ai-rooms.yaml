@@ -195,6 +195,24 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    sidebar_opens: tap                # the forecast is one tap away
+                    sidebar: &weather_side
+                      title: Weather
+                      own: false
+                      width: 420
+                      cards:
+                        - type: custom:glass-clock-weather
+                          weather: weather.home
+                          show_clock: false
+                          show_date: false
+                          show_condition: true
+                          icon_style: realistic
+                          hourly_forecast: 5
+                          daily_forecast: 5
+                          details: [humidity, wind, sunrise, sunset]
+                          details_columns: 2
+                          dividers: true
+                          tap_action: { action: none }
                     visibility: [{ condition: select, group: home_room, id: living }]
                     responsive:
                       mobile: { view_layout: { span: 2, height: 116px } }
@@ -281,6 +299,8 @@ views:
                     weather: weather.home
                     variant: tile
                     icon_style: realistic
+                    sidebar_opens: tap
+                    sidebar: *weather_side            # the same one (in JSON write it out again)
                     visibility: [{ condition: select, group: home_room, id: kitchen }]
                     responsive:
                       mobile: { view_layout: { span: 2, height: 116px } }
