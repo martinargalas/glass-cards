@@ -135,7 +135,12 @@ No player (a bedroom)
   every day and those with a [picture](#pictures-and-colours). Never shrink one to a small tile while a window or a
   motion sensor beside it takes the room: the sensors go. In a room with one such device it is the room's centre.
 - Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
-- `layout: vertical` blinds and a standing desk are one column and two rows each, side by side.
+- Blinds are always `layout: vertical`, one column and two rows (`row_span: 2`), beside a standing desk if there is one.
+  The default sliders are cut off in a 190 px row and amber beside the accent.
+- A camera belongs to the room it looks at (the front door: the hallway, the garden: the garden) and to Security. It is
+  not a filler for the last row of a bedroom or a bathroom.
+- No holes: a card that doesn't fill its two rows (the alarm in `glass-security`) leaves one below. Give it one row, or
+  put two small tiles under it.
 - A device over two rows needs a tall picture; without one, put two devices above each other instead.
 
 ## Pictures and colours
@@ -227,11 +232,12 @@ the washer and the bins. So no `popup_link` on a device's card. Make sidebars wi
     - { entity: sensor.oven_temperature, name: Temperature, hours: 6 }
   ```
 
-  A vacuum: `pills` for the area cleaned today and the last run, `meters` for its filter, brushes and dust bag (`max` in
+  A vacuum has its Clean, Pause and Go home buttons there by itself, don't add `buttons`. Add `pills` for the area cleaned today and the last run, `meters` for its filter, brushes and dust bag (`max` in
   the sensor's own unit: a new filter's hours, or 100 for %). What a slot already holds (`battery`, `remaining`, `door`)
   is shown by itself, don't list it again; with a map of the rooms, `panel: { type: custom:glass-room-map, … }`.
 - **A dimmable lamp as a small tile** has its brightness, white and colour there: `tap_opens: panel` when the tap should
   open them instead of switching.
+- **An appliance with nothing but a switch** (a coffee machine on a plug): `panel_height: auto`, or the panel is empty.
 - **A computer or a server**: `kind: computer`, its load as `charts`, the disk as `meters`.
 
 **A tap on a small tile never opens Home Assistant's own dialog.** It breaks out of the dashboard's look, and a sensor
