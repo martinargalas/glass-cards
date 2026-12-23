@@ -93,6 +93,7 @@ items:
   - entity: sensor.hot_water_temperature
     icon: dot                       # a coloured dot instead of an icon
     text: Hot water {value}°
+    precision: 0                    # needed here: without it {value} brings its own unit (49 °C)
     color: blue
     rules:
       - { above: 45, color: orange }

@@ -18,7 +18,7 @@ With a screenshot: say what you see that is wrong before you fix it. Compare siz
 | They say | They mean | Change |
 | --- | --- | --- |
 | Bigger, the main thing | more columns and rows | `view_layout: { span, row_span }`; a wide first column: the panel's `column_widths: 2.8 1 1 1 1` |
-| Everything looks the same | no order | one big card, two middle ones, small tiles in the last row – see [Sizes](#sizes-that-work) |
+| Everything looks the same, or heavy | no order: cards of one size, small tiles stretched to fill a row | one big card, two middle ones, small tiles one column wide in the last row – see [Rooms to copy](#rooms-to-copy) |
 | Put it together, one block | one surface | one `glass-panel` with `glass: frosted`, `tile_glass: home` round everything |
 | Calmer, too colourful (the player) | no album colours | `art_background: false`, `controls_glass: flat`, `accent_color: "#1c1c1e"` and for the night `dark: { accent_color: "#f2f2f7" }` |
 | More glass, like Apple's | liquid glass | [where it belongs](#where-liquid-glass-belongs) |
@@ -100,6 +100,36 @@ A room on a tablet, in one grid with `column_widths: 2.8 1 1 1 1` and `row_heigh
   second page. A room with more rows on purpose: put its id in `pages_off` and it scrolls.
 - On the phone: `column_widths: 1 1`, `row_heights: ""`, and each wide card its own
   `responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }`.
+
+### Rooms to copy
+
+The same grid as above, so changing rooms doesn't move the big shapes. Pick by what the room has, not by its name.
+
+```
+Lights and two devices (a kitchen)            Tall things (an office)
+┌────────────────┬──────────────────────┐     ┌────────────────┬──────────────────────┐
+│ stepper        │ player        span 4 │     │ stepper        │ player        span 4 │
+├────────────────┼───────────┬──────────┤     ├────────────────┼───────────┬─────┬────┤
+│ lights: bars   │ device    │ device   │     │ lights: bars   │ device    │blind│desk│
+├────────────────┼─────┬─────┴──────────┤     ├────────────────┤ span 2    │ ↕2  │ ↕2 │
+│ weather        │tile │ camera  span 3 │     │ weather or air │ row_span 2│     │    │
+└────────────────┴─────┴────────────────┘     └────────────────┴───────────┴─────┴────┘
+
+No player (a bedroom)
+┌────────────────┬──────────────────────┐
+│ dial           │ lights: bars  span 4 │
+│ row_span: 2    ├───────────┬──────────┤
+│                │ device    │ device   │
+├────────────────┼─────┬─────┼─────┬────┤
+│ weather        │tile │tile │tile │tile│
+└────────────────┴─────┴─────┴─────┴────┘
+```
+
+- Three lights: one `glass-light` with `layout: bars`, not three tiles.
+- A third large device goes to the last row as a small tile, or to the room's next page.
+- Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
+- `layout: vertical` blinds and a standing desk are one column and two rows each, side by side.
+- A device over two rows needs a tall picture; without one, put two devices above each other instead.
 
 ## Pictures and colours
 

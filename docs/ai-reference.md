@@ -126,8 +126,11 @@ All of them: [the cards](README.md#the-cards).
 
 - Six to eight cards a room. The rest belongs in a card's [sidebar](sidebar.md) or a pop-up.
 - One large card a room – the climate or the player – and smaller ones round it.
-- Fill the grid's rows: spans in a row add up to its `columns`. A room with one or two devices is the
-  exception: `span: 2` each and leave the rest empty, rather than one card across the whole screen.
+- **Mix the sizes.** Each room has something tall (`row_span: 2`), something wide, and at least two small
+  tiles. A room of equal rectangles looks heavy, however tidy it is: [Rooms to copy](ai-changes.md#rooms-to-copy).
+- Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
+  short gets the weather, a camera or one more small device (a window, a plug, the humidity), or the lights
+  move into one card, `layout: bars`. Only a room with one or two devices has `span: 2` each and the rest empty.
 - One `accent` for the dashboard. Leave out `color` on the cards unless the user asks.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
@@ -149,6 +152,8 @@ All of them: [the cards](README.md#the-cards).
 | A lock or a valve on a wall tablet switches with one tap | `tap_action: { action: more-info }` |
 | `demo: true` left in | remove it, or the cards show the made-up home, not the user's |
 | A dishwasher as a `glass-tile` | `glass-appliance`, which knows its program and time left |
+| `text: "{value}° outside"` shows `60.8 °F° outside` | `{value}` brings its unit by itself; with `precision: 0` it is a bare number and `{value}°` is right |
+| A humidity sensor as a `glass-thermostat` in a low row: its number is cut off | a small `glass-tile`; the thermostat card with a sensor needs a row of 190 px |
 
 ## Before you say it's done
 
