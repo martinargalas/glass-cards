@@ -125,8 +125,9 @@ No player (a bedroom)
 └────────────────┴─────┴─────┴─────┴────┘
 ```
 
-- Lights that dim or change colour: one `glass-light` with `layout: bars`. Lights that only switch: small tiles,
-  one column each, half the width of a device.
+- Lights that dim or change colour: one `glass-light` with `layout: bars`. **Two of them** fit the 198 px row; a third
+  is cut off there and goes to the last row as a small tile (three in one card need 240 px). Lights that only
+  switch: small tiles, one column each, half the width of a device.
 - Two large devices a screen, one of each [colour](#pictures-and-colours). The third and fourth make a row on the
   room's next page; if everything must be on one screen, the third is a small tile.
 - Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.

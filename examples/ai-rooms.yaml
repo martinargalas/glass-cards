@@ -247,7 +247,6 @@ views:
                     lights:
                       - { entity: light.kitchen, name: Ceiling }
                       - { entity: light.dining, name: Dining }
-                      - { entity: light.kitchen_led, name: Counter LED }
                     visibility: [{ condition: select, group: home_room, id: kitchen }]
                     responsive:
                       mobile: { view_layout: { span: 2 } }
@@ -277,3 +276,28 @@ views:
                     visibility: [{ condition: select, group: home_room, id: kitchen }]
                     responsive:
                       mobile: { view_layout: { span: 1 } }
+                  - type: custom:glass-clock-weather
+                    weather: weather.home
+                    variant: tile
+                    icon_style: realistic
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    responsive:
+                      mobile: { view_layout: { span: 2, height: 116px } }
+                  - type: custom:glass-tile           # a third light would be cut off in the card above
+                    entity: light.kitchen_led
+                    name: Counter LED
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
+                    icon: mdi:led-strip-variant
+                  - type: custom:glass-camera
+                    cameras: [{ camera: camera.front_door, name: Entrance }]
+                    show_events: false
+                    show_timeline: false
+                    show_switcher: false
+                    show_controls: false
+                    show_fullscreen: false
+                    zoom: false
+                    fit: cover
+                    aspect_ratio: 7/2
+                    popup_link: "#security"
+                    view_layout: { span: 3 }
+                    visibility: [{ condition: select, group: home_room, id: kitchen }]
