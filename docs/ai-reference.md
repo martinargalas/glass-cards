@@ -180,4 +180,5 @@ All of them: [the cards](README.md#the-cards).
 - Every dock `id` has cards, every `link` its pop-up.
 - `demo: true` is gone.
 - You told the user the address, what you left out and why.
+- You asked whether to find pictures of the user's own appliances for the large cards: [how](ai-changes.md#ask-about-the-users-own-devices).
 - Fine changes are quicker by hand: point the user to [Dashboard Studio](studio.md).

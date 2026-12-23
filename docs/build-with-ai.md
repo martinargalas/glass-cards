@@ -57,5 +57,6 @@ Then make a new dashboard, open **Edit dashboard → ⋮ → Raw configuration e
 
 - **It uses an option that doesn't exist** – ask it to read that card's page in the documentation again.
 - **A device is missing** – check that it has an area in Home Assistant, or give the assistant its entity id.
-- **You want pictures of your devices** – see [A picture of your device](device-pictures.md).
+- **You want pictures of your devices** – tell the AI the exact models: *Find pictures of my oven and my coffee machine,
+  cut them out and put them on the large cards.* Or do it yourself: [A picture of your device](device-pictures.md).
 - **You want to try it first** – ask for `demo: true` on the dashboard: the cards show a made-up home.

@@ -140,7 +140,7 @@ No player (a bedroom)
 
 ## Pictures and colours
 
-**Never a picture from the internet:** a room's photo isn't the user's device, it may be someone's work and it can
+**Never a picture from the internet on your own:** a room's photo isn't the user's device, it may be someone's work and it can
 disappear. No fitting picture below: leave `image` out, the icon looks better than a stranger's bedroom.
 
 Large tiles and appliances take a picture of the device, cut out. These come with Glass Cards; use one only for
@@ -155,7 +155,29 @@ that device or one that looks like it, and tell the user which is a stand-in:
 | `device-midea-elite-indoor.webp`, `device-viessmann-vitocal-200-s.webp` | an air conditioner, a heat pump |
 | `device-mac-mini.webp`, `device-lian-li-q58-white.webp` | computers |
 
-Another device: [make its picture](device-pictures.md), or leave `image` out and the card shows an icon.
+Another device: leave `image` out and the card shows an icon, until the user has [its picture](device-pictures.md).
+
+### Ask about the user's own devices
+
+The user's own coffee machine on the card does more than any setting. So when the first version is done, **ask once**,
+naming the devices with a large card and the model Home Assistant knows (the device's manufacturer and model):
+
+> Your oven, dishwasher and vacuum have large cards. Shall I find pictures of your exact models and put them there?
+> The oven is a Bosch HBG7341B1. I don't know the vacuum's model, which one is it?
+
+Don't hold up the dashboard for the answer, and don't look for anything before a yes. Then, for each device:
+
+1. **The exact model, in its colour.** Ask when Home Assistant doesn't know it. Look on the maker's own product page
+   first: the device alone, from the front, on white or already cut out. Not found: say so and keep the icon, a similar
+   model isn't the user's.
+2. **Cut it out.** Remove the background if it has one, erase the shadow, trim the empty margins, save a PNG or WebP
+   with real transparency, 600 to 1000 px. [What a good picture looks like](device-pictures.md#what-a-good-picture-looks-like).
+   Can't you edit pictures? Give the user the link and the page's steps.
+3. **Look at the result** on the card's colour (`#7c8cf0`, `#5fb3a6`): no white box, no halo, no checkerboard.
+4. **Save it in Home Assistant** as `config/www/devices/<device>.png`, in the card `image: /local/devices/<device>.png`.
+   If you can't write there, hand over the files and say where they go. Never link the maker's website in `image`.
+
+The pictures belong to their makers: they are for the user's own dashboard, not for sharing it with others.
 
 **On one screen of a room: at most one device in `#7c8cf0` and one in `#5fb3a6`.** Two coloured devices are the
 eye's rest point, a third one of either colour makes a patchwork. A room with more devices has them on its next
