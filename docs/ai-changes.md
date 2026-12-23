@@ -135,13 +135,13 @@ No player (a bedroom)
   coffee machine, a robot vacuum, a purifier, an oven, a dishwasher, a washer, a speaker, a computer; first those used
   every day and those with a [picture](#pictures-and-colours). Never shrink one to a small tile while a window or a
   motion sensor beside it takes the room: the sensors go. In a room with one such device it is the room's centre.
-- Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
+- Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene.
 - Blinds are always `layout: vertical`, one column and two rows (`row_span: 2`), beside a standing desk if there is one.
   The default sliders are cut off in a 190 px row and amber beside the accent.
 - A camera belongs to the room it looks at (the front door: the hallway, the garden: the garden) and to Security. It is
   not a filler for the last row of a bedroom or a bathroom.
-- No holes: a card that doesn't fill its two rows (the alarm in `glass-security`) leaves one below. Give it one row, or
-  put two small tiles under it.
+- No holes: a card that doesn't fill its two rows leaves one below. The whole alarm panel (`glass-security`) is such a
+  card, so keep it out of the rooms: the bar on top shows its state and opens the Security window.
 - A device over two rows needs a tall picture; without one, put two devices above each other instead.
 
 ## Pictures and colours
@@ -306,6 +306,7 @@ sidebar:
 ## Pop-ups in the same style
 
 **Security, Energy and Climate** are the usual windows of the side dock: build each one the home has entities for.
+Offer **Devices** and **Alerts** when you hand over, they are in the same example.
 Copy them from the [windows example](../examples/ai-windows.yaml). While a window is open it **lends the dock at the
 bottom its own menu** (`bottom_menu`), never leave the rooms there:
 
@@ -313,6 +314,8 @@ bottom its own menu** (`bottom_menu`), never leave the rooms there:
 | --- | --- | --- |
 | Security | the cameras by name (`pages`, one each) | the picture, its recordings and time line, the alarm in the title |
 | Energy | Day · Week · Month · Year (`periods`) | four figures, a graph of used and made, the solar ring, where it went |
+| Devices | none (`hidden`) | everything in the home, a panel per kind; the kind and the room picked in the title |
+| Alerts | the rooms stay | what needs attention: an open window, an unlocked door, a finished machine |
 | Climate | Rooms · Air (`pages`) | the heat pump and the air conditioner, a card per room; CO₂, humidity, the purifier |
 
 `fit: dashboard` makes the window as large as the dashboard's panel; `header: false` with a
@@ -320,6 +323,11 @@ bottom its own menu** (`bottom_menu`), never leave the rooms there:
 panels inside have `glass: none`: the window is the glass. A link like `#security` needs its
 pop-up in `overlay`.
 
+- **The title is not only a title**: put the window's controls in it (`cards:` of the `glass-popup-header`) – the alarm's
+  modes in Security, ‹ the day › in Energy (`glass-period-bar`, steps back day by day), filters in Devices
+  (`glass-tabs`, `style: chips` or `dropdown`), a search over a music library (`search: true`).
+- **Another shape on the phone**: a grid of small cards becomes a row to swipe sideways:
+  `responsive: { mobile: { layout: row, scroll: true, item_width: 150 } }` on its panel. Good for Devices, lights, scenes.
 - **The title on the phone**: `icon_place: apart` drops the window's name. Use it only when the header holds a menu or
   buttons, else the bar stays empty.
 - **Every camera of the home** is in Security, one page each. Two at once, one big and one small: two camera cards in a

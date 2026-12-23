@@ -10,7 +10,8 @@ People: start with [Build with AI](build-with-ai.md). Asked to change a look, a 
 ## Work in this order
 
 1. **Look at the home.** List its areas, then the entities in them with their states. Use only entity
-   ids you have read – never guess one from a room's name.
+   ids you have read – never guess one from a room's name. The rooms are only as good as the areas in Home Assistant:
+   tell the user which devices have none, or sit in the wrong one, and ask before you guess where they belong.
 2. **Check what is there.** Glass Cards must be installed. List the dashboards, and read the one you
    were asked to change before you change it.
 3. **Make a new dashboard** unless you were asked to change an existing one. Its address needs a hyphen
@@ -64,7 +65,7 @@ instead of under the dock. On a phone the panel scrolls.
 | Media player, `show: player` | 2 columns, a row of 230 px; 184 px with `volume_bar: vertical` (lower, it shows only a cut-off cover) |
 | Lights, `layout: bars` | about 65 px a light and 45 for the title: three lights need 240 px |
 | Small tile, weather `variant: tile`, a camera's picture | a row of 128 px |
-| Alarm, the whole panel | 2 columns, 2 rows |
+| Alarm, the whole panel | about 230 px high – for a pop-up, not for a room's grid |
 
 A dock with names holds about six rooms on a tablet; more of them scroll. Ask which rooms matter, or put the rest in a pop-up.
 
@@ -115,6 +116,7 @@ responsive: { mobile: { view_layout: { span: 2 } } }
 | A thermostat, a radiator, an air conditioner | [`glass-thermostat`](cards/thermostat.md) | `layout: dial` needs two rows |
 | A blind, a gate, a garage door | [`glass-blind`](cards/blind.md) | |
 | A speaker or a player with its library | [`glass-media`](cards/media.md) | |
+| An alarm clock (a bedroom, a kids' room) | [`glass-alarms`](cards/alarms.md) | needs no entity, the user adds the alarms in the card; not `glass-security`, that is the house alarm |
 | A camera | [`glass-camera`](cards/camera.md) | |
 | An alarm | [`glass-security`](cards/security.md) | |
 | The weather | [`glass-clock-weather`](cards/clock-weather.md) | `variant: tile` for a grid |
@@ -136,14 +138,14 @@ All of them: [the cards](README.md#the-cards).
   `glass-tile`, one column, half of an appliance (`span: 2`). Never `size: large`, never a wider `span`. A light
   that dims goes into the lights' card; a single lamp used mostly as a switch may stay a small tile too.
   A room with **one** light has no lights' card (it would be half empty): the light is a small tile.
-- One or two sensor readings a room (humidity, a window). A small tile with a number is filled with the accent as if it
-  were on, a row of them shouts.
+- **At most one number on a small tile a screen** (humidity, light, hot water): such a tile is filled with the accent as
+  if it were on, and two of them shout louder than the lamps. More numbers go into one `glass-graph` with tabs.
 - **An important or good-looking appliance is large**, with its picture: a coffee machine, a vacuum, a purifier, an oven.
   Small tiles are for lamps, plugs and sensors.
 - **Two coloured devices on a screen**, one `#7c8cf0` and one `#5fb3a6`. More of them go to the room's next page or
   below the first screen: [Pictures and colours](ai-changes.md#pictures-and-colours).
 - Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
-  short gets the weather, a camera or one more small device (a window, a plug, the humidity), or the lights
+  short gets the weather, a camera or one more small device (a window, a plug, a door), or the lights
   move into one card, `layout: bars`. Only a room with one or two devices has `span: 2` each and the rest empty.
 - One `accent` for the dashboard; the side dock shows its open item in it (`indicator: accent`), the rooms' dock in
   white (`indicator: light`). Leave out `color` on the cards unless the user asks.

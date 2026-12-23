@@ -1,5 +1,5 @@
-# Three windows for the side dock: Security, Energy, Climate. Each one lends the dock at the bottom
-# its own menu while it is open: the cameras, Day · Week · Month · Year, the pages of the climate.
+# Windows for the side dock: Security, Energy, Climate, Devices, Alerts. The first three lend the dock at the bottom
+# their own menu while they are open: the cameras, Day · Week · Month · Year, the pages of the climate.
 # Put them in the dashboard's `overlay`, beside the docks. Change the entities; leave out what the home doesn't have.
 # How to choose: docs/ai-changes.md, "Pop-ups in the same style".
 
@@ -278,3 +278,127 @@
                   - { entity: sensor.bathroom_humidity, name: Bathroom }
                 view_layout: { span: 20 }
                 responsive: { mobile: { view_layout: { span: 2, height: 220px } } }
+
+# --- Devices: everything in the home, picked by kind and by room in the title
+- type: custom:glass-popup
+  hash: "#devices"
+  name: Devices
+  icon: mdi:devices
+  fit: dashboard
+  header: false
+  bottom_menu: hidden
+  cards:
+    - type: custom:glass-popup-header
+      icon: mdi:devices
+      responsive: { mobile: { icon_place: apart } }
+      cards:
+        - type: custom:glass-tabs
+          group: devices
+          style: chips
+          responsive: { mobile: { style: dropdown, stretch: true } }
+          tabs:
+            - { id: all, name: All devices, short_name: Devices }
+            - { id: lights, name: Lights, icon: mdi:lightbulb-group-outline }
+            - { id: blinds, name: Blinds, icon: mdi:blinds-horizontal }
+            - { id: other, name: Other, icon: mdi:devices }
+        - { type: custom:glass-tabs, group: devices_room, style: dropdown, responsive: { mobile: { stretch: true } } }   # no tabs: the rooms by themselves
+    - type: custom:glass-panel
+      glass: none
+      padding: 0 6px
+      gap: 26
+      card_size: { height: auto }
+      empty: No devices here
+      cards:
+        - type: custom:glass-panel
+          glass: none
+          title: Lights
+          icon: mdi:lightbulb-group-outline
+          count: true                       # "3 of 8 on" after the title
+          layout: grid
+          min_column_width: 168
+          row_height: 150
+          gap: 14
+          room_group: devices_room
+          visibility:
+            - condition: or
+              conditions: [{ condition: select, group: devices, id: all }, { condition: select, group: devices, id: lights }]
+          responsive: { mobile: { layout: row, scroll: true, item_width: 150, scroll_bleed: 19 } }   # a phone: a row to swipe
+          cards:
+            - { type: custom:glass-tile, entity: light.floor_lamp, name: Floor lamp, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: light.sofa_lamps, name: Sofa lamps, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: light.bedside_lamps, name: Bedside lamps, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: light.desk_lamp, name: Desk lamp, size: small, tap_opens: panel }
+        - type: custom:glass-panel
+          glass: none
+          title: Blinds
+          icon: mdi:blinds-horizontal
+          count: true                       # "3 of 8 on" after the title
+          layout: grid
+          min_column_width: 168
+          row_height: 150
+          gap: 14
+          room_group: devices_room
+          visibility:
+            - condition: or
+              conditions: [{ condition: select, group: devices, id: all }, { condition: select, group: devices, id: blinds }]
+          responsive: { mobile: { layout: row, scroll: true, item_width: 150, scroll_bleed: 19 } }   # a phone: a row to swipe
+          cards:
+            - { type: custom:glass-tile, entity: cover.living_room_blinds, name: Living room, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: cover.bedroom_blinds, name: Bedroom, size: small, tap_opens: panel }
+        - type: custom:glass-panel
+          glass: none
+          title: Other
+          icon: mdi:devices
+          count: true                       # "3 of 8 on" after the title
+          layout: grid
+          min_column_width: 168
+          row_height: 150
+          gap: 14
+          room_group: devices_room
+          visibility:
+            - condition: or
+              conditions: [{ condition: select, group: devices, id: all }, { condition: select, group: devices, id: other }]
+          responsive: { mobile: { layout: row, scroll: true, item_width: 150, scroll_bleed: 19 } }   # a phone: a row to swipe
+          cards:
+            - { type: custom:glass-tile, entity: media_player.living_room_speaker, name: Speaker, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: fan.air_purifier, name: Air purifier, size: small, tap_opens: panel }
+            - { type: custom:glass-tile, entity: vacuum.roomba, name: Roomba, size: small, tap_opens: panel }
+
+# --- Alerts: shown while the condition holds, no automation needed
+- type: custom:glass-popup
+  hash: "#alerts"
+  name: Alerts
+  icon: mdi:bell-outline
+  fit: dashboard
+  header: false
+  cards:
+    - type: custom:glass-popup-header
+      name: Alerts
+      icon: mdi:bell-outline
+    - type: custom:glass-panel              # the panel gives the list its text colour, don't leave it out
+      glass: none
+      padding: 0
+      height: 100%
+      responsive: { mobile: { height: auto } }
+      cards:
+        - type: custom:glass-notifications
+          place: list
+          alerts:
+            - id: window
+              level: warning
+              category: security
+              icon: mdi:window-open-variant
+              title: Bedroom window is open
+              condition: { entity: binary_sensor.bedroom_window, state: "on" }
+            - id: front_door
+              level: alert
+              category: security
+              icon: mdi:lock-open-variant-outline
+              title: Front door is unlocked
+              condition: { entity: lock.front_door, state: unlocked }
+            - id: dishwasher
+              level: info
+              category: devices
+              icon: mdi:dishwasher
+              title: The dishwasher is done
+              condition: { entity: sensor.dishwasher_operation_state, state: finished }

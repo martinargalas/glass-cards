@@ -56,6 +56,8 @@ Then make a new dashboard, open **Edit dashboard → ⋮ → Raw configuration e
 ## Tips
 
 - **It uses an option that doesn't exist** – ask it to read that card's page in the documentation again.
+- **Tidy up first** – the dashboard follows your areas. Give each device its room and a name you'd say out loud, or ask:
+  *Which of my devices don't have a room?*
 - **A device is missing** – check that it has an area in Home Assistant, or give the assistant its entity id.
 - **You want pictures of your devices** – tell the AI the exact models: *Find pictures of my oven and my coffee machine,
   cut them out and put them on the large cards.* Or do it yourself: [A picture of your device](device-pictures.md).
