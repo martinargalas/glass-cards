@@ -38,6 +38,7 @@ interface GasBoilerConfig extends BaseCardConfig {
   entities?: Partial<Record<Role, string>>;
   show_animation?: boolean;
   show_modes?: boolean;
+  /** the modes as buttons or a drop-down – unset: buttons, a drop-down from five modes on */
   modes_style?: "buttons" | "dropdown";
   modes_glass?: Material;
   modes_color?: string;
@@ -498,7 +499,7 @@ class GlassGasBoiler extends GlassElement<GasBoilerConfig> {
           animation: none;
         }
       }
-      /* frost protection: a small snowflake on the outside node, only while it is on */
+      /* a manual block or hold: a small badge on the boiler, only while it is on */
       .badge {
         position: absolute;
         width: 20px;

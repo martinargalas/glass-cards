@@ -15,7 +15,7 @@ export interface MenuButton {
  * of a select group as its card offers them (the rooms panels with a `room_group` offer: `menu_group: devices_room`), nothing of its
  * own (off: the dock as it is) or no dock at all (hidden).
  */
-export type MenuKind = "off" | "hidden" | "pages" | "periods" | "popups" | "buttons" | "select";
+export type MenuKind = "off" | "hidden" | "pages" | "dots" | "periods" | "popups" | "buttons" | "select";
 
 /** What a pop-up's bottom menu is (its `bottom_menu`, or the older `dock:` and `pages` worked out). */
 export function popupMenu(c: Record<string, any>): {
@@ -38,7 +38,7 @@ export function popupMenu(c: Record<string, any>): {
   delete (source as any).pages;
   const group = typeof c.menu_group === "string" ? c.menu_group : "";
   return {
-    kind: kind === "pages" && !pages ? "off" : kind === "popups" && !popups.length ? "off" : kind === "buttons" && !buttons.length ? "off" : kind === "select" && !group ? "off" : kind,
+    kind: (kind === "pages" || kind === "dots") && !pages ? "off" : kind === "popups" && !popups.length ? "off" : kind === "buttons" && !buttons.length ? "off" : kind === "select" && !group ? "off" : kind,
     periods,
     source,
     popups,

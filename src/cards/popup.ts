@@ -178,6 +178,8 @@ export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { 
     for (const el of els) {
       const h = (cardSource.get(el) as { height?: unknown } | undefined)?.height;
       if (String(h ?? "").trim() === "100%") el.style.cssText += ";flex:1 1 0;min-height:0";
+      // the others are never lower than what is in them: longer than the pop-up, they scroll in it (a panel's last rows were cut)
+      else el.style.minHeight = "max-content";
     }
   }
   return { box, els, head };
@@ -399,9 +401,11 @@ class GlassPopup extends GlassElement<PopupConfig> {
   /** Its bottom menu lent to the dashboard's dock while it is open (core/dock-lend): its pages, periods or pop-ups. */
   private _lend() {
     const m = popupMenu(this._config ?? {});
-    if (m.kind === "pages") {
+    if (m.kind === "pages" || m.kind === "dots") {
       lendDock({
         owner: this,
+        // a phone's dock has no room for dots: its pages by name there
+        dots: m.kind === "dots" && settings.mode !== "mobile" ? this._config!.hash : undefined,
         items: this._config!.pages!.map((p, i) => ({ id: String(i), name: p.name })),
         current: () => String(this._page),
         pick: (i) => this._toPage(Number(i)),

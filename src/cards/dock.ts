@@ -13,7 +13,7 @@ import { DOCK_PARTS } from "../core/card-parts";
 import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
-import { dockClaimed, dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
+import { dockClaimed, dockLoan, onDockLoan, pickNext, type DockLoan } from "../core/dock-lend";
 import { popupOfHash } from "../core/popup-hashes";
 import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
 import { materials, matTint, type Material } from "../core/materials";
@@ -130,9 +130,11 @@ interface DockConfig extends BaseCardConfig {
 class GlassDock extends GlassElement<DockConfig> {
   static override popupCapable = false;
   static override parts = DOCK_PARTS;
-  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true } };
+  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true }, _dots: { state: true } };
   /** lent to an open pop-up (core/dock-lend): its choices instead of the dock's own buttons */
   declare _loan?: DockLoan;
+  /** a pop-up's pages as dots on its own button here (bottom_menu: dots) – the buttons stay */
+  declare _dots?: DockLoan;
   private _unloan?: () => void;
   private _unlit?: () => void;
   /** the capsule's width before it was lent or given back – it springs from there */
@@ -269,11 +271,23 @@ class GlassDock extends GlassElement<DockConfig> {
       if (strip.parentElement?.style.width) continue;
       measureStrip(strip);
       const on = strip.querySelector<HTMLElement>(".btn.on");
+      if (on) this._fitPill(strip, on);
       if (!on || this._grab || this._shown.get(strip) === on || !strip.classList.contains("over")) continue;
       showInStrip(strip, on, this._shown.has(strip) && !reducedMotion());
       this._shown.set(strip, on);
     }
   };
+  /** The resting highlight on its button again: the button grew under it (its icon or font came late). */
+  private _fitPill(strip: HTMLElement, on: HTMLElement) {
+    const pill = strip.querySelector<HTMLElement>(".pill");
+    if (!pill?.classList.contains("show") || this._grab || strip.parentElement?.classList.contains("dividing")) return;
+    const at = { left: `${on.offsetLeft}px`, top: `${on.offsetTop}px`, width: `${on.offsetWidth}px`, height: `${on.offsetHeight}px` };
+    if (pill.style.left === at.left && pill.style.width === at.width && pill.style.top === at.top && pill.style.height === at.height) return;
+    // the button may be lit already with the highlight still to come over to it (_movePill): not before it
+    const nav = [...this.shadowRoot!.querySelectorAll("nav.dock")].indexOf(strip.parentElement!);
+    if (this._pillAt.get(nav) !== [...strip.querySelectorAll(".btn")].indexOf(on)) return;
+    Object.assign(pill.style, at);
+  }
   private _dropStrips() {
     this._stripOff.forEach((off) => off());
     this._stripRo?.disconnect();
@@ -625,6 +639,12 @@ class GlassDock extends GlassElement<DockConfig> {
   };
 
   /** Lent or given back: only a floating dock at the bottom takes a loan (not one at a side or in a panel). */
+  private _undots?: () => void;
+  /** The button opens the pop-up with this #hash. */
+  private _opens(it: DockItem, hash: string) {
+    return (it.link ?? (it.tap_action as { navigation_path?: string } | undefined)?.navigation_path) === hash;
+  }
+
   private _onLoan = () => {
     const c = this._config;
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
@@ -633,13 +653,21 @@ class GlassDock extends GlassElement<DockConfig> {
     // on a phone with a dock at the top, that one takes it: the tab bar at the bottom stays as it is
     // …unless the pop-up's own header shows it (a phone): then no dock at all at the top while it is open
     const mine = !dockClaimed() && (this._top() ? !l?.hidden : !this._topDockBeside());
-    const next = c?.in_header
+    const lent = c?.in_header
       ? l && !l.hidden
         ? l
         : undefined
       : c && !c.inline && !this._side() && mine && (l?.studio ? inStudio(this) : !preview && !inStudio(this))
         ? l
         : undefined;
+    // pages as dots on the pop-up's own button – if this dock has one
+    const dots = lent?.dots && !c?.in_header && c?.items?.some((it) => this._opens(it, lent.dots!)) ? lent : undefined;
+    const next = dots ? undefined : lent;
+    if (dots !== this._dots) {
+      this._undots?.();
+      this._undots = dots?.subscribe(() => this.requestUpdate());
+      this._dots = dots;
+    }
     if (next === this._loan) return;
     // (a header's dock comes with its pop-up: no capsule springing from the dashboard's dock's size)
     this._fromW = c?.in_header ? undefined : this.shadowRoot?.querySelector<HTMLElement>("nav.dock")?.getBoundingClientRect().width;
@@ -832,6 +860,9 @@ class GlassDock extends GlassElement<DockConfig> {
     this._unloan?.();
     this._unlit?.();
     this._unloan = this._unlit = undefined;
+    this._undots?.();
+    this._undots = undefined;
+    this._dots = undefined;
     this._loan = undefined;
     clearTimeout(this._miniTimer);
     this._unindicate?.();
@@ -855,6 +886,8 @@ class GlassDock extends GlassElement<DockConfig> {
       return;
     }
     this._arm();
+    // the open pop-up's own button, its pages as dots on it: the next page
+    if (this._dots && this._opens(it, this._dots.dots!)) return pickNext(this._dots);
     // a floating dock's button: an open glass pop-up closes (cards/popup) – unless the button is its own
     // – its own button tapped again closes it: nothing more to do
     if (!this.hasAttribute("inline")) {
@@ -975,6 +1008,13 @@ class GlassDock extends GlassElement<DockConfig> {
               >${Array.from(
                 { length: pg.count },
                 (_, i) => html`<i class=${i === pg.current ? "on" : ""} @click=${(e: Event) => (e.stopPropagation(), goPage(pageScope(this), i))}></i>`,
+              )}</span
+            >`
+          : nothing}
+        ${on && this._dots && this._dots.items.length > 1 && this._opens(it, this._dots.dots!)
+          ? html`<span class="pdots" aria-hidden="true"
+              >${this._dots.items.map(
+                (p) => html`<i class=${p.id === this._dots!.current() ? "on" : ""} @click=${(e: Event) => (e.stopPropagation(), this._dots!.pick(p.id))}></i>`,
               )}</span
             >`
           : nothing}

@@ -1,35 +1,66 @@
 # Look and feel
 
-Everything about how the dashboard looks is set in three places, from broad to fine:
+How the dashboard looks is set on three levels, from broad to fine:
 
-1. the dashboard's **look** – one choice that sets the whole style,
-2. a panel's **material** – overrides the look for that panel and what's in it,
+1. the dashboard's **look** – one choice that sets the glass of everything,
+2. a level of glass, or one panel – its own **material** and colour,
 3. a card's **Appearance** tab – the material, colour, font and icon of each of its parts.
 
-Leave something empty and it follows the level above. Most dashboards only ever set the look.
+What you leave empty follows the level above. Most dashboards only ever set the look and a wallpaper.
 
 ## Looks
 
-Dashboard settings → **Appearance → Look**.
+In [Dashboard Studio](studio.md), pick the dashboard and open **Appearance → Glass**.
 
 | Look | What it is | Speed |
 | --- | --- | --- |
-| **Liquid** (default) | Panels of liquid glass that bend and refract the wallpaper, with bright rims. Cards and buttons inside are soft matte tiles. | Heaviest – fine on recent phones, tablets and computers |
-| **Frosted** | Panels of blurred glass, blurred live by the browser. | Medium |
-| **Apple Home** | Tiles straight on the wallpaper, like the Home app. The side column becomes a dark glass sidebar (on phones: the header and the top bar). | Medium |
-| **Light** | Looks frosted, but the wallpaper is blurred once in advance – nearly free. Shows the wallpaper, not what moves behind it. | Fast – older tablets |
-| **Solid** | Opaque slate panels, no blur or transparency. | Fastest – the weakest devices |
+| **Liquid glass** (default) `liquid` | Panels of liquid glass that bend the wallpaper, with bright rims. Cards and buttons inside are matte tiles. | Heaviest – fine on recent phones, tablets and computers |
+| **Frosted glass** `frosted` | Panels of blurred glass, blurred live by the browser. | Medium |
+| **Apple Home** `apple-home` | Tiles straight on the wallpaper, like the Home app. A side column becomes a dark glass sidebar (on phones: the header and the top bar). | Medium |
+| **Light glass** `light` | Looks frosted, but the wallpaper is blurred once in advance. Shows the wallpaper, not what moves behind it. | Fast – older tablets |
+| **Solid** `solid` | Opaque slate panels, no blur or transparency. | Fastest – the weakest devices |
 
-| Liquid | Frosted | Light | Solid |
-| --- | --- | --- | --- |
-| ![](images/look-liquid.webp) | ![](images/look-frosted.webp) | ![](images/look-light.webp) | ![](images/look-solid.webp) |
+| Liquid glass | Frosted glass |
+| --- | --- |
+| ![The rooms dashboard in Liquid glass](images/appearance/look-liquid.webp) | ![The rooms dashboard in Frosted glass](images/appearance/look-frosted.webp) |
+| **Apple Home** | **Light glass** |
+| ![The rooms dashboard in Apple Home](images/appearance/look-apple-home.webp) | ![The rooms dashboard in Light glass](images/appearance/look-light.webp) |
+| **Solid** | |
+| ![The rooms dashboard in Solid](images/appearance/look-solid.webp) | |
 
-> **A wall tablet with a weak GPU** (Galaxy Tab A, Fire HD…): start with **Light**. It looks almost
-> the same as Frosted and costs nearly nothing.
+```yaml
+type: custom:glass-dashboard
+look: frosted
+```
+
+> **A wall tablet with a weak GPU** (Galaxy Tab A, Fire HD…): start with **Light glass**. Its text is
+> white, so give it a wallpaper that isn't too bright.
+
+### Fine-tuning a look
+
+Under the looks are the levels the look has set. Each takes a material and a colour with its strength:
+
+| Level | In YAML | What it is |
+| --- | --- | --- |
+| **Panels** | `glass`, `glass_tint` | The large glass panels |
+| **Cards** | `tile_glass`, `tile_tint` | The cards inside them |
+| **Buttons, chips and people** | `control_glass`, `control_tint` | Round buttons, status chips, people |
+| **Room bars** | `bar_glass`, `bar_tint` | The bar on a room's photo |
+
+```yaml
+look: liquid
+tile_glass: frosted
+glass_tint: { color: [0, 90, 160], strength: 20 }
+```
+
+Change one and the look reads **Custom**; pick a look to reset it. A panel has the same levels of its
+own, for itself and the cards in it.
 
 ## Materials
 
-A panel, and any part of a card, can have its own material:
+A panel, a card and any part of a card can have a material of its own:
+
+![The same tile in every material](images/appearance/materials.webp)
 
 | Material | |
 | --- | --- |
@@ -59,22 +90,44 @@ if you give it a material.
 ## Colours
 
 Colours can be Home Assistant's names (`red`, `light-blue`, `amber`, `primary`…), any CSS
-colour (`#ff9f0a`, `rgb(…)`) or `none`. Cards with something "on" use an **active colour**
-(`active_color`) – a lit bulb, a heating radiator, a running washer.
+colour (`#ff9f0a`, `rgb(…)`) or `none`.
+
+- **Accent colour** – one colour for the whole dashboard (**Layout → Accent colour**): the side dock's
+  open button, a thermostat's mode, the tiles without a colour of their own. `teal`, `blue`, `rust`,
+  `green`, `slate` or any colour. **Accent first** puts it over the cards' own colours too.
+- **A card's colour** – what a tile or a thermostat is coloured with. Tiles take it when they are on.
+- **Active colour** – a part that is lit or picked: a lit bulb, a heating radiator, the open tab.
+
+```yaml
+type: custom:glass-dashboard
+accent: teal
+accent_first: false      # a card's own colour wins (the default)
+```
 
 ## Fonts and icons
 
-In a card's **Appearance**, each text and icon of the card has its own group: the name, the
-state, the value, the icon off and the icon on… Set size, weight, colour or opacity:
+In a card's **Appearance**, each text and icon has its own group: the name, the state, the value, the
+icon off and the icon on. Set the colour, the size and a text's weight. YAML also takes a font, a
+style and the letter spacing:
 
 ```yaml
 fonts:
   name: { size: 15px, weight: 600 }
   state: { color: secondary }
+  time: { font: Inter, style: italic, spacing: 1px }   # a system font, or one from Google Fonts
 icons:
   icon: { color: grey }
   icon_on: { color: white }      # the same icon while on
 ```
+
+A font that isn't on the device is loaded from Google Fonts, so the device needs the internet for it.
+
+**Glass numbers.** The big numbers of the [thermostat](cards/thermostat.md), [air quality](cards/air-quality.md)
+and the [screensaver](cards/screensaver.md) can be digits of liquid glass, in a rounded font that comes with the
+cards. Their **Number material** (or **Digits material**) switches them to plain text.
+
+**Round buttons** (dashboard → **Appearance → Round buttons**) sets one size for every card's round button:
+`round_button_size` (40 px) and `round_button_primary_size` for play / pause (48 px).
 
 ## Copying a look
 
@@ -98,6 +151,10 @@ Pasting is one change: in Dashboard Studio **Undo** takes it back.
 
 ## Animations
 
+For the whole dashboard, **Layout → Motion** has two switches: **Cards rise into place** (`motion`) for the
+entrance, and **Animations** (`animations`) for everything that moves – off, no card, pop-up or sidebar
+animates. Off suits a weak tablet, or a calmer screen.
+
 A card that moves – digits rolling, rings growing, a knob sliding, blocks springing – has an
 **Animations** group in its Appearance: one switch for all of them (`animations: false` holds the
 card still, its CSS transitions too), and under it a switch for each of its own (`animate_…`, see
@@ -117,7 +174,7 @@ Dashboard settings → **Appearance → Day and night**:
 | | |
 | --- | --- |
 | **By the sun** | Dark from sunset to sunrise (`sun.sun`) |
-| **Follow the HA theme** | Dark when Home Assistant is in dark mode |
+| **Follow the HA theme** (default) | Dark when Home Assistant is in dark mode |
 | **Always light / Always dark** | |
 
 Any card (and the dashboard) can have a different look at night. In the **Appearance** tab
@@ -131,14 +188,15 @@ dark:
   image_color: never      # a calm, grey photo at night
 ```
 
-![The same dashboard at night](images/tablet-night.webp)
+The look itself (Liquid glass, Frosted glass…) is the same day and night; at night you change its levels.
 
 **Time tint** (`time_tint: true`) gives every glass surface a faint warm tint at sunrise and
 sunset, like macOS wallpapers.
 
 ## Wallpapers
 
-Set the dashboard's `wallpaper` – and the night one under `dark:`:
+Set it in **Appearance → Background**; the night one after switching to **At night**. In YAML it is
+the dashboard's `wallpaper`, and the night one under `dark:`:
 
 ```yaml
 wallpaper: glass:hills-day
@@ -146,8 +204,8 @@ dark:
   wallpaper: glass:hills-night-blue-soft
 ```
 
-`glass:<name>` is a wallpaper that comes with the cards; any image URL works too
-(`/local/wallpapers/my-day.jpg`). Empty = your Home Assistant theme's background.
+A new dashboard starts on the warm room, by day and at night. `glass:<name>` is a wallpaper that comes
+with the cards; any image URL works too (`/local/wallpapers/my-day.jpg`). Empty = your Home Assistant theme's background.
 
 | Bundled | Day | Night |
 | --- | --- | --- |
@@ -166,7 +224,8 @@ busy detail makes text harder to read.
 
 ## Fine-tuning
 
-The dashboard's `styles` adjust the whole system – corner radius, button sizes, the liquid
+**Appearance → For advanced users** has the liquid glass's own sliders, with a live preview, and the
+dashboard's `styles`. They adjust the whole system – corner radius, button sizes, the liquid
 glass itself:
 
 ```yaml
@@ -178,4 +237,5 @@ liquid:
   rim_width: 1.25              # the bright edge of liquid glass
 ```
 
-Dashboard Studio shows the liquid glass knobs among the dashboard's **Appearance** settings, with a live preview.
+**Cards that are not glass** (from Home Assistant or the Marketplace) keep their own look; **Appearance →
+Cards that are not glass** says how many there are and picks a theme for them in pop-ups.

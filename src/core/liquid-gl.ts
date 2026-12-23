@@ -436,6 +436,9 @@ interface Backdrop {
  * Puts a wallpaper on HA's view background (over the theme's), so a dashboard
  * whose day / night follows the sun can switch it too; undefined = the theme's.
  */
+/** a hash of the bundled pictures: only in the website's demo (web/vite.config.ts) */
+declare const __PICTURES__: string | undefined;
+
 /**
  * An address of a picture that may come with the cards: `glass:<name>` is one of the bundled
  * wallpapers (wallpaper-<name>.jpg next to the bundle), `glass:<folder>/<file>` any other
@@ -449,7 +452,8 @@ export function wallpaperUrl(url: string | undefined): string | undefined {
   const bundle = import.meta.url;
   const u = new URL(m[1].includes("/") ? `./${m[1].replace("/", "-")}` : `./wallpaper-${m[1]}.jpg`, bundle);
   // the bundle's own ?v= / ?hacstag= on its files too: a new version's pictures, not the cached ones
-  u.search = new URL(bundle).search;
+  // (the website's demo has no ?v=: there it is a hash of the pictures, web/vite.config.ts)
+  u.search = new URL(bundle).search || (typeof __PICTURES__ === "undefined" ? "" : `?v=${__PICTURES__}`);
   return u.href;
 }
 export const assetUrl = wallpaperUrl;

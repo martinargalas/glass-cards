@@ -208,11 +208,14 @@ class GlassTabs extends GlassElement<TabsConfig> {
     }
     const track = part(c.tabs_glass, c.tabs_color, "home");
     const cur = part(c.tab_glass, c.tab_color, "dark");
-    return html`<div class="tabs ${track.cls}" style=${track.style}>
+    // role="tab": Glass Studio lets a click through to it (the tab opens in the preview, the card picked as well)
+    return html`<div class="tabs ${track.cls}" style=${track.style} role="tablist">
       ${tabs.map(
         (t) => html`<button
           class="tab ${t.id === v ? `on ${cur.cls}` : ""}"
           style=${t.id === v ? cur.style : ""}
+          role="tab"
+          aria-selected=${t.id === v ? "true" : "false"}
           aria-label=${short(t) ? (t.name ?? nothing) : nothing}
           @click=${() => (haptic("selection"), setSelected(c.group, t.id))}
         >

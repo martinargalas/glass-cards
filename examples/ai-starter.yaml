@@ -1,0 +1,104 @@
+# A small, complete dashboard to build on – the pattern docs/ai-reference.md describes.
+# Two rooms picked in the dock at the bottom, one pop-up opened from the dock at the side.
+# `demo: true` runs it on a made-up home: remove that line once the entities are your own.
+title: Home
+views:
+  - title: Home
+    path: home
+    type: panel                       # one card, the whole screen
+    cards:
+      - type: custom:glass-dashboard
+        demo: true
+        preset: single                # the main area only
+        look: apple-home
+        appearance: sun               # dark from sunset to sunrise
+        accent: teal
+        wallpaper: glass:room-brown-day
+        dark:
+          wallpaper: glass:room-brown-night
+        overlay:
+          - type: custom:glass-dock   # the places, at the side (a phone: at the top)
+            side: left
+            items:
+              - { icon: mdi:home-variant-outline, name: Home, home: true }
+              - { icon: mdi:weather-partly-cloudy, name: Weather, link: "#weather" }
+            responsive:
+              mobile: { side: top }
+          - type: custom:glass-dock   # the rooms, at the bottom
+            group: room
+            labels: true
+            show_icons: false
+            items:
+              - { name: Living room, id: living }
+              - { name: Kitchen, id: kitchen }
+          - type: custom:glass-popup
+            hash: "#weather"
+            name: Weather
+            icon: mdi:weather-partly-cloudy
+            cards:
+              - type: custom:glass-panel
+                role: sidebar         # dark glass: the weather's white text needs it by day
+                cards:
+                  - type: custom:glass-clock-weather
+                    weather: weather.home
+                    show_clock: false
+                    hourly_forecast: 5
+                    daily_forecast: 5
+        main:
+          - type: custom:glass-panel
+            layout: grid
+            columns: 4
+            row_height: 230
+            pages: true                 # rows that don't fit go to the room's next page …
+            pages_avoid_dock: true      # … not under the dock
+            gap: 12
+            padding: 12
+            responsive:
+              mobile: { columns: 2, row_height: 190 }
+            cards:
+              # --- Living room
+              - type: custom:glass-thermostat
+                entity: climate.living_room_ac
+                name: Air conditioner
+                layout: dial
+                view_layout: { row_span: 2, span: 2 }
+                visibility: [{ condition: select, group: room, id: living }]
+              - type: custom:glass-tile
+                entity: light.floor_lamp
+                name: Floor lamp
+                size: large
+                visibility: [{ condition: select, group: room, id: living }]
+              - type: custom:glass-tile
+                entity: light.sofa_lamps
+                name: Sofa lamps
+                size: large
+                visibility: [{ condition: select, group: room, id: living }]
+              - type: custom:glass-appliance
+                view: tile
+                kind: purifier
+                entity: fan.air_purifier
+                name: Air purifier
+                size: large
+                image: glass:demo/device-dyson-big-quiet.webp
+                view_layout: { span: 2 }
+                visibility: [{ condition: select, group: room, id: living }]
+              # --- Kitchen
+              - type: custom:glass-appliance
+                view: tile
+                kind: dishwasher
+                entity: sensor.dishwasher_operation_state
+                name: Dishwasher
+                size: large
+                image: glass:demo/device-dishwasher.webp
+                view_layout: { span: 2 }
+                visibility: [{ condition: select, group: room, id: kitchen }]
+              - type: custom:glass-tile
+                entity: light.kitchen
+                name: Kitchen light
+                size: large
+                visibility: [{ condition: select, group: room, id: kitchen }]
+              - type: custom:glass-tile
+                entity: light.kitchen_bar
+                name: Bar
+                size: large
+                visibility: [{ condition: select, group: room, id: kitchen }]

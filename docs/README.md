@@ -1,6 +1,6 @@
 # Glass Cards documentation
 
-Glass Cards are cards for Home Assistant dashboards with a liquid glass look – and **Glass
+Glass Cards are cards for Home Assistant dashboards with a liquid glass look – and **Dashboard
 Studio**, the editor you build the whole dashboard in, with a live preview on a phone, a
 tablet or a wall display.
 
@@ -14,6 +14,7 @@ YAML is there for when you want to copy, share or fine-tune.
 1. [Install Glass Cards](install.md) – from the Marketplace or by hand, in a minute.
 2. [Try the demo dashboard](demo.md) – a made-up home with every card on it, in two layouts (classic or by room). Nothing it does reaches your devices.
 3. [Build your first dashboard](first-dashboard.md) – in Dashboard Studio, step by step.
+4. [Or let an AI build it](build-with-ai.md) – describe your home, finish the details yourself.
 
 ## Learn the parts
 
@@ -22,9 +23,9 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Dashboard Studio](studio.md) | The editor: structure, live preview, drag and drop, pop-ups, saving |
 | [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
 | [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
+| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 | [Actions and conditions](actions-and-conditions.md) | What a tap does, menus, and the rules that colour, animate or hide things |
 | [Day, Week, Month, Year](periods.md) | Values, charts and headings that follow the period picked – energy pages step by step |
-| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 
 ## The cards
 
@@ -73,7 +74,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Chart](cards/chart.md) | apexcharts-card in the glass look, following the period bar |
 | [Graph](cards/graph.md) | A few sensors' last hours, one at a time – their names as tabs |
 | [Heat pump](cards/heat-pump.md) | The heat flowing from outside to the house and the hot water tank |
-| [Gas boiler](cards/gas-boiler.md) | A gas boiler diagram with daily and monthly gas use, cost and configured runtime sensors |
+| [Gas boiler](cards/gas-boiler.md) | The gas, the boiler, its pump, the house and the hot water, with the heating modes |
 | [Period bar](cards/period-bar.md) | Day / week / month / year with back and forward – charts and values follow it ([how](periods.md)) |
 | [Schedule](cards/schedule.md) | A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system |
 | [Sun and shading](cards/sun-shading.md) | The sun over a compass with your windows and the shading decision |

@@ -1,0 +1,66 @@
+# Glass Cards
+
+> Cards for Home Assistant dashboards with a liquid glass look, and Dashboard Studio, the visual editor for them. Every card's type is `custom:glass-<name>`. This file is the entry point for an AI assistant building a dashboard for someone.
+
+Read the reference first, then the page of each card you use: every page ends with a table of all its options. Use only options found there.
+
+## Start here
+
+- [Reference for AI assistants](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/ai-reference.md): how a dashboard is put together, which card to pick, common mistakes, what to check
+- [Starter dashboard](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/ai-starter.yaml): a small, complete dashboard to copy the structure from
+
+## Concepts
+
+- [Layout](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/layout.md): areas, panels, pages, phones and tablets
+- [Look and feel](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/appearance.md): looks, materials, colours, wallpapers, day and night
+- [Actions and conditions](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/actions-and-conditions.md): taps, menus, visibility, rules
+- [Sidebar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/sidebar.md): the panel a card opens at the side
+- [Periods](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/periods.md): day, week, month and year on energy pages
+- [Recipes](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes.md): a wall tablet, a phone, energy
+
+## Cards
+
+- [Calendar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/calendar.md): `custom:glass-calendar` – Upcoming events, grouped by day
+- [Clock and weather](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/clock-weather.md): `custom:glass-clock-weather` – Big clock, the weather now and a forecast with temperature bars
+- [Date header](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/date-header.md): `custom:glass-date-header` – The date or a greeting, holidays, name days, one-line facts
+- [Full calendar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/calendar-view.md): `custom:glass-calendar-view` – A full-size calendar – month, week, day, agenda – on a photo of the month: add, change, drag and delete events
+- [Notifications](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/notifications.md): `custom:glass-notifications` – Messages from automations and alerts, in one pill
+- [People](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/people.md): `custom:glass-people` – Who is home, where the others are, their phones' battery
+- [Radar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/radar.md): `custom:glass-radar` – Satellite clouds and rain radar, animated over the last hour
+- [Running now](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/now.md): `custom:glass-now` – Everything that is on in the home, switched off with one tap
+- [Screensaver](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/screensaver.md): `custom:glass-screensaver` – A flip clock, a clock in liquid glass or what plays, across a whole wall tablet
+- [Status bar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/status-bar.md): `custom:glass-status-bar` – Small chips with values: power, hot water, the alarm…
+- [Alarm ringing](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/alarm-ring.md): `custom:glass-alarm-ring` – The alarm when it rings: Snooze and slide to stop, over the dashboard or in a pop-up, on a morning or a night photo under liquid glass
+- [Alarms](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/alarms.md): `custom:glass-alarms` – Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card
+- [Appliance](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/appliance.md): `custom:glass-appliance` – A machine that runs a job – washer, dishwasher, robot vacuum, coffee machine: ready templates for the common ones, any sensor set by hand
+- [Blind](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/blind.md): `custom:glass-blind` – Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause
+- [Lights](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/light.md): `custom:glass-light` – Scenes and a brightness bar per light
+- [Media player](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/media.md): `custom:glass-media` – Made for Music Assistant (and YouTube Music in it), any player too: the cover lights the glass, grouping, the library in rows, search, a player and its library side by side, a screensaver
+- [Room](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/room-card.md): `custom:glass-room-card` – A room's photo or icon with buttons for its devices
+- [Room map](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/room-map.md): `custom:glass-room-map` – Pick rooms or lawn zones on a robot's map and clean or mow just those
+- [Thermostat](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/thermostat.md): `custom:glass-thermostat` – Room temperature with a soft graph and the set point
+- [Tile](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/tile.md): `custom:glass-tile` – One device: a switch, its picture and a level bar you drag; the tile takes its colour when on
+- [Camera](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/camera.md): `custom:glass-camera` – The live picture and Frigate's recordings: a tap plays one in its place; the camera's light and night vision under it
+- [Security](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/security.md): `custom:glass-security` – The alarm: arm modes, the countdown and a keypad – in a pop-up that opens when someone comes in (works best with Alarmo)
+- [Air quality](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/air-quality.md): `custom:glass-air-quality` – The air quality index with a picture of the level and every pollutant
+- [Chart](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/chart.md): `custom:glass-chart` – apexcharts-card in the glass look, following the period bar
+- [Graph](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/graph.md): `custom:glass-graph` – A few sensors' last hours, one at a time – their names as tabs
+- [Heat pump](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/heat-pump.md): `custom:glass-heat-pump` – The heat flowing from outside to the house and the hot water tank
+- [Gas boiler](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/gas-boiler.md): `custom:glass-gas-boiler` – The gas, the boiler, its pump, the house and the hot water, with the heating modes
+- [Period bar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/period-bar.md): `custom:glass-period-bar` – Day / week / month / year with back and forward – charts and values follow it (how)
+- [Schedule](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/schedule.md): `custom:glass-schedule` – A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system
+- [Sun and shading](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/sun-shading.md): `custom:glass-sun-shading` – The sun over a compass with your windows and the shading decision
+- [Value grid](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/value-grid.md): `custom:glass-value-grid` – Numbers with − / + in a table, a column per season
+- [Automation switch](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/automation.md): `custom:glass-automation` – An automation on or off, and for how long
+- [Dashboard](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/dashboard.md): `custom:glass-dashboard` – The full-screen layout every other card lives in
+- [Divider](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/divider.md): `custom:glass-divider` – A rounded line, or a small heading
+- [Dock](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/dock.md): `custom:glass-dock` – The icon bar at the bottom, top or side that opens pages or pop-ups
+- [Panel](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/panel.md): `custom:glass-panel` – A glass frame that arranges cards in a row, column or grid
+- [Pop-up](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/popup.md): `custom:glass-popup` – A pop-up opened by its #hash – no Bubble Card needed
+- [Pop-up header](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/popup-header.md): `custom:glass-popup-header` – A glass header for a pop-up (glass or Bubble Card's)
+- [Tabs](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/tabs.md): `custom:glass-tabs` – A switch that picks which cards of a panel show
+
+## Optional
+
+- [Rooms demo](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/rooms.yaml): a full home by rooms (long)
+- [Its pop-ups](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/rooms-popups.yaml): devices, climate, energy, security (long)

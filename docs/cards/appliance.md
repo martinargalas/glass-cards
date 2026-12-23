@@ -102,7 +102,7 @@ While a job runs, the bar fills as far as it got and says the time left; `progra
 
 For machines from the well-known integrations the card finds the other sensors of the same device by itself – Home Connect (Bosch, Siemens, Neff), La Marzocco, SmartThings, LG ThinQ, Miele, Electrolux, Haier and Whirlpool. You give one entity; it finds the rest.
 
-Every kind also has slots you can fill in by hand – from any integration, a smart plug or a template sensor. A sensor set by hand wins over a found one; an empty slot is not shown. In **Dashboard Studio** the slots are in the **Device** section.
+Every kind also has slots you can fill in by hand – from any integration, a smart plug or a template sensor. A sensor set by hand wins over a found one; an empty slot is not shown. The slots are options of the card, written as in the example below. In **Dashboard Studio** the slots are in the **Device** section.
 
 | Kind | `entity` | Slots |
 | --- | --- | --- |
@@ -122,6 +122,14 @@ entity: switch.coffee_machine
 temperature: sensor.coffee_machine_boiler
 brewing: binary_sensor.coffee_machine_brewing
 alerts: [binary_sensor.coffee_machine_water_tank]
+```
+
+A washer, dryer or dishwasher runs when its status says so: `run`, `washing`, `rinsing`, `spinning`, `drying` and the
+like, in capitals or not. When yours says something else, list its words – the list then replaces the known ones:
+
+```yaml
+run_states: [in progress, eco cycle]
+done_states: [ready to unload]
 ```
 
 ### Picking it

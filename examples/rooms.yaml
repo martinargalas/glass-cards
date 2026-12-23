@@ -1132,9 +1132,8 @@ views:
                         id: kitchen
                     view_layout:
                       span: 2
-                    image: https://images.unsplash.com/photo-1769745402932-4c93d9e76d98?w=1100&q=80&auto=format
-                    image_mode: cover
-                    image_position: 50% 50%
+                    image: glass:demo/device-oven.webp
+                    tile_color: always
                     pause_entity: input_boolean.oven_paused
                     responsive:
                       mobile:
@@ -1153,9 +1152,8 @@ views:
                         id: kitchen
                     view_layout:
                       span: 2
-                    image: https://images.unsplash.com/photo-1769745241584-be9b8227e126?w=1100&q=80&auto=format
-                    image_mode: cover
-                    image_position: 52% 50%
+                    image: glass:demo/device-dishwasher.webp
+                    tile_color: always
                     view: tile
                     entity: sensor.dishwasher_operation_state
                     kind: dishwasher
