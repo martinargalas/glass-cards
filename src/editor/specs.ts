@@ -9,7 +9,7 @@ import { MATERIALS } from "../core/materials";
 import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
-import { SCREENSAVER_PARTS, AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
+import { SCREENSAVER_PARTS, AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, GAS_BOILER_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
 import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type CardPlace, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
@@ -4784,9 +4784,9 @@ function scenesOf(c: any): number {
 }
 
 export const gasBoilerSpec: EditorSpec = {
-  parts: HEAT_PUMP_PARTS,
-  defaults: { show_animation: true, show_modes: true, show_gas: true },
-  form: [
+  parts: GAS_BOILER_PARTS,
+  defaults: { show_animation: true, show_modes: true },
+  form: (c) => [
     {
       custom: "section",
       key: "main",
@@ -4794,71 +4794,83 @@ export const gasBoilerSpec: EditorSpec = {
       open: true,
       schema: [
         { name: "name", selector: { text: {} } },
+        { custom: "hint", text: "Pick what your boiler has: what has no entity is left out and the rest closes up." },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Scheme",
+          expanded: true,
+          schema: [
+            { name: "boiler", label: "Boiler running", selector: { entity: { domain: ["binary_sensor", "switch", "input_boolean"] } } },
+            { name: "gas", label: "Gas used", helper: "The number in the gas node, in the sensor's own unit", selector: { entity: { domain: "sensor" } } },
+            { name: "pump", label: "Circulation pump", selector: { entity: { domain: ["binary_sensor", "switch", "input_boolean"] } } },
+            { name: "indoor", label: "Indoor temperature", selector: { entity: { domain: "sensor" } } },
+            { name: "demand", label: "Heating demand", helper: "A ring around the house until the heat flows", selector: { entity: { domain: ["binary_sensor", "input_boolean"] } } },
+          ],
+        },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Hot water",
+          schema: [
+            { name: "dhw", label: "Hot water temperature", selector: { entity: { domain: "sensor" } } },
+            { name: "dhw_active", label: "Heating the water", selector: { entity: { domain: ["binary_sensor", "switch", "input_boolean"] } } },
+          ],
+        },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Weather compensation",
+          schema: [{ name: "outside", label: "Outside temperature", helper: "Shown over the boiler, which sets its heat by it", selector: { entity: { domain: "sensor" } } }],
+        },
+        {
+          type: "expandable",
+          name: "entities",
+          title: "Manual block and hold",
+          schema: [
+            { name: "blocked", label: "Manual block", helper: "A badge on the boiler while on", selector: { entity: { domain: ["input_boolean", "binary_sensor", "switch"] } } },
+            { name: "manual_hold", label: "Manual hold", helper: "A badge on the boiler while on", selector: { entity: { domain: ["input_boolean", "binary_sensor", "switch"] } } },
+          ],
+        },
       ],
     },
     {
       custom: "section",
-      key: "show",
-      title: "Show",
-      schema: [
-        grid({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Modes (visual)", selector: { boolean: {} } }),
-        { name: "show_gas", label: "Gas counter", selector: { boolean: {} } },
-      ],
-    },
-    {
-      custom: "section",
-      key: "entities",
-      title: "Entities",
+      key: "modes",
+      title: "Heating modes",
       secondary: "Optional",
       schema: [
-        { custom: "hint", text: "Gas boiler: map real entities only. Pump/flow/pressure/return/DHW not available unless you have real sensors. Modes are visual placeholders (no service calls)." },
         {
           type: "expandable",
           name: "entities",
-          title: "Boiler / demand",
-          schema: [
-            { name: "boiler_switch", label: "Boiler relay/switch", selector: { entity: { domain: ["switch","input_boolean","binary_sensor"] } } },
-            { name: "demand", label: "Heating demand (any)", selector: { entity: { domain: ["binary_sensor","input_boolean","sensor"] } } },
-            { name: "blocked", label: "Manual block", selector: { entity: { domain: ["input_boolean","binary_sensor","switch"] } } },
-            { name: "manual_hold", label: "Manual hold", selector: { entity: { domain: ["input_boolean","binary_sensor","switch"] } } },
-            { name: "pump", label: "Pump/circulation (only if real)", selector: { entity: { domain: ["binary_sensor","switch","sensor"] } } },
-            { name: "runtime_today", label: "Runtime today (h)", selector: { entity: { domain: ["sensor","input_number"] } } },
-            { name: "runtime_month", label: "Runtime month (h)", selector: { entity: { domain: ["sensor","input_number"] } } },
-          ],
+          title: "Entity",
+          expanded: true,
+          schema: [{ name: "mode", label: "Heating mode", helper: "A drop-down helper, a select or a thermostat: its options become the buttons", selector: { entity: { domain: ["input_select", "select", "climate"] } } }],
         },
-        {
-          type: "expandable",
-          name: "entities",
-          title: "Temperatures",
-          schema: [
-            { name: "outside", label: "Outside temperature", selector: { entity: { domain: "sensor" } } },
-            { name: "indoor", label: "Indoor average temperature", selector: { entity: { domain: "sensor" } } },
-          ],
-        },
-        {
-          type: "expandable",
-          name: "entities",
-          title: "Gas counter",
-          schema: [
-            { name: "gas_m3_day", label: "Gas day (m³)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_kwh_day", label: "Gas day (kWh)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_cost_day", label: "Gas cost day (€)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_m3_month", label: "Gas month (m³)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_kwh_month", label: "Gas month (kWh)", selector: { entity: { domain: "sensor" } } },
-            { name: "gas_cost_month", label: "Gas cost month (€)", selector: { entity: { domain: "sensor" } } },
-          ],
-        },
+        ...(c.entities?.mode
+          ? [
+              { name: "show_modes", label: "Show the modes", selector: { boolean: {} } },
+              ...(c.show_modes === false
+                ? []
+                : [{ ...select("modes_style", [["", "Automatic – a drop-down from five modes on"], ["buttons", "Buttons"], ["dropdown", "Drop-down"]]), label: "Shown as" }]),
+            ]
+          : []),
       ],
     },
     {
       custom: "section",
-      key: "colors",
-      title: "Colours",
+      key: "look",
+      title: "Look",
       schema: [
-        grid({ name: "outside_color", label: "Outside", selector: { text: {} } }, { name: "heating_color", label: "Heating", selector: { text: {} } }),
-        grid({ name: "gas_color", label: "Gas", selector: { text: {} } }, { name: "idle_color", label: "Idle", selector: { text: {} } }),
+        { name: "show_animation", label: "Animation", selector: { boolean: {} } },
+        ...part("Modes", grid({ ...select("modes_glass", [["", "Default"], ...MATERIALS]), label: "Modes' track material" }, { ...COLOR_FIELD("modes_color"), label: "Track colour" })),
+        ...part("Modes", grid({ ...select("active_glass", [["", "Default"], ...MATERIALS]), label: "Picked mode material" }, { ...COLOR_FIELD("active_color"), label: "Picked mode colour" })),
+        ...part("Diagram", grid({ ...COLOR_FIELD("gas_color"), label: "Gas node" }, { ...COLOR_FIELD("heating_color"), label: "Heating node" })),
+        ...part("Diagram", grid({ ...COLOR_FIELD("dhw_color"), label: "Hot water node" }, { ...COLOR_FIELD("idle_color"), label: "Idle nodes" })),
+        GLASS_FIELD,
       ],
     },
+    expandable("Advanced", [YAML("styles")]),
   ],
 };
 
