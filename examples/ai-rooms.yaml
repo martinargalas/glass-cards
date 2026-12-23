@@ -22,6 +22,7 @@ views:
           # The docks are liquid glass (WebGL) by themselves – no material to set
           - type: custom:glass-dock
             side: left
+            indicator: accent           # the open item in the dashboard's accent
             items:
               - { icon: mdi:home-variant-outline, name: Home, home: true }
               - { icon: mdi:cctv, name: Security, link: "#security" }

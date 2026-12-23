@@ -137,9 +137,12 @@ All of them: [the cards](README.md#the-cards).
 - Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
   short gets the weather, a camera or one more small device (a window, a plug, the humidity), or the lights
   move into one card, `layout: bars`. Only a room with one or two devices has `span: 2` each and the rest empty.
-- One `accent` for the dashboard. Leave out `color` on the cards unless the user asks.
+- One `accent` for the dashboard; the side dock shows its open item in it (`indicator: accent`), the rooms' dock in
+  white (`indicator: light`). Leave out `color` on the cards unless the user asks.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
+- Names and texts in Home Assistant's language (`language` in its config), whatever language you chat in; units, currency
+  and formats as set there. Numbers from entities convert by themselves, those you type (a target, a rule's limit) don't.
 - Short names: the room is already picked, so *Floor lamp*, not *Living room floor lamp*.
 - Leave out entities that are `unavailable`, diagnostic ones and duplicates.
 

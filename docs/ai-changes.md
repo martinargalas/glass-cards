@@ -129,12 +129,15 @@ No player (a bedroom)
   is cut off there and goes to the last row as a small tile (three in one card need 240 px). Lights that only
   switch: small tiles, one column each, half the width of a device.
 - Two large devices a screen, one of each [colour](#pictures-and-colours). The third and fourth make a row on the
-  room's next page; if everything must be on one screen, the third is a small tile.
+  room's next page, the same height as on the first (about 200 px), not one device across half the screen; if everything must be on one screen, the third is a small tile.
 - Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
 - `layout: vertical` blinds and a standing desk are one column and two rows each, side by side.
 - A device over two rows needs a tall picture; without one, put two devices above each other instead.
 
 ## Pictures and colours
+
+**Never a picture from the internet:** a room's photo isn't the user's device, it may be someone's work and it can
+disappear. No fitting picture below: leave `image` out, the icon looks better than a stranger's bedroom.
 
 Large tiles and appliances take a picture of the device, cut out. These come with Glass Cards; use one only for
 that device or one that looks like it, and tell the user which is a stand-in:
@@ -154,6 +157,11 @@ Another device: [make its picture](device-pictures.md), or leave `image` out and
 eye's rest point, a third one of either colour makes a patchwork. A room with more devices has them on its next
 page (`pages: true`: a further row, again one of each) or, where the panel scrolls, below the first screen. Tell the
 user where they went. If all must stay on one screen, the third is a small tile.
+
+**The side dock wears the accent.** With a dock of rooms at the bottom and one of windows at the side, the open item
+at the side is in the dashboard's accent (`indicator: accent`), the picked room at the bottom stays white
+(`indicator: light`). So the dock, the switches and the thermostat are one colour. Change `accent` on the
+dashboard and all of it follows; never write the accent's colour into the dock.
 
 Two colours are enough: `#7c8cf0` and `#5fb3a6` side by side, the accent for lights and switches (amber only if the user asks: beside these two it stands out). A tile takes its
 colour while on; `tile_color: always` keeps it for a machine that is off most of the day.
