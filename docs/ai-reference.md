@@ -107,8 +107,9 @@ responsive: { mobile: { view_layout: { span: 2 } } }
 
 | The user has | Card | Note |
 | --- | --- | --- |
-| A light, a plug, a TV, one sensor | [`glass-tile`](cards/tile.md) | `size: large` has a picture or a big icon and a level bar |
-| Several lights of a room together | [`glass-light`](cards/light.md) | |
+| A light or a plug you only switch on and off, one sensor | [`glass-tile`](cards/tile.md), small | one column: half the width of an appliance, in the low row |
+| Lights with more to set (brightness, white, colour) | [`glass-light`](cards/light.md), `layout: bars` | a room's lights together in one card, one bar each |
+| A TV, a fan, a device with a level | [`glass-tile`](cards/tile.md), `size: large` | a picture or a big icon and a level bar, `span: 2` |
 | A washer, dishwasher, oven, coffee machine, vacuum, purifier | [`glass-appliance`](cards/appliance.md) | set `view: tile` and `kind`; it finds the other sensors of known integrations |
 | A thermostat, a radiator, an air conditioner | [`glass-thermostat`](cards/thermostat.md) | `layout: dial` needs two rows |
 | A blind, a gate, a garage door | [`glass-blind`](cards/blind.md) | |
@@ -128,6 +129,11 @@ All of them: [the cards](README.md#the-cards).
 - One large card a room – the climate or the player – and smaller ones round it.
 - **Mix the sizes.** Each room has something tall (`row_span: 2`), something wide, and at least two small
   tiles. A room of equal rectangles looks heavy, however tidy it is: [Rooms to copy](ai-changes.md#rooms-to-copy).
+- **A simple light is a small card.** `supported_color_modes: [onoff]`, or a plug behind a lamp: a small
+  `glass-tile`, one column, half of an appliance (`span: 2`). Never `size: large`, never a wider `span`. A light
+  that dims goes into the lights' card; a single lamp used mostly as a switch may stay a small tile too.
+- **Two coloured devices on a screen**, one `#7c8cf0` and one `#5fb3a6`. More of them go to the room's next page or
+  below the first screen: [Pictures and colours](ai-changes.md#pictures-and-colours).
 - Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
   short gets the weather, a camera or one more small device (a window, a plug, the humidity), or the lights
   move into one card, `layout: bars`. Only a room with one or two devices has `span: 2` each and the rest empty.

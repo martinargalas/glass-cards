@@ -125,8 +125,10 @@ No player (a bedroom)
 └────────────────┴─────┴─────┴─────┴────┘
 ```
 
-- Three lights: one `glass-light` with `layout: bars`, not three tiles.
-- A third large device goes to the last row as a small tile, or to the room's next page.
+- Lights that dim or change colour: one `glass-light` with `layout: bars`. Lights that only switch: small tiles,
+  one column each, half the width of a device.
+- Two large devices a screen, one of each [colour](#pictures-and-colours). The third and fourth make a row on the
+  room's next page; if everything must be on one screen, the third is a small tile.
 - Small tiles for the last row: a lamp, a fan, a window, a door, a plug, a scene, the humidity, an alarm clock.
 - `layout: vertical` blinds and a standing desk are one column and two rows each, side by side.
 - A device over two rows needs a tall picture; without one, put two devices above each other instead.
@@ -146,6 +148,11 @@ that device or one that looks like it, and tell the user which is a stand-in:
 | `device-mac-mini.webp`, `device-lian-li-q58-white.webp` | computers |
 
 Another device: [make its picture](device-pictures.md), or leave `image` out and the card shows an icon.
+
+**On one screen of a room: at most one device in `#7c8cf0` and one in `#5fb3a6`.** Two coloured devices are the
+eye's rest point, a third one of either colour makes a patchwork. A room with more devices has them on its next
+page (`pages: true`: a further row, again one of each) or, where the panel scrolls, below the first screen. Tell the
+user where they went. If all must stay on one screen, the third is a small tile.
 
 Two colours are enough: `#7c8cf0` and `#5fb3a6` side by side, the accent for lights and switches (amber only if the user asks: beside these two it stands out). A tile takes its
 colour while on; `tile_color: always` keeps it for a machine that is off most of the day.
