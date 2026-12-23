@@ -16,7 +16,8 @@ People: start with [Build with AI](build-with-ai.md). Asked to change a look, a 
 3. **Make a new dashboard** unless you were asked to change an existing one. Its address needs a hyphen
    (`glass-ai`). Never overwrite the user's current dashboard to try something.
 4. **Start small**: one room, right, then the others. The [starter](../examples/ai-starter.yaml) is the
-   structure to copy; the [rooms example](../examples/ai-rooms.yaml) a finished look, for when they want it refined.
+   structure to copy; the [rooms example](../examples/ai-rooms.yaml) a finished look, for when they want it refined;
+   the [windows example](../examples/ai-windows.yaml) Security, Energy and Climate for the side dock – copy these from the start.
 5. **Read each card's page** in `docs/cards/` before you use it. Its *Options* and *Look* tables list
    everything the card takes (for an appliance the *Sensors* table too). An option that isn't there does nothing.
    Two exceptions: an appliance takes every option of the [tile](cards/tile.md) too (`size`, `image`, `color`…), and a

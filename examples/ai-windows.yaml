@@ -1,0 +1,280 @@
+# Three windows for the side dock: Security, Energy, Climate. Each one lends the dock at the bottom
+# its own menu while it is open: the cameras, Day · Week · Month · Year, the pages of the climate.
+# Put them in the dashboard's `overlay`, beside the docks. Change the entities; leave out what the home doesn't have.
+# How to choose: docs/ai-changes.md, "Pop-ups in the same style".
+
+# --- Security: a page per camera, picked in the dock at the bottom, with Frigate's recordings
+- type: custom:glass-popup
+  hash: "#security"
+  name: Security
+  icon: mdi:cctv
+  fit: dashboard
+  header: false
+  bottom_menu: pages
+  cards:                                    # on top of every page
+    - type: custom:glass-popup-header
+      name: Security
+      icon: mdi:cctv
+      responsive: { mobile: { icon_place: apart } }
+      cards:
+        - { type: custom:glass-security, entity: alarm_control_panel.home_alarm, layout: header, modes: [home, away, night], align: end }
+  pages:
+      - name: Entrance
+        cards:
+          - type: custom:glass-panel
+            glass: none
+            padding: 0
+            height: 100%
+            cards:
+              - type: custom:glass-camera
+                layout: side                # the picture on the left, its recordings in a list on the right
+                glass: none
+                height: 100%
+                list_glass: home
+                controls_glass: home
+                badge_glass: liquid-gl
+                player_glass: liquid-gl
+                show_timeline: true         # recordings and the time line need Frigate
+                timeline_glass: home
+                alert_color: accent
+                event_color: accent
+                severity_position: bottom
+                show_switcher: false        # the dock at the bottom picks the camera
+                responsive:
+                  mobile: { layout: stacked, glass: home }
+                cameras:
+                  - { camera: camera.front_door, name: Entrance, icon: "mdi:door" }
+      - name: Garden
+        cards:
+          - type: custom:glass-panel
+            glass: none
+            padding: 0
+            height: 100%
+            cards:
+              - type: custom:glass-camera
+                layout: side                # the picture on the left, its recordings in a list on the right
+                glass: none
+                height: 100%
+                list_glass: home
+                controls_glass: home
+                badge_glass: liquid-gl
+                player_glass: liquid-gl
+                show_timeline: true         # recordings and the time line need Frigate
+                timeline_glass: home
+                alert_color: accent
+                event_color: accent
+                severity_position: bottom
+                show_switcher: false        # the dock at the bottom picks the camera
+                responsive:
+                  mobile: { layout: stacked, glass: home }
+                cameras:
+                  - { camera: camera.garden, name: Garden, icon: "mdi:tree-outline" }
+
+# --- Energy: figures and a graph of the period picked in the dock at the bottom
+- type: custom:glass-popup
+  hash: "#energy"
+  name: Energy
+  icon: mdi:lightning-bolt-outline
+  fit: dashboard
+  header: false
+  bottom_menu: periods
+  period_group: energy
+  periods: [day, week, month, year]
+  cards:
+    - type: custom:glass-panel
+      glass: none
+      layout: column
+      gap: 14
+      padding: 0 6px
+      height: 100%
+      responsive: { mobile: { height: auto } }
+      cards:
+        - type: custom:glass-popup-header
+          name: Energy
+          icon: mdi:lightning-bolt-outline
+          view_layout: { height: auto }
+          responsive: { mobile: { icon_place: apart } }
+          cards:                            # ‹ today › between the days; the kinds are in the dock
+            - { type: custom:glass-period-bar, group: energy, parts: [nav], label_now: true, center: true, accent: true }
+        - type: custom:glass-status-bar
+          layout: tiles
+          columns: 4
+          responsive: { mobile: { columns: 2 } }
+          items:                            # meters that count up (state_class total_increasing), not the "today" ones
+            - name: Using now
+              icon: mdi:lightning-bolt
+              color: var(--glass-accent)
+              entity: sensor.house_power
+              format: power
+              secondary: { entity: sensor.solar_power, format: power, text: "Solar {value} {unit}" }
+            - name: Used
+              icon: mdi:home-lightning-bolt-outline
+              color: "#5863d6"
+              entity: sensor.house_energy_total
+              unit: kWh
+              precision: 1
+              statistic: { period: bar, group: energy }
+              secondary:
+                entities: [sensor.grid_import_total, sensor.house_energy_total]
+                statistic: { period: bar, group: energy }
+                aggregate: rest
+                text: "{value} {unit} without the grid"
+            - name: Made
+              icon: mdi:solar-power-variant-outline
+              color: "#d4891c"
+              entity: sensor.solar_energy_total
+              unit: kWh
+              precision: 1
+              statistic: { period: bar, group: energy }
+            - name: From the grid
+              icon: mdi:transmission-tower-import
+              color: "#d4644a"
+              entity: sensor.grid_import_total
+              unit: kWh
+              precision: 1
+              statistic: { period: bar, group: energy }
+              secondary: { entity: sensor.grid_export_total, statistic: { period: bar, group: energy }, unit: kWh, precision: 1, text: "Sold {value} {unit}" }
+        - type: custom:glass-panel
+          glass: none
+          layout: row
+          gap: 14
+          padding: 0
+          align: stretch
+          view_layout: { grow: 1, shrink: 1, basis: 0px }
+          responsive: { mobile: { layout: column, view_layout: { grow: 0, shrink: 0, basis: auto } } }
+          cards:
+            - type: custom:glass-panel
+              layout: column
+              gap: 8
+              padding: 16
+              view_layout: { grow: 1, basis: 0px }
+              responsive: { mobile: { view_layout: { grow: 0, basis: auto, height: 300px } } }
+              cards:
+                - type: custom:glass-divider
+                  name: Used and made
+                  secondary: { day: "Each hour · {period} · kWh", week: "Each day · {period} · kWh", month: "Each day · {period} · kWh", year: "Each month · {period} · kWh" }
+                  margin: 0
+                  line: false
+                  period: { group: energy }
+                - type: custom:glass-chart    # drawn by apexcharts-card, which must be installed
+                  period: true
+                  group: energy
+                  height: fill
+                  legend: true
+                  grid: true
+                  time: true
+                  gradient: false
+                  glow: false
+                  column_width: 78
+                  view_layout: { grow: 1, shrink: 1, basis: 0px }
+                  card:
+                    type: custom:apexcharts-card
+                    series:
+                      - { entity: sensor.house_energy_total, name: Used, color: var(--glass-accent), type: column, unit: kWh, statistics: { type: change } }
+                      - { entity: sensor.solar_energy_total, name: Solar, color: "#d4891c", type: column, unit: kWh, statistics: { type: change } }
+            - type: custom:glass-panel
+              layout: column
+              gap: 8
+              padding: 16
+              view_layout: { grow: 0, shrink: 0, basis: 330px }
+              responsive: { mobile: { view_layout: { grow: 0, shrink: 0, basis: auto } } }
+              cards:
+                - { type: custom:glass-divider, name: Solar, secondary: "{period}", margin: 0, line: false, period: { group: energy } }
+                - type: custom:glass-status-bar
+                  layout: figures
+                  columns: 2
+                  inline: true
+                  ring:
+                    entities: [sensor.grid_export_total, sensor.solar_energy_total]
+                    statistic: { period: bar, group: energy }
+                    aggregate: rest
+                    name: used at home
+                    color: "#d4891c"
+                    size: 108
+                    lift: 14
+                  items:
+                    - { name: Made, entity: sensor.solar_energy_total, unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+                    - { name: Sold, entity: sensor.grid_export_total, unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+                    - { name: Bought, entity: sensor.grid_import_total, unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+                    - { name: Battery, entity: sensor.battery_discharge_total, unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+        - type: custom:glass-panel
+          layout: column
+          gap: 6
+          padding: 12px 16px
+          cards:
+            - { type: custom:glass-divider, name: Where it went, secondary: "{period}", margin: 0, line: false, period: { group: energy } }
+            - type: custom:glass-status-bar
+              layout: bars
+              sort: true
+              top: 3
+              gap: 6
+              other: { name: Everything else, entity: sensor.house_energy_total, statistic: { period: bar, group: energy }, unit: kWh, precision: 1 }
+              items:                        # devices or rooms with a meter of their own
+                - { name: Heat pump, entity: sensor.heat_pump_energy_total, color: var(--glass-accent), unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+                - { name: Hot water, entity: sensor.hot_water_energy_total, color: var(--glass-accent), unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+                - { name: Washing machine, entity: sensor.washing_machine_energy, color: var(--glass-accent), unit: kWh, precision: 1, statistic: { period: bar, group: energy }, tap_action: { action: none } }
+
+# --- Climate: the rooms with the heat pump, and the air. The heat pump belongs here, not in Energy
+- type: custom:glass-popup
+  hash: "#climate"
+  name: Climate
+  icon: mdi:home-thermometer-outline
+  fit: dashboard
+  header: false
+  bottom_menu: pages
+  cards:
+    - type: custom:glass-popup-header
+      name: Climate
+      icon: mdi:home-thermometer-outline
+  pages:
+    - name: Rooms
+      cards:
+        - type: custom:glass-panel
+          glass: none
+          layout: grid
+          columns: 20                       # two devices and two rooms, then five rooms
+          row_heights: 1fr 1fr
+          gap: 14
+          padding: 0
+          height: 100%
+          responsive: { mobile: { column_widths: 1 1, row_heights: "", height: auto } }
+          cards:
+              - { type: custom:glass-appliance, view: tile, kind: heat_pump, entity: climate.heat_pump, name: Heat pump, size: large, show_state: true, color: "#7c8cf0", image: "glass:demo/device-viessmann-vitocal-200-s.webp", view_layout: { span: 6 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-appliance, view: tile, kind: aircon, entity: climate.air_conditioner, name: Air conditioner, size: large, show_state: true, color: "#5fb3a6", image: "glass:demo/device-midea-elite-indoor.webp", view_layout: { span: 6 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.living_room, name: Living room, icon: mdi:sofa, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.kitchen, name: Kitchen, icon: mdi:silverware-fork-knife, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.bedroom, name: Bedroom, icon: mdi:bed-queen, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.kids_room, name: Kids, icon: mdi:teddy-bear, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.office, name: Office, icon: mdi:chair-rolling, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.bathroom, name: Bathroom, icon: mdi:shower, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+              - { type: custom:glass-thermostat, entity: climate.hallway, name: Hallway, icon: mdi:hanger, layout: room, hours: 24, view_layout: { span: 4 }, responsive: { mobile: { view_layout: { span: 1, height: 210px } } } }
+    - name: Air
+      cards:
+        - type: custom:glass-panel
+          glass: none
+          layout: grid
+          columns: 20
+          row_heights: 1fr 1fr
+          gap: 14
+          padding: 0
+          height: 100%
+          responsive: { mobile: { column_widths: 1 1, row_heights: "", height: auto } }
+          cards:
+              - type: custom:glass-graph
+                hours: 24
+                entities:
+                  - { entity: sensor.air_purifier_co2, name: CO₂ }
+                  - { entity: sensor.air_purifier_pm2_5, name: PM2.5 }
+                view_layout: { span: 13 }
+                responsive: { mobile: { view_layout: { span: 2, height: 220px } } }
+              - { type: custom:glass-appliance, view: tile, kind: purifier, entity: fan.air_purifier, name: Air purifier, size: large, show_state: true, color: "#5fb3a6", image: "glass:demo/device-dyson-big-quiet.webp", view_layout: { span: 7 }, responsive: { mobile: { view_layout: { span: 2, height: 210px } } } }
+              - type: custom:glass-graph
+                title: Humidity
+                hours: 24
+                entities:
+                  - { entity: sensor.living_room_humidity, name: Living }
+                  - { entity: sensor.kitchen_humidity, name: Kitchen }
+                  - { entity: sensor.bedroom_humidity, name: Bedroom }
+                  - { entity: sensor.bathroom_humidity, name: Bathroom }
+                view_layout: { span: 20 }
+                responsive: { mobile: { view_layout: { span: 2, height: 220px } } }

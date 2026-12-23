@@ -1,7 +1,8 @@
 # Changing a dashboard, for AI assistants
 
 What people say, and what to change. For the first version see the [reference](ai-reference.md); the
-[rooms example](../examples/ai-rooms.yaml) is the finished look these changes lead to – copy from it.
+[rooms example](../examples/ai-rooms.yaml) is the finished look these changes lead to – copy from it. The windows of the
+side dock are in the [windows example](../examples/ai-windows.yaml).
 
 ## One change at a time
 
@@ -304,19 +305,36 @@ sidebar:
 
 ## Pop-ups in the same style
 
+**Security, Energy and Climate** are the usual windows of the side dock: build each one the home has entities for.
+Copy them from the [windows example](../examples/ai-windows.yaml). While a window is open it **lends the dock at the
+bottom its own menu** (`bottom_menu`), never leave the rooms there:
+
+| Window | The dock at the bottom | What is in it |
+| --- | --- | --- |
+| Security | the cameras by name (`pages`, one each) | the picture, its recordings and time line, the alarm in the title |
+| Energy | Day · Week · Month · Year (`periods`) | four figures, a graph of used and made, the solar ring, where it went |
+| Climate | Rooms · Air (`pages`) | the heat pump and the air conditioner, a card per room; CO₂, humidity, the purifier |
+
 `fit: dashboard` makes the window as large as the dashboard's panel; `header: false` with a
 [`glass-popup-header`](cards/popup-header.md) as its first card gives it a title that can hold buttons. The
-panels inside have `glass: none`: the window is the glass. The security pop-up in the example is the pattern. A link like `#security` needs its
+panels inside have `glass: none`: the window is the glass. A link like `#security` needs its
 pop-up in `overlay`.
 
 - **The title on the phone**: `icon_place: apart` drops the window's name. Use it only when the header holds a menu or
   buttons, else the bar stays empty.
-- **Two cameras at once**, one big and one small: two camera cards in a grid instead of one with a switch.
-- **Climate**: a `glass-thermostat` with `layout: room` per room, up to five in a row on a tablet.
-- **Energy**: four coloured tiles (solar, battery, grid, used today), under them a graph and today's sums. Look
-  whether a negative grid number means buying or selling before you name it.
+- **Every camera of the home** is in Security, one page each. Two at once, one big and one small: two camera cards in a
+  grid on one page.
+- **Climate**: a `glass-thermostat` with `layout: room` per room, up to five in a row on a tablet. The week's plan is a
+  page of its own with a [`glass-schedule`](cards/schedule.md).
+- **Energy is about statistics**: everything in it follows the period picked in the dock (`statistic: { period: bar,
+  group }`, `period: true` on the chart, see [periods](periods.md)). Use the meters that count up (`total_increasing`),
+  not the "today" sensors. No devices to control here: the heat pump and the water heater are cards in Climate, in
+  Energy only a bar under *Where it went*. Look whether a negative grid number means buying or selling before you name it.
+- The graph needs [apexcharts-card](https://github.com/RomRider/apexcharts-card). If it isn't among the dashboard
+  resources, tell the user to install it from HACS; until then leave the graph out.
 
-Recordings need Frigate: without it set `show_events: false` and `show_timeline: false`, and
+Recordings need Frigate's integration (its cameras have the attributes `client_id` and `camera_name`): with it always
+show them. Without it set `show_events: false` and `show_timeline: false`, and
 `aspect_ratio: 2/1` so that the picture and the cameras' switch fit the window.
 Cameras need the WebRTC Camera integration for a live picture. If the integration isn't installed the picture says
 *Configuration error*: give each camera a `live_card` until it is.

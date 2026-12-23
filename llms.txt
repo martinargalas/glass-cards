@@ -10,6 +10,7 @@ Read the reference first, then the page of each card you use: every page ends wi
 - [Starter dashboard](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/ai-starter.yaml): a small, complete dashboard to copy the structure from
 - [Changing a dashboard](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/ai-changes.md): what people say and what to change – sizes, materials, where liquid glass belongs, pictures, phones, working beside Dashboard Studio
 - [Rooms example](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/ai-rooms.yaml): the finished look, to copy from when refining
+- [Windows example](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/ai-windows.yaml): Security, Energy and Climate for the side dock, each with its own menu in the bottom dock
 
 ## Concepts
 
