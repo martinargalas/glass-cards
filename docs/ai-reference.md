@@ -132,6 +132,9 @@ All of them: [the cards](README.md#the-cards).
 - **A simple light is a small card.** `supported_color_modes: [onoff]`, or a plug behind a lamp: a small
   `glass-tile`, one column, half of an appliance (`span: 2`). Never `size: large`, never a wider `span`. A light
   that dims goes into the lights' card; a single lamp used mostly as a switch may stay a small tile too.
+  A room with **one** light has no lights' card (it would be half empty): the light is a small tile.
+- One or two sensor readings a room (humidity, a window). A small tile with a number is filled with the accent as if it
+  were on, a row of them shouts.
 - **Two coloured devices on a screen**, one `#7c8cf0` and one `#5fb3a6`. More of them go to the room's next page or
   below the first screen: [Pictures and colours](ai-changes.md#pictures-and-colours).
 - Fill the grid's rows, but never by stretching: a small `glass-tile` stays one column wide. A row that comes out
@@ -158,7 +161,8 @@ All of them: [the cards](README.md#the-cards).
 | A picture path that doesn't exist | leave `image` out: the card shows an icon. The user can [make one](device-pictures.md) |
 | A camera says *Configuration error* | the WebRTC Camera integration is missing: `live_card`, see [Pop-ups in the same style](ai-changes.md#pop-ups-in-the-same-style) |
 | A vacuum's switch does nothing (up to version 1.12.4) | `tap_action: { action: perform-action, perform_action: vacuum.start, target: { entity_id: vacuum.roomba } }`; later versions start it and send it home |
-| A lock or a valve on a wall tablet switches with one tap | `tap_action: { action: more-info }` |
+| A lock, a gate, a garage door, a valve or a fireplace on a wall tablet acts with one tap | **both** `tap_action: { action: more-info }` and `show_toggle: false`: the small switch in the corner acts by itself, it would unlock the door |
+| An alarm as a `glass-tile`: it says *On* while disarmed | [`glass-security`](cards/security.md) |
 | `demo: true` left in | remove it, or the cards show the made-up home, not the user's |
 | A dishwasher as a `glass-tile` | `glass-appliance`, which knows its program and time left |
 | `text: "{value}° outside"` shows `60.8 °F° outside` | `{value}` brings its unit by itself; with `precision: 0` it is a bare number and `{value}°` is right |
