@@ -16,16 +16,13 @@ YAML is there for when you want to copy, share or fine-tune.
 3. [Build your first dashboard](first-dashboard.md) – in Dashboard Studio, step by step.
 4. [Or let an AI build it](build-with-ai.md) – describe your home, finish the details yourself.
 
-## Build your dashboard
+## Dashboard Studio
 
-- [Dashboard Studio](studio.md) – the editor: structure, live preview, settings, pop-ups, saving
-  - [Working with cards](studio-cards.md) – adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts
-  - [Look and feel](appearance.md) – looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers
+[Dashboard Studio](studio.md) is the editor: structure, live preview, settings, pop-ups, saving. What you do in it:
+
+- [Working with cards](studio-cards.md) – adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts
 - [Layout](layout.md) – areas, phones vs. tablets, panels, pages, showing cards only sometimes
-
-## How cards work
-
-- [Sidebar](sidebar.md) – the panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere
+- [Look and feel](appearance.md) – looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers
 - [Actions and conditions](actions-and-conditions.md) – what a tap does, menus, and the rules that colour, animate or hide things
 
 ## The cards
@@ -91,6 +88,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Panel](cards/panel.md) | A glass frame that arranges cards in a row, column or grid |
 | [Pop-up](cards/popup.md) | A pop-up opened by its #hash – no Bubble Card needed |
 | [Pop-up header](cards/popup-header.md) | A glass header for a pop-up (glass or Bubble Card's) |
+| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
 | [Tabs](cards/tabs.md) | A switch that picks which cards of a panel show |
 
 ## Guides
