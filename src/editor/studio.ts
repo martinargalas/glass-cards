@@ -211,6 +211,8 @@ export class GlassStudio extends LitElement {
     _marks: { state: true },
     _marking: { state: true },
     _rename: { state: true },
+    _toast: { state: true },
+    _markBoxes: { state: true },
     _wire: { state: true },
     _srcPops: { state: true },
     _host: { state: true },
@@ -639,6 +641,69 @@ export class GlassStudio extends LitElement {
    * (both cards wrapped in a panel of their own), keeping per-device order right.
    */
   private _dropAt(from: Path, tg: NonNullable<GlassStudio["_target"]>) {
+    const all = this._dragSet(from);
+    if (all.length > 1) return this._dropAll(all, tg);
+    this._dropOne(from, tg);
+  }
+
+  /** What a drag of the card at `from` moves: every picked card when it is one of them. */
+  private _dragSet(from: Path): Path[] {
+    return this._marks?.length > 1 && this._marks.some((p) => same(p, from)) ? this._markPaths() : [from];
+  }
+
+  /** Is `path` (in) a card being dragged? */
+  private _inDrag(from: Path, path: Path): boolean {
+    return this._dragSet(from).some((p) => within(path, p));
+  }
+
+  /** "3 cards · After Kitchen": how many cards a drag of several moves. */
+  private _dragCount(from: Path | undefined): string {
+    const n = from ? this._dragSet(from).length : 1;
+    return n > 1 ? `${t("{n} cards", { n })} · ` : "";
+  }
+
+  /**
+   * Several cards dropped together, in the dashboard's order, as one step for Undo: the first goes where
+   * a single one would, the others right after it.
+   */
+  private _dropAll(all: Path[], tg: NonNullable<GlassStudio["_target"]>) {
+    const [lead, ...rest] = all;
+    if (all.some((p) => within(tg.list, p) || (tg.group && within(tg.group.anchor, p))) || !Array.isArray(get(this._config, tg.list))) return;
+    const before = this._config;
+    const past = this._past;
+    // the places once the others are taken out
+    const less = (list: Path, i: number) => rest.filter((p) => same(p.slice(0, -1), list) && (p[p.length - 1] as number) < i).length;
+    const now = (p: Path) => p.map((k, d) => (typeof k === "number" ? k - less(p.slice(0, d), k) : k));
+    const nodes = rest.map((p) => structuredClone(get(before, p)) as Cfg);
+    const root = this._draft(...rest.map((p) => p.slice(0, -1)));
+    for (const p of [...rest].reverse()) (get(root, p.slice(0, -1)) as Cfg[]).splice(p[p.length - 1] as number, 1);
+    this._set(root, false);
+    this._sel = now(lead);
+    this._dropOne(this._sel, {
+      ...tg,
+      list: now(tg.list),
+      i: tg.i - less(tg.list, tg.i),
+      ...(tg.group ? { group: { ...tg.group, anchor: now(tg.group.anchor) } } : {}),
+    });
+    this._insertRest(nodes);
+    const at = this._sel;
+    const list = at.slice(0, -1);
+    const first = at[at.length - 1] as number;
+    const marks = all.map((_, k) => [...list, first + k] as Path);
+    // a list with an order of its own on this device: the others follow the first there too
+    if (tg.anchor)
+      for (let k = 1; k < marks.length; k++) {
+        this._sel = marks[k];
+        this._reorder(list, get(this._config, marks[k - 1]) as Cfg, true);
+      }
+    const moved = JSON.stringify(this._config) !== JSON.stringify(before);
+    this._past = moved ? [...past.slice(-49), before] : past;
+    if (moved) this._future = [];
+    else this._set(before, false);
+    this._setMarks(marks);
+  }
+
+  private _dropOne(from: Path, tg: NonNullable<GlassStudio["_target"]>) {
     if (tg.group) return this._group(from, tg.group.anchor, tg.group.layout, tg.group.after);
     this._move(from, tg.list, tg.i);
     if (tg.anchor) this._reorder(tg.list, tg.anchor, tg.after!);
@@ -950,7 +1015,7 @@ export class GlassStudio extends LitElement {
     const EDGE = 16;
     for (const { el, path } of this._cards(e)) {
       // over the dragged card itself (or inside it): it stays where it is
-      if (within(path, from)) return undefined;
+      if (this._inDrag(from, path)) return undefined;
       // a sidebar's row: only among the rows of its own list
       if (this._sbCardOf(from)) return this._sbTargetAt(e, from, el, path) ?? undefined;
       const r = this._rect(el);
@@ -1190,6 +1255,12 @@ export class GlassStudio extends LitElement {
       }
     }
     const hit = this._cards(e)[0];
+    const me = e as MouseEvent;
+    if (hit && (this._marking || me.metaKey || me.ctrlKey || me.shiftKey) && isCard(hit.path) && !this._sbCardOf(hit.path)) {
+      if (me.shiftKey) this._markTo(hit.path);
+      else this._mark(hit.path);
+      return;
+    }
     if (hit) this._sel = hit.path;
     // the pop-up's own background: the pop-up itself
     else if (this._popAt && e.composedPath().some((n) => (n as Element).classList?.contains("glass-studio-pop"))) this._sel = this._popAt;
@@ -1632,7 +1703,7 @@ export class GlassStudio extends LitElement {
           this._menu = undefined;
           return;
         }
-        if (e.key === "Escape" && (this._marks?.length > 1 || this._marking) && !typing && this.isConnected) {
+        if (e.key === "Escape" && (this._marks?.length > 1 || this._marking) && !this._pdrag && !typing && this.isConnected) {
           e.preventDefault();
           e.stopPropagation();
           this._endMarks();
@@ -1682,6 +1753,9 @@ export class GlassStudio extends LitElement {
     const flipped = this._shownKey !== key;
     this._shown = this._config;
     this._shownKey = key;
+    // the cards take a few frames to settle in their new places: the outlines follow them there
+    this._settle.forEach(clearTimeout);
+    this._settle = [150, 450, 900].map((ms) => window.setTimeout(() => this.isConnected && this._placeSelBox(), ms));
     this._dash!.hass = this.hass;
     try {
       // fast: no blur anywhere in the preview – it is what makes big dashboards slow to redraw.
@@ -2186,13 +2260,18 @@ export class GlassStudio extends LitElement {
     });
   }
 
+  private _settle: number[] = [];
   private _placeSelBox() {
     const el = this._wire ? undefined : this._selEl();
     const b = el ? this._box(this._rect(el)) : undefined;
     const cur = this._selBox;
     if (!b ? cur : !cur || Math.abs(b.x - cur.x) > 0.5 || Math.abs(b.y - cur.y) > 0.5 || Math.abs(b.w - cur.w) > 0.5 || Math.abs(b.h - cur.h) > 0.5) this._selBox = b;
+    // the other cards picked with it
+    const more = this._wire || !(this._marks?.length > 1) ? [] : this._marks.filter((p) => !same(p, this._sel)).flatMap((p) => this._box(((x) => x && this._rect(x))(this._elOf(p))) ?? []);
+    if (JSON.stringify(more) !== JSON.stringify(this._markBoxes ?? [])) this._markBoxes = more;
     this._placeCover();
   }
+  declare _markBoxes?: { x: number; y: number; w: number; h: number }[];
 
   /** The open sidebar's surface (stage coordinates): the dashboard's outlines and "+" stay under it. */
   declare _cover?: { x: number; y: number; w: number; h: number };
@@ -2503,7 +2582,7 @@ export class GlassStudio extends LitElement {
     const card = isItem && !!extra?.draggable;
     const marked = card && !!this._marks?.some((p) => same(p, path));
     return html`<div
-      class="node ${on || marked ? "on" : ""} ${mark} ${this._tdrag && same(this._tdrag.path, path) ? "dragging" : ""}"
+      class="node ${on || marked ? "on" : ""} ${mark} ${this._tdrag && this._inDrag(this._tdrag.path, path) ? "dragging" : ""}"
       style="--depth:${depth}"
       data-path=${JSON.stringify(path)}
       @click=${(e: MouseEvent) => {
@@ -2563,7 +2642,7 @@ export class GlassStudio extends LitElement {
     const isItem = typeof path[path.length - 1] === "number";
     if (!path.length) return undefined; // the dashboard row
     if (!isItem) return { list: path, i: y < 0.5 ? 0 : ((get(this._config, path) as Cfg[] | undefined)?.length ?? 0) };
-    if (within(path, from)) return undefined;
+    if (this._inDrag(from, path)) return undefined;
     const k = kids(get(this._config, path) as Cfg);
     // the middle of a panel's row: into it, at the end
     if (k && y > 0.25 && y < 0.75) return { list: [...path, ...k.at], i: k.list.length, into: true };
@@ -2638,7 +2717,7 @@ export class GlassStudio extends LitElement {
 
   private _onWinUp = () => {
     if (this._wdrag) {
-      if (this._target) this._move(this._wdrag.path, this._target.list, this._target.i);
+      if (this._target) this._dropAt(this._wdrag.path, this._target);
       this._target = undefined;
       setTimeout(() => (this._dragged = false));
     }
@@ -2647,7 +2726,7 @@ export class GlassStudio extends LitElement {
     this._wclone?.remove();
     this._wclone = undefined;
     if (this._tdrag) {
-      if (this._drop) this._move(this._tdrag.path, this._drop.list, this._drop.i);
+      if (this._drop) this._dropAt(this._tdrag.path, { list: this._drop.list, i: this._drop.i, label: "" });
       // the click that ends a drag doesn't pick the row
       this._tclick = true;
       setTimeout(() => (this._tclick = false));
@@ -4613,20 +4692,25 @@ export class GlassStudio extends LitElement {
         : nothing;
     const d = describeCard(card);
     const k = kids(card);
-    const on = same(path, this._sel);
+    const on = same(path, this._sel) || !!this._marks?.some((p) => same(p, path));
     const [name, about] = rowText(card, d);
-    const dragging = this._wdrag && same(this._wdrag.path, path);
+    const dragging = this._wdrag && this._inDrag(this._wdrag.path, path);
     const common = (cls: string) => `wbox ${cls} ${on ? "on" : ""} ${dragging ? "dragging" : ""}`;
     const press = (e: PointerEvent) => {
       if (e.button !== 0) return;
       e.stopPropagation();
       const el = e.currentTarget as HTMLElement;
       const r = el.getBoundingClientRect();
+      // a drag in the preview before this one is over
+      this._dragged = false;
       this._wpress = { path, label: name, x: e.clientX, y: e.clientY, el, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
     };
-    const click = (e: Event) => {
+    const click = (e: MouseEvent) => {
       e.stopPropagation();
-      if (!this._dragged) this._sel = path;
+      if (this._dragged) return;
+      if (e.shiftKey) this._markTo(path);
+      else if (this._marking || e.metaKey || e.ctrlKey) this._mark(path);
+      else this._sel = path;
     };
     const tools = html`<span class="wtools">
       ${this._menuBtn(path, "plain")}
@@ -4800,6 +4884,7 @@ export class GlassStudio extends LitElement {
     e.stopPropagation();
     const el = e.currentTarget as HTMLElement;
     const r = el.getBoundingClientRect();
+    this._dragged = false;
     this._wpress = { path, label, x: e.clientX, y: e.clientY, el, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
   }
 
@@ -4904,7 +4989,7 @@ export class GlassStudio extends LitElement {
       .composedPath()
       .find((n) => n instanceof HTMLElement && n.dataset?.path && this.renderRoot.contains(n) && !n.classList.contains("wclone")) as HTMLElement | undefined;
     // over its own place (or inside itself): stays where it is
-    if (!el || within(JSON.parse(el.dataset.path!), from)) return undefined;
+    if (!el || this._inDrag(from, JSON.parse(el.dataset.path!))) return undefined;
     const path = JSON.parse(el.dataset.path!) as Path;
     const r = el.getBoundingClientRect();
     if (this._sbCardOf(from)) {
@@ -6169,7 +6254,22 @@ export class GlassStudio extends LitElement {
     this._syncDemo();
   }
 
-  private _onClip = () => this.requestUpdate();
+  /** Something copied: said at the bottom for a moment – nothing else on the screen shows it. */
+  private _onClip = (e: Event) => {
+    const d = (e as CustomEvent).detail as { copied?: string; cut?: boolean; look?: string } | null | undefined;
+    if (d?.copied) this._say(d.cut ? t("Cut: {what}. Paste it where it belongs.", { what: d.copied }) : t("Copied: {what}. Paste it here or on another dashboard.", { what: d.copied }));
+    else if (d?.look) this._say(t("Look copied: {what}.", { what: d.look }));
+    this.requestUpdate();
+  };
+
+  /** A message that goes by itself. */
+  declare _toast?: string;
+  private _toastTimer?: number;
+  private _say(text: string) {
+    clearTimeout(this._toastTimer);
+    this._toast = text;
+    this._toastTimer = window.setTimeout(() => (this._toast = undefined), 4000);
+  }
   /** The settings' day / night switch shows that time in the preview. */
   private _onPreviewDark = (e: Event) => (this._pvDark = !!(e as CustomEvent).detail);
 
@@ -6495,6 +6595,7 @@ export class GlassStudio extends LitElement {
           </div>`}
           <div class="stage-inner"></div>
           ${this._wire ? this._wireView() : nothing}
+          ${(this._wire ? [] : (this._markBoxes ?? [])).map((b) => html`<div class="selbox" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px"></div>`)}
           ${this._selBox && !this._wire
             ? html`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px;${this._underCover(this._selBox, this._sel)}"></div>`
             : nothing}
@@ -6566,7 +6667,7 @@ export class GlassStudio extends LitElement {
             : nothing}
           ${this._pdrag ? html`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : nothing}
           ${this._pdrag && this._target
-            ? html`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._target.label}</div>`
+            ? html`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._dragCount(this._press?.path)}${this._target.label}</div>`
             : nothing}
         </main>
         ${this._hideInspector ? nothing : html`<aside class="right ${this._wide ? "yaml" : ""}">${this._wide ? this._yamlPane() : this._inspector()}</aside>`}
@@ -6577,14 +6678,15 @@ export class GlassStudio extends LitElement {
           </button>`
         : nothing}
       ${this._menuView()}
+      <div class="toast ${this._toast ? "on" : ""}" role="status">${this._toast ? html`<ha-icon .icon=${"mdi:check"}></ha-icon><span>${this._toast}</span>` : nothing}</div>
       ${this._wdrag
         ? html`<div class="chip" style="left:${(this._chipAt?.x ?? 0) + 14}px;top:${(this._chipAt?.y ?? 0) + 10}px">
-            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._target?.label ?? `${this._wdrag.label} – ${t("no change")}`}
+            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._dragCount(this._wdrag.path)}${this._target?.label ?? `${this._wdrag.label} – ${t("no change")}`}
           </div>`
         : nothing}
       ${this._tdrag
         ? html`<div class="chip" style="left:${this._tdrag.x + 14}px;top:${this._tdrag.y + 10}px">
-            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._tdrag.label}${this._drop ? nothing : html` – ${t("no change")}`}
+            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._dragCount(this._tdrag.path) ? t("{n} cards", { n: this._dragSet(this._tdrag.path).length }) : this._tdrag.label}${this._drop ? nothing : html` – ${t("no change")}`}
           </div>`
         : nothing}
       ${this.haDialog || this.standalone || this.footer === "" ? nothing : html`<div class="foot">${this.footer ?? t("Changes go to the card editor behind this window – save them there with Save.")}</div>`}`;
@@ -8184,6 +8286,41 @@ export class GlassStudio extends LitElement {
       font-size: 12px;
       cursor: pointer;
       --mdc-icon-size: 16px;
+    }
+    .toast {
+      position: fixed;
+      z-index: 40;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 8px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-sizing: border-box;
+      max-width: calc(100vw - 32px);
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--primary-text-color, #212121);
+      color: var(--card-background-color, #fff);
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      --mdc-icon-size: 20px;
+    }
+    .toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    /* empty: no box left while it fades */
+    .toast:not(.on) {
+      visibility: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toast {
+        transition: none;
+      }
     }
     .tree-tools button:first-child {
       margin-right: auto;

@@ -3909,4 +3909,7 @@ export const el: Dict = {
   "Cards picked: {n}": "Επιλεγμένες κάρτες: {n}",
   "To paste, pick a card or an area – on another dashboard too.": "Για επικόλληση, επιλέξτε κάρτα ή περιοχή – και σε άλλο dashboard.",
   "Empty the clipboard": "Άδειασμα προχείρου",
+  "Copied: {what}. Paste it here or on another dashboard.": "Αντιγράφηκε: {what}. Επικολλήστε το εδώ ή σε άλλο dashboard.",
+  "Cut: {what}. Paste it where it belongs.": "Αποκόπηκε: {what}. Επικολλήστε το εκεί που ανήκει.",
+  "Look copied: {what}.": "Η εμφάνιση αντιγράφηκε: {what}.",
 };

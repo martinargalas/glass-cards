@@ -104,8 +104,9 @@ On a touch screen, move it with a finger as any page.
 - **Name what you will look for.** *Rename* (or a double click in the structure) gives a card or a panel
   a name for the Studio's lists only – the dashboard doesn't show it. It is copied with the card.
 - **Pick several**: ⌘ / Ctrl + click in the structure, Shift + click for all between two, or **Select**
-  above it (on a touch screen). Copy, cut, duplicate or remove them together; a panel takes
-  its cards along.
+  above it (on a touch screen); the same clicks work in the preview. Copy, cut, duplicate or remove them
+  together; a panel takes its cards along.
+- **Drag one of the picked cards** and all of them move, in their order, also into another panel – one step for Undo.
 - **Copy in one dashboard, paste in another** – in the same browser.
 - Or start from the other side: **+** → **From another dashboard**, tick cards and panels, add them.
 

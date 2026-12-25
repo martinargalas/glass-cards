@@ -3909,4 +3909,7 @@ export const de: Dict = {
   "Cards picked: {n}": "Ausgewählte Karten: {n}",
   "To paste, pick a card or an area – on another dashboard too.": "Zum Einfügen eine Karte oder einen Bereich auswählen – auch in einem anderen Dashboard.",
   "Empty the clipboard": "Zwischenablage leeren",
+  "Copied: {what}. Paste it here or on another dashboard.": "Kopiert: {what}. Hier oder in einem anderen Dashboard einfügen.",
+  "Cut: {what}. Paste it where it belongs.": "Ausgeschnitten: {what}. Dort einfügen, wo es hingehört.",
+  "Look copied: {what}.": "Aussehen kopiert: {what}.",
 };

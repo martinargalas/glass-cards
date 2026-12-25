@@ -3899,4 +3899,7 @@ export const es: Dict = {
   "Cards picked: {n}": "Tarjetas elegidas: {n}",
   "To paste, pick a card or an area – on another dashboard too.": "Para pegar, elige una tarjeta o un área, también en otro panel.",
   "Empty the clipboard": "Vaciar el portapapeles",
+  "Copied: {what}. Paste it here or on another dashboard.": "Copiado: {what}. Pégalo aquí o en otro panel.",
+  "Cut: {what}. Paste it where it belongs.": "Cortado: {what}. Pégalo donde corresponda.",
+  "Look copied: {what}.": "Aspecto copiado: {what}.",
 };

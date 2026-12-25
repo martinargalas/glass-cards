@@ -43,7 +43,7 @@ export function setLookClip(next: LookClip | undefined) {
   } catch {
     /* private mode: this page only */
   }
-  window.dispatchEvent(new Event("glass-look-clipboard"));
+  window.dispatchEvent(new CustomEvent("glass-look-clipboard", { detail: next && { look: next.title } }));
 }
 // another tab or window copied a look
 window.addEventListener("storage", (e) => {

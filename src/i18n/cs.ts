@@ -3909,4 +3909,7 @@ export const cs: Dict = {
   "Cards picked: {n}": "Vybrané karty: {n}",
   "To paste, pick a card or an area – on another dashboard too.": "Pro vložení vyber kartu nebo oblast, třeba i na jiném dashboardu.",
   "Empty the clipboard": "Vyprázdnit schránku",
+  "Copied: {what}. Paste it here or on another dashboard.": "Zkopírováno: {what}. Vlož to tady nebo na jiném dashboardu.",
+  "Cut: {what}. Paste it where it belongs.": "Vyjmuto: {what}. Vlož to, kam patří.",
+  "Look copied: {what}.": "Vzhled zkopírován: {what}.",
 };

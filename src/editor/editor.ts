@@ -1195,7 +1195,8 @@ export function bubbleNotice() {
 export function setClip(cards?: Record<string, any>[], cut = false) {
   clip = cards?.length ? { cards: structuredClone(cards), cut, time: Date.now() } : undefined;
   storeClip();
-  window.dispatchEvent(new Event("glass-clipboard"));
+  // copied: the Studio says so for a moment
+  window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: clip && { copied: clipTitle(clip), cut } }));
 }
 
 /** The card being dragged: rows of the same editor (any of its lists) take it. */
