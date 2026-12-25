@@ -783,8 +783,25 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   /** The room a floating glass-dock at the bottom will take before it is measured: 52 + 2 × 7 px and 6 px off the edge. */
   private _bottomReserve(c: DashboardConfig): number | undefined {
     if (typeof c.dock_space === "number") return undefined;
-    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side !== "inline" && x.side !== "left" && x.side !== "right" && x.side !== "top");
+    // each dock where it floats on this device (its `responsive` place: a side dock may sit at a phone's bottom)
+    const has = (c.overlay ?? []).some((x: any) => {
+      const m = x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null;
+      return !!m && !m.inline && !["inline", "left", "right", "top"].includes(m.side);
+    });
     return has ? 52 + 2 * 7 + 6 : undefined;
+  }
+
+  /**
+   * A phone's page scrolls under its bottom dock: the room that lets its last card end above it.
+   * A bottom padding made larger by hand for the dock counts towards it (16 px is the default).
+   */
+  private _phoneDockRoom(c: DashboardConfig): number {
+    const room = this._preview ? undefined : this._bottomReserve(c);
+    if (room === undefined) return this._dock();
+    const pad = String(c.padding ?? "").trim().split(/\s+/);
+    const bottom = pad[2] ?? pad[0];
+    const own = /^[\d.]+px$/.test(bottom) ? parseFloat(bottom) : 16;
+    return Math.max(this._dock(), room - Math.max(0, own - 16));
   }
 
   /** Room kept at the top for a floating dock there (measured; before that its default size). */
@@ -831,9 +848,38 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._fitPopups();
   }
 
+  /** How far the cards of a layout as tall as the screen run past its end (tablet / desktop; 0: they fit). */
+  private _spill = 0;
+
+  /**
+   * More cards than fit the screen: they run past the layout, which ends at the dock, and the page
+   * scrolls. Measured on the layout itself (offsets: no entrance animation, no preview zoom); the
+   * room it adds is out of the layout's flow, so it changes nothing it measures.
+   */
+  private _measureSpill() {
+    const c = this._eff ?? this._config;
+    const dash = this.shadowRoot?.querySelector<HTMLElement>(".dash");
+    let end = 0;
+    if (dash && this._mode !== "mobile" && c?.fill_height !== false)
+      for (const a of dash.querySelectorAll<HTMLElement>(":scope > section.area"))
+        for (const card of a.children as HTMLCollectionOf<HTMLElement>) {
+          // a panel keeps its own height and its cards run out of it – past its `contain: layout` the page
+          // would not even scroll to them
+          const inner = card.localName === "glass-panel" ? (card.shadowRoot?.querySelector<HTMLElement>(".panel")?.scrollHeight ?? 0) : 0;
+          end = Math.max(end, (card.offsetParent === a ? a.offsetTop : 0) + card.offsetTop + Math.max(card.offsetHeight, inner));
+        }
+    const over = dash && end ? end - dash.offsetHeight : 0;
+    // a pixel of rounding is not a card out of sight
+    const spill = over > 1 ? over : 0;
+    if (spill === this._spill) return;
+    this._spill = spill;
+    this.requestUpdate();
+  }
+
   /** Tablet/desktop: end the layout at the dock's top edge, so it sits centred between screen top and dock. */
   private _measureDock() {
     if (this._pushed) return;
+    this._measureSpill();
     const c = this._eff ?? this._config;
     let top: number | undefined;
     // preview: the dock drawn on the device's bottom edge, measured in the device's own px
@@ -1230,6 +1276,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const dockR = this._dockRight || this._sideReserve(c, "right");
     // a dock floating at the top (a phone's rooms): the cards begin below it
     const dockT = this._topReserve(c);
+    // cards running past a layout as tall as the screen: the last one scrolls up above the dock
+    const spills = !mobile && this._spill > 0;
     // looks without a sidebar material (liquid, frosted): the side column still gets
     // the sidebar's colours – white text, accent icons, monochrome weather
     const look = lookOf(c.look);
@@ -1241,11 +1289,12 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       `--gap:${c.gap ?? 22}px`,
       `--pad:${c.padding ?? (mobile ? "12px 14px 16px" : docked ? "30px 24px 14px" : "14px 24px 24px")}`,
       `--offset:${c.offset ?? "var(--auto-offset, var(--header-height, 56px))"}`,
-      `--dock:${docked ? dockTop : this._dock()}px`,
+      `--dock:${docked ? dockTop : mobile ? this._phoneDockRoom(c) : this._dock()}px`,
       c.max_width ? `--max:${c.max_width}` : "",
       !mobile && dockL ? `--dock-left:${dockL}px` : "",
       !mobile && dockR ? `--dock-right:${dockR}px` : "",
       dockT ? `--dock-t:${dockT}px` : "",
+      spills ? `--spill:${this._spill}px` : "",
     ].join(";");
     const g = this._grid;
     const tracks = [
@@ -1260,7 +1309,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const pv = this._preview
       ? `;width:${pvW}px;height:${this._mode === "mobile" || c.fill_height === false ? "auto" : `calc(${pvH}px - var(--dock, 0px))`};--offset:0px;--glass-vw:${pvW / 100}px;--glass-vh:${pvH / 100}px`
       : "";
-    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${dockT ? "dock-t" : ""} ${!mobile && dockL ? "dock-l" : ""} ${!mobile && dockR ? "dock-r" : ""} ${c.fill_height === false || this._preview ? "" : "fill"} ${this._preview && c.fill_height === false ? "grows" : ""}" style="${vars};${tracks}${pv}">
+    const dash = html`<div class="dash ${mobile ? "mobile" : ""} ${dockT ? "dock-t" : ""} ${!mobile && dockL ? "dock-l" : ""} ${!mobile && dockR ? "dock-r" : ""} ${spills ? "spills" : ""} ${c.fill_height === false || this._preview ? "" : "fill"} ${this._preview && c.fill_height === false ? "grows" : ""}" style="${vars};${tracks}${pv}">
       ${areaOrder(g.template).map((a) =>
         this._areas[a]?.length
           ? html`<section class="area ${a === "header" ? "header" : ""} ${side.includes(a) ? `side ${frosted ? "frosted" : ""}` : ""}" style="grid-area:${a}">${this._areas[a]}</section>`
@@ -1349,6 +1398,16 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       }
       .dash.fill {
         height: calc(100dvh - var(--offset) - var(--dock, 0px));
+      }
+      /* its cards run past the screen: the page scrolls on until the last one is above the dock */
+      .dash.spills::after {
+        content: "";
+        position: absolute;
+        top: calc(100% + var(--spill));
+        left: 0;
+        width: 1px;
+        height: calc(var(--dock, 0px) + 16px);
+        pointer-events: none;
       }
       /* a glass pop-up over the dashboard's box (fit: dashboard): nothing of the page below it */
       .dash:has(~ .overlay > glass-sheet[fit]) {
