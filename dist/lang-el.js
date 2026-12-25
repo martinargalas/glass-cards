@@ -3889,7 +3889,25 @@ const e = {
   "Sidebars that make room": "Πλαϊνά πάνελ που κάνουν χώρο",
   "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Όλος ο πίνακας μπορεί να μικρύνει δίπλα σε ένα ανοιχτό πλαϊνό πάνελ, ώστε να χρησιμοποιείτε και τα δύο.",
   "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "Το dock και τα αναδυόμενα χωρίς Bubble Card, και οι αλλαγές που έγιναν αλλού διατηρούνται όταν αποθηκεύετε.",
-  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Δωμάτια στο κινητό – η επίδειξη ανά δωμάτιο στημένη για κινητό: τα δωμάτια επάνω, τα αναδυόμενα κάτω, τα πλαϊνά πάνελ σε όλη την οθόνη"
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Δωμάτια στο κινητό – η επίδειξη ανά δωμάτιο στημένη για κινητό: τα δωμάτια επάνω, τα αναδυόμενα κάτω, τα πλαϊνά πάνελ σε όλη την οθόνη",
+  "Click a card to add it, or tick several and add them together.": "Κάντε κλικ σε μια κάρτα για να προστεθεί, ή επιλέξτε πολλές και προσθέστε τις μαζί.",
+  "Comes with the card it is in": "Έρχεται με την κάρτα στην οποία βρίσκεται",
+  "Add selected cards ({n})": "Προσθήκη επιλεγμένων καρτών ({n})",
+  "Clear selection": "Καθαρισμός επιλογής",
+  "This dashboard has no pop-up for {list} – add the pop-up too, or change what a tap does.": "Αυτός ο πίνακας δεν έχει pop-up για {list} – προσθέστε και το pop-up ή αλλάξτε τι κάνει το πάτημα.",
+  Select: "Επιλογή",
+  "Cards that showed only for one room there show always here: {n}.": "Κάρτες που εκεί εμφανίζονταν μόνο για ένα δωμάτιο και εδώ φαίνονται πάντα: {n}.",
+  "Cards inside that show only for a room picked in a dock or tabs: {n}. Copy that dock or tabs too, or they stay hidden.": "Κάρτες μέσα που εμφανίζονται μόνο για δωμάτιο επιλεγμένο σε dock ή καρτέλες: {n}. Αντιγράψτε και αυτό το dock ή τις καρτέλες, αλλιώς μένουν κρυφές.",
+  "Rename…": "Μετονομασία…",
+  "Name in the Studio": "Όνομα στο Studio",
+  "A name for the Studio only, to find the card when copying. The dashboard doesn't show it; leave it empty for none.": "Όνομα μόνο για το Studio, για να βρίσκετε την κάρτα στην αντιγραφή. Το dashboard δεν το δείχνει· αφήστε το κενό για κανένα.",
+  "Pick several cards (also ⌘ / Ctrl or Shift + click)": "Επιλογή πολλών καρτών (και ⌘ / Ctrl ή Shift + κλικ)",
+  "Cards picked: {n}": "Επιλεγμένες κάρτες: {n}",
+  "To paste, pick a card or an area – on another dashboard too.": "Για επικόλληση, επιλέξτε κάρτα ή περιοχή – και σε άλλο dashboard.",
+  "Empty the clipboard": "Άδειασμα προχείρου",
+  "Copied: {what}. Paste it here or on another dashboard.": "Αντιγράφηκε: {what}. Επικολλήστε το εδώ ή σε άλλο dashboard.",
+  "Cut: {what}. Paste it where it belongs.": "Αποκόπηκε: {what}. Επικολλήστε το εκεί που ανήκει.",
+  "Look copied: {what}.": "Η εμφάνιση αντιγράφηκε: {what}."
 };
 export {
   e as el

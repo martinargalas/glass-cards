@@ -3889,7 +3889,25 @@ const e = {
   "Sidebars that make room": "Seitenleisten, die Platz machen",
   "The whole dashboard can shrink beside an open sidebar, so you can use both.": "Das ganze Dashboard kann neben einer offenen Seitenleiste schrumpfen, so nutzt du beides.",
   "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.": "Dock und Pop-ups ohne Bubble Card, und anderswo gemachte Änderungen bleiben beim Speichern erhalten.",
-  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Räume auf dem Handy – die Räume-Demo fürs Handy: die Räume oben, die Pop-ups unten, Seitenleisten über den ganzen Bildschirm"
+  "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen": "Räume auf dem Handy – die Räume-Demo fürs Handy: die Räume oben, die Pop-ups unten, Seitenleisten über den ganzen Bildschirm",
+  "Click a card to add it, or tick several and add them together.": "Klicke auf eine Karte, um sie hinzuzufügen, oder hake mehrere an und füge sie zusammen hinzu.",
+  "Comes with the card it is in": "Kommt mit der Karte, in der sie ist",
+  "Add selected cards ({n})": "Ausgewählte Karten hinzufügen ({n})",
+  "Clear selection": "Auswahl aufheben",
+  "This dashboard has no pop-up for {list} – add the pop-up too, or change what a tap does.": "Dieses Dashboard hat kein Pop-up für {list} – füge auch das Pop-up hinzu oder ändere, was ein Tippen macht.",
+  Select: "Auswählen",
+  "Cards that showed only for one room there show always here: {n}.": "Karten, die dort nur für einen Raum erschienen, sind hier immer zu sehen: {n}.",
+  "Cards inside that show only for a room picked in a dock or tabs: {n}. Copy that dock or tabs too, or they stay hidden.": "Karten darin, die nur für einen im Dock oder in Tabs gewählten Raum erscheinen: {n}. Kopiere auch dieses Dock oder diese Tabs, sonst bleiben sie verborgen.",
+  "Rename…": "Umbenennen…",
+  "Name in the Studio": "Name im Studio",
+  "A name for the Studio only, to find the card when copying. The dashboard doesn't show it; leave it empty for none.": "Ein Name nur für das Studio, um die Karte beim Kopieren zu finden. Das Dashboard zeigt ihn nicht; leer lassen für keinen.",
+  "Pick several cards (also ⌘ / Ctrl or Shift + click)": "Mehrere Karten auswählen (auch ⌘ / Strg oder Umschalt + Klick)",
+  "Cards picked: {n}": "Ausgewählte Karten: {n}",
+  "To paste, pick a card or an area – on another dashboard too.": "Zum Einfügen eine Karte oder einen Bereich auswählen – auch in einem anderen Dashboard.",
+  "Empty the clipboard": "Zwischenablage leeren",
+  "Copied: {what}. Paste it here or on another dashboard.": "Kopiert: {what}. Hier oder in einem anderen Dashboard einfügen.",
+  "Cut: {what}. Paste it where it belongs.": "Ausgeschnitten: {what}. Dort einfügen, wo es hingehört.",
+  "Look copied: {what}.": "Aussehen kopiert: {what}."
 };
 export {
   e as de
