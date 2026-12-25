@@ -142,7 +142,9 @@ const STOPS: [number, [number, number, number]][] = [
   [35, [255, 95, 87]],
 ];
 
-function tempColor(t: number): string {
+/** The stops are in °C; a forecast in °F is converted first. */
+function tempColor(value: number, unit = "°C"): string {
+  const t = unit === "°F" ? ((value - 32) * 5) / 9 : value;
   if (t <= STOPS[0][0]) return `rgb(${STOPS[0][1].join(",")})`;
   for (let i = 1; i < STOPS.length; i++) {
     const [t1, c1] = STOPS[i];
@@ -557,6 +559,7 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
       </div>`;
     const showPrecip = c.show_precipitation ?? false;
     const unit = (hass.states[c.weather]?.attributes.temperature_unit as string | undefined) ?? "°C";
+    const rainUnit = (hass.states[c.weather]?.attributes.precipitation_unit as string | undefined) ?? "mm";
     return html`<div class="forecast ${showPrecip ? "with-precip" : ""}">
       ${rows.map((r) => {
         const when = new Date(r.datetime);
@@ -576,17 +579,17 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
                   class="range"
                   style="left:${pos(lo)}%;width:${Math.max(4, pos(r.temperature) - pos(lo))}%;background:${one
                     ? "var(--glass-bar-mono, currentColor)"
-                    : `linear-gradient(90deg,${tempColor(lo)},${tempColor(r.temperature)})`}"
+                    : `linear-gradient(90deg,${tempColor(lo, unit)},${tempColor(r.temperature, unit)})`}"
                 ></i>`
               : html`<i
                   class="dot"
-                  style="left:calc(10px + (100% - 20px) * ${pos(r.temperature) / 100});background:${one ? "var(--glass-bar-mono, currentColor)" : tempColor(r.temperature)}"
+                  style="left:calc(10px + (100% - 20px) * ${pos(r.temperature) / 100});background:${one ? "var(--glass-bar-mono, currentColor)" : tempColor(r.temperature, unit)}"
                 ></i>`}
           </span>
           <span class="t hi">${Math.round(r.temperature)}${unit}</span>
           ${showPrecip
             ? html`<span class="precip ${wet ? "" : "dry"}"
-                >${wet ? (precip !== undefined && precip > 0 ? `${precip}%` : `${r.precipitation} mm`) : ""}</span
+                >${wet ? (precip !== undefined && precip > 0 ? `${precip}%` : `${r.precipitation} ${rainUnit}`) : ""}</span
               >`
             : nothing}
         </div>`;

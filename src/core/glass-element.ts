@@ -71,7 +71,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   private _configNight?: boolean;
 
   protected _hass?: HomeAssistant;
-  private _watched: string[] = [];
+  protected _watched: string[] = [];
   private _seen = new Map<string, HassEntity | undefined>();
   private _lang?: string;
   private _dark?: boolean;

@@ -188,10 +188,10 @@ interface TileConfig extends BaseCardConfig {
 
 /** States that count as off (the tile without its colour). */
 /** A lock counts as on while it is not locked (unlocked, open, jammed): what wants an eye. */
-const OFF = new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home", "locked"]);
+const OFF = new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home", "locked", "disarmed"]);
 
 /** Kinds that only report: no switch, a tap opens the dialog. */
-const READ_ONLY = new Set(["binary_sensor", "sensor", "number", "input_number"]);
+const READ_ONLY = new Set(["binary_sensor", "sensor", "number", "input_number", "alarm_control_panel"]);
 
 /** The device's colour when on, by its kind. */
 const COLOR: Record<string, string> = {
@@ -625,6 +625,12 @@ class GlassTile extends GlassElement<TileConfig> {
   }
 
   /** on: a device switched on; a machine as it says (a dishwasher while a program is on its way, a coffee machine while awake) */
+  /** Where the switch stands: as the tile is lit – but a vacuum on its way home is switched off already (a tap starts it again). */
+  private _switched(st?: HassEntity): boolean {
+    if (this._opt) return this._opt.on;
+    return domainOf(this._config.entity ?? "") === "vacuum" ? st?.state === "cleaning" : this._isOn(st);
+  }
+
   private _isOn(st?: HassEntity): boolean {
     const mv = this._mv();
     return mv ? mv.on : isOn(st);
@@ -698,8 +704,10 @@ class GlassTile extends GlassElement<TileConfig> {
     if (!id) return;
     haptic("light");
     const st = this._st;
-    const on = this._opt ? this._opt.on : this._isOn(st);
+    const on = this._switched(st);
     const d = domainOf(id);
+    // an alarm has no on / off, it may want a code: Home Assistant's dialog arms and disarms it
+    if (d === "alarm_control_panel") return void runAction(this, this._hass, { entity: id, tap_action: { action: "more-info" } }, "tap");
     // shown switched at once (the switch, the colour, the glass over it) – Home Assistant's
     // answer comes a moment later and takes over; none within 4 s: back to what it says
     if (st && d !== "cover" && d !== "lock" && d !== "script" && d !== "scene" && d !== "button") {
@@ -711,6 +719,8 @@ class GlassTile extends GlassElement<TileConfig> {
     if (d === "cover") this._hass?.callService("cover", on ? "close_cover" : "open_cover", { entity_id: id });
     else if (d === "lock") this._hass?.callService("lock", on ? "lock" : "unlock", { entity_id: id });
     else if (d === "script" || d === "scene" || d === "button") runAction(this, this._hass, { entity: id, tap_action: { action: "toggle" } }, "tap");
+    // Home Assistant's turn_on / turn_off don't know vacuums
+    else if (d === "vacuum") this._hass?.callService("vacuum", on ? "return_to_base" : "start", { entity_id: id });
     else if (playsOnly(st)) this._hass?.callService("media_player", on ? "media_pause" : "media_play", { entity_id: id });
     else this._hass?.callService("homeassistant", on ? "turn_off" : "turn_on", { entity_id: id });
   }
@@ -1019,6 +1029,8 @@ class GlassTile extends GlassElement<TileConfig> {
         if (this._hasPanel()) return this._roundBtn("mdi:tune-variant", tr("Settings"), () => this._openPanel(), split, true);
         return this._jobBtn("dialog", split, st);
       case "power":
+        // an alarm isn't switched: its dialog
+        if (domainOf(c.entity) === "alarm_control_panel") return this._jobBtn("dialog", split, st);
         return this._roundBtn(playsOnly(st) ? (on ? "mdi:pause" : "mdi:play") : "mdi:power", playsOnly(st) ? (on ? tr("Pause") : tr("Play")) : tr("Power"), () => this._toggle(), split);
       case "play_pause": {
         if (domainOf(c.entity) !== "media_player") return this._jobBtn("power", split, st);
@@ -1532,7 +1544,7 @@ class GlassTile extends GlassElement<TileConfig> {
     const toggle =
       c.show_toggle === false || READ_ONLY.has(domainOf(c.entity))
         ? nothing
-        : glassSwitch({ on, mat: togM, label: name, disabled: off, clear: true, extra: "toggle", onClick: (e) => this._toggle(e), onSettled: () => this._glass.refresh() });
+        : glassSwitch({ on: this._switched(st), mat: togM, label: name, disabled: off, clear: true, extra: "toggle", onClick: (e) => this._toggle(e), onSettled: () => this._glass.refresh() });
     const icon = c.icon
       ? html`<ha-icon .icon=${c.icon}></ha-icon>`
       : st

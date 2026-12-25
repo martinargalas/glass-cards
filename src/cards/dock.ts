@@ -10,7 +10,7 @@ import { LiquidController } from "../core/liquid";
 import { lightnessBehind, registerJob, wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
-import { getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
+import { dropGone, getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, reducedMotion } from "../core/motion";
 import { dockClaimed, dockLoan, onDockLoan, pickNext, type DockLoan } from "../core/dock-lend";
@@ -164,8 +164,11 @@ class GlassDock extends GlassElement<DockConfig> {
     if (!Array.isArray(c.items) || !c.items.length) throw new Error("`items` must list at least one button");
     // `side: inline` is the editor's way of saying `inline: true`
     if (c.side === "inline") c = { ...c, side: undefined, inline: true };
-    const first = c.group ? c.items?.find((it) => it.id)?.id : undefined;
-    if (c.group && first) setDefault(c.group, first);
+    const ids = c.group ? c.items!.flatMap((it) => (it.id ? [it.id] : [])) : [];
+    if (c.group && ids.length) {
+      setDefault(c.group, ids[0]);
+      dropGone(c.group, ids);
+    }
     this._picked = c.group ? getSelected(c.group) : undefined;
     return c;
   }
@@ -761,6 +764,8 @@ class GlassDock extends GlassElement<DockConfig> {
     if (this.hasUpdated) this.requestUpdate();
     // a pop-up with a notifications card came (or changed): its button's badge, its entities watched
     this._offBadges = onBadgeSources(() => this._rawConfig && this.setConfig(this._rawConfig));
+    // it came between the dock's config and now: the listener missed it, its entities would go unwatched
+    if (this._config && [...this.watchedEntities(this._config)].some((e) => !this._watched.includes(e))) this.setConfig(this._rawConfig!);
     window.addEventListener("location-changed", this._onNav);
     window.addEventListener("popstate", this._onNav);
     window.addEventListener("hashchange", this._onNav);
@@ -899,7 +904,7 @@ class GlassDock extends GlassElement<DockConfig> {
     if (g && it.id && !it.tap_action) {
       // the room picked, tapped again: its next page (a paged panel's)
       if (this._picked === it.id && this._pagesOf === it.id && pages(pageScope(this)).count > 1) return nextPage(pageScope(this));
-      setSelected(g, it.id);
+      setSelected(g, it.id, this._config.items!.flatMap((i) => (i.id ? [i.id] : [])));
       return;
     }
     const tap_action = it.tap_action ?? { action: "navigate", navigation_path: it.home ? location.pathname : it.link };

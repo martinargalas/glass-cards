@@ -789,6 +789,16 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     return c.entity;
   }
 
+  /** A thermostat's sensor in the unit of its set point (Home Assistant's): a sensor in °C in a home in °F is converted. */
+  private _home(id: string, v: number): number {
+    if (!this._isClimate) return v;
+    const from = this._hass?.states[id]?.attributes.unit_of_measurement;
+    const to = this._hass?.config?.unit_system?.temperature;
+    if (from === "°C" && to === "°F") return v * 1.8 + 32;
+    if (from === "°F" && to === "°C") return (v - 32) / 1.8;
+    return v;
+  }
+
   private _ids(): string[] {
     const c = this._config;
     const line = this._lineEntity;
@@ -815,6 +825,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     ])
       .then(([res, ...more]) => {
         attrs.forEach((k, i) => (res[k] = more[i]));
+        for (const id of Object.keys(res)) res[id] = res[id].map((p) => ({ ...p, v: this._home(id, p.v) }));
         this._series = res;
         this._fetchedAt = Date.now();
         this.requestUpdate();
@@ -829,7 +840,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       const st = hass.states[eid];
       const s = this._series[id];
       if (!st || !s) continue;
-      const v = attr ? Number(st.attributes[attr]) : stateValue(st.state);
+      const v = attr ? Number(st.attributes[attr]) : this._home(id, stateValue(st.state));
       const t = Date.parse(st.last_updated);
       if (!Number.isNaN(v) && (!s.length || s[s.length - 1].t < t)) s.push({ t, v });
     }
@@ -1548,7 +1559,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const hass = this._hass!;
     const a = hass.states[c.entity]?.attributes ?? {};
     const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
-    const now = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : Number(a.current_temperature);
+    const now = c.temperature_entity ? this._home(c.temperature_entity, parseFloat(tempSt?.state ?? "")) : Number(a.current_temperature);
     return Number.isFinite(now) ? new Intl.NumberFormat(language(hass), { minimumFractionDigits: c.number_decimals === "fixed" ? 1 : 0, maximumFractionDigits: 1 }).format(now) : "–";
   }
 
@@ -1859,7 +1870,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const target = spun ?? this._dialDrag ?? this._pending ?? (a.temperature !== undefined && a.temperature !== null ? Number(a.temperature) : undefined);
     const shown = target === undefined ? undefined : this._sweep !== undefined ? min + (target - min) * this._sweep : target;
     const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
-    const now = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : Number(a.current_temperature);
+    const now = c.temperature_entity ? this._home(c.temperature_entity, parseFloat(tempSt?.state ?? "")) : Number(a.current_temperature);
     const dec = step < 1 ? 1 : 0;
     const fmt = (v: number, d = dec) => new Intl.NumberFormat(lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
     // the set point large: whole degrees without ".0" (21), a half as 21.5
@@ -2101,8 +2112,11 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const climate = this._isClimate;
     const tempSt = c.temperature_entity ? hass.states[c.temperature_entity] : undefined;
     // a configured room sensor is the only source: missing / unavailable → no value at all
-    const value = c.temperature_entity ? parseFloat(tempSt?.state ?? "") : climate ? Number(st?.attributes.current_temperature) : parseFloat(st?.state ?? "");
-    const unit = (tempSt ?? (!climate ? st : undefined))?.attributes.unit_of_measurement ?? hass.config?.unit_system?.temperature ?? "°C";
+    const value = c.temperature_entity ? this._home(c.temperature_entity, parseFloat(tempSt?.state ?? "")) : climate ? Number(st?.attributes.current_temperature) : parseFloat(st?.state ?? "");
+    const homeUnit = hass.config?.unit_system?.temperature ?? "°C";
+    const ownUnit = (tempSt ?? (!climate ? st : undefined))?.attributes.unit_of_measurement;
+    // a thermostat's room sensor is shown in Home Assistant's unit (_home), as its set point
+    const unit = climate && (ownUnit === "°C" || ownUnit === "°F") ? homeUnit : (ownUnit ?? homeUnit);
     // climate: lit while on, glowing while it heats; others: lit and glowing by `active`
     const heating = c.active !== undefined ? evalCondition(c.active, hass, c.entity) : climate && st?.attributes.hvac_action === "heating";
     const active = climate && c.active === undefined ? !!st && !["off", "unavailable", "unknown"].includes(st.state) : heating;

@@ -4,7 +4,7 @@ import { control, selectable } from "../core/styles";
 import type { BaseCardConfig } from "../core/types";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
-import { getOptions, getSelected, onOptions, onSelected, setDefault, setSelected, type SelectOption } from "../core/select";
+import { dropGone, getOptions, getSelected, onOptions, onSelected, setDefault, setSelected, type SelectOption } from "../core/select";
 import { haptic } from "../core/actions";
 import { materials, matTint, type Material } from "../core/materials";
 import { chipRow, chipStyles, revealPicked } from "../core/chips";
@@ -88,6 +88,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
     // until one is picked: its default, else its first tab – cards shown for a tab (visibility: select) show for it
     const first = c.default ?? c.tabs?.[0]?.id;
     if (first) setDefault(c.group, first);
+    if (c.tabs?.length) dropGone(c.group, c.tabs.map((t) => t.id));
     this._cur = getSelected(c.group);
     this._unsub = onSelected(c.group, (id) => (this._cur = id));
     this._offered = getOptions(c.group);
@@ -194,7 +195,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
                   role="option"
                   aria-selected=${t.id === v ? "true" : "false"}
                   class=${t.id === v ? "cur" : ""}
-                  @click=${() => (haptic("selection"), setSelected(c.group, t.id), this._toggle(false))}
+                  @click=${() => (haptic("selection"), setSelected(c.group, t.id, c.tabs?.map((o) => o.id)), this._toggle(false))}
                 >
                   <span>${t.name ?? t.id}</span>${t.id === v ? html`<ha-icon icon="mdi:check"></ha-icon>` : nothing}
                 </button>`,
@@ -204,7 +205,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
     }
     if (c.style === "chips") {
       const chip = has(c.tab_color) || c.tab_glass ? part(c.tab_glass, c.tab_color, "dark") : { cls: "control glass", style: "" };
-      return chipRow(tabs, v, (id) => setSelected(c.group, id), chip);
+      return chipRow(tabs, v, (id) => setSelected(c.group, id, c.tabs?.map((o) => o.id)), chip);
     }
     const track = part(c.tabs_glass, c.tabs_color, "home");
     const cur = part(c.tab_glass, c.tab_color, "dark");
@@ -217,7 +218,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
           role="tab"
           aria-selected=${t.id === v ? "true" : "false"}
           aria-label=${short(t) ? (t.name ?? nothing) : nothing}
-          @click=${() => (haptic("selection"), setSelected(c.group, t.id))}
+          @click=${() => (haptic("selection"), setSelected(c.group, t.id, c.tabs?.map((o) => o.id)))}
         >
           ${t.icon ? html`<ha-icon .icon=${t.icon}></ha-icon>` : nothing}${t.name ? html`<span>${t.name}</span>` : nothing}${t.name && short(t) ? html`<span class="short">${short(t)}</span>` : nothing}
         </button>`,

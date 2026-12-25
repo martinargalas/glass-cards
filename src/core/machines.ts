@@ -225,10 +225,11 @@ function espressoMachine(m: Espresso, c: MachineConfig, panel: BaseCardConfig): 
         lm.word = name(hass, alert);
       }
       const t = Number(hass.states[m.current ?? ""]?.state ?? hass.states[m.temp]?.state);
-      const deg = Number.isFinite(t) ? `${t.toLocaleString(locale(), { maximumFractionDigits: 1 })} °C` : "";
+      const unit = String(hass.states[m.current ?? ""]?.attributes.unit_of_measurement ?? hass.states[m.temp]?.attributes.unit_of_measurement ?? "°C");
+      const deg = Number.isFinite(t) ? `${t.toLocaleString(locale(), { maximumFractionDigits: 1 })} ${unit}` : "";
       const at = lm.readyAt ? new Date(lm.readyAt).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) : "";
       const target = Number(hass.states[m.temp]?.state);
-      const ready = at ? tr("Ready at {0}").replace("{0}", at) : deg && Number.isFinite(target) ? `${deg} / ${target.toLocaleString(locale(), { maximumFractionDigits: 1 })} °C` : lm.word;
+      const ready = at ? tr("Ready at {0}").replace("{0}", at) : deg && Number.isFinite(target) ? `${deg} / ${target.toLocaleString(locale(), { maximumFractionDigits: 1 })} ${unit}` : lm.word;
       const secs = `${Math.round(lm.secs ?? 0)} s`;
       const brewing = lm.phase === "brewing";
       const heating = lm.phase === "heating";

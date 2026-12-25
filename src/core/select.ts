@@ -3,9 +3,12 @@
  * panel shows). Kept per browser tab only – nothing is stored in Home Assistant.
  */
 const EVENT = "glass-select";
-const key = (group: string) => `glass-select:${group}`;
+/** Each dashboard (the address's first part) has its own: two dashboards with a group of the same name have other rooms. */
+const key = (group: string) => `glass-select:${location.pathname.split("/")[1] ?? ""}:${group}`;
+/** The ids the picker offered when one was picked (dropGone). */
+const amongKey = (group: string) => `${key(group)}:among`;
 
-/** What each group shows until something is picked (a picker's `default` / `picked_first`). */
+/** What each group (key) shows until something is picked (a picker's `default` / `picked_first`). */
 const defaults = new Map<string, string>();
 
 function stored(group: string): string | null {
@@ -17,19 +20,41 @@ function stored(group: string): string | null {
 }
 
 export function getSelected(group: string, fallback?: string): string | undefined {
-  return stored(group) ?? fallback ?? defaults.get(group);
+  return stored(group) ?? fallback ?? defaults.get(key(group));
 }
 
 /** The group's choice until one is picked: cards that rendered before it hear it too. */
 export function setDefault(group: string, id: string) {
-  if (defaults.get(group) === id) return;
-  defaults.set(group, id);
+  if (defaults.get(key(group)) === id) return;
+  defaults.set(key(group), id);
   if (stored(group) === null) window.dispatchEvent(new CustomEvent(EVENT, { detail: { group, id } }));
 }
 
-export function setSelected(group: string, id: string) {
+/**
+ * A picker with other ids than before (a room was removed from the dashboard): a choice it no longer has is
+ * forgotten, else everything shown for the group stays empty. Only the picker it was made in, edited, forgets it –
+ * one that shares no id with that one is another picker of the group.
+ */
+export function dropGone(group: string, ids: string[]) {
+  const was = stored(group);
+  if (was === null || ids.includes(was)) return;
+  try {
+    const among: string[] = JSON.parse(sessionStorage.getItem(amongKey(group)) ?? "[]");
+    if (!among.some((id) => ids.includes(id))) return;
+    sessionStorage.removeItem(key(group));
+    sessionStorage.removeItem(amongKey(group));
+  } catch {
+    return;
+  }
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { group, id: getSelected(group) ?? ids[0] } }));
+}
+
+/** `among`: the ids the picker offers, for dropGone. */
+export function setSelected(group: string, id: string, among?: string[]) {
   try {
     sessionStorage.setItem(key(group), id);
+    if (among) sessionStorage.setItem(amongKey(group), JSON.stringify(among));
+    else sessionStorage.removeItem(amongKey(group));
   } catch {
     /* private mode: the event below still updates the cards on screen */
   }

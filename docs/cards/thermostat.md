@@ -135,7 +135,7 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | Option | Type | What it does |
 | --- | --- | --- |
 | `entity` **required** | string | Entity |
-| `temperature_entity` | string | Temperature sensor |
+| `temperature_entity` | string | The room's temperature sensor, shown instead of the thermostat's own; a sensor in °C in a home in °F (or the other way round) is converted |
 | `name` | string | Name |
 | `icon` | string | Icon |
 | `hours` | number | Graph period |
