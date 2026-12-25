@@ -92,13 +92,38 @@ On a touch screen, move it with a finger as any page.
 | | Keys |
 | --- | --- |
 | Move up / down | |
+| Rename (in the Studio only) | F2 |
 | Duplicate | ⌘D / Ctrl+D |
 | Copy, Cut, Paste after | ⌘C, ⌘X, ⌘V |
 | Paste into (a panel) | |
 | Copy card look, Paste look | |
 | Remove | Del |
 
-Copy and paste work between dashboards too – copy in one, open the other, paste.
+### Several cards, and other dashboards
+
+- **Name what you will look for.** *Rename* (or a double click in the structure) gives a card or a panel
+  a name for the Studio's lists only – the dashboard doesn't show it. It is copied with the card.
+- **Pick several**: ⌘ / Ctrl + click in the structure, Shift + click for all between two, or **Select**
+  above it (on a touch screen). Copy, cut, duplicate or remove them together; a panel takes
+  its cards along.
+- **Copy in one dashboard, paste in another** – in the same browser.
+- Or start from the other side: **+** → **From another dashboard**, tick cards and panels, add them.
+
+A copy is a card of its own: changing it doesn't change the original. Its entities stay those of the
+original. The Studio says when a pasted card opens a pop-up this dashboard doesn't have, and a card shown
+only for a room this dashboard doesn't have is shown always.
+
+### What copying leaves behind
+
+- **In Home Assistant: nothing** but the cards you save. The clipboard is not stored there, and a
+  card's Studio name goes with the card.
+- **In the browser:** copied cards stay on the clipboard for a day, so you can paste them again; the **✕** next to
+  *Paste* empties it at once. An older clipboard goes the next time an editor opens. Cut cards leave it when pasted –
+  until then they stay, as it may be the only place they are in.
+- **Cut to another dashboard:** save both. If you don't save the first one, the card stays there too.
+- **Pictures** are not copied: both cards use the same file, so don't delete it while one of them needs it.
+- **Versions kept for undo** (see [Saving safely](#saving-safely)): the last five of each dashboard;
+  those of a deleted dashboard go after a month.
 
 **Copy card look** takes the card's materials, colours, fonts and icons – no entities, no texts – and
 **Paste look** puts them on another card. See [Copying a look](appearance.md#copying-a-look).

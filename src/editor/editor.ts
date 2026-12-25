@@ -195,7 +195,28 @@ export function dockPlace(c: Record<string, any>): [string, string] {
   return ["At the bottom of the screen", "mdi:dock-bottom"];
 }
 
+const bares = new WeakMap<object, Record<string, any>>();
+/** The card without its name in Dashboard Studio: what its own editor gets (Home Assistant's refuse keys they don't know). */
+export function bareCard<T extends Record<string, any>>(c: T): T {
+  if (!c || !("studio_name" in c)) return c;
+  let out = bares.get(c);
+  if (!out) {
+    const { studio_name: _, ...rest } = c;
+    bares.set(c, (out = rest));
+  }
+  return out as T;
+}
+/** The card with a name for Dashboard Studio's lists only; an empty one leaves nothing in the config. */
+export function withStudioName<T extends Record<string, any>>(c: T, name: unknown): T {
+  const own = typeof name === "string" ? name.trim() : "";
+  return own ? { ...bareCard(c), studio_name: own } : bareCard(c);
+}
+
 export function describeCard(c: Record<string, any>): { title: string; sub: string; icon: string; badges: string[] } {
+  if (typeof c.studio_name === "string" && c.studio_name) {
+    const d = describeCard(bareCard(c));
+    return { ...d, title: c.studio_name, sub: [d.title, d.sub].filter(Boolean).join(" · ") };
+  }
   const on = Array.isArray(c.visible_on) ? (c.visible_on as string[]) : undefined;
   // desktop goes with the tablet; only a card limited to the desktop says so
   const badges = on ? on.filter((m) => m !== "desktop" || !on.includes("tablet")).map((m) => t(MODE_NAMES[m] ?? m)) : [];
@@ -947,13 +968,55 @@ const HELPERS: Record<string, string> = {
  * and kept per browser: copy or cut a card in one list, paste it in another.
  */
 const CLIP_KEY = "glass-cards-clipboard";
-let clip: { card: Record<string, any>; cut: boolean } | undefined;
-try {
-  clip = JSON.parse(localStorage.getItem(CLIP_KEY) ?? "null") ?? undefined;
-} catch {
-  clip = undefined;
+/** Copied cards don't stay in the browser for good: a day, then they go. Cut ones wait for their paste – the clipboard
+ *  may be the only place they are left in. */
+const CLIP_KEEP = 24 * 3600 * 1000;
+export interface CardClip {
+  cards: Record<string, any>[];
+  cut: boolean;
+  time: number;
 }
-export const getClip = () => clip;
+/** What the browser keeps; a clipboard from before several cards could be copied held one `card` and no time. */
+function readClip(text: string | null): CardClip | undefined {
+  try {
+    const c = JSON.parse(text ?? "null");
+    const cards = Array.isArray(c?.cards) ? c.cards : c?.card ? [c.card] : [];
+    return cards.length ? { cards, cut: !!c.cut, time: Number(c.time) || 0 } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+let clip: CardClip | undefined;
+try {
+  clip = readClip(localStorage.getItem(CLIP_KEY));
+} catch {
+  /* private mode: this page only */
+}
+export function getClip(): CardClip | undefined {
+  if (clip && !clip.cut && Date.now() - clip.time > CLIP_KEEP) {
+    clip = undefined;
+    storeClip();
+  }
+  return clip;
+}
+function storeClip() {
+  try {
+    if (clip) localStorage.setItem(CLIP_KEY, JSON.stringify(clip));
+    else localStorage.removeItem(CLIP_KEY);
+  } catch {
+    /* private mode: this page only */
+  }
+}
+getClip();
+// another tab copied, pasted what was cut, or emptied it
+window.addEventListener("storage", (e) => {
+  if (e.key !== CLIP_KEY) return;
+  clip = readClip(e.newValue);
+  window.dispatchEvent(new Event("glass-clipboard"));
+});
+
+/** What "Paste" would add: the card's name, or how many cards. */
+export const clipTitle = (c: CardClip) => (c.cards.length > 1 ? t("{n} cards", { n: c.cards.length }) : describeCard(c.cards[0]).title);
 
 const CONTAINERS = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
 
@@ -1128,14 +1191,10 @@ export function bubbleNotice() {
     </span>
   </div>`;
 }
-export function setClip(next: typeof clip) {
-  clip = next;
-  try {
-    if (next) localStorage.setItem(CLIP_KEY, JSON.stringify(next));
-    else localStorage.removeItem(CLIP_KEY);
-  } catch {
-    /* private mode: this page only */
-  }
+/** Copies (or cuts) cards; nothing: empties the clipboard, in the browser too. */
+export function setClip(cards?: Record<string, any>[], cut = false) {
+  clip = cards?.length ? { cards: structuredClone(cards), cut, time: Date.now() } : undefined;
+  storeClip();
   window.dispatchEvent(new Event("glass-clipboard"));
 }
 
@@ -1586,12 +1645,12 @@ export class GlassCardEditor extends LitElement {
                   <button @click=${() => set([...cards.slice(0, i + 1), structuredClone(card), ...cards.slice(i + 1)])}>
                     <ha-icon .icon=${"mdi:content-duplicate"}></ha-icon>${t("Duplicate")}
                   </button>
-                  <button @click=${() => setClip({ card: structuredClone(card), cut: false })}>
+                  <button @click=${() => setClip([card])}>
                     <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${t("Copy")}
                   </button>
                   <button
                     @click=${() => {
-                      setClip({ card: structuredClone(card), cut: true });
+                      setClip([card], true);
                       set(cards.filter((_, k) => k !== i));
                     }}
                   >
@@ -1648,10 +1707,10 @@ export class GlassCardEditor extends LitElement {
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
-              .value=${card}
+              .value=${bareCard(card)}
               @config-changed=${(e: CustomEvent) => {
                 e.stopPropagation();
-                if (e.detail?.config) set(cards.map((x, k) => (k === i ? e.detail.config : x)));
+                if (e.detail?.config) set(cards.map((x, k) => (k === i ? withStudioName(e.detail.config, card.studio_name) : x)));
               }}
             ></hui-card-element-editor>
           </div>`
@@ -1701,18 +1760,19 @@ export class GlassCardEditor extends LitElement {
           </div>`
         : html`<div class="list-actions">
             <button class="add" @click=${() => (this._open = { ...this._open, [`pick:${spec.name}`]: 1 })}>${t("+ Add card")}</button>
-            ${clip
+            ${getClip()
               ? html`<button
                   class="add"
-                  title=${t(clip.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
+                  title=${t(clip!.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
                   @click=${() => {
-                    const c = clip!;
-                    set([...cards, structuredClone(c.card)]);
+                    const c = getClip();
+                    if (!c) return;
+                    set([...cards, ...structuredClone(c.cards)]);
                     this._open = { ...this._open, [key]: cards.length };
                     if (c.cut) setClip(undefined);
                   }}
                 >
-                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${describeCard(clip.card).title}
+                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${clipTitle(clip!)}
                 </button>`
               : nothing}
           </div>`}

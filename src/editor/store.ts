@@ -387,6 +387,24 @@ export async function lastBackup(url: string | null): Promise<Backup | undefined
   }
 }
 
+/** Versions kept of dashboards deleted over a month ago: nothing can bring them back into Home Assistant, so they go. */
+export async function dropOldBackups(hass: WS) {
+  try {
+    // no answer is no reason to delete: only a list that really came
+    const list = await hass.callWS<any[]>({ type: "lovelace/dashboards/list" });
+    if (!Array.isArray(list)) return;
+    const have = new Set(["", "lovelace", ...list.map((d) => String(d.url_path))]);
+    const d = await db();
+    const st = d.transaction("backups", "readwrite").objectStore("backups");
+    const r = st.getAll();
+    r.onsuccess = () => {
+      for (const b of r.result as Backup[]) if (!have.has(b.url) && Date.now() - b.time > 30 * 24 * 3600 * 1000) st.delete(b.id!);
+    };
+  } catch {
+    /* next time */
+  }
+}
+
 export async function dropBackup(id: number) {
   const d = await db();
   d.transaction("backups", "readwrite").objectStore("backups").delete(id);

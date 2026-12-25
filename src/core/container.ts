@@ -27,10 +27,11 @@ export function mergeConfig<T extends Record<string, any>>(base: T, over: Record
  * Responsive config: any card may carry
  *   visible_on: [mobile, tablet]          – render only in these modes
  *   responsive: { mobile: { … } }         – overrides merged in that mode
- * Both keys are consumed here, so third-party cards never see them.
+ * Both keys are consumed here, so third-party cards never see them – nor the card's name in Dashboard Studio
+ * (`studio_name`), which is only for its lists.
  */
 export function configForMode(cfg: BaseCardConfig, mode: Mode): BaseCardConfig | null {
-  const { responsive, visible_on, ...rest } = cfg as BaseCardConfig & { responsive?: Record<string, any>; visible_on?: Mode[] };
+  const { responsive, visible_on, studio_name: _name, ...rest } = cfg as BaseCardConfig & { responsive?: Record<string, any>; visible_on?: Mode[]; studio_name?: string };
   // a computer is set up as the tablet unless it has its own settings
   const desk = mode === "desktop";
   if (Array.isArray(visible_on) && !visible_on.includes(mode) && !(desk && visible_on.includes("tablet"))) return null;

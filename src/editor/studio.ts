@@ -9,10 +9,10 @@ import { language, preview, previewSize, setPreviewMode } from "../core/settings
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
 import { ALSO_KEY } from "./offer";
-import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, dropOldBackups, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { merge, same as equal } from "./merge";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, missingFor,
-  foreignNotice, describeCard, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, withVisibility, type CardPlace } from "./editor";
+  foreignNotice, describeCard, bareCard, withStudioName, clipTitle, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, withVisibility, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
 import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
 import { tSchema } from "./i18n";
@@ -132,6 +132,14 @@ const DEVICES: { name: string; w: number; h: number }[] = [
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 },
 ];
+/** A path to a card (not to an area or the dashboard). */
+const isCard = (p: Path) => typeof p[p.length - 1] === "number";
+
+/** A card in the Studio's lists: its name there if it has one, else its own, else its kind – and what is under it. */
+function rowText(c: Cfg, d = describeCard(c)): [string, string] {
+  return c.name && !c.studio_name ? [String(c.name), popupOf(c) ? d.title : cardTypeName(c)] : [d.title, d.sub];
+}
+
 const SIZE_KEY = "glass-studio-size";
 /** HA user data: the studio's welcome was read */
 const WELCOME_KEY = "glass-studio-welcome";
@@ -199,6 +207,10 @@ export class GlassStudio extends LitElement {
     _q: { state: true },
     _impDash: { state: true },
     _impCards: { state: true },
+    _impSel: { state: true },
+    _marks: { state: true },
+    _marking: { state: true },
+    _rename: { state: true },
     _wire: { state: true },
     _srcPops: { state: true },
     _host: { state: true },
@@ -353,6 +365,9 @@ export class GlassStudio extends LitElement {
     }
     this._yaml = false;
     this._guiAvail = true;
+    this._marks = [];
+    this._marking = false;
+    this._rename = false;
     this._confirmCancel = false;
     try {
       this._wire = localStorage.getItem("glass-studio-wire") === "1";
@@ -366,6 +381,14 @@ export class GlassStudio extends LitElement {
     if (changed.has("_sel")) {
       this._yaml = false;
       this._guiAvail = true;
+      if (this._renameOf !== this._sel) this._rename = false;
+    }
+    // something else picked, or the cards changed under them: the ticked ones are over
+    if (this._marks?.length && (this._sel !== this._markSel || this._config !== this._markCfg)) {
+      const one = this._marking && isCard(this._sel);
+      this._marks = one ? [this._sel] : [];
+      this._markSel = this._sel;
+      this._markCfg = this._config;
     }
   }
 
@@ -1609,11 +1632,29 @@ export class GlassStudio extends LitElement {
           this._menu = undefined;
           return;
         }
+        if (e.key === "Escape" && (this._marks?.length > 1 || this._marking) && !typing && this.isConnected) {
+          e.preventDefault();
+          e.stopPropagation();
+          this._endMarks();
+          return;
+        }
+        // several cards picked: the same keys for all of them
+        if (!typing && this.isConnected && this._marks?.length > 1) {
+          const mod = e.metaKey || e.ctrlKey;
+          const key = e.key.toLowerCase();
+          const act = this._markActions().find((a) => (mod ? a.k === key : a.danger && (e.key === "Delete" || e.key === "Backspace")));
+          if (act) {
+            e.preventDefault();
+            e.stopPropagation();
+            act.run();
+            return;
+          }
+        }
         // the picked card: Del removes, ⌘D duplicates, ⌘C / ⌘X / ⌘V copy, cut and paste after it
         if (!typing && this.isConnected && this._sel.length && typeof this._sel[this._sel.length - 1] === "number") {
           const mod = e.metaKey || e.ctrlKey;
           const key = e.key.toLowerCase();
-          const label = e.key === "Delete" || e.key === "Backspace" ? "Remove" : mod && key === "d" ? "Duplicate" : mod && key === "c" ? "Copy" : mod && key === "x" ? "Cut" : mod && key === "v" ? "Paste after" : "";
+          const label = e.key === "Delete" || e.key === "Backspace" ? "Remove" : mod && key === "d" ? "Duplicate" : mod && key === "c" ? "Copy" : mod && key === "x" ? "Cut" : mod && key === "v" ? "Paste after" : e.key === "F2" ? "Rename…" : "";
           const act = label && this._actions(this._sel).find((a) => a.label === label && !a.disabled);
           if (act) {
             e.preventDefault();
@@ -1665,6 +1706,7 @@ export class GlassStudio extends LitElement {
     if (!this._demoChecked && this.hass?.user?.is_admin && typeof (this.hass as any).callWS === "function") {
       this._demoChecked = true;
       void this._checkDemo();
+      void dropOldBackups(this.hass as any);
     }
     this._mountPreview();
     // a new pick (in the tree, the preview or the schematic): show it in the other two
@@ -1693,6 +1735,181 @@ export class GlassStudio extends LitElement {
       this._dashEditor.lovelace = this.lovelace;
       this._dashEditor.setConfig(this._main());
     }
+  }
+
+  /* ── several cards at once: ticked in the structure ─────────────────────── */
+
+  /** The cards picked together (their paths); the last one is the picked card. */
+  declare _marks: Path[];
+  /** The structure's "Select": a click ticks a card instead of picking it. */
+  declare _marking: boolean;
+  private _markSel?: Path;
+  private _markCfg?: Cfg;
+
+  private _setMarks(marks: Path[]) {
+    this._marks = marks;
+    this._sel = marks[marks.length - 1] ?? [];
+    this._markSel = this._sel;
+    this._markCfg = this._config;
+  }
+
+  private _startMarks() {
+    this._marking = true;
+    this._setMarks(isCard(this._sel) && !this._sbCardOf(this._sel) ? [this._sel] : []);
+  }
+
+  private _endMarks() {
+    this._marking = false;
+    this._marks = [];
+  }
+
+  /** What is ticked so far – with nothing ticked, the picked card counts. */
+  private _marked(): Path[] {
+    if (this._marks?.length) return this._marks;
+    return !this._marking && isCard(this._sel) && !this._sbCardOf(this._sel) ? [this._sel] : [];
+  }
+
+  private _mark(path: Path) {
+    const now = this._marked();
+    this._setMarks(now.some((p) => same(p, path)) ? now.filter((p) => !same(p, path)) : [...now, path]);
+  }
+
+  /** Shift + click: every card between the picked one and this one, as the structure shows them. */
+  private _markTo(path: Path) {
+    const now = this._marked();
+    const rows = [...this.renderRoot.querySelectorAll<HTMLElement>(".tree .node[data-path]")].map((r) => JSON.parse(r.dataset.path!) as Path);
+    const from = rows.findIndex((p) => now.length && same(p, now[now.length - 1]));
+    const to = rows.findIndex((p) => same(p, path));
+    if (from < 0 || to < 0) return this._mark(path);
+    const span = rows.slice(Math.min(from, to), Math.max(from, to) + 1).filter((p) => isCard(p) && !same(p, path) && !now.some((m) => same(m, p)));
+    this._setMarks([...now.filter((p) => !same(p, path)), ...span, path]);
+  }
+
+  /** The ticked cards in the dashboard's order; one inside another ticked card comes with it. */
+  private _markPaths(): Path[] {
+    const areas = this._areas().map((a) => a.path);
+    const area = (p: Path) => {
+      const i = areas.findIndex((a) => within(p, a));
+      return i < 0 ? areas.length : i;
+    };
+    const order = (a: Path, b: Path) => {
+      const d = area(a) - area(b);
+      if (d) return d;
+      for (let i = 0; i < Math.min(a.length, b.length); i++) {
+        if (a[i] === b[i]) continue;
+        return typeof a[i] === "number" && typeof b[i] === "number" ? (a[i] as number) - (b[i] as number) : String(a[i]).localeCompare(String(b[i]));
+      }
+      return a.length - b.length;
+    };
+    const all = this._marks ?? [];
+    return all.filter((p) => get(this._config, p) && !all.some((q) => !same(p, q) && within(p, q))).sort(order);
+  }
+
+  /** What the ticked cards can do together – each one step for Undo. */
+  private _markActions(): { icon: string; label: string; key: string; k?: string; run: () => void; danger?: boolean }[] {
+    const paths = this._markPaths();
+    const cards = () => paths.map((p) => get(this._config, p) as Cfg);
+    // from the last one back: the places of the others stay true
+    const each = (run: (list: Cfg[], i: number) => void) => {
+      const root = this._draft(...paths.map((p) => p.slice(0, -1)));
+      for (const p of [...paths].reverse()) run(get(root, p.slice(0, -1)) as Cfg[], p[p.length - 1] as number);
+      this._set(root);
+    };
+    const remove = () => {
+      each((list, i) => list.splice(i, 1));
+      this._endMarks();
+      this._sel = paths[0].slice(0, -1);
+    };
+    return [
+      { icon: "mdi:content-copy", label: "Copy", key: "⌘C", k: "c", run: () => setClip(cards()) },
+      {
+        icon: "mdi:content-cut",
+        label: "Cut",
+        key: "⌘X",
+        k: "x",
+        run: () => {
+          setClip(cards(), true);
+          remove();
+        },
+      },
+      {
+        icon: "mdi:content-duplicate",
+        label: "Duplicate",
+        key: "⌘D",
+        k: "d",
+        run: () => {
+          each((list, i) => list.splice(i + 1, 0, structuredClone(list[i])));
+          this._endMarks();
+          this._sel = paths[0];
+        },
+      },
+      { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: remove, danger: true },
+    ];
+  }
+
+  /** The settings' place while several cards are picked: which ones, and what to do with them. */
+  private _marksPane() {
+    const paths = this._markPaths();
+    return html`<div class="pane-title"><span class="pt-name">${t("Cards picked: {n}", { n: paths.length })}</span></div>
+      <div class="marks">
+        ${paths.map((p) => {
+          const c = get(this._config, p) as Cfg;
+          const d = describeCard(c);
+          const [name, sub] = rowText(c, d);
+          return html`<div><ha-icon .icon=${d.icon}></ha-icon><span class="label"><b>${name}</b>${sub ? html`<small>${sub}</small>` : nothing}</span></div>`;
+        })}
+      </div>
+      <div class="mark-acts">
+        ${this._markActions().map(
+          (a) => html`<button class=${a.danger ? "warn" : ""} @click=${() => a.run()}><ha-icon .icon=${a.icon}></ha-icon><span>${t(a.label)}</span><kbd>${a.key}</kbd></button>`,
+        )}
+      </div>
+      ${getClip() ? html`<div class="hint">${t("To paste, pick a card or an area – on another dashboard too.")}</div>` : nothing}
+      <button class="link" @click=${() => this._endMarks()}>${t("Clear selection")}</button>`;
+  }
+
+  /* ── a card's name in the Studio (`studio_name`): the dashboard never shows it ── */
+
+  declare _rename: boolean;
+  private _renameOf?: Path;
+
+  private _startRename(path: Path) {
+    this._endMarks();
+    this._wide = undefined;
+    this._hideInspector = false;
+    this._sel = this._renameOf = path;
+    this._rename = true;
+    void this.updateComplete.then(() => {
+      const el = this.renderRoot.querySelector<HTMLInputElement>(".rename input");
+      el?.focus();
+      el?.select();
+    });
+  }
+
+  private _renameBox(card: Cfg, sel: Path) {
+    const save = (v: string) => {
+      if (!this._rename) return;
+      this._rename = false;
+      if (v.trim() !== String(card.studio_name ?? "")) this._set(this._with(sel, withStudioName(card, v)));
+    };
+    return html`<div class="rename">
+      <input
+        maxlength="60"
+        placeholder=${rowText(bareCard(card))[0]}
+        aria-label=${t("Name in the Studio")}
+        .value=${String(card.studio_name ?? "")}
+        @keydown=${(e: KeyboardEvent) => {
+          e.stopPropagation();
+          if (e.key === "Enter") save((e.target as HTMLInputElement).value);
+          else if (e.key === "Escape") {
+            e.preventDefault();
+            this._rename = false;
+          }
+        }}
+        @blur=${(e: Event) => save((e.target as HTMLInputElement).value)}
+      />
+      <div class="hint">${t("A name for the Studio only, to find the card when copying. The dashboard doesn't show it; leave it empty for none.")}</div>
+    </div>`;
   }
 
   /* ── card actions: one menu for the tree, the schematic and the preview ─── */
@@ -1750,21 +1967,20 @@ export class GlassStudio extends LitElement {
       if (within(this._sel, path)) this._sel = n > 1 ? [...list, Math.min(i, n - 2)] : list;
     };
     const paste = (into: Path, at?: number) => {
-      if (!clip) return;
-      this._insert(into, structuredClone(clip.card), at);
-      if (clip.cut) setClip(undefined);
+      if (clip) this._pasteClip(into, at);
     };
     return [
       { icon: "mdi:arrow-up", label: "Move up", run: () => this._move(path, list, i - 1), disabled: i === 0 },
       { icon: "mdi:arrow-down", label: "Move down", run: () => this._move(path, list, i + 2), disabled: i >= n - 1 },
+      { icon: "mdi:rename-outline", label: "Rename…", key: "F2", run: () => this._startRename(path) },
       { icon: "mdi:content-duplicate", label: "Duplicate", key: "⌘D", run: () => this._insert(list, structuredClone(card), i + 1) },
-      { icon: "mdi:content-copy", label: "Copy", key: "⌘C", run: () => setClip({ card: structuredClone(card), cut: false }) },
+      { icon: "mdi:content-copy", label: "Copy", key: "⌘C", run: () => setClip([card]) },
       {
         icon: "mdi:content-cut",
         label: "Cut",
         key: "⌘X",
         run: () => {
-          setClip({ card: structuredClone(card), cut: true });
+          setClip([card], true);
           remove();
         },
       },
@@ -2284,24 +2500,29 @@ export class GlassStudio extends LitElement {
     const i = isItem ? (path[path.length - 1] as number) : 0;
     const n = list ? ((get(this._config, list) as Cfg[] | undefined)?.length ?? 0) : 0;
     const mark = list && this._drop && same(this._drop.list, list) ? (this._drop.i === i ? "before" : this._drop.i === i + 1 && i === n - 1 ? "after" : "") : "";
+    const card = isItem && !!extra?.draggable;
+    const marked = card && !!this._marks?.some((p) => same(p, path));
     return html`<div
-      class="node ${on ? "on" : ""} ${mark} ${this._tdrag && same(this._tdrag.path, path) ? "dragging" : ""}"
+      class="node ${on || marked ? "on" : ""} ${mark} ${this._tdrag && same(this._tdrag.path, path) ? "dragging" : ""}"
       style="--depth:${depth}"
       data-path=${JSON.stringify(path)}
-      @click=${() => {
+      @click=${(e: MouseEvent) => {
         if (this._tclick) return;
-        this._sel = path;
+        if (card && e.shiftKey) this._markTo(path);
+        else if (card && (this._marking || e.metaKey || e.ctrlKey)) this._mark(path);
+        else this._sel = path;
       }}
+      @dblclick=${() => card && !this._marking && this._startRename(path)}
       @pointerdown=${(e: PointerEvent) => {
         if (!extra?.draggable || e.button !== 0) return;
         this._tpress = { path, label, x: e.clientX, y: e.clientY };
       }}
     >
       ${this._twisty(extra?.fold)}
-      <ha-icon .icon=${icon}></ha-icon>
+      <ha-icon .icon=${card && this._marking ? (marked ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline") : icon}></ha-icon>
       <span class="label"><b>${label}</b>${sub ? html`<small>${sub}</small>` : nothing}</span>
       ${(extra?.badges ?? []).map((b) => html`<span class="badge">${b}</span>`)}
-      ${isItem && extra?.draggable
+      ${card && !this._marking && !(marked && this._marks.length > 1)
         ? html`<span class="rowtools">
             ${this._actions(path)
               .filter((a) => a.icon === "mdi:arrow-up" || a.icon === "mdi:arrow-down" || a.danger)
@@ -2572,7 +2793,7 @@ export class GlassStudio extends LitElement {
         const fold = k || sb !== nothing ? JSON.stringify(p) : undefined;
         const open = !fold || this._isOpen(fold);
         return html`<div class="branch ${into}">
-          ${this._row(c.name ? String(c.name) : d.title, c.name ? (popupOf(c) ? d.title : cardTypeName(c)) : d.sub, d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
+          ${this._row(...rowText(c, d), d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
           ${k && open ? (hasPages(c) ? this._pageNodes(c, p, depth + 1, nodes) : nodes(k.list, [...p, ...k.at], depth + 1)) : nothing}
           ${open ? sb : nothing}
         </div>`;
@@ -2580,8 +2801,15 @@ export class GlassStudio extends LitElement {
     };
     return html`<div class="tree">
       <div class="tree-tools">
-        <button title=${t("Expand all")} @click=${() => this._foldAll(false)}><ha-icon .icon=${"mdi:unfold-more-horizontal"}></ha-icon>${t("Expand all")}</button>
-        <button title=${t("Collapse all")} @click=${() => this._foldAll(true)}><ha-icon .icon=${"mdi:unfold-less-horizontal"}></ha-icon>${t("Collapse all")}</button>
+        <button
+          class=${this._marking ? "on" : ""}
+          title=${t("Pick several cards (also ⌘ / Ctrl or Shift + click)")}
+          @click=${() => (this._marking ? this._endMarks() : this._startMarks())}
+        >
+          <ha-icon .icon=${"mdi:checkbox-multiple-marked-outline"}></ha-icon>${t("Select")}
+        </button>
+        <button title=${t("Expand all")} @click=${() => this._foldAll(false)}><ha-icon .icon=${"mdi:unfold-more-horizontal"}></ha-icon></button>
+        <button title=${t("Collapse all")} @click=${() => this._foldAll(true)}><ha-icon .icon=${"mdi:unfold-less-horizontal"}></ha-icon></button>
       </div>
       ${this._row(t("Dashboard"), t("Layout, look, sizes"), "mdi:view-dashboard-outline", [], 0)}
       ${this._areas().map((a) => {
@@ -2600,11 +2828,24 @@ export class GlassStudio extends LitElement {
     </div>`;
   }
 
+  /** The preview's "+": cards added where it is. */
+  private _addHere(cards: Cfg[]) {
+    const at = this._addAt;
+    if (!at || !cards.length) return;
+    this._addAt = undefined;
+    this._plus = undefined;
+    if (at.group) this._groupAdd(at.group, cards[0]);
+    else this._insert(at.list, cards[0], at.i);
+    this._insertRest(cards.slice(1));
+  }
+
   private _addPicker(list: Path) {
-    return this._choices((card) => {
+    const add = (cards: Cfg[]) => {
       this._picker = undefined;
-      this._insert(list, card);
-    });
+      this._insert(list, cards[0]);
+      this._insertRest(cards.slice(1));
+    };
+    return this._choices((card) => add([card]), add);
   }
 
   /* ── pop-ups (Bubble Card): from the overlay and from a pop-up dashboard ──── */
@@ -4373,7 +4614,7 @@ export class GlassStudio extends LitElement {
     const d = describeCard(card);
     const k = kids(card);
     const on = same(path, this._sel);
-    const name = card.name ? String(card.name) : d.title;
+    const [name, about] = rowText(card, d);
     const dragging = this._wdrag && same(this._wdrag.path, path);
     const common = (cls: string) => `wbox ${cls} ${on ? "on" : ""} ${dragging ? "dragging" : ""}`;
     const press = (e: PointerEvent) => {
@@ -4414,7 +4655,7 @@ export class GlassStudio extends LitElement {
     }
     return html`<div class=${common("wcard")} style=${place} data-path=${JSON.stringify(path)} @pointerdown=${press} @click=${click}>
       <ha-icon .icon=${d.icon}></ha-icon>
-      <span class="wname"><b>${name}</b>${card.name ? html`<small>${popupOf(card) ? d.title : cardTypeName(card)}</small>` : d.sub ? html`<small>${d.sub}</small>` : nothing}</span>
+      <span class="wname"><b>${name}</b>${about ? html`<small>${about}</small>` : nothing}</span>
       ${tools} ${handle}
     </div>`;
   }
@@ -4689,7 +4930,7 @@ export class GlassStudio extends LitElement {
     if (isArea || (k && inner)) {
       const list = isArea ? path : [...path, ...k!.at];
       const n = ((get(this._config, list) as Cfg[]) ?? []).length;
-      return { list, i: n, into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : (node!.name ?? describeCard(node!).title)}` };
+      return { list, i: n, into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : rowText(node!)[0]}` };
     }
     const list = path.slice(0, -1);
     const i = path[path.length - 1] as number;
@@ -4700,7 +4941,7 @@ export class GlassStudio extends LitElement {
     const line = across
       ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
       : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
-    const nm = node?.name ?? (node ? describeCard(node).title : "");
+    const nm = node ? rowText(node)[0] : "";
     return { list, i: after ? i + 1 : i, line, label: `${t(after ? "After" : "Before")} ${nm}` };
   }
 
@@ -4708,24 +4949,28 @@ export class GlassStudio extends LitElement {
   declare _q: string;
   /** Card picker, "From another dashboard": the dashboard chosen and its cards. */
   declare _impDash?: string;
-  declare _impCards?: { card: Cfg; depth: number; where: string }[] | "loading" | "error";
+  declare _impCards?: { card: Cfg; depth: number; where: string; up: number }[] | "loading" | "error";
+  /** The cards ticked there (indexes into _impCards), to be added together. */
+  declare _impSel?: Set<number>;
 
   /** Every card of a dashboard (also inside stacks, panels and areas), for importing one. */
   private async _loadImport(url: string) {
     this._impDash = url;
     this._impCards = "loading";
+    this._impSel = undefined;
     try {
       const cfg = await loadConfig(this.hass as any, url === "" ? null : url);
-      const out: { card: Cfg; depth: number; where: string }[] = [];
-      const walk = (c: any, depth: number, where: string) => {
+      const out: { card: Cfg; depth: number; where: string; up: number }[] = [];
+      // up: the card it is in (its index; -1: none)
+      const walk = (c: any, depth: number, where: string, up = -1) => {
         if (!c || typeof c !== "object" || depth > 6) return;
-        if (typeof c.type === "string") out.push({ card: c, depth, where });
+        const me = typeof c.type === "string" ? out.push({ card: c, depth, where, up }) - 1 : up;
         for (const [k, v] of Object.entries(c)) {
           if (k === "type") continue;
-          if (Array.isArray(v)) v.forEach((x) => x && typeof x === "object" && typeof x.type === "string" && walk(x, depth + 1, where));
-          else if (v && typeof v === "object" && typeof (v as any).type === "string") walk(v, depth + 1, where);
+          if (Array.isArray(v)) v.forEach((x) => x && typeof x === "object" && typeof x.type === "string" && walk(x, depth + 1, where, me));
+          else if (v && typeof v === "object" && typeof (v as any).type === "string") walk(v, depth + 1, where, me);
           else if (v && typeof v === "object" && !Array.isArray(v) && k === "areas")
-            for (const list of Object.values(v)) if (Array.isArray(list)) list.forEach((x) => walk(x, depth + 1, where));
+            for (const list of Object.values(v)) if (Array.isArray(list)) list.forEach((x) => walk(x, depth + 1, where, me));
         }
       };
       (cfg.views ?? []).forEach((v: any, vi: number) => {
@@ -4739,10 +4984,125 @@ export class GlassStudio extends LitElement {
     }
   }
 
-  /** The picker's "From another dashboard": a dashboard, then any of its cards – a copy is added. */
-  private _importGroup(pick: (card: Cfg) => void, hit: (...s: (string | undefined)[]) => boolean) {
+  /** The ticked cards in the dashboard's order; one inside another ticked card comes with it. */
+  private _impPicked(): Cfg[] {
+    const all = this._impCards;
+    const sel = this._impSel;
+    if (!Array.isArray(all) || !sel) return [];
+    return [...sel]
+      .sort((a, b) => a - b)
+      .filter((i) => !this._impInside(i))
+      .map((i) => structuredClone(all[i].card));
+  }
+
+  /** Is a card around this one ticked? */
+  private _impInside(i: number): boolean {
+    const all = this._impCards;
+    if (!Array.isArray(all)) return false;
+    for (let up = all[i]?.up ?? -1; up >= 0; up = all[up].up) if (this._impSel?.has(up)) return true;
+    return false;
+  }
+
+  /** The rest of several cards added at once, after the first one (just added and picked) – one step for Undo. */
+  private _insertRest(rest: Cfg[]) {
+    const at = this._sel;
+    const i = at?.[at.length - 1];
+    if (!rest.length || !at || typeof i !== "number") return;
+    const list = at.slice(0, -1);
+    const root = this._draft(list);
+    (get(root, list) as Cfg[]).splice(i + 1, 0, ...rest);
+    this._set(root, false);
+  }
+
+  /**
+   * Cards from another dashboard shown for a room (a tab) picked there: where nothing here picks it
+   * they would never show, so that condition goes. Cards inside a copied panel keep theirs (a panel of
+   * rooms would show them all at once). How many lost one, and how many inside stay hidden.
+   */
+  private _freeRooms(cards: Cfg[]): { freed: number; hidden: number } {
+    // group → the ids its pickers here offer (undefined: not known, any)
+    const groups = new Map<string, Set<string> | undefined>();
+    const walk = (o: any) => {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!o || typeof o !== "object") return;
+      if (o.group && typeof o.type === "string" && !o.condition) {
+        const g = String(o.group);
+        const list = [o.items, o.tabs].find(Array.isArray) as Cfg[] | undefined;
+        const ids = list?.map((x) => x?.id).filter((x) => x !== undefined).map(String);
+        if (!ids?.length) groups.set(g, undefined);
+        else if (!groups.has(g)) groups.set(g, new Set(ids));
+        else ids.forEach((id) => groups.get(g)?.add(id));
+      }
+      Object.values(o).forEach(walk);
+    };
+    walk(this._main());
+    for (const s of this._srcPops ?? []) walk(s.items);
+    walk(cards);
+    const lost = (v: any) =>
+      v?.condition === "select" && v.group && (!groups.has(String(v.group)) || (groups.get(String(v.group)) && ![v.id].flat().some((id) => groups.get(String(v.group))!.has(String(id)))));
+    let n = 0;
+    for (const c of cards) {
+      const all = [c.visibility ?? []].flat();
+      const keep = all.filter((v: any) => !lost(v));
+      if (keep.length === all.length) continue;
+      n++;
+      if (keep.length) c.visibility = keep;
+      else delete c.visibility;
+    }
+    let hidden = 0;
+    const inner = (o: any) => {
+      if (Array.isArray(o)) return o.forEach(inner);
+      if (!o || typeof o !== "object") return;
+      if (typeof o.type === "string" && !cards.includes(o) && [o.visibility ?? []].flat().some(lost)) hidden++;
+      Object.values(o).forEach(inner);
+    };
+    inner(cards);
+    return { freed: n, hidden };
+  }
+
+  /** Cards from another dashboard, made to work here and added; what the user should know about them is said. */
+  private _import(cards: Cfg[], add: () => void) {
+    const { freed, hidden } = this._freeRooms(cards);
+    const pops = this._missingPops(cards);
+    add();
+    this._notice = undefined;
+    const text = [
+      freed ? t("Cards that showed only for one room there show always here: {n}.", { n: freed }) : "",
+      hidden ? t("Cards inside that show only for a room picked in a dock or tabs: {n}. Copy that dock or tabs too, or they stay hidden.", { n: hidden }) : "",
+      pops.length ? t("This dashboard has no pop-up for {list} – add the pop-up too, or change what a tap does.", { list: pops.join(", ") }) : "",
+    ].filter(Boolean);
+    if (text.length) this._notice = { kind: "warn", text: text.join(" ") };
+  }
+
+  /** The pop-ups cards from elsewhere open and this dashboard doesn't have (their links). */
+  private _missingPops(cards: Cfg[]): string[] {
+    const LINKS = ["link", "navigation_path", "url_path"];
+    const links = new Set<string>();
+    const have = new Set(this._allPops().map((p) => p.hash));
+    const walk = (o: any, own: boolean) => {
+      if (Array.isArray(o)) return o.forEach((x) => walk(x, own));
+      if (!o || typeof o !== "object") return;
+      for (const [k, v] of Object.entries(o)) {
+        if (typeof v !== "string") walk(v, own);
+        else if (k === "hash" && v.startsWith("#")) have.add(v);
+        // a link this dashboard already has says nothing new
+        else if (LINKS.includes(k) && /^#[\w-]+$/.test(v)) (own ? links : have).add(v);
+      }
+    };
+    walk(this._main(), false);
+    // pages of the pop-ups shared from another dashboard have links of their own
+    for (const s of this._srcPops ?? []) walk(s.items, false);
+    walk(cards, true);
+    return [...links].filter((h) => !have.has(h));
+  }
+
+  /**
+   * The picker's "From another dashboard": a dashboard, then any of its cards – a copy is added.
+   * With `many`, cards can be ticked and added together.
+   */
+  private _importGroup(pick: (card: Cfg) => void, hit: (...s: (string | undefined)[]) => boolean, many?: (cards: Cfg[]) => void) {
     if (!this._dashList) listDashboards(this.hass as any).then((l) => (this._dashList = l)).catch(() => (this._dashList = []));
-    const list = Array.isArray(this._impCards) ? this._impCards.filter((c) => { const d = describeCard(c.card); return hit(d.title, d.sub, c.card.type, c.where); }) : [];
+    const list = Array.isArray(this._impCards) ? this._impCards.map((c, i) => ({ ...c, i })).filter((c) => { const d = describeCard(c.card); return hit(d.title, d.sub, c.card.type, c.where); }) : [];
     return html`<select
         class="search"
         @change=${(e: Event) => {
@@ -4759,20 +5119,60 @@ export class GlassStudio extends LitElement {
           ? html`<div class="hint">${t("The dashboard could not be loaded.")}</div>`
           : this._impCards && !list.length
             ? html`<div class="hint">${t("No cards")}</div>`
-            : list.map(({ card, depth, where }) => {
+            : html`${many && list.length ? html`<div class="hint">${t("Click a card to add it, or tick several and add them together.")}</div>` : nothing}
+              ${list.map(({ card, depth, where, i }) => {
                 const d = describeCard(card);
-                return html`<button class="pick" style=${depth ? `margin-left:${Math.min(depth, 4) * 14}px` : ""} @click=${() => pick(structuredClone(card))}>
-                  <ha-icon .icon=${d.icon}></ha-icon>
-                  <span><b>${d.title}</b><small>${[where, d.sub].filter(Boolean).join(" · ")}</small></span>
-                </button>`;
-              })}`;
+                const inside = !!many && this._impInside(i);
+                return html`<div class="imp" style=${depth ? `margin-left:${Math.min(depth, 4) * 14}px` : ""}>
+                  ${many
+                    ? html`<input
+                        type="checkbox"
+                        aria-label=${`${t("Select")}: ${d.title}`}
+                        title=${inside ? t("Comes with the card it is in") : t("Select")}
+                        .checked=${inside || !!this._impSel?.has(i)}
+                        ?disabled=${inside}
+                        @change=${(e: Event) => {
+                          const next = new Set(this._impSel);
+                          if ((e.target as HTMLInputElement).checked) next.add(i);
+                          else next.delete(i);
+                          this._impSel = next;
+                        }}
+                      />`
+                    : nothing}
+                  <button
+                    class="pick"
+                    @click=${() => {
+                      const copy = structuredClone(card);
+                      this._import([copy], () => pick(copy));
+                    }}
+                  >
+                    <ha-icon .icon=${d.icon}></ha-icon>
+                    <span><b>${d.title}</b><small>${[where, d.sub].filter(Boolean).join(" · ")}</small></span>
+                  </button>
+                </div>`;
+              })}`}
+      ${many && this._impPicked().length
+        ? html`<div class="imp-bar">
+            <button
+              class="done"
+              @click=${() => {
+                const cards = this._impPicked();
+                this._impSel = undefined;
+                this._import(cards, () => many(cards));
+              }}
+            >
+              ${t("Add selected cards ({n})", { n: this._impPicked().length })}
+            </button>
+            <button class="link" @click=${() => (this._impSel = undefined)}>${t("Clear selection")}</button>
+          </div>`
+        : nothing}`;
   }
 
   /**
    * Every card one can add: the glass cards first, then Home Assistant's own and all
    * custom cards installed (HACS) – the ones the user already has elsewhere.
    */
-  private _choices(pick: (card: Cfg) => void) {
+  private _choices(pick: (card: Cfg) => void, many?: (cards: Cfg[]) => void) {
     const q = (this._q ?? "").trim().toLowerCase();
     const hit = (...s: (string | undefined)[]) => !q || s.some((x) => x?.toLowerCase().includes(q));
     const glass = NEW_CARDS.filter(([type, name, , desc]) => type !== "markdown" && hit(type, t(name), t(desc), name));
@@ -4827,7 +5227,7 @@ export class GlassStudio extends LitElement {
       ${group("glass", t("Glass cards"), glass.length, glass.map(([type, name, icon, desc]) => btn(icon, t(name), t(desc), () => stubFor(type, this._cardHass), missingFor(type))))}
       ${group("ha", t("Home Assistant cards"), builtIn.length, builtIn.map(([, name, icon, make]) => btn(icon, t(name), "", make)))}
       ${group("custom", t("Custom cards (HACS)"), custom.length, custom.map((c: any) => btn("mdi:puzzle-outline", c.name ?? c.type, c.description ?? "", () => stubOf(c.type))))}
-      ${group("import", t("From another dashboard"), -1, this._importGroup(pick, hit))}
+      ${group("import", t("From another dashboard"), -1, this._importGroup(pick, hit, many))}
       ${group("other", t("Anything else"), -1, btn("mdi:code-braces", t("Other card (YAML)"), t("Any card by its YAML – switch the editor to code after adding"), () => ({ type: "markdown", content: "Change `type:` in this card's YAML to any card you like." })))}
     </div>`;
   }
@@ -4926,6 +5326,7 @@ export class GlassStudio extends LitElement {
 
   private _inspector() {
     const sel = this._sel;
+    if (this._marks?.length > 1) return this._marksPane();
     if (!sel.length) {
       if (!this._dashEditor) {
         this._dashEditor = makeEditor(dashboardSpec) as EditorEl;
@@ -4975,6 +5376,7 @@ export class GlassStudio extends LitElement {
           ></span
         >
         <span class="grow"></span>
+        <button class="menubtn" title=${`${t("Rename…")} (F2)`} @click=${() => this._startRename(sel)}><ha-icon .icon=${"mdi:rename-outline"}></ha-icon></button>
         ${customElements.get("hui-card-element-editor")
           ? html`<button
               class="menubtn ${this._yaml ? "on" : ""}"
@@ -4994,6 +5396,7 @@ export class GlassStudio extends LitElement {
           <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
         </button>
       </div>
+      ${this._rename ? this._renameBox(card, sel) : nothing}
       ${popupOf(card) ? (bubblePopupIn(card) ? bubbleNotice() : nothing) : foreignNotice(card)}
       ${popupOf(card)
         ? html`<div class="popline">
@@ -5018,7 +5421,7 @@ export class GlassStudio extends LitElement {
               html`<hui-card-element-editor
                 .hass=${this._cardHass}
                 .lovelace=${this.lovelace}
-                .value=${card}
+                .value=${bareCard(card)}
                 .glassPlace=${this._placeOf(sel)}
                 @GUImode-changed=${(e: CustomEvent) => {
                   e.stopPropagation();
@@ -5028,7 +5431,9 @@ export class GlassStudio extends LitElement {
                 @config-changed=${(e: CustomEvent) => {
                   e.stopPropagation();
                   const c = e.detail?.config;
-                  if (c && JSON.stringify(c) !== JSON.stringify(get(this._config, sel))) this._set(this._with(sel, c));
+                  const was = get(this._config, sel) as Cfg | undefined;
+                  // without its Studio name, which the editor never saw: the same card back is no change
+                  if (c && JSON.stringify(c) !== JSON.stringify(was && bareCard(was))) this._set(this._with(sel, withStudioName(c, was?.studio_name)));
                 }}
               ></hui-card-element-editor>`,
             )}`
@@ -5039,17 +5444,33 @@ export class GlassStudio extends LitElement {
   private _paste(list: Path, at?: number) {
     const c = getClip();
     if (!c) return nothing;
-    return html`<button
-      class="link paste"
-      title=${t(c.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
-      @click=${() => {
-        this._addAt = undefined;
-        this._insert(list, structuredClone(c.card), at);
-        if (c.cut) setClip(undefined);
-      }}
-    >
-      <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${describeCard(c.card).title}${c.card.name ? ` ${c.card.name}` : ""}
-    </button>`;
+    return html`<span class="paste-row"
+      ><button
+        class="link paste"
+        title=${t(c.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
+        @click=${() => {
+          this._addAt = undefined;
+          this._pasteClip(list, at);
+        }}
+      >
+        <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${clipTitle(c)}
+      </button>
+      ${c.cut
+        ? nothing
+        : html`<button class="menubtn" title=${t("Empty the clipboard")} @click=${() => setClip()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>`}</span
+    >`;
+  }
+
+  /** The clipboard's cards into `list`, made to work here (see _import); what was cut leaves the clipboard. */
+  private _pasteClip(list: Path, at?: number) {
+    const c = getClip();
+    if (!c) return;
+    const cards = structuredClone(c.cards) as Cfg[];
+    this._import(cards, () => {
+      this._insert(list, cards[0], at);
+      this._insertRest(cards.slice(1));
+    });
+    if (c.cut) setClip();
   }
 
   private _setWire(on: boolean) {
@@ -5838,9 +6259,10 @@ export class GlassStudio extends LitElement {
       const el = cls.getConfigElement();
       el.addEventListener("config-changed", (e: Event) => {
         e.stopPropagation();
-        const c = (e as CustomEvent).detail?.config;
         const at = this._sel;
-        if (c && JSON.stringify(c) !== JSON.stringify(get(this._config, at))) this._set(this._with(at, { type: card.type, ...c }));
+        const c = (e as CustomEvent).detail?.config;
+        const was = get(this._config, at) as Cfg | undefined;
+        if (c && JSON.stringify(c) !== JSON.stringify(was && bareCard(was))) this._set(this._with(at, withStudioName({ type: card.type, ...c }, was?.studio_name)));
       });
       this._own = { type: tag, el };
     }
@@ -5855,7 +6277,7 @@ export class GlassStudio extends LitElement {
     }
     if ((el as any)._studioCfg !== card) {
       (el as any)._studioCfg = card;
-      el.setConfig(card);
+      el.setConfig(bareCard(card));
     }
     return el;
   }
@@ -6087,7 +6509,7 @@ export class GlassStudio extends LitElement {
                 @click=${() => {
                   const path = this._hoverPath!;
                   const c = get(this._config, path) as Cfg;
-                  const label = this._sbCardOf(path) ? this._sbLabel(path) : c.name ? String(c.name) : describeCard(c).title;
+                  const label = this._sbCardOf(path) ? this._sbLabel(path) : rowText(c)[0];
                   this._del = { path, x: this._toolsRight(this._hover!, path)! - 20, y: this._toolsTop(this._hover!) + 36, label };
                 }}
               >
@@ -6139,13 +6561,7 @@ export class GlassStudio extends LitElement {
                   : this._sbCardOf([...this._addAt.list, 0])
                   ? this._sbChoices(this._addAt)
                   : html`${this._paste(this._addAt.list, this._addAt.i)}
-                ${this._choices((card) => {
-                  const at = this._addAt!;
-                  this._addAt = undefined;
-                  this._plus = undefined;
-                  if (at.group) this._groupAdd(at.group, card);
-                  else this._insert(at.list, card, at.i);
-                })}`}
+                ${this._choices((card) => this._addHere([card]), (cards) => this._addHere(cards))}`}
               </div>`
             : nothing}
           ${this._pdrag ? html`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : nothing}
@@ -6580,7 +6996,8 @@ export class GlassStudio extends LitElement {
       white-space: nowrap;
     }
     /* checkboxes drawn by hand: the browser's own one comes out as a dark filled box in HA */
-    .fast input {
+    .fast input,
+    .imp > input {
       appearance: none;
       -webkit-appearance: none;
       width: 16px;
@@ -6592,12 +7009,14 @@ export class GlassStudio extends LitElement {
       cursor: pointer;
       flex: none;
     }
-    .fast input:checked {
+    .fast input:checked,
+    .imp > input:checked {
       border-color: var(--primary-color);
       background-color: var(--primary-color);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3.2' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
     }
-    .fast input:focus-visible {
+    .fast input:focus-visible,
+    .imp > input:focus-visible {
       outline: 2px solid var(--primary-color);
       outline-offset: 2px;
     }
@@ -7766,6 +8185,78 @@ export class GlassStudio extends LitElement {
       cursor: pointer;
       --mdc-icon-size: 16px;
     }
+    .tree-tools button:first-child {
+      margin-right: auto;
+    }
+    .tree-tools button.on {
+      background: rgba(3, 169, 244, 0.12);
+      color: var(--primary-color);
+    }
+    .marks {
+      display: grid;
+      gap: 10px;
+      margin: 4px 0 16px;
+      --mdc-icon-size: 20px;
+    }
+    .marks > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .mark-acts {
+      display: grid;
+      margin-bottom: 12px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      border-radius: 12px;
+      padding: 6px;
+    }
+    .mark-acts button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      --mdc-icon-size: 18px;
+    }
+    .mark-acts button span {
+      flex: 1;
+    }
+    .mark-acts button:hover {
+      background: rgba(127, 127, 127, 0.12);
+    }
+    .mark-acts button.warn {
+      color: var(--error-color, #db4437);
+    }
+    .mark-acts kbd {
+      font: inherit;
+      font-size: 12px;
+      opacity: 0.6;
+    }
+    .rename input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.2));
+      border-radius: 8px;
+      background: var(--card-background-color, #fff);
+      color: inherit;
+      font: inherit;
+    }
+    .rename {
+      margin-bottom: 12px;
+    }
+    .paste-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
     .tree-tools button:hover {
       background: color-mix(in srgb, var(--primary-text-color) 8%, transparent);
       color: var(--primary-text-color);
@@ -7906,6 +8397,40 @@ export class GlassStudio extends LitElement {
       padding: 10px 12px;
       border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
       border-radius: 12px;
+    }
+    /* a card of another dashboard: a tick beside it, to add several together */
+    .imp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .imp > input {
+      margin: 0;
+    }
+    .imp > input:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .imp > .pick {
+      flex: 1;
+      min-width: 0;
+    }
+    /* a long entity id breaks, or the narrow "Add a card here" scrolls sideways */
+    .imp,
+    .imp > .pick > span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .imp-bar {
+      position: sticky;
+      /* down over the pane's padding, or the next row shows under it */
+      bottom: -16px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0 20px;
+      background: var(--card-background-color, #fff);
     }
     .pick:hover {
       background: rgba(127, 127, 127, 0.08);
