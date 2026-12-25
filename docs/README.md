@@ -16,17 +16,17 @@ YAML is there for when you want to copy, share or fine-tune.
 3. [Build your first dashboard](first-dashboard.md) – in Dashboard Studio, step by step.
 4. [Or let an AI build it](build-with-ai.md) – describe your home, finish the details yourself.
 
-## Learn the parts
+## Build your dashboard
 
-| | |
-| --- | --- |
-| [Dashboard Studio](studio.md) | The editor: structure, live preview, settings, pop-ups, saving |
-| – [Working with cards](studio-cards.md) | Adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts |
-| [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
-| [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
-| [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
-| [Actions and conditions](actions-and-conditions.md) | What a tap does, menus, and the rules that colour, animate or hide things |
-| [Day, Week, Month, Year](periods.md) | Values, charts and headings that follow the period picked – energy pages step by step |
+- [Dashboard Studio](studio.md) – the editor: structure, live preview, settings, pop-ups, saving
+  - [Working with cards](studio-cards.md) – adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts
+  - [Look and feel](appearance.md) – looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers
+- [Layout](layout.md) – areas, phones vs. tablets, panels, pages, showing cards only sometimes
+
+## How cards work
+
+- [Sidebar](sidebar.md) – the panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere
+- [Actions and conditions](actions-and-conditions.md) – what a tap does, menus, and the rules that colour, animate or hide things
 
 ## The cards
 
@@ -96,6 +96,7 @@ YAML is there for when you want to copy, share or fine-tune.
 ## Guides
 
 - [Recipes](recipes.md) – a wall tablet, a phone dashboard, energy charts, a quiet night look
+- [Day, Week, Month, Year](periods.md) – values, charts and headings that follow the period picked: energy pages step by step
 - [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
 - [Blinds that follow the sun](automation-cards.md) – the automation cards, with the helpers and the automation behind them
 - [Questions and answers](faq.md) – performance, themes, card_mod, other cards inside, troubleshooting
