@@ -79,55 +79,11 @@ On a touch screen, move it with a finger as any page.
 ## Picking, adding, moving
 
 - **Pick** a card by clicking it in the preview or in the structure. Its settings open on the right.
-- **Add**: hover the preview – a **+** appears in every gap. Next to a card it offers *beside*
-  (a new row) or *above / below* (a new column). In the structure, **+ Add card into this panel**.
-  The card picker searches glass cards, Home Assistant's cards and your community cards; **Other card
-  (YAML)** takes any card by its YAML.
-- **Move**: drag a card in the preview or in the structure. A line shows where it lands; a
-  highlighted panel means *into* it. Near the window's edge the view scrolls.
-- **Resize**: in a grid, drag a card's corner to span more columns or rows. In the
-  **Schematic**, drag the lines between columns and rows. Double-click a line for the default.
-- The **⋮** menu of a card (or the keyboard, with a card picked):
+- **Add** one with the **+** in the preview's gaps, or **+ Add card into this panel** in a panel's settings.
+- **Move** it by dragging, in the preview or in the structure.
 
-| | Keys |
-| --- | --- |
-| Move up / down | |
-| Rename (in the Studio only) | F2 |
-| Duplicate | ⌘D / Ctrl+D |
-| Copy, Cut, Paste after | ⌘C, ⌘X, ⌘V |
-| Paste into (a panel) | |
-| Copy card look, Paste look | |
-| Remove | Del |
-
-### Several cards, and other dashboards
-
-- **Name what you will look for.** *Rename* (or a double click in the structure) gives a card or a panel
-  a name for the Studio's lists only – the dashboard doesn't show it. It is copied with the card.
-- **Pick several**: ⌘ / Ctrl + click in the structure, Shift + click for all between two, or **Select**
-  above it (on a touch screen); the same clicks work in the preview. Copy, cut, duplicate or remove them
-  together; a panel takes its cards along.
-- **Drag one of the picked cards** and all of them move, in their order, also into another panel – one step for Undo.
-- **Copy in one dashboard, paste in another** – in the same browser.
-- Or start from the other side: **+** → **From another dashboard**, tick cards and panels, add them.
-
-A copy is a card of its own: changing it doesn't change the original. Its entities stay those of the
-original. The Studio says when a pasted card opens a pop-up this dashboard doesn't have, and a card shown
-only for a room this dashboard doesn't have is shown always.
-
-### What copying leaves behind
-
-- **In Home Assistant: nothing** but the cards you save. The clipboard is not stored there, and a
-  card's Studio name goes with the card.
-- **In the browser:** copied cards stay on the clipboard for a day, so you can paste them again; the **✕** next to
-  *Paste* empties it at once. An older clipboard goes the next time an editor opens. Cut cards leave it when pasted –
-  until then they stay, as it may be the only place they are in.
-- **Cut to another dashboard:** save both. If you don't save the first one, the card stays there too.
-- **Pictures** are not copied: both cards use the same file, so don't delete it while one of them needs it.
-- **Versions kept for undo** (see [Saving safely](#saving-safely)): the last five of each dashboard;
-  those of a deleted dashboard go after a month.
-
-**Copy card look** takes the card's materials, colours, fonts and icons – no entities, no texts – and
-**Paste look** puts them on another card. See [Copying a look](appearance.md#copying-a-look).
+Picking several cards, names, copying to another dashboard and the keyboard shortcuts have a page of
+their own: [Working with cards](studio-cards.md).
 
 ## The dashboard's settings
 

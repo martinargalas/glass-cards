@@ -20,7 +20,8 @@ YAML is there for when you want to copy, share or fine-tune.
 
 | | |
 | --- | --- |
-| [Dashboard Studio](studio.md) | The editor: structure, live preview, drag and drop, pop-ups, saving |
+| [Dashboard Studio](studio.md) | The editor: structure, live preview, settings, pop-ups, saving |
+| – [Working with cards](studio-cards.md) | Adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts |
 | [Look and feel](appearance.md) | Looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers |
 | [Layout](layout.md) | Areas, phones vs. tablets, panels, pages, showing cards only sometimes |
 | [Sidebar](sidebar.md) | The panel a card opens at the side: what goes in it, its window, look and behaviour, opening it from anywhere |
