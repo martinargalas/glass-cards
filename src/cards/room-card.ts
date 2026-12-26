@@ -1205,6 +1205,9 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         min-height: 0;
       }
       .tile {
+        --btn: var(--btn-fixed, var(--glass-room-strip-button, 36px));
+        /* the bar holds its buttons whole: taller for bigger ones, and for labels under them */
+        --bar-h: max(var(--glass-room-bar-height, 48px), calc(var(--btn) + 12px));
         position: relative;
         height: 100%;
         overflow: hidden;
@@ -1290,7 +1293,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         min-width: 0;
         /* one height for every bar and capsule, so the tile's corner can be concentric with it:
            tile radius = bar height / 2 + the 8px margin (--glass-radius: 32px) */
-        height: var(--glass-room-bar-height, 48px);
+        height: var(--bar-h);
         box-sizing: border-box;
         padding: 6px 6px 6px 14px;
       }
@@ -1328,8 +1331,8 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         isolation: isolate;
         flex: none;
         /* never narrower than tall: in a narrow tile the name's capsule gives way, not this one */
-        min-width: var(--glass-room-bar-height, 48px);
-        height: var(--glass-room-bar-height, 48px);
+        min-width: var(--bar-h);
+        height: var(--bar-h);
         box-sizing: border-box;
         display: flex;
         align-items: center;
@@ -1472,10 +1475,38 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         object-fit: cover;
       }
       .tile .entities {
-        --btn: var(--btn-fixed, var(--glass-room-strip-button, 36px));
+        --btn: inherit;
         display: flex;
         gap: 6px;
         flex: none;
+      }
+      /* labels under the buttons: room for them in the bar, a long one is cut (…) */
+      .tile:has(.label) {
+        --bar-h: max(var(--glass-room-bar-height, 48px), calc(var(--btn) + 22px));
+      }
+      .tile .slot {
+        gap: 2px;
+      }
+      .tile .label {
+        max-width: calc(var(--btn) + 18px);
+        line-height: 12px;
+        text-shadow: var(--glass-text-shadow, none);
+      }
+      .tile .btns:has(.label) {
+        padding-inline: 12px;
+      }
+      .tile .strip:has(.label),
+      .tile.cmp:has(.label) {
+        padding-right: 12px;
+      }
+      /* the buttons on the photo's top edge: the bar below holds the text alone */
+      .tile:has(.topbtns) .strip {
+        height: var(--glass-room-bar-height, 48px);
+      }
+      /* badges inside the capsule's round end */
+      .tile .badge {
+        top: -1px;
+        right: -1px;
       }
       /* bar_tint: the bar's own colour – the WebGL glass reads it as its tint, the CSS glass layers it */
       .bar-tinted {
@@ -1556,7 +1587,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         flex-direction: row;
         align-items: center;
         gap: 10px;
-        height: var(--glass-room-bar-height, 48px);
+        height: var(--bar-h);
         box-sizing: border-box;
         padding: 0 6px;
         border-radius: 999px;

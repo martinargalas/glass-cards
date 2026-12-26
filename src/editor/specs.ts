@@ -4621,7 +4621,7 @@ export const screensaverSpec: EditorSpec = {
 export const lightSpec: EditorSpec = {
   sidebarSections: ["lights", "scenes"],
   parts: LIGHT_PARTS,
-  defaults: { active_color: "yellow", show_name: true, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light" },
+  defaults: { active_color: "yellow", show_name: true, show_light_name: true, show_state: true, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light" },
   form: (c) => [
     {
       custom: "section",
@@ -4660,7 +4660,14 @@ export const lightSpec: EditorSpec = {
       key: "lights",
       title: "Lights",
       open: true,
-      schema: [{ custom: "list", list: "lights" }, { ...COLOR_FIELD("active_color"), label: "Colour when on", group: "Icon" }],
+      schema: [
+        { custom: "list", list: "lights" },
+        grid(
+          { name: "show_light_name", label: "Light name", selector: { boolean: {} } },
+          ...(c.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]),
+        ),
+        { ...COLOR_FIELD("active_color"), label: "Colour when on", group: "Icon" },
+      ],
     },
     {
       custom: "section",

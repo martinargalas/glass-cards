@@ -11005,7 +11005,7 @@ function Fw(n) {
 let dr, Df;
 const Pf = () => document.querySelector("home-assistant");
 function vs() {
-  return Df ??= import("./glass-editor.js?v=0fefbec12e").then(
+  return Df ??= import("./glass-editor.js?v=1cf3f21585").then(
     (n) => {
       if (n.loadEditor !== vs) throw s0();
       return dr = n;
@@ -14319,11 +14319,11 @@ function C1(n, t) {
   const _ = () => n.getBoundingClientRect().width / n.offsetWidth || 1, b = () => {
     const O = n.querySelector(".pill"), U = r_(n);
     if (!O || !U.length) return;
-    const L = (l - n.getBoundingClientRect().left) / _() + n.scrollLeft, H = (Z) => Z.offsetLeft + Z.offsetWidth / 2;
-    g = U.reduce((Z, Q) => Math.abs(H(Q) - L) < Math.abs(H(Z) - L) ? Q : Z);
-    const I = g.offsetWidth, Y = U[U.length - 1], tt = Math.max(U[0].offsetLeft, Math.min(L - I / 2, Y.offsetLeft + Y.offsetWidth - I));
-    Object.assign(O.style, { left: `${tt}px`, top: `${g.offsetTop}px`, width: `${I}px`, height: `${g.offsetHeight}px` }), O.classList.add("show");
-    for (const Z of U) Z.classList.toggle("on", Z === g);
+    const L = (l - n.getBoundingClientRect().left) / _() + n.scrollLeft, H = (tt) => tt.offsetLeft + tt.offsetWidth / 2;
+    g = U.reduce((tt, Z) => Math.abs(H(Z) - L) < Math.abs(H(tt) - L) ? Z : tt);
+    const I = g.offsetWidth, Y = U[U.length - 1], Q = Math.max(U[0].offsetLeft, Math.min(L - I / 2, Y.offsetLeft + Y.offsetWidth - I));
+    Object.assign(O.style, { left: `${Q}px`, top: `${g.offsetTop}px`, width: `${I}px`, height: `${g.offsetHeight}px` }), O.classList.add("show");
+    for (const tt of U) tt.classList.toggle("on", tt === g);
   }, w = () => {
     if (!(i !== "grab" || e === void 0)) {
       if (d && kn(n)) {
@@ -16995,6 +16995,9 @@ En.sidebarCapable = !0, En.parts = Ry, En.styles = [
         min-height: 0;
       }
       .tile {
+        --btn: var(--btn-fixed, var(--glass-room-strip-button, 36px));
+        /* the bar holds its buttons whole: taller for bigger ones, and for labels under them */
+        --bar-h: max(var(--glass-room-bar-height, 48px), calc(var(--btn) + 12px));
         position: relative;
         height: 100%;
         overflow: hidden;
@@ -17080,7 +17083,7 @@ En.sidebarCapable = !0, En.parts = Ry, En.styles = [
         min-width: 0;
         /* one height for every bar and capsule, so the tile's corner can be concentric with it:
            tile radius = bar height / 2 + the 8px margin (--glass-radius: 32px) */
-        height: var(--glass-room-bar-height, 48px);
+        height: var(--bar-h);
         box-sizing: border-box;
         padding: 6px 6px 6px 14px;
       }
@@ -17118,8 +17121,8 @@ En.sidebarCapable = !0, En.parts = Ry, En.styles = [
         isolation: isolate;
         flex: none;
         /* never narrower than tall: in a narrow tile the name's capsule gives way, not this one */
-        min-width: var(--glass-room-bar-height, 48px);
-        height: var(--glass-room-bar-height, 48px);
+        min-width: var(--bar-h);
+        height: var(--bar-h);
         box-sizing: border-box;
         display: flex;
         align-items: center;
@@ -17262,10 +17265,38 @@ En.sidebarCapable = !0, En.parts = Ry, En.styles = [
         object-fit: cover;
       }
       .tile .entities {
-        --btn: var(--btn-fixed, var(--glass-room-strip-button, 36px));
+        --btn: inherit;
         display: flex;
         gap: 6px;
         flex: none;
+      }
+      /* labels under the buttons: room for them in the bar, a long one is cut (…) */
+      .tile:has(.label) {
+        --bar-h: max(var(--glass-room-bar-height, 48px), calc(var(--btn) + 22px));
+      }
+      .tile .slot {
+        gap: 2px;
+      }
+      .tile .label {
+        max-width: calc(var(--btn) + 18px);
+        line-height: 12px;
+        text-shadow: var(--glass-text-shadow, none);
+      }
+      .tile .btns:has(.label) {
+        padding-inline: 12px;
+      }
+      .tile .strip:has(.label),
+      .tile.cmp:has(.label) {
+        padding-right: 12px;
+      }
+      /* the buttons on the photo's top edge: the bar below holds the text alone */
+      .tile:has(.topbtns) .strip {
+        height: var(--glass-room-bar-height, 48px);
+      }
+      /* badges inside the capsule's round end */
+      .tile .badge {
+        top: -1px;
+        right: -1px;
       }
       /* bar_tint: the bar's own colour – the WebGL glass reads it as its tint, the CSS glass layers it */
       .bar-tinted {
@@ -17346,7 +17377,7 @@ En.sidebarCapable = !0, En.parts = Ry, En.styles = [
         flex-direction: row;
         align-items: center;
         gap: 10px;
-        height: var(--glass-room-bar-height, 48px);
+        height: var(--bar-h);
         box-sizing: border-box;
         padding: 0 6px;
         border-radius: 999px;
@@ -23591,7 +23622,7 @@ const qn = class qn extends B {
               />` : f}
           ${i.radar !== !1 && L.path ? u`<div class="radar" style="opacity:${i.radar_opacity ?? 0.85}">
                 ${T(
-        mc(l.x, l.y, s, b, c, d, (I, Y, tt) => `${this._host}${L.path}/${_ ? 512 : 256}/${tt}/${I}/${Y}/${w}/1_1.png`),
+        mc(l.x, l.y, s, b, c, d, (I, Y, Q) => `${this._host}${L.path}/${_ ? 512 : 256}/${Q}/${I}/${Y}/${w}/1_1.png`),
         "t"
       )}
               </div>` : f}
@@ -27794,7 +27825,7 @@ const H_ = [
       (N) => this._call("water_heater", "set_temperature", { entity_id: a.water_heater, temperature: N }),
       0
     )}
-        </div>` : f, tt = I || r && t.show_dhw_setpoint === !1 ? u`<div class="group">
+        </div>` : f, Q = I || r && t.show_dhw_setpoint === !1 ? u`<div class="group">
             <span class="gtitle">${v("Water heating")}</span>
             ${r && t.show_dhw_setpoint === !1 ? u`<div class="row">
                   <span class="lbl">${v("Temperature")}</span>
@@ -27816,7 +27847,7 @@ const H_ = [
                     </button>`
     )}
                 </div>` : f}
-          </div>` : f, Z = (N, V, nt) => {
+          </div>` : f, tt = (N, V, nt) => {
       const ft = this._st(N);
       if (!ft) return f;
       const St = ft.attributes;
@@ -27833,9 +27864,9 @@ const H_ = [
         nt
       )}
       </div>`;
-    }, Q = this._st("curve_shift") || this._st("curve_slope") ? u`<div class="group">
+    }, Z = this._st("curve_shift") || this._st("curve_slope") ? u`<div class="group">
             <span class="gtitle">${v("Heating curve")}</span>
-            ${Z("curve_shift", v("Shift"), 0)} ${Z("curve_slope", v("Slope"), 1)}
+            ${tt("curve_shift", v("Shift"), 0)} ${tt("curve_slope", v("Slope"), 1)}
           </div>` : f, gt = [
       ["compressor_starts", v("Compressor starts"), ""],
       ["compressor_hours", v("Compressor hours"), "h"],
@@ -27848,12 +27879,12 @@ const H_ = [
       ${t.name ? u`<div class="title">${t.name}</div>` : f} ${k}
       ${$.length ? u`<div class="chips">${$}</div>` : f}
       ${L !== f || Y !== f ? u`<div class="rows">${L} ${Y}</div>` : f}
-      ${t.show_settings !== !1 && (Q !== f || tt !== f || gt.length) ? u`<div class="service ${this._open ? "open" : ""}">
+      ${t.show_settings !== !1 && (Z !== f || Q !== f || gt.length) ? u`<div class="service ${this._open ? "open" : ""}">
             <button class="sum" aria-expanded=${this._open ? "true" : "false"} @click=${this._toggle}>
               <ha-icon icon="mdi:tune-variant"></ha-icon>${v("Settings")}<span class="chev"><ha-icon icon="mdi:chevron-down"></ha-icon></span>
             </button>
             ${this._open ? u`<div class="drawer">
-                  ${tt} ${Q}
+                  ${Q} ${Z}
                   <div class="svc">
                     ${gt.map(
       ([N, V, nt]) => u`<span class="k">${V}</span><span class="v">${s(this._num(N), 2)}${nt ? u`<small> ${nt}</small>` : f}</span>`
@@ -29097,14 +29128,14 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
       this._numM = { from: R, to: R, t0: 0, fromW: w, toW: w, boxW: F, sig: x, dir: 1, text: e, moving: new Uint8Array(R.w), changed: /* @__PURE__ */ new Set(), melt: !1, ms: Mt.MORPH_MS, now: M }, U && (U.style.transform = E - w > 0.5 ? `translateX(${(w - Math.ceil(E)).toFixed(2)}px)` : ""), bn(t, fn(R, `${e}|${R.w}x${R.h}|${x}`)), this._numGlass.refresh();
       return;
     }
-    const L = (N) => parseFloat(N.replace(",", ".").replace("−", "-")), H = L(e) < L(S.text) ? -1 : 1, I = new Set(C < 1 ? S.changed : []), Y = [...S.text], tt = [...e];
-    for (let N = 0; N < Math.max(Y.length, tt.length); N++) Y[N] !== tt[N] && I.add(N);
-    const Z = new Uint8Array(R.w), Q = (N) => (g.padX + (N ? $i(tt.slice(0, N).join(""), g) : 0)) * R.scale;
+    const L = (N) => parseFloat(N.replace(",", ".").replace("−", "-")), H = L(e) < L(S.text) ? -1 : 1, I = new Set(C < 1 ? S.changed : []), Y = [...S.text], Q = [...e];
+    for (let N = 0; N < Math.max(Y.length, Q.length); N++) Y[N] !== Q[N] && I.add(N);
+    const tt = new Uint8Array(R.w), Z = (N) => (g.padX + (N ? $i(Q.slice(0, N).join(""), g) : 0)) * R.scale;
     for (const N of I) {
-      const V = N >= tt.length ? Q(tt.length) : Q(N), nt = N >= tt.length - 1 ? R.w : Q(N + 1);
-      for (let ft = Math.max(0, Math.floor(V)); ft < Math.min(R.w, Math.ceil(nt)); ft++) Z[ft] = 1;
+      const V = N >= Q.length ? Z(Q.length) : Z(N), nt = N >= Q.length - 1 ? R.w : Z(N + 1);
+      for (let ft = Math.max(0, Math.floor(V)); ft < Math.min(R.w, Math.ceil(nt)); ft++) tt[ft] = 1;
     }
-    const G = { from: O, to: R, t0: performance.now(), fromW: T, toW: w, boxW: Math.ceil(E), patW: F, sig: x, dir: H, text: e, moving: Z, changed: I, melt: z, ms: z ? Mt.MELT_MS : Mt.MORPH_MS, now: M };
+    const G = { from: O, to: R, t0: performance.now(), fromW: T, toW: w, boxW: Math.ceil(E), patW: F, sig: x, dir: H, text: e, moving: tt, changed: I, melt: z, ms: z ? Mt.MELT_MS : Mt.MORPH_MS, now: M };
     this._numM = G;
     let gt = 0;
     const vt = () => {
@@ -29561,16 +29592,16 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
   _stepper() {
     const t = this._config, e = this._hass, i = e.states[t.entity];
     if (!i) return u`<div class="frame surface dialcard stepper"><span class="dname">${t.entity}?</span></div>`;
-    const s = i.attributes, a = dt(e), o = Number(s.min_temp ?? 7), r = Number(s.max_temp ?? 35), c = Number(s.target_temp_step ?? 0.5) < 1 ? 1 : 0, d = i.state === "off" || i.state === "unavailable", h = this._pending ?? (s.temperature !== void 0 && s.temperature !== null ? Number(s.temperature) : void 0), p = h === void 0 ? "–" : new Intl.NumberFormat(a, { minimumFractionDigits: c, maximumFractionDigits: c }).format(h), m = this._nowText(), g = this._spMode === "set", _ = g ? p : m, b = g ? h : parseFloat(m.replace(",", ".")), w = s.hvac_action, x = Mt._doing(i, d), S = t.show_saving !== !1, M = S && g && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs(), y = S && g && !M && (this._pending !== void 0 || this._stepTimer !== void 0), k = M ? v("Saved") : g ? v("Target temperature") : t.label ?? x, $ = !d && (w === "heating" || w === "cooling"), z = this._modeColor(i.state), C = t.name ?? s.friendly_name ?? t.entity, T = it(yt(t.toggle_glass, t.toggle_color), t, "toggle"), D = t.pill_glass ? it(yt(t.pill_glass, t.pill_color), t, "pill") : void 0, A = t.buttons_glass || t.buttons_color && t.buttons_color !== "none" ? it(yt(t.buttons_glass ?? "frosted", t.buttons_color), t, "buttons") : void 0, F = this._sweep, E = d || h === void 0 ? 0 : Math.min(1, Math.max(0, (h - o) / (r - o))) * 100, R = F !== void 0 ? Math.round(E * F * 10) / 10 : Math.round(E), O = h !== void 0 && h >= r, U = h !== void 0 && h <= o, L = (Z) => u`<button
-        class="sbtn ${A?.cls ?? ""} ${this._hit === Z ? "hit" : ""}"
+    const s = i.attributes, a = dt(e), o = Number(s.min_temp ?? 7), r = Number(s.max_temp ?? 35), c = Number(s.target_temp_step ?? 0.5) < 1 ? 1 : 0, d = i.state === "off" || i.state === "unavailable", h = this._pending ?? (s.temperature !== void 0 && s.temperature !== null ? Number(s.temperature) : void 0), p = h === void 0 ? "–" : new Intl.NumberFormat(a, { minimumFractionDigits: c, maximumFractionDigits: c }).format(h), m = this._nowText(), g = this._spMode === "set", _ = g ? p : m, b = g ? h : parseFloat(m.replace(",", ".")), w = s.hvac_action, x = Mt._doing(i, d), S = t.show_saving !== !1, M = S && g && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs(), y = S && g && !M && (this._pending !== void 0 || this._stepTimer !== void 0), k = M ? v("Saved") : g ? v("Target temperature") : t.label ?? x, $ = !d && (w === "heating" || w === "cooling"), z = this._modeColor(i.state), C = t.name ?? s.friendly_name ?? t.entity, T = it(yt(t.toggle_glass, t.toggle_color), t, "toggle"), D = t.pill_glass ? it(yt(t.pill_glass, t.pill_color), t, "pill") : void 0, A = t.buttons_glass || t.buttons_color && t.buttons_color !== "none" ? it(yt(t.buttons_glass ?? "frosted", t.buttons_color), t, "buttons") : void 0, F = this._sweep, E = d || h === void 0 ? 0 : Math.min(1, Math.max(0, (h - o) / (r - o))) * 100, R = F !== void 0 ? Math.round(E * F * 10) / 10 : Math.round(E), O = h !== void 0 && h >= r, U = h !== void 0 && h <= o, L = (tt) => u`<button
+        class="sbtn ${A?.cls ?? ""} ${this._hit === tt ? "hit" : ""}"
         style=${A?.style ?? ""}
-        aria-label=${Z > 0 ? v("Warmer") : v("Colder")}
-        title=${Z > 0 ? v("Warmer") : v("Colder")}
-        ?disabled=${d || (Z > 0 ? O : U)}
-        @click=${() => this._arrow(Z, m, p)}
+        aria-label=${tt > 0 ? v("Warmer") : v("Colder")}
+        title=${tt > 0 ? v("Warmer") : v("Colder")}
+        ?disabled=${d || (tt > 0 ? O : U)}
+        @click=${() => this._arrow(tt, m, p)}
       >
-        <ha-icon .icon=${Z > 0 ? t.up_icon ?? "mdi:chevron-up" : t.down_icon ?? "mdi:chevron-down"}></ha-icon>
-      </button>`, H = this._swapToSet ? "to-set" : "to-now", I = this._unitText(String(e.config?.unit_system?.temperature ?? "°C")), Y = (Z) => I ? u`<span class=${Z}>${I}</span>` : f, tt = Fe && (t.number_glass === "liquid-gl" || t.number_glass === "dark-liquid-gl");
+        <ha-icon .icon=${tt > 0 ? t.up_icon ?? "mdi:chevron-up" : t.down_icon ?? "mdi:chevron-down"}></ha-icon>
+      </button>`, H = this._swapToSet ? "to-set" : "to-now", I = this._unitText(String(e.config?.unit_system?.temperature ?? "°C")), Y = (tt) => I ? u`<span class=${tt}>${I}</span>` : f, Q = Fe && (t.number_glass === "liquid-gl" || t.number_glass === "dark-liquid-gl");
     return F !== void 0 && (this._shownSp = _, this._fromSp = void 0), u`<div
       class="frame surface dialcard stepper ${t.glow === !1 ? "noglow" : ""} ${t.show_toggle === !1 || this._noSwitch ? "no-toggle" : ""} ${d ? "off" : ""} ${g ? "setting" : ""} ${$ ? "working" : ""} ${this._numAt() ? "num-at" : ""}"
       style="--mode:${z};--glow:${z};${this._numAt()}"
@@ -29585,13 +29616,13 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
       </div>
       <i class="sglow" aria-hidden="true"></i>
       <div class="snum" aria-live="polite">
-        ${tt ? u`<span class="sbig sglass" style=${this._numStyle()}
+        ${Q ? u`<span class="sbig sglass" style=${this._numStyle()}
               ><span class="dnum liq" data-now=${g ? "0" : "1"}
                 >${F !== void 0 && b !== void 0 && Number.isFinite(b) && !d ? Mt._count(Math.max(o, b - 5), b, F, _, a, 1, 0) : _}</span
               >${Y("deg wait")}</span
             >` : f}
-        ${tt ? f : this._swapOld !== void 0 ? be(`o${this._swapKey}`, u`<span class="sbig sout ${H}" style=${this._numStyle()} aria-hidden="true">${this._swapOld}${Y("deg")}</span>`) : f}
-        ${tt ? f : be(
+        ${Q ? f : this._swapOld !== void 0 ? be(`o${this._swapKey}`, u`<span class="sbig sout ${H}" style=${this._numStyle()} aria-hidden="true">${this._swapOld}${Y("deg")}</span>`) : f}
+        ${Q ? f : be(
       `n${this._swapKey}`,
       u`<span class="sbig ${this._swapOld !== void 0 ? `sin ${H}` : ""}" style=${this._numStyle()}
             >${F !== void 0 && b !== void 0 && Number.isFinite(b) && !d ? u`<span class="scount">${Mt._count(Math.max(o, b - 5), b, F, _, a, 1, 0)}</span>` : (g ? t.animate_set === "none" : t.animate_now === "none") ? _ : this._roll(_, b)}${Y("deg")}</span
@@ -29700,7 +29731,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
     const A = D || Date.now() < this._dialSetUntil || !Number.isFinite(g);
     !D && A && Number.isFinite(g) && (clearTimeout(this._dialSetTimer), this._dialSetTimer = window.setTimeout(() => this.requestUpdate(), this._dialSetUntil - Date.now() + 20));
     const F = Mt._doing(i, l), E = t.show_saving !== !1, R = E && A && !D && this._savedAt > 0 && Date.now() - this._savedAt < this._holdMs(), O = E && D && (this._pending !== void 0 || this._sendTimer !== void 0), U = t.label ?? (R ? v("Saved") : A ? v("Target temperature") : F), L = this._dw, H = this._dh, I = L && H ? vm(L, H, this._dtx, this._dty, this._dkeep, De(t.dial_x), De(t.dial_y)) : void 0;
-    let Y = f, tt = f;
+    let Y = f, Q = f;
     if (I) {
       const G = this._spinV ?? p ?? (o + r) / 2, gt = o, vt = -(G - gt) * I.per, N = p === void 0 ? void 0 : Math.round(p / c) * c, V = Number.isFinite(g) && N !== void 0 ? Math.min(g, N) : 1 / 0, nt = Number.isFinite(g) && N !== void 0 ? Math.max(g, N) : -1 / 0, ft = Number.isFinite(g) ? Math.round(g / 0.5) * 0.5 : void 0, St = 0.5, Wt = Math.ceil((I.a1 - I.a0) / I.per), At = [];
       for (let kt = Math.floor((o - Wt) / St) * St; kt <= r + Wt + 1e-9; kt += St) {
@@ -29758,7 +29789,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
                   ${oi}
                 </g>
               </svg>` : f;
-        tt = u`<i
+        Q = u`<i
           class="lens ${z.cls} ${this._spinV !== void 0 ? "grab" : ""} ${l ? "dim" : ""}"
           style="left:${kt}px;top:${Et}px;width:${ht}px;height:${ht}px;margin:${-ht / 2}px 0 0 ${-ht / 2}px;--deg:${I.ak - 270}deg;${z.style ?? ""};${Number(t.handle_zoom) > 0 ? `--glass-liquid-lens:${Math.min(2.5, Math.max(1, Number(t.handle_zoom)))};` : ""}"
           aria-hidden="true"
@@ -29766,7 +29797,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
         ></i>`;
       }
     } else this._dialPaint = void 0;
-    const Z = Bi[i.state], Q = [
+    const tt = Bi[i.state], Z = [
       ["--dband", t.dial_band_color],
       ["--dband-solid", t.dial_band_color],
       ["--dtick", t.dial_tick_color],
@@ -29775,7 +29806,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
     ].map(([G, gt]) => W(gt) ? `${G}:${W(gt)};` : "").join("");
     return u`<div
       class="frame surface dialcard ring ${l ? "off" : ""} ${A && Number.isFinite(g) ? "setting" : ""} ${t.glow === !1 ? "noglow" : ""} ${t.dial_rims === !1 ? "norim" : ""} ${this._numAt() ? "num-at" : ""}"
-      style="--mode:${this._modeColor(i.state)};${this._numAt()}${Q}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
+      style="--mode:${this._modeColor(i.state)};${this._numAt()}${Z}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
       @wheel=${this._dialWheel}
     >
       <i class="dtint" aria-hidden="true"></i>
@@ -29793,7 +29824,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
       >
         ${Y}
       </svg>
-      ${tt}
+      ${Q}
       <div class="dhead">
         <div class="dtxt">${t.show_name === !1 ? f : u`<span class="dname">${k}</span>`} ${U ? be(U, u`<span class="dlabel ssub">${U}${O ? u`<i class="dots" aria-hidden="true"><b></b><b></b><b></b></i>` : f}</span>`) : f}</div>
         ${t.show_toggle === !1 || this._noSwitch ? f : si({ on: !l, mat: $, label: k, extra: "dtoggle", onClick: () => (this._haptic("light"), this._toggle()), onSettled: () => this._glass.refresh() })}
@@ -29820,7 +29851,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
     )}
                 </div>` : f}
             <button class="dmode ${T.cls}" style=${T.style ?? ""} aria-haspopup="listbox" aria-expanded=${this._modesOpen ? "true" : "false"} @click=${() => (this._haptic("selection"), this._toggleModes())}>
-              <ha-icon .icon=${Z?.icon ?? "mdi:power"}></ha-icon><span>${v(Z ? Z.label : "Off")}</span><ha-icon class="chev" icon=${this._modesOpen ? "mdi:chevron-down" : "mdi:chevron-up"}></ha-icon>
+              <ha-icon .icon=${tt?.icon ?? "mdi:power"}></ha-icon><span>${v(tt ? tt.label : "Off")}</span><ha-icon class="chev" icon=${this._modesOpen ? "mdi:chevron-down" : "mdi:chevron-up"}></ha-icon>
             </button>
           </div>` : f}
     </div>`;
@@ -29846,7 +29877,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
       const vt = typeof t.min_max == "number" ? Math.min(t.min_max, t.hours ?? 24) : t.hours ?? 24, N = Date.now() - vt * 3600 * 1e3, V = this._series[C], nt = V.filter((ft, St) => ft.t >= N || V[St + 1]?.t > N).map((ft) => ft.v);
       nt.length && (z = { hi: Math.max(...nt), lo: Math.min(...nt) });
     }
-    const T = this._hoverInfo, D = T ? new Intl.DateTimeFormat(s, { hour: "numeric", minute: "2-digit" }).format(new Date(T.t)) : "", A = i?.state === "off", F = (vt) => vt.stopPropagation(), E = (vt) => !!vt && vt !== "none", R = t.pill_glass ?? (E(t.pill_color) ? "frosted" : void 0), O = t.buttons_glass ?? (E(t.buttons_color) ? "dark" : void 0), U = !!t.icon_background, L = !!_ && !U, H = t.icons?.icon_on?.color, I = t.icons?.icon?.color, Y = _ ? E(H) ? W(H) : U ? b : void 0 : E(I) ? W(I) : void 0, tt = t.icon_background === "none" ? "transparent" : U ? Gt(t.icon_background) : void 0, Z = m ? t.icon_on_glass : t.icon_glass, Q = Z ? `mat mat-${Z} ${L ? "on" : ""}` : `control ${L ? "active" : ""} ${U ? "own-bg" : ""} ${Y ? "own-fg" : ""}`, G = Z ? `${U ? tt === "transparent" ? "" : `${st(t.icon_background)};` : L ? `${st(g, 70)};` : ""}${Y ? `color:${Y};` : ""}` : `${U ? `--bg:${tt};${tt === "transparent" ? "" : `--sheen:${Aa};`}` : L ? `--bg:${_};--accent:${b};` : ""}${Y ? `--fg:${Y};` : ""}`, gt = t.show_name === !1 ? void 0 : t.name ?? (i ? void 0 : `${t.entity}?`);
+    const T = this._hoverInfo, D = T ? new Intl.DateTimeFormat(s, { hour: "numeric", minute: "2-digit" }).format(new Date(T.t)) : "", A = i?.state === "off", F = (vt) => vt.stopPropagation(), E = (vt) => !!vt && vt !== "none", R = t.pill_glass ?? (E(t.pill_color) ? "frosted" : void 0), O = t.buttons_glass ?? (E(t.buttons_color) ? "dark" : void 0), U = !!t.icon_background, L = !!_ && !U, H = t.icons?.icon_on?.color, I = t.icons?.icon?.color, Y = _ ? E(H) ? W(H) : U ? b : void 0 : E(I) ? W(I) : void 0, Q = t.icon_background === "none" ? "transparent" : U ? Gt(t.icon_background) : void 0, tt = m ? t.icon_on_glass : t.icon_glass, Z = tt ? `mat mat-${tt} ${L ? "on" : ""}` : `control ${L ? "active" : ""} ${U ? "own-bg" : ""} ${Y ? "own-fg" : ""}`, G = tt ? `${U ? Q === "transparent" ? "" : `${st(t.icon_background)};` : L ? `${st(g, 70)};` : ""}${Y ? `color:${Y};` : ""}` : `${U ? `--bg:${Q};${Q === "transparent" ? "" : `--sheen:${Aa};`}` : L ? `--bg:${_};--accent:${b};` : ""}${Y ? `--fg:${Y};` : ""}`, gt = t.show_name === !1 ? void 0 : t.name ?? (i ? void 0 : `${t.entity}?`);
     return u`<div
       class="frame surface ${m ? "on" : ""} ${x ? "clickable" : ""} ${t.controls === "top" ? "top" : "bottom"} ${t.compact ? "compact" : ""}"
       @pointerdown=${M(S.down)}
@@ -29861,7 +29892,7 @@ const Kr = (n) => n * Math.PI / 180, De = (n) => Number.isFinite(Number(n)) ? Nu
             </div>` : f}
       ${t.inline_value && !o ? f : u`<div class=${R ? `head mat mat-${R}` : "head lbar control"} style=${R ? st(t.pill_color) : ""}>
               <div
-                class="btn ${Q} ${p && (L || Z) ? "glow" : ""} ${o && i ? "toggle" : ""}"
+                class="btn ${Z} ${p && (L || tt) ? "glow" : ""} ${o && i ? "toggle" : ""}"
                 role=${o && i ? "button" : f}
                 aria-pressed=${o && i ? m ? "true" : "false" : f}
                 style="${G}--glow:${W(g)}"
@@ -31610,24 +31641,24 @@ const Va = (n, t) => {
     this._sel >= i.length && (this._sel = 0);
     const s = i[this._sel], a = e.states[s.entity], o = this._now(a), r = Math.max(t.max_minutes ?? 60, Math.ceil(o.dur / 60)), l = this._done.get(s.entity);
     l && Date.now() - l > P2 && this._done.delete(s.entity);
-    const c = this._done.has(s.entity) && o.state === "idle", d = o.state === "active", h = o.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : o.dur / 60 : o.left / 60), g = Math.min(1, Math.max(0, m / r)), _ = W(ps(t.color, "orange")) ?? "#ff9f0a", [b, w] = Va(qs, Pe), [x, S] = Va(qs + Ve, Pe), [M, y] = Va(qs + Ve * g, Pe), k = Ve * g, $ = `M ${b} ${w} A ${Pe} ${Pe} 0 1 1 ${x} ${S}`, z = g > 1e-3 ? `M ${b} ${w} A ${Pe} ${Pe} 0 ${k > 180 ? 1 : 0} 1 ${M} ${y}` : "", [C, T] = Va(qs, Pe + 13), [D, A] = Va(qs + Ve, Pe + 13), F = dt(e), E = d && a?.attributes.finishes_at ? new Intl.DateTimeFormat(F, { hour: "numeric", minute: "2-digit" }).format(new Date(a.attributes.finishes_at)) : "", R = this._drag !== void 0 ? Oo(this._drag * 60) : d || h ? Oo(o.left) : c ? "0:00" : Oo(o.dur), O = c ? v("Done") : d ? v("left") : h ? v("Paused") : this._drag !== void 0 ? v("Set to") : v("Timer"), U = ym(t.buttons_glass, t.buttons_color), L = ym(t.chips_glass, t.chips_color), H = t.name ?? s.name ?? a?.attributes.friendly_name ?? v("Timer"), I = t.presets ?? [1, 3, 5, 10], Y = (Z, Q, G, gt = "") => u`<button class="tb ${gt} ${gt.includes("go") ? "" : U.cls}" style=${gt.includes("go") ? "" : U.style} aria-label=${Q} title=${Q} @click=${G}>
-        <ha-icon .icon=${Z}></ha-icon><span>${Q}</span>
-      </button>`, tt = c ? [Y("mdi:check", v("OK"), () => (this._done.delete(s.entity), this.requestUpdate()), "go")] : d ? [Y("mdi:pause", v("Pause"), () => this._call("pause", s.entity)), Y("mdi:plus", v("1 min"), () => this._call("start", s.entity, { duration: xm(Math.round(this._now(e.states[s.entity]).left) + 60) })), Y("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : h ? [Y("mdi:play", v("Resume"), () => this._call("start", s.entity), "go"), Y("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : I.map(
-      (Z) => u`<button class="tb pre ${U.cls}" style=${U.style} aria-label=${v("{0} min").replace("{0}", String(Z))} @click=${() => this._start(s.entity, Z)}>
-                <b>${Z}</b><span>${v("min")}</span>
+    const c = this._done.has(s.entity) && o.state === "idle", d = o.state === "active", h = o.state === "paused", p = !d && !h, m = this._drag ?? (p ? c ? 0 : o.dur / 60 : o.left / 60), g = Math.min(1, Math.max(0, m / r)), _ = W(ps(t.color, "orange")) ?? "#ff9f0a", [b, w] = Va(qs, Pe), [x, S] = Va(qs + Ve, Pe), [M, y] = Va(qs + Ve * g, Pe), k = Ve * g, $ = `M ${b} ${w} A ${Pe} ${Pe} 0 1 1 ${x} ${S}`, z = g > 1e-3 ? `M ${b} ${w} A ${Pe} ${Pe} 0 ${k > 180 ? 1 : 0} 1 ${M} ${y}` : "", [C, T] = Va(qs, Pe + 13), [D, A] = Va(qs + Ve, Pe + 13), F = dt(e), E = d && a?.attributes.finishes_at ? new Intl.DateTimeFormat(F, { hour: "numeric", minute: "2-digit" }).format(new Date(a.attributes.finishes_at)) : "", R = this._drag !== void 0 ? Oo(this._drag * 60) : d || h ? Oo(o.left) : c ? "0:00" : Oo(o.dur), O = c ? v("Done") : d ? v("left") : h ? v("Paused") : this._drag !== void 0 ? v("Set to") : v("Timer"), U = ym(t.buttons_glass, t.buttons_color), L = ym(t.chips_glass, t.chips_color), H = t.name ?? s.name ?? a?.attributes.friendly_name ?? v("Timer"), I = t.presets ?? [1, 3, 5, 10], Y = (tt, Z, G, gt = "") => u`<button class="tb ${gt} ${gt.includes("go") ? "" : U.cls}" style=${gt.includes("go") ? "" : U.style} aria-label=${Z} title=${Z} @click=${G}>
+        <ha-icon .icon=${tt}></ha-icon><span>${Z}</span>
+      </button>`, Q = c ? [Y("mdi:check", v("OK"), () => (this._done.delete(s.entity), this.requestUpdate()), "go")] : d ? [Y("mdi:pause", v("Pause"), () => this._call("pause", s.entity)), Y("mdi:plus", v("1 min"), () => this._call("start", s.entity, { duration: xm(Math.round(this._now(e.states[s.entity]).left) + 60) })), Y("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : h ? [Y("mdi:play", v("Resume"), () => this._call("start", s.entity), "go"), Y("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : I.map(
+      (tt) => u`<button class="tb pre ${U.cls}" style=${U.style} aria-label=${v("{0} min").replace("{0}", String(tt))} @click=${() => this._start(s.entity, tt)}>
+                <b>${tt}</b><span>${v("min")}</span>
               </button>`
     );
     return u`<div class="frame surface ${c ? "done" : ""} ${d ? "running" : ""}" style="--tc:${_}">
       <div class="head">
         <span class="name">${i.length > 1 ? v("Timers") : H}</span>
         ${i.length > 1 ? u`<div class="chips">
-              ${i.map((Z, Q) => {
-      const G = this._now(e.states[Z.entity]), gt = Q === this._sel, vt = Z.name ?? e.states[Z.entity]?.attributes.friendly_name ?? Z.entity;
+              ${i.map((tt, Z) => {
+      const G = this._now(e.states[tt.entity]), gt = Z === this._sel, vt = tt.name ?? e.states[tt.entity]?.attributes.friendly_name ?? tt.entity;
       return u`<button
-                  class="chip ${gt ? `on ${L.cls}` : ""} ${G.state === "active" ? "live" : ""} ${this._done.has(Z.entity) ? "rang" : ""}"
+                  class="chip ${gt ? `on ${L.cls}` : ""} ${G.state === "active" ? "live" : ""} ${this._done.has(tt.entity) ? "rang" : ""}"
                   style=${gt ? L.style : ""}
                   aria-pressed=${gt ? "true" : "false"}
-                  @click=${() => (this._sel = Q, this._drag = void 0, P("selection"), this.requestUpdate())}
+                  @click=${() => (this._sel = Z, this._drag = void 0, P("selection"), this.requestUpdate())}
                 >
                   <span>${vt}</span>${G.state === "active" || G.state === "paused" ? u`<b>${Oo(G.left)}</b>` : f}
                 </button>`;
@@ -31657,7 +31688,7 @@ const Va = (n, t) => {
             ${g > 1e-3 || p ? j`<circle class="knob" cx=${M} cy=${y} r="8" /><circle class="knobdot" cx=${M} cy=${y} r="4" />` : f}
           </svg>
         </div>
-        <div class="controls ${p && !c ? "presets" : ""}">${tt}</div>
+        <div class="controls ${p && !c ? "presets" : ""}">${Q}</div>
       </div>
     </div>`;
   }
@@ -32854,7 +32885,7 @@ const O2 = "#0084FF", Sm = "#ff9500", F2 = "rgba(160, 160, 165, 0.78)", I2 = { c
   render() {
     const t = this._config, e = this._hass;
     if (!t || !e) return f;
-    const i = (Y, tt) => Y && Y !== "none" ? W(Y) ?? tt : tt, s = i(t.gas_color, O2), a = i(t.heating_color, Sm), o = i(t.dhw_color, Sm), r = t.show_animation !== !1, l = "gb", c = this._on("boiler"), d = this._on("demand"), h = !!this._st("pump"), p = !!this._st("dhw") || !!this._st("dhw_active"), m = this._on("dhw_active"), g = !m && (h ? this._on("pump") : c && (!this._st("demand") || d)), _ = this._val("outside", "°"), b = _ ? 64 : 34, w = b + (p ? 62 : 34), x = h && p, S = x ? 4 : 3 + (h || p ? 1 : 0), M = x ? [26, 100, 206, 274] : Array.from({ length: S }, (Y, tt) => 26 + tt * (pi - 52) / (S - 1)), y = M[1], k = p ? M[2] : M[S - 1], $ = x ? (y + k) / 2 : M[2], z = M[S - 1], C = x ? Mm : ee, T = (Y) => [Y, b], D = (Y, tt, Z, Q) => ({ d: `M${Y + tt + 2},${b} L${Z - Q - 2},${b}`, len: Z - Y - tt - Q - 4 }), A = [
+    const i = (Y, Q) => Y && Y !== "none" ? W(Y) ?? Q : Q, s = i(t.gas_color, O2), a = i(t.heating_color, Sm), o = i(t.dhw_color, Sm), r = t.show_animation !== !1, l = "gb", c = this._on("boiler"), d = this._on("demand"), h = !!this._st("pump"), p = !!this._st("dhw") || !!this._st("dhw_active"), m = this._on("dhw_active"), g = !m && (h ? this._on("pump") : c && (!this._st("demand") || d)), _ = this._val("outside", "°"), b = _ ? 64 : 34, w = b + (p ? 62 : 34), x = h && p, S = x ? 4 : 3 + (h || p ? 1 : 0), M = x ? [26, 100, 206, 274] : Array.from({ length: S }, (Y, Q) => 26 + Q * (pi - 52) / (S - 1)), y = M[1], k = p ? M[2] : M[S - 1], $ = x ? (y + k) / 2 : M[2], z = M[S - 1], C = x ? Mm : ee, T = (Y) => [Y, b], D = (Y, Q, tt, Z) => ({ d: `M${Y + Q + 2},${b} L${tt - Z - 2},${b}`, len: tt - Y - Q - Z - 4 }), A = [
       { ...D(M[0], ee, y, ee), on: c, color: s },
       ...h ? [
         { ...D(y, ee, $, C), on: g, color: a },
@@ -32868,7 +32899,7 @@ const O2 = "#0084FF", Sm = "#ff9500", F2 = "rgba(160, 160, 165, 0.78)", I2 = { c
           color: o
         }
       ] : []
-    ], F = (Y, tt, Z) => u`<span class="badge ${Y}" style="left:${(y + ee * 0.72) / pi * 100}%;top:${(b - ee * 0.72) / w * 100}%" title=${Z}><ha-icon .icon=${tt}></ha-icon></span>`, E = (Y, tt, Z, Q, G, gt = "") => this._node(T(Y), w, tt, Z, Q, G, gt), R = u`<div class="scheme" style="aspect-ratio:${pi} / ${w}">
+    ], F = (Y, Q, tt) => u`<span class="badge ${Y}" style="left:${(y + ee * 0.72) / pi * 100}%;top:${(b - ee * 0.72) / w * 100}%" title=${tt}><ha-icon .icon=${Q}></ha-icon></span>`, E = (Y, Q, tt, Z, G, gt = "") => this._node(T(Y), w, Q, tt, Z, G, gt), R = u`<div class="scheme" style="aspect-ratio:${pi} / ${w}">
       <svg viewBox="0 0 ${pi} ${w}" aria-hidden="true">
         <defs>
           <filter id="${l}-h" x="-300%" y="-300%" width="700%" height="700%">
@@ -32902,9 +32933,9 @@ const O2 = "#0084FF", Sm = "#ff9500", F2 = "rgba(160, 160, 165, 0.78)", I2 = { c
       </div>
       ${p ? E(z, m ? o : void 0, "mdi:water-boiler", this._val("dhw", "°"), v("Hot water"), m ? "pulse" : "") : f}
       ${this._on("blocked") ? F("block", "mdi:lock", v("Manual block")) : this._on("manual_hold") ? F("hold", "mdi:hand-back-right", v("Manual hold")) : f}
-    </div>`, O = (Y, tt, Z) => {
-      const Q = Y ?? (tt ? Z : void 0);
-      return Q ? { cls: `mat mat-${Q}`, style: st(tt) } : { cls: "", style: "" };
+    </div>`, O = (Y, Q, tt) => {
+      const Z = Y ?? (Q ? tt : void 0);
+      return Z ? { cls: `mat mat-${Z}`, style: st(Q) } : { cls: "", style: "" };
     }, U = O(t.modes_glass, t.modes_color, "flat"), L = O(t.active_glass, t.active_color, "dark"), H = t.show_modes === !1 ? f : this._modes(U, L), I = t.idle_color && t.idle_color !== "none" ? `--hp-idle:${W(t.idle_color)};` : "";
     return u`<div class="frame ${r ? "" : "still"} ${this.tile}" style=${I}>${t.name ? u`<div class="title">${t.name}</div>` : f} ${R} ${H}</div>`;
   }
@@ -33528,17 +33559,17 @@ const Am = new ResizeObserver((n) => {
     ] : [
       { name: v("Up"), icon: "mdi:chevron-up", value: 100 },
       { name: v("Down"), icon: "mdi:chevron-down", value: 0 }
-    ]), g = this._can(Mc, "current_position"), _ = this._can(zm), b = (t.tilts ?? U2()).map((Q, G, gt) => ({
-      ...Q,
-      deg: yn(typeof Q.value == "number" ? Q.value : G / Math.max(1, gt.length - 1) * 100)
-    })), w = t.percent_only === !0, x = d === void 0 ? "–" : w && g ? `${d} %` : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : `${v("Partially open")} · ${d} %`, S = r && !(w && g) ? v(o ? r === "closing" ? "cover.closing" : "cover.opening" : r === "closing" ? "Closing" : "Opening") : "", M = 15, y = 2 * Math.PI * M, k = (d ?? 100) < 99, $ = this._drag?.bar === "pos" ? this._value("pos") ?? d : d, z = o ? $ ?? 0 : 100 - ($ ?? 100), C = z > 1, T = this._target(), D = T === void 0 ? void 0 : o ? T : 100 - T, A = s === "blind" && t.slats !== "none", F = h === void 0 || !k && this._drag?.bar !== "tilt" ? "–" : w ? `${h} %` : h >= 90 ? v("cover.is_open") : h <= 10 ? v("cover.is_closed") : `${v("Partially open")} · ${h} %`, E = (Q, G) => u`<button class="mode mat-${t.positions_glass ?? "none"}" style=${st(t.choices_color)} title=${G.name ?? ""} aria-label=${G.name ?? ""} @click=${() => this._choose(Q, G)}>
+    ]), g = this._can(Mc, "current_position"), _ = this._can(zm), b = (t.tilts ?? U2()).map((Z, G, gt) => ({
+      ...Z,
+      deg: yn(typeof Z.value == "number" ? Z.value : G / Math.max(1, gt.length - 1) * 100)
+    })), w = t.percent_only === !0, x = d === void 0 ? "–" : w && g ? `${d} %` : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : `${v("Partially open")} · ${d} %`, S = r && !(w && g) ? v(o ? r === "closing" ? "cover.closing" : "cover.opening" : r === "closing" ? "Closing" : "Opening") : "", M = 15, y = 2 * Math.PI * M, k = (d ?? 100) < 99, $ = this._drag?.bar === "pos" ? this._value("pos") ?? d : d, z = o ? $ ?? 0 : 100 - ($ ?? 100), C = z > 1, T = this._target(), D = T === void 0 ? void 0 : o ? T : 100 - T, A = s === "blind" && t.slats !== "none", F = h === void 0 || !k && this._drag?.bar !== "tilt" ? "–" : w ? `${h} %` : h >= 90 ? v("cover.is_open") : h <= 10 ? v("cover.is_closed") : `${v("Partially open")} · ${h} %`, E = (Z, G) => u`<button class="mode mat-${t.positions_glass ?? "none"}" style=${st(t.choices_color)} title=${G.name ?? ""} aria-label=${G.name ?? ""} @click=${() => this._choose(Z, G)}>
       <ha-icon .icon=${G.icon ?? "mdi:circle-small"}></ha-icon>
-    </button>`, R = (Q, G) => {
-      const gt = this._value(Q), vt = G.value !== void 0 && gt !== void 0 && Math.abs(gt - G.value) <= 2;
-      return u`<button class="round side mat-${t.tilts_glass ?? "dark"} ${t.tilts_glass ? "" : "auto"} ${vt ? "cur" : ""}" style=${st(t.choices_color)} title=${G.name ?? ""} aria-label=${G.name ?? ""} @click=${() => this._choose(Q, G)}>
+    </button>`, R = (Z, G) => {
+      const gt = this._value(Z), vt = G.value !== void 0 && gt !== void 0 && Math.abs(gt - G.value) <= 2;
+      return u`<button class="round side mat-${t.tilts_glass ?? "dark"} ${t.tilts_glass ? "" : "auto"} ${vt ? "cur" : ""}" style=${st(t.choices_color)} title=${G.name ?? ""} aria-label=${G.name ?? ""} @click=${() => this._choose(Z, G)}>
         ${G.deg !== void 0 && !G.icon ? Cm(G.deg) : u`<ha-icon .icon=${G.icon ?? "mdi:circle-small"}></ha-icon>`}
       </button>`;
-    }, O = Io(t.bar_glass, t.bar_color, "frosted"), U = Io(t.slats_glass, t.slats_color, "flat"), L = Io(t.tray_glass, t.tray_color, "flat"), H = this._icon(C, l), I = G2[i.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], Y = (Q) => (G) => this._slide(Q, G), tt = `--c-on:${W(l) ?? "transparent"};--fill:${bi(t.fill_color) ? W(t.fill_color) : "var(--c-on)"};--c-pause:${W(t.pause_color ?? l) ?? "transparent"}`, Z = t.pause && !t.hide_pause ? u`<button
+    }, O = Io(t.bar_glass, t.bar_color, "frosted"), U = Io(t.slats_glass, t.slats_color, "flat"), L = Io(t.tray_glass, t.tray_color, "flat"), H = this._icon(C, l), I = G2[i.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], Y = (Z) => (G) => this._slide(Z, G), Q = `--c-on:${W(l) ?? "transparent"};--fill:${bi(t.fill_color) ? W(t.fill_color) : "var(--c-on)"};--c-pause:${W(t.pause_color ?? l) ?? "transparent"}`, tt = t.pause && !t.hide_pause ? u`<button
             class="round pause mat-${t.pause_glass ?? "dark"} ${c !== void 0 ? "on" : ""}"
             style=${st(t.pause_button_color)}
             title=${c !== void 0 ? v("Automation paused for {n} more min – tap to resume", { n: Math.ceil(c * (t.pause_duration ?? 3600) / 60) }) : v("Pause the automation")}
@@ -33551,22 +33582,22 @@ const Am = new ResizeObserver((n) => {
             <ha-icon icon=${c !== void 0 ? "mdi:play" : "mdi:pause"}></ha-icon>
           </button>` : f;
     if (t.layout === "vertical") {
-      const Q = A && t.slats !== "none", G = !k && this._drag?.bar !== "tilt", gt = d === void 0 ? "–" : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : v("Partially open"), vt = this._detents(), N = i.attributes.unit_of_measurement ?? "", V = d === void 0 ? "–" : this._deskAt(d).toLocaleString($t()), nt = d === void 0 ? void 0 : vt.find((ht) => Math.abs(ht.pct - d) <= 1.5), ft = a ? this._deskDir ? v(this._deskDir > 0 ? "Raising" : "Lowering") : nt?.c.name ?? `${V}${N ? ` ${N}` : ""}` : r && S ? S : w && g && d !== void 0 ? `${d}` : gt, St = bi(t.color) ? t.color : void 0, Wt = !!St && Ir(this, W(St) ?? St), At = (ht, Rt, jt) => ht === "liquid-gl" || ht === "dark-liquid-gl" ? yt(ht, Rt) : Io(ht, Rt, jt), zt = At(t.buttons_glass, t.buttons_color, "frosted"), Lt = At(t.bar_glass, t.bar_color, "frosted"), Kt = At(t.slats_glass, t.slats_color, "flat"), oi = (ht) => ht.stopPropagation(), kt = () => this._choose("tilt", { value: (h ?? 0) >= 50 ? 0 : 100 }), Et = bi(t.fill_color) ? W(t.fill_color) : t.active_color ? W(t.active_color) : `var(--glass-accent, ${W(l)})`;
+      const Z = A && t.slats !== "none", G = !k && this._drag?.bar !== "tilt", gt = d === void 0 ? "–" : d >= 99 ? v("cover.is_open") : d <= 1 ? v("cover.is_closed") : v("Partially open"), vt = this._detents(), N = i.attributes.unit_of_measurement ?? "", V = d === void 0 ? "–" : this._deskAt(d).toLocaleString($t()), nt = d === void 0 ? void 0 : vt.find((ht) => Math.abs(ht.pct - d) <= 1.5), ft = a ? this._deskDir ? v(this._deskDir > 0 ? "Raising" : "Lowering") : nt?.c.name ?? `${V}${N ? ` ${N}` : ""}` : r && S ? S : w && g && d !== void 0 ? `${d}` : gt, St = bi(t.color) ? t.color : void 0, Wt = !!St && Ir(this, W(St) ?? St), At = (ht, Rt, jt) => ht === "liquid-gl" || ht === "dark-liquid-gl" ? yt(ht, Rt) : Io(ht, Rt, jt), zt = At(t.buttons_glass, t.buttons_color, "frosted"), Lt = At(t.bar_glass, t.bar_color, "frosted"), Kt = At(t.slats_glass, t.slats_color, "flat"), oi = (ht) => ht.stopPropagation(), kt = () => this._choose("tilt", { value: (h ?? 0) >= 50 ? 0 : 100 }), Et = bi(t.fill_color) ? W(t.fill_color) : t.active_color ? W(t.active_color) : `var(--glass-accent, ${W(l)})`;
       return u`<div
         class="frame surface vert ${St ? "toned" : ""} ${Wt ? "ink-dark" : ""}"
-        style="${tt};--fill:${Et};${St ? `--tone:${W(St)}` : ""}"
+        style="${Q};--fill:${Et};${St ? `--tone:${W(St)}` : ""}"
       >
         ${St ? u`<i class="tone"></i>` : f}${this._under.canvas}
-        ${t.show_title === !1 && !Z ? f : u`<div class="title ${t.show_title === !1 ? "bare" : ""}">
+        ${t.show_title === !1 && !tt ? f : u`<div class="title ${t.show_title === !1 ? "bare" : ""}">
               ${t.show_title === !1 ? f : u`<span class="tt">
                     <span class="name">${t.name ?? i.attributes.friendly_name ?? t.entity}</span>
                     <span class="sub">${ft}</span>
                   </span>`}
-              ${Z}
+              ${tt}
             </div>`}
-        <div class="vbars ${Q ? "" : "solo"}">
+        <div class="vbars ${Z ? "" : "solo"}">
           <div
-            class="vbar pos ${o ? "gate" : ""} ${Q ? "" : "solo"} ${Lt ? Lt.cls : ""} ${g ? "" : "fixed"} ${this._drag?.bar === "pos" ? "drag" : ""}"
+            class="vbar pos ${o ? "gate" : ""} ${Z ? "" : "solo"} ${Lt ? Lt.cls : ""} ${g ? "" : "fixed"} ${this._drag?.bar === "pos" ? "drag" : ""}"
             style="${Lt ? `${Lt.style};` : ""}--pct:${z};--tgt:${D ?? 0}"
             role=${g ? "slider" : "group"}
             aria-orientation="vertical"
@@ -33603,7 +33634,7 @@ const Am = new ResizeObserver((n) => {
                   ${r && _ ? u`<ha-icon .icon=${"mdi:stop"}></ha-icon>` : a ? u`<ha-icon .icon=${t.icon ?? "mdi:desk"}></ha-icon>` : o ? u`<ha-icon .icon=${I[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : u`<ha-icon .icon=${z >= 99 ? "mdi:blinds-horizontal-closed" : "mdi:blinds-horizontal"}></ha-icon>`}
                 </button>`}
           </div>
-          ${Q ? u`<div
+          ${Z ? u`<div
                 class="vbar tilt ${Kt ? Kt.cls : ""} ${this._drag?.bar === "tilt" ? "drag" : ""} ${G ? "idle" : ""}"
                 style="${Kt ? `${Kt.style};` : ""}--pct:${G ? 0 : h ?? 0}"
                 role="slider"
@@ -33675,9 +33706,9 @@ const Am = new ResizeObserver((n) => {
                 role="button"
                 tabindex="0"
                 title=${r && _ ? v("Stop") : this._atOpenEnd() ? v(o ? "Close" : "Down") : v(o ? "cover.open" : "Up")}
-                @pointerdown=${(Q) => Q.stopPropagation()}
+                @pointerdown=${(Z) => Z.stopPropagation()}
                 @click=${() => this._iconTap()}
-                @keydown=${(Q) => (Q.key === "Enter" || Q.key === " ") && (Q.preventDefault(), this._iconTap())}
+                @keydown=${(Z) => (Z.key === "Enter" || Z.key === " ") && (Z.preventDefault(), this._iconTap())}
               >
                 ${o ? u`<ha-icon class="gicon" .icon=${I[(d ?? 0) > 1 || r ? 1 : 0]}></ha-icon>` : Y2(d ?? 100)}
               </div>`}
@@ -33685,10 +33716,10 @@ const Am = new ResizeObserver((n) => {
             ><span class="wide-only">${r && S ? `${S}${g && d !== void 0 ? ` · ${d} %` : ""}` : x}</span
             ><span class="narrow-only">${d === void 0 ? "–" : g ? `${d} %` : x}</span></span
           >
-          <span class="btns" @pointerdown=${(Q) => Q.stopPropagation()}
+          <span class="btns" @pointerdown=${(Z) => Z.stopPropagation()}
             >${r && _ ? u`<button class="mode stop mat-${t.positions_glass ?? "none"}" style=${st(t.choices_color)} title=${v("Stop")} aria-label=${v("Stop")} @click=${() => this._stop()}>
                   <ha-icon .icon=${"mdi:stop"}></ha-icon>
-                </button>` : t.show_positions === !1 ? f : m.map((Q) => E("pos", Q))}</span
+                </button>` : t.show_positions === !1 ? f : m.map((Z) => E("pos", Z))}</span
           >
         </div>
         ${A ? u`<div class="tray ${L ? L.cls : ""}" style=${L ? L.style : ""}>
@@ -33707,7 +33738,7 @@ const Am = new ResizeObserver((n) => {
             <span class="blabel">${v("Slats")}</span>
             <span class="bval">${F}</span>
           </div>
-          ${t.slats === "bar" ? f : u`<div class="tilts">${b.map((Q) => R("tilt", Q))}</div>`}
+          ${t.slats === "bar" ? f : u`<div class="tilts">${b.map((Z) => R("tilt", Z))}</div>`}
         </div>` : f}
       </div>
     </div>`;
@@ -40027,19 +40058,21 @@ const Bo = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.a
                 <ha-icon .icon=${k5[V]}></ha-icon>
               </button>`
     )}
-          </div>` : f, tt = this._config, Z = this._icon(a), Q = Hm(tt.pill_glass, tt.pill_color, "flat"), G = Hm(tt.settings_glass, tt.settings_color, "frosted"), gt = pn(tt.tray_glass, tt.tray_color, "flat"), vt = pn(tt.modes_glass, tt.modes_color, "dark");
+          </div>` : f, Q = this._config, tt = this._icon(a), Z = Hm(Q.pill_glass, Q.pill_color, "flat"), G = Hm(Q.settings_glass, Q.settings_color, "frosted"), gt = pn(Q.tray_glass, Q.tray_color, "flat"), vt = pn(Q.modes_glass, Q.modes_color, "dark");
     return u`<div class="light">
       <div
-        class="lbar ${Q ? Q.cls : "plain"} ${a ? "on" : ""} ${o === void 0 ? "switch" : ""} mode-${c} fill-${tt.fill_style ?? "fade"}"
-        style="${Q ? `${Q.style};` : ""}--fill:${g};--fill-a:${tt.fill_strength ?? 34};--pos:${b};--pct:${Math.round(b * 100)}"
+        class="lbar ${Z ? Z.cls : "plain"} ${a ? "on" : ""} ${o === void 0 ? "switch" : ""} ${Q.show_light_name === !1 && Q.show_state === !1 ? "bare" : ""} mode-${c} fill-${Q.fill_style ?? "fade"}"
+        style="${Z ? `${Z.style};` : ""}--fill:${g};--fill-a:${Q.fill_strength ?? 34};--pos:${b};--pct:${Math.round(b * 100)}"
         @click=${o === void 0 ? () => this._switch(t) : f}
       >
         ${C ? u`<i class="fill"></i>` : f}
         <div
-          class="btn ${Z.cls}"
+          class="btn ${tt.cls}"
           role="button"
+          aria-label=${_}
+          title=${_}
           aria-pressed=${a ? "true" : "false"}
-          style=${Z.style}
+          style=${tt.style}
           @pointerdown=${(N) => (N.stopPropagation(), S.down(N))}
           @pointermove=${S.move}
           @pointerup=${(N) => (N.stopPropagation(), S.up(N))}
@@ -40058,10 +40091,10 @@ const Bo = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.a
         >
           ${c !== "b" ? u`<i class="thumb"></i>` : f}
           ${c === "b" && a ? $.filter((N) => N > 0 && N < 100).map((N) => u`<i class="tick" style="left:${N}%"></i>`) : f}
-          <span class="lname">${_}</span>
-          <span class="lstate">${w}</span>
+          ${Q.show_light_name === !1 ? f : u`<span class="lname">${_}</span>`}
+          ${Q.show_state === !1 ? f : u`<span class="lstate">${w}</span>`}
         </div>
-        ${tt.drawers === "panel" ? u`<button
+        ${Q.drawers === "panel" ? u`<button
               class="tune ${G ? G.cls : ""}"
               style=${G?.style ?? ""}
               aria-label=${v("Settings")}
@@ -40072,9 +40105,9 @@ const Bo = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.a
               <ha-icon icon="mdi:tune-variant"></ha-icon>
             </button>` : Y("in")}
       </div>
-      ${tt.drawers === "panel" ? f : (
+      ${Q.drawers === "panel" ? f : (
       // the temperatures stay while it's off too (a tap lights it in that white): else the card empties
-      a && (I || l.length > 1) || !a && I && (tt.drawers === "always" || L !== f) ? u`<div class="tray ${I ? "" : "modes-only"} ${a ? "" : "unlit"} ${gt?.cls ?? ""}" style=${gt?.style ?? ""}>${Y("out")}${I ? H : f}</div>` : f
+      a && (I || l.length > 1) || !a && I && (Q.drawers === "always" || L !== f) ? u`<div class="tray ${I ? "" : "modes-only"} ${a ? "" : "unlit"} ${gt?.cls ?? ""}" style=${gt?.style ?? ""}>${Y("out")}${I ? H : f}</div>` : f
     )}
     </div>`;
   }
@@ -40134,7 +40167,7 @@ const Bo = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.a
       >
         ${t.icon ? u`<ha-icon .icon=${t.icon}></ha-icon>` : i ? u`<ha-state-icon .hass=${e} .stateObj=${i}></ha-state-icon>` : f}
       </div>
-      <span class="slabel">${a}</span>
+      ${this._config.show_light_name === !1 ? f : u`<span class="slabel">${a}</span>`}
     </div>`;
   }
   render() {
@@ -40230,7 +40263,6 @@ Ln.sidebarCapable = !0, Ln.parts = zy, Ln.styles = [
         position: relative;
         box-sizing: border-box;
         height: 100%;
-        min-height: 120px;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -40261,12 +40293,15 @@ Ln.sidebarCapable = !0, Ln.parts = zy, Ln.styles = [
         backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%)) !important;
       }
       :host([nested]:not([on-bare])) .frame.surface {
+        padding: 0;
+      }
+      /* (on Apple Home tiles the tier sets the text: dark on a light tile, white on a dark one) */
+      :host([nested]:not([on-bare]):not([glass="home"])) .frame.surface {
         --g-text: inherit;
         --g-text-2: inherit;
         --g-text-shadow: inherit;
         --g-icon-shadow: inherit;
         color: inherit;
-        padding: 0;
       }
       .title {
         padding: 0 4px;
@@ -40638,6 +40673,14 @@ Ln.sidebarCapable = !0, Ln.parts = zy, Ln.styles = [
       }
       .lbar.switch .slider {
         cursor: pointer;
+      }
+      /* a switch without its name and state: the icon in the middle of its bar */
+      .lbar.switch.bare {
+        justify-content: center;
+        cursor: pointer;
+      }
+      .lbar.switch.bare .slider {
+        display: none;
       }
       .lname {
         font-size: 14px;

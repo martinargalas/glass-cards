@@ -40,6 +40,8 @@ import "../core/light-panel";
  *       entities: [switch.bath_1, switch.bath_2, switch.bath_3]   #   a tap switches them all
  *     - entity: scene.stars_on              # a pair of scenes as one switch: on while
  *       off_scene: scene.stars_off          #   the "on" scene ran last
+ *   show_light_name: false                  # the bars without the lights' names …
+ *   show_state: false                       # … and without On / Off / 35 %; a switch without both: its icon in the middle
  *   layout: buttons                         # the lights as round buttons (switches) instead of bars
  *   scenes:
  *     - entity: scene.kitchen_relax
@@ -92,6 +94,10 @@ interface LightConfig extends BaseCardConfig {
   scenes?: (SceneItem | string)[];
   active_color?: string;
   show_name?: boolean;
+  /** each light's name in its bar / under its button (default on) */
+  show_light_name?: boolean;
+  /** each light's state in its bar – On / Off, the brightness (default on) */
+  show_state?: boolean;
   layout?: "bars" | "buttons";
   /** bars: the card as tall as its place – the last light's drawer grows down to the card's foot */
   fill_height?: boolean;
@@ -535,7 +541,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const modeMat = part(c.modes_glass, c.modes_color, "dark");
     return html`<div class="light">
       <div
-        class="lbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} ${dim === undefined ? "switch" : ""} mode-${mode} fill-${c.fill_style ?? "fade"}"
+        class="lbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} ${dim === undefined ? "switch" : ""} ${c.show_light_name === false && c.show_state === false ? "bare" : ""} mode-${mode} fill-${c.fill_style ?? "fade"}"
         style="${pill ? `${pill.style};` : ""}--fill:${fillColor};--fill-a:${c.fill_strength ?? 34};--pos:${pos};--pct:${Math.round(pos * 100)}"
         @click=${dim === undefined ? () => this._switch(l) : nothing}
       >
@@ -543,6 +549,8 @@ class GlassLight extends GlassElement<LightConfig> {
         <div
           class="btn ${icon.cls}"
           role="button"
+          aria-label=${name}
+          title=${name}
           aria-pressed=${on ? "true" : "false"}
           style=${icon.style}
           @pointerdown=${(e: PointerEvent) => (e.stopPropagation(), h.down(e))}
@@ -563,8 +571,8 @@ class GlassLight extends GlassElement<LightConfig> {
         >
           ${mode !== "b" ? html`<i class="thumb"></i>` : nothing}
           ${mode === "b" && on ? levels.filter((p) => p > 0 && p < 100).map((p) => html`<i class="tick" style="left:${p}%"></i>`) : nothing}
-          <span class="lname">${name}</span>
-          <span class="lstate">${state}</span>
+          ${c.show_light_name === false ? nothing : html`<span class="lname">${name}</span>`}
+          ${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}
         </div>
         ${c.drawers === "panel"
           ? html`<button
@@ -674,7 +682,7 @@ class GlassLight extends GlassElement<LightConfig> {
       >
         ${l.icon ? html`<ha-icon .icon=${l.icon}></ha-icon>` : st ? html`<ha-state-icon .hass=${hass} .stateObj=${st}></ha-state-icon>` : nothing}
       </div>
-      <span class="slabel">${name}</span>
+      ${this._config.show_light_name === false ? nothing : html`<span class="slabel">${name}</span>`}
     </div>`;
   }
 
@@ -778,7 +786,6 @@ class GlassLight extends GlassElement<LightConfig> {
         position: relative;
         box-sizing: border-box;
         height: 100%;
-        min-height: 120px;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -809,12 +816,15 @@ class GlassLight extends GlassElement<LightConfig> {
         backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%)) !important;
       }
       :host([nested]:not([on-bare])) .frame.surface {
+        padding: 0;
+      }
+      /* (on Apple Home tiles the tier sets the text: dark on a light tile, white on a dark one) */
+      :host([nested]:not([on-bare]):not([glass="home"])) .frame.surface {
         --g-text: inherit;
         --g-text-2: inherit;
         --g-text-shadow: inherit;
         --g-icon-shadow: inherit;
         color: inherit;
-        padding: 0;
       }
       .title {
         padding: 0 4px;
@@ -1186,6 +1196,14 @@ class GlassLight extends GlassElement<LightConfig> {
       }
       .lbar.switch .slider {
         cursor: pointer;
+      }
+      /* a switch without its name and state: the icon in the middle of its bar */
+      .lbar.switch.bare {
+        justify-content: center;
+        cursor: pointer;
+      }
+      .lbar.switch.bare .slider {
+        display: none;
       }
       .lname {
         font-size: 14px;
