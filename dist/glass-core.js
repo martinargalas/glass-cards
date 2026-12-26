@@ -558,7 +558,8 @@ const Ib = {
   de: () => import("./lang-de.js?v=aaeae4a4d9").then((n) => n.de),
   el: () => import("./lang-el.js?v=1ed981b61f").then((n) => n.el),
   es: () => import("./lang-es.js?v=8b94f600ad").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=c443c7dd59").then((n) => n.fr)
+  fr: () => import("./lang-fr.js?v=c443c7dd59").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=52661ae4e8").then((n) => n.ptBR)
 }, gk = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -568,7 +569,9 @@ const Ib = {
   // i18n-ok
   ["es", "Español"],
   // i18n-ok
-  ["fr", "Français"]
+  ["fr", "Français"],
+  // i18n-ok
+  ["pt-BR", "Português (Brasil)"]
   // i18n-ok
 ], yl = (n) => n in ad ? n : n.split("-")[0] in ad ? n.split("-")[0] : "", yp = {}, Jg = {}, Wb = 1500, gn = {};
 let hs = "en";
@@ -11005,7 +11008,7 @@ function Fw(n) {
 let dr, Df;
 const Pf = () => document.querySelector("home-assistant");
 function vs() {
-  return Df ??= import("./glass-editor.js?v=1cf3f21585").then(
+  return Df ??= import("./glass-editor.js?v=c0f114d5ba").then(
     (n) => {
       if (n.loadEditor !== vs) throw s0();
       return dr = n;
