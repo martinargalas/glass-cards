@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | ![](docs/images/popup-energy.webp) | ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
 
-Glass Cards is a set of 38 cards and a full-screen dashboard for Home Assistant, in a liquid
+Glass Cards is a set of 39 cards and a full-screen dashboard for Home Assistant, in a liquid
 glass look: panels that really refract the wallpaper, soft tiles, a dark sidebar like the Home
 app – or, for older tablets, the same look at almost no cost.
 
@@ -39,7 +39,7 @@ app – or, for older tablets, the same look at almost no cost.
 
 | Overview | Rooms | Climate and energy | Building blocks |
 | --- | --- | --- | --- |
-| [Date header](docs/cards/date-header.md) | [Room](docs/cards/room-card.md) | [Heat pump](docs/cards/heat-pump.md) | [Dashboard](docs/cards/dashboard.md) |
+| [Date header](docs/cards/date-header.md) | [Room](docs/cards/room-card.md) | [Heat pump](docs/cards/heat-pump.md) · [Gas boiler](docs/cards/gas-boiler.md) | [Dashboard](docs/cards/dashboard.md) |
 | [Clock and weather](docs/cards/clock-weather.md) | [Tile](docs/cards/tile.md) | [Schedule](docs/cards/schedule.md) | [Panel](docs/cards/panel.md) |
 | [Status bar](docs/cards/status-bar.md) | [Lights](docs/cards/light.md) | [Air quality](docs/cards/air-quality.md) | [Pop-up](docs/cards/popup.md) |
 | [People](docs/cards/people.md) | [Thermostat](docs/cards/thermostat.md) | [Radar](docs/cards/radar.md) | [Pop-up header](docs/cards/popup-header.md) |

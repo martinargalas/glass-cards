@@ -3898,7 +3898,30 @@ const e = {
   "Empty the clipboard": "Vaciar el portapapeles",
   "Copied: {what}. Paste it here or on another dashboard.": "Copiado: {what}. Pégalo aquí o en otro panel.",
   "Cut: {what}. Paste it where it belongs.": "Cortado: {what}. Pégalo donde corresponda.",
-  "Look copied: {what}.": "Aspecto copiado: {what}."
+  "Look copied: {what}.": "Aspecto copiado: {what}.",
+  "Gas boiler": "Caldera de gas",
+  "Gas, the boiler, its pump and the house as a live scheme, with the heating modes": "El gas, la caldera, su bomba y la casa como esquema en vivo, con los modos de calefacción",
+  Gas: "Gas",
+  Indoor: "Interior",
+  "Manual block": "Bloqueo manual",
+  "Manual hold": "Retención manual",
+  "Pick what your boiler has: what has no entity is left out and the rest closes up.": "Elige lo que tiene tu caldera: lo que no tiene entidad se omite y el resto se junta.",
+  "Boiler running": "Caldera en marcha",
+  "Gas used": "Consumo de gas",
+  "The number in the gas node, in the sensor's own unit": "El número en el nodo del gas, en la unidad del sensor",
+  "Indoor temperature": "Temperatura interior",
+  "Heating demand": "Demanda de calefacción",
+  "A ring around the house until the heat flows": "Un anillo alrededor de la casa hasta que fluye el calor",
+  "Weather compensation": "Compensación climática",
+  "Shown over the boiler, which sets its heat by it": "Se muestra sobre la caldera, que regula su calor según ella",
+  "Manual block and hold": "Bloqueo y retención manual",
+  "A badge on the boiler while on": "Un distintivo en la caldera mientras está activo",
+  "Heating modes": "Modos de calefacción",
+  "A drop-down helper, a select or a thermostat: its options become the buttons": "Un ayudante desplegable, un selector o un termostato: sus opciones se convierten en botones",
+  "Show the modes": "Mostrar los modos",
+  "Automatic – a drop-down from five modes on": "Automático: un desplegable a partir de cinco modos",
+  "Gas node": "Nodo del gas",
+  "Outside icon": "Icono exterior"
 };
 export {
   e as es

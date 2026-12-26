@@ -49,6 +49,7 @@ Read the reference first, then the page of each card you use: every page ends wi
 - [Chart](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/chart.md): `custom:glass-chart` – apexcharts-card in the glass look, following the period bar
 - [Graph](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/graph.md): `custom:glass-graph` – A few sensors' last hours, one at a time – their names as tabs
 - [Heat pump](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/heat-pump.md): `custom:glass-heat-pump` – The heat flowing from outside to the house and the hot water tank
+- [Gas boiler](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/gas-boiler.md): `custom:glass-gas-boiler` – The gas, the boiler, its pump, the house and the hot water, with the heating modes
 - [Period bar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/period-bar.md): `custom:glass-period-bar` – Day / week / month / year with back and forward – charts and values follow it (how)
 - [Schedule](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/schedule.md): `custom:glass-schedule` – A weekly heating schedule – modes or own temperatures, per radiator valve, room or the whole system
 - [Sun and shading](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/sun-shading.md): `custom:glass-sun-shading` – The sun over a compass with your windows and the shading decision

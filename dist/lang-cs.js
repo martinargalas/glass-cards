@@ -3907,7 +3907,30 @@ const e = {
   "Empty the clipboard": "Vyprázdnit schránku",
   "Copied: {what}. Paste it here or on another dashboard.": "Zkopírováno: {what}. Vlož to tady nebo na jiném dashboardu.",
   "Cut: {what}. Paste it where it belongs.": "Vyjmuto: {what}. Vlož to, kam patří.",
-  "Look copied: {what}.": "Vzhled zkopírován: {what}."
+  "Look copied: {what}.": "Vzhled zkopírován: {what}.",
+  "Gas boiler": "Plynový kotel",
+  "Gas, the boiler, its pump and the house as a live scheme, with the heating modes": "Plyn, kotel, jeho čerpadlo a dům jako živé schéma, s režimy topení",
+  Gas: "Plyn",
+  Indoor: "Uvnitř",
+  "Manual block": "Ruční blokace",
+  "Manual hold": "Ruční podržení",
+  "Pick what your boiler has: what has no entity is left out and the rest closes up.": "Vyberte, co váš kotel má: co nemá entitu, se vynechá a zbytek se srovná.",
+  "Boiler running": "Kotel běží",
+  "Gas used": "Spotřeba plynu",
+  "The number in the gas node, in the sensor's own unit": "Číslo v uzlu plynu, v jednotce senzoru",
+  "Indoor temperature": "Vnitřní teplota",
+  "Heating demand": "Požadavek na teplo",
+  "A ring around the house until the heat flows": "Kroužek kolem domu, dokud teplo neproudí",
+  "Weather compensation": "Ekvitermní regulace",
+  "Shown over the boiler, which sets its heat by it": "Ukazuje se nad kotlem, který podle ní řídí teplo",
+  "Manual block and hold": "Ruční blokace a podržení",
+  "A badge on the boiler while on": "Odznak na kotli, když je zapnuto",
+  "Heating modes": "Režimy topení",
+  "A drop-down helper, a select or a thermostat: its options become the buttons": "Pomocník s rozbalovací nabídkou, výběr nebo termostat: z jeho možností jsou tlačítka",
+  "Show the modes": "Zobrazit režimy",
+  "Automatic – a drop-down from five modes on": "Automaticky – od pěti režimů rozbalovací nabídka",
+  "Gas node": "Uzel plynu",
+  "Outside icon": "Ikona venkovní teploty"
 };
 export {
   e as cs

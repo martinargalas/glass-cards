@@ -123,6 +123,17 @@ export const STATUS_PARTS: PartDef[] = [
   icon("row", ".row ha-icon", "Row icons", "Icons", ".row.lit ha-icon"),
 ];
 
+export const GAS_BOILER_PARTS: PartDef[] = [
+  text("title", ".title", "Title", "Text"),
+  text("node", ".nval", "Node values", "Text"),
+  text("outside", ".outside", "Outside temperature", "Text"),
+  text("label", ".lbl", "Labels", "Text"),
+  text("mode", ".segb, .drop", "Mode buttons", "Text", ".segb.cur"),
+  icon("node", ".node ha-icon", "Node icons", "Icons", ".node.lit ha-icon"),
+  icon("outside", ".outside ha-icon", "Outside icon", "Icons"),
+  icon("mode", ".segb ha-icon, .drop ha-icon", "Mode icons", "Icons", ".segb.cur ha-icon"),
+];
+
 export const HEAT_PUMP_PARTS: PartDef[] = [
   text("title", ".title", "Title", "Text"),
   text("node", ".nval", "Node values", "Text"),

@@ -3907,7 +3907,30 @@ const e = {
   "Empty the clipboard": "Zwischenablage leeren",
   "Copied: {what}. Paste it here or on another dashboard.": "Kopiert: {what}. Hier oder in einem anderen Dashboard einfügen.",
   "Cut: {what}. Paste it where it belongs.": "Ausgeschnitten: {what}. Dort einfügen, wo es hingehört.",
-  "Look copied: {what}.": "Aussehen kopiert: {what}."
+  "Look copied: {what}.": "Aussehen kopiert: {what}.",
+  "Gas boiler": "Gasheizung",
+  "Gas, the boiler, its pump and the house as a live scheme, with the heating modes": "Gas, der Kessel, seine Pumpe und das Haus als lebendiges Schema, mit den Heizmodi",
+  Gas: "Gas",
+  Indoor: "Innen",
+  "Manual block": "Manuelle Sperre",
+  "Manual hold": "Manuelles Halten",
+  "Pick what your boiler has: what has no entity is left out and the rest closes up.": "Wähle, was dein Kessel hat: Was keine Entität hat, entfällt und der Rest rückt zusammen.",
+  "Boiler running": "Kessel läuft",
+  "Gas used": "Gasverbrauch",
+  "The number in the gas node, in the sensor's own unit": "Die Zahl im Gasknoten, in der Einheit des Sensors",
+  "Indoor temperature": "Innentemperatur",
+  "Heating demand": "Wärmeanforderung",
+  "A ring around the house until the heat flows": "Ein Ring um das Haus, bis die Wärme fließt",
+  "Weather compensation": "Witterungsgeführte Regelung",
+  "Shown over the boiler, which sets its heat by it": "Über dem Kessel angezeigt, der seine Wärme danach regelt",
+  "Manual block and hold": "Manuelle Sperre und Halten",
+  "A badge on the boiler while on": "Ein Abzeichen am Kessel, solange an",
+  "Heating modes": "Heizmodi",
+  "A drop-down helper, a select or a thermostat: its options become the buttons": "Ein Dropdown-Helfer, eine Auswahl oder ein Thermostat: Seine Optionen werden zu Tasten",
+  "Show the modes": "Modi anzeigen",
+  "Automatic – a drop-down from five modes on": "Automatisch – ab fünf Modi ein Aufklappmenü",
+  "Gas node": "Knoten Gas",
+  "Outside icon": "Symbol Außentemperatur"
 };
 export {
   e as de
