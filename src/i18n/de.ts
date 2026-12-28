@@ -4073,4 +4073,5 @@ export const de: Dict = {
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Eine neue Karte: Gas, Heizkessel, Pumpe und Haus als ein leuchtender Fluss, darunter die Heizmodi.",
   "Several cards at once": "Mehrere Karten auf einmal",
   "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Im Dashboard Studio mehrere Karten wählen und zusammen verschieben, kopieren oder entfernen – oder aus einem anderen Dashboard holen.",
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Themenfarben – die Räume-Demo nimmt ihre Farben aus einem Thema: wählen Sie ein anderes unter Darstellung → Themenfarben, und auch die Geräte ändern sich",
 };

@@ -4068,7 +4068,8 @@ const e = {
   "Any card can have a background of its own: one colour, or a linear or radial gradient.": "Chaque carte peut avoir son propre fond : une couleur, ou un dégradé linéaire ou radial.",
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Une nouvelle carte : le gaz, la chaudière, la pompe et la maison en un seul flux lumineux, avec les modes de chauffage en dessous.",
   "Several cards at once": "Plusieurs cartes à la fois",
-  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Dans Dashboard Studio, choisissez plusieurs cartes à déplacer, copier ou supprimer ensemble – ou faites-les venir d'un autre tableau de bord."
+  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Dans Dashboard Studio, choisissez plusieurs cartes à déplacer, copier ou supprimer ensemble – ou faites-les venir d'un autre tableau de bord.",
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Couleurs du thème – la démo par pièces prend ses couleurs dans un thème : choisissez-en un autre sous Apparence → Couleurs du thème et les appareils changent aussi"
 };
 export {
   e as fr

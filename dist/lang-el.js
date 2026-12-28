@@ -4068,7 +4068,8 @@ const e = {
   "Any card can have a background of its own: one colour, or a linear or radial gradient.": "Κάθε κάρτα μπορεί να έχει δικό της φόντο: ένα χρώμα ή μια γραμμική ή ακτινική διαβάθμιση.",
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Νέα κάρτα: αέριο, λέβητας, κυκλοφορητής και σπίτι σε μία φωτεινή ροή, με τις λειτουργίες θέρμανσης από κάτω.",
   "Several cards at once": "Πολλές κάρτες μαζί",
-  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Στο Dashboard Studio διαλέξτε πολλές κάρτες για να τις μετακινήσετε, να τις αντιγράψετε ή να τις αφαιρέσετε μαζί – ή φέρτε τις από άλλον πίνακα."
+  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Στο Dashboard Studio διαλέξτε πολλές κάρτες για να τις μετακινήσετε, να τις αντιγράψετε ή να τις αφαιρέσετε μαζί – ή φέρτε τις από άλλον πίνακα.",
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Χρώματα θέματος – το demo με τα δωμάτια παίρνει τα χρώματά του από ένα θέμα: διαλέξτε άλλο στο Εμφάνιση → Χρώματα θέματος και αλλάζουν και οι συσκευές"
 };
 export {
   e as el

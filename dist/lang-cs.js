@@ -4068,7 +4068,8 @@ const e = {
   "Any card can have a background of its own: one colour, or a linear or radial gradient.": "Každá karta může mít vlastní pozadí: jednu barvu, nebo lineární či radiální přechod.",
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Nová karta: plyn, kotel, čerpadlo a dům v jednom svítícím toku, pod ním režimy topení.",
   "Several cards at once": "Víc karet najednou",
-  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "V Dashboard Studiu vyberete několik karet a společně je přesunete, zkopírujete nebo odstraníte – nebo je přinesete z jiného dashboardu."
+  "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "V Dashboard Studiu vyberete několik karet a společně je přesunete, zkopírujete nebo odstraníte – nebo je přinesete z jiného dashboardu.",
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Barvy motivu – ukázka podle místností bere barvy z motivu: vyberte jiný v Vzhled → Barvy motivu a změní se i spotřebiče"
 };
 export {
   e as cs

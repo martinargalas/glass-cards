@@ -554,12 +554,12 @@ const Wv = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Jd = {
-  cs: () => import("./lang-cs.js?v=9a582165ab").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=cf5fbc6b43").then((n) => n.de),
-  el: () => import("./lang-el.js?v=bf0d2eac66").then((n) => n.el),
-  es: () => import("./lang-es.js?v=fce3fbc8cb").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=b3b37aef66").then((n) => n.fr),
-  "pt-BR": () => import("./lang-ptBR.js?v=cbf7ccaf49").then((n) => n.ptBR)
+  cs: () => import("./lang-cs.js?v=73b8bd51e5").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=22993c5de6").then((n) => n.de),
+  el: () => import("./lang-el.js?v=28d92d6c53").then((n) => n.el),
+  es: () => import("./lang-es.js?v=5b9511a8bc").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=aaa137f336").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=243b69958a").then((n) => n.ptBR)
 }, N$ = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -11318,7 +11318,7 @@ function Xy(n) {
 let el, R_;
 const N_ = () => document.querySelector("home-assistant");
 function Vs() {
-  return R_ ??= import("./glass-editor.js?v=bef8b62b15").then(
+  return R_ ??= import("./glass-editor.js?v=a1c411e841").then(
     (n) => {
       if (n.loadEditor !== Vs) throw sg();
       return el = n;
@@ -61200,7 +61200,7 @@ function M$(n, t, e) {
   };
   s.querySelector(".close").addEventListener("click", a), s.querySelector(".ok").addEventListener("click", a), s.querySelectorAll("a.item").forEach((o) => o.addEventListener("click", () => o.getAttribute("href")?.includes("glass-demo=install") ? a() : void e())), document.body.appendChild(i);
 }
-const au = "1.12.4", If = {
+const au = "1.12.5", If = {
   version: au,
   GlassElement: H,
   lit: { LitElement: re, html: u, css: st, svg: U, nothing: _ },
