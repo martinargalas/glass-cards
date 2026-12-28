@@ -422,7 +422,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   }
 
   /** What its own sidebar shows by itself (made anew each time); the rows / cards of `sidebar` come under it. */
-  ownSidebar(_arg?: unknown): { title?: string; el: HTMLElement & { hass?: HomeAssistant } } | undefined {
+  ownSidebar(_arg?: unknown): { title?: string; el: HTMLElement & { hass?: HomeAssistant }; sheet?: { opacity?: number; blur?: number } } | undefined {
     return undefined;
   }
 
@@ -475,6 +475,8 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
       title: String(name),
       icon: c.sidebar?.icon,
       side: true,
+      // (what it asks of its panel's glass)
+      ...own?.sheet,
       ...sidebarWindow(c?.sidebar),
       host: this,
       dark: this.nightNow(),

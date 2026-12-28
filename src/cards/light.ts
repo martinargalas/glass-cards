@@ -16,7 +16,7 @@ import { SHEEN, liqPart, materials, matTint, type Material } from "../core/mater
 import { UnderCanvas, resolveColor, surfaceColor } from "../core/under-canvas";
 import { backdropOf, contrastText, darkReads } from "../core/parts";
 import { LIGHT_PARTS } from "../core/card-parts";
-import { RING_IN, RING_LENS, RING_MID, RING_OUT, RING_UNDER, hueAt, paintRing, whiteAt, type RingLight, RING_MARK, paintMarks, ringAt } from "../core/glass-ring";
+import { RING_IN, RING_LENS, RING_MID, RING_OUT, RING_UNDER, hueAt, paintRing, ringWhiteAt, whiteAt, type RingLight, RING_MARK, paintMarks, ringAt } from "../core/glass-ring";
 import "../core/light-panel";
 
 /**
@@ -162,8 +162,11 @@ interface LightConfig extends BaseCardConfig {
   /** the quick choices not picked: temperatures, presets, the lights' names over the ring */
   chips_glass?: Material;
   chips_color?: string;
-  /** bars: the card as tall as its place – the last light's drawer grows down to the card's foot */
+  /** bars: the card as tall as its place – the last light's drawer grows down to the card's foot;
+   *  glass: the bars (and the whites under them) grow with the card, up to 72 px */
   fill_height?: boolean;
+  /** glass: how tall the bars are, px (default: an appliance's, --glass-room-bar-height) */
+  bar_height?: number;
   /** the drawers under the bars: while the light is on (default), always (the card keeps its height), or panel – none: a button on each
    *  bar opens the light's whole settings (brightness, temperature, colour, its scenes) in the side panel */
   drawers?: "lit" | "always" | "panel";
@@ -758,7 +761,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const at = arg as { l: LightItem; name: string } | undefined;
     const l = at?.l ?? this._lights?.[0];
     if (!hass || !c || !l || !GlassLight.hasOwnSidebar(c as unknown as Record<string, unknown>)) return undefined;
-    if (c.layout === "glass" || c.panel_view === "ring") return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: this._ringFor(l, hass) };
+    if (c.layout === "glass" || c.panel_view === "ring") return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: this._ringFor(l, hass), sheet: { opacity: 94, blur: 60 } }; // (the tiles behind would show as patches of colour round the ring)
     const scenes = (l.scenes ?? []).map((x) => (typeof x === "string" ? { entity: x } : x));
     const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: l.entity, scenes }) as HTMLElement & { hass?: HomeAssistant };
     return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: card };
@@ -1426,15 +1429,17 @@ class GlassLight extends GlassElement<LightConfig> {
     const of = `${own}|${this.hasAttribute("dark")}`;
     if (this._plain?.of !== of) this._plain = { of, is: resolveColor(this, own ?? "#ffd60a") ?? "rgb(255, 214, 10)" };
     // a white as the ring shows it there, not the light's rgb for it (a neutral white reads as peach)
-    const plain = mode === "t" && f !== undefined ? `rgb(${whiteAt(f).map(Math.round).join(", ")})` : this._plain.is;
+    const plain = mode === "t" && f !== undefined ? `rgb(${ringWhiteAt(f).map(Math.round).join(", ")})` : this._plain.is;
     // the colours as the air card shows its scale: in full where the light is, faint in the rest
+    // (the whites are pale as they are: hardly fainter away from the lens, or they would be lost in the card's white)
+    const faint = mode === "t" ? 0.1 : 0.42;
     const near = (t: number) => {
       const d = Math.abs(((((t - angle) % 1) + 1.5) % 1) - 0.5) * 2;
       const x = Math.min(1, Math.max(0, (d - 0.1) / 0.5));
-      return f === undefined ? 0.5 : 1 - 0.42 * x * x * (3 - 2 * x);
+      return f === undefined ? 0.5 : 1 - faint * x * x * (3 - 2 * x);
     };
     if (mode === "c") this._ringLight = { color: hueAt, strength: near, key: `c${angle.toFixed(4)}|${f === undefined}` };
-    else if (mode === "t") this._ringLight = { color: (t) => whiteAt(Math.abs(((t + 1.5) % 1) - 0.5) * 2), strength: near, key: `t${angle.toFixed(4)}|${f === undefined}` };
+    else if (mode === "t") this._ringLight = { color: (t) => ringWhiteAt(Math.abs(((t + 1.5) % 1) - 0.5) * 2), strength: near, key: `t${angle.toFixed(4)}|${f === undefined}` };
     else {
       const rgb = (plain.startsWith("#") ? [1, 3, 5].map((i) => parseInt(plain.slice(i, i + 2), 16)) : plain.match(/[\d.]+/g)!.slice(0, 3).map((v) => Number(v) * (plain.startsWith("color(") ? 255 : 1))) as [number, number, number];
       const upTo = mode === "b" ? (f === undefined ? 0 : angle + 0.25) : 1;
@@ -1650,7 +1655,7 @@ class GlassLight extends GlassElement<LightConfig> {
         ${dim !== undefined && mode !== "b"
           ? html`<div
               class="lbar rbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} fill-${c.fill_style ?? "solid"} ${rtone ? "" : "white"}"
-              style="${pill ? `${pill.style};` : ""}${!rtone ? "--fill:#fff;" : has(c.fill_color) ? "" : `--fill:${rtone};--fill-a:${c.fill_strength ?? 60};`}--pct:${bright}"
+              style="${pill ? `${pill.style};` : ""}${!rtone ? "--fill:#fff;" : `--fill:${rtone};${has(c.fill_color) ? "" : `--fill-a:${c.fill_strength ?? 60};`}`}--pct:${bright}"
               role="slider"
               aria-label=${tr("Brightness")}
               aria-valuemin="0"
@@ -1728,6 +1733,9 @@ class GlassLight extends GlassElement<LightConfig> {
     const frame = list.closest<HTMLElement>(".frame")!;
     const was = frame.style.getPropertyValue("--gh");
     frame.style.removeProperty("--gh");
+    const { fill_height: fill, bar_height: tall } = this._config;
+    if (tall && !fill) frame.style.setProperty("--bar-h", `${Math.min(120, Math.max(36, Number(tall) || 48))}px`);
+    else frame.style.removeProperty("--bar-h");
     const full = list.querySelector<HTMLElement>(".gbar.bright")!.offsetHeight;
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
     // (a row that always stands under a bar: the whites as chips)
@@ -1735,8 +1743,16 @@ class GlassLight extends GlassElement<LightConfig> {
     const room = list.clientHeight - gap * (n - 1) - fixed;
     const drawer = Math.max(0, ...[...list.querySelectorAll<HTMLElement>(".gin")].map((x) => x.offsetHeight));
     const keep = drawer > 0 && (n === 1 || (room - drawer) / n >= Math.min(full, 44));
-    const h = Math.floor(Math.max(36, (room - (keep ? drawer : 0)) / n));
-    const now = h < full ? `${h}px` : "";
+    let h = Math.floor(Math.max(36, (room - (keep ? drawer : 0)) / n));
+    if (fill && h > full) {
+      // as tall as they get together with the whites under them, which grow with the bars; no taller
+      // than a bar still reads as one, nor so tall that its two buttons push the name out
+      const rows = list.querySelectorAll(".gfix").length;
+      const white = (x: number) => Math.max(36, (x - 8) * 0.8);
+      h = Math.max(full, Math.min(h, 72, Math.floor(list.clientWidth / 5)));
+      while (h > full && n * h + rows * (white(h) - white(full)) > room - (keep ? drawer : 0)) h--;
+    }
+    const now = h < full || (fill && h > full) ? `${h}px` : "";
     if (now) frame.style.setProperty("--gh", now);
     if (now !== was) requestAnimationFrame(() => this._paintBars());
     if (this._open === undefined && drawer) {
@@ -2132,7 +2148,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const hass = this._hass;
     if (!c || !hass) return nothing;
     const cs = language(hass).startsWith("cs");
-    return html`<div class="frame surface ${c.fill_height && c.layout !== "buttons" && c.layout !== "ring" && c.layout !== "glass" ? "tall" : ""} ${c.layout === "glass" ? "gframe" : ""}">
+    return html`<div class="frame surface ${c.fill_height && c.layout !== "buttons" && c.layout !== "ring" && c.layout !== "glass" ? "tall" : ""} ${c.layout === "glass" ? `gframe ${c.fill_height ? "gfull" : ""} ${c.fill_height || c.bar_height ? "gbig" : ""}` : ""}">
       ${this._under.canvas}
       ${c.name && c.show_name !== false
         ? html`<div class="title">${c.icon ? html`<ha-icon class="ricon" .icon=${c.icon}></ha-icon>` : nothing}<span class="name">${c.name}</span></div>`
@@ -2933,10 +2949,44 @@ class GlassLight extends GlassElement<LightConfig> {
       /* (the padding does not go by the bars' height: that is dealt out by the room it leaves) */
       .gframe {
         /* the bar and its round buttons as the appliance tile's */
-        --gh: max(var(--glass-room-bar-height, 48px), calc(var(--glass-light-button-size, 0px) + 8px));
+        --gh: max(var(--bar-h, var(--glass-room-bar-height, 48px)), calc(var(--glass-light-button-size, 0px) + 8px));
         --btn: min(var(--glass-light-button-size, var(--g-round)), calc(var(--gh) - 8px));
         --in: calc((var(--gh) - var(--btn)) / 2);
         padding: 10px;
+      }
+      /* taller bars (fill_height, bar_height): their buttons and names grow with them */
+      .gframe.gbig {
+        --gh: var(--bar-h, var(--glass-room-bar-height, 48px));
+        --btn: calc(var(--gh) - 8px);
+      }
+      .gbig .gbar.bright .gtext :is(.lname, .lstate) {
+        font-size: clamp(13px, calc(var(--gh) * 0.12 + 8px), 17px);
+      }
+      .gbig .gfix .tchip {
+        font-size: clamp(13px, calc(var(--gh) * 0.1 + 8px), 16px);
+      }
+      .gframe.gbig .btn.gbtn svg.pw {
+        width: clamp(20px, calc(var(--btn) * 0.36), 28px);
+        height: clamp(20px, calc(var(--btn) * 0.36), 28px);
+      }
+      .gframe.gbig .gbtn.gbtn ha-icon {
+        --mdc-icon-size: clamp(18px, calc(var(--btn) * 0.36), 28px);
+      }
+      /* the settings stay as big as on the other cards, as far from the bar's end as from its top */
+      .gframe.gbig .tune.gbtn {
+        --tn: min(var(--btn), calc(var(--g-round) + 4px));
+        width: var(--tn);
+        height: var(--tn);
+        margin-right: calc((var(--btn) - var(--tn)) / 2);
+      }
+      .gframe.gbig .tune.gbtn ha-icon {
+        --mdc-icon-size: 20px;
+      }
+      .gbig .gin {
+        --btn: var(--g-round);
+      }
+      .gfull > .glist {
+        justify-content: space-evenly;
       }
       .gframe > .title {
         padding: 2px 6px 0;

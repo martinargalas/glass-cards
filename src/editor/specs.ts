@@ -4694,6 +4694,8 @@ export const lightSpec: EditorSpec = {
                 label: "Colours and scenes",
                 helper: "The round button at a bar's end opens them. One drawer at a time; a single light's is always open",
               },
+              { name: "fill_height", label: "Bars fill the card", helper: "The bars and the temperatures under them grow with the card's height; off: as tall as on the appliance cards", selector: { boolean: {} } },
+              ...(c.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px). In a card without the room the bars get lower", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }]),
               grid(
                 { name: "ticks", label: "Marks on the colours", helper: "Where the quick choices are", selector: { boolean: {} } },
                 { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } },

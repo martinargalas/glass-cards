@@ -46,6 +46,9 @@ function along(list: Rgb[], f: number): Rgb {
 /** white light, warm to cool */
 const WHITES = ["#ff9f43", "#ffbe75", "#ffe3b8", "#f3f1ee", "#cfe1ff", "#86b9ff"].map(hex);
 export const whiteAt = (f: number) => along(WHITES, f);
+/** the same on the ring: deeper, for its glass blurs them and lays its own white over them */
+const RING_WHITES = ["#ff8412", "#ffa63d", "#ffd08a", "#fff3e2", "#a9ccff", "#4d94ff"].map(hex);
+export const ringWhiteAt = (f: number) => along(RING_WHITES, f);
 /** the hues, of one strength all round (0–1) */
 const HUES = ["#ff453a", "#ff9f0a", "#ffd60a", "#8fd94a", "#30d158", "#40cfc4", "#3fb6ff", "#3f7dff", "#7a6bff", "#bf5af2", "#ff4fb4", "#ff375f", "#ff453a"].map(hex);
 const HUE_AT = [0, 32, 52, 95, 135, 172, 202, 220, 247, 280, 325, 348, 360].map((d) => d / 360);
