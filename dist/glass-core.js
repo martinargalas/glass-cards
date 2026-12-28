@@ -554,12 +554,12 @@ const Wv = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Jd = {
-  cs: () => import("./lang-cs.js?v=b65e17d016").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=1f748cc927").then((n) => n.de),
-  el: () => import("./lang-el.js?v=41f61cf2a9").then((n) => n.el),
-  es: () => import("./lang-es.js?v=b8db50aa83").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=83ea1f0ac3").then((n) => n.fr),
-  "pt-BR": () => import("./lang-ptBR.js?v=f737779986").then((n) => n.ptBR)
+  cs: () => import("./lang-cs.js?v=9a582165ab").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=cf5fbc6b43").then((n) => n.de),
+  el: () => import("./lang-el.js?v=bf0d2eac66").then((n) => n.el),
+  es: () => import("./lang-es.js?v=fce3fbc8cb").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=b3b37aef66").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=cbf7ccaf49").then((n) => n.ptBR)
 }, N$ = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -11318,7 +11318,7 @@ function Xy(n) {
 let el, R_;
 const N_ = () => document.querySelector("home-assistant");
 function Vs() {
-  return R_ ??= import("./glass-editor.js?v=41bfc285b4").then(
+  return R_ ??= import("./glass-editor.js?v=bef8b62b15").then(
     (n) => {
       if (n.loadEditor !== Vs) throw sg();
       return el = n;
@@ -61083,6 +61083,53 @@ const Of = "glass-cards-version", Ff = "https://glass.argalas.org/docs/cards/", 
         text: "The dock and pop-ups without Bubble Card, and changes made elsewhere are kept when you save.",
         doc: "/studio",
         icon: "mdi:pencil-ruler"
+      }
+    ]
+  },
+  {
+    version: "1.12.5",
+    items: [
+      {
+        name: "Theme colours",
+        text: "Six themes of three colours, or your own – pick one and everything set to its colours changes with it. For the rooms dashboard.",
+        doc: "/appearance#theme-colours",
+        icon: "mdi:palette"
+      },
+      {
+        name: "Lights on liquid glass",
+        text: "Two new layouts: a ring you turn for brightness, colour and white, and glass bars with the details in a drawer or a sidebar.",
+        doc: "light#layouts",
+        icon: "mdi:lightbulb-on"
+      },
+      {
+        name: "Blinds, redrawn",
+        text: "Bars as tall as the card, marks they snap to, slats in the sidebar and colours of your own.",
+        doc: "blind",
+        icon: "mdi:blinds"
+      },
+      {
+        name: "Build with AI",
+        text: "Describe your home to an AI assistant and it puts the dashboard together from your devices – with prompts to copy.",
+        doc: "/build-with-ai",
+        icon: "mdi:robot-happy-outline"
+      },
+      {
+        name: "Card backgrounds",
+        text: "Any card can have a background of its own: one colour, or a linear or radial gradient.",
+        doc: "/appearance#card-backgrounds",
+        icon: "mdi:gradient-horizontal"
+      },
+      {
+        name: "Gas boiler",
+        text: "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.",
+        doc: "gas-boiler",
+        icon: "mdi:fire"
+      },
+      {
+        name: "Several cards at once",
+        text: "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.",
+        doc: "/studio-cards",
+        icon: "mdi:select-multiple"
       }
     ]
   }

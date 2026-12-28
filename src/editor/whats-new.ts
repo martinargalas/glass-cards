@@ -103,6 +103,53 @@ const NEWS: { version: string; items: { name: string; text: string; doc?: string
       },
     ],
   },
+  {
+    version: "1.12.5",
+    items: [
+      {
+        name: "Theme colours",
+        text: "Six themes of three colours, or your own – pick one and everything set to its colours changes with it. For the rooms dashboard.",
+        doc: "/appearance#theme-colours",
+        icon: "mdi:palette",
+      },
+      {
+        name: "Lights on liquid glass",
+        text: "Two new layouts: a ring you turn for brightness, colour and white, and glass bars with the details in a drawer or a sidebar.",
+        doc: "light#layouts",
+        icon: "mdi:lightbulb-on",
+      },
+      {
+        name: "Blinds, redrawn",
+        text: "Bars as tall as the card, marks they snap to, slats in the sidebar and colours of your own.",
+        doc: "blind",
+        icon: "mdi:blinds",
+      },
+      {
+        name: "Build with AI",
+        text: "Describe your home to an AI assistant and it puts the dashboard together from your devices – with prompts to copy.",
+        doc: "/build-with-ai",
+        icon: "mdi:robot-happy-outline",
+      },
+      {
+        name: "Card backgrounds",
+        text: "Any card can have a background of its own: one colour, or a linear or radial gradient.",
+        doc: "/appearance#card-backgrounds",
+        icon: "mdi:gradient-horizontal",
+      },
+      {
+        name: "Gas boiler",
+        text: "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.",
+        doc: "gas-boiler",
+        icon: "mdi:fire",
+      },
+      {
+        name: "Several cards at once",
+        text: "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.",
+        doc: "/studio-cards",
+        icon: "mdi:select-multiple",
+      },
+    ],
+  },
 ];
 
 /** "1.12.0" < "1.12.1" < "1.13.0" */
