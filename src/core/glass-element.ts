@@ -10,6 +10,7 @@ import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
 import { applyAutoContrast, autoParts, contrastText, partsCss, type PartDef, type RGB } from "./parts";
 import { nightConfig } from "./night";
+import { rgbOf } from "./colors";
 import { backgroundMean, hasBackground, placeBackground, type CardBackground } from "./card-background";
 import { anySheetOpen, openSheet, type SheetHandle } from "./sheet";
 import { sidebarId, sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
@@ -17,13 +18,8 @@ import { sidebarId, sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar
 /** { color: [r,g,b] | "#rrggbb", strength: 0–100 } → CSS values; strength 100 ≈ 60 % color. */
 function tintVars(t: any): { rgb: string; a: string } | undefined {
   if (!t || typeof t !== "object") return undefined;
-  let rgb: number[] | undefined;
-  if (Array.isArray(t.color) && t.color.length === 3) rgb = t.color.map(Number);
-  else if (typeof t.color === "string" && /^#?[0-9a-f]{6}$/i.test(t.color)) {
-    const h = t.color.replace("#", "");
-    rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-  }
-  if (!rgb || rgb.some((x) => Number.isNaN(x))) return undefined;
+  const rgb = rgbOf(t.color);
+  if (!rgb) return undefined;
   const strength = Math.min(100, Math.max(0, Number(t.strength ?? 30)));
   return { rgb: rgb.join(", "), a: String((strength / 100) * 0.6) };
 }
@@ -633,7 +629,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
 }
 
 /** requestUpdate() on every Lit element below, through shadow roots. */
-function requestAll(root: ParentNode) {
+export function requestAll(root: ParentNode) {
   for (const el of root.querySelectorAll("*")) {
     (el as Partial<LitElement>).requestUpdate?.();
     if (el.shadowRoot) requestAll(el.shadowRoot);

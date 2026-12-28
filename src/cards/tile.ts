@@ -14,7 +14,7 @@ import { cssColor, tint } from "../core/colors";
 import { withAccent } from "../core/settings";
 import { inIntro, onEnter } from "../core/motion";
 import { TILE_PARTS } from "../core/card-parts";
-import { UnderCanvas, surfaceColor, darkInk } from "../core/under-canvas";
+import { UnderCanvas, resolveColor, surfaceColor, darkInk } from "../core/under-canvas";
 import { airLevel, scaleAt } from "../core/air-scale";
 import { materials, liqPart as partMat, type Material } from "../core/materials";
 import { glassSwitch, glassSwitchStyles } from "../core/glass-switch";
@@ -406,7 +406,7 @@ class GlassTile extends GlassElement<TileConfig> {
       // the same picture as last time (a card updating for something else): nothing to paint
       const airbar = frame.querySelector<HTMLElement>(".bar.airbar");
       const pct = airbar ? parseFloat(airbar.style.getPropertyValue("--pct")) || 0 : -1;
-      const key = `${frame.offsetWidth}x${frame.offsetHeight}|${on}|${this._color}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${img?.currentSrc}|${img?.complete}|${pxRect(img, frame)}|${pct}|${airbar ? pxRect(airbar, frame) : ""}`;
+      const key = `${frame.offsetWidth}x${frame.offsetHeight}|${on}|${on ? resolveColor(frame, this._color) : surfaceColor(frame)}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${img?.currentSrc}|${img?.complete}|${pxRect(img, frame)}|${pct}|${airbar ? pxRect(airbar, frame) : ""}`;
       if (key === this._painted) return;
       this._painted = key;
       const cols = on ? [`color-mix(in srgb, ${this._color} 86%, #fff 14%)`, this._color] : [surfaceColor(frame)];

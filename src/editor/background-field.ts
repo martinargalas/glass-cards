@@ -1,5 +1,7 @@
 import { LitElement, css, html, nothing } from "lit";
 import { backgroundCss, centreOf, stopsCss, stopsOf, type BackgroundStop, type CardBackground } from "../core/card-background";
+import { themeColor } from "../core/colors";
+import { THEME_COLORS } from "../core/settings";
 import { t } from "./i18n";
 
 /**
@@ -245,7 +247,8 @@ class GlassBackgroundSelector extends LitElement {
       if (k === "color") return backgroundCss({ type: "color", color: v.color ?? stopsOf(v)[0]?.color ?? "accent" });
       return backgroundCss({ ...v, type: k, stops: base });
     };
-    return html`<div class="field ${this.disabled ? "off" : ""}">
+    // the editor stands outside the dashboard: its accent for the samples
+    return html`<div class="field ${this.disabled ? "off" : ""}" style=${THEME_COLORS.map((n) => `--glass-${n}:${themeColor(n)}`).join(";")}>
       <div class="lbl">${this.label ?? ""}</div>
       <div class="kinds" role="radiogroup" aria-label=${this.label ?? ""}>
         ${KINDS.map(

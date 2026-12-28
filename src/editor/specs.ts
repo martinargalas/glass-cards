@@ -1,5 +1,5 @@
 import type { HomeAssistant } from "../core/types";
-import { ACCENTS } from "../core/settings";
+import { PALETTES } from "../core/settings";
 import { PRESETS, trackList } from "../core/layout";
 import { t } from "./i18n";
 import { popupMenu } from "../core/popup-menu";
@@ -1162,7 +1162,6 @@ export const dashboardSpec: EditorSpec = {
     breakpoint: 700,
     gap: 22,
     appearance: "auto",
-    time_tint: true,
     motion: true,
     animations: true,
     // shown on the sliders; keys mirror GLASS_DEFAULTS in core/liquid-gl.ts
@@ -1219,22 +1218,6 @@ export const dashboardSpec: EditorSpec = {
           summary: (c) => setCount(c, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 }),
         },
         {
-          key: "accent",
-          title: "Accent colour",
-          form: [
-            grid(
-              {
-                name: "accent",
-                label: "Accent colour",
-                helper: "The side dock's open button, a thermostat's mode, the tiles without a colour of their own. A name or any CSS colour (#0f7f86).",
-                selector: { select: { custom_value: true, mode: "dropdown", options: [{ value: "", label: t("None") }, ...ACCENTS.map(([v, hex]) => ({ value: v, label: `${t(v[0].toUpperCase() + v.slice(1))} (${hex})` }))] } },
-              },
-              { name: "accent_first", label: "Accent first", helper: "Over the cards' own colours (modes, tiles)", selector: { boolean: {} } },
-            ),
-          ],
-          summary: (c) => (c.accent ? String(c.accent) : t("None")),
-        },
-        {
           key: "motion",
           title: "Motion",
           form: [
@@ -1282,8 +1265,21 @@ export const dashboardSpec: EditorSpec = {
           title: "Day and night",
           open: true,
           day: true,
-          form: [grid(select("appearance", APPEARANCES), { name: "time_tint", selector: { boolean: {} } })],
+          form: [select("appearance", APPEARANCES)],
           summary: (c) => t(APPEARANCES.find(([v]) => v === (c.appearance ?? "auto"))![1]),
+        },
+        {
+          key: "theme",
+          title: "Theme colours",
+          open: true,
+          form: [
+            { custom: "theme" },
+            { name: "accent_first", label: "Accent first", helper: "Over the cards' own colours (modes, tiles)", selector: { boolean: {} } },
+          ],
+          summary: (c) => {
+            const p = PALETTES.find(([id]) => id === c.palette)?.[1];
+            return [p ? t(p) : "", c.accent || c.accent_2 || c.accent_3 ? t("own colours") : ""].filter(Boolean).join(" · ") || t("None");
+          },
         },
         { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
         { key: "glass", title: "Glass", open: true, blocks: ["looks", "levels"], summary: (c) => t(LOOK_NAMES[c.look ?? "liquid"] ?? c.look) },

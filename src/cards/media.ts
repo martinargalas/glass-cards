@@ -4035,7 +4035,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
     const c = this._config;
     if (!c || !this._hass) return nothing;
     const st = this._shownState();
-    const accent = c.accent_color || (this._color ?? "var(--glass-media-accent, rgba(255, 255, 255, 0.9))");
+    const accent = cssColor(c.accent_color) || (this._color ?? "var(--glass-media-accent, rgba(255, 255, 255, 0.9))");
     // the art's own colour lights the switched-on buttons (none without art: they keep the text's colour)
     const on = this._color ? `;--art-c:${this._color}` : "";
     const body = c.layout === "tile" ? this._tile(st) : c.layout === "screen" ? this._screen(st) : c.show === "library" ? this._libCard(st) : this._card(st);

@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from "lit";
-import { NAMED_COLORS } from "../core/colors";
+import { NAMED_COLORS, themeColor } from "../core/colors";
+import { THEME_COLORS } from "../core/settings";
 import { t } from "./i18n";
 
 /**
@@ -9,9 +10,9 @@ import { t } from "./i18n";
  * `color_rgb` (GlassCardEditor._form).
  *
  *   glass_color: {}              → "blue" or "#3a7bd5"
- *   glass_color: { rgb: true }   → [58, 123, 213] (the glass tints)
+ *   glass_color: { rgb: true }   → [58, 123, 213] or "accent" (the glass tints)
  */
-const PRESETS = ["primary", "accent", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"];
+const PRESETS = [...THEME_COLORS, "primary", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"];
 
 const toHex = (rgb: number[]) => `#${rgb.map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0")).join("")}`;
 const toRgb = (hex: string) => {
@@ -56,7 +57,7 @@ class GlassColorSelector extends LitElement {
       return { css: hex, hex, name };
     }
     if (v === "auto") return { css: AUTO_SW, name: v };
-    if (v === "primary" || v === "accent") return { css: swatch(v), name: v };
+    if (v === "primary" || THEME_COLORS.includes(v)) return { css: swatch(v), name: v };
     if (NAMED_COLORS[v]) return { css: NAMED_COLORS[v], hex: NAMED_COLORS[v], name: v };
     return { css: v, hex: /^#[0-9a-f]{6}$/i.test(v) ? v : undefined };
   }
@@ -64,9 +65,9 @@ class GlassColorSelector extends LitElement {
   private _set(v: string | undefined) {
     let value: string | number[] | undefined = v;
     if (v && this._rgb) {
-      // the tints want numbers: theme colours have none, a name is its macOS-like default
+      // the tints want numbers: a name is its macOS-like default – only the accent stays a name, it follows the dashboard
       const hex = v.startsWith("#") ? v : NAMED_COLORS[v];
-      value = hex ? toRgb(hex) : undefined;
+      value = THEME_COLORS.includes(v) ? v : hex ? toRgb(hex) : undefined;
     }
     this.value = value;
     this.dispatchEvent(new CustomEvent("value-changed", { detail: { value }, bubbles: true, composed: true }));
@@ -74,8 +75,8 @@ class GlassColorSelector extends LitElement {
 
   protected override render() {
     const cur = this._shown();
-    // theme colours (primary / accent) have no RGB of their own
-    const presets = this._rgb ? PRESETS.filter((n) => NAMED_COLORS[n]) : PRESETS;
+    // HA's primary has no RGB of its own
+    const presets = this._rgb ? PRESETS.filter((n) => THEME_COLORS.includes(n) || NAMED_COLORS[n]) : PRESETS;
     const name = cur.name ? t(colorName(cur.name)) : cur.hex ? cur.hex.toUpperCase() : t("Default");
     return html`<div class="field ${this.disabled ? "off" : ""}">
       <button class="trigger" ?disabled=${this.disabled} @click=${() => (this._open = !this._open)} aria-expanded=${this._open ? "true" : "false"}>
@@ -85,12 +86,22 @@ class GlassColorSelector extends LitElement {
       </button>
       ${this._open
         ? html`<div class="pop">
+            <div class="theme"><span>${t("Theme")}</span>
+              ${THEME_COLORS.map(
+                (n) => html`<button
+                  class="sw ${cur.name === n ? "on" : ""}"
+                  title=${t(colorName(n))}
+                  style="background:${swatch(n)}"
+                  @click=${() => this._set(n)}
+                ></button>`,
+              )}
+            </div>
             <div class="grid">
               <button class="sw empty ${cur.css ? "" : "on"}" title=${t("Default")} @click=${() => this._set(undefined)}></button>
               ${this.selector?.glass_color?.auto && !this._rgb
                 ? html`<button class="sw ${cur.name === "auto" ? "on" : ""}" title=${t("By the background")} style="background:${AUTO_SW}" @click=${() => this._set("auto")}></button>`
                 : nothing}
-              ${presets.map(
+              ${presets.filter((n) => !THEME_COLORS.includes(n)).map(
                 (n) => html`<button
                   class="sw ${cur.name === n ? "on" : ""}"
                   title=${t(colorName(n))}
@@ -189,6 +200,15 @@ class GlassColorSelector extends LitElement {
       flex-wrap: wrap;
       gap: 8px;
     }
+    .theme {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--secondary-text-color);
+    }
+    .theme .sw,
     .grid .sw {
       width: 26px;
       height: 26px;
@@ -196,6 +216,7 @@ class GlassColorSelector extends LitElement {
       padding: 0;
       cursor: pointer;
     }
+    .theme .sw.on,
     .grid .sw.on,
     .pick.on {
       outline: 2px solid var(--primary-color);
@@ -248,11 +269,13 @@ class GlassColorSelector extends LitElement {
 /** "by the background": half dark, half light */
 const AUTO_SW = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)";
 /** a preset's swatch: the accent as the glass dashboard has it (its dock's), else Home Assistant's */
-const swatch = (n: string) => (n === "accent" ? "var(--glass-accent, var(--accent-color))" : n === "primary" ? "var(--primary-color)" : NAMED_COLORS[n]);
+const swatch = (n: string) => (themeColor(n) ?? (n === "primary" ? "var(--primary-color)" : NAMED_COLORS[n]));
 
 /** A preset's name as the editor shows it. */
 function colorName(n: string): string {
   if (n === "auto") return "By the background";
+  if (n === "accent-2") return "Second theme colour";
+  if (n === "accent-3") return "Third theme colour";
   return n.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
 }
 

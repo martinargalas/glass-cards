@@ -6,7 +6,7 @@ import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
-import { cssColor, tint } from "../core/colors";
+import { cssColor, tint, themeKey } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
 import { haptic, pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
 import { language, withAccent } from "../core/settings";
@@ -1426,7 +1426,7 @@ class GlassLight extends GlassElement<LightConfig> {
     else if (f === undefined && this._reveal > 0 && this._litAt?.key === litKey) f = this._litAt.f;
     const to = f === undefined ? 0 : mode === "t" ? (f / 2) * (this._lower ? 1 : -1) : mode === "c" ? f : f - 0.25;
     const angle = this._swing(`${id}|${f === undefined}`, mode, to);
-    const of = `${own}|${this.hasAttribute("dark")}`;
+    const of = `${own}|${themeKey(this)}|${this.hasAttribute("dark")}`;
     if (this._plain?.of !== of) this._plain = { of, is: resolveColor(this, own ?? "#ffd60a") ?? "rgb(255, 214, 10)" };
     // a white as the ring shows it there, not the light's rgb for it (a neutral white reads as peach)
     const plain = mode === "t" && f !== undefined ? `rgb(${ringWhiteAt(f).map(Math.round).join(", ")})` : this._plain.is;
@@ -2270,7 +2270,9 @@ class GlassLight extends GlassElement<LightConfig> {
       }
       /* home tiles on a panel without glass: the card is its own tile, like a room card */
       :host([nested][on-bare][glass="home"]) .frame.surface {
-        background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8)))) !important;
+        /* the glass's tint over the fill (core/under-canvas surfaceColor reads both) */
+        --g-tint-layer: 1;
+        background: linear-gradient(rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0)), rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0))), var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8)))) !important;
         border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35)) !important;
         box-shadow: var(--glass-home-shadow, 0 4px 16px rgba(0, 0, 0, 0.1)) !important;
         -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%)) !important;

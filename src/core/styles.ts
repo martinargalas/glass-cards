@@ -950,7 +950,7 @@ export const control = css`
     display: none;
   }
   :host([control-glass="home"]) .control.glass {
-    background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))))) !important;
+    background: linear-gradient(var(--glass-tone, transparent), var(--glass-tone, transparent)), var(--glass-home-fill, linear-gradient(var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))), var(--glass-home-surface, var(--glass-home-day, rgba(246, 246, 248, 0.8))))) !important;
     color: var(--glass-home-text, #1c1c1e);
     /* its secondary text (a message under a title, a ✕) in the home's own colours, not the glass's white */
     --g-text: var(--glass-home-text, #1c1c1e);

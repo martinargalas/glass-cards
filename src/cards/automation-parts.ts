@@ -94,7 +94,7 @@ const partStyles = css`
     padding: 16px 20px;
     border-top: 0;
     border-radius: var(--g-radius);
-    background: var(--glass-home-surface, rgba(246, 246, 248, 0.8));
+    background: linear-gradient(rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0)), rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0))), linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.8)), var(--glass-home-surface, rgba(246, 246, 248, 0.8)));
     border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35));
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     -webkit-backdrop-filter: blur(calc(var(--glass-home-blur, 24px) * var(--glass-blur-scale, 1))) saturate(var(--glass-home-saturate, 100%));

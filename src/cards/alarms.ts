@@ -163,7 +163,7 @@ class GlassAlarms extends GlassElement<AlarmsConfig> {
     const list = frame.querySelector<HTMLElement>(".list, .slides");
     const band = list ? getComputedStyle(list).backgroundColor : "";
     const lr = list?.getBoundingClientRect();
-    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${band}|${lr ? `${lr.top}|${lr.height}` : ""}`;
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${resolveColor(frame, band)}|${lr ? `${lr.top}|${lr.height}` : ""}`;
     if (key === this._painted) return;
     this._painted = key;
     const extra = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => {

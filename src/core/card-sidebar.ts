@@ -1,3 +1,4 @@
+import { rgbOf } from "./colors";
 import type { BaseCardConfig, GlassMode } from "./types";
 import type { Material } from "./materials";
 
@@ -130,11 +131,8 @@ const len = (v: unknown) => (v === undefined || v === null || v === "" ? undefin
 /** A tint as CSS: "r, g, b" and the alpha (strength 100 ≈ 0.6). */
 export function tintRgb(t: unknown): { rgb: string; a: number } | undefined {
   if (!t || typeof t !== "object") return undefined;
-  const c = (t as Tint).color;
-  let rgb: number[] | undefined;
-  if (Array.isArray(c) && c.length === 3) rgb = c.map(Number);
-  else if (typeof c === "string" && /^#?[0-9a-f]{6}$/i.test(c)) rgb = [0, 2, 4].map((i) => parseInt(c.replace("#", "").slice(i, i + 2), 16));
-  if (!rgb || rgb.some((x) => Number.isNaN(x))) return undefined;
+  const rgb = rgbOf((t as Tint).color);
+  if (!rgb) return undefined;
   const strength = Math.min(100, Math.max(0, Number((t as Tint).strength ?? 30)));
   return { rgb: rgb.join(", "), a: (strength / 100) * 0.6 };
 }

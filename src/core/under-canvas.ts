@@ -91,18 +91,23 @@ export function resolveColor(el: HTMLElement, css: string): string | undefined {
 /** The flat colour a card's surface shows (its first background colour, laid on white). */
 export function surfaceColor(el: HTMLElement): string {
   const s = getComputedStyle(el);
-  const m = s.backgroundImage.match(/(rgba?\([^)]*\)|color\([^)]*\))/);
-  const raw = m?.[1] ?? s.backgroundColor;
+  const m = s.backgroundImage.match(/rgba?\([^)]*\)|color\([^)]*\)/g) ?? [];
+  // a tint laid over the fill as a layer of its own (--g-tint-layer): the fill is the next one, the tint goes over it
+  const layered = s.getPropertyValue("--g-tint-layer").trim() === "1";
+  const raw = m[layered ? 2 : 0] ?? s.backgroundColor;
+  const tint = layered ? (m[0]?.match(/[\d.]+/g)?.map(Number) ?? []) : [];
+  const ta = tint.length === 4 ? tint[3] : 0;
   const v = resolveColor(el, raw) ?? "rgb(244, 244, 246)";
   const n = v.match(/[\d.]+/g)?.map(Number) ?? [];
   // color(srgb r g b / a) gives 0–1, rgb() 0–255
   const unit = v.startsWith("color(") ? 255 : 1;
   const [r, g, b] = [n[0] ?? 0.96, n[1] ?? 0.96, n[2] ?? 0.96].map((x) => x * unit);
   const a = n[3] ?? 1;
-  const mix = (x: number) => Math.round(x * a + 255 * (1 - a));
+  const fill = (x: number) => Math.round(x * a + 255 * (1 - a));
   // its own background (card_background) over it
   const own = backgroundMean(el);
-  const over = (x: number, i: number) => (own ? Math.round(own[i] * own[3] + mix(x) * (1 - own[3])) : mix(x));
+  const mixAt = (x: number, i: number) => (ta ? Math.round(tint[i] * ta + fill(x) * (1 - ta)) : fill(x));
+  const over = (x: number, i: number) => (own ? Math.round(own[i] * own[3] + mixAt(x, i) * (1 - own[3])) : mixAt(x, i));
   return `rgb(${over(r, 0)}, ${over(g, 1)}, ${over(b, 2)})`;
 }
 

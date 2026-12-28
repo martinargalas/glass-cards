@@ -23,13 +23,14 @@ function viewsOf(hass: HomeAssistant, url: string) {
   }
   return p;
 }
-import { lookOf, preview, resolveGlass, setPreviewMode, settings, type Look } from "../core/settings";
+import { lookOf, preview, resolveGlass, setPreviewMode, settings, THEME_COLORS, type Look } from "../core/settings";
 import { editorLang, editorLangPref, setEditorLang, t, tSchema } from "./i18n";
 import { LANGS, langReady, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
 import { configForMode } from "../core/container";
 import "./color-field";
 import "./background-field";
+import "./theme-field";
 import { createCard } from "../core/registry";
 import { sidebarPanel, type CardSidebar } from "../core/card-sidebar";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookClip } from "./look-clip";
@@ -822,7 +823,6 @@ const LABELS: Record<string, string> = {
   tile_glass: "Material of cards inside panels",
   control_glass: "Material of the items inside",
   appearance: "Light / dark mode",
-  time_tint: "Time-of-day tint",
   breakpoint: "Mobile / tablet breakpoint",
   dock_space: "Space for the bottom navigation",
   align: "Alignment",
@@ -970,7 +970,6 @@ const HELPERS: Record<string, string> = {
 
   preset: "",
   appearance: "When to use the dark (night) glass.",
-  time_tint: "Subtle warm tint in the morning and evening, blue at night.",
   glass: "Empty = as the panel or the dashboard (inside a panel with glass the card then has no tile of its own). A material picked here always gives the card a tile of its own: Liquid refracts light, Dark liquid is the Apple Home sidebar's dark glass, Frosted is blurred, No blur is the fastest, Home is a matte tile as in Apple Home. None = no tile at all.",
   tile_glass: "Cards inside panels, e.g. rooms. Empty = same as the panel.",
   control_glass: "Buttons, chips and people. Empty = same as the card they sit on.",
@@ -2019,7 +2018,7 @@ export class GlassCardEditor extends LitElement {
             const next: Record<string, any> = { ...c };
             if (v.type && v.type !== (lookDefault ?? (inherit ? "" : "liquid"))) next[gk] = v.type;
             else delete next[gk];
-            next[tk] = Array.isArray(v.color) && Number(v.strength) > 0 ? { color: v.color, strength: Number(v.strength) } : undefined;
+            next[tk] = (Array.isArray(v.color) || THEME_COLORS.includes(v.color)) && Number(v.strength) > 0 ? { color: v.color, strength: Number(v.strength) } : undefined;
             if (!next[tk]) delete next[tk];
             this._emit(next);
           },
@@ -2726,6 +2725,7 @@ export class GlassCardEditor extends LitElement {
    *   { custom: "list", list }  – one of the spec's `lists`, here instead of at the top
    *   { custom: "list", list, at: [key, i], title } – that list kept in item i of list `key`
    *   { custom: "spot", name, label?, helper?, default?, compact? } – one of nine places on a picture of the panel (compact: nothing in the middle column runs across it)
+   *   { custom: "theme" } – the dashboard's colour theme (editor/theme-field)
    *   { custom: "hint", text }  – a line of explanation
    *   { custom: "picks", lists, add } – several lists behind one "add" button: only those with items show
    *   { custom: "sidebar", card?, light? } – what the card's sidebar shows now, live (a card's config, or a light's settings), behind a toggle
@@ -2767,7 +2767,9 @@ export class GlassCardEditor extends LitElement {
           }}
           ><div class="sec">${this._blocks(s.schema)}</div></ha-expansion-panel
         >`);
-      } else if (s.custom === "tiles") out.push(this._tiles(s));
+      } else if (s.custom === "theme")
+        out.push(html`<glass-theme-field .config=${this._config} @theme-changed=${(e: CustomEvent) => (e.stopPropagation(), this._emit({ ...this._config, ...e.detail }))}></glass-theme-field>`);
+      else if (s.custom === "tiles") out.push(this._tiles(s));
       else if (s.custom === "list") {
         const l = this.spec.lists?.find((x) => x.name === s.list);
         if (l) out.push(s.at ? this._listAt(l, s.at, s.title) : this._list(l));

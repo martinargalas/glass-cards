@@ -16,7 +16,7 @@ import { fieldShape, glassFont, glassTextField, glassTextWidth, type TextLook } 
 import { haptic } from "../core/actions";
 import { airScene, airSceneStyles } from "./air-scene";
 import { isDark, withAccent } from "../core/settings";
-import { cssColor } from "../core/colors";
+import { cssColor, themeKey } from "../core/colors";
 import { liqPart, materials, matTint, type Material } from "../core/materials";
 import { AIR_QUALITY_PARTS } from "../core/card-parts";
 import { CO2_LIMITS, KNOWN, SCALE, VOC_LIMITS, airLevel, isCo2, isVoc, limitsOf, type Limits } from "../core/air-scale";
@@ -220,7 +220,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     const cs = getComputedStyle(el);
     const text = el.textContent?.trim() ?? "";
     const size = parseFloat(cs.fontSize) || 80;
-    const key = `${text}|${size}|${el.offsetHeight}|${night}|${col}`;
+    const key = `${text}|${size}|${el.offsetHeight}|${night}|${col}|${themeKey(this)}`;
     if (key === this._numKey) return;
     this._numKey = key;
     // SF Pro Rounded once loaded (shipped beside the bundle); the card's own glass digits till then

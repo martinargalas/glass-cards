@@ -20,6 +20,9 @@ export interface GlassSettings {
   dark?: boolean;
   /** The dashboard's accent colour (CSS colour), undefined = none. */
   accent?: string;
+  /** The theme's two other colours (`palette`, `accent_2`, `accent_3`): only where a card's setting names them. */
+  accent_2?: string;
+  accent_3?: string;
   /** The accent wins over the cards' own colours (a thermostat's modes, a tile's colour). */
   accent_first?: boolean;
 }
@@ -34,6 +37,36 @@ export const ACCENTS: [string, string][] = [
   ["green", "#2c7a47"],
   ["slate", "#56677f"],
 ];
+
+/**
+ * Colour themes of a dashboard (`palette`): the accent and two colours that go with it. The accent works by itself
+ * (docks, switches, bars), the other two only where a card's colour is set to `accent-2` / `accent-3` –
+ * so changing the theme recolours what was given its colours, and nothing else.
+ */
+export const PALETTES: [id: string, name: string, colors: [string, string, string]][] = [
+  ["lagoon", "Lagoon", ["#0f7f86", "#5fb3a6", "#7c8cf0"]],
+  ["harbour", "Harbour", ["#2b6a8c", "#8cc3cc", "#e0a458"]],
+  ["ember", "Ember", ["#b4481f", "#e8b04f", "#7f9073"]],
+  ["grove", "Grove", ["#2c7a47", "#b9cf73", "#c98a52"]],
+  ["slate", "Slate", ["#56677f", "#e28f6f", "#9db5c4"]],
+  ["dune", "Dune", ["#9a6b45", "#dcbc92", "#5f858a"]],
+];
+/** The glass's tone on a whole dashboard (`glass_tone`): "r, g, b" and alpha by day and by night. None = neutral. */
+export const GLASS_TONES: Record<string, { day: [string, number]; night: [string, number] }> = {
+  cool: { day: ["150, 195, 255", 0.08], night: ["50, 95, 170", 0.1] },
+  warm: { day: ["255, 205, 140", 0.085], night: ["150, 95, 45", 0.09] },
+};
+/** The names a colour setting takes for the theme's colours. */
+export const THEME_COLORS = ["accent", "accent-2", "accent-3"];
+
+/** The second and third colour without a palette: the appliances' own two, so a card set to them never falls to a shade of HA's accent. */
+export const PLAIN_COLORS = ["#5fb3a6", "#7c8cf0"] as const;
+
+/** The dashboard's theme: its palette, each colour replaced by one of its own where set. */
+export function themeOf(c: { palette?: string; accent?: string; accent_2?: string; accent_3?: string }): [string?, string?, string?] {
+  const p = PALETTES.find(([id]) => id === c.palette)?.[2];
+  return [accentColor(c.accent) ?? p?.[0], c.accent_2 || p?.[1] || PLAIN_COLORS[0], c.accent_3 || p?.[2] || PLAIN_COLORS[1]];
+}
 
 /** An accent's name (teal, blue…) or any CSS colour → the colour. */
 export const accentColor = (a?: string) => (a ? (ACCENTS.find(([n]) => n === a)?.[1] ?? a) : undefined);

@@ -1136,7 +1136,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         flex-direction: column;
         gap: 2px;
         color: var(--glass-home-text, #1c1c1e);
-        background: var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.86)), var(--glass-home-surface, rgba(246, 246, 248, 0.86))));
+        background: linear-gradient(rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0)), rgba(var(--glass-tile-tint, 255, 255, 255), var(--glass-tile-tint-a, 0))), var(--glass-home-fill, linear-gradient(var(--glass-home-surface, rgba(246, 246, 248, 0.86)), var(--glass-home-surface, rgba(246, 246, 248, 0.86))));
         border: 0.5px solid var(--glass-home-border, rgba(255, 255, 255, 0.35));
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
         -webkit-backdrop-filter: blur(calc(24px * var(--glass-blur-scale, 1))) saturate(160%);

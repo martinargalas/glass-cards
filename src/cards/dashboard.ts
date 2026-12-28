@@ -41,12 +41,12 @@ const WALLPAPER_KEY = "glass-wallpaper";
   tick();
 })();
 import { css, html, nothing, type LitElement } from "lit";
-import { GlassElement } from "../core/glass-element";
+import { GlassElement, requestAll } from "../core/glass-element";
 import { dayVars, gridGrips, nightVars, selectable, sideDayVars, sideFrostedVars, sideMonoVars, sideVars } from "../core/styles";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
-import { accentColor, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
+import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
 import { dockClaimed, dockLoan, onDockLoan } from "../core/dock-lend";
@@ -124,6 +124,12 @@ interface DashboardConfig extends BaseCardConfig {
   /** Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button,
    *  a thermostat's mode, the tiles without a colour of their own */
   accent?: string;
+  /** a colour theme (core/settings PALETTES): the accent and two more, for the cards' colours set to accent-2 / accent-3 */
+  palette?: string;
+  accent_2?: string;
+  /** the tone of the whole dashboard's glass; none = neutral */
+  glass_tone?: "cool" | "warm";
+  accent_3?: string;
   /** the accent wins over the cards' own colours (default false: a card's own colour first) */
   accent_first?: boolean;
   /** The screen's areas: classic (column left), right, sidebar (column full height), three, stacked or single (main area only). */
@@ -222,7 +228,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   }
   /** A new dashboard starts on the living-room wallpaper, by day and at night. */
   static getStubConfig() {
-    return structuredClone(DEFAULT_WALLPAPER) as unknown as Partial<DashboardConfig>;
+    // the tint by the time of day: only dashboards from before it left the editor (none set = on)
+    return { ...structuredClone(DEFAULT_WALLPAPER), time_tint: false } as unknown as Partial<DashboardConfig>;
   }
 
   static override properties = { ...GlassElement.properties, _mode: { state: true } };
@@ -985,6 +992,40 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return "transparent";
   }
 
+  private _toned = "";
+
+  /**
+   * The dashboard's glass tone (glass_tone: cool | warm) as the tint its panels and cards inherit –
+   * under a tint set for the dashboard's glass, and under any card's own.
+   */
+  private _applyTone(dark: boolean) {
+    const tone = GLASS_TONES[this._config.glass_tone ?? ""]?.[dark ? "night" : "day"];
+    // pills on the glass (Apple Home's): the tone alone, a tint of the tiles is not theirs
+    if (tone) this.style.setProperty("--glass-tone", `rgba(${tone[0]}, ${tone[1]})`);
+    else this.style.removeProperty("--glass-tone");
+    const c = this._config as Record<string, any>;
+    const levels = tone ? (["panel", "tile"] as const).filter((l) => !c[l === "panel" ? "glass_tint" : "tile_tint"]) : [];
+    for (const l of this._toned.split(" ").filter((x) => x && !(levels as string[]).includes(x))) {
+      // a tint set meanwhile stays
+      if (c[l === "panel" ? "glass_tint" : "tile_tint"]) continue;
+      this.style.removeProperty(`--glass-${l}-tint`);
+      this.style.removeProperty(`--glass-${l}-tint-a`);
+    }
+    for (const l of levels) {
+      this.style.setProperty(`--glass-${l}-tint`, tone![0]);
+      this.style.setProperty(`--glass-${l}-tint-a`, String(tone![1]));
+    }
+    const now = levels.join(" ");
+    const key = `${now}${tone ?? ""}`;
+    if (key !== this._toneKey) {
+      this._toneKey = key;
+      requestAnimationFrame(() => scheduleAll());
+    }
+    this._toned = now;
+  }
+  private _toneKey = "";
+  private _theme?: string;
+
   private _wallpaper?: string;
   private _wallpaperTries = 0;
 
@@ -1030,6 +1071,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       requestAnimationFrame(() => scheduleAll());
     }
     this.style.setProperty("--glass-tint", this._tint(this._hass, dark));
+    this._applyTone(dark);
     // the round buttons one size across the cards (core/styles --g-round)
     for (const [k, v] of [["--glass-round-button", this._config.round_button_size], ["--glass-round-button-primary", this._config.round_button_primary_size]] as const) {
       if (typeof v === "number" && v > 0) this.style.setProperty(k, `${v}px`);
@@ -1055,11 +1097,17 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     settings.control_glass = c.control_glass ?? look?.control_glass;
     settings.sidebar = look?.sidebar;
     settings.bar_glass = look?.bar_glass;
-    settings.accent = accentColor(c.accent);
+    [settings.accent, settings.accent_2, settings.accent_3] = themeOf(c);
     settings.accent_first = !!c.accent_first;
     // the cards' CSS reads it as --glass-accent (inherited through their shadow roots)
-    if (settings.accent) this.style.setProperty("--glass-accent", settings.accent);
-    else this.style.removeProperty("--glass-accent");
+    for (const [name, v] of [["--glass-accent", settings.accent], ["--glass-accent-2", settings.accent_2], ["--glass-accent-3", settings.accent_3]] as const)
+      if (v) this.style.setProperty(name, v);
+      else this.style.removeProperty(name);
+    // the cards kept through a change of settings: tints and glass worked out from the accent, anew
+    // (against this dashboard's own last theme: the settings are shared with the studio's preview, which had it first)
+    const theme = [settings.accent, settings.accent_2, settings.accent_3].join();
+    if (this._theme !== undefined && this._theme !== theme) setTimeout(() => this.shadowRoot && requestAll(this.shadowRoot), 80);
+    this._theme = theme;
     super.setConfig(config);
     this._syncDemo();
     // Editor typing sends a config per keystroke: rebuild once it settles.
@@ -1105,7 +1153,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (this._preview && this.previewDark !== undefined) return this.previewDark;
     // the config as set: `dark:` never says when it is night
     // ?appearance=light|dark|sun|auto in the page's address over it (try a look on one device, e.g. by day at night)
-    const q = new URLSearchParams(location.search).get("appearance");
+    // – not in the editor's preview: that shows the setting being changed
+    const q = this._preview ? null : new URLSearchParams(location.search).get("appearance");
     const a = q && ["auto", "light", "dark", "sun"].includes(q) ? q : ((this._rawConfig ?? this._config)?.appearance ?? "auto");
     return a === "dark" || (a === "auto" && !!hass?.themes?.darkMode) || (a === "sun" && hass?.states["sun.sun"]?.state === "below_horizon");
   }
@@ -1223,6 +1272,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       let on = false;
       for (let i = 0; n && i < 12 && !on; i++) {
         on = (n as Element).localName === "hui-card-options";
+        // cards taller than the window: the bar with "Edit" (the way to the studio) stays at its bottom edge
+        const bar = on ? (n as Element).shadowRoot?.querySelector<HTMLElement>("ha-card") : undefined;
+        if (bar && bar.style.position !== "sticky") Object.assign(bar.style, { position: "sticky", bottom: "0", zIndex: "5" });
         n = (n as Element).parentNode ?? ((n as unknown as ShadowRoot).host ?? null);
       }
       if (on !== this.hasAttribute("editing")) this.toggleAttribute("editing", on);

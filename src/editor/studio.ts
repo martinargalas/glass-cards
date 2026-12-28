@@ -5,7 +5,7 @@ import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
-import { language, preview, previewSize, setPreviewMode } from "../core/settings";
+import { language, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { addStarterDashboard } from "./starter";
 import { ALSO_KEY } from "./offer";
@@ -378,7 +378,16 @@ export class GlassStudio extends LitElement {
     }
   }
 
+  /** the dashboard's appearance (day / night) as last seen: a change of it shows at once, see willUpdate */
+  private _appearance?: string;
+
   protected override willUpdate(changed: Map<string, unknown>) {
+    // light / dark mode picked: the preview held at day or night lets go, or the choice would show nothing
+    const look = this._config?.appearance ?? "auto";
+    if (this._config && look !== this._appearance) {
+      if (this._appearance !== undefined) this._pvDark = undefined;
+      this._appearance = look;
+    }
     // another card: its editor starts in visual mode again
     if (changed.has("_sel")) {
       this._yaml = false;
@@ -4109,7 +4118,7 @@ export class GlassStudio extends LitElement {
             const v = e.detail.value as Cfg;
             this._sbSetKeys(holder, {
               [pre + gk]: v.type || undefined,
-              [pre + tk]: Array.isArray(v.color) && Number(v.strength) > 0 ? { color: v.color, strength: Number(v.strength) } : undefined,
+              [pre + tk]: (Array.isArray(v.color) || THEME_COLORS.includes(v.color)) && Number(v.strength) > 0 ? { color: v.color, strength: Number(v.strength) } : undefined,
             });
           }}
         ></ha-form>
@@ -5763,7 +5772,7 @@ export class GlassStudio extends LitElement {
       const full = await loadConfig(this.hass as any, url);
       const hits = findGlass(full);
       const hit = hits[which] ?? hits[0];
-      const card = hit ? (get(full, hit.path) as Cfg) : { type: "custom:glass-dashboard", ...structuredClone(DEFAULT_WALLPAPER) };
+      const card = hit ? (get(full, hit.path) as Cfg) : { type: "custom:glass-dashboard", ...structuredClone(DEFAULT_WALLPAPER), time_tint: false };
       this._host = { url, mode: info.mode, full, base: JSON.stringify(full), path: hit?.path ?? [], card: hit ? JSON.stringify(card) : "", newView: !hit, hits, which: hit ? hits.indexOf(hit) : 0 };
       this.lovelace = { config: full, urlPath: url, mode: info.mode, editMode: true, locale: (this.hass as any)?.locale };
       this._closePopup();

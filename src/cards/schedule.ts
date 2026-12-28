@@ -8,7 +8,7 @@ import { cardEditor } from "../editor/lazy";
 import { surface } from "../core/styles";
 import { LiquidController } from "../core/liquid";
 import { UnderCanvas, surfaceColor, resolveColor } from "../core/under-canvas";
-import { cssColor } from "../core/colors";
+import { cssColor, themeKey } from "../core/colors";
 import { haptic } from "../core/actions";
 import { language } from "../core/settings";
 import { liqPart, materials, type Material } from "../core/materials";
@@ -361,7 +361,7 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const runs = [...frame.querySelectorAll<HTMLElement>(".run.liq[data-glow]")];
     this._ink(frame, col, runs);
     const rects = runs.map((r) => r.getBoundingClientRect());
-    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${runs.map((r, i) => `${r.dataset.glow}/${r.dataset.a}@${Math.round(rects[i].left)},${Math.round(rects[i].top)},${Math.round(rects[i].width)}`).join(";")}`;
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${themeKey(this)}|${runs.map((r, i) => `${r.dataset.glow}/${r.dataset.a}@${Math.round(rects[i].left)},${Math.round(rects[i].top)},${Math.round(rects[i].width)}`).join(";")}`;
     if (key === this._painted) return;
     this._painted = key;
     // under each block's glass a glow of its colour (the accent, as strong as the mode is warm): full in the middle, fading towards its ends
@@ -451,8 +451,10 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     };
     const under = new Map<HTMLElement, string>();
     for (const el of runs) {
-      const key = el.dataset.glow!;
-      if (!this._inkCache.has(key)) this._inkCache.set(key, num(resolveColor(el, key)));
+      // (with the theme: its colours keep their names when it changes)
+      const css = el.dataset.glow!;
+      const key = `${css}|${themeKey(this)}`;
+      if (!this._inkCache.has(key)) this._inkCache.set(key, num(resolveColor(el, css)));
       const rgb = this._inkCache.get(key);
       const a = Number(el.dataset.a) || 1;
       const c = rgb ? bg.map((v, i) => rgb[i] * a + v * (1 - a)) : bg;

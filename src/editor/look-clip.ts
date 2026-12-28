@@ -8,6 +8,7 @@
 // material pasted on "all parts" makes every material of the card the same. Texts and icons
 // (fonts.*, icons.*) only go to texts and icons. A whole card's look
 // is matched by name: what both cards have.
+import { THEME_COLORS } from "../core/settings";
 import { css, html } from "lit";
 import { NAMED_COLORS } from "../core/colors";
 import { t } from "./i18n";
@@ -122,16 +123,16 @@ function fit(v: unknown, path: string[], f: Schema): unknown {
   if (v === undefined || v === "" || v === null) return undefined;
   const n = path[path.length - 1];
   if (n === "card_background") return v;
-  const tintLike = (x: unknown): x is { color?: number[]; strength?: number } => !!x && typeof x === "object" && !Array.isArray(x);
+  const tintLike = (x: unknown): x is { color?: number[] | string; strength?: number } => !!x && typeof x === "object" && !Array.isArray(x);
   if (f.tint || n.endsWith("_tint")) {
     if (tintLike(v)) return v;
-    const c = rgb(v);
+    const c = THEME_COLORS.includes(v as string) ? (v as string) : rgb(v);
     return c ? { color: c, strength: 30 } : SKIP;
   }
   if (tintLike(v)) v = v.color;
   if (v === undefined) return undefined;
   const sel = f.selector ?? {};
-  if (sel.color_rgb) return rgb(v) ?? SKIP;
+  if (sel.color_rgb) return THEME_COLORS.includes(v as string) ? v : rgb(v) ?? SKIP;
   if (sel.ui_color) return Array.isArray(v) ? hex(v) : typeof v === "string" ? v : SKIP;
   if (sel.number) return typeof v === "number" ? v : SKIP;
   const opts: unknown[] | undefined = sel.select?.options?.map((o: any) => (typeof o === "object" ? o.value : o));
