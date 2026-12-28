@@ -85,38 +85,66 @@ function edt1d(f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Fl
   }
 }
 
-/** Squared distance of each cell to the nearest 0 cell (grid: 0 = target, INF = not). */
-function edt2d(grid: Float64Array, w: number, h: number) {
-  const n = Math.max(w, h);
-  const f = new Float64Array(n);
-  const d = new Float64Array(n);
-  const v = new Int32Array(n);
-  const z = new Float64Array(n + 1);
+/**
+ * Squared distance of each cell to the nearest one with `cells` = `to` (INF: there is none). Along a column that is a
+ * count from the nearest one on either side; along the rows then the lowest of the parabolas – only the columns that
+ * have a cell at all take part.
+ */
+function distances(cells: Uint8Array, to: number, w: number, h: number): Float64Array {
+  const grid = new Float64Array(w * h);
   for (let x = 0; x < w; x++) {
-    for (let y = 0; y < h; y++) f[y] = grid[y * w + x];
-    edt1d(f, h, d, v, z);
-    for (let y = 0; y < h; y++) grid[y * w + x] = d[y];
+    let k = INF;
+    for (let y = 0, i = x; y < h; y++, i += w) {
+      k = cells[i] === to ? 0 : k + 1;
+      grid[i] = k;
+    }
+    k = INF;
+    for (let y = h - 1, i = (h - 1) * w + x; y >= 0; y--, i -= w) {
+      k = cells[i] === to ? 0 : k + 1;
+      const d = k < grid[i] ? k : grid[i];
+      grid[i] = d < h ? d * d : INF;
+    }
   }
+  const at = new Int32Array(w);
+  const f = new Float64Array(w);
+  const z = new Float64Array(w + 1);
   for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) f[x] = grid[y * w + x];
-    edt1d(f, w, d, v, z);
-    for (let x = 0; x < w; x++) grid[y * w + x] = d[x];
+    const row = y * w;
+    let k = -1;
+    for (let q = 0; q < w; q++) {
+      const v = grid[row + q];
+      if (v === INF) continue;
+      let s = -INF;
+      while (k >= 0) {
+        s = (v + q * q - (f[k] + at[k] * at[k])) / (2 * q - 2 * at[k]);
+        if (s > z[k]) break;
+        k--;
+      }
+      if (k < 0) s = -INF;
+      k++;
+      at[k] = q;
+      f[k] = v;
+      z[k] = s;
+    }
+    if (k < 0) continue;
+    z[k + 1] = INF;
+    for (let q = 0, c = 0; q < w; q++) {
+      while (z[c + 1] < q) c++;
+      const dx = q - at[c];
+      grid[row + q] = dx * dx + f[c];
+    }
   }
+  return grid;
 }
 
 /** Signed distance (canvas px, − inside) to the outline of the cells `on` says are in. */
 function sdf(on: (i: number) => boolean, w: number, h: number): Float32Array {
   const n = w * h;
-  const inside = new Float64Array(n);
-  const outside = new Float64Array(n);
-  for (let i = 0; i < n; i++) {
-    const o = on(i);
-    // distance to the nearest inside cell (for those out), to the nearest outside one (for those in)
-    outside[i] = o ? 0 : INF;
-    inside[i] = o ? INF : 0;
-  }
-  edt2d(outside, w, h);
-  edt2d(inside, w, h);
+  const cells = new Uint8Array(n);
+  for (let i = 0; i < n; i++) cells[i] = on(i) ? 1 : 0;
+  // distance to the nearest inside cell (for those out), to the nearest outside one (for those in)
+  const outside = distances(cells, 1, w, h);
+  const inside = distances(cells, 0, w, h);
   const f = new Float32Array(n);
   // cell centres: half a cell to the outline either way
   for (let i = 0; i < n; i++) f[i] = outside[i] > 0 ? Math.sqrt(outside[i]) - 0.5 : -(Math.sqrt(inside[i]) - 0.5);
@@ -188,18 +216,34 @@ function sdfFine(v: Float32Array, w: number, h: number): Float32Array {
 
 /** A box blur of radius r over the field, across then down. */
 function smooth(f: Float32Array, w: number, h: number, r: number) {
-  const tmp = new Float32Array(Math.max(w, h));
-  const run = (get: (i: number) => number, set: (i: number, v: number) => void, n: number) => {
+  const size = 2 * r + 1;
+  const line = new Float32Array(w);
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
     let acc = 0;
-    for (let i = -r; i <= r; i++) acc += get(Math.min(n - 1, Math.max(0, i)));
-    for (let i = 0; i < n; i++) {
-      tmp[i] = acc / (2 * r + 1);
-      acc += get(Math.min(n - 1, i + r + 1)) - get(Math.max(0, i - r));
+    for (let i = -r; i <= r; i++) acc += f[row + Math.min(w - 1, Math.max(0, i))];
+    for (let i = 0; i < w; i++) {
+      line[i] = acc / size;
+      acc += f[row + (i + r + 1 < w ? i + r + 1 : w - 1)] - f[row + (i > r ? i - r : 0)];
     }
-    for (let i = 0; i < n; i++) set(i, tmp[i]);
-  };
-  for (let y = 0; y < h; y++) run((x) => f[y * w + x], (x, v) => (f[y * w + x] = v), w);
-  for (let x = 0; x < w; x++) run((y) => f[y * w + x], (y, v) => (f[y * w + x] = v), h);
+    f.set(line, row);
+  }
+  // down: all the columns together, row by row (as the memory lies)
+  const src = f.slice();
+  const acc = new Float64Array(w);
+  for (let i = -r; i <= r; i++) {
+    const row = Math.min(h - 1, Math.max(0, i)) * w;
+    for (let x = 0; x < w; x++) acc[x] += src[row + x];
+  }
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    const next = (y + r + 1 < h ? y + r + 1 : h - 1) * w;
+    const last = (y > r ? y - r : 0) * w;
+    for (let x = 0; x < w; x++) {
+      f[row + x] = acc[x] / size;
+      acc[x] += src[next + x] - src[last + x];
+    }
+  }
 }
 
 interface Glyph {
@@ -450,7 +494,6 @@ function field(text: string, look: TextLook, w: number, h: number, scale: number
   return out;
 }
 
-const enc = (sd: number) => Math.max(0, Math.min(255, Math.round(128 + (sd * 127) / RANGE)));
 
 /** A text's field for an element `cssW` × `cssH` CSS px (− inside, CSS px), for a morph to blend. */
 export interface TextField {
@@ -597,83 +640,96 @@ export function meltField(a: TextField, b: TextField, t: number, moving: Uint8Ar
   const x0 = Math.max(0, lo - m);
   const w = Math.min(W - 1, hi + m) - x0 + 1;
   const n = w * h;
-  const at = (i: number) => Math.floor(i / w) * W + x0 + (i % w);
+  // each cell of the part measured: `i` in it, `o` in the whole field, `on`: in a column that moves
+  const each = (cell: (i: number, o: number, on: number) => void) => {
+    for (let y = 0, i = 0; y < h; y++) for (let x = x0, o = y * W + x0; x < x0 + w; x++, i++, o++) cell(i, o, moving[x]);
+  };
   const s = t * t * (3 - 2 * t);
   // (thinner only as far as its strokes hold together)
   const bulge = Math.min(cap * 0.85, Math.max(tube0 * 0.35 + swell, tube0 * 0.2)) * Math.sin(Math.PI * t);
   const mix = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const o = at(i);
-    if (!moving[x0 + (i % w)]) {
-      mix[i] = fb[o];
-      continue;
-    }
-    mix[i] = Math.min(fa[o], cap) * (1 - s) + Math.min(fb[o], cap) * s - bulge;
-  }
+  each((i, o, on) => {
+    mix[i] = on ? Math.min(fa[o], cap) * (1 - s) + Math.min(fb[o], cap) * s - bulge : fb[o];
+  });
   // measured again: a true distance, so the glass stays round all the way
   const g = b.fine ? sdfFine(mix, w, h) : sdf((i) => mix[i] < 0, w, h);
   smooth(g, w, h, 1);
   const px = 1 / b.scale;
   const depth = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    if (!moving[x0 + (i % w)]) {
-      g[i] = fb[at(i)];
+  each((i, o, on) => {
+    if (!on) {
+      g[i] = fb[o];
     } else {
       const d = g[i] * px;
       const kk = b.fine ? 1 : Math.min(1, Math.max(0, (Math.abs(d) - px) / (2 * px)));
       g[i] = mix[i] + (d - mix[i]) * kk * kk * (3 - 2 * kk);
     }
     depth[i] = g[i] < 0 ? -g[i] : 0;
-  }
+  });
   const deep = maxFilter(depth, w, h, r);
   const pace = Math.sin(Math.PI * t);
-  const field = Float32Array.from(fb);
+  const field = fb.slice();
   const thick = new Float32Array(W * h).fill(tube0 / tube);
-  for (let i = 0; i < n; i++) {
-    const o = at(i);
+  each((i, o, on) => {
     field[o] = g[i];
-    if (swell && !moving[x0 + (i % w)]) continue;
+    if (swell && !on) return;
     thick[o] = 1 + (Math.min(1, Math.max(0.3, deep[i] / tube)) - 1) * pace;
-  }
+  });
   return { ...b, field, tube, thick };
+}
+
+/** Where what shows of a field ends on the right, CSS px (0: nothing shows). */
+export function fieldRight(a: TextField): number {
+  for (let x = a.w - 1; x >= 0; x--) for (let y = 0, i = x; y < a.h; y++, i += a.w) if (a.field[i] < 0) return (x + 1) / a.scale;
+  return 0;
 }
 
 /** A field as the glass's shape (still: red and green the same). */
 export function fieldShape(a: TextField, key: string): GlassShape {
-  const data = new Uint8Array(a.w * a.h * 4);
-  for (let i = 0; i < a.w * a.h; i++) {
+  const n = a.w * a.h;
+  const data = new Uint8Array(n * 4);
+  // a texel at once: alpha, blue, green, red from the top byte down (every browser's machine is little-endian)
+  const px = new Uint32Array(data.buffer);
+  const { field: f, thick } = a;
+  const k = 127 / RANGE;
+  for (let i = 0; i < n; i++) {
+    const g = thick ? (thick[i] * 255 + 0.5) & 255 : 255;
     if (a.fine) {
       // 16 bits: the whole steps in red, the rest of one in blue (both blend evenly between texels)
-      const v = Math.max(0, Math.min(65535, Math.round((128 + (a.field[i] * 127) / RANGE) * 256)));
-      data[i * 4] = v >> 8;
-      data[i * 4 + 2] = v & 255;
-    } else data[i * 4] = enc(a.field[i]);
-    data[i * 4 + 1] = a.thick ? Math.round(a.thick[i] * 255) : 255;
-    data[i * 4 + 3] = 255;
+      const v = Math.max(0, Math.min(65535, Math.round((128 + (f[i] * 127) / RANGE) * 256)));
+      px[i] = (0xff000000 | ((v & 255) << 16) | (g << 8) | (v >> 8)) >>> 0;
+    } else {
+      const v = 128.5 + f[i] * k;
+      px[i] = (0xff000000 | (g << 8) | (v <= 0 ? 0 : v >= 255 ? 255 : v | 0)) >>> 0;
+    }
   }
   return { data, w: a.w, h: a.h, scale: a.scale, tube: a.tube, key };
 }
 
-/** The largest value within `r` cells each way (a square), w × h – two passes, each O(n). */
+/** The largest value within `r` cells each way (a square; outside counts as 0), w × h – two passes, each O(n). */
 function maxFilter(src: Float32Array, w: number, h: number, r: number): Float32Array {
+  const size = 2 * r + 1;
   const pass = (inp: Float32Array, len: number, lines: number, step: number, stride: number) => {
     const out = new Float32Array(inp.length);
-    const size = 2 * r + 1;
-    const g = new Float32Array(len + size);
-    const hh = new Float32Array(len + size);
+    const m = len + size;
+    const v = new Float32Array(m);
+    const g = new Float32Array(m);
+    const hh = new Float32Array(m);
     for (let l = 0; l < lines; l++) {
       const base = l * stride;
-      const at = (i: number) => (i < 0 || i >= len ? 0 : inp[base + i * step]);
+      let any = false;
+      for (let i = 0, o = base; i < len; i++, o += step) if ((v[i + r] = inp[o])) any = true;
+      if (!any) continue;
       // van Herk / Gil-Werman: running maxima forward and back within blocks of `size`
-      for (let i = 0; i < len + size; i++) {
-        const v = at(i - r);
-        g[i] = i % size === 0 ? v : Math.max(g[i - 1], v);
+      for (let i = 0, c = 0; i < m; i++) {
+        g[i] = c === 0 || v[i] > g[i - 1] ? v[i] : g[i - 1];
+        if (++c === size) c = 0;
       }
-      for (let i = len + size - 1; i >= 0; i--) {
-        const v = at(i - r);
-        hh[i] = i === len + size - 1 || (i + 1) % size === 0 ? v : Math.max(hh[i + 1], v);
+      for (let i = m - 1, c = m % size; i >= 0; i--) {
+        hh[i] = i === m - 1 || c === 0 || v[i] > hh[i + 1] ? v[i] : hh[i + 1];
+        c = c === 0 ? size - 1 : c - 1;
       }
-      for (let i = 0; i < len; i++) out[base + i * step] = Math.max(hh[i], g[Math.min(i + size - 1, len + size - 1)]);
+      for (let i = 0, o = base; i < len; i++, o += step) out[o] = hh[i] > g[i + size - 1] ? hh[i] : g[i + size - 1];
     }
     return out;
   };

@@ -12,7 +12,7 @@ import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core
 import { language, withAccent } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { setGlassShape, webglAvailable } from "../core/liquid-gl";
-import { fieldShape, glassFont, glassTextField, glassTextWidth, meltField, refitField, rollField, type TextField, type TextLook } from "../core/glass-text";
+import { fieldRight, fieldShape, glassFont, glassTextField, glassTextWidth, meltField, refitField, rollField, type TextField, type TextLook } from "../core/glass-text";
 import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { curveAt, fetchAttrHistory, fetchHistory, onSpans, resample, smoothPath, stateValue, type Point } from "../core/history";
 import { THERMOSTAT_PARTS } from "../core/card-parts";
@@ -460,7 +460,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const melt = morph && nowAnim === "melt" && !afterSweep && nowShown && m!.now && this._spinV === undefined && this._dialDrag === undefined && this._pending === undefined;
     // where the shape and ° are now (mid-way, if a morph is under way)
     const e = m ? (m.melt ? (x: number) => x : GlassThermostat._ease)(Math.min(1, (performance.now() - m.t0) / m.ms)) : 1;
-    const nowW = m ? m.fromW + (m.toW - m.fromW) * e : toW;
+    // (melting: where ° really is – it doesn't go at the melt's own pace)
+    const nowW = m ? (e < 1 && m.melt ? m.unit : undefined) ?? m.fromW + (m.toW - m.fromW) * e : toW;
     // the box as wide as the widest number of the same pattern (its digits all the widest one): a
     // number that keeps its count of digits never resizes it – the melt ends where it ends, no jolt
     // (the text starts at the box's left; ° sits right after the number, pulled in by toW − boxW)
@@ -484,7 +485,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       this._supTimer = this._sweep !== undefined ? 0 : window.setTimeout(() => ((this._supTimer = 0), sup.classList.remove("wait")), afterSweep || !canMove(this) ? 0 : (morph ? (melt ? GlassThermostat.MELT_MS : GlassThermostat.MORPH_MS) : 0) + 320);
     }
     if (!was) {
-      this._numM = { from: to, to, t0: 0, fromW: toW, toW, boxW: patW, sig, dir: 1, text, moving: new Uint8Array(to.w), changed: new Set<number>(), melt: false, ms: GlassThermostat.MORPH_MS, now: nowShown };
+      this._numM = { from: to, to, t0: 0, fromW: toW, toW, boxW: patW, sig, dir: 1, text, moving: new Uint8Array(to.w), changed: new Set<number>(), melt: false, unit: undefined, ms: GlassThermostat.MORPH_MS, now: nowShown };
       if (sup) sup.style.transform = boxW - toW > 0.5 ? `translateX(${(toW - Math.ceil(boxW)).toFixed(2)}px)` : "";
       setGlassShape(el, fieldShape(to, `${text}|${to.w}x${to.h}|${sig}`));
       this._numGlass.refresh();
@@ -507,25 +508,37 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       const xb = i >= neu.length - 1 ? to.w : edge(i + 1);
       for (let x = Math.max(0, Math.floor(xa)); x < Math.min(to.w, Math.ceil(xb)); x++) moving[x] = 1;
     }
-    const cur = { from: was, to, t0: performance.now(), fromW: nowW, toW, boxW: Math.ceil(boxW), patW, sig, dir, text, moving, changed, melt, ms: melt ? GlassThermostat.MELT_MS : GlassThermostat.MORPH_MS, now: nowShown };
+    const cur = { from: was, to, t0: performance.now(), fromW: nowW, toW, boxW: Math.ceil(boxW), patW, sig, dir, text, moving, changed, melt, unit: undefined as number | undefined, ms: melt ? GlassThermostat.MELT_MS : GlassThermostat.MORPH_MS, now: nowShown };
     this._numM = cur;
     let n = 0;
+    let skip = false;
     const frame = () => {
       if (this._numM !== cur) return;
+      // a slow device (a wall tablet): the melt, never quick, in every other frame – the rest of the page moves on
+      if (skip && cur.melt) {
+        skip = false;
+        this._numRaf = requestAnimationFrame(frame);
+        return;
+      }
+      const from = performance.now();
       const x = Math.min(1, (performance.now() - cur.t0) / cur.ms);
       // melting: an even pace (meltField eases it); rolling: quick at first, a slow settle
       const k = cur.melt ? x : GlassThermostat._ease(x);
-      setGlassShape(el, fieldShape((cur.melt ? meltField(cur.from, cur.to, k, cur.moving) : rollField(cur.from, cur.to, k, cur.dir, cur.moving)), `m${++n}|${text}|${to.w}x${to.h}`));
-      // the unit follows the number's visible edge: in the melt (meltField's smoothstep) a part going
-      // away is gone a little before half-way, a new one shows a little after – the edge moves
-      // between about a fifth and four fifths of it, sooner when it shrinks, later when it grows
+      const now = cur.melt ? meltField(cur.from, cur.to, k, cur.moving) : rollField(cur.from, cur.to, k, cur.dir, cur.moving);
+      setGlassShape(el, fieldShape(now, `m${++n}|${text}|${to.w}x${to.h}`));
+      // the unit makes room before a new part of the number shows (that is about half-way through the
+      // melt) and closes up only after an old one is gone – and never stands on what shows of the number
       if (sup && cur.melt) {
         const s = k * k * (3 - 2 * k);
-        const u = Math.min(1, Math.max(0, (s - (cur.toW < cur.fromW ? 0.15 : 0.35)) / 0.5));
-        sup.style.transform = `translateX(${(cur.fromW + (cur.toW - cur.fromW) * u * u * (3 - 2 * u) - cur.boxW).toFixed(2)}px)`;
+        const u = Math.min(1, Math.max(0, cur.toW < cur.fromW ? (s - 0.5) / 0.5 : s / 0.42));
+        let at = cur.fromW + (cur.toW - cur.fromW) * u * u * (3 - 2 * u);
+        if (k < 1) at = Math.max(at, fieldRight(now) - look.size * 0.06);
+        cur.unit = at;
+        sup.style.transform = `translateX(${(at - cur.boxW).toFixed(2)}px)`;
       }
       if (sup && !cur.melt) sup.style.transform = cur.boxW - cur.toW > 0.5 ? `translateX(${(cur.toW - cur.boxW).toFixed(2)}px)` : "";
       this._numGlass.refresh();
+      skip = performance.now() - from > 5;
       if (k < 1) this._numRaf = requestAnimationFrame(frame);
       else if (cur.boxW > Math.ceil(cur.patW) + 0.5) {
         // done: the box back to its pattern's width (only when the count of digits changed – the
@@ -594,7 +607,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     return 1 - Math.pow(1 - t, 4);
   }
   private _numRaf = 0;
-  private _numM?: { from: TextField; to: TextField; t0: number; fromW: number; toW: number; boxW: number; patW?: number; sig: string; dir: 1 | -1; text: string; moving: Uint8Array; changed: Set<number>; melt: boolean; ms: number; now: boolean };
+  private _numM?: { from: TextField; to: TextField; t0: number; fromW: number; toW: number; boxW: number; patW?: number; sig: string; dir: 1 | -1; text: string; moving: Uint8Array; changed: Set<number>; melt: boolean; ms: number; now: boolean; /** where ° is now, melting (px, as toW) */ unit?: number };
   private _lensGlass: LiquidController;
   private _lensRaf = 0;
   /** The handle's glass drawn every frame for `ms` (it grows / shrinks, follows the finger). */
@@ -627,6 +640,8 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     vb.querySelectorAll<HTMLElement>(".sbtn").forEach((el) => el.classList.toggle("on-fill", el.offsetTop + el.offsetHeight / 2 > edge));
   }
 
+  /** what the picture under the glass was painted for last, all but the scale's turn */
+  private _paintedRest = "";
   /** The card's colour under the switch's glass – painted once per size / look. */
   private _paintUnder() {
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".dialcard");
@@ -710,8 +725,14 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       g.restore();
     };
     const extra = (g: CanvasRenderingContext2D, box: DOMRect, k: number) => (arc(g, box, k), glow(g, box, k));
-    // the scale turning: only the knob's glass lies over it (the switch and the mode pill don't)
-    if (this._under.paint(frame, [col], [], extra, GlassThermostat._underK(frame))) (this._spinV === undefined && this._glass.refresh(), this._lensGlass.refresh());
+    // the scale turning – by hand, or on its way in: only the knob's glass lies over it (the switch and the mode pill don't)
+    const rest = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${off}|${glowA}|${glowCol}|${tint}|${this.hasAttribute("dark")}`;
+    const turning = this._spinV !== undefined || (this._sweep !== undefined && rest === this._paintedRest);
+    if (this._under.paint(frame, [col], [], extra, GlassThermostat._underK(frame))) {
+      this._paintedRest = rest;
+      if (!turning) this._glass.refresh();
+      this._lensGlass.refresh();
+    }
   }
 
   private _series: Record<string, Point[]> = {};

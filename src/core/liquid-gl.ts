@@ -147,6 +147,7 @@ uniform sampler2D u_bg;
 uniform vec2 u_size;
 uniform vec2 u_origin;
 uniform vec4 u_bgRect;
+uniform vec4 u_bgPart; // the part of the picture the texture holds (x, y, w, h in its UV)
 uniform float u_radius;
 uniform float u_px;   // one device pixel in CSS px (1 / devicePixelRatio)
 uniform float u_sq;
@@ -225,7 +226,7 @@ float sdGlass(vec2 c, vec2 b, float r) {
   return u_hole > 0.0 ? max(d, u_hole - length(c)) : d;
 }
 vec4 bg(vec2 uv) {
-  vec4 c = texture2D(u_bg, uv);
+  vec4 c = texture2D(u_bg, (uv - u_bgPart.xy) / u_bgPart.zw);
   float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
   return vec4(mix(c.rgb, vec3(l), u_grey) * u_bright, c.a);
 }
@@ -777,7 +778,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_hole", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_bgPart", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_hole", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -840,8 +841,12 @@ class Renderer {
   private vthumbAt = 0;
   private vblank = false;
   /** cards' canvases under glass (core/under-canvas): texture and colours per picture and blur */
-  private ctex = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray; big?: boolean }>();
-  private frame(video: HTMLVideoElement | HTMLCanvasElement, bgW: number, blur: number): boolean {
+  private ctex = new Map<string, { tex: WebGLTexture; thumb: Uint8ClampedArray; big?: number }>();
+  /** the part of the picture in the texture bound now (UV: x, y, w, h) */
+  private part: [number, number, number, number] = [0, 0, 1, 1];
+  /** `need`: the part of it the glass shows (UV: left, top, right, bottom) */
+  private frame(video: HTMLVideoElement | HTMLCanvasElement, bgW: number, blur: number, need: [number, number, number, number]): boolean {
+    this.part = [0, 0, 1, 1];
     const gl = this.gl!;
     const isVideo = video instanceof HTMLVideoElement;
     const sw = isVideo ? video.videoWidth : video.width;
@@ -854,8 +859,22 @@ class Renderer {
     const w = Math.min(!isVideo && blur <= 0 ? 1024 : 160, sw);
     const h = Math.max(1, Math.round((w * sh) / Math.max(1, sw)));
     const px = Math.round(((blur * w) / Math.max(1, bgW)) * 2) / 2;
+    // a sharp picture is big and its glass small (a dial's lens, a number): only the part under it is scaled and
+    // sent to the GPU – a dial turning paints a new one every frame. In whole steps of 32 px, so glass moving a
+    // little over the same picture keeps its texture
+    let [cx, cy, cw, ch] = [0, 0, w, h];
+    if (!isVideo && w > 160 && px <= 0.3) {
+      const lo = (v: number, n: number) => Math.min(n - 32, Math.max(0, Math.floor((v * n - 2) / 32) * 32));
+      const hi = (v: number, n: number) => Math.min(n, Math.max(32, Math.ceil((v * n + 2) / 32) * 32));
+      const [x0, y0, x1, y1] = [lo(need[0], w), lo(need[1], h), hi(need[2], w), hi(need[3], h)];
+      if (x0 >= 0 && y0 >= 0 && x1 > x0 && y1 > y0 && (x1 - x0) * (y1 - y0) < w * h * 0.7) {
+        [cx, cy, cw, ch] = [x0, y0, x1 - x0, y1 - y0];
+        this.part = [x0 / w, y0 / h, cw / w, ch / h];
+      }
+    }
+    const cut = cw < w || ch < h;
     // each canvas its own key: two cards' canvases of one size are two pictures, not one
-    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${canvasId(video)}.${gens.get(video) ?? 0}|${sw}x${sh}|${px}`;
+    const key = isVideo ? `${video.currentTime}|${sw}` : `canvas${canvasId(video)}.${gens.get(video) ?? 0}|${sw}x${sh}|${px}|${cut ? [cx, cy, cw, ch] : ""}`;
     // a card's canvas: kept with its own texture and colours – a page of cards drawn one after
     // another doesn't scale, blur and read each one back again (reading pixels back is slow)
     if (!isVideo) {
@@ -873,8 +892,8 @@ class Renderer {
       // a card's canvas on the CPU throughout (its own drawn there too – core/under-canvas): reading
       // its colours back and uploading it waits for no GPU (10–30 ms each from a GPU canvas)
       const c = isVideo ? this.vcanvas : this.ccanvas;
-      if (c.width !== w) c.width = w;
-      if (c.height !== h) c.height = h;
+      if (c.width !== cw) c.width = cw;
+      if (c.height !== ch) c.height = ch;
       const ctx = c.getContext("2d", isVideo ? undefined : { willReadFrequently: true })!;
       try {
         if (isVideo) ctx.drawImage(video, 0, 0, w, h);
@@ -882,8 +901,9 @@ class Renderer {
           // a card's canvas (drawn once, not every frame): blurred as much as a photo under the
           // glass is (texture()) – scaling down alone leaves a cut-out device sharp in the lens.
           // Sharp first, the blur over it: the edges keep their colour instead of fading out
-          ctx.clearRect(0, 0, w, h);
-          ctx.drawImage(video, 0, 0, w, h);
+          ctx.clearRect(0, 0, cw, ch);
+          if (cut) ctx.drawImage(video, (cx * sw) / w, (cy * sh) / h, (cw * sw) / w, (ch * sh) / h, 0, 0, cw, ch);
+          else ctx.drawImage(video, 0, 0, w, h);
           if (px > 0.3) {
             // the blur by scaling: down to a few px per blur radius and back up, smoothed – a
             // canvas filter blur costs 10+ ms each (a card's switch coming in held up its frame)
@@ -908,7 +928,7 @@ class Renderer {
           const t = this.vthumb;
           t.width = t.height = 48;
           const tc = t.getContext("2d", { willReadFrequently: true })!;
-          tc.drawImage(c, 0, 0, 48, 48);
+          tc.drawImage(cut ? video : c, 0, 0, 48, 48);
           this.thumb = tc.getImageData(0, 0, 48, 48).data;
           this.vthumbAt = now;
           // a frame drawn as nothing at all (no pixel opaque): a browser that won't hand over the
@@ -926,17 +946,18 @@ class Renderer {
       if (isVideo) tex = this.vtex ??= gl.createTexture()!;
       else {
         tex = gl.createTexture()!;
-        this.ctex.set(key, { tex, thumb: this.thumb!, big: w > 160 });
+        this.ctex.set(key, { tex, thumb: this.thumb!, big: w > 160 ? cw * ch : 0 });
         // the cards' parts on the screen (a few dozen): the longest unused let go – a canvas
         // repainted (a picture fading to grey) leaves its old pictures to go this way; of the sharp
         // (big) ones only a few are kept – a scale turning paints a new one every frame
         let big = 0;
-        for (const v of this.ctex.values()) if (v.big) big++;
+        for (const v of this.ctex.values()) big += v.big ?? 0;
+        const room = 4 * 1024 * 1024; // px
         for (const [oc, oe] of this.ctex) {
-          if (this.ctex.size <= 64 && big <= 4) break;
+          if (this.ctex.size <= 64 && big <= room) break;
           if (this.ctex.size <= 64 && !oe.big) continue;
           if (oc === key) continue;
-          if (oe.big) big--;
+          big -= oe.big ?? 0;
           gl.deleteTexture(oe.tex);
           this.ctex.delete(oc);
         }
@@ -1029,6 +1050,23 @@ class Renderer {
     if (n) this.contrast(target, L / (n * 255), strength);
   }
 
+  /** How far round the glass it can bend the picture in, screen px – the most the shader's `refr` comes to. */
+  private reach(target: HTMLElement, r: DOMRect, bg: { w: number; h: number }, p: GlassParams, under?: Element): number {
+    const disp = 1 + Math.abs(p.dispersion);
+    const own = shapes.get(target);
+    const k = target.offsetWidth ? r.width / target.offsetWidth : 1;
+    if (own) return 2 + Math.abs(p.bend ?? 0) * (own.fit ? r.width / (own.w / own.scale) : k) * disp;
+    const half = Math.min(r.width, r.height) / 2;
+    // (a round glass has no corners to bend more)
+    const q = Math.min(1, Math.max(0, (Math.min(p.radius * k, half) / Math.max(half, 1) - 0.6) / 0.35));
+    const corner = Math.abs(p.cornerBoost) * (1 - q * q * (3 - 2 * q));
+    let most = 0;
+    for (let d = 0; d <= half + 1; d += 0.5)
+      most = Math.max(most, (1 - Math.exp(-d * p.baseDistance)) * Math.abs(p.baseIntensity) + Math.exp(-d * p.edgeDistance) * Math.abs(p.edgeIntensity) + Math.exp(-d * p.rimDistance) * Math.abs(p.rimIntensity));
+    const wall = (under ? backdropFor(target)?.rect.w : undefined) ?? bg.w;
+    return 2 + ((most + corner) * (wall / bg.w) + Math.abs(p.ripple)) * Math.sqrt(bg.w * bg.h) * disp;
+  }
+
   /**
    * Renders the glass for `target` into `out` – over the wallpaper, or over `under`'s
    * background image (a room photo). Returns false when it can't (no picture yet…).
@@ -1057,8 +1095,14 @@ class Renderer {
     const W = Math.round(r.width * dpr);
     const H = Math.round(r.height * dpr);
     if (bd.video) {
-      if (!this.frame(bd.video, bd.rect.w, (p.blur / 2) ** 2)) return false;
-    } else this.texture(entry!.img, bd.rect.w, (p.blur / 2) ** 2, bd.filter);
+      const far = this.reach(target, r, bd.rect, p, under);
+      const at = (v: number, from: number, size: number) => (v - from) / size;
+      const need: [number, number, number, number] = [at(r.left - far, bd.rect.x, bd.rect.w), at(r.top - far, bd.rect.y, bd.rect.h), at(r.right + far, bd.rect.x, bd.rect.w), at(r.bottom + far, bd.rect.y, bd.rect.h)];
+      if (!this.frame(bd.video, bd.rect.w, (p.blur / 2) ** 2, need)) return false;
+    } else {
+      this.part = [0, 0, 1, 1];
+      this.texture(entry!.img, bd.rect.w, (p.blur / 2) ** 2, bd.filter);
+    }
     // over a video the colours behind change every frame: its edge light and text shadow (inline
     // styles – a page-wide style pass each) follow twice a second, not with every frame
     let shade: number;
@@ -1080,6 +1124,7 @@ class Renderer {
     gl.uniform2f(this.loc.u_size, r.width, r.height);
     gl.uniform2f(this.loc.u_origin, r.x, r.y);
     gl.uniform4f(this.loc.u_bgRect, bd.rect.x, bd.rect.y, bd.rect.w, bd.rect.h);
+    gl.uniform4f(this.loc.u_bgPart, ...this.part);
     const set = (name: string, v: number) => gl.uniform1f(this.loc[name], v);
     // the lens offsets are in picture UV: over a picture smaller than the wallpaper, scale
     // them so the glass bends as many px as a panel's over the wallpaper
