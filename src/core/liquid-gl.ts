@@ -80,6 +80,8 @@ export interface GlassParams {
   blobY: number;
   blobR: number;
   blobK: number;
+  /** A round hole in the middle, its radius (CSS px, 0 = none): the glass bent into a ring (the light card's). */
+  hole: number;
   /** Auto legibility over bright wallpaper: 0 = off, 1 = default strength. */
   contrast: number;
   /** Color tint of the glass (0–255 each) and its strength (0–1). */
@@ -128,6 +130,7 @@ export const GLASS_DEFAULTS: Omit<GlassParams, "radius"> = {
   blobY: 0,
   blobR: 0,
   blobK: 0,
+  hole: 0,
 };
 
 const VERT = `
@@ -152,6 +155,7 @@ uniform float u_lens;
 uniform float u_edgeI, u_rimI, u_baseI, u_edgeD, u_rimD, u_baseD, u_corner, u_ripple, u_tint, u_disp, u_spec, u_rimL, u_rimW, u_dark, u_shade, u_tintA;
 uniform vec3 u_tintC;
 uniform vec4 u_blob;  // drop: centre (px from top left), radius (0 = none), melt
+uniform float u_hole; // a round hole in the middle (px)
 uniform float u_shL;  // body starts this many px from the left
 uniform float u_neckKR; // the right neck's melt (px)
 uniform float u_axis;   // 1: "left" / "right" above / below – the shape turned on its side
@@ -215,6 +219,10 @@ float sdShape(vec2 c, vec2 b, float r) {
   }
   if (u_blob.z > 0.0) d = smin(d, length(c + b - u_blob.xy) - u_blob.z, u_blob.w);
   return d;
+}
+float sdGlass(vec2 c, vec2 b, float r) {
+  float d = sdShape(c, b, r);
+  return u_hole > 0.0 ? max(d, u_hole - length(c)) : d;
 }
 vec4 bg(vec2 uv) {
   vec4 c = texture2D(u_bg, uv);
@@ -311,7 +319,7 @@ void main() {
   vec2 b = u_size * 0.5;
   vec2 c = p - b;
   float r = min(u_radius, min(b.x, b.y));
-  float sd = sdShape(c, b, r);
+  float sd = sdGlass(c, b, r);
   // anti-alias over one device pixel only – crisp edge on Retina
   float mask = 1.0 - smoothstep(-u_px, u_px, sd);
   if (mask <= 0.0) discard;
@@ -321,6 +329,8 @@ void main() {
 
   float d = max(-sd, 0.0);                       // px from the edge
   vec2 n = normalize(coord - 0.5 + 1e-5);       // radial normal (as liquid-glass-js)
+  // a ring's inner edge bends the other way: towards the middle
+  if (u_hole > 0.0 && length(c) < (u_hole + min(b.x, b.y)) * 0.5) n = -n;
   float minRes = min(u_size.x, u_size.y);
 
   float baseK = (1.0 - exp(-d * u_baseD)) * u_baseI;
@@ -377,8 +387,8 @@ void main() {
 
   // specular highlight from the top left along the edge (not in liquid-glass-js)
   vec2 sn = normalize(vec2(
-    sdShape(c + vec2(0.75, 0.0), b, r) - sdShape(c - vec2(0.75, 0.0), b, r),
-    sdShape(c + vec2(0.0, 0.75), b, r) - sdShape(c - vec2(0.0, 0.75), b, r)) + 1e-5);
+    sdGlass(c + vec2(0.75, 0.0), b, r) - sdGlass(c - vec2(0.75, 0.0), b, r),
+    sdGlass(c + vec2(0.0, 0.75), b, r) - sdGlass(c - vec2(0.0, 0.75), b, r)) + 1e-5);
   vec2 L = normalize(vec2(-0.55, -0.83));
   float edgeBand = exp(-d * 0.12) * smoothstep(0.0, 3.0, d);
   col += u_spec * edgeBand * (pow(max(dot(sn, L), 0.0), 2.0) * 0.6 + pow(max(dot(sn, -L), 0.0), 2.0) * 0.25);
@@ -489,7 +499,7 @@ function findBackdrop(): Backdrop | undefined {
 }
 
 /** The editor preview's own wallpaper when `el` sits in one, else HA's. */
-function backdropFor(el: Element): Backdrop | undefined {
+export function backdropFor(el: Element): Backdrop | undefined {
   for (let n: Node | null = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
     if (n instanceof HTMLElement && n.classList.contains("pv-frame")) return n.classList.contains("bg") ? backdropOf(n) : findBackdrop();
   }
@@ -749,7 +759,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_hole", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -1078,6 +1088,7 @@ class Renderer {
     set("u_sq", p.squircle);
     set("u_grey", p.grey);
     set("u_bright", p.bright);
+    set("u_hole", p.hole * k);
     set("u_shL", p.shapeLeft * k);
     set("u_axis", p.shapeAxis);
     gl.uniform4f(this.loc.u_neck, p.shapeRight * k, p.neckLeft, p.neckRight, p.neckK * k);

@@ -1,5 +1,5 @@
-import { t as Mi, u as Ni, i as Lo, N as Le, A, b, a as Kt, k as Wi, c as _t, n as Ii, d as qi, e as Ne, o as Ia, r as yt, s as rt, f as mo, p as Je, g as be, P as ce, h as qa, l as Ha, j as ja, L as Fa, m as Hi, q as jo, v as ji, w as F, x as ho, y as Fi, z as Ui, B as Gi, C as Ki, D as Do, E as Vi, F as Yi, G as Ji, H as Xi, I as Zi, J as Qi, K as es, M as ts, O as os, Q as as, R as is, S as ss, T as ns, U as rs, V as ls, W as cs, X as ds, Y as ps, Z as ms, _ as hs, $ as us, a0 as _s, a1 as gs, a2 as bs, a3 as ys, a4 as fs, a5 as ws, a6 as vs, a7 as ks, a8 as ft, a9 as Qe, aa as uo, ab as _o, ac as go, ad as xs, ae as $s, af as z, ag as Ss, ah as ne, ai as ze, aj as Dt, ak as As, al as Ua, am as Cs, an as Fo, ao as Uo, ap as Ee, aq as Os, ar as Eo, as as Ga, at as Go, au as ie, av as Ts, aw as Ko, ax as Ps, ay as Q, az as Ls, aA as Xt, aB as Zt, aC as Ds, aD as Es, aE as wt, aF as vt, aG as zs, aH as Rs, aI as Bs, aJ as Ms, aK as lt, aL as Vo, aM as Ns, aN as Ws, aO as Is, aP as qs, aQ as Hs, aR as Yo, aS as js, aT as Fs, aU as Jo, aV as Us, aW as Gs, aX as Xo, aY as Zo, aZ as Ks, a_ as Vs, a$ as Qo, b0 as Ys, b1 as Js, b2 as Xs } from "./glass-core.js?v=1cf3f21585";
-import { b3 as zl } from "./glass-core.js?v=1cf3f21585";
+import { t as Bi, u as Ni, i as Lo, N as Le, A, b, a as Kt, k as Wi, c as _t, n as Ii, d as qi, e as Ne, o as Ia, r as yt, s as rt, f as mo, p as Je, g as be, P as ce, h as qa, l as Ha, j as ja, L as Fa, m as Hi, q as jo, v as ji, w as F, x as ho, y as Fi, z as Ui, B as Gi, C as Ki, D as Do, E as Vi, F as Yi, G as Ji, H as Xi, I as Zi, J as Qi, K as es, M as ts, O as os, Q as as, R as is, S as ss, T as ns, U as rs, V as ls, W as cs, X as ds, Y as ps, Z as ms, _ as hs, $ as us, a0 as _s, a1 as gs, a2 as bs, a3 as ys, a4 as fs, a5 as ws, a6 as vs, a7 as ks, a8 as ft, a9 as Qe, aa as uo, ab as _o, ac as go, ad as xs, ae as $s, af as z, ag as Ss, ah as ne, ai as ze, aj as Dt, ak as As, al as Ua, am as Cs, an as Fo, ao as Uo, ap as Ee, aq as Os, ar as Eo, as as Ga, at as Go, au as ie, av as Ts, aw as Ko, ax as Ps, ay as Q, az as Ls, aA as Xt, aB as Zt, aC as Ds, aD as Es, aE as wt, aF as vt, aG as zs, aH as Rs, aI as Ms, aJ as Bs, aK as lt, aL as Vo, aM as Ns, aN as Ws, aO as Is, aP as qs, aQ as Hs, aR as Yo, aS as js, aT as Fs, aU as Jo, aV as Us, aW as Gs, aX as Xo, aY as Zo, aZ as Ks, a_ as Vs, a$ as Qo, b0 as Ys, b1 as Js, b2 as Xs } from "./glass-core.js?v=9fa4e44a15";
+import { b3 as zl } from "./glass-core.js?v=9fa4e44a15";
 const Ka = "glass-cards-editor-lang";
 let Et = (() => {
   try {
@@ -18,7 +18,7 @@ function Va(i) {
   window.dispatchEvent(new CustomEvent("glass-lang", { detail: i }));
 }
 function c(i, e) {
-  return i ? Mi(Vt(), i, e) : "";
+  return i ? Bi(Vt(), i, e) : "";
 }
 function At(i) {
   if (Vt() === "en") return i;
@@ -279,7 +279,7 @@ function yo(i, e, t) {
   const [o, ...a] = e, s = { ...i }, n = a.length ? yo(s[o] && typeof s[o] == "object" ? s[o] : {}, a, t) : t;
   return n === void 0 || n === "" || a.length && !Object.keys(n).length ? delete s[o] : s[o] = n, s;
 }
-function Bo(i, e) {
+function Mo(i, e) {
   return Yt(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(tn(e, t.path)) }));
 }
 const We = Symbol("skip"), on = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
@@ -350,7 +350,7 @@ function an(i, e, t = !1) {
 function fo(i, e, t, o) {
   const a = zo(), s = !!a && an(e, a.items), n = (r) => r.stopPropagation();
   return b`<span slot="icons" class="lookclip" @click=${n} @keydown=${n}>
-    <button class="lookbtn" title=${c("Copy look")} @click=${() => Ro({ kind: "part", title: i, items: Bo(e, t) })}>
+    <button class="lookbtn" title=${c("Copy look")} @click=${() => Ro({ kind: "part", title: i, items: Mo(e, t) })}>
       <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
     </button>
     <button class="lookbtn" ?disabled=${!s} title=${a ? `${c("Paste look")}: ${a.title}` : c("Paste look")} @click=${() => a && o(a.items)}>
@@ -600,10 +600,10 @@ function rn(i, e) {
   }
   return Object.keys(a.areas).length || delete a.areas, a;
 }
-const Bt = {
+const Mt = {
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera"
-}, ln = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, ii = (i) => !Bt[i] || !!customElements.get(Bt[i]), si = (i) => ii(i) ? void 0 : `${c("Requires")} ${ln[Bt[i]] ?? Bt[i]} (HACS) – ${c("install it first")}`, ni = "https://buymeacoffee.com/argii", ri = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", li = [
+}, ln = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, ii = (i) => !Mt[i] || !!customElements.get(Mt[i]), si = (i) => ii(i) ? void 0 : `${c("Requires")} ${ln[Mt[i]] ?? Mt[i]} (HACS) – ${c("install it first")}`, ni = "https://buymeacoffee.com/argii", ri = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", li = [
   ["custom:glass-room-card", "Room", "mdi:sofa-outline", "Room icon or photo with device buttons"],
   ["custom:glass-panel", "Panel", "mdi:view-dashboard-outline", "Glass frame that holds other cards"],
   ["custom:glass-status-bar", "Status bar", "mdi:dots-horizontal-circle-outline", "Chips with values (temperature, power…)"],
@@ -736,7 +736,7 @@ function wn() {
   return [
     j,
     { name: "glass_tint", tint: !0 },
-    Mn,
+    Bn,
     { name: "tile_tint", tint: !0 },
     ve,
     { name: "control_tint", tint: !0 },
@@ -744,7 +744,7 @@ function wn() {
     { name: "bar_tint", tint: !0 }
   ];
 }
-function Mt(i, e, t) {
+function Bt(i, e, t) {
   if (t.kind === "card") return gt(i, e, t.items, !0);
   let o = i;
   for (const [, a] of di(e)) o = gt(o, a, t.items);
@@ -1045,7 +1045,7 @@ qe();
 window.addEventListener("storage", (i) => {
   i.key === Nt && (se = mi(i.newValue), window.dispatchEvent(new Event("glass-clipboard")));
 });
-const Mo = (i) => i.cards.length > 1 ? c("{n} cards", { n: i.cards.length }) : Y(i.cards[0]).title, xn = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
+const Bo = (i) => i.cards.length > 1 ? c("{n} cards", { n: i.cards.length }) : Y(i.cards[0]).title, xn = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
 function No(i) {
   const e = i?.type;
   return typeof e == "string" && !e.startsWith("custom:glass-") && !xn.includes(e) && _t(i) === "other";
@@ -1153,7 +1153,7 @@ function xo() {
   </div>`;
 }
 function $e(i, e = !1) {
-  se = i?.length ? { cards: structuredClone(i), cut: e, time: Date.now() } : void 0, hi(), window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: se && { copied: Mo(se), cut: e } }));
+  se = i?.length ? { cards: structuredClone(i), cut: e, time: Date.now() } : void 0, hi(), window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: se && { copied: Bo(se), cut: e } }));
 }
 let Re;
 const ba = /* @__PURE__ */ new WeakMap();
@@ -1230,7 +1230,7 @@ const Ut = class Ut extends Lo {
   /** A list of the card's config, or – with `src` – one nested in an item of another list. */
   _list(e, t, o = !1) {
     const a = (t ? t.items : this._config?.[e.name] ?? e.initial?.(this._config ?? {}) ?? []).map(
-      (l) => typeof l == "string" ? { entity: l } : l
+      (l) => typeof l == "object" && l ? l : { [e.short ?? "entity"]: l }
     ), s = t ? t.set : (l) => this._emit({ ...this._config, [e.name]: l }), n = t?.id ?? e.name, r = this._open[n] ?? -1;
     return b`<div class="list ${t ? "nested" : ""}">
       <div class="list-title">${c(t?.title ?? e.title)}</div>
@@ -1293,7 +1293,7 @@ const Ut = class Ut extends Lo {
     const s = this._config?.[t] ?? [], n = s[o];
     return n ? this._list(e, {
       // an item written short (just an entity id) as the form edits it
-      items: (n[e.name] ?? []).map((r) => typeof r == "string" ? { entity: r } : r),
+      items: (n[e.name] ?? []).map((r) => typeof r == "object" && r ? r : { [e.short ?? "entity"]: r }),
       parent: n,
       set: (r) => this._emit({ ...this._config, [t]: s.map((l, d) => d === o ? to({ ...l, [e.name]: r.length ? r : void 0 }) : l) }),
       id: `${t}:${o}:${e.name}`,
@@ -1447,7 +1447,7 @@ const Ut = class Ut extends Lo {
         draggable="true"
         title=${c("Drag to move")}
         @dragstart=${(S) => {
-      S.stopPropagation(), Re = { editor: this, key: n, i: x, card: v, remove: () => s(a.filter((E, B) => B !== x)) }, S.dataTransfer?.setData("text/plain", JSON.stringify(v)), S.dataTransfer && (S.dataTransfer.effectAllowed = "move");
+      S.stopPropagation(), Re = { editor: this, key: n, i: x, card: v, remove: () => s(a.filter((E, M) => M !== x)) }, S.dataTransfer?.setData("text/plain", JSON.stringify(v)), S.dataTransfer && (S.dataTransfer.effectAllowed = "move");
     }}
         @dragend=${() => {
       Re = void 0, this._setDrop(void 0);
@@ -1499,7 +1499,7 @@ const Ut = class Ut extends Lo {
                     <input
                       type="checkbox"
                       .checked=${Ie(v, S)}
-                      @change=${(E) => s(a.map((B, T) => T === x ? Za(B, S, E.target.checked) : B))}
+                      @change=${(E) => s(a.map((M, T) => T === x ? Za(M, S, E.target.checked) : M))}
                     />${c(De[S])}
                   </label>
                   <input
@@ -1510,7 +1510,7 @@ const Ut = class Ut extends Lo {
                     title=${c("Order among the cards next to it (lower first, empty = as listed)")}
                     ?disabled=${!Ie(v, S)}
                     .value=${Ct(v, S)}
-                    @change=${(E) => s(a.map((B, T) => T === x ? Qa(B, S, E.target.value) : B))}
+                    @change=${(E) => s(a.map((M, T) => T === x ? Qa(M, S, E.target.value) : M))}
                   />
                 </div>`
     )}
@@ -1520,23 +1520,23 @@ const Ut = class Ut extends Lo {
                 placeholder=${c("Group")}
                 title=${c("The group in which this card picks its id")}
                 .value=${v.view_layout?.select?.group ?? ""}
-                @change=${(S) => s(a.map((E, B) => B === x ? ra(E, "group", S.target.value) : E))}
+                @change=${(S) => s(a.map((E, M) => M === x ? ra(E, "group", S.target.value) : E))}
               />
               <input
                 class="device-order"
                 placeholder=${c("View id")}
                 title=${c("Which of the switch's views a tap on this card shows")}
                 .value=${v.view_layout?.select?.id ?? ""}
-                @change=${(S) => s(a.map((E, B) => B === x ? ra(E, "id", S.target.value) : E))}
+                @change=${(S) => s(a.map((E, M) => M === x ? ra(E, "id", S.target.value) : E))}
               />
             </div>
-            ${r ? this._visibility(v, (S) => s(a.map((E, B) => B === x ? ei(E, S) : E))) : A}
+            ${r ? this._visibility(v, (S) => s(a.map((E, M) => M === x ? ei(E, S) : E))) : A}
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
               .value=${Ae(v)}
               @config-changed=${(S) => {
-      S.stopPropagation(), S.detail?.config && s(a.map((E, B) => B === x ? Ot(S.detail.config, v.studio_name) : E));
+      S.stopPropagation(), S.detail?.config && s(a.map((E, M) => M === x ? Ot(S.detail.config, v.studio_name) : E));
     }}
             ></hui-card-element-editor>
           </div>` : A}
@@ -1556,7 +1556,7 @@ const Ut = class Ut extends Lo {
       ${e.hint ? b`<div class="list-hint">${c(e.hint)}</div>` : A}
       ${y.map(
       ([v, x, S]) => b`${v ? b`<div class="group-title">${c(v)} <small>${S.length}</small></div>` : A}
-          ${x ? b`<div class="list-hint">${c(x)}</div>` : A} ${S.map(({ c: E, i: B }) => u(E, B))}`
+          ${x ? b`<div class="list-hint">${c(x)}</div>` : A} ${S.map(({ c: E, i: M }) => u(E, M))}`
     )}
       ${w ? b`<div class="picker">
             ${li.map(
@@ -1582,7 +1582,7 @@ const Ut = class Ut extends Lo {
       v && (s([...a, ...structuredClone(v.cards)]), this._open = { ...this._open, [n]: a.length }, v.cut && $e(void 0));
     }}
                 >
-                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${Mo(se)}
+                  <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${Bo(se)}
                 </button>` : A}
           </div>`}
     </div>`;
@@ -1661,7 +1661,7 @@ const Ut = class Ut extends Lo {
       { value: "home", label: c("Home (Apple Home look)") }
     ], y = (T, P, D = !1) => g(T, D).filter((C) => !P || !C.value || P.includes(C.value)), w = (T, P, D = !1) => c(g(P, D).find((C) => C.value === (T ?? (P ? "" : "liquid")))?.label ?? T ?? ""), v = t.look ?? "liquid", x = Fi(v), S = ["glass", "tile_glass", "control_glass"].some((T) => t[T] !== void 0 && t[T] !== x[T]) || st(t).some(
       ([, T]) => T.some((P) => P && (P.tile_glass !== void 0 || P.control_glass !== void 0 || P.glass !== void 0 && P.glass !== "none"))
-    ), E = S ? "custom" : v, B = this._open.night === 1;
+    ), E = S ? "custom" : v, M = this._open.night === 1;
     if (e === "wallpaper")
       return b`<div class="list-hint">${c("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: t.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (T) => this._emit({ ...t, wallpaper: T.wallpaper || void 0 }))}`;
@@ -1672,11 +1672,11 @@ const Ut = class Ut extends Lo {
     if (e === "looks") {
       const T = st(t).flatMap(
         ([P, D]) => D.filter((C) => C?.glass === "none").map((C) => {
-          const L = (C.cards ?? []).map((q) => q?.name ?? q?.title ?? (String(q?.type ?? "").startsWith("custom:glass-") ? eo(String(q.type).slice(13)) : "")).filter(Boolean), N = C.title ?? (L.length ? `${L.slice(0, 3).join(", ")}${L.length > 3 ? "…" : ""}` : c("empty panel")), M = P.includes(":") ? P.split(":")[0] : "";
-          return M ? `${c(M === "mobile" ? "Mobile" : M === "tablet" ? "Tablet" : "Desktop")}: ${N}` : N;
+          const L = (C.cards ?? []).map((q) => q?.name ?? q?.title ?? (String(q?.type ?? "").startsWith("custom:glass-") ? eo(String(q.type).slice(13)) : "")).filter(Boolean), N = C.title ?? (L.length ? `${L.slice(0, 3).join(", ")}${L.length > 3 ? "…" : ""}` : c("empty panel")), B = P.includes(":") ? P.split(":")[0] : "";
+          return B ? `${c(B === "mobile" ? "Mobile" : B === "tablet" ? "Tablet" : "Desktop")}: ${N}` : N;
         })
       );
-      return B ? b`<div class="list-hint">${c("The look is picked by day; at night change the levels below.")}</div>` : b`<div class="looks">
+      return M ? b`<div class="list-hint">${c("The look is picked by day; at night change the levels below.")}</div>` : b`<div class="looks">
         <div class="list-hint">${c("Look – picks the glass for panels, cards and buttons at once, on the dashboard and in its pop-ups (the pop-up window itself is Bubble Card's). Fine-tune each of them below. Panels with their own glass setting are switched to the look; panels without glass stay without.")}</div>
         <div class="look-row">
           ${Dn.map(
@@ -1688,7 +1688,7 @@ const Ut = class Ut extends Lo {
             class="look ${S ? "on" : ""}"
             ?disabled=${!S && !t.custom_look}
             title=${c("Change a level below to customise the look; pick a look to reset it.")}
-            @click=${() => !S && t.custom_look && this._emit(Bn(t))}
+            @click=${() => !S && t.custom_look && this._emit(Mn(t))}
           >
             ${c("Custom")}
           </button>
@@ -1707,15 +1707,15 @@ const Ut = class Ut extends Lo {
       </div>`;
     }
     return b`${s.filter(([, , T]) => o ? l[T] || t[T] !== void 0 : l[T] && (T === "glass" || T === "tile_glass" || t[T] !== void 0)).map(([T, P, D, C, L]) => {
-      const N = !o || D !== "glass" && D !== "bar_glass", M = t[C], q = o ? x?.[D] : void 0, U = !o && t[D] === void 0 ? p[D] : void 0, W = D === "control_glass", X = [U ? `${w(void 0, N, W)} – ${U ? c(g(!1, W).find((te) => te.value === U)?.label ?? U) : ""}` : w(t[D] ?? q, N, W), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: y(N, L, W) } } }, { name: C, tint: !0 }];
+      const N = !o || D !== "glass" && D !== "bar_glass", B = t[C], q = o ? x?.[D] : void 0, U = !o && t[D] === void 0 ? p[D] : void 0, W = D === "control_glass", X = [U ? `${w(void 0, N, W)} – ${U ? c(g(!1, W).find((te) => te.value === U)?.label ?? U) : ""}` : w(t[D] ?? q, N, W), B?.color ? `${c("color")} ${B.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (te) => ({ name: te, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), ee = [{ name: D, selector: { select: { options: y(N, L, W) } } }, { name: C, tint: !0 }];
       return b`<ha-expansion-panel outlined class="group" .header=${c(T)} .secondary=${X}>
         ${fo(c(T), ee, t, (te) => this._emit(gt(this._config, ee, te)))}
         <div class="list-hint">${c(P)}</div>
         ${this._form(
         {
           type: t[D] ?? q ?? (N ? "" : "liquid"),
-          color: M?.color,
-          strength: M?.strength ?? 30
+          color: B?.color,
+          strength: B?.strength ?? 30
         },
         [
           { name: "type", selector: { select: { mode: "dropdown", options: y(N, L, D === "control_glass") } } },
@@ -1726,7 +1726,7 @@ const Ut = class Ut extends Lo {
           te.type && te.type !== (q ?? (N ? "" : "liquid")) ? Ue[D] = te.type : delete Ue[D], Ue[C] = Array.isArray(te.color) && Number(te.strength) > 0 ? { color: te.color, strength: Number(te.strength) } : void 0, Ue[C] || delete Ue[C], this._emit(Ue);
         }
       )}
-        ${M?.color ? b`<button class="link" @click=${() => {
+        ${B?.color ? b`<button class="link" @click=${() => {
         const te = { ...t };
         delete te[C], this._emit(te);
       }}>${c("Remove color")}</button>` : A}
@@ -1794,9 +1794,9 @@ const Ut = class Ut extends Lo {
   /** A card's Appearance: one group per part (the card, its bar, its icon…), each with its material and colours. */
   /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
   _lookCard(e) {
-    const t = this._config, o = zo(), a = eo(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(Mt(t, e, o)), n = !!o && JSON.stringify(Mt(t, e, o)) !== JSON.stringify(t);
+    const t = this._config, o = zo(), a = eo(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(Bt(t, e, o)), n = !!o && JSON.stringify(Bt(t, e, o)) !== JSON.stringify(t);
     return b`<div class="lookcard">
-      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => Ro({ kind: "card", title: a, items: Bo(e, t) })}>
+      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => Ro({ kind: "card", title: a, items: Mo(e, t) })}>
         <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy card look")}
       </button>
       <button class="look" ?disabled=${!n} title=${o ? `${c("Copied")}: ${o.title}` : c("Copy a look first – of a card or of one of its parts")} @click=${s}>
@@ -1960,21 +1960,21 @@ const Ut = class Ut extends Lo {
   _gridWizard(e, t) {
     const o = this._config, a = o.grid ?? {}, s = Math.max(1, ...e.map((C) => C.length)), n = e.map((C) => [...C, ...Array(s - C.length).fill(".")]), r = (C) => (C ?? "").match(/(?:[^\s(]+\([^)]*\)|[^\s]+)/g) ?? [], l = o.left_width ?? "minmax(320px, 0.36fr)", d = r(a.columns), p = r(a.rows), m = [...Array(s).keys()].map((C) => d[C] ?? "minmax(0, 1fr)"), h = n.map((C, L) => p[L] ?? (L === n.length - 1 ? "minmax(0, 1fr)" : "auto")), u = (C, L = m, N = h) => t({
       ...a,
-      areas: C.map((M) => `"${M.join(" ")}"`).join(`
+      areas: C.map((B) => `"${B.join(" ")}"`).join(`
 `),
-      columns: L.slice(0, Math.max(1, ...C.map((M) => M.length))).join(" "),
+      columns: L.slice(0, Math.max(1, ...C.map((B) => B.length))).join(" "),
       rows: N.slice(0, C.length).join(" ")
     }), g = (C, L) => {
-      let N = n.map((M) => [...M]);
-      C > 0 && (N = N.map((M) => [...M, M[M.length - 1] ?? "."])), C < 0 && s > 1 && (N = N.map((M) => M.slice(0, -1))), L > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), L < 0 && N.length > 1 && (N = N.slice(0, -1)), u(N, C > 0 ? [...m, "minmax(0, 1fr)"] : m, L > 0 ? [...h, "auto"] : h);
+      let N = n.map((B) => [...B]);
+      C > 0 && (N = N.map((B) => [...B, B[B.length - 1] ?? "."])), C < 0 && s > 1 && (N = N.map((B) => B.slice(0, -1))), L > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), L < 0 && N.length > 1 && (N = N.slice(0, -1)), u(N, C > 0 ? [...m, "minmax(0, 1fr)"] : m, L > 0 ? [...h, "auto"] : h);
     }, y = (C, L) => {
-      n[C][L] !== this._paint && u(n.map((N, M) => N.map((q, U) => M === C && U === L ? this._paint : q)));
+      n[C][L] !== this._paint && u(n.map((N, B) => N.map((q, U) => B === C && U === L ? this._paint : q)));
     }, w = be(n).filter((C) => {
       if (C === ".") return !1;
-      const L = n.flatMap((W, H) => W.map((X, Z) => X === C ? [H, Z] : null).filter(Boolean)), N = Math.min(...L.map((W) => W[0])), M = Math.max(...L.map((W) => W[0])), q = Math.min(...L.map((W) => W[1])), U = Math.max(...L.map((W) => W[1]));
-      return L.length !== (M - N + 1) * (U - q + 1);
-    }), v = [.../* @__PURE__ */ new Set([...ye, "right", ...be(n).filter((C) => C !== ".")])], x = { header: 280, top: 30, left: 200, main: 210, right: 160 }, S = (C) => x[C] ?? [...C].reduce((L, N) => (L * 31 + N.charCodeAt(0)) % 360, 7), E = (C) => C === "." ? "" : `--hue:${S(C)}`, B = (C) => c(C === "." ? "Empty" : Ce[C]?.[0] ?? C), T = (C) => C === l ? "side" : C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", P = (C) => C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", D = (C, L, N) => {
-      const M = C === "w" ? T(L) : P(L);
+      const L = n.flatMap((W, H) => W.map((X, Z) => X === C ? [H, Z] : null).filter(Boolean)), N = Math.min(...L.map((W) => W[0])), B = Math.max(...L.map((W) => W[0])), q = Math.min(...L.map((W) => W[1])), U = Math.max(...L.map((W) => W[1]));
+      return L.length !== (B - N + 1) * (U - q + 1);
+    }), v = [.../* @__PURE__ */ new Set([...ye, "right", ...be(n).filter((C) => C !== ".")])], x = { header: 280, top: 30, left: 200, main: 210, right: 160 }, S = (C) => x[C] ?? [...C].reduce((L, N) => (L * 31 + N.charCodeAt(0)) % 360, 7), E = (C) => C === "." ? "" : `--hue:${S(C)}`, M = (C) => c(C === "." ? "Empty" : Ce[C]?.[0] ?? C), T = (C) => C === l ? "side" : C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", P = (C) => C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", D = (C, L, N) => {
+      const B = C === "w" ? T(L) : P(L);
       return b`<span class="gsize">
         <select
           @change=${(U) => {
@@ -1982,10 +1982,10 @@ const Ut = class Ut extends Lo {
         N(W === "fill" ? "minmax(0, 1fr)" : W === "side" ? l : W === "auto" ? "auto" : W === "px" ? C === "w" ? "360px" : "200px" : L);
       }}
         >
-          ${(C === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([U, W]) => b`<option value=${U} ?selected=${M === U}>${c(W)}</option>`)}
-          ${M === "other" ? b`<option value="other" selected>${L}</option>` : A}
+          ${(C === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([U, W]) => b`<option value=${U} ?selected=${B === U}>${c(W)}</option>`)}
+          ${B === "other" ? b`<option value="other" selected>${L}</option>` : A}
         </select>
-        ${M === "px" ? b`<input type="number" min="40" step="10" .value=${String(parseInt(L))} @change=${(U) => N(`${U.target.value}px`)} />` : A}
+        ${B === "px" ? b`<input type="number" min="40" step="10" .value=${String(parseInt(L))} @change=${(U) => N(`${U.target.value}px`)} />` : A}
       </span>`;
     };
     return b`<div class="wizard" @pointerup=${() => this._painting = !1} @pointerleave=${() => this._painting = !1}>
@@ -2013,7 +2013,7 @@ const Ut = class Ut extends Lo {
       <div class="wstep"><b>2</b><span>${c("Pick an area, then click or drag over the cells it should cover.")}</span></div>
       <div class="palette">
         ${v.map(
-      (C) => b`<button class="chip ${this._paint === C ? "on" : ""}" style=${E(C)} @click=${() => (this._paint = C, this.requestUpdate())}>${B(C)}</button>`
+      (C) => b`<button class="chip ${this._paint === C ? "on" : ""}" style=${E(C)} @click=${() => (this._paint = C, this.requestUpdate())}>${M(C)}</button>`
     )}
         <button class="chip empty ${this._paint === "." ? "on" : ""}" @click=${() => (this._paint = ".", this.requestUpdate())}>${c("Empty")}</button>
         <span class="new-area">
@@ -2032,28 +2032,28 @@ const Ut = class Ut extends Lo {
       <div class="gpaint" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
         ${n.map(
       (C, L) => C.map(
-        (N, M) => b`<div
+        (N, B) => b`<div
               class="gcell ${N === "." ? "empty" : ""}"
               style=${E(N)}
               @pointerdown=${(q) => {
-          q.preventDefault(), this._painting = !0, y(L, M);
+          q.preventDefault(), this._painting = !0, y(L, B);
         }}
-              @pointerenter=${() => this._painting && y(L, M)}
+              @pointerenter=${() => this._painting && y(L, B)}
             >
-              ${(L === 0 || n[L - 1][M] !== N) && (M === 0 || C[M - 1] !== N) ? b`<span>${B(N)}</span>` : A}
+              ${(L === 0 || n[L - 1][B] !== N) && (B === 0 || C[B - 1] !== N) ? b`<span>${M(N)}</span>` : A}
             </div>`
       )
     )}
       </div>
-      ${w.length ? b`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${w.map(B).join(", ")}</div>` : A}
+      ${w.length ? b`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${w.map(M).join(", ")}</div>` : A}
       <div class="wstep"><b>3</b><span>${c("Column widths")}</span></div>
       <div class="gsizes" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
-        ${m.map((C, L) => D("w", C, (N) => u(n, m.map((M, q) => q === L ? N : M))))}
+        ${m.map((C, L) => D("w", C, (N) => u(n, m.map((B, q) => q === L ? N : B))))}
       </div>
       <div class="wstep"><b>4</b><span>${c("Row heights")}</span></div>
       <div class="gsizes rows">
         ${h.map(
-      (C, L) => b`<span class="grow-row">${c("Row")} ${L + 1}</span>${D("h", C, (N) => u(n, m, h.map((M, q) => q === L ? N : M)))}`
+      (C, L) => b`<span class="grow-row">${c("Row")} ${L + 1}</span>${D("h", C, (N) => u(n, m, h.map((B, q) => q === L ? N : B)))}`
     )}
       </div>
       <ha-expansion-panel outlined class="sub" .header=${c("Advanced (CSS grid)")}>
@@ -2451,7 +2451,7 @@ const Ut = class Ut extends Lo {
     if (!m?.length) {
       const y = ci(r, this._shownParts()), { content: w, adv: v } = y, x = un(y.look);
       x.join() !== this._lookKeys.join() && (this._lookKeys = x, queueMicrotask(() => this._shownParts()));
-      const S = this._probe?.drawn, E = S ? _n(y.look, S, new Set(x)) : y.look.filter((L) => !L.autoActive), B = (L) => L.some((N) => N.name === "glass" || Array.isArray(N.schema) && B(N.schema)), T = this.spec.noGlass || B(E) ? E : [{ ...j, group: "Card" }, ...E], P = b`
+      const S = this._probe?.drawn, E = S ? _n(y.look, S, new Set(x)) : y.look.filter((L) => !L.autoActive), M = (L) => L.some((N) => N.name === "glass" || Array.isArray(N.schema) && M(N.schema)), T = this.spec.noGlass || M(E) ? E : [{ ...j, group: "Card" }, ...E], P = b`
         ${p.map((L) => this._list(L))} ${(this.spec.cards ?? []).map((L) => this._cardList(L))}
         ${p.length || this.spec.cards?.length ? b`<div class="list-title settings-title">${c("Settings")}</div>` : A}
         ${e(w)} ${this._sizeForm()}
@@ -2465,11 +2465,11 @@ const Ut = class Ut extends Lo {
       const C = Math.min(this._open.tab ?? 0, D.length - 1);
       return b`<div class="tabs" role="tablist">
           ${D.map(
-        ([L, N], M) => b`<button
+        ([L, N], B) => b`<button
               role="tab"
-              class="tab ${M === C ? "on" : ""}"
-              aria-selected=${M === C ? "true" : "false"}
-              @click=${() => this._tab(M)}
+              class="tab ${B === C ? "on" : ""}"
+              aria-selected=${B === C ? "true" : "false"}
+              @click=${() => this._tab(B)}
             >
               <ha-icon .icon=${N}></ha-icon><span>${c(L)}</span>
             </button>`
@@ -3555,7 +3555,7 @@ function Rn(i) {
   for (const [, t] of st(e)) for (const o of t) o?.glass === "none" && delete o.glass;
   return e;
 }
-function Bn(i) {
+function Mn(i) {
   const e = i.custom_look;
   if (!e) return i;
   const t = structuredClone(i);
@@ -3588,7 +3588,7 @@ const qt = (i) => ({
       options: [K("", "Automatic – from the panel / dashboard"), K("liquid", "Liquid glass (WebGL)"), K("dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"), K("frosted", "Frosted glass"), K("light", "Light glass (no live blur)"), K("flat", "No blur"), K("solid", "Solid (fastest)"), K("none", "None (no glass)"), K("home", "Home (Apple Home look)")]
     }
   }
-}, Mn = { ...j, name: "tile_glass" }, ve = {
+}, Bn = { ...j, name: "tile_glass" }, ve = {
   ...j,
   name: "control_glass",
   selector: {
@@ -5239,7 +5239,7 @@ const pr = {
   // the round button shown as the card does it – the one it has, not "automatic"
   normalize: (i, e) => Si(i, e),
   form: (i, e) => {
-    const t = String(i.entity ?? "").split(".")[0], o = i.size === "large" || i.size !== "small" && !!i.image, a = o && !!i.image && i.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && i.show_bar !== !1, l = r && !n && i.button !== !1 && i.button !== "none", d = !s && i.show_toggle !== !1, p = !!i.__appliance, m = !!i.__machine, h = !!i.progress || m, u = i.progress_style ?? "bar", g = o && h && u !== "bar", y = (C, L, N = "Default") => ({ ...f(C, [["", N], ...z]), label: L }), w = (C, L, N, M = !1, q) => ({ custom: "section", key: C, title: L, open: M, ...q ? { secondary: q } : {}, schema: N }), v = typeof i.button == "object" && i.button ? i.button.play_pause ? "play_pause" : "action" : i.button === !1 ? "none" : i.button ?? "auto", x = (i.bar_buttons ?? []).length, S = i.image ? String(i.image).split("/").pop().split("?")[0] : "", E = o ? "large" : "small", B = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", T = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", P = t === "light" || t === "media_player" || t === "cover", D = !!i.value;
+    const t = String(i.entity ?? "").split(".")[0], o = i.size === "large" || i.size !== "small" && !!i.image, a = o && !!i.image && i.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && i.show_bar !== !1, l = r && !n && i.button !== !1 && i.button !== "none", d = !s && i.show_toggle !== !1, p = !!i.__appliance, m = !!i.__machine, h = !!i.progress || m, u = i.progress_style ?? "bar", g = o && h && u !== "bar", y = (C, L, N = "Default") => ({ ...f(C, [["", N], ...z]), label: L }), w = (C, L, N, B = !1, q) => ({ custom: "section", key: C, title: L, open: B, ...q ? { secondary: q } : {}, schema: N }), v = typeof i.button == "object" && i.button ? i.button.play_pause ? "play_pause" : "action" : i.button === !1 ? "none" : i.button ?? "auto", x = (i.bar_buttons ?? []).length, S = i.image ? String(i.image).split("/").pop().split("?")[0] : "", E = o ? "large" : "small", M = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", T = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", P = t === "light" || t === "media_player" || t === "cover", D = !!i.value;
     return [
       // what it is: its entity, its name and icon – as a room card's "Room"
       w(
@@ -5332,14 +5332,14 @@ const pr = {
         )
       ],
       // its level (a lamp's brightness, a speaker's volume…): what sets it – the large tile's bar, a drag across the small one
-      ...B && !m ? [
+      ...M && !m ? [
         w(
           "level",
           "Level",
           [
             {
               custom: "hint",
-              text: (o ? c(r ? D ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : P && i.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(B))
+              text: (o ? c(r ? D ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : P && i.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(M))
             },
             ...!o && P ? [{ name: "drag_level", label: "Drag sets the level", helper: "Off: the tile only switches", selector: { boolean: {} } }] : [],
             ...(r || !o) && !i.progress && !i.__hasValue ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: "Another entity instead", selector: { entity: {} } }] : [],
@@ -5388,7 +5388,7 @@ const pr = {
         [
           ...o ? [{ name: "label", label: "Text under the name", selector: { text: {} } }] : [],
           ...o && !i.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : [],
-          ...!B && !i.__hasValue && !(h && u !== "ring") && (r || !o) ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: n ? "Another entity instead of the set temperature" : "Another entity instead of its state", selector: { entity: {} } }] : [],
+          ...!M && !i.__hasValue && !(h && u !== "ring") && (r || !o) ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: n ? "Another entity instead of the set temperature" : "Another entity instead of its state", selector: { entity: {} } }] : [],
           ...t === "vacuum" && !m ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : [],
           // the status light of old: a bar button does it now (a problem sensor, lit in its colour)
           ...i.status && !m && !i.__hasValue ? [
@@ -6441,7 +6441,7 @@ const pr = {
       _(a("battery", "Battery"), a("progress", "Progress")),
       _(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
       s("alerts", "Alerts", o === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor")
-    ], B = e ? Qe(e, i) : void 0, T = i.panel ?? (B ? uo(B, i) : void 0), P = nr.find(([H]) => H === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, C = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], L = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (H, X) => Ua(X, H) }] : [], N = {
+    ], M = e ? Qe(e, i) : void 0, T = i.panel ?? (M ? uo(M, i) : void 0), P = nr.find(([H]) => H === o)?.[1] ?? "", D = i.sidebar === "lists" && !i.panel, C = D ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], L = D ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (H, X) => Ua(X, H) }] : [], N = {
       custom: "section",
       key: "sidebar",
       title: "Sidebar",
@@ -6452,11 +6452,11 @@ const pr = {
         ...L,
         { custom: "sidebar", card: T }
       ]
-    }, M = n.home_connect ? [
+    }, B = n.home_connect ? [
       { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
       _(a("progress", "Progress"), a("remaining", "Time left")),
       _(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
-    ] : [], q = [...E, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], U = r ? M : o === "washer" ? v.washer : x ? q : l ? v[o] : [], W = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
+    ] : [], q = [...E, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], U = r ? B : o === "washer" ? v.washer : x ? q : l ? v[o] : [], W = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
     if (i.view === "tile") {
       const H = Ao.form({
         ...i,
@@ -7762,7 +7762,7 @@ const pr = {
 }, Tr = {
   sidebarSections: ["lights", "scenes"],
   parts: ns,
-  defaults: { active_color: "yellow", show_name: !0, show_light_name: !0, show_state: !0, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light" },
+  defaults: { active_color: "yellow", show_name: !0, show_light_name: !0, show_state: !0, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light", accent: "accent", icon_light: !0, show_choices: !0, modes_at: "header" },
   form: (i) => [
     {
       custom: "section",
@@ -7775,13 +7775,38 @@ const pr = {
           {
             ...f("layout", [
               ["bars", "Bars – brightness slider"],
-              ["buttons", "Round buttons (switches)"]
+              ["buttons", "Round buttons (switches)"],
+              ["ring", "Glass ring"]
             ]),
             label: "Layout"
           },
           { name: "show_name", selector: { boolean: {} } }
         ),
-        ...i.layout === "buttons" ? [] : [
+        ...i.layout === "ring" ? [
+          {
+            ...f("ring", [
+              ["colour", "Colour"],
+              ["temperature", "White temperature"],
+              ["brightness", "Brightness"]
+            ]),
+            label: "The ring sets",
+            helper: "Empty: the first of these the light can do"
+          },
+          _(
+            { name: "ticks", label: "Marks on the ring", helper: "Where the quick choices are", selector: { boolean: {} } },
+            { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } }
+          ),
+          {
+            ...f("modes_at", [
+              ["header", "In the header, on the right"],
+              ["bar", "In the brightness bar"],
+              ["center", "In the middle, under the switch"]
+            ]),
+            label: "Colour / temperature buttons",
+            helper: "For lights that can do both"
+          },
+          { name: "show_choices", label: "Quick choices under the ring", helper: "The round colours and whites to pick from", selector: { boolean: {} } }
+        ] : i.layout === "buttons" ? [] : [
           { name: "fill_height", label: "As tall as its place", helper: "The last light's drawer grows down to the card's foot", selector: { boolean: {} } },
           {
             ...f("drawers", [
@@ -7808,6 +7833,19 @@ const pr = {
         { ...k("active_color"), label: "Colour when on", group: "Icon" }
       ]
     },
+    ...i.layout === "buttons" ? [] : [
+      {
+        custom: "section",
+        key: "quick",
+        title: "Quick choices",
+        secondary: (i.colors ?? []).length + (i.whites ?? []).length ? "" : "Optional",
+        schema: [
+          { custom: "hint", text: "The colours and whites offered under the light. Empty: the card's own." },
+          { custom: "list", list: "colors" },
+          { custom: "list", list: "whites" }
+        ]
+      }
+    ],
     {
       custom: "section",
       key: "scenes",
@@ -7826,13 +7864,28 @@ const pr = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Bar", _({ ...f("pill_glass", [["", "Default (flat)"], ...z]), label: "Bar (pill) material" }, { ...k("pill_color"), label: "Bar colour" })),
+        ...$("Bar", _({ ...f("pill_glass", [["", i.layout === "ring" ? "Default (liquid glass)" : "Default (flat)"], ...z]), label: "Bar (pill) material" }, { ...k("pill_color"), label: "Bar colour" })),
+        ...i.layout === "ring" ? $(
+          "Ring",
+          _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Ring material" }, { ...k("ring_color"), label: "Ring colour" }),
+          _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" }),
+          {
+            ...f("accent", [
+              ["accent", "Accent colour"],
+              ["light", "The light's own colour"],
+              ["none", "None"]
+            ]),
+            label: "Card tint",
+            helper: "The soft tint over the card and the switch when on"
+          }
+        ) : [],
         ...$(
           "Icon",
           _(
             { ...f("icon_glass", [["", "Default (frosted)"], ...z]), label: "Icon material when off" },
             { ...f("icon_on_glass", [["", "Default (lit)"], ...z]), label: "Icon material when on" }
-          )
+          ),
+          ...i.layout === "ring" && i.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The switch icon takes on a little of the colour the lens is at", selector: { boolean: {} } }] : []
         ),
         ...i.drawers === "panel" ? $(
           "Settings button",
@@ -7869,6 +7922,7 @@ const pr = {
         ...$("Icon", { ...k("icon_background"), label: "Icon background" }),
         ...$("Modes", _({ ...f("modes_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...k("modes_color"), label: "Picked mode colour" })),
         ...$("Presets", _({ ...f("presets_glass", [["", "Default"], ...z]), label: "Picked preset material" }, { ...k("presets_color"), label: "Picked preset colour" })),
+        ...$("Presets", _({ ...f("chips_glass", [["", "Default"], ...z]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...k("chips_color"), label: "Other choices' colour" })),
         // scene buttons: only when it has scenes (its own or a light's)
         ...ao(i) ? $("Scenes", _({ ...f("scenes_glass", [["", "Default"], ...z]), label: "Scene buttons material" }, { ...k("scenes_color"), label: "Scene buttons colour" })) : [],
         ...$("Drawer", _({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" }))
@@ -7907,6 +7961,22 @@ const pr = {
           ...re(i, ["hold_action"])
         ])
       ]
+    },
+    {
+      name: "colors",
+      short: "color",
+      title: "Colours",
+      label: (i) => i.name || i.color || "Colour",
+      create: () => ({ color: "" }),
+      item: () => [{ ...k("color"), label: "Colour" }, { name: "name", selector: { text: {} } }]
+    },
+    {
+      name: "whites",
+      short: "kelvin",
+      title: "White temperatures",
+      label: (i) => i.name || `${i.kelvin ?? ""} K`,
+      create: () => ({ kelvin: 2700 }),
+      item: () => [{ name: "kelvin", label: "White temperature", selector: { number: { min: 1500, max: 9e3, step: 50, mode: "box", unit_of_measurement: "K" } } }, { name: "name", selector: { text: {} } }]
     },
     {
       name: "scenes",
@@ -8256,7 +8326,7 @@ const Pr = {
 }), Rr = {
   name: "sheet_glass",
   selector: { select: { mode: "dropdown", options: [{ value: "", label: "Its own glass" }, ...j.selector.select.options.filter((i) => i.value)] } }
-}, Br = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", Mr = {
+}, Mr = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", Br = {
   parts: Gi,
   defaults: { display: "modal", style: "photo", snooze: 10 },
   form: (i) => [
@@ -8363,7 +8433,7 @@ const Pr = {
       title: "Days off",
       secondary: (i.skip_calendars ?? []).length ? "" : "Optional",
       schema: [
-        { custom: "hint", text: Br },
+        { custom: "hint", text: Mr },
         { name: "skip_calendars", label: "Calendars with days off", selector: { entity: { domain: "calendar", multiple: !0 } } }
       ]
     },
@@ -9374,7 +9444,7 @@ const Pr = {
   PANEL_LISTS: ae,
   PROGRAMS_LIST: he,
   airQualitySpec: _r,
-  alarmRingSpec: Mr,
+  alarmRingSpec: Br,
   alarmsSpec: Nr,
   applianceSpec: kr,
   automationSpec: jr,
@@ -9488,7 +9558,7 @@ J.classic.version;
 function fe(i) {
   return Object.values(J).find((e) => e.url === i || e.latest === i);
 }
-const Me = (i) => {
+const Be = (i) => {
   const e = fe(i);
   return e ? i === e.latest ? `${e.title} – newest` : e.title : i;
 };
@@ -9499,7 +9569,7 @@ const Ti = (i, e) => ({ ...i, glass_demo: { v: e.version, k: e.kind, sum: Eo(i),
 async function Oe(i) {
   return i.callWS({ type: "lovelace/dashboards/list" });
 }
-async function bt(i, e, t, o = Me(t), a = !0) {
+async function bt(i, e, t, o = Be(t), a = !0) {
   const s = await Oe(i), n = Ee(t), r = { ...Ht(structuredClone(e.dash), Qr, n), title: o }, l = { ...structuredClone(e.popups), title: `${o} – pop-ups` };
   for (const [d, p, m] of [
     [n, l, !1],
@@ -9937,12 +10007,12 @@ function io(i, e, t) {
     return Array.isArray(h) && Array.isArray(u) && Array.isArray(g) && [...h, ...u, ...g].every(Ye) ? n(h, u, g, y) : a(y, u);
   }, n = (h, u, g, y) => {
     const w = h.map(ot), v = La(w, u.map(ot)), x = La(w, g.map(ot)), S = [];
-    let [E, B, T] = [0, 0, 0];
+    let [E, M, T] = [0, 0, 0];
     for (let P = 0; P <= h.length; P++) {
       const D = P === h.length;
       if (!D && !(v.has(P) && x.has(P))) continue;
       const C = D ? u.length : v.get(P), L = D ? g.length : x.get(P);
-      S.push(...r(h.slice(E, P), u.slice(B, C), g.slice(T, L), y)), D || S.push(u[C]), [E, B, T] = [P + 1, C + 1, L + 1];
+      S.push(...r(h.slice(E, P), u.slice(M, C), g.slice(T, L), y)), D || S.push(u[C]), [E, M, T] = [P + 1, C + 1, L + 1];
     }
     return S;
   }, r = (h, u, g, y) => {
@@ -9954,12 +10024,12 @@ function io(i, e, t) {
     if (S && E) {
       const T = E.from === u ? { ids: x, l: g } : { ids: v, l: u };
       return w.some((D, C) => !E.ids.includes(D) && !oe(T.l[T.ids.indexOf(D)], h[C])) ? a(y, u) : E.ids.map((D, C) => {
-        const [L, N, M] = [w, v, x].map((q) => q.indexOf(D));
-        return L < 0 ? E.from[C] : s(h[L], u[N], g[M], y);
+        const [L, N, B] = [w, v, x].map((q) => q.indexOf(D));
+        return L < 0 ? E.from[C] : s(h[L], u[N], g[B], y);
       });
     }
-    const B = (T) => T.some((P, D) => h.some((C, L) => D !== L && oe(P, C)));
-    return h.length === u.length && h.length === g.length && !B(u) && !B(g) && h.every((T, P) => oe(u[P], T) || oe(g[P], T) || w[P] === v[P] && w[P] === x[P]) ? h.map((T, P) => s(T, u[P], g[P], y)) : a(y, u);
+    const M = (T) => T.some((P, D) => h.some((C, L) => D !== L && oe(P, C)));
+    return h.length === u.length && h.length === g.length && !M(u) && !M(g) && h.every((T, P) => oe(u[P], T) || oe(g[P], T) || w[P] === v[P] && w[P] === x[P]) ? h.map((T, P) => s(T, u[P], g[P], y)) : a(y, u);
   }, l = (h) => JSON.parse(JSON.stringify(h)), [d, p, m] = [l(i), l(e), l(t)];
   return { value: s(d, p, m, Ye(p) ? p : {}), conflicts: o };
 }
@@ -10014,10 +10084,10 @@ const St = [
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
 ], mt = (i) => typeof i[i.length - 1] == "number";
-function Be(i, e = Y(i)) {
+function Me(i, e = Y(i)) {
   return i.name && !i.studio_name ? [String(i.name), Q(i) ? e.title : oi(i)] : [e.title, e.sub];
 }
-const zi = "glass-studio-size", za = "glass-studio-welcome", Cl = "https://glass.argalas.org/docs/studio", Ol = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", Ra = "glass-studio-panes", co = "glass-studio-zoom", Ba = "glass-studio-placement", Ri = "glass-studio-dashboard", Ma = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], po = { tree: 280, insp: 420, yaml: 640 }, Na = { tree: 180, insp: 280, yaml: 360 }, at = "This window";
+const zi = "glass-studio-size", za = "glass-studio-welcome", Cl = "https://glass.argalas.org/docs/studio", Ol = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", Ra = "glass-studio-panes", co = "glass-studio-zoom", Ma = "glass-studio-placement", Ri = "glass-studio-dashboard", Ba = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], po = { tree: 280, insp: 420, yaml: 640 }, Na = { tree: 180, insp: 280, yaml: 360 }, at = "This window";
 function To() {
   const i = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
   return { w: window.innerWidth, h: window.innerHeight - i };
@@ -10196,7 +10266,7 @@ const Gt = class Gt extends Lo {
       t && (this._sel = [...t, "__sidebar"]);
     }, this._placeOpen = (() => {
       try {
-        return localStorage.getItem(Ba) === "1";
+        return localStorage.getItem(Ma) === "1";
       } catch {
         return !1;
       }
@@ -10252,7 +10322,7 @@ const Gt = class Gt extends Lo {
     this._pvZoom = 1;
     try {
       const e = Number(localStorage.getItem(co));
-      this._zoomPick = Ma.includes(e) ? e : void 0;
+      this._zoomPick = Ba.includes(e) ? e : void 0;
     } catch {
     }
     this._yaml = !1, this._guiAvail = !0, this._marks = [], this._marking = !1, this._rename = !1, this._confirmCancel = !1;
@@ -10585,7 +10655,7 @@ const Gt = class Gt extends Lo {
     let l = 0;
     for (const S of s)
       r.push(l), l += S + n;
-    const d = (S) => r.findIndex((E, B) => S >= E - 1 && S < (r[B + 1] ?? 1 / 0) - 1), p = d(e._starts[t]), m = d(o.offsetTop + o.offsetHeight - 1);
+    const d = (S) => r.findIndex((E, M) => S >= E - 1 && S < (r[M + 1] ?? 1 / 0) - 1), p = d(e._starts[t]), m = d(o.offsetTop + o.offsetHeight - 1);
     if (p < 0 || m < p) return;
     const h = ze(e._config?.row_heights).map(String), u = (S) => /^\d*\.?\d+px$/.test(h[S] ?? "");
     let g = 0, y = 0;
@@ -10650,9 +10720,9 @@ const Gt = class Gt extends Lo {
       if (m && h) return { list: [...l, ...m.at], i: m.list.length, into: this._box(d), label: `${c("Into")} ${a(l)}` };
       const u = l.slice(0, -1), g = l[l.length - 1], y = this._parentLayout(l), w = y === "row" || y === "grid", v = (e.clientX - d.left) / d.width, x = (e.clientY - d.top) / d.height;
       if (!m && y !== "grid" && !this._sbCardOf(l)) {
-        const B = w ? x < 0.25 ? "before" : x > 0.75 ? "after" : "" : v < 0.25 ? "before" : v > 0.75 ? "after" : "";
-        if (B) {
-          const T = B === "after", P = w ? this._box(new DOMRect(d.left, (T ? d.bottom : d.top) - 2, d.width, 4)) : this._box(new DOMRect((T ? d.right : d.left) - 2, d.top, 4, d.height));
+        const M = w ? x < 0.25 ? "before" : x > 0.75 ? "after" : "" : v < 0.25 ? "before" : v > 0.75 ? "after" : "";
+        if (M) {
+          const T = M === "after", P = w ? this._box(new DOMRect(d.left, (T ? d.bottom : d.top) - 2, d.width, 4)) : this._box(new DOMRect((T ? d.right : d.left) - 2, d.top, 4, d.height));
           return {
             list: u,
             i: g,
@@ -10832,7 +10902,7 @@ const Gt = class Gt extends Lo {
     if (a === "masonry") {
       const g = o.flatMap((y, w) => y && e.clientX >= y.left && e.clientX <= y.right ? [{ r: y, k: w }] : []).sort((y, w) => y.r.top - w.r.top);
       if (g.length) {
-        const y = g.filter((B) => B.r.top + B.r.height / 2 < e.clientY), w = y[y.length - 1], v = g[y.length], x = (w ?? v).r, S = w && v ? (w.r.bottom + v.r.top) / 2 : w ? w.r.bottom + 8 : v.r.top - 8, E = this._box(new DOMRect(x.left + x.width / 2, S, 0, 0));
+        const y = g.filter((M) => M.r.top + M.r.height / 2 < e.clientY), w = y[y.length - 1], v = g[y.length], x = (w ?? v).r, S = w && v ? (w.r.bottom + v.r.top) / 2 : w ? w.r.bottom + 8 : v.r.top - 8, E = this._box(new DOMRect(x.left + x.width / 2, S, 0, 0));
         return { list: t, i: w ? w.k + 1 : v.k, x: E.x, y: E.y };
       }
       a = "grid";
@@ -10870,8 +10940,8 @@ const Gt = class Gt extends Lo {
     }, g = p ? m : h;
     if (g) return { list: r, i: g > 0 ? l + 1 : l, ...u(p ? "x" : "y", g) };
     if (d === "grid" && h > 0 && a) {
-      const w = a(), v = w.flatMap((P, D) => P && D !== l && P.top >= n.bottom - 1 ? [{ s: P, k: D }] : []), x = Math.min(...v.map((P) => P.s.top)), S = v.filter((P) => Math.abs(P.s.top - x) < 4).sort((P, D) => P.s.left - D.s.left), E = S.find((P) => P.s.right > n.left + 1), B = E ? E.k : S.length ? S[S.length - 1].k + 1 : w.length, T = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
-      return { list: r, i: B, x: T.x, y: T.y, below: !0 };
+      const w = a(), v = w.flatMap((P, D) => P && D !== l && P.top >= n.bottom - 1 ? [{ s: P, k: D }] : []), x = Math.min(...v.map((P) => P.s.top)), S = v.filter((P) => Math.abs(P.s.top - x) < 4).sort((P, D) => P.s.left - D.s.left), E = S.find((P) => P.s.right > n.left + 1), M = E ? E.k : S.length ? S[S.length - 1].k + 1 : w.length, T = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
+      return { list: r, i: M, x: T.x, y: T.y, below: !0 };
     }
     const y = p ? h : m;
     if (y && d !== "grid")
@@ -11033,7 +11103,7 @@ const Gt = class Gt extends Lo {
     return b`<div class="pane-title"><span class="pt-name">${c("Cards picked: {n}", { n: e.length })}</span></div>
       <div class="marks">
         ${e.map((t) => {
-      const o = O(this._config, t), a = Y(o), [s, n] = Be(o, a);
+      const o = O(this._config, t), a = Y(o), [s, n] = Me(o, a);
       return b`<div><ha-icon .icon=${a.icon}></ha-icon><span class="label"><b>${s}</b>${n ? b`<small>${n}</small>` : A}</span></div>`;
     })}
       </div>
@@ -11058,7 +11128,7 @@ const Gt = class Gt extends Lo {
     return b`<div class="rename">
       <input
         maxlength="60"
-        placeholder=${Be(Ae(e))[0]}
+        placeholder=${Me(Ae(e))[0]}
         aria-label=${c("Name in the Studio")}
         .value=${String(e.studio_name ?? "")}
         @keydown=${(a) => {
@@ -11122,8 +11192,8 @@ const Gt = class Gt extends Lo {
       },
       ...n ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => m(o, a + 1) }] : [],
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
-      ...l ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => Ro({ kind: "card", title: Y(t).title, items: Bo(l, t) }) }] : [],
-      ...l && r && JSON.stringify(Mt(t, l, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, Mt(t, l, r))) }] : [],
+      ...l ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => Ro({ kind: "card", title: Y(t).title, items: Mo(l, t) }) }] : [],
+      ...l && r && JSON.stringify(Bt(t, l, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(e, Bt(t, l, r))) }] : [],
       ...n && d ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => m([...e, ...d.at]) }] : [],
       // in a paged panel: this card starts a page of its own (or not any more)
       ...(() => {
@@ -11380,7 +11450,7 @@ const Gt = class Gt extends Lo {
         @change=${(p) => this._setZoom(p.target.value)}
       >
         <option value="fit" ?selected=${this._zoomPick === void 0}>${c("Fit")} (${Math.round(this._pvZoom * 100)} %)</option>
-        ${Ma.map((p) => b`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
+        ${Ba.map((p) => b`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
       </select>
     </span>`;
   }
@@ -11600,7 +11670,7 @@ const Gt = class Gt extends Lo {
         if (s && !s(l)) return A;
         const p = [...o, d], m = Y(l), h = pe(l), u = this._drop?.into && h && I(this._drop.list, [...p, ...h.at]) ? "into" : "", g = this._sbTree(l, p, a + 1), y = h || g !== A ? JSON.stringify(p) : void 0, w = !y || this._isOpen(y);
         return b`<div class="branch ${u}">
-          ${this._row(...Be(l, m), m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
+          ${this._row(...Me(l, m), m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
           ${h && w ? ge(l) ? this._pageNodes(l, p, a + 1, e) : e(h.list, [...p, ...h.at], a + 1) : A}
           ${w ? g : A}
         </div>`;
@@ -11722,17 +11792,17 @@ const Gt = class Gt extends Lo {
     }
     const p = d.querySelector(":scope > .pop-body"), m = l.type === "custom:glass-popup", h = (W, H) => W === void 0 || W === "" ? H : /^-?\d+(\.\d+)?$/.test(String(W)) ? `${W}px` : String(W), u = m ? h(l.top, "0px") : String((a ? l.margin_top_mobile : l.margin_top_desktop) ?? "0px"), g = a ? "100%" : `min(100%, ${m ? h(l.width, "540px") : l.width_desktop ?? "540px"})`, y = Math.min(100, Math.max(0, Number(l.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100, w = m ? this._sbDark() ? `rgba(36, 36, 40, ${y})` : `rgba(255, 255, 255, ${y})` : `color-mix(in srgb, ${l.bg_color ?? "var(--card-background-color, #fff)"} ${l.bg_opacity ?? 88}%, transparent)`, v = m ? zs(l.glass_tint) : void 0, x = v ? `linear-gradient(rgba(${v.rgb}, ${v.a}), rgba(${v.rgb}, ${v.a})), `.repeat(l.glass ? 2 : 1) : "", S = m ? `${Number(l.background_blur ?? 30) || 0}px` : `${parseFloat(l.bg_blur ?? 10) || 0}px`, E = m && l.fit === "screen" && !a ? { l: 0, t: n.scrollTop, w: n.offsetWidth, h: n.clientHeight, radius: "0px", pad: void 0 } : void 0;
     this._dash?.toggleAttribute("pv-cover", !!E);
-    const B = E ?? (m && l.fit === "dashboard" && !a ? this._popFit(n) : void 0), T = m ? h(l.radius, B?.radius ?? "30px") : l.border_radius ?? "32px", P = B ? `left:${B.l}px;top:${B.t}px;width:${B.w}px;height:${B.h}px;padding:${B.pad ?? "18px"};border-radius:${T};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(u) ? `${u}px` : u});bottom:0;transform:translateX(-50%);width:${g};padding:18px;border-radius:${T} ${T} 0 0;`;
+    const M = E ?? (m && l.fit === "dashboard" && !a ? this._popFit(n) : void 0), T = m ? h(l.radius, M?.radius ?? "30px") : l.border_radius ?? "32px", P = M ? `left:${M.l}px;top:${M.t}px;width:${M.w}px;height:${M.h}px;padding:${M.pad ?? "18px"};border-radius:${T};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(u) ? `${u}px` : u});bottom:0;transform:translateX(-50%);width:${g};padding:18px;border-radius:${T} ${T} 0 0;`;
     d.style.cssText = `position:absolute;z-index:50;${P}box-sizing:border-box;overflow:auto;scrollbar-width:none;background:${x}${w};-webkit-backdrop-filter:blur(${S});backdrop-filter:blur(${S});border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${m ? this._sbDark() ? "#fff" : "#1c1c1e" : "var(--primary-text-color)"}`;
     const D = a && m ? n.querySelector(":scope > .pv-bar:not(.pv-top)") : null;
     D && (d.style.paddingBottom = `${18 + D.offsetHeight}px`);
-    const C = this._popContent(o), L = B, N = m ? Rs(ge(l) ? { ...l, cards: C } : l, this._cardHass, { mode: F.mode, fill: !!L, reuse: this._popEls }) : void 0, M = N?.els ?? Bs(C, this._cardHass, { nested: !1, glass: "frosted", mode: F.mode, reuse: this._popEls });
+    const C = this._popContent(o), L = M, N = m ? Rs(ge(l) ? { ...l, cards: C } : l, this._cardHass, { mode: F.mode, fill: !!L, reuse: this._popEls }) : void 0, B = N?.els ?? Ms(C, this._cardHass, { nested: !1, glass: "frosted", mode: F.mode, reuse: this._popEls });
     if (N && (p.style.cssText = N.box.style.cssText, L || (p.style.height = "")), m && l.header_sticky !== !1) {
       const W = C[0], H = W?.type !== "custom:glass-popup-header", X = parseFloat(H ? String(W?.gap ?? 14) : p.style.gap) || 0;
-      !H && M[0] && (M[0].style.marginBottom = ""), d.style.setProperty("--glass-popup-header-gap", `${6 - X}px`);
+      !H && B[0] && (B[0].style.marginBottom = ""), d.style.setProperty("--glass-popup-header-gap", `${6 - X}px`);
     }
     d.glassPopup = this;
-    const q = new Set(M);
+    const q = new Set(B);
     for (const W of [...p.children]) q.has(W) || W.remove();
     if ((m ? l.header !== !1 : l.show_header !== !1) && !JSON.stringify(C).includes('"custom:glass-popup-header"')) {
       const W = document.createElement("div");
@@ -11742,13 +11812,13 @@ const Gt = class Gt extends Lo {
       const X = document.createElement("span");
       X.textContent = r.name ?? e, W.append(H, X), p.appendChild(W);
     }
-    for (const W of M) p.appendChild(W);
-    if (!M.length) {
+    for (const W of B) p.appendChild(W);
+    if (!B.length) {
       const W = document.createElement("div");
       W.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", W.textContent = c("This pop-up has no cards yet – add them in its settings."), p.appendChild(W);
     }
     const U = this._cardHass;
-    U && Ko(M, U), this._popEls = M, this._popOpen = e, this._lendPop(e, l), requestAnimationFrame(() => d.isConnected && (this._popTop = Math.max(8, d.getBoundingClientRect().top - 44))), this._popAt = t;
+    U && Ko(B, U), this._popEls = B, this._popOpen = e, this._lendPop(e, l), requestAnimationFrame(() => d.isConnected && (this._popTop = Math.max(8, d.getBoundingClientRect().top - 44))), this._popAt = t;
   }
   /**
    * After the device changed: the same pop-up again, as this device has it (its own view of the
@@ -11805,7 +11875,7 @@ const Gt = class Gt extends Lo {
   _lendPop(e, t) {
     const a = t.type === "custom:glass-popup" ? Dt(t) : void 0, s = a?.kind === "pages" || a?.kind === "dots", n = a?.kind === "popups";
     if (a?.kind === "periods")
-      return Ms(this._cardHass), lt({
+      return Bs(this._cardHass), lt({
         owner: this,
         studio: !0,
         items: a.periods.map((p) => ({ id: p, name: qs(p) })),
@@ -12287,7 +12357,7 @@ const Gt = class Gt extends Lo {
                 <ha-icon .icon=${s.panel ? Y(s.panel).icon : "mdi:dock-right"}></ha-icon>
                 <span class="label"><b>${this._sbLabel([...a, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               </div>`;
-      const { list: w, i: v, row: x } = y, S = [...a, w, v], E = this._sbMissing(w, x), B = [...ae, he].find((P) => P.name === w), T = this._sbDrag && I(this._sbDrag.card, a) && this._sbDrag.list === w;
+      const { list: w, i: v, row: x } = y, S = [...a, w, v], E = this._sbMissing(w, x), M = [...ae, he].find((P) => P.name === w), T = this._sbDrag && I(this._sbDrag.card, a) && this._sbDrag.list === w;
       return b`<div
               class="node sbrow ${I(this._sel, S) ? "on" : ""}"
               style="--depth:${o + 1}"
@@ -12309,7 +12379,7 @@ const Gt = class Gt extends Lo {
             >
               <span class="tw"></span>
               <ha-icon .icon=${this._sbIcon(w, x)}></ha-icon>
-              <span class="label"><b>${this._sbLabel(S)}</b><small>${c(B?.title ?? (me.includes(w) ? "Card" : w))}</small></span>
+              <span class="label"><b>${this._sbLabel(S)}</b><small>${c(M?.title ?? (me.includes(w) ? "Card" : w))}</small></span>
               ${E ? b`<span class="badge warn">${c("Not found")}</span>` : A}
               <span class="rowtools">
                 <button class="menubtn" title=${c("Up")} ?disabled=${v === 0} @click=${(P) => (P.stopPropagation(), this._sbMove(a, w, v, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
@@ -12349,21 +12419,21 @@ const Gt = class Gt extends Lo {
       D.part === "top" ? this._actions(D.path).find((C) => C.danger)?.run() : this._sbRemoveGroup(e, String(D.path[D.path.length - 1]));
     }, p = (D) => D.map(([C, L]) => ({ value: C, label: c(L) })), m = (D, C, L = {}) => {
       const N = { ...L };
-      for (const M of D) r[n + M] !== void 0 && (N[M] = r[n + M]);
+      for (const B of D) r[n + B] !== void 0 && (N[B] = r[n + B]);
       return b`<ha-form
         .hass=${this._cardHass}
         .data=${N}
         .schema=${At(C)}
-        .computeLabel=${(M) => M.label ? c(String(M.label)) : ""}
-        .computeHelper=${(M) => M.helper ? c(String(M.helper)) : ""}
-        @value-changed=${(M) => {
-        M.stopPropagation();
-        const q = M.detail.value, U = {};
+        .computeLabel=${(B) => B.label ? c(String(B.label)) : ""}
+        .computeHelper=${(B) => B.helper ? c(String(B.helper)) : ""}
+        @value-changed=${(B) => {
+        B.stopPropagation();
+        const q = B.detail.value, U = {};
         for (const W of D) JSON.stringify(q[W]) !== JSON.stringify(N[W]) && (U[n + W] = q[W] === "" || q[W] === L[W] ? void 0 : q[W]);
         Object.keys(U).length && this._sbSetKeys(e, U);
       }}
       ></ha-form>`;
-    }, h = (D, C, L, N, M = !1) => b`<ha-expansion-panel outlined class="sbsec" .header=${c(D)} .secondary=${L} ?expanded=${M}>
+    }, h = (D, C, L, N, B = !1) => b`<ha-expansion-panel outlined class="sbsec" .header=${c(D)} .secondary=${L} ?expanded=${B}>
         <ha-icon slot="leading-icon" .icon=${C}></ha-icon>
         <div class="sbsec-body">${N}</div>
       </ha-expansion-panel>`, u = [
@@ -12379,8 +12449,8 @@ const Gt = class Gt extends Lo {
       ["glass", "glass_tint", "The window", "The sidebar's own glass, behind everything in it.", "Its own glass"],
       ["tile_glass", "tile_tint", "Cards and groups", "The cards in it and the boxes around groups of rows and graphs.", "On the window"],
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
-    ], y = (D, C) => c(u.find(([L]) => L === D)?.[1] ?? C), w = ([D, C, L, N, M]) => {
-      const q = r[n + C], U = [y(r[n + D], M), q?.color ? `${c("color")} ${q.strength ?? 30} %` : ""].filter(Boolean).join(" · "), W = { type: r[n + D] ?? "", color: q?.color, strength: q?.strength ?? 30 }, H = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Z]) => ({ value: Z }))] } } }, { name: n + C, tint: !0 }], X = (Z) => {
+    ], y = (D, C) => c(u.find(([L]) => L === D)?.[1] ?? C), w = ([D, C, L, N, B]) => {
+      const q = r[n + C], U = [y(r[n + D], B), q?.color ? `${c("color")} ${q.strength ?? 30} %` : ""].filter(Boolean).join(" · "), W = { type: r[n + D] ?? "", color: q?.color, strength: q?.strength ?? 30 }, H = [{ name: n + D, selector: { select: { options: [{ value: "" }, ...u.map(([Z]) => ({ value: Z }))] } } }, { name: n + C, tint: !0 }], X = (Z) => {
         const ee = gt(r, H, Z);
         this._sbSetKeys(e, { [n + D]: ee[n + D], [n + C]: ee[n + C] });
       };
@@ -12391,7 +12461,7 @@ const Gt = class Gt extends Lo {
           .hass=${this._cardHass}
           .data=${W}
           .schema=${At([
-        { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(M) }, ...p(u)] } } },
+        { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(B) }, ...p(u)] } } },
         {
           type: "grid",
           name: "",
@@ -12413,7 +12483,7 @@ const Gt = class Gt extends Lo {
         ></ha-form>
         ${q?.color ? b`<button class="link" @click=${() => this._sbSetKeys(e, { [n + C]: void 0 })}>${c("Remove color")}</button>` : A}
       </ha-expansion-panel>`;
-    }, v = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], x = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], S = r[n + "gap"], E = r[n + "side"] === "left" ? "left" : "right", B = b`${o}
+    }, v = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], x = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], S = r[n + "gap"], E = r[n + "side"] === "left" ? "left" : "right", M = b`${o}
       ${a.length ? b`<div class="sbparts">
             ${a.map(
       (D, C) => b`<div class="sbpart ${I(t, D.path) ? "on" : ""}" @click=${() => this._sel = D.path}>
@@ -12433,7 +12503,7 @@ const Gt = class Gt extends Lo {
       [
         "Settings",
         "mdi:tune-variant",
-        () => b`${h("Content", "mdi:format-list-bulleted", `${a.length} ${c(a.length === 1 ? "part" : "parts")}`, B, !0)}
+        () => b`${h("Content", "mdi:format-list-bulleted", `${a.length} ${c(a.length === 1 ? "part" : "parts")}`, M, !0)}
           ${h(
           "Window",
           "mdi:dock-window",
@@ -12526,11 +12596,11 @@ const Gt = class Gt extends Lo {
   _sbInspector(e) {
     const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, a = String(o.kind ?? ""), s = b`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
-      const E = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, B = Al[a], T = o[this._sbPre(t) + "side"] === "left";
+      const E = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, M = Al[a], T = o[this._sbPre(t) + "side"] === "left";
       return b`<div class="pane-title"><ha-icon .icon=${T ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
         ${s}
         <div class="hint">
-          ${B && o.sidebar === "lists" ? c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(B)) : c("A panel the card opens at the side. Click a part in the preview to change it.")}
+          ${M && o.sidebar === "lists" ? c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(M)) : c("A panel the card opens at the side. Click a part in the preview to change it.")}
         </div>
         ${this._sbPartsView(
         t,
@@ -12559,15 +12629,15 @@ const Gt = class Gt extends Lo {
               </button>` : A}
         ${o.panel ? this._ownSidebarEditor([...t, "panel"]) : this._sbOwnTop(t) ? this._ownSidebarEditor(t.slice(0, -1)) : this._sbHasTop(o) ? this._ownSidebarEditor(t) : A}`;
     if (typeof e[e.length - 1] != "number") {
-      const S = String(e[e.length - 1]), E = lo(S, o), B = (P) => [...ae, he].find((D) => D.name === P), T = B(S);
+      const S = String(e[e.length - 1]), E = lo(S, o), M = (P) => [...ae, he].find((D) => D.name === P), T = M(S);
       return b`<div class="pane-title">
-          <ha-icon .icon=${T?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${E.map((P) => c(B(P)?.title ?? P)).join(" · ")}</span>
+          <ha-icon .icon=${T?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${E.map((P) => c(M(P)?.title ?? P)).join(" · ")}</span>
           <span class="grow"></span>
           <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, S)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
         </div>
         <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")}</button>
         ${E.map((P) => {
-        const D = B(P), C = this._sbRows(o).filter((L) => L.list === P);
+        const D = M(P), C = this._sbRows(o).filter((L) => L.list === P);
         return b`${E.length > 1 ? b`<div class="pane-title sub">${c(D?.title ?? P)}</div>` : A}
             ${D?.hint ? b`<div class="hint">${c(D.hint)}</div>` : A}
             <div class="sbgroup">
@@ -12623,7 +12693,7 @@ const Gt = class Gt extends Lo {
         @value-changed=${(S) => {
       S.stopPropagation();
       const E = { ...S.detail.value };
-      for (const B of Object.keys(E)) (E[B] === "" || E[B] === void 0) && delete E[B];
+      for (const M of Object.keys(E)) (E[M] === "" || E[M] === void 0) && delete E[M];
       x(n === "programs" ? { ...E, home_connect: p.home_connect } : { entity: "", ...E });
     }}
       ></ha-form>`;
@@ -12750,7 +12820,7 @@ const Gt = class Gt extends Lo {
       if (g.target === g.currentTarget) {
         this._placeOpen = !!g.detail?.expanded;
         try {
-          localStorage.setItem(Ba, this._placeOpen ? "1" : "0");
+          localStorage.setItem(Ma, this._placeOpen ? "1" : "0");
         } catch {
         }
       }
@@ -12787,7 +12857,7 @@ const Gt = class Gt extends Lo {
       const S = x.currentTarget.parentElement.getBoundingClientRect(), E = this._spanOf(e);
       this._rz = { path: t, x: x.clientX, y: x.clientY, w: S.width, h: S.height, span: E.span, rows: E.rows, cols: this._gridCols(t) || 3 }, window.addEventListener("pointermove", this._onResizeMove), window.addEventListener("pointerup", this._onResizeUp);
     }}
-          ></span>${s.span > 1 || s.rows > 1 ? b`<span class="wspan">${s.span}×${s.rows}</span>` : A}` : A, l = Y(e), d = pe(e), p = I(t, this._sel) || !!this._marks?.some((x) => I(x, t)), [m, h] = Be(e, l), u = this._wdrag && this._inDrag(this._wdrag.path, t), g = (x) => `wbox ${x} ${p ? "on" : ""} ${u ? "dragging" : ""}`, y = (x) => {
+          ></span>${s.span > 1 || s.rows > 1 ? b`<span class="wspan">${s.span}×${s.rows}</span>` : A}` : A, l = Y(e), d = pe(e), p = I(t, this._sel) || !!this._marks?.some((x) => I(x, t)), [m, h] = Me(e, l), u = this._wdrag && this._inDrag(this._wdrag.path, t), g = (x) => `wbox ${x} ${p ? "on" : ""} ${u ? "dragging" : ""}`, y = (x) => {
       if (x.button !== 0) return;
       x.stopPropagation();
       const S = x.currentTarget, E = S.getBoundingClientRect();
@@ -12807,7 +12877,7 @@ const Gt = class Gt extends Lo {
       return b`<div class=${g("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${x} @pointerdown=${y} @click=${w}>
         <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${m}<small>${c(x === "grid" ? "Grid" : x === "row" ? "Line" : "Column")}${x === "grid" ? ` ${S}` : ""}</small>${v}</div>
         <div class="wbody" style=${E}>
-          ${d.list.map((B, T) => this._wireBox(B, [...t, ...d.at, T], x))}
+          ${d.list.map((M, T) => this._wireBox(M, [...t, ...d.at, T], x))}
           ${this._wireAdd([...t, ...d.at], d.list.length)}
         </div>
         ${r}
@@ -13002,15 +13072,15 @@ const Gt = class Gt extends Lo {
         return I(a, [...P, C]) ? { list: x, i: (O(this._config, x) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
       }
       if (!I(a.slice(0, -1), x)) return;
-      const E = this._parentLayout(a) === "row", B = E ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, T = E ? this._box(new DOMRect((B ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (B ? s.bottom : s.top) - 2, s.width, 4));
-      return { list: x, i: B ? S + 1 : S, line: T, label: `${c(B ? "After" : "Before")} ${this._sbLabel(a)}` };
+      const E = this._parentLayout(a) === "row", M = E ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, T = E ? this._box(new DOMRect((M ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (M ? s.bottom : s.top) - 2, s.width, 4));
+      return { list: x, i: M ? S + 1 : S, line: T, label: `${c(M ? "After" : "Before")} ${this._sbLabel(a)}` };
     }
     const n = o.classList.contains("warea"), r = n ? void 0 : O(this._config, a), l = r && pe(r), d = e.clientX > s.left + 16 && e.clientX < s.right - 16 && e.clientY > s.top + 16 && e.clientY < s.bottom - 16;
     if (n || l && d) {
       const x = n ? a : [...a, ...l.at], S = (O(this._config, x) ?? []).length;
-      return { list: x, i: S, into: this._box(s), label: `${c("Into")} ${n ? c(Ce[String(a[a.length - 1])]?.[0] ?? "") : Be(r)[0]}` };
+      return { list: x, i: S, into: this._box(s), label: `${c("Into")} ${n ? c(Ce[String(a[a.length - 1])]?.[0] ?? "") : Me(r)[0]}` };
     }
-    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", g = u === "row" || u === "grid", y = g ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, w = g ? this._box(new DOMRect((y ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (y ? s.bottom : s.top) - 2, s.width, 4)), v = r ? Be(r)[0] : "";
+    const p = a.slice(0, -1), m = a[a.length - 1], h = O(this._config, p.slice(0, -1)), u = Array.isArray(h) ? "column" : h?.layout ?? "column", g = u === "row" || u === "grid", y = g ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, w = g ? this._box(new DOMRect((y ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (y ? s.bottom : s.top) - 2, s.width, 4)), v = r ? Me(r)[0] : "";
     return { list: p, i: y ? m + 1 : m, line: w, label: `${c(y ? "After" : "Before")} ${v}` };
   }
   /** Every card of a dashboard (also inside stacks, panels and areas), for importing one. */
@@ -13371,7 +13441,7 @@ const Gt = class Gt extends Lo {
       this._addAt = void 0, this._pasteClip(e, t);
     }}
       >
-        <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${Mo(o)}
+        <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${Bo(o)}
       </button>
       ${o.cut ? A : b`<button class="menubtn" title=${c("Empty the clipboard")} @click=${() => $e()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>`}</span
     >` : A;
@@ -13625,7 +13695,7 @@ const Gt = class Gt extends Lo {
       try {
         if (t === "newest") {
           const o = await ll(this.hass, e.url);
-          this._busy = !1, await this._showDemo(o, c("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: Me(o) }));
+          this._busy = !1, await this._showDemo(o, c("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: Be(o) }));
         } else if (t === "replace") {
           const o = await cl(this.hass, e.url);
           this._busy = !1, await this._showDemo(o, c("The demo is the newest one now."));
@@ -13642,7 +13712,7 @@ const Gt = class Gt extends Lo {
   async _deleteLatest() {
     const e = fe(this._editedUrl());
     if (!e) return;
-    const t = Me(e.latest);
+    const t = Be(e.latest);
     if (confirm(c("Delete “{name}” and its pop-ups from Home Assistant?", { name: t }))) {
       this._busy = !0;
       try {
@@ -13665,7 +13735,7 @@ const Gt = class Gt extends Lo {
   async _showHidden(e) {
     this._busy = !0;
     try {
-      await sl(this.hass, e), this._hiddenDemo = void 0, this._notice = { kind: "ok", text: c("“{name}” is in the sidebar now.", { name: Me(e) }) };
+      await sl(this.hass, e), this._hiddenDemo = void 0, this._notice = { kind: "ok", text: c("“{name}” is in the sidebar now.", { name: Be(e) }) };
     } catch (t) {
       this._notice = { kind: "error", text: `${t?.message ?? t}` };
     } finally {
@@ -13679,7 +13749,7 @@ const Gt = class Gt extends Lo {
       return b`<div class="notice demo">
         <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
         <span
-          >${p ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: Me(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: Me(d.url) })}${m ? b`<small>${c("New:")} ${m}</small>` : A}</span
+          >${p ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: Be(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: Be(d.url) })}${m ? b`<small>${c("New:")} ${m}</small>` : A}</span
         >
         ${p ? b`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${c("Keep mine as my own")}</button>
               <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace with the newest")}</button>` : b`<button class="done" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "newest")}>${c("Open the newest demo")}</button>
@@ -13703,7 +13773,7 @@ const Gt = class Gt extends Lo {
           </div>` : A, n = this._hiddenDemo, r = n ? b`<div class="notice demo">
           <ha-icon .icon=${n.url === J.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
           <span
-            >${n.why === "added" ? c("New: the demo home by room, added beside your demo.") : c("Also added: “{name}” – all the rooms together on one page.", { name: Me(n.url) })}<small
+            >${n.why === "added" ? c("New: the demo home by room, added beside your demo.") : c("Also added: “{name}” – all the rooms together on one page.", { name: Be(n.url) })}<small
               >${c("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
             ></span
           >
@@ -14076,7 +14146,7 @@ const Gt = class Gt extends Lo {
                 style="left:${this._toolsRight(this._hover, this._hoverPath) - 40}px;top:${this._toolsTop(this._hover)}px"
                 title=${c("Remove")}
                 @click=${() => {
-      const t = this._hoverPath, o = O(this._config, t), a = this._sbCardOf(t) ? this._sbLabel(t) : Be(o)[0];
+      const t = this._hoverPath, o = O(this._config, t), a = this._sbCardOf(t) ? this._sbLabel(t) : Me(o)[0];
       this._del = { path: t, x: this._toolsRight(this._hover, t) - 20, y: this._toolsTop(this._hover) + 36, label: a };
     }}
               >
@@ -16115,7 +16185,7 @@ Gt.properties = {
 ];
 let Po = Gt;
 customElements.get("glass-studio") || customElements.define("glass-studio", Po);
-function Bi(i) {
+function Mi(i) {
   i.mode && (F.mode = i.mode), F.mode === "desktop" && (F.mode = "tablet");
   const e = Lt()[F.mode];
   F.w = e?.w, F.h = e?.h;
@@ -16132,7 +16202,7 @@ function Bi(i) {
 }
 window.addEventListener("glass-open-studio", (i) => {
   const e = i.detail;
-  e.studio = Bi(e);
+  e.studio = Mi(e);
 });
 function Wa(i) {
   return i.some((e) => e instanceof Element && (e.getAttribute("role") === "tab" || e.hasAttribute("data-view-switch")));
@@ -16153,7 +16223,7 @@ async function Ll(i) {
   } catch {
     t = void 0;
   }
-  const o = location.pathname.split("/")[1], a = i !== void 0 ? i : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = Bi({ config: {}, hass: e.hass, onChange: () => {
+  const o = location.pathname.split("/")[1], a = i !== void 0 ? i : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = Mi({ config: {}, hass: e.hass, onChange: () => {
   }, standalone: !0 });
   customElements.whenDefined("hui-card-element-editor").then(() => s.requestUpdate());
   const n = window.setInterval(() => {
@@ -16170,6 +16240,6 @@ export {
   zl as loadEditor,
   Ln as makeEditor,
   Ll as openStandaloneStudio,
-  Bi as openStudio,
+  Mi as openStudio,
   Pl as specs
 };

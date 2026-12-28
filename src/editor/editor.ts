@@ -48,6 +48,8 @@ import "../core/light-panel";
 export type Schema = Record<string, any>;
 
 export interface ListSpec {
+  /** the field a bare value in YAML stands for (`- red`); default: entity */
+  short?: string;
   name: string;
   title: string;
   /** Schema for one item; may depend on the item (e.g. menu action → YAML). */
@@ -1325,7 +1327,7 @@ export class GlassCardEditor extends LitElement {
   ): TemplateResult {
     // an item written as a bare entity id (`selects: [select.x]`) edits as { entity }
     const items: Record<string, any>[] = (src ? src.items : (this._config?.[spec.name] ?? spec.initial?.(this._config ?? {}) ?? [])).map((x: unknown) =>
-      typeof x === "string" ? { entity: x } : (x as Record<string, any>),
+      typeof x === "object" && x ? (x as Record<string, any>) : { [spec.short ?? "entity"]: x },
     );
     const set = src ? src.set : (next: Record<string, any>[]) => this._emit({ ...this._config, [spec.name]: next });
     const okey = src?.id ?? spec.name;
@@ -1406,7 +1408,7 @@ export class GlassCardEditor extends LitElement {
     if (!item) return nothing;
     return this._list(spec, {
       // an item written short (just an entity id) as the form edits it
-      items: ((item[spec.name] ?? []) as unknown[]).map((x) => (typeof x === "string" ? { entity: x } : (x as Record<string, any>))),
+      items: ((item[spec.name] ?? []) as unknown[]).map((x) => (typeof x === "object" && x ? (x as Record<string, any>) : { [spec.short ?? "entity"]: x })),
       parent: item,
       set: (next) => this._emit({ ...this._config, [key]: parent.map((x, k) => (k === i ? stripEmpty({ ...x, [spec.name]: next.length ? next : undefined }) : x)) }),
       id: `${key}:${i}:${spec.name}`,

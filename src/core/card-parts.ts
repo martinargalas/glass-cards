@@ -6,7 +6,7 @@ import { always, glyph, icon, text, type PartDef } from "./parts";
  * `on` = the part in its active / picked / on state (`fonts.<key>_on`, `icons.<key>_on`).
  */
 
-const BTN_ICON = ".btn ha-icon, .btn ha-state-icon";
+const BTN_ICON = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw";
 const on = (scope: string) => `${scope} .btn ha-icon, ${scope} .btn ha-state-icon`;
 
 export const LIGHT_PARTS: PartDef[] = [
@@ -15,7 +15,7 @@ export const LIGHT_PARTS: PartDef[] = [
   text("light", ".lname", "Light name", "Bars", ".lbar.on .lname"),
   text("state", ".lstate", "Light state", "Bars", ".lbar.on .lstate"),
   text("label", ".slabel", "Button label", "Bars", ".bitem:has(.btn[aria-pressed='true']) .slabel"),
-  icon("icon", BTN_ICON, "Icon", "Icon", `${on(".lbar.on")}, .btn[aria-pressed='true'] ha-icon, .btn[aria-pressed='true'] ha-state-icon`),
+  icon("icon", BTN_ICON, "Icon", "Icon", `${on(".lbar.on")}, .btn[aria-pressed='true'] ha-icon, .btn[aria-pressed='true'] ha-state-icon, .btn[aria-pressed='true'] svg.pw`),
   icon("modes", ".mode ha-icon", "Mode icons", "Modes", ".mode.cur ha-icon"),
   icon("presets", ".segb ha-icon", "Preset icons", "Presets", ".segb.cur ha-icon"),
   icon("scenes", ".sbtn ha-icon", "Scene icons", "Scenes", ".sbtn.cur ha-icon"),
