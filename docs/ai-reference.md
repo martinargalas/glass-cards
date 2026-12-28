@@ -62,6 +62,7 @@ instead of under the dock. On a phone the panel scrolls.
 | Large tile, appliance | 1 column, a row of 190 px |
 | Thermostat, `layout: dial` | 2 columns (or a wide one, `2.8` beside `1`s), 2 rows |
 | Blind, `layout: vertical` | 1 column, 2 rows |
+| Lights, `layout: ring` | 1 column, 2 rows |
 | Media player, `show: player` | 2 columns, a row of 230 px; 184 px with `volume_bar: vertical` (lower, it shows only a cut-off cover) |
 | Lights, `layout: bars` | about 65 px a light and 45 for the title: three lights need 240 px |
 | Small tile, weather `variant: tile`, a camera's picture | a row of 128 px |
@@ -111,6 +112,7 @@ responsive: { mobile: { view_layout: { span: 2 } } }
 | --- | --- | --- |
 | A light or a plug you only switch on and off, one sensor | [`glass-tile`](cards/tile.md), small | one column: half the width of an appliance, in the low row |
 | Lights with more to set (brightness, white, colour) | [`glass-light`](cards/light.md), `layout: bars` | a room's lights together in one card, one bar each |
+| One light whose colour or white matters (an LED strip, bedside lamps) | [`glass-light`](cards/light.md), `layout: ring` | a glass ring; needs one column and two rows; after version 1.12.4 |
 | A TV, a fan, a device with a level | [`glass-tile`](cards/tile.md), `size: large` | a picture or a big icon and a level bar, `span: 2` |
 | A washer, dishwasher, oven, coffee machine, vacuum, purifier | [`glass-appliance`](cards/appliance.md) | set `view: tile` and `kind`; it finds the other sensors of known integrations |
 | A thermostat, a radiator, an air conditioner | [`glass-thermostat`](cards/thermostat.md) | `layout: dial` needs two rows |
@@ -149,6 +151,10 @@ All of them: [the cards](README.md#the-cards).
   move into one card, `layout: bars`. Only a room with one or two devices has `span: 2` each and the rest empty.
 - One `accent` for the dashboard; the side dock shows its open item in it (`indicator: accent`), the rooms' dock in
   white (`indicator: light`). Leave out `color` on the cards unless the user asks.
+- **Themes** (after version 1.12.4): `palette: lagoon` (`harbour`, `ember`, `grove`, `slate`, `dune`) sets three colours at once. Give the
+  coloured devices `color: accent-2` and `color: accent-3` instead of a hex, so the whole dashboard follows when the user picks
+  another theme. The user's own three: `palette: custom` with `custom_palette`. See [Theme colours](appearance.md#theme-colours).
+- **Gradients** (`card_background`, after version 1.12.4) only when the user asks, and on one card a screen: see [Card backgrounds](appearance.md#card-backgrounds).
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
 - Names and texts in Home Assistant's language (`language` in its config), whatever language you chat in; units, currency

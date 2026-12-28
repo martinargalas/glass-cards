@@ -4,6 +4,8 @@
 
 A gas boiler drawn like the [heat pump](heat-pump.md): glowing nodes and beams of light along the pipes – gas → the boiler → the circulation pump → the house. Under it the heating modes.
 
+![A gas boiler with hot water and the outside temperature](../images/cards/gas-boiler.webp)
+
 ## Uses
 
 - **In a sidebar or a pop-up** – the boiler with its gas meter under it.

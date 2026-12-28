@@ -2,7 +2,7 @@
 
 `custom:glass-light`
 
-A room's lights on one card: a bar of liquid glass for each light – tap the bulb to switch it, drag the bar to dim – filled as bright as the light is, in its own colour. Its scenes, presets and whites sit in a drawer under it, or in a sidebar of its own.
+A room's lights on one card. Four layouts: bars you drag to dim, bars of liquid glass, round buttons, or one large glass ring for colour and white temperature. Scenes, presets and whites sit in a drawer or in a sidebar.
 
 ![The office's lights: the ceiling, a desk lamp and an LED strip](../images/cards/light.webp)
 
@@ -10,6 +10,7 @@ A room's lights on one card: a bar of liquid glass for each light – tap the bu
 
 - **A room's lights** – every light of a room on one card, dimmed by a drag.
 - **Scenes** – a room's moods as round buttons, with a picture if you like.
+- **One light with colour** – the glass ring: colour, white and brightness without opening anything.
 - **Bedside lamps** – warm, neutral and cool white a tap away.
 - **Switches** – a plug or a relay as a bar that only switches.
 
@@ -28,11 +29,49 @@ lights:
 
 ## Layouts
 
+`layout` picks how the lights look.
+
 ### Bars
 
-The default: a bar for each light.
+The default: a bar for each light. Tap the bulb to switch it, drag the bar to dim; it fills in the light's own colour.
 
 ![The bars](../images/cards/light.webp)
+
+### Glass bars
+
+`layout: glass` – bars of liquid glass with a round switch at one end and a round button at the other. The button opens the light's colours, whites and scenes: in the sidebar on a glass ring (default), or in a drawer under the bar with `details: drawer`.
+
+| Sidebar | Drawer |
+| --- | --- |
+| ![Glass bars, their settings in the sidebar](../images/light/glass.webp) | ![A glass bar with its drawer open](../images/light/glass-drawer.webp) |
+
+One drawer is open at a time; the drawer of a single light is always open.
+
+```yaml
+type: custom:glass-light
+layout: glass
+details: drawer
+lights:
+  - light.office_ceiling
+  - light.desk_lamp
+```
+
+### Glass ring
+
+`layout: ring` – the light on a ring of liquid glass. Drag the lens round it for a colour or a white temperature, or tap anywhere on the ring and the lens goes there. The switch is in the middle, the quick choices and the brightness bar under it.
+
+| Colour | White temperature |
+| --- | --- |
+| ![The glass ring with colours](../images/light/ring.webp) | ![The glass ring with whites](../images/light/ring-white.webp) |
+
+With several lights their names are over the ring; tap one to set it. A light that only dims gets its brightness on the ring.
+
+```yaml
+type: custom:glass-light
+layout: ring
+name: LED strip
+lights: [light.office_led]
+```
 
 ### Buttons
 
@@ -45,6 +84,37 @@ The default: a bar for each light.
 ### Colour and material
 
 A bar fills in the light's own colour – its white or its colour – as far as it is bright; `fill_color` sets one of your own. Every part has its material: `pill_glass` the bar, `icon_glass` / `icon_on_glass` the bulb, `tray_glass` the drawer, `scenes_glass` the scenes, `settings_glass` the settings button.
+
+### The ring
+
+- **What it sets** – `ring: colour`, `temperature` or `brightness`; left out, the first of these the light can do.
+- **Where you switch between colour and white** – `modes_at: header` (default), `bar` (in the brightness bar) or `center` (round the switch in the middle).
+- **Marks and magnets** – `ticks: true` marks the quick choices on the ring, `snap: true` pulls the lens onto them.
+- **Quick choices** – the round colours and whites under the ring; `show_choices: false` hides them.
+- **The card's tint** – a soft tint in the accent; `accent: light` takes the light's own colour, `none` leaves it out.
+
+![The ring with the choice of colour and white in the middle](../images/light/ring-center.webp)
+
+On a low card the ring comes first: what doesn't fit under it is left out. A wide card puts it beside the quick choices.
+
+### Quick colours and whites
+
+`colors` and `whites` are the choices offered in the glass ring, the glass bars and the light's sidebar. In the editor: **Quick choices**.
+
+```yaml
+colors: ["#ff7a45", "#ffd166", { color: "#7c5cff", name: Evening }]
+whites: [2200, 2700, { kelvin: 4000, name: Work }]
+```
+
+### Size of the glass bars
+
+The bars are 48 px tall, as on the [appliance](appliance.md). `fill_height: true` (**Bars fill the card**) lets them grow with the card, up to 72 px; `bar_height` sets a height of your own.
+
+`fill_tone` colours the filled part: `warm` (default of the glass bars), `accent`, or `glass` for lighter glass without a colour. `switch_light: light` lights the switch in the light's own colour.
+
+### Names and states
+
+`show_light_name: false` leaves the lights' names out of the bars, `show_state: false` their states and percentages.
 
 ### Brightness, white and colour
 
@@ -68,7 +138,7 @@ lights:
 
 ### The light's sidebar
 
-`drawers: panel` has no drawers: a button on each bar opens the light's whole settings from the side – brightness, colour temperature with warm, neutral and daylight, colour with its swatches, and its scenes. The card stays as small as its bars.
+`drawers: panel` has no drawers: a button on each bar opens the light's whole settings from the side – brightness, colour temperature with warm, neutral and daylight, colour with its swatches, and its scenes. The card stays as small as its bars. `panel_view: ring` shows the light on a glass ring there instead.
 
 ![The LED strip's settings in the sidebar](../images/light/panel.webp)
 
@@ -118,10 +188,26 @@ scenes:
 | --- | --- | --- |
 | `name` | string | Name |
 | `icon` | string | Icon |
-| `lights` **required** | (LightItem \| string)[] |  |
-| `scenes` | (SceneItem \| string)[] |  |
+| `lights` **required** | (LightItem \| string)[] | the lights: entities, or maps with a name, icon, scenes, levels… |
+| `scenes` | (SceneItem \| string)[] | the room's scenes as round buttons over the lights |
 | `show_name` | boolean | Show name |
-| `layout` | "bars" \| "buttons" | Layout |
+| `show_light_name` | boolean | each light's name in its bar / under its button (default on) |
+| `show_state` | boolean | each light's state in its bar – On / Off, the brightness (default on) |
+| `layout` | "bars" \| "buttons" \| "ring" \| "glass" | bars (default), glass (bars of liquid glass), ring (colour and white on a glass ring), buttons (round buttons) |
+| `details` | "sidebar" \| "drawer" | layout: glass – what the button at a bar's end opens (default: sidebar) |
+| `switch_light` | "active" \| "light" \| "none" | layout: glass – the switch of a light that is on: lit in `active_color` (default: a warm yellow), in the light's own colour, or not at all |
+| `switch_glow` | boolean | layout: glass – the lit switch glows (default: true) |
+| `panel_view` | "all" \| "ring" | drawers: panel – the sidebar with the light on a glass ring instead of all its settings |
+| `ring` | "temperature" \| "colour" \| "brightness" | layout: ring – what the ring sets (default: the first of these the light can) |
+| `accent` | "accent" \| "light" \| "none" | layout: ring – the colour of the card's soft tint and of the switch when on: the accent (default), the light's own, or none |
+| `ticks` | boolean | layout: ring – marks on the ring where the quick choices under it are |
+| `modes_at` | "header" \| "bar" \| "center" | layout: ring – where colour / temperature is switched (default: header) |
+| `show_choices` | boolean | layout: ring – the quick colours and whites under it (default: true) |
+| `snap` | boolean | layout: ring – the lens is pulled onto the quick choices (their marks, when shown) |
+| `icon_light` | boolean | layout: ring – the lens lights the switch's glyph (default: true) |
+| `colors` | (string \| { color?: string; name?: string })[] | the quick colours offered: CSS colours or { color, name } |
+| `whites` | (number \| string \| { kelvin?: number; name?: string })[] | the white temperatures offered: kelvins or { kelvin, name } |
+| `bar_height` | number | glass: how tall the bars are, px (default: an appliance's, --glass-room-bar-height) |
 | `drawers` | "lit" \| "always" \| "panel" | the drawers under the bars: while the light is on (default), always (the card keeps its height), or panel – none: a button on each bar opens the light's whole settings (brightness, temperature, colour, its scenes) in the side panel |
 
 ## Look
@@ -131,12 +217,20 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | Option | Type | What it does |
 | --- | --- | --- |
 | `active_color` | string | Color when on |
-| `fill_height` | boolean | bars: the card as tall as its place – the last light's drawer grows down to the card's foot |
+| `ring_glass` | material | Material of the ring – see [Materials](../appearance.md#materials). |
+| `ring_color` | string | Colour of the ring (a tint of its material). |
+| `knob_glass` | material | Material of the knob – see [Materials](../appearance.md#materials). |
+| `knob_color` | string | Colour of the knob (a tint of its material). |
+| `tick_color` | string | layout: ring – the marks on the ring and the line in the lens (`auto`: by the colour each is on) |
+| `lens_mark_color` | string | Line in the lens |
+| `chips_glass` | material | the quick choices not picked: temperatures, presets, the lights' names over the ring |
+| `chips_color` | string | Colour of the chips (a tint of its material). |
+| `fill_height` | boolean | bars: the card as tall as its place – the last light's drawer grows down to the card's foot; glass: the bars (and the whites under them) grow with the card, up to 72 px |
 | `pill_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
 | `pill_color` | string | Colour of the bar (a tint of its material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
 | `icon_on_glass` | material | Material of the icon while on – see [Materials](../appearance.md#materials). |
-| `icon_background` | string |  |
+| `icon_background` | string | a colour behind the icon instead of its material |
 | `modes_glass` | material | Material of the picked mode – see [Materials](../appearance.md#materials). |
 | `modes_color` | string | Colour of the picked mode (a tint of its material). |
 | `presets_glass` | material | Material of the picked preset – see [Materials](../appearance.md#materials). |
@@ -149,6 +243,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `settings_color` | string | Colour of the settings (a tint of its material). |
 | `fill_source` | "light" \| "accent" | the brightness fill in the bar: the light's own colour (default) or the card's colour when on |
 | `fill_color` | string | Colour of the fill (a tint of its material). |
+| `fill_tone` | "warm" \| "accent" \| "glass" | layout: glass / ring – the filled part of the brightness bar: a warm light (`active_color`; default of glass), the accent, or no colour, only a lighter glass (default of ring); `fill_color` goes first |
 | `fill_style` | "fade" \| "solid" \| "glow" \| "none" | fade (default, stronger on the left), solid, glow (bright edge at the value), none |
 | `fill_strength` | number | how strong the fill is, % (default 34) |
 <!-- /options -->

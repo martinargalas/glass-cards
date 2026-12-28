@@ -20,7 +20,7 @@ export interface GlassSettings {
   dark?: boolean;
   /** The dashboard's accent colour (CSS colour), undefined = none. */
   accent?: string;
-  /** The theme's two other colours (`palette`, `accent_2`, `accent_3`): only where a card's setting names them. */
+  /** The theme's two other colours (`palette`): only where a card's setting names them. */
   accent_2?: string;
   accent_3?: string;
   /** The accent wins over the cards' own colours (a thermostat's modes, a tile's colour). */
@@ -62,10 +62,15 @@ export const THEME_COLORS = ["accent", "accent-2", "accent-3"];
 /** The second and third colour without a palette: the appliances' own two, so a card set to them never falls to a shade of HA's accent. */
 export const PLAIN_COLORS = ["#5fb3a6", "#7c8cf0"] as const;
 
-/** The dashboard's theme: its palette, each colour replaced by one of its own where set. */
-export function themeOf(c: { palette?: string; accent?: string; accent_2?: string; accent_3?: string }): [string?, string?, string?] {
-  const p = PALETTES.find(([id]) => id === c.palette)?.[2];
-  return [accentColor(c.accent) ?? p?.[0], c.accent_2 || p?.[1] || PLAIN_COLORS[0], c.accent_3 || p?.[2] || PLAIN_COLORS[1]];
+/**
+ * The dashboard's theme: one of the palettes, or `palette: custom` with the user's own three colours in
+ * `custom_palette` – kept in the config while another palette is tried, so they are never lost. An `accent` alone
+ * (from before the palettes) works on.
+ */
+export type ThemeConfig = { palette?: string; custom_palette?: (string | null)[]; accent?: string };
+export function themeOf(c: ThemeConfig): [string?, string?, string?] {
+  const p = c.palette === "custom" ? c.custom_palette : PALETTES.find(([id]) => id === c.palette)?.[2];
+  return [accentColor(c.accent) ?? (p?.[0] || undefined), p?.[1] || PLAIN_COLORS[0], p?.[2] || PLAIN_COLORS[1]];
 }
 
 /** An accent's name (teal, blue…) or any CSS colour → the colour. */

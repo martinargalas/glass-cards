@@ -25,7 +25,9 @@ With a screenshot: say what you see that is wrong before you fix it. Compare siz
 | More glass, like Apple's | liquid glass | [where it belongs](#where-liquid-glass-belongs) |
 | I can't read it | too little contrast | that part `home` or `frosted`; white text only on dark glass |
 | Show my real device | a picture | `image` on a large tile or appliance – see [Pictures](#pictures-and-colours) |
-| Another colour | when it is on | `color` on the card; `accent` for the whole dashboard |
+| Another colour | when it is on | `color` on the card; `accent` for the whole dashboard, or a [theme](appearance.md#theme-colours) (`palette`, after version 1.12.4) |
+| A gradient, a colour behind the card | the card's own background | `card_background`, after version 1.12.4: [Card backgrounds](appearance.md#card-backgrounds) |
+| Warmer or cooler glass | the tone of all the glass | `glass_tone: warm` / `cool` on the dashboard, after version 1.12.4 |
 | It's cut off / under the dock | rows too high | lower `row_heights`; `pages: true` with `pages_fill: true` or `pages_avoid_dock: true` |
 | Put it back, I liked it before | your last change, or a part of it | only what you changed in that step; the rest stays. Note the old values before every change |
 | Nicer, prettier, modern | nothing you can name yet | don't rebuild: improve one or two visible things, say which, and offer examples of a more precise wish (*too much white*, *the heating is too big*) |

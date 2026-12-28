@@ -47,6 +47,10 @@ layout: vertical
 name: Blinds
 ```
 
+`show_choices: true` puts the quick positions and tilts under the bars as round buttons. On a low, wide card the title goes to the left of the bars.
+
+![The vertical layout with quick choices](../images/blind/vertical-choices.webp)
+
 ## Features
 
 ### Kinds
@@ -71,7 +75,9 @@ A cover that can only open and close – no position, as most gates – gets a b
 
 ### Colour and material
 
-The fill takes the dashboard's accent – the dock's active colour – unless `active_color` or `fill_color` is set; the number and the button over it turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it). `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
+`fill_tone` says where the filled part takes its colour: `accent` the dashboard's accent, `down` the card's own `active_color`, `glass` lighter glass without a colour. `fill_color` sets one directly, `bar_color` the empty part. Texts and icons over the bars turn dark or white, whichever reads better (`fill_ink: light` / `dark` to fix it).
+
+`switch_light: none` leaves the round button on the bar unlit while the blind is down, `switch_glow: false` takes away only its glow. `color` gives the card its own colour, a gradient lighter at the top; `buttons_glass` / `buttons_color` the round buttons' material.
 
 ### Position and slats
 
@@ -91,10 +97,33 @@ tilts:                              # quick tilts (default: closed / half / open
 
 A quick choice either sets a value (0–100) or runs a script: `{ name: Mid, script: script.office_tilt_mid }` – handy when your blinds need their own sequence. A tilt without an `icon` shows the slats as that tilt sets them (0 = shut, 100 = flat open). In the Studio the three default tilts are listed under **Slats**, ready to change.
 
+### Marks and magnets
+
+`ticks: true` marks on the bar the quick choices that have a value; `snap: true` pulls the bar onto them as you drag near. A quick position part of the way (a half, say) is a mark by itself, and a bar with marks has the magnets on.
+
+![A bar with a mark at the half](../images/blind/marks.webp)
+
+```yaml
+positions:
+  - { name: Up, icon: mdi:chevron-up, value: 100 }
+  - { name: Half, value: 50 }
+  - { name: Down, icon: mdi:chevron-down, value: 0 }
+```
+
+### Slats in the sidebar
+
+`slats: sidebar` keeps the card to one bar: a button at its end opens the slats from the right. Handy for a low card.
+
+![One bar, the slats behind its button](../images/blind/slats-sidebar.webp)
+
+### Size of the bars
+
+The bars are as big as the [appliance's](appliance.md): 48 px. In the bars layout `fill_height: true` (**The bar fills the card**) lets the bar grow with the card, up to 72 px, and `bar_height` sets a height of your own. In the vertical one `bar_width` sets how wide the position bar is.
+
 ### While it moves
 
 - The symbol on the bar blinks and the bar says *Opening* or *Closing* with the position on the way.
-- A position set on the bar (a tap, a drag or a quick choice) shows faintly, uncoloured, from the bar's start to where the blind is going; the fill follows the blind there, and the mark goes when it arrives.
+- A position set on the bar (a tap, a drag or a quick choice) shows faintly on the bar, on the way down and back up; `target_color` gives it a colour. The fill follows the blind there, and the target goes away when the blind stops.
 - The quick choices make way for a **stop** button (when the cover can stop).
 - A cover that doesn't report *opening* / *closing* counts as moving from a tap until it reaches the position sent.
 
@@ -144,11 +173,20 @@ The cards bring their own icons for blinds, drawn with three slats so they stay 
 | `kind` | "auto" \| "blind" \| "roller" \| "gate" \| "desk" | what it is: a blind with tilting slats, a roller (no tilt), a gate / garage door / window; auto = by the entity |
 | `name` | string | Name |
 | `icon` | string | Icon |
-| `pause` | string |  |
-| `pause_duration` | number |  |
-| `positions` | Choice[] |  |
-| `tilts` | Choice[] |  |
-| `slats` | "full" \| "bar" \| "none" | the slats in the drawer (a blind): their bar and quick tilts, the bar only, or no drawer |
+| `pause` | string | the switch that pauses the room's automation |
+| `pause_duration` | number | how long the pause lasts, seconds |
+| `positions` | Choice[] | the quick positions: name, icon, value (0–100) or script |
+| `tilts` | Choice[] | the quick tilts: name, icon, value (0–100) or script |
+| `slats` | "full" \| "bar" \| "none" \| "sidebar" | the slats in the drawer (a blind): their bar and quick tilts, the bar only, or no drawer; sidebar – from the right |
+| `ticks` | boolean | marks where the quick choices with a value are (default off; on in the bars layout with a quick position part of the way) |
+| `snap` | boolean | the marks pull the bar in as you drag near (default: on with marks; a desk always) |
+| `show_state` | boolean | the state in words / % anywhere on the card (default shown); layout: vertical – the name |
+| `show_name` | boolean | Show the name |
+| `switch_light` | "active" \| "none" | the button on the bar in the colour while the blind is down (default), and its glow (default on) |
+| `switch_glow` | boolean | Glow |
+| `bar_height` | number | Bar height – Empty: as on the appliance cards (48 px) |
+| `bar_width` | number | layout: vertical – how wide the standing bar is, px (default: as an appliance's bar is tall, 48; the position's beside the slats' a little wider); a low or narrow card makes it narrower |
+| `show_choices` | boolean | layout: vertical – the quick positions and tilts as round buttons under the bars (default off) |
 | `hide_pause` | boolean | Hide the pause button |
 | `show_positions` | boolean | the quick positions on the bar (default shown); the button on the bar still goes all the way up / down |
 | `percent_only` | boolean | the bars' states as numbers only – "45 %", not "Closed" / "Partially open · 45 %" / "Closing" |
@@ -163,6 +201,11 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 
 | Option | Type | What it does |
 | --- | --- | --- |
+| `tick_color` | string | Marks' colour |
+| `fill_tone` | "accent" \| "down" \| "glass" | where the fill has its colour from (without a `fill_color`): the dashboard's accent, `active_color`, or none – lighter glass; unset: orange in the bars, the accent in vertical |
+| `fill_height` | boolean | layout: bars – the bar grows with the card, or is this tall (px) |
+| `settings_glass` | material | slats: sidebar – the button that opens it |
+| `settings_color` | string | Colour of the settings (a tint of its material). |
 | `active_color` | string | the blind down / the gate open (bar fill, icon); the pause ring – default orange |
 | `pause_color` | string | Colour of the pause (a tint of its material). |
 | `pause_glass` | material | the pause button: its material (default Apple Home's dark glass) and a tint over it |
@@ -178,11 +221,12 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `tray_color` | string | Colour of the drawer under a bar (a tint of its material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |
 | `icon_on_glass` | material | Material of the icon while on – see [Materials](../appearance.md#materials). |
-| `icon_background` | string |  |
+| `icon_background` | string | a colour behind the icon instead of its material |
 | `fill_color` | string | Colour of the fill (a tint of its material). |
-| `fill_style` | "fade" \| "solid" \| "glow" \| "none" |  |
+| `target_color` | string | where a position sent is taking it, until it gets there (default: a faint shade; on the way back a veil over the fill) |
+| `fill_style` | "fade" \| "solid" \| "glow" \| "none" | full colour (default), fade, solid, glow (bright edge at the value), none |
 | `fill_strength` | number | Fill strength (%) |
-| `fill_ink` | "auto" \| "light" \| "dark" | layout: vertical – the text and icons over the bars' fill: auto (dark or white, whichever reads better on it), light or dark |
+| `fill_ink` | "auto" \| "light" \| "dark" | the text and icons over the bars' fill: auto (dark or white, whichever reads better on it), light or dark |
 | `buttons_glass` | material | layout: vertical – the round buttons at the bars' foot: their material and a tint over it |
 | `buttons_color` | string | Colour of the buttons (a tint of its material). |
 <!-- /options -->
@@ -218,6 +262,7 @@ The gesture counts anywhere on the card and takes it over from the card's own ac
 - `percent_only: true` – both bars say just the number (*45 %*), no *Closed*, *Partially open* or *Closing*; a cover that only opens and closes keeps its words.
 - `show_bar_text: false` – no state or percentage on the position bar; they go under the name. Without the button too (`show_icon: false`), the arrows sit at the bar's two ends.
 - A very narrow tile (three in a row on a phone) does that by itself: the state under the name (*29 %*), the bar with the button alone – a tap goes all the way, a drag sets the position – or, without the button, the arrows at its ends.
+- `show_name: false` hides only the name (vertical layout), `show_state: false` the state in words and % anywhere on the card.
 - `show_title: false` – no icon, name and state above the bars; with `hide_pause: true` (or no `pause`) as well, there's no row at all and the card is just its bars – compact, e.g. in a pop-up with its own heading.
 
 ---

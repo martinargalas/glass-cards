@@ -85,14 +85,16 @@ Below `breakpoints.mobile` (700 px) the areas stack and every card takes its pho
 
 What floats over the page – the [docks](dock.md), [pop-ups](popup.md), [notifications](notifications.md) – goes into `overlay:`; or from another dashboard with `overlay_source`, so several dashboards share them.
 
-### Accent colour
+### Theme colours
 
-`accent` colours the side dock's open button, a thermostat's mode buttons and the tiles that have no colour of their own: `teal` (#0f7f86), `blue` (#3563ea), `rust` (#c4501f), `green` (#2c7a47), `slate` (#56677f) or any CSS colour. A card's own colour comes first; with `accent_first: true` the accent wins over it.
+`palette` picks three colours for the whole dashboard: the accent of docks, switches and bars, and two more for the parts you set to them. `glass_tone` makes all the glass cooler or warmer. Palettes, your own colours and pictures: [Theme colours](../appearance.md#theme-colours).
 
 ```yaml
 type: custom:glass-dashboard
-accent: teal
+palette: lagoon
 ```
+
+A card's own colour comes first; with `accent_first: true` the accent wins over it. `accent` alone (`teal`, `blue`, `rust`, `green`, `slate` or any CSS colour) sets only the accent, as on dashboards from before the palettes.
 
 ### Demo mode
 
@@ -127,6 +129,9 @@ When the dashboard opens, its cards rise into place one after another – top to
 | `round_button_size` | number | Every card's round button one size, px (default 40) – the player's play / pause round_button_primary_size (default 48) |
 | `round_button_primary_size` | number | Play / pause – The player's main button (px, default 48) |
 | `accent` | string | Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button, a thermostat's mode, the tiles without a colour of their own |
+| `palette` | string | Theme colours: lagoon, harbour, ember, grove, slate, dune or custom – the accent and two more, for the colours set to accent-2 / accent-3 |
+| `custom_palette` | (string \| null)[] | `palette: custom`: the user's own accent, second and third colour – kept while another palette is on |
+| `glass_tone` | "cool" \| "warm" | the tone of the whole dashboard's glass; none = neutral |
 | `accent_first` | boolean | the accent wins over the cards' own colours (default false: a card's own colour first) |
 | `preset` | Preset | The screen's areas: classic (column left), right, sidebar (column full height), three, stacked or single (main area only). |
 | `grid` | { columns?: string; rows?: string; areas?: string \| string[] } | Lines at values |
@@ -152,7 +157,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `tile_glass` | GlassMode | Material of cards inside panels |
 | `control_glass` | GlassMode | Material of the items inside |
 | `fill_height` | boolean | Full height |
-| `time_tint` | boolean | Time-of-day tint |
+| `time_tint` | boolean | A faint warm tint of the glass at sunrise and sunset (on when not set; new dashboards have it off). |
 <!-- /options -->
 
 ## Tips

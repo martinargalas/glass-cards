@@ -22,7 +22,7 @@ YAML is there for when you want to copy, share or fine-tune.
 
 - [Working with cards](studio-cards.md) – adding, moving and naming cards, picking several, copying between dashboards, keyboard shortcuts
 - [Layout](layout.md) – areas, phones vs. tablets, panels, pages, showing cards only sometimes
-- [Look and feel](appearance.md) – looks (liquid, frosted, Apple Home…), materials, colours, fonts, day and night, wallpapers
+- [Look and feel](appearance.md) – looks (liquid, frosted, Apple Home…), materials, [theme colours](appearance.md#theme-colours), [gradients behind cards](appearance.md#card-backgrounds), fonts, day and night, wallpapers
 - [Actions and conditions](actions-and-conditions.md) – what a tap does, menus, and the rules that colour, animate or hide things
 
 ## The cards
@@ -50,7 +50,7 @@ YAML is there for when you want to copy, share or fine-tune.
 | [Alarms](cards/alarms.md) | Alarm clocks in one list: time, days, speakers and sound, no ringing on days off – you add them in the card |
 | [Appliance](cards/appliance.md) | A machine that runs a job – washer, dishwasher, robot vacuum, coffee machine: ready templates for the common ones, any sensor set by hand |
 | [Blind](cards/blind.md) | Blinds, rollers and gates: position and tilt bars, stop while it moves, quick choices, the automation's pause |
-| [Lights](cards/light.md) | Scenes and a brightness bar per light |
+| [Lights](cards/light.md) | Bars, round buttons or a glass ring for brightness, white and colour; the room's scenes |
 | [Media player](cards/media.md) | Made for Music Assistant (and YouTube Music in it), any player too: the cover lights the glass, grouping, the library in rows, search, a player and its library side by side, a screensaver |
 | [Room](cards/room-card.md) | A room's photo or icon with buttons for its devices |
 | [Room map](cards/room-map.md) | Pick rooms or lawn zones on a robot's map and clean or mow just those |

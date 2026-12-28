@@ -117,6 +117,7 @@ interface DashboardConfig extends BaseCardConfig {
   wallpaper?: string;
   /** Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). */
   liquid?: Record<string, number>;
+  /** A faint warm tint of the glass at sunrise and sunset (on when not set; new dashboards have it off). */
   time_tint?: boolean;
   /** Every card's round button one size, px (default 40) – the player's play / pause round_button_primary_size (default 48) */
   round_button_size?: number;
@@ -124,12 +125,12 @@ interface DashboardConfig extends BaseCardConfig {
   /** Accent colour: teal, blue, rust, green, slate or any CSS colour – the side dock's open button,
    *  a thermostat's mode, the tiles without a colour of their own */
   accent?: string;
-  /** a colour theme (core/settings PALETTES): the accent and two more, for the cards' colours set to accent-2 / accent-3 */
+  /** Theme colours: lagoon, harbour, ember, grove, slate, dune or custom – the accent and two more, for the colours set to accent-2 / accent-3 */
   palette?: string;
-  accent_2?: string;
+  /** `palette: custom`: the user's own accent, second and third colour – kept while another palette is on */
+  custom_palette?: (string | null)[];
   /** the tone of the whole dashboard's glass; none = neutral */
   glass_tone?: "cool" | "warm";
-  accent_3?: string;
   /** the accent wins over the cards' own colours (default false: a card's own colour first) */
   accent_first?: boolean;
   /** The screen's areas: classic (column left), right, sidebar (column full height), three, stacked or single (main area only). */
@@ -1106,7 +1107,12 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // the cards kept through a change of settings: tints and glass worked out from the accent, anew
     // (against this dashboard's own last theme: the settings are shared with the studio's preview, which had it first)
     const theme = [settings.accent, settings.accent_2, settings.accent_3].join();
-    if (this._theme !== undefined && this._theme !== theme) setTimeout(() => this.shadowRoot && requestAll(this.shadowRoot), 80);
+    if (this._theme !== undefined && this._theme !== theme) setTimeout(() => {
+        if (!this.shadowRoot) return;
+        requestAll(this.shadowRoot);
+        // then the glass itself: its tints are set by the cards' update
+        requestAnimationFrame(() => requestAnimationFrame(() => scheduleAll()));
+      }, 80);
     this._theme = theme;
     super.setConfig(config);
     this._syncDemo();

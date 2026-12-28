@@ -87,22 +87,108 @@ glass. Each part in WebGL costs a little drawing on scroll, so keep it for a few
 panel's glass – that is what keeps a full dashboard fast. A card gets a tile of its own only
 if you give it a material.
 
+## Theme colours
+
+A theme is three colours that go together. Pick the dashboard and open **Appearance → Theme colours**.
+
+![Theme colours in Dashboard Studio](images/appearance/theme.webp)
+
+| Palette | In YAML | Accent | Second | Third |
+| --- | --- | --- | --- | --- |
+| **Lagoon** | `lagoon` | teal | sea green | periwinkle |
+| **Harbour** | `harbour` | harbour blue | pale aqua | sand |
+| **Ember** | `ember` | rust | amber | sage |
+| **Grove** | `grove` | green | lime | copper |
+| **Slate** | `slate` | slate blue | coral | mist |
+| **Dune** | `dune` | brown | cream | sea grey |
+
+- **Accent** works by itself: docks, switches, bars, a thermostat's mode and the tiles without a colour of their own.
+- **Second** and **third** colour only where you pick them. Every colour choice of a card has a **Theme** row with the three:
+  a part set to one of them changes with the theme. In YAML they are `accent`, `accent-2` and `accent-3`.
+- A colour you set to a fixed one (`blue`, `#ff9f0a`) stays as it is in every theme.
+
+| Lagoon | Ember | Grove |
+| --- | --- | --- |
+| ![The rooms dashboard in Lagoon](images/appearance/theme-lagoon.webp) | ![The rooms dashboard in Ember](images/appearance/theme-ember.webp) | ![The rooms dashboard in Grove](images/appearance/theme-grove.webp) |
+
+In the pictures the air purifier is set to the second colour and the speaker to the third.
+
+Themes are made for the rooms dashboard. On the classic one the room cards keep their own colours until you
+set them to a theme colour. A dashboard without a theme looks as it did before.
+
+```yaml
+type: custom:glass-dashboard
+palette: ember
+```
+
+### Your own theme
+
+Change any of the three colours and the theme becomes **Custom**. It stays among the palettes while you try the others;
+click it to have your colours back. There is one: changing a colour again changes it.
+
+**Back to the saved theme** returns the colours and the glass tone you had when you opened the editor. **No theme** uses
+Home Assistant's accent.
+
+```yaml
+palette: custom
+custom_palette: ["#2b4a6f", "#e0a458", "#8cc3cc"]   # accent, second, third
+```
+
+### Glass tone
+
+**Glass tone** makes all the glass a little cooler or warmer: **Neutral** (default), **Cool** or **Warm**
+(`glass_tone: cool` / `warm`). A card's own glass colour comes first.
+
+## Card backgrounds
+
+A card can have a background of its own – a colour or a gradient. In the card's **Appearance → Card → Card background**
+choose **Colour**, **Linear** or **Radial**.
+
+![Cards with a colour, a linear and a radial gradient behind them](images/appearance/backgrounds.webp)
+
+- **Colours**: click the gradient's bar to add one, drag it to move it. Each has its own opacity.
+- **Linear** has an angle: 0 upwards, 90 to the right, 180 down.
+- **Radial** has a middle – one of nine places, moved from there by `x` and `y` – and a size.
+- The background lies over the card's glass, with any [material](#materials). Lower the opacity to let the glass through.
+- A tile that fills with its colour while on shows that colour, not the background.
+- Colours can be the theme's too: `accent`, `accent-2`, `accent-3`.
+
+```yaml
+type: custom:glass-tile
+entity: light.floor_lamp
+card_background:
+  type: linear
+  angle: 135
+  stops:
+    - { color: "#0f6e84", at: 0 }
+    - { color: "#7fd4c1", at: 100 }
+```
+
+```yaml
+card_background:
+  type: radial
+  position: top-right          # the nine places, middle by default
+  size: 80                     # % of the way to the farthest corner
+  stops:
+    - { color: orange, at: 0, opacity: 90 }
+    - { color: orange, at: 100, opacity: 0 }
+```
+
+One colour is `{ type: color, color: teal, opacity: 60 }`. A night background goes under `dark:`, as anything else in
+[Day and night](#day-and-night). Docks, pop-ups, the screensaver and the divider have none.
+
+**Dark or white text.** A text or icon colour set to **By the background** (`auto`) reads the card's background, and on a card
+without glass the wallpaper behind it.
+
 ## Colours
 
 Colours can be Home Assistant's names (`red`, `light-blue`, `amber`, `primary`…), any CSS
 colour (`#ff9f0a`, `rgb(…)`) or `none`.
 
-- **Accent colour** – one colour for the whole dashboard (**Layout → Accent colour**): the side dock's
-  open button, a thermostat's mode, the tiles without a colour of their own. `teal`, `blue`, `rust`,
-  `green`, `slate` or any colour. **Accent first** puts it over the cards' own colours too.
+- **Theme colours** – `accent`, `accent-2` and `accent-3`, the dashboard's [theme](#theme-colours).
+  **Accent first** (`accent_first: true`) puts the accent over the cards' own colours too.
 - **A card's colour** – what a tile or a thermostat is coloured with. Tiles take it when they are on.
 - **Active colour** – a part that is lit or picked: a lit bulb, a heating radiator, the open tab.
-
-```yaml
-type: custom:glass-dashboard
-accent: teal
-accent_first: false      # a card's own colour wins (the default)
-```
 
 ## Fonts and icons
 
@@ -190,8 +276,8 @@ dark:
 
 The look itself (Liquid glass, Frosted glass…) is the same day and night; at night you change its levels.
 
-**Time tint** (`time_tint: true`) gives every glass surface a faint warm tint at sunrise and
-sunset, like macOS wallpapers.
+**Time tint** gives every glass surface a faint warm tint at sunrise and sunset. It is no longer in the editor and new
+dashboards start without it; an older dashboard keeps it until you set `time_tint: false`.
 
 ## Wallpapers
 

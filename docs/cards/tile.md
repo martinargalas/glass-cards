@@ -221,6 +221,8 @@ switches: [switch.christmas_tree]
 
 ## Tips
 
+- An alarm shows its state (*Disarmed*, *Armed away*) and has no switch: a tap opens its details. To arm it, use [Security](security.md).
+- A robot vacuum's switch starts it and sends it home.
 - In **Dashboard Studio** the tile's settings come in sections: **Device**, **Layout**, **Buttons**, **Photo**, **Level**, **Progress**, **Status line**, **Sidebar**, **Colours and motion** and **Actions**.
 - A picture with a box round it, or a device that looks small: see [A picture of your device](../device-pictures.md).
 - `button:` changes the round button at the bar's end – its icon and what a tap does – or hides it (`false`).

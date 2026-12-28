@@ -214,6 +214,7 @@ The kind lays out the sidebar: a coffee machine's boilers, steam and shot counte
 
 ## Tips
 
+- A robot vacuum's switch starts it and sends it home; while it drives home the switch is off, and a tap starts it again.
 - States the card doesn't know: list them in `run_states`, `pause_states` and `done_states`, or give a power sensor and `run_above` (W).
 
 ---

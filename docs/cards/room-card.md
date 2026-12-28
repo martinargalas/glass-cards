@@ -93,6 +93,8 @@ tap. Make it do more with an action – e.g. a [menu](../actions-and-conditions.
 blind's positions, or `tap_action: { action: navigate, navigation_path: "#lights" }` to open a pop-up.
 `rules` colour, animate or badge a button by state (a server that is *unhealthy* pulses orange).
 
+With a glass bar, labels under the buttons, badges and bigger buttons (`button_size`) stay inside it: the bar grows with them.
+
 ## Options
 
 <!-- options -->

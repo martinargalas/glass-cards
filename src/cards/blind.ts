@@ -83,21 +83,25 @@ interface BlindConfig extends BaseCardConfig {
   kind?: "auto" | "blind" | "roller" | "gate" | "desk";
   name?: string;
   icon?: string;
+  /** the switch that pauses the room's automation */
   pause?: string;
+  /** how long the pause lasts, seconds */
   pause_duration?: number;
+  /** the quick positions: name, icon, value (0–100) or script */
   positions?: Choice[];
+  /** the quick tilts: name, icon, value (0–100) or script */
   tilts?: Choice[];
   /** the slats in the drawer (a blind): their bar and quick tilts, the bar only, or no drawer; sidebar – from the right */
   slats?: "full" | "bar" | "none" | "sidebar";
-  /** marks where the quick choices with a value are, and their pull as one drags near (ticks: default off, on for a
-   *  blind's quick position on the way in a lying bar; snap: default as the marks, a desk's places always) */
+  /** marks where the quick choices with a value are (default off; on in the bars layout with a quick position part of the way) */
   ticks?: boolean;
+  /** the marks pull the bar in as you drag near (default: on with marks; a desk always) */
   snap?: boolean;
   tick_color?: string;
   /** the state in words / % anywhere on the card (default shown); layout: vertical – the name */
   show_state?: boolean;
   show_name?: boolean;
-  /** where the fill has its colour from (without a `fill_color`): the dashboard's accent, `active_color`, or none – lighter glass; unset: as the layout does */
+  /** where the fill has its colour from (without a `fill_color`): the dashboard's accent, `active_color`, or none – lighter glass; unset: orange in the bars, the accent in vertical */
   fill_tone?: "accent" | "down" | "glass";
   /** the button on the bar in the colour while the blind is down (default), and its glow (default on) */
   switch_light?: "active" | "none";
@@ -142,10 +146,12 @@ interface BlindConfig extends BaseCardConfig {
   tray_color?: string;
   icon_glass?: Material;
   icon_on_glass?: Material;
+  /** a colour behind the icon instead of its material */
   icon_background?: string;
   fill_color?: string;
   /** where a position sent is taking it, until it gets there (default: a faint shade; on the way back a veil over the fill) */
   target_color?: string;
+  /** full colour (default), fade, solid, glow (bright edge at the value), none */
   fill_style?: "fade" | "solid" | "glow" | "none";
   fill_strength?: number;
   /** layout: vertical – the card's own colour, a gradient lighter at the top (default none: the card's glass) */

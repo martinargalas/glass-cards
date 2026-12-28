@@ -1295,7 +1295,11 @@ export class GlassCardEditor extends LitElement {
     set([...cards.slice(0, to), d.card, ...cards.slice(to)]);
   }
 
+  /** the config as it was when the editor opened (Dashboard Studio gives the one its history starts with) */
+  savedConfig?: Record<string, any>;
+
   setConfig(config: Record<string, any>) {
+    this.savedConfig ??= config;
     this._config = config;
   }
 
@@ -2768,7 +2772,7 @@ export class GlassCardEditor extends LitElement {
           ><div class="sec">${this._blocks(s.schema)}</div></ha-expansion-panel
         >`);
       } else if (s.custom === "theme")
-        out.push(html`<glass-theme-field .config=${this._config} @theme-changed=${(e: CustomEvent) => (e.stopPropagation(), this._emit({ ...this._config, ...e.detail }))}></glass-theme-field>`);
+        out.push(html`<glass-theme-field .config=${this._config} .saved=${this._open.night === 1 && this.savedConfig ? nightConfig(this.savedConfig, true) : this.savedConfig} @theme-changed=${(e: CustomEvent) => (e.stopPropagation(), this._emit({ ...this._config, ...e.detail }))}></glass-theme-field>`);
       else if (s.custom === "tiles") out.push(this._tiles(s));
       else if (s.custom === "list") {
         const l = this.spec.lists?.find((x) => x.name === s.list);

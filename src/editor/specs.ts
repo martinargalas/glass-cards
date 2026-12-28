@@ -1278,7 +1278,7 @@ export const dashboardSpec: EditorSpec = {
           ],
           summary: (c) => {
             const p = PALETTES.find(([id]) => id === c.palette)?.[1];
-            return [p ? t(p) : "", c.accent || c.accent_2 || c.accent_3 ? t("own colours") : ""].filter(Boolean).join(" · ") || t("None");
+            return t(c.accent || c.palette === "custom" ? "Custom" : (p ?? "None"));
           },
         },
         { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },

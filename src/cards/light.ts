@@ -118,7 +118,9 @@ interface SceneItem {
 interface LightConfig extends BaseCardConfig {
   name?: string;
   icon?: string;
+  /** the lights: entities, or maps with a name, icon, scenes, levels… */
   lights: (LightItem | string)[];
+  /** the room's scenes as round buttons over the lights */
   scenes?: (SceneItem | string)[];
   active_color?: string;
   show_name?: boolean;
@@ -126,6 +128,7 @@ interface LightConfig extends BaseCardConfig {
   show_light_name?: boolean;
   /** each light's state in its bar – On / Off, the brightness (default on) */
   show_state?: boolean;
+  /** bars (default), glass (bars of liquid glass), ring (colour and white on a glass ring), buttons (round buttons) */
   layout?: "bars" | "buttons" | "ring" | "glass";
   /** layout: glass – what the button at a bar's end opens (default: sidebar) */
   details?: "sidebar" | "drawer";
@@ -150,8 +153,9 @@ interface LightConfig extends BaseCardConfig {
   snap?: boolean;
   /** layout: ring – the lens lights the switch's glyph (default: true) */
   icon_light?: boolean;
-  /** the quick colours and white temperatures offered (default: HUES, TEMPS) */
+  /** the quick colours offered: CSS colours or { color, name } */
   colors?: (string | { color?: string; name?: string })[];
+  /** the white temperatures offered: kelvins or { kelvin, name } */
   whites?: (number | string | { kelvin?: number; name?: string })[];
   ring_color?: string;
   knob_glass?: Material;
@@ -174,6 +178,7 @@ interface LightConfig extends BaseCardConfig {
   pill_color?: string;
   icon_glass?: Material;
   icon_on_glass?: Material;
+  /** a colour behind the icon instead of its material */
   icon_background?: string;
   modes_glass?: Material;
   modes_color?: string;

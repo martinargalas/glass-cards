@@ -327,6 +327,11 @@ class GlassGasBoiler extends GlassElement<GasBoilerConfig> {
         gap: 14px;
         color: var(--g-text);
       }
+      /* in an Apple Home panel: its own text colours – the frame draws no surface that would bring them */
+      :host([glass="home"]) .frame {
+        --g-text: var(--glass-home-text, #1c1c1e);
+        --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+      }
       .title {
         font-size: 15px;
         font-weight: 600;

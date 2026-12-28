@@ -90,7 +90,7 @@ their own: [Working with cards](studio-cards.md).
 Pick **Dashboard** at the top of the structure:
 
 - **Layout** – **Devices**: one layout for every screen, or automatic by width with the width under which the phone layout is used (700 px). **Screen layout**: which areas the screen has – the classic column on the left or right, a side column of full height, three columns, no side column, the main area only (as the rooms dashboard), or your own. **Sizes and spacing** – the columns' widths, the gaps, the margins.
-- **Appearance** – the look, the wallpaper by day and at night, the materials and colours of the whole dashboard.
+- **Appearance** – the look, the [theme colours](appearance.md#theme-colours), the wallpaper by day and at night, the materials of the whole dashboard.
 - **Credits** – what the dashboard uses that isn't Glass Cards' own.
 
 ## Settings of a card
@@ -98,7 +98,7 @@ Pick **Dashboard** at the top of the structure:
 Glass cards have their settings in tabs:
 
 - **Settings** – what it shows: entities, names, what a tap does, its size.
-- **Appearance** – the material and colour of each part, fonts and icons, and the **night**
+- **Appearance** – the material and colour of each part, the card's [background](appearance.md#card-backgrounds), fonts and icons, and the **night**
   look: switch to *At night* and whatever you change is used only at night.
 - **Advanced** – the card's rarely changed options (only on cards that have some).
 - **Credits** – only for a card that needs or wraps another card or integration (Bubble Card,

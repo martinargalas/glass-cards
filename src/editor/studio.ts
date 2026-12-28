@@ -1814,6 +1814,7 @@ export class GlassStudio extends LitElement {
     void this._loadSources();
     if (this._dashEditor && (this._dashEditor as any)._studioCfg !== this._main()) {
       (this._dashEditor as any)._studioCfg = this._main();
+      (this._dashEditor as any).savedConfig = this._past[0] ?? this._main();
       this._dashEditor.hass = this._cardHass;
       this._dashEditor.lovelace = this.lovelace;
       this._dashEditor.setConfig(this._main());
