@@ -1,3 +1,4 @@
+import type { HomeAssistant } from "../core/types";
 import { ACCENTS } from "../core/settings";
 import { PRESETS, trackList } from "../core/layout";
 import { t } from "./i18n";
@@ -4638,7 +4639,16 @@ export const lightSpec: EditorSpec = {
     ...(c.layout === "ring" ? { fill_tone: "glass" } : {}),
     ...(c.drawers === "panel" ? { panel_view: "all" } : {}),
   }),
-  form: (c) => [
+  form: (c) => {
+    // what each layout draws: only its settings are offered
+    const bars = !["buttons", "ring", "glass"].includes(c.layout);
+    // its lights' settings in the sidebar: their drawers' parts are not drawn (its ring takes them over)
+    const panel = bars && c.drawers === "panel";
+    const plain = c.layout === "buttons" || (panel && c.panel_view !== "ring");
+    const choices = !plain && !(c.layout === "ring" && c.show_choices === false);
+    const tray = (bars && !panel) || (c.layout === "glass" && c.details === "drawer");
+    const filled = c.layout !== "buttons" && c.fill_style !== "none";
+    return [
     {
       custom: "section",
       key: "card",
@@ -4741,7 +4751,7 @@ export const lightSpec: EditorSpec = {
         ...(c.layout === "ring" ? [] : [{ ...COLOR_FIELD("active_color"), label: "Colour when on", group: "Icon" }]),
       ],
     },
-    ...(c.layout === "buttons"
+    ...(plain
       ? []
       : [
           {
@@ -4763,9 +4773,9 @@ export const lightSpec: EditorSpec = {
       secondary: scenesOf(c) ? "" : "Optional",
       open: !!scenesOf(c),
       schema: [
-        { custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." },
+        ...(c.layout === "buttons" ? [] : [{ custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." }]),
         // each light's own, then the card's
-        ...(c.lights ?? []).map((l: any, i: number) => ({ custom: "list", list: "scenes", at: ["lights", i], title: l.name ?? shortId(l.entity) ?? `${i + 1}` })),
+        ...(c.layout === "buttons" ? [] : (c.lights ?? [])).map((l: any, i: number) => ({ custom: "list", list: "scenes", at: ["lights", i], title: l.name ?? shortId(l.entity) ?? `${i + 1}` })),
         { custom: "list", list: "scenes", title: "Under all the lights" },
       ],
     },
@@ -4774,8 +4784,9 @@ export const lightSpec: EditorSpec = {
       key: "look",
       title: "Look",
       schema: [
-        ...part("Bar", grid({ ...select("pill_glass", [["", c.layout === "ring" || c.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...MATERIALS]), label: "Bar (pill) material" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour" })),
-        ...(c.layout === "glass"
+        ...(c.layout === "buttons" ? [] : part("Bar", grid({ ...select("pill_glass", [["", c.layout === "ring" || c.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...MATERIALS]), label: "Bar (pill) material" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour" }))),
+        // (in the sidebar's ring as well)
+        ...(c.layout === "glass" || (panel && !plain)
           ? part(
               "Colours",
               grid({ ...select("ring_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Colours' material" }, { ...COLOR_FIELD("ring_color"), label: "Colours' glass tint" }),
@@ -4823,12 +4834,12 @@ export const lightSpec: EditorSpec = {
                     ]),
                     label: "Lit switch",
                   },
-                  { name: "switch_glow", label: "Glow", selector: { boolean: {} } },
+                  ...(c.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]),
                 ),
               ] : []),
           ...(c.layout === "ring" && c.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []),
         ),
-        ...(c.drawers === "panel" || c.layout === "glass"
+        ...(panel || c.layout === "glass"
           ? part(
               "Settings button",
               grid(
@@ -4837,7 +4848,7 @@ export const lightSpec: EditorSpec = {
               ),
             )
           : []),
-        ...part(
+        ...(c.layout === "buttons" ? [] : part(
           "Bar",
           grid(
             {
@@ -4849,10 +4860,10 @@ export const lightSpec: EditorSpec = {
               ]),
               label: "Brightness fill",
             },
-            { name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } },
+            ...(filled ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []),
           ),
-          grid(
-            c.layout === "glass" || c.layout === "ring"
+          ...(filled ? [grid(
+            ...(has(c.fill_color) ? [] : [c.layout === "glass" || c.layout === "ring"
               ? {
                   ...select("fill_tone", [
                     ["warm", "Warm light"],
@@ -4867,19 +4878,19 @@ export const lightSpec: EditorSpec = {
                     ["accent", "Colour when on"],
                   ]),
                   label: "Fill colour from",
-                },
+                }]),
             { ...COLOR_FIELD("fill_color"), label: "Fill colour" },
-          ),
-        ),
+          )] : []),
+        )),
         ...part("Icon", { ...COLOR_FIELD("icon_background"), label: "Icon background" }),
-        ...part("Modes", grid({ ...select("modes_glass", [["", "Default"], ...MATERIALS]), label: "Picked mode material" }, { ...COLOR_FIELD("modes_color"), label: "Picked mode colour" })),
-        ...part("Presets", grid({ ...select("presets_glass", [["", "Default"], ...MATERIALS]), label: "Picked preset material" }, { ...COLOR_FIELD("presets_color"), label: "Picked preset colour" })),
-        ...part("Presets", grid({ ...select("chips_glass", [["", "Default"], ...MATERIALS]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...COLOR_FIELD("chips_color"), label: "Other choices' colour" })),
+        ...(plain ? [] : part("Modes", grid({ ...select("modes_glass", [["", "Default"], ...MATERIALS]), label: "Picked mode material" }, { ...COLOR_FIELD("modes_color"), label: "Picked mode colour" }))),
+        ...(!choices ? [] : part("Presets", grid({ ...select("presets_glass", [["", "Default"], ...MATERIALS]), label: "Picked preset material" }, { ...COLOR_FIELD("presets_color"), label: "Picked preset colour" }))),
+        ...(!choices ? [] : part("Presets", grid({ ...select("chips_glass", [["", "Default"], ...MATERIALS]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...COLOR_FIELD("chips_color"), label: "Other choices' colour" }))),
         // scene buttons: only when it has scenes (its own or a light's)
         ...(scenesOf(c)
           ? part("Scenes", grid({ ...select("scenes_glass", [["", "Default"], ...MATERIALS]), label: "Scene buttons material" }, { ...COLOR_FIELD("scenes_color"), label: "Scene buttons colour" }))
           : []),
-        ...part("Drawer", grid({ ...select("tray_glass", [["", "Default"], ...MATERIALS]), label: "Drawer material" }, { ...COLOR_FIELD("tray_color"), label: "Drawer colour" })),
+        ...(!tray ? [] : part("Drawer", grid({ ...select("tray_glass", [["", "Default"], ...MATERIALS]), label: "Drawer material" }, { ...COLOR_FIELD("tray_color"), label: "Drawer colour" }))),
       ],
     },
     {
@@ -4892,26 +4903,28 @@ export const lightSpec: EditorSpec = {
         YAML("styles"),
       ],
     },
-  ],
+    ];
+  },
   lists: [
     {
       name: "lights",
       title: "Lights",
       label: (l) => l.name ?? shortId(l.entity) ?? "Light",
       create: () => ({ entity: "" }),
-      item: (l) => [
+      // (the card's config: what its layout has no place for is left out)
+      item: (l, c) => [
         { name: "entity", selector: { entity: { domain: ["light", "switch", "scene"] } } },
         grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        { name: "presets", selector: { entity: { domain: "select" } } },
-        { name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } },
+        ...(["buttons", "ring", "glass"].includes(c?.layout) ? [] : [{ name: "presets", selector: { entity: { domain: "select" } } }]),
+        ...(c?.layout === "buttons" || c?.layout === "ring" ? [] : [{ name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } }]),
         expandable("Several lights as one", [
           { custom: "hint", text: "On while any is on; a tap switches all of them." },
           { name: "entities", selector: { entity: { domain: ["light", "switch"], multiple: true } } },
         ]),
         expandable("More", [
           { name: "off_scene", label: "Scene that switches it off", helper: "With a scene as the entity: together they act as one switch", selector: { entity: { domain: "scene" } } },
-          YAML("levels"),
-          YAML("preset_options"),
+          ...(c?.layout === "buttons" ? [] : [YAML("levels")]),
+          ...(["buttons", "ring", "glass"].includes(c?.layout) ? [] : [YAML("preset_options")]),
           ...actionFields(l, ["hold_action"]),
         ]),
       ],
@@ -5136,151 +5149,295 @@ export const heatPumpSpec: EditorSpec = {
   ],
 };
 
+/** A colour is set (the picker's "none" is none). */
+const has = (v?: string) => !!v && v !== "none";
+
+/** What a blind card's entity is and can do, as the card works it out (automatic: by the entity). */
+function blindOf(c: any, hass?: HomeAssistant) {
+  const st = hass?.states[c.entity];
+  const a = st?.attributes ?? {};
+  const f = a.supported_features;
+  const kind: string =
+    c.kind && c.kind !== "auto"
+      ? c.kind
+      : /^(input_)?number\./.test(c.entity ?? "")
+        ? "desk"
+        : ["gate", "garage", "door", "window", "damper"].includes(a.device_class)
+          ? "gate"
+          : !st || c.tilts?.length || c.slats === "full" || c.slats === "bar" || a.current_tilt_position !== undefined || (typeof f === "number" && (f & (16 | 32 | 128)) !== 0)
+            ? "blind"
+            : "roller";
+  // a position can be set: its bar slides
+  const slides = kind === "desk" || !st || (typeof f === "number" ? (f & 4) !== 0 : a.current_position !== undefined);
+  return { kind, slides };
+}
+
+/** Marks on a blind's bar: asked for, or by themselves for a quick position on the way (lying bars). */
+function blindTicked(c: any, own = true): boolean {
+  if (own && c.ticks !== undefined) return !!c.ticks;
+  return c.layout !== "vertical" && !["gate", "desk"].includes(blindOf(c).kind) && !!c.positions?.some((p: any) => !p.script && typeof p.value === "number" && p.value > 0 && p.value < 100);
+}
+
 export const blindSpec: EditorSpec = {
   parts: BLIND_PARTS,
-  defaults: { layout: "bars", kind: "auto", fill_ink: "auto", pause_glass: "dark", positions_glass: "none", tilts_glass: "dark", fill_style: "fade", fill_strength: 34, show_icon: true, show_bar_text: true, show_title: true, show_positions: true, percent_only: false },
-  form: (c) => [
-    {
-      custom: "section",
-      key: "blind",
-      title: "Blind",
-      open: true,
-      schema: [
-        { name: "entity", selector: { entity: { domain: ["cover", "number", "input_number"] } } },
-        {
-          ...select("layout", [
-            ["bars", "Bars – position and slats"],
-            ["vertical", "Vertical – the bars standing up, a tall narrow tile"],
-          ]),
-          label: "Layout",
-        },
-        {
-          ...select("kind", [
-            ["auto", "Automatic (by the entity)"],
-            ["blind", "Blind with tilting slats"],
-            ["roller", "Blind or shutter without tilt"],
-            ["gate", "Gate, garage door, window…"],
-            ["desk", "Desk (a number: its height)"],
-          ]),
-          label: "Kind",
-        },
-        grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        { name: "percent_only", label: "Percentages only", helper: "The bars show only the percentage", selector: { boolean: {} } },
-        { name: "show_title", label: "Show the title – icon, name and state", helper: "Off, and with the pause button hidden too, the card is just its bars", selector: { boolean: {} } },
-        ...part("Bars", grid({ ...COLOR_FIELD("active_color"), label: c.kind === "gate" ? "Colour when open" : "Colour when down" })),
-        ...part("Pause button", { ...COLOR_FIELD("pause_color"), label: "Pause ring colour" }),
-        ...(c.layout === "vertical" ? part("Card", { ...COLOR_FIELD("color"), label: "Card colour", helper: "A gradient, lighter at the top – empty: the card's glass" }) : []),
-      ],
-    },
-    {
-      custom: "section",
-      key: "positions",
-      title: "Positions",
-      secondary: (c.positions ?? []).length ? "" : c.kind === "gate" ? "Close and Open" : "Up and Down",
-      schema: [
-        {
-          custom: "hint",
-          text:
-            c.kind === "gate"
-              ? "Quick choices on the bar: a script is run, or a position 0–100 % set (100 = open). None = Close and Open."
-              : "Quick choices under the blind: a script is run, or a position 0–100 % set. None = Up and Down.",
-        },
-        { name: "show_positions", label: "Show the position buttons on the bar", helper: "The button at the start of the bar goes all the way up or down (a gate: open or closed) either way, or stops it while it moves", selector: { boolean: {} } },
-        ...(c.show_positions === false ? [] : [{ custom: "list", list: "positions" }]),
-      ],
-    },
-    // the slats: a blind's only (automatic: the card shows them when the entity tilts)
-    ...(c.kind === "roller" || c.kind === "gate"
-      ? []
-      : [
+  sidebarSections: ["positions", "tilts"],
+  defaults: (c) => ({
+    layout: "bars",
+    kind: "auto",
+    ticks: blindTicked(c, false),
+    // the marks are magnets, a desk's saved places too
+    snap: blindTicked(c) || blindOf(c).kind === "desk",
+    show_icon: true,
+    show_title: true,
+    show_state: true,
+    show_positions: true,
+    percent_only: false,
+    pause_glass: "dark",
+    switch_light: "active",
+    switch_glow: true,
+    fill_ink: "auto",
+    ...(c.layout === "vertical" ? { show_name: true } : { fill_style: "fade", fill_strength: 34, show_bar_text: true, tilts_glass: "dark" }),
+  }),
+  form: (c, hass) => {
+    const up = c.layout === "vertical";
+    const { kind, slides } = blindOf(c, hass);
+    // only what this layout and this kind of blind draw is offered
+    const slats = kind === "blind" && c.slats !== "none";
+    const aside = slats && !up && c.slats === "sidebar";
+    const drawer = slats && !up && !aside;
+    const ticked = blindTicked(c);
+    const marked = !!(ticked || c.snap);
+    const marks = slats || slides;
+    // (standing up, a desk's saved places always have their handles)
+    const handles = up && kind === "desk";
+    const quick = up ? !!c.show_choices : c.show_positions !== false;
+    const tiltBtns = slats && c.slats !== "bar" && (!up || !!c.show_choices);
+    const filled = c.fill_style !== "none";
+    const paused = !!c.pause && !c.hide_pause;
+    return [
+      {
+        custom: "section",
+        key: "blind",
+        title: "Blind",
+        open: true,
+        schema: [
+          { name: "entity", selector: { entity: { domain: ["cover", "number", "input_number"] } } },
           {
-            custom: "section",
-            key: "tilts",
-            title: "Slats",
-            secondary: c.slats === "none" ? "Hidden" : c.slats === "bar" ? "Bar only" : (c.tilts ?? []).length ? "" : "Close, Half, Open",
-            schema: [
-              {
-                ...select("slats", [
-                  ["full", "Bar and quick tilts"],
-                  ["bar", "Bar only"],
-                  ["none", "Hidden"],
-                ]),
-                label: "Slats",
-              },
-              ...(c.slats === "none" || c.slats === "bar"
-                ? []
-                : [
-                    { custom: "hint", text: "Tilts of the slats in the drawer: a script, or a value 0–100 % (0 = shut, 100 = open)." },
-                    { custom: "list", list: "tilts" },
-                  ]),
-            ],
+            ...select("layout", [
+              ["bars", "Bars – position and slats"],
+              ["vertical", "Vertical – the bars standing up, a tall narrow tile"],
+            ]),
+            label: "Layout",
           },
-        ]),
-    {
-      custom: "section",
-      key: "pause",
-      title: "Automation pause",
-      secondary: c.pause ? "" : "Optional",
-      schema: [
-        { custom: "hint", text: "The room's automation pause: shown with the time left as a ring." },
-        grid(
-          { name: "pause", selector: { entity: { domain: ["switch", "input_boolean"] } } },
-          { name: "pause_duration", selector: { number: { min: 60, max: 86400, mode: "box", unit_of_measurement: "s" } } },
-        ),
-        { name: "hide_pause", label: "Hide the pause button", selector: { boolean: {} } },
-      ],
-    },
-    {
-      custom: "section",
-      key: "look",
-      title: "Look",
-      schema: [
-        ...part("Bars", { ...CONTROL_GLASS_FIELD, label: "Material of the bars" }),
-        ...part("Bars", grid({ ...select("bar_glass", [["", c.layout === "vertical" ? "Default (flat)" : "Default"], ...MATERIALS]), label: "Position bar material" }, { ...COLOR_FIELD("bar_color"), label: "Position bar colour" })),
-        ...part("Bars", grid({ ...select("slats_glass", [["", c.layout === "vertical" ? "Default (flat)" : "Default"], ...MATERIALS]), label: "Slats bar material" }, { ...COLOR_FIELD("slats_color"), label: "Slats bar colour" })),
-        ...part(
-          "Bars",
-          grid(
-            {
-              ...select("fill_style", [
-                ["fade", "Fading"],
-                ["solid", "Solid"],
-                ["glow", "Glowing towards the value"],
-                ["none", "None"],
+          {
+            ...select("kind", [
+              ["auto", "Automatic (by the entity)"],
+              ["blind", "Blind with tilting slats"],
+              ["roller", "Blind or shutter without tilt"],
+              ["gate", "Gate, garage door, window…"],
+              ["desk", "Desk (a number: its height)"],
+            ]),
+            label: "Kind",
+          },
+          // (standing up only a desk's button shows it)
+          up && kind !== "desk" ? { name: "name", selector: { text: {} } } : grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          { name: "show_title", label: "Show the title – icon, name and state", helper: "Off, and with the pause button hidden too, the card is just its bars", selector: { boolean: {} } },
+          grid(...(up && c.show_title !== false ? [{ name: "show_name", label: "Show the name", selector: { boolean: {} } }] : []), { name: "show_state", label: "Show the state", selector: { boolean: {} } }),
+          ...(c.show_state === false || kind === "desk" || !slides ? [] : [{ name: "percent_only", label: "Percentages only", helper: "The bars show only the percentage", selector: { boolean: {} } }]),
+          ...(up
+            ? [
+                { name: "bar_width", label: "Bar width", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 32, max: 120, mode: "box", unit_of_measurement: "px" } } },
+                { name: "show_choices", label: "Quick choices under the bars", helper: "The positions and tilts as round buttons", selector: { boolean: {} } },
+              ]
+            : [
+                { name: "fill_height", label: "The bar fills the card", helper: "The bar grows with the card's height, up to 72 px", selector: { boolean: {} } },
+                ...(c.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }]),
               ]),
-              label: "Fill",
+          ...(marks
+            ? [
+                grid(
+                  ...(handles ? [] : [{ name: "ticks", label: "Marks on the bars", helper: "Where the quick choices with a value are", selector: { boolean: {} } }]),
+                  { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the bar in as you drag it near", selector: { boolean: {} } },
+                ),
+              ]
+            : []),
+          ...part("Bars", { ...COLOR_FIELD("active_color"), label: kind === "gate" ? "Colour when open" : "Colour when down" }),
+          ...(paused ? part("Pause button", { ...COLOR_FIELD("pause_color"), label: "Pause ring colour" }) : []),
+          ...(up ? part("Card", { ...COLOR_FIELD("color"), label: "Card colour", helper: "A gradient, lighter at the top – empty: the card's glass" }) : []),
+        ],
+      },
+      // standing up: a desk's saved places, else only with the quick choices or their marks
+      ...(up && kind !== "desk" && !c.show_choices && !(marked && slides)
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "positions",
+              title: "Positions",
+              secondary: (c.positions ?? []).length || kind === "desk" ? "" : kind === "gate" ? "Close and Open" : "Up and Down",
+              schema: [
+                {
+                  custom: "hint",
+                  text:
+                    kind === "desk"
+                      ? "The desk's saved places, in its own unit: Sitting 72, Standing 110."
+                      : kind === "gate"
+                        ? "Quick choices on the bar: a script is run, or a position 0–100 % set (100 = open). None = Close and Open."
+                        : "Quick choices under the blind: a script is run, or a position 0–100 % set. None = Up and Down.",
+                },
+                ...(!up
+                  ? [{ name: "show_positions", label: "Show the position buttons on the bar", helper: "The button at the start of the bar goes all the way up or down (a gate: open or closed) either way, or stops it while it moves", selector: { boolean: {} } }]
+                  : c.show_choices
+                    ? [{ name: "show_positions", label: "Show the position buttons", selector: { boolean: {} } }]
+                    : []),
+                ...(c.show_positions === false && !marked && kind !== "desk" ? [] : [{ custom: "list", list: "positions" }]),
+              ],
             },
-            { name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } },
+          ]),
+      ...(kind !== "blind"
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "tilts",
+              title: "Slats",
+              secondary: c.slats === "none" ? "Hidden" : c.slats === "bar" ? "Bar only" : c.slats === "sidebar" && !up ? "In the sidebar" : (c.tilts ?? []).length ? "" : "Close, Half, Open",
+              schema: [
+                {
+                  ...select("slats", [
+                    ["full", up && !c.show_choices ? "Shown" : "Bar and quick tilts"],
+                    ...(up && !c.show_choices && c.slats !== "bar" ? [] : ([["bar", "Bar only"]] as [string, string][])),
+                    ...(up && c.slats !== "sidebar" ? [] : ([["sidebar", "In the sidebar – a button on the bar opens it"]] as [string, string][])),
+                    ["none", "Hidden"],
+                  ]),
+                  label: "Slats",
+                },
+                ...(tiltBtns || (slats && marked)
+                  ? [
+                      { custom: "hint", text: "Tilts of the slats in the drawer: a script, or a value 0–100 % (0 = shut, 100 = open)." },
+                      { custom: "list", list: "tilts" },
+                    ]
+                  : []),
+              ],
+            },
+          ]),
+      {
+        custom: "section",
+        key: "pause",
+        title: "Automation pause",
+        secondary: c.pause ? "" : "Optional",
+        schema: [
+          { custom: "hint", text: "The room's automation pause: shown with the time left as a ring." },
+          grid(
+            { name: "pause", selector: { entity: { domain: ["switch", "input_boolean"] } } },
+            ...(c.pause ? [{ name: "pause_duration", selector: { number: { min: 60, max: 86400, mode: "box", unit_of_measurement: "s" } } }] : []),
           ),
-          { ...COLOR_FIELD("fill_color"), label: "Fill colour" },
-        ),
-        ...part("Icon", { name: "show_icon", label: "Show the icon on the bar", selector: { boolean: {} } }),
-        ...part("Bars", { name: "show_bar_text", label: "Show the state on the bar", helper: "Off: the state and percentage go under the name", selector: { boolean: {} } }),
-        ...part("Icon", grid({ ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: "Icon material when up" }, { ...select("icon_on_glass", [["", "Default"], ...MATERIALS]), label: "Icon material when down" })),
-        ...part("Icon", { ...COLOR_FIELD("icon_background"), label: "Icon background" }),
-        ...part("Drawer", grid({ ...select("tray_glass", [["", "Default"], ...MATERIALS]), label: "Drawer material" }, { ...COLOR_FIELD("tray_color"), label: "Drawer colour" })),
-        ...(c.layout === "vertical"
-          ? [
-              ...part("Icon", grid({ ...select("buttons_glass", [["", "Default (frosted)"], ...MATERIALS]), label: "Round buttons material" }, { ...COLOR_FIELD("buttons_color"), label: "Round buttons colour" })),
-              ...part("Bars", {
+          ...(c.pause ? [{ name: "hide_pause", label: "Hide the pause button", selector: { boolean: {} } }] : []),
+        ],
+      },
+      {
+        custom: "section",
+        key: "look",
+        title: "Look",
+        schema: [
+          ...(up ? [] : part("Bars", { ...CONTROL_GLASS_FIELD, label: "Material of the bars" })),
+          ...part("Bars", grid({ ...select("bar_glass", [["", up ? "Default (flat)" : "Default"], ...MATERIALS]), label: "Position bar material" }, { ...COLOR_FIELD("bar_color"), label: "Position: inactive part colour", helper: "Tints the bar's material" })),
+          ...(slats ? part("Bars", grid({ ...select("slats_glass", [["", up ? "Default (flat)" : "Default"], ...MATERIALS]), label: "Slats bar material" }, { ...COLOR_FIELD("slats_color"), label: "Slats: inactive part colour", helper: "Tints the bar's material" })) : []),
+          ...part(
+            "Bars",
+            grid(
+              {
+                ...select("fill_style", [
+                  ...(up ? ([["", "Default (full colour)"]] as [string, string][]) : []),
+                  ["fade", "Fading"],
+                  ["solid", "Solid"],
+                  ["glow", "Glowing towards the value"],
+                  ["none", "None"],
+                ]),
+                label: "Fill",
+              },
+              ...(filled ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []),
+            ),
+            ...(filled
+              ? [
+                  grid(
+                    ...(has(c.fill_color)
+                      ? []
+                      : [
+                          {
+                            ...select("fill_tone", [
+                              ["", up && !c.active_color ? "Default (accent colour)" : kind === "gate" ? "Default (colour when open)" : "Default (colour when down)"],
+                              ["accent", "Accent colour"],
+                              ["down", kind === "gate" ? "Colour when open" : "Colour when down"],
+                              ["glass", "Lighter glass, no colour"],
+                            ]),
+                            label: "Active part colour",
+                          },
+                        ]),
+                    { ...COLOR_FIELD("fill_color"), label: "Active part: own colour" },
+                  ),
+                ]
+              : []),
+            ...(slides ? [{ ...COLOR_FIELD("target_color"), label: "Target colour", helper: "Where it is going after a tap or a drag, until it gets there" }] : []),
+            ...((marks && ticked) || handles ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: true } } }] : []),
+          ),
+          ...part("Icon", { name: "show_icon", label: "Show the icon on the bar", selector: { boolean: {} } }),
+          ...(up || c.show_state === false ? [] : part("Bars", { name: "show_bar_text", label: "Show the state on the bar", helper: "Off: the state and percentage go under the name", selector: { boolean: {} } })),
+          ...(up || c.show_icon === false
+            ? []
+            : part(
+                "Icon",
+                grid(
+                  { ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: kind === "gate" ? "Icon material when closed" : "Icon material when up" },
+                  { ...select("icon_on_glass", [["", "Default"], ...MATERIALS]), label: kind === "gate" ? "Icon material when open" : "Icon material when down" },
+                ),
+                grid(
+                  {
+                    ...select("switch_light", [
+                      ["active", kind === "gate" ? "Colour when open" : "Colour when down"],
+                      ["none", "None"],
+                    ]),
+                    label: "Lit button",
+                  },
+                  ...(c.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]),
+                ),
+                { ...COLOR_FIELD("icon_background"), label: "Icon background" },
+              )),
+          ...(drawer ? part("Drawer", grid({ ...select("tray_glass", [["", "Default"], ...MATERIALS]), label: "Drawer material" }, { ...COLOR_FIELD("tray_color"), label: "Drawer colour" })) : []),
+          ...(aside ? part("Settings button", grid({ ...select("settings_glass", [["", "Default"], ...MATERIALS]), label: "Settings button material", helper: "The round button at a bar's end" }, { ...COLOR_FIELD("settings_color"), label: "Settings button colour" })) : []),
+          ...(up
+            ? [
+                ...(c.show_icon === false && !slats ? [] : part("Icon", grid({ ...select("buttons_glass", [["", "Default (frosted)"], ...MATERIALS]), label: "Round buttons material" }, { ...COLOR_FIELD("buttons_color"), label: "Round buttons colour" }))),
+              ]
+            : []),
+          ...(filled
+            ? part("Bars", {
                 ...select("fill_ink", [
                   ["auto", "Automatic – by the fill's colour"],
                   ["light", "Light"],
                   ["dark", "Dark"],
                 ]),
                 label: "Text and icons on the fill",
-              }),
-            ]
-          : []),
-        ...part("Pause button", grid({ ...select("pause_glass", MATERIAL_OPTIONS), label: "Pause button material" }, { ...COLOR_FIELD("pause_button_color"), label: "Pause button colour" })),
-        ...part("Quick choices", grid({ ...select("positions_glass", MATERIAL_OPTIONS), label: "Position buttons material" }, { ...select("tilts_glass", MATERIAL_OPTIONS), label: "Tilt buttons material" })),
-        ...part("Quick choices", { ...COLOR_FIELD("choices_color"), label: "Quick choice buttons' colour" }),
-      ],
-    },
-    { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...GLASS_FIELD, group: "Card" }, YAML("styles")] },
-  ],
+              })
+            : []),
+          ...(paused ? part("Pause button", grid({ ...select("pause_glass", MATERIAL_OPTIONS), label: "Pause button material" }, { ...COLOR_FIELD("pause_button_color"), label: "Pause button colour" })) : []),
+          ...(quick || tiltBtns
+            ? part(
+                "Quick choices",
+                grid(
+                  ...(quick ? [{ ...select("positions_glass", [["", "Default"], ...MATERIALS]), label: "Position buttons material" }] : []),
+                  ...(tiltBtns ? [{ ...select("tilts_glass", up ? [["", "Default"], ...MATERIALS] : MATERIAL_OPTIONS), label: "Tilt buttons material" }] : []),
+                ),
+                { ...COLOR_FIELD("choices_color"), label: "Quick choice buttons' colour" },
+              )
+            : []),
+        ],
+      },
+      { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...GLASS_FIELD, group: "Card" }, YAML("styles")] },
+    ];
+  },
   lists: [
-    { name: "positions", title: "Positions", label: (p) => p.name ?? p.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: () => CHOICE },
+    { name: "positions", title: "Positions", label: (p) => p.name ?? p.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: (_p, c) => (c?.kind === "desk" || /^(input_)?number\./.test(c?.entity ?? "") ? DESK_CHOICE : CHOICE) },
     { name: "tilts", title: "Slats", label: (p) => p.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => TILT_CHOICE, initial: () => defaultTilts() },
   ],
 };
@@ -5291,6 +5448,9 @@ const CHOICE: Schema[] = [
   { name: "script", label: "Script", helper: "Run instead of setting a value", selector: { entity: { domain: "script" } } },
   { name: "value", label: "Value", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } },
 ];
+
+/** A desk's saved place: its height in the number's own unit. */
+const DESK_CHOICE: Schema[] = [...CHOICE.slice(0, 2), { name: "value", label: "Value", helper: "In the desk's own unit", selector: { number: { step: "any", mode: "box" } } }];
 
 /** A tilt: as a position, but with no icon the card draws the slats as the tilt sets them. */
 const TILT_CHOICE: Schema[] = [

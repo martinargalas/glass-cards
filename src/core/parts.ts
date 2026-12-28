@@ -74,8 +74,8 @@ export function autoParts(parts: PartDef[], fonts?: Record<string, FontSpec>, ic
   return out;
 }
 
-type RGB = [number, number, number];
-const parseRgba = (v: string): [number, number, number, number] | undefined => {
+export type RGB = [number, number, number];
+export const parseRgba = (v: string): [number, number, number, number] | undefined => {
   const m = v.match(/rgba?\(([^)]+)\)/) ?? v.match(/color\(srgb ([^)]+)\)/);
   if (!m) return undefined;
   const n = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
@@ -111,6 +111,11 @@ export function backdropOf(el: Element, depth = 0, from = el): RGB {
 const lum = (rgb: RGB) => {
   const [r, g, b] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** The contrast of two colours (WCAG, 1–21). */
+export const contrastOf = (a: RGB, b: RGB) => {
+  const [x, y] = [lum(a), lum(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 };
 /** Dark text on this? For a lone number or glyph on a picture: dark sooner than contrastText, yet on a middling tone white reads better. */
 export const darkReads = (rgb: RGB) => lum(rgb) > 0.25;

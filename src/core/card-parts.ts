@@ -34,7 +34,12 @@ export const BLIND_PARTS: PartDef[] = [
   icon("glyph", ".bicon", "Bar glyphs", "Bars"),
   glyph("icon", ".btn svg.glyph", "Icon", "Icon", ".bar.lbar.on .btn svg.glyph"),
   icon("gate", ".btn .gicon", "Gate icon", "Icon", ".bar.lbar.on .btn .gicon"),
-  icon("positions", ".mode ha-icon", "Position button icons", "Quick choices"),
+  text("value", ".vnum", "Number on the bar", "Bars", ".vnum.on-fill"),
+  icon("button", ".vbtn ha-icon", "Round button icon", "Icon"),
+  glyph("slats_button", ".vbtn svg.glyph", "Slats button icon", "Icon"),
+  icon("positions", ".mode:not(.tune) ha-icon, .vchoices ha-icon", "Position button icons", "Quick choices", ".vchoices .cur ha-icon"),
+  icon("places", ".vdet ha-icon", "Saved place icons", "Bars", ".vdet.on-fill ha-icon"),
+  icon("settings", ".tune ha-icon", "Settings button icon", "Settings button"),
   glyph("tilts", ".round.side svg.glyph", "Tilt button icons", "Quick choices", ".round.side.cur svg.glyph"),
   icon("pause", ".round.pause ha-icon", "Pause icon", "Pause button"),
 ];
