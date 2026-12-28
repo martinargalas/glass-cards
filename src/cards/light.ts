@@ -1,7 +1,7 @@
 import type { PropertyValues } from "lit";
 import { tr } from "../i18n";
 import { css, html, nothing, unsafeCSS } from "lit";
-import { assetUrl, backdropFor, wallpaperUnder } from "../core/liquid-gl";
+import { assetUrl, backdropFor, canvasChanged, wallpaperUnder } from "../core/liquid-gl";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -49,6 +49,13 @@ import "../core/light-panel";
  *   layout: ring                            # one light as a ring of liquid glass over its colours: a lens on it sets the colour
  *                                           #   (or the white's temperature); the switch in its middle, the brightness on a bar under it.
  *                                           #   Several lights: their names above, the picked one on the ring
+ *   layout: glass                           # bars of liquid glass: the switch and the details as round buttons in each bar's ends
+ *   details: sidebar | drawer               # layout: glass – what the button at the bar's end opens: the light on a glass ring from the
+ *                                           #   right (default), or a drawer under the bar (one at a time; a single light's is always open)
+ *   switch_light: active | light | none     # layout: glass – the lit switch in active_color (default: a warm yellow), in the light's own colour, or not lit
+ *   fill_tone: warm | accent | glass        # layout: glass / ring – the filled part of the brightness bar: warm light (active_color; default of glass), the accent, or only a lighter glass (default of ring)
+ *   switch_glow: false                      # … without its glow
+ *   panel_view: ring                        # drawers: panel – its sidebar shows the light on a glass ring too, not all its settings in rows
  *   ring: brightness                        # what the ring sets: colour / temperature / brightness (default: the first the light can)
  *   scenes:
  *     - entity: scene.kitchen_relax
@@ -119,7 +126,15 @@ interface LightConfig extends BaseCardConfig {
   show_light_name?: boolean;
   /** each light's state in its bar – On / Off, the brightness (default on) */
   show_state?: boolean;
-  layout?: "bars" | "buttons" | "ring";
+  layout?: "bars" | "buttons" | "ring" | "glass";
+  /** layout: glass – what the button at a bar's end opens (default: sidebar) */
+  details?: "sidebar" | "drawer";
+  /** layout: glass – the switch of a light that is on: lit in `active_color` (default: a warm yellow), in the light's own colour, or not at all */
+  switch_light?: "active" | "light" | "none";
+  /** layout: glass – the lit switch glows (default: true) */
+  switch_glow?: boolean;
+  /** drawers: panel – the sidebar with the light on a glass ring instead of all its settings */
+  panel_view?: "all" | "ring";
   /** layout: ring – what the ring sets (default: the first of these the light can) */
   ring?: "temperature" | "colour" | "brightness";
   ring_glass?: Material;
@@ -171,6 +186,9 @@ interface LightConfig extends BaseCardConfig {
   /** the brightness fill in the bar: the light's own colour (default) or the card's colour when on */
   fill_source?: "light" | "accent";
   fill_color?: string;
+  /** layout: glass / ring – the filled part of the brightness bar: a warm light (`active_color`; default of glass),
+   *  the accent, or no colour, only a lighter glass (default of ring); `fill_color` goes first */
+  fill_tone?: "warm" | "accent" | "glass";
   /** fade (default, stronger on the left), solid, glow (bright edge at the value), none */
   fill_style?: "fade" | "solid" | "glow" | "none";
   /** how strong the fill is, % (default 34) */
@@ -260,6 +278,9 @@ const RING_MODE = { temperature: "t", colour: "c", brightness: "b" } as const;
 const HUES = [0, 30, 330, 280, 220, 130];
 const MODE_ICON: Record<Mode, string> = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" };
 
+/** layout: glass – how far what lies under a bar's glass reaches past it (its edges bend that in), px */
+const GLASS_PAD = 14;
+
 class GlassLight extends GlassElement<LightConfig> {
   /** its own sidebar (core/card-sidebar): `sidebar_opens` – a gesture anywhere on it */
   static override sidebarCapable = true;
@@ -277,7 +298,7 @@ class GlassLight extends GlassElement<LightConfig> {
     super();
     new LiquidController(this, ".frame");
     // the bars and their round buttons of liquid glass (liquid-gl): the WebGL glass over the card's colour, painted into a hidden canvas
-    this._glass = new LiquidController(this, ".lbar.liq, .btn.liq, .tune.liq, .ring.liq, .knob.liq", undefined, undefined, (el) => (el.matches(".knob") ? el.parentElement?.querySelector(".halo.marked") : undefined) ?? (el.matches(".ring, .knob") ? el.parentElement?.querySelector(".halo") : undefined) ?? this._under.canvas);
+    this._glass = new LiquidController(this, ".lbar.liq, .btn.liq, .tune.liq, .ring.liq, .knob.liq, .gpane.liq, .glens.liq", undefined, undefined, (el) => (el.matches(".gpane, .glens") ? el.closest(".gbar")?.querySelector(".gunder") : undefined) ?? (el.matches(".knob") ? el.parentElement?.querySelector(".halo.marked") : undefined) ?? (el.matches(".ring, .knob") ? el.parentElement?.querySelector(".halo") : undefined) ?? this._under.canvas);
   }
   private _glass: LiquidController;
   private _under = new UnderCanvas();
@@ -296,7 +317,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const at = bar?.getBoundingClientRect();
     const box = frame.getBoundingClientRect();
     const tinted = frame.querySelector<HTMLElement>(".rtint");
-    const glow = tinted && this.getAttribute("glass") !== "none" ? (frame.querySelector(".rlight.on") ? 1 : this._config.accent === "light" ? 0 : 0.35) : 0;
+    const glow = tinted && !this.hasAttribute("bare") && this.getAttribute("glass") !== "none" ? (frame.querySelector(".rlight.on") ? 1 : this._config.accent === "light" ? 0 : 0.35) : 0;
     const accent = this._tone?.rgb ?? [0, 0, 0];
     const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${at ? [at.left - box.left, at.top - box.top, at.width, at.height].map(Math.round).join() : ""}|${glow}|${accent}`;
     if (key === this._painted) return;
@@ -343,6 +364,13 @@ class GlassLight extends GlassElement<LightConfig> {
   private _probe?: CanvasRenderingContext2D;
 
   private _accent?: { of: string; is: [number, number, number] };
+  /** layout: glass / ring – the colour of the brightness bar's filled part; undefined: a lighter glass. */
+  private _fillTone(def: "warm" | "glass"): string | undefined {
+    const c = this._config;
+    if (has(c.fill_color)) return cssColor(c.fill_color);
+    const tone = c.fill_tone ?? def;
+    return tone === "accent" ? `rgb(${this._accentRgb().join(", ")})` : tone === "warm" ? cssColor(c.active_color ?? "yellow") : undefined;
+  }
   private _accentRgb() {
     const of = withAccent(undefined, "#2e9bd6")!;
     if (this._accent?.of !== of) this._accent = { of, is: this._rgb(of) };
@@ -453,6 +481,7 @@ class GlassLight extends GlassElement<LightConfig> {
 
   /** While the ring is turned only what moves is drawn, once a frame (_drawRing) – not all the card's glass with every update. */
   get glassQuiet() {
+    if (this._config?.layout === "glass") return this._drag.size > 0;
     return this._config?.layout === "ring" && (this._drag.size > 0 || this._steps.has("swing") || this._steps.has("reveal"));
   }
 
@@ -533,6 +562,7 @@ class GlassLight extends GlassElement<LightConfig> {
 
   /** The lens's entrance: from the empty / far end (a colour: from part of the way round) to the light's value. */
   private _enter(delay: number) {
+    if (this._config && this._config.layout !== "ring" && this._config.layout !== "buttons") return this._enterBars(delay);
     if (this._config?.layout !== "ring" || !canMove(this)) return;
     const aim = this._swingTo;
     if (!aim) {
@@ -718,7 +748,7 @@ class GlassLight extends GlassElement<LightConfig> {
   }
 
   static override hasOwnSidebar(c: Record<string, unknown>) {
-    return c.drawers === "panel";
+    return c.layout === "glass" ? c.details !== "drawer" : c.drawers === "panel";
   }
 
   /** drawers: panel – its sidebar shows a light's whole settings (core/light-panel; the first light's, unless one is given), the rows of `sidebar` under them. */
@@ -727,10 +757,26 @@ class GlassLight extends GlassElement<LightConfig> {
     const c = this._config;
     const at = arg as { l: LightItem; name: string } | undefined;
     const l = at?.l ?? this._lights?.[0];
-    if (!hass || !c || c.drawers !== "panel" || !l) return undefined;
+    if (!hass || !c || !l || !GlassLight.hasOwnSidebar(c as unknown as Record<string, unknown>)) return undefined;
+    if (c.layout === "glass" || c.panel_view === "ring") return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: this._ringFor(l, hass) };
     const scenes = (l.scenes ?? []).map((x) => (typeof x === "string" ? { entity: x } : x));
     const card = Object.assign(document.createElement("glass-light-panel"), { hass, entity: l.entity, scenes }) as HTMLElement & { hass?: HomeAssistant };
     return { title: at?.name ?? l.name ?? hass.states[l.entity]?.attributes.friendly_name ?? l.entity, el: card };
+  }
+
+  /** A light on a glass ring for the sidebar, in this card's materials and choices. The sidebar is its surface: it has none of its own. */
+  private _ringFor(l: LightItem, hass: HomeAssistant) {
+    const c = this._config as unknown as Record<string, unknown>;
+    const keep = ["ring_glass", "ring_color", "knob_glass", "knob_color", "tick_color", "lens_mark_color", "pill_glass", "pill_color", "icon_glass", "icon_on_glass", "icon_background", "icon_light", "modes_glass", "modes_color", "chips_glass", "chips_color", "presets_glass", "presets_color", "scenes_glass", "scenes_color", "fill_color", "active_color", "colors", "whites", "ticks", "snap", "ring", "modes_at", "fonts", "icons"];
+    const own = Object.fromEntries(keep.filter((k) => c[k] !== undefined).map((k) => [k, c[k]]));
+    const el = document.createElement("glass-light") as GlassLight & HTMLElement;
+    el.setAttribute("nested", "");
+    el.setAttribute("bare", "");
+    // (its brightness in the accent, unless the fill has a colour of its own)
+    const fill = has(c.fill_color as string | undefined) ? {} : { fill_color: `rgb(${this._accentRgb().join(", ")})`, fill_strength: 85 };
+    el.setConfig({ modes_at: "center", ticks: true, snap: true, ...own, ...fill, type: "custom:glass-light", layout: "ring", glass: "home", accent: "light", show_light_name: false, lights: [l] } as unknown as LightConfig);
+    el.hass = hass;
+    return el as HTMLElement & { hass?: HomeAssistant };
   }
 
   /** drawers: panel – the light's whole settings from the right, kept in step with the states. */
@@ -750,7 +796,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const b = stage.getBoundingClientRect();
     const [x, bottom, w, h] = [(b.left + b.right) / 2 - f.left, b.bottom - f.top, b.width, b.height].map((v) => v / k);
     const gap = 6;
-    const others = [...frame.querySelectorAll(".title > *, .rnames > *, .rmodes:not(.hub) .mode, .sbtn")]
+    const others = [...frame.querySelectorAll(".title > *, .rnames > *, .rmodes:not(.hub) .mode, .sbtn, .lscene")]
       .map((n) => n.getBoundingClientRect())
       .filter((n) => n.width)
       .map((n) => [(n.left - f.left) / k, (n.top - f.top) / k, (n.right - f.left) / k, (n.bottom - f.top) / k]);
@@ -786,6 +832,7 @@ class GlassLight extends GlassElement<LightConfig> {
     // layout: ring – a tile clearly wider than tall: the dial beside its controls
     this.toggleAttribute("wide", this._config?.layout === "ring" && !!frame && frame.clientWidth > 380 && frame.clientWidth > frame.clientHeight * 1.35);
     if (this._config?.layout === "ring") this._tighten();
+    if (this._config?.layout === "glass") return this._fitGlass();
     if (!frame || !frame.clientHeight || this._config?.layout === "buttons" || this._config?.layout === "ring") return this.removeAttribute("fit");
     let level = 0;
     this.removeAttribute("fit");
@@ -796,6 +843,7 @@ class GlassLight extends GlassElement<LightConfig> {
     super.updated(changed);
     const ring = this.renderRoot.querySelector<HTMLElement>(".ring");
     this._paintUnder();
+    if (this._config?.layout === "glass") this._paintBars();
     if (ring) this._shine();
     if (ring && !this.glassQuiet) {
       this._snap();
@@ -803,7 +851,7 @@ class GlassLight extends GlassElement<LightConfig> {
     }
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
     if (frame && !this._fitRo) {
-      this._fitRo = new ResizeObserver(() => requestAnimationFrame(() => (this._fit(), this._config?.layout === "ring" && (this._snap(), this._drawSoon()))));
+      this._fitRo = new ResizeObserver(() => requestAnimationFrame(() => (this._fit(), this._config?.layout === "ring" && (this._snap(), this._drawSoon()), this._config?.layout === "glass" && this._paintBars())));
       this._fitRo.observe(frame);
     }
     // (what stands under the ring's dial comes and goes: the room is dealt out again)
@@ -825,6 +873,9 @@ class GlassLight extends GlassElement<LightConfig> {
     this._chase = this._drawNow = false;
     this._lit = undefined;
     this._swingTo = this._fade = this._enterIn = undefined;
+    for (const s of this._lens.values()) cancelAnimationFrame(s.raf);
+    this._lens.clear();
+    this._comes = this._unfolds = undefined;
     clearTimeout(this._enterTimer);
     this._offEnter?.();
     this._ringPainted = "";
@@ -968,7 +1019,7 @@ class GlassLight extends GlassElement<LightConfig> {
       }
       clearTimeout(this._sendTimer.get(key));
       send();
-      if (this._config.layout === "ring" && m !== "b") {
+      if ((this._config.layout === "ring" || this._config.layout === "glass") && m !== "b") {
         // the knob stays where it was let go till the light says the same
         const f = this._drag.get(key)!;
         this._held = { key, f };
@@ -1150,7 +1201,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const tune = glPart(c.settings_glass, c.settings_color, "frosted");
     const tray = part(c.tray_glass, c.tray_color, "flat");
     const modeMat = part(c.modes_glass, c.modes_color, "dark");
-    return html`<div class="light">
+    return html`<div class="light ${this._way(l.entity, on)} ${this._comes ? `comes-${this._comes}` : ""} ${drag !== undefined ? "grab" : ""}" style="--i:${this._lights.indexOf(l)}">
       <div
         class="lbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} ${dim === undefined ? "switch" : ""} ${c.show_light_name === false && c.show_state === false ? "bare" : ""} mode-${mode} fill-${c.fill_style ?? "fade"}"
         style="${pill ? `${pill.style};` : ""}--fill:${fillColor};--fill-a:${c.fill_strength ?? 34};--pos:${pos};--pct:${Math.round(pos * 100)}"
@@ -1250,6 +1301,23 @@ class GlassLight extends GlassElement<LightConfig> {
     const since = light ? Date.parse(light.last_changed) - 5000 : Infinity;
     const cur = last && ran(last.entity) >= since ? last.entity : undefined;
     const mat = part(this._config.scenes_glass, this._config.scenes_color, "frosted");
+    // layout: glass, and its ring in the sidebar: as big as the bar's buttons, in full colour, each with its name
+    if (this._config.layout === "glass" || this.hasAttribute("bare"))
+      return html`<div class="lscenes">
+        ${scenes.map((sc, n) => {
+          const name = sc.name ?? hass.states[sc.entity]?.attributes.friendly_name ?? sc.entity;
+          return html`<button
+            class="lscene ${sc.entity === cur ? "cur" : ""}"
+            style="--n:${n}"
+            title=${name}
+            aria-pressed=${sc.entity === cur ? "true" : "false"}
+            @click=${() => (haptic("light"), this._hass?.callService("scene", "turn_on", { entity_id: sc.entity }))}
+          >
+            <i class="lspic ${mat?.cls ?? ""}" style=${mat?.style ?? ""}>${sc.image ? html`<i class="simg" style="background-image:url('${assetUrl(sc.image)}')"></i>` : html`<ha-icon .icon=${sc.icon ?? "mdi:palette"}></ha-icon>`}</i>
+            <span>${name}</span>
+          </button>`;
+        })}
+      </div>`;
     return html`<div class="scenes">
       ${scenes.map((sc) => {
         const name = sc.name ?? hass.states[sc.entity]?.attributes.friendly_name ?? sc.entity;
@@ -1314,6 +1382,10 @@ class GlassLight extends GlassElement<LightConfig> {
     const value = (m: Mode) => this._drag.get(`${id}|${m}`) ?? (this._held?.key === `${id}|${m}` ? this._held.f : undefined);
     const bright = !on ? 0 : dim === undefined ? 100 : Math.max(1, Math.round((this._drag.get(`${id}|b`) ?? (this._pending.get(id) ?? dim) / 100) * 100));
     const rgb = st?.attributes.rgb_color as number[] | undefined;
+    const rtone = this._fillTone("glass");
+    // in the sidebar, on a coloured fill: what stands on it in the colour that reads there, past its end in the card's own
+    const says = () => html`<ha-icon icon="mdi:white-balance-sunny"></ha-icon>${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}`;
+    const inkOn = this.hasAttribute("bare") && rtone && c.fill_style !== "none" ? this._inkOn(rtone, (c.fill_strength ?? 60) / 100) : undefined;
     const own = has(c.fill_color) ? cssColor(c.fill_color) : on && rgb && c.fill_source !== "accent" ? `rgb(${rgb.join(",")})` : cssColor(c.active_color ?? "yellow");
 
     // the knob: its value, its angle (turns from the right, clockwise)
@@ -1577,8 +1649,8 @@ class GlassLight extends GlassElement<LightConfig> {
         ${choicesShown ? quick : nothing}
         ${dim !== undefined && mode !== "b"
           ? html`<div
-              class="lbar rbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} fill-${c.fill_style ?? "solid"} ${has(c.fill_color) ? "" : "white"}"
-              style="${pill ? `${pill.style};` : ""}${has(c.fill_color) ? "" : "--fill:#fff;"}--pct:${bright}"
+              class="lbar rbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} fill-${c.fill_style ?? "solid"} ${rtone ? "" : "white"}"
+              style="${pill ? `${pill.style};` : ""}${!rtone ? "--fill:#fff;" : has(c.fill_color) ? "" : `--fill:${rtone};--fill-a:${c.fill_strength ?? 60};`}--pct:${bright}"
               role="slider"
               aria-label=${tr("Brightness")}
               aria-valuemin="0"
@@ -1589,7 +1661,9 @@ class GlassLight extends GlassElement<LightConfig> {
               @pointerup=${slide}
               @pointercancel=${slide}
             >
-              <i class="fill"></i><ha-icon icon="mdi:white-balance-sunny"></ha-icon>${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}${spot === "inbar" ? pick : nothing}
+              <i class="fill"></i>${inkOn
+                ? html`<div class="rink over" style="color:${inkOn}">${says()}</div><div class="rink" aria-hidden="true">${says()}</div>`
+                : says()}${spot === "inbar" ? pick : nothing}
             </div>`
           : // (a brightness ring says its value in the middle, while it is set)
             c.show_state === false || mode === "b"
@@ -1600,12 +1674,465 @@ class GlassLight extends GlassElement<LightConfig> {
     </div>`;
   }
 
+  /** Dark or light, whichever reads on a fill this strong. */
+  private _inkOn(fill: string, k: number) {
+    const base = this.nightNow() ? 40 : 240;
+    return contrastText(this._rgb(fill).map((v) => base + (v - base) * k) as [number, number, number]);
+  }
+
+  /* layout: glass */
+  /** the light whose drawer is open (-1: none); undefined till the card knows whether one has room */
+  private _open?: number;
+  /** what a light's scale of colours sets, when it can do both */
+  private _scaleOf = new Map<string, Mode>();
+  private _whiteLast = new Map<string, boolean>();
+  /** the bars (flat and of glass) – coming in: they wait empty, then fill up one after another (as the ring's lens sets off) */
+  private _comes?: "wait" | "in";
+  private _enterBars(delay: number) {
+    if (!canMove(this)) return;
+    clearTimeout(this._enterTimer);
+    this._comes = "wait";
+    this.requestUpdate();
+    this._enterTimer = window.setTimeout(() => {
+      this._comes = "in";
+      this.requestUpdate();
+      this._enterTimer = window.setTimeout(() => {
+        this._comes = undefined;
+        this.requestUpdate();
+      }, 1300 + 90 * this._lights.length);
+    }, delay);
+  }
+  /** each light last seen on / off, and which way it has just gone: up, its bar fills from the switch; down, back into it */
+  private _went = new Map<string, { on: boolean; way: "" | "up" | "down" }>();
+  private _way(id: string, on: boolean) {
+    const last = this._went.get(id);
+    if (!last || last.on !== on) this._went.set(id, { on, way: last && canMove(this) ? (on ? "up" : "down") : "" });
+    return this._went.get(id)!.way;
+  }
+  /** the drawer just opened: its lens comes from the scale's far end */
+  private _unfolds?: string;
+  /** the colours each scale shows, and those on their way to others (switched on / off, set to something else) */
+  private _scaleNow = new WeakMap<HTMLElement, number[][]>();
+  private _melting = new WeakMap<HTMLElement, number>();
+
+  /** where each lens shows, on its way to the light's colour */
+  private _lens = new Map<string, { x: number; to: number; w: number; raf: number }>();
+
+  /** The bars as tall as an appliance's (--glass-room-bar-height), lower only in a card without the room (36 px at least);
+   *  room for one open drawer is kept while they stay tall enough. */
+  private _fitGlass() {
+    this.removeAttribute("fit");
+    const list = this.shadowRoot?.querySelector<HTMLElement>(".glist");
+    const n = this._lights.length;
+    if (!list?.clientHeight || !n) return;
+    const frame = list.closest<HTMLElement>(".frame")!;
+    const was = frame.style.getPropertyValue("--gh");
+    frame.style.removeProperty("--gh");
+    const full = list.querySelector<HTMLElement>(".gbar.bright")!.offsetHeight;
+    const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+    // (a row that always stands under a bar: the whites as chips)
+    const fixed = [...list.querySelectorAll<HTMLElement>(".gfix, .gcap")].reduce((a, x) => a + x.offsetHeight, 0);
+    const room = list.clientHeight - gap * (n - 1) - fixed;
+    const drawer = Math.max(0, ...[...list.querySelectorAll<HTMLElement>(".gin")].map((x) => x.offsetHeight));
+    const keep = drawer > 0 && (n === 1 || (room - drawer) / n >= Math.min(full, 44));
+    const h = Math.floor(Math.max(36, (room - (keep ? drawer : 0)) / n));
+    const now = h < full ? `${h}px` : "";
+    if (now) frame.style.setProperty("--gh", now);
+    if (now !== was) requestAnimationFrame(() => this._paintBars());
+    if (this._open === undefined && drawer) {
+      this._open = keep ? 0 : -1;
+      this.requestUpdate();
+    }
+  }
+
+  private _glassBars(hass: HomeAssistant) {
+    const one = this._lights.length === 1;
+    return html`<div class="glist ${one ? "one" : ""}">${this._lights.map((l, i) => this._glassBar(l, i, one, hass))}</div>`;
+  }
+
+  /** A finger on a bar (or on the scale in its drawer): where it is, as a value; the marks are magnets (`snap`). */
+  private _glide(id: string, m: Mode, e: PointerEvent, marks: number[], levels: number[]) {
+    const el = e.currentTarget as HTMLElement;
+    if (e.type === "pointerdown") el.setPointerCapture(e.pointerId);
+    else if (!el.hasPointerCapture(e.pointerId)) return;
+    const r = el.getBoundingClientRect();
+    // (the lens stays inside the scale: its ends are half a lens in)
+    const end = m === "b" ? 0 : r.height;
+    let f = Math.min(1, Math.max(0, (e.clientX - r.left - end / 2) / (r.width - end || 1)));
+    // (a magnet's pull stays short of the next one's: on a narrow scale the colours between them can be had too)
+    const near = marks.find((p) => {
+      const next = Math.min(1, ...marks.filter((q) => q !== p).map((q) => Math.abs(q - p)));
+      return Math.abs(p - f) * (r.width - end) < Math.min(9, next * (r.width - end) * 0.3);
+    });
+    if (near !== undefined) f = near;
+    this._moved(id, m, e, f, levels);
+  }
+
+  private _pulled?: { id: string; x: number; y: number; from: number; on: boolean };
+
+  /** The brightness on a bar: at the finger – or, begun on one of its buttons (on a narrow bar there is hardly
+   *  anything else), from where it is by as much as the finger moves; a mere press stays the button's. */
+  private _tow(id: string, e: PointerEvent, levels: number[], now: number) {
+    const el = e.currentTarget as HTMLElement;
+    if (e.type === "pointerdown") {
+      this._pulled = undefined;
+      if (!(e.target as Element).closest?.(".gbtn")) return this._glide(id, "b", e, [], levels);
+      if (e.button === 0) this._pulled = { id, x: e.clientX, y: e.clientY, from: now, on: false };
+      return;
+    }
+    const p = this._pulled;
+    if (!p || p.id !== id) return this._glide(id, "b", e, [], levels);
+    const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
+    const over = e.type === "pointerup" || e.type === "pointercancel";
+    if (!p.on) {
+      if (over) this._pulled = undefined;
+      if (over || !(e.buttons & 1) || Math.abs(dx) <= 10 || Math.abs(dx) <= Math.abs(dy)) return;
+      p.on = true;
+      el.setPointerCapture(e.pointerId);
+    }
+    this._moved(id, "b", e, Math.min(1, Math.max(0, p.from + dx / (el.offsetWidth || 1))), levels);
+    // (the click that follows is no press of the button)
+    if (over) setTimeout(() => (this._pulled = undefined));
+  }
+
+  private _glassBar(l: LightItem, i: number, one: boolean, hass: HomeAssistant) {
+    const c = this._config;
+    const id = l.entity;
+    const st = hass.states[id];
+    const on = this._isOn(l, st);
+    const dim = brightnessOf(st);
+    const name = l.name ?? st?.attributes.friendly_name ?? id;
+    // the whites as chips under the bar (`temperatures`): then no scale for them as well
+    const chips = !!l.temperatures && modesOf(st).includes("t");
+    const can: Mode[] = modesOf(st).filter((m) => m !== "b" && !(chips && m === "t"));
+    // (off, a light tells no colour: the scale stays the one it was last on)
+    if (on) this._whiteLast.set(id, st?.attributes.color_mode === "color_temp");
+    const white = this._whiteLast.get(id) ?? !can.includes("c");
+    const [lo, hi] = st ? kelvinRange(st) : [2000, 6500];
+    const live = (m: Mode) => this._drag.get(`${id}|${m}`) ?? (this._held?.key === `${id}|${m}` ? this._held.f : undefined);
+    const kelvin = Number(st?.attributes.color_temp_kelvin) || lo;
+    const at = { b: 0, t: live("t") ?? Math.min(1, Math.max(0, (kelvin - lo) / (hi - lo || 1))), c: live("c") ?? Number(st?.attributes.hs_color?.[0] ?? 0) / 360 };
+    const drag = this._drag.get(`${id}|b`);
+    const pct = !on && drag === undefined ? 0 : dim === undefined ? 100 : drag !== undefined ? Math.max(1, Math.round(drag * 100)) : (this._pending.get(id) ?? dim);
+    const state = !st ? tr("Unavailable") : !on && drag === undefined ? tr("Off") : dim === undefined ? tr("On") : `${pct} %`;
+    // the light's own colour: on its switch
+    const tone: Mode = this._scaleOf.get(id) && can.includes(this._scaleOf.get(id)!) ? this._scaleOf.get(id)! : white || !can.includes("c") ? (can[0] ?? "b") : "c";
+    const glows = on && c.switch_light !== "none";
+    const own3 = c.switch_light === "light" && (can.length > 0 || chips);
+    const pure = own3 ? (white || !can.includes("c") ? whiteAt(at.t) : hueAt(at.c)) : glows ? this._rgb(cssColor(c.active_color ?? "yellow") ?? "#ffcc00") : [0, 0, 0];
+    const bright = (x: number[]) => 0.299 * x[0] + 0.587 * x[1] + 0.114 * x[2];
+    // (a white as pale as the bar's glass would not read as lit: a little of a lamp's warmth in it)
+    const pale = Math.min(1, Math.max(0, (bright(pure) - 195) / 45));
+    const bulb = pure.map((v, k) => Math.round(v + ([255, 196, 84][k] - v) * 0.5 * pale));
+    const lit = `--c:rgb(${bulb.join(", ")});--on:${bright(bulb) > 194 ? "#1c1c1e" : "#fff"};`;
+
+    const target = withDefaults({ entity: id, tap_action: { action: "none" }, hold_action: l.hold_action ?? { action: "more-info" } });
+    const h = pressHandlers(
+      () => target,
+      (kind: ActionKind) => (kind === "tap" ? (haptic("light"), this._switch(l)) : runAction(this, hass, target, kind)),
+    );
+    const keys = (m: Mode, f: number) => (e: KeyboardEvent) => {
+      const d = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key];
+      if (!d || e.target !== e.currentTarget) return;
+      e.preventDefault();
+      this._apply(id, m, m === "c" ? (f + d + 1) % 1 : Math.min(1, Math.max(0, f + d)));
+    };
+
+    const fillTone = this._fillTone("warm");
+    const pane = glPart(c.pill_glass ?? "liquid-gl", c.pill_color, "flat");
+    const ring = liqPart(c.ring_glass ?? "liquid-gl", c.ring_color);
+    const knob = liqPart(c.knob_glass ?? "liquid-gl", c.knob_color);
+    const face = on ? c.icon_on_glass : c.icon_glass;
+    const own = has(c.icon_background) ? c.icon_background : undefined;
+    const faceMat = face === "liquid-gl" || face === "dark-liquid-gl" ? liqPart(face, own) : part(face, own, "flat");
+    const tune = glPart(c.settings_glass, c.settings_color, "flat");
+    const tray = part(c.tray_glass, c.tray_color, "flat");
+    const modeMat = part(c.modes_glass, c.modes_color, "dark");
+
+    const presetMat = part(c.presets_glass, c.presets_color, "liquid");
+    const chipMat = part(c.chips_glass, c.chips_color, "flat");
+    const temps = !chips
+      ? nothing
+      : html`<div class="tchips">
+          ${this._choices().whites.map((w, n, all) => {
+            const near = (k: number) => Math.min(hi, Math.max(lo, k));
+            const cur = on && white && nearest(all.map((o) => Math.abs(kelvin - near(o.k))), 250) === n;
+            const mat = cur ? (c.presets_glass || c.presets_color ? presetMat : undefined) : chipMat;
+            return html`<button
+              class="tchip ${cur ? "cur" : ""} ${mat?.cls ?? ""}"
+              style="--c:${w.css};${mat?.style ?? ""}"
+              aria-pressed=${cur ? "true" : "false"}
+              aria-label=${w.name}
+              title=${w.name}
+              @click=${() => (haptic("light"), this._hass?.callService("light", "turn_on", { entity_id: id, color_temp_kelvin: near(w.k) }))}
+            >
+              <i class="tdot"></i><span>${w.name}</span>
+            </button>`;
+          })}
+        </div>`;
+    const drawer = c.details === "drawer" && (chips || can.length > 0 || !!l.scenes?.length);
+    const more = c.details !== "drawer" && (chips || can.length > 0 || !!l.scenes?.length);
+    const open = drawer && (one || this._open === i);
+    const levels = l.levels ?? [];
+    const slide = dim === undefined ? nothing : (e: PointerEvent) => this._tow(id, e, levels, pct / 100);
+    const choices = this._choices();
+    const marks = tone === "c" ? choices.colors.map((q) => q.hs[0] / 360) : tone === "t" ? choices.whites.map((w) => Math.min(1, Math.max(0, (w.k - lo) / (hi - lo || 1)))) : [];
+    const turn = (e: PointerEvent) => this._glide(id, tone, e, c.snap === false ? [] : marks, []);
+    const auto = (v?: string) => v?.trim().toLowerCase() === "auto";
+    const inkAt = (f: number) => contrastText((tone === "c" ? hueAt(f) : whiteAt(f)) as [number, number, number]);
+    const f = tone === "b" ? 0 : at[tone];
+    const lensInk = auto(c.lens_mark_color) ? `color:${inkAt(f)}` : has(c.lens_mark_color) ? `color:${cssColor(c.lens_mark_color)}` : "";
+    const tickInk = (p: number) => (auto(c.tick_color) ? `background:${inkAt(p)};` : has(c.tick_color) ? `background:${cssColor(c.tick_color)};` : "");
+    return html`<div class="gitem ${on ? "on" : ""} ${open ? "open" : ""} ${this._way(id, on)} ${this._comes ? `comes-${this._comes}` : ""}" style="--i:${i}">
+      ${drawer ? html`<i class="gtray ${tray?.cls ?? ""}" style=${tray?.style ?? ""}></i>` : nothing}
+      ${c.show_light_name === false && c.show_state === false
+        ? nothing
+        : html`<div class="gcap" aria-hidden="true">${c.show_light_name === false ? nothing : html`<span class="lname">${name}</span>`}${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}</div>`}
+      <div
+        class="gbar bright lbar ${on ? "on" : ""} ${this._drag.has(`${id}|b`) ? "grab" : ""} ${dim === undefined ? "switch" : ""} ${fillTone ? `toned fill-${c.fill_style ?? "fade"}` : ""}"
+        style="--pct:${pct};${fillTone ? `--gfill:${fillTone};` : ""}${c.fill_strength !== undefined ? `--gfill-a:${c.fill_strength};` : ""}"
+        role=${dim === undefined ? "group" : "slider"}
+        tabindex=${dim === undefined ? "-1" : "0"}
+        aria-label=${name}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow=${pct}
+        @keydown=${dim === undefined ? nothing : keys("b", pct / 100)}
+        @pointerdown=${slide}
+        @pointermove=${slide}
+        @pointerup=${slide}
+        @pointercancel=${slide}
+        @click=${dim === undefined ? () => (haptic("light"), this._switch(l)) : nothing}
+      >
+        <canvas class="gunder" aria-hidden="true"></canvas>
+        <div class="gpane ${pane?.cls ?? ""} ${c.pill_glass ? "" : "auto"}" style=${pane?.style ?? ""}></div>
+        ${c.fill_style === "none" ? nothing : html`<i class="gfill"></i>`}
+        ${levels.filter((p) => p > 0 && p < 100).map((p) => html`<i class="tick" style="left:${p}%"></i>`)}
+        <div
+          class="btn gbtn ${faceMat?.cls ?? ""} ${glows ? "lit" : ""} ${glows && c.switch_glow !== false ? "glows" : ""}"
+          style="${lit}${faceMat?.style ?? ""}"
+          role="button"
+          tabindex="0"
+          aria-label=${name}
+          title=${name}
+          aria-pressed=${on ? "true" : "false"}
+          @keydown=${(e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), e.stopPropagation(), this._switch(l))}
+          @pointerdown=${h.down}
+          @pointermove=${h.move}
+          @pointerup=${h.up}
+          @pointercancel=${h.cancel}
+          @contextmenu=${h.context}
+          @click=${(e: Event) => e.stopPropagation()}
+        >
+          ${l.icon ? html`<ha-icon .icon=${l.icon}></ha-icon>` : html`<svg class="pw" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.44 6.67A7.4 7.4 0 1 0 16.56 6.67M12 3.8V11.2" /></svg>`}
+        </div>
+        <div class="gtext">${c.show_light_name === false ? nothing : html`<span class="lname">${name}</span>`}${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}</div>
+        ${more || (drawer && !one)
+          ? html`<button
+              class="tune gbtn ${tune?.cls ?? "plain"}"
+              style=${tune?.style ?? ""}
+              aria-label=${tr("Settings")}
+              title=${tr("Settings")}
+              aria-expanded=${drawer ? (open ? "true" : "false") : nothing}
+              @click=${(e: Event) => {
+                e.stopPropagation();
+                if (this._pulled?.on) return;
+                if (more) return this._openPanel(l, name);
+                haptic("selection");
+                this._open = open ? -1 : i;
+                if (!open && canMove(this)) this._unfolds = `${id}|${tone}`;
+                this.requestUpdate();
+              }}
+            >
+              <ha-icon icon=${more ? "mdi:tune-variant" : "mdi:chevron-down"}></ha-icon>
+            </button>`
+          : nothing}
+      </div>
+      ${chips && !drawer ? html`<div class="gfix">${temps}</div>` : nothing}
+      ${drawer
+        ? html`<div class="gdraw" ?inert=${!open}><div class="gclip"><div class="gin">
+            ${temps}
+            ${tone === "b"
+              ? nothing
+              : html`<div class="grow">
+                  <div
+                    class="gbar scale ${on ? "on" : ""}"
+                    data-m=${tone}
+                    data-f=${f}
+                    data-key="${id}|${tone}"
+                    role="slider"
+                    tabindex="0"
+                    aria-label=${tone === "c" ? tr("Colour") : tr("Temperature")}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow=${Math.round(f * 100)}
+                    @keydown=${keys(tone, f)}
+                    @pointerdown=${turn}
+                    @pointermove=${turn}
+                    @pointerup=${turn}
+                    @pointercancel=${turn}
+                  >
+                    <canvas class="gunder" aria-hidden="true"></canvas>
+                    <div class="gpane ${ring.cls}" style=${ring.style}></div>
+                    ${c.ticks === false ? nothing : marks.map((p) => html`<i class="gtick" style="${tickInk(p)}--p:${p.toFixed(4)}"></i>`)}
+                    <div class="glens ${knob.cls} ${this._drag.has(`${id}|${tone}`) ? "grab" : ""}" style=${knob.style}><i style=${lensInk}></i></div>
+                  </div>
+                  ${can.length > 1
+                    ? html`<div class="modes gmodes">
+                        ${can.map(
+                          (m) => html`<button
+                            class="mode ${m === tone ? `cur ${modeMat?.cls ?? ""}` : ""}"
+                            style=${m === tone ? (modeMat?.style ?? "") : ""}
+                            aria-label=${m === "t" ? tr("Temperature") : tr("Colour")}
+                            aria-pressed=${m === tone ? "true" : "false"}
+                            @click=${() => (haptic("selection"), this._scaleOf.set(id, m), this.requestUpdate())}
+                          >
+                            <ha-icon .icon=${MODE_ICON[m]}></ha-icon>
+                          </button>`,
+                        )}
+                      </div>`
+                    : nothing}
+                </div>`}
+            ${this._sceneRow(l.scenes, hass, on ? st : undefined)}
+          </div></div></div>`
+        : nothing}
+    </div>`;
+  }
+
+  /** What lies under the bars' glass – the card a little deeper, or the colours – and the lenses on them. */
+  private _paintBars() {
+    const frame = this.renderRoot.querySelector<HTMLElement>(".frame");
+    if (!frame) return;
+    const night = this.nightNow();
+    const blend = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const ground = blend(this._cardRgb(frame, night), night ? [255, 255, 255] : [0, 0, 0], night ? 0.13 : 0.12);
+    let fresh = false;
+    for (const b of this.renderRoot.querySelectorAll<HTMLElement>(".gbar")) {
+      const [w, h, m] = [b.offsetWidth, b.offsetHeight, b.dataset.m as Mode | undefined];
+      if (!w || !h) continue;
+      const on = b.classList.contains("on");
+      const under = b.querySelector<HTMLCanvasElement>(".gunder")!;
+      const key = [w, h, m, on, ground].join();
+      if (under.dataset.k !== key) {
+        under.dataset.k = key;
+        fresh = true;
+        under.width = w + 2 * GLASS_PAD;
+        under.height = h + 2 * GLASS_PAD;
+        const k = on ? (night ? 0.8 : 0.9) : 0.22;
+        const to = m ? Array.from({ length: 37 }, (_, n) => blend(ground, m === "c" ? hueAt(n / 36) : whiteAt(n / 36), k)) : [ground];
+        const from = this._scaleNow.get(under);
+        cancelAnimationFrame(this._melting.get(under) ?? 0);
+        const paint = (cols: number[][]) => {
+          this._scaleNow.set(under, cols);
+          const g = under.getContext("2d", { willReadFrequently: true })!;
+          g.fillStyle = `rgb(${ground})`;
+          g.fillRect(0, 0, under.width, under.height);
+          if (!m) return;
+          const s = g.createLinearGradient(GLASS_PAD, 0, GLASS_PAD + w, 0);
+          const a = h / 2 / w;
+          cols.forEach((c, n) => s.addColorStop(a + (n / 36) * (1 - 2 * a), `rgb(${c})`));
+          // the half a lens at each end: the colours go on round the wheel there – as one flat red they
+          // would take up most of a narrow scale
+          if (m === "c") {
+            const past = Math.min(5, Math.round((36 * h) / 2 / (w - h || 1)));
+            for (let n = 1; n <= past; n++) {
+              const x = a * (1 - n / past);
+              s.addColorStop(x, `rgb(${cols[36 - n]})`);
+              s.addColorStop(1 - x, `rgb(${cols[n]})`);
+            }
+          }
+          g.fillStyle = s;
+          g.fillRect(0, 0, under.width, under.height);
+        };
+        // as on the ring: switched on its colours spread from the lens, off they go back into it; set to something else they melt
+        const flip = under.dataset.on !== String(on);
+        const still = !m || from?.length !== to.length || under.dataset.at !== `${w},${h},${ground}` || !canMove(this);
+        under.dataset.on = String(on);
+        under.dataset.at = `${w},${h},${ground}`;
+        paint(still ? to : from!);
+        if (!still) {
+          const at = Number(b.dataset.f);
+          const glass = [...b.querySelectorAll<HTMLElement>(":scope > .gpane.liq, :scope > .glens.liq")];
+          const ms = flip ? (on ? 1100 : 650) : 380;
+          let t0: number | undefined;
+          const step = (now: number) => {
+            const x = Math.min(1, (now - (t0 ??= now)) / ms);
+            const e = 1 - (1 - x) ** 2;
+            paint(
+              x === 1
+                ? to
+                : to.map((c, n) => {
+                    const far = Math.abs(n / 36 - at);
+                    const p = !flip ? e : Math.min(1, Math.max(0, (e * 1.35 - (on ? far : 1 - far)) / 0.35));
+                    return blend(from![n], c, p);
+                  }),
+            );
+            canvasChanged(under);
+            this._glass.renderOnly(glass);
+            if (x < 1 && this.isConnected) this._melting.set(under, requestAnimationFrame(step));
+          };
+          this._melting.set(under, requestAnimationFrame(step));
+        }
+        canvasChanged(under);
+      }
+      const lens = b.querySelector<HTMLElement>(".glens");
+      if (!lens) continue;
+      // marks too close to tell apart on a narrow scale: every one that has room
+      let last = -Infinity;
+      for (const t of [...b.querySelectorAll<HTMLElement>(".gtick")].sort((x, y) => Number(x.style.getPropertyValue("--p")) - Number(y.style.getPropertyValue("--p")))) {
+        const x = Number(t.style.getPropertyValue("--p")) * (w - h);
+        const room = x - last >= 11;
+        t.style.visibility = room ? "" : "hidden";
+        if (room) last = x;
+      }
+      const lkey = b.dataset.key!;
+      const to = h / 2 + Number(b.dataset.f) * (w - h);
+      if (this._comes === "wait" || this._unfolds === lkey) {
+        // (from the farther end)
+        cancelAnimationFrame(this._lens.get(lkey)?.raf ?? 0);
+        const x = to > w / 2 ? h / 2 : w - h / 2;
+        this._lens.set(lkey, { x, to: x, w, raf: 0 });
+        lens.style.left = `${x.toFixed(1)}px`;
+        if (this._comes === "wait") continue;
+      }
+      this._lensTo(lkey, lens, w, to, this._comes ? 1200 : this._unfolds === lkey ? 750 : 480);
+    }
+    this._unfolds = undefined;
+    if (fresh) this._glass.refresh();
+  }
+
+  /** The lens to its place on the scale: at a finger at once, picked elsewhere it travels there. */
+  private _lensTo(key: string, lens: HTMLElement, w: number, to: number, ms: number) {
+    const put = (x: number) => {
+      lens.style.left = `${x.toFixed(1)}px`;
+      if (lens.classList.contains("liq")) this._glass.renderOnly([lens]);
+    };
+    const s = this._lens.get(key);
+    if (!s || s.w !== w || this._drag.has(key) || Math.abs(s.x - to) < 1.5 || !canMove(this)) {
+      if (s) cancelAnimationFrame(s.raf);
+      this._lens.set(key, { x: to, to, w, raf: 0 });
+      return put(to);
+    }
+    if (s.to === to && s.raf) return;
+    cancelAnimationFrame(s.raf);
+    const from = s.x;
+    let t0: number | undefined;
+    s.to = to;
+    const step = (now: number) => {
+      const x = Math.min(1, (now - (t0 ??= now)) / ms);
+      s.x = from + (to - from) * (1 - (1 - x) ** 3);
+      put(s.x);
+      s.raf = x < 1 && this.isConnected ? requestAnimationFrame(step) : 0;
+    };
+    s.raf = requestAnimationFrame(step);
+  }
+
   protected override render() {
     const c = this._config;
     const hass = this._hass;
     if (!c || !hass) return nothing;
     const cs = language(hass).startsWith("cs");
-    return html`<div class="frame surface ${c.fill_height && c.layout !== "buttons" && c.layout !== "ring" ? "tall" : ""}">
+    return html`<div class="frame surface ${c.fill_height && c.layout !== "buttons" && c.layout !== "ring" && c.layout !== "glass" ? "tall" : ""} ${c.layout === "glass" ? "gframe" : ""}">
       ${this._under.canvas}
       ${c.name && c.show_name !== false
         ? html`<div class="title">${c.icon ? html`<ha-icon class="ricon" .icon=${c.icon}></ha-icon>` : nothing}<span class="name">${c.name}</span></div>`
@@ -1613,6 +2140,8 @@ class GlassLight extends GlassElement<LightConfig> {
       ${this._sceneRow(this._scenes, hass)}
       ${c.layout === "ring"
         ? this._ring(hass)
+        : c.layout === "glass"
+        ? this._glassBars(hass)
         : c.layout === "buttons"
         ? html`<div class="buttons">${this._lights.map((l) => this._button(l, hass))}</div>`
         : html`<div class="lights">${this._lights.map((l) => this._bar(l, hass, cs))}</div>`}
@@ -2400,6 +2929,658 @@ class GlassLight extends GlassElement<LightConfig> {
           0 2px 6px rgba(0, 0, 0, 0.18) !important;
       }
 
+      /* layout: glass */
+      /* (the padding does not go by the bars' height: that is dealt out by the room it leaves) */
+      .gframe {
+        /* the bar and its round buttons as the appliance tile's */
+        --gh: max(var(--glass-room-bar-height, 48px), calc(var(--glass-light-button-size, 0px) + 8px));
+        --btn: min(var(--glass-light-button-size, var(--g-round)), calc(var(--gh) - 8px));
+        --in: calc((var(--gh) - var(--btn)) / 2);
+        padding: 10px;
+      }
+      .gframe > .title {
+        padding: 2px 6px 0;
+      }
+      .glist {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow: hidden auto;
+        scrollbar-width: none;
+      }
+      .glist.one:has(.gdraw) {
+        justify-content: center;
+      }
+      .gitem {
+        position: relative;
+        flex: none;
+        /* (what lies under the glass reaches past the bars: nothing to scroll to) */
+        overflow: clip;
+        border-radius: calc(var(--gh) / 2);
+      }
+      /* (the whites stand in its bottom corners: a round one would cut into them) */
+      .gitem:has(> .gfix) {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      /* the open drawer: a tray round the bar and what is in it */
+      .gtray {
+        position: absolute;
+        inset: 0;
+        border-radius: calc(var(--gh) / 2);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .gtray:not(.mat) {
+        background: color-mix(in srgb, var(--g-text) 6%, transparent);
+      }
+      .open > .gtray {
+        opacity: 1;
+      }
+      .gbar {
+        position: relative;
+        z-index: 1;
+        box-sizing: border-box;
+        height: var(--gh);
+        border-radius: 999px;
+        isolation: isolate;
+        cursor: ew-resize;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        outline: none;
+      }
+      .gbar:focus-visible,
+      .gbtn:focus-visible {
+        outline: 2px solid var(--g-text);
+        outline-offset: -2px;
+      }
+      .gbar.bright {
+        padding: var(--in);
+        gap: 10px;
+      }
+      .gbar.switch {
+        cursor: pointer;
+      }
+      .gunder {
+        position: absolute;
+        left: ${unsafeCSS(-GLASS_PAD)}px;
+        top: ${unsafeCSS(-GLASS_PAD)}px;
+        z-index: -4;
+        opacity: 0;
+        pointer-events: none;
+        clip-path: inset(${unsafeCSS(GLASS_PAD)}px round 999px);
+      }
+      /* (a scale without the WebGL glass shows its colours itself) */
+      .scale:not(:has(> .gpane.lg-on)) .gunder {
+        opacity: 1;
+      }
+      .gpane {
+        position: absolute;
+        inset: 0;
+        z-index: -3;
+        /* px, not %: the glass reads its roundness from it */
+        border-radius: 9999px;
+        pointer-events: none;
+        --glass-liquid-tint: 0.08;
+        --glass-liquid-contrast: 0;
+        --glass-liquid-blur: 3;
+      }
+      /* the bar with no material picked: at night the dark liquid glass, as on the appliance tile */
+      /* the scale's ends bend little: its colours stay where the lens and the marks say they are */
+      .scale > .gpane {
+        --glass-liquid-edge-intensity: 0.004;
+        --glass-liquid-rim-intensity: 0.01;
+        --glass-liquid-base-intensity: 0;
+        --glass-liquid-corner-boost: 0;
+        --glass-liquid-dispersion: 0.1;
+      }
+      :host([dark]) .gpane.liq.auto {
+        --glass-liquid-dark: 1;
+        --glass-panel-tint: var(--glass-home-side-rgb, 22, 30, 46);
+        --glass-panel-tint-a: var(--glass-home-side-a, 0.45);
+      }
+      :host([dark]) .gpane.liq:not(.ldark, .auto) {
+        --glass-liquid-dark: 0;
+        --glass-liquid-tint: 0;
+        --glass-panel-tint-a: 0;
+        --glass-liquid-rim-light: 0.3;
+      }
+      /* dark glass picked, also by day: what stands on it is light */
+      .gframe .gbar.bright:has(> .gpane:is(.ldark, .mat-dark, .mat-dark-liquid)) {
+        --g-text: #fff;
+        --g-text-2: rgba(235, 235, 245, 0.7);
+        color: #fff;
+      }
+      .bright > .gpane.liq:not(.lg-on) {
+        background: color-mix(in srgb, var(--g-text) 12%, transparent);
+      }
+      .gpane canvas.lg,
+      .glens canvas.lg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        z-index: -1;
+        pointer-events: none;
+      }
+      /* filled with a lighter glass */
+      .gfill {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        border-radius: inherit;
+        pointer-events: none;
+        --a: var(--gfill-a, 50);
+        background: color-mix(in srgb, var(--gfill, #fff) calc(var(--a) * 1%), transparent);
+        /* round at its end as the bar; never narrower than the switch in it */
+        clip-path: inset(0 calc(100% - max(var(--gh), var(--pct) * 1%)) 0 0 round 999px);
+      }
+      :host([dark]) .gfill {
+        --a: var(--gfill-a, 20);
+      }
+      /* in a colour: the pale, fading fill of the flat bars */
+      .gbar.toned > .gfill {
+        --a: var(--gfill-a, 34);
+      }
+      .gbar.toned:not(.fill-solid) > .gfill {
+        background: linear-gradient(90deg, color-mix(in srgb, var(--gfill) calc(var(--a) * 1%), transparent), color-mix(in srgb, var(--gfill) calc(var(--a) * 0.65%), transparent));
+      }
+      .gbar.toned.fill-glow > .gfill {
+        background: linear-gradient(90deg, color-mix(in srgb, var(--gfill) calc(var(--a) * 0.5%), transparent), color-mix(in srgb, var(--gfill) calc(var(--a) * 1.6%), transparent) calc(var(--pct) * 1%));
+      }
+      .gbar:not(.on) > .gfill {
+        opacity: 0;
+      }
+      /* the fill travels to its value, as the ring's lens does; at a finger it is there at once */
+      .gfill {
+        transition:
+          clip-path 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
+          opacity 0.3s ease;
+      }
+      .grab > .gfill {
+        transition: clip-path 0.09s linear;
+      }
+      .up > .gbar:not(.grab) > .gfill {
+        transition:
+          clip-path 1.1s cubic-bezier(0.22, 0.75, 0.25, 1),
+          opacity 0.2s ease;
+      }
+      .down > .gbar > .gfill {
+        transition:
+          clip-path 0.5s cubic-bezier(0.5, 0, 0.3, 1),
+          opacity 0.25s ease 0.35s;
+      }
+      .comes-wait > .gbar > .gfill {
+        transition: none;
+        clip-path: inset(0 calc(100% - max(var(--gh), 0%)) 0 0 round 999px);
+      }
+      .comes-in > .gbar > .gfill {
+        transition: clip-path 1.2s cubic-bezier(0.22, 0.75, 0.25, 1) calc(var(--i) * 90ms);
+      }
+      /* the flat bars move the same way */
+      .light > .lbar > .fill {
+        transition:
+          clip-path 0.6s cubic-bezier(0.3, 0.8, 0.3, 1),
+          opacity 0.3s ease;
+      }
+      .light > .lbar .thumb {
+        transition: left 0.48s cubic-bezier(0.3, 0.8, 0.3, 1);
+      }
+      .light.up > .lbar > .fill {
+        transition:
+          clip-path 1.1s cubic-bezier(0.22, 0.75, 0.25, 1),
+          opacity 0.2s ease;
+      }
+      .light.down > .lbar > .fill {
+        transition:
+          clip-path 0.5s cubic-bezier(0.5, 0, 0.3, 1),
+          opacity 0.25s ease 0.35s;
+      }
+      .light.grab > .lbar > .fill,
+      .light.grab > .lbar .thumb {
+        transition-duration: 0.09s;
+        transition-delay: 0s;
+      }
+      .light.comes-wait > .lbar.mode-b > .fill {
+        transition: none;
+        clip-path: inset(0 calc(100% - (var(--btn) + 8px)) 0 0 round 999px);
+      }
+      .light.comes-in > .lbar.mode-b > .fill {
+        transition: clip-path 1.2s cubic-bezier(0.22, 0.75, 0.25, 1) calc(var(--i) * 90ms);
+      }
+      .light.up > .lbar > .btn {
+        animation: glit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .light.up > .tray > * {
+        animation: lrow 0.4s cubic-bezier(0.3, 0.8, 0.3, 1) backwards;
+      }
+      .light.up > .tray > :nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      @keyframes lrow {
+        from {
+          opacity: 0;
+          translate: 0 -8px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .light > .lbar > .fill,
+        .light > .lbar .thumb,
+        .light > .lbar > .btn,
+        .light > .tray > * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      /* the switch lights up with a small spring, its glow a moment after it */
+      .gframe .gbar .btn.gbtn {
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.5s ease,
+          color 0.25s ease;
+      }
+      .up > .gbar > .btn.gbtn {
+        animation: glit 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes glit {
+        from {
+          scale: 0.86;
+          filter: brightness(1.25);
+        }
+      }
+      /* what is in a drawer comes in one after another as it opens */
+      .gin > :not(.lscenes),
+      .gin .lscene {
+        transition:
+          opacity 0.3s ease,
+          translate 0.4s cubic-bezier(0.3, 0.8, 0.3, 1);
+      }
+      .gitem:not(.open) .gin > :not(.lscenes),
+      .gitem:not(.open) .gin .lscene {
+        opacity: 0;
+        translate: 0 -8px;
+        transition-duration: 0.15s;
+      }
+      .open .gin > :nth-child(2) {
+        transition-delay: 0.05s;
+      }
+      .open .gin .lscene {
+        transition-delay: calc(0.08s + var(--n, 0) * 0.045s);
+      }
+      /* the switch and the details: round, in the bar's ends, their edge along its edge */
+      .gbtn {
+        flex: none;
+        width: var(--btn);
+        height: var(--btn);
+        border-radius: 50%;
+        transition: transform 0.15s ease;
+      }
+      .gbtn:active {
+        transform: scale(0.93);
+      }
+      /* only a breath of lighter glass on the bar's glass: a dark disc would be a second button on it */
+      .gframe .btn.gbtn:not(.mat):not(.liq):not(.own),
+      .gframe .tune.gbtn.plain {
+        background: rgba(255, 255, 255, 0.28);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.45);
+      }
+      :host([dark]) .gframe .btn.gbtn:not(.mat):not(.liq):not(.own),
+      :host([dark]) .gframe .tune.gbtn.plain {
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+      }
+      /* on: a lit lamp in the light's colour, its glow in the glass round it */
+      .gframe .gbar .btn.gbtn.lit {
+        color: var(--on);
+      }
+      .gframe .gbar .btn.gbtn.lit:not(.mat):not(.liq):not(.own) {
+        background:
+          radial-gradient(120% 90% at 30% 15%, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 55%),
+          color-mix(in srgb, var(--c) 68%, transparent);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+      .gframe .gbar .btn.gbtn.glows {
+        box-shadow:
+          0 0 10px 1px color-mix(in srgb, var(--c) 55%, transparent),
+          0 0 22px 5px color-mix(in srgb, var(--c) 25%, transparent),
+          inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+      }
+      .btn.gbtn {
+        color: var(--g-text);
+      }
+      .btn.gbtn svg.pw {
+        width: calc(var(--btn) * 0.55);
+        height: calc(var(--btn) * 0.55);
+        stroke-width: 2;
+        translate: none;
+      }
+      .gitem:not(.on) .btn.gbtn > * {
+        opacity: 0.6;
+      }
+      .btn.gbtn ha-icon,
+      .tune.gbtn ha-icon {
+        --mdc-icon-size: calc(var(--btn) * 0.5);
+      }
+      .tune.gbtn ha-icon {
+        display: flex;
+        transition: rotate 0.3s ease;
+      }
+      .open .tune.gbtn ha-icon {
+        rotate: 180deg;
+      }
+      .gtext {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .gcap {
+        display: none;
+      }
+      .gtext:last-child {
+        padding-right: 14px;
+      }
+      .gtext .lstate {
+        flex: none;
+        font-size: 14px;
+        font-weight: 600;
+        color: inherit;
+      }
+      .gdraw {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.32s cubic-bezier(0.3, 0.8, 0.3, 1);
+      }
+      .open > .gdraw {
+        grid-template-rows: 1fr;
+      }
+      /* scenes: round pictures as big as the bar's buttons, the name under each */
+      .lscenes {
+        --pic: min(var(--glass-scene-size, var(--g-round)), 48px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 4px;
+      }
+      .lscene {
+        flex: 1 1 52px;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--g-text-2);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .lspic {
+        position: relative;
+        flex: none;
+        width: var(--pic);
+        height: var(--pic);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--g-text);
+        transition: transform 0.15s ease;
+      }
+      .lspic:not(.mat) {
+        background: color-mix(in srgb, var(--g-text) 8%, transparent);
+      }
+      .lspic ha-icon {
+        --mdc-icon-size: calc(var(--pic) * 0.5);
+        display: flex;
+      }
+      .lscene:active .lspic {
+        transform: scale(0.93);
+      }
+      .lscene span {
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* the one the light shows */
+      .lscene.cur {
+        color: var(--g-text);
+        font-weight: 600;
+      }
+      .lscene.cur .lspic {
+        outline: 2px solid color-mix(in srgb, var(--g-text) 75%, transparent);
+        outline-offset: 2px;
+      }
+      .lscene:focus-visible {
+        outline: none;
+      }
+      .lscene:focus-visible .lspic {
+        outline: 2px solid var(--g-text);
+        outline-offset: 2px;
+      }
+      .gfix {
+        padding: 8px 0 2px;
+      }
+      .gframe .tchips {
+        padding: 0;
+      }
+      .gclip {
+        min-height: 0;
+        overflow: hidden;
+      }
+      .gin {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 6px 10px 10px;
+      }
+      .grow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .scale {
+        --gh: 34px;
+        flex: 1;
+        min-width: 0;
+      }
+      .gtick {
+        position: absolute;
+        left: calc(var(--gh) / 2 + var(--p) * (100% - var(--gh)));
+        top: 32%;
+        bottom: 32%;
+        width: 2px;
+        margin-left: -1px;
+        border-radius: 1px;
+        pointer-events: none;
+        background: rgba(28, 28, 30, 0.42);
+      }
+      :host([dark]) .gtick {
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .scale:not(.on) :is(.gtick, .glens) {
+        opacity: 0.35;
+      }
+      /* the ring's lens */
+      .glens {
+        position: absolute;
+        top: 50%;
+        width: 29px;
+        height: 29px;
+        margin: -14.5px 0 0 -14.5px;
+        border-radius: 9999px;
+        isolation: isolate;
+        overflow: hidden;
+        pointer-events: none;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        --glass-liquid-dark: 0;
+        --glass-liquid-blur: 0;
+        --glass-liquid-tint: 0;
+        --glass-liquid-contrast: 0;
+        --glass-liquid-lens: 1.08;
+        --glass-liquid-edge-intensity: 0.004;
+        --glass-liquid-edge-distance: 0.25;
+        --glass-liquid-rim-intensity: 0.002;
+        --glass-liquid-dispersion: 0.12;
+        --glass-liquid-specular: 0.35;
+        --glass-liquid-rim-light: 0;
+        --glass-panel-tint-a: 0;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      }
+      .glens.grab {
+        transform: scale(1.14);
+      }
+      .glens::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1.25px rgba(255, 255, 255, 0.85);
+      }
+      .glens > i {
+        position: absolute;
+        top: 16%;
+        bottom: 16%;
+        left: calc(50% - 1.25px);
+        width: 2.5px;
+        border-radius: 50%;
+        color: rgba(28, 28, 30, 0.85);
+        background: radial-gradient(50% 50% at 50% 50%, currentColor, color-mix(in srgb, currentColor 60%, transparent) 45%, transparent);
+      }
+      .gmodes {
+        padding: 0;
+        gap: 2px;
+      }
+      .gmodes .mode {
+        width: 34px;
+        height: 34px;
+      }
+      /* a narrow tile: the state under the name, the modes under the scale */
+      @container lighttile (max-width: 250px) {
+        .gbar.bright {
+          gap: 6px;
+        }
+        .gtext {
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          gap: 0;
+        }
+        .gtext .lname {
+          max-width: 100%;
+          font-size: 13px;
+        }
+        .gtext .lstate {
+          white-space: nowrap;
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--g-text-2);
+        }
+        .grow {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .scale {
+          flex: 1 0 100%;
+        }
+      }
+      /* the narrowest: the bar has room for its two buttons only – name and state stand above it */
+      @container lighttile (max-width: 156px) {
+        .gcap {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+          box-sizing: border-box;
+          height: 20px;
+          padding: 0 6px 4px 8px;
+          font-size: 12px;
+          line-height: 16px;
+          font-weight: 600;
+          color: var(--g-text);
+        }
+        .gcap .lname {
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: 12px;
+        }
+        .gcap .lstate {
+          flex: none;
+          white-space: nowrap;
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--g-text-2);
+        }
+        .gcap ~ .gbar > .gtext > * {
+          display: none;
+        }
+        .gcap ~ .gbar.bright {
+          justify-content: space-between;
+        }
+        .gitem:has(> .gcap) > .gtray {
+          top: 20px;
+        }
+        .gin {
+          padding: 8px 4px;
+        }
+        .gframe .tchips {
+          justify-content: space-between;
+          gap: 4px;
+        }
+        .gframe .tchip {
+          flex: 0 0 28px;
+          height: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gdraw,
+        .gtray,
+        .glens,
+        .gfill,
+        .gbtn,
+        .gin > *,
+        .gin .lscene,
+        .tune.gbtn ha-icon {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      /* in a sidebar (its ring): the sidebar is the surface, nothing of its own round the controls */
+      :host([bare]) {
+        height: 450px;
+      }
+      :host([bare]) .frame.surface {
+        padding: 0 4px !important;
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        overflow: visible;
+      }
+      :host([bare]) .rtint,
+      :host([bare]) .frame::before,
+      :host([bare]) .frame::after {
+        display: none;
+      }
+
       /* layout: ring */
       /* the bar as far from the card's edges as the appliance tile's: 16 px, 12 on a phone or a narrow tile */
       .frame:has(> .rlight) {
@@ -2869,6 +4050,21 @@ class GlassLight extends GlassElement<LightConfig> {
         clip-path: inset(0 calc(100% - var(--pct) * 1%) 0 0);
       }
       /* the glass bar of the appliance tile: no colour of its own, filled with a lighter glass */
+      /* its sun and value twice: on the fill, and past its end */
+      .rink {
+        position: absolute;
+        inset: 0;
+        padding: inherit;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+        clip-path: inset(0 0 0 calc(var(--pct) * 1%));
+        transition: clip-path 0.25s ease;
+      }
+      .rink.over {
+        clip-path: inset(0 calc(100% - var(--pct) * 1%) 0 0);
+      }
       .rbar.white {
         --fill-a: 46 !important;
       }

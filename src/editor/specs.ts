@@ -4621,7 +4621,23 @@ export const screensaverSpec: EditorSpec = {
 export const lightSpec: EditorSpec = {
   sidebarSections: ["lights", "scenes"],
   parts: LIGHT_PARTS,
-  defaults: { active_color: "yellow", show_name: true, show_light_name: true, show_state: true, layout: "bars", fill_style: "fade", fill_strength: 34, fill_source: "light", accent: "accent", icon_light: true, show_choices: true, modes_at: "header" },
+  defaults: (c) => ({
+    active_color: "yellow",
+    show_name: true,
+    show_light_name: true,
+    show_state: true,
+    layout: "bars",
+    fill_style: "fade",
+    fill_strength: 34,
+    fill_source: "light",
+    accent: "accent",
+    icon_light: true,
+    show_choices: true,
+    modes_at: "header",
+    ...(c.layout === "glass" ? { details: "sidebar", ticks: true, snap: true, modes_at: "center", switch_light: "active", switch_glow: true, fill_tone: "warm" } : {}),
+    ...(c.layout === "ring" ? { fill_tone: "glass" } : {}),
+    ...(c.drawers === "panel" ? { panel_view: "all" } : {}),
+  }),
   form: (c) => [
     {
       custom: "section",
@@ -4635,6 +4651,7 @@ export const lightSpec: EditorSpec = {
             ...select("layout", [
               ["bars", "Bars – brightness slider"],
               ["buttons", "Round buttons (switches)"],
+              ["glass", "Glass bars"],
               ["ring", "Glass ring"],
             ]),
             label: "Layout",
@@ -4667,6 +4684,21 @@ export const lightSpec: EditorSpec = {
               },
               { name: "show_choices", label: "Quick choices under the ring", helper: "The round colours and whites to pick from", selector: { boolean: {} } },
             ]
+          : c.layout === "glass"
+          ? [
+              {
+                ...select("details", [
+                  ["sidebar", "The light on a glass ring, from the right"],
+                  ["drawer", "A drawer under the bar"],
+                ]),
+                label: "Colours and scenes",
+                helper: "The round button at a bar's end opens them. One drawer at a time; a single light's is always open",
+              },
+              grid(
+                { name: "ticks", label: "Marks on the colours", helper: "Where the quick choices are", selector: { boolean: {} } },
+                { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } },
+              ),
+            ]
           : c.layout === "buttons"
           ? []
           : [
@@ -4679,6 +4711,17 @@ export const lightSpec: EditorSpec = {
                 ]),
                 label: "Drawers under the lights",
               },
+              ...(c.drawers === "panel"
+                ? [
+                    {
+                      ...select("panel_view", [
+                        ["all", "All its settings, one under another"],
+                        ["ring", "The light on a glass ring"],
+                      ]),
+                      label: "The sidebar shows",
+                    },
+                  ]
+                : []),
             ]),
       ],
     },
@@ -4729,7 +4772,18 @@ export const lightSpec: EditorSpec = {
       key: "look",
       title: "Look",
       schema: [
-        ...part("Bar", grid({ ...select("pill_glass", [["", c.layout === "ring" ? "Default (liquid glass)" : "Default (flat)"], ...MATERIALS]), label: "Bar (pill) material" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour" })),
+        ...part("Bar", grid({ ...select("pill_glass", [["", c.layout === "ring" || c.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...MATERIALS]), label: "Bar (pill) material" }, { ...COLOR_FIELD("pill_color"), label: "Bar colour" })),
+        ...(c.layout === "glass"
+          ? part(
+              "Colours",
+              grid({ ...select("ring_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Colours' material" }, { ...COLOR_FIELD("ring_color"), label: "Colours' glass tint" }),
+              grid(
+                ...(c.ticks !== false ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: true, auto: true } } }] : []),
+                { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: true, auto: true } } },
+              ),
+              grid({ ...select("knob_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Knob material" }, { ...COLOR_FIELD("knob_color"), label: "Knob colour" }),
+            )
+          : []),
         ...(c.layout === "ring"
           ? part(
               "Ring",
@@ -4757,13 +4811,26 @@ export const lightSpec: EditorSpec = {
             { ...select("icon_glass", [["", "Default (frosted)"], ...MATERIALS]), label: "Icon material when off" },
             { ...select("icon_on_glass", [["", "Default (lit)"], ...MATERIALS]), label: "Icon material when on" },
           ),
+          ...(c.layout === "glass" ? [
+                grid(
+                  {
+                    ...select("switch_light", [
+                      ["active", "Warm (colour when on)"],
+                      ["light", "The light's own colour"],
+                      ["none", "None"],
+                    ]),
+                    label: "Lit switch",
+                  },
+                  { name: "switch_glow", label: "Glow", selector: { boolean: {} } },
+                ),
+              ] : []),
           ...(c.layout === "ring" && c.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []),
         ),
-        ...(c.drawers === "panel"
+        ...(c.drawers === "panel" || c.layout === "glass"
           ? part(
               "Settings button",
               grid(
-                { ...select("settings_glass", [["", "Default (frosted)"], ...MATERIALS]), label: "Settings button material", helper: "The round button at a bar's end" },
+                { ...select("settings_glass", [["", c.layout === "glass" ? "Default (flat)" : "Default (frosted)"], ...MATERIALS]), label: "Settings button material", helper: "The round button at a bar's end" },
                 { ...COLOR_FIELD("settings_color"), label: "Settings button colour" },
               ),
             )
@@ -4783,13 +4850,22 @@ export const lightSpec: EditorSpec = {
             { name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } },
           ),
           grid(
-            {
-              ...select("fill_source", [
-                ["light", "The light's own colour"],
-                ["accent", "Colour when on"],
-              ]),
-              label: "Fill colour from",
-            },
+            c.layout === "glass" || c.layout === "ring"
+              ? {
+                  ...select("fill_tone", [
+                    ["warm", "Warm light"],
+                    ["accent", "Accent colour"],
+                    ["glass", "Lighter glass, no colour"],
+                  ]),
+                  label: "Fill colour from",
+                }
+              : {
+                  ...select("fill_source", [
+                    ["light", "The light's own colour"],
+                    ["accent", "Colour when on"],
+                  ]),
+                  label: "Fill colour from",
+                },
             { ...COLOR_FIELD("fill_color"), label: "Fill colour" },
           ),
         ),
