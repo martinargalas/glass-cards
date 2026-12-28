@@ -1917,6 +1917,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
       // too narrow for the cover, the player and an upright volume side by side
       const s = this.clientWidth > 0 && this.clientWidth <= 320;
       if (n !== this._narrow || s !== this._stacks) ((this._narrow = n), (this._stacks = s), this.requestUpdate());
+      this._fitRest();
     });
     this._ro.observe(this);
     window.addEventListener("resize", this._onFill);
@@ -3842,6 +3843,22 @@ class GlassMedia extends GlassElement<MediaConfig> {
     </div>`;
   }
 
+  /** At rest in a low card: the icon, the name and play one under another don't fit – side by side
+   *  then, and without the bars that join other music where even that is too much. Measured (classes
+   *  of a static attribute, Lit leaves them be): how tall it is depends on what is in it. */
+  private _fitRest() {
+    const t = this.renderRoot.querySelector<HTMLElement>(".rest-top");
+    if (!t?.clientHeight) return;
+    const over = () => {
+      const k = ([...t.children] as HTMLElement[]).filter((e) => e.offsetHeight);
+      return Math.max(...k.map((e) => e.offsetTop + e.offsetHeight)) - Math.min(...k.map((e) => e.offsetTop)) > t.clientHeight + 12; // into the frame's own gaps: unseen
+    };
+    t.classList.remove("low", "bare");
+    if (!over()) return;
+    t.classList.add("low");
+    if (over()) t.classList.add("bare");
+  }
+
   /** The card's height while it plays: at rest it keeps it, so the dashboard doesn't jump. */
   private _fullH = 0;
 
@@ -3861,6 +3878,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         this._fullH = f.offsetHeight;
       }
     }
+    this._fitRest();
     if (this._libOn && this._hass) void this._loadLib(this._libId());
     // the shown speaker's twin in Music Assistant, known before a button needs it
     if (this._config?.library_from && this._hass && !this._twins.has(this._main())) void this._twin(this._main());
@@ -5563,6 +5581,7 @@ class GlassMedia extends GlassElement<MediaConfig> {
         display: flex;
       }
       .rest-top .txt {
+        flex: none;
         align-items: center;
         max-width: 100%;
       }
@@ -5573,6 +5592,40 @@ class GlassMedia extends GlassElement<MediaConfig> {
       .rest-ctrls {
         justify-content: center;
         max-width: none;
+      }
+      /* a low card: side by side (see _fitRest) */
+      .rest-top.low {
+        flex-flow: row wrap;
+        align-content: center;
+        gap: 8px 14px;
+        text-align: left;
+      }
+      .rest-top.low .rest-icon {
+        width: 48px;
+      }
+      .rest-top.low .rest-icon ha-icon {
+        --mdc-icon-size: 26px;
+      }
+      .rest-top.low .txt {
+        flex: 1 1 0;
+        min-width: 0;
+        align-items: flex-start;
+      }
+      .rest-top.low .rest-ctrls {
+        flex: none;
+        width: auto;
+      }
+      .rest-top.low .joins {
+        order: 1;
+      }
+      .rest-top.bare .joins {
+        display: none;
+      }
+      /* narrow too: the name rather than the icon */
+      @container mediatile (max-width: 240px) {
+        .rest-top.low .rest-icon {
+          display: none;
+        }
       }
       /* music elsewhere: join it */
       .sheet-join .joins {
