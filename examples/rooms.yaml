@@ -16,7 +16,7 @@ views:
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
-        accent: teal
+        palette: lagoon
         overlay_source:
           dashboard: glass-demo-rooms-popups
           view: tablet
@@ -207,7 +207,7 @@ views:
                     name: Speaker
                     size: large
                     image: glass:demo/device-sonos-era-100-white.webp
-                    color: "#7c8cf0"
+                    color: accent-3
                     visibility:
                       - condition: select
                         group: room
@@ -247,7 +247,7 @@ views:
                     name: Air purifier
                     size: large
                     image: glass:demo/device-dyson-big-quiet.webp
-                    color: "#5fb3a6"
+                    color: accent-2
                     value: sensor.air_purifier_airflow
                     visibility:
                       - condition: select
@@ -485,7 +485,7 @@ views:
                     name: Tablet
                     size: large
                     image: glass:demo/device-nest-hub-max-store.webp
-                    color: "#7c8cf0"
+                    color: accent-3
                     button: play_pause
                     visibility:
                       - condition: select
@@ -505,7 +505,7 @@ views:
                     name: Air purifier
                     size: large
                     image: glass:demo/device-purifier.webp
-                    color: "#5fb3a6"
+                    color: accent-2
                     value: sensor.bedroom_purifier_airflow
                     visibility:
                       - condition: select
@@ -855,7 +855,7 @@ views:
                     name: Vacuum
                     size: large
                     show_state: true
-                    color: "#7c8cf0"
+                    color: accent-3
                     icon: mdi:robot-vacuum
                     tap_opens: panel
                     panel:
@@ -911,7 +911,7 @@ views:
                       span: 2
                     size: large
                     show_state: true
-                    color: "#5fb3a6"
+                    color: accent-2
                     image: glass:demo/device-la-marzocco-linea-mini.webp
                     effect: steam
                     view: tile
@@ -1042,7 +1042,7 @@ views:
                     entity: binary_sensor.fridge_door
                     name: Fridge
                     icon: mdi:fridge-outline
-                    color: "#5fb3a6"
+                    color: accent-2
                     stats:
                       - entity: sensor.fridge_temperature
                         name: ""
@@ -1122,7 +1122,7 @@ views:
                     name: Oven
                     size: large
                     show_state: true
-                    color: "#7c8cf0"
+                    color: accent-3
                     progress: sensor.oven_progress
                     remaining: sensor.oven_remaining
                     program: Hot air 180°
@@ -1145,7 +1145,7 @@ views:
                     name: Dishwasher
                     size: large
                     show_state: true
-                    color: "#5fb3a6"
+                    color: accent-2
                     visibility:
                       - condition: select
                         group: room
@@ -1277,7 +1277,7 @@ views:
                             size: large
                             status: sensor.mac_mini_health
                             icon: mdi:apple
-                            color: "#7c8cf0"
+                            color: accent-3
                             view_layout: {}
                             tile_color: always
                             image: glass:demo/device-mac-mini.webp
@@ -1331,7 +1331,7 @@ views:
                             size: large
                             status: switch.gaming_pc
                             icon: mdi:desktop-tower
-                            color: "#5fb3a6"
+                            color: accent-2
                             view_layout: {}
                             image: glass:demo/device-lian-li-q58-white.webp
                             status_icon: mdi:desktop-tower
@@ -1543,7 +1543,7 @@ views:
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
-        accent: teal
+        palette: lagoon
         overlay_source:
           dashboard: glass-demo-rooms-popups
           view: tablet
@@ -1633,7 +1633,7 @@ views:
         wallpaper: glass:room-brown-day
         dark:
           wallpaper: glass:room-brown-night
-        accent: teal
+        palette: lagoon
         overlay_source:
           dashboard: glass-demo-rooms-popups
           view: tablet

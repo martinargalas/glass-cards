@@ -11318,7 +11318,7 @@ function Xy(n) {
 let el, R_;
 const N_ = () => document.querySelector("home-assistant");
 function Vs() {
-  return R_ ??= import("./glass-editor.js?v=801de786e4").then(
+  return R_ ??= import("./glass-editor.js?v=41bfc285b4").then(
     (n) => {
       if (n.loadEditor !== Vs) throw sg();
       return el = n;
@@ -59979,7 +59979,7 @@ ut("glass-screensaver", eu, {
   name: "Glass – screensaver",
   description: "A flip clock, a clock in liquid glass or what plays – across a whole wall tablet, or as a card."
 });
-const l$ = { classic: "16h6iry", rooms: "6is4l5" }, Nf = {
+const l$ = { classic: "16h6iry", rooms: "1bfuw6w" }, Nf = {
   classic: { url: "glass-demo", latest: "glass-demo-latest" },
   rooms: { url: "glass-demo-rooms", latest: "glass-demo-rooms-latest" }
 }, c$ = (n) => `${n}-popups`;

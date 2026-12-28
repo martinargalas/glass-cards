@@ -55,7 +55,7 @@ views:
                             name: Heat pump
                             size: large
                             show_state: true
-                            color: "#7c8cf0"
+                            color: accent-3
                             view: tile
                             button: sidebar
                             image: glass:demo/device-viessmann-vitocal-200-s.webp
@@ -74,7 +74,7 @@ views:
                             name: Air conditioner
                             size: large
                             show_state: true
-                            color: "#5fb3a6"
+                            color: accent-2
                             view: tile
                             button: sidebar
                             view_layout:
@@ -326,7 +326,7 @@ views:
                             name: Bedroom purifier
                             size: large
                             image: glass:demo/device-purifier.webp
-                            color: "#7c8cf0"
+                            color: accent-3
                             value: sensor.bedroom_pm2_5
                             show_state: true
                             view: tile
@@ -364,7 +364,7 @@ views:
                             name: Living room purifier
                             size: large
                             image: glass:demo/device-dyson-big-quiet.webp
-                            color: "#5fb3a6"
+                            color: accent-2
                             value: sensor.living_room_pm2_5
                             show_state: true
                             view: tile
