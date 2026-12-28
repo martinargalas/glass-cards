@@ -56,6 +56,9 @@ export function hueAt(f: number): Rgb {
   return mix(HUES[i], HUES[i + 1], (x - HUE_AT[i]) / (HUE_AT[i + 1] - HUE_AT[i]));
 }
 
+/** The colour the ring shows at a place. `level`: how strongly it shines. */
+export const ringAt = (light: RingLight, turn: number, ground: Rgb, level = 1): Rgb => mix(ground, light.color(((turn % 1) + 1) % 1), light.strength(((turn % 1) + 1) % 1) * level);
+
 /** Paints what lies under the ring's glass. `ground`: the card's colour. */
 export function paintRing(c: HTMLCanvasElement, side: number, light: RingLight, ground: Rgb, night: boolean) {
   const k = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -102,9 +105,10 @@ export function paintRing(c: HTMLCanvasElement, side: number, light: RingLight, 
 
 /**
  * The same with the marks on it, for the lens: its glass covers those lying over the ring, so it bends its
- * own. Not under the ring's glass – blurred there, each would get a smudge. `marks`: their angles (turns).
+ * own. Not under the ring's glass – blurred there, each would get a smudge. `marks`: their angles (turns);
+ * `ink`: their colour, or each one's.
  */
-export function paintMarks(c: HTMLCanvasElement, from: HTMLCanvasElement, side: number, marks: number[], ink: string) {
+export function paintMarks(c: HTMLCanvasElement, from: HTMLCanvasElement, side: number, marks: number[], ink: string | string[]) {
   // sharper than the colours: the lens shows it unblurred
   const n = Math.round(side * RING_UNDER * Math.min(window.devicePixelRatio || 1, 2));
   if (c.width !== n) c.width = n;
@@ -115,8 +119,8 @@ export function paintMarks(c: HTMLCanvasElement, from: HTMLCanvasElement, side: 
   g.drawImage(from, 0, 0, n, n);
   const px = n / (side * RING_UNDER);
   const long = RING_MARK * side * px;
-  g.fillStyle = ink;
-  for (const a of marks) {
+  for (const [i, a] of marks.entries()) {
+    g.fillStyle = typeof ink === "string" ? ink : ink[i];
     g.setTransform(1, 0, 0, 1, n / 2, n / 2);
     g.rotate(a * Math.PI * 2);
     g.fillRect(RING_MID * side * px - long / 2, -px, long, 2 * px);

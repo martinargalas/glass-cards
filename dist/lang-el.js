@@ -3953,10 +3953,17 @@ const e = {
   "In the header, on the right": "Στην κεφαλίδα, δεξιά",
   "In the brightness bar": "Στη γραμμή φωτεινότητας",
   "In the middle, under the switch": "Στη μέση, κάτω από τον διακόπτη",
+  "Lights' names over the ring": "Ονόματα φώτων πάνω από τον δακτύλιο",
+  "Value while turning": "Τιμή κατά την περιστροφή",
+  "Ring glass tint": "Απόχρωση γυαλιού δακτυλίου",
+  "Ring colour without colours": "Χρώμα δακτυλίου χωρίς χρώματα",
+  "A switch, or a light that can't change its colour, when on": "Αναμμένος διακόπτης ή φως που δεν αλλάζει χρώμα",
+  "Marks' colour": "Χρώμα σημαδιών",
+  "Line in the lens": "Γραμμή στον φακό",
   "Magnetic snapping": "Μαγνητικό κούμπωμα",
   "The quick choices pull the lens in as you drag it near": "Οι γρήγορες επιλογές τραβούν τον φακό σαν μαγνήτης καθώς τον σέρνετε",
   "Lit by the lens": "Φωτισμός από τον φακό",
-  "The switch icon takes on a little of the colour the lens is at": "Το εικονίδιο του διακόπτη παίρνει λίγο από το χρώμα όπου βρίσκεται ο φακός",
+  "The icons in the ring take on a little of the colour the lens is at": "Τα εικονίδια στον δακτύλιο παίρνουν λίγο από το χρώμα όπου βρίσκεται ο φακός",
   "The colours and whites offered under the light. Empty: the card's own.": "Τα χρώματα και τα λευκά που προσφέρονται κάτω από το φως. Κενό: τα προεπιλεγμένα της κάρτας.",
   "White temperatures": "Θερμοκρασίες λευκού"
 };

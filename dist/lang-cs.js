@@ -3953,10 +3953,17 @@ const e = {
   "In the header, on the right": "V hlavičce vpravo",
   "In the brightness bar": "V liště jasu",
   "In the middle, under the switch": "Uprostřed pod vypínačem",
+  "Lights' names over the ring": "Názvy světel nad prstencem",
+  "Value while turning": "Hodnota při otáčení",
+  "Ring glass tint": "Tón skla prstence",
+  "Ring colour without colours": "Barva prstence bez barev",
+  "A switch, or a light that can't change its colour, when on": "Zapnutý vypínač nebo světlo, které neumí měnit barvu",
+  "Marks' colour": "Barva značek",
+  "Line in the lens": "Čárka v lupě",
   "Magnetic snapping": "Magnetické přichytávání",
   "The quick choices pull the lens in as you drag it near": "Rychlé volby lupu při tažení přitahují jako magnet",
   "Lit by the lens": "Osvětlit lupou",
-  "The switch icon takes on a little of the colour the lens is at": "Ikona vypínače se lehce zabarví podle místa, kde je lupa",
+  "The icons in the ring take on a little of the colour the lens is at": "Ikony v prstenci se lehce zabarví podle místa, kde je lupa",
   "The colours and whites offered under the light. Empty: the card's own.": "Barvy a odstíny bílé nabízené pod světlem. Prázdné: výchozí z karty.",
   "White temperatures": "Teploty bílé"
 };

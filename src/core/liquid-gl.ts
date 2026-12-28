@@ -620,6 +620,24 @@ function loadImage(url: string) {
   return entry;
 }
 
+/** The wallpaper's colour behind an element, on average; undefined while it loads or without a wallpaper. */
+export function wallpaperUnder(el: Element): [number, number, number] | undefined {
+  const bd = backdropFor(el);
+  if (!bd?.url || !bd.rect.w || !bd.rect.h) return undefined;
+  const { img } = loadImage(bd.url);
+  if (!img.complete || !img.naturalWidth) return undefined;
+  const d = thumbOf(img, bd.filter);
+  const r = el.getBoundingClientRect();
+  const cell = (v: number, from: number, size: number) => Math.min(47, Math.max(0, Math.floor(((v - from) / size) * 48)));
+  const x1 = cell(r.right, bd.rect.x, bd.rect.w);
+  const y1 = cell(r.bottom, bd.rect.y, bd.rect.h);
+  const sum = [0, 0, 0];
+  let n = 0;
+  for (let y = cell(r.top, bd.rect.y, bd.rect.h); y <= y1; y++)
+    for (let x = cell(r.left, bd.rect.x, bd.rect.w); x <= x1; x++, n++) for (let i = 0; i < 3; i++) sum[i] += d[(y * 48 + x) * 4 + i];
+  return n ? (sum.map((v) => Math.round(v / n)) as [number, number, number]) : undefined;
+}
+
 /**
  * Light glass: the wallpaper (as `el` sees it) blurred once into a small picture, and where
  * that picture lies in viewport px – the element shows it under its frosted fill instead of

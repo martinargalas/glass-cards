@@ -1,4 +1,5 @@
 import { cssColor } from "./colors";
+import { wallpaperUnder } from "./liquid-gl";
 import type { FontSpec, IconSpec } from "./typography";
 
 /**
@@ -84,8 +85,11 @@ const parseRgba = (v: string): [number, number, number, number] | undefined => {
 const up = (n: Element): Element | null => n.parentElement ?? (((n.getRootNode() as ShadowRoot).host as Element | undefined) ?? null);
 
 /** What an element is drawn on, as a colour: its own and its ancestors' backgrounds blended, glass by its light / dark and tint. */
-export function backdropOf(el: Element, depth = 0): RGB {
+export function backdropOf(el: Element, depth = 0, from = el): RGB {
   if (depth > 40) return [240, 240, 242];
+  // out of the cards with nothing solid under it: the wallpaper (it lies beside the view, not above it)
+  const wall = el.localName.startsWith("hui-") || el.classList.contains("pv-frame") ? wallpaperUnder(from) : undefined;
+  if (wall) return wall;
   const cs = getComputedStyle(el);
   // WebGL / liquid glass: its tint over its light or dark glass
   if (el.classList.contains("lg-on") || el.classList.contains("liq") || /\bmat-(dark-)?liquid/.test(el.className)) {
@@ -100,18 +104,20 @@ export function backdropOf(el: Element, depth = 0): RGB {
   const c = own && own[3] > 0.05 ? own : img;
   const parent = up(el);
   if (c && c[3] >= 0.97) return [c[0], c[1], c[2]];
-  const under: RGB = parent ? backdropOf(parent, depth + 1) : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-dark-now") || "0") > 0.5 ? [20, 20, 24] : [236, 236, 240];
+  const under: RGB = parent ? backdropOf(parent, depth + 1, from) : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-dark-now") || "0") > 0.5 ? [20, 20, 24] : [236, 236, 240];
   return c ? (under.map((u, i) => u * (1 - c[3]) + c[i] * c[3]) as RGB) : under;
 }
 
+const lum = (rgb: RGB) => {
+  const [r, g, b] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+/** Dark text on this? For a lone number or glyph on a picture: dark sooner than contrastText, yet on a middling tone white reads better. */
+export const darkReads = (rgb: RGB) => lum(rgb) > 0.25;
+
 /** Black or white text, whichever reads on what the element is drawn on. */
 export function contrastText(rgb: RGB): string {
-  const [r, g, b] = rgb.map((v) => {
-    const x = v / 255;
-    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-  });
-  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return L > 0.36 ? "rgba(0, 0, 0, 0.88)" : "#fff";
+  return lum(rgb) > 0.36 ? "rgba(0, 0, 0, 0.88)" : "#fff";
 }
 
 /** auto parts: each element's colour set by its own backdrop (and taken off when no longer auto). */

@@ -3953,10 +3953,17 @@ const e = {
   "In the header, on the right": "In der Kopfzeile rechts",
   "In the brightness bar": "In der Helligkeitsleiste",
   "In the middle, under the switch": "In der Mitte unter dem Schalter",
+  "Lights' names over the ring": "Namen der Lichter über dem Ring",
+  "Value while turning": "Wert beim Drehen",
+  "Ring glass tint": "Tönung des Ringglases",
+  "Ring colour without colours": "Ringfarbe ohne Farben",
+  "A switch, or a light that can't change its colour, when on": "Ein eingeschalteter Schalter oder ein Licht ohne Farbwechsel",
+  "Marks' colour": "Farbe der Markierungen",
+  "Line in the lens": "Strich in der Lupe",
   "Magnetic snapping": "Magnetisches Einrasten",
   "The quick choices pull the lens in as you drag it near": "Die Schnellwahlen ziehen die Lupe beim Ziehen magnetisch an",
   "Lit by the lens": "Von der Lupe beleuchtet",
-  "The switch icon takes on a little of the colour the lens is at": "Das Schaltersymbol nimmt etwas von der Farbe an, auf der die Lupe steht",
+  "The icons in the ring take on a little of the colour the lens is at": "Die Symbole im Ring nehmen etwas von der Farbe an, auf der die Lupe steht",
   "The colours and whites offered under the light. Empty: the card's own.": "Die Farben und Weißtöne unter dem Licht. Leer: die der Karte.",
   "White temperatures": "Weißtemperaturen"
 };

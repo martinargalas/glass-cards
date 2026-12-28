@@ -1,5 +1,5 @@
-import { t as Bi, u as Ni, i as Lo, N as Le, A, b, a as Kt, k as Wi, c as _t, n as Ii, d as qi, e as Ne, o as Ia, r as yt, s as rt, f as mo, p as Je, g as be, P as ce, h as qa, l as Ha, j as ja, L as Fa, m as Hi, q as jo, v as ji, w as F, x as ho, y as Fi, z as Ui, B as Gi, C as Ki, D as Do, E as Vi, F as Yi, G as Ji, H as Xi, I as Zi, J as Qi, K as es, M as ts, O as os, Q as as, R as is, S as ss, T as ns, U as rs, V as ls, W as cs, X as ds, Y as ps, Z as ms, _ as hs, $ as us, a0 as _s, a1 as gs, a2 as bs, a3 as ys, a4 as fs, a5 as ws, a6 as vs, a7 as ks, a8 as ft, a9 as Qe, aa as uo, ab as _o, ac as go, ad as xs, ae as $s, af as z, ag as Ss, ah as ne, ai as ze, aj as Dt, ak as As, al as Ua, am as Cs, an as Fo, ao as Uo, ap as Ee, aq as Os, ar as Eo, as as Ga, at as Go, au as ie, av as Ts, aw as Ko, ax as Ps, ay as Q, az as Ls, aA as Xt, aB as Zt, aC as Ds, aD as Es, aE as wt, aF as vt, aG as zs, aH as Rs, aI as Ms, aJ as Bs, aK as lt, aL as Vo, aM as Ns, aN as Ws, aO as Is, aP as qs, aQ as Hs, aR as Yo, aS as js, aT as Fs, aU as Jo, aV as Us, aW as Gs, aX as Xo, aY as Zo, aZ as Ks, a_ as Vs, a$ as Qo, b0 as Ys, b1 as Js, b2 as Xs } from "./glass-core.js?v=9fa4e44a15";
-import { b3 as zl } from "./glass-core.js?v=9fa4e44a15";
+import { t as Bi, u as Ni, i as Lo, N as Le, A, b, a as Kt, k as Wi, c as _t, n as Ii, d as qi, e as Ne, o as Ia, r as yt, s as rt, f as mo, p as Je, g as be, P as ce, h as qa, l as Ha, j as ja, L as Fa, m as Hi, q as jo, v as ji, w as F, x as ho, y as Fi, z as Ui, B as Gi, C as Ki, D as Do, E as Vi, F as Yi, G as Ji, H as Xi, I as Zi, J as Qi, K as es, M as ts, O as os, Q as as, R as is, S as ss, T as ns, U as rs, V as ls, W as cs, X as ds, Y as ps, Z as ms, _ as hs, $ as us, a0 as _s, a1 as gs, a2 as bs, a3 as ys, a4 as fs, a5 as ws, a6 as vs, a7 as ks, a8 as ft, a9 as Qe, aa as uo, ab as _o, ac as go, ad as xs, ae as $s, af as z, ag as Ss, ah as ne, ai as ze, aj as Dt, ak as As, al as Ua, am as Cs, an as Fo, ao as Uo, ap as Ee, aq as Os, ar as Eo, as as Ga, at as Go, au as ie, av as Ts, aw as Ko, ax as Ps, ay as Q, az as Ls, aA as Xt, aB as Zt, aC as Ds, aD as Es, aE as wt, aF as vt, aG as zs, aH as Rs, aI as Ms, aJ as Bs, aK as lt, aL as Vo, aM as Ns, aN as Ws, aO as Is, aP as qs, aQ as Hs, aR as Yo, aS as js, aT as Fs, aU as Jo, aV as Us, aW as Gs, aX as Xo, aY as Zo, aZ as Ks, a_ as Vs, a$ as Qo, b0 as Ys, b1 as Js, b2 as Xs } from "./glass-core.js?v=9bc44afad2";
+import { b3 as zl } from "./glass-core.js?v=9bc44afad2";
 const Ka = "glass-cards-editor-lang";
 let Et = (() => {
   try {
@@ -7830,7 +7830,7 @@ const pr = {
           { name: "show_light_name", label: "Light name", selector: { boolean: {} } },
           ...i.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]
         ),
-        { ...k("active_color"), label: "Colour when on", group: "Icon" }
+        ...i.layout === "ring" ? [] : [{ ...k("active_color"), label: "Colour when on", group: "Icon" }]
       ]
     },
     ...i.layout === "buttons" ? [] : [
@@ -7867,7 +7867,12 @@ const pr = {
         ...$("Bar", _({ ...f("pill_glass", [["", i.layout === "ring" ? "Default (liquid glass)" : "Default (flat)"], ...z]), label: "Bar (pill) material" }, { ...k("pill_color"), label: "Bar colour" })),
         ...i.layout === "ring" ? $(
           "Ring",
-          _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Ring material" }, { ...k("ring_color"), label: "Ring colour" }),
+          _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Ring material" }, { ...k("ring_color"), label: "Ring glass tint" }),
+          { ...k("active_color"), label: "Ring colour without colours", helper: "A switch, or a light that can't change its colour, when on" },
+          _(
+            ...i.ticks ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
+            { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: !0, auto: !0 } } }
+          ),
           _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" }),
           {
             ...f("accent", [
@@ -7885,7 +7890,7 @@ const pr = {
             { ...f("icon_glass", [["", "Default (frosted)"], ...z]), label: "Icon material when off" },
             { ...f("icon_on_glass", [["", "Default (lit)"], ...z]), label: "Icon material when on" }
           ),
-          ...i.layout === "ring" && i.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The switch icon takes on a little of the colour the lens is at", selector: { boolean: {} } }] : []
+          ...i.layout === "ring" && i.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []
         ),
         ...i.drawers === "panel" ? $(
           "Settings button",

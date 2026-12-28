@@ -4693,7 +4693,7 @@ export const lightSpec: EditorSpec = {
           { name: "show_light_name", label: "Light name", selector: { boolean: {} } },
           ...(c.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]),
         ),
-        { ...COLOR_FIELD("active_color"), label: "Colour when on", group: "Icon" },
+        ...(c.layout === "ring" ? [] : [{ ...COLOR_FIELD("active_color"), label: "Colour when on", group: "Icon" }]),
       ],
     },
     ...(c.layout === "buttons"
@@ -4733,7 +4733,12 @@ export const lightSpec: EditorSpec = {
         ...(c.layout === "ring"
           ? part(
               "Ring",
-              grid({ ...select("ring_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Ring material" }, { ...COLOR_FIELD("ring_color"), label: "Ring colour" }),
+              grid({ ...select("ring_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Ring material" }, { ...COLOR_FIELD("ring_color"), label: "Ring glass tint" }),
+              { ...COLOR_FIELD("active_color"), label: "Ring colour without colours", helper: "A switch, or a light that can't change its colour, when on" },
+              grid(
+                ...(c.ticks ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: true, auto: true } } }] : []),
+                { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: true, auto: true } } },
+              ),
               grid({ ...select("knob_glass", [["", "Default (liquid glass)"], ...MATERIALS]), label: "Knob material" }, { ...COLOR_FIELD("knob_color"), label: "Knob colour" }),
               {
                 ...select("accent", [
@@ -4752,7 +4757,7 @@ export const lightSpec: EditorSpec = {
             { ...select("icon_glass", [["", "Default (frosted)"], ...MATERIALS]), label: "Icon material when off" },
             { ...select("icon_on_glass", [["", "Default (lit)"], ...MATERIALS]), label: "Icon material when on" },
           ),
-          ...(c.layout === "ring" && c.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The switch icon takes on a little of the colour the lens is at", selector: { boolean: {} } }] : []),
+          ...(c.layout === "ring" && c.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []),
         ),
         ...(c.drawers === "panel"
           ? part(

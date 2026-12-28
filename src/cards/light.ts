@@ -1,7 +1,7 @@
 import type { PropertyValues } from "lit";
 import { tr } from "../i18n";
 import { css, html, nothing, unsafeCSS } from "lit";
-import { assetUrl, backdropFor } from "../core/liquid-gl";
+import { assetUrl, backdropFor, wallpaperUnder } from "../core/liquid-gl";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
@@ -14,8 +14,9 @@ import { canMove, inIntro, onEnter } from "../core/motion";
 import { LiquidController } from "../core/liquid";
 import { SHEEN, liqPart, materials, matTint, type Material } from "../core/materials";
 import { UnderCanvas, resolveColor, surfaceColor } from "../core/under-canvas";
+import { backdropOf, contrastText, darkReads } from "../core/parts";
 import { LIGHT_PARTS } from "../core/card-parts";
-import { RING_IN, RING_LENS, RING_MID, RING_OUT, RING_UNDER, hueAt, paintRing, whiteAt, type RingLight, RING_MARK, paintMarks } from "../core/glass-ring";
+import { RING_IN, RING_LENS, RING_MID, RING_OUT, RING_UNDER, hueAt, paintRing, whiteAt, type RingLight, RING_MARK, paintMarks, ringAt } from "../core/glass-ring";
 import "../core/light-panel";
 
 /**
@@ -71,11 +72,12 @@ import "../core/light-panel";
  *   accent: accent | light | none   layout: ring – the card's soft tint and the lit switch: in the accent (default), in the light's
  *                                   own colour, or neither
  *   ticks: true                     layout: ring – marks on the ring where the quick choices under it are
+ *   tick_color / lens_mark_color    layout: ring – the marks and the line in the lens; auto: dark or white, by the colour under each
  *   modes_at: header | bar | center layout: ring – where colour / temperature is switched: in the header (default), at the end of
  *                                   the brightness bar, or in the middle – the switch above, the two quarters under it
  *   show_choices: false             layout: ring – no quick colours / whites under it (the marks and magnets stay)
  *   snap: true                      layout: ring – the quick choices are magnets: the lens springs onto one as it is dragged near
- *   icon_light: false               layout: ring – the lens does not light the switch's glyph (default: it does, softly)
+ *   icon_light: false               layout: ring – the lens does not light the switch's glyph nor the modes' beside it (default: it does, softly)
  *   colors: [red, "#ffb35c", …]     the quick colours (default: six); { color, name } too
  *   whites: [2200, 2700, 4000]      the quick white temperatures in kelvin (default: 2700, 4000, 6500); { kelvin, name } too
  *   knob_glass / knob_color         layout: ring – the knob on it (default: liquid glass, WebGL)
@@ -139,6 +141,9 @@ interface LightConfig extends BaseCardConfig {
   ring_color?: string;
   knob_glass?: Material;
   knob_color?: string;
+  /** layout: ring – the marks on the ring and the line in the lens (`auto`: by the colour each is on) */
+  tick_color?: string;
+  lens_mark_color?: string;
   /** the quick choices not picked: temperatures, presets, the lights' names over the ring */
   chips_glass?: Material;
   chips_color?: string;
@@ -291,7 +296,7 @@ class GlassLight extends GlassElement<LightConfig> {
     const at = bar?.getBoundingClientRect();
     const box = frame.getBoundingClientRect();
     const tinted = frame.querySelector<HTMLElement>(".rtint");
-    const glow = tinted ? (frame.querySelector(".rlight.on") ? 1 : this._config.accent === "light" ? 0 : 0.35) : 0;
+    const glow = tinted && this.getAttribute("glass") !== "none" ? (frame.querySelector(".rlight.on") ? 1 : this._config.accent === "light" ? 0 : 0.35) : 0;
     const accent = this._tone?.rgb ?? [0, 0, 0];
     const key = `${frame.offsetWidth}x${frame.offsetHeight}|${col}|${at ? [at.left - box.left, at.top - box.top, at.width, at.height].map(Math.round).join() : ""}|${glow}|${accent}`;
     if (key === this._painted) return;
@@ -393,13 +398,41 @@ class GlassLight extends GlassElement<LightConfig> {
   /** The card's own colour; by night its dark one as it is (surfaceColor lays its half-clear glass over white). */
   private _cardRgb(frame: HTMLElement, night: boolean) {
     const nums = (v: string) => (v.match(/[\d.]+/g) ?? []).map(Number).slice(0, 3) as [number, number, number];
+    // a card one sees through (no glass, frosted): what is behind it
+    const cs = getComputedStyle(frame);
+    const solid = Math.max(0, ...[...`${cs.backgroundColor} ${cs.backgroundImage}`.matchAll(/(?:rgba?|color)\(([^)]+)\)/g)].map((m) => (/rgb\(/.test(m[0]) ? 1 : Number(m[1].split(/[,/]/).length === 4 || m[1].includes("/") ? m[1].split(/[,/]/).pop() : 1))));
+    if (solid < 0.5) {
+      // (the wallpaper may still be on its way)
+      if (!wallpaperUnder(frame) && this._waits++ < 8) window.setTimeout(() => this.requestUpdate(), 500);
+      return backdropOf(frame).map(Math.round) as [number, number, number];
+    }
     if (!night) return nums(surfaceColor(frame));
     const own = nums(getComputedStyle(frame).backgroundColor);
     const sum = own.length === 3 ? own[0] + own[1] + own[2] : 0;
     return sum > 0 && sum < 300 ? own : ([30, 32, 38] as [number, number, number]);
   }
 
+  private _waits = 0;
+
+  /** (the wallpaper stays as the page scrolls: another part of it comes behind the card) */
+  private _scrolled = () => {
+    clearTimeout(this._scrollTimer);
+    this._scrollTimer = window.setTimeout(() => this.isConnected && this._config?.layout === "ring" && this._inkClear(), 120);
+  };
+  private _scrollTimer = 0;
+
+  /** A card without glass: what stands in the ring's middle in the colour that reads on the wallpaper there. */
+  private _inkClear() {
+    const face = this.getAttribute("glass") === "none" ? this.renderRoot.querySelector<HTMLElement>(".btn.face") : null;
+    if (!face) return;
+    const dark = darkReads(backdropOf(face));
+    face.parentElement!.style.setProperty("--clear-ink", dark ? "#1c1c1e" : "#fff");
+    face.parentElement!.style.setProperty("--clear-halo", dark ? "rgba(255, 255, 255, 0.45)" : "rgba(0, 0, 0, 0.45)");
+  }
+
   /* layout: ring */
+  /** the marks' colours when each goes by the colour under it (tick_color: auto) */
+  private _inks?: string[];
   /** the light on the ring, when there are several */
   private _picked = 0;
   /** what the ring was switched to set (a light with both white temperatures and colours) */
@@ -488,6 +521,7 @@ class GlassLight extends GlassElement<LightConfig> {
 
   override connectedCallback() {
     super.connectedCallback();
+    addEventListener("scroll", this._scrolled, { capture: true, passive: true });
     // coming in with a new page or room (core/motion): the lens travels to the light's value, as the thermostat's dial sweeps up
     this._offEnter = onEnter(this, (d) => this._enter(d + 300));
   }
@@ -605,7 +639,7 @@ class GlassLight extends GlassElement<LightConfig> {
       this._ground = { key: rgb.join(), rgb, night, ink: tick ? getComputedStyle(tick).backgroundColor : "" };
     }
     const { key: gk, rgb, night, ink } = this._ground;
-    const key = `${side}|${light.key}|${this._ringLevel.toFixed(3)}|${gk}|${night}|${marked ? this._ringMarks.join() + ink : ""}`;
+    const key = `${side}|${light.key}|${this._ringLevel.toFixed(3)}|${gk}|${night}|${marked ? this._ringMarks.join() + (this._inks ?? ink) : ""}`;
     const parts: HTMLElement[] = [];
     const knob = dial!.querySelector<HTMLElement>(".knob.liq");
     if (knob) parts.push(knob);
@@ -626,7 +660,7 @@ class GlassLight extends GlassElement<LightConfig> {
       }
       const k = this._ringLevel;
       paintRing(halo, side, { ...light, strength: (t) => light.strength(t) * k }, rgb, night);
-      if (marked) paintMarks(marked, halo, side, this._ringMarks, ink);
+      if (marked) paintMarks(marked, halo, side, this._ringMarks, this._inks ?? ink);
       if (ring.classList.contains("liq")) parts.unshift(ring);
     }
     this._glass.renderOnly(parts);
@@ -708,10 +742,50 @@ class GlassLight extends GlassElement<LightConfig> {
 
   /** fit: the lights closer together, then smaller, until all of them fit the card's height (a grid row lower than they need). */
   private _fitRo?: ResizeObserver;
+  /** layout: ring – how far (px) a low card's dial can grow up into the header: round between the name and the buttons there. */
+  private _reach(stage: HTMLElement): number {
+    const frame = stage.closest<HTMLElement>(".frame")!;
+    const f = frame.getBoundingClientRect();
+    const k = f.width / (frame.offsetWidth || 1) || 1;
+    const b = stage.getBoundingClientRect();
+    const [x, bottom, w, h] = [(b.left + b.right) / 2 - f.left, b.bottom - f.top, b.width, b.height].map((v) => v / k);
+    const gap = 6;
+    const others = [...frame.querySelectorAll(".title > *, .rnames > *, .rmodes:not(.hub) .mode, .sbtn")]
+      .map((n) => n.getBoundingClientRect())
+      .filter((n) => n.width)
+      .map((n) => [(n.left - f.left) / k, (n.top - f.top) / k, (n.right - f.left) / k, (n.bottom - f.top) / k]);
+    for (let up = Math.floor(Math.min(w - h, bottom - h - gap)); up > 0; up--) {
+      const side = h + up;
+      const y = bottom - side / 2;
+      if (others.every(([l, t, r, u]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - u)) >= side * RING_OUT + gap)) return up;
+    }
+    return 0;
+  }
+  /** layout: ring – what the card holds, as last fitted. */
+  private _parts = "";
+  /** layout: ring – a card too low for the dial and the rest: first without its state, then without the quick choices. */
+  private _tighten() {
+    const stage = this.shadowRoot?.querySelector<HTMLElement>(".stage");
+    const was = this.getAttribute("tight");
+    this.removeAttribute("tight");
+    if (!stage) return;
+    const before = -parseFloat(stage.style.marginTop || "0");
+    stage.style.marginTop = "";
+    if (!stage.clientHeight) return;
+    if (stage.clientHeight < Math.min(stage.clientWidth, 200)) this.setAttribute("tight", "1");
+    if (stage.clientHeight < Math.min(stage.clientWidth * 0.8, 170) && !this.hasAttribute("wide")) this.setAttribute("tight", "2");
+    const up = this.hasAttribute("tight") ? this._reach(stage) : 0;
+    stage.style.marginTop = up ? `${-up}px` : "";
+    if (this.getAttribute("tight") !== was || up !== before) {
+      this._snap();
+      this._drawSoon();
+    }
+  }
   private _fit = () => {
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
     // layout: ring – a tile clearly wider than tall: the dial beside its controls
     this.toggleAttribute("wide", this._config?.layout === "ring" && !!frame && frame.clientWidth > 380 && frame.clientWidth > frame.clientHeight * 1.35);
+    if (this._config?.layout === "ring") this._tighten();
     if (!frame || !frame.clientHeight || this._config?.layout === "buttons" || this._config?.layout === "ring") return this.removeAttribute("fit");
     let level = 0;
     this.removeAttribute("fit");
@@ -723,17 +797,25 @@ class GlassLight extends GlassElement<LightConfig> {
     const ring = this.renderRoot.querySelector<HTMLElement>(".ring");
     this._paintUnder();
     if (ring) this._shine();
-    if (ring && !this.glassQuiet) this._snap();
+    if (ring && !this.glassQuiet) {
+      this._snap();
+      this._inkClear();
+    }
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
     if (frame && !this._fitRo) {
       this._fitRo = new ResizeObserver(() => requestAnimationFrame(() => (this._fit(), this._config?.layout === "ring" && (this._snap(), this._drawSoon()))));
       this._fitRo.observe(frame);
     }
-    if (changed.has("_config" as any)) requestAnimationFrame(this._fit);
+    // (what stands under the ring's dial comes and goes: the room is dealt out again)
+    const parts = ring ? [...this.renderRoot.querySelectorAll(".rtools > *, .rnames")].map((x) => x.classList[0]).join() : "";
+    if (changed.has("_config" as any) || parts !== this._parts) requestAnimationFrame(this._fit);
+    this._parts = parts;
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    removeEventListener("scroll", this._scrolled, true);
+    clearTimeout(this._scrollTimer);
     this._fitRo?.disconnect();
     this._fitRo = undefined;
     cancelAnimationFrame(this._drawRaf);
@@ -1335,6 +1417,12 @@ class GlassLight extends GlassElement<LightConfig> {
     const half = mode !== "t" ? "" : this._marksLower ? "low" : "up";
     const at = !c.ticks ? [] : mode === "t" ? marks.map((v) => (half === "low" ? v : -v) / 2) : mode === "b" ? marks.map((v) => v - 0.25) : marks;
     this._ringMarks = at;
+    const ground = this._ground?.rgb ?? (this.nightNow() ? [30, 32, 38] : [246, 246, 248]);
+    const inkAt = (a: number) => contrastText(ringAt(this._ringLight!, a, ground as [number, number, number], this._litLevel));
+    const auto = (v?: string) => v?.trim().toLowerCase() === "auto";
+    this._inks = auto(c.tick_color) ? at.map(inkAt) : undefined;
+    const tickInk = (i: number) => (this._inks ? `background:${this._inks[i]};` : has(c.tick_color) ? `background:${cssColor(c.tick_color)};` : "");
+    const lensInk = auto(c.lens_mark_color) ? `color:${inkAt(angle)};` : has(c.lens_mark_color) ? `color:${cssColor(c.lens_mark_color)};` : "";
     const turn = mode ? (e: PointerEvent) => this._turn(id, mode, e, c.snap ? marks : []) : nothing;
     const ring = liqPart(c.ring_glass ?? "liquid-gl", c.ring_color);
     const knob = liqPart(c.knob_glass ?? "liquid-gl", c.knob_color);
@@ -1368,6 +1456,8 @@ class GlassLight extends GlassElement<LightConfig> {
     // as big in both modes, by the longer row: the row's height, and with it the ring, stays as it is
     const most = Math.max(1, modes.includes("c") ? choices.colors.length : 0, modes.includes("t") ? choices.whites.length : 0);
     let quick: unknown = nothing;
+    // a glass one can see through lies on the colour, a dark or solid one is a bed round it
+    const bed = (m?: { cls: string }) => !!m && /mat-(dark|home)/.test(m.cls);
     if (mode === "t") {
       const [lo, hi] = kelvinRange(st);
       quick = html`<div class="rquick" style="--n:${most}">
@@ -1375,9 +1465,8 @@ class GlassLight extends GlassElement<LightConfig> {
           const kk = Math.min(hi, Math.max(lo, w.k));
           const cur = kelvin !== undefined && nearest(all.map((o) => Math.abs(kelvin - Math.min(hi, Math.max(lo, o.k)))), 250) === i;
           const mat = cur ? picked : chip;
-          return html`<button class="rchip ${cur ? "cur" : ""} ${mat?.cls ?? ""}" style="--c:${w.css};${mat?.style ?? ""}" aria-pressed=${cur ? "true" : "false"} aria-label=${w.name} title=${w.name} @click=${() => send({ color_temp_kelvin: kk })}>
-            <i></i>
-          </button>`;
+          return html`<button class="rchip ${cur ? "cur" : ""} ${bed(mat) ? mat!.cls : ""}" style="--c:${w.css};${bed(mat) ? mat!.style : ""}" aria-pressed=${cur ? "true" : "false"} aria-label=${w.name} title=${w.name} @click=${() => send({ color_temp_kelvin: kk })}>
+            <i class=${mat && !bed(mat) ? mat.cls : ""} style=${mat && !bed(mat) ? mat.style : ""}></i></button>`;
         })}
       </div>`;
     } else if (mode === "c") {
@@ -1385,7 +1474,7 @@ class GlassLight extends GlassElement<LightConfig> {
         ${choices.colors.map((q, i, all) => {
           const cur = on && f !== undefined && st.attributes.color_mode !== "color_temp" && nearest(all.map((o) => hueGap(f * 360, o.hs[0]) + Math.abs(sat - o.hs[1]) / 50), 12) === i;
           const mat = cur ? picked : chip;
-          return html`<button class="rchip ${cur ? "cur" : ""} ${mat?.cls ?? ""}" style="--c:${q.css};${mat?.style ?? ""}" aria-pressed=${cur ? "true" : "false"} aria-label=${q.name} title=${q.name} @click=${() => send({ hs_color: q.hs })}><i></i></button>`;
+          return html`<button class="rchip ${cur ? "cur" : ""} ${bed(mat) ? mat!.cls : ""}" style="--c:${q.css};${bed(mat) ? mat!.style : ""}" aria-pressed=${cur ? "true" : "false"} aria-label=${q.name} title=${q.name} @click=${() => send({ hs_color: q.hs })}><i class=${mat && !bed(mat) ? mat.cls : ""} style=${mat && !bed(mat) ? mat.style : ""}></i></button>`;
         })}
       </div>`;
     }
@@ -1397,17 +1486,26 @@ class GlassLight extends GlassElement<LightConfig> {
     const split = spot === "hub";
     const way = (m: Mode, to: Mode, cls: string) => {
       const cur = m === mode;
-      return html`<button class="mode ${cls} ${cur ? `cur ${modeMat?.cls ?? ""}` : ""}" style=${cur ? (modeMat?.style ?? "") : ""} aria-label=${m === "t" ? tr("Temperature") : tr("Colour")} @pointerdown=${(e: Event) => e.stopPropagation()} @click=${() => (haptic("selection"), this._ringMode.set(id, to), this.requestUpdate())}>
-        <ha-icon .icon=${MODE_ICON[m]}></ha-icon>
+      // in the ring's middle lit by the lens as the switch is: more, the nearer it is (colour lower left, temperature lower right)
+      const lit = glyphLit && split;
+      const by = Math.round(this._reveal * 45 * (0.7 + 0.3 * Math.cos((angle - (m === ways[0] ? 0.375 : 0.125)) * Math.PI * 2)));
+      return html`<button class="mode ${cls} ${cur ? `cur ${modeMat?.cls ?? ""}` : ""}" style=${cur ? (modeMat?.style ?? "") : ""} aria-label=${m === "t" ? tr("Temperature") : m === "b" ? tr("Brightness") : tr("Colour")} @pointerdown=${(e: Event) => e.stopPropagation()} @click=${() => (haptic("selection"), this._ringMode.set(id, to), this.requestUpdate())}>
+        <ha-icon class=${lit ? "beam" : ""} style=${lit ? `--c:rgb(${beam});--by:${by}%` : ""} .icon=${MODE_ICON[m]}></ha-icon>
       </button>`;
     };
-    // (a narrow header or bar has room for one: it shows what the ring sets now, a tap goes to the other)
+    // (a narrow header or bar has room for one: it shows what the ring sets now, a tap goes to the next. A ring
+    // set to brightness comes back to it: the one after the last, or the picked one tapped again)
+    const round: Mode[] = c.ring === "brightness" && modes.includes("b") ? ["b", ...ways] : ways;
+    const back = (m: Mode): Mode => (m === mode && round[0] === "b" ? "b" : m);
     const pick =
       spot && mode
         ? html`<div class="modes rmodes ${spot}">
-            ${ways.map((m) => way(m, m, "each"))}${spot === "headed" || spot === "inbar" ? way(mode, ways.find((m) => m !== mode)!, "one") : nothing}
+            ${ways.map((m) => way(m, back(m), "each"))}${spot === "headed" || spot === "inbar" ? way(mode, round[(round.indexOf(mode) + 1) % round.length], "one") : nothing}
           </div>`
         : nothing;
+    const choicesShown = quick !== nothing && c.show_choices !== false;
+    // nothing to set beside the dial (a plain switch, a brightness ring): a wide tile keeps the dial in its middle
+    const solo = !choicesShown && (dim === undefined || mode === "b") && !l.scenes?.length;
     const slide = (e: PointerEvent) => this._slide(id, "b", e, l.levels ?? []);
     const state = !st ? tr("Unavailable") : !on ? tr("Off") : dim === undefined ? tr("On") : `${bright} %`;
     // the tint's colour: the light's own only once it has settled – over the whole card and under its bar's glass
@@ -1415,7 +1513,7 @@ class GlassLight extends GlassElement<LightConfig> {
     if (use === "none") this._tone = undefined;
     else if (use !== "light") this._tone = { css: "", rgb: this._accentRgb() };
     else if (!this._tone || (on && (!this.glassQuiet || this._reveal === 0))) this._tone = this._tone?.css === plain ? this._tone : { css: plain, rgb: this._rgb(plain) };
-    return html`<div class="rlight ${on ? "on" : ""} tone-${use}" style="--fill:${plain};${this._tone ? `--accent:rgb(${this._tone.rgb.join(", ")});` : ""}--fill-a:${c.fill_strength ?? 34}">
+    return html`<div class="rlight ${on ? "on" : ""} ${solo ? "solo" : ""} tone-${use}" style="--fill:${plain};${this._tone ? `--accent:rgb(${this._tone.rgb.join(", ")});` : ""}--fill-a:${c.fill_strength ?? 34}">
       ${!this._tone ? nothing : html`<i class="rtint" aria-hidden="true"></i>`}
       ${spot === "headed" ? pick : nothing}
       ${this._lights.length > 1
@@ -1436,7 +1534,7 @@ class GlassLight extends GlassElement<LightConfig> {
           <div class="ring ${ring.cls}" style=${ring.style}></div>
           ${ring.cls.includes("liq") ? html`<i class="rrim"></i><i class="rrim in"></i>${f !== undefined ? html`<i class="rrim lit" style=${shine}></i><i class="rrim in lit" style=${shine}></i>` : nothing}` : nothing}
           <div class="turn ${mode ? "" : "still"}" @pointerdown=${turn} @pointermove=${turn} @pointerup=${turn} @pointercancel=${turn}></div>
-          ${at.map((a) => html`<i class="rtick ${half}" style="left:${(50 + RING_MID * 100 * Math.cos(a * Math.PI * 2)).toFixed(2)}%;top:${(50 + RING_MID * 100 * Math.sin(a * Math.PI * 2)).toFixed(2)}%;rotate:${(a * 360).toFixed(1)}deg"></i>`)}
+          ${at.map((a, i) => html`<i class="rtick ${half}" style="${tickInk(i)}left:${(50 + RING_MID * 100 * Math.cos(a * Math.PI * 2)).toFixed(2)}%;top:${(50 + RING_MID * 100 * Math.sin(a * Math.PI * 2)).toFixed(2)}%;rotate:${(a * 360).toFixed(1)}deg"></i>`)}
           ${f !== undefined
             ? html`<div
                 class="knob ${knob.cls} ${this._drag.has(`${id}|${mode}`) ? "grab" : ""}"
@@ -1449,7 +1547,7 @@ class GlassLight extends GlassElement<LightConfig> {
                 aria-valuenow=${Math.round(f * 100)}
                 aria-valuetext=${said}
                 @keydown=${keys}
-              ><i style="transform:rotate(${(angle * 360).toFixed(1)}deg)"></i></div>`
+              ><i style="${lensInk}transform:rotate(${(angle * 360).toFixed(1)}deg)"></i></div>`
             : nothing}
           <div
             class="btn face ${split ? "half" : ""} ${faceMat?.cls ?? ""}"
@@ -1476,7 +1574,7 @@ class GlassLight extends GlassElement<LightConfig> {
       </div>
       <div class="rtools">
         ${this._lights.length === 1 && c.show_light_name !== false && (l.name || !c.name || c.show_name === false) ? html`<span class="lname">${name}</span>` : nothing}
-        ${c.show_choices === false ? nothing : quick}
+        ${choicesShown ? quick : nothing}
         ${dim !== undefined && mode !== "b"
           ? html`<div
               class="lbar rbar ${pill ? pill.cls : "plain"} ${on ? "on" : ""} fill-${c.fill_style ?? "solid"} ${has(c.fill_color) ? "" : "white"}"
@@ -1493,7 +1591,8 @@ class GlassLight extends GlassElement<LightConfig> {
             >
               <i class="fill"></i><ha-icon icon="mdi:white-balance-sunny"></ha-icon>${c.show_state === false ? nothing : html`<span class="lstate">${state}</span>`}${spot === "inbar" ? pick : nothing}
             </div>`
-          : c.show_state === false
+          : // (a brightness ring says its value in the middle, while it is set)
+            c.show_state === false || mode === "b"
             ? nothing
             : html`<span class="lstate rstate">${state}</span>`}
         ${this._sceneRow(l.scenes, hass, on ? st : undefined)}
@@ -2605,6 +2704,24 @@ class GlassLight extends GlassElement<LightConfig> {
       :host([dark]) .rlight.on:not(.tone-none) .btn.face:not(.mat):not(.liq) {
         color: color-mix(in srgb, var(--accent) 62%, #fff);
       }
+      /* no glass at all: no tint either (it would draw the card's corner); the glyph and the value in its place
+         dark or white, by what is behind them (_inkClear) */
+      :host([glass="none"]) .rtint {
+        display: none;
+      }
+      :host([glass="none"]) .rlight.on:not(.tone-none) .btn.face:not(.mat):not(.liq) {
+        color: var(--clear-ink, var(--g-text));
+      }
+      :host([glass="none"]) .rmodes.hub .mode:not(.mat) {
+        --ink: var(--clear-ink, var(--g-text));
+        color: color-mix(in srgb, var(--ink) 62%, transparent);
+      }
+      :host([glass="none"]) .rmodes.hub .mode.cur:not(.mat) {
+        color: var(--ink);
+      }
+      :host([glass="none"]) .said {
+        text-shadow: 0 0 8px var(--clear-halo, transparent);
+      }
       /* the middle split: the switch its upper half, colour and temperature a quarter each under it */
       .btn.face.half {
         inset: ${unsafeCSS((0.5 - HUB / 2) * 100)}% ${unsafeCSS((0.5 - HUB / 2) * 100)}% 50%;
@@ -2639,6 +2756,10 @@ class GlassLight extends GlassElement<LightConfig> {
       :host([dark]) .beam {
         --near: color-mix(in srgb, color-mix(in srgb, var(--c) 85%, #fff) var(--by), currentColor);
       }
+      /* (on the bare wallpaper it would take the contrast away) */
+      :host([glass="none"]:not([dark])) .beam {
+        --near: color-mix(in srgb, color-mix(in srgb, var(--c) 82%, var(--clear-ink, var(--g-text))) calc(var(--by) * 0.5), currentColor);
+      }
       .pw.beam {
         stroke: url(#beam);
       }
@@ -2656,12 +2777,15 @@ class GlassLight extends GlassElement<LightConfig> {
         opacity: 0.4;
       }
       .said {
-        font-size: max(12px, calc(var(--s) * 0.075));
+        font-size: clamp(15px, calc(var(--s) * 0.125), 40px);
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
-      .rstate {
+      .lstate.rstate {
         text-align: center;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--g-text);
       }
       .rtools {
         display: flex;
@@ -2676,6 +2800,23 @@ class GlassLight extends GlassElement<LightConfig> {
         justify-content: center;
         --gap: clamp(8px, 6cqw, 26px);
         gap: var(--gap);
+      }
+      /* a low card: the dial comes first. What it can do without goes – the state (the ring says it), then the
+         quick choices (the ring has them) */
+      :host([tight]) .rstate,
+      :host([tight="2"]) .rquick {
+        display: none;
+      }
+      /* only the state, or nothing, under the dial: as much room as the choices and the bar take, so that dials in a row
+         stand level */
+      .rlight.solo .rtools {
+        min-height: calc(var(--glass-room-bar-height, 48px) + 44px);
+      }
+      :host([tight]) .rlight.solo .rtools {
+        min-height: 0;
+      }
+      :host([tight]) .rtools:not(:has(> :not(.rstate, .rquick))) {
+        display: none;
       }
       /* a colour: as big as a finger, the colour itself smaller in it; the picked one ringed */
       .rchip {
@@ -2695,11 +2836,23 @@ class GlassLight extends GlassElement<LightConfig> {
         width: 68%;
         aspect-ratio: 1;
         border-radius: 50%;
+      }
+      /* its material lies on the colour: round it, it would read as the picked one's ring */
+      .rchip i.mat {
+        background-color: var(--c);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .rchip i:not(.mat) {
         background: var(--c);
         box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.14);
       }
       .rchip.cur:not(.mat) {
         box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--g-text) 75%, transparent);
+      }
+      .rchip.cur.mat {
+        outline: 2px solid color-mix(in srgb, var(--g-text) 75%, transparent);
+        outline-offset: -2px;
       }
       .rbar {
         --btn: 30px;
@@ -2723,7 +2876,17 @@ class GlassLight extends GlassElement<LightConfig> {
       .rbar.white:is(.ldark, .mat-dark, .mat-dark-liquid) {
         --fill-a: 22 !important;
       }
-      .rbar.white:is(.plain, .mat-flat, .mat-none, .mat-frosted, .mat-home) {
+      /* the others the same way: light where it is filled, the rest darker */
+      .rbar.white:is(.plain, .mat-flat, .mat-frosted, .mat-home) {
+        --fill-a: 62 !important;
+      }
+      .rbar.white:is(.mat-frosted, .mat-home) {
+        background-color: rgba(0, 0, 0, 0.12);
+      }
+      :host([dark]) .rbar.white:is(.plain, .mat-flat, .mat-frosted, .mat-home) {
+        --fill-a: 26 !important;
+      }
+      .rbar.white.mat-none {
         --fill: var(--g-text) !important;
         --fill-a: 18 !important;
       }
@@ -2777,6 +2940,13 @@ class GlassLight extends GlassElement<LightConfig> {
         height: 100%;
         border-radius: 0;
       }
+      /* the picked one: light from the middle, gone before the ring – no edge of its own but the fine lines */
+      .rmodes.hub .mode.cur:not(.mat) {
+        background: radial-gradient(circle farthest-side at var(--from, 100%) 0, color-mix(in srgb, var(--ink, var(--g-text)) 20%, transparent), color-mix(in srgb, var(--ink, var(--g-text)) 11%, transparent) 45%, transparent 96%);
+      }
+      .rmodes.hub .mode:last-child {
+        --from: 0%;
+      }
       .rmodes.hub .mode:first-child {
         border-bottom-left-radius: var(--q);
       }
@@ -2827,7 +2997,7 @@ class GlassLight extends GlassElement<LightConfig> {
       }
       /* (several lights: their names follow under it, clear of the buttons) */
       .frame:has(.rmodes.headed):has(.rnames) .title {
-        min-height: calc(var(--btn) - 6px);
+        margin-bottom: max(0px, calc(var(--btn) - 30px));
       }
       @container lighttile (max-width: 250px) {
         /* (no header: the dial comes up between them, the full size would lie over it) */
@@ -2856,6 +3026,12 @@ class GlassLight extends GlassElement<LightConfig> {
         display: grid;
         grid-template: "n n" auto "d t" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
         column-gap: 18px;
+      }
+      :host([wide]) .rquick {
+        --gap: clamp(6px, 2cqw, 18px);
+      }
+      :host([wide]) .rlight.solo {
+        display: flex;
       }
       :host([wide]) .rnames {
         grid-area: n;
