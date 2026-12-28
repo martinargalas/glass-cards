@@ -129,6 +129,7 @@ interface DockConfig extends BaseCardConfig {
 
 class GlassDock extends GlassElement<DockConfig> {
   static override popupCapable = false;
+  static override backgroundCapable = false;
   static override parts = DOCK_PARTS;
   static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true }, _dots: { state: true } };
   /** lent to an open pop-up (core/dock-lend): its choices instead of the dock's own buttons */

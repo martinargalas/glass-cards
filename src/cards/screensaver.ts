@@ -206,6 +206,7 @@ interface Flip {
 class GlassScreensaver extends GlassElement<ScreensaverConfig> {
   static override properties = { ...GlassElement.properties, preview: { type: Boolean } };
   static override popupCapable = false;
+  static override backgroundCapable = false;
   static override parts = SCREENSAVER_PARTS;
   static getConfigElement() {
     return cardEditor("screensaverSpec");

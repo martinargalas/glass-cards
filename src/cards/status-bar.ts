@@ -1478,7 +1478,7 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
         border: 0 !important;
       }
       /* Apple Home: figures, bars and the ring in the tile's text colours, as its pills */
-      :host([control-glass="home"]) :is(.figures, .bars, .ring) {
+      :host([control-glass="home"]:not([card-ink])) :is(.figures, .bars, .ring) {
         --g-text: var(--glass-home-text, #1c1c1e);
         --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
         color: var(--g-text);

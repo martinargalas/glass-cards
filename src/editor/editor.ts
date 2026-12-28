@@ -29,6 +29,7 @@ import { LANGS, langReady, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
 import { configForMode } from "../core/container";
 import "./color-field";
+import "./background-field";
 import { createCard } from "../core/registry";
 import { sidebarPanel, type CardSidebar } from "../core/card-sidebar";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookClip } from "./look-clip";
@@ -642,6 +643,22 @@ function groupLook(look: Schema[]): [string, Schema[]][] {
   }
   return [...out].filter(([, f]) => f.length);
 }
+/** What the shared base does not draw a background on (GlassElement.backgroundCapable). */
+const NO_BACKGROUND = new Set(["glass-dock", "glass-dashboard", "glass-popup", "glass-screensaver", "glass-divider"]);
+const BACKGROUND_FIELD: Schema = {
+  name: "card_background",
+  label: "Card background",
+  helper: "Over the card's glass, with any material. Lower the opacity to let the glass through.",
+  selector: { glass_background: {} },
+  group: "Card",
+};
+/** A card's look with its background, after its material and colour. */
+function withBackground(look: Schema[], type: unknown): Schema[] {
+  if (NO_BACKGROUND.has(String(type ?? "").replace("custom:", ""))) return look;
+  let i = -1;
+  look.forEach((x, k) => groupOf(x) === "Card" && (i = k));
+  return [...look.slice(0, i + 1), BACKGROUND_FIELD, ...look.slice(i + 1)];
+}
 /** Fields of one part of a card, shown together in its Appearance (see groupLook). */
 export const part = (title: string, ...schema: Schema[]): Schema[] => schema.map((x) => ({ ...x, group: title }));
 /**
@@ -667,6 +684,7 @@ function levelLook(): Schema[] {
   return [
     GLASS_FIELD,
     { name: "glass_tint", tint: true },
+    BACKGROUND_FIELD,
     TILE_GLASS_FIELD,
     { name: "tile_tint", tint: true },
     CONTROL_GLASS_FIELD,
@@ -695,7 +713,7 @@ export function lookSchemaFor(card: Record<string, any> | undefined, hass?: Home
   const form = typeof spec.form === "function" ? spec.form(card ?? {}, hass) : spec.form;
   const { look } = splitForm(form, spec.parts);
   const hasGlass = (sc: Schema[]): boolean => sc.some((x) => x.name === "glass" || (Array.isArray(x.schema) && hasGlass(x.schema)));
-  return spec.noGlass || hasGlass(look) ? look : [GLASS_FIELD, ...look];
+  return withBackground(spec.noGlass || hasGlass(look) ? look : [GLASS_FIELD, ...look], card?.type);
 }
 
 export function stubFor(type: string, hass?: HomeAssistant): Record<string, any> {
@@ -1291,6 +1309,8 @@ export class GlassCardEditor extends LitElement {
       const dark = nightDiff(day, clean);
       clean = { ...day, ...(dark ? { dark } : {}) };
     }
+    // "None" is only worth keeping by night, over the day's background
+    if (clean.card_background?.type === "none") delete clean.card_background;
     this._cfg = clean;
     this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: clean }, bubbles: true, composed: true }));
   }
@@ -1981,7 +2001,7 @@ export class GlassCardEditor extends LitElement {
         .join(" · ");
       const strength = (name: string) => ({ name, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } });
       // copy / paste the level's look: its glass and colour (a part's material and colour too)
-      const lvl: Schema[] = [{ name: gk, selector: { select: { options: types(inherit, only, ctl) } } }, { name: tk, tint: true }];
+      const lvl: Schema[] = [{ name: gk, selector: { select: { options: types(inherit, only, ctl) } } }, { name: tk, tint: true }, ...(!dash && gk === "glass" ? [BACKGROUND_FIELD] : [])];
       return html`<ha-expansion-panel outlined class="group" .header=${t(title)} .secondary=${summary}>
         ${lookButtons(t(title), lvl, c, (items) => this._emit(pasteLook(this._config!, lvl, items)))}
         <div class="list-hint">${t(hint)}</div>
@@ -2011,6 +2031,7 @@ export class GlassCardEditor extends LitElement {
               this._emit(next);
             }}>${t("Remove color")}</button>`
           : nothing}
+        ${!dash && gk === "glass" ? this._form({ card_background: c.card_background }, [BACKGROUND_FIELD], (v) => this._emit({ ...c, card_background: v.card_background })) : nothing}
       </ha-expansion-panel>`;
     })}
 `;
@@ -3049,7 +3070,7 @@ export class GlassCardEditor extends LitElement {
       const own = drawn ? keepDrawn(split.look, drawn, new Set(keys)) : split.look.filter((x) => !x.autoActive);
       // every card's Appearance starts with its background material (GlassElement.wrapTile)
       const hasGlass = (sc: Schema[]): boolean => sc.some((x) => x.name === "glass" || (Array.isArray(x.schema) && hasGlass(x.schema)));
-      const look = this.spec.noGlass || hasGlass(own) ? own : [{ ...GLASS_FIELD, group: "Card" }, ...own];
+      const look = withBackground(this.spec.noGlass || hasGlass(own) ? own : [{ ...GLASS_FIELD, group: "Card" }, ...own], this._config?.type);
       const settings = html`
         ${topLists.map((l) => this._list(l))} ${(this.spec.cards ?? []).map((l) => this._cardList(l))}
         ${topLists.length || this.spec.cards?.length ? html`<div class="list-title settings-title">${t("Settings")}</div>` : nothing}

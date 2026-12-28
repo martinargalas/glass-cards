@@ -189,6 +189,7 @@ function popupSheet() {
 
 class GlassDashboard extends GlassElement<DashboardConfig> {
   static override popupCapable = false;
+  static override backgroundCapable = false;
   /** HA's own hass; with `demo` the cards get the demo home's built on it. */
   private _realHass?: HomeAssistant;
   private _demoUnsub?: () => void;

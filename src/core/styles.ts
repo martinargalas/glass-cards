@@ -579,6 +579,48 @@ export const surface = css`
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+  /* the card's own background (card_background): over its glass, under everything on it */
+  .card-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    border-radius: inherit;
+    corner-shape: inherit;
+    z-index: -2;
+    pointer-events: none;
+  }
+  /* WebGL glass draws its rim under it: a hairline of light keeps the edge */
+  .lg-on > .card-bg {
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  /* and the texts that read on it */
+  :host([card-ink="light"]) :is(.surface, .lbar) {
+    --g-text: #fff !important;
+    --g-text-2: rgba(255, 255, 255, 0.82) !important;
+  }
+  :host([card-ink="dark"]) :is(.surface, .lbar) {
+    --g-text: #1c1c1e !important;
+    --g-text-2: rgba(28, 28, 30, 0.68) !important;
+    --g-text-shadow: none !important;
+  }
+  :host([card-ink]) :is(.surface, .lbar) {
+    color: var(--g-text) !important;
+  }
+  /* a light background by night: the glass on it as by day – no smoke, its rim bright (a dark material picked stays) */
+  :host([dark][card-ink="dark"]) .liq:not(.mat-dark-liquid-gl) {
+    --glass-liquid-dark: 0;
+    --glass-panel-tint-a: 0;
+    --glass-liquid-rim-light: initial;
+    --glass-liquid-specular: initial;
+  }
+  /* the tokens a card's own words read (not a panel's: its cards would take them) */
+  :host([card-ink]:not(glass-panel)) :is(.surface, .lbar) {
+    --glass-room-fg: var(--g-text);
+    --glass-room-fg-2: var(--g-text-2);
+    --glass-room-title-color: var(--g-text);
+  }
   :host([glass="none"]) .surface::before,
   :host([glass="none"]) .surface::after {
     display: none;

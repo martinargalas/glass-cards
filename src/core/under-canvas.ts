@@ -11,6 +11,7 @@
  */
 import { canvasChanged } from "./liquid-gl";
 import { drawFiltered } from "./canvas-filter";
+import { backgroundMean, paintBackground } from "./card-background";
 
 export class UnderCanvas {
   readonly canvas: HTMLCanvasElement;
@@ -54,6 +55,8 @@ export class UnderCanvas {
       g.fillStyle = grad;
     } else g.fillStyle = cols[0] ?? "rgb(244, 244, 246)";
     g.fillRect(0, 0, w, h);
+    // the card's own background over its glass
+    paintBackground(g, frame, w, h);
     for (const img of images) {
       if (!img || !img.complete || !img.naturalWidth) continue;
       const r = img.getBoundingClientRect();
@@ -97,7 +100,10 @@ export function surfaceColor(el: HTMLElement): string {
   const [r, g, b] = [n[0] ?? 0.96, n[1] ?? 0.96, n[2] ?? 0.96].map((x) => x * unit);
   const a = n[3] ?? 1;
   const mix = (x: number) => Math.round(x * a + 255 * (1 - a));
-  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+  // its own background (card_background) over it
+  const own = backgroundMean(el);
+  const over = (x: number, i: number) => (own ? Math.round(own[i] * own[3] + mix(x) * (1 - own[3])) : mix(x));
+  return `rgb(${over(r, 0)}, ${over(g, 1)}, ${over(b, 2)})`;
 }
 
 /** A colour's relative luminance (WCAG: 0 black … 1 white); undefined when it can't be read. */

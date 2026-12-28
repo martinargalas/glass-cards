@@ -221,7 +221,7 @@ class GlassDateHeader extends GlassElement<DateHeaderConfig> {
         --mdc-icon-size: 20px;
       }
       /* on Apple Home glass (a panel of the rooms dashboard): the home's text colours, no shadow */
-      :host([control-glass="home"]) .wrap {
+      :host([control-glass="home"]:not([card-ink])) .wrap {
         color: var(--glass-home-text, #1c1c1e);
         --g-text-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
         text-shadow: none;

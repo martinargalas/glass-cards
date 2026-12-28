@@ -355,8 +355,9 @@ class GlassSchedule extends GlassElement<ScheduleConfig> {
     const frame = this.shadowRoot?.querySelector<HTMLElement>(".frame");
     if (!frame) return;
     // by night the card's tint lies over the dark wallpaper, not over white
-    const night = this.hasAttribute("dark");
-    const col = night ? nightSurface(frame) : surfaceColor(frame);
+    const night = this.groundDark;
+    // (a background of its own is what the card shows, day or night)
+    const col = night && !this.hasAttribute("card-ink") ? nightSurface(frame) : surfaceColor(frame);
     const runs = [...frame.querySelectorAll<HTMLElement>(".run.liq[data-glow]")];
     this._ink(frame, col, runs);
     const rects = runs.map((r) => r.getBoundingClientRect());

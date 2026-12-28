@@ -364,6 +364,8 @@ function edgeMask(img: HTMLImageElement, w: number, h: number): string | undefin
 
 
 class GlassTile extends GlassElement<TileConfig> {
+  /** on, or over a photo: its own colour and ink */
+  protected override backgroundInked = ".on, .covered";
   static override parts = TILE_PARTS;
   static override properties = { ...GlassElement.properties, _drag: { state: true }, _count: { state: true }, _tilt: { state: true }, _volSet: { state: true } };
   /** a small speaker's volume just let go: its overlay flashes and fades */
@@ -416,7 +418,7 @@ class GlassTile extends GlassElement<TileConfig> {
    * air is, faint after –, and the bar's words and marker in the ink of what lies under them.
    */
   private _airScale(bar: HTMLElement, pct: number) {
-    const night = this.hasAttribute("dark");
+    const night = this.groundDark;
     const FAINT = night ? 0.4 : 0.6;
     const FULL = night ? 0.8 : 1;
     const lum = (c: number[]) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
@@ -2087,7 +2089,8 @@ class GlassTile extends GlassElement<TileConfig> {
         padding-left: 16px;
         --glass-liquid-contrast: 0;
       }
-      :host([dark]) .bar.airbar.liq {
+      :host([dark]:not([card-ink="dark"])) .bar.airbar.liq,
+      :host([card-ink="light"]) .bar.airbar.liq {
         --glass-liquid-dark: 0;
         --glass-liquid-tint: 0;
         --glass-liquid-contrast: 0;

@@ -1,3 +1,4 @@
+import { backgroundAt } from "../core/card-background";
 import { locale, tr } from "../i18n";
 import { act } from "../core/materials";
 import { LitElement, css, html, nothing, svg, type PropertyValues } from "lit";
@@ -212,7 +213,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     if (!this._numRo) ((this._numRo = new ResizeObserver(() => this._numShape())), this._numRo.observe(frame));
     // a small card shows no big number (CSS): nothing to shape
     if (!el.offsetParent) return;
-    const night = this.hasAttribute("dark");
+    const night = this.groundDark;
     // what the glass bends: the card's own colour
     const col = surfaceColor(frame);
     this._under.paint(frame, [col], [], undefined, 1);
@@ -260,11 +261,11 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     }
     const pct = parseFloat(bar.style.getPropertyValue("--pct")) || 0;
     const col = surfaceColor(frame);
-    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${bar.offsetLeft},${bar.offsetTop},${bar.offsetWidth}|${pct}|${col}|${this.nightNow()}`;
+    const key = `${frame.offsetWidth}x${frame.offsetHeight}|${bar.offsetLeft},${bar.offsetTop},${bar.offsetWidth}|${pct}|${col}|${this.groundDark}`;
     if (key === this._painted) return;
     this._painted = key;
     // the scale in its own colours up to the value; past it faint over the card's colour
-    const night = this.nightNow();
+    const night = this.groundDark;
     const rgbs = SCALE.map((x) => {
       const n = parseInt(x.slice(1), 16);
       return [n >> 16, (n >> 8) & 255, n & 255];
@@ -274,7 +275,10 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
     // by night the card's own dark colour (surfaceColor lays its half-clear night glass over white – a white ground
     // under the bar's glass, read as milk)
     const nb = getComputedStyle(frame).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [];
-    const ground = night ? (nb.length >= 3 && nb[0] + nb[1] + nb[2] < 300 ? nb.slice(0, 3) : [24, 26, 32]) : m.length >= 3 ? m.slice(0, 3) : [255, 255, 255];
+    // a background of the card's own: its colour where the bar lies
+    const bb = bar.getBoundingClientRect();
+    const own = backgroundAt(frame, bb.left + bb.width / 2, bb.top + bb.height / 2);
+    const ground = own && own[3] > 0.5 ? own.slice(0, 3) : night ? (nb.length >= 3 && nb[0] + nb[1] + nb[2] < 300 ? nb.slice(0, 3) : [24, 26, 32]) : m.length >= 3 ? m.slice(0, 3) : [255, 255, 255];
     // by night clear glass (no smoke, no milk) over the scale drawn softly on the dark ground: what is drawn is
     // what shows – the reached part a soft glow, past it dimmer
     const FAINT = night ? 0.3 : 0.4;
@@ -666,7 +670,7 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
         color: transparent;
         text-shadow: none;
       }
-      :host([dark]) .rbn {
+      :host([dark]:not([card-ink="dark"])) .rbn {
         --glass-liquid-dark: 1;
       }
       .rbn canvas.lg {
@@ -906,7 +910,8 @@ class GlassAirQuality extends GlassElement<AirQualityConfig> {
       }
       /* by night clear liquid glass over the scale: no smoke, no milk, no deepening – the edge bends it, the rim
          takes its colours (as glass over a lit picture) */
-      :host([dark]) .aqbar.liq {
+      :host([dark]:not([card-ink="dark"])) .aqbar.liq,
+      :host([card-ink="light"]) .aqbar.liq {
         --glass-liquid-dark: 0;
         --glass-liquid-tint: 0;
         --glass-liquid-contrast: 0;

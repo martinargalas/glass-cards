@@ -8,8 +8,9 @@ import { LiquidController, PART_GL } from "./liquid";
 import { runAction } from "./actions";
 import { wallpaperElement } from "./liquid-gl";
 import { fontVars, iconVars, type FontSpec, type IconSpec } from "./typography";
-import { applyAutoContrast, autoParts, partsCss, type PartDef } from "./parts";
+import { applyAutoContrast, autoParts, contrastText, partsCss, type PartDef, type RGB } from "./parts";
 import { nightConfig } from "./night";
+import { backgroundMean, hasBackground, placeBackground, type CardBackground } from "./card-background";
 import { anySheetOpen, openSheet, type SheetHandle } from "./sheet";
 import { sidebarId, sidebarLayout, sidebarPanel, sidebarWindow, type CardSidebar, type SidebarGesture } from "./card-sidebar";
 
@@ -94,6 +95,11 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   static sidebarSkip?: string;
   /** It can lead to a pop-up (`popup_link: "#security"`, on `popup_opens`: tap by default) – not the containers, docks and bars. */
   static popupCapable = true;
+  /** It takes a background of its own (`card_background`, core/card-background), on this part of it. */
+  static backgroundCapable = true;
+  protected backgroundOn = ".surface";
+  /** Its states with a colour (and ink) of their own over the background. */
+  protected backgroundInked = "";
 
   constructor() {
     super();
@@ -215,11 +221,44 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
     return changed;
   }
 
+  private cardBackground(): CardBackground | undefined {
+    const bg = (this._config as BaseCardConfig | undefined)?.card_background;
+    return (this.constructor as typeof GlassElement).backgroundCapable && hasBackground(bg) ? bg : undefined;
+  }
+
+  /** Whether what lies on the card stands on something dark: its own background's say, else the day / night. */
+  protected get groundDark(): boolean {
+    const ink = this.getAttribute("card-ink");
+    return ink ? ink === "light" : this.hasAttribute("dark");
+  }
+
+  private _inked = false;
+  /** The background on the drawn card, and its texts light or dark – whichever reads on it. */
+  private applyBackground() {
+    const bg = this.cardBackground();
+    if (!bg && !this._inked) return;
+    this._inked = !!bg;
+    const surface = this.shadowRoot?.querySelector<HTMLElement>(this.backgroundOn) ?? null;
+    if (placeBackground(surface, bg)) {
+      // what the glass on the card bends is painted anew (core/under-canvas)
+      const own = this as unknown as { _painted?: string };
+      if (typeof own._painted === "string") own._painted = "";
+    }
+    const mean = bg && surface ? backgroundMean(surface) : undefined;
+    // a thin colour leaves the text to the glass; so does a state's own colour (a tile that is on)
+    const own = !mean || mean[3] < 0.5 || (!!this.backgroundInked && surface!.matches(this.backgroundInked)) || !!(this.styleConfig()?.styles as Record<string, string> | undefined)?.text;
+    if (own) return this.removeAttribute("card-ink");
+    const under = this.hasAttribute("dark") ? 34 : 236;
+    const rgb = [0, 1, 2].map((i) => mean[i] * mean[3] + under * (1 - mean[3])) as RGB;
+    this.setAttribute("card-ink", contrastText(rgb) === "#fff" ? "light" : "dark");
+  }
+
   /** For a card without a tile of its own (a map, a list…): its own glass (`glass` set) gives
    *  its root a tile – the class to add there (core/styles surface). */
   protected get tile(): string {
     const g = this._config?.glass;
-    return g && g !== "none" ? "surface own-glass" : "";
+    const bg = this.backgroundOn === ".surface" && this.cardBackground();
+    return (g && g !== "none") || bg ? "surface own-glass" : "";
   }
 
   /** The first drawing waits a moment for the language's texts (i18n langReady). */
@@ -516,6 +555,7 @@ export abstract class GlassElement<C extends BaseCardConfig = BaseCardConfig> ex
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     this.applyStyleOverrides();
+    this.applyBackground();
     // animations: false – the card holds still (CSS here, code through canMove())
     const still = this._config?.animations === false;
     if (still || this.hasAttribute("still")) {

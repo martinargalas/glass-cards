@@ -1,3 +1,4 @@
+import { backgroundAt } from "./card-background";
 import { cssColor } from "./colors";
 import { wallpaperUnder } from "./liquid-gl";
 import type { FontSpec, IconSpec } from "./typography";
@@ -90,6 +91,20 @@ export function backdropOf(el: Element, depth = 0, from = el): RGB {
   // out of the cards with nothing solid under it: the wallpaper (it lies beside the view, not above it)
   const wall = el.localName.startsWith("hui-") || el.classList.contains("pv-frame") ? wallpaperUnder(from) : undefined;
   if (wall) return wall;
+  // a card's own background (card_background), where the element stands on it
+  if (el !== from) {
+    const r = from.getBoundingClientRect();
+    const bg = backgroundAt(el, r.left + r.width / 2, r.top + r.height / 2);
+    if (bg && bg[3] > 0.03) {
+      const under = bg[3] >= 0.97 ? undefined : glassOf(el, depth, from);
+      return under ? (under.map((u, i) => u * (1 - bg[3]) + bg[i] * bg[3]) as RGB) : [bg[0], bg[1], bg[2]];
+    }
+  }
+  return glassOf(el, depth, from);
+}
+
+/** The same without a background of the card's own. */
+function glassOf(el: Element, depth: number, from: Element): RGB {
   const cs = getComputedStyle(el);
   // WebGL / liquid glass: its tint over its light or dark glass
   if (el.classList.contains("lg-on") || el.classList.contains("liq") || /\bmat-(dark-)?liquid/.test(el.className)) {

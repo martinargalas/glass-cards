@@ -1673,6 +1673,25 @@ class GlassRoomMap extends GlassElement<RoomMapConfig> {
       }
       /* in a sidebar (core/side-styles): the panel's ink and the dashboard's accent, its parts on panels as the
          other sidebars', the options and rooms as capsules, the start button in the accent */
+      /* on a background of the card's own: the words read on it, its menu keeps the home's */
+      :host([card-ink]) {
+        --rm-home: var(--glass-home-text, #1c1c1e);
+        --rm-home-2: var(--glass-home-text-2, rgba(60, 60, 67, 0.68));
+      }
+      :host([card-ink]) .wrap {
+        --glass-home-text: var(--g-text);
+        --glass-home-text-2: var(--g-text-2);
+      }
+      :host([card-ink="light"]) .wrap {
+        --map-halo: rgba(0, 0, 0, 0.6);
+      }
+      :host([card-ink="dark"]) .wrap {
+        --map-halo: rgba(255, 255, 255, 0.85);
+      }
+      :host([card-ink]) .menu {
+        --glass-home-text: var(--rm-home);
+        --glass-home-text-2: var(--rm-home-2);
+      }
       :host([in-sidebar]) {
         --line: var(--glass-accent, var(--accent, #0a84ff));
         --well: color-mix(in srgb, currentColor 7%, transparent);

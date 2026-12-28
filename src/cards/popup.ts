@@ -192,6 +192,7 @@ const livePopups = new Set<GlassPopup>();
 
 class GlassPopup extends GlassElement<PopupConfig> {
   static override popupCapable = false;
+  static override backgroundCapable = false;
   private _sheet?: SheetHandle;
   private _els: ChildEl[] = [];
   /** pages: the one shown, and the column it is drawn in (swapped in place) */

@@ -45,6 +45,7 @@ const ENTITY_REF = /\{([a-z_]+\.[a-z0-9_]+)\}/g;
 
 class GlassDivider extends GlassElement<DividerConfig> {
   static override popupCapable = false;
+  static override backgroundCapable = false;
   static override wrapTile = true;
   static override parts = DIVIDER_PARTS;
   static getConfigElement() {

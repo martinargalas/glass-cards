@@ -70,6 +70,8 @@ function roleOf(path: string[], f: Schema): string {
   // texts and icons only go to texts and icons: a bar's colour does not colour the card's words
   const of = path[0] === "fonts" ? "font:" : path[0] === "icons" ? "icon:" : "";
   if (of) return of + (n === "color" ? "col" : n) + on;
+  // a whole background only goes to another card's
+  if (n === "card_background") return "background";
   if (n === "glass" || n.endsWith("_glass")) return "mat" + on;
   if (f.tint || n.endsWith("_tint") || f.selector?.ui_color || f.selector?.color_rgb || n === "color" || /_(color|background)$/.test(n)) return "col" + on;
   return n.slice(n.lastIndexOf("_") + 1) + on;
@@ -119,6 +121,7 @@ function rgb(v: unknown): number[] | undefined {
 function fit(v: unknown, path: string[], f: Schema): unknown {
   if (v === undefined || v === "" || v === null) return undefined;
   const n = path[path.length - 1];
+  if (n === "card_background") return v;
   const tintLike = (x: unknown): x is { color?: number[]; strength?: number } => !!x && typeof x === "object" && !Array.isArray(x);
   if (f.tint || n.endsWith("_tint")) {
     if (tintLike(v)) return v;

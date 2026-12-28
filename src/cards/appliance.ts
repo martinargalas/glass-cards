@@ -201,6 +201,8 @@ const batteryIcon = (b: number) => (b >= 95 ? "mdi:battery" : b < 5 ? "mdi:batte
 const BAR_ICON: Record<string, string> = { washer: "mdi:washing-machine", dishwasher: "mdi:dishwasher", dryer: "mdi:tumble-dryer", oven: "mdi:stove" };
 
 class GlassAppliance extends GlassElement<ApplianceConfig> {
+  /** the card is its bar */
+  protected override backgroundOn = ".lbar";
   constructor() {
     super();
     // the card's own glass (glass: liquid / light): the WebGL glass over it, as every card's
