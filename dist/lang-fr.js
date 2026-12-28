@@ -4035,7 +4035,28 @@ const e = {
   "Lit by the lens": "Éclairée par la loupe",
   "The icons in the ring take on a little of the colour the lens is at": "Les icônes dans l'anneau prennent un peu de la couleur où se trouve la loupe",
   "The colours and whites offered under the light. Empty: the card's own.": "Les couleurs et blancs proposés sous la lumière. Vide : ceux de la carte.",
-  "White temperatures": "Températures de blanc"
+  "White temperatures": "Températures de blanc",
+  "The player is the first tab, the ones switched on below come after it. Off: the player without tabs": "Le lecteur est le premier onglet, suivi de ceux activés ci-dessous. Désactivé : le lecteur sans onglets",
+  "A tab with the player's playlists, albums and artists": "Un onglet avec les playlists, albums et artistes du lecteur",
+  "A tab with the player's playlists, albums and artists – a tap on the player opens it": "Un onglet avec les playlists, albums et artistes du lecteur – un appui sur le lecteur l'ouvre",
+  "Play together in the sidebar": "Jouer ensemble dans la barre latérale",
+  "A tab with the speakers of the same kind to play along": "Un onglet avec les enceintes du même type qui peuvent jouer ensemble",
+  "The tab shown first. Automatic: Player": "L'onglet affiché en premier. Automatique : Lecteur",
+  "The card opens it by itself. Rows and cards of your own can come under what it shows.": "La carte l'ouvre d'elle-même. Vos propres lignes et cartes peuvent s'ajouter sous son contenu.",
+  "A tap on the cover shows the visualizer – switch it off in Controls to use a tap action.": "Un appui sur la pochette affiche le visualiseur – désactivez-le dans Commandes pour utiliser une action à l'appui.",
+  "While something plays, a tap on the cover shows the visualizer – the tap action works only with nothing playing. Switch the visualizer off in Controls to use it always.": "Pendant la lecture, un appui sur la pochette affiche le visualiseur – l'action à l'appui ne fonctionne que si rien n'est en lecture. Désactivez le visualiseur dans Commandes pour l'utiliser toujours.",
+  "Alarm icon": "Icône du réveil",
+  "Unit (°C)": "Unité (°C)",
+  "Under the number": "Sous le nombre",
+  "Text (Markdown)": "Texte (Markdown)",
+  "Device tile": "Tuile d'appareil",
+  "One device on a tile: a switch, its photo and a level bar": "Un appareil sur une tuile : un interrupteur, sa photo et une barre de niveau",
+  "A few sensors' last hours, one at a time, their names as tabs": "Les dernières heures de quelques capteurs, un à la fois, leurs noms en onglets",
+  "Heating schedule by day – modes or temperatures, across or down a phone": "Programme de chauffage par jour – modes ou températures, en largeur ou en hauteur sur un téléphone",
+  "Number material": "Matériau du nombre",
+  "Default (text)": "Par défaut (texte)",
+  "Mode pill material": "Matériau de la pastille des modes",
+  "Mode colours": "Couleurs des modes"
 };
 export {
   e as fr

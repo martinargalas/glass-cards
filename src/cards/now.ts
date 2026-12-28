@@ -173,7 +173,7 @@ class GlassNow extends GlassElement<NowConfig> {
     const lights = Object.keys(hass.states)
       .filter((e) => e.startsWith("light."))
       .slice(0, 3);
-    return { lights: [{ name: "Domov", entities: lights }] };
+    return { lights: [{ name: "Home", entities: lights }] };
   }
 
   protected watchedEntities(c: NowConfig) {

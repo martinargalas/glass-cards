@@ -474,7 +474,7 @@ export const peopleSpec: EditorSpec = {
     {
       name: "people",
       title: "People",
-      label: (p) => p.name ?? shortId(p.entity) ?? "Osoba",
+      label: (p) => p.name ?? shortId(p.entity) ?? "Person",
       create: () => ({ entity: "" }),
       item: (p) => [
         { name: "entity", selector: { entity: { filter: { domain: "person" } } } },

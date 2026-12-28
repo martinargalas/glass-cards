@@ -554,11 +554,12 @@ const jv = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Jd = {
-  cs: () => import("./lang-cs.js?v=154f09ede6").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=a5faf06d8b").then((n) => n.de),
-  el: () => import("./lang-el.js?v=eb70aaf5ea").then((n) => n.el),
-  es: () => import("./lang-es.js?v=58e30305b3").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=7ff02e68e5").then((n) => n.fr)
+  cs: () => import("./lang-cs.js?v=b65e17d016").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=1f748cc927").then((n) => n.de),
+  el: () => import("./lang-el.js?v=41f61cf2a9").then((n) => n.el),
+  es: () => import("./lang-es.js?v=b8db50aa83").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=83ea1f0ac3").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=f737779986").then((n) => n.ptBR)
 }, N$ = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -568,7 +569,9 @@ const jv = {
   // i18n-ok
   ["es", "Español"],
   // i18n-ok
-  ["fr", "Français"]
+  ["fr", "Français"],
+  // i18n-ok
+  ["pt-BR", "Português (Brasil)"]
   // i18n-ok
 ], hc = (n) => n in Jd ? n : n.split("-")[0] in Jd ? n.split("-")[0] : "", hu = {}, Xf = {}, Wv = 1500, so = {};
 let Ws = "en";
@@ -11262,7 +11265,7 @@ function Xy(n) {
 let el, R_;
 const N_ = () => document.querySelector("home-assistant");
 function Vs() {
-  return R_ ??= import("./glass-editor.js?v=d987faf714").then(
+  return R_ ??= import("./glass-editor.js?v=49793cd67b").then(
     (n) => {
       if (n.loadEditor !== Vs) throw sg();
       return el = n;
@@ -16041,7 +16044,7 @@ const Hx = ["playing", "paused", "on", "buffering"], Gx = ["on", "open", "unlock
     return wt("nowSpec");
   }
   static getStubConfig(t) {
-    return { lights: [{ name: "Domov", entities: Object.keys(t.states).filter((i) => i.startsWith("light.")).slice(0, 3) }] };
+    return { lights: [{ name: "Home", entities: Object.keys(t.states).filter((i) => i.startsWith("light.")).slice(0, 3) }] };
   }
   watchedEntities(t) {
     const e = /* @__PURE__ */ new Set();

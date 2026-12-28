@@ -1,6 +1,6 @@
 /**
  * One dictionary for the cards and the editor. The source language is English: a text's
- * key is its English wording. Other languages are packs keyed by that text (./cs.ts, ./de.ts, ./el.ts, ./es.ts, ./fr.ts);
+ * key is its English wording. Other languages are packs keyed by that text (./cs.ts, ./de.ts, ./el.ts, ./es.ts, ./fr.ts, ./ptBR.ts);
  * a text missing in a pack stays English. The language is the HA user's (Profile →
  * Language) – there is no other place to set it.
  *
@@ -59,6 +59,7 @@ const LOADERS: Record<string, () => Promise<Dict>> = {
   el: () => import("./el").then((m) => m.el),
   es: () => import("./es").then((m) => m.es),
   fr: () => import("./fr").then((m) => m.fr),
+  "pt-BR": () => import("./ptBR").then((m) => m.ptBR),
 };
 /** The languages there is a pack for, by their own name (the editor's language picker). */
 export const LANGS: [string, string][] = [
@@ -68,6 +69,7 @@ export const LANGS: [string, string][] = [
   ["el", "Ελληνικά"], // i18n-ok
   ["es", "Español"], // i18n-ok
   ["fr", "Français"], // i18n-ok
+  ["pt-BR", "Português (Brasil)"], // i18n-ok
 ];
 /** The pack a language uses: "de-CH" → "de", "" without one (English). */
 const codeOf = (l: string) => (l in LOADERS ? l : l.split("-")[0] in LOADERS ? l.split("-")[0] : "");
