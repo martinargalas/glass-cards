@@ -42,6 +42,97 @@ One thing at a time works best:
 
 If something looks wrong, say what you see, or give it a screenshot.
 
+## A whole dashboard in eleven prompts
+
+These eleven messages built one dashboard, in this order. Change the rooms and devices to yours and send them
+one at a time.
+
+**1. A quick test**
+
+```text
+What's on in my house right now?
+```
+
+**2. The first version**
+
+```text
+Read https://raw.githubusercontent.com/martinargalas/glass-cards/main/llms.txt and the
+reference it links to. Then make me a new Glass Cards dashboard called "Home AI" for the
+iPad on my wall. Look at my rooms and devices first. One room at a time, I want to
+switch rooms at the bottom. Do not touch my other dashboards and do not switch anything
+on or off.
+```
+
+**3. The living room, described like furniture**
+
+```text
+Wow, that is a great start! But that's too many rooms for me. Keep the living room,
+kitchen, bedroom and office at the bottom. Now the living room, I want to get that one
+right first. Heating big on the left. Player at the top next to it. Under the player the
+speaker and the air purifier. And a low row at the bottom: the weather, floor lamp, sofa
+lamps and the front door camera. It all has to fit on one screen, you can drop the rest.
+```
+
+**4. Too vague: the AI has to guess**
+
+```text
+Can you make the living room a bit nicer?
+```
+
+**5. Going back**
+
+```text
+Hmm, I liked it better before. Put that back the way it was.
+```
+
+**6. The bedroom, with a layout named in the docs**
+
+```text
+Perfect, the living room is exactly what I wanted. Now the bedroom. I want the smaller
+thermostat there, in the docs that layout is called stepper. Use the space for the
+things I use there: the blinds, the bedside lamps and an alarm clock.
+```
+
+**7. A picture of your own device**
+
+```text
+The coffee machine in the picture isn't mine. I have a Breville Barista Express, the
+steel one. Find a picture of it, cut it out without the background, and put it on the
+card.
+```
+
+**8. Two more windows**
+
+```text
+Two more windows on the left, please. Devices: everything I have in one place, with
+filters at the top, by type and by room. And Alerts: tell me when a window is open, when
+the front door is unlocked, and when the dishwasher is done.
+```
+
+**9. The phone, with a screenshot**
+
+```text
+This is my iPhone. [screenshot] On the phone I want the front door camera at the very
+top, and the weather at the bottom. Don't change anything on the iPad.
+```
+
+**10. After changes by hand**
+
+```text
+I moved a few things around myself in the editor, keep that. And swap the sofa lamps for
+the robot vacuum.
+```
+
+**11. The night**
+
+```text
+I love that it goes dark by itself in the evening. At night I'd like a different
+wallpaper though, the blue hills. Keep the day the way it is.
+```
+
+What makes them work: say where things go (left, next to, under, at the bottom), what you use in the room, and
+what should stay the same.
+
 ## Finish it by hand
 
 Moving a card or picking a colour is quicker in [Dashboard Studio](studio.md): open the dashboard and

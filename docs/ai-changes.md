@@ -262,7 +262,6 @@ does it by default, so set every small tile that doesn't switch something:
   entity: lock.front_door
   name: Lock
   show_toggle: false
-  panel_height: auto
   buttons:
     - name: Unlock
       icon: mdi:lock-open-variant
@@ -275,6 +274,8 @@ does it by default, so set every small tile that doesn't switch something:
 ```
 
 A sidebar belongs to **one device**; a whole topic (security, energy) is a pop-up from the side dock.
+Leave `panel_height` out for a lock, a gate or a door: the sidebar then has the screen's whole height, like the weather's. With
+`auto` it shrinks to a small box that looks like a window of its own.
 
 The weather tile with its sidebar:
 
