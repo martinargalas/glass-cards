@@ -16,6 +16,7 @@ scene, so HA can switch them with its dark mode.
 | Pastel waves | `pastel-waves-day.jpg` | `pastel-waves-night.jpg` | sage, blue, mauve, sand |
 | Topo | `topo-day.jpg` | `topo-night.jpg` | soft colour fields with thin contour lines |
 | Paper | `paper-day.jpg` | `paper-night.jpg` | linen / paper texture |
+| House | `house-day.jpg`, `house-phone-day.jpg` | `house-night.jpg`, `house-phone-night.jpg` | the house demo's photo, generated with AI |
 
 ## Use
 

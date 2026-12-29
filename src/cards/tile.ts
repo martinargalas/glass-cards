@@ -287,9 +287,11 @@ const domainOf = (id?: string) => (id ?? "").split(".")[0];
 
 /**
  * On (the tile coloured, the switch on): a speaker that only plays and pauses while it plays –
- * paused it is off, or a tap that paused it would leave the switch on; the rest by the state.
+ * paused it is off, or a tap that paused it would leave the switch on; a scene or a button is only
+ * run (its state is when that last was); the rest by the state.
  */
-const isOn = (st?: HassEntity) => !!st && (playsOnly(st) ? st.state === "playing" : !OFF.has(st.state));
+const RUNS = new Set(["scene", "button", "input_button"]);
+const isOn = (st?: HassEntity) => !!st && !RUNS.has(domainOf(st.entity_id)) && (playsOnly(st) ? st.state === "playing" : !OFF.has(st.state));
 
 
 /** The animated angle of the light along a device's edge (a custom property that can transition / animate). */
@@ -1497,6 +1499,7 @@ class GlassTile extends GlassElement<TileConfig> {
     if (st && on && (domainOf(c.entity) === "number" || domainOf(c.entity) === "input_number")) return hass.formatEntityState?.(st) ?? st.state;
     // a blind, a gate, a lock: Closed, Opening, Locked, Unlocked – not on / off
     if (st && ["cover", "lock"].includes(domainOf(c.entity))) return hass.formatEntityState?.(st) ?? st.state;
+    if (RUNS.has(domainOf(c.entity))) return "";
     return on ? tr("On") : tr("Off");
   }
 

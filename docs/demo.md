@@ -11,9 +11,9 @@ on the made-up home – pick **Rooms** or **Classic** above it, tablet or phone,
 close the blinds, start the vacuum – it all happens in the demo only. Nothing is sent to your
 devices and no entities are added to Home Assistant.
 
-## Two layouts
+## Three layouts
 
-The same made-up home comes laid out two ways – pick one, or add both:
+The same made-up home comes laid out three ways – pick one, or add more:
 
 | | **Glass demo** (classic) | **Glass demo – rooms** |
 | --- | --- | --- |
@@ -24,8 +24,19 @@ The same made-up home comes laid out two ways – pick one, or add both:
 | Day and night | by the sun | by the sun – its own night wallpaper |
 | Feels like | a wall panel with photos of the rooms | a device dashboard: speakers, purifiers, the coffee machine, the heat pump in pictures |
 
-They are two different approaches, so they live side by side as two dashboards – changing one
-never touches the other.
+### House
+
+**Glass demo – house** – a large photo of the house, by day and at night, and the home's most used cards on one calm surface beside it.
+
+![The house demo](images/tablet-house.webp)
+
+- **Home, Rooms, Devices, Climate, Energy** are in a dock at the top; what isn't there – Alerts, Security, Scenes and Music – at the side. The weekly schedule and the air are tabs of Climate. Scenes and Music are its own pop-ups, the others the rooms demo's.
+- **Rooms** – nine [room cards](cards/room-card.md) of one size, a photo of each; they fill the screen's height. A photo is in colour while the room's lights are on, grey when they are off. The blinds' button opens a ring of choices. A tap on a card opens the room: its thermostat, lights, blinds, player and appliances.
+- **On a phone** the photo is at the top, the cards under it and the dock at the bottom.
+- **Your own house** – put its photo under *Appearance → Wallpaper*, the night one under `dark:`. A phone can have its own: `responsive: { mobile: { wallpaper: /local/house-phone.jpg } }`.
+
+They are different approaches, so they live side by side as dashboards of their own – changing one
+never touches the others.
 
 ## Add it
 
@@ -33,7 +44,7 @@ never touches the other.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
 2. Click **New dashboard** in the top bar and pick a layout by its picture – **Day** / **Night** shows it at that time.
 
-The first time it adds both layouts: the one you picked in the sidebar (it opens in Dashboard
+**House** is added only when you pick it. With **By room** or **Classic**, the first time adds both of them: the one you picked in the sidebar (it opens in Dashboard
 Studio) and the other one beside it, hidden from the sidebar.
 Dashboard Studio says so and offers **Show in the sidebar**; you also find it in
 *Settings → Dashboards*. Later **Open it** under a picture just opens that layout – your changes are kept.
@@ -50,7 +61,7 @@ sidebar, and Dashboard Studio tells you (**Show in the sidebar**). Delete it and
 
 Each layout adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
 (the pop-up windows live there, as Glass Cards keeps them – see [Layout → Pop-ups](layout.md#pop-ups)).
-The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**.
+The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**; the house one the same with **– house**.
 
 > **Keep the pop-ups dashboard.** It is hidden from the sidebar but listed in *Settings → Dashboards*.
 > The demo's pop-ups – and what you change in them – live there. Deleted by mistake? Pick the same

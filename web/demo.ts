@@ -1,7 +1,7 @@
 // The live demo for the web site: the real cards on the made-up demo home, no Home
 // Assistant needed. The page around it steers it with the address or postMessage:
 //   ?look=liquid|frosted|apple-home|light|solid  &night=1  &open=lights (a pop-up)
-//   ?dash=rooms  the rooms dashboard (&view=number|climate its other pages) instead of the classic one
+//   ?dash=house  the house dashboard, ?dash=rooms  the rooms dashboard (&view=number|climate its other pages) instead of the classic one
 //   ?studio=1  Dashboard Studio over it, editing this very dashboard
 //   postMessage({ glass: { look, night, open } })
 // Phone or tablet is the frame's width, as on a real screen (under 700 px: phone).
@@ -9,7 +9,7 @@ import "./icons";
 import "./ha-runtime";
 import "./editor-shims";
 import "../src/index";
-import { DEMO_DASHBOARD, ROOMS_DASHBOARD } from "../src/demo/dashboard";
+import { DEMO_DASHBOARD, HOUSE_DASHBOARD, ROOMS_DASHBOARD } from "../src/demo/dashboard";
 import { demoHass, onDemoChange } from "../src/demo/hass";
 import { loadEditor } from "../src/editor/lazy";
 
@@ -40,7 +40,8 @@ window.addEventListener("location-changed", () => location.hash && rest());
 
 const q = new URLSearchParams(location.search);
 // ?dash=rooms: the rooms demo (a dock at the side, rooms picked at the bottom); &view=number: another of its views
-const views = (q.get("dash") === "rooms" ? ROOMS_DASHBOARD : DEMO_DASHBOARD).views;
+const DASHES: Record<string, typeof DEMO_DASHBOARD> = { rooms: ROOMS_DASHBOARD, house: HOUSE_DASHBOARD };
+const views = (DASHES[q.get("dash") ?? ""] ?? DEMO_DASHBOARD).views;
 const base = structuredClone((views.find((v: { path?: string }) => v.path === q.get("view")) ?? views[0]).cards[0]);
 // trying a pop-up out: cards kept in sessionStorage (glass-demo-overlay, a JSON list) join the overlay
 try {

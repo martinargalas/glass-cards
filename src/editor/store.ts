@@ -5,7 +5,7 @@
  * browser (IndexedDB), to put back with "Undo the last save".
  */
 
-import { DEMO_DASHBOARD, DEMO_POPUPS, DEMO_POPUPS_URL, ROOMS_DASHBOARD, ROOMS_POPUPS } from "../demo/dashboard";
+import { DEMO_DASHBOARD, DEMO_POPUPS, HOUSE_DASHBOARD, HOUSE_POPUPS, ROOMS_DASHBOARD, ROOMS_POPUPS } from "../demo/dashboard";
 import { DEMO_NEWS } from "../demo/news";
 import { DEMO_URLS, popupsOf, stampState, sumOf, type DemoKind, type Stamp } from "../demo/stamp";
 import { DEMO_VERSIONS } from "../demo/versions";
@@ -54,6 +54,7 @@ export function saveConfig(hass: WS, url: string | null, config: Cfg) {
  * The same made-up home laid out in different ways – each a dashboard of its own with its own pop-ups:
  *   classic  glass-demo        a dock at the bottom opens the pop-ups, room cards on the page
  *   rooms    glass-demo-rooms  a dock at the side opens the pop-ups, one at the bottom picks the room
+ *   house    glass-demo-house  a photo of the house behind, its cards at the side – added only when picked in the gallery
  * Of each, two at most:
  *   <url>         the user's: added once; once they change it, never touched again
  *   <url>-latest  the cards': the newest demo, written over by every newer one
@@ -88,6 +89,7 @@ export const isDemoPopups = (url: unknown) => typeof url === "string" && /^glass
 /** The demos, in the order the gallery shows them; each one's pictures: demo-assets/preview-<kind>(-night).webp. */
 export const DEMOS: Record<DemoKind, DemoDef> = {
   rooms: { kind: "rooms", ...DEMO_URLS.rooms, title: "Glass demo – rooms", icon: "mdi:view-dashboard-variant-outline", name: "By room", text: "One room at a time, its devices in pictures. Pop-ups open from the side, rooms are picked at the bottom.", dash: ROOMS_DASHBOARD, popups: ROOMS_POPUPS, version: DEMO_VERSIONS.rooms },
+  house: { kind: "house", ...DEMO_URLS.house, title: "Glass demo – house", icon: "mdi:home-outline", name: "House", text: "A photo of your house by day and at night, the home's most used cards beside it. On a phone the photo is at the top.", dash: HOUSE_DASHBOARD, popups: HOUSE_POPUPS, version: DEMO_VERSIONS.house },
   classic: { kind: "classic", ...DEMO_URLS.classic, title: "Glass demo", icon: "mdi:creation-outline", name: "Classic", text: "The whole home on one page: a photo of every room, the time and weather beside them, pop-ups at the bottom.", dash: DEMO_DASHBOARD, popups: DEMO_POPUPS, version: DEMO_VERSIONS.classic },
 };
 
@@ -126,7 +128,7 @@ async function dashboards(hass: WS) {
 async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(url), sidebar = true) {
   const list = await dashboards(hass);
   const pops = popupsOf(url);
-  const dash = { ...renamed(structuredClone(d.dash), DEMO_POPUPS_URL, pops), title };
+  const dash = { ...renamed(structuredClone(d.dash), popupsOf(d.url), pops), title };
   const popups = { ...structuredClone(d.popups), title: `${title} – pop-ups` };
   for (const [u, cfg, side] of [
     [pops, popups, false],

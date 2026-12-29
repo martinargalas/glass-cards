@@ -177,6 +177,36 @@ const LIVE: Record<string, DemoState> = {
   "sensor.front_door_battery": ["86", { friendly_name: "Front door battery", unit_of_measurement: "%", device_class: "battery" }],
   "lock.back_door": ["unlocked", { friendly_name: "Back door", supported_features: 0 }],
   "cover.garage_door": ["closed", { friendly_name: "Garage door", device_class: "garage", supported_features: 1 | 2 | 8 }],
+  // the garage: the car on its charger
+  "switch.car_charger": ["on", { friendly_name: "Car charger", device_class: "outlet", icon: "mdi:ev-station" }],
+  "sensor.car_battery": ["78", { friendly_name: "Car battery", unit_of_measurement: "%", device_class: "battery", state_class: "measurement" }],
+  "sensor.car_range": ["312", { friendly_name: "Car range", unit_of_measurement: "km", device_class: "distance", state_class: "measurement" }],
+  "sensor.car_charger_power": ["1100", { friendly_name: "Car charger power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
+  "light.garage": ["on", { friendly_name: "Garage", brightness: 220, color_mode: "brightness", supported_color_modes: ["brightness"] }],
+  "light.garage_workbench": ["off", { friendly_name: "Workbench", color_mode: null, supported_color_modes: ["brightness"] }],
+  "sensor.garage_temperature": ["16.2", { friendly_name: "Garage temperature", unit_of_measurement: "°C", device_class: "temperature", state_class: "measurement" }],
+  "switch.garage_freezer": ["on", { friendly_name: "Garage freezer", device_class: "outlet" }],
+  "binary_sensor.garage_motion": ["off", { friendly_name: "Garage motion", device_class: "motion" }],
+  // the kids' room: its lamps are off (its photo is grey), a humidifier running
+  "light.kids_ceiling": ["off", { friendly_name: "Kids' ceiling", color_mode: null, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "light.kids_lamp": ["off", { friendly_name: "Moon lamp", color_mode: null, supported_color_modes: ["brightness"] }],
+  "sensor.kids_humidity": ["48", { friendly_name: "Kids' room humidity", unit_of_measurement: "%", device_class: "humidity", state_class: "measurement" }],
+  "switch.kids_humidifier": ["on", { friendly_name: "Humidifier", icon: "mdi:air-humidifier" }],
+  // the bathroom: the mirror lit, the fan after a shower
+  "light.bathroom_ceiling": ["off", { friendly_name: "Bathroom ceiling", color_mode: null, supported_color_modes: ["brightness"] }],
+  "light.bathroom_mirror": ["on", { friendly_name: "Mirror", brightness: 180, color_mode: "color_temp", color_temp_kelvin: 3000, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
+  "sensor.bathroom_humidity": ["61", { friendly_name: "Bathroom humidity", unit_of_measurement: "%", device_class: "humidity", state_class: "measurement" }],
+  "fan.bathroom_fan": ["on", { friendly_name: "Bathroom fan", percentage: 40, percentage_step: 20, supported_features: 1 }],
+  "switch.towel_rail": ["on", { friendly_name: "Towel rail", icon: "mdi:radiator" }],
+  "binary_sensor.bathroom_window": ["off", { friendly_name: "Bathroom window", device_class: "window" }],
+  "binary_sensor.bathroom_leak": ["off", { friendly_name: "Water leak", device_class: "moisture" }],
+  // the entrance and the garden
+  "light.porch": ["on", { friendly_name: "Porch", brightness: 140, color_mode: "brightness", supported_color_modes: ["brightness"] }],
+  "binary_sensor.front_door": ["off", { friendly_name: "Front door", device_class: "door" }],
+  "binary_sensor.doorbell": ["off", { friendly_name: "Doorbell" }],
+  "light.garden_path": ["off", { friendly_name: "Path lights", color_mode: null, supported_color_modes: ["brightness"] }],
+  "sensor.soil_moisture": ["34", { friendly_name: "Soil moisture", unit_of_measurement: "%", device_class: "moisture", state_class: "measurement" }],
+  "switch.irrigation": ["off", { friendly_name: "Irrigation", icon: "mdi:sprinkler-variant" }],
   "switch.christmas_tree": ["on", { friendly_name: "Christmas tree", device_class: "outlet" }],
   "sensor.christmas_tree_power": ["18.4", { friendly_name: "Christmas tree power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }],
   "switch.coffee_grinder": ["off", { friendly_name: "Coffee grinder", device_class: "outlet" }],
@@ -561,6 +591,16 @@ export function demoHistory(id: string, now: HassEntity, start: number, end: num
       const h = new Date(t).getHours() + new Date(t).getMinutes() / 60;
       const v = h >= 19.5 && h < 23.6 ? 300 + noise(id, i) * 120 : h >= 12 && h < 13.5 ? 95 + noise(id, i) * 50 : 0;
       out.push({ s: String(Math.round(v)), lu: t / 1000 });
+    }
+    out.push({ s: now.state, lu: end / 1000 });
+    return out;
+  }
+  // what the house takes: little at night, a morning and an evening peak, the kettle and the washing machine between
+  if (id === "sensor.inverter_house_consumption") {
+    for (let t = start, i = 0; t < end; t += step, i++) {
+      const h = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+      const v = 330 + 1300 * Math.exp(-(((h - 7.4) / 1.1) ** 2)) + 700 * Math.exp(-(((h - 13) / 1.6) ** 2)) + 1900 * Math.exp(-(((h - 19) / 1.9) ** 2));
+      out.push({ s: String(Math.round(v * (0.85 + noise(id, i) * 0.3))), lu: t / 1000 });
     }
     out.push({ s: now.state, lu: end / 1000 });
     return out;

@@ -15,6 +15,7 @@ export type DemoKind = keyof typeof DEMO_VERSIONS;
 export const DEMO_URLS: Record<DemoKind, { url: string; latest: string }> = {
   classic: { url: "glass-demo", latest: "glass-demo-latest" },
   rooms: { url: "glass-demo-rooms", latest: "glass-demo-rooms-latest" },
+  house: { url: "glass-demo-house", latest: "glass-demo-house-latest" },
 };
 /** A demo dashboard's pop-ups: a hidden dashboard beside it. */
 export const popupsOf = (url: string) => `${url}-popups`;

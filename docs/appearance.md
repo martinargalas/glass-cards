@@ -303,6 +303,9 @@ with the cards; any image URL works too (`/local/wallpapers/my-day.jpg`). Empty 
 | Grey waves | `glass:grey-waves-day` | `glass:grey-waves-night` |
 | Pastel waves | `glass:pastel-waves-day` | `glass:pastel-waves-night` |
 | Warm room | `glass:room-brown-day` | `glass:room-brown-night` |
+| House | `glass:house-day`, for a phone `glass:house-phone-day` | `glass:house-night`, `glass:house-phone-night` |
+
+A phone can have a picture of its own – `responsive: { mobile: { wallpaper: … } }`, its night one under `dark:` the same way.
 
 The wallpaper is set by the glass dashboard and remembered by the browser, so a reload at night
 doesn't flash the day picture. Calm pictures work best: glass refracts what's behind it, and

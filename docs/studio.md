@@ -44,7 +44,7 @@ and saves straight to Home Assistant.
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
 | ↶ ↷ | Undo and redo (⌘Z / Ctrl+Z, ⇧⌘Z) |
-| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators |
+| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room**, **House** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators |
 | **Save** | Saves. The clock-arrow button next to it undoes the last save. Opened from the card editor it reads **Done**: the card editor's **Save** saves. |
 
 ## The preview

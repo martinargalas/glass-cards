@@ -1410,6 +1410,11 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         white-space: nowrap;
         display: block;
       }
+      /* in a line of text, not a flex row: it needs a box of its own to keep its shape */
+      .txt.stack .chev {
+        display: inline-block;
+        margin: 0 3px 2px 5px;
+      }
       .txt.stack .st {
         flex: none;
         font-size: 12px;

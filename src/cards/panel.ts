@@ -1,3 +1,4 @@
+import { hasBackground, type CardBackground } from "../core/card-background";
 import { tr } from "../i18n";
 import type { PropertyValues } from "lit";
 import { css, html, nothing } from "lit";
@@ -848,8 +849,10 @@ class GlassPanel extends GlassElement<PanelConfig> {
       // its own background material (not the one passed down) draws a tile
       // (by the card's config: its glass attribute may not be set yet when the panel is drawn)
       const g = el.getAttribute("glass");
-      const mine = (el as { _config?: { glass?: string } })._config?.glass;
-      const own = bare ? g !== "none" : !!mine && mine !== "none";
+      const conf = (el as { _config?: { glass?: string; card_background?: CardBackground } })._config;
+      const mine = conf?.glass;
+      // a background of its own is a tile too (its paddings, its corners)
+      const own = bare ? g !== "none" : (!!mine && mine !== "none") || hasBackground(conf?.card_background);
       if (own !== el.hasAttribute("own-tile")) {
         el.toggleAttribute("own-tile", own);
         (el as any).requestUpdate?.();

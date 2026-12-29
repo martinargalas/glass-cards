@@ -5724,7 +5724,7 @@ export class GlassStudio extends LitElement {
         }
       } else {
         if (!targets.size) {
-          this._notice = { kind: "ok", text: t("Nothing to save") };
+          this._notice = { kind: "ok", text: t("Everything is saved – nothing has changed since") };
           return;
         }
         if (!(done = await this._write(targets, again, force))) return;

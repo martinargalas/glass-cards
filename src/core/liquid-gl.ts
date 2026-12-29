@@ -469,14 +469,15 @@ export function wallpaperUrl(url: string | undefined): string | undefined {
 }
 export const assetUrl = wallpaperUrl;
 
-export function setWallpaper(url: string | undefined) {
+/** `top`: a picture taller than the screen keeps its top (a phone's own one), else its middle. */
+export function setWallpaper(url: string | undefined, top = false) {
   url = wallpaperUrl(url);
   const el = deepFind(document, "hui-view-background") as HTMLElement | null;
   if (!el) return false;
   // the whole picture's placing too: the theme is only a plain colour (no flash of the day picture)
   const fit: [string, string][] = [
     ["background-size", "cover"],
-    ["background-position", "center"],
+    ["background-position", top ? "center top" : "center"],
     ["background-repeat", "no-repeat"],
     ["background-attachment", "fixed"],
   ];

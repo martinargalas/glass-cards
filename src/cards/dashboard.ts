@@ -1030,14 +1030,24 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _wallpaper?: string;
   private _wallpaperTries = 0;
 
+  /** The wallpaper of the time of day on this device: a phone may have its own (`responsive: { mobile: { wallpaper } }`). */
+  private _wallpaperNow(dark: boolean): string | undefined {
+    const c = nightConfig<DashboardConfig>(this._rawConfig ?? ({} as DashboardConfig), dark);
+    return (configForMode(c, this._mode) as DashboardConfig | null)?.wallpaper ?? c.wallpaper;
+  }
+  /** The phone's own wallpaper is the one shown: it keeps its top, whatever the screen's height. */
+  private get _wallpaperTop(): boolean {
+    return this._mode === "mobile" && !!(this._rawConfig?.responsive as { mobile?: DashboardConfig } | undefined)?.mobile?.wallpaper;
+  }
+
   /** The configured day / night wallpaper on HA's view background (it may not exist yet on first render). */
   private _applyWallpaper(dark: boolean) {
     // the page's wallpaper belongs to the real dashboard, not to an editor preview
     if (this._preview) return;
     // from the config as set: this one may still be the other time of day's
-    const url = nightConfig<DashboardConfig>(this._rawConfig ?? ({} as DashboardConfig), dark).wallpaper;
+    const url = this._wallpaperNow(dark);
     if (url === this._wallpaper) return;
-    if (setWallpaper(url)) {
+    if (setWallpaper(url, this._wallpaperTop)) {
       this._wallpaper = url;
       try {
         url
@@ -1382,8 +1392,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // editor preview: the dashboard with its dock below, scaled to fit, on the wallpaper if asked
     let bg = "";
     if (this.previewBackground) {
-      const url = wallpaperUrl(nightConfig<DashboardConfig>(this._rawConfig ?? ({} as DashboardConfig), this.hasAttribute("dark")).wallpaper);
-      bg = `background:${url ? `url('${url}') center / cover no-repeat` : "var(--lovelace-background, var(--primary-background-color))"}`;
+      const url = wallpaperUrl(this._wallpaperNow(this.hasAttribute("dark")));
+      bg = `background:${url ? `url('${url}') center ${this._wallpaperTop ? "top" : "center"} / cover no-repeat` : "var(--lovelace-background, var(--primary-background-color))"}`;
     }
     // the device's screen: a phone's content scrolls under the dock at the bottom edge; a tablet's
     // layout ends at the dock's top edge, as on the screen (the space measured in _measureDock)
