@@ -69,7 +69,7 @@ Details: [Install](docs/install.md).
 ## Quick start
 
 1. Open one of your dashboards with `?glass-studio` at the end of the address – Dashboard Studio opens.
-2. Click **Demo dashboard** – the demo home, pop-ups and all, on a made-up home, appears in the sidebar.
+2. Click **New dashboard** and pick a demo by its picture – a made-up home, pop-ups and all, appears in the sidebar.
 3. Look around, then [build your own](docs/first-dashboard.md).
 
 ```yaml

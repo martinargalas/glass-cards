@@ -21,6 +21,8 @@ export interface DashInfo {
   url: string | null;
   title: string;
   mode: "storage" | "yaml";
+  /** not in the sidebar */
+  hidden?: boolean;
 }
 
 export async function listDashboards(hass: WS): Promise<DashInfo[]> {
@@ -30,7 +32,7 @@ export async function listDashboards(hass: WS): Promise<DashInfo[]> {
   ]);
   return [
     { url: null, title: "Overview", mode: info?.mode === "yaml" ? "yaml" : "storage" },
-    ...list.map((d) => ({ url: String(d.url_path), title: String(d.title ?? d.url_path), mode: d.mode === "yaml" ? ("yaml" as const) : ("storage" as const) })),
+    ...list.map((d) => ({ url: String(d.url_path), title: String(d.title ?? d.url_path), mode: d.mode === "yaml" ? ("yaml" as const) : ("storage" as const), hidden: d.show_in_sidebar === false })),
   ];
 }
 
@@ -49,7 +51,7 @@ export function saveConfig(hass: WS, url: string | null, config: Cfg) {
 }
 
 /* ── the demo dashboards ────────────────────────────────────────────────────
- * Two demos, two ways to lay out a home – each a dashboard of its own with its own pop-ups:
+ * The same made-up home laid out in different ways – each a dashboard of its own with its own pop-ups:
  *   classic  glass-demo        a dock at the bottom opens the pop-ups, room cards on the page
  *   rooms    glass-demo-rooms  a dock at the side opens the pop-ups, one at the bottom picks the room
  * Of each, two at most:
@@ -67,18 +69,26 @@ export interface DemoDef {
   /** the newest, beside a user's changed one */
   latest: string;
   title: string;
+  icon: string;
+  /** in the gallery: its name and what it is (translated there) */
+  name: string;
+  text: string;
   dash: Cfg;
   popups: Cfg;
   /** changes whenever its YAML does */
   version: string;
 }
 
+/** The pop-ups a demo comes with, by the url of its pop-ups dashboard. */
+export const bundledPopups = (url: string): Cfg | undefined => Object.values(DEMOS).find((d) => popupsOf(d.url) === url)?.popups;
+
 /** Any demo's pop-ups dashboard (the demo hass serves its pictures from the bundle). */
 export const isDemoPopups = (url: unknown) => typeof url === "string" && /^glass-demo(-[\w-]+)?-popups$/.test(url);
 
+/** The demos, in the order the gallery shows them; each one's pictures: demo-assets/preview-<kind>(-night).webp. */
 export const DEMOS: Record<DemoKind, DemoDef> = {
-  classic: { kind: "classic", ...DEMO_URLS.classic, title: "Glass demo", dash: DEMO_DASHBOARD, popups: DEMO_POPUPS, version: DEMO_VERSIONS.classic },
-  rooms: { kind: "rooms", ...DEMO_URLS.rooms, title: "Glass demo – rooms", dash: ROOMS_DASHBOARD, popups: ROOMS_POPUPS, version: DEMO_VERSIONS.rooms },
+  rooms: { kind: "rooms", ...DEMO_URLS.rooms, title: "Glass demo – rooms", icon: "mdi:view-dashboard-variant-outline", name: "By room", text: "One room at a time, its devices in pictures. Pop-ups open from the side, rooms are picked at the bottom.", dash: ROOMS_DASHBOARD, popups: ROOMS_POPUPS, version: DEMO_VERSIONS.rooms },
+  classic: { kind: "classic", ...DEMO_URLS.classic, title: "Glass demo", icon: "mdi:creation-outline", name: "Classic", text: "The whole home on one page: a photo of every room, the time and weather beside them, pop-ups at the bottom.", dash: DEMO_DASHBOARD, popups: DEMO_POPUPS, version: DEMO_VERSIONS.classic },
 };
 
 /** Where the classic demo lives once added. */
@@ -127,7 +137,7 @@ async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(ur
       const old = await loadConfig(hass, u).catch(() => undefined);
       if (old?.views?.length) await backup(u, old);
     } else
-      await hass.callWS({ type: "lovelace/dashboards/create", url_path: u, title: side ? title : `${title} – pop-ups`, icon: side ? (d.kind === "rooms" ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline") : "mdi:window-restore", show_in_sidebar: side && sidebar, require_admin: false, mode: "storage" });
+      await hass.callWS({ type: "lovelace/dashboards/create", url_path: u, title: side ? title : `${title} – pop-ups`, icon: side ? d.icon : "mdi:window-restore", show_in_sidebar: side && sidebar, require_admin: false, mode: "storage" });
     await saveConfig(hass, u, stamped(cfg, d));
   }
 }
@@ -171,7 +181,7 @@ async function setRoomsSeen(hass: WS, v: RoomsSeen) {
  * sidebar, the other layout beside it hidden – in Settings → Dashboards for whoever wants it.
  * Returns where the shown one is and the hidden one, if it was added now.
  */
-export async function addDemos(hass: WS, kind: DemoKind = "rooms"): Promise<{ url: string; also?: DemoDef }> {
+export async function addDemos(hass: WS, kind: "classic" | "rooms" = "rooms"): Promise<{ url: string; also?: DemoDef }> {
   const other = DEMOS[kind === "rooms" ? "classic" : "rooms"];
   const had = (await dashboards(hass)).some((x) => x.url_path === other.url);
   const url = await addDemoDashboard(hass, kind);

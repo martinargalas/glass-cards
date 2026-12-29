@@ -31,13 +31,12 @@ never touches the other.
 
 1. Open Dashboard Studio: add `?glass-studio` to the address of any Home Assistant page, e.g.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
-2. Click **Demo dashboard** in the top bar.
+2. Click **New dashboard** in the top bar and pick a layout by its picture – **Day** / **Night** shows it at that time.
 
-The first time it adds both layouts: **Glass demo – rooms** in the sidebar (it opens in Dashboard
-Studio) and **Glass demo** – all the rooms together on one page – beside it, hidden from the sidebar.
+The first time it adds both layouts: the one you picked in the sidebar (it opens in Dashboard
+Studio) and the other one beside it, hidden from the sidebar.
 Dashboard Studio says so and offers **Show in the sidebar**; you also find it in
-*Settings → Dashboards*. Later **Demo dashboard** lets you pick **Classic** or **By room** and just
-opens it – your changes are kept.
+*Settings → Dashboards*. Later **Open it** under a picture just opens that layout – your changes are kept.
 
 After an install, the bell gets a notification **Glass Cards are installed** with
 **Install the demo dashboard →** – the same, without Dashboard Studio ([Install → Your first Glass dashboard](install.md#your-first-glass-dashboard)).
@@ -55,7 +54,7 @@ The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-up
 
 > **Keep the pop-ups dashboard.** It is hidden from the sidebar but listed in *Settings → Dashboards*.
 > The demo's pop-ups – and what you change in them – live there. Deleted by mistake? Pick the same
-> layout under **Demo dashboard** again: it comes back.
+> layout under **New dashboard** again: it comes back.
 
 **What it adds to your Home Assistant's files:** nothing beyond the Glass Cards download itself.
 The demo's pictures – the rooms, cameras, wallpapers and the small device pictures of the rooms

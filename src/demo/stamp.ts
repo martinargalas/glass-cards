@@ -9,7 +9,7 @@ import { loadEditor } from "../editor/lazy";
 export type WS = { callWS<T>(m: Record<string, unknown>): Promise<T> };
 type Cfg = Record<string, any>;
 
-export type DemoKind = "classic" | "rooms";
+export type DemoKind = keyof typeof DEMO_VERSIONS;
 
 /** Where each demo lives: the user's, and the newest beside a changed one. */
 export const DEMO_URLS: Record<DemoKind, { url: string; latest: string }> = {

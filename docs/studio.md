@@ -36,6 +36,7 @@ and saves straight to Home Assistant.
 
 | | |
 | --- | --- |
+| The dashboard's name | Switches to another of your dashboards. With unsaved changes Dashboard Studio asks first. |
 | **Mobile / Tablet / desktop** | Which layout the preview shows – the phone one or the one for wider screens |
 | **Preview / Schematic** | The real cards, or a wireframe of the grid where you drag column widths and row heights |
 | Light / dark | The studio's own colours: as Home Assistant, light or dark (kept in this browser). The dashboard keeps its own day / night. |
@@ -43,8 +44,7 @@ and saves straight to Home Assistant.
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
 | ↶ ↷ | Undo and redo (⌘Z / Ctrl+Z, ⇧⌘Z) |
-| **Demo dashboard** | Adds the [demo dashboard](demo.md) – **Classic** (room cards, a dock at the bottom) or **By room** (a dock at the side, rooms at the bottom); standalone studio, administrators |
-| **From your rooms** | A glass dashboard built from your own areas: their lights, blinds and temperatures |
+| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators |
 | **Save** | Saves. The clock-arrow button next to it undoes the last save. Opened from the card editor it reads **Done**: the card editor's **Save** saves. |
 
 ## The preview

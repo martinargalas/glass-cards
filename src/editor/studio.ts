@@ -7,7 +7,8 @@ import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, par
 import { popupBody, popupMenu } from "../cards/popup";
 import { language, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
 import { LiquidController } from "../core/liquid";
-import { addStarterDashboard } from "./starter";
+import { assetUrl } from "../core/liquid-gl";
+import { addStarterDashboard, STARTER_URL } from "./starter";
 import { ALSO_KEY } from "./offer";
 import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, dropOldBackups, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { merge, same as equal } from "./merge";
@@ -229,7 +230,8 @@ export class GlassStudio extends LitElement {
     _popOpen: { state: true },
     _popTop: { state: true },
     _newPop: { state: true },
-    _demoPick: { state: true },
+    _gallery: { state: true },
+    _galleryNight: { state: true },
     _wdrag: { state: true },
     _guiAvail: { state: true },
     _del: { state: true },
@@ -1703,6 +1705,12 @@ export class GlassStudio extends LitElement {
           else this._undo();
           return;
         }
+        if (e.key === "Escape" && this._gallery) {
+          e.preventDefault();
+          e.stopPropagation();
+          this._gallery = false;
+          return;
+        }
         if (e.key === "Escape" && (this._addAt || this._del || this._menu)) {
           // only the pop-over closes: the dialog's own Escape (closing the editor) must not follow
           e.preventDefault();
@@ -1784,11 +1792,13 @@ export class GlassStudio extends LitElement {
   }
 
   protected override updated() {
+    this._fitBar();
     this._syncDemo();
     this._panCheck();
     if (!this._demoChecked && this.hass?.user?.is_admin && typeof (this.hass as any).callWS === "function") {
       this._demoChecked = true;
       void this._checkDemo();
+      if (this.haDialog) void listDashboards(this.hass as any).then((l) => (this._dashList ??= l), () => undefined);
       void dropOldBackups(this.hass as any);
     }
     this._mountPreview();
@@ -3209,8 +3219,9 @@ export class GlassStudio extends LitElement {
 
   /** The next pick keeps the shown pop-up open (the dock lent to it picked: its settings beside it). */
   private _keepPop = false;
-  /** The top bar's Demo dashboard: which of the two demos to add, open. */
-  declare _demoPick?: boolean;
+  /** The gallery of dashboards to add, over the studio; its pictures by day or at night. */
+  declare _gallery?: boolean;
+  declare _galleryNight?: boolean;
 
   /** Where the open pop-up sits in the config (undefined: shown only, from a YAML dashboard). */
   declare _popAt?: Path;
@@ -5824,39 +5835,108 @@ export class GlassStudio extends LitElement {
             ${h.hits.map((x, i) => html`<option value=${i} ?selected=${i === h.which}>${x.label}</option>`)}
           </select>`
         : nothing}
-      ${this.hass?.user?.is_admin
-        ? html`<span class="demo-wrap">
-            <button class="quiet" title=${t("A made-up home with every glass card on it – nothing it does reaches your devices")} ?disabled=${this._busy} @click=${() =>
-                this._dashList?.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url) ? (this._demoPick = !this._demoPick) : void this._addDemo("rooms")}>
-              <ha-icon .icon=${"mdi:creation-outline"}></ha-icon><span class="lbl">${t("Demo dashboard")}</span>
-            </button>
-            ${this._demoPick
-              ? html`<div class="demo-pick" @pointerdown=${(e: Event) => e.stopPropagation()}>
-                  <div class="hint">${t("A made-up home – nothing it does reaches your devices.")}</div>
-                  <button class="add-item" @click=${() => void this._addDemo("classic")}>
-                    <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
-                    <span><b>${t("Classic")}</b><small>${t("Room cards, a dock at the bottom")}</small></span>
-                  </button>
-                  <button class="add-item" @click=${() => void this._addDemo("rooms")}>
-                    <ha-icon .icon=${"mdi:view-dashboard-variant-outline"}></ha-icon>
-                    <span><b>${t("By room")}</b><small>${t("A dock at the side, rooms at the bottom")}</small></span>
-                  </button>
-                  <div class="hint">${t("Each comes with a hidden “– pop-ups” dashboard: its pop-ups and your changes to them live there – keep it.")}</div>
-                </div>`
-              : nothing}
-          </span>
-          <button class="quiet" title=${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")} ?disabled=${this._busy} @click=${() => void this._addStarter()}>
-            <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon><span class="lbl">${t("From your rooms")}</span>
-          </button>`
-        : nothing}
+      ${this._galleryButton()}
     </span>`;
+  }
+
+  /** Over HA's card dialog: the same picker of dashboards; another one opens at its own address, in the studio. */
+  private _dialogBar() {
+    const here = (this.lovelace as any)?.urlPath ?? this._panel()?.lovelace?.urlPath ?? null;
+    // the Overview only when it is the one edited: its address differs between versions of HA
+    const list = (this._dashList ?? []).filter((d) => d.url === here || d.url !== null);
+    return html`<span class="host">
+      <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
+      ${list.some((d) => d.url === here)
+        ? html`<select
+            title=${t("Dashboard to edit")}
+            ?disabled=${this._busy}
+            @change=${(e: Event) => {
+              const el = e.target as HTMLSelectElement;
+              if (this._mayLeave()) this._goTo(el.value);
+              else el.value = here ?? "";
+            }}
+          >
+            ${list.map((d) => html`<option value=${d.url ?? ""} ?selected=${d.url === here}>${d.url === null ? t("Overview") : d.title}${d.mode === "yaml" ? " (YAML)" : ""}</option>`)}
+          </select>`
+        : html`<span class="title">Dashboard Studio</span>`}
+      ${this._galleryButton()}
+    </span>`;
+  }
+
+  /** New dashboard, in the bar: an administrator's, in the studio on its own and over HA's card dialog. */
+  private _galleryButton() {
+    if (!this.hass?.user?.is_admin) return nothing;
+    return html`<button class="quiet" title=${t("Pick a dashboard by its picture and add it")} ?disabled=${this._busy} @click=${() => void this._openGallery()}>
+      <ha-icon .icon=${"mdi:view-gallery-outline"}></ha-icon><span class="lbl">${t("New dashboard")}</span>
+    </button>`;
+  }
+
+  private async _openGallery() {
+    // over HA's card dialog nothing listed the dashboards yet: which ones are here already
+    this._dashList ??= await listDashboards(this.hass as any).catch(() => undefined);
+    this._gallery = true;
+  }
+
+  /** The dashboards to add, by their pictures: the demos, and one built from the user's own rooms. */
+  private _galleryView() {
+    const night = !!this._galleryNight;
+    const have = (url: string) => this._dashList?.find((x) => x.url === url);
+    const time = (on: boolean, icon: string, name: string) => html`<button class=${night === on ? "on" : ""} aria-pressed=${night === on} @click=${() => (this._galleryNight = on)}>
+      <ha-icon .icon=${icon}></ha-icon><span>${t(name)}</span>
+    </button>`;
+    return html`<div class="gallery" role="dialog" aria-modal="true" aria-label=${t("New dashboard")}>
+      <div class="gallery-in">
+        <header>
+          <div>
+            <h2>${t("New dashboard")}</h2>
+            <p>${t("Each runs on a made-up home – nothing it does reaches your devices. It opens beside your dashboards.")}</p>
+          </div>
+          <span class="seg">${time(false, "mdi:white-balance-sunny", "Day")}${time(true, "mdi:weather-night", "Night")}</span>
+          <button class="icon" title=${t("Close")} @click=${() => (this._gallery = false)}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
+        </header>
+        <div class="gallery-grid">
+          ${Object.values(DEMOS).map((d) => {
+            const mine = have(d.url);
+            const pic = (n: boolean) => html`<img class=${n === night ? "on" : ""} src=${assetUrl(`glass:demo/preview-${d.kind}${n ? "-night" : ""}.webp`)!} alt="" draggable="false" />`;
+            return html`<article>
+              <button class="shot" aria-label=${`${t(mine ? "Open it" : "Add")}: ${t(d.name)}`} ?disabled=${this._busy} @click=${() => void this._addDemo(d.kind)}>${pic(false)}${pic(true)}</button>
+              <div class="about">
+                <div><h3>${t(d.name)}</h3><p>${t(d.text)}</p></div>
+                <button class="done" ?disabled=${this._busy} @click=${() => void this._addDemo(d.kind)}>${t(mine ? "Open it" : "Add")}</button>
+              </div>
+              ${mine?.hidden ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(d.url)}>${t("Show in the sidebar")}</button>` : nothing}
+            </article>`;
+          })}
+        </div>
+        <section class="own">
+          <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon>
+          <div><h3>${t("From your rooms")}</h3><p>${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")}</p></div>
+          <button class="quiet" ?disabled=${this._busy} @click=${() => void this._addStarter()}>${t(have(STARTER_URL) ? "Open it" : "Add")}</button>
+        </section>
+      </div>
+    </div>`;
+  }
+
+  /** Over HA's card dialog another dashboard can't open in place of the card edited: its changes go, once asked. */
+  private _mayLeave(): boolean {
+    return this.standalone || !this._dirty || confirm(t("Discard the changes?"));
+  }
+
+  /** The dialog closed, the added dashboard opened at its own address, in the studio. */
+  private _goTo(url: string) {
+    this._cancel(true);
+    history.pushState(null, "", `/${url}/0?glass-studio=${url}`);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
   }
 
   /** Adds the dashboard built from the user's areas (once) and opens it here. */
   private async _addStarter() {
+    if (!this._mayLeave()) return;
+    this._gallery = false;
     this._busy = true;
     try {
       const url = await addStarterDashboard(this.hass as any);
+      if (!this.standalone) return this._goTo(url);
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
@@ -5984,12 +6064,13 @@ export class GlassStudio extends LitElement {
     void roomsLater(this.hass as any);
   }
 
-  /** The hidden demo shown in the sidebar too. */
+  /** A hidden demo shown in the sidebar too. */
   private async _showHidden(url: string) {
     this._busy = true;
     try {
       await showInSidebar(this.hass as any, url);
       this._hiddenDemo = undefined;
+      this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._notice = { kind: "ok", text: t("“{name}” is in the sidebar now.", { name: demoTitle(url) }) };
     } catch (e: any) {
       this._notice = { kind: "error", text: `${e?.message ?? e}` };
@@ -6074,12 +6155,19 @@ export class GlassStudio extends LitElement {
 
   /** Adds the demo dashboard to HA (once) and opens it here. */
   private async _addDemo(kind: DemoKind) {
-    this._demoPick = false;
+    if (!this._mayLeave()) return;
+    this._gallery = false;
     this._busy = true;
     try {
-      // no demo yet: this one, and the other layout beside it hidden; else just this one
-      const none = !this._dashList?.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url);
-      const { url, also } = none ? await addDemos(this.hass as any, kind) : { url: await addDemoDashboard(this.hass as any, kind), also: undefined };
+      // the classic and the rooms demo come together: with neither yet, the other one beside it, hidden;
+      // any other demo by itself, once picked
+      const list = (this._dashList ??= await listDashboards(this.hass as any));
+      const pair = (kind === "classic" || kind === "rooms") && !list.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url);
+      const { url, also } = pair ? await addDemos(this.hass as any, kind) : { url: await addDemoDashboard(this.hass as any, kind), also: undefined };
+      if (!this.standalone) {
+        if (also) sessionStorage.setItem(ALSO_KEY, also.url);
+        return this._goTo(url);
+      }
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
@@ -6192,6 +6280,27 @@ export class GlassStudio extends LitElement {
 
   private _onLang = () => this.requestUpdate();
 
+  private _barSize?: ResizeObserver;
+  private _barKey = "";
+  /** The top bar's words given up one step after another (.bar.f1 … f8) until it fits its width. */
+  private _fitBar = () => {
+    const bar = this.renderRoot.querySelector<HTMLElement>(".bar");
+    if (!bar?.clientWidth) return;
+    if (!this._barSize) (this._barSize = new ResizeObserver(this._fitBar)).observe(bar);
+    // its width or its words changed: measured again
+    const key = `${bar.clientWidth}|${bar.childElementCount}|${bar.textContent!.length}|${editorLang()}|${bar.querySelectorAll("select").length}`;
+    if (key === this._barKey) return;
+    const steps = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `f${n}`);
+    const last = [...bar.children].filter((n) => !n.classList.contains("bar-confirm")).pop()!;
+    bar.classList.remove(...steps);
+    for (const step of steps) {
+      // where the last button ends (scrollWidth leaves out the padding after it)
+      if (last.getBoundingClientRect().right <= bar.getBoundingClientRect().right - 11) break;
+      bar.classList.add(step);
+    }
+    this._barKey = key;
+  };
+
   override connectedCallback() {
     super.connectedCallback();
     window.addEventListener("glass-clipboard", this._onClip);
@@ -6246,6 +6355,8 @@ export class GlassStudio extends LitElement {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._barSize?.disconnect();
+    this._barSize = undefined;
     this._applyAnim();
     window.removeEventListener("glass-clipboard", this._onClip);
     window.removeEventListener("glass-look-clipboard", this._onClip);
@@ -6286,7 +6397,6 @@ export class GlassStudio extends LitElement {
   /** "Add a card here" closes on any press outside it (tree, inspector, top bar too). */
   private _onWinDown = (e: PointerEvent) => {
     if (this._menu && !e.composedPath().some((n) => n instanceof Element && (n.classList.contains("ctxmenu") || n.classList.contains("menubtn")))) this._menu = undefined;
-    if (this._demoPick && !e.composedPath().some((n) => n instanceof Element && n.classList.contains("demo-wrap"))) this._demoPick = false;
     if (!this._addAt) return;
     const path = e.composedPath();
     if (path.some((n) => n instanceof Element && (n.classList.contains("add-pop") || n.classList.contains("plus")))) return;
@@ -6401,7 +6511,7 @@ export class GlassStudio extends LitElement {
         <button class="icon" title=${t(this.haDialog ? "Cancel" : "Close")} @click=${() => (this.haDialog || this.standalone ? this._cancel() : this._close())}>
           <ha-icon .icon=${"mdi:close"}></ha-icon>
         </button>
-        ${this.standalone ? this._hostBar() : html`<span class="title">Dashboard Studio</span>`}
+        ${this.standalone ? this._hostBar() : this.haDialog && this.hass?.user?.is_admin ? this._dialogBar() : html`<span class="title">Dashboard Studio</span>`}
         <span class="seg">
           ${modes.map(
             ([m, icon]) => html`<button class=${preview.mode === m ? "on" : ""} title=${t(MODE_NAMES[m])} @click=${() => this._device(m)}>
@@ -6445,16 +6555,16 @@ export class GlassStudio extends LitElement {
         <button class="icon" title=${t("Undo")} ?disabled=${!this._past.length} @click=${() => this._undo()}><ha-icon .icon=${"mdi:undo"}></ha-icon></button>
         <button class="icon" title=${t("Redo")} ?disabled=${!this._future.length} @click=${() => this._redo()}><ha-icon .icon=${"mdi:redo"}></ha-icon></button>
         ${this.haDialog
-          ? html`<button class="quiet" title=${t("The small editor of Home Assistant (YAML of the whole card)")} @click=${() => this._quick()}>
-                <ha-icon .icon=${"mdi:dock-window"}></ha-icon>${t("Classic editor")}
+          ? html`<button class="quiet classic" title=${`${t("Classic editor")} – ${t("The small editor of Home Assistant (YAML of the whole card)")}`} @click=${() => this._quick()}>
+                <ha-icon .icon=${"mdi:dock-window"}></ha-icon><span class="lbl">${t("Classic editor")}</span>
               </button>
-              <button class="quiet" @click=${() => this._cancel()}>${t("Cancel")}</button>
+              <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Cancel")}</button>
               <button class="done" ?disabled=${this._busy} @click=${() => this._save()}>${t(this._busy ? "Saving…" : "Save")}</button>`
           : this.standalone
             ? html`<button class="icon" title=${t("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
                   <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
                 </button>
-                <button class="quiet" @click=${() => this._cancel()}>${t("Close")}</button>
+                <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Close")}</button>
                 <button class="done" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${t(this._busy ? "Saving…" : "Save")}</button>`
             : html`<button class="done" @click=${() => this._close()}>${t("Done")}</button>`}
         ${this._confirmCancel
@@ -6501,7 +6611,7 @@ export class GlassStudio extends LitElement {
             <button class="quiet" @click=${() => (this._pageAsk = undefined)}>${t("Leave it on the next page")}</button>
           </div>`
         : nothing}
-      ${this._demoBars()}
+      ${this._demoBars()}${this._gallery ? this._galleryView() : nothing}
       <div
         class="body ${this._hideTree ? "no-tree" : ""} ${this._hideInspector ? "no-inspector" : ""}"
         style="--tree-w:${this._panes.tree}px;--insp-w:${this._wide ? this._panes.yaml : this._panes.insp}px"
@@ -6923,6 +7033,7 @@ export class GlassStudio extends LitElement {
     }
     .coffee img {
       display: block;
+      width: 114px;
       height: 32px;
     }
     .coffee:hover {
@@ -6979,28 +7090,55 @@ export class GlassStudio extends LitElement {
       font-size: 14px;
       cursor: pointer;
     }
-    /* a narrow bar (a Nest Hub, a laptop): the switches as icons (their titles say what), the
-       language as its icon (the select still over it, unseen), no support pill */
-    @container studio-bar (max-width: 1560px) {
-      .bar .seg .lbl {
-        display: none;
-      }
-      .bar .seg button {
-        padding: 6px 10px;
-      }
-      .lang {
-        position: relative;
-        margin-right: 0;
-        padding: 8px;
-      }
-      .lang select {
-        position: absolute;
-        inset: 0;
-        opacity: 0;
-      }
-      .coffee {
-        display: none;
-      }
+    /* a bar too narrow for all its words gives up the least important first, only as many as it
+       must (_fitBar measures; each step keeps the ones before) – what loses its word keeps its title */
+    .bar > * {
+      flex: none;
+      white-space: nowrap;
+    }
+    .bar > .grow {
+      flex: 1;
+    }
+    .bar.f1 .lang {
+      position: relative;
+      margin-right: 0;
+      padding: 8px;
+    }
+    .bar.f1 .lang select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      opacity: 0;
+    }
+    .bar.f2 .classic .lbl,
+    .bar.f3 .seg .lbl,
+    .bar.f5 .host .lbl,
+    .bar.f4 .coffee,
+    .bar.f6 .dismiss {
+      display: none;
+    }
+    .bar.f2 .classic,
+    .bar.f5 .host .quiet {
+      padding: 8px;
+    }
+    .bar.f3 .seg button {
+      padding: 6px 10px;
+    }
+    .bar.f7 {
+      gap: 2px;
+    }
+    .bar.f7 .host {
+      gap: 4px;
+    }
+    .bar.f7 .host select {
+      min-width: 0;
+      max-width: 120px;
+    }
+    /* not even so (a phone): two rows */
+    .bar.f8 {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 6px 12px;
     }
     .size {
       display: inline-flex;
@@ -7066,7 +7204,6 @@ export class GlassStudio extends LitElement {
     }
     .bar {
       position: relative;
-      container: studio-bar / inline-size;
     }
     .bar-confirm {
       position: absolute;
@@ -7168,14 +7305,6 @@ export class GlassStudio extends LitElement {
     .host .quiet {
       flex: none;
       white-space: nowrap;
-    }
-    @container studio-bar (max-width: 1880px) {
-      .host .quiet .lbl {
-        display: none;
-      }
-      .host .quiet {
-        padding: 8px;
-      }
     }
     .host select {
       min-width: 120px;
@@ -8012,31 +8141,135 @@ export class GlassStudio extends LitElement {
         background: color-mix(in srgb, var(--primary-color, #03a9f4) 28%, transparent);
       }
     }
-    .demo-wrap {
-      position: relative;
-      display: inline-flex;
-    }
-    .demo-pick {
+    /* the gallery of dashboards to add: over the whole studio */
+    .gallery {
       position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      z-index: 20;
-      width: 250px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding: 10px;
-      border-radius: 14px;
-      background: var(--card-background-color, #fff);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      inset: 0;
+      z-index: 40;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background: var(--primary-background-color, #fafafa);
+      color: var(--primary-text-color);
     }
-    .demo-pick .add-item span {
-      display: flex;
-      flex-direction: column;
+    .gallery-in {
+      box-sizing: border-box;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 32px 40px;
     }
-    .demo-pick small {
+    .gallery header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .gallery header > div {
+      flex: 1;
+    }
+    .gallery h2,
+    .gallery h3,
+    .gallery p {
+      margin: 0;
+    }
+    .gallery h2 {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .gallery h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .gallery p {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.45;
       color: var(--secondary-text-color);
-      font-size: 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+      gap: 32px 28px;
+    }
+    .gallery article > .quiet {
+      margin: 4px 0 0 -14px;
+    }
+    .gallery .shot {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(127, 127, 127, 0.16);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+    .gallery .shot:hover {
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.26);
+    }
+    .gallery .shot:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 3px;
+    }
+    .gallery .shot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .gallery .shot img.on {
+      opacity: 1;
+    }
+    .gallery .about {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .gallery .about > div,
+    .gallery .own > div {
+      flex: 1;
+    }
+    .gallery .about .done,
+    .gallery .own .quiet {
+      flex: none;
+    }
+    .gallery .own {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      --mdc-icon-size: 26px;
+    }
+    @media (max-width: 700px) {
+      .gallery-in {
+        padding: 18px 16px 28px;
+      }
+      .gallery header {
+        flex-wrap: wrap;
+      }
+      .gallery header > div {
+        flex-basis: calc(100% - 60px);
+      }
+      .gallery header .icon {
+        order: -1;
+        margin-left: auto;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .gallery .shot,
+      .gallery .shot img {
+        transition: none;
+      }
     }
     .add-sub {
       margin: 4px 0 6px;

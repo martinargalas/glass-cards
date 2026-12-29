@@ -554,12 +554,12 @@ const Wv = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Jd = {
-  cs: () => import("./lang-cs.js?v=73b8bd51e5").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=22993c5de6").then((n) => n.de),
-  el: () => import("./lang-el.js?v=28d92d6c53").then((n) => n.el),
-  es: () => import("./lang-es.js?v=5b9511a8bc").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=aaa137f336").then((n) => n.fr),
-  "pt-BR": () => import("./lang-ptBR.js?v=243b69958a").then((n) => n.ptBR)
+  cs: () => import("./lang-cs.js?v=f937a255c7").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=cb9807fbd2").then((n) => n.de),
+  el: () => import("./lang-el.js?v=a0def16a13").then((n) => n.el),
+  es: () => import("./lang-es.js?v=a026bfcccc").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=f28b078378").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=a8af06153a").then((n) => n.ptBR)
 }, N$ = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -11318,7 +11318,7 @@ function Xy(n) {
 let el, R_;
 const N_ = () => document.querySelector("home-assistant");
 function Vs() {
-  return R_ ??= import("./glass-editor.js?v=a1c411e841").then(
+  return R_ ??= import("./glass-editor.js?v=e6528e798a").then(
     (n) => {
       if (n.loadEditor !== Vs) throw sg();
       return el = n;
@@ -12295,10 +12295,10 @@ function G_(n) {
         return { response: r.service === "get_geojson" ? structuredClone(Ry) : c };
       }
       if (r.type === "lovelace/config" && typeof r.url_path == "string" && /^glass-demo(-[\w-]+)?-popups$/.test(r.url_path)) {
-        const c = n?.callWS ? await n.callWS(r).catch(() => {
-        }) : void 0, d = r.url_path === "glass-demo-popups" ? "DEMO_POPUPS" : r.url_path === "glass-demo-rooms-popups" ? "ROOMS_POPUPS" : void 0, h = c ?? (d && structuredClone((await Vs())[d]));
-        if (!h) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
-        return Ph(h);
+        const d = (n?.callWS ? await n.callWS(r).catch(() => {
+        }) : void 0) ?? structuredClone((await Vs()).bundledPopups(r.url_path));
+        if (!d) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
+        return Ph(d);
       }
       if (!n?.callWS) throw Object.assign(new Error("Not available in the demo"), { code: "not_found" });
       return n.callWS(r);
@@ -61322,14 +61322,15 @@ export {
   Au as b1,
   vc as b2,
   Ie as b3,
-  k$ as b4,
-  Ko as b5,
-  o_ as b6,
-  Yv as b7,
-  xu as b8,
-  ku as b9,
-  Gv as ba,
-  Vs as bb,
+  Ze as b4,
+  k$ as b5,
+  Ko as b6,
+  o_ as b7,
+  Yv as b8,
+  xu as b9,
+  ku as ba,
+  Gv as bb,
+  Vs as bc,
   Fw as c,
   Xw as d,
   Mu as e,

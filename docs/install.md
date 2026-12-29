@@ -73,7 +73,7 @@ also [on YouTube](https://www.youtube.com/playlist?list=PLIpSbG71Ky3o), the inst
 
 ### A dashboard from your own rooms
 
-Dashboard Studio (`?glass-studio`) builds one more: **From your rooms** – the demo's layout on
+Dashboard Studio (`?glass-studio`) builds one more: **New dashboard → From your rooms** – the demo's layout on
 your own home, as **Glass** in the sidebar:
 
 - **Rooms are your areas.** Each area with lights, blinds, a thermostat, a TV or speaker or a

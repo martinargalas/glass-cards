@@ -653,9 +653,8 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
       // any demo's pop-ups (glass-demo-popups, glass-demo-latest-popups, a kept copy's)
       if (msg.type === "lovelace/config" && typeof msg.url_path === "string" && /^glass-demo(-[\w-]+)?-popups$/.test(msg.url_path)) {
         const own = base?.callWS ? await base.callWS<T>(msg).catch(() => undefined) : undefined;
-        const bundled = msg.url_path === "glass-demo-popups" ? "DEMO_POPUPS" : msg.url_path === "glass-demo-rooms-popups" ? "ROOMS_POPUPS" : undefined;
         // (the bundled ones come with the editor's file)
-        const cfg = own ?? (bundled && structuredClone((await loadEditor())[bundled]));
+        const cfg = own ?? structuredClone((await loadEditor()).bundledPopups(msg.url_path));
         if (!cfg) throw Object.assign(new Error("No such dashboard"), { code: "config_not_found" });
         return bundledFiles(cfg) as T;
       }
