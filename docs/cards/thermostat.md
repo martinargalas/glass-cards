@@ -2,7 +2,7 @@
 
 `custom:glass-thermostat`
 
-A room's temperature and its set point: a dial to turn, a low stepper, a room's card with the day's graph, or the classic tile. With a plain sensor – CO₂, humidity, the outside – it shows the reading and its graph.
+A room's temperature and its set point: a dial to turn, a ruler to slide, a low stepper, a room's card with the day's graph, or the classic tile. With a plain sensor – CO₂, humidity, the outside – it shows the reading and its graph.
 
 ![An air conditioner as a dial](../images/cards/thermostat.webp)
 
@@ -23,7 +23,7 @@ name: Living room
 icon: mdi:sofa
 ```
 
-That is the classic tile. `layout:` picks another – `dial`, `stepper` or `room`.
+That is the classic tile. `layout:` picks another – `dial`, `ruler`, `stepper` or `room`.
 
 ## Layouts
 
@@ -44,6 +44,21 @@ layout: dial
 name: Air conditioner
 label: Living room      # under the name
 show_modes: true
+```
+
+### Ruler
+
+`layout: ruler` – the dial laid straight: the temperature large, a ruler of degrees along the bottom and a glass slider in its middle. The ruler moves under the slider; what lies under it is the set point. Drag it (a flick coasts on and settles on a step), tap a degree, or use the mouse wheel or the arrow keys. Up and down on it still scrolls the page.
+
+![The ruler](../images/thermostat/ruler.webp)
+
+It fits itself to its place: with little room the mode pill keeps only its icon, and in two rows the number moves up beside the name – the pill goes, on a narrow card the switch too.
+
+```yaml
+type: custom:glass-thermostat
+entity: climate.living_room_ac
+layout: ruler
+name: Air conditioner
 ```
 
 ### Stepper
@@ -93,9 +108,11 @@ The card lights in the dashboard's accent, else the mode's colour – `cool_colo
 
 While you set it, the set point takes the room's temperature's place (**Target temperature** over it, "Now 23.5°" under it), each changing digit rolls as on an odometer, three dots show while it's on its way and **Saved** once the thermostat confirms it.
 
-### The number's and the dial's place
+### The number's size and place
 
-On the dial and the stepper `number_x` and `number_y` move the big number, in px from its place: right and down, with a minus left and up. `dial_x` and `dial_y` move the dial's scale with its knob. `number_size` is the stepper's number, in px. In the editor: **Appearance**.
+`number_size` sets the big number's size in px on the dial, the ruler, the stepper and the room card – never wider than the card. On the dial, the ruler and the stepper `number_x` and `number_y` move the big number, in px from its place: right and down, with a minus left and up. `dial_x` and `dial_y` move the dial's scale with its knob. In the editor: **Appearance**.
+
+`number_color` gives the big number a colour of its own: a glass number takes it as its tint, as strong as `number_tint` says (in %, 55 by default – low is a light tint), plain text as its ink. Without it the glass shows what lies under it – the card's colour or gradient, or the wallpaper – with a light tint so the number stands out.
 
 ```yaml
 type: custom:glass-thermostat
@@ -108,7 +125,7 @@ number_y: -14
 
 ### Modes
 
-The dial's pill at the bottom right shows the mode – Cooling, Heating, Airflow, Auto; tap it for the others. `modes:` picks which, `show_modes: false` hides it.
+The pill on the dial and the ruler shows the mode – Cooling, Heating, Airflow, Auto; tap it for the others. What the pill says isn't repeated under the name; a different state, such as Idle, is. `modes:` picks which, `show_modes: false` hides it.
 
 ### The graph
 
@@ -156,13 +173,13 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | `double_tap_action` | action | Double tap |
 | `number_digits` | "font" \| "even" | the glass set point's figures: the bundled SF Pro Rounded (default), or the card's own – one even rod all along |
 | `number_font` | "rounded" \| "classic" | the set point's font: rounded – SF Pro Rounded (bundled), default; classic – the system's (SF Pro, Segoe UI, Roboto) |
-| `number_size` | number | stepper: the number's size in px (default: as big as the card allows beside its bar) |
-| `number_x` | number | dial and stepper: the big number moved from its place, in px: right, with a minus left |
+| `number_size` | number | the big number's size in px (default: as big as the card allows; never wider than the card) |
+| `number_x` | number | dial, ruler and stepper: the big number moved from its place, in px: right, with a minus left |
 | `number_y` | number | the same up and down: down, with a minus up |
 | `number_unit` | "unit" \| "degree" \| "none" | the big number's unit: unit – °C / °F as Home Assistant has it (default); degree – °; none |
 | `number_decimals` | "auto" \| "fixed" | the big number's decimals: auto – 21, 20.9 (default); fixed – always one (21.0: the number keeps its width) |
 | `number_spacing` | "optical" \| "tabular" | the glass number: optical spacing (default) or tabular (each digit as wide) |
-| `color_source` | "accent" \| "mode" | where the card's colour comes from (dial and stepper): accent – the dashboard's, else the mode's (default); mode – the mode's own |
+| `color_source` | "accent" \| "mode" | where the card's colour comes from (dial, ruler and stepper): accent – the dashboard's, else the mode's (default); mode – the mode's own |
 | `glow` | boolean | dial and stepper: the soft glow of the card's colour; default on |
 | `dial_rims` | boolean | dial: the band's edges catching the light; default on |
 | `dial_x` | number | dial: the whole scale with its knob moved from its place, in px: right, with a minus left |
@@ -176,7 +193,7 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | `hold_time` | number | seconds the set point stays after it is set (and saved), then the room's temperature comes back; default 2.5 (stepper 1.7) |
 | `show_saving` | boolean | three dots while it's on its way, then "Saved"; default on |
 | `haptics` | boolean | a tick of the phone's haptics on each step; default on |
-| `layout` | "tile" \| "dial" \| "stepper" \| "room" | dial: a climate as a dial – a large ring whose scale turns under a fixed glass knob (drag, flick, wheel, keys), the set point large at the top left, its modes in a drop-down (default: the tile with the graph); stepper: a low card (one row) – one number large, the room's temperature; ▲ / ▼ beside it bring the set point in (the room's temperature slides out), step it (its digits roll), and a few seconds later the room's temperature comes back; room: a room's card – the room's temperature large with the humidity beside it, the day's graph, a divider, then the target with − / + |
+| `layout` | "tile" \| "dial" \| "stepper" \| "room" \| "ruler" | dial: a climate as a dial – a large ring whose scale turns under a fixed glass knob (drag, flick, wheel, keys), the set point large at the top left, its modes in a drop-down (default: the tile with the graph); stepper: a low card (one row) – one number large, the room's temperature; ▲ / ▼ beside it bring the set point in (the room's temperature slides out), step it (its digits roll), and a few seconds later the room's temperature comes back; room: a room's card – the room's temperature large with the humidity beside it, the day's graph, a divider, then the target with − / +; ruler: the dial laid straight – the number large, a ruler of degrees under a glass slider along the bottom |
 | `device_name` | string | room: what the thermostat is, before what it does ("Air conditioner · Cooling") |
 | `humidity_entity` | string | room: the humidity at the top right – a sensor (default: the climate's current_humidity); show_humidity: false hides it |
 | `show_humidity` | boolean | Humidity – Top right |
@@ -186,9 +203,9 @@ Between the room card's graph and its set point: `line` (default), `fade`, `groo
 | `link_action` | action | The link opens |
 | `device_kind` | "heat_pump" \| "aircon" | the machine behind it – heat_pump or aircon: its own sidebar (the link, `sidebar_opens`), laid out from the kind's template and filled from the device's entities (core/sidebar-template); the same as its appliance tile's |
 | `device_entity` | string | device_kind: the device's entity to find the rest by (default: the card's entity) |
-| `label` | string | dial: under the name (a room) |
-| `show_modes` | boolean | dial: false – no mode pill |
-| `modes` | string[] | dial: which modes the drop-down offers and in what order (hvac modes, e.g. [cool, heat, fan_only]); default the thermostat's own |
+| `label` | string | dial and ruler: under the name (a room) |
+| `show_modes` | boolean | dial and ruler: false – no mode pill |
+| `modes` | string[] | dial and ruler: which modes the drop-down offers and in what order (hvac modes, e.g. [cool, heat, fan_only]); default the thermostat's own |
 
 ## Look
 
@@ -205,7 +222,9 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `handle_glass` | material | the dial's knob (core/materials); default: liquid glass (WebGL) bending the scale under it |
 | `handle_color` | string | Colour of the handle (a tint of its material). |
 | `number_glass` | material | the dial's set point (core/materials): liquid glass (WebGL) – rods of glass bent into the digits – or plain text |
-| `cool_color` | string | the modes' own colours (dial and stepper; default: cool blue, heat orange, …) |
+| `number_color` | string | the big number's colour: a glass one takes it as its tint, plain text as its ink (default: by what lies under it) |
+| `number_tint` | number | how strongly number_color tints the glass number, % (default 55) |
+| `cool_color` | string | the modes' own colours (dial, ruler and stepper; default: cool blue, heat orange, …) |
 | `heat_color` | string | Colour of the heat (a tint of its material). |
 | `heat_cool_color` | string | Colour of the heat cool (a tint of its material). |
 | `auto_color` | string | Colour of the auto (a tint of its material). |

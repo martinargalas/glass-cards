@@ -1,5 +1,5 @@
-import { t as as, u as is, i as vt, T as be, N as Ee, A as S, b as _, a as ct, c as oi, s as ss, d as dt, e as ns, f as ia, g as xt, P as ai, r as rs, k as ls, h as yt, n as sa, j as cs, l as Ie, o as ii, m as $t, p as pt, q as $o, v as Xe, w as fe, x as de, y as si, z as ni, B as ri, L as li, C as ds, D as na, E as ps, F, G as So, H as ms, I as hs, J as us, K as _s, M as Go, O as gs, Q as bs, R as ys, S as fs, U as ws, V as vs, W as ks, X as xs, Y as $s, Z as Ss, _ as As, $ as Cs, a0 as Os, a1 as Ts, a2 as Ps, a3 as Ls, a4 as Ds, a5 as Es, a6 as zs, a7 as Rs, a8 as Ms, a9 as Bs, aa as Ns, ab as Is, ac as Ws, ad as qs, ae as Hs, af as js, ag as Fs, ah as St, ai as et, aj as Ao, ak as Co, al as Oo, am as Us, an as Gs, ao as E, ap as re, aq as Re, ar as Nt, as as Ks, at as ci, au as Vs, av as ra, aw as la, ax as Ce, ay as Ys, az as Ko, aA as di, aB as ca, aC as ie, aD as Js, aE as da, aF as Xs, aG as Q, aH as Zs, aI as io, aJ as so, aK as Qs, aL as en, aM as At, aN as Ct, aO as tn, aP as on, aQ as an, aR as sn, aS as mt, aT as pa, aU as nn, aV as rn, aW as ln, aX as cn, aY as dn, aZ as ma, a_ as pn, a$ as mn, b0 as ha, b1 as hn, b2 as un, b3 as ua, b4 as _n, b5 as no, b6 as gn, b7 as bn, b8 as _a, b9 as yn, ba as fn, bb as wn } from "./glass-core.js?v=e6528e798a";
-import { bc as rc } from "./glass-core.js?v=e6528e798a";
+import { t as as, u as is, i as vt, T as be, N as Ee, A as S, b as g, a as ct, c as oi, s as ss, d as dt, e as ns, f as ia, g as xt, P as ai, r as rs, k as ls, h as yt, n as sa, j as cs, l as Ie, o as ii, m as $t, p as pt, q as $o, v as Xe, w as fe, x as de, y as si, z as ni, B as ri, L as li, C as ds, D as na, E as ps, F, G as So, H as ms, I as hs, J as us, K as _s, M as Go, O as gs, Q as bs, R as ys, S as fs, U as ws, V as vs, W as ks, X as xs, Y as $s, Z as Ss, _ as As, $ as Cs, a0 as Os, a1 as Ts, a2 as Ps, a3 as Ls, a4 as Ds, a5 as Es, a6 as zs, a7 as Rs, a8 as Ms, a9 as Bs, aa as Ns, ab as Is, ac as Ws, ad as qs, ae as Hs, af as js, ag as Fs, ah as St, ai as et, aj as Ao, ak as Co, al as Oo, am as Us, an as Gs, ao as E, ap as re, aq as Re, ar as Nt, as as Ks, at as ci, au as Vs, av as ra, aw as la, ax as Ce, ay as Ys, az as Ko, aA as di, aB as ca, aC as ie, aD as Js, aE as da, aF as Xs, aG as Q, aH as Zs, aI as io, aJ as so, aK as Qs, aL as en, aM as At, aN as Ct, aO as tn, aP as on, aQ as an, aR as sn, aS as mt, aT as pa, aU as nn, aV as rn, aW as ln, aX as cn, aY as dn, aZ as ma, a_ as pn, a$ as mn, b0 as ha, b1 as hn, b2 as un, b3 as ua, b4 as _n, b5 as no, b6 as gn, b7 as bn, b8 as _a, b9 as yn, ba as fn, bb as wn } from "./glass-core.js?v=bd8038883e";
+import { bc as rc } from "./glass-core.js?v=bd8038883e";
 const pi = "glass-cards-editor-lang";
 let It = (() => {
   try {
@@ -61,16 +61,16 @@ const ro = [...be, "primary", "red", "pink", "purple", "deep-purple", "indigo", 
   }
   render() {
     const e = this._shown(), t = this._rgb ? ro.filter((a) => be.includes(a) || Ee[a]) : ro, o = e.name ? c(co(e.name)) : e.hex ? e.hex.toUpperCase() : c("Default");
-    return _`<div class="field ${this.disabled ? "off" : ""}">
+    return g`<div class="field ${this.disabled ? "off" : ""}">
       <button class="trigger" ?disabled=${this.disabled} @click=${() => this._open = !this._open} aria-expanded=${this._open ? "true" : "false"}>
         <span class="lbl">${this.label ?? ""}</span>
         <span class="val"><i class="sw ${e.css ? "" : "empty"}" style=${e.css ? `background:${e.css}` : ""}></i>${o}</span>
         <ha-icon .icon=${this._open ? "mdi:menu-up" : "mdi:menu-down"}></ha-icon>
       </button>
-      ${this._open ? _`<div class="pop">
+      ${this._open ? g`<div class="pop">
             <div class="theme"><span>${c("Theme")}</span>
               ${be.map(
-      (a) => _`<button
+      (a) => g`<button
                   class="sw ${e.name === a ? "on" : ""}"
                   title=${c(co(a))}
                   style="background:${lo(a)}"
@@ -80,9 +80,9 @@ const ro = [...be, "primary", "red", "pink", "purple", "deep-purple", "indigo", 
             </div>
             <div class="grid">
               <button class="sw empty ${e.css ? "" : "on"}" title=${c("Default")} @click=${() => this._set(void 0)}></button>
-              ${this.selector?.glass_color?.auto && !this._rgb ? _`<button class="sw ${e.name === "auto" ? "on" : ""}" title=${c("By the background")} style="background:${ga}" @click=${() => this._set("auto")}></button>` : S}
+              ${this.selector?.glass_color?.auto && !this._rgb ? g`<button class="sw ${e.name === "auto" ? "on" : ""}" title=${c("By the background")} style="background:${ga}" @click=${() => this._set("auto")}></button>` : S}
               ${t.filter((a) => !be.includes(a)).map(
-      (a) => _`<button
+      (a) => g`<button
                   class="sw ${e.name === a ? "on" : ""}"
                   title=${c(co(a))}
                   style="background:${lo(a)}"
@@ -106,7 +106,7 @@ const ro = [...be, "primary", "red", "pink", "purple", "deep-purple", "indigo", 
               />
             </div>
           </div>` : S}
-      ${this.helper ? _`<div class="helper">${this.helper}</div>` : S}
+      ${this.helper ? g`<div class="helper">${this.helper}</div>` : S}
     </div>`;
   }
 };
@@ -342,14 +342,14 @@ const ba = [
       const p = Number(d.target.value);
       Number.isFinite(p) && n(Math.min(a, Math.max(o, p)));
     };
-    return _`<label class="row">
+    return g`<label class="row">
       <span>${c(e)}</span>
       <input type="range" min=${o} max=${a} step=${r} .value=${String(t)} ?disabled=${this.disabled} @input=${l} />
       <span class="num"><input type="number" min=${o} max=${a} .value=${String(t)} ?disabled=${this.disabled} @change=${l} />${s}</span>
     </label>`;
   }
   _color(e, t, o) {
-    return _`<ha-selector-glass_color
+    return g`<ha-selector-glass_color
       .label=${c(e)}
       .value=${t}
       .selector=${{ glass_color: {} }}
@@ -362,11 +362,11 @@ const ba = [
   /** The colours of the gradient on their bar, and the picked one's settings. */
   _bar(e, t) {
     const o = this._stops, a = Math.min(this._at, o.length - 1), s = o[a];
-    return _`<div class="cap"><span>${c(t ? "From the middle to the edge" : "Colours")}</span><small>${c("Click the bar to add a colour")}</small></div>
+    return g`<div class="cap"><span>${c(t ? "From the middle to the edge" : "Colours")}</span><small>${c("Click the bar to add a colour")}</small></div>
       <div class="bar" @pointerdown=${this._add} @pointermove=${this._move} @pointerup=${this._drop} @pointercancel=${this._drop}>
         <div class="track checks"><i style="background:linear-gradient(90deg, ${ss(e)})"></i></div>
         ${o.map(
-      (n, r) => _`<button
+      (n, r) => g`<button
             class="stop ${r === a ? "on" : ""}"
             role="slider"
             aria-label=${`${c("Colour")} ${r + 1}`}
@@ -382,7 +382,7 @@ const ba = [
           </button>`
     )}
       </div>
-      ${s ? _`<div class="one">
+      ${s ? g`<div class="one">
             <div class="pickrow">
               ${this._color("Colour", s.color, (n) => this._setStop(a, { color: n ?? "accent" }))}
               <button class="del" title=${c("Remove colour")} aria-label=${c("Remove colour")} ?disabled=${o.length <= 2 || this.disabled} @click=${() => this._removeStop(a)}>
@@ -396,12 +396,12 @@ const ba = [
   /** Where the radial gradient has its middle: nine places on a small card showing it, then the offset. */
   _map(e) {
     const t = e.position ?? "middle", [o, a] = ns(e);
-    return _`<div class="cap"><span>${c("Middle of the gradient")}</span></div>
+    return g`<div class="cap"><span>${c("Middle of the gradient")}</span></div>
       <div class="map checks">
         <i class="fill" style="background:${dt(e)}"></i>
         <i class="mid" style="left:${Math.min(100, Math.max(0, o))}%;top:${Math.min(100, Math.max(0, a))}%"></i>
         ${xn.map(
-      ([s, n]) => _`<button
+      ([s, n]) => g`<button
             class=${s === t ? "on" : ""}
             title=${c(n)}
             aria-label=${c(n)}
@@ -420,24 +420,24 @@ const ba = [
       const s = ia(e).length ? e.stops : [{ color: e.color ?? "accent", at: 0 }, { color: e.color ?? "accent", at: 100, opacity: 10 }];
       return a === "none" ? "none" : a === "color" ? dt({ type: "color", color: e.color ?? ia(e)[0]?.color ?? "accent" }) : dt({ ...e, type: a, stops: s });
     };
-    return _`<div class="field ${this.disabled ? "off" : ""}" style=${be.map((a) => `--glass-${a}:${oi(a)}`).join(";")}>
+    return g`<div class="field ${this.disabled ? "off" : ""}" style=${be.map((a) => `--glass-${a}:${oi(a)}`).join(";")}>
       <div class="lbl">${this.label ?? ""}</div>
       <div class="kinds" role="radiogroup" aria-label=${this.label ?? ""}>
         ${ba.map(
-      ([a, s]) => _`<button role="radio" aria-checked=${a === t ? "true" : "false"} class=${a === t ? "on" : ""} ?disabled=${this.disabled} @click=${() => a !== t && this._pickKind(a)}>
+      ([a, s]) => g`<button role="radio" aria-checked=${a === t ? "true" : "false"} class=${a === t ? "on" : ""} ?disabled=${this.disabled} @click=${() => a !== t && this._pickKind(a)}>
             <span class="sample ${a === "none" ? "empty" : "checks"}"><i style="background:${o(a)}"></i></span>${c(s)}
           </button>`
     )}
       </div>
-      ${t === "color" ? _`${this._color("Colour", e.color, (a) => this._set({ ...e, color: a ?? "accent" }))}
+      ${t === "color" ? g`${this._color("Colour", e.color, (a) => this._set({ ...e, color: a ?? "accent" }))}
           ${this._slider("Opacity", e.opacity ?? 100, 0, 100, "%", (a) => this._set({ ...e, opacity: a === 100 ? void 0 : a }))}` : S}
-      ${t === "linear" ? _`${this._bar(e, !1)}
+      ${t === "linear" ? g`${this._bar(e, !1)}
             <div class="angle">
               <span class="dir checks"><i style="background:${dt(e)}"></i></span>
               ${this._slider("Direction", e.angle ?? 180, 0, 360, "°", (a) => this._set({ ...e, angle: a === 180 ? void 0 : a }), 5)}
             </div>` : S}
-      ${t === "radial" ? _`${this._map(e)} ${this._bar(e, !0)}` : S}
-      ${this.helper ? _`<div class="helper">${this.helper}</div>` : S}
+      ${t === "radial" ? g`${this._map(e)} ${this._bar(e, !0)}` : S}
+      ${this.helper ? g`<div class="helper">${this.helper}</div>` : S}
     </div>`;
   }
 };
@@ -723,22 +723,22 @@ const ya = ["palette", "custom_palette", "accent", "glass_tone"], $n = [
   }
   render() {
     const e = this.config ?? {}, t = xt(e), o = this._own(), a = e.accent ? "custom" : e.palette, s = [...ai, ...o ? [["custom", "Custom", xt({ palette: "custom", custom_palette: o })]] : []], n = this.saved, r = !!n && ya.some((l) => JSON.stringify(n[l] ?? null) !== JSON.stringify(e[l] ?? null));
-    return _`<p class="note">${c("For the new rooms dashboard. On the older one with room cards, the cards keep their own colours.")}</p>
+    return g`<p class="note">${c("For the new rooms dashboard. On the older one with room cards, the cards keep their own colours.")}</p>
       <div class="chips" role="radiogroup" aria-label=${c("Palette")}>
         ${s.map(
-      ([l, d, p]) => _`<button
+      ([l, d, p]) => g`<button
             role="radio"
             aria-checked=${l === a ? "true" : "false"}
             class=${l === a ? "on" : ""}
             @click=${() => l !== a && this._set({ palette: l, accent: void 0, custom_palette: o })}
           >
-            <span class="dots">${p.filter(Boolean).map((m) => _`<i style="background:${m}"></i>`)}</span>${c(d)}
+            <span class="dots">${p.filter(Boolean).map((m) => g`<i style="background:${m}"></i>`)}</span>${c(d)}
           </button>`
     )}
       </div>
       ${$n.map(([l, d], p) => {
       const m = po(t[p]);
-      return _`<div class="row">
+      return g`<div class="row">
           <label class="disc ${m ? "" : "empty"}" style=${m ? `background:${m}` : ""} title=${c(l)}>
             <input type="color" .value=${m ?? "#808080"} aria-label=${c(l)} @change=${(h) => this._setColor(p, h.target.value)} />
           </label>
@@ -755,14 +755,14 @@ const ya = ["palette", "custom_palette", "accent", "glass_tone"], $n = [
           />
         </div>`;
     })}
-      ${a || r ? _`<div class="foot">
-            ${r ? _`<button class="link" @click=${() => this._set(Object.fromEntries(ya.map((l) => [l, n[l]])))}>${c("Back to the saved theme")}</button>` : S}
-            ${a ? _`<button class="link" @click=${() => this._set({ palette: void 0, accent: void 0, custom_palette: o })}>${c("No theme – Home Assistant's accent")}</button>` : S}
+      ${a || r ? g`<div class="foot">
+            ${r ? g`<button class="link" @click=${() => this._set(Object.fromEntries(ya.map((l) => [l, n[l]])))}>${c("Back to the saved theme")}</button>` : S}
+            ${a ? g`<button class="link" @click=${() => this._set({ palette: void 0, accent: void 0, custom_palette: o })}>${c("No theme – Home Assistant's accent")}</button>` : S}
           </div>` : S}
       <div class="tone" id="tone"><b>${c("Glass tone")}</b><small>${c("All the dashboard's glass; a card's own glass colour wins")}</small></div>
       <div class="chips" role="radiogroup" aria-labelledby="tone">
         ${Sn.map(
-      ([l, d, p]) => _`<button
+      ([l, d, p]) => g`<button
             role="radio"
             aria-checked=${(e.glass_tone || void 0) === l ? "true" : "false"}
             class=${(e.glass_tone || void 0) === l ? "on" : ""}
@@ -1026,7 +1026,7 @@ function Tn(i, e, t = !1) {
 }
 function Eo(i, e, t, o) {
   const a = Vo(), s = !!a && Tn(e, a.items), n = (r) => r.stopPropagation();
-  return _`<span slot="icons" class="lookclip" @click=${n} @keydown=${n}>
+  return g`<span slot="icons" class="lookclip" @click=${n} @keydown=${n}>
     <button class="lookbtn" title=${c("Copy look")} @click=${() => Yo({ kind: "part", title: i, items: Jo(e, t) })}>
       <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
     </button>
@@ -1416,7 +1416,7 @@ function Pi(i, e) {
 }
 const $ = (i, ...e) => e.map((t) => ({ ...t, group: i })), Fe = (i, ...e) => $(
   "Animations",
-  g(
+  _(
     { name: "animations", label: "Animations", helper: "Off: the card holds still – none of its animations or transitions", selector: { boolean: {} } },
     ...i.animations === !1 ? [] : e
   )
@@ -1829,10 +1829,10 @@ function Qo(i) {
   return e;
 }
 function er(i) {
-  return Zo(i) ? _`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
+  return Zo(i) ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
 }
 function Bo() {
-  return customElements.get("bubble-card") ? S : _`<div class="bubble-notice">
+  return customElements.get("bubble-card") ? S : g`<div class="bubble-notice">
     <ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>
     <span>
       ${c("These pop-ups are Bubble Card's – it is not installed. Install it from HACS (Frontend → Bubble Card), then reload the page.")}
@@ -1901,7 +1901,7 @@ const eo = class eo extends vt {
   _form(e, t, o) {
     const a = Ri(t), s = a.size ? { ...e } : e;
     for (const n of a) (s[n] === void 0 || s[n] === "") && (s[n] = Gt);
-    return _`<ha-form
+    return g`<ha-form
       .hass=${this.hass}
       .data=${s}
       .schema=${Dt(Mi(a.size ? zi(t) : t))}
@@ -1920,21 +1920,21 @@ const eo = class eo extends vt {
     const a = (t ? t.items : this._config?.[e.name] ?? e.initial?.(this._config ?? {}) ?? []).map(
       (l) => typeof l == "object" && l ? l : { [e.short ?? "entity"]: l }
     ), s = t ? t.set : (l) => this._emit({ ...this._config, [e.name]: l }), n = t?.id ?? e.name, r = this._open[n] ?? -1;
-    return _`<div class="list ${t ? "nested" : ""}">
+    return g`<div class="list ${t ? "nested" : ""}">
       <div class="list-title">${c(t?.title ?? e.title)}</div>
       ${a.map(
-      (l, d) => _`<div class="item ${r === d ? "open" : ""}">
+      (l, d) => g`<div class="item ${r === d ? "open" : ""}">
           <div class="item-head" @click=${() => this._open = { ...this._open, [n]: r === d ? -1 : d }}>
-            ${l.icon && typeof l.icon == "string" && /^(mdi|glass):/.test(l.icon) ? _`<ha-icon .icon=${l.icon}></ha-icon>` : S}
+            ${l.icon && typeof l.icon == "string" && /^(mdi|glass):/.test(l.icon) ? g`<ha-icon .icon=${l.icon}></ha-icon>` : S}
             <span class="item-label">${e.label(l, d)}</span>
-            ${"entity" in e.create() && !l.entity && !l.action ? _`<span class="item-miss" title=${c("not found, pick its entity")}>${c("Not found")}</span>` : S}
+            ${"entity" in e.create() && !l.entity && !l.action ? g`<span class="item-miss" title=${c("not found, pick its entity")}>${c("Not found")}</span>` : S}
             <span class="tools" @click=${(p) => p.stopPropagation()}>
               <button title=${c("Up")} ?disabled=${d === 0} @click=${() => s(De(a, d, d - 1))}>▲</button>
               <button title=${c("Down")} ?disabled=${d === a.length - 1} @click=${() => s(De(a, d, d + 1))}>▼</button>
               <button title=${c("Remove")} class="del" @click=${() => s(a.filter((p, m) => m !== d))}>✕</button>
             </span>
           </div>
-          ${r === d ? _`<div class="item-body">
+          ${r === d ? g`<div class="item-body">
                 ${this._form(
         { ...e.defaults, ...l },
         e.item(l, t?.parent ?? this._config),
@@ -1946,7 +1946,7 @@ const eo = class eo extends vt {
               </div>` : S}
         </div>`
     )}
-      ${o ? S : _`<button
+      ${o ? S : g`<button
             class="add"
             @click=${() => {
       s([...a, e.create()]), this._open = { ...this._open, [n]: a.length };
@@ -1959,18 +1959,18 @@ const eo = class eo extends vt {
   /** Several lists behind one "add" button: the ones with items as lists, the add opens a choice of what to add. */
   _picks(e) {
     const t = e.lists.map((n) => this.spec.lists?.find((r) => r.name === n)).filter((n) => !!n), o = `picks:${e.lists.join(",")}`, a = !!this._open[o], s = (n) => this._config?.[n.name] ?? [];
-    return _`${t.filter((n) => s(n).length).map((n) => this._list(n, void 0, !0))}
-      ${a ? _`<div class="picks">
+    return g`${t.filter((n) => s(n).length).map((n) => this._list(n, void 0, !0))}
+      ${a ? g`<div class="picks">
             ${t.map(
-      (n) => _`<button
+      (n) => g`<button
                 class="pick"
                 @click=${() => {
         const r = s(n);
         this._open = { ...this._open, [o]: 0, [n.name]: r.length }, this._emit({ ...this._config, [n.name]: [...r, n.create()] });
       }}
               >
-                ${n.icon ? _`<ha-icon .icon=${n.icon}></ha-icon>` : S}
-                <span><b>${c(n.title)}</b>${n.hint ? _`<small>${c(n.hint)}</small>` : S}</span>
+                ${n.icon ? g`<ha-icon .icon=${n.icon}></ha-icon>` : S}
+                <span><b>${c(n.title)}</b>${n.hint ? g`<small>${c(n.hint)}</small>` : S}</span>
               </button>`
     )}
           </div>` : S}
@@ -1995,11 +1995,11 @@ const eo = class eo extends vt {
   _menu(e, t, o, a) {
     const s = e[t], n = t === "tap_action" ? "Radial menu on tap" : "Radial menu on hold";
     if (s?.action !== "menu")
-      return _`<button class="add menu-make" @click=${() => a({ ...e, [t]: { action: "menu", items: [] } })}>
+      return g`<button class="add menu-make" @click=${() => a({ ...e, [t]: { action: "menu", items: [] } })}>
         <ha-icon .icon=${"mdi:dots-circle"}></ha-icon> ${c(t === "tap_action" ? "+ Radial menu on tap" : "+ Radial menu on hold")}
       </button>`;
     const r = s.items ?? [], l = (u) => a({ ...e, [t]: u }), d = (u) => l({ ...s, items: u }), p = `menu:${o}:${t}`, m = this._open[p] ?? -1, h = (u) => u.name ?? u.perform_action ?? u.tap_action?.perform_action ?? u.tap_action?.action ?? u.entity ?? u.icon;
-    return _`<div class="menu-edit">
+    return g`<div class="menu-edit">
       <div class="menu-edit-head">
         <ha-icon .icon=${"mdi:dots-circle"}></ha-icon>
         <b>${c(n)}</b>
@@ -2014,7 +2014,7 @@ const eo = class eo extends vt {
     }}>${c("Remove the menu")}</button>
       </div>
       ${r.map(
-      (u, b) => _`<div class="item ${m === b ? "open" : ""}">
+      (u, b) => g`<div class="item ${m === b ? "open" : ""}">
           <div class="item-head" @click=${() => this._open = { ...this._open, [p]: m === b ? -1 : b }}>
             <ha-icon .icon=${u.icon ?? "mdi:circle-outline"}></ha-icon>
             <span class="item-label">${h(u)}</span>
@@ -2024,12 +2024,12 @@ const eo = class eo extends vt {
               <button title=${c("Remove")} class="del" @click=${() => d(r.filter((y, w) => w !== b))}>✕</button>
             </span>
           </div>
-          ${m === b ? _`<div class="item-body">
+          ${m === b ? g`<div class="item-body">
                 ${this._form(
         u,
         [
-          g({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
-          g({ name: "perform_action", selector: { text: {} } }, { name: "entity", selector: { entity: {} } }),
+          _({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
+          _({ name: "perform_action", selector: { text: {} } }, { name: "entity", selector: { entity: {} } }),
           R("data"),
           { name: "tap_action", selector: { ui_action: {} } },
           R("active"),
@@ -2073,13 +2073,13 @@ const eo = class eo extends vt {
   /** "Visible when": the card's visibility conditions, edited as on HA's Visibility tab – ours ("Picked in a group") above it. */
   _visibility(e, t) {
     const o = Array.isArray(e.visibility) ? e.visibility : [], a = o.filter((m) => m?.condition === "select"), s = o.filter((m) => m?.condition !== "select"), n = (m, h) => t([...m, ...h].length ? [...m, ...h] : void 0), r = (m, h) => n(h ? a.map((u, b) => b === m ? h : u) : a.filter((u, b) => b !== m), s), l = this._pickChoices(), d = `pick-${Math.random().toString(36).slice(2, 8)}`, p = !!customElements.get("ha-card-conditions-editor");
-    return p || Ln().then(() => this.requestUpdate()), _`<div class="visibility">
+    return p || Ln().then(() => this.requestUpdate()), g`<div class="visibility">
       <span class="devices-title">${c("Visible when")}</span>
       <span class="vis-hint">${c("Empty = always. A hidden card leaves the page (a camera stops), in the preview too.")}</span>
-      <datalist id="${d}-g">${l.groups.map((m) => _`<option value=${m}></option>`)}</datalist>
+      <datalist id="${d}-g">${l.groups.map((m) => g`<option value=${m}></option>`)}</datalist>
       ${a.map((m, h) => {
       const u = [...l.ids.get(m.group) ?? []];
-      return _`<div class="pick-cond">
+      return g`<div class="pick-cond">
           <span class="pick-label">${c("Picked in a group")}</span>
           <input
             placeholder=${c("Group")}
@@ -2097,18 +2097,18 @@ const eo = class eo extends vt {
         r(h, { ...m, id: y.length > 1 ? y : y[0] ?? "" });
       }}
           />
-          <datalist id="${d}-${h}">${u.map((b) => _`<option value=${b}></option>`)}</datalist>
+          <datalist id="${d}-${h}">${u.map((b) => g`<option value=${b}></option>`)}</datalist>
           <button title=${c("Remove")} class="del" @click=${() => r(h, void 0)}>✕</button>
         </div>`;
     })}
       <button class="add" @click=${() => n([...a, { condition: "select", group: l.groups[0] ?? "", id: "" }], s)}>${c("+ Picked in a group")}</button>
-      ${p ? _`<ha-card-conditions-editor
+      ${p ? g`<ha-card-conditions-editor
             .hass=${this.hass}
             .conditions=${s}
             @value-changed=${(m) => {
       m.stopPropagation(), n(a, m.detail.value ?? []);
     }}
-          ></ha-card-conditions-editor>` : _`<ha-yaml-editor
+          ></ha-card-conditions-editor>` : g`<ha-yaml-editor
             .hass=${this.hass}
             .defaultValue=${s}
             @value-changed=${(m) => {
@@ -2125,7 +2125,7 @@ const eo = class eo extends vt {
       this._setDrop({ key: n, i: x.clientY > A.top + A.height / 2 ? v + 1 : v });
     }, p = (v) => {
       Me?.editor === this && (v.preventDefault(), v.stopPropagation(), this._drop(n, this._dropAt?.key === n ? this._dropAt.i : a.length, a, s));
-    }, m = this._open[`menu:${n}`] ?? -1, h = (v) => this._dropAt?.key === n && this._dropAt.i === v ? "drop-before" : "", u = (v, x) => _`<div
+    }, m = this._open[`menu:${n}`] ?? -1, h = (v) => this._dropAt?.key === n && this._dropAt.i === v ? "drop-before" : "", u = (v, x) => g`<div
       class="item ${l === x ? "open" : ""} ${m === x ? "menu-open" : ""} ${h(x)} ${x === a.length - 1 && h(a.length) ? "drop-after" : ""}"
       @dragover=${d(x)}
       @drop=${p}
@@ -2145,12 +2145,12 @@ const eo = class eo extends vt {
         <ha-icon class="grip" .icon=${"mdi:drag-vertical"}></ha-icon>
         ${(() => {
       const A = Y(v);
-      return _`<ha-icon .icon=${A.icon}></ha-icon>
+      return g`<ha-icon .icon=${A.icon}></ha-icon>
             <span class="item-text">
               <span class="item-label">${A.title}</span>
-              ${A.sub ? _`<span class="item-sub">${A.sub}</span>` : S}
+              ${A.sub ? g`<span class="item-sub">${A.sub}</span>` : S}
             </span>
-            ${A.badges.map((z) => _`<span class="badge">${z}</span>`)}`;
+            ${A.badges.map((z) => g`<span class="badge">${z}</span>`)}`;
     })()}
         <span class="tools" @click=${(A) => A.stopPropagation()}>
           <button title=${c("Move up")} ?disabled=${x === 0} @click=${() => s(De(a, x, x - 1))}>▲</button>
@@ -2159,7 +2159,7 @@ const eo = class eo extends vt {
             <button title=${c("More")} @click=${() => this._open = { ...this._open, [`menu:${n}`]: m === x ? -1 : x }}>
               <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
             </button>
-            ${m === x ? _`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
+            ${m === x ? g`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
                   <button @click=${() => s([...a.slice(0, x + 1), structuredClone(v), ...a.slice(x + 1)])}>
                     <ha-icon .icon=${"mdi:content-duplicate"}></ha-icon>${c("Duplicate")}
                   </button>
@@ -2178,11 +2178,11 @@ const eo = class eo extends vt {
           <button title=${c("Remove")} class="del" @click=${() => s(a.filter((A, z) => z !== x))}>✕</button>
         </span>
       </div>
-      ${l === x ? _`<div class="item-body">
+      ${l === x ? g`<div class="item-body">
             <div class="devices">
               <span class="devices-title">${c("Devices")}</span>
               ${tt.map(
-      (A) => _`<div class="device">
+      (A) => g`<div class="device">
                   <label class="device-on">
                     <input
                       type="checkbox"
@@ -2233,22 +2233,22 @@ const eo = class eo extends vt {
       ["Pop-ups", "Opened by a bar button or a #name link.", b.filter(({ c: v }) => yt(v) === "popup")],
       ["Other", "", b.filter(({ c: v }) => yt(v) === "other")]
     ].filter(([, , v]) => v.length) : [["", "", b]], w = this._open[`pick:${e.name}`] === 1;
-    return _`<div
+    return g`<div
       class="list ${t ? "bare" : ""} ${!a.length && h(0) ? "drop-empty" : ""}"
       @dragover=${(v) => {
       Me?.editor === this && (v.preventDefault(), v.stopPropagation(), a.length || this._setDrop({ key: n, i: 0 }));
     }}
       @drop=${p}
     >
-      ${t ? S : _`<div class="list-title">${c(e.title)}</div>`}
-      ${e.hint ? _`<div class="list-hint">${c(e.hint)}</div>` : S}
+      ${t ? S : g`<div class="list-title">${c(e.title)}</div>`}
+      ${e.hint ? g`<div class="list-hint">${c(e.hint)}</div>` : S}
       ${y.map(
-      ([v, x, A]) => _`${v ? _`<div class="group-title">${c(v)} <small>${A.length}</small></div>` : S}
-          ${x ? _`<div class="list-hint">${c(x)}</div>` : S} ${A.map(({ c: z, i: M }) => u(z, M))}`
+      ([v, x, A]) => g`${v ? g`<div class="group-title">${c(v)} <small>${A.length}</small></div>` : S}
+          ${x ? g`<div class="list-hint">${c(x)}</div>` : S} ${A.map(({ c: z, i: M }) => u(z, M))}`
     )}
-      ${w ? _`<div class="picker">
+      ${w ? g`<div class="picker">
             ${Ai.map(
-      ([v, x, A, z]) => _`<button
+      ([v, x, A, z]) => g`<button
                 class="pick"
                 ?disabled=${!ki(v)}
                 @click=${() => {
@@ -2260,9 +2260,9 @@ const eo = class eo extends vt {
               </button>`
     )}
             <button class="pick other" @click=${() => this._open = { ...this._open, [`pick:${e.name}`]: 0 }}>${c("Cancel")}</button>
-          </div>` : _`<div class="list-actions">
+          </div>` : g`<div class="list-actions">
             <button class="add" @click=${() => this._open = { ...this._open, [`pick:${e.name}`]: 1 }}>${c("+ Add card")}</button>
-            ${He() ? _`<button
+            ${He() ? g`<button
                   class="add"
                   title=${c(se.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
                   @click=${() => {
@@ -2280,16 +2280,16 @@ const eo = class eo extends vt {
     const o = this._defaults?.[e.name] ?? {}, a = this._config?.[e.name] ?? {}, s = (l, d) => {
       const p = { ...a };
       d === void 0 || d === o[l] ? delete p[l] : p[l] = d, this._emit({ ...this._config, [e.name]: Object.keys(p).length ? p : void 0 });
-    }, n = _`<div class="list-hint">${c("Fine-tune the refraction and edge light. ✕ next to a slider returns the default.")}</div>`, r = _`${e.fields.map(([l, d, p, m]) => {
+    }, n = g`<div class="list-hint">${c("Fine-tune the refraction and edge light. ✕ next to a slider returns the default.")}</div>`, r = g`${e.fields.map(([l, d, p, m]) => {
       const h = a[l] !== void 0 && a[l] !== o[l], u = a[l] ?? o[l] ?? d;
-      return _`<div class="tune ${h ? "changed" : ""}">
+      return g`<div class="tune ${h ? "changed" : ""}">
           <span class="tune-label">${c(Ta[l] ?? l)}</span>
           <input type="range" min=${d} max=${p} step=${m} .value=${String(u)} @input=${(b) => s(l, Number(b.target.value))} />
           <span class="tune-value">${u}</span>
-          ${h ? _`<button class="tune-reset" title="${c("Reset to default")} (${o[l]})" @click=${() => s(l, void 0)}>✕</button>` : _`<span class="tune-reset"></span>`}
+          ${h ? g`<button class="tune-reset" title="${c("Reset to default")} (${o[l]})" @click=${() => s(l, void 0)}>✕</button>` : g`<span class="tune-reset"></span>`}
         </div>`;
     })}`;
-    return t ? _`<div class="src-title">${c(e.title)}</div>${n}${r}` : _`<ha-expansion-panel outlined class="tuning" .header=${c(e.title)}>
+    return t ? g`<div class="src-title">${c(e.title)}</div>${n}${r}` : g`<ha-expansion-panel outlined class="tuning" .header=${c(e.title)}>
       ${n}${r}
     </ha-expansion-panel>`;
   }
@@ -2351,11 +2351,11 @@ const eo = class eo extends vt {
       ([, T]) => T.some((P) => P && (P.tile_glass !== void 0 || P.control_glass !== void 0 || P.glass !== void 0 && P.glass !== "none"))
     ), z = A ? "custom" : v, M = this._open.night === 1;
     if (e === "wallpaper")
-      return _`<div class="list-hint">${c("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
+      return g`<div class="list-hint">${c("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: t.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (T) => this._emit({ ...t, wallpaper: T.wallpaper || void 0 }))}`;
     if (e === "foreign") {
       const T = o ? Qo(t) : m, P = o ? "on this dashboard" : "in this panel";
-      return T ? _`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${T} ${c(T === 1 ? `card ${P} is not a glass card` : `cards ${P} are not glass cards`)} ${c("(from HA or HACS) – the glass and the colours set here do not reach them; they keep their own look.")}</span></div>` : _`<div class="list-hint">${c("Every card here is a glass card.")}</div>`;
+      return T ? g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${T} ${c(T === 1 ? `card ${P} is not a glass card` : `cards ${P} are not glass cards`)} ${c("(from HA or HACS) – the glass and the colours set here do not reach them; they keep their own look.")}</span></div>` : g`<div class="list-hint">${c("Every card here is a glass card.")}</div>`;
     }
     if (e === "looks") {
       const T = nt(t).flatMap(
@@ -2364,11 +2364,11 @@ const eo = class eo extends vt {
           return B ? `${c(B === "mobile" ? "Mobile" : B === "tablet" ? "Tablet" : "Desktop")}: ${N}` : N;
         })
       );
-      return M ? _`<div class="list-hint">${c("The look is picked by day; at night change the levels below.")}</div>` : _`<div class="looks">
+      return M ? g`<div class="list-hint">${c("The look is picked by day; at night change the levels below.")}</div>` : g`<div class="looks">
         <div class="list-hint">${c("Look – picks the glass for panels, cards and buttons at once, on the dashboard and in its pop-ups (the pop-up window itself is Bubble Card's). Fine-tune each of them below. Panels with their own glass setting are switched to the look; panels without glass stay without.")}</div>
         <div class="look-row">
           ${ar.map(
-        ([P, L]) => _`<button class="look ${z === L ? "on" : ""}" @click=${() => z !== L && this._emit(sr(t, L, A))}>
+        ([P, L]) => g`<button class="look ${z === L ? "on" : ""}" @click=${() => z !== L && this._emit(sr(t, L, A))}>
                 ${c(P)}
               </button>`
       )}
@@ -2381,22 +2381,22 @@ const eo = class eo extends vt {
             ${c("Custom")}
           </button>
         </div>
-        ${o ? _`<div class="list-hint">${Zn(v, t)}</div>` : S}
-        ${o && T.length && v !== "apple-home" ? _`<div class="bubble-notice bare-notice">
+        ${o ? g`<div class="list-hint">${Zn(v, t)}</div>` : S}
+        ${o && T.length && v !== "apple-home" ? g`<div class="bubble-notice bare-notice">
               <ha-icon .icon=${"mdi:information-outline"}></ha-icon>
               <div>
                 <div>${c(T.length === 1 ? "This panel is set to “No glass”, so it stays without glass in this look – only its cards have a background:" : "These panels are set to “No glass”, so they stay without glass in this look – only their cards have a background:")}</div>
                 <ul>
-                  ${T.map((P) => _`<li>${P}</li>`)}
+                  ${T.map((P) => g`<li>${P}</li>`)}
                 </ul>
                 <button class="look" @click=${() => this._emit(nr(t))}>${c(T.length === 1 ? "Give it the look's glass" : "Give them the look's glass")}</button>
               </div>
             </div>` : S}
       </div>`;
     }
-    return _`${s.filter(([, , T]) => o ? l[T] || t[T] !== void 0 : l[T] && (T === "glass" || T === "tile_glass" || t[T] !== void 0)).map(([T, P, L, C, D]) => {
+    return g`${s.filter(([, , T]) => o ? l[T] || t[T] !== void 0 : l[T] && (T === "glass" || T === "tile_glass" || t[T] !== void 0)).map(([T, P, L, C, D]) => {
       const N = !o || L !== "glass" && L !== "bar_glass", B = t[C], q = o ? x?.[L] : void 0, U = !o && t[L] === void 0 ? p[L] : void 0, I = L === "control_glass", X = [U ? `${w(void 0, N, I)} – ${U ? c(b(!1, I).find((ee) => ee.value === U)?.label ?? U) : ""}` : w(t[L] ?? q, N, I), B?.color ? `${c("color")} ${B.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (ee) => ({ name: ee, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), te = [{ name: L, selector: { select: { options: y(N, D, I) } } }, { name: C, tint: !0 }, ...!o && L === "glass" ? [jt] : []];
-      return _`<ha-expansion-panel outlined class="group" .header=${c(T)} .secondary=${X}>
+      return g`<ha-expansion-panel outlined class="group" .header=${c(T)} .secondary=${X}>
         ${Eo(c(T), te, t, (ee) => this._emit(wt(this._config, te, ee)))}
         <div class="list-hint">${c(P)}</div>
         ${this._form(
@@ -2414,7 +2414,7 @@ const eo = class eo extends vt {
           ee.type && ee.type !== (q ?? (N ? "" : "liquid")) ? Ue[L] = ee.type : delete Ue[L], Ue[C] = (Array.isArray(ee.color) || be.includes(ee.color)) && Number(ee.strength) > 0 ? { color: ee.color, strength: Number(ee.strength) } : void 0, Ue[C] || delete Ue[C], this._emit(Ue);
         }
       )}
-        ${B?.color ? _`<button class="link" @click=${() => {
+        ${B?.color ? g`<button class="link" @click=${() => {
         const ee = { ...t };
         delete ee[C], this._emit(ee);
       }}>${c("Remove color")}</button>` : S}
@@ -2425,8 +2425,8 @@ const eo = class eo extends vt {
   }
   /** A collapsible section of a tab (TabSpec.sections): its fields and blocks, what is set on its second line. */
   _section(e) {
-    const t = this._config ?? {}, a = this._open.night === 1 && e.day ? _`<div class="list-hint">${c("Set by day – the same at night.")}</div>` : _`${e.form ? this._blocks(typeof e.form == "function" ? e.form(t) : e.form) : S}${(e.blocks ?? []).map((n) => this._block(n))}`, s = `${this.spec.looks ? "dashboard" : "card"}.${e.key}`;
-    return _`<ha-expansion-panel
+    const t = this._config ?? {}, a = this._open.night === 1 && e.day ? g`<div class="list-hint">${c("Set by day – the same at night.")}</div>` : g`${e.form ? this._blocks(typeof e.form == "function" ? e.form(t) : e.form) : S}${(e.blocks ?? []).map((n) => this._block(n))}`, s = `${this.spec.looks ? "dashboard" : "card"}.${e.key}`;
+    return g`<ha-expansion-panel
       outlined
       class="group section"
       .header=${c(e.title)}
@@ -2456,7 +2456,7 @@ const eo = class eo extends vt {
   /** A glass card on a dashboard without glass-dashboard: say what it does not get there. */
   _standalone() {
     const e = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", t = this.lovelace?.config;
-    return e || !t || JSON.stringify(t).includes("custom:glass-dashboard") ? S : _`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("This dashboard has no glass dashboard card: the wallpaper and the dashboard's glass don't apply here. The card follows the HA theme, and its night look HA's dark mode.")}</span></div>`;
+    return e || !t || JSON.stringify(t).includes("custom:glass-dashboard") ? S : g`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("This dashboard has no glass dashboard card: the wallpaper and the dashboard's glass don't apply here. The card follows the HA theme, and its night look HA's dark mode.")}</span></div>`;
   }
   /** Another tab: back to the day look (night editing is only on Appearance). */
   _tab(e) {
@@ -2467,13 +2467,13 @@ const eo = class eo extends vt {
     const e = this._open.night === 1, t = (a) => {
       this._open = { ...this._open, night: a ? 1 : 0 }, window.dispatchEvent(new CustomEvent("glass-preview-dark", { detail: a }));
     }, o = Object.keys(this._cfg?.dark ?? {}).length;
-    return _`<div class="look-row daynight">
+    return g`<div class="look-row daynight">
         <button class="look ${e ? "" : "on"}" @click=${() => t(!1)}><ha-icon .icon=${"mdi:weather-sunny"}></ha-icon> ${c("By day")}</button>
         <button class="look ${e ? "on" : ""}" @click=${() => t(!0)}><ha-icon .icon=${"mdi:weather-night"}></ha-icon> ${c("At night")}</button>
       </div>
       <div class="list-hint">
         ${c(e ? "At night: what you change here is used only at night; the rest stays as by day." : "By day – switch to At night to set a different night look.")}
-        ${o ? _`${c("Different at night:")} ${o}.
+        ${o ? g`${c("Different at night:")} ${o}.
               <button class="link" @click=${() => {
       const { dark: a, ...s } = this._cfg ?? {};
       this._open = { ...this._open, night: 0 }, this._emit(s), t(e);
@@ -2484,20 +2484,20 @@ const eo = class eo extends vt {
   /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
   _lookCard(e) {
     const t = this._config, o = Vo(), a = mo(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(Ft(t, e, o)), n = !!o && JSON.stringify(Ft(t, e, o)) !== JSON.stringify(t);
-    return _`<div class="lookcard">
+    return g`<div class="lookcard">
       <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => Yo({ kind: "card", title: a, items: Jo(e, t) })}>
         <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy card look")}
       </button>
       <button class="look" ?disabled=${!n} title=${o ? `${c("Copied")}: ${o.title}` : c("Copy a look first – of a card or of one of its parts")} @click=${s}>
         <ha-icon .icon=${"mdi:content-paste"}></ha-icon>${c(o?.kind === "part" ? "Paste on every part" : "Paste look")}
       </button>
-      ${o ? _`<span class="lookclip-what">${o.title}</span>` : S}
+      ${o ? g`<span class="lookclip-what">${o.title}</span>` : S}
     </div>`;
   }
   _lookGroups(e, t = this._config, o) {
     return Ti(e).map(([a, s]) => {
       const n = s.some((r) => Li(r, t));
-      return _`<ha-expansion-panel outlined class="group" .header=${c(a)} .secondary=${c(n ? "Set" : "Automatic – from the panel / dashboard")}>
+      return g`<ha-expansion-panel outlined class="group" .header=${c(a)} .secondary=${c(n ? "Set" : "Automatic – from the panel / dashboard")}>
         ${Eo(c(a), s, t, (r) => this._emit(wt(this._config, s, r)))}
         <div class="grp">${o ? o(s) : this._blocks(s)}</div>
       </ha-expansion-panel>`;
@@ -2505,7 +2505,7 @@ const eo = class eo extends vt {
   }
   /** Pop-up source: the same two drop-downs for every device, mobile optionally different. */
   _popups() {
-    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((l) => l.component_name === "lovelace").map((l) => ({ value: l.url_path, label: `${l.title ?? l.url_path} (${l.url_path})` })).sort((l, d) => l.label.localeCompare(d.label)), a = (l) => l ? (!this._views[l] && this.hass && Pn(this.hass, l).then((d) => (this._views = { ...this._views, [l]: d }, this.requestUpdate())), this._views[l] ?? []) : [], s = (l, d, p) => _`<div class="src-row">
+    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((l) => l.component_name === "lovelace").map((l) => ({ value: l.url_path, label: `${l.title ?? l.url_path} (${l.url_path})` })).sort((l, d) => l.label.localeCompare(d.label)), a = (l) => l ? (!this._views[l] && this.hass && Pn(this.hass, l).then((d) => (this._views = { ...this._views, [l]: d }, this.requestUpdate())), this._views[l] ?? []) : [], s = (l, d, p) => g`<div class="src-row">
         <div class="src-title">${c(l)}</div>
         ${this._form(
       { dashboard: d?.dashboard ?? "", view: d?.view !== void 0 ? String(d.view) : "" },
@@ -2533,7 +2533,7 @@ const eo = class eo extends vt {
       const p = { ...e.responsive ?? {}, mobile: d };
       Object.keys(d).length || delete p.mobile, this._emit({ ...e, responsive: Object.keys(p).length ? p : void 0 });
     };
-    return _`${$o({ cards: e.overlay ?? [] }) ? Bo() : S}
+    return g`${$o({ cards: e.overlay ?? [] }) ? Bo() : S}
       <div class="list-hint">
         ${c("New pop-ups live in this dashboard (Pop-ups in the tree); they can also come from another dashboard and are saved back there. Pop-ups from YAML dashboards can only be shown.")}
       </div>
@@ -2557,7 +2557,7 @@ const eo = class eo extends vt {
       }, n = { ...e, overlay: s(e.overlay) };
       Array.isArray(t) && (n.responsive = { ...e.responsive, mobile: { ...e.responsive.mobile, overlay: s(t) ?? [] } }), this._emit(n);
     };
-    return _`<label class="src-toggle">
+    return g`<label class="src-toggle">
         <ha-switch .checked=${Ni(e)} @change=${(a) => o(a.target.checked)}></ha-switch>
         ${c("Bottom bar (dock)")}
       </label>
@@ -2566,7 +2566,7 @@ const eo = class eo extends vt {
   /** The theme for pop-ups made of other cards (card_mod, button-card…); its night one with the day / night switch. */
   _popupTheme() {
     const e = this._config, t = Object.keys(this.hass?.themes?.themes ?? {}).sort(), o = [{ value: "", label: "— HA theme —" }, ...t.map((a) => ({ value: a, label: a }))];
-    return _`<div class="list-hint">
+    return g`<div class="list-hint">
         ${c("For pop-ups built with other cards (card_mod, button-card…) that read the variables of the theme they were made for – independent of the theme picked in HA.")}
       </div>
       ${this._form(
@@ -2583,7 +2583,7 @@ const eo = class eo extends vt {
       left: "mdi:clock-outline",
       right: "mdi:view-sequential-outline",
       main: "mdi:view-grid-outline"
-    }, n = (d, p, m, h, u) => _`<button
+    }, n = (d, p, m, h, u) => g`<button
       class="preset ${p ? "on" : ""}"
       @click=${h}
     >
@@ -2592,7 +2592,7 @@ const eo = class eo extends vt {
         style="grid-template-columns:${u?.cols ?? `repeat(${Math.max(...d.map((b) => b.length))}, 1fr)`};grid-template-rows:${u?.rows ?? "auto"};grid-template-areas:${d.map((b) => `"${b.join(" ")}"`).join(" ")}"
       >
         ${fe(d).map(
-      (b) => _`<i style="grid-area:${b}" class=${b === "main" ? "main" : ""} title=${c(Te[b]?.[0] ?? b)}
+      (b) => g`<i style="grid-area:${b}" class=${b === "main" ? "main" : ""} title=${c(Te[b]?.[0] ?? b)}
             ><ha-icon .icon=${s[b] ?? "mdi:card-outline"}></ha-icon
           ></i>`
     )}
@@ -2601,7 +2601,7 @@ const eo = class eo extends vt {
     </button>`, r = (d) => this._emit({ ...e, grid: d && Object.keys(d).length ? d : void 0 }), l = fe(a);
     for (const d of [...we, ...Object.keys(e.areas ?? {})])
       (we.includes(d) ? e[d]?.length : e.areas?.[d]?.length) && !l.includes(d) && l.push(d);
-    return _`
+    return g`
       <div class="list-hint">
         ${c("The screen is made of areas, each with its own cards. The colored one is the main area (rooms); the icons show what usually goes in an area: date, status bar, clock and weather.")}
       </div>
@@ -2625,13 +2625,13 @@ const eo = class eo extends vt {
       ${t ? this._gridWizard(a, r) : S}
       ${l.map((d) => {
       const p = we.includes(d) ? d : `areas.${d}`, m = this._areaCards(p), h = m.cards.length === 1 && m.cards[0]?.type === "custom:glass-panel" ? m.cards[0] : void 0, u = h ? h.cards ?? [] : m.cards, b = u.length;
-      return _`<ha-expansion-panel
+      return g`<ha-expansion-panel
           outlined
           class="group"
           .header=${c(Te[d]?.[0] ?? d)}
           .secondary=${`${b} ${c(b === 1 ? "card" : "cards")}${h ? ` · ${c("in a panel")}` : ""}`}
         >
-          ${h ? _`${this._cardList({ name: `${p}#panel`, title: d, hint: Te[d]?.[1] || void 0 }, !0, {
+          ${h ? g`${this._cardList({ name: `${p}#panel`, title: d, hint: Te[d]?.[1] || void 0 }, !0, {
         cards: u,
         set: (y) => m.set([{ ...h, cards: y }])
       })}
@@ -2664,20 +2664,20 @@ const eo = class eo extends vt {
       return D.length !== (B - N + 1) * (U - q + 1);
     }), v = [.../* @__PURE__ */ new Set([...we, "right", ...fe(n).filter((C) => C !== ".")])], x = { header: 280, top: 30, left: 200, main: 210, right: 160 }, A = (C) => x[C] ?? [...C].reduce((D, N) => (D * 31 + N.charCodeAt(0)) % 360, 7), z = (C) => C === "." ? "" : `--hue:${A(C)}`, M = (C) => c(C === "." ? "Empty" : Te[C]?.[0] ?? C), T = (C) => C === l ? "side" : C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", P = (C) => C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", L = (C, D, N) => {
       const B = C === "w" ? T(D) : P(D);
-      return _`<span class="gsize">
+      return g`<span class="gsize">
         <select
           @change=${(U) => {
         const I = U.target.value;
         N(I === "fill" ? "minmax(0, 1fr)" : I === "side" ? l : I === "auto" ? "auto" : I === "px" ? C === "w" ? "360px" : "200px" : D);
       }}
         >
-          ${(C === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([U, I]) => _`<option value=${U} ?selected=${B === U}>${c(I)}</option>`)}
-          ${B === "other" ? _`<option value="other" selected>${D}</option>` : S}
+          ${(C === "w" ? [["fill", "Rest of the width"], ["side", "Narrow (side column)"], ["auto", "As wide as its cards"], ["px", "Fixed (px)"]] : [["auto", "As tall as its cards"], ["fill", "Rest of the height"], ["px", "Fixed (px)"]]).map(([U, I]) => g`<option value=${U} ?selected=${B === U}>${c(I)}</option>`)}
+          ${B === "other" ? g`<option value="other" selected>${D}</option>` : S}
         </select>
-        ${B === "px" ? _`<input type="number" min="40" step="10" .value=${String(parseInt(D))} @change=${(U) => N(`${U.target.value}px`)} />` : S}
+        ${B === "px" ? g`<input type="number" min="40" step="10" .value=${String(parseInt(D))} @change=${(U) => N(`${U.target.value}px`)} />` : S}
       </span>`;
     };
-    return _`<div class="wizard" @pointerup=${() => this._painting = !1} @pointerleave=${() => this._painting = !1}>
+    return g`<div class="wizard" @pointerup=${() => this._painting = !1} @pointerleave=${() => this._painting = !1}>
       <div class="wstep">
         <b>1</b>
         <span>${c("Grid size")}</span>
@@ -2696,13 +2696,13 @@ const eo = class eo extends vt {
     }}
         >
           <option value="">${c("— a template —")}</option>
-          ${Object.keys(de).map((C) => _`<option value=${C}>${c(de[C].label)}</option>`)}
+          ${Object.keys(de).map((C) => g`<option value=${C}>${c(de[C].label)}</option>`)}
         </select>
       </div>
       <div class="wstep"><b>2</b><span>${c("Pick an area, then click or drag over the cells it should cover.")}</span></div>
       <div class="palette">
         ${v.map(
-      (C) => _`<button class="chip ${this._paint === C ? "on" : ""}" style=${z(C)} @click=${() => (this._paint = C, this.requestUpdate())}>${M(C)}</button>`
+      (C) => g`<button class="chip ${this._paint === C ? "on" : ""}" style=${z(C)} @click=${() => (this._paint = C, this.requestUpdate())}>${M(C)}</button>`
     )}
         <button class="chip empty ${this._paint === "." ? "on" : ""}" @click=${() => (this._paint = ".", this.requestUpdate())}>${c("Empty")}</button>
         <span class="new-area">
@@ -2721,7 +2721,7 @@ const eo = class eo extends vt {
       <div class="gpaint" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
         ${n.map(
       (C, D) => C.map(
-        (N, B) => _`<div
+        (N, B) => g`<div
               class="gcell ${N === "." ? "empty" : ""}"
               style=${z(N)}
               @pointerdown=${(q) => {
@@ -2729,12 +2729,12 @@ const eo = class eo extends vt {
         }}
               @pointerenter=${() => this._painting && y(D, B)}
             >
-              ${(D === 0 || n[D - 1][B] !== N) && (B === 0 || C[B - 1] !== N) ? _`<span>${M(N)}</span>` : S}
+              ${(D === 0 || n[D - 1][B] !== N) && (B === 0 || C[B - 1] !== N) ? g`<span>${M(N)}</span>` : S}
             </div>`
       )
     )}
       </div>
-      ${w.length ? _`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${w.map(M).join(", ")}</div>` : S}
+      ${w.length ? g`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${w.map(M).join(", ")}</div>` : S}
       <div class="wstep"><b>3</b><span>${c("Column widths")}</span></div>
       <div class="gsizes" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
         ${m.map((C, D) => L("w", C, (N) => u(n, m.map((B, q) => q === D ? N : B))))}
@@ -2742,13 +2742,13 @@ const eo = class eo extends vt {
       <div class="wstep"><b>4</b><span>${c("Row heights")}</span></div>
       <div class="gsizes rows">
         ${h.map(
-      (C, D) => _`<span class="grow-row">${c("Row")} ${D + 1}</span>${L("h", C, (N) => u(n, m, h.map((B, q) => q === D ? N : B)))}`
+      (C, D) => g`<span class="grow-row">${c("Row")} ${D + 1}</span>${L("h", C, (N) => u(n, m, h.map((B, q) => q === D ? N : B)))}`
     )}
       </div>
       <ha-expansion-panel outlined class="sub" .header=${c("Advanced (CSS grid)")}>
         ${this._form(
       { ...a },
-      [{ name: "areas", selector: { text: { multiline: !0 } } }, g({ name: "columns", selector: { text: {} } }, { name: "rows", selector: { text: {} } })],
+      [{ name: "areas", selector: { text: { multiline: !0 } } }, _({ name: "columns", selector: { text: {} } }, { name: "rows", selector: { text: {} } })],
       (C) => t({ ...a, ...C })
     )}
       </ha-expansion-panel>
@@ -2809,18 +2809,18 @@ const eo = class eo extends vt {
   }
   /** Inside the large editor (through any shadow roots). */
   render() {
-    return !this._config || !this.spec ? S : (ri(this.hass), _`${this._inStudio() ? S : this._langSwitch()}${this._body()}`);
+    return !this._config || !this.spec ? S : (ri(this.hass), g`${this._inStudio() ? S : this._langSwitch()}${this._body()}`);
   }
   _inStudio() {
     for (let e = this; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e.localName === "glass-studio") return !0;
     return !1;
   }
   _langSwitch() {
-    return _`<div class="lang">
+    return g`<div class="lang">
       <ha-icon icon="mdi:translate"></ha-icon>
       <select aria-label=${c("Editor language")} @change=${(e) => mi(e.target.value)}>
         <option value="auto" ?selected=${Wt() === "auto"}>${c("As Home Assistant")}</option>
-        ${li.map(([e, t]) => _`<option value=${e} ?selected=${Wt() === e}>${t}</option>`)}
+        ${li.map(([e, t]) => g`<option value=${e} ?selected=${Wt() === e}>${t}</option>`)}
       </select>
     </div>`;
   }
@@ -2916,7 +2916,7 @@ const eo = class eo extends vt {
       if (a(), !(s && n.sidebar))
         if (n.custom === "section") {
           const r = `sec:${n.key}`, l = `${String(this._config?.type ?? "").replace("custom:glass-", "")}.${n.key}`, d = this._open[r] !== void 0 ? !!this._open[r] : zo(l, !!n.open);
-          t.push(_`<ha-expansion-panel
+          t.push(g`<ha-expansion-panel
           outlined
           class="group"
           .header=${c(n.title)}
@@ -2928,14 +2928,14 @@ const eo = class eo extends vt {
           ><div class="sec">${this._blocks(n.schema)}</div></ha-expansion-panel
         >`);
         } else if (n.custom === "theme")
-          t.push(_`<glass-theme-field .config=${this._config} .saved=${this._open.night === 1 && this.savedConfig ? sa(this.savedConfig, !0) : this.savedConfig} @theme-changed=${(r) => (r.stopPropagation(), this._emit({ ...this._config, ...r.detail }))}></glass-theme-field>`);
+          t.push(g`<glass-theme-field .config=${this._config} .saved=${this._open.night === 1 && this.savedConfig ? sa(this.savedConfig, !0) : this.savedConfig} @theme-changed=${(r) => (r.stopPropagation(), this._emit({ ...this._config, ...r.detail }))}></glass-theme-field>`);
         else if (n.custom === "tiles") t.push(this._tiles(n));
         else if (n.custom === "list") {
           const r = this.spec.lists?.find((l) => l.name === n.list);
           r && t.push(n.at ? this._listAt(r, n.at, n.title) : this._list(r));
-        } else n.custom === "picks" ? t.push(this._picks(n)) : n.custom === "spot" ? t.push(this._spot(n)) : n.custom === "hint" ? t.push(_`<div class="list-hint">${c(n.text)}</div>`) : n.custom === "sidebar" ? t.push(this._sidebarPreview(n)) : n.custom === "action" ? t.push(
-          _`<button class="add act" @click=${() => this._emit(n.run(this._config ?? {}, this.hass))}>
-            ${n.icon ? _`<ha-icon .icon=${n.icon}></ha-icon>` : S}${c(n.text)}
+        } else n.custom === "picks" ? t.push(this._picks(n)) : n.custom === "spot" ? t.push(this._spot(n)) : n.custom === "hint" ? t.push(g`<div class="list-hint">${c(n.text)}</div>`) : n.custom === "sidebar" ? t.push(this._sidebarPreview(n)) : n.custom === "action" ? t.push(
+          g`<button class="add act" @click=${() => this._emit(n.run(this._config ?? {}, this.hass))}>
+            ${n.icon ? g`<ha-icon .icon=${n.icon}></ha-icon>` : S}${c(n.text)}
           </button>`
         ) : n.custom === "size" && t.push(this._sizeForm());
     }
@@ -3015,12 +3015,12 @@ const eo = class eo extends vt {
   /** What the sidebar shows now – the card itself, live, as it opens from the right. */
   _sidebarPreview(e) {
     if (this._inStudio())
-      return _`<button class="add act" @click=${() => this.dispatchEvent(new CustomEvent("glass-edit-sidebar", { bubbles: !0, composed: !0 }))}>
+      return g`<button class="add act" @click=${() => this.dispatchEvent(new CustomEvent("glass-edit-sidebar", { bubbles: !0, composed: !0 }))}>
         <ha-icon .icon=${"mdi:dock-right"}></ha-icon>${c("Edit the sidebar")}
       </button>`;
     const t = e.light, o = e.card;
-    if (!o && !t) return _`<div class="sb-prev empty">${c("Nothing in it yet – add something below.")}</div>`;
-    const a = !!this._open["sb-prev"], s = _`<button class="sb-prev-toggle" @click=${() => this._open = { ...this._open, "sb-prev": a ? 0 : 1 }}>
+    if (!o && !t) return g`<div class="sb-prev empty">${c("Nothing in it yet – add something below.")}</div>`;
+    const a = !!this._open["sb-prev"], s = g`<button class="sb-prev-toggle" @click=${() => this._open = { ...this._open, "sb-prev": a ? 0 : 1 }}>
       <ha-icon .icon=${a ? "mdi:eye-off-outline" : "mdi:eye-outline"}></ha-icon>${c(a ? "Hide the preview" : "Show how it looks")}
     </button>`;
     if (!a) return s;
@@ -3029,7 +3029,7 @@ const eo = class eo extends vt {
       let r;
       o ? (r = ps(o, this.hass), r.localName.startsWith("glass-") && (r.setAttribute("glass-inherited", ""), r.setAttribute("glass", "none"))) : r = Object.assign(document.createElement("glass-light-panel"), { entity: t.entity, scenes: t.scenes ?? [] }), this._sbPrev = { key: n, el: r };
     }
-    return this._sbPrev.el.hass = this.hass, _`${s}<div class="sb-prev"><div class="sb-prev-title">${c("In the sidebar now")}</div><div class="sb-prev-body">${this._sbPrev.el}</div></div>`;
+    return this._sbPrev.el.hass = this.hass, g`${s}<div class="sb-prev"><div class="sb-prev-title">${c("In the sidebar now")}</div><div class="sb-prev-body">${this._sbPrev.el}</div></div>`;
   }
   /** The card's own width / height inside a panel or column (view_layout), as a section. */
   _sizeForm() {
@@ -3039,7 +3039,7 @@ const eo = class eo extends vt {
       for (const h of Object.keys(m)) (m[h] === void 0 || m[h] === !1) && delete m[h];
       this._emit({ ...e, card_size: Object.keys(m).length ? m : void 0 });
     }, l = "sec:size", d = !!this._open[l];
-    return _`<ha-expansion-panel
+    return g`<ha-expansion-panel
       outlined
       class="group"
       .header=${c("Size")}
@@ -3058,7 +3058,7 @@ const eo = class eo extends vt {
           ${this._form(
       this._sizeDraft ?? { width: String(a.width), height: String(a.height) },
       [
-        g(
+        _(
           { name: "width", label: "Width", helper: "e.g. 50% or 240", selector: { text: {} } },
           { name: "height", label: "Height", helper: "e.g. 200 (px)", selector: { text: {} } }
         )
@@ -3082,40 +3082,40 @@ const eo = class eo extends vt {
   /** Where on a panel (a 3 × 3 grid over a picture of it): the spot picked shows the thing's shape there. */
   _spot(e) {
     const t = String(this._config?.[e.name] ?? e.default ?? "top"), o = ["top", "middle", "bottom"], a = ["left", "", "right"];
-    return _`<div class="spot-pick">
+    return g`<div class="spot-pick">
       <div class="list-title">${c(e.label ?? "Position")}</div>
       <div class="spot-panel" role="radiogroup">
         ${o.map(
       (s) => a.map((n) => {
         const r = n ? `${s}-${n}` : s, l = r === t;
-        return _`<button
+        return g`<button
               role="radio"
               aria-checked=${l}
               class="spot ${l ? "on" : ""} ${n || e.compact ? "side" : "across"}"
               title=${c(Mn[r] ?? r)}
               @click=${() => this._emit({ ...this._config, [e.name]: r === e.default ? void 0 : r })}
             >
-              ${l ? _`<i></i>` : S}
+              ${l ? g`<i></i>` : S}
             </button>`;
       })
     )}
       </div>
-      ${e.helper ? _`<div class="list-hint">${c(e.helper)}</div>` : S}
+      ${e.helper ? g`<div class="list-hint">${c(e.helper)}</div>` : S}
     </div>`;
   }
   _tiles(e) {
     const t = this._config?.[e.name] ?? e.default, o = { p: "mdi:image-outline", b: "mdi:gesture-tap-button", s: "mdi:dots-horizontal", n: "mdi:format-text" }, a = /* @__PURE__ */ new Map();
     for (const s of e.options) a.set(s.group ?? "", [...a.get(s.group ?? "") ?? [], s]);
     return [...a].map(
-      ([s, n]) => _`${s ? _`<div class="tiles-group">${c(s)}</div>` : S}<div class="presets">
+      ([s, n]) => g`${s ? g`<div class="tiles-group">${c(s)}</div>` : S}<div class="presets">
       ${n.map(({ value: r, label: l, rows: d }) => {
         const p = Math.max(...d.map((m) => m.length));
-        return _`<button
+        return g`<button
           class="preset ${t === r ? "on" : ""}"
           @click=${() => this._emit({ ...this._config, [e.name]: r === e.default ? void 0 : r })}
         >
           <div class="mini" style="grid-template-columns:repeat(${p}, 1fr);grid-template-rows:repeat(${d.length}, 1fr);grid-template-areas:${d.map((m) => `"${m.join(" ")}"`).join(" ")}">
-            ${[...new Set(d.flat())].map((m) => _`<i class=${m === "p" ? "main" : ""} style="grid-area:${m}"><ha-icon .icon=${o[m] ?? ""}></ha-icon></i>`)}
+            ${[...new Set(d.flat())].map((m) => g`<i class=${m === "p" ? "main" : ""} style="grid-area:${m}"><ha-icon .icon=${o[m] ?? ""}></ha-icon></i>`)}
           </div>
           <span>${c(l)}</span>
         </button>`;
@@ -3143,21 +3143,21 @@ const eo = class eo extends vt {
     if (!m?.length) {
       const y = Ci(r, this._shownParts()), { content: w, adv: v } = y, x = In(y.look);
       x.join() !== this._lookKeys.join() && (this._lookKeys = x, queueMicrotask(() => this._shownParts()));
-      const A = this._probe?.drawn, z = A ? Wn(y.look, A, new Set(x)) : y.look.filter((D) => !D.autoActive), M = (D) => D.some((N) => N.name === "glass" || Array.isArray(N.schema) && M(N.schema)), T = Pi(this.spec.noGlass || M(z) ? z : [{ ...j, group: "Card" }, ...z], this._config?.type), P = _`
+      const A = this._probe?.drawn, z = A ? Wn(y.look, A, new Set(x)) : y.look.filter((D) => !D.autoActive), M = (D) => D.some((N) => N.name === "glass" || Array.isArray(N.schema) && M(N.schema)), T = Pi(this.spec.noGlass || M(z) ? z : [{ ...j, group: "Card" }, ...z], this._config?.type), P = g`
         ${p.map((D) => this._list(D))} ${(this.spec.cards ?? []).map((D) => this._cardList(D))}
-        ${p.length || this.spec.cards?.length ? _`<div class="list-title settings-title">${c("Settings")}</div>` : S}
+        ${p.length || this.spec.cards?.length ? g`<div class="list-title settings-title">${c("Settings")}</div>` : S}
         ${e(w)} ${this._sizeForm()}
       `, L = [
         ["Settings", "mdi:tune-variant", () => P],
-        ...T.length || this.spec.tuning ? [["Appearance", "mdi:palette-outline", () => _`${this._standalone()} ${this._dayNight()} ${this._lookCard(T)} ${this._lookGroups(T)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : S}`]] : [],
+        ...T.length || this.spec.tuning ? [["Appearance", "mdi:palette-outline", () => g`${this._standalone()} ${this._dayNight()} ${this._lookCard(T)} ${this._lookGroups(T)} ${this.spec.tuning ? this._tuning(this.spec.tuning) : S}`]] : [],
         ...v.length ? [["Advanced", "mdi:code-braces", () => e(v)]] : [],
         ...this._hasCredits() ? [["Credits", "mdi:heart-outline", () => this._credits()]] : []
       ];
       if (L.length === 1) return P;
       const C = Math.min(this._open.tab ?? 0, L.length - 1);
-      return _`<div class="tabs" role="tablist">
+      return g`<div class="tabs" role="tablist">
           ${L.map(
-        ([D, N], B) => _`<button
+        ([D, N], B) => g`<button
               role="tab"
               class="tab ${B === C ? "on" : ""}"
               aria-selected=${B === C ? "true" : "false"}
@@ -3170,7 +3170,7 @@ const eo = class eo extends vt {
         ${L[C][2]()}`;
     }
     this._hasCredits() && (m = [...m, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }]);
-    const h = m[this._open.tab ?? 0] ?? m[0], u = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", b = this.spec.previewSwitch && !u ? _`<button class="add-card studio-open" @click=${() => this._openStudio()}>
+    const h = m[this._open.tab ?? 0] ?? m[0], u = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", b = this.spec.previewSwitch && !u ? g`<button class="add-card studio-open" @click=${() => this._openStudio()}>
             <ha-icon .icon=${"mdi:arrow-expand-all"}></ha-icon> ${c("Open the large editor")}
           </button>
           <div class="pv">
@@ -3179,7 +3179,7 @@ const eo = class eo extends vt {
       ["mobile", "Mobile", "mdi:cellphone"],
       ["tablet", "Tablet / desktop", "mdi:tablet"]
     ].map(
-      ([y, w, v]) => _`<button
+      ([y, w, v]) => g`<button
               class=${F.mode === y ? "on" : ""}
               @click=${() => {
         So(y), this.requestUpdate();
@@ -3189,10 +3189,10 @@ const eo = class eo extends vt {
             </button>`
     )}
         </div>` : S;
-    return _`${b}
+    return g`${b}
       <div class="tabs" role="tablist">
         ${m.map(
-      (y, w) => _`<button
+      (y, w) => g`<button
             role="tab"
             class="tab ${y === h ? "on" : ""}"
             aria-selected=${y === h ? "true" : "false"}
@@ -3215,14 +3215,14 @@ const eo = class eo extends vt {
   }
   /** The "Credits" tab: what the card wraps and needs, each with its author. */
   _credits() {
-    const e = (t, o) => _`<a href=${t} target="_blank" rel="noreferrer">${o}</a>`;
-    return _`${Ca.map(([t, o]) => {
+    const e = (t, o) => g`<a href=${t} target="_blank" rel="noreferrer">${o}</a>`;
+    return g`${Ca.map(([t, o]) => {
       const a = (this.spec.credits ?? []).filter((s) => s.kind === t);
-      return a.length ? _`<div class="list-title credits-title">${c(o)}</div>
+      return a.length ? g`<div class="list-title credits-title">${c(o)}</div>
             ${a.map(
-        (s) => _`<div class="credit">
+        (s) => g`<div class="credit">
                 <div>${e(s.url, s.name)} <span class="credit-by">${c("by")} ${e(s.author_url, s.author)}</span></div>
-                ${s.note ? _`<div class="credit-note">${c(s.note)}</div>` : S}
+                ${s.note ? g`<div class="credit-note">${c(s.note)}</div>` : S}
               </div>`
       )}` : S;
     })}
@@ -4366,7 +4366,7 @@ const dr = [
 function le(i, e = ["tap_action", "hold_action", "double_tap_action"]) {
   return e.filter((t) => i?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
 }
-const g = (...i) => ({ type: "grid", name: "", schema: i }), G = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
+const _ = (...i) => ({ type: "grid", name: "", schema: i }), G = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
   name: i,
   selector: { select: { mode: "dropdown", options: e.map(([t, o]) => K(t, o)) } }
 }), rt = [
@@ -4454,7 +4454,7 @@ const mr = {
       helper: "A sensor whose state is today's names – from a name day integration (HACS) or a template of your own. Shown as “Name day: …”.",
       selector: { entity: {} }
     },
-    g({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
+    _({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
     G("Advanced", [R("date_format"), R("styles")])
   ],
   lists: [
@@ -4466,7 +4466,7 @@ const mr = {
       item: () => [
         { name: "entity", selector: { entity: {} } },
         { name: "text", selector: { text: {} } },
-        g({ name: "icon", selector: { icon: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
         R("visible")
       ]
     }
@@ -4476,7 +4476,7 @@ const mr = {
   name: "statistic",
   title: i,
   schema: [
-    g(
+    _(
       {
         ...f("period", [
           ["bar", "The period bar's (follows Day / Week / Month / Year)"],
@@ -4498,7 +4498,7 @@ const mr = {
         label: "Value"
       }
     ),
-    g(
+    _(
       { name: "offset", label: "Periods back", helper: "A fixed period only: -1 yesterday / last month…", selector: { number: { max: 0, mode: "box" } } },
       { name: "group", label: "Period group", helper: "The period bar's: its group (the same as on the bar). Empty: the default group", selector: { text: {} } }
     )
@@ -4538,17 +4538,17 @@ const mr = {
           ...e === "figures" ? [{ name: "inline", label: "A row each", helper: "The name left, the value right, a hairline between", selector: { boolean: {} } }] : [],
           ...e === "pills" ? [{ name: "detail", label: "Attribute on the right", helper: "e.g. last_changed – times are shown relative", selector: { text: {} } }] : [],
           ...e === "bars" ? [
-            g(
+            _(
               { name: "sort", label: "The largest first", selector: { boolean: {} } },
               { name: "top", label: "Only the largest", helper: "This many rows; empty: all", selector: { number: { min: 1, max: 20, mode: "box" } } }
             )
           ] : [],
-          g(
+          _(
             ...o || t ? [{ name: "size", label: "Size", helper: "The chips' height – text and icon grow with it", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }] : [],
             ...t ? [{ ...f("align", rt), label: "Alignment" }] : [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }]
           ),
           ...t ? [
-            g(
+            _(
               { name: "rotate", label: "Each stays (s)", helper: "Default 4", selector: { number: { min: 1.5, max: 60, step: 0.5, mode: "box", unit_of_measurement: "s" } } },
               {
                 ...f("rotate_direction", [
@@ -4560,7 +4560,7 @@ const mr = {
             )
           ] : [],
           ...o ? [
-            g({ ...f("align", rt), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
+            _({ ...f("align", rt), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
             ...i.wrap !== !1 ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []
           ] : []
         ]
@@ -4581,8 +4581,8 @@ const mr = {
               expanded: !0,
               schema: [
                 { name: "entity", label: "Total", selector: { entity: {} } },
-                g({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
-                g({ name: "unit", label: "Unit", selector: { text: {} } }, { name: "precision", label: "Precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+                _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+                _({ name: "unit", label: "Unit", selector: { text: {} } }, { name: "precision", label: "Precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
                 { ...k("color"), label: "Colour" },
                 a,
                 R("secondary")
@@ -4606,7 +4606,7 @@ const mr = {
               expanded: !0,
               schema: [
                 { name: "entity", selector: { entity: {} } },
-                g(
+                _(
                   { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } },
                   { name: "smoothing", label: "Smoothing", selector: { number: { min: 0, max: 12, mode: "box" } } }
                 ),
@@ -4631,7 +4631,7 @@ const mr = {
               expanded: !0,
               schema: [
                 { name: "entities", label: "Entities", selector: { entity: { multiple: !0 } } },
-                g(
+                _(
                   f("aggregate", [
                     ["sum", "Sum"],
                     ["min", "Minimum"],
@@ -4643,8 +4643,8 @@ const mr = {
                   ]),
                   { name: "name", label: "Name", selector: { text: {} } }
                 ),
-                g({ name: "max", label: "Full ring", helper: "The value a full ring stands for (100)", selector: { number: { mode: "box" } } }, { ...k("color"), label: "Colour" }),
-                g(
+                _({ name: "max", label: "Full ring", helper: "The value a full ring stands for (100)", selector: { number: { mode: "box" } } }, { ...k("color"), label: "Colour" }),
+                _(
                   { name: "size", label: "Size", selector: { number: { min: 60, max: 240, mode: "box", unit_of_measurement: "px" } } },
                   { name: "lift", label: "Reaches up", helper: "Over what is above it (a heading beside it)", selector: { number: { min: 0, max: 80, mode: "box", unit_of_measurement: "px" } } }
                 ),
@@ -4662,19 +4662,19 @@ const mr = {
           { ...j, group: "Card" },
           { ...ke("glass_tint", "Glass color"), group: "Card" },
           ...t ? [] : [{ ...xe, group: "Buttons" }],
-          ...o ? $("Chips", g({ ...f("pill_glass", [["", "Control glass (default)"], ...E]), label: "Chip material" }, { ...k("pill_color"), label: "Chip colour" })) : [],
-          ...t ? $("Capsule", g({ ...f("pill_glass", [["", "None (default)"], ...E]), label: "Capsule material" }, { ...k("pill_color"), label: "Capsule colour" })) : [],
+          ...o ? $("Chips", _({ ...f("pill_glass", [["", "Control glass (default)"], ...E]), label: "Chip material" }, { ...k("pill_color"), label: "Chip colour" })) : [],
+          ...t ? $("Capsule", _({ ...f("pill_glass", [["", "None (default)"], ...E]), label: "Capsule material" }, { ...k("pill_color"), label: "Capsule colour" })) : [],
           ...e === "tiles" ? $("Tiles", { ...f("tile_glass", [["", "Frosted (default)"], ...E]), label: "Tile material" }) : [],
           ...e === "bars" ? $("Bars", { ...f("bar_glass", [["", "Flat (default)"], ...E]), label: "Track material" }) : [],
           ...e === "pills" ? [
             ...$(
               "Pill",
-              g({ ...f("pill_glass", [["", "Control glass (default)"], ...E]), label: "Pill material" }, { ...k("pill_color"), label: "Pill colour" }),
+              _({ ...f("pill_glass", [["", "Control glass (default)"], ...E]), label: "Pill material" }, { ...k("pill_color"), label: "Pill colour" }),
               { name: "pill_height", label: "Pill height", selector: { number: { min: 32, max: 80, mode: "box", unit_of_measurement: "px" } } }
             ),
             ...$(
               "Icon",
-              g(
+              _(
                 { ...f("icon_glass", [["", "Control glass (default)"], ...E]), label: "Icon material when off" },
                 { ...f("icon_on_glass", [["", "Same as when off"], ...E]), label: "Icon material when on" }
               ),
@@ -4702,7 +4702,7 @@ const mr = {
       item: (i) => [
         { name: "entity", selector: { entity: {} } },
         { name: "name", label: "Name", helper: "Figures, tiles, bars and pills: over or beside the value", selector: { text: {} } },
-        g(
+        _(
           { name: "icon", selector: { icon: {} } },
           f("format", [
             ["state", "State (default)"],
@@ -4715,12 +4715,12 @@ const mr = {
           ])
         ),
         { name: "text", selector: { text: {} } },
-        g(
+        _(
           { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } },
           { name: "unit", selector: { text: {} } }
         ),
-        g(k("color"), qi),
-        g({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        _(k("color"), qi),
+        _({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
         G("Several entities at once", [
           { name: "entities", selector: { entity: { multiple: !0 } } },
           f("aggregate", [
@@ -4740,8 +4740,8 @@ const mr = {
             title: "Second value under it",
             schema: [
               { name: "entity", selector: { entity: {} } },
-              g({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
-              g({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
+              _({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
+              _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
               uo()
             ]
           },
@@ -4757,11 +4757,11 @@ const mr = {
   parts: Es,
   defaults: { size: 44, gap: 12, show_location: "away", align: "end", show_battery: !0, show_name: !1, battery_style: "ring" },
   form: [
-    g(
+    _(
       { name: "size", selector: { number: { min: 28, max: 80, mode: "box", unit_of_measurement: "px" } } },
       { name: "gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }
     ),
-    g(
+    _(
       f("show_location", [
         ["away", "Only when away"],
         ["always", "Always"],
@@ -4769,7 +4769,7 @@ const mr = {
       ]),
       f("align", rt)
     ),
-    g({ name: "show_name", selector: { boolean: {} } }, { name: "show_battery", selector: { boolean: {} } }),
+    _({ name: "show_name", selector: { boolean: {} } }, { name: "show_battery", selector: { boolean: {} } }),
     f("battery_style", [
       ["text", "Icon and percent"],
       ["ring", "Ring around the photo"]
@@ -4785,7 +4785,7 @@ const mr = {
       item: (i) => [
         { name: "entity", selector: { entity: { filter: { domain: "person" } } } },
         { name: "name", selector: { text: {} } },
-        g(
+        _(
           { name: "battery", selector: { entity: { filter: { domain: "sensor" } } } },
           { name: "battery_state", selector: { entity: { filter: { domain: "sensor" } } } }
         ),
@@ -4797,11 +4797,11 @@ const mr = {
   ]
 }, kr = ["image-full", "compact"], xr = ["image-left", "image-right"], Io = (i) => [
   { name: "entity", selector: { entity: {} } },
-  g({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
-  g(k("active_color"), qi),
+  _({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
+  _(k("active_color"), qi),
   { name: "active_states", selector: { text: { multiple: !0 } } },
   { name: "label", selector: { text: {} } },
-  g({ name: "badge", selector: { text: {} } }, k("badge_color")),
+  _({ name: "badge", selector: { text: {} } }, k("badge_color")),
   R("state_icons"),
   R("active"),
   R("washer"),
@@ -4834,9 +4834,9 @@ const mr = {
         title: "Room",
         open: !0,
         schema: [
-          g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           // the tiles with a bar always show the name; the others only when asked
-          ...t ? [] : [g({ name: "show_name", label: "Show the name", selector: { boolean: {} } }, ...i.image && !a ? [] : [{ name: "show_icon", label: "Show the icon", selector: { boolean: {} } }])],
+          ...t ? [] : [_({ name: "show_name", label: "Show the name", selector: { boolean: {} } }, ...i.image && !a ? [] : [{ name: "show_icon", label: "Show the icon", selector: { boolean: {} } }])],
           {
             name: "fill_area",
             label: "Fill in from an area",
@@ -4854,7 +4854,7 @@ const mr = {
         schema: [
           { custom: "tiles", name: "layout", default: "stacked", options: Ia },
           ...e === "image-full" ? [
-            g(
+            _(
               { ...f("bar", [
                 ["full", "One bar"],
                 ["split", "Name and buttons apart"]
@@ -4875,8 +4875,8 @@ const mr = {
               ["end", "Right"]
             ]), label: "Buttons" }
           ] : [],
-          ...o ? [g(s("rows", 1, 6, "Rows of buttons"), s("button_gap", 0, 40, "Gap", "px"))] : [],
-          ...!t && !o && !a ? [g(s("columns", 1, 6, "Buttons in a row"), s("button_gap", 0, 40, "Gap", "px"))] : []
+          ...o ? [_(s("rows", 1, 6, "Rows of buttons"), s("button_gap", 0, 40, "Gap", "px"))] : [],
+          ...!t && !o && !a ? [_(s("columns", 1, 6, "Buttons in a row"), s("button_gap", 0, 40, "Gap", "px"))] : []
         ]
       },
       {
@@ -4887,7 +4887,7 @@ const mr = {
         open: !0,
         schema: [
           { custom: "list", list: "entities" },
-          g(s("max_entities", 1, 8, `${c("At most")} (${c("empty")} = ${r})`), s("button_size", 24, 80, "Button size (empty = automatic)", "px")),
+          _(s("max_entities", 1, 8, `${c("At most")} (${c("empty")} = ${r})`), s("button_size", 24, 80, "Button size (empty = automatic)", "px")),
           { name: "active_color", label: "Colour when on", helper: "For every button that doesn't set its own.", selector: { ui_color: { include_none: !0 } } },
           ...t ? [{ custom: "hint", text: "Contextual buttons appear left of the others only while they are on – music, a player." }, { custom: "list", list: "contextual" }] : []
         ]
@@ -4919,7 +4919,7 @@ const mr = {
               }
             },
             ...t ? [] : [
-              g(
+              _(
                 { name: "image_opacity", label: "Opacity", selector: { number: { min: 0.1, max: 1, step: 0.05, mode: "slider" } } },
                 { name: "image_fade", label: "Fade-out", selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }
               )
@@ -5027,8 +5027,8 @@ const mr = {
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
-        g({ name: "icon", selector: { icon: {} } }, { name: "attribute", selector: { text: {} } }),
-        g({ name: "unit", selector: { text: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "attribute", selector: { text: {} } }),
+        _({ name: "unit", selector: { text: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
         { name: "text", selector: { text: {} } },
         R("visible")
       ]
@@ -5086,14 +5086,14 @@ const Ar = {
       key: "show",
       title: "Show",
       schema: [
-        g(
+        _(
           { name: "show_clock", selector: { boolean: {} } },
           { name: "show_weather", selector: { boolean: {} } },
           { name: "show_icon", selector: { boolean: {} } },
           { name: "show_temperature", selector: { boolean: {} } },
           { name: "show_condition", selector: { boolean: {} } }
         ),
-        g(
+        _(
           f("now_style", [
             ["block", "Big icon and temperature"],
             ["line", "One line"]
@@ -5110,7 +5110,7 @@ const Ar = {
       secondary: i.show_clock === !1 ? "Hidden" : "",
       schema: [
         f("clock_align", rt),
-        g({ name: "show_seconds", selector: { boolean: {} } }, { name: "show_date", selector: { boolean: {} } })
+        _({ name: "show_seconds", selector: { boolean: {} } }, { name: "show_date", selector: { boolean: {} } })
       ]
     },
     {
@@ -5118,7 +5118,7 @@ const Ar = {
       key: "forecast",
       title: "Forecast",
       schema: [
-        g(
+        _(
           { name: "hourly_forecast", selector: { number: { min: 0, max: 24, mode: "box", unit_of_measurement: "h" } } },
           { name: "daily_forecast", selector: { number: { min: 0, max: 10, mode: "box" } } }
         ),
@@ -5128,7 +5128,7 @@ const Ar = {
           ["columns", "Columns"]
         ]),
         { name: "show_precipitation", selector: { boolean: {} } },
-        g({ name: "rain_nowcast", label: "Rain in the next two hours", selector: { boolean: {} } }, { name: "rain_bars", selector: { boolean: {} } })
+        _({ name: "rain_nowcast", label: "Rain in the next two hours", selector: { boolean: {} } }, { name: "rain_bars", selector: { boolean: {} } })
       ]
     },
     {
@@ -5167,7 +5167,7 @@ const Ar = {
         ...i.glass === "none" ? [] : [{ ...ke("glass_tint", "Glass color"), group: "Card" }],
         ...$(
           "Icon",
-          g(
+          _(
             f("icon_style", [
               ["flat", "Original"],
               ["realistic", "Realistic (experimental)"],
@@ -5178,7 +5178,7 @@ const Ar = {
         ),
         ...$(
           "Forecast",
-          g(
+          _(
             {
               ...f("bar_style", [
                 ["temperature", "By temperature"],
@@ -5188,19 +5188,19 @@ const Ar = {
             },
             { ...k("bar_color"), label: "Bar colour" }
           ),
-          g({ ...k("track_color"), label: "Track colour" }, { ...k("precip_color"), label: "Precipitation colour" })
+          _({ ...k("track_color"), label: "Track colour" }, { ...k("precip_color"), label: "Precipitation colour" })
         ),
         ...$("Rain", { ...k("rain_color"), label: "Rain bars colour" }),
         ...$(
           "Dividers",
-          g({ name: "dividers", selector: { boolean: {} } }, {
+          _({ name: "dividers", selector: { boolean: {} } }, {
             ...f("divider_style", [
               ["line", "Line (default)"],
               ["fade", "Fading out to the ends"]
             ]),
             label: "Divider look"
           }),
-          g({ ...k("divider_color"), label: "Divider colour" }, { name: "divider_size", label: "Divider thickness", selector: { number: { min: 1, max: 6, mode: "box", unit_of_measurement: "px" } } })
+          _({ ...k("divider_color"), label: "Divider colour" }, { name: "divider_size", label: "Divider thickness", selector: { number: { min: 1, max: 6, mode: "box", unit_of_measurement: "px" } } })
         )
       ]
     },
@@ -5210,9 +5210,9 @@ const Ar = {
 }, Wa = (i) => {
   const e = i.layout ?? "column";
   return [
-    g({ name: "title", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+    _({ name: "title", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
     ...i.title || i.collapsible ? [{ name: "description", label: "Description", helper: "A short line under the title: what the cards below are for", selector: { text: {} } }] : [],
-    g(
+    _(
       { name: "collapsible", label: "Fold away", helper: "The title a header with an arrow: the cards hidden until it's tapped", selector: { boolean: {} } },
       ...i.collapsible ? [{ name: "open", label: "Open to start", selector: { boolean: {} } }] : []
     ),
@@ -5224,7 +5224,7 @@ const Ar = {
       selector: { text: {} }
     },
     { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
-    g(
+    _(
       f("layout", [
         ["column", "Column"],
         ["row", "Line"],
@@ -5235,7 +5235,7 @@ const Ar = {
     ...e === "grid" ? [
       // own widths / heights set the count themselves: the plain count only without them
       ...Re(i.column_widths).length && Re(i.row_heights).length ? [] : [
-        g(
+        _(
           ...[
             Re(i.column_widths).length ? void 0 : { name: "columns", selector: { number: { min: 1, max: 8, mode: "box" } } },
             Re(i.row_heights).length || i.masonry ? void 0 : { name: "rows", selector: { number: { min: 1, max: 8, mode: "box" } } }
@@ -5244,14 +5244,14 @@ const Ar = {
       ],
       // masonry: rows come from the cards' heights – no row settings
       { name: "masonry", selector: { boolean: {} } },
-      g(
+      _(
         ...[
           { name: "column_widths", label: "Column widths", helper: "e.g. 2 1 (shares), 60% 40% or 300px 1 – sets the number of columns; empty = Columns, all the same", selector: { text: {} } },
           i.masonry ? void 0 : { name: "row_heights", label: "Row heights", helper: "as the columns, e.g. 1 2 or 200px 1 – sets the number of rows", selector: { text: {} } }
         ].filter(Boolean)
       ),
       ...i.masonry ? [] : [
-        g(
+        _(
           { name: "row_height", label: "Row height", helper: "every row this tall, e.g. 234px – empty = Rows / Row heights", selector: { text: {} } },
           { name: "scroll", label: "Scroll up and down", helper: "rows that don't fit scroll inside the panel", selector: { boolean: {} } }
         ),
@@ -5266,7 +5266,7 @@ const Ar = {
     ] : [],
     ...e === "row" ? [
       { name: "wrap", selector: { boolean: {} } },
-      g({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } }),
+      _({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } }),
       ...i.scroll ? [
         {
           name: "scroll_bleed",
@@ -5289,7 +5289,7 @@ const Ar = {
         selector: { boolean: {} }
       },
       ...i.pages ? [
-        g(
+        _(
           { name: "pages_avoid_dock", label: "Keep clear of the bottom dock", helper: "No card under the dock", selector: { boolean: {} } },
           { name: "pages_fill", label: "Fill the screen", helper: "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)", selector: { boolean: {} } },
           {
@@ -5322,7 +5322,7 @@ const Ar = {
         })()
       ] : []
     ],
-    g(
+    _(
       f("align", [
         ["stretch", "Stretch"],
         ["start", "Start"],
@@ -5338,7 +5338,7 @@ const Ar = {
       ])
     ),
     G("More", [
-      g({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "padding", selector: { text: {} } },
       f("role", [
         ["", "Normal (inside another panel: a tile)"],
@@ -5422,7 +5422,7 @@ const Ar = {
           key: "device",
           title: "Devices",
           open: !0,
-          form: [g(f("layout", Ra), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
+          form: [_(f("layout", Ra), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
           summary: (i) => `${c(Ra.find(([e]) => e === (i.layout ?? "auto"))[1])} · ${c("mobile below")} ${i.breakpoint ?? 700} px`
         },
         {
@@ -5436,12 +5436,12 @@ const Ar = {
           key: "sizes",
           title: "Sizes and spacing",
           form: [
-            g({ name: "left_width", selector: { text: {} } }, { name: "gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }),
-            g(
+            _({ name: "left_width", selector: { text: {} } }, { name: "gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }),
+            _(
               { name: "column_widths", label: "Column widths", helper: "Each layout column from the left, e.g. 340px 1 (1 = the rest), 30% 1 or 300px 1 300px – or drag the lines between areas in the preview", selector: { text: {} } },
               { name: "row_heights", label: "Row heights", helper: "Each layout row from the top, e.g. 120px 1 – rows left out keep their own height", selector: { text: {} } }
             ),
-            g({ name: "padding", selector: { text: {} } }, { name: "offset", selector: { text: {} } }),
+            _({ name: "padding", selector: { text: {} } }, { name: "offset", selector: { text: {} } }),
             { name: "dock_space", selector: { number: { min: 0, max: 200, mode: "box", unit_of_measurement: "px" } } }
           ],
           summary: (i) => Ba(i, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 })
@@ -5513,7 +5513,7 @@ const Ar = {
           key: "buttons",
           title: "Round buttons",
           form: [
-            g(
+            _(
               { name: "round_button_size", label: "Round buttons", helper: "Every card's round button one size (px, default 40)", selector: { number: { min: 24, max: 64, step: 1, mode: "box", unit_of_measurement: "px" } } },
               { name: "round_button_primary_size", label: "Play / pause", helper: "The player's main button (px, default 48)", selector: { number: { min: 24, max: 80, step: 1, mode: "box", unit_of_measurement: "px" } } }
             )
@@ -5589,7 +5589,7 @@ const Ar = {
       title: "Graph",
       secondary: `${i.hours ?? 24} h`,
       schema: [
-        g({ name: "title", label: "Line under the name", helper: "Default: the sensor's own name", selector: { text: {} } }, { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }),
+        _({ name: "title", label: "Line under the name", helper: "Default: the sensor's own name", selector: { text: {} } }, { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }),
         { name: "smoothing", label: "Smoothing", helper: "0 – every step as it was … 12 – very calm", selector: { number: { min: 0, max: 12, mode: "slider" } } }
       ]
     },
@@ -5600,7 +5600,7 @@ const Ar = {
       schema: [
         { ...j, group: "Card" },
         ...$("Line", { ...k("color"), label: "Line colour", helper: "Default: the dashboard's accent; each sensor can have its own" }),
-        ...$("Tabs", g({ ...f("tabs_glass", [["", "Default"], ...E]), label: "Tabs material" }, { ...k("tabs_color"), label: "Tabs colour" })),
+        ...$("Tabs", _({ ...f("tabs_glass", [["", "Default"], ...E]), label: "Tabs material" }, { ...k("tabs_color"), label: "Tabs colour" })),
         ...Fe(i, ...(i.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])
       ]
     },
@@ -5614,7 +5614,7 @@ const Ar = {
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
-        g({ name: "name", selector: { text: {} } }, { ...k("color"), label: "Line colour" })
+        _({ name: "name", selector: { text: {} } }, { ...k("color"), label: "Line colour" })
       ]
     }
   ]
@@ -5703,7 +5703,7 @@ const Ar = {
         { ...j, group: "Card" },
         ...$(
           "Tabs",
-          g(
+          _(
             { ...f("tabs_glass", [["", "Default"], ...E]), label: "Material", helper: "Their material over the week – and in the pop-up's header when they go there (Controls)" },
             { ...k("tabs_color"), label: "Colour" }
           )
@@ -5726,12 +5726,12 @@ const Ar = {
       create: () => ({ id: "", name: "", temperature: 21 }),
       initial: () => Ks.map((i) => ({ ...i })),
       item: () => [
-        g({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
-        g(
+        _({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
+        _(
           { name: "temperature", label: "Temperature", selector: { number: { min: 5, max: 30, step: 0.5, mode: "box", unit_of_measurement: "°" } } },
           { name: "preset", label: "Devices' preset", helper: "e.g. comfort, eco, sleep", selector: { text: {} } }
         ),
-        g({ name: "icon", selector: { icon: {} } }, { ...k("color"), label: "Colour" })
+        _({ name: "icon", selector: { icon: {} } }, { ...k("color"), label: "Colour" })
       ]
     }
   ]
@@ -5749,7 +5749,7 @@ const Ar = {
         open: !0,
         schema: [
           { custom: "hint", text: "A heading in front of the line – a section of a card. Empty: just the line." },
-          g({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+          _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
           e ? { ...R("secondary"), label: "Second line per period", helper: "day: … · week: … · month: … · year: … – {period} is the one picked" } : { name: "secondary", label: "Second line", helper: "Quieter, under the name. {period}: the period picked on a period bar; {sensor.x}: an entity's state", selector: { text: {} } },
           {
             type: "expandable",
@@ -5767,7 +5767,7 @@ const Ar = {
         schema: [
           { name: "line", label: "Line", helper: "Off: only the heading", selector: { boolean: {} } },
           ...i.line === !1 ? [] : [
-            g(
+            _(
               { name: "width", label: "Length", helper: "e.g. 92% or 120px", selector: { text: {} } },
               { name: "thickness", label: "Thickness", selector: { number: { min: 1, max: 12, mode: "box", unit_of_measurement: "px" } } }
             ),
@@ -5781,7 +5781,7 @@ const Ar = {
   }
 }, Ge = (i, e = []) => () => [
   { name: "entity", selector: { entity: i ? { domain: i } : {} } },
-  g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+  _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   ...e
 ], Le = (i) => (e) => e.name || V(e.entity) || i, ae = [
   { name: "pills", title: "Values", icon: "mdi:numeric", hint: "A reading in a pill", label: Le("Value"), create: () => ({ entity: "" }), item: Ge() },
@@ -5793,8 +5793,8 @@ const Ar = {
     label: Le("Graph"),
     create: () => ({ entity: "", hours: 24 }),
     item: Ge(["sensor"], [
-      g({ name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box" } } }, { ...k("color"), label: "Colour" }),
-      g({ name: "min", label: "Floor", selector: { number: { mode: "box" } } }, { name: "max", label: "Top", selector: { number: { mode: "box" } } })
+      _({ name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box" } } }, { ...k("color"), label: "Colour" }),
+      _({ name: "min", label: "Floor", selector: { number: { mode: "box" } } }, { name: "max", label: "Top", selector: { number: { mode: "box" } } })
     ])
   },
   {
@@ -5816,9 +5816,9 @@ const Ar = {
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
-      g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "action", label: "Action", selector: { ui_action: {} } },
-      g({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
+      _({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
     ]
   },
   {
@@ -5830,9 +5830,9 @@ const Ar = {
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
-      g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "action", label: "Action", selector: { ui_action: {} } },
-      g({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
+      _({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
     ]
   },
   { name: "selects", title: "Choices", icon: "mdi:format-list-bulleted", hint: "A mode or program as chips", label: Le("Choice"), create: () => ({ entity: "" }), item: Ge(["select", "input_select"]) },
@@ -5844,7 +5844,7 @@ const Ar = {
   hint: "The appliance's programs, their options and start",
   label: (i) => i.name || "Programs",
   create: () => ({ name: "Programs" }),
-  item: () => [g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })]
+  item: () => [_({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })]
 }, Lr = [
   ["coffee", "Coffee machine"],
   ["dishwasher", "Dishwasher"],
@@ -5873,7 +5873,7 @@ const Ar = {
     label: (i) => i.name || String(i.value ?? "") || "Position",
     create: () => ({ name: "", value: 0 }),
     item: () => [
-      g({ name: "name", selector: { text: {} } }, { name: "value", label: "Value", helper: "In the device's units (cm, %…)", selector: { number: { mode: "box", step: 0.1 } } }),
+      _({ name: "name", selector: { text: {} } }, { name: "value", label: "Value", helper: "In the device's units (cm, %…)", selector: { number: { mode: "box", step: 0.1 } } }),
       { name: "icon", selector: { icon: {} } }
     ]
   },
@@ -5884,7 +5884,7 @@ const Ar = {
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", selector: { entity: { domain: "scene" } } },
-      g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "image", label: "Picture", helper: "Instead of the icon: an image URL", selector: { text: {} } }
     ]
   }
@@ -5936,7 +5936,7 @@ const Mr = {
         [
           // an appliance (a kind of its own) is the appliance card's – its Device section comes from there
           ...p ? i.__device : [{ name: "entity", selector: { entity: {} } }],
-          g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           ...p ? i.__slots ?? [] : []
         ],
         !0
@@ -5949,7 +5949,7 @@ const Mr = {
           ...i.__layout ?? [],
           { custom: "tiles", name: "size", default: z, options: Dr },
           ...o && !n ? [
-            g(
+            _(
               { ...f("bar_style", [["full", "One bar"], ["split", "Bar and button apart"]]), label: "Bar" },
               { name: "show_bar", label: "Show the bar", selector: { boolean: {} } }
             )
@@ -5973,7 +5973,7 @@ const Mr = {
               label: "Round button",
               helper: "At the bar's end"
             },
-            ...v === "action" ? [g({ name: "button_icon", label: "Button icon", selector: { icon: {} } }, {}), { name: "button_action", label: "Button action", selector: { ui_action: {} } }] : [],
+            ...v === "action" ? [_({ name: "button_icon", label: "Button icon", selector: { icon: {} } }, {}), { name: "button_action", label: "Button action", selector: { ui_action: {} } }] : [],
             ...i.progress && !m && l ? [{ name: "pause_action", label: "Round button while running", helper: "Default: toggles the pause entity", selector: { ui_action: {} } }] : [],
             { custom: "list", list: "bar_buttons" }
           ],
@@ -6046,7 +6046,7 @@ const Mr = {
           [
             { name: "progress", label: "Progress (%)", helper: "Percent done", selector: { entity: { domain: ["sensor", "number", "input_number"] } } },
             ...i.progress ? [
-              g(
+              _(
                 { name: "remaining", label: "Time left", helper: "Time left or the end time", selector: { entity: {} } },
                 { name: "pause_entity", label: "Paused when on", helper: "On while paused", selector: { entity: {} } }
               ),
@@ -6140,24 +6140,24 @@ const Mr = {
       ),
       w("actions", "Actions", le(i)),
       // the parts' materials: in the card's Appearance (each part's group; the card's glass the editor adds)
-      ...r ? $("Bar", g({ ...y("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...k("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
+      ...r ? $("Bar", _({ ...y("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...k("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
       ...r && (l || n) ? $(
         "Round button",
-        g(
+        _(
           { ...y("button_glass", n ? "− / + buttons material" : "Round button material"), helper: i.bar_style === "split" && !n ? "Default: the bar's" : "Default: a light fill in the bar" },
           { ...k("button_color"), label: "Button colour", helper: "Tints a CSS material" }
         )
       ) : [],
       ...b ? $(
         "Ring",
-        g(
+        _(
           { ...y("ring_glass", "Ring disc material", a ? "Default" : "None"), helper: a ? "Default: the bar's" : "A disc of glass under the ring" },
           { ...k("ring_color"), label: "Ring disc colour", helper: "Tints a CSS material" }
         ),
         { ...k("ring_arc_color"), label: "Ring arc colour", helper: "Default: the dashboard's accent, with a light gradient" }
       ) : [],
-      ...!o && !i.stats?.length ? $("Icon", g(y("icon_glass", "Icon disc material", "Default (faint)"), { ...k("icon_color"), label: "Icon disc colour" })) : [],
-      ...d ? $("Switch", g({ ...y("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...k("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
+      ...!o && !i.stats?.length ? $("Icon", _(y("icon_glass", "Icon disc material", "Default (faint)"), { ...k("icon_color"), label: "Icon disc colour" })) : [],
+      ...d ? $("Switch", _({ ...y("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...k("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
     ];
   }
 }, Br = {
@@ -6165,13 +6165,13 @@ const Mr = {
   parts: bs,
   defaults: { days: 5, max_events: 6, show_location: !1, show_title: !1, hide_empty: !1, tap_opens: "glass" },
   form: [
-    g(
+    _(
       { name: "days", selector: { number: { min: 1, max: 31, mode: "box" } } },
       { name: "max_events", selector: { number: { min: 1, max: 30, mode: "box" } } }
     ),
-    g({ name: "show_location", selector: { boolean: {} } }, { name: "hide_empty", selector: { boolean: {} } }),
+    _({ name: "show_location", selector: { boolean: {} } }, { name: "hide_empty", selector: { boolean: {} } }),
     { name: "fit", selector: { boolean: {} } },
-    g({ name: "show_title", selector: { boolean: {} } }, { name: "title", selector: { text: {} } }),
+    _({ name: "show_title", selector: { boolean: {} } }, { name: "title", selector: { text: {} } }),
     {
       ...f("tap_opens", [
         ["glass", "Glass full calendar – add, edit and drag events"],
@@ -6288,17 +6288,17 @@ const Mr = {
         ),
         ...$(
           "Header",
-          g({ ...f("controls_glass", [["", "Default"], ...E]), label: "Switches' material" }, { ...k("controls_color"), label: "Their colour" }),
+          _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Switches' material" }, { ...k("controls_color"), label: "Their colour" }),
           { ...k("picked_color"), label: "The picked one", helper: "Default dark grey (sunk in at night)" }
         ),
         ...$(
           "Calendar",
-          g({ ...f("panel_glass", [["", "Default"], ...E]), label: "Material" }, { ...k("panel_color"), label: "Colour" }),
+          _({ ...f("panel_glass", [["", "Default"], ...E]), label: "Material" }, { ...k("panel_color"), label: "Colour" }),
           { ...k("today_color"), label: "Today", helper: "The date's circle and the line at the time now (default red)" }
         ),
         ...$(
           "Detail",
-          g({ ...f("sheet_glass", [["", "As the calendar"], ...E]), label: "Material" }, { ...k("sheet_color"), label: "Colour" }),
+          _({ ...f("sheet_glass", [["", "As the calendar"], ...E]), label: "Material" }, { ...k("sheet_color"), label: "Colour" }),
           { custom: "hint", text: "An event's detail and the form that adds or changes one" }
         )
       ]
@@ -6340,10 +6340,10 @@ const Mr = {
           ["clouds", "Clouds by density on a dark map"],
           ["rain", "Precipitation only on a dark map"]
         ]),
-        g({ name: "zoom", selector: { number: { min: 3, max: 10, mode: "box" } } }, { name: "height", selector: { number: { min: 120, max: 900, mode: "box", unit_of_measurement: "px" } } }),
+        _({ name: "zoom", selector: { number: { min: 3, max: 10, mode: "box" } } }, { name: "height", selector: { number: { min: 120, max: 900, mode: "box", unit_of_measurement: "px" } } }),
         { name: "title", selector: { text: {} } },
-        g({ name: "satellite", selector: { boolean: {} } }, { name: "radar", selector: { boolean: {} } }),
-        g({ name: "labels", selector: { boolean: {} } }, { name: "borders", label: "Country borders", selector: { boolean: {} } }),
+        _({ name: "satellite", selector: { boolean: {} } }, { name: "radar", selector: { boolean: {} } }),
+        _({ name: "labels", selector: { boolean: {} } }, { name: "borders", label: "Country borders", selector: { boolean: {} } }),
         {
           ...f("radar_color", [
             ["2", "Universal blue"],
@@ -6366,7 +6366,7 @@ const Mr = {
       title: "Providers",
       schema: [
         { custom: "hint", text: "The satellite is EUMETSAT, the forecast DWD ICON-EU. DWD radar covers Germany and its borders only." },
-        g(
+        _(
           {
             ...f("radar_provider", [
               ["rainviewer", "RainViewer (worldwide)"],
@@ -6390,8 +6390,8 @@ const Mr = {
       key: "animation",
       title: "Animation and forecast",
       schema: [
-        g({ name: "frames", selector: { number: { min: 1, max: 13, mode: "box" } } }, { name: "speed", selector: { number: { min: 250, max: 3e3, mode: "box", unit_of_measurement: "ms" } } }),
-        g({ name: "autoplay", selector: { boolean: {} } }, { name: "show_forecast", label: "Show the forecast", selector: { boolean: {} } }),
+        _({ name: "frames", selector: { number: { min: 1, max: 13, mode: "box" } } }, { name: "speed", selector: { number: { min: 250, max: 3e3, mode: "box", unit_of_measurement: "ms" } } }),
+        _({ name: "autoplay", selector: { boolean: {} } }, { name: "show_forecast", label: "Show the forecast", selector: { boolean: {} } }),
         ...i.show_forecast === !1 ? [] : [{ name: "forecast", label: "Forecast hours", selector: { number: { min: 0, max: 12, mode: "box", unit_of_measurement: "h" } } }],
         { name: "satellite_delay", selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "min" } } }
       ]
@@ -6402,7 +6402,7 @@ const Mr = {
       title: "Place",
       schema: [
         { custom: "hint", text: "Empty = home from Home Assistant." },
-        g({ name: "latitude", selector: { number: { step: "any", mode: "box" } } }, { name: "longitude", selector: { number: { step: "any", mode: "box" } } }),
+        _({ name: "latitude", selector: { number: { step: "any", mode: "box" } } }, { name: "longitude", selector: { number: { step: "any", mode: "box" } } }),
         { name: "marker", selector: { boolean: {} } }
       ]
     },
@@ -6412,9 +6412,9 @@ const Mr = {
       title: "Look",
       schema: [
         { ...j, group: "Card" },
-        ...$("Controls", g({ ...f("controls_glass", [["", "Default"], ...E]), label: "Controls material" }, { ...k("controls_color"), label: "Controls colour" })),
-        ...$("Controls", g({ ...f("play_glass", [["", "Default"], ...E]), label: "Play button material" }, { ...k("play_color"), label: "Play button colour" })),
-        ...$("Controls", g({ ...f("tab_glass", [["", "Default"], ...E]), label: "Chosen tab material" }, { ...k("tab_color"), label: "Chosen tab colour" })),
+        ...$("Controls", _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Controls material" }, { ...k("controls_color"), label: "Controls colour" })),
+        ...$("Controls", _({ ...f("play_glass", [["", "Default"], ...E]), label: "Play button material" }, { ...k("play_color"), label: "Play button colour" })),
+        ...$("Controls", _({ ...f("tab_glass", [["", "Default"], ...E]), label: "Chosen tab material" }, { ...k("tab_color"), label: "Chosen tab colour" })),
         ...$("Timeline", { ...k("timeline_color"), label: "Timeline colour" }),
         ...$("Radar", { name: "radar_opacity", selector: { number: { min: 0.2, max: 1, step: 0.05, mode: "slider" } } }),
         ...$("Home marker", { ...k("marker_color"), label: "Marker colour" })
@@ -6444,7 +6444,7 @@ const Mr = {
             ]),
             label: "Layout"
           },
-          t ? g({ name: "name", label: "Name", selector: { text: {} } }, { name: "title", label: "Heading", helper: "Over the tiles", selector: { text: {} } }) : e === "bar" ? g({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } }) : { name: "name", label: "Name", selector: { text: {} } },
+          t ? _({ name: "name", label: "Name", selector: { text: {} } }, { name: "title", label: "Heading", helper: "Over the tiles", selector: { text: {} } }) : e === "bar" ? _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } }) : { name: "name", label: "Name", selector: { text: {} } },
           ...e === "bar" ? [{ name: "show_icon", label: "Show the icon", helper: "Off: a low card – the name, the level and the bar", selector: { boolean: {} } }] : []
         ]
       },
@@ -6494,18 +6494,18 @@ const Mr = {
         schema: [
           { ...j, group: "Card" },
           ...t ? [
-            ...$("Index tile", g({ ...f("hero_glass", [["", "Default"], ...E]), label: "Index tile material" }, { ...k("hero_color"), label: "Index tile colour" })),
+            ...$("Index tile", _({ ...f("hero_glass", [["", "Default"], ...E]), label: "Index tile material" }, { ...k("hero_color"), label: "Index tile colour" })),
             ...$(
               "Index tile",
-              g(
+              _(
                 { name: "image_fade", label: "Picture fading into the tile", selector: { boolean: {} } },
                 { name: "edge_fade", label: "Soft edges top, left and right", selector: { boolean: {} } },
                 { name: "name_backdrop", label: "Band under the name", selector: { boolean: {} } }
               )
             ),
-            ...$("Pollutant tiles", g({ ...f("tiles_glass", [["", "Default"], ...E]), label: "Pollutant tiles material" }, { ...k("tiles_color"), label: "Pollutant tiles colour" }))
+            ...$("Pollutant tiles", _({ ...f("tiles_glass", [["", "Default"], ...E]), label: "Pollutant tiles material" }, { ...k("tiles_color"), label: "Pollutant tiles colour" }))
           ] : [],
-          ...e === "bar" ? $("Bar", g({ ...f("bar_glass", [["", "Default (liquid glass)"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })) : [],
+          ...e === "bar" ? $("Bar", _({ ...f("bar_glass", [["", "Default (liquid glass)"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })) : [],
           ...e === "radial" ? $("Index number", { ...f("number_glass", [["", "Default (liquid glass)"], ...E]), label: "Big number material" }) : [],
           ...$(
             "Levels",
@@ -6550,7 +6550,7 @@ const Mr = {
   label: "Period group (without helpers)",
   helper: "Only for two independent period bars on one screen; the bar and its charts share it. Not used with helpers.",
   selector: { text: {} }
-}, qr = g(
+}, qr = _(
   {
     name: "periods",
     selector: { select: { multiple: !0, options: [{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }] } }
@@ -6573,11 +6573,11 @@ const Mr = {
           helper: "Empty: all three. E.g. only Now in a pop-up header, ‹ › and the kind in a second bar under it",
           selector: { select: { multiple: !0, options: [{ value: "now", label: "Now" }, { value: "nav", label: "‹ period ›" }, { value: "kind", label: "Day / month / year" }] } }
         },
-        g(
+        _(
           { name: "segmented", label: "Kinds side by side", helper: "Day | Week | Month, the current one lit – no drop-down", selector: { boolean: {} } },
           { name: "compact", label: "Compact", helper: "Smaller controls – on a phone", selector: { boolean: {} } }
         ),
-        g(
+        _(
           { name: "spread", label: "Spread", helper: "Now at the left edge, the kind at the right, ‹ the period › between", selector: { boolean: {} } },
           { name: "center", label: "Centred in the header", helper: "‹ the period › in the middle of the pop-up header it sits in", selector: { boolean: {} } }
         ),
@@ -6626,12 +6626,12 @@ const Mr = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Bar", g({ ...f("bar_glass", [["", "Default"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
+        ...$("Bar", _({ ...f("bar_glass", [["", "Default"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
         ...$(
           "Buttons",
           { name: "accent", label: "In the accent colour", helper: "Now, ‹ › and the kind in the dock's accent colour, white text", selector: { boolean: {} } },
-          g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Arrows and drop-down material" }, { ...k("buttons_color"), label: "Arrows and drop-down colour" }),
-          g({ ...f("now_glass", [["", "Default"], ...E]), label: '"Now" button material' }, { ...k("now_color"), label: '"Now" button colour' })
+          _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Arrows and drop-down material" }, { ...k("buttons_color"), label: "Arrows and drop-down colour" }),
+          _({ ...f("now_glass", [["", "Default"], ...E]), label: '"Now" button material' }, { ...k("now_color"), label: '"Now" button colour' })
         ),
         ...Fe(
           i,
@@ -6655,11 +6655,11 @@ const Mr = {
       key: "look",
       title: "Look",
       schema: [
-        g(f("look", [["glass", "Glass"], ["apex", "apexcharts as it is"]]), { ...k("color"), label: "Column colour" }),
-        g({ name: "height", helper: "px, or fill – as tall as its place in the panel (taller on a bigger screen)", selector: { text: {} } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
-        g({ name: "radius", selector: { number: { min: 0, max: 20, unit_of_measurement: "px", mode: "slider" } } }, { name: "gradient", selector: { boolean: {} } }),
-        g({ name: "glow", selector: { boolean: {} } }, { name: "zero_line", selector: { boolean: {} } }),
-        g({ name: "values", selector: { boolean: {} } }, { name: "time", selector: { boolean: {} } }),
+        _(f("look", [["glass", "Glass"], ["apex", "apexcharts as it is"]]), { ...k("color"), label: "Column colour" }),
+        _({ name: "height", helper: "px, or fill – as tall as its place in the panel (taller on a bigger screen)", selector: { text: {} } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
+        _({ name: "radius", selector: { number: { min: 0, max: 20, unit_of_measurement: "px", mode: "slider" } } }, { name: "gradient", selector: { boolean: {} } }),
+        _({ name: "glow", selector: { boolean: {} } }, { name: "zero_line", selector: { boolean: {} } }),
+        _({ name: "values", selector: { boolean: {} } }, { name: "time", selector: { boolean: {} } }),
         { name: "grid", selector: { boolean: {} } }
       ]
     },
@@ -6694,7 +6694,7 @@ const Mr = {
       open: !0,
       schema: [
         { name: "hash", label: "Hash", helper: "A link, a dock's button or navigate to it opens it, e.g. #lights", selector: { text: {} } },
-        g({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+        _({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
         { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (a pop-up header – its × closes it)", selector: { boolean: {} } },
         ...i.header === !1 ? [
           {
@@ -6703,7 +6703,7 @@ const Mr = {
             helper: "Its close button always at hand while the cards scroll under it",
             selector: { boolean: {} }
           }
-        ] : [g({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]
+        ] : [_({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]
       ]
     },
     {
@@ -6780,7 +6780,7 @@ const Mr = {
           label: "Size"
         },
         ...i.fit === "dashboard" || i.fit === "screen" ? [] : [
-          g(
+          _(
             { name: "width", label: "Width", helper: "On a tablet or computer (540px); a phone's whole width", selector: { text: {} } },
             { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } }
           )
@@ -6847,7 +6847,7 @@ const Mr = {
       schema: [
         { custom: "hint", text: "How its cards sit in the column: the space around them, their width and where they gather." },
         { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
-        g(
+        _(
           {
             ...f("align", [
               ["stretch", "Stretch"],
@@ -6879,7 +6879,7 @@ const Mr = {
       title: "Pop-ups in the menu",
       label: (i, e) => i.name || i.hash || `${e + 1}`,
       create: () => ({ name: "", hash: "#" }),
-      item: () => [g({ name: "name", label: "Name", selector: { text: {} } }, { name: "hash", label: "Hash", helper: "The pop-up's, e.g. #air", selector: { text: {} } })]
+      item: () => [_({ name: "name", label: "Name", selector: { text: {} } }, { name: "hash", label: "Hash", helper: "The pop-up's, e.g. #air", selector: { text: {} } })]
     },
     {
       name: "pages",
@@ -6888,7 +6888,7 @@ const Mr = {
       create: () => ({ name: "Page", cards: [] }),
       item: () => [
         { name: "name", label: "Name", selector: { text: {} } },
-        g(
+        _(
           { name: "hash", label: "Hash", helper: "Opens the pop-up on this page; the first: the pop-up's own", selector: { text: {} } },
           { name: "auto_close", label: "Closes by itself after", helper: "Seconds; 0: stays open", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }
         )
@@ -6905,7 +6905,7 @@ const Mr = {
       title: "Header",
       open: !0,
       schema: [
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "close", label: "Close button", selector: { boolean: {} } },
         {
           ...f("icon_place", [
@@ -6950,10 +6950,10 @@ const Mr = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Bar", g({ ...f("bar_glass", [["", "Default"], ...E]), label: "Background material" }, { ...k("bar_color"), label: "Bar colour" })),
+        ...$("Bar", _({ ...f("bar_glass", [["", "Default"], ...E]), label: "Background material" }, { ...k("bar_color"), label: "Bar colour" })),
         ...$(
           "Icon",
-          g({
+          _({
             ...f("icon_glass", [["", "Default"], ...E]),
             label: "Icon material",
             helper: "Default: in the bar liquid glass; apart the bar's material"
@@ -6961,7 +6961,7 @@ const Mr = {
         ),
         ...$(
           "Bar",
-          g(
+          _(
             {
               ...f("menu_glass", [
                 ["", "Default (dark, as the drop-downs)"],
@@ -6975,10 +6975,10 @@ const Mr = {
             }
           )
         ),
-        ...$("Buttons", g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Chosen buttons material" }, { ...k("buttons_color"), label: "Chosen buttons colour" })),
+        ...$("Buttons", _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Chosen buttons material" }, { ...k("buttons_color"), label: "Chosen buttons colour" })),
         // "not chosen": only buttons with an `active` condition are ever chosen or not
-        ...(i.buttons ?? []).some((e) => e?.active !== void 0) ? $("Buttons", g({ ...f("off_glass", [["", "Default"], ...E]), label: "Not chosen buttons material" }, { ...k("off_color"), label: "Not chosen buttons colour" })) : [],
-        ...$("Close button", g({ ...f("close_glass", [["", "Default"], ...E]), label: "Close button material" }, { ...k("close_color"), label: "Close button colour" }))
+        ...(i.buttons ?? []).some((e) => e?.active !== void 0) ? $("Buttons", _({ ...f("off_glass", [["", "Default"], ...E]), label: "Not chosen buttons material" }, { ...k("off_color"), label: "Not chosen buttons colour" })) : [],
+        ...$("Close button", _({ ...f("close_glass", [["", "Default"], ...E]), label: "Close button material" }, { ...k("close_color"), label: "Close button colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -6991,8 +6991,8 @@ const Mr = {
       create: () => ({ name: "", icon: "mdi:gesture-tap" }),
       defaults: { align: "end" },
       item: (i) => [
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        g(
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _(
           {
             ...f("align", [
               ["end", "Right"],
@@ -7067,8 +7067,8 @@ const Mr = {
     ], v = {
       coffee: [
         { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
-        g(a("brewing", "Brewing", ["binary_sensor", "switch"]), a("shot", "Shot timer")),
-        g(a("temperature", "Boiler temperature"), a("target", "Target temperature", ["number", "input_number", "sensor"])),
+        _(a("brewing", "Brewing", ["binary_sensor", "switch"]), a("shot", "Shot timer")),
+        _(a("temperature", "Boiler temperature"), a("target", "Target temperature", ["number", "input_number", "sensor"])),
         a("ready_at", "Ready at"),
         s("alerts", "Alerts", "Water tank, beans, drip tray: on while it wants a hand – the first one stops it", "binary_sensor"),
         { ...a("program", "Drink", ["select", "input_select", "sensor"]) },
@@ -7076,26 +7076,26 @@ const Mr = {
       ],
       dishwasher: [
         { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
-        g(a("progress", "Progress"), a("remaining", "Time left")),
-        g(a("completion", "Ends at"), a("program", "Program", ["sensor", "select"])),
-        g(a("door", "Door", ["binary_sensor", "sensor"]), a("power", "Power", ["switch", "binary_sensor", "sensor"])),
+        _(a("progress", "Progress"), a("remaining", "Time left")),
+        _(a("completion", "Ends at"), a("program", "Program", ["sensor", "select"])),
+        _(a("door", "Door", ["binary_sensor", "sensor"]), a("power", "Power", ["switch", "binary_sensor", "sensor"])),
         s("alerts", "Alerts", "Rinse aid, salt, a fault: on while it wants a hand", "binary_sensor")
       ],
       computer: [
         { custom: "hint", text: "Its health and one reading on the bar; graphs and more in its sidebar." },
-        g(a("status", "Health", ["sensor", "binary_sensor"]), a("value", "Reading")),
+        _(a("status", "Health", ["sensor", "binary_sensor"]), a("value", "Reading")),
         s("alerts", "Alerts", "Overheating, disk full, a fault: on while it wants a hand", "binary_sensor")
       ]
     };
     v.dryer = v.dishwasher, v.oven = v.dishwasher, v.washer = [
       { custom: "hint", text: "Empty slots aren't shown. Without progress it's worked out from the end time." },
-      g(a("progress", "Progress"), a("remaining", "Time left")),
-      g(a("completion", "Ends at"), a("machine", "Machine state")),
-      g(a("power", "Power", ["switch", "binary_sensor", "sensor"]), a("door", "Door", ["binary_sensor", "sensor"])),
+      _(a("progress", "Progress"), a("remaining", "Time left")),
+      _(a("completion", "Ends at"), a("machine", "Machine state")),
+      _(a("power", "Power", ["switch", "binary_sensor", "sensor"]), a("door", "Door", ["binary_sensor", "sensor"])),
       s("alerts", "Alerts", "Detergent, a fault: on while it wants a hand", "binary_sensor")
     ], v.purifier = [
       { custom: "hint", text: "Its modes and speed come from the fan itself; fill in what it measures." },
-      g(a("air_quality", "Air quality"), a("filter", "Filter life")),
+      _(a("air_quality", "Air quality"), a("filter", "Filter life")),
       a("value", "Reading"),
       s("alerts", "Alerts", "Filter to change, a fault: on while it wants a hand", "binary_sensor")
     ], v.speaker = [s("alerts", "Alerts", "A fault, offline: on while it wants a hand", "binary_sensor")], v.heat_pump = [
@@ -7111,7 +7111,7 @@ const Mr = {
       title: "Controls",
       secondary: "Optional",
       schema: o === "vacuum" ? [p("start", "Start", "Instead of vacuum.start (e.g. a script)")] : [
-        g(p("pause", "Pause", "Instead of lawn_mower.pause"), p("resume", "Resume", "Instead of lawn_mower.start_mowing")),
+        _(p("pause", "Pause", "Instead of lawn_mower.pause"), p("resume", "Resume", "Instead of lawn_mower.start_mowing")),
         p("stop", "End the job", "Instead of mammotion.cancel_job"),
         { custom: "hint", text: "Nudge buttons: shown while it stands paused out on the lawn; held, they keep pressing." },
         {
@@ -7126,8 +7126,8 @@ const Mr = {
         }
       ]
     }, z = [
-      g(a("battery", "Battery"), a("progress", "Progress")),
-      g(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
+      _(a("battery", "Battery"), a("progress", "Progress")),
+      _(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
       s("alerts", "Alerts", o === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor")
     ], M = e ? et(e, i) : void 0, T = i.panel ?? (M ? Ao(M, i) : void 0), P = Lr.find(([H]) => H === o)?.[1] ?? "", L = i.sidebar === "lists" && !i.panel, C = L ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], D = L ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (H, X) => ci(X, H) }] : [], N = {
       custom: "section",
@@ -7142,8 +7142,8 @@ const Mr = {
       ]
     }, B = n.home_connect ? [
       { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
-      g(a("progress", "Progress"), a("remaining", "Time left")),
-      g(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
+      _(a("progress", "Progress"), a("remaining", "Time left")),
+      _(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
     ] : [], q = [...z, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], U = r ? B : o === "washer" ? v.washer : x ? q : l ? v[o] : [], I = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
     if (i.view === "tile") {
       const H = Wo.form({
@@ -7171,7 +7171,7 @@ const Mr = {
         schema: [
           ...b,
           ...w,
-          g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           ...U
         ]
       },
@@ -7196,7 +7196,7 @@ const Mr = {
         secondary: i.select_group ? "" : "Optional",
         schema: [
           { custom: "hint", text: 'A tap on the bar picks its id in the group: cards in a panel show for it with the visibility condition "Picked in a group".' },
-          g({ name: "select_group", label: "Group", selector: { text: {} } }, { name: "select", label: "Id", selector: { text: {} } }),
+          _({ name: "select_group", label: "Group", selector: { text: {} } }, { name: "select", label: "Id", selector: { text: {} } }),
           { name: "picked_first", label: "Picked at first", selector: { boolean: {} } }
         ]
       },
@@ -7212,12 +7212,12 @@ const Mr = {
         title: "Look",
         schema: [
           ...$("Bars", { ...xe, label: "Material of the controls" }),
-          ...$("Bars", g({ ...f("bar_glass", [["", "Default"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
-          ...$("Bars", g({ ...f("picked_glass", [["", "Default"], ...E]), label: "Picked bar material" }, { ...k("picked_color"), label: "Picked bar colour" })),
-          ...$("Bars", g({ ...k("active_color"), label: "Colour at work" }, { ...k("fill_color"), label: "Fill colour" })),
+          ...$("Bars", _({ ...f("bar_glass", [["", "Default"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
+          ...$("Bars", _({ ...f("picked_glass", [["", "Default"], ...E]), label: "Picked bar material" }, { ...k("picked_color"), label: "Picked bar colour" })),
+          ...$("Bars", _({ ...k("active_color"), label: "Colour at work" }, { ...k("fill_color"), label: "Fill colour" })),
           ...$(
             "Bars",
-            g(
+            _(
               {
                 ...f("fill_style", [
                   ["fade", "Fading"],
@@ -7230,18 +7230,18 @@ const Mr = {
               { name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }
             )
           ),
-          ...$("Icon", g({ ...f("icon_glass", [["", "Default"], ...E]), label: "Icon material when idle" }, { ...f("icon_on_glass", [["", "Default"], ...E]), label: "Icon material at work" })),
+          ...$("Icon", _({ ...f("icon_glass", [["", "Default"], ...E]), label: "Icon material when idle" }, { ...f("icon_on_glass", [["", "Default"], ...E]), label: "Icon material at work" })),
           ...$("Icon", { ...k("icon_background"), label: "Icon background" }),
           ...$("Icon", _e("bar", "Icon colour and size (idle / at work)", !0)),
-          ...$("Drawer", g({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })),
-          ...$("Drawer", g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })),
-          ...$("Drawer", g({ ...f("current_glass", [["", "Default"], ...E]), label: "Lit button material" }, { ...k("current_color"), label: "Lit button colour" })),
+          ...$("Drawer", _({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })),
+          ...$("Drawer", _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })),
+          ...$("Drawer", _({ ...f("current_glass", [["", "Default"], ...E]), label: "Lit button material" }, { ...k("current_color"), label: "Lit button colour" })),
           ...$("Drawer", _e("buttons", "Button icons (lit = active)", !0)),
           ...i.progress_overlay ? $("Progress over the card", { ...k("overlay_color"), label: "Progress colour" }) : [],
           ...$("Text", pe("name", "Name (picked bar = active)", !0), pe("state", "State (picked bar = active)", !0)),
           ...$("Battery", pe("battery", "Battery text"), _e("battery", "Battery icon")),
           // the sidebar of a coffee machine / dishwasher: its capsules (drinks, programs, options)
-          ...r || o === "coffee" || o === "dishwasher" ? $("Sidebar", g({ ...f("chip_glass", [["", "Default"], ...E]), label: "Capsules material" }, { ...k("chip_color"), label: "Capsules colour" })) : []
+          ...r || o === "coffee" || o === "dishwasher" ? $("Sidebar", _({ ...f("chip_glass", [["", "Default"], ...E]), label: "Capsules material" }, { ...k("chip_color"), label: "Capsules colour" })) : []
         ]
       },
       {
@@ -7273,7 +7273,7 @@ const Mr = {
       open: !0,
       schema: [
         { custom: "hint", text: 'Picks one id in the group. Cards in a panel show for it with the visibility condition "Picked in a group".' },
-        g({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
+        _({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
         {
           ...f("style", [
             ["segmented", "One track, the picked tab in it (default)"],
@@ -7297,8 +7297,8 @@ const Mr = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Tabs", g({ ...f("tabs_glass", [["", "Default"], ...E]), label: "Tabs material" }, { ...k("tabs_color"), label: "Tabs colour" })),
-        ...$("Tabs", g({ ...f("tab_glass", [["", "Default"], ...E]), label: "Chosen tab material" }, { ...k("tab_color"), label: "Chosen tab colour" })),
+        ...$("Tabs", _({ ...f("tabs_glass", [["", "Default"], ...E]), label: "Tabs material" }, { ...k("tabs_color"), label: "Tabs colour" })),
+        ...$("Tabs", _({ ...f("tab_glass", [["", "Default"], ...E]), label: "Chosen tab material" }, { ...k("tab_color"), label: "Chosen tab colour" })),
         ...$("Tabs", pe("tab", "Tab text", !0), _e("tab", "Tab icons", !0))
       ]
     }
@@ -7311,7 +7311,7 @@ const Mr = {
       create: () => ({ id: "" }),
       item: () => [
         { name: "id", selector: { text: {} } },
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "short_name", label: "Short name", helper: "Shown instead where the name doesn't fit (All devices: Devices)", selector: { text: {} } }
       ]
     }
@@ -7348,7 +7348,7 @@ const Mr = {
         title: "Map",
         schema: e ? [
           { name: "satellite", label: "Aerial picture under the zones", selector: { boolean: {} } },
-          g({ name: "tiles", label: "Aerial picture", helper: "esri (default), cuzk, or a {z}/{y}/{x} URL", selector: { text: {} } }, { name: "max_zoom", selector: { number: { min: 12, max: 21, mode: "box" } } })
+          _({ name: "tiles", label: "Aerial picture", helper: "esri (default), cuzk, or a {z}/{y}/{x} URL", selector: { text: {} } }, { name: "max_zoom", selector: { number: { min: 12, max: 21, mode: "box" } } })
         ] : [{ name: "picture", label: "The robot's own map picture", selector: { boolean: {} } }]
       },
       {
@@ -7360,7 +7360,7 @@ const Mr = {
           // the setting bars: a mower's (settings); the choices: only when there are some
           ...e && i.settings ? $(
             "Settings",
-            g({ ...f("settings_glass", [["", "Default"], ...E]), label: "Setting bars material" }, { ...k("settings_color"), label: "Setting bars colour" }),
+            _({ ...f("settings_glass", [["", "Default"], ...E]), label: "Setting bars material" }, { ...k("settings_color"), label: "Setting bars colour" }),
             { ...k("settings_fill_color"), label: "Setting bars fill colour" },
             pe("setting", "Setting value text"),
             _e("setting", "Setting icons"),
@@ -7368,17 +7368,17 @@ const Mr = {
           ) : [],
           ...i.options?.length ? $(
             "Choices",
-            g({ ...f("options_glass", [["", "Default"], ...E]), label: "Choices material" }, { ...k("options_color"), label: "Choices colour" }),
+            _({ ...f("options_glass", [["", "Default"], ...E]), label: "Choices material" }, { ...k("options_color"), label: "Choices colour" }),
             pe("option_name", "Choice name text"),
             pe("option", "Choice value text"),
             _e("option", "Choice icons"),
             _e("chevron", "Chevron icon"),
             pe("menu", "Menu text", !0)
           ) : [],
-          ...$("Rooms", g({ ...f("rooms_glass", [["", "Default"], ...E]), label: "Room pills material" }, { ...k("rooms_color"), label: "Room pills colour" })),
-          ...$("Rooms", g({ ...f("picked_glass", [["", "Default"], ...E]), label: "Picked pill material" }, { ...k("picked_color"), label: "Picked pill colour" })),
+          ...$("Rooms", _({ ...f("rooms_glass", [["", "Default"], ...E]), label: "Room pills material" }, { ...k("rooms_color"), label: "Room pills colour" })),
+          ...$("Rooms", _({ ...f("picked_glass", [["", "Default"], ...E]), label: "Picked pill material" }, { ...k("picked_color"), label: "Picked pill colour" })),
           ...$("Rooms", pe("room", "Room pill text", !0), _e("room", "Robot icon in a pill")),
-          ...$("Button", g({ ...f("button_glass", [["", "Default"], ...E]), label: "Clean button material" }, { ...k("button_color"), label: "Clean button colour" })),
+          ...$("Button", _({ ...f("button_glass", [["", "Default"], ...E]), label: "Clean button material" }, { ...k("button_color"), label: "Clean button colour" })),
           ...$("Button", pe("button", "Button text"), _e("button", "Button icon"))
         ]
       },
@@ -7395,18 +7395,18 @@ const Mr = {
       helper: "Timer helpers (Settings → Helpers → Timer). Several: chips at the top pick the one on the dial",
       selector: { entity: { domain: "timer", multiple: !0 } }
     },
-    g({ name: "name", selector: { text: {} } }, { ...k("color"), label: "Arc colour", helper: "Default: the dashboard's accent" }),
-    g(
+    _({ name: "name", selector: { text: {} } }, { ...k("color"), label: "Arc colour", helper: "Default: the dashboard's accent" }),
+    _(
       { name: "max_minutes", label: "Arc's end (minutes)", selector: { number: { min: 5, max: 240, step: 5, mode: "box" } } },
       { name: "presets", label: "Quick starts (minutes)", helper: "E.g. [1, 3, 5, 10] – a tap starts the timer at once", selector: { object: {} } }
     ),
     ...$(
       "Buttons",
-      g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })
+      _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })
     ),
     ...$(
       "Timer chips",
-      g({ ...f("chips_glass", [["", "Default"], ...E]), label: "Picked chip material" }, { ...k("chips_color"), label: "Picked chip colour" })
+      _({ ...f("chips_glass", [["", "Default"], ...E]), label: "Picked chip material" }, { ...k("chips_color"), label: "Picked chip colour" })
     )
   ]
 }, Xr = {
@@ -7418,6 +7418,7 @@ const Mr = {
     controls: "bottom",
     show_name: !0,
     show_toggle: !0,
+    number_tint: 55,
     layout: "tile",
     show_modes: !0,
     glow: !0,
@@ -7428,13 +7429,20 @@ const Mr = {
     haptics: !0
   },
   form: (i) => {
-    const e = String(i.entity ?? "").startsWith("climate."), t = (n) => $(
+    const e = String(i.entity ?? "").startsWith("climate."), t = {
+      name: "number_size",
+      label: "Number size",
+      helper: "px. Empty: as big as the card allows",
+      selector: { number: { min: 24, max: 200, step: 2, mode: "box", unit_of_measurement: "px" } }
+    }, o = { ...k("number_color"), label: "Number colour", helper: "Tints the glass digits, colours plain ones. Empty: by what lies under the number" }, a = (p) => p && !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl", s = (p) => $(
       "Number",
-      g(
+      _(
         {
-          ...s("number_glass", "Number material", n ? "Default (liquid glass)" : "Default (text)"),
-          helper: n ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text"
+          ...d("number_glass", "Number material", p ? "Default (liquid glass)" : "Default (text)"),
+          helper: p ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text"
         },
+        o,
+        ...a(p) && i.number_color && i.number_color !== "none" ? [{ name: "number_tint", label: "Colour strength", helper: "Low: clear glass with a light tint; 100: the full colour", selector: { number: { min: 5, max: 100, step: 1, mode: "slider", unit_of_measurement: "%" } } }] : [],
         {
           ...f("number_font", [
             ["", "SF Pro Rounded (default)"],
@@ -7451,22 +7459,7 @@ const Mr = {
           label: "Glass digits",
           helper: "The font's own figures, or one rod of the same width all along each digit (glass only)"
         },
-        ...n ? [] : [
-          {
-            name: "number_size",
-            label: "Number size",
-            helper: "px. Empty: as big as the card allows beside its bar",
-            selector: {
-              number: {
-                min: 24,
-                max: 140,
-                step: 2,
-                mode: "box",
-                unit_of_measurement: "px"
-              }
-            }
-          }
-        ],
+        t,
         { name: "number_x", label: "Number position X", helper: "px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
         { name: "number_y", label: "Number position Y", helper: "px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
         {
@@ -7495,7 +7488,7 @@ const Mr = {
           helper: "Optical: the same gap between any two characters (1 and the point closer); tabular: every digit as wide (glass only)"
         }
       )
-    ), o = e && (i.layout === "dial" || i.layout === "stepper" || i.layout === "room") ? i.layout : "tile", a = o === "tile", s = (n, r, l = "Default") => ({ ...f(n, [["", l], ...E]), label: r });
+    ), n = e && (i.layout === "dial" || i.layout === "stepper" || i.layout === "room" || i.layout === "ruler") ? i.layout : "tile", r = n === "tile", l = n === "dial" || n === "ruler", d = (p, m, h = "Default") => ({ ...f(p, [["", h], ...E]), label: m });
     return [
       {
         custom: "section",
@@ -7505,8 +7498,8 @@ const Mr = {
         schema: [
           { name: "entity", selector: { entity: { domain: ["climate", "sensor"] } } },
           { name: "temperature_entity", helper: "Default: the thermostat's own current temperature", selector: { entity: { domain: "sensor" } } },
-          a ? g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }) : { name: "name", selector: { text: {} } },
-          a ? { name: "show_name", selector: { boolean: {} } } : g({ name: "show_name", selector: { boolean: {} } }, { name: "show_toggle", label: "On / off switch", helper: o === "stepper" ? "In the top right corner – without it the bar runs the card's full height" : "In the top right corner", selector: { boolean: {} } })
+          r ? _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }) : { name: "name", selector: { text: {} } },
+          r ? { name: "show_name", selector: { boolean: {} } } : _({ name: "show_name", selector: { boolean: {} } }, { name: "show_toggle", label: "On / off switch", helper: n === "stepper" ? "In the top right corner – without it the bar runs the card's full height" : "In the top right corner", selector: { boolean: {} } })
         ]
       },
       {
@@ -7519,26 +7512,27 @@ const Mr = {
             f("layout", [
               ["tile", "Tile – the temperature and a graph"],
               ["dial", "Dial – drag the target temperature along the arc, modes below"],
+              ["ruler", "Ruler – a straight scale under a glass slider, modes beside the number"],
               ["stepper", "Minimal – one big number, ▲ / ▼ beside it"],
               ["room", "Room – the temperature and humidity, the day's graph, the target with − / +"]
             ])
           ] : [],
-          ...o === "stepper" ? [{ name: "label", label: "Text under the name", helper: "Default: Now and what it's doing (Heating, Idle…)", selector: { text: {} } }] : [],
-          ...o === "room" ? [
-            g(
+          ...n === "stepper" ? [{ name: "label", label: "Text under the name", helper: "Default: Now and what it's doing (Heating, Idle…)", selector: { text: {} } }] : [],
+          ...n === "room" ? [
+            _(
               { name: "device_name", label: "Device", helper: "Before what it's doing: Air conditioner · Cooling", selector: { text: {} } },
               { name: "show_humidity", label: "Humidity", helper: "Top right", selector: { boolean: {} } }
             ),
             ...i.show_humidity === !1 ? [] : [{ name: "humidity_entity", label: "Humidity sensor", helper: "Default: the thermostat's own humidity", selector: { entity: { domain: "sensor" } } }],
-            g(
+            _(
               { ...f("device_kind", [["", "None"], ["heat_pump", "Heat pump"], ["aircon", "Air conditioner"]]), label: "Device kind", helper: "Its sidebar: rows laid out for the kind, filled from the device" },
               ...i.device_kind ? [{ name: "device_entity", label: "The device's entity", helper: "Default: the card's entity", selector: { entity: {} } }] : []
             ),
             { name: "link_name", label: "Link under the target", helper: "e.g. Air conditioner settings", selector: { text: {} } },
             ...i.link_name ? [{ name: "link_action", label: "The link opens", helper: i.device_kind ? "Default: the device's sidebar" : void 0, selector: { ui_action: {} } }] : []
           ] : [],
-          ...o === "dial" ? [
-            g({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
+          ...l ? [
+            _({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
             ...i.show_modes === !1 ? [] : [
               {
                 name: "modes",
@@ -7561,8 +7555,8 @@ const Mr = {
               }
             ]
           ] : [],
-          ...a ? [
-            g(
+          ...r ? [
+            _(
               {
                 ...f("controls", [
                   ["bottom", "Controls under the graph"],
@@ -7577,20 +7571,20 @@ const Mr = {
           ] : []
         ]
       },
-      ...a || o === "room" ? [
+      ...r || n === "room" ? [
         {
           custom: "section",
           key: "graph",
           title: "Graph",
           open: i.graph !== !1,
           schema: [
-            g(
+            _(
               { name: "graph", label: "Show the graph", selector: { boolean: {} } },
               { name: "hours", label: "Graph period", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }
             ),
             ...i.graph === !1 ? [] : [
               { name: "graph_entities", label: "More entities in the graph", helper: "Numbers as a line, on / off as shaded areas (e.g. when the heating ran)", selector: { entity: { multiple: !0 } } },
-              g(
+              _(
                 { name: "min_range", label: "Smallest range (°)", helper: "Small changes don't look big", selector: { number: { min: 0, max: 20, step: 0.5, mode: "box" } } },
                 { name: "smoothing", label: "Smoothing", helper: "0 = the raw values", selector: { number: { min: 0, max: 12, mode: "box" } } }
               ),
@@ -7616,35 +7610,36 @@ const Mr = {
         title: "Look",
         schema: [
           j,
-          ...a ? [
-            ...$("Bar", g({ ...s("pill_glass", "Bar material"), helper: "The bar with the − / + buttons" }, { ...k("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
-            ...$("Icon", g(s("icon_glass", "Icon material when off"), s("icon_on_glass", "Icon material when on"))),
+          ...r ? [
+            ...$("Bar", _({ ...d("pill_glass", "Bar material"), helper: "The bar with the − / + buttons" }, { ...k("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
+            ...$("Icon", _(d("icon_glass", "Icon material when off"), d("icon_on_glass", "Icon material when on"))),
             ...$("Icon", { ...k("icon_background"), label: "Icon background" }),
-            ...$("− / + buttons", g(s("buttons_glass", "− / + buttons material"), { ...k("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" }))
+            ...$("− / + buttons", _(d("buttons_glass", "− / + buttons material"), { ...k("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" }))
           ] : i.show_toggle === !1 ? [] : [
-            ...$("Switch", g({ ...s("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...k("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" }))
+            ...$("Switch", _({ ...d("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...k("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" }))
           ],
-          ...o === "dial" ? [
+          ...l ? [
             ...$(
               "Handle",
-              g(
-                { ...s("handle_glass", "Knob material"), helper: "The bead on the ring. Default: liquid glass (WebGL), bending the scale under it" },
+              _(
+                { ...d("handle_glass", "Knob material"), helper: "The bead on the ring. Default: liquid glass (WebGL), bending the scale under it" },
                 { ...k("handle_color"), label: "Handle colour", helper: "Tints a CSS material" }
               )
             ),
-            ...t(!0),
+            ...s(!0),
             ...i.show_modes === !1 ? [] : $(
               "Mode buttons",
-              g(
-                { ...s("modes_glass", "Mode pill material", "Default (liquid glass)"), helper: "The pill at the bottom right that opens the modes" },
+              _(
+                { ...d("modes_glass", "Mode pill material", "Default (liquid glass)"), helper: "The pill at the bottom right that opens the modes" },
                 { ...k("modes_color"), label: "Mode buttons colour", helper: "Tints a CSS material" }
               )
             )
           ] : [],
-          ...o === "room" ? [
+          ...n === "room" ? [
+            ...$("Number", _(t, o)),
             ...$(
               "Divider",
-              g(
+              _(
                 {
                   ...f("divider", [
                     ["", "Line (default)"],
@@ -7656,22 +7651,22 @@ const Mr = {
                   label: "Under the graph"
                 },
                 { name: "divider_thickness", label: "Thickness (px)", selector: { number: { min: 1, max: 10, step: 1, mode: "box" } } },
-                ...i.divider === "glass" ? [s("divider_glass", "Material", "Default (frosted)")] : [],
+                ...i.divider === "glass" ? [d("divider_glass", "Material", "Default (frosted)")] : [],
                 { ...k("divider_color"), label: "Colour" }
               )
             ),
-            ...$("− / + buttons", g(s("buttons_glass", "Material", "Default (quiet pill, + in the card's colour)"), { ...k("buttons_color"), label: "Colour", helper: "Tints a CSS material" }))
+            ...$("− / + buttons", _(d("buttons_glass", "Material", "Default (quiet pill, + in the card's colour)"), { ...k("buttons_color"), label: "Colour", helper: "Tints a CSS material" }))
           ] : [],
-          ...o === "stepper" ? [
-            ...$("Bar", g({ ...s("pill_glass", "Bar material", "Default (flat)"), helper: "The upright bar with ▲ / ▼" }, { ...k("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
-            ...$("▲ / ▼ buttons", g(s("buttons_glass", "▲ / ▼ buttons material", "Default (frosted)"), { ...k("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" })),
-            ...t(!1)
+          ...n === "stepper" ? [
+            ...$("Bar", _({ ...d("pill_glass", "Bar material", "Default (flat)"), helper: "The upright bar with ▲ / ▼" }, { ...k("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
+            ...$("▲ / ▼ buttons", _(d("buttons_glass", "▲ / ▼ buttons material", "Default (frosted)"), { ...k("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" })),
+            ...s(!1)
           ] : [],
           // dial and stepper: the card's colour and glow, the modes' colours, the animations
-          ...o === "tile" ? [] : [
+          ...n === "tile" ? [] : [
             ...$(
               "Card",
-              g(
+              _(
                 {
                   ...f("color_source", [
                     ["", "Accent, else the mode's (default)"],
@@ -7680,30 +7675,32 @@ const Mr = {
                   label: "Colour",
                   helper: "The dock's accent – or always the mode's own colour (cooling blue, heating orange…)"
                 },
-                ...o === "room" ? [] : [{ name: "glow", label: "Glow", helper: o === "dial" ? "A soft breath of the colour from where the ring comes" : "Behind the number", selector: { boolean: {} } }]
+                ...n === "room" ? [] : [{ name: "glow", label: "Glow", helper: l ? "A soft breath of the colour from where the ring comes" : "Behind the number", selector: { boolean: {} } }]
               )
             ),
-            ...o === "dial" ? [
+            ...l ? [
               ...$(
                 "Dial",
-                g(
+                _(
                   { ...k("dial_band_color"), label: "Band", helper: "The recessed band with the scale" },
                   { ...k("dial_tick_color"), label: "Ticks" },
                   { ...k("dial_way_color"), label: "Ticks still to go", helper: "Between the room's temperature and the set point. Default: the card's colour" },
                   { ...k("dial_now_color"), label: "The room's tick" },
                   { name: "dial_rims", label: "Edges catch the light", selector: { boolean: {} } },
-                  { name: "dial_x", label: "Dial position X", helper: "The scale with its knob, px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
-                  { name: "dial_y", label: "Dial position Y", helper: "The scale with its knob, px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } }
+                  ...n === "ruler" ? [] : [
+                    { name: "dial_x", label: "Dial position X", helper: "The scale with its knob, px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
+                    { name: "dial_y", label: "Dial position Y", helper: "The scale with its knob, px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } }
+                  ]
                 )
               ),
               ...$("Handle", { name: "handle_zoom", label: "Magnification", helper: "How much the knob's glass enlarges the scale. Default 1.55", selector: { number: { min: 1, max: 2.5, step: 0.05, mode: "slider" } } })
-            ] : o === "stepper" ? [
+            ] : n === "stepper" ? [
               ...$("Bar", { ...k("pill_fill_color"), label: "Fill colour", helper: "Default: the card's colour" }),
-              ...$("▲ / ▼ buttons", g({ name: "up_icon", label: "▲ icon", selector: { icon: {} } }, { name: "down_icon", label: "▼ icon", selector: { icon: {} } }))
+              ...$("▲ / ▼ buttons", _({ name: "up_icon", label: "▲ icon", selector: { icon: {} } }, { name: "down_icon", label: "▼ icon", selector: { icon: {} } }))
             ] : [],
             ...$(
               "Mode colours",
-              g(
+              _(
                 { ...k("cool_color"), label: "Cooling" },
                 { ...k("heat_color"), label: "Heating" },
                 { ...k("heat_cool_color"), label: "Heat / cool" },
@@ -7715,7 +7712,7 @@ const Mr = {
           ],
           ...Fe(
             i,
-            ...a || o === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: o === "dial" ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }],
+            ...r || n === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: l ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }],
             {
               ...f("animate_set", [
                 ["", "Roll over (default)"],
@@ -7736,17 +7733,17 @@ const Mr = {
           )
         ]
       },
-      ...a ? [] : [
+      ...r ? [] : [
         {
           custom: "section",
           key: "behaviour",
           title: "Behaviour",
           schema: [
-            g(
+            _(
               {
                 name: "hold_time",
                 label: "Set point stays (s)",
-                helper: o === "dial" ? "Then the room's temperature comes back. Default 2.5" : "Then the room's temperature comes back. Default 1.7",
+                helper: l ? "Then the room's temperature comes back. Default 2.5" : "Then the room's temperature comes back. Default 1.7",
                 selector: { number: { min: 0, max: 15, step: 0.5, mode: "box" } }
               },
               { name: "show_saving", label: "Sending and Saved", helper: "Three dots while it's on its way, then Saved", selector: { boolean: {} } },
@@ -7755,8 +7752,8 @@ const Mr = {
           ]
         }
       ],
-      ...a ? [{ custom: "section", key: "actions", title: "Actions", schema: le(i, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
-      { custom: "section", key: "advanced", title: "Advanced", schema: [...a ? [xe] : [], R("styles")] }
+      ...r ? [{ custom: "section", key: "actions", title: "Actions", schema: le(i, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
+      { custom: "section", key: "advanced", title: "Advanced", schema: [...r ? [xe] : [], R("styles")] }
     ];
   }
 }, Ha = (i, e) => e === "sidebar" && (i.layout ?? "card") === "card" && i.show !== "library" && i.speaker_panel !== "menu" && (i.sidebar_tabs ?? i.show !== "player"), Zr = {
@@ -7842,7 +7839,7 @@ const Mr = {
               selector: { boolean: {} }
             }
           ] : [],
-          g(
+          _(
             { name: "name", label: "Name", selector: { text: {} } },
             {
               ...f("layout", [
@@ -7960,7 +7957,7 @@ const Mr = {
               }
             ] : [],
             ...s === "all" && m ? [
-              g(
+              _(
                 {
                   ...f("library_layout", [
                     ["sheet", "A sheet over the player, its handle on top"],
@@ -8000,7 +7997,7 @@ const Mr = {
             custom: "hint",
             text: "Optional. With Music Assistant's address and a token the card talks to Music Assistant itself: the rows of its home (your mixes, top picks), every playlist and album opens to its tracks, a track plays the playlist on from there, the kind of each player. The token is stored in the dashboard's configuration in plain text – anyone who can open the dashboard's settings, or read the network traffic of a dashboard on plain http, can read it and control Music Assistant with it. Fill it in only if that's fine with you."
           },
-          g(
+          _(
             {
               name: "music_assistant_url",
               label: "Music Assistant address",
@@ -8036,7 +8033,7 @@ const Mr = {
           ),
           ...$(
             "Buttons",
-            g(
+            _(
               { ...f("controls_glass", [["", "Default"], ...E]), label: "Buttons and bars material", helper: "Default: liquid glass (WebGL) over the blurred cover; dark at night" },
               { ...k("controls_color"), label: "Buttons colour" },
               {
@@ -8054,7 +8051,7 @@ const Mr = {
               { ...f("volume_bar", [["row", "Under the player"], ["vertical", "Upright at the right"]]), label: "Volume bar", helper: "Upright: not on a phone, where the card stacks" },
               ...i.volume_bar === "vertical" ? $(
                 "Volume bar",
-                g(
+                _(
                   {
                     ...f("volume_glass", [["", "Default"], ...E]),
                     label: "Volume bar material",
@@ -8062,7 +8059,7 @@ const Mr = {
                   },
                   { ...k("volume_color"), label: "Volume bar colour" }
                 ),
-                g(
+                _(
                   {
                     ...f("volume_buttons_glass", [["", "Default (frosted)"], ...E]),
                     label: "Mute and speakers buttons",
@@ -8074,7 +8071,7 @@ const Mr = {
             ],
             ...r ? $(
               "Speaker tiles",
-              g(
+              _(
                 { ...f("speakers_glass", [["", "Default"], ...E]), label: "Speaker tiles", helper: "The speakers in the sidebar" },
                 { ...k("speakers_color"), label: "Their colour" }
               )
@@ -8211,7 +8208,7 @@ const Mr = {
             helper: "Over Home Assistant's header and sidebar too. A touch shows a cross that closes it, on a computer Esc does. Off while you edit the dashboard.",
             selector: { boolean: {} }
           },
-          g(
+          _(
             { name: "fill_height", label: "Fill the screen's height", helper: "Off: a card of its own height", selector: { boolean: {} } },
             ...i.fill_height === !1 ? [{ name: "height", selector: { number: { min: 80, max: 2e3, mode: "box", unit_of_measurement: "px" } } }] : []
           ),
@@ -8228,7 +8225,7 @@ const Mr = {
             t("size", "Clock size", 10, 100, "Of the largest that fits the screen"),
             ...l ? [t("number_size", "Digits in the panels", 30, 120, "100 %: as large as their panel allows")] : [],
             { custom: "spot", name: "position", label: "Position on the screen", default: "middle", compact: !0, helper: "The clock with its date" },
-            g(
+            _(
               {
                 ...f("seconds", [
                   ["none", "None"],
@@ -8268,7 +8265,7 @@ const Mr = {
           key: "date",
           title: "Date",
           schema: [
-            g(
+            _(
               {
                 ...f("date", [
                   ...s ? [["panels", "Small, on the panels"]] : [],
@@ -8313,14 +8310,14 @@ const Mr = {
           ...p ? [
             { name: "entity", label: "Player", selector: { entity: { domain: "media_player" } } },
             { name: "entities", label: "More players", helper: "The one playing shows", selector: { entity: { domain: "media_player", multiple: !0 } } },
-            g(
+            _(
               { name: "follow_playing", label: "Move to the one playing", selector: { boolean: {} } },
               { name: "clock", label: "Time and date", selector: { boolean: {} } },
               { name: "visualizer", label: "Visualizer", helper: "A tap on the cover shows its colours moving to the music", selector: { boolean: {} } },
               ...o ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "After a pause this long; within 3 s when nothing is left to play", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]
             ),
             ...o ? [] : [
-              g(
+              _(
                 {
                   ...f("transition", [
                     ["fade", "Fade – one into the other"],
@@ -8345,7 +8342,7 @@ const Mr = {
           { custom: "list", list: "sensors" },
           ...m ? [
             { custom: "spot", name: "sensors_position", label: "Position on the screen", default: "bottom", compact: !0, helper: o ? "" : "In the middle: right under the clock" },
-            g(
+            _(
               {
                 ...f("sensors_direction", [
                   ["auto", "Automatic by the place"],
@@ -8390,7 +8387,7 @@ const Mr = {
             { ...k("number_color"), label: "Digits colour" },
             ...a && h && i.number_color && i.number_color !== "none" ? [t("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : [],
             ...a ? [
-              g(
+              _(
                 { ...f("number_weight", ja), label: "Weight at rest" },
                 ...h && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ja]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
               )
@@ -8428,8 +8425,8 @@ const Mr = {
       defaults: { hide_unavailable: !0, format: "state" },
       item: () => [
         { name: "entity", selector: { entity: {} } },
-        g({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
-        g(
+        _({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
+        _(
           f("format", [
             ["state", "State (default)"],
             ["number", "Number"],
@@ -8441,8 +8438,8 @@ const Mr = {
           ]),
           { name: "text", selector: { text: {} } }
         ),
-        g({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
-        g({ ...k("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
+        _({ ...k("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
         G("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
@@ -8476,8 +8473,8 @@ const Mr = {
         title: "Card",
         open: !0,
         schema: [
-          g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-          g(
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _(
             {
               ...f("layout", [
                 ["bars", "Bars – brightness slider"],
@@ -8499,7 +8496,7 @@ const Mr = {
               label: "The ring sets",
               helper: "Empty: the first of these the light can do"
             },
-            g(
+            _(
               { name: "ticks", label: "Marks on the ring", helper: "Where the quick choices are", selector: { boolean: {} } },
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } }
             ),
@@ -8524,7 +8521,7 @@ const Mr = {
             },
             { name: "fill_height", label: "Bars fill the card", helper: "The bars and the temperatures under them grow with the card's height; off: as tall as on the appliance cards", selector: { boolean: {} } },
             ...i.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px). In a card without the room the bars get lower", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }],
-            g(
+            _(
               { name: "ticks", label: "Marks on the colours", helper: "Where the quick choices are", selector: { boolean: {} } },
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } }
             )
@@ -8557,7 +8554,7 @@ const Mr = {
         open: !0,
         schema: [
           { custom: "list", list: "lights" },
-          g(
+          _(
             { name: "show_light_name", label: "Light name", selector: { boolean: {} } },
             ...i.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]
           ),
@@ -8595,26 +8592,26 @@ const Mr = {
         key: "look",
         title: "Look",
         schema: [
-          ...i.layout === "buttons" ? [] : $("Bar", g({ ...f("pill_glass", [["", i.layout === "ring" || i.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...E]), label: "Bar (pill) material" }, { ...k("pill_color"), label: "Bar colour" })),
+          ...i.layout === "buttons" ? [] : $("Bar", _({ ...f("pill_glass", [["", i.layout === "ring" || i.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...E]), label: "Bar (pill) material" }, { ...k("pill_color"), label: "Bar colour" })),
           // (in the sidebar's ring as well)
           ...i.layout === "glass" || t && !o ? $(
             "Colours",
-            g({ ...f("ring_glass", [["", "Default (liquid glass)"], ...E]), label: "Colours' material" }, { ...k("ring_color"), label: "Colours' glass tint" }),
-            g(
+            _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...E]), label: "Colours' material" }, { ...k("ring_color"), label: "Colours' glass tint" }),
+            _(
               ...i.ticks !== !1 ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
               { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: !0, auto: !0 } } }
             ),
-            g({ ...f("knob_glass", [["", "Default (liquid glass)"], ...E]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" })
+            _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...E]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" })
           ) : [],
           ...i.layout === "ring" ? $(
             "Ring",
-            g({ ...f("ring_glass", [["", "Default (liquid glass)"], ...E]), label: "Ring material" }, { ...k("ring_color"), label: "Ring glass tint" }),
+            _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...E]), label: "Ring material" }, { ...k("ring_color"), label: "Ring glass tint" }),
             { ...k("active_color"), label: "Ring colour without colours", helper: "A switch, or a light that can't change its colour, when on" },
-            g(
+            _(
               ...i.ticks ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
               { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: !0, auto: !0 } } }
             ),
-            g({ ...f("knob_glass", [["", "Default (liquid glass)"], ...E]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" }),
+            _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...E]), label: "Knob material" }, { ...k("knob_color"), label: "Knob colour" }),
             {
               ...f("accent", [
                 ["accent", "Accent colour"],
@@ -8627,12 +8624,12 @@ const Mr = {
           ) : [],
           ...$(
             "Icon",
-            g(
+            _(
               { ...f("icon_glass", [["", "Default (frosted)"], ...E]), label: "Icon material when off" },
               { ...f("icon_on_glass", [["", "Default (lit)"], ...E]), label: "Icon material when on" }
             ),
             ...i.layout === "glass" ? [
-              g(
+              _(
                 {
                   ...f("switch_light", [
                     ["active", "Warm (colour when on)"],
@@ -8648,14 +8645,14 @@ const Mr = {
           ),
           ...t || i.layout === "glass" ? $(
             "Settings button",
-            g(
+            _(
               { ...f("settings_glass", [["", i.layout === "glass" ? "Default (flat)" : "Default (frosted)"], ...E]), label: "Settings button material", helper: "The round button at a bar's end" },
               { ...k("settings_color"), label: "Settings button colour" }
             )
           ) : [],
           ...i.layout === "buttons" ? [] : $(
             "Bar",
-            g(
+            _(
               {
                 ...f("fill_style", [
                   ["fade", "Fading"],
@@ -8667,7 +8664,7 @@ const Mr = {
               },
               ...n ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []
             ),
-            ...n ? [g(
+            ...n ? [_(
               ...Ki(i.fill_color) ? [] : [i.layout === "glass" || i.layout === "ring" ? {
                 ...f("fill_tone", [
                   ["warm", "Warm light"],
@@ -8686,12 +8683,12 @@ const Mr = {
             )] : []
           ),
           ...$("Icon", { ...k("icon_background"), label: "Icon background" }),
-          ...o ? [] : $("Modes", g({ ...f("modes_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("modes_color"), label: "Picked mode colour" })),
-          ...a ? $("Presets", g({ ...f("presets_glass", [["", "Default"], ...E]), label: "Picked preset material" }, { ...k("presets_color"), label: "Picked preset colour" })) : [],
-          ...a ? $("Presets", g({ ...f("chips_glass", [["", "Default"], ...E]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...k("chips_color"), label: "Other choices' colour" })) : [],
+          ...o ? [] : $("Modes", _({ ...f("modes_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("modes_color"), label: "Picked mode colour" })),
+          ...a ? $("Presets", _({ ...f("presets_glass", [["", "Default"], ...E]), label: "Picked preset material" }, { ...k("presets_color"), label: "Picked preset colour" })) : [],
+          ...a ? $("Presets", _({ ...f("chips_glass", [["", "Default"], ...E]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...k("chips_color"), label: "Other choices' colour" })) : [],
           // scene buttons: only when it has scenes (its own or a light's)
-          ..._o(i) ? $("Scenes", g({ ...f("scenes_glass", [["", "Default"], ...E]), label: "Scene buttons material" }, { ...k("scenes_color"), label: "Scene buttons colour" })) : [],
-          ...s ? $("Drawer", g({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })) : []
+          ..._o(i) ? $("Scenes", _({ ...f("scenes_glass", [["", "Default"], ...E]), label: "Scene buttons material" }, { ...k("scenes_color"), label: "Scene buttons colour" })) : [],
+          ...s ? $("Drawer", _({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })) : []
         ]
       },
       {
@@ -8715,7 +8712,7 @@ const Mr = {
       // (the card's config: what its layout has no place for is left out)
       item: (i, e) => [
         { name: "entity", selector: { entity: { domain: ["light", "switch", "scene"] } } },
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         ...["buttons", "ring", "glass"].includes(e?.layout) ? [] : [{ name: "presets", selector: { entity: { domain: "select" } } }],
         ...e?.layout === "buttons" || e?.layout === "ring" ? [] : [{ name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } }],
         G("Several lights as one", [
@@ -8753,7 +8750,7 @@ const Mr = {
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "scene" } } },
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "image", label: "Photo", helper: "URL, e.g. /local/scenes/evening.jpg", selector: { text: {} } }
       ]
     }
@@ -8838,10 +8835,10 @@ const tl = {
       title: "Look",
       schema: [
         { name: "show_animation", label: "Animation", selector: { boolean: {} } },
-        ...$("Modes", g({ ...f("modes_glass", [["", "Default"], ...E]), label: "Modes' track material" }, { ...k("modes_color"), label: "Track colour" })),
-        ...$("Modes", g({ ...f("active_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("active_color"), label: "Picked mode colour" })),
-        ...$("Diagram", g({ ...k("gas_color"), label: "Gas node" }, { ...k("heating_color"), label: "Heating node" })),
-        ...$("Diagram", g({ ...k("dhw_color"), label: "Hot water node" }, { ...k("idle_color"), label: "Idle nodes" })),
+        ...$("Modes", _({ ...f("modes_glass", [["", "Default"], ...E]), label: "Modes' track material" }, { ...k("modes_color"), label: "Track colour" })),
+        ...$("Modes", _({ ...f("active_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("active_color"), label: "Picked mode colour" })),
+        ...$("Diagram", _({ ...k("gas_color"), label: "Gas node" }, { ...k("heating_color"), label: "Heating node" })),
+        ...$("Diagram", _({ ...k("dhw_color"), label: "Hot water node" }, { ...k("idle_color"), label: "Idle nodes" })),
         j
       ]
     },
@@ -8866,8 +8863,8 @@ const tl = {
       key: "show",
       title: "Show",
       schema: [
-        g({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Heating mode", selector: { boolean: {} } }),
-        g({ name: "show_dhw_setpoint", label: "Hot water − / +", selector: { boolean: {} } }, { name: "show_settings", label: "Settings drawer", selector: { boolean: {} } }),
+        _({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Heating mode", selector: { boolean: {} } }),
+        _({ name: "show_dhw_setpoint", label: "Hot water − / +", selector: { boolean: {} } }, { name: "show_settings", label: "Settings drawer", selector: { boolean: {} } }),
         { name: "settings_open", label: "Settings open to start", selector: { boolean: {} } }
       ]
     },
@@ -8928,11 +8925,11 @@ const tl = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Modes", g({ ...f("modes_glass", [["", "Default"], ...E]), label: "Modes' track material" }, { ...k("modes_color"), label: "Track colour" })),
-        ...$("Modes", g({ ...f("active_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("active_color"), label: "Picked mode colour" })),
-        ...$("− / + buttons", g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "− / + buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })),
-        ...$("Diagram", g({ ...k("outside_color"), label: "Outside node" }, { ...k("heating_color"), label: "Heating node" })),
-        ...$("Diagram", g({ ...k("dhw_color"), label: "Hot water node" }, { ...k("rod_color"), label: "Heating rod" })),
+        ...$("Modes", _({ ...f("modes_glass", [["", "Default"], ...E]), label: "Modes' track material" }, { ...k("modes_color"), label: "Track colour" })),
+        ...$("Modes", _({ ...f("active_glass", [["", "Default"], ...E]), label: "Picked mode material" }, { ...k("active_color"), label: "Picked mode colour" })),
+        ...$("− / + buttons", _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "− / + buttons material" }, { ...k("buttons_color"), label: "Buttons colour" })),
+        ...$("Diagram", _({ ...k("outside_color"), label: "Outside node" }, { ...k("heating_color"), label: "Heating node" })),
+        ...$("Diagram", _({ ...k("dhw_color"), label: "Hot water node" }, { ...k("rod_color"), label: "Heating rod" })),
         ...$("Diagram", { ...k("idle_color"), label: "Idle nodes" }),
         j
       ]
@@ -8995,9 +8992,9 @@ const al = {
             label: "Kind"
           },
           // (standing up only a desk's button shows it)
-          t && o !== "desk" ? { name: "name", selector: { text: {} } } : g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          t && o !== "desk" ? { name: "name", selector: { text: {} } } : _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           { name: "show_title", label: "Show the title – icon, name and state", helper: "Off, and with the pause button hidden too, the card is just its bars", selector: { boolean: {} } },
-          g(...t && i.show_title !== !1 ? [{ name: "show_name", label: "Show the name", selector: { boolean: {} } }] : [], { name: "show_state", label: "Show the state", selector: { boolean: {} } }),
+          _(...t && i.show_title !== !1 ? [{ name: "show_name", label: "Show the name", selector: { boolean: {} } }] : [], { name: "show_state", label: "Show the state", selector: { boolean: {} } }),
           ...i.show_state === !1 || o === "desk" || !a ? [] : [{ name: "percent_only", label: "Percentages only", helper: "The bars show only the percentage", selector: { boolean: {} } }],
           ...t ? [
             { name: "bar_width", label: "Bar width", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 32, max: 120, mode: "box", unit_of_measurement: "px" } } },
@@ -9007,7 +9004,7 @@ const al = {
             ...i.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }]
           ],
           ...p ? [
-            g(
+            _(
               ...m ? [] : [{ name: "ticks", label: "Marks on the bars", helper: "Where the quick choices with a value are", selector: { boolean: {} } }],
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the bar in as you drag it near", selector: { boolean: {} } }
             )
@@ -9064,7 +9061,7 @@ const al = {
         secondary: i.pause ? "" : "Optional",
         schema: [
           { custom: "hint", text: "The room's automation pause: shown with the time left as a ring." },
-          g(
+          _(
             { name: "pause", selector: { entity: { domain: ["switch", "input_boolean"] } } },
             ...i.pause ? [{ name: "pause_duration", selector: { number: { min: 60, max: 86400, mode: "box", unit_of_measurement: "s" } } }] : []
           ),
@@ -9077,11 +9074,11 @@ const al = {
         title: "Look",
         schema: [
           ...t ? [] : $("Bars", { ...xe, label: "Material of the bars" }),
-          ...$("Bars", g({ ...f("bar_glass", [["", t ? "Default (flat)" : "Default"], ...E]), label: "Position bar material" }, { ...k("bar_color"), label: "Position: inactive part colour", helper: "Tints the bar's material" })),
-          ...s ? $("Bars", g({ ...f("slats_glass", [["", t ? "Default (flat)" : "Default"], ...E]), label: "Slats bar material" }, { ...k("slats_color"), label: "Slats: inactive part colour", helper: "Tints the bar's material" })) : [],
+          ...$("Bars", _({ ...f("bar_glass", [["", t ? "Default (flat)" : "Default"], ...E]), label: "Position bar material" }, { ...k("bar_color"), label: "Position: inactive part colour", helper: "Tints the bar's material" })),
+          ...s ? $("Bars", _({ ...f("slats_glass", [["", t ? "Default (flat)" : "Default"], ...E]), label: "Slats bar material" }, { ...k("slats_color"), label: "Slats: inactive part colour", helper: "Tints the bar's material" })) : [],
           ...$(
             "Bars",
-            g(
+            _(
               {
                 ...f("fill_style", [
                   ...t ? [["", "Default (full colour)"]] : [],
@@ -9095,7 +9092,7 @@ const al = {
               ...b ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []
             ),
             ...b ? [
-              g(
+              _(
                 ...Ki(i.fill_color) ? [] : [
                   {
                     ...f("fill_tone", [
@@ -9117,11 +9114,11 @@ const al = {
           ...t || i.show_state === !1 ? [] : $("Bars", { name: "show_bar_text", label: "Show the state on the bar", helper: "Off: the state and percentage go under the name", selector: { boolean: {} } }),
           ...t || i.show_icon === !1 ? [] : $(
             "Icon",
-            g(
+            _(
               { ...f("icon_glass", [["", "Default"], ...E]), label: o === "gate" ? "Icon material when closed" : "Icon material when up" },
               { ...f("icon_on_glass", [["", "Default"], ...E]), label: o === "gate" ? "Icon material when open" : "Icon material when down" }
             ),
-            g(
+            _(
               {
                 ...f("switch_light", [
                   ["active", o === "gate" ? "Colour when open" : "Colour when down"],
@@ -9133,10 +9130,10 @@ const al = {
             ),
             { ...k("icon_background"), label: "Icon background" }
           ),
-          ...r ? $("Drawer", g({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })) : [],
-          ...n ? $("Settings button", g({ ...f("settings_glass", [["", "Default"], ...E]), label: "Settings button material", helper: "The round button at a bar's end" }, { ...k("settings_color"), label: "Settings button colour" })) : [],
+          ...r ? $("Drawer", _({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })) : [],
+          ...n ? $("Settings button", _({ ...f("settings_glass", [["", "Default"], ...E]), label: "Settings button material", helper: "The round button at a bar's end" }, { ...k("settings_color"), label: "Settings button colour" })) : [],
           ...t ? [
-            ...i.show_icon === !1 && !s ? [] : $("Icon", g({ ...f("buttons_glass", [["", "Default (frosted)"], ...E]), label: "Round buttons material" }, { ...k("buttons_color"), label: "Round buttons colour" }))
+            ...i.show_icon === !1 && !s ? [] : $("Icon", _({ ...f("buttons_glass", [["", "Default (frosted)"], ...E]), label: "Round buttons material" }, { ...k("buttons_color"), label: "Round buttons colour" }))
           ] : [],
           ...b ? $("Bars", {
             ...f("fill_ink", [
@@ -9146,10 +9143,10 @@ const al = {
             ]),
             label: "Text and icons on the fill"
           }) : [],
-          ...y ? $("Pause button", g({ ...f("pause_glass", lt), label: "Pause button material" }, { ...k("pause_button_color"), label: "Pause button colour" })) : [],
+          ...y ? $("Pause button", _({ ...f("pause_glass", lt), label: "Pause button material" }, { ...k("pause_button_color"), label: "Pause button colour" })) : [],
           ...h || u ? $(
             "Quick choices",
-            g(
+            _(
               ...h ? [{ ...f("positions_glass", [["", "Default"], ...E]), label: "Position buttons material" }] : [],
               ...u ? [{ ...f("tilts_glass", t ? [["", "Default"], ...E] : lt), label: "Tilt buttons material" }] : []
             ),
@@ -9165,18 +9162,18 @@ const al = {
     { name: "tilts", title: "Slats", label: (i) => i.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => sl, initial: () => Gs() }
   ]
 }, ta = [
-  g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+  _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   { name: "script", label: "Script", helper: "Run instead of setting a value", selector: { entity: { domain: "script" } } },
   { name: "value", label: "Value", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } }
 ], il = [...ta.slice(0, 2), { name: "value", label: "Value", helper: "In the desk's own unit", selector: { number: { step: "any", mode: "box" } } }], sl = [
-  g({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
+  _({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
   ...ta.slice(1)
 ], lt = E, nl = (i) => ({
   custom: "section",
   key: "titles",
   title: "Title",
   schema: [
-    g({ name: "title", label: "Title", helper: i, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
+    _({ name: "title", label: "Title", helper: i, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
   ]
 }), rl = {
   name: "sheet_glass",
@@ -9231,11 +9228,11 @@ const al = {
         },
         ...i.style !== "simple" ? [
           { name: "image", label: "Photo", helper: "Empty = the cards' own morning photo", selector: { text: {} } },
-          g({ ...f("panel_glass", [["", "Default"], ...E]), label: "Glass over the photo" }, { ...k("panel_color"), label: "Its colour" }),
+          _({ ...f("panel_glass", [["", "Default"], ...E]), label: "Glass over the photo" }, { ...k("panel_color"), label: "Its colour" }),
           { name: "night_image", label: "Photo at night", helper: "While the sun is below the horizon (sun.sun). Empty = the cards' own night photo, none = the day photo all the time", selector: { text: {} } },
-          ...i.night_image !== "none" ? [g({ ...f("night_panel_glass", [["", "Default"], ...E]), label: "Glass at night" }, { ...k("night_panel_color"), label: "Its colour" })] : []
+          ...i.night_image !== "none" ? [_({ ...f("night_panel_glass", [["", "Default"], ...E]), label: "Glass at night" }, { ...k("night_panel_color"), label: "Its colour" })] : []
         ] : [],
-        g({ ...f("controls_glass", [["", "Default"], ...E]), label: "Buttons' material" }, { ...k("controls_color"), label: "Buttons' colour" })
+        _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Buttons' material" }, { ...k("controls_color"), label: "Buttons' colour" })
       ]
     }
   ]
@@ -9309,12 +9306,12 @@ const al = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Alarms", g({ ...f("list_glass", [["", "Default"], ...E]), label: "Alarms' group material" }, { ...k("list_color"), label: "Alarms' group colour" })),
+        ...$("Alarms", _({ ...f("list_glass", [["", "Default"], ...E]), label: "Alarms' group material" }, { ...k("list_color"), label: "Alarms' group colour" })),
         ...$("Alarms", { ...k("days_color"), label: "Days it rings on" }),
-        ...$("Switches", g({ ...f("switch_glass", [["", "Plain track"], ...E]), label: "Switch material when off" }, { ...k("switch_color"), label: "Switch colour when on" })),
-        ...$("+ button", g({ ...f("add_glass", [["", "Default"], ...E]), label: "+ button material" }, { ...k("add_color"), label: "+ button colour" })),
-        ...$("Settings window", g({ ...rl, label: "Window material" }, { ...k("sheet_color"), label: "Window colour" })),
-        ...$("Settings window", g({ ...f("controls_glass", [["", "Default"], ...E]), label: "Controls' material" }, { ...k("controls_color"), label: "Controls' colour" }))
+        ...$("Switches", _({ ...f("switch_glass", [["", "Plain track"], ...E]), label: "Switch material when off" }, { ...k("switch_color"), label: "Switch colour when on" })),
+        ...$("+ button", _({ ...f("add_glass", [["", "Default"], ...E]), label: "+ button material" }, { ...k("add_color"), label: "+ button colour" })),
+        ...$("Settings window", _({ ...rl, label: "Window material" }, { ...k("sheet_color"), label: "Window colour" })),
+        ...$("Settings window", _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Controls' material" }, { ...k("controls_color"), label: "Controls' colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...j, group: "Card" }, R("styles")] }
@@ -9341,16 +9338,16 @@ const al = {
     helper: i ? "An image's URL or a camera / image entity" : "An image's URL or a camera / image entity – default: the camera's own picture",
     selector: { text: {} }
   },
-  g(
+  _(
     { name: "mode", label: "Ways to play (in order)", helper: "webrtc,mse,hls,mjpeg", selector: { text: {} } },
     { name: "media", label: "Media", helper: "video,audio (microphone: talk back)", selector: { text: {} } }
   ),
-  g(
+  _(
     { name: "server", label: "go2rtc server", helper: "Default: the WebRTC integration's", selector: { text: {} } },
     { name: "intersection", label: "Plays when this much is seen", helper: "0–1, default 0.75; 0 = always", selector: { number: { min: 0, max: 1, step: 0.05, mode: "box" } } }
   ),
-  g({ name: "muted", label: "Muted", selector: { boolean: {} } }, { name: "ui", label: "Its own controls", selector: { boolean: {} } }),
-  g({ name: "background", label: "Plays when not seen", selector: { boolean: {} } }, { name: "poster_remote", label: "Poster from go2rtc", selector: { boolean: {} } }),
+  _({ name: "muted", label: "Muted", selector: { boolean: {} } }, { name: "ui", label: "Its own controls", selector: { boolean: {} } }),
+  _({ name: "background", label: "Plays when not seen", selector: { boolean: {} } }, { name: "poster_remote", label: "Poster from go2rtc", selector: { boolean: {} } }),
   { name: "title", label: "Its title", selector: { text: {} } },
   { custom: "hint", text: "Pan / tilt, shortcuts, digital zoom, more streams and its CSS – in YAML, as in its documentation." },
   R("ptz"),
@@ -9373,7 +9370,7 @@ const al = {
       label: "Layout"
     },
     { name: "height", label: "Height", helper: "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } },
-    g(
+    _(
       { name: "labels", label: "Names on the header's buttons", helper: "Off: round icons only (a phone)", selector: { boolean: {} } },
       { ...f("align", [["start", "At the start"], ["end", "At the end"], ["stretch", "Across the whole width"]]), label: "Header's buttons" }
     ),
@@ -9383,7 +9380,7 @@ const al = {
       helper: "The #hash of a Bubble Card pop-up with the keypad (layout: keypad). Empty: over the screen",
       selector: { text: {} }
     },
-    g({ name: "name", selector: { text: {} } }, { ...f("keypad", [["ask", "When an action needs it (over the screen)"], ["auto", "Whenever a code is needed (in the card)"], ["always", "Always"], ["never", "Never"]]), label: "Keypad" }),
+    _({ name: "name", selector: { text: {} } }, { ...f("keypad", [["ask", "When an action needs it (over the screen)"], ["auto", "Whenever a code is needed (in the card)"], ["always", "Always"], ["never", "Never"]]), label: "Keypad" }),
     {
       name: "modes",
       label: "Arm buttons",
@@ -9401,16 +9398,16 @@ const al = {
         }
       }
     },
-    g(
+    _(
       { name: "keyboard", label: "Physical keypad types into it", helper: "A USB / Bluetooth keypad or keyboard: digits, Enter, Backspace, Esc", selector: { boolean: {} } },
       { name: "close_popup", label: "Close the pop-up when it's over", helper: "In a Bubble Card pop-up: closes once the alarm is disarmed or armed", selector: { boolean: {} } }
     ),
-    g(
+    _(
       { name: "show_sensors", label: "Open and bypassed sensors", helper: "Under the state: what's open, what started it", selector: { boolean: {} } },
       { name: "drawer", label: "Sensors' drawer", helper: "A bar that says what's open; a tap shows every sensor", selector: { boolean: {} } }
     ),
     { name: "sensors", label: "Sensors", helper: "Default: Alarmo's sensors of this alarm", selector: { entity: { multiple: !0, domain: "binary_sensor" } } },
-    g(
+    _(
       { ...f("drawer_style", [["pill", "A pill with an arrow"], ["bar", "A bar with a round button"]]), label: "Drawer's bar" },
       { ...f("sensor_items", [["list", "Rows"], ["pills", "Pills"]]), label: "Sensors in the drawer" }
     ),
@@ -9422,20 +9419,20 @@ const al = {
         { ...j, group: "Card" },
         { ...ke("glass_tint", "Glass color"), group: "Card" },
         { ...xe, group: "Buttons" },
-        ...$("Bar", g({ ...f("bar_glass", [["", "Control glass (default)"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
-        ...$("Mode buttons", g({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons' material" }, { ...k("buttons_color"), label: "Buttons' colour" })),
+        ...$("Bar", _({ ...f("bar_glass", [["", "Control glass (default)"], ...E]), label: "Bar material" }, { ...k("bar_color"), label: "Bar colour" })),
+        ...$("Mode buttons", _({ ...f("buttons_glass", [["", "Default"], ...E]), label: "Buttons' material" }, { ...k("buttons_color"), label: "Buttons' colour" })),
         ...$(
           "Round button, Arm anyway",
-          g({ ...f("actions_glass", [["", "Control glass (default)"], ...E]), label: "Material" }, { ...k("actions_color"), label: "Colour" })
+          _({ ...f("actions_glass", [["", "Control glass (default)"], ...E]), label: "Material" }, { ...k("actions_color"), label: "Colour" })
         ),
         ...$(
           "Header: the button in force",
-          g({ ...f("active_glass", [["", "Dark (default)"], ...E]), label: "Material" }, { ...k("active_color"), label: "Colour" })
+          _({ ...f("active_glass", [["", "Dark (default)"], ...E]), label: "Material" }, { ...k("active_color"), label: "Colour" })
         ),
-        ...$("Keypad", g({ ...f("keys_glass", [["", "Control glass (default)"], ...E]), label: "Keys' material" }, { ...k("keys_color"), label: "Keys' colour" })),
-        ...$("Sensors' drawer", g({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })),
-        ...$("Sensors", g({ ...f("sensors_glass", [["", "Control glass (default)"], ...E]), label: "Pills' material" }, { ...k("sensors_color"), label: "Pills' colour" })),
-        ...$("Message", g({ ...f("message_glass", [["", "Default"], ...E]), label: "Message material" }, { ...k("message_color"), label: "Message colour" }))
+        ...$("Keypad", _({ ...f("keys_glass", [["", "Control glass (default)"], ...E]), label: "Keys' material" }, { ...k("keys_color"), label: "Keys' colour" })),
+        ...$("Sensors' drawer", _({ ...f("tray_glass", [["", "Default"], ...E]), label: "Drawer material" }, { ...k("tray_color"), label: "Drawer colour" })),
+        ...$("Sensors", _({ ...f("sensors_glass", [["", "Control glass (default)"], ...E]), label: "Pills' material" }, { ...k("sensors_color"), label: "Pills' colour" })),
+        ...$("Message", _({ ...f("message_glass", [["", "Default"], ...E]), label: "Message material" }, { ...k("message_color"), label: "Message colour" }))
       ]
     },
     G("Advanced", [R("styles")])
@@ -9477,12 +9474,12 @@ const al = {
           ]),
           label: "Layout"
         },
-        g(
+        _(
           { ...f("aspect_ratio", [["16/9", "16 : 9"], ["4/3", "4 : 3"], ["1/1", "1 : 1"], ["9/16", "9 : 16 (doorbell)"]]), label: "Picture shape" },
           { ...f("fit", [["cover", "Fill (crop the edges)"], ["contain", "Whole picture"]]), label: "Picture fit" }
         ),
         { ...f("controls", [["below", "Under the picture"], ["overlay", "On the picture"]]), label: "Camera's entities" },
-        g(
+        _(
           ...i.layout === "stacked" ? [] : [{ name: "list_width", label: "Recordings' column", helper: "Default as a dashboard's left side: minmax(320px, 0.36fr)", selector: { text: {} } }],
           { name: "list_columns", label: "Thumbnails in a row", helper: "Empty = as many as fit", selector: { number: { min: 1, max: 6, mode: "box" } } }
         ),
@@ -9504,18 +9501,18 @@ const al = {
       key: "parts",
       title: "Parts",
       schema: [
-        g({ name: "show_live", label: "Live picture", selector: { boolean: {} } }, { name: "show_events", label: "Recordings", selector: { boolean: {} } }),
-        g(
+        _({ name: "show_live", label: "Live picture", selector: { boolean: {} } }, { name: "show_events", label: "Recordings", selector: { boolean: {} } }),
+        _(
           { name: "show_switcher", label: "Camera switch", helper: "Default: only when no camera is switched elsewhere (its `active`, e.g. a pop-up header's buttons)", selector: { boolean: {} } },
           { name: "show_controls", label: "Camera's entities", selector: { boolean: {} } }
         ),
-        g({ name: "show_detections", label: "What it sees now", selector: { boolean: {} } }, { name: "show_timeline", label: "Time line", selector: { boolean: {} } }),
-        g(
+        _({ name: "show_detections", label: "What it sees now", selector: { boolean: {} } }, { name: "show_timeline", label: "Time line", selector: { boolean: {} } }),
+        _(
           { name: "show_severity", label: "Alerts / detections switch", helper: "Above the recordings: All · Alerts · Detections", selector: { boolean: {} } },
           { name: "show_fullscreen", label: "Full-screen button", selector: { boolean: {} } }
         ),
         ...i.show_severity === !1 ? [] : [{ ...f("severity_position", [["top", "Above the recordings"], ["bottom", "Under the recordings"]]), label: "Where the switch sits" }],
-        g(
+        _(
           { name: "zoom", label: "Zoom into the picture", helper: "Mouse wheel or two fingers; a double tap back", selector: { boolean: {} } },
           { name: "show_today", label: '"Today" heading', helper: "Off: today's recordings start right at the top", selector: { boolean: {} } }
         )
@@ -9527,11 +9524,11 @@ const al = {
       title: "Recordings (Frigate)",
       schema: [
         { custom: "hint", text: "Recordings come from the Frigate integration (HACS) – Frigate's own cameras find them by themselves." },
-        g(
+        _(
           { ...f("severity", [["all", "Alerts and detections"], ["alert", "Alerts only"], ["detection", "Detections only"]]), label: "Which" },
           { name: "hours", label: "Hours back", selector: { number: { min: 1, max: 720, mode: "box" } } }
         ),
-        g(
+        _(
           { name: "return_after", label: "Back to live after (s)", helper: "After a recording ended or was paused; 0 = stay", selector: { number: { min: 0, max: 600, mode: "box" } } },
           { name: "all_cameras", label: "Every camera's recordings", selector: { boolean: {} } }
         )
@@ -9542,15 +9539,15 @@ const al = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Recordings", g({ ...f("list_glass", [["", "Default"], ...E]), label: "Recordings' material" }, { ...k("list_color"), label: "Recordings' colour" })),
-        ...$("Recordings", g({ ...f("label_glass", [["", "Default"], ...E]), label: "Labels' material" }, { ...k("label_color"), label: "Labels' colour" })),
-        ...$("Recordings", g({ ...k("alert_color"), label: "Alerts' colour" }, { ...k("selected_color"), label: "The one playing" }, { ...k("event_color"), label: "Other recordings on the time line" })),
-        ...$("On the picture", g({ ...f("badge_glass", [["", "Default"], ...E]), label: "Live / time material" }, { ...k("badge_color"), label: "Live / time colour" })),
-        ...$("On the picture", g({ ...f("seen_glass", [["", "Default"], ...E]), label: "What it sees – material" }, { ...k("seen_color"), label: "What it sees – colour" })),
-        ...$("Player", g({ ...f("player_glass", [["", "Default"], ...E]), label: "Player's material" }, { ...k("player_color"), label: "Player's colour" })),
-        ...$("Cameras", g({ ...f("switcher_glass", [["", "Default"], ...E]), label: "Camera switch material" }, { ...k("switcher_color"), label: "Camera switch colour" })),
-        ...$("Camera's entities", g({ ...f("controls_glass", [["", "Default"], ...E]), label: "Pills' material" }, { ...k("controls_color"), label: "Pills' colour" })),
-        ...$("Time line", g({ ...f("timeline_glass", [["", "Default"], ...E]), label: "Time line material" }, { ...k("timeline_color"), label: "Time line colour" }))
+        ...$("Recordings", _({ ...f("list_glass", [["", "Default"], ...E]), label: "Recordings' material" }, { ...k("list_color"), label: "Recordings' colour" })),
+        ...$("Recordings", _({ ...f("label_glass", [["", "Default"], ...E]), label: "Labels' material" }, { ...k("label_color"), label: "Labels' colour" })),
+        ...$("Recordings", _({ ...k("alert_color"), label: "Alerts' colour" }, { ...k("selected_color"), label: "The one playing" }, { ...k("event_color"), label: "Other recordings on the time line" })),
+        ...$("On the picture", _({ ...f("badge_glass", [["", "Default"], ...E]), label: "Live / time material" }, { ...k("badge_color"), label: "Live / time colour" })),
+        ...$("On the picture", _({ ...f("seen_glass", [["", "Default"], ...E]), label: "What it sees – material" }, { ...k("seen_color"), label: "What it sees – colour" })),
+        ...$("Player", _({ ...f("player_glass", [["", "Default"], ...E]), label: "Player's material" }, { ...k("player_color"), label: "Player's colour" })),
+        ...$("Cameras", _({ ...f("switcher_glass", [["", "Default"], ...E]), label: "Camera switch material" }, { ...k("switcher_color"), label: "Camera switch colour" })),
+        ...$("Camera's entities", _({ ...f("controls_glass", [["", "Default"], ...E]), label: "Pills' material" }, { ...k("controls_color"), label: "Pills' colour" })),
+        ...$("Time line", _({ ...f("timeline_glass", [["", "Default"], ...E]), label: "Time line material" }, { ...k("timeline_color"), label: "Time line colour" }))
       ]
     },
     {
@@ -9574,7 +9571,7 @@ const al = {
       create: () => ({ camera: "" }),
       item: () => [
         { name: "camera", label: "Camera", selector: { entity: { domain: "camera" } } },
-        g({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+        _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
         { custom: "hint", text: "Entities under the picture (a light, night vision…) – as the status bar's pills: an entity, or { entity, dropdown: true, rules: … }." },
         R("items"),
         { custom: "hint", text: "Optional: shown while a condition holds (switched elsewhere, e.g. a pop-up header's buttons) – { entity: input_boolean.camera_1, state: on }." },
@@ -9597,7 +9594,7 @@ const al = {
       open: !0,
       schema: [
         { name: "entity", label: "Automation", helper: "Or any switch / input_boolean", selector: { entity: { domain: ["automation", "switch", "input_boolean"] } } },
-        g({ name: "icon", selector: { icon: {} } }, { name: "show_state", label: "On / Off beside the switch", selector: { boolean: {} } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "show_state", label: "On / Off beside the switch", selector: { boolean: {} } }),
         ...$("Switch", { ...k("color"), label: "Colour when on" })
       ]
     },
@@ -9618,7 +9615,7 @@ const al = {
           text: "Three helpers of your own: a dropdown (input_select) with how long – e.g. 1 hour, Until tomorrow, Until a time, For good – a date and time when it comes back, and a time for “until a time”. The card shows and sets them; switching back on is a small automation in HA. See the documentation: Automation cards."
         },
         { name: "pause_for", label: "How long (input_select)", selector: { entity: { domain: "input_select" } } },
-        g(
+        _(
           { name: "resume_at", label: "Comes back at (input_datetime)", selector: { entity: { domain: "input_datetime" } } },
           { name: "pause_until", label: "Time for “until” (input_datetime)", selector: { entity: { domain: "input_datetime" } } }
         )
@@ -9637,13 +9634,13 @@ const al = {
       title: "What it shows",
       open: !0,
       schema: [
-        g({ name: "sun", label: "Sun", selector: { entity: { domain: "sun" } } }, { name: "light", label: "Light outside (lx)", selector: { entity: { domain: "sensor" } } }),
-        g(
+        _({ name: "sun", label: "Sun", selector: { entity: { domain: "sun" } } }, { name: "light", label: "Light outside (lx)", selector: { entity: { domain: "sensor" } } }),
+        _(
           { name: "shading", label: "Shading decision", helper: "A sensor: open / min / mid / max", selector: { entity: {} } },
           { name: "target_tilt", label: "Target tilt", selector: { entity: {} } }
         ),
-        g({ name: "show_compass", label: "Compass", selector: { boolean: {} } }, { name: "show_details", label: "Text beside it", selector: { boolean: {} } }),
-        g({ name: "title", label: "Title", helper: "Empty = Current state", selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
+        _({ name: "show_compass", label: "Compass", selector: { boolean: {} } }, { name: "show_details", label: "Text beside it", selector: { boolean: {} } }),
+        _({ name: "title", label: "Title", helper: "Empty = Current state", selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
       ]
     },
     {
@@ -9656,14 +9653,14 @@ const al = {
           custom: "hint",
           text: "The sun's directions (azimuth) in which it shines into the room: 90° east, 180° south, 270° west. Inside this range the automation shades fully – also with a low sun, when the light sensor alone can't be relied on. Drawn on the compass as a sector."
         },
-        g(
+        _(
           { name: "azimuth_from", label: "From (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } },
           { name: "azimuth_to", label: "To (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } }
         ),
         G("When the sun is high", [
           { custom: "hint", text: "A high sun only glances off the glass from the side (a roof overhang, a balcony): above this height a narrower range applies. Leave empty if not needed." },
           { name: "azimuth_high_above", label: "Above (° of height)", selector: { number: { min: 0, max: 90, mode: "slider", unit_of_measurement: "°" } } },
-          g(
+          _(
             { name: "azimuth_high_from", label: "From (°)", selector: { number: { min: 0, max: 360, mode: "slider", unit_of_measurement: "°" } } },
             { name: "azimuth_high_to", label: "To (°)", selector: { number: { min: 0, max: 360, mode: "slider", unit_of_measurement: "°" } } }
           )
@@ -9676,17 +9673,17 @@ const al = {
       key: "look",
       title: "Look",
       schema: [
-        g(
+        _(
           ...$("Compass", { ...f("compass_glass", [["watch", "Watch face (glass, glare)"], ...lt]), label: "Compass material" }),
           { ...f("sun_style", [["icon", "Realistic sun"], ["dot", "Dot"]]), label: "Sun" }
         ),
-        g({ name: "show_letters", label: "Cardinal points (N E S W)", selector: { boolean: {} } }, { name: "show_ticks", label: "Ticks", selector: { boolean: {} } }),
-        g(
+        _({ name: "show_letters", label: "Cardinal points (N E S W)", selector: { boolean: {} } }, { name: "show_ticks", label: "Ticks", selector: { boolean: {} } }),
+        _(
           { ...f("layout", [["side", "Text beside the compass"], ["below", "Text under the compass"]]), label: "Layout" },
           { name: "size", label: "Compass size", selector: { number: { min: 80, max: 240, mode: "slider", unit_of_measurement: "px" } } }
         ),
         { name: "ring_width", label: "Light ring width", selector: { number: { min: 2, max: 14, mode: "slider" } } },
-        ...$("Compass", g({ ...k("band_color"), label: "Shading azimuth colour" }, { ...k("light_color"), label: "Light ring colour" })),
+        ...$("Compass", _({ ...k("band_color"), label: "Shading azimuth colour" }, { ...k("light_color"), label: "Light ring colour" })),
         ...$("Compass", { ...k("sun_color"), label: "Sun colour (dot)" })
       ]
     },
@@ -9716,8 +9713,8 @@ const al = {
           custom: "hint",
           text: "Numbers (input_number) in a table with − / + on each. Columns are modes – e.g. Strong sun and Weak sun – rows the levels (Min, Medium, Max). The current column is marked: by its months, or by a sensor's state. The automation reads the numbers itself; the card only shows and sets them. See the documentation: Automation cards."
         },
-        g({ name: "title", label: "Title", selector: { text: {} } }, { name: "unit", label: "Unit", helper: "e.g. %", selector: { text: {} } }),
-        g({ name: "show_title", label: "Show the title", selector: { boolean: {} } }, { name: "show_months", label: "Months on the card", selector: { boolean: {} } })
+        _({ name: "title", label: "Title", selector: { text: {} } }, { name: "unit", label: "Unit", helper: "e.g. %", selector: { text: {} } }),
+        _({ name: "show_title", label: "Show the title", selector: { boolean: {} } }, { name: "show_months", label: "Months on the card", selector: { boolean: {} } })
       ]
     },
     {
@@ -9752,8 +9749,8 @@ const al = {
       key: "look",
       title: "Look",
       schema: [
-        ...$("Fields", g({ ...f("current_glass", lt), label: "Current column's fields material" }, { ...f("field_glass", lt), label: "Other fields material" })),
-        ...$("Fields", g({ ...k("active_color"), label: "Current column colour" }, { ...k("cell_color"), label: "Other fields' colour" }))
+        ...$("Fields", _({ ...f("current_glass", lt), label: "Current column's fields material" }, { ...f("field_glass", lt), label: "Other fields material" })),
+        ...$("Fields", _({ ...k("active_color"), label: "Current column colour" }, { ...k("cell_color"), label: "Other fields' colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -9765,12 +9762,12 @@ const al = {
       label: (i) => i.name ?? "Column",
       create: () => ({ name: "" }),
       item: () => [
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        g(
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _(
           { name: "months_from", label: "From month (input_number)", selector: { entity: { domain: ["input_number", "number"] } } },
           { name: "months_to", label: "To month (input_number)", selector: { entity: { domain: ["input_number", "number"] } } }
         ),
-        g(
+        _(
           { name: "from_month", label: "Or fixed: from month", selector: { number: { min: 1, max: 12, mode: "box" } } },
           { name: "to_month", label: "to month", selector: { number: { min: 1, max: 12, mode: "box" } } }
         ),
@@ -9924,7 +9921,7 @@ const al = {
               ...i.labels ? [{ name: "show_icons", label: "Icons with the names", selector: { boolean: {} } }] : []
             ],
             ...e === "inline" ? [] : [
-              g(
+              _(
                 {
                   name: "mobile_compact",
                   label: "Small on a phone",
@@ -9936,7 +9933,7 @@ const al = {
                   selector: { boolean: {} }
                 }
               ),
-              ...e === "top" || e === "bottom" || i.mobile_side === "top" || i.mobile_side === "bottom" ? [g(
+              ...e === "top" || e === "bottom" || i.mobile_side === "top" || i.mobile_side === "bottom" ? [_(
                 { name: "stretch", label: "The screen's full width", helper: "Less 16 px a side; the buttons share it", selector: { boolean: {} } },
                 { name: "mobile_stretch", label: "Full width on a phone", selector: { boolean: {} } }
               )] : []
@@ -9944,7 +9941,7 @@ const al = {
           ),
           ...$(
             "Dock",
-            g(
+            _(
               {
                 ...f("pill_glass", [["", "Default"], ...E]),
                 label: "The open one's material"
@@ -9954,7 +9951,7 @@ const al = {
           ),
           ...i.status || i.mobile_status ? $(
             "Status pill",
-            g(
+            _(
               {
                 ...f("status_glass", [
                   ["", "As the dock"],
@@ -9988,8 +9985,8 @@ const al = {
       label: (i) => i.name ?? i.id ?? i.link ?? i.icon ?? "Button",
       create: () => ({ icon: "mdi:circle-outline", link: "#" }),
       item: (i, e) => [
-        g({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
-        g(Vt("link"), { name: "home", selector: { boolean: {} } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
+        _(Vt("link"), { name: "home", selector: { boolean: {} } }),
         // a page id only means something with the dock's page group; a capsule of its own not in a panel
         ...e?.group ? [{ name: "id", label: "Page id", selector: { text: {} } }] : [],
         ...e?.inline || e?.side === "inline" ? [] : [{ name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } }],
@@ -10030,7 +10027,7 @@ const al = {
         schema: [
           { custom: "hint", text: "Lights that are on are counted in one row: “4 lights · Living room 2 · Bathroom”. Its button switches off one room or all." },
           { custom: "list", list: "lights" },
-          g({ name: "light_icon", label: "Icon", selector: { icon: {} } }, k("light_color"))
+          _({ name: "light_icon", label: "Icon", selector: { icon: {} } }, k("light_color"))
         ]
       },
       {
@@ -10049,7 +10046,7 @@ const al = {
         key: "look",
         title: "Look",
         schema: [
-          g(
+          _(
             { group: "Rows", ...f("density", [
               ["compact", "Compact"],
               ["normal", "Normal"],
@@ -10071,7 +10068,7 @@ const al = {
       label: (i) => i.name ?? "Room",
       create: () => ({ name: "", entities: [] }),
       item: () => [
-        g({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "entities", label: "Lights", helper: "A light group counts its members.", selector: { entity: { multiple: !0 } } }
       ]
     },
@@ -10090,14 +10087,14 @@ const al = {
             ["vacuum", "Robot vacuum"]
           ]),
           { name: "entity", selector: { entity: {} } },
-          g(
+          _(
             { name: "name", selector: { text: {} } },
             { name: "room", helper: e === "vacuum" ? "Text, or the entity of the room it is in" : void 0, selector: { text: {} } }
           ),
-          g({ name: "icon", selector: { icon: {} } }, k("color")),
+          _({ name: "icon", selector: { icon: {} } }, k("color")),
           ...e === "entity" ? [{ name: "detail", helper: "A value after the room, e.g. a CPU load.", selector: { entity: {} } }] : [],
           ...e === "washer" ? [{ name: "completion", helper: "Empty = found from the job state's name.", selector: { entity: {} } }] : [],
-          ...t ? [g({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
+          ...t ? [_({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
           ...e === "entity" ? [G("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
           G("Actions", le(i, ["tap_action"]))
         ];
@@ -10114,7 +10111,7 @@ const al = {
   form: (i, e) => {
     const t = i.place === "list", o = !!e && !e.states[i.entity ?? "sensor.glass_notifications"];
     return [
-      g(
+      _(
         {
           ...f("place", [
             ["between", "Inline – in the free space beside the cards before it"],
@@ -10143,7 +10140,7 @@ const al = {
             custom: "hint",
             text: "In a glass pop-up: the dock's button that opens it shows a badge while messages wait – also while the pop-up is closed. Important: the alerts with Important on, and the messages an automation sends with important: true."
           },
-          g(
+          _(
             {
               ...f("badge", [
                 ["important", "Important messages (default)"],
@@ -10199,7 +10196,7 @@ const al = {
         ]
       },
       ...t ? [
-        g({ name: "filters", label: "Filters on top", default: !0, selector: { boolean: {} } }, {
+        _({ name: "filters", label: "Filters on top", default: !0, selector: { boolean: {} } }, {
           ...f("icon_tint", [
             ["category", "By category and level (default)"],
             ["level", "By level only"],
@@ -10259,9 +10256,9 @@ const al = {
               { name: "below", label: "Or below", selector: { number: { mode: "box", step: "any" } } }
             ]
           },
-          g({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           { name: "message", label: "Message", helper: "{state} – the sensor's state", selector: { text: {} } },
-          g(
+          _(
             {
               ...f("level", [
                 ["info", "Info"],
@@ -10276,7 +10273,7 @@ const al = {
               selector: { select: { mode: "dropdown", custom_value: !0, options: t.map((o) => ({ value: o.id, label: c(o.name ?? o.id) })) } }
             }
           ),
-          g(Vt("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
+          _(Vt("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
           G("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
         ];
       }
@@ -10288,8 +10285,8 @@ const al = {
       create: () => ({ id: `cat_${Date.now().toString(36)}`, name: "", icon: "mdi:tag-outline" }),
       initial: () => Ua.map((i) => ({ ...i })),
       item: () => [
-        g({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
-        g({ name: "icon", selector: { icon: {} } }, k("color")),
+        _({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
+        _({ name: "icon", selector: { icon: {} } }, k("color")),
         { ...Vt("link"), helper: "A tap on its messages goes there – those with no link of their own" }
       ]
     }
@@ -11975,19 +11972,19 @@ const to = class to extends vt {
   /** The settings' place while several cards are picked: which ones, and what to do with them. */
   _marksPane() {
     const e = this._markPaths();
-    return _`<div class="pane-title"><span class="pt-name">${c("Cards picked: {n}", { n: e.length })}</span></div>
+    return g`<div class="pane-title"><span class="pt-name">${c("Cards picked: {n}", { n: e.length })}</span></div>
       <div class="marks">
         ${e.map((t) => {
       const o = O(this._config, t), a = Y(o), [s, n] = Be(o, a);
-      return _`<div><ha-icon .icon=${a.icon}></ha-icon><span class="label"><b>${s}</b>${n ? _`<small>${n}</small>` : S}</span></div>`;
+      return g`<div><ha-icon .icon=${a.icon}></ha-icon><span class="label"><b>${s}</b>${n ? g`<small>${n}</small>` : S}</span></div>`;
     })}
       </div>
       <div class="mark-acts">
         ${this._markActions().map(
-      (t) => _`<button class=${t.danger ? "warn" : ""} @click=${() => t.run()}><ha-icon .icon=${t.icon}></ha-icon><span>${c(t.label)}</span><kbd>${t.key}</kbd></button>`
+      (t) => g`<button class=${t.danger ? "warn" : ""} @click=${() => t.run()}><ha-icon .icon=${t.icon}></ha-icon><span>${c(t.label)}</span><kbd>${t.key}</kbd></button>`
     )}
       </div>
-      ${He() ? _`<div class="hint">${c("To paste, pick a card or an area – on another dashboard too.")}</div>` : S}
+      ${He() ? g`<div class="hint">${c("To paste, pick a card or an area – on another dashboard too.")}</div>` : S}
       <button class="link" @click=${() => this._endMarks()}>${c("Clear selection")}</button>`;
   }
   _startRename(e) {
@@ -12000,7 +11997,7 @@ const to = class to extends vt {
     const o = (a) => {
       this._rename && (this._rename = !1, a.trim() !== String(e.studio_name ?? "") && this._set(this._with(t, zt(e, a))));
     };
-    return _`<div class="rename">
+    return g`<div class="rename">
       <input
         maxlength="60"
         placeholder=${Be(Oe(e))[0]}
@@ -12091,7 +12088,7 @@ const to = class to extends vt {
   }
   /** The "⋮" button that opens the menu for `path`. */
   _menuBtn(e, t = "") {
-    return _`<button
+    return g`<button
       class="menubtn ${t}"
       title=${c("More actions")}
       @pointerdown=${(o) => o.stopPropagation()}
@@ -12110,16 +12107,16 @@ const to = class to extends vt {
     const t = this._actions(e.path).filter((s) => !s.danger);
     if (!t.length) return S;
     const o = t.length * 36 + 12, a = e.y + o > window.innerHeight - 8 ? Math.max(8, e.y - o - 40) : e.y;
-    return _`<div class="ctxmenu" style="left:${Math.max(200, e.x)}px;top:${a}px" @pointerdown=${(s) => s.stopPropagation()}>
+    return g`<div class="ctxmenu" style="left:${Math.max(200, e.x)}px;top:${a}px" @pointerdown=${(s) => s.stopPropagation()}>
       ${t.map(
-      (s) => _`<button
+      (s) => g`<button
           class=${s.danger ? "warn" : ""}
           ?disabled=${s.disabled}
           @click=${() => {
         this._menu = void 0, s.run();
       }}
         >
-          <ha-icon .icon=${s.icon}></ha-icon><span>${c(s.label)}</span>${s.key ? _`<kbd>${s.key}</kbd>` : S}
+          <ha-icon .icon=${s.icon}></ha-icon><span>${c(s.label)}</span>${s.key ? g`<kbd>${s.key}</kbd>` : S}
         </button>`
     )}
     </div>`;
@@ -12304,8 +12301,8 @@ const to = class to extends vt {
     s !== F.mode ? this._device(s) : (So(s, { w: e, h: t }), this.requestUpdate());
   }
   _sizeBar() {
-    const { w: e, h: t } = en(F.mode), o = Bt()[F.mode]?.name, a = (p) => p.w === e && p.h === t, s = Lt.findIndex((p) => a(p) && p.name === o), n = Fo(), r = o === it && n.w === e && n.h === t, l = r ? -2 : s >= 0 ? s : Lt.findIndex(a), d = (p, m, h) => _`<input type="number" title=${c(h)} .value=${String(p)} min="240" max="3840" @change=${(u) => m(Number(u.target.value))} />`;
-    return _`<span class="size">
+    const { w: e, h: t } = en(F.mode), o = Bt()[F.mode]?.name, a = (p) => p.w === e && p.h === t, s = Lt.findIndex((p) => a(p) && p.name === o), n = Fo(), r = o === it && n.w === e && n.h === t, l = r ? -2 : s >= 0 ? s : Lt.findIndex(a), d = (p, m, h) => g`<input type="number" title=${c(h)} .value=${String(p)} min="240" max="3840" @change=${(u) => m(Number(u.target.value))} />`;
+    return g`<span class="size">
       <select
         title=${c("Device")}
         @change=${(p) => {
@@ -12314,7 +12311,7 @@ const to = class to extends vt {
     }}
       >
         <option value="-2" ?selected=${r}>${c(it)} (${n.w} × ${n.h})</option>
-        ${Lt.map((p, m) => _`<option value=${m} ?selected=${m === l}>${c(p.name)}</option>`)}
+        ${Lt.map((p, m) => g`<option value=${m} ?selected=${m === l}>${c(p.name)}</option>`)}
         <option value="-1" ?selected=${l === -1} disabled>${c("Custom size")}</option>
       </select>
       ${d(e, (p) => this._setSize(p, t), "Width (px)")}<span class="x">×</span>${d(t, (p) => this._setSize(e, p), "Height (px)")}
@@ -12325,7 +12322,7 @@ const to = class to extends vt {
         @change=${(p) => this._setZoom(p.target.value)}
       >
         <option value="fit" ?selected=${this._zoomPick === void 0}>${c("Fit")} (${Math.round(this._pvZoom * 100)} %)</option>
-        ${Qa.map((p) => _`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
+        ${Qa.map((p) => g`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
       </select>
     </span>`;
   }
@@ -12344,15 +12341,15 @@ const to = class to extends vt {
    */
   _pageNodes(e, t, o, a) {
     const s = $e(e);
-    return _`${Array.isArray(e.cards) && e.cards.length ? a(e.cards, [...t, "cards"], o) : S}
+    return g`${Array.isArray(e.cards) && e.cards.length ? a(e.cards, [...t, "cards"], o) : S}
     ${e.pages.map((n, r) => {
       const l = [...t, "pages", r], d = JSON.stringify(l), p = n.cards ?? [], m = r === s;
-      return _`<div class="branch page">
+      return g`<div class="branch page">
         <div class="node group ${m ? "shown" : ""}" style="--depth:${o}" title=${c("Show it in the preview")} @click=${() => this._showPage(t, r)}>
           ${this._twisty(d)}
           <ha-icon .icon=${String(n.icon ?? "mdi:book-open-page-variant-outline")}></ha-icon>
           <span class="label"><b>${String(n.name ?? `${c("Page")} ${r + 1}`)}</b><small>${c("Page")} · ${p.length} ${c(p.length === 1 ? "card" : "cards")}</small></span>
-          ${m ? _`<span class="badge">${c("Shown")}</span>` : S}
+          ${m ? g`<span class="badge">${c("Shown")}</span>` : S}
         </div>
         ${this._isOpen(d) ? a(p, [...l, "cards"], o + 1) : S}
       </div>`;
@@ -12396,10 +12393,10 @@ const to = class to extends vt {
   }
   /** The chevron of a branch that can roll up; an empty slot keeps rows aligned. */
   _twisty(e) {
-    if (!e) return _`<span class="tw"></span>`;
+    if (!e) return g`<span class="tw"></span>`;
     this._foldKeys.add(e);
     const t = this._isOpen(e);
-    return _`<button
+    return g`<button
       class="tw"
       title=${c(t ? "Collapse" : "Expand")}
       @pointerdown=${(o) => o.stopPropagation()}
@@ -12412,7 +12409,7 @@ const to = class to extends vt {
   }
   _row(e, t, o, a, s, n) {
     const r = W(a, this._sel), l = typeof a[a.length - 1] == "number", d = l ? a.slice(0, -1) : void 0, p = l ? a[a.length - 1] : 0, m = d ? O(this._config, d)?.length ?? 0 : 0, h = d && this._drop && W(this._drop.list, d) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "", u = l && !!n?.draggable, b = u && !!this._marks?.some((y) => W(y, a));
-    return _`<div
+    return g`<div
       class="node ${r || b ? "on" : ""} ${h} ${this._tdrag && this._inDrag(this._tdrag.path, a) ? "dragging" : ""}"
       style="--depth:${s}"
       data-path=${JSON.stringify(a)}
@@ -12426,11 +12423,11 @@ const to = class to extends vt {
     >
       ${this._twisty(n?.fold)}
       <ha-icon .icon=${u && this._marking ? b ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline" : o}></ha-icon>
-      <span class="label"><b>${e}</b>${t ? _`<small>${t}</small>` : S}</span>
-      ${(n?.badges ?? []).map((y) => _`<span class="badge">${y}</span>`)}
-      ${u && !this._marking && !(b && this._marks.length > 1) ? _`<span class="rowtools">
+      <span class="label"><b>${e}</b>${t ? g`<small>${t}</small>` : S}</span>
+      ${(n?.badges ?? []).map((y) => g`<span class="badge">${y}</span>`)}
+      ${u && !this._marking && !(b && this._marks.length > 1) ? g`<span class="rowtools">
             ${this._actions(a).filter((y) => y.icon === "mdi:arrow-up" || y.icon === "mdi:arrow-down" || y.danger).map(
-      (y) => _`<button
+      (y) => g`<button
                   class="menubtn ${y.danger ? "warn" : ""}"
                   title=${c(y.label)}
                   ?disabled=${y.disabled}
@@ -12522,15 +12519,15 @@ const to = class to extends vt {
         return [
           ...d.map((u) => {
             const b = l.find((A) => A.id === u), y = t.filter((A, z) => n[z]?.group === r && n[z].id === u), w = `${JSON.stringify(o)}#${r}:${u}`, v = u === p, x = v && m ? [...new Set(y.map((A) => m.get(A) ?? 0))].sort((A, z) => A - z) : [];
-            return _`<div class="branch room">
+            return g`<div class="branch room">
               <div class="node group ${v ? "shown" : ""}" data-room=${`${r}:${u}`} style="--depth:${a}" @click=${() => Ct(r, u)} title=${c("Show it in the preview")}>
                 ${this._twisty(w)}
                 <ha-icon .icon=${b?.icon ?? "mdi:door"}></ha-icon>
                 <span class="label"><b>${b?.name ?? u}</b><small>${y.length} ${c(y.length === 1 ? "card" : "cards")}</small></span>
-                ${v ? _`<span class="badge">${c("Shown")}</span>` : S}
+                ${v ? g`<span class="badge">${c("Shown")}</span>` : S}
               </div>
               ${this._isOpen(w) ? x.length > 1 ? x.map(
-              (A) => _`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && io(so(this._dash), A)}>
+              (A) => g`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && io(so(this._dash), A)}>
                           <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
                           <span class="label"><b>${c("Page")} ${A + 1}</b></span>
                         </div>
@@ -12544,14 +12541,14 @@ const to = class to extends vt {
       return t.map((l, d) => {
         if (s && !s(l)) return S;
         const p = [...o, d], m = Y(l), h = me(l), u = this._drop?.into && h && W(this._drop.list, [...p, ...h.at]) ? "into" : "", b = this._sbTree(l, p, a + 1), y = h || b !== S ? JSON.stringify(p) : void 0, w = !y || this._isOpen(y);
-        return _`<div class="branch ${u}">
+        return g`<div class="branch ${u}">
           ${this._row(...Be(l, m), m.icon, p, a, { badges: m.badges, draggable: !0, fold: y })}
           ${h && w ? ye(l) ? this._pageNodes(l, p, a + 1, e) : e(h.list, [...p, ...h.at], a + 1) : S}
           ${w ? b : S}
         </div>`;
       });
     };
-    return _`<div class="tree">
+    return g`<div class="tree">
       <div class="tree-tools">
         <button
           class=${this._marking ? "on" : ""}
@@ -12567,7 +12564,7 @@ const to = class to extends vt {
       ${this._areas().map((t) => {
       if (t.name === "overlay") return S;
       const o = c(Te[t.name.replace(/^areas\./, "")]?.[0] ?? t.name.replace(/^areas\./, "")), a = O(this._config, t.path) ?? [];
-      return _`<div class="area">
+      return g`<div class="area">
           ${this._row(o, `${a.length} ${c(a.length === 1 ? "card" : "cards")}`, "mdi:view-grid-outline", t.path, 0, {
         badges: t.own ? [c(ze[F.mode])] : [],
         fold: JSON.stringify(t.path)
@@ -13107,7 +13104,7 @@ const to = class to extends vt {
   /** The dock's "+" opened: a new page by name, or a button for a pop-up the dock has no button for yet. */
   _dockChoices(e) {
     const t = O(this._config, e), o = new Set((t?.items ?? []).map((s) => String(s.link ?? s.tap_action?.navigation_path ?? ""))), a = t?.group ? [] : this._allPops().filter((s) => !o.has(s.hash));
-    return _`<div class="hint">${c(t?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : "A new glass pop-up and its button in the dock.")}</div>
+    return g`<div class="hint">${c(t?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : "A new glass pop-up and its button in the dock.")}</div>
       <div class="newpop">
         <input
           placeholder=${c("Name, e.g. Kitchen")}
@@ -13117,10 +13114,10 @@ const to = class to extends vt {
         />
         <button class="done" ?disabled=${!(this._newPop ?? "").trim()} @click=${() => this._dockAdd(e)}>${c("Create")}</button>
       </div>
-      ${a.length ? _`<div class="add-sub">${c("Or a button for a pop-up there is")}</div>
+      ${a.length ? g`<div class="add-sub">${c("Or a button for a pop-up there is")}</div>
             <div class="add-list">
               ${a.map(
-      (s) => _`<button class="add-item" @click=${() => this._dockAdd(e, s)}>
+      (s) => g`<button class="add-item" @click=${() => this._dockAdd(e, s)}>
                   <ha-icon .icon=${s.icon ?? "mdi:window-maximize"}></ha-icon><span>${s.name ?? s.hash}</span><code>${s.hash}</code>
                 </button>`
     )}
@@ -13132,11 +13129,11 @@ const to = class to extends vt {
       const d = [...a[s] ?? []], p = o === s ? e.i : d.length, m = Va(d), h = m && (At(Mt(m), m.default) ?? m.tabs[0]?.id);
       d.splice(p, 0, m && h && !l.visibility && l.type !== "custom:glass-tabs" ? Ya(l, m, String(h)) : l), this._sbSet(t, s, d, [...t, s, p]);
     };
-    if (he.includes(o)) return _`${this._choices((l) => n(l))}`;
+    if (he.includes(o)) return g`${this._choices((l) => n(l))}`;
     const r = [...ae].sort((l, d) => l.name === o ? -1 : d.name === o ? 1 : 0);
-    return _`<div class="sbpicks">
+    return g`<div class="sbpicks">
       ${r.map(
-      (l) => _`<button
+      (l) => g`<button
           class="sbpick"
           @click=${() => {
         this._addAt = void 0, this._plus = void 0, this._sbAddAt([...t, l.name], l.name === o ? e.i : (a[l.name] ?? []).length);
@@ -13168,7 +13165,7 @@ const to = class to extends vt {
         // an empty sidebar: the one way in (with rows, a "+" at their edges adds)
         render: () => {
           const x = this._sideOpen && (O(this._config, this._sideOpen) ?? {}), A = !!x && !this._sbRows(x).length && !this._sbHasTop(x) && !this._sbOwnTop(this._sideOpen);
-          return _`${v}${A ? _`<button
+          return g`${v}${A ? g`<button
                 class="side-add"
                 style="width:100%;padding:12px;border-radius:18px;border:1.5px dashed color-mix(in srgb,currentColor 30%,transparent);background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer"
               >
@@ -13210,7 +13207,7 @@ const to = class to extends vt {
     const r = this._sbRows(s), l = String(s.type).endsWith("glass-appliance"), d = this._sbHasTop(s) || n;
     if (W(a, t) && !r.length && !d && !(l && this._sbTemplate(s))) return S;
     const p = `sb:${JSON.stringify(a)}`, h = !!this._sbCardOf(this._sel) && ce(this._sel, a) || !!this._collapsed?.has(p), u = r.filter((y) => this._sbMissing(y.list, y.row)).length, b = [...a, "__sidebar"];
-    return _`<div class="branch sb">
+    return g`<div class="branch sb">
       <div class="node ${W(this._sel, b) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(b)} @click=${() => this._sel = b}>
         <button
           class="tw"
@@ -13223,17 +13220,17 @@ const to = class to extends vt {
         </button>
         <ha-icon .icon=${"mdi:dock-right"}></ha-icon>
         <span class="label"><b>${c("Sidebar")}</b><small>${d && !r.length ? this._sbLabel([...a, "__panel"]) : `${r.length} ${c(r.length === 1 ? "row" : "rows")}`}</small></span>
-        ${u ? _`<span class="badge warn">${u} ${c("not found")}</span>` : S}
+        ${u ? g`<span class="badge warn">${u} ${c("not found")}</span>` : S}
       </div>
       ${h ? this._sbTreeSeq(a, r, d).map((y) => {
       if (y === "top")
-        return _`<div class="node sbrow ${W(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
+        return g`<div class="node sbrow ${W(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
                 <span class="tw"></span>
                 <ha-icon .icon=${s.panel ? Y(s.panel).icon : "mdi:dock-right"}></ha-icon>
                 <span class="label"><b>${this._sbLabel([...a, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               </div>`;
       const { list: w, i: v, row: x } = y, A = [...a, w, v], z = this._sbMissing(w, x), M = [...ae, ue].find((P) => P.name === w), T = this._sbDrag && W(this._sbDrag.card, a) && this._sbDrag.list === w;
-      return _`<div
+      return g`<div
               class="node sbrow ${W(this._sel, A) ? "on" : ""}"
               style="--depth:${o + 1}"
               data-sbpath=${JSON.stringify(A)}
@@ -13255,7 +13252,7 @@ const to = class to extends vt {
               <span class="tw"></span>
               <ha-icon .icon=${this._sbIcon(w, x)}></ha-icon>
               <span class="label"><b>${this._sbLabel(A)}</b><small>${c(M?.title ?? (he.includes(w) ? "Card" : w))}</small></span>
-              ${z ? _`<span class="badge warn">${c("Not found")}</span>` : S}
+              ${z ? g`<span class="badge warn">${c("Not found")}</span>` : S}
               <span class="rowtools">
                 <button class="menubtn" title=${c("Up")} ?disabled=${v === 0} @click=${(P) => (P.stopPropagation(), this._sbMove(a, w, v, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
                 <button class="menubtn" title=${c("Down")} ?disabled=${v === (s[w] ?? []).length - 1} @click=${(P) => (P.stopPropagation(), this._sbMove(a, w, v, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
@@ -13267,9 +13264,9 @@ const to = class to extends vt {
   }
   /** What can be added to a sidebar: a group of rows of each kind, or a card. */
   _sbPicks(e, t) {
-    return _`<div class="sbpicks">
+    return g`<div class="sbpicks">
       ${ae.map(
-      (o) => _`<button
+      (o) => g`<button
           class="sbpick"
           @click=${() => {
         const a = [...t[o.name] ?? [], o.create()];
@@ -13295,7 +13292,7 @@ const to = class to extends vt {
     }, p = (L) => L.map(([C, D]) => ({ value: C, label: c(D) })), m = (L, C, D = {}) => {
       const N = { ...D };
       for (const B of L) r[n + B] !== void 0 && (N[B] = r[n + B]);
-      return _`<ha-form
+      return g`<ha-form
         .hass=${this._cardHass}
         .data=${N}
         .schema=${Dt(C)}
@@ -13308,7 +13305,7 @@ const to = class to extends vt {
         Object.keys(U).length && this._sbSetKeys(e, U);
       }}
       ></ha-form>`;
-    }, h = (L, C, D, N, B = !1) => _`<ha-expansion-panel outlined class="sbsec" .header=${c(L)} .secondary=${D} ?expanded=${B}>
+    }, h = (L, C, D, N, B = !1) => g`<ha-expansion-panel outlined class="sbsec" .header=${c(L)} .secondary=${D} ?expanded=${B}>
         <ha-icon slot="leading-icon" .icon=${C}></ha-icon>
         <div class="sbsec-body">${N}</div>
       </ha-expansion-panel>`, u = [
@@ -13329,7 +13326,7 @@ const to = class to extends vt {
         const te = wt(r, H, Z);
         this._sbSetKeys(e, { [n + L]: te[n + L], [n + C]: te[n + C] });
       };
-      return _`<ha-expansion-panel outlined class="sblevel" .header=${c(D)} .secondary=${U}>
+      return g`<ha-expansion-panel outlined class="sblevel" .header=${c(D)} .secondary=${U}>
         ${Eo(c(D), H, r, X)}
         <div class="hint">${c(N)}</div>
         <ha-form
@@ -13356,21 +13353,21 @@ const to = class to extends vt {
         });
       }}
         ></ha-form>
-        ${q?.color ? _`<button class="link" @click=${() => this._sbSetKeys(e, { [n + C]: void 0 })}>${c("Remove color")}</button>` : S}
+        ${q?.color ? g`<button class="link" @click=${() => this._sbSetKeys(e, { [n + C]: void 0 })}>${c("Remove color")}</button>` : S}
       </ha-expansion-panel>`;
-    }, v = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], x = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], A = r[n + "gap"], z = r[n + "side"] === "left" ? "left" : "right", M = _`${o}
-      ${a.length ? _`<div class="sbparts">
+    }, v = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], x = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], A = r[n + "gap"], z = r[n + "side"] === "left" ? "left" : "right", M = g`${o}
+      ${a.length ? g`<div class="sbparts">
             ${a.map(
-      (L, C) => _`<div class="sbpart ${W(t, L.path) ? "on" : ""}" @click=${() => this._sel = L.path}>
+      (L, C) => g`<div class="sbpart ${W(t, L.path) ? "on" : ""}" @click=${() => this._sel = L.path}>
                 <ha-icon .icon=${L.icon}></ha-icon>
                 <span class="label"><b>${L.label}</b><small>${L.sub}</small></span>
                 <button class="menubtn" title=${c("Up")} ?disabled=${C === 0 || L.part === "footer"} @click=${(D) => (D.stopPropagation(), this._sbMovePart(e, L.part, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
                 <button class="menubtn" title=${c("Down")} ?disabled=${C >= s - 1 || L.part === "footer"} @click=${(D) => (D.stopPropagation(), this._sbMovePart(e, L.part, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
-                ${l(L) ? _`<button class="menubtn warn" title=${c("Remove")} @click=${(D) => (D.stopPropagation(), d(L))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : _`<span class="menubtn-sp"></span>`}
+                ${l(L) ? g`<button class="menubtn warn" title=${c("Remove")} @click=${(D) => (D.stopPropagation(), d(L))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : g`<span class="menubtn-sp"></span>`}
               </div>`
     )}
-          </div>` : _`<div class="hint">${c("Nothing in it yet.")}</div>`}
-      ${this._sbOwnable(e) && !this._sbOwnTop(e) ? _`<button class="link" @click=${() => this._sbSetOwn(e, !0)}>
+          </div>` : g`<div class="hint">${c("Nothing in it yet.")}</div>`}
+      ${this._sbOwnable(e) && !this._sbOwnTop(e) ? g`<button class="link" @click=${() => this._sbSetOwn(e, !0)}>
             <ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${c("Show what the card shows by itself")}
           </button>` : S}
       <div class="pane-title sub">${c("+ Add to the sidebar")}</div>
@@ -13378,7 +13375,7 @@ const to = class to extends vt {
       [
         "Settings",
         "mdi:tune-variant",
-        () => _`${h("Content", "mdi:format-list-bulleted", `${a.length} ${c(a.length === 1 ? "part" : "parts")}`, M, !0)}
+        () => g`${h("Content", "mdi:format-list-bulleted", `${a.length} ${c(a.length === 1 ? "part" : "parts")}`, M, !0)}
           ${h(
           "Window",
           "mdi:dock-window",
@@ -13404,7 +13401,7 @@ const to = class to extends vt {
           "Layout",
           "mdi:view-agenda-outline",
           `${c("One column")} · ${A ?? 14} px`,
-          _`<div class="hint">${c("A column: one part under another.")}</div>
+          g`<div class="hint">${c("A column: one part under another.")}</div>
               ${m(["gap"], [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }])}`
         )}
           ${h(
@@ -13428,11 +13425,11 @@ const to = class to extends vt {
           ], { scrim: "dim", close_outside: !0, push: !1, phone: "full" })
         )}`
       ],
-      ["Appearance", "mdi:palette-outline", () => _`${b.map(w)}`],
+      ["Appearance", "mdi:palette-outline", () => g`${b.map(w)}`],
       [
         "Advanced",
         "mdi:code-braces",
-        () => _`<div class="hint">${c("How its parts sit in the column: the space around them, their width and where they gather.")}</div>
+        () => g`<div class="hint">${c("How its parts sit in the column: the space around them, their width and where they gather.")}</div>
           ${m(["padding", "align", "justify", "inset", "radius"], [
           { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
           { type: "grid", name: "", schema: [
@@ -13443,9 +13440,9 @@ const to = class to extends vt {
         ])}`
       ]
     ], P = Math.min(this._sbTab ?? 0, T.length - 1);
-    return _`<div class="sbtabs" role="tablist">
+    return g`<div class="sbtabs" role="tablist">
         ${T.map(
-      ([L, C], D) => _`<button role="tab" class="sbtab ${D === P ? "on" : ""}" aria-selected=${D === P ? "true" : "false"} @click=${() => this._sbTab = D}>
+      ([L, C], D) => g`<button role="tab" class="sbtab ${D === P ? "on" : ""}" aria-selected=${D === P ? "true" : "false"} @click=${() => this._sbTab = D}>
             <ha-icon .icon=${C}></ha-icon><span>${c(L)}</span>
           </button>`
     )}
@@ -13469,10 +13466,10 @@ const to = class to extends vt {
   }
   /** The settings of the sidebar (what it is, adding a row, the template) or of one of its rows. */
   _sbInspector(e) {
-    const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, a = String(o.kind ?? ""), s = _`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
+    const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, a = String(o.kind ?? ""), s = g`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
       const z = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, M = Zl[a], T = o[this._sbPre(t) + "side"] === "left";
-      return _`<div class="pane-title"><ha-icon .icon=${T ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
+      return g`<div class="pane-title"><ha-icon .icon=${T ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
         ${s}
         <div class="hint">
           ${M && o.sidebar === "lists" ? c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(M)) : c("A panel the card opens at the side. Click a part in the preview to change it.")}
@@ -13480,32 +13477,32 @@ const to = class to extends vt {
         ${this._sbPartsView(
         t,
         e,
-        _`${this._sbTemplate(o) ? _`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...Oo(this._cardHass, o), sidebar: "lists" }))}>
+        g`${this._sbTemplate(o) ? g`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...Oo(this._cardHass, o), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Lay it out from the template")}
               </button>` : S}
-          ${z && Co[a] ? _`<button class="link" @click=${() => this._set(this._with(t, ci(this._cardHass, o)))}>
+          ${z && Co[a] ? g`<button class="link" @click=${() => this._set(this._with(t, ci(this._cardHass, o)))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Fill in again from the device")}
               </button>` : S}`
       )}`;
     }
     if (e[e.length - 1] === "__panel")
-      return _`<div class="pane-title">
+      return g`<div class="pane-title">
           <ha-icon .icon=${o.panel ? Y(o.panel).icon : "mdi:dock-right"}></ha-icon><span>${this._sbLabel(e)}</span>
           <span class="grow"></span>
-          ${o.panel ? _`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, "__panel")}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : this._sbOwnTop(t) ? _`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbSetOwn(t, !1)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : S}
+          ${o.panel ? g`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, "__panel")}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : this._sbOwnTop(t) ? g`<button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbSetOwn(t, !1)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>` : S}
         </div>
         <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")}</button>
         <div class="hint">
           ${o.panel ? c("Shows a card of your own – its settings below.") : this._sbOwnTop(t) ? c("What the card shows by itself, as on the dashboard. Rows and cards you add come under it.") : c("What the appliance shows by itself, from its entities. Rows you add come under it.")}
         </div>
-        ${!o.panel && this._sbTemplate(o) ? _`<div class="hint">${c("Laid out from the template instead, every row is yours to change, move or delete.")}</div>
+        ${!o.panel && this._sbTemplate(o) ? g`<div class="hint">${c("Laid out from the template instead, every row is yours to change, move or delete.")}</div>
               <button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...Oo(this._cardHass, o), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Lay it out from the template")}
               </button>` : S}
         ${o.panel ? this._ownSidebarEditor([...t, "panel"]) : this._sbOwnTop(t) ? this._ownSidebarEditor(t.slice(0, -1)) : this._sbHasTop(o) ? this._ownSidebarEditor(t) : S}`;
     if (typeof e[e.length - 1] != "number") {
       const A = String(e[e.length - 1]), z = vo(A, o), M = (P) => [...ae, ue].find((L) => L.name === P), T = M(A);
-      return _`<div class="pane-title">
+      return g`<div class="pane-title">
           <ha-icon .icon=${T?.icon ?? "mdi:view-agenda-outline"}></ha-icon><span>${z.map((P) => c(M(P)?.title ?? P)).join(" · ")}</span>
           <span class="grow"></span>
           <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemoveGroup(t, A)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
@@ -13513,13 +13510,13 @@ const to = class to extends vt {
         <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")}</button>
         ${z.map((P) => {
         const L = M(P), C = this._sbRows(o).filter((D) => D.list === P);
-        return _`${z.length > 1 ? _`<div class="pane-title sub">${c(L?.title ?? P)}</div>` : S}
-            ${L?.hint ? _`<div class="hint">${c(L.hint)}</div>` : S}
+        return g`${z.length > 1 ? g`<div class="pane-title sub">${c(L?.title ?? P)}</div>` : S}
+            ${L?.hint ? g`<div class="hint">${c(L.hint)}</div>` : S}
             <div class="sbgroup">
               ${C.map(
-          (D) => _`<button class="sbgrow" @click=${() => this._sel = [...t, P, D.i]}>
+          (D) => g`<button class="sbgrow" @click=${() => this._sel = [...t, P, D.i]}>
                   <ha-icon .icon=${D.row.icon ?? L?.icon ?? "mdi:circle-small"}></ha-icon><span>${this._sbLabel([...t, P, D.i])}</span>
-                  ${!D.row.entity && !D.row.action && !D.row.home_connect && !D.row.close && !D.row.open_sidebar ? _`<span class="badge warn">${c("Not found")}</span>` : S}
+                  ${!D.row.entity && !D.row.action && !D.row.home_connect && !D.row.close && !D.row.open_sidebar ? g`<span class="badge warn">${c("Not found")}</span>` : S}
                 </button>`
         )}
             </div>
@@ -13527,12 +13524,12 @@ const to = class to extends vt {
       })}`;
     }
     const n = String(e[e.length - 2]), r = e[e.length - 1], l = o[n] ?? [], d = l[r];
-    if (d === void 0) return _`${s}`;
+    if (d === void 0) return g`${s}`;
     const p = typeof d == "string" ? { entity: d } : d, m = [...ae, ue].find((A) => A.name === n), h = m ? m.item(p) : [], u = h.find((A) => A.name === "entity")?.selector?.entity?.domain ?? void 0, b = !p.entity && !p.action && !p.home_connect && !p.close && !p.open_sidebar, y = this._cardHass, w = new Set(this._sbRows(o).map((A) => A.row.entity).filter(Boolean)), v = n === "programs" ? [] : un(y, o.entity).filter((A) => (!u || u.includes(A.split(".")[0])) && A !== p.entity && !w.has(A)).slice(0, 12), x = (A) => {
       const z = [...l];
       z[r] = A, this._sbSet(t, n, z);
     };
-    return _`<div class="pane-title">
+    return g`<div class="pane-title">
         <ha-icon .icon=${p.icon ?? m?.icon ?? "mdi:circle-small"}></ha-icon><span>${p.name ?? c(m?.title ?? n)}</span>
         <span class="grow"></span>
         <button class="menubtn" title=${c("Up")} ?disabled=${r === 0} @click=${() => this._sbMove(t, n, r, -1)}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
@@ -13550,11 +13547,11 @@ const to = class to extends vt {
         <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemove(t, n, r)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
       </div>
       <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")} · ${c(m?.title ?? n)}</button>
-      ${b ? _`<div class="hint warn">${c("Not found on the device – pick its entity, or delete the row.")}</div>` : S}
-      ${v.length ? _`<div class="pane-title sub">${c("On this device")}</div>
+      ${b ? g`<div class="hint warn">${c("Not found on the device – pick its entity, or delete the row.")}</div>` : S}
+      ${v.length ? g`<div class="pane-title sub">${c("On this device")}</div>
             <div class="sbnear">
               ${v.map(
-      (A) => _`<button class="sbchip" title=${A} @click=${() => x({ ...p, entity: A })}>
+      (A) => g`<button class="sbchip" title=${A} @click=${() => x({ ...p, entity: A })}>
                   ${y?.states[A]?.attributes.friendly_name ?? A}
                 </button>`
     )}
@@ -13589,32 +13586,32 @@ const to = class to extends vt {
     const t = this._areas().find((u) => u.name === "overlay");
     if (!t) return S;
     const o = O(this._config, t.path) ?? [], a = o.filter((u) => !Q(u)), s = [...new Set(a.filter((u) => u.type === "custom:glass-dock").map((u) => fi(u)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], l = o.filter((u) => Q(u)), d = this._srcPops ?? [], p = this._usedLinks(), m = (u) => p.has(u) ? [] : [c("unused")], h = t.own ? [c(ze[F.mode])] : [];
-    return _`${a.length ? _`<div class="area">
+    return g`${a.length ? g`<div class="area">
             <div class="node static" style="--depth:0">
               ${this._twisty("bar")}
               <ha-icon .icon=${r}></ha-icon>
               <span class="label"><b>${c(n)}</b><small>${c("Over the whole dashboard")}</small></span>
-              ${h.map((u) => _`<span class="badge">${u}</span>`)}
+              ${h.map((u) => g`<span class="badge">${u}</span>`)}
             </div>
             ${this._isOpen("bar") ? e(o, t.path, 1, (u) => !Q(u)) : S}
           </div>` : S}
-      ${_`<div class="area">
+      ${g`<div class="area">
         ${this._row(c("Pop-ups"), `${l.length + d.reduce((u, b) => u + b.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
-        ${customElements.get("bubble-card") || !l.some((u) => $o(u)) ? S : _`<div class="tree-notice">${Bo()}</div>`}
-        ${this._isOpen("pops") ? _`${e(o, t.path, 1, (u) => !!Q(u))}
+        ${customElements.get("bubble-card") || !l.some((u) => $o(u)) ? S : g`<div class="tree-notice">${Bo()}</div>`}
+        ${this._isOpen("pops") ? g`${e(o, t.path, 1, (u) => !!Q(u))}
         ${d.map(
-      (u) => u.editable ? _`<div class="node static" style="--depth:1">
+      (u) => u.editable ? g`<div class="node static" style="--depth:1">
                   ${this._twisty()}
                   <ha-icon .icon=${"mdi:link-variant"}></ha-icon>
                   <span class="label"><b>${u.label}</b><small>${c("Pop-ups from another dashboard")} · ${c("saved there with Save")}</small></span>
                   <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
                 </div>
                 ${this._srcLists(u.src).map((b) => e(b.list, b.path, 2, (y) => !!Q(y)))}` : u.items.map(
-        (b) => _`<div class="node ${this._popOpen === b.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(b.hash)}>
+        (b) => g`<div class="node ${this._popOpen === b.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(b.hash)}>
               ${this._twisty()}
               <ha-icon .icon=${b.icon ?? "mdi:window-maximize"}></ha-icon>
               <span class="label"><b>${b.name ?? b.hash}</b><small>${b.hash} · ${c("edited in")} ${u.label}</small></span>
-              ${m(b.hash).map((y) => _`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${y}</span>`)}
+              ${m(b.hash).map((y) => g`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${y}</span>`)}
               <a class="ext" href=${`${u.url}?edit=1`} target="_blank" title=${c("Edit there")} @click=${(y) => y.stopPropagation()}
                 ><ha-icon .icon=${"mdi:open-in-new"}></ha-icon
               ></a>
@@ -13682,10 +13679,10 @@ const to = class to extends vt {
       l && d.length ? l.tabs.filter((b) => d.includes(String(b.id))).map(p).join(", ") : "",
       o ? `${s.span} × ${s.rows}` : "",
       r.length === tt.length ? c("everywhere") : r.length ? r.map((b) => c(ze[b])).join(", ") : c("hidden")
-    ].filter(Boolean).join(" · "), u = (b, y, w, v) => _`<span class="stepper"
+    ].filter(Boolean).join(" · "), u = (b, y, w, v) => g`<span class="stepper"
         >${c(b)} <button ?disabled=${y <= 1} @click=${() => v(y - 1)}>−</button><b>${y}</b><button ?disabled=${y >= w} @click=${() => v(y + 1)}>+</button></span
       >`;
-    return _`<ha-expansion-panel
+    return g`<ha-expansion-panel
       outlined
       class="place"
       .header=${c("Placement")}
@@ -13705,17 +13702,17 @@ const to = class to extends vt {
         <span>${c("Shown on")}</span>
         <span class="chips">
           ${tt.map(
-      (b) => _`<button class=${qe(t, b) ? "on" : ""} @click=${() => this._set(this._with(e, gi(t, b, !qe(t, b))))}>
+      (b) => g`<button class=${qe(t, b) ? "on" : ""} @click=${() => this._set(this._with(e, gi(t, b, !qe(t, b))))}>
               ${c(ze[b])}
             </button>`
     )}
         </span>
-        ${l ? _`<span>${c("Shown in tab")}</span>
+        ${l ? g`<span>${c("Shown in tab")}</span>
               <span class="chips">
                 <button class=${d.length ? "" : "on"} @click=${() => m(void 0)}>${c("All")}</button>
-                ${l.tabs.map((b) => _`<button class=${d.includes(String(b.id)) ? "on" : ""} @click=${() => m(String(b.id))}>${p(b)}</button>`)}
+                ${l.tabs.map((b) => g`<button class=${d.includes(String(b.id)) ? "on" : ""} @click=${() => m(String(b.id))}>${p(b)}</button>`)}
               </span>` : S}
-        ${o ? _`<span>${c("Size in the grid")}</span>
+        ${o ? g`<span>${c("Size in the grid")}</span>
               <span class="steppers">${u("Width", s.span, a, (b) => n(b, s.rows))} ${u("Height", s.rows, 6, (b) => n(s.span, b))}</span>` : S}
       </div>
     </ha-expansion-panel>`;
@@ -13723,7 +13720,7 @@ const to = class to extends vt {
   _wireBox(e, t, o) {
     const a = F.mode;
     if (!qe(e, a)) return S;
-    const s = this._resizing && W(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? _`<span
+    const s = this._resizing && W(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? g`<span
             class="wresize"
             title=${c("Drag to span more columns or rows")}
             @click=${(x) => x.stopPropagation()}
@@ -13732,14 +13729,14 @@ const to = class to extends vt {
       const A = x.currentTarget.parentElement.getBoundingClientRect(), z = this._spanOf(e);
       this._rz = { path: t, x: x.clientX, y: x.clientY, w: A.width, h: A.height, span: z.span, rows: z.rows, cols: this._gridCols(t) || 3 }, window.addEventListener("pointermove", this._onResizeMove), window.addEventListener("pointerup", this._onResizeUp);
     }}
-          ></span>${s.span > 1 || s.rows > 1 ? _`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, l = Y(e), d = me(e), p = W(t, this._sel) || !!this._marks?.some((x) => W(x, t)), [m, h] = Be(e, l), u = this._wdrag && this._inDrag(this._wdrag.path, t), b = (x) => `wbox ${x} ${p ? "on" : ""} ${u ? "dragging" : ""}`, y = (x) => {
+          ></span>${s.span > 1 || s.rows > 1 ? g`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, l = Y(e), d = me(e), p = W(t, this._sel) || !!this._marks?.some((x) => W(x, t)), [m, h] = Be(e, l), u = this._wdrag && this._inDrag(this._wdrag.path, t), b = (x) => `wbox ${x} ${p ? "on" : ""} ${u ? "dragging" : ""}`, y = (x) => {
       if (x.button !== 0) return;
       x.stopPropagation();
       const A = x.currentTarget, z = A.getBoundingClientRect();
       this._dragged = !1, this._wpress = { path: t, label: m, x: x.clientX, y: x.clientY, el: A, dx: x.clientX - z.left, dy: x.clientY - z.top, w: z.width, h: z.height };
     }, w = (x) => {
       x.stopPropagation(), !this._dragged && (x.shiftKey ? this._markTo(t) : this._marking || x.metaKey || x.ctrlKey ? this._mark(t) : this._sel = t);
-    }, v = _`<span class="wtools">
+    }, v = g`<span class="wtools">
       ${this._menuBtn(t, "plain")}
       <button title=${c("Remove")} @pointerdown=${(x) => x.stopPropagation()} @click=${(x) => {
       x.stopPropagation();
@@ -13749,7 +13746,7 @@ const to = class to extends vt {
     </span>`;
     if (d) {
       const x = e.layout ?? "column", A = e.columns ?? 3, z = x === "grid" ? `display:grid;grid-template-columns:repeat(${a === "mobile" && e.responsive?.mobile?.columns ? e.responsive.mobile.columns : A},minmax(0,1fr))` : `display:flex;flex-direction:${x === "row" ? "row" : "column"}`;
-      return _`<div class=${b("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${x} @pointerdown=${y} @click=${w}>
+      return g`<div class=${b("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${x} @pointerdown=${y} @click=${w}>
         <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${m}<small>${c(x === "grid" ? "Grid" : x === "row" ? "Line" : "Column")}${x === "grid" ? ` ${A}` : ""}</small>${v}</div>
         <div class="wbody" style=${z}>
           ${d.list.map((M, T) => this._wireBox(M, [...t, ...d.at, T], x))}
@@ -13758,15 +13755,15 @@ const to = class to extends vt {
         ${r}
       </div>`;
     }
-    return _`<div class=${b("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${y} @click=${w}>
+    return g`<div class=${b("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${y} @click=${w}>
       <ha-icon .icon=${l.icon}></ha-icon>
-      <span class="wname"><b>${m}</b>${h ? _`<small>${h}</small>` : S}</span>
+      <span class="wname"><b>${m}</b>${h ? g`<small>${h}</small>` : S}</span>
       ${v} ${r}
     </div>`;
   }
   /** The always visible "+" at the end of a panel or area in the schematic. */
   _wireAdd(e, t) {
-    return _`<button
+    return g`<button
       class="wadd ${t > 0 ? "filled" : ""}"
       title=${c("Add a card here")}
       @pointerdown=${(o) => o.stopPropagation()}
@@ -13784,9 +13781,9 @@ const to = class to extends vt {
     if (e) return this._sbWire(e);
     if (this._popOpen) {
       const l = this._popAt;
-      if (!l) return _`<div class="hint">${c("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")}</div>`;
+      if (!l) return g`<div class="hint">${c("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")}</div>`;
       const d = this._popList(l), p = O(this._config, d) ?? [], m = Q(O(this._config, l) ?? {});
-      return _`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
+      return g`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
         <section class="warea" data-path=${JSON.stringify(d)} data-layout="column">
           <div class="wlabel">${c("Pop-up")}: ${m?.name ?? this._popOpen}</div>
           ${p.map((h, u) => this._wireBox(h, [...d, u], "column"))}
@@ -13798,13 +13795,13 @@ const to = class to extends vt {
       const d = a.get(l);
       if (!d) return S;
       const p = O(this._config, d.path) ?? [], m = c(Te[l]?.[0] ?? (l === "overlay" ? "Bottom bar and pop-ups" : l));
-      return _`<section class="warea" style="grid-area:${l}" data-path=${JSON.stringify(d.path)} data-layout="column">
+      return g`<section class="warea" style="grid-area:${l}" data-path=${JSON.stringify(d.path)} data-layout="column">
         <div class="wlabel">${m}</div>
         ${p.map((h, u) => this._wireBox(h, [...d.path, u], "column"))}
         ${this._wireAdd(d.path, p.length)}
       </section>`;
     };
-    return _`<div
+    return g`<div
         class="wire"
         style="grid-template-columns:${o};grid-template-areas:${t.map((l) => `"${l.join(" ")}"`).join(" ")}"
         @pointermove=${this._onWireMove}
@@ -13812,7 +13809,7 @@ const to = class to extends vt {
       >
         ${s.map(r)}
       </div>
-      ${n ? _`<div class="wire wire-overlay" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>${r("overlay")}</div>` : S}`;
+      ${n ? g`<div class="wire wire-overlay" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>${r("overlay")}</div>` : S}`;
   }
   /**
    * Schematic of a card's sidebar: its groups (a panel of rows) and rows as boxes – picked, moved, removed
@@ -13821,7 +13818,7 @@ const to = class to extends vt {
   _sbWire(e) {
     const t = O(this._config, e) ?? {}, o = O(this._config, this._sbOwner(e)) ?? {}, a = this._sbRows(t), s = (d, p, m) => {
       const h = [...e, d, p], u = [...ae, ue].find((w) => w.name === d), b = this._sbLabel(h), y = this._sbMissing(d, m);
-      return _`<div
+      return g`<div
         class="wbox wcard ${W(h, this._sel) ? "on" : ""} ${this._wdrag && W(this._wdrag.path, h) ? "dragging" : ""}"
         data-path=${JSON.stringify(h)}
         @pointerdown=${(w) => this._wirePress(w, h, b)}
@@ -13829,7 +13826,7 @@ const to = class to extends vt {
       >
         <ha-icon .icon=${this._sbIcon(d, m)}></ha-icon>
         <span class="wname"><b>${b}</b><small>${c(u?.title ?? (he.includes(d) ? "Card" : d))}</small></span>
-        ${y ? _`<span class="badge warn">${c("Not found")}</span>` : S}
+        ${y ? g`<span class="badge warn">${c("Not found")}</span>` : S}
         ${this._wireTools(h, b)}
       </div>`;
     }, n = [];
@@ -13838,10 +13835,10 @@ const to = class to extends vt {
     const r = this._sbOrder(e);
     n.sort((d, p) => r.indexOf(wo(d.lists[0])) - r.indexOf(wo(p.lists[0])));
     const l = String(t[`${this._sbPre(e)}title`] ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? "");
-    return _`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
+    return g`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
       <section class="warea" data-path=${JSON.stringify([...e, "__sidebar"])} data-layout="column">
         <div class="wlabel">${c("Sidebar")}${l ? `: ${l}` : ""}</div>
-        ${this._sbHasTop(t) || this._sbOwnTop(e) ? _`<div
+        ${this._sbHasTop(t) || this._sbOwnTop(e) ? g`<div
               class="wbox wcard ${W([...e, "__panel"], this._sel) ? "on" : ""}"
               data-path=${JSON.stringify([...e, "__panel"])}
               @click=${(d) => (d.stopPropagation(), this._sel = [...e, "__panel"])}
@@ -13854,7 +13851,7 @@ const to = class to extends vt {
       const m = a.filter((y) => p.includes(y.list));
       if (!d) return m.map((y) => s(y.list, y.i, y.row));
       const h = [...e, d], u = Ve.includes(d), b = this._sbLabel(h);
-      return _`<div
+      return g`<div
             class="wbox wpanel ${W(h, this._sel) ? "on" : ""}"
             data-path=${JSON.stringify(h)}
             data-layout=${u ? "grid" : "column"}
@@ -13879,7 +13876,7 @@ const to = class to extends vt {
   }
   /** A schematic box's "⋮" and trash. */
   _wireTools(e, t) {
-    return _`<span class="wtools">
+    return g`<span class="wtools">
       ${this._menuBtn(e, "plain")}
       <button
         title=${c("Remove")}
@@ -14065,7 +14062,7 @@ const to = class to extends vt {
       const n = Y(s.card);
       return t(n.title, n.sub, s.card.type, s.where);
     }) : [];
-    return _`<select
+    return g`<select
         class="search"
         @change=${(s) => {
       const n = s.target.value;
@@ -14073,13 +14070,13 @@ const to = class to extends vt {
     }}
       >
         <option value="-" ?selected=${this._impDash === void 0}>${c("Choose a dashboard…")}</option>
-        ${(this._dashList ?? []).map((s) => _`<option value=${s.url ?? ""} ?selected=${this._impDash === (s.url ?? "")}>${s.title}</option>`)}
+        ${(this._dashList ?? []).map((s) => g`<option value=${s.url ?? ""} ?selected=${this._impDash === (s.url ?? "")}>${s.title}</option>`)}
       </select>
-      ${this._impCards === "loading" ? _`<div class="hint">${c("Loading…")}</div>` : this._impCards === "error" ? _`<div class="hint">${c("The dashboard could not be loaded.")}</div>` : this._impCards && !a.length ? _`<div class="hint">${c("No cards")}</div>` : _`${o && a.length ? _`<div class="hint">${c("Click a card to add it, or tick several and add them together.")}</div>` : S}
+      ${this._impCards === "loading" ? g`<div class="hint">${c("Loading…")}</div>` : this._impCards === "error" ? g`<div class="hint">${c("The dashboard could not be loaded.")}</div>` : this._impCards && !a.length ? g`<div class="hint">${c("No cards")}</div>` : g`${o && a.length ? g`<div class="hint">${c("Click a card to add it, or tick several and add them together.")}</div>` : S}
               ${a.map(({ card: s, depth: n, where: r, i: l }) => {
       const d = Y(s), p = !!o && this._impInside(l);
-      return _`<div class="imp" style=${n ? `margin-left:${Math.min(n, 4) * 14}px` : ""}>
-                  ${o ? _`<input
+      return g`<div class="imp" style=${n ? `margin-left:${Math.min(n, 4) * 14}px` : ""}>
+                  ${o ? g`<input
                         type="checkbox"
                         aria-label=${`${c("Select")}: ${d.title}`}
                         title=${c(p ? "Comes with the card it is in" : "Select")}
@@ -14102,7 +14099,7 @@ const to = class to extends vt {
                   </button>
                 </div>`;
     })}`}
-      ${o && this._impPicked().length ? _`<div class="imp-bar">
+      ${o && this._impPicked().length ? g`<div class="imp-bar">
             <button
               class="done"
               @click=${() => {
@@ -14140,14 +14137,14 @@ const to = class to extends vt {
       } catch {
         return { type: `custom:${u}` };
       }
-    }, m = (u, b, y, w, v) => _`<button class="pick" ?disabled=${!!v} @click=${() => e(w())}>
+    }, m = (u, b, y, w, v) => g`<button class="pick" ?disabled=${!!v} @click=${() => e(w())}>
       <ha-icon .icon=${u}></ha-icon>
-      <span><b>${b}</b>${v ? _`<small class="missing">${v}</small>` : y ? _`<small>${y}</small>` : S}</span>
-    </button>`, h = (u, b, y, w) => y === 0 ? S : _`<details class="pick-fold" ?open=${!!o && y > 0}>
-            <summary class="pick-group">${b}${y > 0 ? _`<span class="count">${y}</span>` : S}</summary>
+      <span><b>${b}</b>${v ? g`<small class="missing">${v}</small>` : y ? g`<small>${y}</small>` : S}</span>
+    </button>`, h = (u, b, y, w) => y === 0 ? S : g`<details class="pick-fold" ?open=${!!o && y > 0}>
+            <summary class="pick-group">${b}${y > 0 ? g`<span class="count">${y}</span>` : S}</summary>
             <div class="picker">${w}</div>
           </details>`;
-    return _`<div class="picker">
+    return g`<div class="picker">
       <input
         class="search"
         type="search"
@@ -14191,8 +14188,8 @@ const to = class to extends vt {
         if (!h || typeof h != "object" || Array.isArray(h) || o.length && !h.type && n?.type) return void (this._yamlErr = !0);
         this._yamlShown = JSON.stringify(h), this._set(o.length ? this._with(o, h) : a ? { ...h, __sources: a } : h);
       }, 350);
-    }, p = e.card ? Y(O(this._config, e.card)) : void 0, m = (h, u, b) => _`<button class=${t === h ? "on" : ""} ?disabled=${!b} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
-    return _`<div class="pane-title">
+    }, p = e.card ? Y(O(this._config, e.card)) : void 0, m = (h, u, b) => g`<button class=${t === h ? "on" : ""} ?disabled=${!b} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${u}</button>`;
+    return g`<div class="pane-title">
         <ha-icon .icon=${"mdi:code-json"}></ha-icon><span>${c("YAML")}</span>
         <span class="grow"></span>
         <span class="seg">
@@ -14204,17 +14201,17 @@ const to = class to extends vt {
         ${c(t === "dashboard" ? "The whole dashboard." : t === "panel" ? "The panel with all its cards." : "The picked card.")}
         ${c("The preview follows as you type; YAML that doesn't parse is not applied.")}
       </div>
-      ${this._yamlErr ? _`<div class="yaml-err"><ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>${c("Not valid YAML for this – the last valid version stays.")}</div>` : S}
+      ${this._yamlErr ? g`<div class="yaml-err"><ha-icon .icon=${"mdi:alert-circle-outline"}></ha-icon>${c("Not valid YAML for this – the last valid version stays.")}</div>` : S}
       ${customElements.get("ha-yaml-editor") ? ua(
       `${l}|${this._yamlRev}`,
-      _`<ha-yaml-editor
+      g`<ha-yaml-editor
               .hass=${this._cardHass}
               .defaultValue=${n}
               @value-changed=${(h) => {
         h.stopPropagation(), h.detail?.isValid === !1 ? (clearTimeout(this._yamlTimer), this._yamlErr = !0) : (this._yamlErr = !1, d(h.detail?.value));
       }}
             ></ha-yaml-editor>`
-    ) : _`<div class="hint">${c("Home Assistant's YAML editor is not loaded yet – open a card's code editor once, then come back.")}</div>`}`;
+    ) : g`<div class="hint">${c("Home Assistant's YAML editor is not loaded yet – open a card's code editor once, then come back.")}</div>`}`;
   }
   _inspector() {
     const e = this._sel;
@@ -14224,13 +14221,13 @@ const to = class to extends vt {
         n.stopPropagation();
         const r = n.detail?.config;
         r && this._set(this._config.__sources ? { ...r, __sources: this._config.__sources } : r);
-      })), _`<div class="pane-title">${c("Dashboard")}</div>
+      })), g`<div class="pane-title">${c("Dashboard")}</div>
         ${this._dashEditor}`;
     if (this._dashEditor = void 0, this._sbCardOf(e) && !(typeof e[e.length - 1] == "number" && he.includes(String(e[e.length - 2])))) return this._sbInspector(e);
     const t = O(this._config, e);
     if (Array.isArray(t) || t === void 0) {
       const n = e[e.length - 1] === "overlay";
-      return _`${n ? _`<div class="pane-title">${c("New pop-up")}</div>
+      return g`${n ? g`<div class="pane-title">${c("New pop-up")}</div>
               <div class="hint">
                 ${c("A glass pop-up opened by a #link – from the dock, a room or a radial menu.")}
               </div>
@@ -14248,16 +14245,16 @@ const to = class to extends vt {
         ${this._paste(e)} ${this._addPicker(e)}`;
     }
     const o = t, a = Y(o), s = me(o);
-    return _`<div class="pane-title">
+    return g`<div class="pane-title">
         <ha-icon .icon=${a.icon}></ha-icon
         ><span class="pt-name"
           >${a.title}<small class="pane-kind" title=${String(o.type ?? "")}
-            >${wi(o)}${o.layout ? _` · ${c(String(o.layout).charAt(0).toUpperCase() + String(o.layout).slice(1))}` : S}<code>${String(o.type ?? "")}</code></small
+            >${wi(o)}${o.layout ? g` · ${c(String(o.layout).charAt(0).toUpperCase() + String(o.layout).slice(1))}` : S}<code>${String(o.type ?? "")}</code></small
           ></span
         >
         <span class="grow"></span>
         <button class="menubtn" title=${`${c("Rename…")} (F2)`} @click=${() => this._startRename(e)}><ha-icon .icon=${"mdi:rename-outline"}></ha-icon></button>
-        ${customElements.get("hui-card-element-editor") ? _`<button
+        ${customElements.get("hui-card-element-editor") ? g`<button
               class="menubtn ${this._yaml ? "on" : ""}"
               title=${c(this._yaml ? "Visual editor" : "Code editor (YAML)")}
               ?disabled=${!this._guiAvail && !this._yaml}
@@ -14276,20 +14273,20 @@ const to = class to extends vt {
       </div>
       ${this._rename ? this._renameBox(o, e) : S}
       ${Q(o) ? $o(o) ? Bo() : S : er(o)}
-      ${Q(o) ? _`<div class="popline">
+      ${Q(o) ? g`<div class="popline">
             <ha-icon .icon=${"mdi:link-variant"}></ha-icon><code>${Q(o).hash}</code>
             <span class="grow"></span>
             <button class="link" @click=${() => this._showPopup(Q(o).hash)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${c("Show in the preview")}</button>
           </div>` : S}
       ${this._placement(e, o)}
-      ${s ? _`<div class="sub-add">
+      ${s ? g`<div class="sub-add">
             ${this._paste([...e, ...s.at])}
-            ${this._picker && W(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : _`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
+            ${this._picker && W(this._picker, [...e, ...s.at]) ? this._addPicker([...e, ...s.at]) : g`<button class="link" @click=${() => this._picker = [...e, ...s.at]}>${c("+ Add card into this panel")}</button>`}
           </div>` : S}
-      ${customElements.get("hui-card-element-editor") ? _`${ua(
+      ${customElements.get("hui-card-element-editor") ? g`${ua(
       // a fresh editor per card: one without a visual editor leaves HA's editor in YAML for the next
       `${JSON.stringify(e)}|${o.type}`,
-      _`<hui-card-element-editor
+      g`<hui-card-element-editor
                 .hass=${this._cardHass}
                 .lovelace=${this.lovelace}
                 .value=${Oe(o)}
@@ -14308,7 +14305,7 @@ const to = class to extends vt {
   /** "Paste: …" for the card on the clipboard (shared with the small editor and other dashboards). */
   _paste(e, t) {
     const o = He();
-    return o ? _`<span class="paste-row"
+    return o ? g`<span class="paste-row"
       ><button
         class="link paste"
         title=${c(o.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
@@ -14318,7 +14315,7 @@ const to = class to extends vt {
       >
         <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${Xo(o)}
       </button>
-      ${o.cut ? S : _`<button class="menubtn" title=${c("Empty the clipboard")} @click=${() => Se()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>`}</span
+      ${o.cut ? S : g`<button class="menubtn" title=${c("Empty the clipboard")} @click=${() => Se()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>`}</span
     >` : S;
   }
   /** The clipboard's cards into `list`, made to work here (see _import); what was cut leaves the clipboard. */
@@ -14478,7 +14475,7 @@ const to = class to extends vt {
   /** Standalone: which dashboard (and which of its glass dashboards) is edited. */
   _hostBar() {
     const e = this._host, t = this._dashList ?? [];
-    return _`<span class="host">
+    return g`<span class="host">
       <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
       <select
         title=${c("Dashboard to edit")}
@@ -14488,10 +14485,10 @@ const to = class to extends vt {
       this.openDashboard(a === "" ? null : a);
     }}
       >
-        ${t.map((o) => _`<option value=${o.url ?? ""} ?selected=${e?.url === o.url}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
+        ${t.map((o) => g`<option value=${o.url ?? ""} ?selected=${e?.url === o.url}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
       </select>
-      ${e && e.hits.length > 1 ? _`<select title=${c("Glass dashboard in it")} @change=${(o) => void this.openDashboard(e.url, Number(o.target.value))}>
-            ${e.hits.map((o, a) => _`<option value=${a} ?selected=${a === e.which}>${o.label}</option>`)}
+      ${e && e.hits.length > 1 ? g`<select title=${c("Glass dashboard in it")} @change=${(o) => void this.openDashboard(e.url, Number(o.target.value))}>
+            ${e.hits.map((o, a) => g`<option value=${a} ?selected=${a === e.which}>${o.label}</option>`)}
           </select>` : S}
       ${this._galleryButton()}
     </span>`;
@@ -14499,9 +14496,9 @@ const to = class to extends vt {
   /** Over HA's card dialog: the same picker of dashboards; another one opens at its own address, in the studio. */
   _dialogBar() {
     const e = this.lovelace?.urlPath ?? this._panel()?.lovelace?.urlPath ?? null, t = (this._dashList ?? []).filter((o) => o.url === e || o.url !== null);
-    return _`<span class="host">
+    return g`<span class="host">
       <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
-      ${t.some((o) => o.url === e) ? _`<select
+      ${t.some((o) => o.url === e) ? g`<select
             title=${c("Dashboard to edit")}
             ?disabled=${this._busy}
             @change=${(o) => {
@@ -14509,14 +14506,14 @@ const to = class to extends vt {
       this._mayLeave() ? this._goTo(a.value) : a.value = e ?? "";
     }}
           >
-            ${t.map((o) => _`<option value=${o.url ?? ""} ?selected=${o.url === e}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
-          </select>` : _`<span class="title">Dashboard Studio</span>`}
+            ${t.map((o) => g`<option value=${o.url ?? ""} ?selected=${o.url === e}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
+          </select>` : g`<span class="title">Dashboard Studio</span>`}
       ${this._galleryButton()}
     </span>`;
   }
   /** New dashboard, in the bar: an administrator's, in the studio on its own and over HA's card dialog. */
   _galleryButton() {
-    return this.hass?.user?.is_admin ? _`<button class="quiet" title=${c("Pick a dashboard by its picture and add it")} ?disabled=${this._busy} @click=${() => void this._openGallery()}>
+    return this.hass?.user?.is_admin ? g`<button class="quiet" title=${c("Pick a dashboard by its picture and add it")} ?disabled=${this._busy} @click=${() => void this._openGallery()}>
       <ha-icon .icon=${"mdi:view-gallery-outline"}></ha-icon><span class="lbl">${c("New dashboard")}</span>
     </button>` : S;
   }
@@ -14526,10 +14523,10 @@ const to = class to extends vt {
   }
   /** The dashboards to add, by their pictures: the demos, and one built from the user's own rooms. */
   _galleryView() {
-    const e = !!this._galleryNight, t = (a) => this._dashList?.find((s) => s.url === a), o = (a, s, n) => _`<button class=${e === a ? "on" : ""} aria-pressed=${e === a} @click=${() => this._galleryNight = a}>
+    const e = !!this._galleryNight, t = (a) => this._dashList?.find((s) => s.url === a), o = (a, s, n) => g`<button class=${e === a ? "on" : ""} aria-pressed=${e === a} @click=${() => this._galleryNight = a}>
       <ha-icon .icon=${s}></ha-icon><span>${c(n)}</span>
     </button>`;
-    return _`<div class="gallery" role="dialog" aria-modal="true" aria-label=${c("New dashboard")}>
+    return g`<div class="gallery" role="dialog" aria-modal="true" aria-label=${c("New dashboard")}>
       <div class="gallery-in">
         <header>
           <div>
@@ -14541,14 +14538,14 @@ const to = class to extends vt {
         </header>
         <div class="gallery-grid">
           ${Object.values(J).map((a) => {
-      const s = t(a.url), n = (r) => _`<img class=${r === e ? "on" : ""} src=${_n(`glass:demo/preview-${a.kind}${r ? "-night" : ""}.webp`)} alt="" draggable="false" />`;
-      return _`<article>
+      const s = t(a.url), n = (r) => g`<img class=${r === e ? "on" : ""} src=${_n(`glass:demo/preview-${a.kind}${r ? "-night" : ""}.webp`)} alt="" draggable="false" />`;
+      return g`<article>
               <button class="shot" aria-label=${`${c(s ? "Open it" : "Add")}: ${c(a.name)}`} ?disabled=${this._busy} @click=${() => void this._addDemo(a.kind)}>${n(!1)}${n(!0)}</button>
               <div class="about">
                 <div><h3>${c(a.name)}</h3><p>${c(a.text)}</p></div>
                 <button class="done" ?disabled=${this._busy} @click=${() => void this._addDemo(a.kind)}>${c(s ? "Open it" : "Add")}</button>
               </div>
-              ${s?.hidden ? _`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(a.url)}>${c("Show in the sidebar")}</button>` : S}
+              ${s?.hidden ? g`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(a.url)}>${c("Show in the sidebar")}</button>` : S}
             </article>`;
     })}
         </div>
@@ -14677,41 +14674,41 @@ const to = class to extends vt {
   _demoBars() {
     const e = (this._demoOffer ?? []).map((d) => {
       const p = d.url === ve(d.url)?.latest, m = d.news.map((h) => c(h)).join(" · ");
-      return _`<div class="notice demo">
+      return g`<div class="notice demo">
         <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
         <span
-          >${p ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: Ne(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: Ne(d.url) })}${m ? _`<small>${c("New:")} ${m}</small>` : S}</span
+          >${p ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: Ne(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: Ne(d.url) })}${m ? g`<small>${c("New:")} ${m}</small>` : S}</span
         >
-        ${p ? _`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${c("Keep mine as my own")}</button>
-              <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace with the newest")}</button>` : _`<button class="done" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "newest")}>${c("Open the newest demo")}</button>
+        ${p ? g`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${c("Keep mine as my own")}</button>
+              <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace with the newest")}</button>` : g`<button class="done" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "newest")}>${c("Open the newest demo")}</button>
               <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace mine")}</button>`}
         <button class="quiet" @click=${() => void this._demoAct(d, "later")}>${c("Not now")}</button>
       </div>`;
-    }), t = this._editedUrl(), o = ve(t)?.latest, a = o && t === o && !this._demoOffer?.some((d) => d.url === o) ? _`<div class="notice warn">
+    }), t = this._editedUrl(), o = ve(t)?.latest, a = o && t === o && !this._demoOffer?.some((d) => d.url === o) ? g`<div class="notice warn">
             <ha-icon .icon=${"mdi:information-outline"}></ha-icon>
             <span>${c("The newest demo: the next version of the cards writes over it. Keep your changes with Keep as my own.")}</span>
             <button class="quiet" ?disabled=${this._busy || this._dirty} title=${this._dirty ? c("Save first") : ""} @click=${() => void this._demoAct({ url: o, outdated: !1, changed: !0, news: [] }, "keep")}>
               ${c("Keep as my own")}
             </button>
-            ${this.standalone ? _`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._deleteLatest()}>${c("Delete this demo")}</button>` : S}
-          </div>` : S, s = this._roomsOffer && !this._demoOffer?.length ? _`<div class="notice demo">
+            ${this.standalone ? g`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._deleteLatest()}>${c("Delete this demo")}</button>` : S}
+          </div>` : S, s = this._roomsOffer && !this._demoOffer?.length ? g`<div class="notice demo">
             <ha-icon .icon=${"mdi:view-dashboard-variant-outline"}></ha-icon>
             <span
               >${c("New: the demo home in a rooms layout.")}<small>${c("A dock at the side opens the pop-ups, the dock at the bottom picks the room. It opens beside your dashboards.")}</small></span
             >
             <button class="done" ?disabled=${this._busy} @click=${() => (this._roomsOffer = !1, void this._addDemo("rooms"))}>${c("Show it")}</button>
             <button class="quiet" @click=${() => this._roomsNotNow()}>${c("Not now")}</button>
-          </div>` : S, n = this._hiddenDemo, r = n ? _`<div class="notice demo">
+          </div>` : S, n = this._hiddenDemo, r = n ? g`<div class="notice demo">
           <ha-icon .icon=${n.url === J.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
           <span
             >${n.why === "added" ? c("New: the demo home by room, added beside your demo.") : c("Also added: “{name}” – all the rooms together on one page.", { name: Ne(n.url) })}<small
               >${c("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
             ></span
           >
-          ${this.standalone ? _`<button class="quiet" ?disabled=${this._busy} @click=${() => (this._hiddenDemo = void 0, void this.openDashboard(n.url))}>${c("Open it")}</button>` : S}
+          ${this.standalone ? g`<button class="quiet" ?disabled=${this._busy} @click=${() => (this._hiddenDemo = void 0, void this.openDashboard(n.url))}>${c("Open it")}</button>` : S}
           <button class="done" ?disabled=${this._busy} @click=${() => void this._showHidden(n.url)}>${c("Show in the sidebar")}</button>
           <button class="quiet" @click=${() => this._hiddenDemo = void 0}>${c("OK")}</button>
-        </div>` : S, l = this._welcome ? _`<div class="notice demo">
+        </div>` : S, l = this._welcome ? g`<div class="notice demo">
           <ha-icon .icon=${"mdi:hand-wave-outline"}></ha-icon>
           <span
             >${c("Welcome to Dashboard Studio – a complete dashboard editor. Create or edit dashboards without knowing YAML.")}<small
@@ -14722,7 +14719,7 @@ const to = class to extends vt {
           <a class="quiet" href=${Ql} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${c("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${c("OK")}</button>
         </div>` : S;
-    return _`${l}${e}${r}${s}${a}`;
+    return g`${l}${e}${r}${s}${a}`;
   }
   /** Adds the demo dashboard to HA (once) and opens it here. */
   async _addDemo(e) {
@@ -14857,7 +14854,7 @@ const to = class to extends vt {
     const s = this._ownSb.el, n = s.spec?.sidebarSections ?? [];
     s.firstSections !== n && (s.firstSections = n);
     const r = this._placeOf(e);
-    return s.cardPlace !== r && (s.cardPlace = r, s.requestUpdate?.()), s.hass = this._cardHass, s.lovelace = this.lovelace, s._studioCfg !== t && (s._studioCfg = t, s.setConfig(t)), _`<div class="pane-title sub">${c("The card's settings")}</div>${s}`;
+    return s.cardPlace !== r && (s.cardPlace = r, s.requestUpdate?.()), s.hass = this._cardHass, s.lovelace = this.lovelace, s._studioCfg !== t && (s._studioCfg = t, s.setConfig(t)), g`<div class="pane-title sub">${c("The card's settings")}</div>${s}`;
   }
   /** Where a card sits for its editor: right on a sidebar's window, deeper in one, or not in one (undefined). */
   _placeOf(e) {
@@ -14870,7 +14867,7 @@ const to = class to extends vt {
   }
   _ownEditor(e, t) {
     const o = String(e.type ?? "").replace(/^custom:/, ""), a = customElements.get(o);
-    if (!a?.getConfigElement) return _`<div class="hint">${c("Open the editor from the dashboard card's settings to edit this card.")}</div>`;
+    if (!a?.getConfigElement) return g`<div class="hint">${c("Open the editor from the dashboard card's settings to edit this card.")}</div>`;
     if (this._own?.type !== o) {
       const r = a.getConfigElement();
       r.addEventListener("config-changed", (l) => {
@@ -14889,14 +14886,14 @@ const to = class to extends vt {
       ["mobile", "mdi:cellphone"],
       ["tablet", "mdi:tablet"]
     ];
-    return _`<div class="bar">
+    return g`<div class="bar">
         <button class="icon" title=${c(this.haDialog ? "Cancel" : "Close")} @click=${() => this.haDialog || this.standalone ? this._cancel() : this._close()}>
           <ha-icon .icon=${"mdi:close"}></ha-icon>
         </button>
-        ${this.standalone ? this._hostBar() : this.haDialog && this.hass?.user?.is_admin ? this._dialogBar() : _`<span class="title">Dashboard Studio</span>`}
+        ${this.standalone ? this._hostBar() : this.haDialog && this.hass?.user?.is_admin ? this._dialogBar() : g`<span class="title">Dashboard Studio</span>`}
         <span class="seg">
           ${e.map(
-      ([t, o]) => _`<button class=${F.mode === t ? "on" : ""} title=${c(ze[t])} @click=${() => this._device(t)}>
+      ([t, o]) => g`<button class=${F.mode === t ? "on" : ""} title=${c(ze[t])} @click=${() => this._device(t)}>
               <ha-icon .icon=${o}></ha-icon><span class="lbl">${c(ze[t])}</span>
             </button>`
     )}
@@ -14917,10 +14914,10 @@ const to = class to extends vt {
           <ha-icon .icon=${"mdi:translate"}></ha-icon>
           <select @change=${(t) => mi(t.target.value)}>
             <option value="auto" ?selected=${Wt() === "auto"}>${c("As Home Assistant")}</option>
-            ${li.map(([t, o]) => _`<option value=${t} ?selected=${Wt() === t}>${o}</option>`)}
+            ${li.map(([t, o]) => g`<option value=${t} ?selected=${Wt() === t}>${o}</option>`)}
           </select>
         </label>
-        ${this.hass?.demo ? S : _`<a class="coffee" href=${$i} target="_blank" rel="noreferrer" title=${c("Support glass cards")}>
+        ${this.hass?.demo ? S : g`<a class="coffee" href=${$i} target="_blank" rel="noreferrer" title=${c("Support glass cards")}>
               <img src=${Si} alt="Buy Me a Coffee" />
             </a>`}
         <button class="icon ${this._hideTree ? "" : "on"}" title=${c("Structure panel")} @click=${() => this._hideTree = !this._hideTree}>
@@ -14934,27 +14931,27 @@ const to = class to extends vt {
         </button>
         <button class="icon" title=${c("Undo")} ?disabled=${!this._past.length} @click=${() => this._undo()}><ha-icon .icon=${"mdi:undo"}></ha-icon></button>
         <button class="icon" title=${c("Redo")} ?disabled=${!this._future.length} @click=${() => this._redo()}><ha-icon .icon=${"mdi:redo"}></ha-icon></button>
-        ${this.haDialog ? _`<button class="quiet classic" title=${`${c("Classic editor")} – ${c("The small editor of Home Assistant (YAML of the whole card)")}`} @click=${() => this._quick()}>
+        ${this.haDialog ? g`<button class="quiet classic" title=${`${c("Classic editor")} – ${c("The small editor of Home Assistant (YAML of the whole card)")}`} @click=${() => this._quick()}>
                 <ha-icon .icon=${"mdi:dock-window"}></ha-icon><span class="lbl">${c("Classic editor")}</span>
               </button>
               <button class="quiet dismiss" @click=${() => this._cancel()}>${c("Cancel")}</button>
-              <button class="done" ?disabled=${this._busy} @click=${() => this._save()}>${c(this._busy ? "Saving…" : "Save")}</button>` : this.standalone ? _`<button class="icon" title=${c("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
+              <button class="done" ?disabled=${this._busy} @click=${() => this._save()}>${c(this._busy ? "Saving…" : "Save")}</button>` : this.standalone ? g`<button class="icon" title=${c("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
                   <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
                 </button>
                 <button class="quiet dismiss" @click=${() => this._cancel()}>${c("Close")}</button>
-                <button class="done" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${c(this._busy ? "Saving…" : "Save")}</button>` : _`<button class="done" @click=${() => this._close()}>${c("Done")}</button>`}
-        ${this._confirmCancel ? _`<div class="bar-confirm">
+                <button class="done" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${c(this._busy ? "Saving…" : "Save")}</button>` : g`<button class="done" @click=${() => this._close()}>${c("Done")}</button>`}
+        ${this._confirmCancel ? g`<div class="bar-confirm">
               ${c("Discard the changes?")}
               <button class="quiet" @click=${() => this._confirmCancel = !1}>${c("Keep editing")}</button>
               <button class="danger" @click=${() => this._cancel(!0)}>${c("Discard")}</button>
             </div>` : S}
       </div>
-      ${this._notice ? _`<div class="notice ${this._notice.kind}">
+      ${this._notice ? g`<div class="notice ${this._notice.kind}">
             <ha-icon .icon=${this._notice.kind === "ok" ? "mdi:check-circle-outline" : this._notice.kind === "warn" ? "mdi:information-outline" : "mdi:alert-circle-outline"}></ha-icon>
             <span>${this._notice.text}</span>
             <button class="icon small" title=${c("Close")} @click=${() => this._notice = void 0}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
           </div>` : S}
-      ${this._conflict ? _`<div class="notice warn conflict">
+      ${this._conflict ? g`<div class="notice warn conflict">
             <ha-icon .icon=${"mdi:source-merge"}></ha-icon>
             <span
               >${this._conflict.text}<small
@@ -14965,14 +14962,14 @@ const to = class to extends vt {
             <button class="quiet" ?disabled=${this._busy} @click=${() => void this._loadTheirs()}>${c("Load theirs")}</button>
             <button class="icon small" title=${c("Keep editing")} @click=${() => this._conflict = void 0}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
           </div>` : S}
-      ${this._pageAsk ? _`<div class="notice warn">
+      ${this._pageAsk ? g`<div class="notice warn">
             <ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
             <span
               >${this._pageAsk.text}<small
                 >${this._pageAsk.rows ? `${c("Fitting it makes the panel's rows lower")} (${this._pageAsk.rows}) – ${c("in every room of the panel.")}` : c("Lower rows wouldn't make room for it on that page.")}</small
               ></span
             >
-            ${this._pageAsk.rows ? _`<button class="done" @click=${() => this._fitPage()}>${c("Fit it on page")} ${this._pageAsk.page + 1}</button>` : S}
+            ${this._pageAsk.rows ? g`<button class="done" @click=${() => this._fitPage()}>${c("Fit it on page")} ${this._pageAsk.page + 1}</button>` : S}
             <button class="quiet" @click=${() => this._pageAsk = void 0}>${c("Leave it on the next page")}</button>
           </div>` : S}
       ${this._demoBars()}${this._gallery ? this._galleryView() : S}
@@ -14980,19 +14977,19 @@ const to = class to extends vt {
         class="body ${this._hideTree ? "no-tree" : ""} ${this._hideInspector ? "no-inspector" : ""}"
         style="--tree-w:${this._panes.tree}px;--insp-w:${this._wide ? this._panes.yaml : this._panes.insp}px"
       >
-        ${this._hideTree ? S : _`<div
+        ${this._hideTree ? S : g`<div
               class="grip grip-tree"
               title=${c("Drag to change the width, double-click for the default")}
               @pointerdown=${(t) => this._resizePane("tree", t)}
               @dblclick=${() => this._resetPane("tree")}
             ></div>`}
-        ${this._hideInspector ? S : _`<div
+        ${this._hideInspector ? S : g`<div
               class="grip grip-insp"
               title=${c("Drag to change the width, double-click for the default")}
               @pointerdown=${(t) => this._resizePane(this._wide ? "yaml" : "insp", t)}
               @dblclick=${() => this._resetPane(this._wide ? "yaml" : "insp")}
             ></div>`}
-        ${this._hideTree ? S : _`<aside class="left">${this._tree()}</aside>`}
+        ${this._hideTree ? S : g`<aside class="left">${this._tree()}</aside>`}
         <main
           class="stage ${this._wire ? "wired" : ""}"
           @pointerdown=${this._pan}
@@ -15006,7 +15003,7 @@ const to = class to extends vt {
           @scroll=${() => this._panCheck()}
           @wheel=${this._wheelSideways}
         >
-          ${this._wire ? S : _`<div class="stage-bar">
+          ${this._wire ? S : g`<div class="stage-bar">
           ${this._sizeBar()}
                 <label class="fast" title=${c("On: the preview with glass as on the device – slower to redraw")}>
               <input
@@ -15071,12 +15068,12 @@ const to = class to extends vt {
           </div>`}
           <div class="stage-inner"></div>
           ${this._wire ? this._wireView() : S}
-          ${(this._wire ? [] : this._markBoxes ?? []).map((t) => _`<div class="selbox" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px"></div>`)}
-          ${this._selBox && !this._wire ? _`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px;${this._underCover(this._selBox, this._sel)}"></div>` : S}
-          ${this._hover ? _`<div class="hover" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px;${this._underCover(this._hover, this._hoverPath)}"></div>` : S}
-          ${this._target?.into ? _`<div class="into" style="left:${this._target.into.x}px;top:${this._target.into.y}px;width:${this._target.into.w}px;height:${this._target.into.h}px"></div>` : S}
-          ${this._target?.line ? _`<div class="line" style="left:${this._target.line.x}px;top:${this._target.line.y}px;width:${this._target.line.w}px;height:${this._target.line.h}px"></div>` : S}
-          ${this._hover && this._hoverPath && !this._pdrag && !this._del && this._toolsRight(this._hover, this._hoverPath) !== void 0 && this._actions(this._hoverPath).some((t) => t.danger) ? _`<button
+          ${(this._wire ? [] : this._markBoxes ?? []).map((t) => g`<div class="selbox" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px"></div>`)}
+          ${this._selBox && !this._wire ? g`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px;${this._underCover(this._selBox, this._sel)}"></div>` : S}
+          ${this._hover ? g`<div class="hover" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px;${this._underCover(this._hover, this._hoverPath)}"></div>` : S}
+          ${this._target?.into ? g`<div class="into" style="left:${this._target.into.x}px;top:${this._target.into.y}px;width:${this._target.into.w}px;height:${this._target.into.h}px"></div>` : S}
+          ${this._target?.line ? g`<div class="line" style="left:${this._target.line.x}px;top:${this._target.line.y}px;width:${this._target.line.w}px;height:${this._target.line.h}px"></div>` : S}
+          ${this._hover && this._hoverPath && !this._pdrag && !this._del && this._toolsRight(this._hover, this._hoverPath) !== void 0 && this._actions(this._hoverPath).some((t) => t.danger) ? g`<button
                 class="trash"
                 style="left:${this._toolsRight(this._hover, this._hoverPath) - 40}px;top:${this._toolsTop(this._hover)}px"
                 title=${c("Remove")}
@@ -15088,7 +15085,7 @@ const to = class to extends vt {
                 <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
               </button>
               <span class="pvmenu" style="left:${this._toolsRight(this._hover, this._hoverPath) - 76}px;top:${this._toolsTop(this._hover)}px">${this._menuBtn(this._hoverPath)}</span>` : S}
-          ${this._del ? _`<div class="confirm" style="left:${Math.max(this._del.x, (this.renderRoot.querySelector(".stage")?.scrollLeft ?? 0) + 276)}px;top:${this._del.y}px">
+          ${this._del ? g`<div class="confirm" style="left:${Math.max(this._del.x, (this.renderRoot.querySelector(".stage")?.scrollLeft ?? 0) + 276)}px;top:${this._del.y}px">
                 <div>${c(this._sbCardOf(this._del.path) ? typeof this._del.path[this._del.path.length - 1] == "number" ? "Remove the row" : "Remove the group" : "Remove the card")} <b>${this._del.label}</b>?</div>
                 <div class="confirm-row">
                   <button class="link" @click=${() => this._del = void 0}>${c("Cancel")}</button>
@@ -15105,7 +15102,7 @@ const to = class to extends vt {
                   </button>
                 </div>
               </div>` : S}
-          ${this._plus && !this._pdrag && !this._coverHides(this._plus.x, this._plus.y, this._plus.list) ? _`<button
+          ${this._plus && !this._pdrag && !this._coverHides(this._plus.x, this._plus.y, this._plus.list) ? g`<button
                 class="plus"
                 style="left:${this._plus.x}px;top:${this._plus.y}px"
                 title=${c(this._plus.dock ? O(this._config, this._plus.dock)?.group ? "Add a room" : "Add a page (a pop-up and its button)" : this._sbCardOf([...this._plus.list, 0]) ? "Add a row here" : this._plus.group ? this._plus.group.layout === "row" ? "Add a card beside (new row)" : "Add a card above / below (new column)" : this._plus.below ? "Add a card below" : "Add a card here")}
@@ -15113,31 +15110,31 @@ const to = class to extends vt {
               >
                 <ha-icon .icon=${"mdi:plus"}></ha-icon>
               </button>` : S}
-          ${this._addAt ? _`<div class="add-pop" style="left:${this._addAt.x}px;top:${this._addAt.y + 22}px" @pointerdown=${(t) => t.stopPropagation()}>
+          ${this._addAt ? g`<div class="add-pop" style="left:${this._addAt.x}px;top:${this._addAt.y + 22}px" @pointerdown=${(t) => t.stopPropagation()}>
                 <div class="add-head">
                   <b>${c(this._addAt.dock ? O(this._config, this._addAt.dock)?.group ? "Add a room" : "Add a page" : this._sbCardOf([...this._addAt.list, 0]) ? this._addAt.i < 0 ? "+ Add to the sidebar" : "Add a row here" : "Add a card here")}</b>
                   <button class="icon" title=${c("Close")} @click=${() => this._addAt = void 0}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
                 </div>
-                ${this._addAt.dock ? this._dockChoices(this._addAt.dock) : this._sbCardOf([...this._addAt.list, 0]) ? this._sbChoices(this._addAt) : _`${this._paste(this._addAt.list, this._addAt.i)}
+                ${this._addAt.dock ? this._dockChoices(this._addAt.dock) : this._sbCardOf([...this._addAt.list, 0]) ? this._sbChoices(this._addAt) : g`${this._paste(this._addAt.list, this._addAt.i)}
                 ${this._choices((t) => this._addHere([t]), (t) => this._addHere(t))}`}
               </div>` : S}
-          ${this._pdrag ? _`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : S}
-          ${this._pdrag && this._target ? _`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._dragCount(this._press?.path)}${this._target.label}</div>` : S}
+          ${this._pdrag ? g`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : S}
+          ${this._pdrag && this._target ? g`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._dragCount(this._press?.path)}${this._target.label}</div>` : S}
         </main>
-        ${this._hideInspector ? S : _`<aside class="right ${this._wide ? "yaml" : ""}">${this._wide ? this._yamlPane() : this._inspector()}</aside>`}
+        ${this._hideInspector ? S : g`<aside class="right ${this._wide ? "yaml" : ""}">${this._wide ? this._yamlPane() : this._inspector()}</aside>`}
       </div>
-      ${this._popOpen ? _`<button class="popclose" style=${this._popTop !== void 0 ? `top:${this._popTop}px` : ""} @click=${() => this._closePopup()}>
+      ${this._popOpen ? g`<button class="popclose" style=${this._popTop !== void 0 ? `top:${this._popTop}px` : ""} @click=${() => this._closePopup()}>
             <ha-icon .icon=${"mdi:close"}></ha-icon>${c("Close the pop-up preview")} <code>${this._popOpen}</code>
           </button>` : S}
       ${this._menuView()}
-      <div class="toast ${this._toast ? "on" : ""}" role="status">${this._toast ? _`<ha-icon .icon=${"mdi:check"}></ha-icon><span>${this._toast}</span>` : S}</div>
-      ${this._wdrag ? _`<div class="chip" style="left:${(this._chipAt?.x ?? 0) + 14}px;top:${(this._chipAt?.y ?? 0) + 10}px">
+      <div class="toast ${this._toast ? "on" : ""}" role="status">${this._toast ? g`<ha-icon .icon=${"mdi:check"}></ha-icon><span>${this._toast}</span>` : S}</div>
+      ${this._wdrag ? g`<div class="chip" style="left:${(this._chipAt?.x ?? 0) + 14}px;top:${(this._chipAt?.y ?? 0) + 10}px">
             <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._dragCount(this._wdrag.path)}${this._target?.label ?? `${this._wdrag.label} – ${c("no change")}`}
           </div>` : S}
-      ${this._tdrag ? _`<div class="chip" style="left:${this._tdrag.x + 14}px;top:${this._tdrag.y + 10}px">
-            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._dragCount(this._tdrag.path) ? c("{n} cards", { n: this._dragSet(this._tdrag.path).length }) : this._tdrag.label}${this._drop ? S : _` – ${c("no change")}`}
+      ${this._tdrag ? g`<div class="chip" style="left:${this._tdrag.x + 14}px;top:${this._tdrag.y + 10}px">
+            <ha-icon .icon=${"mdi:drag"}></ha-icon>${this._dragCount(this._tdrag.path) ? c("{n} cards", { n: this._dragSet(this._tdrag.path).length }) : this._tdrag.label}${this._drop ? S : g` – ${c("no change")}`}
           </div>` : S}
-      ${this.haDialog || this.standalone || this.footer === "" ? S : _`<div class="foot">${this.footer ?? c("Changes go to the card editor behind this window – save them there with Save.")}</div>`}`;
+      ${this.haDialog || this.standalone || this.footer === "" ? S : g`<div class="foot">${this.footer ?? c("Changes go to the card editor behind this window – save them there with Save.")}</div>`}`;
   }
 };
 to.properties = {

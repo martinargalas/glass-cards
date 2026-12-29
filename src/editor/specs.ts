@@ -3471,6 +3471,7 @@ export const thermostatSpec: EditorSpec = {
     controls: "bottom",
     show_name: true,
     show_toggle: true,
+    number_tint: 55,
     layout: "tile",
     show_modes: true,
     glow: true,
@@ -3484,6 +3485,14 @@ export const thermostatSpec: EditorSpec = {
     const climate = String(c.entity ?? "").startsWith("climate.");
     // dial and low: a climate only; everything else (a sensor too) is the tile with the graph
     // the set point's look: glass or text, its font and weight – the dial's glass by default, the stepper's text
+    const numberSize = {
+      name: "number_size",
+      label: "Number size",
+      helper: "px. Empty: as big as the card allows",
+      selector: { number: { min: 24, max: 200, step: 2, mode: "box", unit_of_measurement: "px" } },
+    };
+    const numberColor = { ...COLOR_FIELD("number_color"), label: "Number colour", helper: "Tints the glass digits, colours plain ones. Empty: by what lies under the number" };
+    const glassNumber = (dial: boolean) => (dial && !c.number_glass) || c.number_glass === "liquid-gl" || c.number_glass === "dark-liquid-gl";
     const numberPart = (dial: boolean) =>
       part(
         "Number",
@@ -3492,6 +3501,10 @@ export const thermostatSpec: EditorSpec = {
             ...mat("number_glass", "Number material", dial ? "Default (liquid glass)" : "Default (text)"),
             helper: dial ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text",
           },
+          numberColor,
+          ...(glassNumber(dial) && c.number_color && c.number_color !== "none"
+            ? [{ name: "number_tint", label: "Colour strength", helper: "Low: clear glass with a light tint; 100: the full colour", selector: { number: { min: 5, max: 100, step: 1, mode: "slider", unit_of_measurement: "%" } } }]
+            : []),
           {
             ...select("number_font", [
               ["", "SF Pro Rounded (default)"],
@@ -3508,24 +3521,7 @@ export const thermostatSpec: EditorSpec = {
             label: "Glass digits",
             helper: "The font's own figures, or one rod of the same width all along each digit (glass only)",
           },
-          ...(dial
-            ? []
-            : [
-                {
-                  name: "number_size",
-                  label: "Number size",
-                  helper: "px. Empty: as big as the card allows beside its bar",
-                  selector: {
-                    number: {
-                      min: 24,
-                      max: 140,
-                      step: 2,
-                      mode: "box",
-                      unit_of_measurement: "px",
-                    },
-                  },
-                },
-              ]),
+          numberSize,
           { name: "number_x", label: "Number position X", helper: "px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
           { name: "number_y", label: "Number position Y", helper: "px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
           {
@@ -3555,8 +3551,10 @@ export const thermostatSpec: EditorSpec = {
           },
         ),
       );
-    const layout = climate && (c.layout === "dial" || c.layout === "stepper" || c.layout === "room") ? c.layout : "tile";
+    const layout = climate && (c.layout === "dial" || c.layout === "stepper" || c.layout === "room" || c.layout === "ruler") ? c.layout : "tile";
     const tile = layout === "tile";
+    // the ruler is the dial laid straight: the same parts
+    const turns = layout === "dial" || layout === "ruler";
     const mat = (key: string, label: string, def = "Default") => ({ ...select(key, [["", def], ...MATERIALS]), label });
     return [
       {
@@ -3582,6 +3580,7 @@ export const thermostatSpec: EditorSpec = {
                 select("layout", [
                   ["tile", "Tile – the temperature and a graph"],
                   ["dial", "Dial – drag the target temperature along the arc, modes below"],
+                  ["ruler", "Ruler – a straight scale under a glass slider, modes beside the number"],
                   ["stepper", "Minimal – one big number, ▲ / ▼ beside it"],
                   ["room", "Room – the temperature and humidity, the day's graph, the target with − / +"],
                 ]),
@@ -3603,7 +3602,7 @@ export const thermostatSpec: EditorSpec = {
                 ...(c.link_name ? [{ name: "link_action", label: "The link opens", helper: c.device_kind ? "Default: the device's sidebar" : undefined, selector: { ui_action: {} } }] : []),
               ]
             : []),
-          ...(layout === "dial"
+          ...(turns
             ? [
                 grid({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
                 ...(c.show_modes === false
@@ -3706,7 +3705,7 @@ export const thermostatSpec: EditorSpec = {
               : [
                 ...part("Switch", grid({ ...mat("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...COLOR_FIELD("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })),
               ]),
-          ...(layout === "dial"
+          ...(turns
             ? [
                 ...part(
                   "Handle",
@@ -3729,6 +3728,7 @@ export const thermostatSpec: EditorSpec = {
             : []),
           ...(layout === "room"
             ? [
+                ...part("Number", grid(numberSize, numberColor)),
                 ...part(
                   "Divider",
                   grid(
@@ -3772,10 +3772,10 @@ export const thermostatSpec: EditorSpec = {
                       label: "Colour",
                       helper: "The dock's accent – or always the mode's own colour (cooling blue, heating orange…)",
                     },
-                    ...(layout === "room" ? [] : [{ name: "glow", label: "Glow", helper: layout === "dial" ? "A soft breath of the colour from where the ring comes" : "Behind the number", selector: { boolean: {} } }]),
+                    ...(layout === "room" ? [] : [{ name: "glow", label: "Glow", helper: turns ? "A soft breath of the colour from where the ring comes" : "Behind the number", selector: { boolean: {} } }]),
                   ),
                 ),
-                ...(layout === "dial"
+                ...(turns
                   ? [
                       ...part(
                         "Dial",
@@ -3785,8 +3785,12 @@ export const thermostatSpec: EditorSpec = {
                           { ...COLOR_FIELD("dial_way_color"), label: "Ticks still to go", helper: "Between the room's temperature and the set point. Default: the card's colour" },
                           { ...COLOR_FIELD("dial_now_color"), label: "The room's tick" },
                           { name: "dial_rims", label: "Edges catch the light", selector: { boolean: {} } },
-                          { name: "dial_x", label: "Dial position X", helper: "The scale with its knob, px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
-                          { name: "dial_y", label: "Dial position Y", helper: "The scale with its knob, px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
+                          ...(layout === "ruler"
+                            ? []
+                            : [
+                                { name: "dial_x", label: "Dial position X", helper: "The scale with its knob, px from its place: right, with a minus left", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
+                                { name: "dial_y", label: "Dial position Y", helper: "The scale with its knob, px from its place: down, with a minus up", selector: { number: { min: -300, max: 300, step: 1, mode: "box", unit_of_measurement: "px" } } },
+                              ]),
                         ),
                       ),
                       ...part("Handle", { name: "handle_zoom", label: "Magnification", helper: "How much the knob's glass enlarges the scale. Default 1.55", selector: { number: { min: 1, max: 2.5, step: 0.05, mode: "slider" } } }),
@@ -3811,7 +3815,7 @@ export const thermostatSpec: EditorSpec = {
               ]),
           ...animationsPart(
             c,
-            ...(tile || layout === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: layout === "dial" ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }]),
+            ...(tile || layout === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: turns ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }]),
             {
               ...select("animate_set", [
                 ["", "Roll over (default)"],
@@ -3844,7 +3848,7 @@ export const thermostatSpec: EditorSpec = {
                   {
                     name: "hold_time",
                     label: "Set point stays (s)",
-                    helper: layout === "dial" ? "Then the room's temperature comes back. Default 2.5" : "Then the room's temperature comes back. Default 1.7",
+                    helper: turns ? "Then the room's temperature comes back. Default 2.5" : "Then the room's temperature comes back. Default 1.7",
                     selector: { number: { min: 0, max: 15, step: 0.5, mode: "box" } },
                   },
                   { name: "show_saving", label: "Sending and Saved", helper: "Three dots while it's on its way, then Saved", selector: { boolean: {} } },

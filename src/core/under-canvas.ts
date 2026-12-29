@@ -111,6 +111,31 @@ export function surfaceColor(el: HTMLElement): string {
   return `rgb(${over(r, 0)}, ${over(g, 1)}, ${over(b, 2)})`;
 }
 
+/**
+ * A card lying on the wallpaper itself: its fill's layers put together, r g b (0–255) and how much
+ * of the wallpaper they hide (0 – none … 1 – all of it). Nothing drawn on it by WebGL counts.
+ */
+export function surfaceFill(el: HTMLElement): [number, number, number, number] {
+  const s = getComputedStyle(el);
+  const parse = (v: string): number[] => {
+    const n = v.match(/[\d.]+/g)?.map(Number) ?? [];
+    const unit = v.startsWith("color(") ? 255 : 1;
+    return [(n[0] ?? 0) * unit, (n[1] ?? 0) * unit, (n[2] ?? 0) * unit, n[3] ?? 1];
+  };
+  // each layer (a gradient) by the mean of its colours, the last one lies lowest
+  const layers = s.backgroundImage
+    .split(/,\s*(?=(?:repeating-)?(?:linear|radial|conic)-gradient)/)
+    .map((l) => (l.match(/rgba?\([^)]*\)|color\([^)]*\)/g) ?? []).map(parse))
+    .filter((l) => l.length)
+    .map((l) => [0, 1, 2, 3].map((i) => l.reduce((sum, x) => sum + x[i], 0) / l.length));
+  let out = parse(s.backgroundColor);
+  for (const l of layers.reverse()) {
+    const a = l[3] + out[3] * (1 - l[3]);
+    out = a ? [...[0, 1, 2].map((i) => (l[i] * l[3] + out[i] * out[3] * (1 - l[3])) / a), a] : out;
+  }
+  return out as [number, number, number, number];
+}
+
 /** A colour's relative luminance (WCAG: 0 black … 1 white); undefined when it can't be read. */
 export function luminance(el: HTMLElement, css: string): number | undefined {
   const rgb = resolveColor(el, css) ?? "";
