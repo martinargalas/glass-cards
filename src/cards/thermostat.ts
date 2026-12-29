@@ -9,7 +9,7 @@ import { conditionEntities, evalCondition, type Condition } from "../core/condit
 import { cssColor, tint, themeKey } from "../core/colors";
 import { control, liquidBar, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind } from "../core/actions";
-import { language, withAccent } from "../core/settings";
+import { language, settings, withAccent } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { setGlassShape, wallpaperElement, wallpaperUnder, webglAvailable } from "../core/liquid-gl";
 import { fieldRight, fieldShape, glassFont, glassTextField, glassTextWidth, meltField, refitField, rollField, type TextField, type TextLook } from "../core/glass-text";
@@ -474,13 +474,16 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     const mean = !this._bare && hasBackground(this._config.card_background) ? backgroundMean(this.shadowRoot!.querySelector(".frame")!) : undefined;
     const veil = !!mean && mean[3] > 0.5 && (luminance(el, `rgb(${mean.slice(0, 3).map(Math.round).join(", ")})`) ?? 1) < 0.6;
     const acc = veil ? "255, 255, 255" : this._bare ? (light ? "255, 255, 255" : "20, 20, 24") : resolveColor(el, "var(--glass-accent, #5fb3a6)");
+    // a theme's accent is deep: by night lifted, as the ticks are, and stronger – else every theme's number is the same grey
+    const night = this.hasAttribute("dark");
+    const lift = night && !veil && !this._bare && this._themed();
     // a colour picked for it (number_color) goes before all of that, as strong as number_tint says
     const own = numberRgb(el, cssColor(this._config.number_color));
-    const rgb = own ?? acc?.match(/[\d.]+/g)?.slice(0, 3);
+    const rgb = own ?? (lift ? numberRgb(el, "var(--glass-accent, #5fb3a6)")?.map((x) => Math.round(x * 0.62 + 255 * 0.38)) : acc?.match(/[\d.]+/g)?.slice(0, 3));
     const strength = Number(this._config.number_tint ?? 55);
     if (rgb) {
       el.style.setProperty("--glass-panel-tint", rgb.join(", "));
-      el.style.setProperty("--glass-panel-tint-a", own ? String(Math.min(100, Math.max(5, Number.isFinite(strength) ? strength : 55)) / 100) : this._bare ? "0.42" : veil ? "0.34" : this.hasAttribute("dark") ? "0.1" : "0.22");
+      el.style.setProperty("--glass-panel-tint-a", own ? String(Math.min(100, Math.max(5, Number.isFinite(strength) ? strength : 55)) / 100) : this._bare ? "0.42" : veil ? "0.34" : lift ? "0.3" : night ? "0.1" : "0.22");
     }
     // laid out as wide as the glass draws it (its own digits, not the font's); while one number turns
     // into the next, as wide as the wider – the digits stay where they are, only ° slides
@@ -596,6 +599,9 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
     frame();
   }
   /** A mode's colour: its own (config), else the built-in one – the dashboard's accent first unless `color_source: mode`. */
+  private _themed() {
+    return !!settings.accent && this._config.color_source !== "mode";
+  }
   private _modeColor(mode: string | undefined) {
     const own = mode ? cssColor((this._config as unknown as Record<string, string | undefined>)[`${mode}_color`]) : undefined;
     const base = own ?? (mode ? MODE[mode]?.color : undefined) ?? "#2e9bd6";
@@ -2170,7 +2176,7 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
       .map(([k, v]) => (cssColor(v) ? `${k}:${cssColor(v)};` : ""))
       .join("");
     return html`<div
-      class="frame surface dialcard ring ${flat ? "ruler" : ""} ${short ? "short" : ""} ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""} ${this._numAt() ? "num-at" : ""}"
+      class="frame surface dialcard ring ${this._themed() ? "themed" : ""} ${flat ? "ruler" : ""} ${short ? "short" : ""} ${off ? "off" : ""} ${setting && Number.isFinite(now) ? "setting" : ""} ${c.glow === false ? "noglow" : ""} ${c.dial_rims === false ? "norim" : ""} ${this._numAt() ? "num-at" : ""}"
       style="--mode:${this._modeColor(st.state)};${this._numAt()}${dialInks}${flat && geo ? `--ruler-top:${Math.round(h - geo.cy + geo.band / 2)}px;--ruler-pad:${this._dpad}px;` : ""}${this._dnumFb ? `--gt-dnum-fb:${this._dnumFb}px;` : ""}"
       @wheel=${this._dialWheel}
     >
@@ -3175,6 +3181,17 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.12);
+      }
+      /* a dashboard with a theme, by day: the pill's and the knob's glass in the theme's colour – the shade the
+         glass takes by itself is a cool grey, wrong beside a warm accent */
+      :host(:not([dark])) .themed .dmode.liq,
+      :host(:not([dark])) .themed .lens.liq {
+        --glass-liquid-contrast: 0;
+        --mat-tint: color-mix(in srgb, color-mix(in srgb, var(--mode) 55%, #8a8a8a) 26%, transparent);
+        --mat-tinted: 1;
+      }
+      :host(:not([dark])) .themed .lens.liq {
+        --mat-tint: color-mix(in srgb, var(--mode) 12%, transparent);
       }
       .lens.dim {
         opacity: 0.5;

@@ -112,12 +112,17 @@ While you set it, the set point takes the room's temperature's place (**Target t
 
 `number_size` sets the big number's size in px on the dial, the ruler, the stepper and the room card – never wider than the card. On the dial, the ruler and the stepper `number_x` and `number_y` move the big number, in px from its place: right and down, with a minus left and up. `dial_x` and `dial_y` move the dial's scale with its knob. In the editor: **Appearance**.
 
-`number_color` gives the big number a colour of its own: a glass number takes it as its tint, as strong as `number_tint` says (in %, 55 by default – low is a light tint), plain text as its ink. Without it the glass shows what lies under it – the card's colour or gradient, or the wallpaper – with a light tint so the number stands out.
+`number_color` gives the big number a colour of its own: a glass number takes it as its tint, as strong as `number_tint` says (in %, 55 by default – low is a light tint), plain text as its ink. Without it the glass shows what lies under it – the card's colour or gradient, or the wallpaper – with a light tint of the dashboard's [theme](../appearance.md#theme-colours) so the number stands out.
+
+![The number in the dashboard's accent](../images/thermostat/number-colour.webp)
 
 ```yaml
 type: custom:glass-thermostat
 entity: climate.living_room_ac
 layout: stepper
+number_glass: liquid-gl
+number_color: accent
+number_tint: 60
 number_size: 64
 number_x: 16
 number_y: -14
