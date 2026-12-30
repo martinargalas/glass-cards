@@ -393,9 +393,14 @@ views:
                     group: page
                     id: rooms
                 cards:
+                  # the floors, as a capsule of its own at the left dock while this page is open (a phone: a round button at the top)
+                  - type: custom:glass-tabs
+                    group: floor
+                    dock: left
                   - type: custom:glass-panel
                     layout: grid
                     columns: 3
+                    floor_group: floor
                     # nine cards of one size, down to the bottom of any screen
                     row_heights: 190px 190px 190px
                     pages: true
@@ -413,6 +418,7 @@ views:
                       # a photo in colour while its lights are on, else grey; the blinds' button opens a ring of choices; a tap opens the room
                       - type: custom:glass-room-card
                         name: Living room
+                        floor: ground_floor
                         icon: mdi:sofa
                         layout: image-full
                         bar_radius: 32
@@ -452,6 +458,48 @@ views:
                           - entity: media_player.living_room_tv
                             icon: mdi:television
                             name: TV
+                            tap_action:
+                              action: menu
+                              labels: true
+                              items:
+                                - icon: mdi:power
+                                  name: Turn on
+                                  perform_action: media_player.turn_on
+                                  target: { entity_id: media_player.living_room_tv }
+                                  visible: { state: "off" }
+                                - icon: mdi:power
+                                  name: Turn off
+                                  perform_action: media_player.turn_off
+                                  target: { entity_id: media_player.living_room_tv }
+                                  visible: { state_not: "off" }
+                                - icon: mdi:apple
+                                  name: Apple TV
+                                  perform_action: media_player.select_source
+                                  target: { entity_id: media_player.living_room_tv }
+                                  data: { source: Apple TV }
+                                  active: { and: [{ state: "on" }, { attribute: source, state: Apple TV }] }
+                                  color: accent
+                                - icon: mdi:netflix
+                                  name: Netflix
+                                  perform_action: media_player.select_source
+                                  target: { entity_id: media_player.living_room_tv }
+                                  data: { source: Netflix }
+                                  active: { and: [{ state: "on" }, { attribute: source, state: Netflix }] }
+                                  color: accent
+                                - icon: mdi:youtube
+                                  name: YouTube
+                                  perform_action: media_player.select_source
+                                  target: { entity_id: media_player.living_room_tv }
+                                  data: { source: YouTube }
+                                  active: { and: [{ state: "on" }, { attribute: source, state: YouTube }] }
+                                  color: accent
+                                - icon: mdi:sony-playstation
+                                  name: PS5
+                                  perform_action: media_player.select_source
+                                  target: { entity_id: media_player.living_room_tv }
+                                  data: { source: PS5 }
+                                  active: { and: [{ state: "on" }, { attribute: source, state: PS5 }] }
+                                  color: accent
                         tap_action:
                           action: navigate
                           navigation_path: "#room-living"
@@ -461,6 +509,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Kitchen
+                        floor: ground_floor
                         icon: mdi:silverware-fork-knife
                         layout: image-full
                         bar_radius: 32
@@ -505,6 +554,44 @@ views:
                             active_states:
                               - playing
                             name: music
+                            tap_action:
+                              action: menu
+                              labels: true
+                              items:
+                                - icon: mdi:skip-previous
+                                  name: Previous
+                                  perform_action: media_player.media_previous_track
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                - icon: mdi:play
+                                  name: Play
+                                  perform_action: media_player.media_play
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                  visible: { state_not: playing }
+                                - icon: mdi:pause
+                                  name: Pause
+                                  perform_action: media_player.media_pause
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                  active: { state: playing }
+                                  visible: { state: playing }
+                                  color: accent
+                                - icon: mdi:skip-next
+                                  name: Next
+                                  perform_action: media_player.media_next_track
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                - icon: mdi:volume-off
+                                  name: Mute
+                                  perform_action: media_player.volume_mute
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                  data: { is_volume_muted: true }
+                                  visible: { not: [{ attribute: is_volume_muted, state: true }] }
+                                - icon: mdi:volume-off
+                                  name: Unmute
+                                  perform_action: media_player.volume_mute
+                                  target: { entity_id: media_player.kitchen_speaker }
+                                  data: { is_volume_muted: false }
+                                  active: { attribute: is_volume_muted, state: true }
+                                  visible: { attribute: is_volume_muted, state: true }
+                                  color: accent
                         tap_action:
                           action: navigate
                           navigation_path: "#room-kitchen"
@@ -514,6 +601,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Bedroom
+                        floor: first_floor
                         icon: mdi:bed
                         layout: image-full
                         bar_radius: 32
@@ -572,10 +660,12 @@ views:
                                   perform_action: script.open_blinds_bedroom
                                   active:
                                     state: open
+                                  color: accent
                                 - icon: mdi:window-shutter
                                   perform_action: script.close_blinds_bedroom
                                   active:
                                     state: closed
+                                  color: accent
                                 - icon: mdi:timer-pause-outline
                                   name: Pause the automation for an hour
                                   perform_action: switch.toggle
@@ -598,6 +688,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Office
+                        floor: first_floor
                         icon: mdi:desk
                         layout: image-full
                         bar_radius: 32
@@ -656,10 +747,12 @@ views:
                                   perform_action: script.open_blinds_office
                                   active:
                                     state: open
+                                  color: accent
                                 - icon: mdi:window-shutter
                                   perform_action: script.close_blinds_office
                                   active:
                                     state: closed
+                                  color: accent
                                 - icon: mdi:timer-pause-outline
                                   name: Pause the automation for an hour
                                   perform_action: switch.toggle
@@ -682,6 +775,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Kids' room
+                        floor: first_floor
                         icon: mdi:teddy-bear
                         layout: image-full
                         bar_radius: 32
@@ -739,6 +833,7 @@ views:
                                   active:
                                     entity: input_boolean.kids_radio
                                     state: on
+                                  color: accent
                                 - icon: mdi:projector
                                   name: Projector
                                   tap_action:
@@ -749,6 +844,7 @@ views:
                                   active:
                                     entity: input_boolean.star_projector
                                     state: on
+                                  color: accent
                                 - icon: mdi:power
                                   name: Both off
                                   tap_action:
@@ -798,10 +894,12 @@ views:
                                   perform_action: script.open_blinds_kids
                                   active:
                                     state: open
+                                  color: accent
                                 - icon: mdi:window-shutter
                                   perform_action: script.close_blinds_kids
                                   active:
                                     state: closed
+                                  color: accent
                                 - icon: mdi:timer-pause-outline
                                   name: Pause the automation for an hour
                                   perform_action: switch.toggle
@@ -824,6 +922,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Bathroom
+                        floor: first_floor
                         icon: mdi:bathtub-outline
                         layout: image-full
                         bar_radius: 32
@@ -865,6 +964,44 @@ views:
                             active_states:
                               - playing
                             name: music
+                            tap_action:
+                              action: menu
+                              labels: true
+                              items:
+                                - icon: mdi:skip-previous
+                                  name: Previous
+                                  perform_action: media_player.media_previous_track
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                - icon: mdi:play
+                                  name: Play
+                                  perform_action: media_player.media_play
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                  visible: { state_not: playing }
+                                - icon: mdi:pause
+                                  name: Pause
+                                  perform_action: media_player.media_pause
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                  active: { state: playing }
+                                  visible: { state: playing }
+                                  color: accent
+                                - icon: mdi:skip-next
+                                  name: Next
+                                  perform_action: media_player.media_next_track
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                - icon: mdi:volume-off
+                                  name: Mute
+                                  perform_action: media_player.volume_mute
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                  data: { is_volume_muted: true }
+                                  visible: { not: [{ attribute: is_volume_muted, state: true }] }
+                                - icon: mdi:volume-off
+                                  name: Unmute
+                                  perform_action: media_player.volume_mute
+                                  target: { entity_id: media_player.bathroom_speaker }
+                                  data: { is_volume_muted: false }
+                                  active: { attribute: is_volume_muted, state: true }
+                                  visible: { attribute: is_volume_muted, state: true }
+                                  color: accent
                         tap_action:
                           action: navigate
                           navigation_path: "#room-bathroom"
@@ -874,6 +1011,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Garage
+                        floor: ground_floor
                         icon: mdi:garage-variant
                         layout: image-full
                         bar_radius: 32
@@ -921,6 +1059,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Entrance
+                        floor: ground_floor
                         icon: mdi:door
                         layout: image-full
                         bar_radius: 32
@@ -960,6 +1099,28 @@ views:
                           - entity: lock.front_door
                             icon: mdi:lock-outline
                             name: lock
+                            state_icons:
+                              unlocked: mdi:lock-open-variant-outline
+                            tap_action:
+                              action: menu
+                              labels: true
+                              items:
+                                - icon: mdi:lock-outline
+                                  name: Lock
+                                  perform_action: lock.lock
+                                  target: { entity_id: lock.front_door }
+                                  active: { state: locked }
+                                  color: accent
+                                - icon: mdi:lock-open-variant-outline
+                                  name: Unlock
+                                  perform_action: lock.unlock
+                                  target: { entity_id: lock.front_door }
+                                  active: { state: unlocked }
+                                  color: accent
+                                - icon: mdi:door-open
+                                  name: Open door
+                                  perform_action: lock.open
+                                  target: { entity_id: lock.front_door }
                         tap_action:
                           action: navigate
                           navigation_path: "#room-entrance"
@@ -969,6 +1130,7 @@ views:
                             buttons: top-end
                       - type: custom:glass-room-card
                         name: Garden
+                        floor: outside
                         icon: mdi:tree-outline
                         layout: image-full
                         bar_radius: 32
@@ -1008,6 +1170,28 @@ views:
                           - entity: lawn_mower.mower
                             icon: mdi:robot-mower-outline
                             name: mower
+                            tap_action:
+                              action: menu
+                              labels: true
+                              items:
+                                - icon: mdi:play
+                                  name: Mow
+                                  perform_action: lawn_mower.start_mowing
+                                  target: { entity_id: lawn_mower.mower }
+                                  visible: { state_not: mowing }
+                                - icon: mdi:pause
+                                  name: Pause
+                                  perform_action: lawn_mower.pause
+                                  target: { entity_id: lawn_mower.mower }
+                                  active: { state: mowing }
+                                  visible: { state: mowing }
+                                  color: accent
+                                - icon: mdi:home-import-outline
+                                  name: To the dock
+                                  perform_action: lawn_mower.dock
+                                  target: { entity_id: lawn_mower.mower }
+                                  active: { state: [docked, returning] }
+                                  color: accent
                         tap_action:
                           action: navigate
                           navigation_path: "#room-garden"
@@ -1236,6 +1420,7 @@ views:
               - type: custom:glass-popup-header
                 menu_color: accent
                 icon: mdi:calendar-month-outline
+                icon_place: inline
                 name: Calendar
               - type: custom:glass-calendar-view
                 height: 100%
@@ -1292,7 +1477,7 @@ views:
                         stretch: true
                 responsive:
                   mobile:
-                    icon_place: apart
+                    icon_place: inline
               # all four at once, every recording beside them; a tap shows one alone
               - type: custom:glass-camera
                 layout: side

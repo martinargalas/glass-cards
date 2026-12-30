@@ -49,7 +49,8 @@ import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
 import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
-import { dockSize, findSideDocks } from "../core/dock-space";
+import { dockReserve, findSideDocks } from "../core/dock-space";
+import { expectDocks, type DockPlace } from "../core/dock-tabs";
 import { dockClaimed, dockLoan, dockStays, onDockLoan } from "../core/dock-lend";
 import { leaveFullscreen, syncFullscreen } from "../core/fullscreen";
 import { holdStill, setMotion, startIntro } from "../core/motion";
@@ -447,6 +448,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       this._overlayJob = { c, key: okey, srcs, glass: g, mode, tries: 0 };
       this._scheduleOverlay();
     }
+    // the docks to come: their room is kept, tabs shown at one wait for it
+    if (flipped) this._dockTopRoom = undefined;
+    if (this.isConnected) this._expect(this._overlayJob ? c : ({} as DashboardConfig));
 
     // grid: explicit `grid.areas`, else a preset; mobile stacks unless it has its own grid
     const side = c.left_width ?? "minmax(320px, 0.36fr)";
@@ -579,6 +583,17 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       this._overlayJob = undefined;
       if (this._hass) forward(els, this._hass);
       this.requestUpdate();
+      // the docks are there: measured at once (not on the next tick, a second later), no longer to come
+      void this.updateComplete.then(() =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (!this._overlayJob) this._expect({} as DashboardConfig);
+            if (!this.isConnected) return;
+            this._measureView();
+            this._measureDock();
+          }),
+        ),
+      );
     } finally {
       this._overlayBusy = false;
     }
@@ -601,7 +616,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     ov.style.setProperty("--glass-pop-b", `${this._preview || !side ? 0 : this._areasRoom()}px`);
     // a phone's dock at the top holding a pop-up's menu, or staying as it is (keep): the pop-up opens below it
     const lent = dockLoan();
-    ov.style.setProperty("--glass-pop-t", `${!side && !this._preview && (dockStays() || (lent && !lent.hidden && !lent.studio && !dockClaimed())) ? (this._dockTopRoom ?? 0) + (this._viewT > 0 ? this._viewT : 0) : 0}px`);
+    // (one still to come that will stay: the pop-up starts where it will be)
+    const cfg = this._eff ?? this._config;
+    const below = !side && !this._preview && (dockStays() || (!!this._overlayJob && !!this._dockAt(cfg, "top")?.keep) || (lent && !lent.hidden && !lent.studio && !dockClaimed()));
+    ov.style.setProperty("--glass-pop-t", below ? `calc(${this._topReserve(cfg) || "0px"} + ${Math.max(0, this._viewT)}px)` : "0px");
     // a glass pop-up with `fit: dashboard`: the dashboard's box (its areas), its distance from the screen's edges
     const box = this._preview || !side ? undefined : this._areasBox();
     for (const [k, v] of Object.entries(box ?? { t: 0, l: 0, r: 0, b: 0 })) ov.style.setProperty(`--glass-area-${k}`, `${v}px`);
@@ -721,7 +739,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _bottomDockRoom(ov: HTMLElement): number {
     if (this._dockTop) return this._dockTop + 8;
     const find = (n: Element | ShadowRoot, depth: number): Element | null => {
-      const hit = n.querySelector("glass-dock:not([inline]):not([side])");
+      const hit = n.querySelector("glass-dock:not([inline]):not([side]):not([top])");
       if (hit || !depth) return hit;
       for (const el of n.querySelectorAll("*")) {
         const r = el.shadowRoot && find(el.shadowRoot, depth - 1);
@@ -793,24 +811,31 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   /** Distance of the floating dock's top edge from the bottom of the screen, if there is one. */
   private _dockTop?: number;
-  /**
-   * The room a side dock of the overlay will take, before it is there to measure: its button
-   * (52 px) and padding (7 px) both sides, its distance from the edge (10 px) and the gap to
-   * the cards (14 px) – the defaults; a themed size is measured a moment later.
-   */
-  private _sideReserve(c: DashboardConfig, side: "left" | "right"): number {
-    const dock = (c.overlay ?? []).find((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side === side) as any;
-    return dock ? (dockSize(dock) ?? 52 + 2 * 7) + 10 + 14 : 0;
+  /** The overlay's own glass-dock floating at that edge on this device (its `responsive` place: a side dock may sit at a phone's bottom). */
+  private _dockAt(c: DashboardConfig, at: DockPlace): Record<string, any> | undefined {
+    return (c.overlay ?? [])
+      .map((x: any) => (x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as Record<string, any> | null) : null))
+      .find((m) => !!m && !m.inline && m.side !== "inline" && (["left", "right", "top"].includes(m.side) ? m.side : "bottom") === at) ?? undefined;
   }
 
-  /** The room a floating glass-dock at the bottom will take before it is measured: 52 + 2 × 7 px and 6 px off the edge. */
+  /** The room a side dock of the overlay will take, before it is there to measure (14 px between it and the cards). */
+  private _sideReserve(c: DashboardConfig, side: "left" | "right"): number {
+    const dock = this._dockAt(c, side);
+    return dock ? dockReserve(this, dock, "side", 14) : 0;
+  }
+
+  /** The room a floating glass-dock at the bottom will take before it is measured. */
   private _bottomReserve(c: DashboardConfig): number | undefined {
     if (typeof c.dock_space === "number") return undefined;
-    // each dock where it floats on this device (its `responsive` place: a side dock may sit at a phone's bottom)
-    const dock = (c.overlay ?? [])
-      .map((x: any) => (x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null))
-      .find((m) => !!m && !m.inline && !["inline", "left", "right", "top"].includes(m.side));
-    return dock ? (dockSize(dock) ?? 52 + 2 * 7) + 6 : undefined;
+    const dock = this._dockAt(c, "bottom");
+    return dock ? dockReserve(this, dock, "bottom", 0) : undefined;
+  }
+
+  /** Where the bottom dock's top will be, before it is drawn (undefined: none on this device). */
+  bottomDockTop(): number | undefined {
+    const c = this._eff ?? this._config;
+    const dock = c && !this._preview ? this._dockAt(c, "bottom") : undefined;
+    return dock ? window.innerHeight - dockReserve(this, dock, "bottom", 0) : undefined;
   }
 
   /**
@@ -826,15 +851,24 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return Math.max(this._dock(), room - Math.max(0, own - 16));
   }
 
-  /** Room kept at the top for a floating dock there (measured; before that its default size). */
+  /** Room kept at the top for a floating dock there, as measured – before that (undefined) what it will take. */
   private _dockTopRoom?: number;
   private _unloan?: () => void;
-  private _topReserve(c: DashboardConfig): number {
-    if (this._dockTopRoom !== undefined) return this._dockTopRoom;
-    const dock = (c.overlay ?? [])
-      .map((x: any) => (x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null))
-      .find((m) => !!m && !m.inline && m.side === "top");
-    return dock ? 8 + (dockSize(dock) ?? 52 + 2 * 7) + 6 : 0;
+  /** …as CSS (empty: none). The safe area is in what is measured, not in what is reckoned. */
+  private _topReserve(c: DashboardConfig): string {
+    if (this._dockTopRoom !== undefined) return this._dockTopRoom ? `${this._dockTopRoom}px` : "";
+    const dock = this._dockAt(c, "top");
+    return dock ? `calc(${dockReserve(this, dock, "top", 6)}px + ${this._preview ? "0px" : "env(safe-area-inset-top, 0px)"})` : "";
+  }
+
+  /** Tells the cards which docks are still to come (their names: where their own settings put them). */
+  private _expect(c: DashboardConfig) {
+    const names = (c.overlay ?? []).flatMap((x: any): DockPlace[] => {
+      const m = x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as Record<string, any> | null) : null;
+      if (!m || m.inline || m.side === "inline" || x.inline || x.side === "inline") return [];
+      return [["left", "right", "top"].includes(x.side) ? x.side : "bottom"];
+    });
+    expectDocks(this, names);
   }
 
   /** Room kept at the screen's left / right edge for a dock there. */
@@ -905,14 +939,14 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     let top: number | undefined;
     // preview: the dock drawn on the device's bottom edge, measured in the device's own px
     // the dock element itself: its capsule may still be sliding in (a transform) at the entrance
-    const pvDock = this._preview && this.shadowRoot?.querySelector(".pv-bar glass-dock:not([inline]):not([side])");
+    const pvDock = this._preview && this.shadowRoot?.querySelector(".pv-bar glass-dock:not([inline]):not([side]):not([top])");
     if (pvDock && this._mode !== "mobile" && typeof c?.dock_space !== "number") {
       const frame = this.shadowRoot!.querySelector(".pv-frame")!.getBoundingClientRect();
       const r = pvDock.getBoundingClientRect();
       if (r.height) top = Math.round((frame.bottom - r.top) / (this._zoom || 1));
     } else if (c && !this._preview && this._mode !== "mobile" && typeof c.dock_space !== "number") {
       const find = (n: Element | ShadowRoot, depth: number): Element | null => {
-        const hit = n.querySelector("glass-dock:not([inline]):not([side])");
+        const hit = n.querySelector("glass-dock:not([inline]):not([side]):not([top])");
         if (hit || !depth) return hit;
         for (const el of n.querySelectorAll("*")) {
           const r = el.shadowRoot && find(el.shadowRoot, depth - 1);
@@ -963,7 +997,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       // its resting place: the top it is fixed at plus its height (not where its entrance has it now)
       if (d && r?.height) topRoom = Math.round(parseFloat(getComputedStyle(d).top) - Math.max(0, this._viewT) + r.height + 6);
       else if (d) topRoom = undefined;
-      else topRoom = 0;
+      // (still to be built: its room stays kept, the cards must not move up and then down again)
+      else if (!this._dockAt(c, "top")) topRoom = 0;
     } else if (c && this._preview) {
       // the preview: the phone's top dock drawn in its own bar – the same room, in the device's px
       const d = this.shadowRoot?.querySelector(".pv-bar.pv-top glass-dock");
@@ -1280,7 +1315,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       if (this._config) this._build(preview.mode);
     }
     window.addEventListener("glass-preview-mode", this._onPreviewMode);
-    if (this._overlayJob) this._scheduleOverlay();
+    if (this._overlayJob) {
+      this._expect(this._eff ?? this._config);
+      this._scheduleOverlay();
+    }
     // Cards inside (e.g. Bubble Card standalone pop-ups) announce their own
     // visibility with `card-visibility-changed`; HA's <hui-card> wrapper around
     // this dashboard would take it as ours and hide the whole screen.
@@ -1336,6 +1374,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     leaveFullscreen(this);
+    expectDocks(this, []);
     // another page of Home Assistant: its animations are its own again
     if (this._config?.animations === false && !this._preview) holdStill(false);
     this._headerRo?.disconnect();
@@ -1392,7 +1431,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       c.max_width ? `--max:${c.max_width}` : "",
       !mobile && dockL ? `--dock-left:${dockL}px` : "",
       !mobile && dockR ? `--dock-right:${dockR}px` : "",
-      dockT ? `--dock-t:${dockT}px` : "",
+      dockT ? `--dock-t:${dockT}` : "",
       spills ? `--spill:${this._spill}px` : "",
     ].join(";");
     const g = this._grid;

@@ -17,7 +17,7 @@ import { merge, same as equal } from "./merge";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, missingFor,
   foreignNotice, describeCard, bareCard, withStudioName, clipTitle, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, withVisibility, type CardPlace } from "./editor";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookItem } from "./look-clip";
-import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec } from "./specs";
+import { PANEL_LISTS, PROGRAMS_LIST, dashboardSpec, offeredTabs } from "./specs";
 import { tSchema } from "./i18n";
 import { machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { SIDEBAR_TEMPLATES, deviceEntities, fillSidebar, refillSidebar } from "../core/sidebar-template";
@@ -34,7 +34,7 @@ import { evalCondition } from "../core/conditions";
 import { buttonFits, buttonName, dockShown, editButtons, getButtonClip, setButtonClip, type ButtonOp } from "./dock-buttons";
 import { lendDock, pickNext, returnDock, type DockLoan } from "../core/dock-lend";
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
-import { getOptions, onOptions, onSelected } from "../core/select";
+import { getOptions, onAnyOptions, onOptions, onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
 
 /**
@@ -3149,12 +3149,13 @@ export class GlassStudio extends LitElement {
         const into = this._drop?.into && k && same(this._drop.list, [...p, ...k.at]) ? "into" : "";
         // its sidebar rolls up with it too: only the card in the tree, its sidebar under the chevron
         const sb = this._sbTree(c, p, depth + 1);
-        const fold = k || sb !== nothing ? JSON.stringify(p) : undefined;
+        const tabs = this._tabNodes(c, p, depth + 1);
+        const fold = k || sb !== nothing || tabs.length ? JSON.stringify(p) : undefined;
         const open = !fold || this._isOpen(fold);
         return html`<div class="branch ${into}">
           ${this._row(...rowText(c, d), d.icon, p, depth, { badges: d.badges, draggable: true, fold })}
           ${k && open ? (hasPages(c) ? this._pageNodes(c, p, depth + 1, nodes) : nodes(k.list, [...p, ...k.at], depth + 1)) : nothing}
-          ${open ? sb : nothing}
+          ${open ? tabs : nothing} ${open ? sb : nothing}
         </div>`;
       });
     };
@@ -4203,6 +4204,49 @@ export class GlassStudio extends LitElement {
     if (String(c.type).endsWith("glass-appliance")) next.sidebar = "lists";
     this._set(this._with(card, next));
     if (pick) this._sel = pick;
+  }
+
+  /** The tabs of a tabs card in the tree, as its editor lists them: its own – moved and removed here too – or the floors and
+   *  rooms its group's panels offer. A click picks the tab in the preview and the card in the inspector. */
+  private _tabNodes(card: Cfg, path: Path, depth: number): unknown[] {
+    if (card.type !== "custom:glass-tabs") return [];
+    const c = this._viewOf(path, card);
+    const own = Array.isArray(c.tabs) && c.tabs.length > 0;
+    const tabs: Cfg[] = own ? c.tabs : offeredTabs(c);
+    const group = tabsGroup(c);
+    const cur = getSelected(group) ?? c.default ?? tabs[0]?.id;
+    const write = (next: Cfg[]) => {
+      const { tabs: _was, ...rest } = c;
+      this._writeCard(path, (next.length ? { ...c, tabs: next } : rest) as Cfg);
+    };
+    const move = (i: number, by: number) => {
+      const next = [...tabs];
+      next.splice(i + by, 0, ...next.splice(i, 1));
+      write(next);
+    };
+    const tool = (icon: string, title: string, run: () => void, disabled = false, warn = false) =>
+      html`<button class="menubtn ${warn ? "warn" : ""}" title=${t(title)} ?disabled=${disabled} @click=${(e: Event) => (e.stopPropagation(), run())}><ha-icon .icon=${icon}></ha-icon></button>`;
+    return tabs.map(
+      (x, i) => html`<div
+        class="node sbrow tabrow"
+        style="--depth:${depth}"
+        title=${t("Show it in the preview")}
+        @click=${() => {
+          this._sel = path;
+          if (x.id !== undefined) setSelected(group, String(x.id));
+        }}
+      >
+        <span class="tw"></span>
+        <ha-icon .icon=${x.icon || "mdi:tab"}></ha-icon>
+        <span class="label"><b>${x.name || x.id || t("Tab")}</b></span>
+        ${x.id !== undefined && x.id === cur ? html`<span class="badge">${t("Shown")}</span>` : nothing}
+        ${own
+          ? html`<span class="rowtools">
+              ${tool("mdi:arrow-up", "Up", () => move(i, -1), i === 0)}${tool("mdi:arrow-down", "Down", () => move(i, 1), i === tabs.length - 1)}${tool("mdi:delete-outline", "Remove", () => write(tabs.filter((_, k) => k !== i)), false, true)}
+            </span>`
+          : nothing}
+      </div>`,
+    );
   }
 
   /** The tree's "Sidebar" branch under a card: its rows, picked, reordered by dragging, removed. */
@@ -6618,10 +6662,13 @@ export class GlassStudio extends LitElement {
     // the rooms and pages in the tree follow what the preview shows
     const again = () => ((this._pgCache = new WeakMap()), this.requestUpdate());
     this._unRooms = onAnySelected(again);
+    // a tabs card's floors or rooms, known once the preview has drawn its panels
+    this._unOffers = onAnyOptions(again);
     this._unPages = onPages(again);
     this._syncDemo();
   }
   private _unRooms?: () => void;
+  private _unOffers?: () => void;
   private _unPages?: () => void;
 
   /** Shift + the wheel: the stage scrolls sideways (a preview wider than the stage), whatever is under the pointer. */
@@ -6671,6 +6718,7 @@ export class GlassStudio extends LitElement {
     window.removeEventListener("keyup", this._onSpace, true);
     window.removeEventListener("blur", this._onBlur);
     window.removeEventListener("glass-preview-dark", this._onPreviewDark);
+    this._unOffers?.();
     this._unRooms?.();
     this._unPages?.();
     this._autoScroll(undefined);

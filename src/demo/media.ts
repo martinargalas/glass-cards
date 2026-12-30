@@ -231,7 +231,7 @@ export function demoMediaService(service: string, list: string[], d: Attrs, get:
         for (const g of through(id, a)) put(g, [get(g)!.state, { repeat: String(d.repeat ?? "off") }]);
         break;
       case "turn_on":
-        if (s.state === "off") put(id, ["idle", {}]);
+        if (s.state === "off") put(id, [Array.isArray(a.source_list) ? "on" : "idle", {}]);
         break;
       case "turn_off":
         put(id, ["off", {}]);
@@ -239,6 +239,8 @@ export function demoMediaService(service: string, list: string[], d: Attrs, get:
       case "select_source":
         // YouTube Music told which speaker to play on
         if (id === MEDIA_SOURCE && typeof d.source === "string" && d.source in MEDIA_STATES) put(id, [s.state, { remote_player_id: d.source }]);
+        // a TV: on, with what was picked
+        else if (Array.isArray(a.source_list) && a.source_list.includes(d.source)) put(id, ["on", { source: d.source }]);
         break;
       case "join": {
         const add = ((Array.isArray(d.group_members) ? d.group_members : [d.group_members]) as string[]).filter((x) => x in MEDIA_STATES);

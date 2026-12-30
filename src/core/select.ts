@@ -85,6 +85,17 @@ export interface SelectOption {
   /** a narrow drop-down's shorter word for it (All rooms: Rooms) */
   short?: string;
   icon?: string;
+  /** a floor's level (0: the ground floor) – the pickers put the floors in its order */
+  level?: number;
+  /** the devices on there (glass-tabs, `count_on`: how many of them, or of the lights) */
+  on?: string[];
+}
+/** Floors in the house's order: every floor first, then up from the ground floor (`down`: from the top one), those without
+ *  a level (the garden) last. Choices that are not floors stay as they are. */
+export function inFloorOrder(list: SelectOption[], down = false): SelectOption[] {
+  if (!list.some((o) => o.level !== undefined)) return list;
+  const at = (o: SelectOption) => (o.id === "all" ? -Infinity : o.level === undefined ? Infinity : o.level * (down ? -1 : 1));
+  return [...list].sort((a, b) => (at(a) === at(b) ? 0 : at(a) - at(b)));
 }
 const OPTIONS = "glass-select-options";
 /** per group, what each card offering into it offers – the group's choices are all of them, each once */
@@ -92,7 +103,11 @@ const offered = new Map<string, Map<object, SelectOption[]>>();
 
 const merged = (group: string): SelectOption[] => {
   const seen = new Map<string, SelectOption>();
-  for (const list of offered.get(group)?.values() ?? []) for (const o of list) if (!seen.has(o.id)) seen.set(o.id, o);
+  for (const list of offered.get(group)?.values() ?? []) for (const o of list) {
+    const was = seen.get(o.id);
+    // several panels' devices: each once
+    seen.set(o.id, was ? (o.on ? { ...was, on: [...new Set([...(was.on ?? []), ...o.on])] } : was) : o);
+  }
   return [...seen.values()];
 };
 
@@ -111,6 +126,12 @@ export function setOptions(group: string, list: SelectOption[] | undefined, sour
 
 export function getOptions(group: string): SelectOption[] | undefined {
   return offered.get(group)?.size ? merged(group) : undefined;
+}
+
+/** Calls `fn` whenever what any group can pick changes; returns the unsubscribe. */
+export function onAnyOptions(fn: () => void): () => void {
+  window.addEventListener(OPTIONS, fn);
+  return () => window.removeEventListener(OPTIONS, fn);
 }
 
 /** Calls `fn` whenever what `group` can pick changes; returns the unsubscribe. */

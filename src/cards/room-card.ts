@@ -1114,7 +1114,8 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         flex: none;
         width: 6px;
         height: 6px;
-        margin-top: 1px;
+        /* turned, its corners reach past its box: room for them, the name's box cuts what lies outside */
+        margin: 1px 2px 0 1px;
         border: solid var(--g-text-2);
         border-width: 1.8px 1.8px 0 0;
         transform: rotate(45deg);

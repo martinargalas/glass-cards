@@ -542,6 +542,13 @@ function formatter(base: Partial<HomeAssistant> | undefined, lang: string) {
 
 const forecastSubs = new Set<() => void>();
 
+/** The demo home's floors: a room card names its own (`floor`), whatever floors Home Assistant has. */
+const FLOORS = {
+  ground_floor: { floor_id: "ground_floor", name: "Ground floor", level: 0, icon: null },
+  first_floor: { floor_id: "first_floor", name: "First floor", level: 1, icon: null },
+  outside: { floor_id: "outside", name: "Outside", level: null, icon: "mdi:tree-outline" },
+};
+
 /**
  * The cards' hass in demo mode. With a real hass (inside HA) everything that is not a
  * card's business – the user, the theme, the language, the dashboards – stays HA's own;
@@ -573,7 +580,7 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
   for (const [id, platform] of Object.entries(MEDIA_PLATFORMS)) entities[id] = { ...(baseEnts[id] ?? {}), entity_id: id, platform };
   return {
     ...(base as HomeAssistant),
-    ...({ entities } as Partial<HomeAssistant>),
+    ...({ entities, floors: { ...(base as { floors?: object } | undefined)?.floors, ...FLOORS } } as unknown as Partial<HomeAssistant>),
     states: all,
     language: base?.language ?? lang,
     locale: base?.locale ?? { language: lang, number_format: "language", time_format: "language" },

@@ -7,6 +7,7 @@ import { GLASS_DEFAULTS, wallpaperElement } from "./liquid-gl";
 import type { GlassMode } from "./types";
 import { tintRgb } from "./card-sidebar";
 import { coverPage } from "./under-pause";
+import { reducedMotion } from "./motion";
 
 /**
  * A modal over the dashboard: on a phone a sheet from the bottom edge, on a tablet or a
@@ -127,6 +128,8 @@ export class GlassSheet extends LitElement {
   opts!: SheetOptions;
   /** a pop-up opened in place of another: its scrim already there (no dimming out and in again) */
   swap = false;
+  /** …and where that one's window stood, open: in the same place this one takes over its glass (_stand) */
+  swapFrom?: DOMRect;
 
   /** the WebGL glass (liquid, dark-liquid) and the light glass, as on a card */
   private _liquid = new LiquidController(this, ".sheet.surface");
@@ -254,6 +257,30 @@ export class GlassSheet extends LitElement {
     }
   }
 
+  /** In place of another pop-up, its window where that one's was (a fading one: wherever): the glass stands from the first
+   *  frame – its blur doesn't come anew – and only what is in it fades in. */
+  private _stand(): boolean {
+    const from = this.swapFrom;
+    const sheet = this.renderRoot.querySelector<HTMLElement>(".sheet");
+    if (!from || !sheet) return false;
+    const narrow = sheet.classList.contains("narrow");
+    const was = sheet.style.transition;
+    sheet.style.transition = "none";
+    sheet.classList.add("open");
+    const at = sheet.getBoundingClientRect();
+    const same = (["left", "top", "width", "height"] as const).every((k) => Math.abs(at[k] - from[k]) < 2);
+    const stays = same || (!!this.opts.fade && !narrow);
+    if (!stays) sheet.classList.remove("open");
+    void sheet.offsetWidth;
+    sheet.style.transition = was;
+    if (!stays) return false;
+    // (a fading pop-up's cards rise in by themselves: cards/popup)
+    if (!reducedMotion())
+      for (const el of sheet.querySelectorAll<HTMLElement>(`:scope > .title, :scope > .head${this.opts.fade && !narrow ? "" : ", :scope > .body"}`))
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+    return true;
+  }
+
   protected override firstUpdated() {
     // the glass drawn where the window comes to rest (it slides / grows in)
     // the WebGL glass drawn once more where it came to rest (its size may have settled meanwhile)
@@ -274,11 +301,12 @@ export class GlassSheet extends LitElement {
     // opened once it lies in the top layer, drawn closed: it slides / grows in from there
     // (opened sooner it would just appear in place)
     const go = () => {
-      this._glassAtRest();
+      if (!this.renderRoot.querySelector(".sheet.open")) this._glassAtRest();
       this._open = true;
       this._push(true);
       this._armAutoClose();
     };
+    if (this._stand()) return go();
     // in place of another pop-up: on its way in from the next frame (no empty moment between them)
     if (this.swap) requestAnimationFrame(go);
     else requestAnimationFrame(() => requestAnimationFrame(go));
@@ -300,6 +328,10 @@ export class GlassSheet extends LitElement {
   };
 
   private _closing = false;
+  /** Open, not on its way out. */
+  get isStanding() {
+    return this._open && !this._closing;
+  }
   /** Closed: slides / fades out – or, `now` (another pop-up taking its place), gone at once. */
   close(now = false) {
     if (!this.isConnected) return;
@@ -311,6 +343,8 @@ export class GlassSheet extends LitElement {
     this._closing = true;
     if (this._open) this._push(false);
     clearTimeout(this._autoTimer);
+    // (one that came in place of another clears as any other)
+    this.swap = false;
     this._open = false;
     this.opts.onClose?.();
     if (this.opts.popup && ![...openSheets].some((s) => s !== this && s.opts.popup && s._open)) lockPage(false);
@@ -576,6 +610,10 @@ export class GlassSheet extends LitElement {
     }
     .scrim.frosted.milky {
       background: linear-gradient(180deg, rgba(244, 245, 247, 0.34), rgba(244, 245, 247, 0.44));
+    }
+    /* clear again by the time it is taken away (close) */
+    .scrim.frosted:not(.open) {
+      transition-duration: 0.22s;
     }
     .scrim.frosted.open {
       opacity: 1;
@@ -1251,10 +1289,13 @@ export function openSheet(opts: SheetOptions): SheetHandle {
   // this one coming in over the same dimmed page – no shrinking away first
   const others = new Set<GlassSheet>([...(document.querySelectorAll("glass-sheet") as NodeListOf<GlassSheet>), ...openSheets]);
   const swap = !!opts.popup && [...others].some((s) => !keep.has(s) && s.isConnected && s.opts?.popup);
+  const last = swap ? [...others].find((s) => !keep.has(s) && s.opts?.popup && s.isStanding) : undefined;
+  const from = last?.renderRoot.querySelector(".sheet")?.getBoundingClientRect();
   for (const s of others) if (!keep.has(s)) s.close(swap && !!s.opts?.popup);
   const el = document.createElement("glass-sheet") as GlassSheet;
   el.opts = opts;
   el.swap = swap;
+  el.swapFrom = from;
   openSheets.add(el);
   if (opts.popup) lockPage(true);
   (opts.within?.isConnected ? opts.within : document.body).appendChild(el);

@@ -1,4 +1,5 @@
 import type { ReactiveController, ReactiveControllerHost } from "lit";
+import { reducedMotion } from "./motion";
 import { asleep } from "./pages";
 import { GLASS_DEFAULTS, blurredBackdrop, getRenderer, registerJob, setFramesMode, webglAvailable, type GlassParams } from "./liquid-gl";
 
@@ -141,6 +142,13 @@ function pump() {
     if (performance.now() - t0 > 6) break;
   }
   if (pending.size) pumping = requestAnimationFrame(pump);
+}
+
+/** Shown now, not on its way in from nothing (a card or a dock before its turn). */
+function seen(el: Element): boolean {
+  for (let n: Node | null = el; n; n = n instanceof ShadowRoot ? n.host : n.parentNode)
+    if (n instanceof Element && Number(getComputedStyle(n).opacity) < 0.05) return false;
+  return true;
 }
 
 export class LiquidController implements ReactiveController {
@@ -321,6 +329,22 @@ export class LiquidController implements ReactiveController {
       if (r.render(el, canvas, p, under)) el.classList.add("lg-on");
     }
   }
+  private born = new WeakMap<HTMLCanvasElement, number>();
+  private arriving = new WeakSet<HTMLCanvasElement>();
+  /** Its glass drawn for the first time: there at once – or, late (the wallpaper still loading, a slow device), over the
+   *  plain glass that stood in for it, which goes only then: no jump from one to the other. */
+  private arrive(el: HTMLElement, canvas: HTMLCanvasElement) {
+    if (el.classList.contains("lg-on") || this.arriving.has(canvas)) return;
+    if (this.frames || reducedMotion() || performance.now() - (this.born.get(canvas) ?? 0) < 120 || !seen(el)) return void el.classList.add("lg-on");
+    this.arriving.add(canvas);
+    void canvas
+      .animate([{ offset: 0, opacity: 0 }], { duration: 280, easing: "ease-out" })
+      .finished.catch(() => undefined)
+      .then(() => {
+        this.arriving.delete(canvas);
+        if (this.canvases.get(el) === canvas) el.classList.add("lg-on");
+      });
+  }
   /** since when a part's glass couldn't be drawn (it keeps the last one for a while) */
   private failed = new WeakMap<HTMLElement, number>();
   private retry?: number;
@@ -342,7 +366,7 @@ export class LiquidController implements ReactiveController {
       let c = this.pcache.get(el);
       if (!this.frames || !c || now - c.at > 1000) this.pcache.set(el, (c = { p: this.params(el), at: now }));
       if (r.render(el, canvas, c.p, under)) {
-        el.classList.add("lg-on");
+        this.arrive(el, canvas);
         this.failed.delete(el);
       } else if (el.classList.contains("lg-on")) {
         // a frame that can't be read for a moment (a video between frames, a picture reloading):
@@ -396,6 +420,7 @@ export class LiquidController implements ReactiveController {
         if (cs.isolation !== "isolate") el.style.isolation = "isolate";
         canvas = document.createElement("canvas");
         canvas.className = "lg";
+        this.born.set(canvas, performance.now());
         canvas.setAttribute("aria-hidden", "true");
         el.prepend(canvas);
         this.canvases.set(el, canvas);

@@ -96,8 +96,11 @@ const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
 /** The period's name: "Pondělí 27.10." / short "Po 27.10.", "43. týden", "Říjen" (another
  *  year: "Říjen 2025" / short "Říj 2025"), "2026". Short for narrow bars (phones). */
-export function periodLabel(p: Period, lang: string, short = false, now = new Date()): string {
+export function periodLabel(p: Period, lang: string, short: boolean | "number" = false, now = new Date()): string {
   const d = periodStart(p, now);
+  // numbers alone, for the narrowest: 12/30, 12/2026 (a week and a year are numbers already)
+  if (short === "number" && p.kind === "day") return d.toLocaleDateString(lang, { day: "numeric", month: "numeric" });
+  if (short === "number" && p.kind === "month") return d.toLocaleDateString(lang, { month: "numeric", year: "numeric" });
   if (p.kind === "day") {
     const date = d.toLocaleDateString(lang, { day: "numeric", month: "numeric" });
     return `${cap(d.toLocaleDateString(lang, { weekday: short ? "short" : "long" }))} ${date}`;

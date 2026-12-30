@@ -2,19 +2,20 @@ import { css, html, nothing, type PropertyValues } from "lit";
 import { cssColor } from "../core/colors";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
-import { buildChildren, type ChildEl } from "../core/container";
+import { buildChildren, cardSource, type ChildEl } from "../core/container";
 import { preview, previewSize, settings } from "../core/settings";
 import { dockSize } from "../core/dock-space";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
 import { LiquidController } from "../core/liquid";
-import { lightnessBehind, registerJob, wallpaperElement } from "../core/liquid-gl";
+import { lightnessBehind, registerJob, setGlassFlow, wallpaperElement } from "../core/liquid-gl";
 import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
 import { dropGone, getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
 import { inIntro, inStudio, pageBack, reducedMotion } from "../core/motion";
 import { dockClaimed, dockKept, dockLoan, dockPages, isDockPage, keepDock, onDockHome, onDockLoan, pickNext, stayDock, type DockLoan } from "../core/dock-lend";
+import { onDockTabs, placeDock, tabsAt, type DockPlace, type DockTab, type DockTabs } from "../core/dock-tabs";
 import { popupOfHash } from "../core/popup-hashes";
 import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
 import { materials, matTint, type Material } from "../core/materials";
@@ -61,6 +62,9 @@ import { measureStrip, showInStrip, stripGestures } from "../core/dock-strip";
  *
  *   compact: true    # the small variant (a phone's tab bar): smaller buttons, with labels their names
  *                    #   small under the icons; without, the icons alone; one capsule (no breaks)
+ *
+ * Tabs of the page at the dock: a glass-tabs card with `dock: left` (or right, top, bottom) shows its tabs here, in a
+ * capsule after the buttons, in the dock's own look – as long as that card is on the page (core/dock-tabs).
  *
  * The dashboard's main menu, always there: `keep: true` – an open pop-up neither borrows the dock nor hides it
  * (its pages or periods show in its own header), and the pop-ups it opens are pages: no close button, no closing by
@@ -152,9 +156,21 @@ class GlassDock extends GlassElement<DockConfig> {
   static override popupCapable = false;
   static override backgroundCapable = false;
   static override parts = DOCK_PARTS;
-  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true }, _dots: { state: true } };
+  static override properties = { ...GlassElement.properties, _hash: { state: true }, _picked: { state: true }, _mini: { state: true }, _loan: { state: true }, _dots: { state: true }, _tabsOpen: { state: true }, _tabsFold: { state: true } };
   /** lent to an open pop-up (core/dock-lend): its choices instead of the dock's own buttons */
   declare _loan?: DockLoan;
+  /** tabs given to it: the capsule whose choices are open (one button until tapped), and whether they fit beside its own */
+  declare _tabsOpen: boolean;
+  declare _tabsFold: boolean;
+  private _untabs?: () => void;
+  private _liquid: LiquidController;
+  /** the tabs last shown: drawn on while their capsule flows back into the dock */
+  private _held?: DockTabs[];
+  /** how far their capsule has come out of the dock (0–1), where it is going, and the run that takes it there */
+  private _bud = { at: 0, v: 0, to: 0, run: 0, wait: 0 };
+  /** the capsule's length before it opened or closed */
+  private _tabsFrom?: number;
+  private _tabsNeed = { key: "", need: 0 };
   /** a pop-up's pages as dots on its own button here (bottom_menu: dots) – the buttons stay */
   declare _dots?: DockLoan;
   private _unloan?: () => void;
@@ -171,7 +187,9 @@ class GlassDock extends GlassElement<DockConfig> {
     super();
     this._hash = location.hash;
     this._mini = false;
-    new LiquidController(this, ".dock:not(.bare)", undefined, undefined, () => wallpaperElement(), undefined, () => this._live());
+    this._tabsOpen = false;
+    this._tabsFold = false;
+    this._liquid = new LiquidController(this, ".dock:not(.bare)", undefined, undefined, () => wallpaperElement(), undefined, () => this._live());
   }
 
   static getConfigElement() {
@@ -226,12 +244,15 @@ class GlassDock extends GlassElement<DockConfig> {
     const side = this._side();
     const from = side === "left" ? "translateX(-40px)" : side === "right" ? "translateX(40px)" : this._top() ? "translateY(-50px)" : "translateY(50px)";
     const at = side ? 200 : 500;
-    this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, i) =>
-      nav.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 850, delay: at + i * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }),
-    );
+    const coming: Animation[] = [];
+    this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav, i) => {
+      coming.push(nav.animate([{ transform: from }, { transform: "none" }], { duration: 850, delay: at + i * 100, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }));
+      // whole early on its way: half seen, glass shows the sharp picture under it
+      coming.push(nav.animate([{ offset: 0, opacity: 0 }], { duration: 140, delay: at + i * 100, easing: "ease-out", fill: "backwards" }));
+    });
     const btns = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".btn") ?? [])];
     const pop = (el: HTMLElement, i: number) =>
-      el.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: at + 150 + i * 40, easing: "cubic-bezier(0.34, 1.9, 0.64, 1)", fill: "backwards" });
+      coming.push(el.animate([{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "none" }], { duration: 500, delay: at + 150 + i * 40, easing: "cubic-bezier(0.34, 1.9, 0.64, 1)", fill: "backwards" }));
     btns.forEach((b, i) => pop(b, i));
     // the highlight pops up with its button – not there ahead of it while the buttons come
     this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock").forEach((nav) => {
@@ -239,6 +260,22 @@ class GlassDock extends GlassElement<DockConfig> {
       const on = btns.findIndex((b) => b.classList.contains("on") && nav.contains(b));
       if (pill && on >= 0) pop(pill, on);
     });
+    // not before its glass is drawn (the wallpaper still loading, a slow device) – for a second at the most
+    const navs = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock") ?? [])];
+    const born = performance.now();
+    const drawn = () => navs.every((n) => !n.querySelector(":scope > canvas.lg") || n.classList.contains("lg-on"));
+    if (drawn()) return;
+    coming.forEach((a) => a.pause());
+    const wait = () => {
+      const t = performance.now() - born;
+      if (!drawn() && t < 1000 && this.isConnected) return void requestAnimationFrame(wait);
+      // the time it waited counts into its delay
+      for (const a of coming) {
+        a.currentTime = Math.min(t, at);
+        a.play();
+      }
+    };
+    requestAnimationFrame(wait);
   }
 
   /** In a header its width settles after it is drawn (the icon beside it, the window opening): the highlight follows. */
@@ -387,6 +424,7 @@ class GlassDock extends GlassElement<DockConfig> {
     if (side) this.setAttribute("side", side);
     else this.removeAttribute("side");
     this.toggleAttribute("top", this._top());
+    placeDock(this, this._named(), this._place());
     const off = this._config?.offset;
     const far = Number.isFinite(off) && !this._config?.inline && !this._config?.in_header;
     for (const at of ["side", "top", "bottom"]) {
@@ -423,6 +461,10 @@ class GlassDock extends GlassElement<DockConfig> {
         ?.querySelectorAll<HTMLElement>("nav.dock")
         .forEach((nav) => nav.animate([{ opacity: 0.4, transform: "scale(0.92)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.34, 1.4, 0.64, 1)" }));
     }
+    if (changed.has("_tabsOpen" as any) || changed.has("_tabsFold" as any)) this._pillAt.clear();
+    this._fitTabs();
+    this._flowTabs();
+    if (changed.has("_tabsOpen" as any)) this._springTabs();
     this._copyWallpaper();
     if (changed.has("_loan" as any)) void this._springLoan();
     // more buttons than fit: they scroll, the open one in view
@@ -467,6 +509,369 @@ class GlassDock extends GlassElement<DockConfig> {
     if (!CSS.supports("width", own)) return undefined;
     const most = `calc(${whole} - 32px)`;
     return `min(${own}, ${column || device ? most : `var(--dock-max, ${most})`})`;
+  }
+
+  /** The edge it floats at – none in a panel or a pop-up's header. */
+  private _place() {
+    const c = this._config;
+    if (!c || c.inline || c.in_header || !this.isConnected) return undefined;
+    return this._side() ?? (this._top() ? "top" : "bottom");
+  }
+
+  /** The edge its own settings give it, whatever this device's say: what a card names it by. */
+  private _named(): DockPlace | undefined {
+    const now = this._place();
+    const own = (cardSource.get(this) as DockConfig | undefined) ?? this._config;
+    return now && (own?.inline ? now : own?.side === "left" || own?.side === "right" || own?.side === "top" ? own.side : own?.side === "inline" ? now : "bottom");
+  }
+
+  /** The tabs shown here now: none while a pop-up is open over the page they belong to. */
+  private _tabs(): DockTabs[] {
+    return this._hash.length > 1 ? [] : tabsAt(this);
+  }
+
+  /** Do the tabs fit after the dock's own buttons? Measured while all are drawn, remembered for when they aren't. */
+  private _fitTabs() {
+    const tabs = this._tabs();
+    if (!tabs.length) {
+      if (this._held) return;
+      this._tabsOpen = false;
+      this._tabsFold = false;
+      return;
+    }
+    const c = this._config!;
+    const column = !!this._side();
+    const key = JSON.stringify([tabs.map((t) => [t.drop, t.items.map((i) => i.name)]), c.items!.map((i) => i.name), c.labels, c.size, c.compact, column]);
+    if (key !== this._tabsNeed.key) {
+      this._tabsNeed = { key, need: 0 };
+      if (this._tabsFold) return void (this._tabsFold = false);
+    }
+    if (!this._tabsFold && !this._tabsOpen) {
+      const navs = [...this.shadowRoot!.querySelectorAll<HTMLElement>("nav.dock")];
+      let need = 12 * (navs.length - 1);
+      for (const nav of navs) {
+        const btns = [...nav.querySelectorAll<HTMLElement>(".btn")];
+        const cs = getComputedStyle(nav);
+        need += 2 * (parseFloat(cs.getPropertyValue("--dock-pad")) || 7) + (parseFloat(cs.gap) || 0) * (btns.length - 1);
+        // (stretched buttons share the screen's width: what they need is less)
+        const wide = !column && !!c.stretch;
+        for (const b of btns) need += column || (wide && !b.classList.contains("lab")) ? b.offsetHeight : wide ? (b.querySelector<HTMLElement>(".name")?.offsetWidth ?? 0) + 24 : b.offsetWidth;
+      }
+      this._tabsNeed.need = need;
+    }
+    const box = (this.parentNode as Element | null)?.classList;
+    const device = box?.contains("pv-bar") || box?.contains("pv-side") ? previewSize(preview.mode) : { w: window.innerWidth, h: window.innerHeight };
+    const view = (n: string) => parseFloat(getComputedStyle(this).getPropertyValue(n)) || 0;
+    const room = (column ? device.h : device.w - view("--glass-view-l") - view("--glass-view-r")) - 32;
+    this._tabsFold = this._tabsNeed.need > room;
+  }
+  protected override willUpdate(changed: PropertyValues) {
+    super.willUpdate(changed);
+    if (!changed.has("_tabsOpen" as any) || !this.hasUpdated) return;
+    const nav = this.shadowRoot?.querySelector<HTMLElement>("nav.tabs");
+    this._tabsFrom = nav ? (this._side() ? nav.offsetHeight : nav.offsetWidth) : undefined;
+  }
+
+  /** The tabs came to the page or left it: their capsule flows out of the dock or back into it. */
+  private _flowTabs() {
+    const to = this._tabs().length ? 1 : 0;
+    const b = this._bud;
+    if (!this._held || to === b.to) return;
+    b.to = to;
+    const run = ++b.run;
+    clearTimeout(b.wait);
+    const end = () => {
+      b.at = to;
+      b.v = 0;
+      this._endBud();
+      if (to) return;
+      this._held = undefined;
+      this.requestUpdate();
+    };
+    if (reducedMotion()) return end();
+    const go = () => {
+      // waited for the entrance: measured again, the page has settled since
+      if (b.wait) {
+        b.wait = 0;
+        this._clearBud();
+        this._drawBud(b.at);
+      }
+      const from = performance.now();
+      let last = from;
+      let calm = 0;
+      const step = (now: number) => {
+        if (run !== b.run || !this.isConnected) return;
+        // the new page is being built and its cards rise: off once the frames come evenly
+        if (calm < 10 && now - from < 900) {
+          calm = now - last < 22 ? calm + 1 : 0;
+          last = now;
+          requestAnimationFrame(step);
+          return;
+        }
+        // a frame held up elsewhere (the page's cards drawn): the motion goes on from where it was, it never leaps
+        const dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
+        last = now;
+        // a spring that never swings past, kept in motion when turned back half way
+        const w = to ? 7 : 9;
+        const y = b.at - to;
+        const c = b.v + w * y;
+        const f = Math.exp(-w * dt);
+        b.at = to + (y + c * dt) * f;
+        b.v = (b.v - w * c * dt) * f;
+        if (Math.abs(b.at - to) < 0.0004) return end();
+        this._drawBud(b.at);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    void (async () => {
+      // laid out for good first (the tabs may fold to one button); all before the next paint
+      while (!(await this.updateComplete));
+      if (run !== b.run || !this.isConnected) return;
+      this._drawBud(b.at);
+      // the dashboard's entrance: after the dock itself has come in
+      if (to && inIntro() && !inStudio(this)) b.wait = window.setTimeout(go, 1000);
+      else go();
+    })();
+  }
+
+  /** The dock's capsules measured with the tabs' one and without it, once for the whole way. */
+  private _measureBud() {
+    const navs = [...(this.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock") ?? [])];
+    const nav = navs.pop();
+    if (!nav?.classList.contains("tabs")) return undefined;
+    const col = !!this._side();
+    // (in the dock's own px: the editor's preview is scaled)
+    const box = (n: HTMLElement) => {
+      const r = n.getBoundingClientRect();
+      const k = (n.offsetWidth ? r.width / n.offsetWidth : 1) || 1;
+      return col ? { at: r.top / k, len: n.offsetHeight } : { at: r.left / k, len: n.offsetWidth };
+    };
+    const last = navs.map(box);
+    const full = box(nav).len;
+    const btns = [...nav.querySelectorAll<HTMLElement>(".btn")].map((el) => {
+      const size = col ? el.offsetHeight : el.offsetWidth;
+      const r = el.getBoundingClientRect();
+      const n = nav.getBoundingClientRect();
+      const k = (nav.offsetWidth ? n.width / nav.offsetWidth : 1) || 1;
+      return { el, mid: (col ? r.top - n.top : r.left - n.left) / k + size / 2, size };
+    });
+    nav.style.display = "none";
+    const first = navs.map(box);
+    nav.style.removeProperty("display");
+    const lift = document.createElement("i");
+    lift.className = "lift";
+    return { navs, nav, col, last, first, full, btns, lift, shadow: getComputedStyle(nav).boxShadow, glass: false };
+  }
+
+  /**
+   * The tabs' capsule `at` of its way out of the dock. The page's layout is the final one all the way: the capsules are
+   * only moved, and the glass is drawn as it is by now. Liquid glass parts as drops do – the dock grows longer,
+   * draws in at the waist, and the neck of glass between the two thins until it lets go (core/liquid-gl's necks); their two canvases meet
+   * in the middle of the air between them. Other glass has no neck: the capsule grows out of the dock, fading in.
+   */
+  private _drawBud(at: number) {
+    let g = this._budBox;
+    if (g && (!g.nav.isConnected || g.navs.some((n) => !n.isConnected))) (this._clearBud(), (g = undefined));
+    const fresh = !g;
+    g ??= this._budBox = this._measureBud();
+    if (!g) return;
+    const { navs, nav, col, full } = g;
+    const smooth = (x: number) => ((x = Math.min(1, Math.max(0, x))), x * x * (3 - 2 * x));
+    const AIR = 12;
+    // where the capsule begins and ends, from where it will begin: at first inside the dock's end
+    const end = -18 + at * (full + 18);
+    // …and stays there while the dock grows longer as one; then the two draw apart, as a cell dividing
+    const start = -60 + 60 * smooth((at - 0.3) / 0.55);
+    // the dock gives way as the capsule takes the room: the two stay centred together
+    // (setting off and settling softly, not at once as the glass passes the dock's end)
+    const soft = 6 / (full + AIR);
+    const u = (end + AIR) / (full + AIR);
+    const e = u <= -soft ? 0 : u < soft ? (u + soft) ** 2 / (4 * soft) : u;
+    const move = (n: HTMLElement, by: number) => (n.style.translate = col ? `0 ${by.toFixed(3)}px` : `${by.toFixed(3)}px 0`);
+    let push = 0;
+    let len = 0;
+    navs.forEach((n, i) => {
+      const a = g!.first[i];
+      const b = g!.last[i];
+      const by = (a.at - b.at) * (1 - e);
+      len = b.len;
+      // a dock as wide as the screen makes room by growing narrower
+      if (Math.abs(a.len - b.len) > 1) {
+        len = b.len + (a.len - b.len) * (1 - e);
+        const [size, margin] = col ? ["height", "margin-bottom"] : ["width", "margin-right"];
+        n.style.flex = "none";
+        n.style.boxSizing = "border-box";
+        n.style.setProperty(size, `${len.toFixed(3)}px`);
+        n.style.setProperty(margin, `${(b.len - len).toFixed(3)}px`);
+      }
+      push = by + len - b.len;
+      move(n, by);
+    });
+    move(nav, push);
+    for (const n of [...navs, nav]) n.style.willChange = "translate";
+    nav.style.pointerEvents = this._bud.to ? "" : "none";
+    const prev = navs[navs.length - 1];
+    if (prev) {
+      // half the air, and a px over: no hairline where the two canvases meet
+      const HALF = AIR / 2 + 1;
+      const melt = 60 * smooth((at - 0.15) / 0.25) * (1 - smooth((at - 0.6) / 0.36));
+      const body = end - start;
+      const axis = { shapeAxis: col ? 1 : 0 };
+      const ext = (before: number, after: number): [number, number, number, number] => (col ? [before, 0, after, 0] : [0, after, 0, before]);
+      // while joined the two are one piece of glass: the light bends about both, then about each
+      const own = smooth((at - 0.68) / 0.27);
+      const whole = len + e * (full + AIR);
+      const across = col ? nav.offsetWidth : nav.offsetHeight;
+      const frame = (one: [number, number], both: [number, number]): [number, number, number, number] => {
+        const [x, l] = [0, 1].map((n) => both[n] + (one[n] - both[n]) * own);
+        return col ? [0, x, across, l] : [x, 0, l, across];
+      };
+      setGlassFlow(prev, {
+        ...axis,
+        frame: frame([0, len], [0, whole]),
+        peer: nav,
+        join: 1 - own,
+        share: e / 2,
+        ext: ext(0, HALF),
+        shapeRight: HALF,
+        neckRight: (body + HALF) / (len + HALF),
+        neckInRight: AIR - HALF + start,
+        neckKRight: Math.max(0.01, melt),
+      });
+      setGlassFlow(nav, {
+        ...axis,
+        frame: frame([start, body], [-len - AIR, whole]),
+        peer: prev,
+        join: 1 - own,
+        share: 1 - e / 2,
+        ext: ext(HALF, 0),
+        shapeLeft: HALF + start,
+        shapeRight: full - end,
+        neckLeft: (len + HALF + start + full - end) / (full + HALF),
+        neckInLeft: AIR - HALF,
+        neckK: Math.max(0.01, melt),
+      });
+    }
+    this._liquid.refresh(!fresh);
+    const lens = (n?: HTMLElement) => (n?.classList.contains("lg-on") ? n.querySelector<HTMLElement>(":scope > canvas.lg") : null);
+    const a = lens(prev);
+    const b = lens(nav);
+    if (a && b) {
+      // (on a fresh load the glass comes a few frames later than the capsule: what stood in for it is taken back)
+      if (!g.glass) {
+        g.glass = true;
+        for (const k of ["opacity", "scale", "transform-origin", "transition"]) nav.style.removeProperty(k);
+        a.style.cssText = `border-radius:0;${col ? "height:calc(100% + 7px);width:100%" : "width:calc(100% + 7px);height:100%"}`;
+        b.style.cssText = `border-radius:0;${col ? "top:-7px;height:calc(100% + 7px);width:100%" : "left:-7px;width:calc(100% + 7px);height:100%"}`;
+        // its shadow goes with the glass, not with its box
+        nav.style.boxShadow = "none";
+        g.lift.style.boxShadow = g.shadow;
+        nav.append(g.lift);
+      }
+      const l = g.lift.style;
+      const from = Math.max(-AIR, start);
+      const size = Math.max(0, end - from);
+      l.opacity = String(smooth((at - 0.1) / 0.4));
+      l.inset = col ? `${from}px 0 auto 0` : `0 auto 0 ${from}px`;
+      if (col) l.height = `${size}px`;
+      else l.width = `${size}px`;
+    } else {
+      nav.style.transition = "none";
+      nav.style.opacity = String(smooth(at / 0.7));
+      nav.style.transformOrigin = col ? "50% 0" : "0 50%";
+      nav.style.scale = String(0.6 + 0.4 * at);
+    }
+    // each button as the glass reaches it
+    const pill = nav.querySelector<HTMLElement>(".goo");
+    const reach = Math.min(...g.btns.map((x) => Math.min(x.size * 0.9, full - x.mid)));
+    for (const { el, mid } of g.btns) {
+      const k = smooth((end - mid + reach * 0.2) / (reach * 1.2));
+      el.style.opacity = String(k);
+      el.style.scale = String(0.7 + 0.3 * k);
+      if (pill && el.classList.contains("on")) pill.style.opacity = String(k);
+    }
+  }
+  private _budBox?: NonNullable<ReturnType<GlassDock["_measureBud"]>>;
+
+  /** At rest: everything as the styles have it. */
+  private _endBud() {
+    this._clearBud();
+    this._liquid.refresh();
+  }
+  private _clearBud() {
+    const g = this._budBox;
+    this._budBox = undefined;
+    if (!g) return;
+    for (const n of [...g.navs, g.nav]) {
+      setGlassFlow(n, undefined);
+      for (const k of ["translate", "will-change", "flex", "box-sizing", "width", "height", "margin-right", "margin-bottom", "pointer-events", "box-shadow", "opacity", "scale", "transform-origin", "transition"]) n.style.removeProperty(k);
+      n.querySelector<HTMLElement>(":scope > canvas.lg")?.removeAttribute("style");
+    }
+    g.lift.remove();
+    for (const el of [...g.btns.map((x) => x.el), g.nav.querySelector<HTMLElement>(".goo")]) (el?.style.removeProperty("opacity"), el?.style.removeProperty("scale"));
+  }
+
+  /** Opened or closed: the capsule springs from the length it had. */
+  private _springTabs() {
+    const nav = this.shadowRoot?.querySelector<HTMLElement>("nav.tabs");
+    const from = this._tabsFrom;
+    this._tabsFrom = undefined;
+    if (!nav || !from || reducedMotion() || this._bud.to !== 1 || this._bud.at !== 1) return;
+    const len = this._side() ? "height" : "width";
+    const to = this._side() ? nav.offsetHeight : nav.offsetWidth;
+    if (Math.abs(to - from) < 2) return;
+    // (at the end of its row: it opens from where its button was)
+    const still = { flex: "none", boxSizing: "border-box", ...(len === "width" ? { marginLeft: "auto" } : {}) };
+    nav.animate([{ ...still, [len]: `${from}px` }, { ...still, [len]: `${to}px` }], { duration: 520, easing: "cubic-bezier(0.32, 1.18, 0.6, 1)" });
+    const others = this._tabsOpen ? [...nav.querySelectorAll<HTMLElement>(".btn")] : [...this.shadowRoot!.querySelectorAll<HTMLElement>("nav.dock:not(.tabs) .btn")];
+    if (this._tabsOpen || this._tabsFold)
+      others.forEach((b, i) => b.animate([{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 60 + i * 35, easing: "cubic-bezier(0.34, 1.5, 0.64, 1)", fill: "backwards" }));
+  }
+
+  private _onResize = () => {
+    if (tabsAt(this).length) this.requestUpdate();
+  };
+  /** A tap anywhere else closes the choices opened. */
+  private _onOutside = (e: Event) => {
+    if (this._tabsOpen && !e.composedPath().includes(this)) this._tabsOpen = false;
+  };
+
+  /** Tabs given to the dock: buttons like its own. One button – the picked tab – when set so, or when they don't all fit. */
+  private _tabsCap(t: DockTabs) {
+    const c = this._config!;
+    const side = this._side();
+    const cur = t.items.find((i) => i.id === t.current) ?? t.items[0];
+    const one = (t.drop || this._tabsFold) && !this._tabsOpen;
+    const btn = (i: DockTab) => {
+      // (small names under the icons: the picked tab alone goes without, a round button)
+      const stack = !!c.labels && !side && !!c.compact;
+      const lab = !!c.labels && !side && !(one && stack);
+      const on = i === cur;
+      return html`<button
+        class="btn ${on ? "on" : ""} ${lab ? "lab" : ""}"
+        title=${side || lab ? "" : i.name}
+        data-tip=${side ? i.name : nothing}
+        aria-label=${i.name}
+        aria-pressed=${one ? nothing : on ? "true" : "false"}
+        aria-expanded=${one ? "false" : nothing}
+        ?data-on=${on}
+        @click=${() => {
+          this._arm();
+          if (one) return void (this._tabsOpen = true);
+          this._tabsOpen = false;
+          t.pick(i.id);
+        }}
+      >
+        ${i.icon && !(lab && c.show_icons === false) ? html`<ha-icon .icon=${i.icon}></ha-icon>` : lab && !stack ? nothing : html`<span class="mark">${i.mark}</span>`}
+        ${lab ? html`<span class="name">${i.name}</span>` : nothing}
+        ${i.count ? html`<span class="badge count" style=${t.count_color ? `background:${cssColor(t.count_color)};color:#fff` : ""}>${i.count}</span>` : nothing}
+      </button>`;
+    };
+    return html`<nav class="dock tabs ${one ? "one" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style="--dock-gaps:0"><div class="strip">
+        <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
+        ${(one ? [cur] : t.items).map(btn)}
+      </div></nav>`;
   }
 
   /** At the screen's top (a row, as at the bottom) – not in a panel. */
@@ -527,6 +932,8 @@ class GlassDock extends GlassElement<DockConfig> {
     const root = this.shadowRoot;
     if (!root || this._grab) return;
     const navs = [...root.querySelectorAll<HTMLElement>("nav.dock")];
+    // a capsule gone (the tabs with their page): coming back it is a new one, its highlight not placed yet
+    for (const n of [...this._pillAt.keys()]) if (n >= navs.length) this._pillAt.delete(n);
     // the open button moved from one capsule to another (side docks with a break): the highlight leaves
     // the one and flies over into the other – not just fading out there and in here
     const onIn = (nav: HTMLElement) => [...nav.querySelectorAll<HTMLElement>(".btn")].findIndex((b) => b.classList.contains("on"));
@@ -758,6 +1165,24 @@ class GlassDock extends GlassElement<DockConfig> {
     return !!c?.keep && this._top() && !c.in_header && settings.mode === "mobile" && this.isConnected && !inStudio(this);
   }
 
+  /** The loan that has stood long enough to be shown. */
+  private _ripe?: DockLoan;
+  private _ripening?: DockLoan;
+  private _ripen(l: DockLoan) {
+    if (this._ripening === l) return;
+    this._ripening = l;
+    let frames = 3;
+    const wait = () => {
+      if (this._ripening !== l) return;
+      if (frames--) return void requestAnimationFrame(wait);
+      this._ripening = undefined;
+      if (dockLoan() !== l) return;
+      this._ripe = l;
+      this._onLoan();
+    };
+    wait();
+  }
+
   private _onLoan = () => {
     const c = this._config;
     stayDock(this, this._stays());
@@ -794,6 +1219,13 @@ class GlassDock extends GlassElement<DockConfig> {
       this._dots = dots;
     }
     if (next === this._loan) return;
+    // a pop-up opening lends its menu a few frames before its own header may claim it: taken only once that is settled,
+    // or the dock's buttons would go and pop up again for nothing (one loan after another: at once)
+    if (next && !next.hidden && !next.studio && !c?.in_header && next !== this._ripe && this.hasUpdated && !this.shadowRoot?.querySelector("nav.lent")) {
+      this._ripen(next);
+      return;
+    }
+    this._ripe = undefined;
     // (a header's dock comes with its pop-up: no capsule springing from the dashboard's dock's size)
     this._fromW = c?.in_header ? undefined : this.shadowRoot?.querySelector<HTMLElement>("nav.dock")?.getBoundingClientRect().width;
     this._unlit?.();
@@ -897,6 +1329,9 @@ class GlassDock extends GlassElement<DockConfig> {
     window.addEventListener("hashchange", this._onNav);
     this._unsel = onAnySelected(this._onPick);
     this._unloan = onDockLoan(this._onLoan);
+    this._untabs = onDockTabs(() => this.requestUpdate());
+    window.addEventListener("resize", this._onResize);
+    document.addEventListener("pointerdown", this._onOutside, true);
     // (after its config: a pop-up opened before the dock came)
     queueMicrotask(this._onLoan);
     this._onPick();
@@ -976,6 +1411,14 @@ class GlassDock extends GlassElement<DockConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    placeDock(this, undefined);
+    clearTimeout(this._bud.wait);
+    this._clearBud();
+    this._bud = { at: 0, v: 0, to: 0, run: this._bud.run + 1, wait: 0 };
+    this._held = undefined;
+    this._untabs?.();
+    window.removeEventListener("resize", this._onResize);
+    document.removeEventListener("pointerdown", this._onOutside, true);
     keepDock(this, false);
     stayDock(this, false);
     dockPages(this, []);
@@ -1113,6 +1556,11 @@ class GlassDock extends GlassElement<DockConfig> {
     const open = popupOfHash(this._hash);
     const onPage = !!c.keep && !!open && (isDockPage(open) || c.items!.some((it) => !!it.link && it.link === open));
     const pg = pages(pageScope(this));
+    const given = this._tabs();
+    if (given.length) this._held = given;
+    const tabs = this._held ?? [];
+    // the tabs opened with no room beside the buttons: in their place until one is picked
+    const own = this._tabsOpen && this._tabsFold ? [] : caps;
     // shrunk: the open button stays (none open: the first)
     const isOn = (it: DockItem) => {
       const link = it.link ?? it.tap_action?.navigation_path;
@@ -1164,13 +1612,13 @@ class GlassDock extends GlassElement<DockConfig> {
           : nothing}
       </button>`;
     };
-    return html`${c.fade && !c.inline && !side && !this._top() && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
+    return html`${c.fade && !c.inline && !side && !this._top() && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${own.map(
       (items) =>
         html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : `--dock-gaps:${caps.length - 1};--dock-share:${items.length / c.items!.length}`}><div class="strip">
           <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
           ${items.map(btn)}
         </div></nav>`,
-    )}${this._status()}<svg class="defs" aria-hidden="true">
+    )}${tabs.map((t) => this._tabsCap(t))}${this._status()}<svg class="defs" aria-hidden="true">
         <filter id="dock-goo" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
           <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
@@ -1532,6 +1980,21 @@ class GlassDock extends GlassElement<DockConfig> {
         top: 5px;
         right: 5px;
       }
+      /* how many are on behind a tab: not a warning */
+      .badge.count {
+        background: #f5a300;
+        color: #1c1c1e;
+      }
+      /* a tab without an icon: its short word */
+      .mark {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: calc(17px * var(--dock-k, 1));
+        font-weight: 600;
+        line-height: 1.15;
+      }
       /* a material picked for it: its glass, the colour tints it; the number readable on it */
       .badge.mat {
         color: var(--g-text);
@@ -1660,6 +2123,13 @@ class GlassDock extends GlassElement<DockConfig> {
         height: 100%;
         border-radius: inherit;
         z-index: -1;
+        pointer-events: none;
+      }
+      /* the shadow of a capsule on its way out of the dock */
+      .lift {
+        position: absolute;
+        z-index: -2;
+        border-radius: 999px;
         pointer-events: none;
       }
       .btn {
@@ -1926,14 +2396,14 @@ class GlassDock extends GlassElement<DockConfig> {
       }
       /* length: the capsules (each by its number of buttons) that long together, the buttons spread over them –
          not lent to a pop-up, nor shrunk: then as wide as what they hold */
-      :host([long]:not([side]):not([mini])) nav.dock:not(.lent) {
+      :host([long]:not([side]):not([mini])) nav.dock:not(.lent, .tabs) {
         width: calc((var(--dock-len) - var(--dock-gaps, 0) * 12px) * var(--dock-share, 1));
       }
       :host([long]:not([side]):not([scroll]):not([mini])) nav.dock:not(.lent) .btn {
         flex-grow: 1;
         justify-content: center;
       }
-      :host([long][side]) nav.dock {
+      :host([long][side]) nav.dock:not(.tabs) {
         box-sizing: border-box;
         height: calc((var(--dock-len) - var(--dock-gaps, 0) * 12px) * var(--dock-share, 1));
         min-height: max-content;
@@ -1947,6 +2417,31 @@ class GlassDock extends GlassElement<DockConfig> {
           var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)));
       }
       /* collapse: shrunk to the open button – smaller, its name and pages still there */
+      /* small names under short words: each tab as wide as its name */
+      :host([stack]) nav.dock.tabs .btn.lab {
+        width: auto;
+        min-width: var(--dock-btn);
+        padding: 0 10px;
+      }
+      :host([stack]) nav.dock.tabs .btn.lab .name {
+        max-width: none;
+      }
+      /* the picked tab alone: a round button beside the dock, stretched or not */
+      :host(:not([side])) nav.dock.tabs.one,
+      :host(:not([side])) nav.dock.tabs.one .btn {
+        flex: none;
+      }
+      :host(:not([side])) nav.dock.tabs.one {
+        width: auto;
+      }
+      :host(:not([side])) nav.dock.tabs.one .btn:not(.lab) {
+        width: var(--dock-btn);
+        min-width: 0;
+        padding: 0;
+      }
+      :host([mini]) nav.tabs {
+        display: none;
+      }
       :host([mini]) .btn:not(.keep) {
         display: none;
       }

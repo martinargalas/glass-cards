@@ -3,6 +3,8 @@ import { PALETTES } from "../core/settings";
 import { PRESETS, trackList } from "../core/layout";
 import { t } from "./i18n";
 import { popupMenu } from "../core/popup-menu";
+import { getOptions, inFloorOrder } from "../core/select";
+import { DOCK_PLACES, docksNow, type DockPlace } from "../core/dock-tabs";
 import { DEFAULT_MODES } from "../core/schedule-model";
 import { tr } from "../i18n";
 import { defaultTilts } from "../core/tilts";
@@ -1028,6 +1030,12 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
       name: "room_group",
       label: "Room filter",
       helper: "A select group, e.g. devices_room: only the cards of the room picked in it (a card's room, else its entity's area) – the panel hidden while none is left. A tabs card of that group without tabs shows the rooms.",
+      selector: { text: {} },
+    },
+    {
+      name: "floor_group",
+      label: "Floor filter",
+      helper: "A select group, e.g. floor: only the cards of the floor picked in it (a card's floor, else its room's or its entities' area's floor in Home Assistant). A tabs card of that group without tabs shows the floors.",
       selector: { text: {} },
     },
     { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
@@ -2949,7 +2957,7 @@ export const popupHeaderSpec: EditorSpec = {
         ),
         {
           ...select("icon_place", [
-            ["", "Default: apart beside a phone's dock, else with the rest"],
+            ["", "Default: with the rest"],
             ["none", "None"],
             [
               "apart",
@@ -3393,9 +3401,34 @@ export const applianceSpec: EditorSpec = {
 
 };
 
+/** The tab picked at first: one of its tabs, or an id written. */
+const DEFAULT_TAB = (c: Record<string, any>): Schema => {
+  const tabs = c.tabs?.length ? c.tabs : offeredTabs(c);
+  const options = tabs.filter((x: any) => x?.id).map((x: any) => ({ value: x.id, label: x.name ?? x.id }));
+  return { name: "default", label: "Picked at first", selector: options.length ? { select: { mode: "dropdown", custom_value: true, options } } : { text: {} } };
+};
+
+/** What a tabs card without tabs of its own shows: the choices the group's cards offer, as tabs. */
+export const offeredTabs = (c: Record<string, any>): Record<string, any>[] =>
+  inFloorOrder((c.group && getOptions(c.group)) || [], c.style === "vertical").map((o) =>
+    // (every floor's icon only shows in the column: not one of the tab's own)
+    ({ id: o.id, name: o.name, ...(o.short ? { short_name: o.short } : {}), ...(o.icon && o.id !== "all" ? { icon: o.icon } : {}) }),
+  );
+
+const AT_DOCK: Record<DockPlace, string> = { left: "At the left dock", right: "At the right dock", top: "At the top dock", bottom: "At the bottom dock" };
+/** The docks of the dashboard shown, each called by where it stands on the device shown – all four edges when none is known. */
+const dockChoices = (set?: DockPlace): [string, string][] => {
+  const here = docksNow();
+  if (!here.length) return DOCK_PLACES.map((p) => [p, AT_DOCK[p]]);
+  const out: [string, string][] = here.map((d) => [d.place, AT_DOCK[d.now]]);
+  if (set && AT_DOCK[set] && !here.some((d) => d.place === set)) out.push([set, AT_DOCK[set]]);
+  return out;
+};
+
 export const tabsSpec: EditorSpec = {
   noGlass: true,
-  form: [
+  defaults: { style: "segmented" },
+  form: (c) => [
     {
       custom: "section",
       key: "tabs",
@@ -3403,24 +3436,76 @@ export const tabsSpec: EditorSpec = {
       open: true,
       schema: [
         { custom: "hint", text: 'Picks one id in the group. Cards in a panel show for it with the visibility condition "Picked in a group".', },
-        grid({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
+        grid({ name: "group", label: "Group", selector: { text: {} } }, DEFAULT_TAB(c)),
         {
           ...select("style", [
-            ["segmented", "One track, the picked tab in it (default)"],
-            ["chips", "Filter chips, the picked one in the accent"],
-            ["dropdown", "One chip, the list opens under it"],
+            ["segmented", "Segmented (default)"],
+            ["chips", "Chips"],
+            ["dropdown", "Drop-down"],
+            ["vertical", "Vertical"],
           ]),
           label: "Style",
         },
+        // (at a dock the dock says how its buttons look)
+        ...(!c.dock && (!c.style || c.style === "segmented" || c.style === "vertical")
+          ? [
+              {
+                ...select("show", [
+                  ["", c.style === "vertical" ? "Icons (default)" : "Names (default)"],
+                  c.style === "vertical" ? ["names", "Names"] : ["icons", "Icons"],
+                ]),
+                label: "Tabs show",
+                helper: "Icons: a tab without one shows its short name",
+              },
+            ]
+          : []),
         {
-          name: "stretch",
-          label: "Fill the width",
-          helper:
-            "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone",
-          selector: { boolean: {} },
+          ...select("dock", [
+            ["", "In its place (default)"],
+            ...dockChoices(c.dock),
+          ]),
+          label: "Where it shows",
+          helper: "At a dock: after its buttons and in its look, while this card is on the page. On a screen without that dock the tabs show in their place.",
         },
-        { custom: "hint", text: "No tabs listed: it shows what the group's cards offer – the rooms of panels with this group as their room filter." },
+        ...(c.dock || c.style === "vertical"
+          ? []
+          : [
+              {
+                name: "stretch",
+                label: "Fill the width",
+                helper:
+                  "In a pop-up header: as wide as the header leaves (shared with other tabs set so) – e.g. two drop-downs across a phone",
+                selector: { boolean: {} },
+              },
+            ]),
+        {
+          custom: "hint",
+          text: c.tabs?.length
+            ? "The card's own tabs. Remove them all and it shows what the group's cards offer again."
+            : offeredTabs(c).length
+              ? "These come by themselves, from the cards that use this group. Change one and they all become the card's own."
+              : "No tabs listed: it shows the choices the group's cards offer.",
+        },
         { custom: "list", list: "tabs" },
+      ],
+    },
+    {
+      custom: "section",
+      key: "count",
+      title: "What is on",
+      schema: [
+        {
+          ...select("count_on", [
+            ["", "Nothing (default)"],
+            ["lights", "Lights that are on"],
+            ["devices", "Every device that is on"],
+          ]),
+          label: "Number after a tab",
+          helper: "Counted from the cards each tab shows",
+        },
+        ...(c.count_on && c.style !== "chips"
+          ? [grid({ name: "count_icon", label: "Icon", selector: { icon: { placeholder: c.count_on === "devices" ? "mdi:power" : "mdi:lightbulb" } } }, { ...COLOR_FIELD("count_color"), label: "Icon colour", group: "What is on" })]
+          : []),
       ],
     },
     {
@@ -3438,6 +3523,8 @@ export const tabsSpec: EditorSpec = {
     {
       name: "tabs",
       title: "Tabs",
+      initial: offeredTabs,
+      emptied: true,
       label: (t) => t.name ?? t.id ?? "Tab",
       create: () => ({ id: "" }),
       item: () => [

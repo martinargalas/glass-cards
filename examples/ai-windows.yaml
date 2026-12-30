@@ -15,7 +15,7 @@
     - type: custom:glass-popup-header
       name: Security
       icon: mdi:cctv
-      responsive: { mobile: { icon_place: apart } }
+      responsive: { mobile: { icon_place: inline } }
       cards:
         - { type: custom:glass-security, entity: alarm_control_panel.home_alarm, layout: header, modes: [home, away, night], align: end }
   pages:
@@ -93,7 +93,7 @@
           name: Energy
           icon: mdi:lightning-bolt-outline
           view_layout: { height: auto }
-          responsive: { mobile: { icon_place: apart } }
+          responsive: { mobile: { icon_place: inline } }
           cards:                            # ‹ today › between the days; the kinds are in the dock
             - { type: custom:glass-period-bar, group: energy, parts: [nav], label_now: true, center: true, accent: true }
         - type: custom:glass-status-bar
@@ -290,7 +290,7 @@
   cards:
     - type: custom:glass-popup-header
       icon: mdi:devices
-      responsive: { mobile: { icon_place: apart } }
+      responsive: { mobile: { icon_place: inline } }
       cards:
         - type: custom:glass-tabs
           group: devices

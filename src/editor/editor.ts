@@ -71,6 +71,8 @@ export interface ListSpec {
   /** What the card shows while the config has no such list (its built-in items): listed so
    *  they can be changed; the first change writes them all to the config. */
   initial?: (config: Record<string, any>) => Record<string, any>[];
+  /** The last one removed: back to `initial` (the list leaves the config) rather than an empty list. */
+  emptied?: boolean;
 }
 
 /** A list of child card configs, each edited with HA's own card editor. */
@@ -1382,7 +1384,7 @@ export class GlassCardEditor extends LitElement {
     const items: Record<string, any>[] = (src ? src.items : (this._config?.[spec.name] ?? spec.initial?.(this._config ?? {}) ?? [])).map((x: unknown) =>
       typeof x === "object" && x ? (x as Record<string, any>) : { [spec.short ?? "entity"]: x },
     );
-    const set = src ? src.set : (next: Record<string, any>[]) => this._emit({ ...this._config, [spec.name]: next });
+    const set = src ? src.set : (next: Record<string, any>[]) => this._emit({ ...this._config, [spec.name]: spec.emptied && !next.length ? undefined : next });
     const okey = src?.id ?? spec.name;
     const open = this._open[okey] ?? -1;
     const menu = spec.clip ? (this._open[`menu:${okey}`] ?? -1) : -1;

@@ -10,8 +10,8 @@ import { gridGrips, selectable, sideDayVars, sideFrostedVars, sideMonoVars, side
 import { buildChildren, cardSource, forward, visibleChildren, type ChildEl, type Mode } from "../core/container";
 import { announcePages, hasIndicator, onPageGo, onPages, pageScope } from "../core/pages";
 import { conditionEntities, usesScreen, usesSelect } from "../core/conditions";
-import { getOptions, getSelected, onAnySelected, onOptions, setDefault, setOptions } from "../core/select";
-import { roomName, roomOf } from "../core/rooms";
+import { getOptions, getSelected, onAnySelected, onOptions, setDefault, setOptions, type SelectOption } from "../core/select";
+import { devicesOn, floorOfCard, roomName, roomOf } from "../core/rooms";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn, movers, onPageBack } from "../core/motion";
@@ -116,6 +116,9 @@ interface PanelConfig extends BaseCardConfig {
   /** only the cards of the room picked in this select group (a card's `room`, else its entity's area; `all`: every one) –
    *  the panel hidden while none is left; the rooms of its cards are offered to the group's pickers (glass-tabs, the dock) */
   room_group?: string;
+  /** only the cards of the floor picked in this select group (a card's `floor`, else its room's or its entities' area's floor
+   *  in Home Assistant; `all`: every one) – the floors of its cards are offered to the group's pickers, as with room_group */
+  floor_group?: string;
   /** a page of the dashboard (shown for a dock's button): frosted – the wallpaper behind it turns to milky glass while it is shown, as behind a pop-up */
   scrim?: "none" | "frosted";
   /** after the title: how many cards it shows – and how many of them are on */
@@ -174,12 +177,13 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _unsel?: () => void;
   private _unback?: () => void;
   private _onSelect = () => {
-    if (!this._config?.room_group && !(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
+    if (!this._config?.room_group && !this._config?.floor_group && !(this._config?.cards ?? []).some((card) => usesSelect((card as { visibility?: any }).visibility))) return;
     // another room: its first page – and a paged panel shown from its top (the room before may have scrolled the screen)
     this._page = 0;
     if (this._config?.pages) this._toTop = true;
     // another page: what leaves sinks away first, then the new cards rise in (core/motion)
     const shown = this._shown;
+    if (this._config.floor_group) this._measureTall();
     if (!shown || !motionOn() || inStudio(this)) return this.requestUpdate();
     const next = new Set(this._visible());
     const going = [...shown].filter((el) => !next.has(el) && el.isConnected);
@@ -195,13 +199,43 @@ class GlassPanel extends GlassElement<PanelConfig> {
   };
   /** The cards shown now: their visibility conditions hold and, with a room_group, they are in the room picked. */
   private _visible(): ChildEl[] {
-    const vis = visibleChildren(this._children, this._hass);
+    const vis = this._onFloor(visibleChildren(this._children, this._hass));
     const g = this._config?.room_group;
     if (!g) return vis;
     const room = getSelected(g) ?? ALL_ROOMS;
     // a room no card offers (any more): every room, as the pickers show it
     if (room === ALL_ROOMS || !getOptions(g)?.some((o) => o.id === room)) return vis;
     return vis.filter((el) => this._roomOfCard(el) === room);
+  }
+
+  /** floor_group: the cards of the floor picked. */
+  private _onFloor(vis: ChildEl[]): ChildEl[] {
+    const g = this._config?.floor_group;
+    const floor = g && getSelected(g);
+    if (!g || !floor || floor === ALL_ROOMS || !getOptions(g)?.some((o) => o.id === floor)) return vis;
+    return vis.filter((el) => floorOfCard(this._hass, cardSource.get(el))?.id === floor);
+  }
+
+  /** floor_group: the cards of the other floors. Each leaves an empty place at the end, so the cards shown keep their
+   *  size and the panel – with the page or the pop-up round it – its own, whichever floor is picked. */
+  private _others(shown: ChildEl[]): ChildEl[] {
+    if (!this._config?.floor_group || !shown.length || (this._config.layout ?? "column") === "row") return [];
+    const all = visibleChildren(this._children, this._hass);
+    return all.length === shown.length ? [] : all.filter((el) => !shown.includes(el));
+  }
+  /** how tall each card was when last shown: its place keeps that where the cards' heights make the rows */
+  private _tall = new WeakMap<Element, number>();
+  private _tallAsked = false;
+  private _measureTall() {
+    for (const el of this._shown ?? []) if (el.offsetHeight) this._tall.set(el, el.offsetHeight);
+  }
+  private _places(shown: ChildEl[], byContent: boolean) {
+    return this._others(shown).map((el) => {
+      const s = el.style;
+      const h = byContent ? (this._tall.get(el) ?? this._tall.get(shown[0]) ?? 0) : 0;
+      if (byContent && !h) this._tallAsked = true;
+      return html`<i class="place" aria-hidden="true" style="${s.gridColumn ? `grid-column:${s.gridColumn};` : ""}${s.gridRow ? `grid-row:${s.gridRow};` : ""}${h ? `height:${h}px;` : ""}"></i>`;
+    });
   }
 
   /** A card's room: its own `room` (a name, or an area's id), else its entity's area. */
@@ -220,11 +254,45 @@ class GlassPanel extends GlassElement<PanelConfig> {
   private _offerRooms() {
     const g = this._config?.room_group;
     if (!g || !this._hass) return;
-    const rooms = [...new Set(visibleChildren(this._children, this._hass).map((el) => this._roomOfCard(el)).filter((r): r is string => !!r))];
+    const rooms = new Map<string, Set<string>>();
+    const all = new Set<string>();
+    for (const el of visibleChildren(this._children, this._hass)) {
+      const on = devicesOn(this._hass, cardSource.get(el));
+      on.forEach((id) => all.add(id));
+      const room = this._roomOfCard(el);
+      if (!room) continue;
+      if (!rooms.has(room)) rooms.set(room, new Set());
+      on.forEach((id) => rooms.get(room)!.add(id));
+    }
     const key = (this._keyOf ??= `${g}|${JSON.stringify(this._config.cards)}`);
     if (this._offerKey && this._offerKey !== key) setOptions(this._offerKey.split("|")[0], undefined, offerKey(this._offerKey));
     this._offerKey = key;
-    setOptions(g, [{ id: ALL_ROOMS, name: tr("All rooms"), short: tr("Rooms") }, ...rooms.map((r) => ({ id: r, name: r }))], offerKey(key));
+    setOptions(g, [{ id: ALL_ROOMS, name: tr("All rooms"), short: tr("Rooms"), on: [...all] }, ...[...rooms].map(([r, on]) => ({ id: r, name: r, on: [...on] }))], offerKey(key));
+  }
+
+  /** floor_group: the floors of its cards and what is on there, offered as the rooms are. */
+  private _floorKey?: string;
+  private _floorKeyOf?: string;
+  private _unfloors?: () => void;
+  private _offerFloors() {
+    const g = this._config?.floor_group;
+    if (!g || !this._hass) return;
+    const floors = new Map<string, SelectOption & { on: string[] }>();
+    const all = new Set<string>();
+    for (const el of visibleChildren(this._children, this._hass)) {
+      const card = cardSource.get(el);
+      const f = floorOfCard(this._hass, card);
+      const on = devicesOn(this._hass, card);
+      on.forEach((id) => all.add(id));
+      if (!f) continue;
+      const o = floors.get(f.id) ?? { ...f, on: [] };
+      o.on = [...new Set([...o.on, ...on])];
+      floors.set(f.id, o);
+    }
+    const key = (this._floorKeyOf ??= `${g}|floors|${JSON.stringify(this._config.cards)}`);
+    if (this._floorKey && this._floorKey !== key) setOptions(this._floorKey.split("|")[0], undefined, offerKey(this._floorKey));
+    this._floorKey = key;
+    setOptions(g, [{ id: ALL_ROOMS, name: tr("All floors"), short: tr("All"), icon: "mdi:layers-triple-outline", on: [...all] }, ...floors.values()], offerKey(key));
   }
 
   /** The children shown at the last render (motion: who came, who left). */
@@ -299,6 +367,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   override setConfig(config: PanelConfig) {
     super.setConfig(config);
     this._keyOf = undefined;
+    this._floorKeyOf = undefined;
     this._build();
   }
 
@@ -316,6 +385,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     forward(this._children, hass);
     // hidden too (another category picked): what rooms its cards are in is known to the pickers all the same
     this._offerRooms();
+    this._offerFloors();
   }
 
   override getCardSize() {
@@ -513,7 +583,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
         break;
       }
     }
-    const dock = ((own && find(own, 0)) ?? find(document, 0)) as (HTMLElement & { restTop?: () => number | undefined }) | undefined;
+    const mine = own && find(own, 0);
+    // still to be built, or not drawn yet: where it will stand
+    const will = mine?.shadowRoot?.querySelector<HTMLElement>(".dock")?.offsetHeight ? undefined : (own?.host as (Element & { bottomDockTop?: () => number | undefined }) | undefined)?.bottomDockTop?.();
+    if (will !== undefined) return will;
+    const dock = (mine ?? find(document, 0)) as (HTMLElement & { restTop?: () => number | undefined }) | undefined;
     // a dock that shrinks when left alone: where it rests (not where it is while open)
     const rest = dock?.restTop?.();
     if (rest !== undefined) return rest;
@@ -553,7 +627,10 @@ class GlassPanel extends GlassElement<PanelConfig> {
       const t = this._dockTop();
       if (t !== undefined) fillAvail = Math.max(120, Math.min(avail, Math.floor(t / k - 10 - r.top / k) + slack));
     }
-    const fillRows = this._fillGrid(body, boxes, fillAvail, gap);
+    // floor_group: the other floors' places count too – the rows and the page are as tall as with every floor
+    const places = [...body.querySelectorAll<HTMLElement>(":scope > .place")].map((el) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, brk: false }));
+    const all = [...boxes, ...places];
+    const fillRows = this._fillGrid(body, all, fillAvail, gap);
     if (this._config.pages_fill) this._fillSettle(`${Math.round(fillAvail)}|${Math.round(r.top)}|${fillRows ?? ""}`, this._config.pages_avoid_dock || this._dockTop() !== undefined);
     if (fillRows) {
       const grew = Math.abs(fillAvail - this._pageH) > 2;
@@ -574,12 +651,12 @@ class GlassPanel extends GlassElement<PanelConfig> {
       return;
     }
     // a page may begin where a row begins and no card reaches across
-    const cand = [...new Set(boxes.map((b) => b.top))].filter((t) => t > 0 && !boxes.some((b) => b.top < t && b.bottom > t + 1)).sort((a, b) => a - b);
+    const cand = [...new Set(all.map((b) => b.top))].filter((t) => t > 0 && !all.some((b) => b.top < t && b.bottom > t + 1)).sort((a, b) => a - b);
     const starts = [0];
     let s = 0;
     let best: number | undefined;
     for (const t of cand) {
-      const forced = boxes.some((b) => b.brk && b.top === t);
+      const forced = all.some((b) => b.brk && b.top === t);
       if (t - gap - s > avail) {
         if (best !== undefined && best > s) {
           starts.push(best);
@@ -601,18 +678,22 @@ class GlassPanel extends GlassElement<PanelConfig> {
       }
       best = t;
     }
-    const end = Math.max(0, ...boxes.map((b) => b.bottom));
+    const end = Math.max(0, ...all.map((b) => b.bottom));
     if (end - s > avail && best !== undefined && best > s) starts.push(best);
+    const whole = [...starts];
+    // no page of empty places only
+    while (starts.length > 1 && !boxes.some((x) => x.top >= starts[starts.length - 1])) starts.pop();
     const page = Math.min(this._page, starts.length - 1);
     // as tall as its tallest page, not down to the screen's bottom: no empty band under the cards
     const tallest = Math.max(
       0,
-      ...starts.map((from, i) => {
-        const to = starts[i + 1] ?? Infinity;
-        return Math.max(0, ...boxes.filter((b) => b.top >= from && b.top < to).map((b) => b.bottom - from));
+      ...whole.map((from, i) => {
+        const to = whole[i + 1] ?? Infinity;
+        return Math.max(0, ...all.filter((b) => b.top >= from && b.top < to).map((b) => b.bottom - from));
       }),
     );
-    const h = tallest > 0 ? Math.min(avail, Math.ceil(tallest)) : avail;
+    // (its cards still to come: as tall as they will fill)
+    const h = tallest > 0 ? Math.min(avail, Math.ceil(tallest)) : fillAvail;
     // a scaled preview rounds a px either way from one layout to the next: not a change
     const grew = Math.abs(h - this._pageH) > 2;
     const changed = JSON.stringify(starts) !== JSON.stringify(this._starts) || grew || page !== this._page;
@@ -629,6 +710,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
    *  and where it and the grid are the same 3 times in a row (0.15 s apart, at most 2.5 s) – then faded in
    *  at its size: no jump as the dock and the bars above come in */
   private _fillReady = false;
+  /** how many cards it was last laid out for at once */
+  private _laidFor?: number;
   /** shown without waiting: nothing to fade in (faded, its cards' glass would blur only at the end) */
   private _fillNow = false;
   private _fillSeen?: string;
@@ -792,6 +875,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
     this._unback?.();
     this._unoffer?.();
     this._unoffer = undefined;
+    this._unfloors?.();
+    this._unfloors = undefined;
     this._flexRo?.disconnect();
     this._flexRo = undefined;
     this._masonryRo?.disconnect();
@@ -811,6 +896,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
       // the rooms other panels offer decide whether the room picked is still one (core/select)
       this._unoffer = onOptions(this._config.room_group, () => this.requestUpdate());
     }
+    if (this._config?.floor_group) this._unfloors = onOptions(this._config.floor_group, () => this.requestUpdate());
     this._unpages = onPages((sc) => this._paged && sc === pageScope(this) && this.requestUpdate());
     this._ungo = onPageGo(() => pageScope(this), this._go);
     this._scope = pageScope(this);
@@ -853,6 +939,15 @@ class GlassPanel extends GlassElement<PanelConfig> {
       enter(this.movers(vis.filter((el) => !this._shown!.has(el))));
     }
     if (vis.length || this._shown) this._shown = new Set(vis);
+    // opened with a floor picked already: the other cards not seen yet, their places as tall as the first one shown
+    if (this._tallAsked) {
+      this._tallAsked = false;
+      if (!this._shown || ![...this._shown].some((el) => this._tall.has(el)))
+        requestAnimationFrame(() => {
+          this._measureTall();
+          if ([...(this._shown ?? [])].some((el) => this._tall.has(el))) this.requestUpdate();
+        });
+    }
     this._foreignInk();
     if (!this._masonryDone) {
       this._masonryDone = true;
@@ -872,6 +967,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
         const body = this.shadowRoot?.querySelector(".body");
         if (body) this._pagesRo.observe(body);
         this._pagesRo.observe(document.documentElement);
+      }
+      // its first cards: before they are painted, not seen at the rows' own size first (once for each number of them)
+      if (this._config.pages_fill && !this._fillRows && this._laidFor !== vis.length && !inStudio(this)) {
+        this._laidFor = vis.length;
+        void this.updateComplete.then(() => this.isConnected && this._layPages());
       }
       // after the frame (never inside this update: a new height renders again – no loop of updates)
       if (!this._laying) {
@@ -1070,19 +1170,21 @@ class GlassPanel extends GlassElement<PanelConfig> {
     // column are as tall as their cards
     const rowH = c.row_height === undefined || c.row_height === "" ? undefined : typeof c.row_height === "number" ? `${c.row_height}px` : screenUnits(c.row_height);
     this.toggleAttribute("grid", layout === "grid" && equal && !trackList(c.row_heights).length && !rowH);
+    // its rooms offered first: a room picked that only its cards have is then a room the picker knows
+    this._offerRooms();
+    this._offerFloors();
+    const shown = this._visible();
+    const columns = c.columns ?? 3;
     const body =
       layout === "grid"
-        ? `display:grid;grid-template-columns:${tracks(c.column_widths) ?? (c.min_column_width ? `repeat(auto-fill,minmax(min(100%,${c.min_column_width}px),1fr))` : `repeat(${c.columns ?? 3},minmax(0,1fr))`)};${masonry ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${c.gap ?? 16}px;` : rowH ? `${tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : ""}grid-auto-rows:${rowH};align-content:start;` : tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : c.rows ? `grid-template-rows:repeat(${c.rows},${equal ? "minmax(0,1fr)" : "auto"});${equal ? "" : "align-content:start;"}` : equal ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${equal ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}`
+        ? `display:grid;grid-template-columns:${tracks(c.column_widths) ?? (c.min_column_width ? `repeat(auto-fill,minmax(min(100%,${c.min_column_width}px),1fr))` : `repeat(${columns},minmax(0,1fr))`)};${masonry ? `grid-auto-rows:1px;row-gap:0;--masonry-gap:${c.gap ?? 16}px;` : rowH ? `${tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : ""}grid-auto-rows:${rowH};align-content:start;` : tracks(c.row_heights) ? `grid-template-rows:${tracks(c.row_heights)};` : c.rows ? `grid-template-rows:repeat(${c.rows},${equal ? "minmax(0,1fr)" : "auto"});${equal ? "" : "align-content:start;"}` : equal ? "grid-auto-rows:1fr;" : "grid-auto-rows:auto;"}--room-grow:${equal ? 0 : 1};${this._mode === "mobile" ? "" : "--room-min:0px;--room-max:100%;"}`
         : `display:flex;flex-direction:${layout};${c.wrap ? "flex-wrap:wrap;" : ""}`;
     // own `glass: none` or none inherited from the dashboard
     const bare = this._bare;
     // home tiles bring their own backing – no legibility shading behind them
     const tiles = resolveGlass(c.tile_glass ?? settings.tile_glass ?? c.glass) === "home";
-    // its rooms offered first: a room picked that only its cards have is then a room the picker knows
-    this._offerRooms();
-    const shown = this._visible();
     // a room picked that none of its cards is in: the panel is gone, title and all (an editor keeps it, to edit)
-    const roomEmpty = !!c.room_group && !shown.length && !!this._children.length && !this._inEditor();
+    const roomEmpty = !!(c.room_group || c.floor_group) && !shown.length && !!this._children.length && !this._inEditor();
     if (roomEmpty !== this.hasAttribute("room-empty")) {
       this.toggleAttribute("room-empty", roomEmpty);
       // a panel round it with an `empty` line looks again: is anything left to show?
@@ -1113,7 +1215,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
         style="${this._paged && this._pageH ? `height:${this._pageH}px;flex:none;` : ""}${this._paged && this._config.pages_fill ? (this._fillNow ? "" : this._fillReady ? "transition:opacity 0.3s ease;" : "opacity:0;") : ""}${this._paged && this._fillRows ? body.replace(/grid-template-rows:[^;]*;/, `grid-template-rows:${this._fillRows};`) : body}${masonry ? "column-gap" : "gap"}:${c.gap ?? 16}px;--grip-gap:${c.gap ?? 16}px;${this._gripsOn() || this._flexGripsOn() ? "position:relative;" : ""}align-items:${c.align ?? "stretch"};justify-content:${c.justify ?? "start"};${c.scroll && layout === "row" && Number(c.scroll_bleed) > 0 ? `--bleed:${Number(c.scroll_bleed)}px;` : ""}${c.item_width !== undefined ? `--item-width:${typeof c.item_width === "number" ? `${c.item_width}px` : screenUnits(c.item_width)};` : ""}"
       >
         ${none ? html`<div class="none">${c.empty}</div>` : nothing}${this._children.length || !this._inEditor()
-          ? shown
+          ? [shown, this._places(shown, layout !== "grid" || masonry || (!equal && !rowH && !trackList(c.row_heights).length))]
           : html`<div class="empty">${tr("Empty panel – add a card")}</div>`}${this._grips()}${this._flexGrips()}${this._paged && this._starts.length > 1
             ? html`<i class="pspace" style="top:${this._starts[this._starts.length - 1] + this._pageH}px"></i>`
             : nothing}
@@ -1219,6 +1321,13 @@ class GlassPanel extends GlassElement<PanelConfig> {
       .flex-grip:hover::after,
       .flex-grip.on::after {
         opacity: 0.9;
+      }
+      /* floor_group: the place of a card of another floor, kept empty */
+      .place {
+        visibility: hidden;
+        pointer-events: none;
+        min-width: 0;
+        min-height: 0;
       }
       /* empty: nothing of its cards to show */
       .none {

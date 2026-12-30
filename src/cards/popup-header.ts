@@ -68,7 +68,7 @@ interface PopupHeaderConfig extends BaseCardConfig {
    *  under it (default true) */
   dock?: boolean;
   /** the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without
-   *  the name; `none`. Default: apart when the header shows the menu on a phone, else inline */
+   *  the name; `none`. Default: inline */
   icon_place?: "none" | "apart" | "inline" | "";
   /** the menu in a phone's header: the material of its open item (default: dark) */
   menu_glass?: Material;
@@ -93,7 +93,7 @@ interface PopupHeaderConfig extends BaseCardConfig {
 
 const has = (v?: string) => !!v && v !== "none";
 /** A period bar given the kinds of the pop-up's menu to show as its drop-down. */
-type PeriodBarEl = ChildEl & { withKinds?: PeriodKind[] };
+type PeriodBarEl = ChildEl & { withKinds?: PeriodKind[]; oneRow?: boolean };
 /** class and style of an element with its own material (a colour alone tints the default one) */
 const mat = (m: Material | undefined, color: string | undefined, fallback: Material) => {
   const k = m ?? (has(color) ? fallback : undefined);
@@ -305,10 +305,10 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     });
   }
 
-  /** Beside a main menu (a dock with keep: true): the period bar this header holds, when the menu lent is its kinds – they
+  /** On a phone, and beside a main menu (a dock with keep: true): the period bar this header holds, when the menu lent is its kinds – they
    *  become its drop-down, one row instead of two. */
   private _periodBar(l: DockLoan): PeriodBarEl | undefined {
-    if (!l.period || this._mode === "mobile") return undefined;
+    if (!l.period) return undefined;
     const at = (this._config.cards ?? []).find((c) => c.type === "custom:glass-period-bar" && periodGroup(c as PeriodSource) === l.period);
     return at ? (this._children.find((el) => el.localName === "glass-period-bar") as PeriodBarEl | undefined) : undefined;
   }
@@ -330,7 +330,11 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     }
     const mine = (this._mode === "mobile" || dockKept()) && this._config?.dock !== false && l && !l.hidden && l.items.length > 1 && inside ? l : undefined;
     const bar = mine && this._periodBar(mine);
-    for (const el of this._children) if (el.localName === "glass-period-bar") (el as PeriodBarEl).withKinds = el === bar ? mine!.items.map((i) => i.id as PeriodKind) : undefined;
+    for (const el of this._children)
+      if (el.localName === "glass-period-bar") {
+        (el as PeriodBarEl).oneRow = this._mode === "mobile";
+        (el as PeriodBarEl).withKinds = el === bar ? mine!.items.map((i) => i.id as PeriodKind) : undefined;
+      }
     const next = bar ? undefined : mine;
     if (next !== this._dock) {
       this._dock = next;
@@ -472,7 +476,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     // beside a main menu: its pages are buttons in the bar, as every other header's choices; a phone: its own dock
     const wide = this._mode !== "mobile" ? this._dock : undefined;
     const dock = wide ? undefined : this._dock;
-    return html`${apart ? this._iconBtn() : nothing}${dock ? this._dockEl : nothing}${dock ? this._closeBtn() : nothing}<div class="bar ${dock ? "sub" : ""} ${dock && !this._subHas() ? "gone" : ""} ${bar.cls || "lbar control"} ${plain || dock ? "plain" : ""} ${c.search ? "searching" : ""} ${tabs ? "tabs" : ""}" style=${bar.style}>
+    return html`${apart ? this._iconBtn() : nothing}${dock ? this._dockEl : nothing}${dock ? this._closeBtn() : nothing}<div class="bar ${dock ? "sub" : ""} ${dock && !this._subHas() ? "gone" : ""} ${bar.cls || "lbar control"} ${plain || dock ? "plain" : ""} ${c.search ? "searching" : ""} ${tabs ? "tabs" : ""} ${c.icon_place === "inline" ? "keep-ico" : ""}" style=${bar.style}>
         ${plain
           ? nothing
           : html`<span class="title" style=${c.title_width ? `width:${c.title_width}` : ""}>
@@ -522,11 +526,11 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     }
   }
 
-  /** Where the pop-up's icon goes (the editor's choice, else apart beside a phone's dock, in the bar – or the menu's row – otherwise). */
+  /** Where the pop-up's icon goes (the editor's choice, else in the bar – or the menu's row). */
   private _iconPlace(): "none" | "apart" | "inline" {
     const v = this._config.icon_place;
     if (!this._config.icon) return "none";
-    return v === "none" || v === "apart" || v === "inline" ? v : this._dock && this._mode === "mobile" ? "apart" : "inline";
+    return v === "none" || v === "apart" || v === "inline" ? v : "inline";
   }
 
   /** Under a header turned dock: a row only for what it holds besides its title (cards, buttons, lent controls, search). */
@@ -730,8 +734,14 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       /* a phone: its choices (two dropdowns, a row of chips) take the whole bar – the icon gives way too */
       @container (max-width: 400px) {
-        .bar.tabs:has(> .mid > glass-tabs[stretch]) .title,
-        .bar.tabs:has(> .mid > :not(glass-tabs[look="dropdown"])) .title {
+        .bar.tabs:not(.keep-ico):has(> .mid > glass-tabs[stretch]) .title,
+        .bar.tabs:not(.keep-ico):has(> .mid > :not(glass-tabs[look="dropdown"]):not(glass-period-bar)) .title {
+          display: none;
+        }
+      }
+      /* …a period's row keeps it down to the smallest phones */
+      @container (max-width: 300px) {
+        .bar.tabs:has(> .mid > glass-period-bar) .title {
           display: none;
         }
       }
@@ -859,6 +869,25 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       :host([phone]) .bar .mid:has(> glass-period-bar) {
         padding: 0 5px;
+      }
+      /* the icon before them: as far in as they are, close to what follows; the drop-down's menu not cut */
+      :host([phone]) .bar.tabs:not(.sub) {
+        gap: 0;
+      }
+      :host([phone]) .bar.tabs:not(.sub):has(> .mid > glass-period-bar) .title {
+        margin-left: 5px;
+      }
+      :host([phone]) .bar.tabs:not(.sub):has(> .title) .ico:not(.mat):not(.own-bg) {
+        width: 40px;
+      }
+      :host([phone]) .bar.tabs .mid:has(> glass-period-bar) {
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      :host([phone]) .bar.tabs .mid > glass-period-bar {
+        flex: 1 1 0;
+        min-width: 0;
       }
       :host([phone]) .bar .mid > glass-period-bar {
         margin: 0;

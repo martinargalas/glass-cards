@@ -179,6 +179,31 @@ const SPRING = "cubic-bezier(0.34, 1.35, 0.64, 1)";
 /** A small tile (a switch, a short row) rather than a big card. */
 const isTile = (el: HTMLElement) => el.offsetHeight > 0 && el.offsetHeight < 150;
 
+const blurs = (cs: CSSStyleDeclaration) => !!cs.backdropFilter && cs.backdropFilter !== "none";
+const clear = (c: string) => c === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(c);
+
+/**
+ * What fades when a card does. A see-through element (or one whose opacity is animated, up to its last frame) cuts the
+ * glass inside it off from the page: a blur in it has nothing to blur and jumps in only once the fade is over. So a card
+ * with glass in it fades by its parts – the glass itself (its own opacity does it no harm) and what lies beside it.
+ */
+export function faders(el: Element): Element[] {
+  /** its parts, when there is glass somewhere in them */
+  const split = (e: Element, depth: number): Element[] | undefined => {
+    const cs = getComputedStyle(e);
+    if (cs.display === "none") return undefined;
+    if (blurs(cs)) return [e];
+    // a surface of its own (a photo, a colour): the glass on it blurs that, not the page
+    if (depth > 12 || (cs.display !== "contents" && (cs.backgroundImage !== "none" || !clear(cs.backgroundColor)))) return undefined;
+    const root = e.shadowRoot;
+    const slotted = e.localName === "slot" ? (e as HTMLSlotElement).assignedElements() : [];
+    const kids = (slotted.length ? slotted : [...(root ?? e).children]).filter((k) => !["style", "script", "link", "template"].includes(k.localName));
+    const parts = kids.map((k) => split(k, depth + 1));
+    return parts.some(Boolean) ? kids.flatMap((k, i) => parts[i] ?? [k]) : undefined;
+  };
+  return split(el, 0) ?? [el];
+}
+
 let queue: { el: HTMLElement; delay: number }[] = [];
 
 /** Cards whose numbers count up when they rise in (the entrance, a new page). */
@@ -226,6 +251,8 @@ export function enter(els: HTMLElement[], delay = 0) {
       const rb = pos.get(b.el)!;
       return Math.abs(ra.top - rb.top) > 24 ? ra.top - rb.top : ra.left - rb.left;
     });
+    // (all read before any animation starts: one style pass for the page)
+    const parts = new Map(items.map((q) => [q.el, faders(q.el)]));
     const base = items.reduce((m, q) => Math.max(m, q.delay), 0);
     let big = 0;
     let small = 0;
@@ -241,18 +268,18 @@ export function enter(els: HTMLElement[], delay = 0) {
       const start = base + (tile ? 60 + i * tileStep : i * bigStep);
       const frames = tile
         ? [
-            { opacity: 0, transform: `translateY(30px) rotate(${i % 2 ? 1.6 : -1.6}deg) scale(0.96)` },
-            { opacity: 1, offset: 0.4 },
-            { opacity: 1, transform: "none" },
+            { transform: `translateY(30px) rotate(${i % 2 ? 1.6 : -1.6}deg) scale(0.96)` },
+            { transform: "none" },
           ]
         : [
-            { opacity: 0, transform: "translateY(26px) scale(0.988)" },
-            // seen early, still on its way
-            { opacity: 1, offset: 0.4 },
-            { opacity: 1, transform: "none" },
+            { transform: "translateY(26px) scale(0.988)" },
+            { transform: "none" },
           ];
       el.style.removeProperty("opacity");
-      el.animate(frames, { duration: tile ? 800 : 700, delay: start, easing: tile ? SPRING : EXPO_OUT, fill: "backwards" });
+      const time = { duration: tile ? 800 : 700, delay: start, easing: tile ? SPRING : EXPO_OUT, fill: "backwards" as const };
+      el.animate(frames, time);
+      // seen early, still on its way – to the opacity it has by itself
+      for (const part of parts.get(el)!) part.animate([{ offset: 0, opacity: 0 }], { duration: tile ? 200 : 160, delay: start, easing: "ease-out", fill: "backwards" });
       // its numbers count up again as it comes
       for (const [card, cb] of watchers) if (within(card, el)) cb(start);
     }
@@ -267,14 +294,13 @@ export function enter(els: HTMLElement[], delay = 0) {
 export function leave(els: HTMLElement[]): Promise<() => void> {
   if (!motionOn() || !els.length) return Promise.resolve(() => {});
   const step = Math.min(8, 30 / Math.max(1, els.length - 1));
-  const anims = els.map((el, i) =>
-    el.animate(
-      [
-        { opacity: 1, transform: "none" },
-        { opacity: 0, transform: "translateY(8px) scale(0.985)" },
-      ],
-      { duration: 130, delay: i * step, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" },
-    ),
-  );
+  const parts = els.map(faders);
+  const anims = els.flatMap((el, i) => {
+    const time = { duration: 130, delay: i * step, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" as const };
+    return [
+      el.animate([{ transform: "none" }, { transform: "translateY(8px) scale(0.985)" }], time),
+      ...parts[i].map((part) => part.animate([{ offset: 1, opacity: 0 }], time)),
+    ];
+  });
   return Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => () => anims.forEach((a) => a.cancel()));
 }

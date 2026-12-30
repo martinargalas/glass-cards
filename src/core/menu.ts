@@ -112,15 +112,16 @@ class GlassActionMenu extends LitElement {
    * Item angles: the same half ring above the anchor (left → over the top → right)
    * wherever it fits. Near a screen edge the ring turns away from it – a quarter
    * turn at a side edge, upside down at the top – so no item ends up off screen.
-   * More than 5 items widen the arc.
+   * More than 5 items widen the arc. In a corner, where no half ring fits: a narrower
+   * one turned into the screen, further out where its items would touch.
    */
-  private _angles(n: number, r: number): number[] {
+  private _ring(n: number, r: number, size: number): { angles: number[]; r: number } {
     const span = n === 1 ? 0 : Math.min(300, 180 + Math.max(0, n - 5) * 30);
-    const ring = (mid: number) => Array.from({ length: n }, (_, i) => (n === 1 ? mid : mid - span / 2 + (span / (n - 1)) * i));
+    const ring = (mid: number, w = span) => Array.from({ length: n }, (_, i) => (n === 1 ? mid : mid - w / 2 + (w / (n - 1)) * i));
     const m = 34; // half an item + a little air
     const W = window.innerWidth;
     const H = window.innerHeight;
-    const fits = (angles: number[]) =>
+    const fits = (angles: number[], r: number) =>
       angles.every((deg) => {
         const a = (deg * Math.PI) / 180;
         const x = this.cx + Math.cos(a) * r;
@@ -131,9 +132,15 @@ class GlassActionMenu extends LitElement {
     const tries = [-90, this.cx < W / 2 ? -45 : -135, this.cx < W / 2 ? 0 : 180, this.cx < W / 2 ? 45 : 135, 90];
     for (const mid of tries) {
       const angles = ring(mid);
-      if (fits(angles)) return angles;
+      if (fits(angles, r)) return { angles, r };
     }
-    return ring(this.cy < H / 2 ? 90 : -90);
+    for (const w of n > 1 ? [135, 110, 90] : [])
+      for (const mid of [...tries, this.cx < W / 2 ? 0 : 180]) {
+        const far = Math.max(r, (size + (this.labels ? 22 : 10)) / (2 * Math.sin((w / (n - 1) / 2) * (Math.PI / 180))));
+        const angles = ring(mid, w);
+        if (fits(angles, far)) return { angles, r: far };
+      }
+    return { angles: ring(this.cy < H / 2 ? 90 : -90), r };
   }
 
   /** the items whose `visible` holds now */
@@ -145,8 +152,13 @@ class GlassActionMenu extends LitElement {
     const shown = this._shown;
     const n = shown.length;
     const size = this.center?.size ?? 52;
-    const r = this.radius || Math.max(size + 26, 80 + Math.max(0, n - 5) * 7);
-    const angles = this._angles(n, r);
+    // (names under the icons need room between them)
+    const { angles: at, r } = this._ring(n, this.radius || Math.max(size + 26, (this.labels ? 100 : 80) + Math.max(0, n - 5) * 7), size);
+    // read from the left to the right (one at the side: from the top down), also in a ring turned upside down
+    const rad = (deg: number) => (deg * Math.PI) / 180;
+    const dx = n > 1 ? Math.cos(rad(at[n - 1])) - Math.cos(rad(at[0])) : 0;
+    const back = n > 1 && (Math.abs(dx) > 0.2 ? dx < 0 : Math.sin(rad(at[n - 1])) < Math.sin(rad(at[0])));
+    const angles = back ? [...at].reverse() : at;
     return html`
       <div class="scrim ${this._open ? "open" : ""} ${this._ready ? "ready" : ""}" @pointerdown=${() => this._ready && this.close()}></div>
       <div class="center ${this._open ? "open" : ""} ${this._ready ? "ready" : ""}" style="left:${this.cx}px;top:${this.cy}px;--size:${size}px">
@@ -313,5 +325,11 @@ export function openMenu(host: HTMLElement, hass: HomeAssistant, action: ActionC
   }
   menu.cx = r.left + r.width / 2;
   menu.cy = r.top + r.height / 2;
+  // drawn in the page's body, out of the dashboard: its colours come along (color: accent)
+  const look = getComputedStyle(host);
+  for (const name of ["--glass-accent", "--glass-accent-2", "--glass-accent-3"]) {
+    const v = look.getPropertyValue(name).trim();
+    if (v) menu.style.setProperty(name, v);
+  }
   document.body.appendChild(menu);
 }

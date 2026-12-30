@@ -39,7 +39,7 @@ views:
                           height: auto
                         responsive:
                           mobile:
-                            icon_place: apart
+                            icon_place: inline
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -222,7 +222,7 @@ views:
                           height: auto
                         responsive:
                           mobile:
-                            icon_place: apart
+                            icon_place: inline
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -275,7 +275,7 @@ views:
                           height: auto
                         responsive:
                           mobile:
-                            icon_place: apart
+                            icon_place: inline
                       - type: custom:glass-panel
                         glass: none
                         layout: grid
@@ -565,7 +565,7 @@ views:
                         stretch: true
                 responsive:
                   mobile:
-                    icon_place: apart
+                    icon_place: inline
               - type: custom:glass-panel
                 glass: none
                 padding: 0 6px
@@ -1617,7 +1617,7 @@ views:
                       - type: custom:glass-tabs
                         group: alerts-filter
                         style: dropdown
-                    icon_place: apart
+                    icon_place: inline
               - type: custom:glass-panel
                 padding: 0
                 glass: none
@@ -1686,7 +1686,7 @@ views:
                         align: stretch
                 responsive:
                   mobile:
-                    icon_place: apart
+                    icon_place: inline
               - type: custom:glass-panel
                 height: 100%
                 glass: none
@@ -1817,7 +1817,7 @@ views:
                 icon: mdi:cctv
                 responsive:
                   mobile:
-                    icon_place: apart
+                    icon_place: inline
               - type: custom:glass-camera
                 cameras:
                   - camera: camera.front_door
@@ -1845,7 +1845,7 @@ views:
                 icon: mdi:cctv
                 responsive:
                   mobile:
-                    icon_place: apart
+                    icon_place: inline
               - type: custom:glass-camera
                 cameras:
                   - camera: camera.garden
@@ -1919,7 +1919,7 @@ views:
                             nav_ends: true
                     responsive:
                       mobile:
-                        icon_place: apart
+                        icon_place: inline
                   - type: custom:glass-status-bar
                     layout: tiles
                     columns: 4

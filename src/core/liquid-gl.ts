@@ -159,7 +159,9 @@ uniform vec4 u_blob;  // drop: centre (px from top left), radius (0 = none), mel
 uniform float u_hole; // a round hole in the middle (px)
 uniform float u_shL;  // body starts this many px from the left
 uniform float u_neckKR; // the right neck's melt (px)
+uniform vec2 u_neckIn;  // where the neighbours' bodies begin past the left and the right edge (px, < 0: inside this box)
 uniform float u_axis;   // 1: "left" / "right" above / below – the shape turned on its side
+uniform vec4 u_frame; // the box the light bends about: x, y, w, h (px from the top left) – this one's, or that of two joined bodies
 uniform vec4 u_neck;  // body ends this many px before the right; a neighbour's glass left, right (1); their melt (px)
 // a shape of its own (core/glass-text: a number in glass): its distance field instead of the rounded rect
 uniform sampler2D u_shape;
@@ -210,12 +212,12 @@ float sdShape(vec2 c, vec2 b, float r) {
     if (u_neck.y > 0.0) {
       vec2 nb = vec2(max(1.0, u_neck.y * b.x - ins), b.y);
       nb.y = squeezed(nb.x, b.y);
-      d = smin(d, sdRoundRect(c + vec2(b.x + u_shL + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neck.w, 1e-3));
+      d = smin(d, sdRoundRect(c + vec2(b.x + u_neckIn.x + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neck.w, 1e-3));
     }
     if (u_neck.z > 0.0) {
       vec2 nb = vec2(max(1.0, u_neck.z * b.x - ins), b.y);
       nb.y = squeezed(nb.x, b.y);
-      d = smin(d, sdRoundRect(c - vec2(b.x + u_neck.x + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neckKR, 1e-3));
+      d = smin(d, sdRoundRect(c - vec2(b.x + u_neckIn.y + nb.x, 0.0), nb, min(R, min(nb.x, nb.y))), max(u_neckKR, 1e-3));
     }
   }
   if (u_blob.z > 0.0) d = smin(d, length(c + b - u_blob.xy) - u_blob.z, u_blob.w);
@@ -328,22 +330,25 @@ void main() {
   // page (wallpaper) UV of this pixel
   vec2 uv = (u_origin + p - u_bgRect.xy) / u_bgRect.zw;
 
+  // where in the frame: two bodies still joined bend the light as the one they are
+  vec2 at = clamp((p - u_frame.xy) / u_frame.zw, 0.0, 1.0);
+  vec2 fb = u_frame.zw * 0.5;
   float d = max(-sd, 0.0);                       // px from the edge
-  vec2 n = normalize(coord - 0.5 + 1e-5);       // radial normal (as liquid-glass-js)
+  vec2 n = normalize(at - 0.5 + 1e-5);       // radial normal (as liquid-glass-js)
   // a ring's inner edge bends the other way: towards the middle
-  if (u_hole > 0.0 && length(c) < (u_hole + min(b.x, b.y)) * 0.5) n = -n;
-  float minRes = min(u_size.x, u_size.y);
+  if (u_hole > 0.0 && length(c) < (u_hole + min(fb.x, fb.y)) * 0.5) n = -n;
+  float minRes = min(u_frame.z, u_frame.w);
 
   float baseK = (1.0 - exp(-d * u_baseD)) * u_baseI;
   float edgeK = exp(-d * u_edgeD) * u_edgeI;
   float rimF = exp(-d * u_rimD);
   vec2 refr = n * (baseK + edgeK + rimF * u_rimI);
 
-  float cx = min(coord.x, 1.0 - coord.x);
-  float cy = min(coord.y, 1.0 - coord.y);
+  float cx = min(at.x, 1.0 - at.x);
+  float cy = min(at.y, 1.0 - at.y);
   // corners bend a little more – a rectangle's only: a circle or a pill has none, and the boost
   // at its diagonals would square it off
-  float cornered = 1.0 - smoothstep(0.6, 0.95, r / max(min(b.x, b.y), 1.0));
+  float cornered = 1.0 - smoothstep(0.6, 0.95, r / max(min(fb.x, fb.y), 1.0));
   refr += n * exp(-max(cx, cy) * minRes * 0.3) * u_corner * cornered;
 
   vec2 perp = vec2(-n.y, n.x);
@@ -354,10 +359,10 @@ void main() {
   // a lens: each pixel shows what lies nearer the middle (magnified), more so towards the rim as a
   // bead bends it – its own px, in picture UV
   if (u_lens > 1.0) {
-    vec2 off = coord - 0.5;
+    vec2 off = at - 0.5;
     float rr = clamp(length(off) * 2.0, 0.0, 1.0);
     float m = u_lens * (1.0 + 0.35 * rr * rr);
-    refr -= off * u_size * (1.0 - 1.0 / m) / u_bgRect.zw;
+    refr -= off * u_frame.zw * (1.0 - 1.0 / m) / u_bgRect.zw;
   }
 
   // chromatic dispersion: red bends a little more, blue a little less
@@ -369,15 +374,15 @@ void main() {
   // tint: white→grey vertical gradient, then a hint of the wallpaper's own colours.
   // Night (u_dark): no milk – the glass takes the wallpaper's colour behind it,
   // slightly lifted and saturated like macOS, just a touch darker towards the bottom.
-  vec2 cuv = (u_origin + b - u_bgRect.xy) / u_bgRect.zw;
-  vec2 dy = vec2(0.0, u_size.y * 0.4 / u_bgRect.w);
-  vec3 sampled = coord.y < 0.5
-    ? mix(bg(cuv - dy).rgb, bg(cuv).rgb, coord.y * 2.0)
-    : mix(bg(cuv).rgb, bg(cuv + dy).rgb, coord.y * 2.0 - 1.0);
+  vec2 cuv = (u_origin + u_frame.xy + fb - u_bgRect.xy) / u_bgRect.zw;
+  vec2 dy = vec2(0.0, u_frame.w * 0.4 / u_bgRect.w);
+  vec3 sampled = at.y < 0.5
+    ? mix(bg(cuv - dy).rgb, bg(cuv).rgb, at.y * 2.0)
+    : mix(bg(cuv).rgb, bg(cuv + dy).rgb, at.y * 2.0 - 1.0);
   float lum = dot(sampled, vec3(0.299, 0.587, 0.114));
   vec3 vivid = clamp(mix(vec3(lum), sampled, 1.25) * 1.12 + 0.04, 0.0, 1.0);
-  vec3 nightGrad = vivid * mix(1.0, 0.82, coord.y);
-  vec3 grad = mix(mix(vec3(1.0), vec3(0.7), coord.y), nightGrad, u_dark);
+  vec3 nightGrad = vivid * mix(1.0, 0.82, at.y);
+  vec3 grad = mix(mix(vec3(1.0), vec3(0.7), at.y), nightGrad, u_dark);
   col = mix(col, grad, mix(u_tint, 0.35, u_dark));
   col = mix(col, sampled, u_tint * 0.3 * (1.0 - u_dark));
   // bright wallpaper behind: less milk and a slightly deeper glass, so white
@@ -400,12 +405,12 @@ void main() {
   // the very edge past the corners, where it becomes the top/bottom line:
   // strongest mid-edge with a soft blue tint below it.
   float rimL = u_rimL * mix(1.0, 0.85, u_dark);
-  float alongX = 1.0 - smoothstep(0.0, 1.0, abs(coord.x - 0.5) * 2.0);
-  float alongY = 1.0 - smoothstep(0.0, 1.0, abs(coord.y - 0.5) * 2.0);
+  float alongX = 1.0 - smoothstep(0.0, 1.0, abs(at.x - 0.5) * 2.0);
+  float alongY = 1.0 - smoothstep(0.0, 1.0, abs(at.y - 0.5) * 2.0);
   float side = smoothstep(0.25, 0.95, abs(sn.x));          // 1 on the sides, 0 top/bottom
   // a circle has no sides: dark sides and light top / bottom would make it read taller than
   // wide (on a light picture the light line vanishes) – the same edge all round
-  float circ = (1.0 - cornered) * smoothstep(0.8, 0.98, min(b.x, b.y) / max(b.x, b.y));
+  float circ = (1.0 - cornered) * smoothstep(0.8, 0.98, min(fb.x, fb.y) / max(fb.x, fb.y));
   side = mix(side, 0.5, circ);
   float darkW = u_rimW * 1.0;
   float darkLine = 1.0 - smoothstep(darkW - u_px, darkW + u_px, d);
@@ -784,7 +789,7 @@ class Renderer {
       const a = gl.getAttribLocation(p, "a_pos");
       gl.enableVertexAttribArray(a);
       gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_bgPart", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_hole", "u_shL", "u_neck", "u_neckKR", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
+      for (const u of ["u_bg", "u_size", "u_origin", "u_bgRect", "u_bgPart", "u_radius", "u_edgeI", "u_rimI", "u_baseI", "u_edgeD", "u_rimD", "u_baseD", "u_corner", "u_ripple", "u_lens", "u_tint", "u_disp", "u_spec", "u_rimL", "u_rimW", "u_px", "u_dark", "u_shade", "u_tintA", "u_tintC", "u_sq", "u_blob", "u_hole", "u_shL", "u_neck", "u_neckKR", "u_neckIn", "u_frame", "u_axis", "u_grey", "u_bright", "u_shape", "u_useShape", "u_morph", "u_tube", "u_bend", "u_k", "u_shapeTex"]) {
         this.loc[u] = gl.getUniformLocation(p, u);
       }
       this.prog = p;
@@ -1092,11 +1097,17 @@ class Renderer {
     }
     if (bd.video instanceof HTMLVideoElement && bd.video.readyState < 2) return false;
     const gl = this.gl!;
-    const r = bd.video ? boxOf(target).r : target.getBoundingClientRect();
+    let r = bd.video ? boxOf(target).r : target.getBoundingClientRect();
     if (!r.width || !r.height) return false;
     // scaled ancestors (HA edit mode, editor preview zoom): the shape is drawn in
     // screen px, so CSS-px sizes (corner radius, rim width) scale with it
     const k = bd.video ? 1 : target.offsetWidth ? r.width / target.offsetWidth : 1;
+    const flow = flows.get(target);
+    if (flow) {
+      p = { ...p, ...flow };
+      const [t, right, b, l] = flow.ext;
+      r = new DOMRect(r.x - l * k, r.y - t * k, r.width + (l + right) * k, r.height + (t + b) * k);
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = Math.round(r.width * dpr);
     const H = Math.round(r.height * dpr);
@@ -1119,6 +1130,8 @@ class Renderer {
       shade = this.contrast(target, this.edgeLight(target, r, bd.rect) ?? 0, p.contrast);
       this.styled.set(target, { at: performance.now(), shade });
     }
+    shades.set(target, shade);
+    if (flow?.peer) shade += ((shades.get(flow.peer) ?? shade) - shade) * (flow.share ?? 0) * (flow.join ?? 0);
     // the GL canvas only grows: resizing it reallocates its buffer and waits for the GPU – for
     // every element, every frame – so each draws into its bottom-left corner instead
     if (this.canvas.width < W) this.canvas.width = W;
@@ -1162,6 +1175,10 @@ class Renderer {
     set("u_axis", p.shapeAxis);
     gl.uniform4f(this.loc.u_neck, p.shapeRight * k, p.neckLeft, p.neckRight, p.neckK * k);
     gl.uniform1f(this.loc.u_neckKR, (p.neckKRight || p.neckK) * k);
+    const f = flow?.frame;
+    if (f) gl.uniform4f(this.loc.u_frame, (f[0] + flow!.ext[3]) * k, (f[1] + flow!.ext[0]) * k, f[2] * k, f[3] * k);
+    else gl.uniform4f(this.loc.u_frame, 0, 0, r.width, r.height);
+    gl.uniform2f(this.loc.u_neckIn, (flow?.neckInLeft ?? p.shapeLeft) * k, (flow?.neckInRight ?? p.shapeRight) * k);
     gl.uniform4f(this.loc.u_blob, p.blobX * k, p.blobY * k, p.blobR * k, p.blobK * k);
     set("u_shade", shade);
     set("u_tintA", p.tintA ?? 0);
@@ -1210,6 +1227,20 @@ class Renderer {
     ctx.drawImage(this.canvas, 0, this.canvas.height - H, W, H, 0, 0, W, H);
     return true;
   }
+}
+
+/** Glass on its way from one shape to another (a dock's capsule parting): its settings for this frame over the element's own,
+ *  drawn `ext` px past the element's box (top, right, bottom, left) – the page's layout stays as it is meanwhile. */
+export type GlassFlow = Partial<GlassParams> & { ext: [number, number, number, number]; neckInLeft?: number; neckInRight?: number;
+  /** the box its light bends about (x, y, w, h – px from the element's top left) */
+  frame?: [number, number, number, number];
+  /** joined with another's glass (0–1): shaded as the two together, `share` of it the other's */
+  peer?: HTMLElement; join?: number; share?: number };
+const shades = new WeakMap<HTMLElement, number>();
+const flows = new WeakMap<HTMLElement, GlassFlow>();
+export function setGlassFlow(el: HTMLElement, flow: GlassFlow | undefined) {
+  if (flow) flows.set(el, flow);
+  else flows.delete(el);
 }
 
 /** Glass shaped as something of its own (core/glass-text): set on the element, read when it draws. */

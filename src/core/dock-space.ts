@@ -72,3 +72,23 @@ export function dockSize(c: { size?: unknown } | undefined): number | undefined 
   const n = Number(c?.size);
   return n > 0 ? Math.min(160, Math.max(36, n)) : undefined;
 }
+
+/**
+ * The room a floating glass-dock will take at its edge, before it is there to measure: its button and padding (compact, its
+ * own size, the theme's), its distance from the edge. In px, less the screen's safe area (a phone's notch).
+ */
+export function dockReserve(host: Element, c: { size?: unknown; compact?: unknown; labels?: unknown; offset?: unknown; styles?: Record<string, unknown> }, at: "top" | "bottom" | "side", gap: number): number {
+  const cs = getComputedStyle(host);
+  const px = (name: string, usual: number) => {
+    // the dock's own `styles` before the theme's
+    const m = /^([\d.]+)px$/.exec(String(c.styles?.[name] ?? cs.getPropertyValue(name)).trim());
+    return m ? Number(m[1]) : usual;
+  };
+  const size =
+    dockSize(c) ??
+    (c.compact
+      ? px("--glass-dock-compact-button", c.labels && at !== "side" ? 50 : 44) + 2 * px("--glass-dock-compact-padding", 5)
+      : px("--glass-dock-button", 52) + 2 * px("--glass-dock-padding", 7));
+  const off = Number.isFinite(c.offset) ? (c.offset as number) : px(`--glass-dock-${at}`, { top: 8, bottom: 6, side: 10 }[at]);
+  return size + off + gap;
+}
