@@ -95,7 +95,10 @@ YAML is there for when you want to copy, share or fine-tune.
 
 ## Guides
 
-- [Recipes](recipes.md) – a wall tablet, a phone dashboard, energy charts, a quiet night look
+- [Recipes](recipes.md) – step-by-step guides with pictures, and examples to copy:
+  - [First steps](recipes-easy.md) – panels, pop-ups and sidebars from a card, dock buttons and pages, calendars, copying, theme colours
+  - [Putting it together](recipes-intermediate.md) – scenes, phone and tablet, filters in a header, the radial menu, an alarm clock, the Dashboard item, messages
+  - [For the whole house](recipes-advanced.md) – floors in the dock, energy by day to year, cameras with Frigate, shared pop-ups, a wall tablet
 - [Day, Week, Month, Year](periods.md) – values, charts and headings that follow the period picked: energy pages step by step
 - [A house that follows the weather](live-weather.md) – clouds, rain, snow and fog over a photo of a house, all four seasons, day and night – with your own house step by step
 - [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
