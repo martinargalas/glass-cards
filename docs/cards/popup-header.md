@@ -83,6 +83,8 @@ With `title_width` the field starts where the content under it starts (e.g. the 
 | `cards` | BaseCardConfig[] | Cards (YAML) |
 | `title_width` | string | Where the cards start – e.g. 352px or 30cqw – in line with the content under a side panel |
 | `close` | boolean | Close button |
+| `bar_height` | number | the bar's height, px (default: the pop-up's `header_height`, else as the dashboard's own header or 56) |
+| `close_size` | number | the close button's size, px (default: the pop-up's `close_size`, else as tall as the bar) |
 | `dock` | boolean | on a phone: the pop-up's bottom menu (its periods, its pages) shown in the header, the header's cards in a row under it (default true) |
 | `icon_place` | "none" \| "apart" \| "inline" \| "" | the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without the name; `none`. Default: apart when the header shows the menu on a phone, else inline |
 | `search` | boolean | a search field: what's typed searches the library of a media player card in the same pop-up |

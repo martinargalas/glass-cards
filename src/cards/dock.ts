@@ -3,7 +3,8 @@ import { cssColor } from "../core/colors";
 import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HomeAssistant } from "../core/types";
 import { buildChildren, type ChildEl } from "../core/container";
-import { settings } from "../core/settings";
+import { preview, previewSize, settings } from "../core/settings";
+import { dockSize } from "../core/dock-space";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
 import { LiquidController } from "../core/liquid";
@@ -38,6 +39,8 @@ import { measureStrip, showInStrip, stripGestures } from "../core/dock-strip";
  *   align: main      # floating: centred under this dashboard area instead of the screen
  *   bare: true       # icons only, no glass capsule
  *   scroll: true     # the full width (phones)
+ *   size: 80         # how thick: its height at the bottom or top, its width at a side (px; its buttons and icons with it)
+ *   length: 60%      # how long: its width at the bottom or top, its height at a side (px or a CSS length; default its buttons)
  *   items: [{ icon: mdi:home, home: true }, …]   # home: closes any pop-up, lit while none is open
  *   fade: true       # what scrolls under the dock fades into the wallpaper above it (or the fade's height, px)
  *   indicator: dot   # the open pop-up: pill (dark segment, default), light (a white segment, dark icon)
@@ -127,6 +130,12 @@ interface DockConfig extends BaseCardConfig {
   side?: "bottom" | "top" | "left" | "right" | "inline";
   /** how far from its edge of the screen, in px (default 10 at a side, 8 at the top, 6 at the bottom) */
   offset?: number;
+  /** how thick it is, px: at the bottom or top its height, at a side its width (default 66, `compact` 54) – buttons, icons
+   *  and names grow and shrink with it; 36 to 160 */
+  size?: number;
+  /** how long it is: at the bottom or top its width, at a side its height – px, or a CSS length ("60%" of the screen).
+   *  The buttons spread over it; those that don't fit scroll. Empty: as long as its buttons. `stretch` and `scroll` win over it */
+  length?: number | string;
   /** smaller buttons; with `labels` the names stand small under the icons */
   compact?: boolean;
   /** at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width */
@@ -393,6 +402,7 @@ class GlassDock extends GlassElement<DockConfig> {
     this.toggleAttribute("edge", this._config?.status_place === "edge" && !!this._statusEl && !this._config?.inline && !this._config?.in_header && !side);
     this.toggleAttribute("compact", !!this._config?.compact);
     this.toggleAttribute("stretch", !!this._config?.stretch && !this._config?.inline && !this._config?.in_header && !this._side());
+    this._fitSize(side);
     this.toggleAttribute("live", this._live());
     this.toggleAttribute("stack", !!this._config?.compact && !!this._config?.labels && !side);
     this.toggleAttribute("dot", this._config?.indicator === "dot");
@@ -421,6 +431,42 @@ class GlassDock extends GlassElement<DockConfig> {
     this._movePill();
     this._inkAuto = !getComputedStyle(this).getPropertyValue("--glass-dock-icon").trim();
     this._ink();
+  }
+
+  private _sizeKey = "";
+  /** `size` and `length` as the styles take them: --dock-size and how much larger its icons are (--dock-k), --dock-len. */
+  private _fitSize(side: "left" | "right" | undefined) {
+    const c = this._config;
+    const free = !!c && !c.inline && !c.in_header;
+    const size = free ? dockSize(c) : undefined;
+    // the usual button and padding of its variant (the styles' own)
+    const [btn, pad] = c?.compact ? [c.labels && !side ? 50 : 44, 5] : [52, 7];
+    const k = size === undefined ? "" : ((size - 2 * pad) / btn).toFixed(3);
+    const len = free && (side || (!c.stretch && !c.scroll)) ? this._length(c.length, !!side) : undefined;
+    const key = [size, k, len].join("|");
+    if (key === this._sizeKey) return;
+    this._sizeKey = key;
+    this.toggleAttribute("sized", size !== undefined);
+    this.toggleAttribute("long", len !== undefined);
+    for (const [name, v] of [["--dock-size", size === undefined ? "" : `${size}px`], ["--dock-k", k], ["--dock-len", len ?? ""]])
+      if (v) this.style.setProperty(name, v);
+      else this.style.removeProperty(name);
+    // the highlight set again under its button, where that now stands
+    this._pillAt.clear();
+  }
+
+  /** `length` as CSS, no longer than the screen leaves: a share (60%) is the dashboard's, in an editor's preview the drawn device's. */
+  private _length(v: number | string | undefined, column: boolean): string | undefined {
+    const s = String(v ?? "").trim();
+    if (!s) return undefined;
+    const box = (this.parentNode as Element | null)?.classList;
+    const device = box?.contains("pv-bar") || box?.contains("pv-side") ? previewSize(preview.mode) : undefined;
+    const whole = device ? `${column ? device.h : device.w}px` : column ? "100vh" : "(100vw - var(--glass-view-l, 0px) - var(--glass-view-r, 0px))";
+    const share = /^([\d.]+)(%|vw|vh)$/.exec(s);
+    const own = /^[\d.]+$/.test(s) ? `${s}px` : share && (share[2] === "%" || device) ? `calc(${whole} * ${Number(share[1]) / 100})` : s;
+    if (!CSS.supports("width", own)) return undefined;
+    const most = `calc(${whole} - 32px)`;
+    return `min(${own}, ${column || device ? most : `var(--dock-max, ${most})`})`;
   }
 
   /** At the screen's top (a row, as at the bottom) – not in a panel. */
@@ -660,7 +706,7 @@ class GlassDock extends GlassElement<DockConfig> {
     const h = nav.offsetHeight || box.height;
     const top = box.top + box.height / 2 - m.m42 - h / 2;
     if (!this._collapses() || this._mini) return top;
-    return top + h - MINI_H;
+    return top + h - Math.min(MINI_H, dockSize(this._config) ?? MINI_H);
   }
 
   private _onNav = () => {
@@ -1120,7 +1166,7 @@ class GlassDock extends GlassElement<DockConfig> {
     };
     return html`${c.fade && !c.inline && !side && !this._top() && !preview ? html`<div class="fade" style="--fade-h:${fadeH}px"></div>` : nothing}${caps.map(
       (items) =>
-        html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : ""}><div class="strip">
+        html`<nav class="dock ${cols && items.length > cols ? "rows" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style=${cols ? `grid-template-columns:repeat(${cols}, 1fr)` : `--dock-gaps:${caps.length - 1};--dock-share:${items.length / c.items!.length}`}><div class="strip">
           <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
           ${items.map(btn)}
         </div></nav>`,
@@ -1646,7 +1692,7 @@ class GlassDock extends GlassElement<DockConfig> {
         color: var(--glass-dock-ink-light, rgba(255, 255, 255, 0.94));
       }
       .btn ha-icon {
-        --mdc-icon-size: 25px;
+        --mdc-icon-size: calc(25px * var(--dock-k, 1));
         display: flex;
         /* white icons on light glass, as on the room tiles' capsules */
         filter: var(--g-icon-shadow, drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)));
@@ -1755,7 +1801,7 @@ class GlassDock extends GlassElement<DockConfig> {
         padding: 0 22px;
       }
       .btn.lab .name {
-        font-size: 15px;
+        font-size: max(11px, calc(15px * var(--dock-k, 1)));
         font-weight: 500;
         white-space: nowrap;
       }
@@ -1833,14 +1879,14 @@ class GlassDock extends GlassElement<DockConfig> {
         --dock-pad: var(--glass-dock-compact-padding, 5px);
       }
       :host([compact]) .btn ha-icon {
-        --mdc-icon-size: 22px;
+        --mdc-icon-size: calc(22px * var(--dock-k, 1));
       }
       :host([compact]) .btn.lab {
         padding: 0 14px 0 11px;
         gap: 6px;
       }
       :host([compact]) .btn.lab .name {
-        font-size: 13.5px;
+        font-size: max(11px, calc(13.5px * var(--dock-k, 1)));
       }
       :host([stack]) .dock {
         --dock-btn: var(--glass-dock-compact-button, 50px);
@@ -1867,12 +1913,31 @@ class GlassDock extends GlassElement<DockConfig> {
         white-space: nowrap;
       }
       :host([stack]) .btn.lab ha-icon {
-        --mdc-icon-size: 21px;
+        --mdc-icon-size: calc(21px * var(--dock-k, 1));
       }
       :host([stack]) .btn.lab .name {
-        font-size: 10.5px;
+        font-size: max(9px, calc(10.5px * var(--dock-k, 1)));
         font-weight: 600;
         line-height: 1.1;
+      }
+      /* size: the capsule that thick, its buttons what its padding leaves */
+      :host([sized]) .dock {
+        --dock-btn: calc(var(--dock-size) - 2 * var(--dock-pad));
+      }
+      /* length: the capsules (each by its number of buttons) that long together, the buttons spread over them –
+         not lent to a pop-up, nor shrunk: then as wide as what they hold */
+      :host([long]:not([side]):not([mini])) nav.dock:not(.lent) {
+        width: calc((var(--dock-len) - var(--dock-gaps, 0) * 12px) * var(--dock-share, 1));
+      }
+      :host([long]:not([side]):not([scroll]):not([mini])) nav.dock:not(.lent) .btn {
+        flex-grow: 1;
+        justify-content: center;
+      }
+      :host([long][side]) nav.dock {
+        box-sizing: border-box;
+        height: calc((var(--dock-len) - var(--dock-gaps, 0) * 12px) * var(--dock-share, 1));
+        min-height: max-content;
+        justify-content: space-around;
       }
       /* the small tab bar: the open one on the dashboard's accent, as the side dock it stands in for */
       :host([compact]:not([light]):not([dot])) .pill,
@@ -1886,7 +1951,8 @@ class GlassDock extends GlassElement<DockConfig> {
         display: none;
       }
       :host([mini]) .dock {
-        --dock-btn: var(--glass-dock-mini-button, 38px);
+        --dock-btn: min(var(--glass-dock-mini-button, 38px), calc(var(--dock-size, 100px) - 2 * var(--glass-dock-mini-padding, 4px)));
+        --dock-k: 1;
         --dock-pad: var(--glass-dock-mini-padding, 4px);
       }
       :host([mini]) .btn ha-icon {

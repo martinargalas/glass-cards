@@ -66,3 +66,9 @@ export function findSideDocks(root: Element | ShadowRoot | undefined, depth = 4,
     for (const el of root.querySelectorAll("*")) if (el.shadowRoot) findSideDocks(el.shadowRoot, depth - 1, out);
   return out;
 }
+
+/** A dock's own `size` in px (a row's height, a column's width), as it is drawn: within 36–160; undefined: its usual one. */
+export function dockSize(c: { size?: unknown } | undefined): number | undefined {
+  const n = Number(c?.size);
+  return n > 0 ? Math.min(160, Math.max(36, n)) : undefined;
+}

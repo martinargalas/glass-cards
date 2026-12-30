@@ -76,6 +76,13 @@ cards:
   - …
 ```
 
+`header_height` sets how tall the title bar – or that header card – is, `close_size` how large its ×:
+
+```yaml
+header_height: 64   # px
+close_size: 48      # px
+```
+
 ### The bottom menu
 
 While a pop-up is open, the dashboard's dock at the bottom can show the pop-up's own menu in place of the rooms – within thumb's reach. The rooms come back when it closes. One setting, `bottom_menu`, says what it shows (in Dashboard Studio: the pop-up's **Bottom menu** section):
@@ -190,6 +197,8 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `top` | length | Its distance from the screen's top (`0`) |
 | `header` | boolean | The title bar (default `true`) |
 | `close_button` | boolean | The × in the title bar (default `true`) |
+| `header_height` | number | The height of the title bar, or of a pop-up header card in it, px |
+| `close_size` | number | The size of its ×, px (`44`; a pop-up header card's: as tall as its bar) |
 | `header_sticky` | boolean | The title bar, or a pop-up header card on top, stays while the cards scroll under it (default `true`) |
 | `gap` | number | Between its cards, px (`14`: a glass dashboard's between its header and its cards; a `glass-popup-header` on top has no room of its own under it then) |
 | `padding` | string | Around its cards, e.g. `0 4px` |

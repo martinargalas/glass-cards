@@ -125,6 +125,20 @@ items:
   - { name: Climate, link: "#heating" }
 ```
 
+### Height and width
+
+`size` is how thick the dock is: its height at the bottom or top, its width at a side. Its buttons, icons and names grow and shrink with it. `length` is the other way: its width at the bottom or top, its height at a side – in px or as a share of the screen. The buttons spread over it.
+
+```yaml
+size: 80         # px; default 66, compact 54
+length: 60%      # or 700, 50vw…; default as long as its buttons
+responsive:
+  mobile:
+    size: 58     # a phone's own
+```
+
+In Dashboard Studio: **Size**, with **Height on a phone**.
+
 ### Distance from the edge
 
 `offset: 20` puts the dock 20 px from its edge of the screen – at a side as well as at the top or bottom.
@@ -177,6 +191,8 @@ items:
 | `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
 | `side` | "bottom" \| "top" \| "left" \| "right" \| "inline" | at the screen's bottom (default) or top, a column at its left or right edge, or `inline` (in a panel) |
 | `offset` | number | how far from its edge of the screen, in px (default 10 at a side, 8 at the top, 6 at the bottom) |
+| `size` | number | how thick it is, px: at the bottom or top its height, at a side its width (default 66, `compact` 54) – buttons, icons and names grow and shrink with it; 36 to 160 |
+| `length` | number \| string | how long it is: at the bottom or top its width, at a side its height – px, or a CSS length ("60%" of the screen). The buttons spread over it; those that don't fit scroll. Empty: as long as its buttons. `stretch` and `scroll` win over it |
 | `compact` | boolean | smaller buttons; with `labels` the names stand small under the icons |
 | `stretch` | boolean | at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width |
 | `align` | string | Centred under the area – A dashboard area's name (e.g. main); empty = the screen |

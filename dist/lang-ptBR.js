@@ -4145,7 +4145,19 @@ const e = {
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Um novo card: gás, caldeira, bomba e casa em um único fluxo luminoso, com os modos de aquecimento abaixo.",
   "Several cards at once": "Vários cards de uma vez",
   "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "No Dashboard Studio, escolha vários cards para mover, copiar ou remover juntos – ou traga-os de outro dashboard.",
-  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Cores do tema – a demo por cômodos usa as cores de um tema: escolha outro em Aparência → Cores do tema e os eletrodomésticos também mudam"
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Cores do tema – a demo por cômodos usa as cores de um tema: escolha outro em Aparência → Cores do tema e os eletrodomésticos também mudam",
+  "Hide Home Assistant's header and sidebar": "Ocultar o cabeçalho e a barra lateral do Home Assistant",
+  "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Em todos os dispositivos. Para voltar em um deles: ?fullscreen=off no endereço da página; ?fullscreen=on oculta só em um dispositivo",
+  "Header height": "Altura do cabeçalho",
+  "The title bar or the header card on top; empty: its usual one": "A barra de título ou o cartão de cabeçalho no topo; vazio: a de costume",
+  "Close button size": "Tamanho do botão de fechar",
+  "Empty: its usual one": "Vazio: o de costume",
+  "Empty: as the pop-up has it": "Vazio: como no pop-up",
+  "Empty: as the pop-up has it, else as tall as the header": "Vazio: como no pop-up, senão tão alto quanto o cabeçalho",
+  "Height on a phone": "Altura no celular",
+  "Empty: as here": "Vazio: como aqui",
+  "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Os botões e ícones crescem e diminuem com ele; vazio: 66 px, pequeno 54 px",
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, ou p. ex. 60% da tela – os botões se espalham; vazio: tão longo quanto os botões"
 };
 export {
   e as ptBR

@@ -1276,6 +1276,19 @@ export const dashboardSpec: EditorSpec = {
           summary: (c) => setCount(c, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 }),
         },
         {
+          key: "fullscreen",
+          title: "Full screen",
+          form: [
+            {
+              name: "fullscreen",
+              label: "Hide Home Assistant's header and sidebar",
+              helper: "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only",
+              selector: { boolean: {} },
+            },
+          ],
+          summary: (c) => t(c.fullscreen ? "On" : "Off"),
+        },
+        {
           key: "motion",
           title: "Motion",
           form: [
@@ -2702,6 +2715,10 @@ export const popupSpec: EditorSpec = {
                 selector: { boolean: {} },
               },]
           : [grid({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]),
+        grid(
+          { name: "header_height", label: "Header height", helper: "The title bar or the header card on top; empty: its usual one", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+          { name: "close_size", label: "Close button size", helper: "Empty: its usual one", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } },
+        ),
       ],
     },
     {
@@ -2925,6 +2942,10 @@ export const popupHeaderSpec: EditorSpec = {
         grid(
           { name: "show_name", label: "Name beside the icon", helper: "Off: the icon alone – more room for tabs and filters", selector: { boolean: {} } },
           { name: "close", label: "Close button", selector: { boolean: {} } },
+        ),
+        grid(
+          { name: "bar_height", label: "Header height", helper: "Empty: as the pop-up has it", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+          { name: "close_size", label: "Close button size", helper: "Empty: as the pop-up has it, else as tall as the header", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } },
         ),
         {
           ...select("icon_place", [
@@ -6204,6 +6225,7 @@ export const dockSpec: EditorSpec = {
     if (m.labels !== undefined) out.mobile_labels = m.labels;
     if (m.status !== undefined) out.mobile_status = m.status;
     if (m.stretch !== undefined) out.mobile_stretch = m.stretch;
+    if (m.size !== undefined) out.mobile_size = m.size;
     return out;
   },
   adjust: (next) => {
@@ -6212,6 +6234,7 @@ export const dockSpec: EditorSpec = {
       mobile_compact,
       mobile_labels,
       mobile_stretch,
+      mobile_size,
       mobile_status, ...rest } = next;
     const resp = { ...(rest.responsive ?? {}) };
     const m = { ...(resp.mobile ?? {}) };
@@ -6220,6 +6243,8 @@ export const dockSpec: EditorSpec = {
     if (mobile_compact !== undefined) m.compact = mobile_compact;
     if (mobile_labels !== undefined) m.labels = mobile_labels;
     if (mobile_stretch !== undefined) m.stretch = mobile_stretch;
+    if (mobile_size) m.size = mobile_size;
+    else delete m.size;
     if (
       mobile_status &&
       typeof mobile_status === "object" &&
@@ -6287,6 +6312,24 @@ export const dockSpec: EditorSpec = {
                 },]),
         ],
       },
+      // how thick and how long: a row's height and width, a column's width and height
+      ...(where === "inline"
+        ? []
+        : [
+            {
+              custom: "section",
+              key: "size",
+              title: "Size",
+              secondary: [c.size ? `${c.size} px` : "", c.length ? `${c.length}${/^\d+$/.test(String(c.length)) ? " px" : ""}` : ""].filter(Boolean).join(" · ") || "Optional",
+              schema: [
+                grid(
+                  { name: "size", label: floating ? "Height" : "Width", helper: "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px", selector: { number: { min: 36, max: 160, mode: "box", unit_of_measurement: "px" } } },
+                  ...(floating && (c.stretch || c.scroll) ? [] : [{ name: "length", label: floating ? "Width" : "Height", helper: "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons", selector: { text: {} } }]),
+                ),
+                { name: "mobile_size", label: "Height on a phone", helper: "Empty: as here", selector: { number: { min: 36, max: 160, mode: "box", unit_of_measurement: "px" } } },
+              ],
+            },
+          ]),
       { custom: "section", key: "buttons", title: "Buttons", secondary: `${n}`, open: true, schema: [{ custom: "list", list: "items" }] },
       ...(floating
         ? [

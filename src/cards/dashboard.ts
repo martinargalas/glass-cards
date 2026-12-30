@@ -49,8 +49,9 @@ import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
 import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
-import { findSideDocks } from "../core/dock-space";
+import { dockSize, findSideDocks } from "../core/dock-space";
 import { dockClaimed, dockLoan, dockStays, onDockLoan } from "../core/dock-lend";
+import { leaveFullscreen, syncFullscreen } from "../core/fullscreen";
 import { holdStill, setMotion, startIntro } from "../core/motion";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
@@ -158,6 +159,8 @@ interface DashboardConfig extends BaseCardConfig {
   motion?: boolean;
   /** false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. */
   animations?: boolean;
+  /** Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. */
+  fullscreen?: boolean;
 }
 
 /**
@@ -796,19 +799,18 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
    * the cards (14 px) – the defaults; a themed size is measured a moment later.
    */
   private _sideReserve(c: DashboardConfig, side: "left" | "right"): number {
-    const has = (c.overlay ?? []).some((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side === side);
-    return has ? 52 + 2 * 7 + 10 + 14 : 0;
+    const dock = (c.overlay ?? []).find((x: any) => x?.type === "custom:glass-dock" && !x.inline && x.side === side) as any;
+    return dock ? (dockSize(dock) ?? 52 + 2 * 7) + 10 + 14 : 0;
   }
 
   /** The room a floating glass-dock at the bottom will take before it is measured: 52 + 2 × 7 px and 6 px off the edge. */
   private _bottomReserve(c: DashboardConfig): number | undefined {
     if (typeof c.dock_space === "number") return undefined;
     // each dock where it floats on this device (its `responsive` place: a side dock may sit at a phone's bottom)
-    const has = (c.overlay ?? []).some((x: any) => {
-      const m = x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null;
-      return !!m && !m.inline && !["inline", "left", "right", "top"].includes(m.side);
-    });
-    return has ? 52 + 2 * 7 + 6 : undefined;
+    const dock = (c.overlay ?? [])
+      .map((x: any) => (x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null))
+      .find((m) => !!m && !m.inline && !["inline", "left", "right", "top"].includes(m.side));
+    return dock ? (dockSize(dock) ?? 52 + 2 * 7) + 6 : undefined;
   }
 
   /**
@@ -829,11 +831,10 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _unloan?: () => void;
   private _topReserve(c: DashboardConfig): number {
     if (this._dockTopRoom !== undefined) return this._dockTopRoom;
-    const has = (c.overlay ?? []).some((x: any) => {
-      const m = x?.type === "custom:glass-dock" ? configForMode(x, this._mode) : null;
-      return !!m && !(m as any).inline && (m as any).side === "top";
-    });
-    return has ? 8 + 52 + 2 * 7 + 6 : 0;
+    const dock = (c.overlay ?? [])
+      .map((x: any) => (x?.type === "custom:glass-dock" ? (configForMode(x, this._mode) as any) : null))
+      .find((m) => !!m && !m.inline && m.side === "top");
+    return dock ? 8 + (dockSize(dock) ?? 52 + 2 * 7) + 6 : 0;
   }
 
   /** Room kept at the screen's left / right edge for a dock there. */
@@ -1322,6 +1323,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       if (on !== this.hasAttribute("editing")) this.toggleAttribute("editing", on);
     };
     const tick = () => {
+      if (!this._preview && this._config) syncFullscreen(this, (this._eff ?? this._config).fullscreen === true);
       measure();
       editing();
       this._measureView();
@@ -1333,6 +1335,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    leaveFullscreen(this);
     // another page of Home Assistant: its animations are its own again
     if (this._config?.animations === false && !this._preview) holdStill(false);
     this._headerRo?.disconnect();

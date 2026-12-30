@@ -4147,7 +4147,19 @@ const e = {
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Una tarjeta nueva: el gas, la caldera, la bomba y la casa en un solo flujo luminoso, con los modos de calefacción debajo.",
   "Several cards at once": "Varias tarjetas a la vez",
   "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "En Dashboard Studio, elige varias tarjetas para moverlas, copiarlas o quitarlas juntas, o tráelas de otro dashboard.",
-  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Colores del tema – la demo por habitaciones toma sus colores de un tema: elige otro en Apariencia → Colores del tema y también cambian los electrodomésticos"
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Colores del tema – la demo por habitaciones toma sus colores de un tema: elige otro en Apariencia → Colores del tema y también cambian los electrodomésticos",
+  "Hide Home Assistant's header and sidebar": "Ocultar la cabecera y la barra lateral de Home Assistant",
+  "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "En todos los dispositivos. Para volver en uno: ?fullscreen=off en la dirección de la página; ?fullscreen=on las oculta solo en un dispositivo",
+  "Header height": "Altura de la cabecera",
+  "The title bar or the header card on top; empty: its usual one": "La barra de título o la tarjeta de cabecera de arriba; vacío: la habitual",
+  "Close button size": "Tamaño del botón de cerrar",
+  "Empty: its usual one": "Vacío: el habitual",
+  "Empty: as the pop-up has it": "Vacío: como en la ventana emergente",
+  "Empty: as the pop-up has it, else as tall as the header": "Vacío: como en la ventana emergente; si no, tan alto como la cabecera",
+  "Height on a phone": "Altura en el teléfono",
+  "Empty: as here": "Vacío: como aquí",
+  "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Sus botones e iconos crecen y encogen con él; vacío: 66 px, pequeño 54 px",
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, o p. ej. 60% de la pantalla: los botones se reparten; vacío: tan largo como sus botones"
 };
 export {
   e as es

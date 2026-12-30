@@ -4147,7 +4147,19 @@ const e = {
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Eine neue Karte: Gas, Heizkessel, Pumpe und Haus als ein leuchtender Fluss, darunter die Heizmodi.",
   "Several cards at once": "Mehrere Karten auf einmal",
   "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "Im Dashboard Studio mehrere Karten wählen und zusammen verschieben, kopieren oder entfernen – oder aus einem anderen Dashboard holen.",
-  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Themenfarben – die Räume-Demo nimmt ihre Farben aus einem Thema: wählen Sie ein anderes unter Darstellung → Themenfarben, und auch die Geräte ändern sich"
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Themenfarben – die Räume-Demo nimmt ihre Farben aus einem Thema: wählen Sie ein anderes unter Darstellung → Themenfarben, und auch die Geräte ändern sich",
+  "Hide Home Assistant's header and sidebar": "Kopfzeile und Seitenleiste von Home Assistant ausblenden",
+  "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Auf allen Geräten. Auf einem zurück: ?fullscreen=off in der Adresse; ?fullscreen=on blendet sie nur auf einem Gerät aus",
+  "Header height": "Höhe der Kopfzeile",
+  "The title bar or the header card on top; empty: its usual one": "Die Titelleiste oder die Kopfzeilen-Karte oben; leer: die übliche",
+  "Close button size": "Größe der Schließen-Taste",
+  "Empty: its usual one": "Leer: die übliche",
+  "Empty: as the pop-up has it": "Leer: wie im Pop-up",
+  "Empty: as the pop-up has it, else as tall as the header": "Leer: wie im Pop-up, sonst so hoch wie die Kopfzeile",
+  "Height on a phone": "Höhe auf dem Handy",
+  "Empty: as here": "Leer: wie hier",
+  "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Tasten und Symbole wachsen und schrumpfen mit; leer: 66 px, klein 54 px",
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px oder z. B. 60% des Bildschirms – die Tasten verteilen sich darauf; leer: so lang wie die Tasten"
 };
 export {
   e as de

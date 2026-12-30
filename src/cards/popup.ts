@@ -34,6 +34,8 @@ import type { MenuButton } from "../core/popup-menu";
  *   top: 40px            # its distance from the screen's top (default 0)
  *   fit: dashboard       # over the glass dashboard's own box instead (beside its docks, within its edges)
  *   header: false        # no title bar – e.g. with a glass-popup-header card as the first card
+ *   header_height: 60    # the title bar's height, px (a glass-popup-header in it the same)
+ *   close_size: 52       # its ×, px (default 44; a glass-popup-header's: as tall as its bar)
  *   header_sticky: false # the title bar (or that header card) scrolls away with the cards (default: it stays)
  *   glass: frosted       # its own glass (default: the window's dark / light glass)
  *   background_opacity: 0  # the window's own glass: its colour 0–100 (80 by day, 74 by night) –
@@ -72,6 +74,10 @@ interface PopupConfig extends BaseCardConfig {
   header?: boolean;
   close_button?: boolean;
   header_sticky?: boolean;
+  /** its title bar's height, px – and its glass-popup-header card's */
+  header_height?: number | string;
+  /** its close button's size, px – and its glass-popup-header card's */
+  close_size?: number | string;
   glass?: GlassMode;
   glass_tint?: Tint;
   /** its own glass (no `glass`): how much of its colour shows, 0–100, and its blur, px */
@@ -389,6 +395,8 @@ class GlassPopup extends GlassElement<PopupConfig> {
       header: c.header,
       closeButton: this.isPage() ? false : c.close_button,
       headerSticky: c.header_sticky,
+      headerHeight: len(c.header_height),
+      closeSize: len(c.close_size),
       width: len(c.width),
       top: len(c.top),
       radius: len(c.radius),

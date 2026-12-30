@@ -54,12 +54,16 @@ const ACCENT_BG = "linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 
  */
 interface PopupHeaderConfig extends BaseCardConfig {
   name?: string;
-  /** false: the icon alone, the name not shown (more room for tabs and filters) */
+  /** false: the icon alone, the name not shown – more room for tabs and filters (default true) */
   show_name?: boolean;
   icon?: string;
   cards?: BaseCardConfig[];
   title_width?: string;
   close?: boolean;
+  /** the bar's height, px (default: the pop-up's `header_height`, else as the dashboard's own header or 56) */
+  bar_height?: number;
+  /** the close button's size, px (default: the pop-up's `close_size`, else as tall as the bar) */
+  close_size?: number;
   /** on a phone: the pop-up's bottom menu (its periods, its pages) shown in the header, the header's cards in a row
    *  under it (default true) */
   dock?: boolean;
@@ -496,6 +500,9 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
   protected override willUpdate(changed: PropertyValues) {
     super.willUpdate(changed);
     this.toggleAttribute("phone", this._mode === "mobile");
+    for (const [name, v] of [["--bar-h", this._config?.bar_height], ["--close-size", this._config?.close_size]] as const)
+      if (Number(v) > 0) this.style.setProperty(name, `${Number(v)}px`);
+      else this.style.removeProperty(name);
     const el = this._dockEl as (HTMLElement & { setConfig?(c: unknown): void; _config?: Record<string, unknown> }) | undefined;
     const c = this._config;
     // menu_color: accent – the accent itself, as the buttons beside it; the header's drop-downs too
@@ -578,9 +585,9 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         top: 0;
         z-index: 3;
         /* a glass dashboard's pop-up: as tall as the dashboard's own header (dashboard _fitPopups) */
-        --h: var(--glass-popup-header-h, 56px);
+        --h: var(--bar-h, var(--glass-popup-header-h, 56px));
         /* controls inside: concentric with the bar – as far in from its rounded ends as from its top and bottom */
-        --ctl: calc(var(--h) - 20px);
+        --ctl: max(28px, calc(var(--h) - 20px));
         --in: calc((var(--h) - var(--ctl)) / 2);
         --glass-period-btn: var(--ctl);
         --glass-period-inset: var(--in);
@@ -591,7 +598,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       }
       /* a phone: they are the tiles' round buttons' size */
       :host([phone]) {
-        --ctl: var(--g-round, 40px);
+        --ctl: min(var(--g-round, 40px), calc(var(--h) - 8px));
       }
       /* a phone: the pop-up's dock menu is the header's row, what the header had a row of its own under it */
       :host([docked]) {
@@ -1112,6 +1119,14 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         font: inherit;
         color: var(--glass-home-text, #1c1c1e);
         -webkit-tap-highlight-color: transparent;
+      }
+      /* its own size (not the pop-up's icon standing apart, a round as tall as the bar) */
+      .close:not(.pico) {
+        width: var(--close-size, var(--glass-popup-close, var(--h)));
+        height: var(--close-size, var(--glass-popup-close, var(--h)));
+      }
+      .close:not(.pico) ha-icon {
+        --mdc-icon-size: min(24px, calc(var(--close-size, var(--glass-popup-close, 48px)) * 0.5));
       }
       .close:active {
         transform: scale(0.92);

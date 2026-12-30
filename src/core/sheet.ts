@@ -57,6 +57,9 @@ export interface SheetOptions {
   closeButton?: boolean;
   /** false: the title scrolls away with the content */
   headerSticky?: boolean;
+  /** CSS lengths: its title bar's height (a pop-up header card in it the same) and its ×'s size (44px) */
+  headerHeight?: string;
+  closeSize?: string;
   /** CSS lengths: its width (400px), its distance from the screen's edges (12px), its corners (30px) */
   width?: string;
   inset?: string;
@@ -337,7 +340,7 @@ export class GlassSheet extends LitElement {
     // over them both, the same edges
     // (Glass Studio's preview: the drawn phone's own docks, measured anew – they may be edited under it)
     const db = full ? (o.inline && this.parentElement ? dockEdges(this.parentElement) : (this._docks ??= dockEdges())) : undefined;
-    const geo = [db ? `--sb-top:${db.top}px;--sb-bottom:${db.bottom}px;--sb-x:${db.x}px;` : "", o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
+    const geo = [db ? `--sb-top:${db.top}px;--sb-bottom:${db.bottom}px;--sb-x:${db.x}px;` : "", o.width ? `--sb-w:${o.width};` : "", o.inset ? `--sb-inset:${o.inset};` : "", o.radius ? `--sb-r:${o.radius};` : "", cardR ? `--glass-radius:${cardR};--glass-radius-large:${cardR};` : "", pop && o.top ? `--pop-top:${o.top};` : "", o.headerHeight ? `--sb-head-h:${o.headerHeight};--glass-popup-header-h:${o.headerHeight};` : "", o.closeSize ? `--sb-close:${o.closeSize};--glass-popup-close:${o.closeSize};` : "", o.opacity !== undefined ? `--sheet-a:${Math.min(100, Math.max(0, o.opacity)) / 100};` : "", o.blur !== undefined ? `--sheet-blur:${Math.max(0, o.blur)}px;` : ""].join("");
     const close = o.closeButton !== false ? html`<button class="x" aria-label=${tr("Close")} @click=${() => this.close()}>✕</button>` : nothing;
     const head = (side || pop) && o.header !== false ? html`<div class="title side-title"><i class="sp" aria-hidden="true"></i><span class="tt">${o.icon ? html`<ha-icon class="ti" .icon=${o.icon}></ha-icon>` : nothing}<span>${o.title ?? ""}</span></span>${close}</div>` : nothing;
     const sticky = o.headerSticky !== false;
@@ -756,8 +759,10 @@ export class GlassSheet extends LitElement {
        as wide as the ✕'s on its other side */
     .side-title {
       display: grid;
-      grid-template-columns: minmax(34px, 1fr) minmax(0, auto) minmax(34px, 1fr);
+      grid-template-columns: minmax(calc(var(--sb-close, 44px) - 10px), 1fr) minmax(0, auto) minmax(calc(var(--sb-close, 44px) - 10px), 1fr);
       align-items: center;
+      box-sizing: border-box;
+      min-height: var(--sb-head-h, 0px);
       gap: 12px;
       text-align: center;
       font-size: 18px;
@@ -784,14 +789,15 @@ export class GlassSheet extends LitElement {
     .side-title .x {
       justify-self: end;
       flex: none;
-      width: 44px;
-      height: 44px;
+      width: var(--sb-close, 44px);
+      height: var(--sb-close, 44px);
       margin: -10px -10px -10px 0;
+      padding: 0;
       border: 0;
       border-radius: 50%;
       background: var(--band);
       cursor: pointer;
-      font-size: 16px;
+      font-size: calc(var(--sb-close, 44px) * 0.364);
       line-height: 1;
     }
     .sheet.side .body,

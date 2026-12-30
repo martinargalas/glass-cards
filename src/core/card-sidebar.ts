@@ -30,6 +30,7 @@ import type { Material } from "./materials";
  *     id: living                   # open it from anywhere: action open-sidebar (sidebar: living) or the URL's #living
  *     header: false                # no title bar (its title and ×) – a header card of your own on top instead
  *     close_button: false          # the title without its ×
+ *     header_height: 60            # px, the title bar's height; close_size: 52 – its × (44)
  *     header_sticky: false         # the title scrolls away with the content (default: it stays)
  *     width: 480                   # px (or any CSS length, e.g. 30vw); default 400
  *     height: auto                 # full (the whole height, default) | auto (as tall as its content)
@@ -79,6 +80,8 @@ export interface CardSidebar {
   header?: boolean;
   close_button?: boolean;
   header_sticky?: boolean;
+  header_height?: number | string;
+  close_size?: number | string;
   width?: number | string;
   height?: "full" | "auto";
   position?: "top" | "center" | "bottom";
@@ -102,7 +105,7 @@ export const SIDEBAR_LAYOUT = ["order", "gap", "padding", "align", "justify", "t
 
 /** The window's own keys (of a card's `sidebar`; an appliance's and a tile's with panel_). */
 export const SIDEBAR_WINDOW = [
-  "side", "glass", "glass_tint", "id", "header", "close_button", "header_sticky", "width", "height", "position", "inset", "radius",
+  "side", "glass", "glass_tint", "id", "header", "close_button", "header_sticky", "header_height", "close_size", "width", "height", "position", "inset", "radius",
   "phone", "scrim", "close_outside", "push", "auto_close",
 ] as const;
 
@@ -114,6 +117,8 @@ export interface SidebarWindow {
   header?: boolean;
   closeButton?: boolean;
   headerSticky?: boolean;
+  headerHeight?: string;
+  closeSize?: string;
   width?: string;
   height?: "full" | "auto";
   position?: "top" | "center" | "bottom";
@@ -155,6 +160,8 @@ export function sidebarWindow(c: Record<string, unknown> | undefined, prefix = "
     header: v("header") === false ? false : undefined,
     closeButton: v("close_button") === false ? false : undefined,
     headerSticky: v("header_sticky") === false ? false : undefined,
+    headerHeight: len(v("header_height")),
+    closeSize: len(v("close_size")),
     width: len(v("width")),
     height: v("height") === "auto" ? "auto" : undefined,
     position: (["top", "center", "bottom"] as const).find((x) => x === v("position")),

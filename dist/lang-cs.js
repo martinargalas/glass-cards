@@ -4147,7 +4147,19 @@ const e = {
   "A new card: gas, the boiler, the pump and the house as one glowing flow, with the heating modes under it.": "Nová karta: plyn, kotel, čerpadlo a dům v jednom svítícím toku, pod ním režimy topení.",
   "Several cards at once": "Víc karet najednou",
   "In Dashboard Studio, pick several cards to move, copy or remove together – and bring them from another dashboard.": "V Dashboard Studiu vyberete několik karet a společně je přesunete, zkopírujete nebo odstraníte – nebo je přinesete z jiného dashboardu.",
-  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Barvy motivu – ukázka podle místností bere barvy z motivu: vyberte jiný v Vzhled → Barvy motivu a změní se i spotřebiče"
+  "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Barvy motivu – ukázka podle místností bere barvy z motivu: vyberte jiný v Vzhled → Barvy motivu a změní se i spotřebiče",
+  "Hide Home Assistant's header and sidebar": "Skrýt hlavičku a postranní panel Home Assistantu",
+  "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Na všech zařízeních. Zpět na jednom: ?fullscreen=off v adrese stránky; ?fullscreen=on je skryje jen na jednom zařízení",
+  "Header height": "Výška hlavičky",
+  "The title bar or the header card on top; empty: its usual one": "Lišta s titulkem nebo karta hlavičky nahoře; prázdné: obvyklá",
+  "Close button size": "Velikost zavíracího tlačítka",
+  "Empty: its usual one": "Prázdné: obvyklá",
+  "Empty: as the pop-up has it": "Prázdné: podle pop-upu",
+  "Empty: as the pop-up has it, else as tall as the header": "Prázdné: podle pop-upu, jinak vysoké jako hlavička",
+  "Height on a phone": "Výška na telefonu",
+  "Empty: as here": "Prázdné: jako tady",
+  "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Tlačítka a ikony se zvětší a zmenší s ním; prázdné: 66 px, malý 54 px",
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, nebo třeba 60% obrazovky – tlačítka se po něm rozloží; prázdné: podle tlačítek"
 };
 export {
   e as cs

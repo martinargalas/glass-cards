@@ -157,6 +157,8 @@ title stays at the top while the rest scrolls.
 sidebar:
   header: false          # no title bar at all – put a header card of your own on top
   close_button: false    # the title, without the ×
+  header_height: 60      # px, how tall the title bar is
+  close_size: 52         # px, how large the × is (default 44)
   header_sticky: false   # the title scrolls away with the content
 ```
 
@@ -273,7 +275,7 @@ The appliance and the tile keep every key at the card's top level, with `panel_`
 | `id` | `panel_id` |
 | `order`, `gap`, `padding`, `align`, `justify` | `panel_order`, `panel_gap`, `panel_padding`, `panel_align`, `panel_justify` |
 | `side`, `width`, `height`, `position`, `inset`, `radius`, `phone` | `panel_side`, `panel_width`, … `panel_phone` |
-| `header`, `close_button`, `header_sticky` | `panel_header`, `panel_close_button`, `panel_header_sticky` |
+| `header`, `close_button`, `header_sticky`, `header_height`, `close_size` | `panel_header`, `panel_close_button`, `panel_header_sticky`, `panel_header_height`, `panel_close_size` |
 | `glass`, `glass_tint`, `tile_glass`, `tile_tint`, `control_glass`, `control_tint` | `panel_glass`, `panel_glass_tint`, … `panel_control_tint` |
 | `scrim`, `close_outside`, `push`, `auto_close` | `panel_scrim`, `panel_close_outside`, `panel_push`, `panel_auto_close` |
 | `switches`, `buttons`, `pills`, `selects`, `numbers`, `counters`, `charts`, `meters`, `footer` | the same, without `panel_` |
@@ -400,6 +402,8 @@ Written in `sidebar:` on a glass card, and with `panel_` at the top level on an 
 | `phone` | string | full | full / side / bottom |
 | `header` | boolean | true | false: no title bar |
 | `close_button` | boolean | true | false: no × |
+| `header_height` | number | as its title | px, the title bar's height |
+| `close_size` | number | 44 | px, the size of its × |
 | `header_sticky` | boolean | true | false: the title scrolls away |
 | `glass`, `glass_tint` | glass, tint | its own | the window |
 | `tile_glass`, `tile_tint` | glass, tint | on the window | its cards and boxes |

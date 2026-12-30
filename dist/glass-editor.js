@@ -1,5 +1,5 @@
-import { t as Ms, u as Ns, m as At, n as La, a as eo, i as Ve, p as H, A as S, s as Pi, b as u, c as Dt, T as fe, N as Be, d as Da, e as Is, f as ft, g as Ws, h as Li, j as Et, P as za, r as qs, k as Hs, l as Ct, o as Di, q as me, v as ke, w as Ea, x as Rt, y as wt, z as Uo, B as it, C as xe, D as pe, E as Ra, F as Ba, G as Ma, L as Na, H as js, I as zi, J as Fs, K as Ko, M as Gs, O as Us, Q as Ks, R as Vs, S as Ys, U as gi, V as Js, W as Xs, X as Zs, Y as Qs, Z as en, _ as tn, $ as on, a0 as an, a1 as sn, a2 as nn, a3 as rn, a4 as ln, a5 as cn, a6 as dn, a7 as pn, a8 as mn, a9 as hn, aa as un, ab as _n, ac as gn, ad as bn, ae as yn, af as fn, ag as wn, ah as vn, ai as kn, aj as xn, ak as $n, al as Sn, am as Bt, an as lt, ao as Vo, ap as Yo, aq as Jo, ar as An, as as Cn, at as z, au as le, av as De, aw as to, ax as On, ay as Ia, az as Tn, aA as $o, aB as So, aC as $e, aD as Pn, aE as bi, aF as Wa, aG as Ei, aH as te, aI as Ln, aJ as Ri, aK as Dn, aL as Q, aM as zn, aN as Ao, aO as Co, aP as En, aQ as Rn, aR as Mt, aS as Nt, aT as Bn, aU as Mn, aV as Nn, aW as In, aX as vt, aY as Bi, aZ as Wn, a_ as qn, a$ as Hn, b0 as jn, b1 as Fn, b2 as Mi, b3 as Gn, b4 as Un, b5 as Ni, b6 as Kn, b7 as Vn, b8 as Ii, b9 as Yn, ba as Oo, bb as Jn, bc as Xn, bd as Wi, be as Zn, bf as Qn, bg as er } from "./glass-core.js?v=b1d7b067e1";
-import { bh as Zc } from "./glass-core.js?v=b1d7b067e1";
+import { t as Ms, u as Ns, m as At, n as La, a as eo, i as Ve, p as H, A as S, s as Pi, b as u, c as Dt, T as fe, N as Be, d as Da, e as Is, f as ft, g as Ws, h as Li, j as Et, P as za, r as qs, k as Hs, l as Ct, o as Di, q as pe, v as ke, w as Ea, x as Rt, y as wt, z as Uo, B as it, C as xe, D as me, E as Ra, F as Ba, G as Ma, L as Na, H as js, I as zi, J as Fs, K as Ko, M as Gs, O as Us, Q as Ks, R as Vs, S as Ys, U as gi, V as Js, W as Xs, X as Zs, Y as Qs, Z as en, _ as tn, $ as on, a0 as an, a1 as sn, a2 as nn, a3 as rn, a4 as ln, a5 as cn, a6 as dn, a7 as mn, a8 as pn, a9 as hn, aa as un, ab as _n, ac as gn, ad as bn, ae as yn, af as fn, ag as wn, ah as vn, ai as kn, aj as xn, ak as $n, al as Sn, am as Bt, an as lt, ao as Vo, ap as Yo, aq as Jo, ar as An, as as Cn, at as z, au as le, av as De, aw as to, ax as On, ay as Ia, az as Tn, aA as $o, aB as So, aC as $e, aD as Pn, aE as bi, aF as Wa, aG as Ei, aH as te, aI as Ln, aJ as Ri, aK as Dn, aL as Q, aM as zn, aN as Ao, aO as Co, aP as En, aQ as Rn, aR as Mt, aS as Nt, aT as Bn, aU as Mn, aV as Nn, aW as In, aX as vt, aY as Bi, aZ as Wn, a_ as qn, a$ as Hn, b0 as jn, b1 as Fn, b2 as Mi, b3 as Gn, b4 as Un, b5 as Ni, b6 as Kn, b7 as Vn, b8 as Ii, b9 as Yn, ba as Oo, bb as Jn, bc as Xn, bd as Wi, be as Zn, bf as Qn, bg as er } from "./glass-core.js?v=e5bf0869af";
+import { bh as Zc } from "./glass-core.js?v=e5bf0869af";
 const qa = "glass-cards-editor-lang";
 let oo = (() => {
   try {
@@ -9,29 +9,29 @@ let oo = (() => {
   }
 })();
 const io = () => oo, Pt = () => oo === "auto" ? Ns() : oo;
-function Ha(a) {
-  oo = a;
+function Ha(i) {
+  oo = i;
   try {
-    localStorage.setItem(qa, a);
+    localStorage.setItem(qa, i);
   } catch {
   }
-  window.dispatchEvent(new CustomEvent("glass-lang", { detail: a }));
+  window.dispatchEvent(new CustomEvent("glass-lang", { detail: i }));
 }
-function c(a, e) {
-  return a ? Ms(Pt(), a, e) : "";
+function c(i, e) {
+  return i ? Ms(Pt(), i, e) : "";
 }
-function Ft(a) {
-  if (Pt() === "en") return a;
+function Ft(i) {
+  if (Pt() === "en") return i;
   const e = (t) => {
     if (Array.isArray(t)) return t.map(e);
     if (!t || typeof t != "object") return t;
     const o = {};
-    for (const [i, s] of Object.entries(t)) o[i] = (i === "label" || i === "title" || i === "helper") && typeof s == "string" ? c(s) : e(s);
+    for (const [a, s] of Object.entries(t)) o[a] = (a === "label" || a === "title" || a === "helper") && typeof s == "string" ? c(s) : e(s);
     return o;
   };
-  return e(a);
+  return e(i);
 }
-const ct = (a) => !!a && typeof a == "object" && !Array.isArray(a), Gt = (a) => a == null || a === "", qi = (a, e) => a === e || JSON.stringify(a) === JSON.stringify(e), tr = /* @__PURE__ */ new Set(["type", "cards", "card", "sidebar_cards", "visibility", "visible_on", "studio_name", "responsive"]), or = /* @__PURE__ */ new Set([
+const ct = (i) => !!i && typeof i == "object" && !Array.isArray(i), Gt = (i) => i == null || i === "", qi = (i, e) => i === e || JSON.stringify(i) === JSON.stringify(e), tr = /* @__PURE__ */ new Set(["type", "cards", "card", "sidebar_cards", "visibility", "visible_on", "studio_name", "responsive"]), or = /* @__PURE__ */ new Set([
   "header",
   "top",
   "left",
@@ -49,74 +49,74 @@ const ct = (a) => !!a && typeof a == "object" && !Array.isArray(a), Gt = (a) => 
   "motion",
   "animations"
 ]);
-function ja(a, e, t) {
-  return tr.has(a) || t && or.has(a) || (a === "sidebar" || a === "panel") && ct(e) ? !0 : Array.isArray(e) && e.some((o) => ct(o) && Array.isArray(o.cards));
+function ja(i, e, t) {
+  return tr.has(i) || t && or.has(i) || (i === "sidebar" || i === "panel") && ct(e) ? !0 : Array.isArray(e) && e.some((o) => ct(o) && Array.isArray(o.cards));
 }
-function Ie(a, e) {
+function Ie(i, e) {
   const t = {}, o = {};
-  for (const [i, s] of Object.entries(a ?? {})) (ja(i, s, e) ? o : t)[i] = s;
+  for (const [a, s] of Object.entries(i ?? {})) (ja(a, s, e) ? o : t)[a] = s;
   return { own: t, rest: o };
 }
-function Ut(a, e, t) {
+function Ut(i, e, t) {
   const o = {};
-  for (const i of /* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(e)])) {
-    const s = a[i], n = e[i], r = t?.[i];
+  for (const a of /* @__PURE__ */ new Set([...Object.keys(i), ...Object.keys(e)])) {
+    const s = i[a], n = e[a], r = t?.[a];
     if (Gt(n))
-      Gt(s) || (o[i] = r === "" ? "" : null);
+      Gt(s) || (o[a] = r === "" ? "" : null);
     else if (ct(s) && ct(n)) {
       const l = Ut(s, n, ct(r) ? r : void 0);
-      l && (o[i] = l);
-    } else (!qi(s, n) || !Gt(r) && qi(r, n)) && (o[i] = n);
+      l && (o[a] = l);
+    } else (!qi(s, n) || !Gt(r) && qi(r, n)) && (o[a] = n);
   }
   return Object.keys(o).length ? o : void 0;
 }
 const Hi = /* @__PURE__ */ new WeakMap();
-function Ue(a, e = !1) {
-  const t = Hi.get(a);
+function Ue(i, e = !1) {
+  const t = Hi.get(i);
   if (t) return t;
-  const { responsive: o, ...i } = a, { own: s } = Ie(o?.mobile, e);
+  const { responsive: o, ...a } = i, { own: s } = Ie(o?.mobile, e);
   let n;
-  if (!e) n = At(i, s);
+  if (!e) n = At(a, s);
   else {
-    const { dark: r, ...l } = i, { responsive: d, ...m } = r ?? {};
+    const { dark: r, ...l } = a, { responsive: d, ...p } = r ?? {};
     delete s.dark;
-    const p = At(l, s), h = La(p, At(eo(l, m), eo(s, Ie(d?.mobile, !0).own)));
-    n = h ? { ...p, dark: h } : p;
+    const m = At(l, s), h = La(m, At(eo(l, p), eo(s, Ie(d?.mobile, !0).own)));
+    n = h ? { ...m, dark: h } : m;
   }
-  return Hi.set(a, n), n;
+  return Hi.set(i, n), n;
 }
-function Ot(a, e, t) {
-  const { mobile: o, ...i } = e ?? {}, s = Object.keys(t).length ? { ...i, mobile: t } : i;
-  return Object.keys(s).length ? { ...a, responsive: s } : a;
+function Ot(i, e, t) {
+  const { mobile: o, ...a } = e ?? {}, s = Object.keys(t).length ? { ...a, mobile: t } : a;
+  return Object.keys(s).length ? { ...i, responsive: s } : i;
 }
-function dt(a, e, t = !1) {
-  const { responsive: o, ...i } = a, s = { ...i };
-  for (const k of /* @__PURE__ */ new Set([...Object.keys(i), ...Object.keys(e)]))
-    k === "responsive" || !ja(k, e[k] ?? i[k], t) || (Gt(e[k]) ? delete s[k] : s[k] = e[k]);
+function dt(i, e, t = !1) {
+  const { responsive: o, ...a } = i, s = { ...a };
+  for (const k of /* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(e)]))
+    k === "responsive" || !ja(k, e[k] ?? a[k], t) || (Gt(e[k]) ? delete s[k] : s[k] = e[k]);
   const n = Ie(o?.mobile, t), r = (k) => Ie(k, t).own;
-  if (!t) return Ot(s, o, { ...n.rest, ...Ut(r(i), r(e), n.own) });
-  const { dark: l, ...d } = i, { dark: m, ...p } = e, { responsive: h, ..._ } = l ?? {}, y = Ut(r(d), r(p), n.own) ?? {}, g = Ie(h?.mobile, !0), w = At(eo(r(d), r(_)), y), v = Ut(w, eo(r(p), r(m ?? {})), g.own) ?? {}, $ = Ot(_, h, { ...g.rest, ...v });
+  if (!t) return Ot(s, o, { ...n.rest, ...Ut(r(a), r(e), n.own) });
+  const { dark: l, ...d } = a, { dark: p, ...m } = e, { responsive: h, ...g } = l ?? {}, y = Ut(r(d), r(m), n.own) ?? {}, b = Ie(h?.mobile, !0), w = At(eo(r(d), r(g)), y), v = Ut(w, eo(r(m), r(p ?? {})), b.own) ?? {}, $ = Ot(g, h, { ...b.rest, ...v });
   return Object.keys($).length ? s.dark = $ : delete s.dark, Ot(s, o, { ...n.rest, ...y });
 }
-const ji = (a) => Object.keys(a).filter((e) => e !== "view_layout" || !ct(a[e]) || Object.keys(a[e]).some((t) => t !== "order"));
-function ir(a, e = !1) {
-  const t = e ? Ie(a.dark?.responsive?.mobile, !0).own : {};
-  return (/* @__PURE__ */ new Set([...ji(Ie(a.responsive?.mobile, e).own), ...ji(t)])).size;
+const ji = (i) => Object.keys(i).filter((e) => e !== "view_layout" || !ct(i[e]) || Object.keys(i[e]).some((t) => t !== "order"));
+function ir(i, e = !1) {
+  const t = e ? Ie(i.dark?.responsive?.mobile, !0).own : {};
+  return (/* @__PURE__ */ new Set([...ji(Ie(i.responsive?.mobile, e).own), ...ji(t)])).size;
 }
-function ar(a, e = !1) {
-  const { responsive: t, ...o } = a, i = (s) => {
+function ar(i, e = !1) {
+  const { responsive: t, ...o } = i, a = (s) => {
     const { own: n, rest: r } = Ie(s, e), l = n.view_layout?.order;
     return l === void 0 ? r : { ...r, view_layout: { order: l } };
   };
   if (e && o.dark?.responsive) {
-    const { responsive: s, ...n } = o.dark, r = Ot(n, s, i(s.mobile));
+    const { responsive: s, ...n } = o.dark, r = Ot(n, s, a(s.mobile));
     Object.keys(r).length ? o.dark = r : delete o.dark;
   }
-  return Ot(o, t, i(t?.mobile));
+  return Ot(o, t, a(t?.mobile));
 }
-function Tt(a, e, t = !1) {
+function Tt(i, e, t = !1) {
   if (H.mode !== "mobile") return S;
-  const o = !!H.all, i = ir(a, t);
+  const o = !!H.all, a = ir(i, t);
   return u`<div class="phone-row">
     <div class="phone-pick" role="group" aria-label=${c("Changes apply to")}>
       <span>${c("Changes apply to")}</span>
@@ -125,7 +125,7 @@ function Tt(a, e, t = !1) {
     </div>
     <div class="phone-hint">
       ${c(o ? "What you change here is used on every screen – except where the phone has a setting of its own." : "What you change here is used only on the phone; the rest stays as on the tablet.")}
-      ${i ? u`${c("Different on the phone:")} ${i}. <button class="phone-clear" @click=${() => e(ar(a, t))}>${c("Remove the phone's settings")}</button>` : S}
+      ${a ? u`${c("Different on the phone:")} ${a}. <button class="phone-clear" @click=${() => e(ar(i, t))}>${c("Remove the phone's settings")}</button>` : S}
     </div>
   </div>`;
 }
@@ -176,8 +176,8 @@ const Fi = () => H.mode === "mobile" ? u`<div class="phone-row"><div class="phon
     font-weight: 500;
     cursor: pointer;
   }
-`, To = [...fe, "primary", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], sr = (a) => `#${a.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, nr = (a) => {
-  const e = a.replace("#", "");
+`, To = [...fe, "primary", "red", "pink", "purple", "deep-purple", "indigo", "blue", "light-blue", "cyan", "teal", "mint", "green", "light-green", "lime", "yellow", "amber", "orange", "deep-orange", "brown", "grey", "blue-grey", "black", "white"], sr = (i) => `#${i.map((e) => Math.max(0, Math.min(255, Math.round(e))).toString(16).padStart(2, "0")).join("")}`, nr = (i) => {
+  const e = i.replace("#", "");
   return e.length === 6 ? [0, 2, 4].map((t) => parseInt(e.slice(t, t + 2), 16)) : void 0;
 }, bo = class bo extends Dt {
   constructor() {
@@ -191,7 +191,7 @@ const Fi = () => H.mode === "mobile" ? u`<div class="phone-row"><div class="phon
     const e = this.value;
     if (e == null || e === "" || e === "none") return {};
     if (Array.isArray(e)) {
-      const t = sr(e), o = To.find((i) => Be[i]?.toLowerCase() === t);
+      const t = sr(e), o = To.find((a) => Be[a]?.toLowerCase() === t);
       return { css: t, hex: t, name: o };
     }
     return e === "auto" ? { css: Gi, name: e } : e === "primary" || fe.includes(e) ? { css: Po(e), name: e } : Be[e] ? { css: Be[e], hex: Be[e], name: e } : { css: e, hex: /^#[0-9a-f]{6}$/i.test(e) ? e : void 0 };
@@ -205,7 +205,7 @@ const Fi = () => H.mode === "mobile" ? u`<div class="phone-row"><div class="phon
     this.value = t, this.dispatchEvent(new CustomEvent("value-changed", { detail: { value: t }, bubbles: !0, composed: !0 }));
   }
   render() {
-    const e = this._shown(), t = this._rgb ? To.filter((i) => fe.includes(i) || Be[i]) : To, o = e.name ? c(Lo(e.name)) : e.hex ? e.hex.toUpperCase() : c("Default");
+    const e = this._shown(), t = this._rgb ? To.filter((a) => fe.includes(a) || Be[a]) : To, o = e.name ? c(Lo(e.name)) : e.hex ? e.hex.toUpperCase() : c("Default");
     return u`<div class="field ${this.disabled ? "off" : ""}">
       <button class="trigger" ?disabled=${this.disabled} @click=${() => this._open = !this._open} aria-expanded=${this._open ? "true" : "false"}>
         <span class="lbl">${this.label ?? ""}</span>
@@ -215,37 +215,37 @@ const Fi = () => H.mode === "mobile" ? u`<div class="phone-row"><div class="phon
       ${this._open ? u`<div class="pop">
             <div class="theme"><span>${c("Theme")}</span>
               ${fe.map(
-      (i) => u`<button
-                  class="sw ${e.name === i ? "on" : ""}"
-                  title=${c(Lo(i))}
-                  style="background:${Po(i)}"
-                  @click=${() => this._set(i)}
+      (a) => u`<button
+                  class="sw ${e.name === a ? "on" : ""}"
+                  title=${c(Lo(a))}
+                  style="background:${Po(a)}"
+                  @click=${() => this._set(a)}
                 ></button>`
     )}
             </div>
             <div class="grid">
               <button class="sw empty ${e.css ? "" : "on"}" title=${c("Default")} @click=${() => this._set(void 0)}></button>
               ${this.selector?.glass_color?.auto && !this._rgb ? u`<button class="sw ${e.name === "auto" ? "on" : ""}" title=${c("By the background")} style="background:${Gi}" @click=${() => this._set("auto")}></button>` : S}
-              ${t.filter((i) => !fe.includes(i)).map(
-      (i) => u`<button
-                  class="sw ${e.name === i ? "on" : ""}"
-                  title=${c(Lo(i))}
-                  style="background:${Po(i)}"
-                  @click=${() => this._set(i)}
+              ${t.filter((a) => !fe.includes(a)).map(
+      (a) => u`<button
+                  class="sw ${e.name === a ? "on" : ""}"
+                  title=${c(Lo(a))}
+                  style="background:${Po(a)}"
+                  @click=${() => this._set(a)}
                 ></button>`
     )}
             </div>
             <div class="custom">
               <label class="pick ${e.hex && !e.name ? "on" : ""}" title=${c("Any colour")}>
-                <input type="color" .value=${e.hex ?? "#808080"} @input=${(i) => this._set(i.target.value)} />
+                <input type="color" .value=${e.hex ?? "#808080"} @input=${(a) => this._set(a.target.value)} />
               </label>
               <span>${c("Any colour")}</span>
               <input
                 class="hex"
                 placeholder="#RRGGBB"
                 .value=${e.hex && !e.name ? e.hex.toUpperCase() : ""}
-                @change=${(i) => {
-      const s = i.target.value.trim(), n = s.startsWith("#") ? s : `#${s}`;
+                @change=${(a) => {
+      const s = a.target.value.trim(), n = s.startsWith("#") ? s : `#${s}`;
       s ? /^#[0-9a-f]{6}$/i.test(n) && this._set(n.toLowerCase()) : this._set(void 0);
     }}
               />
@@ -395,9 +395,9 @@ bo.properties = {
     }
   `;
 let Xo = bo;
-const Gi = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)", Po = (a) => Da(a) ?? (a === "primary" ? "var(--primary-color)" : Be[a]);
-function Lo(a) {
-  return a === "auto" ? "By the background" : a === "accent-2" ? "Second theme colour" : a === "accent-3" ? "Third theme colour" : a.replace(/-/g, " ").replace(/^./, (e) => e.toUpperCase());
+const Gi = "linear-gradient(135deg, #1c1c1e 50%, #fff 50%)", Po = (i) => Da(i) ?? (i === "primary" ? "var(--primary-color)" : Be[i]);
+function Lo(i) {
+  return i === "auto" ? "By the background" : i === "accent-2" ? "Second theme colour" : i === "accent-3" ? "Third theme colour" : i.replace(/-/g, " ").replace(/^./, (e) => e.toUpperCase());
 }
 customElements.get("ha-selector-glass_color") || customElements.define("ha-selector-glass_color", Xo);
 const Ui = [
@@ -436,14 +436,14 @@ const Ui = [
     const t = this.value ?? {}, o = t.color ?? t.stops?.[0]?.color ?? "accent";
     if (e === "color") return this._set({ ...t, type: e, color: o });
     if (e === "none") return this._set({ ...t, type: e });
-    const i = t.stops?.length ? t.stops : [
+    const a = t.stops?.length ? t.stops : [
       { color: o, at: 0 },
       { color: o, at: 100, opacity: e === "radial" ? 0 : 35 }
     ];
-    this._set({ ...t, type: e, stops: i });
+    this._set({ ...t, type: e, stops: a });
   }
   _setStop(e, t) {
-    const o = this._stops.map((i, s) => s === e ? { ...i, ...t } : i);
+    const o = this._stops.map((a, s) => s === e ? { ...a, ...t } : a);
     o[e].opacity === 100 && delete o[e].opacity, this._set({ ...this.value, stops: o });
   }
   _removeStop(e) {
@@ -457,8 +457,8 @@ const Ui = [
   _add(e) {
     if (this.disabled || e.button) return;
     e.preventDefault();
-    const t = this._place(e), o = this._stops.reduce((s, n) => Math.abs(n.at - t) < Math.abs(s.at - t) ? n : s, this._stops[0]), i = [...this._stops, { ...o, at: t }];
-    this._set({ ...this.value, stops: i }), this._at = i.length - 1, this._grab(e, this._at);
+    const t = this._place(e), o = this._stops.reduce((s, n) => Math.abs(n.at - t) < Math.abs(s.at - t) ? n : s, this._stops[0]), a = [...this._stops, { ...o, at: t }];
+    this._set({ ...this.value, stops: a }), this._at = a.length - 1, this._grab(e, this._at);
   }
   _grab(e, t) {
     this.disabled || e.button || (e.stopPropagation(), this._at = t, this._drag = { i: t, id: e.pointerId }, this.renderRoot.querySelector(".bar").setPointerCapture(e.pointerId));
@@ -471,26 +471,26 @@ const Ui = [
   _drop(e) {
     if (this._drag?.id !== e.pointerId) return;
     this._drag = void 0;
-    const t = this._stops, o = [...t].sort((i, s) => i.at - s.at);
-    o.every((i, s) => i === t[s]) || (this._at = o.indexOf(t[this._at]), this._set({ ...this.value, stops: o }));
+    const t = this._stops, o = [...t].sort((a, s) => a.at - s.at);
+    o.every((a, s) => a === t[s]) || (this._at = o.indexOf(t[this._at]), this._set({ ...this.value, stops: o }));
   }
   _key(e, t) {
-    const o = e.shiftKey ? 10 : 1, i = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -o : e.key === "ArrowRight" || e.key === "ArrowUp" ? o : 0;
-    if (i) this._setStop(t, { at: Math.min(100, Math.max(0, this._stops[t].at + i)) });
+    const o = e.shiftKey ? 10 : 1, a = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -o : e.key === "ArrowRight" || e.key === "ArrowUp" ? o : 0;
+    if (a) this._setStop(t, { at: Math.min(100, Math.max(0, this._stops[t].at + a)) });
     else if (e.key === "Delete" || e.key === "Backspace") this._removeStop(t);
     else return;
     e.preventDefault(), e.stopPropagation();
   }
-  _slider(e, t, o, i, s, n, r = 1) {
+  _slider(e, t, o, a, s, n, r = 1) {
     const l = (d) => {
       d.stopPropagation();
-      const m = Number(d.target.value);
-      Number.isFinite(m) && n(Math.min(i, Math.max(o, m)));
+      const p = Number(d.target.value);
+      Number.isFinite(p) && n(Math.min(a, Math.max(o, p)));
     };
     return u`<label class="row">
       <span>${c(e)}</span>
-      <input type="range" min=${o} max=${i} step=${r} .value=${String(t)} ?disabled=${this.disabled} @input=${l} />
-      <span class="num"><input type="number" min=${o} max=${i} .value=${String(t)} ?disabled=${this.disabled} @change=${l} />${s}</span>
+      <input type="range" min=${o} max=${a} step=${r} .value=${String(t)} ?disabled=${this.disabled} @input=${l} />
+      <span class="num"><input type="number" min=${o} max=${a} .value=${String(t)} ?disabled=${this.disabled} @change=${l} />${s}</span>
     </label>`;
   }
   _color(e, t, o) {
@@ -499,20 +499,20 @@ const Ui = [
       .value=${t}
       .selector=${{ glass_color: {} }}
       .disabled=${!!this.disabled}
-      @value-changed=${(i) => {
-      i.stopPropagation(), o(i.detail.value);
+      @value-changed=${(a) => {
+      a.stopPropagation(), o(a.detail.value);
     }}
     ></ha-selector-glass_color>`;
   }
   /** The colours of the gradient on their bar, and the picked one's settings. */
   _bar(e, t) {
-    const o = this._stops, i = Math.min(this._at, o.length - 1), s = o[i];
+    const o = this._stops, a = Math.min(this._at, o.length - 1), s = o[a];
     return u`<div class="cap"><span>${c(t ? "From the middle to the edge" : "Colours")}</span><small>${c("Click the bar to add a colour")}</small></div>
       <div class="bar" @pointerdown=${this._add} @pointermove=${this._move} @pointerup=${this._drop} @pointercancel=${this._drop}>
         <div class="track checks"><i style="background:linear-gradient(90deg, ${Is(e)})"></i></div>
         ${o.map(
       (n, r) => u`<button
-            class="stop ${r === i ? "on" : ""}"
+            class="stop ${r === a ? "on" : ""}"
             role="slider"
             aria-label=${`${c("Colour")} ${r + 1}`}
             aria-valuemin="0"
@@ -529,22 +529,22 @@ const Ui = [
       </div>
       ${s ? u`<div class="one">
             <div class="pickrow">
-              ${this._color("Colour", s.color, (n) => this._setStop(i, { color: n ?? "accent" }))}
-              <button class="del" title=${c("Remove colour")} aria-label=${c("Remove colour")} ?disabled=${o.length <= 2 || this.disabled} @click=${() => this._removeStop(i)}>
+              ${this._color("Colour", s.color, (n) => this._setStop(a, { color: n ?? "accent" }))}
+              <button class="del" title=${c("Remove colour")} aria-label=${c("Remove colour")} ?disabled=${o.length <= 2 || this.disabled} @click=${() => this._removeStop(a)}>
                 <ha-icon .icon=${"mdi:trash-can-outline"}></ha-icon>
               </button>
             </div>
-            ${this._slider("Place on the bar", s.at, 0, 100, "%", (n) => this._setStop(i, { at: n }))}
-            ${this._slider("Opacity", s.opacity ?? 100, 0, 100, "%", (n) => this._setStop(i, { opacity: n }))}
+            ${this._slider("Place on the bar", s.at, 0, 100, "%", (n) => this._setStop(a, { at: n }))}
+            ${this._slider("Opacity", s.opacity ?? 100, 0, 100, "%", (n) => this._setStop(a, { opacity: n }))}
           </div>` : S}`;
   }
   /** Where the radial gradient has its middle: nine places on a small card showing it, then the offset. */
   _map(e) {
-    const t = e.position ?? "middle", [o, i] = Ws(e);
+    const t = e.position ?? "middle", [o, a] = Ws(e);
     return u`<div class="cap"><span>${c("Middle of the gradient")}</span></div>
       <div class="map checks">
         <i class="fill" style="background:${ft(e)}"></i>
-        <i class="mid" style="left:${Math.min(100, Math.max(0, o))}%;top:${Math.min(100, Math.max(0, i))}%"></i>
+        <i class="mid" style="left:${Math.min(100, Math.max(0, o))}%;top:${Math.min(100, Math.max(0, a))}%"></i>
         ${rr.map(
       ([s, n]) => u`<button
             class=${s === t ? "on" : ""}
@@ -561,25 +561,25 @@ const Ui = [
       ${this._slider("Size", e.size ?? 100, 10, 200, "%", (s) => this._set({ ...e, size: s === 100 ? void 0 : s }), 5)}`;
   }
   render() {
-    const e = this.value ?? {}, t = this._kind, o = (i) => {
+    const e = this.value ?? {}, t = this._kind, o = (a) => {
       const s = Li(e).length ? e.stops : [{ color: e.color ?? "accent", at: 0 }, { color: e.color ?? "accent", at: 100, opacity: 10 }];
-      return i === "none" ? "none" : i === "color" ? ft({ type: "color", color: e.color ?? Li(e)[0]?.color ?? "accent" }) : ft({ ...e, type: i, stops: s });
+      return a === "none" ? "none" : a === "color" ? ft({ type: "color", color: e.color ?? Li(e)[0]?.color ?? "accent" }) : ft({ ...e, type: a, stops: s });
     };
-    return u`<div class="field ${this.disabled ? "off" : ""}" style=${fe.map((i) => `--glass-${i}:${Da(i)}`).join(";")}>
+    return u`<div class="field ${this.disabled ? "off" : ""}" style=${fe.map((a) => `--glass-${a}:${Da(a)}`).join(";")}>
       <div class="lbl">${this.label ?? ""}</div>
       <div class="kinds" role="radiogroup" aria-label=${this.label ?? ""}>
         ${Ui.map(
-      ([i, s]) => u`<button role="radio" aria-checked=${i === t ? "true" : "false"} class=${i === t ? "on" : ""} ?disabled=${this.disabled} @click=${() => i !== t && this._pickKind(i)}>
-            <span class="sample ${i === "none" ? "empty" : "checks"}"><i style="background:${o(i)}"></i></span>${c(s)}
+      ([a, s]) => u`<button role="radio" aria-checked=${a === t ? "true" : "false"} class=${a === t ? "on" : ""} ?disabled=${this.disabled} @click=${() => a !== t && this._pickKind(a)}>
+            <span class="sample ${a === "none" ? "empty" : "checks"}"><i style="background:${o(a)}"></i></span>${c(s)}
           </button>`
     )}
       </div>
-      ${t === "color" ? u`${this._color("Colour", e.color, (i) => this._set({ ...e, color: i ?? "accent" }))}
-          ${this._slider("Opacity", e.opacity ?? 100, 0, 100, "%", (i) => this._set({ ...e, opacity: i === 100 ? void 0 : i }))}` : S}
+      ${t === "color" ? u`${this._color("Colour", e.color, (a) => this._set({ ...e, color: a ?? "accent" }))}
+          ${this._slider("Opacity", e.opacity ?? 100, 0, 100, "%", (a) => this._set({ ...e, opacity: a === 100 ? void 0 : a }))}` : S}
       ${t === "linear" ? u`${this._bar(e, !1)}
             <div class="angle">
               <span class="dir checks"><i style="background:${ft(e)}"></i></span>
-              ${this._slider("Direction", e.angle ?? 180, 0, 360, "°", (i) => this._set({ ...e, angle: i === 180 ? void 0 : i }), 5)}
+              ${this._slider("Direction", e.angle ?? 180, 0, 360, "°", (a) => this._set({ ...e, angle: a === 180 ? void 0 : a }), 5)}
             </div>` : S}
       ${t === "radial" ? u`${this._map(e)} ${this._bar(e, !0)}` : S}
       ${this.helper ? u`<div class="helper">${this.helper}</div>` : S}
@@ -849,8 +849,8 @@ const Ki = ["palette", "custom_palette", "accent", "glass_tone"], lr = [
   [void 0, "Neutral", "#f4f4f5"],
   ["cool", "Cool", "#e4eefb"],
   ["warm", "Warm", "#fbf0df"]
-], Do = (a) => {
-  const e = a ? qs(a) : void 0;
+], Do = (i) => {
+  const e = i ? qs(i) : void 0;
   return e ? `#${e.map((t) => t.toString(16).padStart(2, "0")).join("")}` : void 0;
 }, fo = class fo extends Dt {
   /** The user's own colours: the ones kept, else a lone accent from before the palettes. */
@@ -860,60 +860,60 @@ const Ki = ["palette", "custom_palette", "accent", "glass_tone"], lr = [
   }
   /** One of the three colours set by hand: the theme becomes the user's own. */
   _setColor(e, t) {
-    const o = Et(this.config ?? {}).map((i) => Do(i) ?? null);
+    const o = Et(this.config ?? {}).map((a) => Do(a) ?? null);
     o[e] = t, this._set({ palette: "custom", custom_palette: o, accent: void 0 });
   }
   _set(e) {
     this.dispatchEvent(new CustomEvent("theme-changed", { detail: e, bubbles: !0, composed: !0 }));
   }
   render() {
-    const e = this.config ?? {}, t = Et(e), o = this._own(), i = e.accent ? "custom" : e.palette, s = [...za, ...o ? [["custom", "Custom", Et({ palette: "custom", custom_palette: o })]] : []], n = this.saved, r = !!n && Ki.some((l) => JSON.stringify(n[l] ?? null) !== JSON.stringify(e[l] ?? null));
+    const e = this.config ?? {}, t = Et(e), o = this._own(), a = e.accent ? "custom" : e.palette, s = [...za, ...o ? [["custom", "Custom", Et({ palette: "custom", custom_palette: o })]] : []], n = this.saved, r = !!n && Ki.some((l) => JSON.stringify(n[l] ?? null) !== JSON.stringify(e[l] ?? null));
     return u`<p class="note">${c("For the new rooms dashboard. On the older one with room cards, the cards keep their own colours.")}</p>
       <div class="chips" role="radiogroup" aria-label=${c("Palette")}>
         ${s.map(
-      ([l, d, m]) => u`<button
+      ([l, d, p]) => u`<button
             role="radio"
-            aria-checked=${l === i ? "true" : "false"}
-            class=${l === i ? "on" : ""}
-            @click=${() => l !== i && this._set({ palette: l, accent: void 0, custom_palette: o })}
+            aria-checked=${l === a ? "true" : "false"}
+            class=${l === a ? "on" : ""}
+            @click=${() => l !== a && this._set({ palette: l, accent: void 0, custom_palette: o })}
           >
-            <span class="dots">${m.filter(Boolean).map((p) => u`<i style="background:${p}"></i>`)}</span>${c(d)}
+            <span class="dots">${p.filter(Boolean).map((m) => u`<i style="background:${m}"></i>`)}</span>${c(d)}
           </button>`
     )}
       </div>
-      ${lr.map(([l, d], m) => {
-      const p = Do(t[m]);
+      ${lr.map(([l, d], p) => {
+      const m = Do(t[p]);
       return u`<div class="row">
-          <label class="disc ${p ? "" : "empty"}" style=${p ? `background:${p}` : ""} title=${c(l)}>
-            <input type="color" .value=${p ?? "#808080"} aria-label=${c(l)} @change=${(h) => this._setColor(m, h.target.value)} />
+          <label class="disc ${m ? "" : "empty"}" style=${m ? `background:${m}` : ""} title=${c(l)}>
+            <input type="color" .value=${m ?? "#808080"} aria-label=${c(l)} @change=${(h) => this._setColor(p, h.target.value)} />
           </label>
           <span class="txt"><b>${c(l)}</b><small>${c(d)}</small></span>
           <input
             class="hex"
             aria-label=${`${c(l)} – HEX`}
             placeholder="#RRGGBB"
-            .value=${p ?? ""}
+            .value=${m ?? ""}
             @change=${(h) => {
-        const _ = h.target, y = _.value.trim(), g = (y.startsWith("#") ? y : `#${y}`).toLowerCase();
-        y ? /^#[0-9a-f]{6}$/.test(g) ? g !== p && this._setColor(m, g) : _.value = p ?? "" : this._setColor(m, null);
+        const g = h.target, y = g.value.trim(), b = (y.startsWith("#") ? y : `#${y}`).toLowerCase();
+        y ? /^#[0-9a-f]{6}$/.test(b) ? b !== m && this._setColor(p, b) : g.value = m ?? "" : this._setColor(p, null);
       }}
           />
         </div>`;
     })}
-      ${i || r ? u`<div class="foot">
+      ${a || r ? u`<div class="foot">
             ${r ? u`<button class="link" @click=${() => this._set(Object.fromEntries(Ki.map((l) => [l, n[l]])))}>${c("Back to the saved theme")}</button>` : S}
-            ${i ? u`<button class="link" @click=${() => this._set({ palette: void 0, accent: void 0, custom_palette: o })}>${c("No theme – Home Assistant's accent")}</button>` : S}
+            ${a ? u`<button class="link" @click=${() => this._set({ palette: void 0, accent: void 0, custom_palette: o })}>${c("No theme – Home Assistant's accent")}</button>` : S}
           </div>` : S}
       <div class="tone" id="tone"><b>${c("Glass tone")}</b><small>${c("All the dashboard's glass; a card's own glass colour wins")}</small></div>
       <div class="chips" role="radiogroup" aria-labelledby="tone">
         ${cr.map(
-      ([l, d, m]) => u`<button
+      ([l, d, p]) => u`<button
             role="radio"
             aria-checked=${(e.glass_tone || void 0) === l ? "true" : "false"}
             class=${(e.glass_tone || void 0) === l ? "on" : ""}
             @click=${() => this._set({ glass_tone: l })}
           >
-            <span class="dots"><i class="glass" style="background:${m}"></i></span>${c(d)}
+            <span class="dots"><i class="glass" style="background:${p}"></i></span>${c(d)}
           </button>`
     )}
       </div>`;
@@ -1063,30 +1063,30 @@ try {
   _t = void 0;
 }
 const yi = () => _t;
-function fi(a) {
-  _t = a;
+function fi(i) {
+  _t = i;
   try {
-    a ? localStorage.setItem(ao, JSON.stringify(a)) : localStorage.removeItem(ao);
+    i ? localStorage.setItem(ao, JSON.stringify(i)) : localStorage.removeItem(ao);
   } catch {
   }
-  window.dispatchEvent(new CustomEvent("glass-look-clipboard", { detail: a && { look: a.title } }));
+  window.dispatchEvent(new CustomEvent("glass-look-clipboard", { detail: i && { look: i.title } }));
 }
-window.addEventListener("storage", (a) => {
-  if (a.key === ao) {
+window.addEventListener("storage", (i) => {
+  if (i.key === ao) {
     try {
-      _t = JSON.parse(a.newValue ?? "null") ?? void 0;
+      _t = JSON.parse(i.newValue ?? "null") ?? void 0;
     } catch {
       _t = void 0;
     }
     window.dispatchEvent(new Event("glass-look-clipboard"));
   }
 });
-function dr(a, e) {
-  const t = a[a.length - 1], o = a.slice(0, -1).some((s) => s.endsWith("_on")) || t.endsWith("_on_glass") ? "@on" : "", i = a[0] === "fonts" ? "font:" : a[0] === "icons" ? "icon:" : "";
-  return i ? i + (t === "color" ? "col" : t) + o : t === "card_background" ? "background" : t === "glass" || t.endsWith("_glass") ? "mat" + o : e.tint || t.endsWith("_tint") || e.selector?.ui_color || e.selector?.color_rgb || t === "color" || /_(color|background)$/.test(t) ? "col" + o : t.slice(t.lastIndexOf("_") + 1) + o;
+function dr(i, e) {
+  const t = i[i.length - 1], o = i.slice(0, -1).some((s) => s.endsWith("_on")) || t.endsWith("_on_glass") ? "@on" : "", a = i[0] === "fonts" ? "font:" : i[0] === "icons" ? "icon:" : "";
+  return a ? a + (t === "color" ? "col" : t) + o : t === "card_background" ? "background" : t === "glass" || t.endsWith("_glass") ? "mat" + o : e.tint || t.endsWith("_tint") || e.selector?.ui_color || e.selector?.color_rgb || t === "color" || /_(color|background)$/.test(t) ? "col" + o : t.slice(t.lastIndexOf("_") + 1) + o;
 }
-function ko(a, e = []) {
-  return a.flatMap((t) => {
+function ko(i, e = []) {
+  return i.flatMap((t) => {
     if (!t || t.custom === "hint") return [];
     if (Array.isArray(t.schema)) return ko(t.schema, t.name ? [...e, t.name] : e);
     if (!t.name || !t.selector && !t.tint) return [];
@@ -1094,57 +1094,57 @@ function ko(a, e = []) {
     return [{ path: o, role: dr(o, t), field: t }];
   });
 }
-const pr = (a, e) => e.reduce((t, o) => t?.[o], a);
-function ei(a, e, t) {
-  const [o, ...i] = e, s = { ...a }, n = i.length ? ei(s[o] && typeof s[o] == "object" ? s[o] : {}, i, t) : t;
-  return n === void 0 || n === "" || i.length && !Object.keys(n).length ? delete s[o] : s[o] = n, s;
+const mr = (i, e) => e.reduce((t, o) => t?.[o], i);
+function ei(i, e, t) {
+  const [o, ...a] = e, s = { ...i }, n = a.length ? ei(s[o] && typeof s[o] == "object" ? s[o] : {}, a, t) : t;
+  return n === void 0 || n === "" || a.length && !Object.keys(n).length ? delete s[o] : s[o] = n, s;
 }
-function wi(a, e) {
-  return ko(a).map((t) => ({ role: t.role, path: t.path, value: structuredClone(pr(e, t.path)) }));
+function wi(i, e) {
+  return ko(i).map((t) => ({ role: t.role, path: t.path, value: structuredClone(mr(e, t.path)) }));
 }
-const je = Symbol("skip"), mr = (a) => "#" + a.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
-function Vi(a) {
-  if (Array.isArray(a)) return a.map(Number);
-  if (typeof a != "string") return;
-  const e = (Be[a.trim().toLowerCase()] ?? a).trim(), t = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e);
+const je = Symbol("skip"), pr = (i) => "#" + i.map((e) => Math.round(Number(e) || 0).toString(16).padStart(2, "0")).join("");
+function Vi(i) {
+  if (Array.isArray(i)) return i.map(Number);
+  if (typeof i != "string") return;
+  const e = (Be[i.trim().toLowerCase()] ?? i).trim(), t = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(e);
   if (!t) return;
-  const o = t[1].length === 3 ? [...t[1]].map((i) => i + i).join("") : t[1];
-  return [0, 2, 4].map((i) => parseInt(o.slice(i, i + 2), 16));
+  const o = t[1].length === 3 ? [...t[1]].map((a) => a + a).join("") : t[1];
+  return [0, 2, 4].map((a) => parseInt(o.slice(a, a + 2), 16));
 }
-function Yi(a, e, t) {
-  if (a === void 0 || a === "" || a === null) return;
+function Yi(i, e, t) {
+  if (i === void 0 || i === "" || i === null) return;
   const o = e[e.length - 1];
-  if (o === "card_background") return a;
-  const i = (r) => !!r && typeof r == "object" && !Array.isArray(r);
+  if (o === "card_background") return i;
+  const a = (r) => !!r && typeof r == "object" && !Array.isArray(r);
   if (t.tint || o.endsWith("_tint")) {
-    if (i(a)) return a;
-    const r = fe.includes(a) ? a : Vi(a);
+    if (a(i)) return i;
+    const r = fe.includes(i) ? i : Vi(i);
     return r ? { color: r, strength: 30 } : je;
   }
-  if (i(a) && (a = a.color), a === void 0) return;
+  if (a(i) && (i = i.color), i === void 0) return;
   const s = t.selector ?? {};
-  if (s.color_rgb) return fe.includes(a) ? a : Vi(a) ?? je;
-  if (s.ui_color) return Array.isArray(a) ? mr(a) : typeof a == "string" ? a : je;
-  if (s.number) return typeof a == "number" ? a : je;
+  if (s.color_rgb) return fe.includes(i) ? i : Vi(i) ?? je;
+  if (s.ui_color) return Array.isArray(i) ? pr(i) : typeof i == "string" ? i : je;
+  if (s.number) return typeof i == "number" ? i : je;
   const n = s.select?.options?.map((r) => typeof r == "object" ? r.value : r);
-  if (n && typeof a == "string" && !n.includes(a)) {
-    const r = a.endsWith("-gl") ? a.slice(0, -3) : `${a}-gl`;
+  if (n && typeof i == "string" && !n.includes(i)) {
+    const r = i.endsWith("-gl") ? i.slice(0, -3) : `${i}-gl`;
     return n.includes(r) ? r : je;
   }
-  return a;
+  return i;
 }
-function Lt(a, e, t, o = !1) {
-  let i = a;
+function Lt(i, e, t, o = !1) {
+  let a = i;
   const s = ko(e);
   if (o) {
     const l = new Map(t.map((d) => [d.path.join("."), d.value]));
     for (const d of s) {
-      const m = d.path.join(".");
-      if (!l.has(m)) continue;
-      const p = Yi(l.get(m), d.path, d.field);
-      p !== je && (i = ei(i, d.path, structuredClone(p)));
+      const p = d.path.join(".");
+      if (!l.has(p)) continue;
+      const m = Yi(l.get(p), d.path, d.field);
+      m !== je && (a = ei(a, d.path, structuredClone(m)));
     }
-    return i;
+    return a;
   }
   const n = /* @__PURE__ */ new Map();
   for (const l of t) n.set(l.role, [...n.get(l.role) ?? [], l.value]);
@@ -1152,30 +1152,30 @@ function Lt(a, e, t, o = !1) {
   for (const l of s) {
     const d = n.get(l.role);
     if (!d?.length) continue;
-    const m = r.get(l.role) ?? 0;
-    r.set(l.role, m + 1);
-    const p = Yi(d[Math.min(m, d.length - 1)], l.path, l.field);
-    p !== je && (i = ei(i, l.path, structuredClone(p)));
+    const p = r.get(l.role) ?? 0;
+    r.set(l.role, p + 1);
+    const m = Yi(d[Math.min(p, d.length - 1)], l.path, l.field);
+    m !== je && (a = ei(a, l.path, structuredClone(m)));
   }
-  return i;
+  return a;
 }
-function hr(a, e, t = !1) {
+function hr(i, e, t = !1) {
   if (!e?.length) return !1;
-  const o = ko(a);
+  const o = ko(i);
   if (t) {
     const s = new Set(e.map((n) => n.path.join(".")));
     return o.some((n) => s.has(n.path.join(".")));
   }
-  const i = new Set(e.map((s) => s.role));
-  return o.some((s) => i.has(s.role));
+  const a = new Set(e.map((s) => s.role));
+  return o.some((s) => a.has(s.role));
 }
-function ti(a, e, t, o) {
-  const i = yi(), s = !!i && hr(e, i.items), n = (r) => r.stopPropagation();
+function ti(i, e, t, o) {
+  const a = yi(), s = !!a && hr(e, a.items), n = (r) => r.stopPropagation();
   return u`<span slot="icons" class="lookclip" @click=${n} @keydown=${n}>
-    <button class="lookbtn" title=${c("Copy look")} @click=${() => fi({ kind: "part", title: a, items: wi(e, t) })}>
+    <button class="lookbtn" title=${c("Copy look")} @click=${() => fi({ kind: "part", title: i, items: wi(e, t) })}>
       <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
     </button>
-    <button class="lookbtn" ?disabled=${!s} title=${i ? `${c("Paste look")}: ${i.title}` : c("Paste look")} @click=${() => i && o(i.items)}>
+    <button class="lookbtn" ?disabled=${!s} title=${a ? `${c("Paste look")}: ${a.title}` : c("Paste look")} @click=${() => a && o(a.items)}>
       <ha-icon .icon=${"mdi:content-paste"}></ha-icon>
     </button>
   </span>`;
@@ -1229,74 +1229,74 @@ const Ga = Ve`
     font-size: 12px;
     color: var(--secondary-text-color);
   }
-`, at = (a) => Array.isArray(a?.items) ? a.items : [], ur = (a, e) => !!e && !!a.id && !a.tap_action && !a.link && !a.home, Kt = (a, e, t) => !ur(e, t) || a.group === t;
-function _r(a, e, t) {
+`, at = (i) => Array.isArray(i?.items) ? i.items : [], ur = (i, e) => !!e && !!i.id && !i.tap_action && !i.link && !i.home, Kt = (i, e, t) => !ur(e, t) || i.group === t;
+function _r(i, e, t) {
   const o = { ...e };
-  if (!o.name && a.labels) {
-    const i = String(o.id ?? o.link ?? o.tap_action?.navigation_path ?? "").replace(/^.*[#/]/, "").replace(/[-_]+/g, " ").trim(), s = t?.name ?? (i && i[0].toUpperCase() + i.slice(1));
+  if (!o.name && i.labels) {
+    const a = String(o.id ?? o.link ?? o.tap_action?.navigation_path ?? "").replace(/^.*[#/]/, "").replace(/[-_]+/g, " ").trim(), s = t?.name ?? (a && a[0].toUpperCase() + a.slice(1));
     s && (o.name = s);
   }
-  return !o.icon && !(a.labels && a.show_icons === !1) && (o.icon = t?.icon ?? (o.home ? "mdi:home" : "mdi:circle-outline")), o;
+  return !o.icon && !(i.labels && i.show_icons === !1) && (o.icon = t?.icon ?? (o.home ? "mdi:home" : "mdi:circle-outline")), o;
 }
-function vi(a, e) {
-  const t = [...at(a)], [o] = t.splice(e, 1);
-  return e && o?.break && t[e] && !t[e].break && (t[e] = { ...t[e], break: !0 }), { ...a, items: t };
+function vi(i, e) {
+  const t = [...at(i)], [o] = t.splice(e, 1);
+  return e && o?.break && t[e] && !t[e].break && (t[e] = { ...t[e], break: !0 }), { ...i, items: t };
 }
-function ki(a, e, t, o, i = !1, s) {
-  const n = [...at(a)], { break: r, ...l } = structuredClone(e);
-  if (l.id && o !== a.group && delete l.id, i && t && n[t]?.break) {
-    const { break: d, ...m } = n[t];
-    n[t] = m, l.break = !0;
+function ki(i, e, t, o, a = !1, s) {
+  const n = [...at(i)], { break: r, ...l } = structuredClone(e);
+  if (l.id && o !== i.group && delete l.id, a && t && n[t]?.break) {
+    const { break: d, ...p } = n[t];
+    n[t] = p, l.break = !0;
   }
-  return n.splice(t, 0, _r(a, l, s)), { ...a, items: n };
+  return n.splice(t, 0, _r(i, l, s)), { ...i, items: n };
 }
-const zo = (a, e) => "take" in e ? vi(a, e.take) : ki(a, e.put, e.i, e.from, e.ahead, e.pop), It = (a) => a && JSON.stringify([a.link, a.home, a.id, a.tap_action, a.link || a.home || a.id || a.tap_action ? "" : a.name]), Ua = (a, e) => a.responsive?.[e] ? At(a, a.responsive[e]) : a;
-function gr(a, e, t, o) {
-  if (t) return dt(a, zo(Ue(a), o));
-  const i = a.responsive?.[e];
-  if (!Array.isArray(i?.items)) return zo(a, o);
-  const s = Ua(a, e), n = { ...a, responsive: { ...a.responsive, [e]: { ...i, items: zo(s, o).items } } }, r = (d) => at(a).findIndex((m) => It(m) === It(i.items[d]));
+const zo = (i, e) => "take" in e ? vi(i, e.take) : ki(i, e.put, e.i, e.from, e.ahead, e.pop), It = (i) => i && JSON.stringify([i.link, i.home, i.id, i.tap_action, i.link || i.home || i.id || i.tap_action ? "" : i.name]), Ua = (i, e) => i.responsive?.[e] ? At(i, i.responsive[e]) : i;
+function gr(i, e, t, o) {
+  if (t) return dt(i, zo(Ue(i), o));
+  const a = i.responsive?.[e];
+  if (!Array.isArray(a?.items)) return zo(i, o);
+  const s = Ua(i, e), n = { ...i, responsive: { ...i.responsive, [e]: { ...a, items: zo(s, o).items } } }, r = (d) => at(i).findIndex((p) => It(p) === It(a.items[d]));
   if ("take" in o) {
     const d = r(o.take);
-    return d < 0 || at(a).length < 2 ? n : { ...n, items: vi(a, d).items };
+    return d < 0 || at(i).length < 2 ? n : { ...n, items: vi(i, d).items };
   }
-  if (at(a).some((d) => It(d) === It(o.put))) return n;
+  if (at(i).some((d) => It(d) === It(o.put))) return n;
   const l = o.i ? r(o.i - 1) : -1;
-  return { ...n, items: ki(a, o.put, o.i ? l < 0 ? at(a).length : l + 1 : 0, o.from, !1, o.pop).items };
+  return { ...n, items: ki(i, o.put, o.i ? l < 0 ? at(i).length : l + 1 : 0, o.from, !1, o.pop).items };
 }
 const so = "glass-cards-dock-button", br = 24 * 3600 * 1e3;
 let Vt;
 const yr = () => {
   try {
-    const a = JSON.parse(localStorage.getItem(so) ?? "null");
-    return a?.item && typeof a.item == "object" ? a : void 0;
+    const i = JSON.parse(localStorage.getItem(so) ?? "null");
+    return i?.item && typeof i.item == "object" ? i : void 0;
   } catch {
     return Vt;
   }
 };
-window.addEventListener("storage", (a) => {
-  a.key === so && window.dispatchEvent(new Event("glass-clipboard"));
+window.addEventListener("storage", (i) => {
+  i.key === so && window.dispatchEvent(new Event("glass-clipboard"));
 });
 function Yt() {
-  const a = yr();
-  return a && !a.cut && Date.now() - a.time > br ? void 0 : a;
+  const i = yr();
+  return i && !i.cut && Date.now() - i.time > br ? void 0 : i;
 }
-const no = (a) => String(a.name ?? a.id ?? a.link ?? a.icon ?? "");
-function pt(a, e, t = !1) {
-  Vt = a ? { item: structuredClone(a), group: e, cut: t, time: Date.now() } : void 0;
+const no = (i) => String(i.name ?? i.id ?? i.link ?? i.icon ?? "");
+function mt(i, e, t = !1) {
+  Vt = i ? { item: structuredClone(i), group: e, cut: t, time: Date.now() } : void 0;
   try {
     Vt ? localStorage.setItem(so, JSON.stringify(Vt)) : localStorage.removeItem(so);
   } catch {
   }
-  window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: a && { copied: no(a), cut: t } }));
+  window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: i && { copied: no(i), cut: t } }));
 }
 const Ji = /* @__PURE__ */ new Map();
-function fr(a, e) {
+function fr(i, e) {
   let t = Ji.get(e);
-  return t || (t = a.callWS({ type: "lovelace/config", url_path: e }).then(
-    (o) => (o.views ?? []).map((i, s) => {
-      const r = [...i.cards ?? [], ...(i.sections ?? []).map((l) => ({ type: "vertical-stack", cards: l.cards ?? [] }))].filter((l) => Ct(l) === "popup").length;
-      return { value: String(i.path ?? s), label: `${i.title ?? i.path ?? c("View {n}", { n: s + 1 })} – ${r ? c("{n} pop-ups", { n: r }) : c("no pop-ups")}` };
+  return t || (t = i.callWS({ type: "lovelace/config", url_path: e }).then(
+    (o) => (o.views ?? []).map((a, s) => {
+      const r = [...a.cards ?? [], ...(a.sections ?? []).map((l) => ({ type: "vertical-stack", cards: l.cards ?? [] }))].filter((l) => Ct(l) === "popup").length;
+      return { value: String(a.path ?? s), label: `${a.title ?? a.path ?? c("View {n}", { n: s + 1 })} – ${r ? c("{n} pop-ups", { n: r }) : c("no pop-ups")}` };
     })
   ).catch(() => []), Ji.set(e, t)), t;
 }
@@ -1315,51 +1315,51 @@ const Ka = {
   "custom:layout-card": ["Card layout", "mdi:view-dashboard-outline"],
   "custom:button-card": ["Button (button-card)", "mdi:gesture-tap-button"]
 }, Me = { mobile: "Mobile", tablet: "Tablet / desktop", desktop: "Desktop" };
-function Va(a, e, t = 0) {
-  if (!(!a || typeof a != "object" || t > 6)) {
-    if (e(a)) return a;
-    for (const o of [...Array.isArray(a.cards) ? a.cards : [], a.card].filter(Boolean)) {
-      const i = Va(o, e, t + 1);
-      if (i) return i;
+function Va(i, e, t = 0) {
+  if (!(!i || typeof i != "object" || t > 6)) {
+    if (e(i)) return i;
+    for (const o of [...Array.isArray(i.cards) ? i.cards : [], i.card].filter(Boolean)) {
+      const a = Va(o, e, t + 1);
+      if (a) return a;
     }
   }
 }
-function Xi(a) {
-  return (a ?? []).map((e) => {
+function Xi(i) {
+  return (i ?? []).map((e) => {
     const t = e.entity ?? e.condition?.entity, o = e.state ?? e.state_not;
     return t === "sun.sun" ? o === "above_horizon" ? c("day") : o === "below_horizon" ? c("night") : `${c("sun")} ${o}` : e.condition === "screen" ? "by screen width" : e.condition === "select" ? `${e.group} = ${[e.id].flat().join(" / ")}` : t ? `${t.split(".")[1]} ${e.state_not !== void 0 ? "≠" : "="} ${o}` : e.condition ?? "";
   }).filter(Boolean).join(", ");
 }
 const Fe = ["mobile", "tablet"];
-function Ne(a, e) {
-  return !Array.isArray(a.visible_on) || a.visible_on.includes(e) || e === "tablet" && a.visible_on.includes("desktop");
+function Ne(i, e) {
+  return !Array.isArray(i.visible_on) || i.visible_on.includes(e) || e === "tablet" && i.visible_on.includes("desktop");
 }
-function Ya(a, e, t) {
-  const o = Fe.filter((n) => n === e ? t : Ne(a, n));
-  if (!o.length) return a;
-  const { visible_on: i, ...s } = a;
+function Ya(i, e, t) {
+  const o = Fe.filter((n) => n === e ? t : Ne(i, n));
+  if (!o.length) return i;
+  const { visible_on: a, ...s } = i;
   return o.length === Fe.length ? s : { ...s, visible_on: o.includes("tablet") ? [...o, "desktop"] : o };
 }
-function oi(a, e) {
-  const t = a.responsive?.[e]?.view_layout?.order ?? a.view_layout?.order;
+function oi(i, e) {
+  const t = i.responsive?.[e]?.view_layout?.order ?? i.view_layout?.order;
   return t === void 0 ? "" : String(t);
 }
-function Jt(a, e, t) {
+function Jt(i, e, t) {
   const o = t.trim() === "" ? void 0 : Number(t);
-  if (o !== void 0 && Number.isNaN(o)) return a;
-  const i = { ...a.responsive ?? {} }, s = { ...i[e] ?? {} }, n = { ...s.view_layout ?? {} };
-  o === void 0 ? delete n.order : n.order = o, Object.keys(n).length ? s.view_layout = n : delete s.view_layout, Object.keys(s).length ? i[e] = s : delete i[e];
-  const { responsive: r, ...l } = a;
-  return Object.keys(i).length ? { ...l, responsive: i } : l;
+  if (o !== void 0 && Number.isNaN(o)) return i;
+  const a = { ...i.responsive ?? {} }, s = { ...a[e] ?? {} }, n = { ...s.view_layout ?? {} };
+  o === void 0 ? delete n.order : n.order = o, Object.keys(n).length ? s.view_layout = n : delete s.view_layout, Object.keys(s).length ? a[e] = s : delete a[e];
+  const { responsive: r, ...l } = i;
+  return Object.keys(a).length ? { ...l, responsive: a } : l;
 }
-function Zi(a, e, t) {
-  const o = { ...a.view_layout ?? {} }, i = { ...o.select ?? {}, [e]: t.trim() };
-  i[e] || delete i[e], i.group || i.id ? o.select = i : delete o.select;
-  const { view_layout: s, ...n } = a;
+function Zi(i, e, t) {
+  const o = { ...i.view_layout ?? {} }, a = { ...o.select ?? {}, [e]: t.trim() };
+  a[e] || delete a[e], a.group || a.id ? o.select = a : delete o.select;
+  const { view_layout: s, ...n } = i;
   return Object.keys(o).length ? { ...n, view_layout: o } : n;
 }
-function Ja(a, e) {
-  const { visibility: t, ...o } = a;
+function Ja(i, e) {
+  const { visibility: t, ...o } = i;
   return e?.length ? { ...o, visibility: e } : o;
 }
 let Qi;
@@ -1369,38 +1369,38 @@ function wr() {
   })().catch(() => {
   }), Qi);
 }
-function Xa(a) {
-  return a.inline || a.side === "inline" ? ["In a panel", "mdi:dock-window"] : a.side === "left" ? ["At the left of the screen", "mdi:dock-left"] : a.side === "right" ? ["At the right of the screen", "mdi:dock-right"] : ["At the bottom of the screen", "mdi:dock-bottom"];
+function Xa(i) {
+  return i.inline || i.side === "inline" ? ["In a panel", "mdi:dock-window"] : i.side === "left" ? ["At the left of the screen", "mdi:dock-left"] : i.side === "right" ? ["At the right of the screen", "mdi:dock-right"] : ["At the bottom of the screen", "mdi:dock-bottom"];
 }
 const ea = /* @__PURE__ */ new WeakMap();
-function se(a) {
-  if (!a || !("studio_name" in a)) return a;
-  let e = ea.get(a);
+function se(i) {
+  if (!i || !("studio_name" in i)) return i;
+  let e = ea.get(i);
   if (!e) {
-    const { studio_name: t, ...o } = a;
-    ea.set(a, e = o);
+    const { studio_name: t, ...o } = i;
+    ea.set(i, e = o);
   }
   return e;
 }
-function st(a, e) {
+function st(i, e) {
   const t = typeof e == "string" ? e.trim() : "";
-  return t ? { ...se(a), studio_name: t } : se(a);
+  return t ? { ...se(i), studio_name: t } : se(i);
 }
-function V(a) {
-  if (typeof a.studio_name == "string" && a.studio_name) {
-    const r = V(se(a));
-    return { ...r, title: a.studio_name, sub: [r.title, r.sub].filter(Boolean).join(" · ") };
+function V(i) {
+  if (typeof i.studio_name == "string" && i.studio_name) {
+    const r = V(se(i));
+    return { ...r, title: i.studio_name, sub: [r.title, r.sub].filter(Boolean).join(" · ") };
   }
-  const e = Array.isArray(a.visible_on) ? a.visible_on : void 0, t = e ? e.filter((r) => r !== "desktop" || !e.includes("tablet")).map((r) => c(Me[r] ?? r)) : [];
-  if (Array.isArray(a.visibility) && a.visibility.length) {
-    const { visibility: r, ...l } = a, d = V(l), m = Xi(a.visibility);
-    return { ...d, sub: [m && `${c("Only ")}${m}`, d.sub].filter(Boolean).join(" · ") };
+  const e = Array.isArray(i.visible_on) ? i.visible_on : void 0, t = e ? e.filter((r) => r !== "desktop" || !e.includes("tablet")).map((r) => c(Me[r] ?? r)) : [];
+  if (Array.isArray(i.visibility) && i.visibility.length) {
+    const { visibility: r, ...l } = i, d = V(l), p = Xi(i.visibility);
+    return { ...d, sub: [p && `${c("Only ")}${p}`, d.sub].filter(Boolean).join(" · ") };
   }
-  if (a.type === "conditional") {
-    const r = V(a.card ?? {}), l = Xi(a.conditions);
+  if (i.type === "conditional") {
+    const r = V(i.card ?? {}), l = Xi(i.conditions);
     return { ...r, sub: [l && `${c("Only ")}${l}`, r.sub].filter(Boolean).join(" · "), badges: [...t, ...r.badges] };
   }
-  const o = Va(a, (r) => r.type === "custom:bubble-card" && r.card_type === "pop-up" || r.type === "custom:glass-popup");
+  const o = Va(i, (r) => r.type === "custom:bubble-card" && r.card_type === "pop-up" || r.type === "custom:glass-popup");
   if (o)
     return {
       title: `${c("Pop-up")}: ${o.name ?? o.hash ?? c("untitled")}`,
@@ -1408,37 +1408,37 @@ function V(a) {
       icon: o.icon ?? "mdi:dock-window",
       badges: t
     };
-  if (a.type === "custom:bubble-card" && a.card_type === "horizontal-buttons-stack") {
-    const r = Object.keys(a).filter((l) => /^\d+_name$/.test(l)).sort((l, d) => parseInt(l) - parseInt(d)).map((l) => a[l]);
+  if (i.type === "custom:bubble-card" && i.card_type === "horizontal-buttons-stack") {
+    const r = Object.keys(i).filter((l) => /^\d+_name$/.test(l)).sort((l, d) => parseInt(l) - parseInt(d)).map((l) => i[l]);
     return { title: c("Bottom navigation bar"), sub: r.length ? r.join(", ") : c("Buttons open pop-ups"), icon: "mdi:dock-bottom", badges: t };
   }
-  const i = String(a.type ?? "");
-  if (i === "custom:glass-dock") {
-    const [r, l] = Xa(a);
-    return { title: a.name ?? c("Dock"), sub: c(r), icon: l, badges: t };
+  const a = String(i.type ?? "");
+  if (a === "custom:glass-dock") {
+    const [r, l] = Xa(i);
+    return { title: i.name ?? c("Dock"), sub: c(r), icon: l, badges: t };
   }
-  if (i.startsWith("custom:glass-")) {
-    const l = (window.customCards?.find((d) => d.type === i.slice(7))?.name ?? i.slice(7)).replace(/^Glass – /, "");
-    return n(c(l.charAt(0).toUpperCase() + l.slice(1)), a.icon ?? "mdi:card-outline");
+  if (a.startsWith("custom:glass-")) {
+    const l = (window.customCards?.find((d) => d.type === a.slice(7))?.name ?? a.slice(7)).replace(/^Glass – /, "");
+    return n(c(l.charAt(0).toUpperCase() + l.slice(1)), i.icon ?? "mdi:card-outline");
   }
-  const s = Ka[i];
-  return n(s?.[0] ? c(s[0]) : i.replace("custom:", ""), s?.[1] ?? "mdi:card-outline");
+  const s = Ka[a];
+  return n(s?.[0] ? c(s[0]) : a.replace("custom:", ""), s?.[1] ?? "mdi:card-outline");
   function n(r, l) {
-    const d = a.name ?? a.title, m = Array.isArray(a.cards) ? c("{n} cards", { n: a.cards.length }) : "", p = typeof a.entity == "string" ? a.entity : "";
-    return d && typeof d == "string" ? { title: d, sub: [r, m].filter(Boolean).join(" · "), icon: l, badges: t } : { title: r, sub: m || p, icon: l, badges: t };
+    const d = i.name ?? i.title, p = Array.isArray(i.cards) ? c("{n} cards", { n: i.cards.length }) : "", m = typeof i.entity == "string" ? i.entity : "";
+    return d && typeof d == "string" ? { title: d, sub: [r, p].filter(Boolean).join(" · "), icon: l, badges: t } : { title: r, sub: p || m, icon: l, badges: t };
   }
 }
 let $t;
-function ta(a, e) {
-  $t = { kind: a, keys: e };
+function ta(i, e) {
+  $t = { kind: i, keys: e };
 }
-function Za(a) {
-  const e = String(a.type ?? "");
-  if (e === "custom:glass-popup" || e === "custom:bubble-card" && a.card_type === "pop-up") return c("Pop-up");
+function Za(i) {
+  const e = String(i.type ?? "");
+  if (e === "custom:glass-popup" || e === "custom:bubble-card" && i.card_type === "pop-up") return c("Pop-up");
   if (e === "custom:glass-dock") return c("Dock");
   if (e.startsWith("custom:glass-")) {
-    const i = (window.customCards?.find((s) => s.type === e.slice(7))?.name ?? e.slice(7)).replace(/^Glass – /, "");
-    return c(i.charAt(0).toUpperCase() + i.slice(1));
+    const a = (window.customCards?.find((s) => s.type === e.slice(7))?.name ?? e.slice(7)).replace(/^Glass – /, "");
+    return c(a.charAt(0).toUpperCase() + a.slice(1));
   }
   const t = Ka[e];
   return t?.[0] ? c(t[0]) : e.replace("custom:", "") || c("Card");
@@ -1446,19 +1446,19 @@ function Za(a) {
 const oa = [
   ["wraps", "Wraps"],
   ["requires", "Requires"]
-], vr = /* @__PURE__ */ new Set(["device", "motion", "demo", "dock", "popups", "night", "foreign"]), Qa = (a) => a.filter((e) => !e.name?.startsWith("mobile_")).map((e) => Array.isArray(e.schema) ? { ...e, schema: Qa(e.schema) } : e), es = "glass-editor-open";
+], vr = /* @__PURE__ */ new Set(["device", "motion", "demo", "dock", "popups", "night", "foreign"]), Qa = (i) => i.filter((e) => !e.name?.startsWith("mobile_")).map((e) => Array.isArray(e.schema) ? { ...e, schema: Qa(e.schema) } : e), es = "glass-editor-open";
 let nt;
-function ii(a, e) {
+function ii(i, e) {
   if (!nt)
     try {
       nt = JSON.parse(localStorage.getItem(es) ?? "{}");
     } catch {
       nt = {};
     }
-  return nt[a] ?? e;
+  return nt[i] ?? e;
 }
-function ia(a, e) {
-  ii(a, e), nt[a] = e;
+function ia(i, e) {
+  ii(i, e), nt[i] = e;
   try {
     localStorage.setItem(es, JSON.stringify(nt));
   } catch {
@@ -1471,22 +1471,22 @@ const Le = {
   right: ["Second side column", ""],
   main: ["Main area", "Mostly room cards."]
 }, Se = ["header", "top", "left", "main"];
-function kr(a, e) {
-  const t = [...Se.map((s) => a[s]), ...Object.values(a.areas ?? {})], o = (s) => s?.type === "custom:glass-panel" && !(Array.isArray(s.cards) && s.cards.length);
-  if (t.some((s) => Array.isArray(s) && s.some((n) => !o(n)))) return a;
-  const i = { ...a, areas: {} };
-  for (const s of Se) delete i[s];
+function kr(i, e) {
+  const t = [...Se.map((s) => i[s]), ...Object.values(i.areas ?? {})], o = (s) => s?.type === "custom:glass-panel" && !(Array.isArray(s.cards) && s.cards.length);
+  if (t.some((s) => Array.isArray(s) && s.some((n) => !o(n)))) return i;
+  const a = { ...i, areas: {} };
+  for (const s of Se) delete a[s];
   for (const s of xe(e)) {
     if (s === ".") continue;
     const n = [{ type: "custom:glass-panel", cards: [] }];
-    Se.includes(s) ? i[s] = n : i.areas[s] = n;
+    Se.includes(s) ? a[s] = n : a.areas[s] = n;
   }
-  return Object.keys(i.areas).length || delete i.areas, i;
+  return Object.keys(a.areas).length || delete a.areas, a;
 }
 const ro = {
   "custom:glass-chart": "apexcharts-card",
   "custom:glass-camera": "webrtc-camera"
-}, xr = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, ts = (a) => !ro[a] || !!customElements.get(ro[a]), os = (a) => ts(a) ? void 0 : `${c("Requires")} ${xr[ro[a]] ?? ro[a]} (HACS) – ${c("install it first")}`, is = "https://buymeacoffee.com/argii", as = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", ss = [
+}, xr = { "apexcharts-card": "apexcharts-card", "webrtc-camera": "WebRTC Camera" }, ts = (i) => !ro[i] || !!customElements.get(ro[i]), os = (i) => ts(i) ? void 0 : `${c("Requires")} ${xr[ro[i]] ?? ro[i]} (HACS) – ${c("install it first")}`, is = "https://buymeacoffee.com/argii", as = "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", ss = [
   ["custom:glass-room-card", "Room", "mdi:sofa-outline", "Room icon or photo with device buttons"],
   ["custom:glass-panel", "Panel", "mdi:view-dashboard-outline", "Glass frame that holds other cards"],
   ["custom:glass-status-bar", "Status bar", "mdi:dots-horizontal-circle-outline", "Chips with values (temperature, power…)"],
@@ -1528,8 +1528,8 @@ const ro = {
   // any other card (HA's own or from HACS): starts as a Markdown card, change it in the card's YAML
   ["markdown", "Other card (YAML)", "mdi:code-braces", "Any Home Assistant or HACS card – edit its YAML"]
 ];
-function $r(a) {
-  return /^\s*(\d*\.?\d+(px|%|vh|vw|dvh|svh|lvh|rem|em)?)?\s*$/i.test(a);
+function $r(i) {
+  return /^\s*(\d*\.?\d+(px|%|vh|vw|dvh|svh|lvh|rem|em)?)?\s*$/i.test(i);
 }
 const Sr = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "control_glass", "control_tint", "bar_glass", "bar_tint", "fonts", "icons", "button_size"]), Ar = {
   top: "Top, across",
@@ -1541,39 +1541,39 @@ const Sr = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_t
   bottom: "Bottom, across",
   "bottom-left": "Bottom left",
   "bottom-right": "Bottom right"
-}, Wt = (a) => `#a1b2${(a + 16).toString(16).padStart(2, "0")}`, Cr = (a) => `rgb(161, 178, ${parseInt(a.slice(5), 16)})`, Or = /active|_on_|^on_|picked|selected|seen|alert|now|current|heat|cool|dry|fan|auto|dhw|rod|idle|night|pause|handle|today|playing|ring|alarm|armed|open|closed|unlock|sheet|menu|settings|options|modes|picker|dialog|popover|presets|choices|add|keys|message|actions|player|switcher|event|timeline|volume|speakers|badge/;
-function Tr(a) {
-  const e = [], t = (o) => o.forEach((i) => {
-    const s = i.selector ?? {};
-    i.name && (i.autoActive || !Or.test(String(i.name))) && !["glass", "glass_tint", "control_glass", "control_tint", "tile_glass", "tile_tint", "bar_glass", "bar_tint"].includes(i.name) && (s.ui_color || s.glass_color || /_glass$/.test(i.name)) && e.push(String(i.name)), Array.isArray(i.schema) && t(i.schema);
+}, Wt = (i) => `#a1b2${(i + 16).toString(16).padStart(2, "0")}`, Cr = (i) => `rgb(161, 178, ${parseInt(i.slice(5), 16)})`, Or = /active|_on_|^on_|picked|selected|seen|alert|now|current|heat|cool|dry|fan|auto|dhw|rod|idle|night|pause|handle|today|playing|ring|alarm|armed|open|closed|unlock|sheet|menu|settings|options|modes|picker|dialog|popover|presets|choices|add|keys|message|actions|player|switcher|event|timeline|volume|speakers|badge/;
+function Tr(i) {
+  const e = [], t = (o) => o.forEach((a) => {
+    const s = a.selector ?? {};
+    a.name && (a.autoActive || !Or.test(String(a.name))) && !["glass", "glass_tint", "control_glass", "control_tint", "tile_glass", "tile_tint", "bar_glass", "bar_tint"].includes(a.name) && (s.ui_color || s.glass_color || /_glass$/.test(a.name)) && e.push(String(a.name)), Array.isArray(a.schema) && t(a.schema);
   });
-  return t(a), [...new Set(e)];
+  return t(i), [...new Set(e)];
 }
-function Pr(a, e, t) {
-  const o = (i) => {
-    if (i.name && t.has(String(i.name))) {
-      const s = String(i.name), n = s.endsWith("_color") ? s.replace(/_color$/, "_glass") : s;
-      return e.has(s) || e.has(n) ? i : void 0;
+function Pr(i, e, t) {
+  const o = (a) => {
+    if (a.name && t.has(String(a.name))) {
+      const s = String(a.name), n = s.endsWith("_color") ? s.replace(/_color$/, "_glass") : s;
+      return e.has(s) || e.has(n) ? a : void 0;
     }
-    if (Array.isArray(i.schema)) {
-      const s = i.schema.map(o).filter((n) => !!n);
-      return s.length ? { ...i, schema: s } : void 0;
+    if (Array.isArray(a.schema)) {
+      const s = a.schema.map(o).filter((n) => !!n);
+      return s.length ? { ...a, schema: s } : void 0;
     }
-    return i;
+    return a;
   };
-  return a.map(o).filter((i) => !!i);
+  return i.map(o).filter((a) => !!a);
 }
-function ns(a, e) {
-  const t = [], o = /* @__PURE__ */ new Set(), i = (l) => l.forEach((d) => (d?.name && o.add(String(d.name)), Array.isArray(d?.schema) && i(d.schema)));
-  i(a);
+function ns(i, e) {
+  const t = [], o = /* @__PURE__ */ new Set(), a = (l) => l.forEach((d) => (d?.name && o.add(String(d.name)), Array.isArray(d?.schema) && a(d.schema)));
+  a(i);
   const s = [], n = (l) => l.flatMap((d) => {
     if (d.custom === "section" && d.key === "look" && Array.isArray(d.schema))
       return t.push(...d.schema), [];
     if (d.name && (Sr.has(d.name) || d.name.endsWith("_glass") || d.selector?.ui_color)) {
       t.push(d);
-      const m = d.name.replace(/_glass$/, "");
-      return d.name.endsWith("_glass") && !o.has(`${m}_active_color`) && t.push({
-        name: `${m}_active_color`,
+      const p = d.name.replace(/_glass$/, "");
+      return d.name.endsWith("_glass") && !o.has(`${p}_active_color`) && t.push({
+        name: `${p}_active_color`,
         label: "Active colour",
         helper: "Its tint when on, picked or selected – over the material picked",
         selector: { ui_color: {} },
@@ -1582,30 +1582,30 @@ function ns(a, e) {
       }), [];
     }
     if (Array.isArray(d.schema) && (d.type === "grid" || d.type === "expandable" || d.custom === "section")) {
-      const m = n(d.group ? d.schema.map((p) => ({ group: d.group, ...p })) : d.schema);
-      return m.length ? [{ ...d, schema: m }] : [];
+      const p = n(d.group ? d.schema.map((m) => ({ group: d.group, ...m })) : d.schema);
+      return p.length ? [{ ...d, schema: p }] : [];
     }
     return [d];
-  }), r = n(a).filter((l) => {
+  }), r = n(i).filter((l) => {
     const d = l.type === "expandable" && l.title === "Advanced" || l.custom === "section" && l.key === "advanced";
     return d && s.push(...l.schema), !d;
   });
   return e?.length && t.push(...Qr(e)), { content: r, look: t, adv: s };
 }
 const Lr = /* @__PURE__ */ new Set(["glass", "glass_tint", "tile_glass", "tile_tint", "fonts"]), Dr = /* @__PURE__ */ new Set(["control_glass", "control_tint", "button_size"]), zr = /* @__PURE__ */ new Set(["bar_glass", "bar_tint"]);
-function rs(a) {
-  if (a.group) return a.group;
-  const e = a.type === "grid" && Array.isArray(a.schema) ? a.schema[0] : a;
+function rs(i) {
+  if (i.group) return i.group;
+  const e = i.type === "grid" && Array.isArray(i.schema) ? i.schema[0] : i;
   if (e?.group) return e.group;
   const t = e?.name ?? "";
   return Lr.has(t) ? "Card" : Dr.has(t) ? "Buttons" : zr.has(t) ? "Bar" : "Colours";
 }
-function ls(a) {
+function ls(i) {
   const e = /* @__PURE__ */ new Map([["Card", []]]);
   let t = "Card";
-  for (const o of a) {
-    const i = o.custom === "hint" ? t : rs(o);
-    t = i, e.has(i) || e.set(i, []), e.get(i).push(o);
+  for (const o of i) {
+    const a = o.custom === "hint" ? t : rs(o);
+    t = a, e.has(a) || e.set(a, []), e.get(a).push(o);
   }
   return [...e].filter(([, o]) => o.length);
 }
@@ -1616,50 +1616,50 @@ const Er = /* @__PURE__ */ new Set(["glass-dock", "glass-dashboard", "glass-popu
   selector: { glass_background: {} },
   group: "Card"
 };
-function cs(a, e) {
-  if (Er.has(String(e ?? "").replace("custom:", ""))) return a;
+function cs(i, e) {
+  if (Er.has(String(e ?? "").replace("custom:", ""))) return i;
   let t = -1;
-  return a.forEach((o, i) => rs(o) === "Card" && (t = i)), [...a.slice(0, t + 1), lo, ...a.slice(t + 1)];
+  return i.forEach((o, a) => rs(o) === "Card" && (t = a)), [...i.slice(0, t + 1), lo, ...i.slice(t + 1)];
 }
-const A = (a, ...e) => e.map((t) => ({ ...t, group: a })), Ye = (a, ...e) => A(
+const A = (i, ...e) => e.map((t) => ({ ...t, group: i })), Ye = (i, ...e) => A(
   "Animations",
-  b(
+  _(
     { name: "animations", label: "Animations", helper: "Off: the card holds still – none of its animations or transitions", selector: { boolean: {} } },
-    ...a.animations === !1 ? [] : e
+    ...i.animations === !1 ? [] : e
   )
-), ds = (a, e) => Array.isArray(a.schema) ? a.schema.some((t) => ds(t, a.name ? e?.[a.name] : e)) : !!a.name && e?.[a.name] !== void 0 && e?.[a.name] !== "";
+), ds = (i, e) => Array.isArray(i.schema) ? i.schema.some((t) => ds(t, i.name ? e?.[i.name] : e)) : !!i.name && e?.[i.name] !== void 0 && e?.[i.name] !== "";
 function Rr() {
   return [
-    j,
+    F,
     { name: "glass_tint", tint: !0 },
     lo,
     Zr,
     { name: "tile_tint", tint: !0 },
     Ce,
     { name: "control_tint", tint: !0 },
-    { ...j, name: "bar_glass" },
+    { ...F, name: "bar_glass" },
     { name: "bar_tint", tint: !0 }
   ];
 }
-function co(a, e, t) {
-  if (t.kind === "card") return Lt(a, e, t.items, !0);
-  let o = a;
-  for (const [, i] of ls(e)) o = Lt(o, i, t.items);
+function co(i, e, t) {
+  if (t.kind === "card") return Lt(i, e, t.items, !0);
+  let o = i;
+  for (const [, a] of ls(e)) o = Lt(o, a, t.items);
   return o;
 }
-function Br(a, e) {
-  const t = String(a?.type ?? "").replace("custom:", "");
+function Br(i, e) {
+  const t = String(i?.type ?? "").replace("custom:", "");
   if (!t.startsWith("glass-")) return;
-  const i = customElements.get(t)?.getConfigElement?.()?.spec;
-  if (!i) return;
-  if (i.tabs?.length) return i.tabs.some((l) => l.glassGroups) ? Rr() : void 0;
-  const s = typeof i.form == "function" ? i.form(a ?? {}, e) : i.form, { look: n } = ns(s, i.parts), r = (l) => l.some((d) => d.name === "glass" || Array.isArray(d.schema) && r(d.schema));
-  return cs(i.noGlass || r(n) ? n : [j, ...n], a?.type);
+  const a = customElements.get(t)?.getConfigElement?.()?.spec;
+  if (!a) return;
+  if (a.tabs?.length) return a.tabs.some((l) => l.glassGroups) ? Rr() : void 0;
+  const s = typeof a.form == "function" ? a.form(i ?? {}, e) : a.form, { look: n } = ns(s, a.parts), r = (l) => l.some((d) => d.name === "glass" || Array.isArray(d.schema) && r(d.schema));
+  return cs(a.noGlass || r(n) ? n : [F, ...n], i?.type);
 }
-function ai(a, e) {
-  if (a === "markdown") return { type: a, content: "Change `type:` in this card's YAML to any card you like." };
-  const t = a.replace("custom:", ""), o = customElements.get(t);
-  return { type: a, ...o?.getStubConfig?.(e) ?? {} };
+function ai(i, e) {
+  if (i === "markdown") return { type: i, content: "Change `type:` in this card's YAML to any card you like." };
+  const t = i.replace("custom:", ""), o = customElements.get(t);
+  return { type: i, ...o?.getStubConfig?.(e) ?? {} };
 }
 const aa = {
   device: "Device",
@@ -1913,10 +1913,10 @@ const aa = {
   rules: "E.g. - { above: 45, color: red }  |  - { entity: sensor.x, state: 'on', animation: glow }",
   visible: "E.g. { state: 'on' } or { or: [ {entity: a, state: x}, {entity: b, state: y} ] }",
   styles: "E.g. radius: 20px, surface: rgba(255,255,255,.1)"
-}, po = "glass-cards-clipboard", Mr = 24 * 3600 * 1e3;
-function ps(a) {
+}, mo = "glass-cards-clipboard", Mr = 24 * 3600 * 1e3;
+function ms(i) {
   try {
-    const e = JSON.parse(a ?? "null"), t = Array.isArray(e?.cards) ? e.cards : e?.card ? [e.card] : [];
+    const e = JSON.parse(i ?? "null"), t = Array.isArray(e?.cards) ? e.cards : e?.card ? [e.card] : [];
     return t.length ? { cards: t, cut: !!e.cut, time: Number(e.time) || 0 } : void 0;
   } catch {
     return;
@@ -1924,45 +1924,45 @@ function ps(a) {
 }
 let ne;
 try {
-  ne = ps(localStorage.getItem(po));
+  ne = ms(localStorage.getItem(mo));
 } catch {
 }
 function Ge() {
-  return ne && !ne.cut && Date.now() - ne.time > Mr && (ne = void 0, ms()), ne;
+  return ne && !ne.cut && Date.now() - ne.time > Mr && (ne = void 0, ps()), ne;
 }
-function ms() {
+function ps() {
   try {
-    ne ? localStorage.setItem(po, JSON.stringify(ne)) : localStorage.removeItem(po);
+    ne ? localStorage.setItem(mo, JSON.stringify(ne)) : localStorage.removeItem(mo);
   } catch {
   }
 }
 Ge();
-window.addEventListener("storage", (a) => {
-  a.key === po && (ne = ps(a.newValue), window.dispatchEvent(new Event("glass-clipboard")));
+window.addEventListener("storage", (i) => {
+  i.key === mo && (ne = ms(i.newValue), window.dispatchEvent(new Event("glass-clipboard")));
 });
-const xi = (a) => a.cards.length > 1 ? c("{n} cards", { n: a.cards.length }) : V(a.cards[0]).title, Nr = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
-function $i(a) {
-  const e = a?.type;
-  return typeof e == "string" && !e.startsWith("custom:glass-") && !Nr.includes(e) && Ct(a) === "other";
+const xi = (i) => i.cards.length > 1 ? c("{n} cards", { n: i.cards.length }) : V(i.cards[0]).title, Nr = ["vertical-stack", "horizontal-stack", "grid", "conditional", "custom:layout-card", "custom:stack-in-card"];
+function $i(i) {
+  const e = i?.type;
+  return typeof e == "string" && !e.startsWith("custom:glass-") && !Nr.includes(e) && Ct(i) === "other";
 }
-const mo = "__auto";
-function hs(a) {
-  return a.map((e) => {
+const po = "__auto";
+function hs(i) {
+  return i.map((e) => {
     if (e.type === "grid" && Array.isArray(e.schema)) return { ...e, schema: hs(e.schema) };
     const t = e.selector?.select?.options;
-    if (!Array.isArray(t) || !t.some((i) => (typeof i == "string" ? i : i?.value) === "")) return e;
-    const o = t.map((i) => typeof i == "string" ? i === "" ? { value: mo, label: "" } : i : i?.value === "" ? { ...i, value: mo } : i);
+    if (!Array.isArray(t) || !t.some((a) => (typeof a == "string" ? a : a?.value) === "")) return e;
+    const o = t.map((a) => typeof a == "string" ? a === "" ? { value: po, label: "" } : a : a?.value === "" ? { ...a, value: po } : a);
     return { ...e, selector: { ...e.selector, select: { ...e.selector.select, options: o } } };
   });
 }
-function us(a, e = /* @__PURE__ */ new Set()) {
-  for (const t of a)
+function us(i, e = /* @__PURE__ */ new Set()) {
+  for (const t of i)
     t.type === "grid" && Array.isArray(t.schema) ? us(t.schema, e) : t.name && t.selector?.select?.options?.some((o) => (typeof o == "string" ? o : o?.value) === "") && e.add(t.name);
   return e;
 }
 const Ir = /* @__PURE__ */ new Set(["icon_color", "label_color", "message_color", "text_color", "name_color"]);
-function _s(a) {
-  return a.map((e) => {
+function _s(i) {
+  return i.map((e) => {
     const t = e.selector;
     return t?.ui_color ? { ...e, selector: { glass_color: t.ui_color.auto || Ir.has(String(e.name)) ? { auto: !0 } : {} } } : t?.color_rgb ? { ...e, selector: { glass_color: { rgb: !0 } } } : Array.isArray(e.schema) ? { ...e, schema: _s(e.schema) } : e;
   });
@@ -1979,30 +1979,30 @@ const gs = {
   "period-bar": "Period buttons",
   "popup-header": "Header buttons"
 }, na = new Set(Object.keys(gs));
-function kt(a) {
+function kt(i) {
   const e = [], t = (o) => {
     !o || typeof o != "object" || (e.push(o), Array.isArray(o.cards) && o.cards.forEach(t), o.card && t(o.card));
   };
-  return Array.isArray(a) && a.forEach(t), e;
+  return Array.isArray(i) && i.forEach(t), e;
 }
-const ho = (a) => a?.type === "custom:glass-dock" && !a.inline && (a.side ?? "bottom") === "bottom";
-function bs(a) {
-  const e = a.responsive?.mobile?.overlay;
-  return (a.overlay ?? []).some(ho) || Array.isArray(e) && e.some(ho);
+const ho = (i) => i?.type === "custom:glass-dock" && !i.inline && (i.side ?? "bottom") === "bottom";
+function bs(i) {
+  const e = i.responsive?.mobile?.overlay;
+  return (i.overlay ?? []).some(ho) || Array.isArray(e) && e.some(ho);
 }
-function si(a, e) {
-  const t = ke(a, e) ?? {}, o = /* @__PURE__ */ new Set();
-  for (const i of Se) Array.isArray(t[i]) && t[i].length && o.add(i);
-  for (const [i, s] of Object.entries(t.areas ?? {})) Array.isArray(s) && s.length && o.add(Ra(i));
+function si(i, e) {
+  const t = ke(i, e) ?? {}, o = /* @__PURE__ */ new Set();
+  for (const a of Se) Array.isArray(t[a]) && t[a].length && o.add(a);
+  for (const [a, s] of Object.entries(t.areas ?? {})) Array.isArray(s) && s.length && o.add(Ra(a));
   return o;
 }
-const Wr = /* @__PURE__ */ new Set(["dashboard", "panel", "dock", "tabs"]), ra = (a) => !Wr.has(a) && !!window.customCards?.some((e) => e.type === `glass-${a}`), qr = /* @__PURE__ */ new Set(["image-full", "compact"]);
-function Eo(a) {
-  const e = (window.customCards?.find((t) => t.type === `glass-${a}`)?.name ?? a).replace(/^Glass – /, "");
+const Wr = /* @__PURE__ */ new Set(["dashboard", "panel", "dock", "tabs"]), ra = (i) => !Wr.has(i) && !!window.customCards?.some((e) => e.type === `glass-${i}`), qr = /* @__PURE__ */ new Set(["image-full", "compact"]);
+function Eo(i) {
+  const e = (window.customCards?.find((t) => t.type === `glass-${i}`)?.name ?? i).replace(/^Glass – /, "");
   return c(e.charAt(0).toUpperCase() + e.slice(1));
 }
-function Hr(a, e) {
-  if (a === "apple-home") return jr(e);
+function Hr(i, e) {
+  if (i === "apple-home") return jr(e);
   const t = si(e, "tablet").has("left"), o = {
     liquid: "Liquid glass: panels of liquid glass that bends the wallpaper (WebGL) – the heaviest; cards and buttons inside in the Apple Home material.",
     frosted: "Frosted glass: panels of blurred glass, blurred live by the browser – medium; cards and buttons inside in the Apple Home material.",
@@ -2010,12 +2010,12 @@ function Hr(a, e) {
     solid: "Solid: opaque slate panels, cards and buttons, no blur or transparency – the fastest, for the weakest devices."
   };
   return [
-    c(o[a] ?? o.liquid),
+    c(o[i] ?? o.liquid),
     t ? c("The side column keeps the glass and takes the sidebar's colours: white text, accent icons.") : ""
   ].filter(Boolean).join(" ");
 }
-function jr(a) {
-  const e = si(a, "tablet").has("left"), t = si(a, "mobile"), o = t.has("header") || t.has("top");
+function jr(i) {
+  const e = si(i, "tablet").has("left"), t = si(i, "mobile"), o = t.has("header") || t.has("top");
   return [
     c("Apple Home: tiles straight on the wallpaper."),
     c(e ? "On tablets and computers the side column becomes the dark glass sidebar." : "This dashboard has no side column, so tablets and computers get no dark sidebar – add cards to the Left column for one."),
@@ -2023,20 +2023,20 @@ function jr(a) {
     e || o ? c("Everything inside takes the sidebar style. A panel with its own glass setting keeps it.") : ""
   ].filter(Boolean).join(" ");
 }
-function Si(a) {
+function Si(i) {
   let e = 0;
   const t = (s) => {
     !s || typeof s != "object" || ($i(s) && e++, o(s.cards), s.card && t(s.card));
-  }, o = (s) => Array.isArray(s) && s.forEach(t), i = (s) => {
+  }, o = (s) => Array.isArray(s) && s.forEach(t), a = (s) => {
     for (const n of Se) o(s?.[n]);
     for (const n of Object.values(s?.areas ?? {})) o(n);
   };
-  i(a), o(a.cards);
-  for (const s of Object.values(a.responsive ?? {})) i(s);
+  a(i), o(i.cards);
+  for (const s of Object.values(i.responsive ?? {})) a(s);
   return e;
 }
-function Fr(a) {
-  return $i(a) ? u`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
+function Fr(i) {
+  return $i(i) ? u`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${c("Not a glass card: the glass type, colours and the day / night look do not reach it – it keeps its own look (theme, card_mod).")}</span></div>` : S;
 }
 function ni() {
   return customElements.get("bubble-card") ? S : u`<div class="bubble-notice">
@@ -2047,16 +2047,16 @@ function ni() {
     </span>
   </div>`;
 }
-function Te(a, e = !1) {
-  ne = a?.length ? { cards: structuredClone(a), cut: e, time: Date.now() } : void 0, ms(), window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: ne && { copied: xi(ne), cut: e } }));
+function Te(i, e = !1) {
+  ne = i?.length ? { cards: structuredClone(i), cut: e, time: Date.now() } : void 0, ps(), window.dispatchEvent(new CustomEvent("glass-clipboard", { detail: ne && { copied: xi(ne), cut: e } }));
 }
 let We;
 const la = /* @__PURE__ */ new WeakMap();
-function Gr(a, e, t) {
-  const o = la.get(a);
+function Gr(i, e, t) {
+  const o = la.get(i);
   if (o) return o;
-  const i = t(a, e);
-  return la.set(a, i), i;
+  const a = t(i, e);
+  return la.set(i, a), a;
 }
 const wo = class wo extends Dt {
   constructor() {
@@ -2074,7 +2074,7 @@ const wo = class wo extends Dt {
   /** The dashboard's editor in HA's dialog with the preview on a phone: its settings there (Dashboard Studio hands the
    *  phone's view in by itself, as this editor does to the cards it lists). */
   get _onPhone() {
-    return !!this.spec?.previewSwitch && me() && !this._inStudio();
+    return !!this.spec?.previewSwitch && pe() && !this._inStudio();
   }
   /** What is edited: the config as set, or the phone's view of it. */
   get _edited() {
@@ -2092,15 +2092,15 @@ const wo = class wo extends Dt {
     e?.key === this._dropAt?.key && e?.i === this._dropAt?.i || (this._dropAt = e, this.requestUpdate());
   }
   /** Drop into list `key` before index `to` (cards.length = at the end). */
-  _drop(e, t, o, i) {
+  _drop(e, t, o, a) {
     const s = We;
     if (We = void 0, this._setDrop(void 0), !(!s || s.editor !== this)) {
       if (s.key === e) {
         if (t === s.i || t === s.i + 1) return;
-        i(Re(o, s.i, t > s.i ? t - 1 : t));
+        a(Re(o, s.i, t > s.i ? t - 1 : t));
         return;
       }
-      s.remove(), i([...o.slice(0, t), s.card, ...o.slice(t)]);
+      s.remove(), a([...o.slice(0, t), s.card, ...o.slice(t)]);
     }
   }
   setConfig(e) {
@@ -2113,43 +2113,43 @@ const wo = class wo extends Dt {
   _emit(e) {
     let t = Object.fromEntries(Object.entries(e).filter(([, o]) => o !== void 0 && o !== "" && o !== null));
     if (this._open.night === 1) {
-      const { dark: o, ...i } = this._edited ?? {}, s = La(i, t);
-      t = { ...i, ...s ? { dark: s } : {} };
+      const { dark: o, ...a } = this._edited ?? {}, s = La(a, t);
+      t = { ...a, ...s ? { dark: s } : {} };
     }
     t.card_background?.type === "none" && delete t.card_background, this._cfg && this._onPhone && (t = dt(this._cfg, t, !0)), this._cfg = t, this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: t }, bubbles: !0, composed: !0 }));
   }
   _form(e, t, o) {
-    me() && (t = Qa(t));
-    const i = us(t), s = i.size ? { ...e } : e;
-    for (const n of i) (s[n] === void 0 || s[n] === "") && (s[n] = mo);
+    pe() && (t = Qa(t));
+    const a = us(t), s = a.size ? { ...e } : e;
+    for (const n of a) (s[n] === void 0 || s[n] === "") && (s[n] = po);
     return u`<ha-form
       .hass=${this.hass}
       .data=${s}
-      .schema=${Ft(_s(i.size ? hs(t) : t))}
+      .schema=${Ft(_s(a.size ? hs(t) : t))}
       .computeLabel=${this._label}
       .computeHelper=${this._helper}
       @value-changed=${(n) => {
       n.stopPropagation();
       const r = { ...n.detail.value };
-      for (const l of i) r[l] === mo && (r[l] = void 0);
+      for (const l of a) r[l] === po && (r[l] = void 0);
       o(r);
     }}
     ></ha-form>`;
   }
   /** A list of the card's config, or – with `src` – one nested in an item of another list. */
   _list(e, t, o = !1) {
-    const i = (t ? t.items : this._config?.[e.name] ?? e.initial?.(this._config ?? {}) ?? []).map(
-      (m) => typeof m == "object" && m ? m : { [e.short ?? "entity"]: m }
-    ), s = t ? t.set : (m) => this._emit({ ...this._config, [e.name]: m }), n = t?.id ?? e.name, r = this._open[n] ?? -1, l = e.clip ? this._open[`menu:${n}`] ?? -1 : -1, d = (m, p) => u`<span class="more">
-      <button title=${c("More")} @click=${() => this._open = { ...this._open, [`menu:${n}`]: l === p ? -1 : p }}>
+    const a = (t ? t.items : this._config?.[e.name] ?? e.initial?.(this._config ?? {}) ?? []).map(
+      (p) => typeof p == "object" && p ? p : { [e.short ?? "entity"]: p }
+    ), s = t ? t.set : (p) => this._emit({ ...this._config, [e.name]: p }), n = t?.id ?? e.name, r = this._open[n] ?? -1, l = e.clip ? this._open[`menu:${n}`] ?? -1 : -1, d = (p, m) => u`<span class="more">
+      <button title=${c("More")} @click=${() => this._open = { ...this._open, [`menu:${n}`]: l === m ? -1 : m }}>
         <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
       </button>
-      ${l === p ? u`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
-            <button @click=${() => pt(m, this._config?.group)}><ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy")}</button>
+      ${l === m ? u`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
+            <button @click=${() => mt(p, this._config?.group)}><ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy")}</button>
             <button
-              ?disabled=${i.length < 2}
+              ?disabled=${a.length < 2}
               @click=${() => {
-      pt(m, this._config?.group, !0), s(vi({ items: i }, p).items);
+      mt(p, this._config?.group, !0), s(vi({ items: a }, m).items);
     }}
             >
               <ha-icon .icon=${"mdi:content-cut"}></ha-icon>${c("Cut (paste it in another dock)")}
@@ -2158,27 +2158,27 @@ const wo = class wo extends Dt {
     </span>`;
     return u`<div class="list ${t ? "nested" : ""}">
       <div class="list-title">${c(t?.title ?? e.title)}</div>
-      ${i.map(
-      (m, p) => u`<div class="item ${r === p ? "open" : ""} ${l === p ? "menu-open" : ""}">
-          <div class="item-head" @click=${() => this._open = { ...this._open, [n]: r === p ? -1 : p }}>
-            ${m.icon && typeof m.icon == "string" && /^(mdi|glass):/.test(m.icon) ? u`<ha-icon .icon=${m.icon}></ha-icon>` : S}
-            <span class="item-label">${e.label(m, p)}</span>
-            ${"entity" in e.create() && !m.entity && !m.action ? u`<span class="item-miss" title=${c("not found, pick its entity")}>${c("Not found")}</span>` : S}
+      ${a.map(
+      (p, m) => u`<div class="item ${r === m ? "open" : ""} ${l === m ? "menu-open" : ""}">
+          <div class="item-head" @click=${() => this._open = { ...this._open, [n]: r === m ? -1 : m }}>
+            ${p.icon && typeof p.icon == "string" && /^(mdi|glass):/.test(p.icon) ? u`<ha-icon .icon=${p.icon}></ha-icon>` : S}
+            <span class="item-label">${e.label(p, m)}</span>
+            ${"entity" in e.create() && !p.entity && !p.action ? u`<span class="item-miss" title=${c("not found, pick its entity")}>${c("Not found")}</span>` : S}
             <span class="tools" @click=${(h) => h.stopPropagation()}>
-              <button title=${c("Up")} ?disabled=${p === 0} @click=${() => s(Re(i, p, p - 1))}>▲</button>
-              <button title=${c("Down")} ?disabled=${p === i.length - 1} @click=${() => s(Re(i, p, p + 1))}>▼</button>
-              ${e.clip ? d(m, p) : S}
-              <button title=${c("Remove")} class="del" @click=${() => s(i.filter((h, _) => _ !== p))}>✕</button>
+              <button title=${c("Up")} ?disabled=${m === 0} @click=${() => s(Re(a, m, m - 1))}>▲</button>
+              <button title=${c("Down")} ?disabled=${m === a.length - 1} @click=${() => s(Re(a, m, m + 1))}>▼</button>
+              ${e.clip ? d(p, m) : S}
+              <button title=${c("Remove")} class="del" @click=${() => s(a.filter((h, g) => g !== m))}>✕</button>
             </span>
           </div>
-          ${r === p ? u`<div class="item-body">
+          ${r === m ? u`<div class="item-body">
                 ${this._form(
-        { ...e.defaults, ...m },
-        e.item(m, t?.parent ?? this._config),
-        (h) => s(i.map((_, y) => y === p ? ca(Ro(h), m, e.defaults) : _))
+        { ...e.defaults, ...p },
+        e.item(p, t?.parent ?? this._config),
+        (h) => s(a.map((g, y) => y === m ? ca(Ro(h), p, e.defaults) : g))
       )}
-                ${/"(tap|hold)_action"/.test(JSON.stringify(e.item(m, t?.parent ?? this._config))) || m.tap_action?.action === "menu" || m.hold_action?.action === "menu" ? ["tap_action", "hold_action"].map(
-        (h) => this._menu(m, h, `${e.name}:${p}`, (_) => s(i.map((y, g) => g === p ? _ : y)))
+                ${/"(tap|hold)_action"/.test(JSON.stringify(e.item(p, t?.parent ?? this._config))) || p.tap_action?.action === "menu" || p.hold_action?.action === "menu" ? ["tap_action", "hold_action"].map(
+        (h) => this._menu(p, h, `${e.name}:${m}`, (g) => s(a.map((y, b) => b === m ? g : y)))
       ) : S}
               </div>` : S}
         </div>`
@@ -2186,25 +2186,25 @@ const wo = class wo extends Dt {
       ${o ? S : u`<button
             class="add"
             @click=${() => {
-      s([...i, e.create()]), this._open = { ...this._open, [n]: i.length };
+      s([...a, e.create()]), this._open = { ...this._open, [n]: a.length };
     }}
           >
             ${c("+ Add")}
           </button>`}
-      ${e.clip ? this._pasteButton(i, s) : S}
+      ${e.clip ? this._pasteButton(a, s) : S}
     </div>`;
   }
   /** "Paste: Climate" under a dock's buttons: the copied or cut one, at the end. */
   _pasteButton(e, t) {
     const o = Yt();
     if (!o) return S;
-    const i = { ...this._config, items: e }, s = Kt(i, o.item, o.group);
+    const a = { ...this._config, items: e }, s = Kt(a, o.item, o.group);
     return u`<button
       class="add"
       ?disabled=${!s}
       title=${s ? "" : c("This button switches the pages of its own dock – it works only there.")}
       @click=${() => {
-      t(ki(i, o.item, e.length, o.group).items), o.cut && pt();
+      t(ki(a, o.item, e.length, o.group).items), o.cut && mt();
     }}
     >
       <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${no(o.item)}
@@ -2212,9 +2212,9 @@ const wo = class wo extends Dt {
   }
   /** Several lists behind one "add" button: the ones with items as lists, the add opens a choice of what to add. */
   _picks(e) {
-    const t = e.lists.map((n) => this.spec.lists?.find((r) => r.name === n)).filter((n) => !!n), o = `picks:${e.lists.join(",")}`, i = !!this._open[o], s = (n) => this._config?.[n.name] ?? [];
+    const t = e.lists.map((n) => this.spec.lists?.find((r) => r.name === n)).filter((n) => !!n), o = `picks:${e.lists.join(",")}`, a = !!this._open[o], s = (n) => this._config?.[n.name] ?? [];
     return u`${t.filter((n) => s(n).length).map((n) => this._list(n, void 0, !0))}
-      ${i ? u`<div class="picks">
+      ${a ? u`<div class="picks">
             ${t.map(
       (n) => u`<button
                 class="pick"
@@ -2228,10 +2228,10 @@ const wo = class wo extends Dt {
               </button>`
     )}
           </div>` : S}
-      <button class="add" @click=${() => this._open = { ...this._open, [o]: i ? 0 : 1 }}>${c(i ? "Cancel" : String(e.add ?? "+ Add"))}</button>`;
+      <button class="add" @click=${() => this._open = { ...this._open, [o]: a ? 0 : 1 }}>${c(a ? "Cancel" : String(e.add ?? "+ Add"))}</button>`;
   }
   /** List `spec` kept in an item of another list – `at` = [that list's key, item index]. */
-  _listAt(e, [t, o], i) {
+  _listAt(e, [t, o], a) {
     const s = this._config?.[t] ?? [], n = s[o];
     return n ? this._list(e, {
       // an item written short (just an entity id) as the form edits it
@@ -2239,57 +2239,57 @@ const wo = class wo extends Dt {
       parent: n,
       set: (r) => this._emit({ ...this._config, [t]: s.map((l, d) => d === o ? Ro({ ...l, [e.name]: r.length ? r : void 0 }) : l) }),
       id: `${t}:${o}:${e.name}`,
-      title: i
+      title: a
     }) : S;
   }
   /**
    * The radial menu of a button (`tap_action` / `hold_action`: { action: menu, items }):
    * its items as a list, each with icon, name, what it runs and when it is lit / shown.
    */
-  _menu(e, t, o, i) {
+  _menu(e, t, o, a) {
     const s = e[t], n = t === "tap_action" ? "Radial menu on tap" : "Radial menu on hold";
     if (s?.action !== "menu")
-      return u`<button class="add menu-make" @click=${() => i({ ...e, [t]: { action: "menu", items: [] } })}>
+      return u`<button class="add menu-make" @click=${() => a({ ...e, [t]: { action: "menu", items: [] } })}>
         <ha-icon .icon=${"mdi:dots-circle"}></ha-icon> ${c(t === "tap_action" ? "+ Radial menu on tap" : "+ Radial menu on hold")}
       </button>`;
-    const r = s.items ?? [], l = (_) => i({ ...e, [t]: _ }), d = (_) => l({ ...s, items: _ }), m = `menu:${o}:${t}`, p = this._open[m] ?? -1, h = (_) => _.name ?? _.perform_action ?? _.tap_action?.perform_action ?? _.tap_action?.action ?? _.entity ?? _.icon;
+    const r = s.items ?? [], l = (g) => a({ ...e, [t]: g }), d = (g) => l({ ...s, items: g }), p = `menu:${o}:${t}`, m = this._open[p] ?? -1, h = (g) => g.name ?? g.perform_action ?? g.tap_action?.perform_action ?? g.tap_action?.action ?? g.entity ?? g.icon;
     return u`<div class="menu-edit">
       <div class="menu-edit-head">
         <ha-icon .icon=${"mdi:dots-circle"}></ha-icon>
         <b>${c(n)}</b>
         <span class="grow"></span>
         <label class="menu-labels">
-          <input type="checkbox" .checked=${!!s.labels} @change=${(_) => l({ ...s, labels: _.target.checked || void 0 })} />
+          <input type="checkbox" .checked=${!!s.labels} @change=${(g) => l({ ...s, labels: g.target.checked || void 0 })} />
           ${c("Names under the icons")}
         </label>
         <button class="del-link" title=${c("Remove the menu")} @click=${() => {
-      const { [t]: _, ...y } = e;
-      i(y);
+      const { [t]: g, ...y } = e;
+      a(y);
     }}>${c("Remove the menu")}</button>
       </div>
       ${r.map(
-      (_, y) => u`<div class="item ${p === y ? "open" : ""}">
-          <div class="item-head" @click=${() => this._open = { ...this._open, [m]: p === y ? -1 : y }}>
-            <ha-icon .icon=${_.icon ?? "mdi:circle-outline"}></ha-icon>
-            <span class="item-label">${h(_)}</span>
-            <span class="tools" @click=${(g) => g.stopPropagation()}>
+      (g, y) => u`<div class="item ${m === y ? "open" : ""}">
+          <div class="item-head" @click=${() => this._open = { ...this._open, [p]: m === y ? -1 : y }}>
+            <ha-icon .icon=${g.icon ?? "mdi:circle-outline"}></ha-icon>
+            <span class="item-label">${h(g)}</span>
+            <span class="tools" @click=${(b) => b.stopPropagation()}>
               <button title=${c("Up")} ?disabled=${y === 0} @click=${() => d(Re(r, y, y - 1))}>▲</button>
               <button title=${c("Down")} ?disabled=${y === r.length - 1} @click=${() => d(Re(r, y, y + 1))}>▼</button>
-              <button title=${c("Remove")} class="del" @click=${() => d(r.filter((g, w) => w !== y))}>✕</button>
+              <button title=${c("Remove")} class="del" @click=${() => d(r.filter((b, w) => w !== y))}>✕</button>
             </span>
           </div>
-          ${p === y ? u`<div class="item-body">
+          ${m === y ? u`<div class="item-body">
                 ${this._form(
-        _,
+        g,
         [
-          b({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
-          b({ name: "perform_action", selector: { text: {} } }, { name: "entity", selector: { entity: {} } }),
+          _({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
+          _({ name: "perform_action", selector: { text: {} } }, { name: "entity", selector: { entity: {} } }),
           R("data"),
           { name: "tap_action", selector: { ui_action: {} } },
           R("active"),
           R("visible")
         ],
-        (g) => d(r.map((w, v) => v === y ? Ro(g) : w))
+        (b) => d(r.map((w, v) => v === y ? Ro(b) : w))
       )}
               </div>` : S}
         </div>`
@@ -2297,7 +2297,7 @@ const wo = class wo extends Dt {
       <button
         class="add"
         @click=${() => {
-      d([...r, { icon: "mdi:circle-outline" }]), this._open = { ...this._open, [m]: r.length };
+      d([...r, { icon: "mdi:circle-outline" }]), this._open = { ...this._open, [p]: r.length };
     }}
       >
         ${c("+ Add menu item")}
@@ -2306,8 +2306,8 @@ const wo = class wo extends Dt {
   }
   /** Where an area's cards live: `areas.<name>` in the `areas:` map, anything else at the top level. */
   _areaCards(e) {
-    const [t, o] = e.startsWith("areas.") ? ["areas", e.slice(6)] : [e, ""], i = o ? this._config?.areas?.[o] : this._config?.[t];
-    return { cards: i ? Array.isArray(i) ? i : [i] : [], set: (r) => {
+    const [t, o] = e.startsWith("areas.") ? ["areas", e.slice(6)] : [e, ""], a = o ? this._config?.areas?.[o] : this._config?.[t];
+    return { cards: a ? Array.isArray(a) ? a : [a] : [], set: (r) => {
       const l = r.length ? r : void 0;
       if (!o) return this._emit({ ...this._config, [t]: l });
       const d = { ...this._config?.areas ?? {}, [o]: l };
@@ -2316,80 +2316,80 @@ const wo = class wo extends Dt {
   }
   /** The groups and ids picked on this card's screen (appliance bars, tabs, pickers) – offered for "Picked in a group". */
   _pickChoices() {
-    const e = /* @__PURE__ */ new Map(), t = (i, s) => {
-      typeof i != "string" || !i || (e.has(i) || e.set(i, /* @__PURE__ */ new Set()), typeof s == "string" && s && e.get(i).add(s));
-    }, o = (i) => {
-      if (Array.isArray(i)) return i.forEach(o);
-      !i || typeof i != "object" || (i.select_group && t(i.select_group, i.select), i.type === "custom:glass-tabs" && (i.tabs ?? []).forEach((s) => t(i.group, s?.id)), i.view_layout?.select && t(i.view_layout.select.group, i.view_layout.select.id), i.condition === "select" && [i.id].flat().forEach((s) => t(i.group, s)), Object.values(i).forEach(o));
+    const e = /* @__PURE__ */ new Map(), t = (a, s) => {
+      typeof a != "string" || !a || (e.has(a) || e.set(a, /* @__PURE__ */ new Set()), typeof s == "string" && s && e.get(a).add(s));
+    }, o = (a) => {
+      if (Array.isArray(a)) return a.forEach(o);
+      !a || typeof a != "object" || (a.select_group && t(a.select_group, a.select), a.type === "custom:glass-tabs" && (a.tabs ?? []).forEach((s) => t(a.group, s?.id)), a.view_layout?.select && t(a.view_layout.select.group, a.view_layout.select.id), a.condition === "select" && [a.id].flat().forEach((s) => t(a.group, s)), Object.values(a).forEach(o));
     };
     return o(this._config), { groups: [...e.keys()], ids: e };
   }
   /** "Visible when": the card's visibility conditions, edited as on HA's Visibility tab – ours ("Picked in a group") above it. */
   _visibility(e, t) {
-    const o = Array.isArray(e.visibility) ? e.visibility : [], i = o.filter((p) => p?.condition === "select"), s = o.filter((p) => p?.condition !== "select"), n = (p, h) => t([...p, ...h].length ? [...p, ...h] : void 0), r = (p, h) => n(h ? i.map((_, y) => y === p ? h : _) : i.filter((_, y) => y !== p), s), l = this._pickChoices(), d = `pick-${Math.random().toString(36).slice(2, 8)}`, m = !!customElements.get("ha-card-conditions-editor");
-    return m || wr().then(() => this.requestUpdate()), u`<div class="visibility">
+    const o = Array.isArray(e.visibility) ? e.visibility : [], a = o.filter((m) => m?.condition === "select"), s = o.filter((m) => m?.condition !== "select"), n = (m, h) => t([...m, ...h].length ? [...m, ...h] : void 0), r = (m, h) => n(h ? a.map((g, y) => y === m ? h : g) : a.filter((g, y) => y !== m), s), l = this._pickChoices(), d = `pick-${Math.random().toString(36).slice(2, 8)}`, p = !!customElements.get("ha-card-conditions-editor");
+    return p || wr().then(() => this.requestUpdate()), u`<div class="visibility">
       <span class="devices-title">${c("Visible when")}</span>
       <span class="vis-hint">${c("Empty = always. A hidden card leaves the page (a camera stops), in the preview too.")}</span>
-      <datalist id="${d}-g">${l.groups.map((p) => u`<option value=${p}></option>`)}</datalist>
-      ${i.map((p, h) => {
-      const _ = [...l.ids.get(p.group) ?? []];
+      <datalist id="${d}-g">${l.groups.map((m) => u`<option value=${m}></option>`)}</datalist>
+      ${a.map((m, h) => {
+      const g = [...l.ids.get(m.group) ?? []];
       return u`<div class="pick-cond">
           <span class="pick-label">${c("Picked in a group")}</span>
           <input
             placeholder=${c("Group")}
             list="${d}-g"
-            .value=${p.group ?? ""}
-            @change=${(y) => r(h, { ...p, group: y.target.value.trim() })}
+            .value=${m.group ?? ""}
+            @change=${(y) => r(h, { ...m, group: y.target.value.trim() })}
           />
           <span>=</span>
           <input
             placeholder=${c("Id")}
             list="${d}-${h}"
-            .value=${[p.id ?? ""].flat().join(", ")}
+            .value=${[m.id ?? ""].flat().join(", ")}
             @change=${(y) => {
-        const g = y.target.value.split(",").map((w) => w.trim()).filter(Boolean);
-        r(h, { ...p, id: g.length > 1 ? g : g[0] ?? "" });
+        const b = y.target.value.split(",").map((w) => w.trim()).filter(Boolean);
+        r(h, { ...m, id: b.length > 1 ? b : b[0] ?? "" });
       }}
           />
-          <datalist id="${d}-${h}">${_.map((y) => u`<option value=${y}></option>`)}</datalist>
+          <datalist id="${d}-${h}">${g.map((y) => u`<option value=${y}></option>`)}</datalist>
           <button title=${c("Remove")} class="del" @click=${() => r(h, void 0)}>✕</button>
         </div>`;
     })}
-      <button class="add" @click=${() => n([...i, { condition: "select", group: l.groups[0] ?? "", id: "" }], s)}>${c("+ Picked in a group")}</button>
-      ${m ? u`<ha-card-conditions-editor
+      <button class="add" @click=${() => n([...a, { condition: "select", group: l.groups[0] ?? "", id: "" }], s)}>${c("+ Picked in a group")}</button>
+      ${p ? u`<ha-card-conditions-editor
             .hass=${this.hass}
             .conditions=${s}
-            @value-changed=${(p) => {
-      p.stopPropagation(), n(i, p.detail.value ?? []);
+            @value-changed=${(m) => {
+      m.stopPropagation(), n(a, m.detail.value ?? []);
     }}
           ></ha-card-conditions-editor>` : u`<ha-yaml-editor
             .hass=${this.hass}
             .defaultValue=${s}
-            @value-changed=${(p) => {
-      p.stopPropagation(), p.detail.isValid !== !1 && n(i, Array.isArray(p.detail.value) ? p.detail.value : []);
+            @value-changed=${(m) => {
+      m.stopPropagation(), m.detail.isValid !== !1 && n(a, Array.isArray(m.detail.value) ? m.detail.value : []);
     }}
           ></ha-yaml-editor>`}
     </div>`;
   }
   _cardList(e, t = !1, o) {
-    const { cards: i, set: s } = o ?? this._areaCards(e.name), n = `cards:${e.name}`, r = this._config?.type === "custom:glass-panel" || e.name.endsWith("#panel"), l = this._open[n] ?? -1, d = (v) => ($) => {
+    const { cards: a, set: s } = o ?? this._areaCards(e.name), n = `cards:${e.name}`, r = this._config?.type === "custom:glass-panel" || e.name.endsWith("#panel"), l = this._open[n] ?? -1, d = (v) => ($) => {
       if (We?.editor !== this) return;
       $.preventDefault(), $.stopPropagation();
       const k = $.currentTarget.getBoundingClientRect();
       this._setDrop({ key: n, i: $.clientY > k.top + k.height / 2 ? v + 1 : v });
-    }, m = (v) => {
-      We?.editor === this && (v.preventDefault(), v.stopPropagation(), this._drop(n, this._dropAt?.key === n ? this._dropAt.i : i.length, i, s));
-    }, p = this._open[`menu:${n}`] ?? -1, h = (v) => this._dropAt?.key === n && this._dropAt.i === v ? "drop-before" : "", _ = (v, $) => u`<div
-      class="item ${l === $ ? "open" : ""} ${p === $ ? "menu-open" : ""} ${h($)} ${$ === i.length - 1 && h(i.length) ? "drop-after" : ""}"
+    }, p = (v) => {
+      We?.editor === this && (v.preventDefault(), v.stopPropagation(), this._drop(n, this._dropAt?.key === n ? this._dropAt.i : a.length, a, s));
+    }, m = this._open[`menu:${n}`] ?? -1, h = (v) => this._dropAt?.key === n && this._dropAt.i === v ? "drop-before" : "", g = (v, $) => u`<div
+      class="item ${l === $ ? "open" : ""} ${m === $ ? "menu-open" : ""} ${h($)} ${$ === a.length - 1 && h(a.length) ? "drop-after" : ""}"
       @dragover=${d($)}
-      @drop=${m}
+      @drop=${p}
     >
       <div
         class="item-head"
         draggable="true"
         title=${c("Drag to move")}
         @dragstart=${(k) => {
-      k.stopPropagation(), We = { editor: this, key: n, i: $, card: v, remove: () => s(i.filter((L, B) => B !== $)) }, k.dataTransfer?.setData("text/plain", JSON.stringify(v)), k.dataTransfer && (k.dataTransfer.effectAllowed = "move");
+      k.stopPropagation(), We = { editor: this, key: n, i: $, card: v, remove: () => s(a.filter((L, B) => B !== $)) }, k.dataTransfer?.setData("text/plain", JSON.stringify(v)), k.dataTransfer && (k.dataTransfer.effectAllowed = "move");
     }}
         @dragend=${() => {
       We = void 0, this._setDrop(void 0);
@@ -2407,14 +2407,14 @@ const wo = class wo extends Dt {
             ${k.badges.map((L) => u`<span class="badge">${L}</span>`)}`;
     })()}
         <span class="tools" @click=${(k) => k.stopPropagation()}>
-          <button title=${c("Move up")} ?disabled=${$ === 0} @click=${() => s(Re(i, $, $ - 1))}>▲</button>
-          <button title=${c("Move down")} ?disabled=${$ === i.length - 1} @click=${() => s(Re(i, $, $ + 1))}>▼</button>
+          <button title=${c("Move up")} ?disabled=${$ === 0} @click=${() => s(Re(a, $, $ - 1))}>▲</button>
+          <button title=${c("Move down")} ?disabled=${$ === a.length - 1} @click=${() => s(Re(a, $, $ + 1))}>▼</button>
           <span class="more">
-            <button title=${c("More")} @click=${() => this._open = { ...this._open, [`menu:${n}`]: p === $ ? -1 : $ }}>
+            <button title=${c("More")} @click=${() => this._open = { ...this._open, [`menu:${n}`]: m === $ ? -1 : $ }}>
               <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
             </button>
-            ${p === $ ? u`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
-                  <button @click=${() => s([...i.slice(0, $ + 1), structuredClone(v), ...i.slice($ + 1)])}>
+            ${m === $ ? u`<span class="menu" @click=${() => this._open = { ...this._open, [`menu:${n}`]: -1 }}>
+                  <button @click=${() => s([...a.slice(0, $ + 1), structuredClone(v), ...a.slice($ + 1)])}>
                     <ha-icon .icon=${"mdi:content-duplicate"}></ha-icon>${c("Duplicate")}
                   </button>
                   <button @click=${() => Te([v])}>
@@ -2422,14 +2422,14 @@ const wo = class wo extends Dt {
                   </button>
                   <button
                     @click=${() => {
-      Te([v], !0), s(i.filter((k, L) => L !== $));
+      Te([v], !0), s(a.filter((k, L) => L !== $));
     }}
                   >
                     <ha-icon .icon=${"mdi:content-cut"}></ha-icon>${c("Cut (paste it in another panel)")}
                   </button>
                 </span>` : S}
           </span>
-          <button title=${c("Remove")} class="del" @click=${() => s(i.filter((k, L) => L !== $))}>✕</button>
+          <button title=${c("Remove")} class="del" @click=${() => s(a.filter((k, L) => L !== $))}>✕</button>
         </span>
       </div>
       ${l === $ ? u`<div class="item-body">
@@ -2441,7 +2441,7 @@ const wo = class wo extends Dt {
                     <input
                       type="checkbox"
                       .checked=${Ne(v, k)}
-                      @change=${(L) => s(i.map((B, T) => T === $ ? Ya(B, k, L.target.checked) : B))}
+                      @change=${(L) => s(a.map((B, T) => T === $ ? Ya(B, k, L.target.checked) : B))}
                     />${c(Me[k])}
                   </label>
                   <input
@@ -2452,7 +2452,7 @@ const wo = class wo extends Dt {
                     title=${c("Order among the cards next to it (lower first, empty = as listed)")}
                     ?disabled=${!Ne(v, k)}
                     .value=${oi(v, k)}
-                    @change=${(L) => s(i.map((B, T) => T === $ ? Jt(B, k, L.target.value) : B))}
+                    @change=${(L) => s(a.map((B, T) => T === $ ? Jt(B, k, L.target.value) : B))}
                   />
                 </div>`
     )}
@@ -2462,46 +2462,46 @@ const wo = class wo extends Dt {
                 placeholder=${c("Group")}
                 title=${c("The group in which this card picks its id")}
                 .value=${v.view_layout?.select?.group ?? ""}
-                @change=${(k) => s(i.map((L, B) => B === $ ? Zi(L, "group", k.target.value) : L))}
+                @change=${(k) => s(a.map((L, B) => B === $ ? Zi(L, "group", k.target.value) : L))}
               />
               <input
                 class="device-order"
                 placeholder=${c("View id")}
                 title=${c("Which of the switch's views a tap on this card shows")}
                 .value=${v.view_layout?.select?.id ?? ""}
-                @change=${(k) => s(i.map((L, B) => B === $ ? Zi(L, "id", k.target.value) : L))}
+                @change=${(k) => s(a.map((L, B) => B === $ ? Zi(L, "id", k.target.value) : L))}
               />
             </div>
-            ${r ? this._visibility(v, (k) => s(i.map((L, B) => B === $ ? Ja(L, k) : L))) : S}
-            ${Tt(se(v), (k) => s(i.map((L, B) => B === $ ? st(k, v.studio_name) : L)))}
+            ${r ? this._visibility(v, (k) => s(a.map((L, B) => B === $ ? Ja(L, k) : L))) : S}
+            ${Tt(se(v), (k) => s(a.map((L, B) => B === $ ? st(k, v.studio_name) : L)))}
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
-              .value=${me() ? Ue(se(v)) : se(v)}
+              .value=${pe() ? Ue(se(v)) : se(v)}
               @config-changed=${(k) => {
       k.stopPropagation();
       const L = k.detail?.config;
-      L && s(i.map((B, T) => T === $ ? st(me() ? dt(se(v), L) : L, v.studio_name) : B));
+      L && s(a.map((B, T) => T === $ ? st(pe() ? dt(se(v), L) : L, v.studio_name) : B));
     }}
             ></hui-card-element-editor>
           </div>` : S}
-    </div>`, y = i.map((v, $) => ({ c: v, i: $ })), g = e.grouped ? [
+    </div>`, y = a.map((v, $) => ({ c: v, i: $ })), b = e.grouped ? [
       ["Navigation bars", "Button bar at the bottom of the screen.", y.filter(({ c: v }) => Ct(v) === "nav")],
       ["Pop-ups", "Opened by a bar button or a #name link.", y.filter(({ c: v }) => Ct(v) === "popup")],
       ["Other", "", y.filter(({ c: v }) => Ct(v) === "other")]
     ].filter(([, , v]) => v.length) : [["", "", y]], w = this._open[`pick:${e.name}`] === 1;
     return u`<div
-      class="list ${t ? "bare" : ""} ${!i.length && h(0) ? "drop-empty" : ""}"
+      class="list ${t ? "bare" : ""} ${!a.length && h(0) ? "drop-empty" : ""}"
       @dragover=${(v) => {
-      We?.editor === this && (v.preventDefault(), v.stopPropagation(), i.length || this._setDrop({ key: n, i: 0 }));
+      We?.editor === this && (v.preventDefault(), v.stopPropagation(), a.length || this._setDrop({ key: n, i: 0 }));
     }}
-      @drop=${m}
+      @drop=${p}
     >
       ${t ? S : u`<div class="list-title">${c(e.title)}</div>`}
       ${e.hint ? u`<div class="list-hint">${c(e.hint)}</div>` : S}
-      ${g.map(
+      ${b.map(
       ([v, $, k]) => u`${v ? u`<div class="group-title">${c(v)} <small>${k.length}</small></div>` : S}
-          ${$ ? u`<div class="list-hint">${c($)}</div>` : S} ${k.map(({ c: L, i: B }) => _(L, B))}`
+          ${$ ? u`<div class="list-hint">${c($)}</div>` : S} ${k.map(({ c: L, i: B }) => g(L, B))}`
     )}
       ${w ? u`<div class="picker">
             ${ss.map(
@@ -2509,7 +2509,7 @@ const wo = class wo extends Dt {
                 class="pick"
                 ?disabled=${!ts(v)}
                 @click=${() => {
-        s([...i, ai(v, this.hass)]), this._open = { ...this._open, [n]: i.length, [`pick:${e.name}`]: 0 };
+        s([...a, ai(v, this.hass)]), this._open = { ...this._open, [n]: a.length, [`pick:${e.name}`]: 0 };
       }}
               >
                 <ha-icon .icon=${k}></ha-icon>
@@ -2524,7 +2524,7 @@ const wo = class wo extends Dt {
                   title=${c(ne.cut ? "Moves the cut card here" : "Adds a copy of the copied card here")}
                   @click=${() => {
       const v = Ge();
-      v && (s([...i, ...structuredClone(v.cards)]), this._open = { ...this._open, [n]: i.length }, v.cut && Te(void 0));
+      v && (s([...a, ...structuredClone(v.cards)]), this._open = { ...this._open, [n]: a.length }, v.cut && Te(void 0));
     }}
                 >
                   <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${xi(ne)}
@@ -2534,15 +2534,15 @@ const wo = class wo extends Dt {
   }
   /** Sliders with the current value and a ✕ that resets a changed value to its default. */
   _tuning(e, t = !1) {
-    const o = this._defaults?.[e.name] ?? {}, i = this._config?.[e.name] ?? {}, s = (l, d) => {
-      const m = { ...i };
-      d === void 0 || d === o[l] ? delete m[l] : m[l] = d, this._emit({ ...this._config, [e.name]: Object.keys(m).length ? m : void 0 });
-    }, n = u`<div class="list-hint">${c("Fine-tune the refraction and edge light. ✕ next to a slider returns the default.")}</div>`, r = u`${e.fields.map(([l, d, m, p]) => {
-      const h = i[l] !== void 0 && i[l] !== o[l], _ = i[l] ?? o[l] ?? d;
+    const o = this._defaults?.[e.name] ?? {}, a = this._config?.[e.name] ?? {}, s = (l, d) => {
+      const p = { ...a };
+      d === void 0 || d === o[l] ? delete p[l] : p[l] = d, this._emit({ ...this._config, [e.name]: Object.keys(p).length ? p : void 0 });
+    }, n = u`<div class="list-hint">${c("Fine-tune the refraction and edge light. ✕ next to a slider returns the default.")}</div>`, r = u`${e.fields.map(([l, d, p, m]) => {
+      const h = a[l] !== void 0 && a[l] !== o[l], g = a[l] ?? o[l] ?? d;
       return u`<div class="tune ${h ? "changed" : ""}">
           <span class="tune-label">${c(aa[l] ?? l)}</span>
-          <input type="range" min=${d} max=${m} step=${p} .value=${String(_)} @input=${(y) => s(l, Number(y.target.value))} />
-          <span class="tune-value">${_}</span>
+          <input type="range" min=${d} max=${p} step=${m} .value=${String(g)} @input=${(y) => s(l, Number(y.target.value))} />
+          <span class="tune-value">${g}</span>
           ${h ? u`<button class="tune-reset" title="${c("Reset to default")} (${o[l]})" @click=${() => s(l, void 0)}>✕</button>` : u`<span class="tune-reset"></span>`}
         </div>`;
     })}`;
@@ -2553,11 +2553,11 @@ const wo = class wo extends Dt {
   _dashCards(e) {
     const t = [];
     for (const o of ["tablet", "mobile"]) {
-      const i = ke(e, o) ?? {};
-      for (const n of Se) t.push(...kt(i[n]));
-      for (const n of Object.values(i.areas ?? {})) t.push(...kt(n));
-      t.push(...kt(i.overlay));
-      const s = i.overlay_source;
+      const a = ke(e, o) ?? {};
+      for (const n of Se) t.push(...kt(a[n]));
+      for (const n of Object.values(a.areas ?? {})) t.push(...kt(n));
+      t.push(...kt(a.overlay));
+      const s = a.overlay_source;
       if (s?.dashboard && this.hass) {
         const n = JSON.stringify(s);
         n in this._popupCards || (this._popupCards[n] = [], Ea(this.hass, s).then((r) => (this._popupCards = { ...this._popupCards, [n]: kt(r ?? []) }, this.requestUpdate()))), t.push(...this._popupCards[n]);
@@ -2566,33 +2566,33 @@ const wo = class wo extends Dt {
     return t;
   }
   _glassGroups(e = "levels") {
-    const t = this._config, o = !!this.spec.looks, i = ["liquid", "dark-liquid", "frosted", "solid", "none"], s = o ? [
+    const t = this._config, o = !!this.spec.looks, a = ["liquid", "dark-liquid", "frosted", "solid", "none"], s = o ? [
       ["Panels", "The large glass panels.", "glass", "glass_tint"],
       ["Cards", "Cards inside the panels, e.g. rooms.", "tile_glass", "tile_tint"],
       ["Buttons, chips and people", "Round buttons, status chips and people.", "control_glass", "control_tint"],
-      ["Room bars", "The glass bar of rooms laid out as a photo with a bar or a low strip.", "bar_glass", "bar_tint", i]
+      ["Room bars", "The glass bar of rooms laid out as a photo with a bar or a low strip.", "bar_glass", "bar_tint", a]
     ] : [
       ["This panel", "The glass of this panel. Empty = as set on the dashboard.", "glass", "glass_tint"],
       ["Cards inside", "All glass cards in this panel. Empty = as set on the dashboard.", "tile_glass", "tile_tint"],
       ["Buttons, chips and people", "Inside this panel. Empty = as set on the dashboard.", "control_glass", "control_tint"],
-      ["Room bars", "Rooms in this panel with a photo and a bar or a low strip. Empty = as set on the dashboard.", "bar_glass", "bar_tint", i]
+      ["Room bars", "Rooms in this panel with a photo and a bar or a low strip. Empty = as set on the dashboard.", "bar_glass", "bar_tint", a]
     ], n = o ? this._dashCards(t) : kt(t.cards), r = (T) => String(T?.type ?? "").replace("custom:glass-", ""), l = {
       glass: !0,
       tile_glass: o ? n.some((T) => ra(r(T))) : (t.cards ?? []).some((T) => String(T?.type ?? "").startsWith("custom:glass-")),
       control_glass: n.some((T) => na.has(r(T))),
       bar_glass: n.some((T) => r(T) === "room-card" && (!o || qr.has(T.layout ?? "stacked")))
-    }, d = Rt(t.glass), m = {
+    }, d = Rt(t.glass), p = {
       glass: Rt(void 0),
       tile_glass: wt.tile_glass ? Rt(wt.tile_glass) : t.glass ?? d,
       control_glass: wt.control_glass ? Rt(wt.control_glass) : void 0,
       bar_glass: wt.bar_glass ?? "liquid"
-    }, p = o ? 0 : n.filter((T) => $i(T)).length, h = [...new Set(n.map(r).filter((T) => na.has(T)))].map((T) => c(gs[T]));
+    }, m = o ? 0 : n.filter((T) => $i(T)).length, h = [...new Set(n.map(r).filter((T) => na.has(T)))].map((T) => c(gs[T]));
     if (h.length)
       for (const T of s)
         T[2] === "control_glass" && (T[0] = h.length === 1 ? h[0] : "Buttons and controls", T[1] = `${h.join(", ")}.${o ? "" : ` ${c("Empty = as set on the dashboard.")}`}`);
-    const _ = [...new Set(n.map(r).filter(ra))].map(Eo);
-    if (o && _.length)
-      for (const T of s) T[2] === "tile_glass" && (T[1] = `${c("Cards inside the panels and pop-ups:")} ${_.slice(0, 8).join(", ")}${_.length > 8 ? "…" : ""}.`);
+    const g = [...new Set(n.map(r).filter(ra))].map(Eo);
+    if (o && g.length)
+      for (const T of s) T[2] === "tile_glass" && (T[1] = `${c("Cards inside the panels and pop-ups:")} ${g.slice(0, 8).join(", ")}${g.length > 8 ? "…" : ""}.`);
     const y = (T, P = !1) => [
       ...T ? [{ value: "", label: c(o ? "Same as the level above" : "As on the dashboard") }] : [],
       { value: "liquid", label: c(P ? "Liquid glass (CSS)" : "Liquid glass (WebGL)") },
@@ -2604,14 +2604,14 @@ const wo = class wo extends Dt {
       { value: "solid", label: c("Solid (fastest)") },
       { value: "none", label: c("None (no glass)") },
       { value: "home", label: c("Home (Apple Home look)") }
-    ], g = (T, P, E = !1) => y(T, E).filter((C) => !P || !C.value || P.includes(C.value)), w = (T, P, E = !1) => c(y(P, E).find((C) => C.value === (T ?? (P ? "" : "liquid")))?.label ?? T ?? ""), v = t.look ?? "liquid", $ = Gs(v), k = ["glass", "tile_glass", "control_glass"].some((T) => t[T] !== void 0 && t[T] !== $[T]) || gt(t).some(
+    ], b = (T, P, E = !1) => y(T, E).filter((C) => !P || !C.value || P.includes(C.value)), w = (T, P, E = !1) => c(y(P, E).find((C) => C.value === (T ?? (P ? "" : "liquid")))?.label ?? T ?? ""), v = t.look ?? "liquid", $ = Gs(v), k = ["glass", "tile_glass", "control_glass"].some((T) => t[T] !== void 0 && t[T] !== $[T]) || gt(t).some(
       ([, T]) => T.some((P) => P && (P.tile_glass !== void 0 || P.control_glass !== void 0 || P.glass !== void 0 && P.glass !== "none"))
     ), L = k ? "custom" : v, B = this._open.night === 1;
     if (e === "wallpaper")
       return u`<div class="list-hint">${c("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: t.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (T) => this._emit({ ...t, wallpaper: T.wallpaper || void 0 }))}`;
     if (e === "foreign") {
-      const T = o ? Si(t) : p, P = o ? "on this dashboard" : "in this panel";
+      const T = o ? Si(t) : m, P = o ? "on this dashboard" : "in this panel";
       return T ? u`<div class="bubble-notice"><ha-icon .icon=${"mdi:information-outline"}></ha-icon><span>${T} ${c(T === 1 ? `card ${P} is not a glass card` : `cards ${P} are not glass cards`)} ${c("(from HA or HACS) – the glass and the colours set here do not reach them; they keep their own look.")}</span></div>` : u`<div class="list-hint">${c("Every card here is a glass card.")}</div>`;
     }
     if (e === "looks") {
@@ -2652,7 +2652,7 @@ const wo = class wo extends Dt {
       </div>`;
     }
     return u`${s.filter(([, , T]) => o ? l[T] || t[T] !== void 0 : l[T] && (T === "glass" || T === "tile_glass" || t[T] !== void 0)).map(([T, P, E, C, D]) => {
-      const N = !o || E !== "glass" && E !== "bar_glass", M = t[C], q = o ? $?.[E] : void 0, U = !o && t[E] === void 0 ? m[E] : void 0, I = E === "control_glass", X = [U ? `${w(void 0, N, I)} – ${U ? c(y(!1, I).find((ee) => ee.value === U)?.label ?? U) : ""}` : w(t[E] ?? q, N, I), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (ee) => ({ name: ee, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), oe = [{ name: E, selector: { select: { options: g(N, D, I) } } }, { name: C, tint: !0 }, ...!o && E === "glass" ? [lo] : []];
+      const N = !o || E !== "glass" && E !== "bar_glass", M = t[C], q = o ? $?.[E] : void 0, U = !o && t[E] === void 0 ? p[E] : void 0, I = E === "control_glass", X = [U ? `${w(void 0, N, I)} – ${U ? c(y(!1, I).find((ee) => ee.value === U)?.label ?? U) : ""}` : w(t[E] ?? q, N, I), M?.color ? `${c("color")} ${M.strength ?? 30} %` : ""].filter(Boolean).join(" · "), Z = (ee) => ({ name: ee, selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }), oe = [{ name: E, selector: { select: { options: b(N, D, I) } } }, { name: C, tint: !0 }, ...!o && E === "glass" ? [lo] : []];
       return u`<ha-expansion-panel outlined class="group" .header=${c(T)} .secondary=${X}>
         ${ti(c(T), oe, t, (ee) => this._emit(Lt(this._config, oe, ee)))}
         <div class="list-hint">${c(P)}</div>
@@ -2663,7 +2663,7 @@ const wo = class wo extends Dt {
           strength: M?.strength ?? 30
         },
         [
-          { name: "type", selector: { select: { mode: "dropdown", options: g(N, D, E === "control_glass") } } },
+          { name: "type", selector: { select: { mode: "dropdown", options: b(N, D, E === "control_glass") } } },
           { type: "grid", name: "", schema: [{ name: "color", selector: { color_rgb: {} } }, Z("strength")] }
         ],
         (ee) => {
@@ -2682,7 +2682,7 @@ const wo = class wo extends Dt {
   }
   /** A collapsible section of a tab (TabSpec.sections): its fields and blocks, what is set on its second line. */
   _section(e) {
-    const t = this._config ?? {}, i = this._open.night === 1 && e.day ? u`<div class="list-hint">${c("Set by day – the same at night.")}</div>` : this.spec.looks && me() && vr.has(e.key) ? u`<div class="list-hint">${c("The same on all screens – to change it, switch Changes apply to above.")}</div>` : u`${e.form ? this._blocks(typeof e.form == "function" ? e.form(t) : e.form) : S}${(e.blocks ?? []).map((n) => this._block(n))}`, s = `${this.spec.looks ? "dashboard" : "card"}.${e.key}`;
+    const t = this._config ?? {}, a = this._open.night === 1 && e.day ? u`<div class="list-hint">${c("Set by day – the same at night.")}</div>` : this.spec.looks && pe() && vr.has(e.key) ? u`<div class="list-hint">${c("The same on all screens – to change it, switch Changes apply to above.")}</div>` : u`${e.form ? this._blocks(typeof e.form == "function" ? e.form(t) : e.form) : S}${(e.blocks ?? []).map((n) => this._block(n))}`, s = `${this.spec.looks ? "dashboard" : "card"}.${e.key}`;
     return u`<ha-expansion-panel
       outlined
       class="group section"
@@ -2691,7 +2691,7 @@ const wo = class wo extends Dt {
       .expanded=${ii(s, !!e.open)}
       @expanded-changed=${(n) => n.target === n.currentTarget && ia(s, !!n.detail?.expanded)}
     >
-      <div class="grp">${i}</div>
+      <div class="grp">${a}</div>
     </ha-expansion-panel>`;
   }
   _block(e) {
@@ -2721,8 +2721,8 @@ const wo = class wo extends Dt {
   }
   /** Appearance's day / night switch: at night the fields show and change the night look (`dark:`). */
   _dayNight() {
-    const e = this._open.night === 1, t = (i) => {
-      this._open = { ...this._open, night: i ? 1 : 0 }, window.dispatchEvent(new CustomEvent("glass-preview-dark", { detail: i }));
+    const e = this._open.night === 1, t = (a) => {
+      this._open = { ...this._open, night: a ? 1 : 0 }, window.dispatchEvent(new CustomEvent("glass-preview-dark", { detail: a }));
     }, o = Object.keys(this._edited?.dark ?? {}).length;
     return u`<div class="look-row daynight">
         <button class="look ${e ? "" : "on"}" @click=${() => t(!1)}><ha-icon .icon=${"mdi:weather-sunny"}></ha-icon> ${c("By day")}</button>
@@ -2732,7 +2732,7 @@ const wo = class wo extends Dt {
         ${c(e ? "At night: what you change here is used only at night; the rest stays as by day." : "By day – switch to At night to set a different night look.")}
         ${o ? u`${c("Different at night:")} ${o}.
               <button class="link" @click=${() => {
-      const { dark: i, ...s } = this._edited ?? {};
+      const { dark: a, ...s } = this._edited ?? {};
       this._open = { ...this._open, night: 0 }, this._emit(s), t(e);
     }}>${c("Remove the night look")}</button>` : S}
       </div>`;
@@ -2740,9 +2740,9 @@ const wo = class wo extends Dt {
   /** A card's Appearance: one group per part (the card, its bar, its icon…), each with its material and colours. */
   /** The whole card's look: copy it, paste a card's look (what both have) or one part's on every part. */
   _lookCard(e) {
-    const t = this._config, o = yi(), i = Eo(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(co(t, e, o)), n = !!o && JSON.stringify(co(t, e, o)) !== JSON.stringify(t);
+    const t = this._config, o = yi(), a = Eo(String(t.type ?? "").replace("custom:glass-", "")), s = () => o && this._emit(co(t, e, o)), n = !!o && JSON.stringify(co(t, e, o)) !== JSON.stringify(t);
     return u`<div class="lookcard">
-      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => fi({ kind: "card", title: i, items: wi(e, t) })}>
+      <button class="look" title=${c("Materials, colours, fonts and icons of every part – no entities")} @click=${() => fi({ kind: "card", title: a, items: wi(e, t) })}>
         <ha-icon .icon=${"mdi:content-copy"}></ha-icon>${c("Copy card look")}
       </button>
       <button class="look" ?disabled=${!n} title=${o ? `${c("Copied")}: ${o.title}` : c("Copy a look first – of a card or of one of its parts")} @click=${s}>
@@ -2752,17 +2752,17 @@ const wo = class wo extends Dt {
     </div>`;
   }
   _lookGroups(e, t = this._config, o) {
-    return ls(e).map(([i, s]) => {
+    return ls(e).map(([a, s]) => {
       const n = s.some((r) => ds(r, t));
-      return u`<ha-expansion-panel outlined class="group" .header=${c(i)} .secondary=${c(n ? "Set" : "Automatic – from the panel / dashboard")}>
-        ${ti(c(i), s, t, (r) => this._emit(Lt(this._config, s, r)))}
+      return u`<ha-expansion-panel outlined class="group" .header=${c(a)} .secondary=${c(n ? "Set" : "Automatic – from the panel / dashboard")}>
+        ${ti(c(a), s, t, (r) => this._emit(Lt(this._config, s, r)))}
         <div class="grp">${o ? o(s) : this._blocks(s)}</div>
       </ha-expansion-panel>`;
     });
   }
   /** Pop-up source: the same two drop-downs for every device, mobile optionally different. */
   _popups() {
-    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((l) => l.component_name === "lovelace").map((l) => ({ value: l.url_path, label: `${l.title ?? l.url_path} (${l.url_path})` })).sort((l, d) => l.label.localeCompare(d.label)), i = (l) => l ? (!this._views[l] && this.hass && fr(this.hass, l).then((d) => (this._views = { ...this._views, [l]: d }, this.requestUpdate())), this._views[l] ?? []) : [], s = (l, d, m) => u`<div class="src-row">
+    const e = this._config, t = this.hass, o = Object.values(t?.panels ?? {}).filter((l) => l.component_name === "lovelace").map((l) => ({ value: l.url_path, label: `${l.title ?? l.url_path} (${l.url_path})` })).sort((l, d) => l.label.localeCompare(d.label)), a = (l) => l ? (!this._views[l] && this.hass && fr(this.hass, l).then((d) => (this._views = { ...this._views, [l]: d }, this.requestUpdate())), this._views[l] ?? []) : [], s = (l, d, p) => u`<div class="src-row">
         <div class="src-title">${c(l)}</div>
         ${this._form(
       { dashboard: d?.dashboard ?? "", view: d?.view !== void 0 ? String(d.view) : "" },
@@ -2774,21 +2774,21 @@ const wo = class wo extends Dt {
             { name: "dashboard", selector: { select: { mode: "dropdown", options: [{ value: "", label: "— no pop-ups —" }, ...o] } } },
             {
               name: "view",
-              selector: { select: { mode: "dropdown", options: [{ value: "", label: "All views" }, ...i(d?.dashboard)] } }
+              selector: { select: { mode: "dropdown", options: [{ value: "", label: "All views" }, ...a(d?.dashboard)] } }
             }
           ]
         }
       ],
-      (p) => {
-        if (!p.dashboard) return m(void 0);
-        m({ ...d ?? {}, dashboard: p.dashboard, view: p.dashboard !== d?.dashboard || !p.view ? void 0 : p.view });
+      (m) => {
+        if (!m.dashboard) return p(void 0);
+        p({ ...d ?? {}, dashboard: m.dashboard, view: m.dashboard !== d?.dashboard || !m.view ? void 0 : m.view });
       }
     )}
       </div>`, n = e.responsive?.mobile?.overlay_source, r = (l) => {
       const d = { ...e.responsive?.mobile ?? {} };
       l ? d.overlay_source = l : delete d.overlay_source;
-      const m = { ...e.responsive ?? {}, mobile: d };
-      Object.keys(d).length || delete m.mobile, this._emit({ ...e, responsive: Object.keys(m).length ? m : void 0 });
+      const p = { ...e.responsive ?? {}, mobile: d };
+      Object.keys(d).length || delete p.mobile, this._emit({ ...e, responsive: Object.keys(p).length ? p : void 0 });
     };
     return u`${Uo({ cards: e.overlay ?? [] }) ? ni() : S}
       <div class="list-hint">
@@ -2806,47 +2806,47 @@ const wo = class wo extends Dt {
   }
   /** The bottom bar: a dock card in the overlay (and in the mobile overlay when it has its own). */
   _dock() {
-    const e = this._config, t = e.responsive?.mobile?.overlay, o = (i) => {
-      if (!i && !confirm(c("Remove the bottom bar with its icons?"))) return this.requestUpdate();
+    const e = this._config, t = e.responsive?.mobile?.overlay, o = (a) => {
+      if (!a && !confirm(c("Remove the bottom bar with its icons?"))) return this.requestUpdate();
       const s = (r) => {
-        const l = i ? r?.some(ho) ? r : [...r ?? [], ai("custom:glass-dock", this.hass)] : r?.filter((d) => !ho(d));
+        const l = a ? r?.some(ho) ? r : [...r ?? [], ai("custom:glass-dock", this.hass)] : r?.filter((d) => !ho(d));
         return l?.length ? l : void 0;
       }, n = { ...e, overlay: s(e.overlay) };
       Array.isArray(t) && (n.responsive = { ...e.responsive, mobile: { ...e.responsive.mobile, overlay: s(t) ?? [] } }), this._emit(n);
     };
     return u`<label class="src-toggle">
-        <ha-switch .checked=${bs(e)} @change=${(i) => o(i.target.checked)}></ha-switch>
+        <ha-switch .checked=${bs(e)} @change=${(a) => o(a.target.checked)}></ha-switch>
         ${c("Bottom bar (dock)")}
       </label>
       <div class="list-hint">${c("Icons at the bottom of the screen that open pop-ups. Set its icons in the tree under Bottom bar.")}</div>`;
   }
   /** The theme for pop-ups made of other cards (card_mod, button-card…); its night one with the day / night switch. */
   _popupTheme() {
-    const e = this._config, t = Object.keys(this.hass?.themes?.themes ?? {}).sort(), o = [{ value: "", label: "— HA theme —" }, ...t.map((i) => ({ value: i, label: i }))];
+    const e = this._config, t = Object.keys(this.hass?.themes?.themes ?? {}).sort(), o = [{ value: "", label: "— HA theme —" }, ...t.map((a) => ({ value: a, label: a }))];
     return u`<div class="list-hint">
         ${c("For pop-ups built with other cards (card_mod, button-card…) that read the variables of the theme they were made for – independent of the theme picked in HA.")}
       </div>
       ${this._form(
       { overlay_theme: e.overlay_theme ?? "" },
       [{ name: "overlay_theme", selector: { select: { mode: "dropdown", options: o } } }],
-      (i) => this._emit({ ...e, overlay_theme: i.overlay_theme || void 0 })
+      (a) => this._emit({ ...e, overlay_theme: a.overlay_theme || void 0 })
     )}`;
   }
   /** Preset thumbnails, custom grid fields and a card list per area. */
   _layout() {
-    const e = this._config, t = !!e.grid?.areas, o = (d) => it(pe[d].areas.map((m) => `"${m}"`)), i = t ? it(e.grid.areas) : o(e.preset ?? "classic"), s = {
+    const e = this._config, t = !!e.grid?.areas, o = (d) => it(me[d].areas.map((p) => `"${p}"`)), a = t ? it(e.grid.areas) : o(e.preset ?? "classic"), s = {
       header: "mdi:calendar-today",
       top: "mdi:dots-horizontal",
       left: "mdi:clock-outline",
       right: "mdi:view-sequential-outline",
       main: "mdi:view-grid-outline"
-    }, n = (d, m, p, h, _) => u`<button
-      class="preset ${m ? "on" : ""}"
+    }, n = (d, p, m, h, g) => u`<button
+      class="preset ${p ? "on" : ""}"
       @click=${h}
     >
       <span
         class="mini"
-        style="grid-template-columns:${_?.cols ?? `repeat(${Math.max(...d.map((y) => y.length))}, 1fr)`};grid-template-rows:${_?.rows ?? "auto"};grid-template-areas:${d.map((y) => `"${y.join(" ")}"`).join(" ")}"
+        style="grid-template-columns:${g?.cols ?? `repeat(${Math.max(...d.map((y) => y.length))}, 1fr)`};grid-template-rows:${g?.rows ?? "auto"};grid-template-areas:${d.map((y) => `"${y.join(" ")}"`).join(" ")}"
       >
         ${xe(d).map(
       (y) => u`<i style="grid-area:${y}" class=${y === "main" ? "main" : ""} title=${c(Le[y]?.[0] ?? y)}
@@ -2854,48 +2854,48 @@ const wo = class wo extends Dt {
           ></i>`
     )}
       </span>
-      <span>${c(p)}</span>
-    </button>`, r = (d) => this._emit({ ...e, grid: d && Object.keys(d).length ? d : void 0 }), l = xe(i);
+      <span>${c(m)}</span>
+    </button>`, r = (d) => this._emit({ ...e, grid: d && Object.keys(d).length ? d : void 0 }), l = xe(a);
     for (const d of [...Se, ...Object.keys(e.areas ?? {})])
       (Se.includes(d) ? e[d]?.length : e.areas?.[d]?.length) && !l.includes(d) && l.push(d);
     return u`
-      ${me() ? u`<div class="list-hint">${c("The same on all screens – to change it, switch Changes apply to above.")}</div>` : u`<div class="list-hint">
+      ${pe() ? u`<div class="list-hint">${c("The same on all screens – to change it, switch Changes apply to above.")}</div>` : u`<div class="list-hint">
         ${c("The screen is made of areas, each with its own cards. The colored one is the main area (rooms); the icons show what usually goes in an area: date, status bar, clock and weather.")}
       </div>
       <div class="presets">
-        ${Object.keys(pe).map(
+        ${Object.keys(me).map(
       (d) => n(
         o(d),
         !t && (e.preset ?? "classic") === d,
-        pe[d].label,
+        me[d].label,
         () => this._emit(kr({ ...e, preset: d === "classic" ? void 0 : d, grid: void 0 }, o(d))),
-        pe[d].thumb
+        me[d].thumb
       )
     )}
-        ${n(t ? i : [["a", "b"], ["c", "c"]], t, "Custom", () => {
+        ${n(t ? a : [["a", "b"], ["c", "c"]], t, "Custom", () => {
       if (t) return;
-      const d = pe[e.preset ?? "classic"] ?? pe.classic;
-      r({ areas: i.map((m) => `"${m.join(" ")}"`).join(`
+      const d = me[e.preset ?? "classic"] ?? me.classic;
+      r({ areas: a.map((p) => `"${p.join(" ")}"`).join(`
 `), columns: d.columns(e.left_width ?? "minmax(320px, 0.36fr)"), rows: d.rows });
     })}
       </div>
-      ${t ? this._gridWizard(i, r) : S}`}
+      ${t ? this._gridWizard(a, r) : S}`}
       ${l.map((d) => {
-      const m = Se.includes(d) ? d : `areas.${d}`, p = this._areaCards(m), h = p.cards.length === 1 && p.cards[0]?.type === "custom:glass-panel" ? p.cards[0] : void 0, _ = h ? h.cards ?? [] : p.cards, y = _.length;
+      const p = Se.includes(d) ? d : `areas.${d}`, m = this._areaCards(p), h = m.cards.length === 1 && m.cards[0]?.type === "custom:glass-panel" ? m.cards[0] : void 0, g = h ? h.cards ?? [] : m.cards, y = g.length;
       return u`<ha-expansion-panel
           outlined
           class="group"
           .header=${c(Le[d]?.[0] ?? d)}
           .secondary=${`${y} ${c(y === 1 ? "card" : "cards")}${h ? ` · ${c("in a panel")}` : ""}`}
         >
-          ${h ? u`${this._cardList({ name: `${m}#panel`, title: d, hint: Le[d]?.[1] || void 0 }, !0, {
-        cards: _,
-        set: (g) => p.set([{ ...h, cards: g }])
+          ${h ? u`${this._cardList({ name: `${p}#panel`, title: d, hint: Le[d]?.[1] || void 0 }, !0, {
+        cards: g,
+        set: (b) => m.set([{ ...h, cards: b }])
       })}
                 <ha-expansion-panel outlined class="sub" .header=${c("Panel settings")} .secondary=${c("Layout, glass and colors of the frame around these cards")}>
-                  ${Tt(h, (g) => p.set([g]))}
-                  ${this._panelEditor(m, me() ? Ue(h) : h, (g) => p.set([{ ...me() ? dt(h, g) : g, cards: h.cards }]))}
-                </ha-expansion-panel>` : this._cardList({ name: m, title: d, hint: Le[d]?.[1] || void 0 }, !0)}
+                  ${Tt(h, (b) => m.set([b]))}
+                  ${this._panelEditor(p, pe() ? Ue(h) : h, (b) => m.set([{ ...pe() ? dt(h, b) : b, cards: h.cards }]))}
+                </ha-expansion-panel>` : this._cardList({ name: p, title: d, hint: Le[d]?.[1] || void 0 }, !0)}
         </ha-expansion-panel>`;
     })}
     `;
@@ -2905,20 +2905,20 @@ const wo = class wo extends Dt {
    * row heights – instead of typing `grid-template-areas`. Writes `grid: { areas, columns, rows }`.
    */
   _gridWizard(e, t) {
-    const o = this._config, i = o.grid ?? {}, s = Math.max(1, ...e.map((C) => C.length)), n = e.map((C) => [...C, ...Array(s - C.length).fill(".")]), r = (C) => (C ?? "").match(/(?:[^\s(]+\([^)]*\)|[^\s]+)/g) ?? [], l = o.left_width ?? "minmax(320px, 0.36fr)", d = r(i.columns), m = r(i.rows), p = [...Array(s).keys()].map((C) => d[C] ?? "minmax(0, 1fr)"), h = n.map((C, D) => m[D] ?? (D === n.length - 1 ? "minmax(0, 1fr)" : "auto")), _ = (C, D = p, N = h) => t({
-      ...i,
+    const o = this._config, a = o.grid ?? {}, s = Math.max(1, ...e.map((C) => C.length)), n = e.map((C) => [...C, ...Array(s - C.length).fill(".")]), r = (C) => (C ?? "").match(/(?:[^\s(]+\([^)]*\)|[^\s]+)/g) ?? [], l = o.left_width ?? "minmax(320px, 0.36fr)", d = r(a.columns), p = r(a.rows), m = [...Array(s).keys()].map((C) => d[C] ?? "minmax(0, 1fr)"), h = n.map((C, D) => p[D] ?? (D === n.length - 1 ? "minmax(0, 1fr)" : "auto")), g = (C, D = m, N = h) => t({
+      ...a,
       areas: C.map((M) => `"${M.join(" ")}"`).join(`
 `),
       columns: D.slice(0, Math.max(1, ...C.map((M) => M.length))).join(" "),
       rows: N.slice(0, C.length).join(" ")
     }), y = (C, D) => {
       let N = n.map((M) => [...M]);
-      C > 0 && (N = N.map((M) => [...M, M[M.length - 1] ?? "."])), C < 0 && s > 1 && (N = N.map((M) => M.slice(0, -1))), D > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), D < 0 && N.length > 1 && (N = N.slice(0, -1)), _(N, C > 0 ? [...p, "minmax(0, 1fr)"] : p, D > 0 ? [...h, "auto"] : h);
-    }, g = (C, D) => {
-      n[C][D] !== this._paint && _(n.map((N, M) => N.map((q, U) => M === C && U === D ? this._paint : q)));
+      C > 0 && (N = N.map((M) => [...M, M[M.length - 1] ?? "."])), C < 0 && s > 1 && (N = N.map((M) => M.slice(0, -1))), D > 0 && (N = [...N, N[N.length - 1].map(() => ".")]), D < 0 && N.length > 1 && (N = N.slice(0, -1)), g(N, C > 0 ? [...m, "minmax(0, 1fr)"] : m, D > 0 ? [...h, "auto"] : h);
+    }, b = (C, D) => {
+      n[C][D] !== this._paint && g(n.map((N, M) => N.map((q, U) => M === C && U === D ? this._paint : q)));
     }, w = xe(n).filter((C) => {
       if (C === ".") return !1;
-      const D = n.flatMap((I, F) => I.map((X, Z) => X === C ? [F, Z] : null).filter(Boolean)), N = Math.min(...D.map((I) => I[0])), M = Math.max(...D.map((I) => I[0])), q = Math.min(...D.map((I) => I[1])), U = Math.max(...D.map((I) => I[1]));
+      const D = n.flatMap((I, j) => I.map((X, Z) => X === C ? [j, Z] : null).filter(Boolean)), N = Math.min(...D.map((I) => I[0])), M = Math.max(...D.map((I) => I[0])), q = Math.min(...D.map((I) => I[1])), U = Math.max(...D.map((I) => I[1]));
       return D.length !== (M - N + 1) * (U - q + 1);
     }), v = [.../* @__PURE__ */ new Set([...Se, "right", ...xe(n).filter((C) => C !== ".")])], $ = { header: 280, top: 30, left: 200, main: 210, right: 160 }, k = (C) => $[C] ?? [...C].reduce((D, N) => (D * 31 + N.charCodeAt(0)) % 360, 7), L = (C) => C === "." ? "" : `--hue:${k(C)}`, B = (C) => c(C === "." ? "Empty" : Le[C]?.[0] ?? C), T = (C) => C === l ? "side" : C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", P = (C) => C === "minmax(0, 1fr)" || C === "1fr" ? "fill" : C === "auto" ? "auto" : /^\d+px$/.test(C) ? "px" : "other", E = (C, D, N) => {
       const M = C === "w" ? T(D) : P(D);
@@ -2948,13 +2948,13 @@ const wo = class wo extends Dt {
         <select
           class="gstart"
           @change=${(C) => {
-      const D = pe[C.target.value];
+      const D = me[C.target.value];
       C.target.value = "", D && t({ areas: D.areas.map((N) => `"${N}"`).join(`
 `), columns: D.columns(l), rows: D.rows });
     }}
         >
           <option value="">${c("— a template —")}</option>
-          ${Object.keys(pe).map((C) => u`<option value=${C}>${c(pe[C].label)}</option>`)}
+          ${Object.keys(me).map((C) => u`<option value=${C}>${c(me[C].label)}</option>`)}
         </select>
       </div>
       <div class="wstep"><b>2</b><span>${c("Pick an area, then click or drag over the cells it should cover.")}</span></div>
@@ -2983,9 +2983,9 @@ const wo = class wo extends Dt {
               class="gcell ${N === "." ? "empty" : ""}"
               style=${L(N)}
               @pointerdown=${(q) => {
-          q.preventDefault(), this._painting = !0, g(D, M);
+          q.preventDefault(), this._painting = !0, b(D, M);
         }}
-              @pointerenter=${() => this._painting && g(D, M)}
+              @pointerenter=${() => this._painting && b(D, M)}
             >
               ${(D === 0 || n[D - 1][M] !== N) && (M === 0 || C[M - 1] !== N) ? u`<span>${B(N)}</span>` : S}
             </div>`
@@ -2995,34 +2995,34 @@ const wo = class wo extends Dt {
       ${w.length ? u`<div class="gwarn">⚠ ${c("Each area has to be one rectangle:")} ${w.map(B).join(", ")}</div>` : S}
       <div class="wstep"><b>3</b><span>${c("Column widths")}</span></div>
       <div class="gsizes" style="grid-template-columns:repeat(${s}, minmax(0, 1fr))">
-        ${p.map((C, D) => E("w", C, (N) => _(n, p.map((M, q) => q === D ? N : M))))}
+        ${m.map((C, D) => E("w", C, (N) => g(n, m.map((M, q) => q === D ? N : M))))}
       </div>
       <div class="wstep"><b>4</b><span>${c("Row heights")}</span></div>
       <div class="gsizes rows">
         ${h.map(
-      (C, D) => u`<span class="grow-row">${c("Row")} ${D + 1}</span>${E("h", C, (N) => _(n, p, h.map((M, q) => q === D ? N : M)))}`
+      (C, D) => u`<span class="grow-row">${c("Row")} ${D + 1}</span>${E("h", C, (N) => g(n, m, h.map((M, q) => q === D ? N : M)))}`
     )}
       </div>
       <ha-expansion-panel outlined class="sub" .header=${c("Advanced (CSS grid)")}>
         ${this._form(
-      { ...i },
-      [{ name: "areas", selector: { text: { multiline: !0 } } }, b({ name: "columns", selector: { text: {} } }, { name: "rows", selector: { text: {} } })],
-      (C) => t({ ...i, ...C })
+      { ...a },
+      [{ name: "areas", selector: { text: { multiline: !0 } } }, _({ name: "columns", selector: { text: {} } }, { name: "rows", selector: { text: {} } })],
+      (C) => t({ ...a, ...C })
     )}
       </ha-expansion-panel>
     </div>`;
   }
   _panelEditor(e, t, o) {
-    let i = this._panelEditors.get(e);
-    if (!i) {
-      if (i = customElements.get("glass-panel")?.getConfigElement?.(), !i) return S;
-      i.noCards = !0, this._panelEditors.set(e, i);
+    let a = this._panelEditors.get(e);
+    if (!a) {
+      if (a = customElements.get("glass-panel")?.getConfigElement?.(), !a) return S;
+      a.noCards = !0, this._panelEditors.set(e, a);
     }
-    return i.hass = this.hass, i.lovelace = this.lovelace, i.setConfig(t), i._onChange = o, i._wired || (i._wired = !0, i.addEventListener("config-changed", (s) => {
+    return a.hass = this.hass, a.lovelace = this.lovelace, a.setConfig(t), a._onChange = o, a._wired || (a._wired = !0, a.addEventListener("config-changed", (s) => {
       s.stopPropagation();
       const n = s.detail?.config;
-      n && i._onChange(n);
-    })), i;
+      n && a._onChange(n);
+    })), a;
   }
   /** The first drawing waits a moment for the language's texts (i18n langReady). */
   scheduleUpdate() {
@@ -3085,58 +3085,58 @@ const wo = class wo extends Dt {
   _shownParts() {
     const e = this._config;
     if (!this.spec.parts?.length || !e?.type || !this.hass) return [];
-    const { fonts: t, icons: o, ...i } = e, s = JSON.stringify([i, this._lookKeys]);
-    return this._probe?.key !== s && (this._probe = { key: s, parts: this._probe?.parts, drawn: this._probe?.drawn }, clearTimeout(this._probeTimer), this._probeTimer = window.setTimeout(() => this._runProbe(s, i), 250)), this._probe.parts ?? [];
+    const { fonts: t, icons: o, ...a } = e, s = JSON.stringify([a, this._lookKeys]);
+    return this._probe?.key !== s && (this._probe = { key: s, parts: this._probe?.parts, drawn: this._probe?.drawn }, clearTimeout(this._probeTimer), this._probeTimer = window.setTimeout(() => this._runProbe(s, a), 250)), this._probe.parts ?? [];
   }
   async _runProbe(e, t) {
-    const o = /* @__PURE__ */ new Map(), i = { ...t };
-    this._lookKeys.forEach((g, w) => {
-      if (!g.endsWith("_active_color"))
-        if (g.endsWith("_glass")) {
-          (!i[g] || i[g] === "none") && (i[g] = "frosted");
-          const v = g.replace(/_glass$/, "_color");
-          this._lookKeys.includes(v) || (i[v] = Wt(w), o.set(g, Wt(w)));
+    const o = /* @__PURE__ */ new Map(), a = { ...t };
+    this._lookKeys.forEach((b, w) => {
+      if (!b.endsWith("_active_color"))
+        if (b.endsWith("_glass")) {
+          (!a[b] || a[b] === "none") && (a[b] = "frosted");
+          const v = b.replace(/_glass$/, "_color");
+          this._lookKeys.includes(v) || (a[v] = Wt(w), o.set(b, Wt(w)));
         } else
-          i[g] = Wt(w), o.set(g, Wt(w));
+          a[b] = Wt(w), o.set(b, Wt(w));
     });
-    const s = document.createElement(String(i.type).replace("custom:", ""));
+    const s = document.createElement(String(a.type).replace("custom:", ""));
     try {
-      s.setConfig(i);
+      s.setConfig(a);
     } catch {
       return;
     }
     s.hass = this.hass;
     const n = document.createElement("div");
-    n.style.cssText = "position:fixed;left:-10000px;top:0;width:520px;visibility:hidden;pointer-events:none", n.appendChild(s), document.body.appendChild(n), await s.updateComplete, await new Promise((g) => setTimeout(g, 1200));
-    const r = s.shadowRoot, l = (g) => {
+    n.style.cssText = "position:fixed;left:-10000px;top:0;width:520px;visibility:hidden;pointer-events:none", n.appendChild(s), document.body.appendChild(n), await s.updateComplete, await new Promise((b) => setTimeout(b, 1200));
+    const r = s.shadowRoot, l = (b) => {
       try {
-        return !!g && !!r?.querySelector(g);
+        return !!b && !!r?.querySelector(b);
       } catch {
         return !1;
       }
-    }, d = (this.spec.parts ?? []).filter((g) => g.always || l(g.sel) || l(g.on)), m = [], p = (g) => {
-      for (const w of g.querySelectorAll("*")) {
+    }, d = (this.spec.parts ?? []).filter((b) => b.always || l(b.sel) || l(b.on)), p = [], m = (b) => {
+      for (const w of b.querySelectorAll("*")) {
         const v = w.getAttribute("style");
-        v && m.push(v.toLowerCase());
+        v && p.push(v.toLowerCase());
         const $ = getComputedStyle(w);
-        m.push($.color, $.backgroundColor, $.backgroundImage, $.fill, $.stroke, $.borderTopColor, $.boxShadow, $.getPropertyValue("--mat-tint")), w.shadowRoot && p(w.shadowRoot), (w.localName === "svg" || w instanceof SVGElement) && m.push(String(w.getAttribute("fill")), String(w.getAttribute("stroke")));
+        p.push($.color, $.backgroundColor, $.backgroundImage, $.fill, $.stroke, $.borderTopColor, $.boxShadow, $.getPropertyValue("--mat-tint")), w.shadowRoot && m(w.shadowRoot), (w.localName === "svg" || w instanceof SVGElement) && p.push(String(w.getAttribute("fill")), String(w.getAttribute("stroke")));
       }
     };
-    r && p(r);
-    const h = m.join("|"), _ = /* @__PURE__ */ new Set();
-    for (const [g, w] of o) (h.includes(w) || h.includes(Cr(w))) && _.add(g);
+    r && m(r);
+    const h = p.join("|"), g = /* @__PURE__ */ new Set();
+    for (const [b, w] of o) (h.includes(w) || h.includes(Cr(w))) && g.add(b);
     const y = js.get(s._config ?? {});
-    for (const g of this._lookKeys) g.endsWith("_active_color") && y?.has(g.replace(/_active_color$/, "")) && _.add(g);
-    for (const g of this._lookKeys) g.endsWith("_glass") && _.has(g.replace(/_glass$/, "_color")) && _.add(g);
-    n.remove(), this._probe?.key === e && (this._probe = { key: e, parts: d, drawn: o.size ? _ : void 0 }, this.requestUpdate());
+    for (const b of this._lookKeys) b.endsWith("_active_color") && y?.has(b.replace(/_active_color$/, "")) && g.add(b);
+    for (const b of this._lookKeys) b.endsWith("_glass") && g.has(b.replace(/_glass$/, "_color")) && g.add(b);
+    n.remove(), this._probe?.key === e && (this._probe = { key: e, parts: d, drawn: o.size ? g : void 0 }, this.requestUpdate());
   }
   _specForm(e) {
     return e.length ? this._form({ ...this._defaults, ...this._config }, e, (t) => {
-      for (const [i, s] of Object.entries(t))
-        s && typeof s == "object" && !Array.isArray(s) && !Object.keys(s).length && this._config?.[i] === void 0 && delete t[i];
+      for (const [a, s] of Object.entries(t))
+        s && typeof s == "object" && !Array.isArray(s) && !Object.keys(s).length && this._config?.[a] === void 0 && delete t[a];
       const o = { ...this._defaults, ...this._config };
-      if (![.../* @__PURE__ */ new Set([...Object.keys(t), ...Object.keys(o)])].every((i) => JSON.stringify(t[i]) === JSON.stringify(o[i]))) {
-        for (const i of Object.keys(this._config ?? {})) i in t || (t[i] = void 0);
+      if (![.../* @__PURE__ */ new Set([...Object.keys(t), ...Object.keys(o)])].every((a) => JSON.stringify(t[a]) === JSON.stringify(o[a]))) {
+        for (const a of Object.keys(this._config ?? {})) a in t || (t[a] = void 0);
         this._emit(
           ca(
             this.spec.adjust ? this.spec.adjust({ ...this._config, ...t }, this._config, this.hass) : { ...this._config, ...t },
@@ -3163,7 +3163,7 @@ const wo = class wo extends Dt {
   _blocks(e) {
     const t = [];
     let o = [];
-    const i = () => {
+    const a = () => {
       o.length && t.push(this._specForm(o)), o = [];
     }, s = this._inStudio();
     for (const n of e) {
@@ -3171,7 +3171,7 @@ const wo = class wo extends Dt {
         o.push(n);
         continue;
       }
-      if (i(), !(s && n.sidebar))
+      if (a(), !(s && n.sidebar))
         if (n.custom === "section") {
           const r = `sec:${n.key}`, l = `${String(this._config?.type ?? "").replace("custom:glass-", "")}.${n.key}`, d = this._open[r] !== void 0 ? !!this._open[r] : ii(l, !!n.open);
           t.push(u`<ha-expansion-panel
@@ -3180,8 +3180,8 @@ const wo = class wo extends Dt {
           .header=${c(n.title)}
           .secondary=${n.secondary ? c(n.secondary) : ""}
           .expanded=${d}
-          @expanded-changed=${(m) => {
-            m.stopPropagation(), !!m.detail.expanded !== d && (this._open = { ...this._open, [r]: m.detail.expanded ? 1 : 0 }, ia(l, !!m.detail.expanded));
+          @expanded-changed=${(p) => {
+            p.stopPropagation(), !!p.detail.expanded !== d && (this._open = { ...this._open, [r]: p.detail.expanded ? 1 : 0 }, ia(l, !!p.detail.expanded));
           }}
           ><div class="sec">${this._blocks(n.schema)}</div></ha-expansion-panel
         >`);
@@ -3197,7 +3197,7 @@ const wo = class wo extends Dt {
           </button>`
         ) : n.custom === "size" && t.push(this._sizeForm());
     }
-    return i(), t;
+    return a(), t;
   }
   /**
    * The Sidebar section of a glass card that can open one (GlassElement.sidebarCapable): a tap, a double tap
@@ -3210,9 +3210,9 @@ const wo = class wo extends Dt {
     if (this.inSidebar || !t.startsWith("glass-") || t === "glass-tile" || t === "glass-appliance") return;
     const o = customElements.get(t);
     if (!o?.sidebarCapable) return;
-    const i = o.sidebarTrigger ? o.sidebarTrigger(e) : "gesture";
-    if (!i) return;
-    if (i === "own")
+    const a = o.sidebarTrigger ? o.sidebarTrigger(e) : "gesture";
+    if (!a) return;
+    if (a === "own")
       return {
         custom: "section",
         key: "card-sidebar",
@@ -3239,9 +3239,9 @@ const wo = class wo extends Dt {
           name: "sidebar_opens",
           label: "Opens the sidebar",
           helper: "It takes the gesture over from the card's own action",
-          selector: { select: { mode: "dropdown", options: [{ value: "", label: "Never" }, ...n.map((m) => ({ value: m, label: s[m] ?? m }))] } }
+          selector: { select: { mode: "dropdown", options: [{ value: "", label: "Never" }, ...n.map((p) => ({ value: p, label: s[p] ?? p }))] } }
         },
-        ...l.length && r ? [{ name: "sidebar_zone", label: "Where on the card", selector: { select: { mode: "dropdown", options: [{ value: "", label: "Anywhere on the card" }, ...l.map((m) => ({ value: m, label: d[m] ?? m }))] } } }] : [],
+        ...l.length && r ? [{ name: "sidebar_zone", label: "Where on the card", selector: { select: { mode: "dropdown", options: [{ value: "", label: "Anywhere on the card" }, ...l.map((p) => ({ value: p, label: d[p] ?? p }))] } } }] : [],
         ...r ? [{ name: "sidebar_title", label: "Sidebar title", selector: { text: {} } }, { custom: "sidebar", card: zi(e.sidebar) }] : []
       ]
     };
@@ -3250,16 +3250,16 @@ const wo = class wo extends Dt {
   _cardPopupSection() {
     const e = this._config ?? {}, t = String(e.type ?? "").replace(/^custom:/, "");
     if (!t.startsWith("glass-") || !customElements.get(t)?.popupCapable) return;
-    const i = e.popup_link;
+    const a = e.popup_link;
     return {
       custom: "section",
       key: "card-popup",
       title: "Goes to a pop-up",
-      secondary: i || "Optional",
+      secondary: a || "Optional",
       schema: [
         { custom: "hint", text: "A tap on the card opens a pop-up – a camera in a room the security one. Its own buttons keep working." },
         { ...uo("popup_link"), label: "Pop-up", helper: "Pick one, or type its link (#security) or a path (/lovelace/cameras)" },
-        ...i ? [
+        ...a ? [
           {
             name: "popup_opens",
             label: "Opens on",
@@ -3278,10 +3278,10 @@ const wo = class wo extends Dt {
       </button>`;
     const t = e.light, o = e.card;
     if (!o && !t) return u`<div class="sb-prev empty">${c("Nothing in it yet – add something below.")}</div>`;
-    const i = !!this._open["sb-prev"], s = u`<button class="sb-prev-toggle" @click=${() => this._open = { ...this._open, "sb-prev": i ? 0 : 1 }}>
-      <ha-icon .icon=${i ? "mdi:eye-off-outline" : "mdi:eye-outline"}></ha-icon>${c(i ? "Hide the preview" : "Show how it looks")}
+    const a = !!this._open["sb-prev"], s = u`<button class="sb-prev-toggle" @click=${() => this._open = { ...this._open, "sb-prev": a ? 0 : 1 }}>
+      <ha-icon .icon=${a ? "mdi:eye-off-outline" : "mdi:eye-outline"}></ha-icon>${c(a ? "Hide the preview" : "Show how it looks")}
     </button>`;
-    if (!i) return s;
+    if (!a) return s;
     const n = JSON.stringify(o ?? t);
     if (this._sbPrev?.key !== n) {
       let r;
@@ -3292,10 +3292,10 @@ const wo = class wo extends Dt {
   /** The card's own width / height inside a panel or column (view_layout), as a section. */
   _sizeForm() {
     if (this.inSidebar) return S;
-    const e = this._config ?? {}, t = e.view_layout ?? {}, o = e.card_size ?? {}, i = { width: o.width ?? t.width ?? "", height: o.height ?? (t.height && t.height !== "auto" ? t.height : ""), fill: o.fill ?? Number(t.grow) > 0 }, s = [i.width && `${c("Width")} ${i.width}`, i.height && `${c("Height")} ${i.height}`, i.fill && c("fills the rest")].filter(Boolean).join(" · "), n = (m) => String(m ?? "").trim() || void 0, r = (m) => {
-      const p = { ...o, ...m };
-      for (const h of Object.keys(p)) (p[h] === void 0 || p[h] === !1) && delete p[h];
-      this._emit({ ...e, card_size: Object.keys(p).length ? p : void 0 });
+    const e = this._config ?? {}, t = e.view_layout ?? {}, o = e.card_size ?? {}, a = { width: o.width ?? t.width ?? "", height: o.height ?? (t.height && t.height !== "auto" ? t.height : ""), fill: o.fill ?? Number(t.grow) > 0 }, s = [a.width && `${c("Width")} ${a.width}`, a.height && `${c("Height")} ${a.height}`, a.fill && c("fills the rest")].filter(Boolean).join(" · "), n = (p) => String(p ?? "").trim() || void 0, r = (p) => {
+      const m = { ...o, ...p };
+      for (const h of Object.keys(m)) (m[h] === void 0 || m[h] === !1) && delete m[h];
+      this._emit({ ...e, card_size: Object.keys(m).length ? m : void 0 });
     }, l = "sec:size", d = !!this._open[l];
     return u`<ha-expansion-panel
       outlined
@@ -3303,8 +3303,8 @@ const wo = class wo extends Dt {
       .header=${c("Size")}
       .secondary=${s || c("Automatic")}
       .expanded=${d}
-      @expanded-changed=${(m) => {
-      m.stopPropagation(), !!m.detail.expanded !== d && (this._open = { ...this._open, [l]: m.detail.expanded ? 1 : 0 });
+      @expanded-changed=${(p) => {
+      p.stopPropagation(), !!p.detail.expanded !== d && (this._open = { ...this._open, [l]: p.detail.expanded ? 1 : 0 });
     }}
       ><div class="sec">
         <div class="list-hint">${c("In a panel or a column. Empty = as the layout gives it. In a grid the cells it takes are set in the large editor.")}</div>
@@ -3314,37 +3314,37 @@ const wo = class wo extends Dt {
     }}
         >
           ${this._form(
-      this._sizeDraft ?? { width: String(i.width), height: String(i.height) },
+      this._sizeDraft ?? { width: String(a.width), height: String(a.height) },
       [
-        b(
+        _(
           { name: "width", label: "Width", helper: "e.g. 50% or 240", selector: { text: {} } },
           { name: "height", label: "Height", helper: "e.g. 200 (px)", selector: { text: {} } }
         )
       ],
       // saved as it is typed, as long as it is a valid length – anything else is ignored
       // (the field keeps showing what is typed, so a config handed back can't overwrite it)
-      (m) => {
-        const p = { width: String(m.width ?? ""), height: String(m.height ?? "") }, h = this._sizeDraft ?? { width: String(i.width), height: String(i.height) };
-        this._sizeDraft = p;
-        const _ = {};
-        for (const y of ["width", "height"]) p[y] !== h[y] && $r(p[y]) && (_[y] = n(p[y]));
-        Object.keys(_).length && r(_);
+      (p) => {
+        const m = { width: String(p.width ?? ""), height: String(p.height ?? "") }, h = this._sizeDraft ?? { width: String(a.width), height: String(a.height) };
+        this._sizeDraft = m;
+        const g = {};
+        for (const y of ["width", "height"]) m[y] !== h[y] && $r(m[y]) && (g[y] = n(m[y]));
+        Object.keys(g).length && r(g);
       }
     )}
         </div>
-        ${this._form({ fill: !!i.fill }, [{ name: "fill", label: "Fill the rest of the column / row", selector: { boolean: {} } }], (m) => r({ fill: !!m.fill }))}
+        ${this._form({ fill: !!a.fill }, [{ name: "fill", label: "Fill the rest of the column / row", selector: { boolean: {} } }], (p) => r({ fill: !!p.fill }))}
       </div></ha-expansion-panel
     >`;
   }
   /** Pictures to pick a value from (as the dashboard's screen layouts). */
   /** Where on a panel (a 3 × 3 grid over a picture of it): the spot picked shows the thing's shape there. */
   _spot(e) {
-    const t = String(this._config?.[e.name] ?? e.default ?? "top"), o = ["top", "middle", "bottom"], i = ["left", "", "right"];
+    const t = String(this._config?.[e.name] ?? e.default ?? "top"), o = ["top", "middle", "bottom"], a = ["left", "", "right"];
     return u`<div class="spot-pick">
       <div class="list-title">${c(e.label ?? "Position")}</div>
       <div class="spot-panel" role="radiogroup">
         ${o.map(
-      (s) => i.map((n) => {
+      (s) => a.map((n) => {
         const r = n ? `${s}-${n}` : s, l = r === t;
         return u`<button
               role="radio"
@@ -3362,18 +3362,18 @@ const wo = class wo extends Dt {
     </div>`;
   }
   _tiles(e) {
-    const t = this._config?.[e.name] ?? e.default, o = { p: "mdi:image-outline", b: "mdi:gesture-tap-button", s: "mdi:dots-horizontal", n: "mdi:format-text" }, i = /* @__PURE__ */ new Map();
-    for (const s of e.options) i.set(s.group ?? "", [...i.get(s.group ?? "") ?? [], s]);
-    return [...i].map(
+    const t = this._config?.[e.name] ?? e.default, o = { p: "mdi:image-outline", b: "mdi:gesture-tap-button", s: "mdi:dots-horizontal", n: "mdi:format-text" }, a = /* @__PURE__ */ new Map();
+    for (const s of e.options) a.set(s.group ?? "", [...a.get(s.group ?? "") ?? [], s]);
+    return [...a].map(
       ([s, n]) => u`${s ? u`<div class="tiles-group">${c(s)}</div>` : S}<div class="presets">
       ${n.map(({ value: r, label: l, rows: d }) => {
-        const m = Math.max(...d.map((p) => p.length));
+        const p = Math.max(...d.map((m) => m.length));
         return u`<button
           class="preset ${t === r ? "on" : ""}"
           @click=${() => this._emit({ ...this._config, [e.name]: r === e.default ? void 0 : r })}
         >
-          <div class="mini" style="grid-template-columns:repeat(${m}, 1fr);grid-template-rows:repeat(${d.length}, 1fr);grid-template-areas:${d.map((p) => `"${p.join(" ")}"`).join(" ")}">
-            ${[...new Set(d.flat())].map((p) => u`<i class=${p === "p" ? "main" : ""} style="grid-area:${p}"><ha-icon .icon=${o[p] ?? ""}></ha-icon></i>`)}
+          <div class="mini" style="grid-template-columns:repeat(${p}, 1fr);grid-template-rows:repeat(${d.length}, 1fr);grid-template-areas:${d.map((m) => `"${m.join(" ")}"`).join(" ")}">
+            ${[...new Set(d.flat())].map((m) => u`<i class=${m === "p" ? "main" : ""} style="grid-area:${m}"><ha-icon .icon=${o[m] ?? ""}></ha-icon></i>`)}
           </div>
           <span>${c(l)}</span>
         </button>`;
@@ -3382,28 +3382,28 @@ const wo = class wo extends Dt {
     );
   }
   _body() {
-    const e = (g) => this._blocks(g);
+    const e = (b) => this._blocks(b);
     let t = typeof this.spec.form == "function" ? this.spec.form(this._config ?? {}, this.hass, this.cardPlace) : this.spec.form;
     const o = String(this._config?.type ?? "").replace("custom:", "");
     if ($t && $t.kind === o) {
-      const g = $t.keys;
-      this._focus = g, $t = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([w]) => !g.some((v) => w === `sec:${v}`)));
+      const b = $t.keys;
+      this._focus = b, $t = void 0, this._open = Object.fromEntries(Object.entries(this._open).filter(([w]) => !b.some((v) => w === `sec:${v}`)));
     }
-    const i = this.firstSections?.length ? this.firstSections : this._focus;
-    if (i?.length) {
-      const g = (w) => w.custom === "section" && i.includes(w.key);
-      t = [...t.filter(g).map((w) => ({ ...w, open: !0 })), ...t.filter((w) => !g(w))];
+    const a = this.firstSections?.length ? this.firstSections : this._focus;
+    if (a?.length) {
+      const b = (w) => w.custom === "section" && a.includes(w.key);
+      t = [...t.filter(b).map((w) => ({ ...w, open: !0 })), ...t.filter((w) => !b(w))];
     }
-    const s = this._cardSidebarSection(), n = this._cardPopupSection(), r = [...t, ...s ? [s] : [], ...n ? [n] : []], l = /* @__PURE__ */ new Set(), d = (g) => g.forEach((w) => w.custom === "list" ? l.add(w.list) : w.custom === "picks" ? w.lists.forEach((v) => l.add(v)) : w.schema && d(w.schema));
+    const s = this._cardSidebarSection(), n = this._cardPopupSection(), r = [...t, ...s ? [s] : [], ...n ? [n] : []], l = /* @__PURE__ */ new Set(), d = (b) => b.forEach((w) => w.custom === "list" ? l.add(w.list) : w.custom === "picks" ? w.lists.forEach((v) => l.add(v)) : w.schema && d(w.schema));
     d(r);
-    const m = typeof this.spec.form == "function" ? [] : (this.spec.lists ?? []).filter((g) => !l.has(g.name));
-    let p = this.noCards ? this.spec.tabs?.filter((g) => !g.cards?.length || g.form?.length) : this.spec.tabs;
-    if (!p?.length) {
-      const g = ns(r, this._shownParts()), { content: w, adv: v } = g, $ = Tr(g.look);
+    const p = typeof this.spec.form == "function" ? [] : (this.spec.lists ?? []).filter((b) => !l.has(b.name));
+    let m = this.noCards ? this.spec.tabs?.filter((b) => !b.cards?.length || b.form?.length) : this.spec.tabs;
+    if (!m?.length) {
+      const b = ns(r, this._shownParts()), { content: w, adv: v } = b, $ = Tr(b.look);
       $.join() !== this._lookKeys.join() && (this._lookKeys = $, queueMicrotask(() => this._shownParts()));
-      const k = this._probe?.drawn, L = k ? Pr(g.look, k, new Set($)) : g.look.filter((D) => !D.autoActive), B = (D) => D.some((N) => N.name === "glass" || Array.isArray(N.schema) && B(N.schema)), T = cs(this.spec.noGlass || B(L) ? L : [{ ...j, group: "Card" }, ...L], this._config?.type), P = u`
-        ${m.map((D) => this._list(D))} ${(this.spec.cards ?? []).map((D) => this._cardList(D))}
-        ${m.length || this.spec.cards?.length ? u`<div class="list-title settings-title">${c("Settings")}</div>` : S}
+      const k = this._probe?.drawn, L = k ? Pr(b.look, k, new Set($)) : b.look.filter((D) => !D.autoActive), B = (D) => D.some((N) => N.name === "glass" || Array.isArray(N.schema) && B(N.schema)), T = cs(this.spec.noGlass || B(L) ? L : [{ ...F, group: "Card" }, ...L], this._config?.type), P = u`
+        ${p.map((D) => this._list(D))} ${(this.spec.cards ?? []).map((D) => this._cardList(D))}
+        ${p.length || this.spec.cards?.length ? u`<div class="list-title settings-title">${c("Settings")}</div>` : S}
         ${e(w)} ${this._sizeForm()}
       `, E = [
         ["Settings", "mdi:tune-variant", () => P],
@@ -3427,8 +3427,8 @@ const wo = class wo extends Dt {
         </div>
         ${E[C][2]()}`;
     }
-    this._hasCredits() && (p = [...p, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }]);
-    const h = p[this._open.tab ?? 0] ?? p[0], _ = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", y = this.spec.previewSwitch && !_ ? u`<button class="add-card studio-open" @click=${() => this._openStudio()}>
+    this._hasCredits() && (m = [...m, { id: "credits", label: "Credits", icon: "mdi:heart-outline" }]);
+    const h = m[this._open.tab ?? 0] ?? m[0], g = !!this.closest("glass-studio") || this.getRootNode().host?.localName === "glass-studio", y = this.spec.previewSwitch && !g ? u`<button class="add-card studio-open" @click=${() => this._openStudio()}>
             <ha-icon .icon=${"mdi:arrow-expand-all"}></ha-icon> ${c("Open the large editor")}
           </button>
           <div class="pv">
@@ -3437,35 +3437,35 @@ const wo = class wo extends Dt {
       ["mobile", "Mobile", "mdi:cellphone"],
       ["tablet", "Tablet / desktop", "mdi:tablet"]
     ].map(
-      ([g, w, v]) => u`<button
-              class=${H.mode === g ? "on" : ""}
+      ([b, w, v]) => u`<button
+              class=${H.mode === b ? "on" : ""}
               @click=${() => {
-        Ko(g), this.requestUpdate();
+        Ko(b), this.requestUpdate();
       }}
             >
               <ha-icon .icon=${v}></ha-icon>${w}
             </button>`
     )}
         </div>
-        ${this._cfg ? Tt(this._cfg, (g) => this._replace(g), !0) : S}` : S;
+        ${this._cfg ? Tt(this._cfg, (b) => this._replace(b), !0) : S}` : S;
     return u`${y}
       <div class="tabs" role="tablist">
-        ${p.map(
-      (g, w) => u`<button
+        ${m.map(
+      (b, w) => u`<button
             role="tab"
-            class="tab ${g === h ? "on" : ""}"
-            aria-selected=${g === h ? "true" : "false"}
+            class="tab ${b === h ? "on" : ""}"
+            aria-selected=${b === h ? "true" : "false"}
             @click=${() => this._tab(w)}
           >
-            <ha-icon .icon=${g.icon}></ha-icon><span>${c(g.label)}</span>
+            <ha-icon .icon=${b.icon}></ha-icon><span>${c(b.label)}</span>
           </button>`
     )}
       </div>
-      ${h.dayNight ? this._dayNight() : S} ${(h.sections ?? []).map((g) => this._section(g))}
+      ${h.dayNight ? this._dayNight() : S} ${(h.sections ?? []).map((b) => this._section(b))}
       ${e(typeof h.form == "function" ? h.form(this._config ?? {}, this.hass) : h.form ?? [])} ${h.glassGroups ? this._glassGroups() : S} ${h.layout ? this._layout() : S} ${h.popups ? this._popups() : S} ${h.id === "credits" ? this._credits() : S}
       ${h.tuning && this.spec.tuning ? this._tuning(this.spec.tuning) : S}
-      ${(this.spec.lists ?? []).filter((g) => h.lists?.includes(g.name)).map((g) => this._list(g))}
-      ${this.noCards ? S : (this.spec.cards ?? []).filter((g) => h.cards?.includes(g.name)).map((g) => this._cardList(g))}
+      ${(this.spec.lists ?? []).filter((b) => h.lists?.includes(b.name)).map((b) => this._list(b))}
+      ${this.noCards ? S : (this.spec.cards ?? []).filter((b) => h.cards?.includes(b.name)).map((b) => this._cardList(b))}
     `;
   }
   /** A Credits tab: only for a card that wraps or needs another card or integration. */
@@ -3476,9 +3476,9 @@ const wo = class wo extends Dt {
   _credits() {
     const e = (t, o) => u`<a href=${t} target="_blank" rel="noreferrer">${o}</a>`;
     return u`${oa.map(([t, o]) => {
-      const i = (this.spec.credits ?? []).filter((s) => s.kind === t);
-      return i.length ? u`<div class="list-title credits-title">${c(o)}</div>
-            ${i.map(
+      const a = (this.spec.credits ?? []).filter((s) => s.kind === t);
+      return a.length ? u`<div class="list-title credits-title">${c(o)}</div>
+            ${a.map(
         (s) => u`<div class="credit">
                 <div>${e(s.url, s.name)} <span class="credit-by">${c("by")} ${e(s.author_url, s.author)}</span></div>
                 ${s.note ? u`<div class="credit-note">${c(s.note)}</div>` : S}
@@ -4444,78 +4444,78 @@ wo.properties = { hass: { attribute: !1 }, lovelace: { attribute: !1 }, _cfg: { 
   Ga
 ];
 let ri = wo;
-function Re(a, e, t) {
-  const o = [...a], [i] = o.splice(e, 1);
-  return o.splice(t, 0, i), o;
+function Re(i, e, t) {
+  const o = [...i], [a] = o.splice(e, 1);
+  return o.splice(t, 0, a), o;
 }
-function ca(a, e, t) {
-  if (!t) return a;
-  const o = { ...a }, i = (s, n) => s === n || typeof s == "object" && JSON.stringify(s) === JSON.stringify(n);
-  for (const [s, n] of Object.entries(t)) i(o[s], n) && e[s] === void 0 && delete o[s];
+function ca(i, e, t) {
+  if (!t) return i;
+  const o = { ...i }, a = (s, n) => s === n || typeof s == "object" && JSON.stringify(s) === JSON.stringify(n);
+  for (const [s, n] of Object.entries(t)) a(o[s], n) && e[s] === void 0 && delete o[s];
   return o;
 }
-function Ro(a) {
-  return Object.fromEntries(Object.entries(a).filter(([, e]) => e !== void 0 && e !== "" && e !== null));
+function Ro(i) {
+  return Object.fromEntries(Object.entries(i).filter(([, e]) => e !== void 0 && e !== "" && e !== null));
 }
 customElements.get("glass-card-editor") || customElements.define("glass-card-editor", ri);
-function Ur(a) {
+function Ur(i) {
   const e = document.createElement("glass-card-editor");
-  return e.spec = a, e;
+  return e.spec = i, e;
 }
-const K = (a, e) => ({ value: a, label: e }), Kr = [
+const K = (i, e) => ({ value: i, label: e }), Kr = [
   ["Liquid glass", "liquid"],
   ["Apple Home", "apple-home"],
   ["Frosted glass", "frosted"],
   ["Light glass", "light"],
   ["Solid", "solid"]
 ], Ai = ["glass", "tile_glass", "control_glass"], ys = ["glass", "tile_glass", "control_glass"];
-function gt(a) {
-  const e = [], t = (o, i) => {
+function gt(i) {
+  const e = [], t = (o, a) => {
     if (o) {
-      for (const s of ["header", "top", "left", "main"]) Array.isArray(o[s]) && e.push([`${i}${s}`, o[s]]);
-      for (const [s, n] of Object.entries(o.areas ?? {})) Array.isArray(n) && e.push([`${i}areas.${s}`, n]);
+      for (const s of ["header", "top", "left", "main"]) Array.isArray(o[s]) && e.push([`${a}${s}`, o[s]]);
+      for (const [s, n] of Object.entries(o.areas ?? {})) Array.isArray(n) && e.push([`${a}areas.${s}`, n]);
     }
   };
-  t(a, "");
-  for (const [o, i] of Object.entries(a.responsive ?? {})) t(i, `${o}:`);
+  t(i, "");
+  for (const [o, a] of Object.entries(i.responsive ?? {})) t(a, `${o}:`);
   return e;
 }
-function Vr(a) {
+function Vr(i) {
   const e = {};
-  for (const o of Ai) a[o] !== void 0 && (e[o] = a[o]);
+  for (const o of Ai) i[o] !== void 0 && (e[o] = i[o]);
   const t = {};
-  for (const [o, i] of gt(a))
-    i.forEach((s, n) => {
+  for (const [o, a] of gt(i))
+    a.forEach((s, n) => {
       if (!s || typeof s != "object") return;
       const r = {};
       for (const l of ys) s[l] !== void 0 && (r[l] = s[l]);
       Object.keys(r).length && (t[`${o}[${n}]`] = r);
     });
-  return { look: a.look, ...e, panels: t };
+  return { look: i.look, ...e, panels: t };
 }
-function Yr(a, e, t) {
-  const o = structuredClone(a);
-  t && (o.custom_look = Vr(a)), e === "liquid" ? delete o.look : o.look = e;
-  for (const i of Ai) delete o[i];
-  for (const [, i] of gt(o))
-    for (const s of i)
+function Yr(i, e, t) {
+  const o = structuredClone(i);
+  t && (o.custom_look = Vr(i)), e === "liquid" ? delete o.look : o.look = e;
+  for (const a of Ai) delete o[a];
+  for (const [, a] of gt(o))
+    for (const s of a)
       !s || typeof s != "object" || (s.glass !== "none" && delete s.glass, delete s.tile_glass, delete s.control_glass);
   return o;
 }
-function Jr(a) {
-  const e = structuredClone(a);
+function Jr(i) {
+  const e = structuredClone(i);
   for (const [, t] of gt(e)) for (const o of t) o?.glass === "none" && delete o.glass;
   return e;
 }
-function Xr(a) {
-  const e = a.custom_look;
-  if (!e) return a;
-  const t = structuredClone(a);
+function Xr(i) {
+  const e = i.custom_look;
+  if (!e) return i;
+  const t = structuredClone(i);
   e.look ? t.look = e.look : delete t.look;
   for (const o of Ai)
     e[o] !== void 0 ? t[o] = e[o] : delete t[o];
-  for (const [o, i] of gt(t))
-    i.forEach((s, n) => {
+  for (const [o, a] of gt(t))
+    a.forEach((s, n) => {
       if (!s || typeof s != "object") return;
       const r = e.panels?.[`${o}[${n}]`];
       for (const l of ys)
@@ -4523,8 +4523,8 @@ function Xr(a) {
     });
   return t;
 }
-const uo = (a) => ({
-  name: a,
+const uo = (i) => ({
+  name: i,
   selector: {
     select: {
       mode: "dropdown",
@@ -4532,7 +4532,7 @@ const uo = (a) => ({
       options: [...Hs].map(([e, t]) => ({ value: e, label: `${t.name ?? e} (${e})` }))
     }
   }
-}), j = {
+}), F = {
   name: "glass",
   selector: {
     select: {
@@ -4540,21 +4540,21 @@ const uo = (a) => ({
       options: [K("", "Automatic – from the panel / dashboard"), K("liquid", "Liquid glass (WebGL)"), K("dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"), K("frosted", "Frosted glass"), K("light", "Light glass (no live blur)"), K("flat", "No blur"), K("solid", "Solid (fastest)"), K("none", "None (no glass)"), K("home", "Home (Apple Home look)")]
     }
   }
-}, Zr = { ...j, name: "tile_glass" }, Ce = {
-  ...j,
+}, Zr = { ...F, name: "tile_glass" }, Ce = {
+  ...F,
   name: "control_glass",
   selector: {
     select: {
-      ...j.selector.select,
+      ...F.selector.select,
       // on a control liquid and dark-liquid are CSS; the WebGL ones are their own options
-      options: j.selector.select.options.flatMap(
-        (a) => a.value === "liquid" ? [K("liquid", "Liquid glass (CSS)"), K("dark-liquid", "Dark liquid glass (CSS)"), K("liquid-gl", "Liquid glass (WebGL)"), K("dark-liquid-gl", "Dark liquid glass (WebGL)")] : a.value === "dark-liquid" ? [] : [a]
+      options: F.selector.select.options.flatMap(
+        (i) => i.value === "liquid" ? [K("liquid", "Liquid glass (CSS)"), K("dark-liquid", "Dark liquid glass (CSS)"), K("liquid-gl", "Liquid glass (WebGL)"), K("dark-liquid-gl", "Dark liquid glass (WebGL)")] : i.value === "dark-liquid" ? [] : [i]
       )
     }
   }
 };
-function he(a, e, t = !1, o = !0) {
-  const i = (s, n) => ({
+function he(i, e, t = !1, o = !0) {
+  const a = (s, n) => ({
     type: "grid",
     name: s,
     schema: [
@@ -4563,21 +4563,21 @@ function he(a, e, t = !1, o = !0) {
       { name: "weight", label: n ? "Active weight" : "Weight", selector: { select: { mode: "dropdown", options: el.map(([r, l]) => K(r, l)) } } }
     ]
   });
-  return { type: "expandable", name: "fonts", title: e, schema: [i(a, !1), ...t ? [i(`${a}_on`, !0)] : []] };
+  return { type: "expandable", name: "fonts", title: e, schema: [a(i, !1), ...t ? [a(`${i}_on`, !0)] : []] };
 }
-function Qr(a) {
-  return a.map((e) => ({ ...e.kind === "icon" ? be(e.key, e.title, !!e.on) : he(e.key, e.title, !!e.on, e.size !== !1), group: e.group }));
+function Qr(i) {
+  return i.map((e) => ({ ...e.kind === "icon" ? be(e.key, e.title, !!e.on) : he(e.key, e.title, !!e.on, e.size !== !1), group: e.group }));
 }
-function be(a, e, t = !1) {
-  const o = (i, s) => ({
+function be(i, e, t = !1) {
+  const o = (a, s) => ({
     type: "grid",
-    name: i,
+    name: a,
     schema: [
       { ...fs, label: s ? "Active colour" : "Colour" },
       { name: "size", label: s ? "Active size" : "Size", selector: { number: { min: 8, max: 96, mode: "box", unit_of_measurement: "px" } } }
     ]
   });
-  return { type: "expandable", name: "icons", title: e, schema: [o(a, !1), ...t ? [o(`${a}_on`, !0)] : []] };
+  return { type: "expandable", name: "icons", title: e, schema: [o(i, !1), ...t ? [o(`${i}_on`, !0)] : []] };
 }
 const el = [
   ["100", "100 – Thin"],
@@ -4589,9 +4589,9 @@ const el = [
   ["700", "700 – Bold"],
   ["800", "800 – Extra bold"],
   ["900", "900 – Black"]
-], we = (a, e) => ({
+], we = (i, e) => ({
   type: "expandable",
-  name: a,
+  name: i,
   title: e,
   schema: [
     {
@@ -4603,7 +4603,7 @@ const el = [
       ]
     }
   ]
-}), x = (a = "color") => ({ name: a, selector: { ui_color: { include_none: !0 } } }), fs = { name: "color", selector: { ui_color: { include_none: !0, auto: !0 } } }, ws = {
+}), x = (i = "color") => ({ name: i, selector: { ui_color: { include_none: !0 } } }), fs = { name: "color", selector: { ui_color: { include_none: !0, auto: !0 } } }, ws = {
   name: "animation",
   selector: {
     select: {
@@ -4622,30 +4622,30 @@ const el = [
       ]
     }
   }
-}, R = (a) => ({ name: a, selector: { object: {} } });
-function ce(a, e = ["tap_action", "hold_action", "double_tap_action"]) {
-  return e.filter((t) => a?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
+}, R = (i) => ({ name: i, selector: { object: {} } });
+function ce(i, e = ["tap_action", "hold_action", "double_tap_action"]) {
+  return e.filter((t) => i?.[t]?.action !== "menu").map((t) => ({ name: t, selector: { ui_action: {} } }));
 }
-const b = (...a) => ({ type: "grid", name: "", schema: a }), G = (a, e) => ({ type: "expandable", name: "", flatten: !0, title: a, schema: e }), f = (a, e) => ({
-  name: a,
+const _ = (...i) => ({ type: "grid", name: "", schema: i }), G = (i, e) => ({ type: "expandable", name: "", flatten: !0, title: i, schema: e }), f = (i, e) => ({
+  name: i,
   selector: { select: { mode: "dropdown", options: e.map(([t, o]) => K(t, o)) } }
 }), bt = [
   ["start", "Left / top"],
   ["center", "Center"],
   ["end", "Right / bottom"]
-], Y = (a) => a ? a.split(".")[1] : "", da = [
+], Y = (i) => i ? i.split(".")[1] : "", da = [
   ["auto", "Automatic by width"],
   ["tablet", "Always tablet"],
   ["mobile", "Always mobile"]
-], pa = [
+], ma = [
   ["sun", "By the sun (dark at night)"],
   ["auto", "Follow the HA theme"],
   ["light", "Always light"],
   ["dark", "Always dark"]
 ], tl = { liquid: "Liquid glass", "apple-home": "Apple Home", frosted: "Frosted glass", light: "Light glass", solid: "Solid" };
-function ma(a, e, t = {}, o = 0) {
-  const i = e.filter((s) => a[s] !== void 0 && a[s] !== "").length + Object.entries(t).filter(([s, n]) => a[s] !== void 0 && a[s] !== n).length + o;
-  return i ? `${i} ${c(i === 1 ? "setting" : "settings")}` : c("Default");
+function pa(i, e, t = {}, o = 0) {
+  const a = e.filter((s) => i[s] !== void 0 && i[s] !== "").length + Object.entries(t).filter(([s, n]) => i[s] !== void 0 && i[s] !== n).length + o;
+  return a ? `${a} ${c(a === 1 ? "setting" : "settings")}` : c("Default");
 }
 const ol = {
   kind: "wraps",
@@ -4714,29 +4714,29 @@ const ol = {
       helper: "A sensor whose state is today's names – from a name day integration (HACS) or a template of your own. Shown as “Name day: …”.",
       selector: { entity: {} }
     },
-    b({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
+    _({ name: "title", selector: { text: {} } }, { name: "join", selector: { text: {} } }),
     G("Advanced", [R("date_format"), R("styles")])
   ],
   lists: [
     {
       name: "lines",
       title: "Lines under the date",
-      label: (a) => a.text ?? Y(a.entity) ?? "Line",
+      label: (i) => i.text ?? Y(i.entity) ?? "Line",
       create: () => ({ entity: "", text: "{state}" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
         { name: "text", selector: { text: {} } },
-        b({ name: "icon", selector: { icon: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
         R("visible")
       ]
     }
   ]
-}, Bo = (a = "Over a period") => ({
+}, Bo = (i = "Over a period") => ({
   type: "expandable",
   name: "statistic",
-  title: a,
+  title: i,
   schema: [
-    b(
+    _(
       {
         ...f("period", [
           ["bar", "The period bar's (follows Day / Week / Month / Year)"],
@@ -4758,7 +4758,7 @@ const ol = {
         label: "Value"
       }
     ),
-    b(
+    _(
       { name: "offset", label: "Periods back", helper: "A fixed period only: -1 yesterday / last month…", selector: { number: { max: 0, mode: "box" } } },
       { name: "group", label: "Period group", helper: "The period bar's: its group (the same as on the bar). Empty: the default group", selector: { text: {} } }
     )
@@ -4767,14 +4767,14 @@ const ol = {
   parts: kn,
   defaults: { size: 36, gap: 8, wrap: !0, align: "start", pack: !1, pack_animation: !0, layout: "chips", rotate_direction: "up", animations: !0, animate_count: !0, animate_bars: !0 },
   // chips with `rotate` (as a dock's status pill was first set up) are the same as the layout of its own
-  normalize: (a) => Number(a.rotate) > 0 && (a.layout ?? "chips") === "chips" ? { ...a, layout: "rotate" } : a,
-  adjust: (a, e) => {
-    if (a.layout === "rotate" || e.layout !== "rotate") return a;
-    const { rotate: t, rotate_direction: o, ...i } = a;
-    return i;
+  normalize: (i) => Number(i.rotate) > 0 && (i.layout ?? "chips") === "chips" ? { ...i, layout: "rotate" } : i,
+  adjust: (i, e) => {
+    if (i.layout === "rotate" || e.layout !== "rotate") return i;
+    const { rotate: t, rotate_direction: o, ...a } = i;
+    return a;
   },
-  form: (a) => {
-    const e = a.layout ?? "chips", t = e === "rotate", o = e === "chips", i = Bo(), s = { chips: "Chips", rotate: "Items", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
+  form: (i) => {
+    const e = i.layout ?? "chips", t = e === "rotate", o = e === "chips", a = Bo(), s = { chips: "Chips", rotate: "Items", list: "Rows", pills: "Pills", figures: "Figures", tiles: "Tiles", bars: "Bars" };
     return [
       {
         custom: "section",
@@ -4798,17 +4798,17 @@ const ol = {
           ...e === "figures" ? [{ name: "inline", label: "A row each", helper: "The name left, the value right, a hairline between", selector: { boolean: {} } }] : [],
           ...e === "pills" ? [{ name: "detail", label: "Attribute on the right", helper: "e.g. last_changed – times are shown relative", selector: { text: {} } }] : [],
           ...e === "bars" ? [
-            b(
+            _(
               { name: "sort", label: "The largest first", selector: { boolean: {} } },
               { name: "top", label: "Only the largest", helper: "This many rows; empty: all", selector: { number: { min: 1, max: 20, mode: "box" } } }
             )
           ] : [],
-          b(
+          _(
             ...o || t ? [{ name: "size", label: "Size", helper: "The chips' height – text and icon grow with it", selector: { number: { min: 24, max: 64, mode: "box", unit_of_measurement: "px" } } }] : [],
             ...t ? [{ ...f("align", bt), label: "Alignment" }] : [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }]
           ),
           ...t ? [
-            b(
+            _(
               { name: "rotate", label: "Each stays (s)", helper: "Default 4", selector: { number: { min: 1.5, max: 60, step: 0.5, mode: "box", unit_of_measurement: "s" } } },
               {
                 ...f("rotate_direction", [
@@ -4820,8 +4820,8 @@ const ol = {
             )
           ] : [],
           ...o ? [
-            b({ ...f("align", bt), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
-            ...a.wrap !== !1 ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []
+            _({ ...f("align", bt), label: "Alignment" }, { name: "wrap", label: "Wrap to more rows", selector: { boolean: {} } }),
+            ...i.wrap !== !1 ? [{ name: "pack", label: "Fill the rows", helper: "Chips reordered so each row is as full as it can be", selector: { boolean: {} } }] : []
           ] : []
         ]
       },
@@ -4831,7 +4831,7 @@ const ol = {
           custom: "section",
           key: "other",
           title: "Other",
-          secondary: a.other ? a.other.name || "" : "Optional",
+          secondary: i.other ? i.other.name || "" : "Optional",
           schema: [
             { custom: "hint", text: "A last row: the total less the rows shown – what the rooms don't account for." },
             {
@@ -4841,10 +4841,10 @@ const ol = {
               expanded: !0,
               schema: [
                 { name: "entity", label: "Total", selector: { entity: {} } },
-                b({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
-                b({ name: "unit", label: "Unit", selector: { text: {} } }, { name: "precision", label: "Precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+                _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+                _({ name: "unit", label: "Unit", selector: { text: {} } }, { name: "precision", label: "Precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
                 { ...x("color"), label: "Colour" },
-                i,
+                a,
                 R("secondary")
               ]
             }
@@ -4856,7 +4856,7 @@ const ol = {
           custom: "section",
           key: "graph",
           title: "History line",
-          secondary: a.graph?.entity ? "" : "Optional",
+          secondary: i.graph?.entity ? "" : "Optional",
           schema: [
             { custom: "hint", text: "A soft line of one entity's history under the figures." },
             {
@@ -4866,7 +4866,7 @@ const ol = {
               expanded: !0,
               schema: [
                 { name: "entity", selector: { entity: {} } },
-                b(
+                _(
                   { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } },
                   { name: "smoothing", label: "Smoothing", selector: { number: { min: 0, max: 12, mode: "box" } } }
                 ),
@@ -4881,7 +4881,7 @@ const ol = {
           custom: "section",
           key: "ring",
           title: "Ring",
-          secondary: a.ring ? a.ring.name || "" : "Optional",
+          secondary: i.ring ? i.ring.name || "" : "Optional",
           schema: [
             { custom: "hint", text: "A ring over the items: a share (0–100, or of its maximum), its value and name inside – e.g. how much of the solar power the house used." },
             {
@@ -4891,7 +4891,7 @@ const ol = {
               expanded: !0,
               schema: [
                 { name: "entities", label: "Entities", selector: { entity: { multiple: !0 } } },
-                b(
+                _(
                   f("aggregate", [
                     ["sum", "Sum"],
                     ["min", "Minimum"],
@@ -4903,12 +4903,12 @@ const ol = {
                   ]),
                   { name: "name", label: "Name", selector: { text: {} } }
                 ),
-                b({ name: "max", label: "Full ring", helper: "The value a full ring stands for (100)", selector: { number: { mode: "box" } } }, { ...x("color"), label: "Colour" }),
-                b(
+                _({ name: "max", label: "Full ring", helper: "The value a full ring stands for (100)", selector: { number: { mode: "box" } } }, { ...x("color"), label: "Colour" }),
+                _(
                   { name: "size", label: "Size", selector: { number: { min: 60, max: 240, mode: "box", unit_of_measurement: "px" } } },
                   { name: "lift", label: "Reaches up", helper: "Over what is above it (a heading beside it)", selector: { number: { min: 0, max: 80, mode: "box", unit_of_measurement: "px" } } }
                 ),
-                i
+                a
               ]
             }
           ]
@@ -4919,22 +4919,22 @@ const ol = {
         key: "look",
         title: "Look",
         schema: [
-          { ...j, group: "Card" },
+          { ...F, group: "Card" },
           { ...we("glass_tint", "Glass color"), group: "Card" },
           ...t ? [] : [{ ...Ce, group: "Buttons" }],
-          ...o ? A("Chips", b({ ...f("pill_glass", [["", "Control glass (default)"], ...z]), label: "Chip material" }, { ...x("pill_color"), label: "Chip colour" })) : [],
-          ...t ? A("Capsule", b({ ...f("pill_glass", [["", "None (default)"], ...z]), label: "Capsule material" }, { ...x("pill_color"), label: "Capsule colour" })) : [],
+          ...o ? A("Chips", _({ ...f("pill_glass", [["", "Control glass (default)"], ...z]), label: "Chip material" }, { ...x("pill_color"), label: "Chip colour" })) : [],
+          ...t ? A("Capsule", _({ ...f("pill_glass", [["", "None (default)"], ...z]), label: "Capsule material" }, { ...x("pill_color"), label: "Capsule colour" })) : [],
           ...e === "tiles" ? A("Tiles", { ...f("tile_glass", [["", "Frosted (default)"], ...z]), label: "Tile material" }) : [],
           ...e === "bars" ? A("Bars", { ...f("bar_glass", [["", "Flat (default)"], ...z]), label: "Track material" }) : [],
           ...e === "pills" ? [
             ...A(
               "Pill",
-              b({ ...f("pill_glass", [["", "Control glass (default)"], ...z]), label: "Pill material" }, { ...x("pill_color"), label: "Pill colour" }),
+              _({ ...f("pill_glass", [["", "Control glass (default)"], ...z]), label: "Pill material" }, { ...x("pill_color"), label: "Pill colour" }),
               { name: "pill_height", label: "Pill height", selector: { number: { min: 32, max: 80, mode: "box", unit_of_measurement: "px" } } }
             ),
             ...A(
               "Icon",
-              b(
+              _(
                 { ...f("icon_glass", [["", "Control glass (default)"], ...z]), label: "Icon material when off" },
                 { ...f("icon_on_glass", [["", "Same as when off"], ...z]), label: "Icon material when on" }
               ),
@@ -4942,10 +4942,10 @@ const ol = {
             )
           ] : [],
           ...Ye(
-            a,
-            ...o && a.wrap !== !1 && a.pack ? [{ name: "pack_animation", label: "Chips glide to their place", selector: { boolean: {} } }] : [],
+            i,
+            ...o && i.wrap !== !1 && i.pack ? [{ name: "pack_animation", label: "Chips glide to their place", selector: { boolean: {} } }] : [],
             ...o || t ? [] : [{ name: "animate_count", label: "Numbers count up", helper: "When it shows", selector: { boolean: {} } }],
-            ...e === "bars" || a.ring ? [{ name: "animate_bars", label: "Bars and ring grow", selector: { boolean: {} } }] : []
+            ...e === "bars" || i.ring ? [{ name: "animate_bars", label: "Bars and ring grow", selector: { boolean: {} } }] : []
           )
         ]
       },
@@ -4956,13 +4956,13 @@ const ol = {
     {
       name: "items",
       title: "Chips",
-      label: (a) => a.text ?? Y(a.entity) ?? (a.entities ? a.entities.map(Y).join(" + ") : "Chip"),
+      label: (i) => i.text ?? Y(i.entity) ?? (i.entities ? i.entities.map(Y).join(" + ") : "Chip"),
       create: () => ({ entity: "" }),
       defaults: { hide_unavailable: !0, format: "state" },
-      item: (a) => [
+      item: (i) => [
         { name: "entity", selector: { entity: {} } },
         { name: "name", label: "Name", helper: "Figures, tiles, bars and pills: over or beside the value", selector: { text: {} } },
-        b(
+        _(
           { name: "icon", selector: { icon: {} } },
           f("format", [
             ["state", "State (default)"],
@@ -4975,12 +4975,12 @@ const ol = {
           ])
         ),
         { name: "text", selector: { text: {} } },
-        b(
+        _(
           { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } },
           { name: "unit", selector: { text: {} } }
         ),
-        b(x("color"), ws),
-        b({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        _(x("color"), ws),
+        _({ name: "abs", selector: { boolean: {} } }, { name: "hide_unavailable", selector: { boolean: {} } }),
         G("Several entities at once", [
           { name: "entities", selector: { entity: { multiple: !0 } } },
           f("aggregate", [
@@ -5000,59 +5000,59 @@ const ol = {
             title: "Second value under it",
             schema: [
               { name: "entity", selector: { entity: {} } },
-              b({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
-              b({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
+              _({ name: "text", selector: { text: {} } }, { name: "unit", selector: { text: {} } }),
+              _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "scale", label: "Times", helper: "e.g. a price per kWh", selector: { number: { mode: "box", step: 0.01 } } }),
               Bo()
             ]
           },
           R("option_names")
         ]),
-        G("Actions", ce(a)),
+        G("Actions", ce(i)),
         G("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
   ]
-}, pl = {
+}, ml = {
   parts: Us,
   defaults: { hours: 48, limit: 100, icon_style: "plain", show_filters: !0, show_by: !0, controls_in_header: !0 },
   form: [
-    b(
+    _(
       { name: "hours", label: "How far back", selector: { number: { min: 1, max: 336, mode: "box", unit_of_measurement: "h" } } },
       { name: "limit", label: "Lines at most", selector: { number: { min: 5, max: 500, mode: "box" } } }
     ),
-    b({ name: "show_filters", label: "Filters", helper: "All and the groups' names", selector: { boolean: {} } }, { name: "show_by", label: "Who did it", selector: { boolean: {} } }),
+    _({ name: "show_filters", label: "Filters", helper: "All and the groups' names", selector: { boolean: {} } }, { name: "show_by", label: "Who did it", selector: { boolean: {} } }),
     { name: "controls_in_header", label: "Filters in the pop-up's header", selector: { boolean: {} } },
     { name: "height", selector: { text: {} } },
     { name: "entities", label: "Entities without a group", selector: { entity: { multiple: !0 } } },
     G("Look", [
       { ...f("icon_style", [["plain", "Plain"], ["colored", "Coloured while on"]]), label: "Icon style" },
-      b({ ...f("filters_glass", [["", "Default"], ...z]), label: "Filters" }, { ...x("filters_color"), label: "Filters' colour" }),
-      b({ ...f("icon_glass", [["", "Default"], ...z]), label: "Round icons" }, { ...x("icon_color"), label: "Round icons' colour" })
+      _({ ...f("filters_glass", [["", "Default"], ...z]), label: "Filters" }, { ...x("filters_color"), label: "Filters' colour" }),
+      _({ ...f("icon_glass", [["", "Default"], ...z]), label: "Round icons" }, { ...x("icon_color"), label: "Round icons' colour" })
     ]),
-    G("Advanced", [j, we("glass_tint", "Glass color"), R("styles")])
+    G("Advanced", [F, we("glass_tint", "Glass color"), R("styles")])
   ],
   lists: [
     {
       name: "groups",
       title: "Groups",
-      label: (a) => a.name ?? "Group",
+      label: (i) => i.name ?? "Group",
       create: () => ({ name: "Group", entities: [] }),
-      item: (a) => [
-        b({ name: "name", selector: { text: {} } }, x("color")),
-        ...(a.entities ?? []).some((e) => typeof e != "string") ? [R("entities")] : [{ name: "entities", selector: { entity: { multiple: !0 } } }]
+      item: (i) => [
+        _({ name: "name", selector: { text: {} } }, x("color")),
+        ...(i.entities ?? []).some((e) => typeof e != "string") ? [R("entities")] : [{ name: "entities", selector: { entity: { multiple: !0 } } }]
       ]
     }
   ]
-}, ml = {
+}, pl = {
   credits: [ll],
   parts: un,
   defaults: { size: 44, gap: 12, show_location: "away", align: "end", show_battery: !0, show_name: !1, battery_style: "ring" },
   form: [
-    b(
+    _(
       { name: "size", selector: { number: { min: 28, max: 80, mode: "box", unit_of_measurement: "px" } } },
       { name: "gap", selector: { number: { min: 0, max: 40, mode: "box", unit_of_measurement: "px" } } }
     ),
-    b(
+    _(
       f("show_location", [
         ["away", "Only when away"],
         ["always", "Always"],
@@ -5060,46 +5060,46 @@ const ol = {
       ]),
       f("align", bt)
     ),
-    b({ name: "show_name", selector: { boolean: {} } }, { name: "show_battery", selector: { boolean: {} } }),
+    _({ name: "show_name", selector: { boolean: {} } }, { name: "show_battery", selector: { boolean: {} } }),
     f("battery_style", [
       ["text", "Icon and percent"],
       ["ring", "Ring around the photo"]
     ]),
-    G("Advanced", [j, we("glass_tint", "Glass color"), Ce, R("styles")])
+    G("Advanced", [F, we("glass_tint", "Glass color"), Ce, R("styles")])
   ],
   lists: [
     {
       name: "people",
       title: "People",
-      label: (a) => a.name ?? Y(a.entity) ?? "Person",
+      label: (i) => i.name ?? Y(i.entity) ?? "Person",
       create: () => ({ entity: "" }),
-      item: (a) => [
+      item: (i) => [
         { name: "entity", selector: { entity: { filter: { domain: "person" } } } },
         { name: "name", selector: { text: {} } },
-        b(
+        _(
           { name: "battery", selector: { entity: { filter: { domain: "sensor" } } } },
           { name: "battery_state", selector: { entity: { filter: { domain: "sensor" } } } }
         ),
         { name: "driving", selector: { entity: { filter: { domain: "binary_sensor" } } } },
         R("zone_icons"),
-        G("Actions", ce(a, ["tap_action", "hold_action"]))
+        G("Actions", ce(i, ["tap_action", "hold_action"]))
       ]
     }
   ]
-}, hl = ["image-full", "compact"], ul = ["image-left", "image-right"], li = (a) => [
+}, hl = ["image-full", "compact"], ul = ["image-left", "image-right"], li = (i) => [
   { name: "entity", selector: { entity: {} } },
-  b({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
-  b(x("active_color"), ws),
+  _({ name: "icon", selector: { icon: {} } }, { name: "icon_active", selector: { icon: {} } }),
+  _(x("active_color"), ws),
   { name: "active_states", selector: { text: { multiple: !0 } } },
   { name: "label", selector: { text: {} } },
-  b({ name: "badge", selector: { text: {} } }, x("badge_color")),
+  _({ name: "badge", selector: { text: {} } }, x("badge_color")),
   R("state_icons"),
   R("active"),
   R("washer"),
   { name: "count", selector: { entity: { multiple: !0 } } },
   R("visible"),
   R("rules"),
-  G("Actions", ce(a))
+  G("Actions", ce(i))
 ], xt = "Icon or photo with buttons", ha = "With a glass bar (name, status, buttons)", ua = [
   { group: xt, value: "stacked", label: "Icon on top", rows: [["p"], ["b"]] },
   { group: xt, value: "image-bottom", label: "Icon below", rows: [["b"], ["p"]] },
@@ -5112,12 +5112,12 @@ const ol = {
   credits: [nl],
   parts: yn,
   defaults: { layout: "stacked", show_icon: !0, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto", ink: "auto", button_colors: "kind" },
-  form: (a) => {
-    const e = a.layout ?? "stacked", t = hl.includes(e), o = ul.includes(e), i = e === "image-background", s = (p, h, _, y, g) => ({
-      name: p,
+  form: (i) => {
+    const e = i.layout ?? "stacked", t = hl.includes(e), o = ul.includes(e), a = e === "image-background", s = (m, h, g, y, b) => ({
+      name: m,
       label: y,
-      selector: { number: { min: h, max: _, mode: "box", ...g ? { unit_of_measurement: g } : {} } }
-    }), r = e === "compact" ? 2 : t ? 3 : 6, l = (a.entities ?? []).length, d = (a.info ?? []).length, m = a.tap_action?.action;
+      selector: { number: { min: h, max: g, mode: "box", ...b ? { unit_of_measurement: b } : {} } }
+    }), r = e === "compact" ? 2 : t ? 3 : 6, l = (i.entities ?? []).length, d = (i.info ?? []).length, p = i.tap_action?.action;
     return [
       {
         custom: "section",
@@ -5125,9 +5125,9 @@ const ol = {
         title: "Room",
         open: !0,
         schema: [
-          b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           // the tiles with a bar always show the name; the others only when asked
-          ...t ? [] : [b({ name: "show_name", label: "Show the name", selector: { boolean: {} } }, ...a.image && !i ? [] : [{ name: "show_icon", label: "Show the icon", selector: { boolean: {} } }])],
+          ...t ? [] : [_({ name: "show_name", label: "Show the name", selector: { boolean: {} } }, ...i.image && !a ? [] : [{ name: "show_icon", label: "Show the icon", selector: { boolean: {} } }])],
           {
             name: "fill_area",
             label: "Fill in from an area",
@@ -5140,12 +5140,12 @@ const ol = {
         custom: "section",
         key: "layout",
         title: "Layout",
-        secondary: ua.find((p) => p.value === e)?.label,
+        secondary: ua.find((m) => m.value === e)?.label,
         open: !0,
         schema: [
           { custom: "tiles", name: "layout", default: "stacked", options: ua },
           ...e === "image-full" ? [
-            b(
+            _(
               { ...f("bar", [
                 ["full", "One bar"],
                 ["split", "Name and buttons apart"]
@@ -5158,7 +5158,7 @@ const ol = {
             ),
             { name: "status_below", label: "Status under the name", selector: { boolean: {} } }
           ] : [],
-          ...i ? [
+          ...a ? [
             { ...f("button_align", [
               ["spread", "Over the full width"],
               ["start", "Left"],
@@ -5166,19 +5166,19 @@ const ol = {
               ["end", "Right"]
             ]), label: "Buttons" }
           ] : [],
-          ...o ? [b(s("rows", 1, 6, "Rows of buttons"), s("button_gap", 0, 40, "Gap", "px"))] : [],
-          ...!t && !o && !i ? [b(s("columns", 1, 6, "Buttons in a row"), s("button_gap", 0, 40, "Gap", "px"))] : []
+          ...o ? [_(s("rows", 1, 6, "Rows of buttons"), s("button_gap", 0, 40, "Gap", "px"))] : [],
+          ...!t && !o && !a ? [_(s("columns", 1, 6, "Buttons in a row"), s("button_gap", 0, 40, "Gap", "px"))] : []
         ]
       },
       {
         custom: "section",
         key: "buttons",
         title: "Buttons",
-        secondary: `${l} · ${c("at most")} ${a.max_entities ?? r}`,
+        secondary: `${l} · ${c("at most")} ${i.max_entities ?? r}`,
         open: !0,
         schema: [
           { custom: "list", list: "entities" },
-          b(s("max_entities", 1, 8, `${c("At most")} (${c("empty")} = ${r})`), s("button_size", 24, 80, "Button size (empty = automatic)", "px")),
+          _(s("max_entities", 1, 8, `${c("At most")} (${c("empty")} = ${r})`), s("button_size", 24, 80, "Button size (empty = automatic)", "px")),
           {
             ...f("button_colors", [
               ["kind", "By kind: lights yellow, the rest blue"],
@@ -5196,11 +5196,11 @@ const ol = {
         custom: "section",
         key: "photo",
         title: "Photo",
-        secondary: a.image ? String(a.image).split("/").pop().split("?")[0] : "Instead of the icon",
-        open: !!a.image,
+        secondary: i.image ? String(i.image).split("/").pop().split("?")[0] : "Instead of the icon",
+        open: !!i.image,
         schema: [
           { name: "image", label: "Image", helper: "URL (e.g. /local/rooms/kitchen.jpg) or an image. / camera. entity", selector: { text: {} } },
-          ...a.image ? [
+          ...i.image ? [
             {
               name: "image_position",
               label: "Position",
@@ -5219,7 +5219,7 @@ const ol = {
               }
             },
             ...t ? [] : [
-              b(
+              _(
                 { name: "image_opacity", label: "Opacity", selector: { number: { min: 0.1, max: 1, step: 0.05, mode: "slider" } } },
                 { name: "image_fade", label: "Fade-out", selector: { number: { min: 0, max: 100, step: 5, mode: "slider", unit_of_measurement: "%" } } }
               )
@@ -5239,7 +5239,7 @@ const ol = {
                 }
               }
             },
-            ...a.image_color === "active" || t && a.image_color !== "always" ? [{ name: "image_entities", label: "On means", helper: "Empty = any of the buttons", selector: { entity: { multiple: !0 } } }] : [],
+            ...i.image_color === "active" || t && i.image_color !== "always" ? [{ name: "image_entities", label: "On means", helper: "Empty = any of the buttons", selector: { entity: { multiple: !0 } } }] : [],
             ...t ? [{ name: "image_light", label: "Photo in the lamps' light", helper: "Its brightness and warmth follow the lamps, so a scene shows on it", selector: { boolean: {} } }] : [],
             R("image_on"),
             ...e === "image-bottom" || e === "compact" ? [] : [
@@ -5272,14 +5272,14 @@ const ol = {
           { custom: "list", list: "info" }
         ]
       },
-      { custom: "section", key: "actions", title: "Actions", secondary: m ?? "", schema: ce(a, ["tap_action", "hold_action", "double_tap_action"]) },
+      { custom: "section", key: "actions", title: "Actions", secondary: p ?? "", schema: ce(i, ["tap_action", "hold_action", "double_tap_action"]) },
       {
         custom: "section",
         key: "advanced",
         title: "Advanced",
         schema: [
           // the low strip is all bar: its material is the bar's, below
-          ...e === "compact" ? [] : [j, we("glass_tint", "Glass color")],
+          ...e === "compact" ? [] : [F, we("glass_tint", "Glass color")],
           ...t ? [
             {
               helper: "Empty = as set on the panel or the dashboard (liquid glass).",
@@ -5303,44 +5303,44 @@ const ol = {
       }
     ];
   },
-  adjust: (a, e, t) => {
-    const o = { ...a }, i = o.fill_area;
-    return delete o.fill_area, o.layout === "image-full" && e.layout !== "image-full" && o.bar_radius === void 0 && (o.bar_radius = 32), i && i !== e.fill_area && t ? { ...o, ...gl(t, i) } : o;
+  adjust: (i, e, t) => {
+    const o = { ...i }, a = o.fill_area;
+    return delete o.fill_area, o.layout === "image-full" && e.layout !== "image-full" && o.bar_radius === void 0 && (o.bar_radius = 32), a && a !== e.fill_area && t ? { ...o, ...gl(t, a) } : o;
   },
   lists: [
     {
       name: "entities",
       title: "Entity buttons",
-      label: (a) => a.name ?? Y(a.entity) ?? "Entity",
+      label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
       item: li
     },
     {
       name: "contextual",
       title: "Contextual buttons",
-      label: (a) => a.name ?? Y(a.entity) ?? "Entity",
+      label: (i) => i.name ?? Y(i.entity) ?? "Entity",
       create: () => ({ entity: "" }),
       item: li
     },
     {
       name: "info",
       title: "Values",
-      label: (a) => a.name ?? Y(a.entity) ?? a.text ?? "Value",
+      label: (i) => i.name ?? Y(i.entity) ?? i.text ?? "Value",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: {} } },
-        b({ name: "icon", selector: { icon: {} } }, { name: "attribute", selector: { text: {} } }),
-        b({ name: "unit", selector: { text: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "attribute", selector: { text: {} } }),
+        _({ name: "unit", selector: { text: {} } }, { name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }),
         { name: "text", selector: { text: {} } },
         R("visible")
       ]
     }
   ]
 };
-function gl(a, e) {
-  const t = a.areas?.[e], o = {};
+function gl(i, e) {
+  const t = i.areas?.[e], o = {};
   t?.name && (o.name = t.name), t?.icon && (o.icon = t.icon);
-  const i = ["light", "media_player", "cover", "fan", "climate"], s = Object.values(a.entities ?? {}).filter((n) => !n.hidden && !n.entity_category && (n.area_id ?? a.devices?.[n.device_id]?.area_id) === e).map((n) => n.entity_id).filter((n) => i.includes(n.split(".")[0]) && a.states[n]).sort((n, r) => i.indexOf(n.split(".")[0]) - i.indexOf(r.split(".")[0]));
+  const a = ["light", "media_player", "cover", "fan", "climate"], s = Object.values(i.entities ?? {}).filter((n) => !n.hidden && !n.entity_category && (n.area_id ?? i.devices?.[n.device_id]?.area_id) === e).map((n) => n.entity_id).filter((n) => a.includes(n.split(".")[0]) && i.states[n]).sort((n, r) => a.indexOf(n.split(".")[0]) - a.indexOf(r.split(".")[0]));
   return s.length && (o.entities = s.slice(0, 6).map((n) => ({ entity: n }))), o;
 }
 const bl = {
@@ -5363,7 +5363,7 @@ const bl = {
     icon_style: "flat",
     bar_style: "temperature"
   },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "weather",
@@ -5380,7 +5380,7 @@ const bl = {
           ]),
           label: "Layout"
         },
-        ...a.variant === "tile" ? [{ name: "caption", label: "Caption", helper: "Under the temperature – default: Temperature outside", selector: { text: {} } }] : []
+        ...i.variant === "tile" ? [{ name: "caption", label: "Caption", helper: "Under the temperature – default: Temperature outside", selector: { text: {} } }] : []
       ]
     },
     {
@@ -5388,14 +5388,14 @@ const bl = {
       key: "show",
       title: "Show",
       schema: [
-        b(
+        _(
           { name: "show_clock", selector: { boolean: {} } },
           { name: "show_weather", selector: { boolean: {} } },
           { name: "show_icon", selector: { boolean: {} } },
           { name: "show_temperature", selector: { boolean: {} } },
           { name: "show_condition", selector: { boolean: {} } }
         ),
-        b(
+        _(
           f("now_style", [
             ["block", "Big icon and temperature"],
             ["line", "One line"]
@@ -5409,10 +5409,10 @@ const bl = {
       custom: "section",
       key: "clock",
       title: "Clock",
-      secondary: a.show_clock === !1 ? "Hidden" : "",
+      secondary: i.show_clock === !1 ? "Hidden" : "",
       schema: [
         f("clock_align", bt),
-        b({ name: "show_seconds", selector: { boolean: {} } }, { name: "show_date", selector: { boolean: {} } })
+        _({ name: "show_seconds", selector: { boolean: {} } }, { name: "show_date", selector: { boolean: {} } })
       ]
     },
     {
@@ -5420,7 +5420,7 @@ const bl = {
       key: "forecast",
       title: "Forecast",
       schema: [
-        b(
+        _(
           { name: "hourly_forecast", selector: { number: { min: 0, max: 24, mode: "box", unit_of_measurement: "h" } } },
           { name: "daily_forecast", selector: { number: { min: 0, max: 10, mode: "box" } } }
         ),
@@ -5430,14 +5430,14 @@ const bl = {
           ["columns", "Columns"]
         ]),
         { name: "show_precipitation", selector: { boolean: {} } },
-        b({ name: "rain_nowcast", label: "Rain in the next two hours", selector: { boolean: {} } }, { name: "rain_bars", selector: { boolean: {} } })
+        _({ name: "rain_nowcast", label: "Rain in the next two hours", selector: { boolean: {} } }, { name: "rain_bars", selector: { boolean: {} } })
       ]
     },
     {
       custom: "section",
       key: "details",
       title: "Details",
-      secondary: (a.details ?? []).length ? "" : "None",
+      secondary: (i.details ?? []).length ? "" : "None",
       schema: [
         {
           name: "details",
@@ -5465,11 +5465,11 @@ const bl = {
       key: "look",
       title: "Look",
       schema: [
-        { ...j, group: "Card" },
-        ...a.glass === "none" ? [] : [{ ...we("glass_tint", "Glass color"), group: "Card" }],
+        { ...F, group: "Card" },
+        ...i.glass === "none" ? [] : [{ ...we("glass_tint", "Glass color"), group: "Card" }],
         ...A(
           "Icon",
-          b(
+          _(
             f("icon_style", [
               ["flat", "Original"],
               ["realistic", "Realistic (experimental)"],
@@ -5480,7 +5480,7 @@ const bl = {
         ),
         ...A(
           "Forecast",
-          b(
+          _(
             {
               ...f("bar_style", [
                 ["temperature", "By temperature"],
@@ -5489,43 +5489,43 @@ const bl = {
               ]),
               label: "Temperature bars"
             },
-            ...a.bar_style === "theme" ? [] : [{ ...x("bar_color"), label: "Bar colour" }]
+            ...i.bar_style === "theme" ? [] : [{ ...x("bar_color"), label: "Bar colour" }]
           ),
-          ...a.bar_style === "theme" ? [
-            b(
+          ...i.bar_style === "theme" ? [
+            _(
               { ...x("bar_cold_color"), label: "The coldest end", helper: "Default: the theme's second colour" },
               { ...x("bar_warm_color"), label: "The warmest end", helper: "Default: the theme's accent" }
             )
           ] : [],
-          b({ ...x("track_color"), label: "Track colour" }, { ...x("precip_color"), label: "Precipitation colour" })
+          _({ ...x("track_color"), label: "Track colour" }, { ...x("precip_color"), label: "Precipitation colour" })
         ),
         ...A("Rain", { ...x("rain_color"), label: "Rain bars colour" }),
         ...A(
           "Dividers",
-          b({ name: "dividers", selector: { boolean: {} } }, {
+          _({ name: "dividers", selector: { boolean: {} } }, {
             ...f("divider_style", [
               ["line", "Line (default)"],
               ["fade", "Fading out to the ends"]
             ]),
             label: "Divider look"
           }),
-          b({ ...x("divider_color"), label: "Divider colour" }, { name: "divider_size", label: "Divider thickness", selector: { number: { min: 1, max: 6, mode: "box", unit_of_measurement: "px" } } })
+          _({ ...x("divider_color"), label: "Divider colour" }, { name: "divider_size", label: "Divider thickness", selector: { number: { min: 1, max: 6, mode: "box", unit_of_measurement: "px" } } })
         )
       ]
     },
-    { custom: "section", key: "actions", title: "Actions", schema: ce(a, ["tap_action"]) },
+    { custom: "section", key: "actions", title: "Actions", schema: ce(i, ["tap_action"]) },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
   ]
-}, _a = (a) => {
-  const e = a.layout ?? "column";
+}, _a = (i) => {
+  const e = i.layout ?? "column";
   return [
-    b({ name: "title", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
-    ...a.title || a.collapsible ? [{ name: "description", label: "Description", helper: "A short line under the title: what the cards below are for", selector: { text: {} } }] : [],
-    b(
+    _({ name: "title", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+    ...i.title || i.collapsible ? [{ name: "description", label: "Description", helper: "A short line under the title: what the cards below are for", selector: { text: {} } }] : [],
+    _(
       { name: "collapsible", label: "Fold away", helper: "The title a header with an arrow: the cards hidden until it's tapped", selector: { boolean: {} } },
-      ...a.collapsible ? [{ name: "open", label: "Open to start", selector: { boolean: {} } }] : []
+      ...i.collapsible ? [{ name: "open", label: "Open to start", selector: { boolean: {} } }] : []
     ),
-    ...a.title ? [{ name: "count", label: "Count", helper: "After the title: how many cards it shows – and how many of them are on", selector: { boolean: {} } }] : [],
+    ...i.title ? [{ name: "count", label: "Count", helper: "After the title: how many cards it shows – and how many of them are on", selector: { boolean: {} } }] : [],
     { ...f("scrim", [["", "None (default)"], ["frosted", "Milky glass"]]), label: "Behind it", helper: "For a panel that is a page of the dashboard: the wallpaper clouds over while it is shown, as behind a pop-up" },
     {
       name: "room_group",
@@ -5534,7 +5534,7 @@ const bl = {
       selector: { text: {} }
     },
     { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
-    b(
+    _(
       f("layout", [
         ["column", "Column"],
         ["row", "Line"],
@@ -5544,24 +5544,24 @@ const bl = {
     ),
     ...e === "grid" ? [
       // own widths / heights set the count themselves: the plain count only without them
-      ...De(a.column_widths).length && De(a.row_heights).length ? [] : [
-        b(
+      ...De(i.column_widths).length && De(i.row_heights).length ? [] : [
+        _(
           ...[
-            De(a.column_widths).length ? void 0 : { name: "columns", selector: { number: { min: 1, max: 8, mode: "box" } } },
-            De(a.row_heights).length || a.masonry ? void 0 : { name: "rows", selector: { number: { min: 1, max: 8, mode: "box" } } }
+            De(i.column_widths).length ? void 0 : { name: "columns", selector: { number: { min: 1, max: 8, mode: "box" } } },
+            De(i.row_heights).length || i.masonry ? void 0 : { name: "rows", selector: { number: { min: 1, max: 8, mode: "box" } } }
           ].filter(Boolean)
         )
       ],
       // masonry: rows come from the cards' heights – no row settings
       { name: "masonry", selector: { boolean: {} } },
-      b(
+      _(
         ...[
           { name: "column_widths", label: "Column widths", helper: "e.g. 2 1 (shares), 60% 40% or 300px 1 – sets the number of columns; empty = Columns, all the same", selector: { text: {} } },
-          a.masonry ? void 0 : { name: "row_heights", label: "Row heights", helper: "as the columns, e.g. 1 2 or 200px 1 – sets the number of rows", selector: { text: {} } }
+          i.masonry ? void 0 : { name: "row_heights", label: "Row heights", helper: "as the columns, e.g. 1 2 or 200px 1 – sets the number of rows", selector: { text: {} } }
         ].filter(Boolean)
       ),
-      ...a.masonry ? [] : [
-        b(
+      ...i.masonry ? [] : [
+        _(
           { name: "row_height", label: "Row height", helper: "every row this tall, e.g. 234px – empty = Rows / Row heights", selector: { text: {} } },
           { name: "scroll", label: "Scroll up and down", helper: "rows that don't fit scroll inside the panel", selector: { boolean: {} } }
         ),
@@ -5571,13 +5571,13 @@ const bl = {
           ["false", "Each row as tall as its cards need"]
         ])
       ],
-      ...a.masonry ? [{ name: "masonry_fill", label: "Stretch the cards to the panel's height", helper: "Each column's cards share the room left below them", selector: { boolean: {} } }] : [],
+      ...i.masonry ? [{ name: "masonry_fill", label: "Stretch the cards to the panel's height", helper: "Each column's cards share the room left below them", selector: { boolean: {} } }] : [],
       { name: "min_column_width", selector: { number: { min: 80, max: 800, mode: "box", unit_of_measurement: "px" } } }
     ] : [],
     ...e === "row" ? [
       { name: "wrap", selector: { boolean: {} } },
-      b({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } }),
-      ...a.scroll ? [
+      _({ name: "scroll", selector: { boolean: {} } }, { name: "item_width", selector: { text: {} } }),
+      ...i.scroll ? [
         {
           name: "scroll_bleed",
           label: "Strip past the sides (px)",
@@ -5598,8 +5598,8 @@ const bl = {
         helper: "As many rows as fit the screen, the rest on the next pages – a tap on the picked room again (or its dots) turns them, a swipe up / down too. Tablets and computers – a phone keeps scrolling.",
         selector: { boolean: {} }
       },
-      ...a.pages ? [
-        b(
+      ...i.pages ? [
+        _(
           { name: "pages_avoid_dock", label: "Keep clear of the bottom dock", helper: "No card under the dock", selector: { boolean: {} } },
           { name: "pages_fill", label: "Fill the screen", helper: "Grid: when all fits on one page, its rows grow alike down to the screen's bottom (a bigger screen gets bigger cards)", selector: { boolean: {} } },
           {
@@ -5612,27 +5612,27 @@ const bl = {
           }
         ),
         ...(() => {
-          const t = /* @__PURE__ */ new Set(), o = (i) => {
-            if (!(!i || typeof i != "object")) {
-              if (Array.isArray(i)) return i.forEach(o);
-              i.condition === "select" && i.id && t.add(String(i.id));
-              for (const s of ["and", "or", "not", "conditions"]) o(i[s]);
+          const t = /* @__PURE__ */ new Set(), o = (a) => {
+            if (!(!a || typeof a != "object")) {
+              if (Array.isArray(a)) return a.forEach(o);
+              a.condition === "select" && a.id && t.add(String(a.id));
+              for (const s of ["and", "or", "not", "conditions"]) o(a[s]);
             }
           };
-          for (const i of a.cards ?? []) o(i?.visibility);
-          for (const i of a.pages_off ?? []) t.add(i);
+          for (const a of i.cards ?? []) o(a?.visibility);
+          for (const a of i.pages_off ?? []) t.add(a);
           return [
             {
               name: "pages_off",
               label: "Without pages in",
               helper: "These rooms keep scrolling as one long page",
-              selector: { select: { multiple: !0, custom_value: !0, mode: "dropdown", options: [...t].map((i) => ({ value: i, label: i })) } }
+              selector: { select: { multiple: !0, custom_value: !0, mode: "dropdown", options: [...t].map((a) => ({ value: a, label: a })) } }
             }
           ];
         })()
       ] : []
     ],
-    b(
+    _(
       f("align", [
         ["stretch", "Stretch"],
         ["start", "Start"],
@@ -5648,7 +5648,7 @@ const bl = {
       ])
     ),
     G("More", [
-      b({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "padding", selector: { text: {} } },
       f("role", [
         ["", "Normal (inside another panel: a tile)"],
@@ -5663,15 +5663,15 @@ const bl = {
   // columns: 3 – what a grid without the setting uses, shown in the field
   defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3 },
   // own column widths / row heights: the count follows them
-  adjust: (a, e) => {
-    const t = { ...a }, o = De(t.column_widths), i = De(t.row_heights);
-    return t.column_widths !== e.column_widths && o.length && (t.columns = o.length), t.row_heights !== e.row_heights && i.length && (t.rows = i.length), t;
+  adjust: (i, e) => {
+    const t = { ...i }, o = De(t.column_widths), a = De(t.row_heights);
+    return t.column_widths !== e.column_widths && o.length && (t.columns = o.length), t.row_heights !== e.row_heights && a.length && (t.rows = a.length), t;
   },
   form: _a,
   cards: [{ name: "cards", title: "Cards in the panel", hint: "Arranged by the panel layout (column, row or grid)." }],
   tabs: [
     { id: "cards", label: "Cards", icon: "mdi:card-multiple-outline", cards: ["cards"] },
-    { id: "layout", label: "Layout", icon: "mdi:view-grid-outline", form: (a) => [..._a(a), { custom: "size" }] },
+    { id: "layout", label: "Layout", icon: "mdi:view-grid-outline", form: (i) => [..._a(i), { custom: "size" }] },
     {
       id: "look",
       label: "Appearance",
@@ -5683,8 +5683,8 @@ const bl = {
           key: "panel-foreign",
           title: "Cards that are not glass",
           blocks: ["foreign"],
-          summary: (a) => {
-            const e = Si(a);
+          summary: (i) => {
+            const e = Si(i);
             return e ? `${e} ${c(e === 1 ? "card" : "cards")}` : c("None");
           }
         }
@@ -5732,29 +5732,42 @@ const bl = {
           key: "device",
           title: "Devices",
           open: !0,
-          form: [b(f("layout", da), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
-          summary: (a) => `${c(da.find(([e]) => e === (a.layout ?? "auto"))[1])} · ${c("mobile below")} ${a.breakpoint ?? 700} px`
+          form: [_(f("layout", da), { name: "breakpoint", selector: { number: { min: 300, max: 2e3, mode: "box", unit_of_measurement: "px" } } })],
+          summary: (i) => `${c(da.find(([e]) => e === (i.layout ?? "auto"))[1])} · ${c("mobile below")} ${i.breakpoint ?? 700} px`
         },
         {
           key: "screen",
           title: "Screen layout",
           open: !0,
           blocks: ["layout"],
-          summary: (a) => c(a.grid?.areas ? "Custom" : pe[a.preset ?? "classic"]?.label ?? a.preset)
+          summary: (i) => c(i.grid?.areas ? "Custom" : me[i.preset ?? "classic"]?.label ?? i.preset)
         },
         {
           key: "sizes",
           title: "Sizes and spacing",
           form: [
-            b({ name: "left_width", selector: { text: {} } }, { name: "gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }),
-            b(
+            _({ name: "left_width", selector: { text: {} } }, { name: "gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }),
+            _(
               { name: "column_widths", label: "Column widths", helper: "Each layout column from the left, e.g. 340px 1 (1 = the rest), 30% 1 or 300px 1 300px – or drag the lines between areas in the preview", selector: { text: {} } },
               { name: "row_heights", label: "Row heights", helper: "Each layout row from the top, e.g. 120px 1 – rows left out keep their own height", selector: { text: {} } }
             ),
-            b({ name: "padding", selector: { text: {} } }, { name: "offset", selector: { text: {} } }),
+            _({ name: "padding", selector: { text: {} } }, { name: "offset", selector: { text: {} } }),
             { name: "dock_space", selector: { number: { min: 0, max: 200, mode: "box", unit_of_measurement: "px" } } }
           ],
-          summary: (a) => ma(a, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 })
+          summary: (i) => pa(i, ["left_width", "column_widths", "row_heights", "padding", "offset", "dock_space"], { gap: 22 })
+        },
+        {
+          key: "fullscreen",
+          title: "Full screen",
+          form: [
+            {
+              name: "fullscreen",
+              label: "Hide Home Assistant's header and sidebar",
+              helper: "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only",
+              selector: { boolean: {} }
+            }
+          ],
+          summary: (i) => c(i.fullscreen ? "On" : "Off")
         },
         {
           key: "motion",
@@ -5773,20 +5786,20 @@ const bl = {
               selector: { boolean: {} }
             }
           ],
-          summary: (a) => c(a.animations === !1 ? "Off" : a.motion === !1 ? "No entrance" : "On")
+          summary: (i) => c(i.animations === !1 ? "Off" : i.motion === !1 ? "No entrance" : "On")
         },
         {
           key: "demo",
           title: "Demo home",
           form: [{ name: "demo", label: "Run on the made-up demo home", helper: "Every card here shows invented devices; switching them changes nothing in your home. Off: the cards use your entities.", selector: { boolean: {} } }],
-          summary: (a) => c(a.demo ? "On" : "Off")
+          summary: (i) => c(i.demo ? "On" : "Off")
         },
-        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], summary: (a) => c(bs(a) ? "On" : "Off") },
+        { key: "dock", title: "Bottom bar (dock)", blocks: ["dock"], summary: (i) => c(bs(i) ? "On" : "Off") },
         {
           key: "popups",
           title: "Pop-ups",
           blocks: ["popups"],
-          summary: (a) => [a.overlay_source?.dashboard ? `${c("from")} ${a.overlay_source.dashboard}` : c("from this dashboard"), a.responsive?.mobile?.overlay_source ? c("other on mobile") : ""].filter(Boolean).join(" · ")
+          summary: (i) => [i.overlay_source?.dashboard ? `${c("from")} ${i.overlay_source.dashboard}` : c("from this dashboard"), i.responsive?.mobile?.overlay_source ? c("other on mobile") : ""].filter(Boolean).join(" · ")
         }
       ]
     },
@@ -5801,8 +5814,8 @@ const bl = {
           title: "Day and night",
           open: !0,
           day: !0,
-          form: [f("appearance", pa)],
-          summary: (a) => c(pa.find(([e]) => e === (a.appearance ?? "auto"))[1])
+          form: [f("appearance", ma)],
+          summary: (i) => c(ma.find(([e]) => e === (i.appearance ?? "auto"))[1])
         },
         {
           key: "theme",
@@ -5812,30 +5825,30 @@ const bl = {
             { custom: "theme" },
             { name: "accent_first", label: "Accent first", helper: "Over the cards' own colours (modes, tiles)", selector: { boolean: {} } }
           ],
-          summary: (a) => {
-            const e = za.find(([t]) => t === a.palette)?.[1];
-            return c(a.accent || a.palette === "custom" ? "Custom" : e ?? "None");
+          summary: (i) => {
+            const e = za.find(([t]) => t === i.palette)?.[1];
+            return c(i.accent || i.palette === "custom" ? "Custom" : e ?? "None");
           }
         },
-        { key: "background", title: "Background", open: !0, blocks: ["wallpaper"], summary: (a) => a.wallpaper ? String(a.wallpaper).split("/").pop() : c("HA theme") },
-        { key: "glass", title: "Glass", open: !0, blocks: ["looks", "levels"], summary: (a) => c(tl[a.look ?? "liquid"] ?? a.look) },
+        { key: "background", title: "Background", open: !0, blocks: ["wallpaper"], summary: (i) => i.wallpaper ? String(i.wallpaper).split("/").pop() : c("HA theme") },
+        { key: "glass", title: "Glass", open: !0, blocks: ["looks", "levels"], summary: (i) => c(tl[i.look ?? "liquid"] ?? i.look) },
         {
           key: "buttons",
           title: "Round buttons",
           form: [
-            b(
+            _(
               { name: "round_button_size", label: "Round buttons", helper: "Every card's round button one size (px, default 40)", selector: { number: { min: 24, max: 64, step: 1, mode: "box", unit_of_measurement: "px" } } },
               { name: "round_button_primary_size", label: "Play / pause", helper: "The player's main button (px, default 48)", selector: { number: { min: 24, max: 80, step: 1, mode: "box", unit_of_measurement: "px" } } }
             )
           ],
-          summary: (a) => `${a.round_button_size ?? 40} / ${a.round_button_primary_size ?? 48} px`
+          summary: (i) => `${i.round_button_size ?? 40} / ${i.round_button_primary_size ?? 48} px`
         },
         {
           key: "foreign",
           title: "Cards that are not glass",
           blocks: ["foreign", "popupTheme"],
-          summary: (a) => {
-            const e = Si(a);
+          summary: (i) => {
+            const e = Si(i);
             return e ? `${e} ${c(e === 1 ? "card" : "cards")}` : c("None");
           }
         },
@@ -5844,7 +5857,7 @@ const bl = {
           title: "For advanced users",
           blocks: ["tuning"],
           form: [R("styles")],
-          summary: (a) => ma(a, ["styles"], {}, Object.keys(a.liquid ?? {}).length)
+          summary: (i) => pa(i, ["styles"], {}, Object.keys(i.liquid ?? {}).length)
         }
       ]
     }
@@ -5884,12 +5897,12 @@ const bl = {
 }, fl = {
   parts: rn,
   defaults: { hours: 24, smoothing: 1, animations: !0, animate_tabs: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "sensors",
       title: "Sensors",
-      secondary: (a.entities ?? []).length ? `${(a.entities ?? []).length}` : "",
+      secondary: (i.entities ?? []).length ? `${(i.entities ?? []).length}` : "",
       open: !0,
       schema: [{ custom: "hint", text: "A tab each – one shown at a time." }, { custom: "list", list: "entities" }]
     },
@@ -5897,9 +5910,9 @@ const bl = {
       custom: "section",
       key: "graph",
       title: "Graph",
-      secondary: `${a.hours ?? 24} h`,
+      secondary: `${i.hours ?? 24} h`,
       schema: [
-        b({ name: "title", label: "Line under the name", helper: "Default: the sensor's own name", selector: { text: {} } }, { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }),
+        _({ name: "title", label: "Line under the name", helper: "Default: the sensor's own name", selector: { text: {} } }, { name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }),
         { name: "smoothing", label: "Smoothing", helper: "0 – every step as it was … 12 – very calm", selector: { number: { min: 0, max: 12, mode: "slider" } } }
       ]
     },
@@ -5908,10 +5921,10 @@ const bl = {
       key: "look",
       title: "Look",
       schema: [
-        { ...j, group: "Card" },
+        { ...F, group: "Card" },
         ...A("Line", { ...x("color"), label: "Line colour", helper: "Default: the dashboard's accent; each sensor can have its own" }),
-        ...A("Tabs", b({ ...f("tabs_glass", [["", "Default"], ...z]), label: "Tabs material" }, { ...x("tabs_color"), label: "Tabs colour" })),
-        ...Ye(a, ...(a.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])
+        ...A("Tabs", _({ ...f("tabs_glass", [["", "Default"], ...z]), label: "Tabs material" }, { ...x("tabs_color"), label: "Tabs colour" })),
+        ...Ye(i, ...(i.entities ?? []).length > 1 ? [{ name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }] : [])
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -5920,23 +5933,23 @@ const bl = {
     {
       name: "entities",
       title: "Sensors (a tab each)",
-      label: (a) => a.name ?? Y(a.entity) ?? "Sensor",
+      label: (i) => i.name ?? Y(i.entity) ?? "Sensor",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
-        b({ name: "name", selector: { text: {} } }, { ...x("color"), label: "Line colour" })
+        _({ name: "name", selector: { text: {} } }, { ...x("color"), label: "Line colour" })
       ]
     }
   ]
 }, wl = {
   parts: fn,
   defaults: { animations: !0, animate_drag: !0, animate_tabs: !0, controls_in_header: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "schedules",
       title: "Schedules",
-      secondary: a.title ?? "",
+      secondary: i.title ?? "",
       open: !0,
       schema: [
         {
@@ -5952,7 +5965,7 @@ const bl = {
           label: "Week",
           helper: "For the phone alone: switch the preview to Mobile"
         },
-        ...a.orientation === "vertical" ? [
+        ...i.orientation === "vertical" ? [
           {
             name: "visible_days",
             label: "Days in view",
@@ -5961,7 +5974,7 @@ const bl = {
               number: { min: 1, max: 7, step: 1, mode: "slider" }
             }
           },
-          ...Number(a.visible_days ?? 7) < 7 ? [
+          ...Number(i.visible_days ?? 7) < 7 ? [
             {
               name: "peek_day",
               label: "The next day showing",
@@ -5985,7 +5998,7 @@ const bl = {
       custom: "section",
       key: "controls",
       title: "Controls",
-      secondary: a.controls_in_header === !1 ? "Over the week" : "In the pop-up's header",
+      secondary: i.controls_in_header === !1 ? "Over the week" : "In the pop-up's header",
       schema: [
         {
           name: "controls_in_header",
@@ -5999,7 +6012,7 @@ const bl = {
       custom: "section",
       key: "modes",
       title: "Modes",
-      secondary: (a.modes ?? []).map((e) => e.name ?? "").filter(Boolean).join(" · ") || "Comfort · Eco · Away",
+      secondary: (i.modes ?? []).map((e) => e.name ?? "").filter(Boolean).join(" · ") || "Comfort · Eco · Away",
       schema: [
         { custom: "hint", text: "What an hour can be. A new schedule starts with these; each schedule keeps its own temperatures (set in the card's menu). The preset: the devices' own of that name is used when they have one." },
         { custom: "list", list: "modes" }
@@ -6010,17 +6023,17 @@ const bl = {
       key: "look",
       title: "Look",
       schema: [
-        { ...j, group: "Card" },
+        { ...F, group: "Card" },
         ...A(
           "Tabs",
-          b(
+          _(
             { ...f("tabs_glass", [["", "Default"], ...z]), label: "Material", helper: "Their material over the week – and in the pop-up's header when they go there (Controls)" },
             { ...x("tabs_color"), label: "Colour" }
           )
         ),
         ...A("Blocks", { ...f("bars_glass", [["", "Default (liquid glass)"], ...z]), label: "Material", helper: "Liquid glass over a glow of the mode's colour; another material: its look, the glow on it" }),
         ...Ye(
-          a,
+          i,
           { name: "animate_drag", label: "Blocks spring and melt", helper: "Dragged edges spring to the half hour and melt into a neighbour of the same mode", selector: { boolean: {} } },
           { name: "animate_tabs", label: "The knob slides", helper: "To the tab picked", selector: { boolean: {} } }
         )
@@ -6032,34 +6045,34 @@ const bl = {
     {
       name: "modes",
       title: "Modes",
-      label: (a) => a.name || a.id || "Mode",
+      label: (i) => i.name || i.id || "Mode",
       create: () => ({ id: "", name: "", temperature: 21 }),
-      initial: () => On.map((a) => ({ ...a })),
+      initial: () => On.map((i) => ({ ...i })),
       item: () => [
-        b({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
-        b(
+        _({ name: "name", label: "Name", selector: { text: {} } }, { name: "id", label: "Id", helper: "Kept in the schedule's blocks – don't change it once used", selector: { text: {} } }),
+        _(
           { name: "temperature", label: "Temperature", selector: { number: { min: 5, max: 30, step: 0.5, mode: "box", unit_of_measurement: "°" } } },
           { name: "preset", label: "Devices' preset", helper: "e.g. comfort, eco, sleep", selector: { text: {} } }
         ),
-        b({ name: "icon", selector: { icon: {} } }, { ...x("color"), label: "Colour" })
+        _({ name: "icon", selector: { icon: {} } }, { ...x("color"), label: "Colour" })
       ]
     }
   ]
 }, vl = {
   parts: an,
   defaults: { width: "92%", thickness: 4, opacity: 0.55, margin: 8, line: !0 },
-  form: (a) => {
-    const e = !!a.secondary && typeof a.secondary == "object";
+  form: (i) => {
+    const e = !!i.secondary && typeof i.secondary == "object";
     return [
       {
         custom: "section",
         key: "heading",
         title: "Heading",
-        secondary: [a.name ?? "", typeof a.secondary == "string" ? a.secondary : ""].filter(Boolean).join(" · ") || "Optional",
+        secondary: [i.name ?? "", typeof i.secondary == "string" ? i.secondary : ""].filter(Boolean).join(" · ") || "Optional",
         open: !0,
         schema: [
           { custom: "hint", text: "A heading in front of the line – a section of a card. Empty: just the line." },
-          b({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+          _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
           e ? { ...R("secondary"), label: "Second line per period", helper: "day: … · week: … · month: … · year: … – {period} is the one picked" } : { name: "secondary", label: "Second line", helper: "Quieter, under the name. {period}: the period picked on a period bar; {sensor.x}: an entity's state", selector: { text: {} } },
           {
             type: "expandable",
@@ -6073,11 +6086,11 @@ const bl = {
         custom: "section",
         key: "line",
         title: "Line",
-        secondary: a.line === !1 ? c("Off") : `${a.width ?? "92%"} · ${a.thickness ?? 4} px`,
+        secondary: i.line === !1 ? c("Off") : `${i.width ?? "92%"} · ${i.thickness ?? 4} px`,
         schema: [
           { name: "line", label: "Line", helper: "Off: only the heading", selector: { boolean: {} } },
-          ...a.line === !1 ? [] : [
-            b(
+          ...i.line === !1 ? [] : [
+            _(
               { name: "width", label: "Length", helper: "e.g. 92% or 120px", selector: { text: {} } },
               { name: "thickness", label: "Thickness", selector: { number: { min: 1, max: 12, mode: "box", unit_of_measurement: "px" } } }
             ),
@@ -6089,11 +6102,11 @@ const bl = {
       { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
     ];
   }
-}, Xe = (a, e = []) => () => [
-  { name: "entity", selector: { entity: a ? { domain: a } : {} } },
-  b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+}, Xe = (i, e = []) => () => [
+  { name: "entity", selector: { entity: i ? { domain: i } : {} } },
+  _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   ...e
-], Ee = (a) => (e) => e.name || Y(e.entity) || a, ae = [
+], Ee = (i) => (e) => e.name || Y(e.entity) || i, ae = [
   { name: "pills", title: "Values", icon: "mdi:numeric", hint: "A reading in a pill", label: Ee("Value"), create: () => ({ entity: "" }), item: Xe() },
   {
     name: "charts",
@@ -6103,8 +6116,8 @@ const bl = {
     label: Ee("Graph"),
     create: () => ({ entity: "", hours: 24 }),
     item: Xe(["sensor"], [
-      b({ name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box" } } }, { ...x("color"), label: "Colour" }),
-      b({ name: "min", label: "Floor", selector: { number: { mode: "box" } } }, { name: "max", label: "Top", selector: { number: { mode: "box" } } })
+      _({ name: "hours", label: "Hours", selector: { number: { min: 1, max: 168, mode: "box" } } }, { ...x("color"), label: "Colour" }),
+      _({ name: "min", label: "Floor", selector: { number: { mode: "box" } } }, { name: "max", label: "Top", selector: { number: { mode: "box" } } })
     ])
   },
   {
@@ -6126,9 +6139,9 @@ const bl = {
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
-      b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "action", label: "Action", selector: { ui_action: {} } },
-      b({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
+      _({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
     ]
   },
   {
@@ -6140,9 +6153,9 @@ const bl = {
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", helper: "A button, script or scene to press – or an action below", selector: { entity: { domain: ["button", "input_button", "script", "scene", "automation"] } } },
-      b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "action", label: "Action", selector: { ui_action: {} } },
-      b({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
+      _({ name: "close", label: "Then close the sidebar", selector: { boolean: {} } }, { name: "open_sidebar", label: "Open the sidebar", helper: "Its id", selector: { text: {} } })
     ]
   },
   { name: "selects", title: "Choices", icon: "mdi:format-list-bulleted", hint: "A mode or program as chips", label: Ee("Choice"), create: () => ({ entity: "" }), item: Xe(["select", "input_select"]) },
@@ -6152,9 +6165,9 @@ const bl = {
   title: "Programs",
   icon: "mdi:format-list-checks",
   hint: "The appliance's programs, their options and start",
-  label: (a) => a.name || "Programs",
+  label: (i) => i.name || "Programs",
   create: () => ({ name: "Programs" }),
-  item: () => [b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })]
+  item: () => [_({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } })]
 }, kl = [
   ["coffee", "Coffee machine"],
   ["dishwasher", "Dishwasher"],
@@ -6172,29 +6185,29 @@ const bl = {
   {
     name: "bar_buttons",
     title: "Buttons on the bar",
-    label: (a) => a.name ?? Y(a.entity) ?? "Entity",
+    label: (i) => i.name ?? Y(i.entity) ?? "Entity",
     create: () => ({ entity: "" }),
     // as a room card's buttons – without what only a room has (a washer's run, a count of lights, a label under it)
-    item: (a) => li(a).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
+    item: (i) => li(i).filter((e) => !["washer", "count", "label"].includes(String(e.name)))
   },
   {
     name: "presets",
     title: "Saved positions",
-    label: (a) => a.name || String(a.value ?? "") || "Position",
+    label: (i) => i.name || String(i.value ?? "") || "Position",
     create: () => ({ name: "", value: 0 }),
     item: () => [
-      b({ name: "name", selector: { text: {} } }, { name: "value", label: "Value", helper: "In the device's units (cm, %…)", selector: { number: { mode: "box", step: 0.1 } } }),
+      _({ name: "name", selector: { text: {} } }, { name: "value", label: "Value", helper: "In the device's units (cm, %…)", selector: { number: { mode: "box", step: 0.1 } } }),
       { name: "icon", selector: { icon: {} } }
     ]
   },
   {
     name: "scenes",
     title: "Scenes",
-    label: (a) => a.name || Y(a.entity) || "Scene",
+    label: (i) => i.name || Y(i.entity) || "Scene",
     create: () => ({ entity: "" }),
     item: () => [
       { name: "entity", selector: { entity: { domain: "scene" } } },
-      b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+      _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
       { name: "image", label: "Picture", helper: "Instead of the icon: an image URL", selector: { text: {} } }
     ]
   }
@@ -6204,20 +6217,20 @@ const bl = {
 ], $l = [
   { group: "Shown as", value: "bar", label: "Bar – a bar of glass, its drawer under it", rows: [["p", "n", "n", "b"]] },
   { group: "Shown as", value: "tile", label: "Tile – its picture and a bar", rows: [["n", "n"], ["p", "p"], ["s", "b"]] }
-], xs = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"], Sl = (a) => {
-  const e = String(a.entity ?? "").split(".")[0];
-  return (a.size === "large" || a.size !== "small" && !!a.image) && a.show_bar !== !1 && e !== "climate" && e !== "water_heater";
+], xs = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers"], Sl = (i) => {
+  const e = String(i.entity ?? "").split(".")[0];
+  return (i.size === "large" || i.size !== "small" && !!i.image) && i.show_bar !== !1 && e !== "climate" && e !== "water_heater";
 };
-function $s(a, e, t = {}) {
-  if (a.button !== void 0 && a.button !== "auto" || !Sl(a) || !a.entity) return a;
-  const o = !!t.panel || !!a.panel || xs.some((i) => (a[i] ?? []).length) || String(a.entity).startsWith("light.");
-  return { ...a, button: t.own ?? Tn(a, e?.states[a.entity], { panel: o, machine: t.machine }) };
+function $s(i, e, t = {}) {
+  if (i.button !== void 0 && i.button !== "auto" || !Sl(i) || !i.entity) return i;
+  const o = !!t.panel || !!i.panel || xs.some((a) => (i[a] ?? []).length) || String(i.entity).startsWith("light.");
+  return { ...i, button: t.own ?? Tn(i, e?.states[i.entity], { panel: o, machine: t.machine }) };
 }
-function Al(a) {
-  if (a.panel) return { card: a.panel };
-  if (a.__sidebar) return { card: a.__sidebar };
-  const e = xs.filter((t) => (a[t] ?? []).length);
-  return e.length ? { card: { type: "custom:glass-device-panel", ...Object.fromEntries(e.map((t) => [t, a[t]])) } } : String(a.entity ?? "").startsWith("light.") ? { light: { entity: a.entity, scenes: a.scenes } } : {};
+function Al(i) {
+  if (i.panel) return { card: i.panel };
+  if (i.__sidebar) return { card: i.__sidebar };
+  const e = xs.filter((t) => (i[t] ?? []).length);
+  return e.length ? { card: { type: "custom:glass-device-panel", ...Object.fromEntries(e.map((t) => [t, i[t]])) } } : String(i.entity ?? "").startsWith("light.") ? { light: { entity: i.entity, scenes: i.scenes } } : {};
 }
 const Cl = {
   sidebar: "Sidebar",
@@ -6235,9 +6248,9 @@ const Cl = {
   lists: [...ks, ...ae],
   defaults: { size: "auto", ink: "auto", show_toggle: !0, drag_level: !0, show_bar: !0, image_mode: "cutout", bar_style: "full", effect: "auto", progress_style: "bar", tap_opens: "toggle" },
   // the round button shown as the card does it – the one it has, not "automatic"
-  normalize: (a, e) => $s(a, e),
-  form: (a, e) => {
-    const t = String(a.entity ?? "").split(".")[0], o = a.size === "large" || a.size !== "small" && !!a.image, i = o && !!a.image && a.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && a.show_bar !== !1, l = r && !n && a.button !== !1 && a.button !== "none", d = !s && a.show_toggle !== !1, m = !!a.__appliance, p = !!a.__machine, h = !!a.progress || p, _ = a.progress_style ?? "bar", y = o && h && _ !== "bar", g = (C, D, N = "Default") => ({ ...f(C, [["", N], ...z]), label: D }), w = (C, D, N, M = !1, q) => ({ custom: "section", key: C, title: D, open: M, ...q ? { secondary: q } : {}, schema: N }), v = typeof a.button == "object" && a.button ? a.button.play_pause ? "play_pause" : "action" : a.button === !1 ? "none" : a.button ?? "auto", $ = (a.bar_buttons ?? []).length, k = a.image ? String(a.image).split("/").pop().split("?")[0] : "", L = o ? "large" : "small", B = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", T = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", P = t === "light" || t === "media_player" || t === "cover", E = !!a.value;
+  normalize: (i, e) => $s(i, e),
+  form: (i, e) => {
+    const t = String(i.entity ?? "").split(".")[0], o = i.size === "large" || i.size !== "small" && !!i.image, a = o && !!i.image && i.image_mode === "cover", s = t === "sensor" || t === "binary_sensor", n = t === "climate" || t === "water_heater", r = o && i.show_bar !== !1, l = r && !n && i.button !== !1 && i.button !== "none", d = !s && i.show_toggle !== !1, p = !!i.__appliance, m = !!i.__machine, h = !!i.progress || m, g = i.progress_style ?? "bar", y = o && h && g !== "bar", b = (C, D, N = "Default") => ({ ...f(C, [["", N], ...z]), label: D }), w = (C, D, N, M = !1, q) => ({ custom: "section", key: C, title: D, open: M, ...q ? { secondary: q } : {}, schema: N }), v = typeof i.button == "object" && i.button ? i.button.play_pause ? "play_pause" : "action" : i.button === !1 ? "none" : i.button ?? "auto", $ = (i.bar_buttons ?? []).length, k = i.image ? String(i.image).split("/").pop().split("?")[0] : "", L = o ? "large" : "small", B = { light: "brightness", media_player: "volume", fan: "speed", cover: "position", number: "its value", input_number: "its value" }[t] ?? "", T = { light: "Brightness", media_player: "Volume", fan: "Speed", cover: "Position", number: "Value", input_number: "Value" }[t] ?? "", P = t === "light" || t === "media_player" || t === "cover", E = !!i.value;
     return [
       // what it is: its entity, its name and icon – as a room card's "Room"
       w(
@@ -6245,9 +6258,9 @@ const Cl = {
         "Device",
         [
           // an appliance (a kind of its own) is the appliance card's – its Device section comes from there
-          ...m ? a.__device : [{ name: "entity", selector: { entity: {} } }],
-          b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-          ...m ? a.__slots ?? [] : []
+          ...p ? i.__device : [{ name: "entity", selector: { entity: {} } }],
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          ...p ? i.__slots ?? [] : []
         ],
         !0
       ),
@@ -6256,10 +6269,10 @@ const Cl = {
         "layout",
         "Layout",
         [
-          ...a.__layout ?? [],
+          ...i.__layout ?? [],
           { custom: "tiles", name: "size", default: L, options: xl },
           ...o && !n ? [
-            b(
+            _(
               { ...f("bar_style", [["full", "One bar"], ["split", "Bar and button apart"]]), label: "Bar" },
               { name: "show_bar", label: "Show the bar", selector: { boolean: {} } }
             )
@@ -6268,7 +6281,7 @@ const Cl = {
           { name: "active", label: "Lit when", helper: "A condition – empty: by the device's state. A scene lit while it is the last one run: last_of: [scene.relax, scene.read]", selector: { object: {} } }
         ],
         !0,
-        (m ? `${c(a.view === "tile" ? "Tile" : "Bar")} · ` : "") + c(o ? "Picture" : "Compact")
+        (p ? `${c(i.view === "tile" ? "Tile" : "Bar")} · ` : "") + c(o ? "Picture" : "Compact")
       ),
       // the bar's buttons: its round one and any of your own – as a room card's "Buttons"
       ...r && !n ? [
@@ -6279,13 +6292,13 @@ const Cl = {
             {
               ...f(
                 "button",
-                [.../* @__PURE__ */ new Set([...An(a, a.entity ? e?.states[a.entity] : void 0, p), v])].filter((C) => C !== "auto").map((C) => [C, Cl[C] ?? C])
+                [.../* @__PURE__ */ new Set([...An(i, i.entity ? e?.states[i.entity] : void 0, m), v])].filter((C) => C !== "auto").map((C) => [C, Cl[C] ?? C])
               ),
               label: "Round button",
               helper: "At the bar's end"
             },
-            ...v === "action" ? [b({ name: "button_icon", label: "Button icon", selector: { icon: {} } }, {}), { name: "button_action", label: "Button action", selector: { ui_action: {} } }] : [],
-            ...a.progress && !p && l ? [{ name: "pause_action", label: "Round button while running", helper: "Default: toggles the pause entity", selector: { ui_action: {} } }] : [],
+            ...v === "action" ? [_({ name: "button_icon", label: "Button icon", selector: { icon: {} } }, {}), { name: "button_action", label: "Button action", selector: { ui_action: {} } }] : [],
+            ...i.progress && !m && l ? [{ name: "pause_action", label: "Round button while running", helper: "Default: toggles the pause entity", selector: { ui_action: {} } }] : [],
             { custom: "list", list: "bar_buttons" }
           ],
           !0,
@@ -6293,13 +6306,13 @@ const Cl = {
         )
       ] : [],
       // its picture (or values in its place) – as a room card's "Photo"
-      ...a.size === "small" ? [] : [
+      ...i.size === "small" ? [] : [
         w(
           "photo",
           "Photo",
           [
             { name: "image", label: "Picture", helper: "Image URL, e.g. /local/devices/my-device.png – for a cut-out a PNG with a transparent background, the device seen from the front", selector: { text: {} } },
-            ...o && a.image ? [
+            ...o && i.image ? [
               {
                 ...f("image_mode", [
                   ["cutout", "Cut out – the device on the tile's colour, with a shadow"],
@@ -6307,8 +6320,8 @@ const Cl = {
                 ]),
                 label: "Picture style"
               },
-              ...i ? [{ name: "image_position", label: "Photo focus", helper: "The part of the photo kept visible: center (default), left, 30% 40%…", selector: { text: {} } }] : [],
-              ...i ? [] : [{ name: "image_scale", label: "Picture size", helper: "1 = as it fits; 1.2 = a fifth larger", selector: { number: { min: 0.5, max: 2, step: 0.05, mode: "box" } } }],
+              ...a ? [{ name: "image_position", label: "Photo focus", helper: "The part of the photo kept visible: center (default), left, 30% 40%…", selector: { text: {} } }] : [],
+              ...a ? [] : [{ name: "image_scale", label: "Picture size", helper: "1 = as it fits; 1.2 = a fifth larger", selector: { number: { min: 0.5, max: 2, step: 0.05, mode: "box" } } }],
               {
                 ...f("image_color", [
                   ["active", "Coloured when on, grey when off"],
@@ -6317,7 +6330,7 @@ const Cl = {
                 label: "Picture colour"
               }
             ] : [],
-            ...a.image ? [] : [
+            ...i.image ? [] : [
               {
                 name: "stats",
                 label: "Values instead of the picture",
@@ -6326,23 +6339,23 @@ const Cl = {
               }
             ]
           ],
-          !!a.image,
+          !!i.image,
           k || "Instead of the icon"
         )
       ],
       // its level (a lamp's brightness, a speaker's volume…): what sets it – the large tile's bar, a drag across the small one
-      ...B && !p ? [
+      ...B && !m ? [
         w(
           "level",
           "Level",
           [
             {
               custom: "hint",
-              text: (o ? c(r ? E ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : P && a.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(B))
+              text: (o ? c(r ? E ? "The bar shows another entity – it doesn't set the {0}." : "Drag the bar to set the {0}." : "The bar is hidden – the {0} is set in the sidebar.") : P && i.drag_level !== !1 ? c("Drag across the tile to set the {0}.") : c("Set the {0} in the sidebar.")).replace("{0}", c(B))
             },
             ...!o && P ? [{ name: "drag_level", label: "Drag sets the level", helper: "Off: the tile only switches", selector: { boolean: {} } }] : [],
-            ...(r || !o) && !a.progress && !a.__hasValue ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: "Another entity instead", selector: { entity: {} } }] : [],
-            ...r && !m && !E ? [{ custom: "list", list: "presets" }] : []
+            ...(r || !o) && !i.progress && !i.__hasValue ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: "Another entity instead", selector: { entity: {} } }] : [],
+            ...r && !p && !E ? [{ custom: "list", list: "presets" }] : []
           ],
           !1,
           T
@@ -6350,14 +6363,14 @@ const Cl = {
       ] : [],
       // a run it goes through (a dishwasher's, an oven's): a sensor with the percent done – both sizes; an
       // appliance's machine finds its own (its slots, in the Device section)
-      ...p || n || m ? [] : [
+      ...m || n || p ? [] : [
         w(
           "progress",
           "Progress",
           [
             { name: "progress", label: "Progress (%)", helper: "Percent done", selector: { entity: { domain: ["sensor", "number", "input_number"] } } },
-            ...a.progress ? [
-              b(
+            ...i.progress ? [
+              _(
                 { name: "remaining", label: "Time left", helper: "Time left or the end time", selector: { entity: {} } },
                 { name: "pause_entity", label: "Paused when on", helper: "On while paused", selector: { entity: {} } }
               ),
@@ -6373,11 +6386,11 @@ const Cl = {
                 }
               ] : [],
               di,
-              ...pi(a)
+              ...mi(i)
             ] : []
           ],
-          !!a.progress,
-          a.progress ? "On" : "Optional"
+          !!i.progress,
+          i.progress ? "On" : "Optional"
         )
       ],
       // the words under the name, a reading on the bar of a device without a level of its own
@@ -6386,11 +6399,11 @@ const Cl = {
         "Status line",
         [
           ...o ? [{ name: "label", label: "Text under the name", selector: { text: {} } }] : [],
-          ...o && !a.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : [],
-          ...!B && !a.__hasValue && !(h && _ !== "ring") && (r || !o) ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: n ? "Another entity instead of the set temperature" : "Another entity instead of its state", selector: { entity: {} } }] : [],
-          ...t === "vacuum" && !p ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : [],
+          ...o && !i.label ? [{ name: "show_state", label: "State under the name", helper: "When no text is set – e.g. On, Open, Running", selector: { boolean: {} } }] : [],
+          ...!B && !i.__hasValue && !(h && g !== "ring") && (r || !o) ? [{ name: "value", label: o ? "The bar shows" : "The corner shows", helper: n ? "Another entity instead of the set temperature" : "Another entity instead of its state", selector: { entity: {} } }] : [],
+          ...t === "vacuum" && !m ? [{ name: "battery", label: "Battery", helper: "Only when the device doesn't report its battery itself", selector: { entity: {} } }] : [],
           // the status light of old: a bar button does it now (a problem sensor, lit in its colour)
-          ...a.status && !p && !a.__hasValue ? [
+          ...i.status && !m && !i.__hasValue ? [
             { name: "status", label: "Status light", helper: "A problem or connectivity sensor – a dot with All good / Problem / Offline in the button's place", selector: { entity: {} } },
             { name: "status_icon", label: "Status icon", selector: { icon: {} } }
           ] : []
@@ -6399,7 +6412,7 @@ const Cl = {
       // its colours and motion
       w("look", "Colours and motion", [
         { ...x("color"), label: "Colour when on", helper: "Default: the dashboard's accent, else by the device type" },
-        ...i ? [] : [
+        ...a ? [] : [
           {
             ...f("tile_color", [
               ["active", "Coloured when on, the card's surface when off"],
@@ -6430,7 +6443,7 @@ const Cl = {
             ]),
             label: "Animation while running"
           },
-          ...i && a.effect !== "none" ? [{ name: "effect_position", label: "Animation position", helper: "Where the device stands on the photo: 78% 55%… (default: the middle)", selector: { text: {} } }] : []
+          ...a && i.effect !== "none" ? [{ name: "effect_position", label: "Animation position", helper: "Where the device stands on the photo: 78% 55%… (default: the middle)", selector: { text: {} } }] : []
         ] : []
       ]),
       // the sidebar from the right: what is in it; it opens by itself (the round button, a small tile's tap)
@@ -6438,37 +6451,37 @@ const Cl = {
         "sidebar",
         "Sidebar",
         [
-          ...a.__sidebarHead ?? [{ custom: "hint", text: a.panel ? "Shows a card of your own – change it in the code editor ({})." : "Opens a sidebar with additional information." }],
-          ...t === "light" && !m && !a.panel ? [{ custom: "list", list: "scenes" }] : [],
-          ...a.panel || t === "light" ? [] : [{ custom: "picks", lists: [...a.programs ? ["programs"] : [], ...ae.map((C) => C.name)], add: "+ Add to the sidebar", sidebar: !0 }],
-          ...a.__sidebarTail ?? [],
-          { custom: "sidebar", ...Al(a) },
+          ...i.__sidebarHead ?? [{ custom: "hint", text: i.panel ? "Shows a card of your own – change it in the code editor ({})." : "Opens a sidebar with additional information." }],
+          ...t === "light" && !p && !i.panel ? [{ custom: "list", list: "scenes" }] : [],
+          ...i.panel || t === "light" ? [] : [{ custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((C) => C.name)], add: "+ Add to the sidebar", sidebar: !0 }],
+          ...i.__sidebarTail ?? [],
+          { custom: "sidebar", ...Al(i) },
           ...o ? [{ ...f("tap_opens", [["toggle", t === "light" ? "Switches the light" : "Switches it"], ["panel", "Opens the sidebar too"]]), label: "A tap on the tile" }] : [],
           { name: "panel_title", label: "Sidebar title", helper: "Default: the name", selector: { text: {} } }
         ],
         !1,
         "Optional"
       ),
-      w("actions", "Actions", ce(a)),
+      w("actions", "Actions", ce(i)),
       // the parts' materials: in the card's Appearance (each part's group; the card's glass the editor adds)
-      ...r ? A("Bar", b({ ...g("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...x("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
+      ...r ? A("Bar", _({ ...b("bar_glass", "Bar material"), helper: "Default: liquid glass (WebGL)" }, { ...x("bar_color"), label: "Bar colour", helper: "Tints a CSS material" })) : [],
       ...r && (l || n) ? A(
         "Round button",
-        b(
-          { ...g("button_glass", n ? "− / + buttons material" : "Round button material"), helper: a.bar_style === "split" && !n ? "Default: the bar's" : "Default: a light fill in the bar" },
+        _(
+          { ...b("button_glass", n ? "− / + buttons material" : "Round button material"), helper: i.bar_style === "split" && !n ? "Default: the bar's" : "Default: a light fill in the bar" },
           { ...x("button_color"), label: "Button colour", helper: "Tints a CSS material" }
         )
       ) : [],
       ...y ? A(
         "Ring",
-        b(
-          { ...g("ring_glass", "Ring disc material", i ? "Default" : "None"), helper: i ? "Default: the bar's" : "A disc of glass under the ring" },
+        _(
+          { ...b("ring_glass", "Ring disc material", a ? "Default" : "None"), helper: a ? "Default: the bar's" : "A disc of glass under the ring" },
           { ...x("ring_color"), label: "Ring disc colour", helper: "Tints a CSS material" }
         ),
         { ...x("ring_arc_color"), label: "Ring arc colour", helper: "Default: the dashboard's accent, with a light gradient" }
       ) : [],
-      ...!o && !a.stats?.length ? A("Icon", b(g("icon_glass", "Icon disc material", "Default (faint)"), { ...x("icon_color"), label: "Icon disc colour" })) : [],
-      ...d ? A("Switch", b({ ...g("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...x("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
+      ...!o && !i.stats?.length ? A("Icon", _(b("icon_glass", "Icon disc material", "Default (faint)"), { ...x("icon_color"), label: "Icon disc colour" })) : [],
+      ...d ? A("Switch", _({ ...b("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...x("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" })) : []
     ];
   }
 }, Ol = {
@@ -6476,13 +6489,13 @@ const Cl = {
   parts: Xs,
   defaults: { days: 5, max_events: 6, show_location: !1, show_title: !1, hide_empty: !1, tap_opens: "glass" },
   form: [
-    b(
+    _(
       { name: "days", selector: { number: { min: 1, max: 31, mode: "box" } } },
       { name: "max_events", selector: { number: { min: 1, max: 30, mode: "box" } } }
     ),
-    b({ name: "show_location", selector: { boolean: {} } }, { name: "hide_empty", selector: { boolean: {} } }),
+    _({ name: "show_location", selector: { boolean: {} } }, { name: "hide_empty", selector: { boolean: {} } }),
     { name: "fit", selector: { boolean: {} } },
-    b({ name: "show_title", selector: { boolean: {} } }, { name: "title", selector: { text: {} } }),
+    _({ name: "show_title", selector: { boolean: {} } }, { name: "title", selector: { text: {} } }),
     {
       ...f("tap_opens", [
         ["glass", "Glass full calendar – add, edit and drag events"],
@@ -6490,13 +6503,13 @@ const Cl = {
       ]),
       label: "A tap opens"
     },
-    G("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, j, R("styles")])
+    G("Actions and advanced", [{ name: "tap_action", selector: { ui_action: {} } }, F, R("styles")])
   ],
   lists: [
     {
       name: "calendars",
       title: "Calendars",
-      label: (a) => a.name ?? Y(a.entity) ?? "Calendar",
+      label: (i) => i.name ?? Y(i.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, x()]
     }
@@ -6506,10 +6519,10 @@ const Cl = {
   ["week", "Week"],
   ["day", "Day"],
   ["agenda", "Agenda"]
-].map(([a, e]) => ({ value: a, label: e })), Tl = {
+].map(([i, e]) => ({ value: i, label: e })), Tl = {
   parts: Zs,
   defaults: { image: "months", hemisphere: "auto", agenda_days: 30, close: !0, weekends: "tint", views: ["month", "week", "day", "agenda"], phone_views: ["day", "agenda"] },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "view",
@@ -6576,8 +6589,8 @@ const Cl = {
             ]),
             label: "Picture"
           },
-          ...a.image === "custom" ? [{ name: "image_url", label: "Your picture", helper: "/local/photo.jpg (a file in config/www) or https://…", selector: { text: {} } }] : [],
-          ...a.image === "months" || !a.image ? [
+          ...i.image === "custom" ? [{ name: "image_url", label: "Your picture", helper: "/local/photo.jpg (a file in config/www) or https://…", selector: { text: {} } }] : [],
+          ...i.image === "months" || !i.image ? [
             {
               ...f("hemisphere", [
                 ["auto", "By Home Assistant's location"],
@@ -6601,17 +6614,17 @@ const Cl = {
         ),
         ...A(
           "Header",
-          b({ ...f("controls_glass", [["", "Default"], ...z]), label: "Switches' material" }, { ...x("controls_color"), label: "Their colour" }),
+          _({ ...f("controls_glass", [["", "Default"], ...z]), label: "Switches' material" }, { ...x("controls_color"), label: "Their colour" }),
           { ...x("picked_color"), label: "The picked one", helper: "Default dark grey (sunk in at night)" }
         ),
         ...A(
           "Calendar",
-          b({ ...f("panel_glass", [["", "Default"], ...z]), label: "Material" }, { ...x("panel_color"), label: "Colour" }),
+          _({ ...f("panel_glass", [["", "Default"], ...z]), label: "Material" }, { ...x("panel_color"), label: "Colour" }),
           { ...x("today_color"), label: "Today", helper: "The date's circle and the line at the time now (default red)" }
         ),
         ...A(
           "Detail",
-          b({ ...f("sheet_glass", [["", "As the calendar"], ...z]), label: "Material" }, { ...x("sheet_color"), label: "Colour" }),
+          _({ ...f("sheet_glass", [["", "As the calendar"], ...z]), label: "Material" }, { ...x("sheet_color"), label: "Colour" }),
           { custom: "hint", text: "An event's detail and the form that adds or changes one" }
         )
       ]
@@ -6621,7 +6634,7 @@ const Cl = {
     {
       name: "calendars",
       title: "Calendars",
-      label: (a) => a.name ?? Y(a.entity) ?? "Calendar",
+      label: (i) => i.name ?? Y(i.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, { name: "name", selector: { text: {} } }, x()]
     }
@@ -6641,7 +6654,7 @@ const Cl = {
     radar_provider: "rainviewer",
     map_provider: "esri"
   },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "map",
@@ -6653,10 +6666,10 @@ const Cl = {
           ["clouds", "Clouds by density on a dark map"],
           ["rain", "Precipitation only on a dark map"]
         ]),
-        b({ name: "zoom", selector: { number: { min: 3, max: 10, mode: "box" } } }, { name: "height", selector: { number: { min: 120, max: 900, mode: "box", unit_of_measurement: "px" } } }),
+        _({ name: "zoom", selector: { number: { min: 3, max: 10, mode: "box" } } }, { name: "height", selector: { number: { min: 120, max: 900, mode: "box", unit_of_measurement: "px" } } }),
         { name: "title", selector: { text: {} } },
-        b({ name: "satellite", selector: { boolean: {} } }, { name: "radar", selector: { boolean: {} } }),
-        b({ name: "labels", selector: { boolean: {} } }, { name: "borders", label: "Country borders", selector: { boolean: {} } }),
+        _({ name: "satellite", selector: { boolean: {} } }, { name: "radar", selector: { boolean: {} } }),
+        _({ name: "labels", selector: { boolean: {} } }, { name: "borders", label: "Country borders", selector: { boolean: {} } }),
         {
           ...f("radar_color", [
             ["2", "Universal blue"],
@@ -6679,7 +6692,7 @@ const Cl = {
       title: "Providers",
       schema: [
         { custom: "hint", text: "The satellite is EUMETSAT, the forecast DWD ICON-EU. DWD radar covers Germany and its borders only." },
-        b(
+        _(
           {
             ...f("radar_provider", [
               ["rainviewer", "RainViewer (worldwide)"],
@@ -6703,9 +6716,9 @@ const Cl = {
       key: "animation",
       title: "Animation and forecast",
       schema: [
-        b({ name: "frames", selector: { number: { min: 1, max: 13, mode: "box" } } }, { name: "speed", selector: { number: { min: 250, max: 3e3, mode: "box", unit_of_measurement: "ms" } } }),
-        b({ name: "autoplay", selector: { boolean: {} } }, { name: "show_forecast", label: "Show the forecast", selector: { boolean: {} } }),
-        ...a.show_forecast === !1 ? [] : [{ name: "forecast", label: "Forecast hours", selector: { number: { min: 0, max: 12, mode: "box", unit_of_measurement: "h" } } }],
+        _({ name: "frames", selector: { number: { min: 1, max: 13, mode: "box" } } }, { name: "speed", selector: { number: { min: 250, max: 3e3, mode: "box", unit_of_measurement: "ms" } } }),
+        _({ name: "autoplay", selector: { boolean: {} } }, { name: "show_forecast", label: "Show the forecast", selector: { boolean: {} } }),
+        ...i.show_forecast === !1 ? [] : [{ name: "forecast", label: "Forecast hours", selector: { number: { min: 0, max: 12, mode: "box", unit_of_measurement: "h" } } }],
         { name: "satellite_delay", selector: { number: { min: 0, max: 120, mode: "box", unit_of_measurement: "min" } } }
       ]
     },
@@ -6715,7 +6728,7 @@ const Cl = {
       title: "Place",
       schema: [
         { custom: "hint", text: "Empty = home from Home Assistant." },
-        b({ name: "latitude", selector: { number: { step: "any", mode: "box" } } }, { name: "longitude", selector: { number: { step: "any", mode: "box" } } }),
+        _({ name: "latitude", selector: { number: { step: "any", mode: "box" } } }, { name: "longitude", selector: { number: { step: "any", mode: "box" } } }),
         { name: "marker", selector: { boolean: {} } }
       ]
     },
@@ -6724,10 +6737,10 @@ const Cl = {
       key: "look",
       title: "Look",
       schema: [
-        { ...j, group: "Card" },
-        ...A("Controls", b({ ...f("controls_glass", [["", "Default"], ...z]), label: "Controls material" }, { ...x("controls_color"), label: "Controls colour" })),
-        ...A("Controls", b({ ...f("play_glass", [["", "Default"], ...z]), label: "Play button material" }, { ...x("play_color"), label: "Play button colour" })),
-        ...A("Controls", b({ ...f("tab_glass", [["", "Default"], ...z]), label: "Chosen tab material" }, { ...x("tab_color"), label: "Chosen tab colour" })),
+        { ...F, group: "Card" },
+        ...A("Controls", _({ ...f("controls_glass", [["", "Default"], ...z]), label: "Controls material" }, { ...x("controls_color"), label: "Controls colour" })),
+        ...A("Controls", _({ ...f("play_glass", [["", "Default"], ...z]), label: "Play button material" }, { ...x("play_color"), label: "Play button colour" })),
+        ...A("Controls", _({ ...f("tab_glass", [["", "Default"], ...z]), label: "Chosen tab material" }, { ...x("tab_color"), label: "Chosen tab colour" })),
         ...A("Timeline", { ...x("timeline_color"), label: "Timeline colour" }),
         ...A("Radar", { name: "radar_opacity", selector: { number: { min: 0.2, max: 1, step: 0.05, mode: "slider" } } }),
         ...A("Home marker", { ...x("marker_color"), label: "Marker colour" })
@@ -6739,8 +6752,8 @@ const Cl = {
   sidebarSections: ["sensor", "pollutants", "limits"],
   parts: Ks,
   defaults: { image_color: "active", image_fade: !0, edge_fade: !0, name_backdrop: !0, level_style: "dot", layout: "tiles", show_icon: !0, animations: !0, animate_scene: !0, animate_rings: !0 },
-  form: (a) => {
-    const e = a.layout ?? "tiles", t = e === "tiles", o = t && !a.image && !(a.images ?? []).length;
+  form: (i) => {
+    const e = i.layout ?? "tiles", t = e === "tiles", o = t && !i.image && !(i.images ?? []).length;
     return [
       {
         custom: "section",
@@ -6757,7 +6770,7 @@ const Cl = {
             ]),
             label: "Layout"
           },
-          t ? b({ name: "name", label: "Name", selector: { text: {} } }, { name: "title", label: "Heading", helper: "Over the tiles", selector: { text: {} } }) : e === "bar" ? b({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } }) : { name: "name", label: "Name", selector: { text: {} } },
+          t ? _({ name: "name", label: "Name", selector: { text: {} } }, { name: "title", label: "Heading", helper: "Over the tiles", selector: { text: {} } }) : e === "bar" ? _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", helper: "Default: CO₂ or an air filter", selector: { icon: {} } }) : { name: "name", label: "Name", selector: { text: {} } },
           ...e === "bar" ? [{ name: "show_icon", label: "Show the icon", helper: "Off: a low card – the name, the level and the bar", selector: { boolean: {} } }] : []
         ]
       },
@@ -6766,7 +6779,7 @@ const Cl = {
           custom: "section",
           key: "pollutants",
           title: "Pollutants",
-          secondary: (a.pollutants ?? []).length ? "" : "Automatic",
+          secondary: (i.pollutants ?? []).length ? "" : "Automatic",
           schema: [{ custom: "hint", text: e === "radial" ? "A ring each. Empty = the other sensors of the same device." : "Empty = the other sensors of the same device." }, { custom: "list", list: "pollutants" }]
         }
       ],
@@ -6775,7 +6788,7 @@ const Cl = {
           custom: "section",
           key: "images",
           title: "Pictures",
-          secondary: a.image || (a.images ?? []).length ? "" : "Animated landscape",
+          secondary: i.image || (i.images ?? []).length ? "" : "Animated landscape",
           schema: [
             { custom: "hint", text: "Empty = an animated landscape for each level. One picture for all, or six (good … hazardous) in YAML." },
             { name: "image", selector: { text: {} } },
@@ -6805,20 +6818,20 @@ const Cl = {
         key: "look",
         title: "Look",
         schema: [
-          { ...j, group: "Card" },
+          { ...F, group: "Card" },
           ...t ? [
-            ...A("Index tile", b({ ...f("hero_glass", [["", "Default"], ...z]), label: "Index tile material" }, { ...x("hero_color"), label: "Index tile colour" })),
+            ...A("Index tile", _({ ...f("hero_glass", [["", "Default"], ...z]), label: "Index tile material" }, { ...x("hero_color"), label: "Index tile colour" })),
             ...A(
               "Index tile",
-              b(
+              _(
                 { name: "image_fade", label: "Picture fading into the tile", selector: { boolean: {} } },
                 { name: "edge_fade", label: "Soft edges top, left and right", selector: { boolean: {} } },
                 { name: "name_backdrop", label: "Band under the name", selector: { boolean: {} } }
               )
             ),
-            ...A("Pollutant tiles", b({ ...f("tiles_glass", [["", "Default"], ...z]), label: "Pollutant tiles material" }, { ...x("tiles_color"), label: "Pollutant tiles colour" }))
+            ...A("Pollutant tiles", _({ ...f("tiles_glass", [["", "Default"], ...z]), label: "Pollutant tiles material" }, { ...x("tiles_color"), label: "Pollutant tiles colour" }))
           ] : [],
-          ...e === "bar" ? A("Bar", b({ ...f("bar_glass", [["", "Default (liquid glass)"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })) : [],
+          ...e === "bar" ? A("Bar", _({ ...f("bar_glass", [["", "Default (liquid glass)"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })) : [],
           ...e === "radial" ? A("Index number", { ...f("number_glass", [["", "Default (liquid glass)"], ...z]), label: "Big number material" }) : [],
           ...A(
             "Levels",
@@ -6836,7 +6849,7 @@ const Cl = {
             R("level_colors")
           ),
           ...Ye(
-            a,
+            i,
             ...o ? [{ name: "animate_scene", label: "Moving landscape", helper: "Clouds, birds and haze drift", selector: { boolean: {} } }] : [],
             ...e === "radial" ? [{ name: "animate_rings", label: "Rings grow", helper: "When it shows and as the air changes", selector: { boolean: {} } }] : []
           )
@@ -6849,7 +6862,7 @@ const Cl = {
     {
       name: "pollutants",
       title: "Pollutants (empty = automatic)",
-      label: (a) => a.name ?? Y(a.entity) ?? "Pollutant",
+      label: (i) => i.name ?? Y(i.entity) ?? "Pollutant",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "sensor" } } },
@@ -6863,7 +6876,7 @@ const Cl = {
   label: "Period group (without helpers)",
   helper: "Only for two independent period bars on one screen; the bar and its charts share it. Not used with helpers.",
   selector: { text: {} }
-}, Dl = b(
+}, Dl = _(
   {
     name: "periods",
     selector: { select: { multiple: !0, options: [{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }] } }
@@ -6872,12 +6885,12 @@ const Cl = {
 ), zl = {
   parts: _n,
   defaults: { animations: !0, animate_kind: !0, animate_menu: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "layout",
       title: "Layout",
-      secondary: [c(a.segmented ? "Kinds side by side" : "Drop-down"), a.spread ? c("Spread") : a.center ? c("Centred") : "", a.compact ? c("Compact") : ""].filter(Boolean).join(" · "),
+      secondary: [c(i.segmented ? "Kinds side by side" : "Drop-down"), i.spread ? c("Spread") : i.center ? c("Centred") : "", i.compact ? c("Compact") : ""].filter(Boolean).join(" · "),
       open: !0,
       schema: [
         {
@@ -6886,11 +6899,11 @@ const Cl = {
           helper: "Empty: all three. E.g. only Now in a pop-up header, ‹ › and the kind in a second bar under it",
           selector: { select: { multiple: !0, options: [{ value: "now", label: "Now" }, { value: "nav", label: "‹ period ›" }, { value: "kind", label: "Day / month / year" }] } }
         },
-        b(
+        _(
           { name: "segmented", label: "Kinds side by side", helper: "Day | Week | Month, the current one lit – no drop-down", selector: { boolean: {} } },
           { name: "compact", label: "Compact", helper: "Smaller controls – on a phone", selector: { boolean: {} } }
         ),
-        b(
+        _(
           { name: "spread", label: "Spread", helper: "Now at the left edge, the kind at the right, ‹ the period › between", selector: { boolean: {} } },
           { name: "center", label: "Centred in the header", helper: "‹ the period › in the middle of the pop-up header it sits in", selector: { boolean: {} } }
         ),
@@ -6918,7 +6931,7 @@ const Cl = {
       custom: "section",
       key: "periods",
       title: "Periods",
-      secondary: (a.periods?.length ? a.periods : ["day", "month", "year"]).map((e) => c(e[0].toUpperCase() + e.slice(1))).join(" · "),
+      secondary: (i.periods?.length ? i.periods : ["day", "month", "year"]).map((e) => c(e[0].toUpperCase() + e.slice(1))).join(" · "),
       schema: [
         {
           custom: "hint",
@@ -6939,15 +6952,15 @@ const Cl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Bar", b({ ...f("bar_glass", [["", "Default"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
+        ...A("Bar", _({ ...f("bar_glass", [["", "Default"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
         ...A(
           "Buttons",
           { name: "accent", label: "In the accent colour", helper: "Now, ‹ › and the kind in the dock's accent colour, white text", selector: { boolean: {} } },
-          b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Arrows and drop-down material" }, { ...x("buttons_color"), label: "Arrows and drop-down colour" }),
-          b({ ...f("now_glass", [["", "Default"], ...z]), label: '"Now" button material' }, { ...x("now_color"), label: '"Now" button colour' })
+          _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Arrows and drop-down material" }, { ...x("buttons_color"), label: "Arrows and drop-down colour" }),
+          _({ ...f("now_glass", [["", "Default"], ...z]), label: '"Now" button material' }, { ...x("now_color"), label: '"Now" button colour' })
         ),
         ...Ye(
-          a,
+          i,
           { name: "animate_kind", label: "The lit kind flows over", helper: "Side by side: the light divides into the kind picked", selector: { boolean: {} } },
           { name: "animate_menu", label: "Drop-down pops in", selector: { boolean: {} } }
         )
@@ -6968,11 +6981,11 @@ const Cl = {
       key: "look",
       title: "Look",
       schema: [
-        b(f("look", [["glass", "Glass"], ["apex", "apexcharts as it is"]]), { ...x("color"), label: "Column colour" }),
-        b({ name: "height", helper: "px, or fill – as tall as its place in the panel (taller on a bigger screen)", selector: { text: {} } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
-        b({ name: "radius", selector: { number: { min: 0, max: 20, unit_of_measurement: "px", mode: "slider" } } }, { name: "gradient", selector: { boolean: {} } }),
-        b({ name: "glow", selector: { boolean: {} } }, { name: "zero_line", selector: { boolean: {} } }),
-        b({ name: "values", selector: { boolean: {} } }, { name: "time", selector: { boolean: {} } }),
+        _(f("look", [["glass", "Glass"], ["apex", "apexcharts as it is"]]), { ...x("color"), label: "Column colour" }),
+        _({ name: "height", helper: "px, or fill – as tall as its place in the panel (taller on a bigger screen)", selector: { text: {} } }, { name: "column_width", selector: { number: { min: 10, max: 100, unit_of_measurement: "%", mode: "slider" } } }),
+        _({ name: "radius", selector: { number: { min: 0, max: 20, unit_of_measurement: "px", mode: "slider" } } }, { name: "gradient", selector: { boolean: {} } }),
+        _({ name: "glow", selector: { boolean: {} } }, { name: "zero_line", selector: { boolean: {} } }),
+        _({ name: "values", selector: { boolean: {} } }, { name: "time", selector: { boolean: {} } }),
         { name: "grid", selector: { boolean: {} } }
       ]
     },
@@ -6984,46 +6997,50 @@ const Cl = {
       R("kinds")
     ])
   ]
-}, Rl = (a) => {
-  const e = to(a);
-  return e.kind === "pages" || e.kind === "dots" ? a.pages.map((t) => t.name ?? "").join(" · ") : e.kind === "popups" ? e.popups.map((t) => t.name || t.hash).join(" · ") : e.kind === "periods" ? e.periods.map((t) => c(t[0].toUpperCase() + t.slice(1))).join(" · ") : e.kind === "buttons" ? e.buttons.map((t) => t.name).join(" · ") : e.kind === "select" ? e.group : e.kind === "hidden" ? c("Hidden") : c("Off");
+}, Rl = (i) => {
+  const e = to(i);
+  return e.kind === "pages" || e.kind === "dots" ? i.pages.map((t) => t.name ?? "").join(" · ") : e.kind === "popups" ? e.popups.map((t) => t.name || t.hash).join(" · ") : e.kind === "periods" ? e.periods.map((t) => c(t[0].toUpperCase() + t.slice(1))).join(" · ") : e.kind === "buttons" ? e.buttons.map((t) => t.name).join(" · ") : e.kind === "select" ? e.group : e.kind === "hidden" ? c("Hidden") : c("Off");
 }, Bl = {
   // the older `dock:` (and pages on their own) as the bottom menu's settings – written so with the next change
-  normalize: (a) => {
-    const e = a.dock, t = e && typeof e == "object" && Object.keys(e).every((s) => ["group", "periods", "pages"].includes(s));
-    if (a.bottom_menu && !t) return a;
-    const o = to(a), i = { ...a, bottom_menu: a.bottom_menu ?? o.kind };
-    return t ? (delete i.dock, o.kind === "periods" && (e.periods?.length && (i.periods = e.periods), e.group && (i.period_group = e.group)), o.kind === "popups" && e.pages?.length && (i.menu_popups = e.pages), i) : o.kind === "off" && !a.bottom_menu ? a : i;
+  normalize: (i) => {
+    const e = i.dock, t = e && typeof e == "object" && Object.keys(e).every((s) => ["group", "periods", "pages"].includes(s));
+    if (i.bottom_menu && !t) return i;
+    const o = to(i), a = { ...i, bottom_menu: i.bottom_menu ?? o.kind };
+    return t ? (delete a.dock, o.kind === "periods" && (e.periods?.length && (a.periods = e.periods), e.group && (a.period_group = e.group)), o.kind === "popups" && e.pages?.length && (a.menu_popups = e.pages), a) : o.kind === "off" && !i.bottom_menu ? i : a;
   },
   defaults: { bottom_menu: "off", fit: "width", header: !0, close_button: !0, header_sticky: !0, scrim: "dim", close_outside: !0, gap: 14, align: "stretch", justify: "start" },
   cards: [{ name: "cards", title: "In the pop-up", hint: "Its cards, one under another." }],
   // as a card's sidebar (Glass Studio's): Window, Size, Layout, Behaviour; its levels of glass in Appearance; padding and alignment in Advanced
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "window",
       title: "Window",
-      secondary: [a.name ?? "", a.hash ?? ""].filter(Boolean).join(" · "),
+      secondary: [i.name ?? "", i.hash ?? ""].filter(Boolean).join(" · "),
       open: !0,
       schema: [
         { name: "hash", label: "Hash", helper: "A link, a dock's button or navigate to it opens it, e.g. #lights", selector: { text: {} } },
-        b({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+        _({ name: "name", label: "Title", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
         { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (a pop-up header – its × closes it)", selector: { boolean: {} } },
-        ...a.header === !1 ? [
+        ...i.header === !1 ? [
           {
             name: "header_sticky",
             label: "Header card stays at the top",
             helper: "Its close button always at hand while the cards scroll under it",
             selector: { boolean: {} }
           }
-        ] : [b({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })]
+        ] : [_({ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } })],
+        _(
+          { name: "header_height", label: "Header height", helper: "The title bar or the header card on top; empty: its usual one", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+          { name: "close_size", label: "Close button size", helper: "Empty: its usual one", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } }
+        )
       ]
     },
     {
       custom: "section",
       key: "pages",
       title: "Pages",
-      secondary: a.pages?.length ? a.pages.map((e) => e.name ?? "").join(" · ") : "Optional",
+      secondary: i.pages?.length ? i.pages.map((e) => e.name ?? "").join(" · ") : "Optional",
       schema: [
         { custom: "hint", text: "Its pages in one window, each with its own cards – the dock at the bottom switches them. In Dashboard Studio, pick the page to edit in the preview's dock." },
         { custom: "list", list: "pages" }
@@ -7033,7 +7050,7 @@ const Cl = {
       custom: "section",
       key: "bottom_menu",
       title: "Bottom menu",
-      secondary: Rl(a),
+      secondary: Rl(i),
       schema: [
         { custom: "hint", text: "While it is open, the dock at the bottom of the dashboard shows these instead of its rooms – within thumb's reach. They come back when it closes." },
         {
@@ -7049,9 +7066,9 @@ const Cl = {
           ]),
           label: "The dock shows"
         },
-        ...(a.bottom_menu === "pages" || a.bottom_menu === "dots") && !a.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : [],
-        ...a.bottom_menu === "dots" ? [{ custom: "hint", text: "The dock keeps its buttons: a tap on the open one again turns to the next page. On a phone the pages show by name." }] : [],
-        ...a.bottom_menu === "periods" ? [
+        ...(i.bottom_menu === "pages" || i.bottom_menu === "dots") && !i.pages?.length ? [{ custom: "hint", text: "Add its pages under Pages above." }] : [],
+        ...i.bottom_menu === "dots" ? [{ custom: "hint", text: "The dock keeps its buttons: a tap on the open one again turns to the next page. On a phone the pages show by name." }] : [],
+        ...i.bottom_menu === "periods" ? [
           {
             name: "periods",
             label: "Periods",
@@ -7060,8 +7077,8 @@ const Cl = {
           },
           { name: "period_group", label: "Period group", helper: "The group of its period bar and charts – they follow what the dock picks. Empty: the default group", selector: { text: {} } }
         ] : [],
-        ...a.bottom_menu === "popups" ? [{ custom: "hint", text: "The same list in each of them: the dock opens the other one and lights the open one (e.g. Heating · Schedule · Air)." }, { custom: "list", list: "menu_popups" }] : [],
-        ...a.bottom_menu === "select" ? [
+        ...i.bottom_menu === "popups" ? [{ custom: "hint", text: "The same list in each of them: the dock opens the other one and lights the open one (e.g. Heating · Schedule · Air)." }, { custom: "list", list: "menu_popups" }] : [],
+        ...i.bottom_menu === "select" ? [
           {
             name: "menu_group",
             label: "Group",
@@ -7069,7 +7086,7 @@ const Cl = {
             selector: { text: {} }
           }
         ] : [],
-        ...a.bottom_menu === "buttons" ? [
+        ...i.bottom_menu === "buttons" ? [
           {
             ...R("menu_buttons"),
             label: "Buttons",
@@ -7082,7 +7099,7 @@ const Cl = {
       custom: "section",
       key: "size",
       title: "Size",
-      secondary: a.fit === "dashboard" ? c("Over the dashboard (beside its docks)") : a.fit === "screen" ? c("The whole screen (over the docks too)") : `${a.width ?? 540}${/^\d+$/.test(String(a.width ?? 540)) ? " px" : ""}`,
+      secondary: i.fit === "dashboard" ? c("Over the dashboard (beside its docks)") : i.fit === "screen" ? c("The whole screen (over the docks too)") : `${i.width ?? 540}${/^\d+$/.test(String(i.width ?? 540)) ? " px" : ""}`,
       schema: [
         {
           ...f("fit", [
@@ -7092,8 +7109,8 @@ const Cl = {
           ]),
           label: "Size"
         },
-        ...a.fit === "dashboard" || a.fit === "screen" ? [] : [
-          b(
+        ...i.fit === "dashboard" || i.fit === "screen" ? [] : [
+          _(
             { name: "width", label: "Width", helper: "On a tablet or computer (540px); a phone's whole width", selector: { text: {} } },
             { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } }
           )
@@ -7105,14 +7122,14 @@ const Cl = {
       custom: "section",
       key: "layout",
       title: "Layout",
-      secondary: `${c("One column")} · ${a.gap ?? 14} px`,
+      secondary: `${c("One column")} · ${i.gap ?? 14} px`,
       schema: [{ custom: "hint", text: "A column: one card under another." }, { name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }]
     },
     {
       custom: "section",
       key: "behaviour",
       title: "Behaviour",
-      secondary: [c(a.scrim === "none" ? "The page stays usable" : a.scrim === "blur" || a.scrim === "frosted" ? "Blurs the page" : "Dims the page"), a.auto_close ? `${c("closes after")} ${a.auto_close} s` : ""].filter(Boolean).join(" · "),
+      secondary: [c(i.scrim === "none" ? "The page stays usable" : i.scrim === "blur" || i.scrim === "frosted" ? "Blurs the page" : "Dims the page"), i.auto_close ? `${c("closes after")} ${i.auto_close} s` : ""].filter(Boolean).join(" · "),
       schema: [
         {
           ...f("scrim", [
@@ -7135,15 +7152,15 @@ const Cl = {
       schema: [
         ...A(
           "The window",
-          { ...j, helper: "Empty: its own dark glass at night, light by day" },
+          { ...F, helper: "Empty: its own dark glass at night, light by day" },
           we("glass_tint", "Glass color"),
-          ...a.glass ? [] : [
+          ...i.glass ? [] : [
             { name: "background_opacity", label: "Glass color strength", helper: "0 %: only the page behind it, blurred. Empty: 80 % by day, 74 % by night", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } },
             { name: "background_blur", label: "Blur behind", helper: "Empty: 30 px", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "px" } } }
           ]
         ),
-        ...A("Cards and groups", { ...j, name: "tile_glass", helper: "The cards in it. Empty: each card as it is" }, we("tile_tint", "Glass color")),
-        ...A("Cards and groups", { ...j, name: "control_glass", label: "Controls material", helper: "The buttons and bars in its cards. Empty: each card's own" }),
+        ...A("Cards and groups", { ...F, name: "tile_glass", helper: "The cards in it. Empty: each card as it is" }, we("tile_tint", "Glass color")),
+        ...A("Cards and groups", { ...F, name: "control_glass", label: "Controls material", helper: "The buttons and bars in its cards. Empty: each card's own" }),
         ...A("Cards and groups", {
           ...f("card_radius", [
             ["", "Each card's own"],
@@ -7163,7 +7180,7 @@ const Cl = {
       schema: [
         { custom: "hint", text: "How its cards sit in the column: the space around them, their width and where they gather." },
         { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
-        b(
+        _(
           {
             ...f("align", [
               ["stretch", "Stretch"],
@@ -7193,18 +7210,18 @@ const Cl = {
     {
       name: "menu_popups",
       title: "Pop-ups in the menu",
-      label: (a, e) => a.name || a.hash || `${e + 1}`,
+      label: (i, e) => i.name || i.hash || `${e + 1}`,
       create: () => ({ name: "", hash: "#" }),
-      item: () => [b({ name: "name", label: "Name", selector: { text: {} } }, { name: "hash", label: "Hash", helper: "The pop-up's, e.g. #air", selector: { text: {} } })]
+      item: () => [_({ name: "name", label: "Name", selector: { text: {} } }, { name: "hash", label: "Hash", helper: "The pop-up's, e.g. #air", selector: { text: {} } })]
     },
     {
       name: "pages",
       title: "Pages",
-      label: (a, e) => a.name || `${e + 1}`,
+      label: (i, e) => i.name || `${e + 1}`,
       create: () => ({ name: "Page", cards: [] }),
       item: () => [
         { name: "name", label: "Name", selector: { text: {} } },
-        b(
+        _(
           { name: "hash", label: "Hash", helper: "Opens the pop-up on this page; the first: the pop-up's own", selector: { text: {} } },
           { name: "auto_close", label: "Closes by itself after", helper: "Seconds; 0: stays open", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }
         )
@@ -7214,17 +7231,21 @@ const Cl = {
 }, Ml = {
   parts: gn,
   defaults: { close: !0, dock: !0, show_name: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "header",
       title: "Header",
       open: !0,
       schema: [
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        b(
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _(
           { name: "show_name", label: "Name beside the icon", helper: "Off: the icon alone – more room for tabs and filters", selector: { boolean: {} } },
           { name: "close", label: "Close button", selector: { boolean: {} } }
+        ),
+        _(
+          { name: "bar_height", label: "Header height", helper: "Empty: as the pop-up has it", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+          { name: "close_size", label: "Close button size", helper: "Empty: as the pop-up has it, else as tall as the header", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } }
         ),
         {
           ...f("icon_place", [
@@ -7253,7 +7274,7 @@ const Cl = {
           helper: "What's typed searches the library of a media player card in the same pop-up",
           selector: { boolean: {} }
         },
-        ...a.search ? [{ name: "search_placeholder", label: "Search field text", selector: { text: {} } }] : [],
+        ...i.search ? [{ name: "search_placeholder", label: "Search field text", selector: { text: {} } }] : [],
         { name: "title_width", label: "Where the cards start", helper: "e.g. 352px or 30cqw – in line with the content under a side panel", selector: { text: {} } }
       ]
     },
@@ -7269,10 +7290,10 @@ const Cl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Bar", b({ ...f("bar_glass", [["", "Default"], ...z]), label: "Background material" }, { ...x("bar_color"), label: "Bar colour" })),
+        ...A("Bar", _({ ...f("bar_glass", [["", "Default"], ...z]), label: "Background material" }, { ...x("bar_color"), label: "Bar colour" })),
         ...A(
           "Icon",
-          b({
+          _({
             ...f("icon_glass", [["", "Default"], ...z]),
             label: "Icon material",
             helper: "Default: in the bar liquid glass; apart the bar's material"
@@ -7280,7 +7301,7 @@ const Cl = {
         ),
         ...A(
           "Bar",
-          b(
+          _(
             {
               ...f("menu_glass", [
                 ["", "Default (dark, as the drop-downs)"],
@@ -7294,10 +7315,10 @@ const Cl = {
             }
           )
         ),
-        ...A("Buttons", b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Chosen buttons material" }, { ...x("buttons_color"), label: "Chosen buttons colour" })),
+        ...A("Buttons", _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Chosen buttons material" }, { ...x("buttons_color"), label: "Chosen buttons colour" })),
         // "not chosen": only buttons with an `active` condition are ever chosen or not
-        ...(a.buttons ?? []).some((e) => e?.active !== void 0) ? A("Buttons", b({ ...f("off_glass", [["", "Default"], ...z]), label: "Not chosen buttons material" }, { ...x("off_color"), label: "Not chosen buttons colour" })) : [],
-        ...A("Close button", b({ ...f("close_glass", [["", "Default"], ...z]), label: "Close button material" }, { ...x("close_color"), label: "Close button colour" }))
+        ...(i.buttons ?? []).some((e) => e?.active !== void 0) ? A("Buttons", _({ ...f("off_glass", [["", "Default"], ...z]), label: "Not chosen buttons material" }, { ...x("off_color"), label: "Not chosen buttons colour" })) : [],
+        ...A("Close button", _({ ...f("close_glass", [["", "Default"], ...z]), label: "Close button material" }, { ...x("close_color"), label: "Close button colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -7306,12 +7327,12 @@ const Cl = {
     {
       name: "buttons",
       title: "Buttons",
-      label: (a) => a.name ?? a.icon ?? "Button",
+      label: (i) => i.name ?? i.icon ?? "Button",
       create: () => ({ name: "", icon: "mdi:gesture-tap" }),
       defaults: { align: "end" },
-      item: (a) => [
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        b(
+      item: (i) => [
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _(
           {
             ...f("align", [
               ["end", "Right"],
@@ -7321,45 +7342,45 @@ const Cl = {
           },
           { name: "confirm", label: "Ask first", helper: "The button turns into ✕ and ✓ for a few seconds", selector: { boolean: {} } }
         ),
-        ...ce(a, ["tap_action"]),
+        ...ce(i, ["tap_action"]),
         G("Shown as chosen while", [{ custom: "hint", text: 'A condition, e.g. { entity: input_boolean.camera_1, state: "on" } – dark while it holds.' }, R("active")])
       ]
     }
   ],
   cards: [{ name: "cards", title: "Cards in the header", hint: "Between the name and the close button, e.g. a period bar." }]
-}, di = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } }, pi = (a, e = !0) => [
+}, di = { name: "progress_overlay", label: "Progress over the card", helper: "While it runs, a light gradient over the whole card shows how far it got", selector: { boolean: {} } }, mi = (i, e = !0) => [
   {
     // a run's progress and time left only for what goes through one (their sensors: Progress, Time left)
     ...f("primary", [
       ["auto", "Automatic"],
-      ...e || a.primary === "progress" ? [["progress", "Progress (%)"]] : [],
-      ...e || a.primary === "remaining" ? [["remaining", "Time left"]] : [],
+      ...e || i.primary === "progress" ? [["progress", "Progress (%)"]] : [],
+      ...e || i.primary === "remaining" ? [["remaining", "Time left"]] : [],
       ["state", "State"],
       ["entity", "An entity"]
     ]),
     label: "Main reading",
     helper: "Shown first – in the corner, on the bar or under the name"
   },
-  ...a.primary === "entity" ? [{ name: "primary_entity", label: "Main reading entity", helper: "Any reading: its power, its battery, its temperature", selector: { entity: {} } }] : []
+  ...i.primary === "entity" ? [{ name: "primary_entity", label: "Main reading entity", helper: "Any reading: its power, its battery, its temperature", selector: { entity: {} } }] : []
 ], Nl = {
   // the tile view shows the tile's own defaults (its bar on, its button automatic…)
   defaults: { ...ci.defaults, active_color: "orange", fill_style: "fade", fill_strength: 34, tap_opens: "panel" },
   lists: [...ae, ge, ...ks],
   // what the card works out shown as set: its kind, and the entity a machine of old was named by (la_marzocco /
   // home_connect – they stay in the docs, not in the form)
-  normalize: (a, e) => {
-    const t = { ...a };
-    if (a.la_marzocco || a.home_connect) {
-      const r = lt(e, a);
-      r?.entity && (t.entity = a.entity ?? r.entity, t.kind = a.kind ?? (a.la_marzocco || /coffee/.test(r.icon ?? "") ? "coffee" : "dishwasher"), delete t.la_marzocco, delete t.home_connect);
+  normalize: (i, e) => {
+    const t = { ...i };
+    if (i.la_marzocco || i.home_connect) {
+      const r = lt(e, i);
+      r?.entity && (t.entity = i.entity ?? r.entity, t.kind = i.kind ?? (i.la_marzocco || /coffee/.test(r.icon ?? "") ? "coffee" : "dishwasher"), delete t.la_marzocco, delete t.home_connect);
     }
     const o = String(t.entity ?? "");
     if (t.kind || (t.kind = o.startsWith("lawn_mower.") ? "mower" : o.startsWith("vacuum.") ? "vacuum" : Bt(e, t).la_marzocco ? "coffee" : Bt(e, t).home_connect ? "dishwasher" : t.kind), !t.panel && t.sidebar !== "lists" && (Yo[t.kind] || Bt(e, t).home_connect) && Object.assign(t, Jo(e, t), { sidebar: "lists" }), t.view !== "tile") return t;
-    const i = lt(e, t), s = !!i && Object.keys(i.panel).some((r) => r !== "type"), n = $s({ size: "large", ...t }, e, { panel: s, machine: !!i && !i.plain, own: i?.plain ? i.tile?.button : void 0 }).button;
+    const a = lt(e, t), s = !!a && Object.keys(a.panel).some((r) => r !== "type"), n = $s({ size: "large", ...t }, e, { panel: s, machine: !!a && !a.plain, own: a?.plain ? a.tile?.button : void 0 }).button;
     return n === void 0 ? t : { ...t, button: n };
   },
-  form: (a, e) => {
-    const t = String(a.entity ?? ""), o = a.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), i = (F, X, Z = "sensor") => ({ name: F, label: X, selector: { entity: { domain: Z } } }), s = (F, X, Z, oe) => ({ name: F, label: X, helper: Z, selector: { entity: { multiple: !0, ...oe ? { domain: oe } : {} } } }), n = e ? Bt(e, a) : { la_marzocco: a.la_marzocco, home_connect: a.home_connect }, r = !!n.la_marzocco || !!n.home_connect, l = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), d = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), m = (F, X, Z) => ({ name: F, label: X, helper: Z, selector: { ui_action: {} } }), p = {
+  form: (i, e) => {
+    const t = String(i.entity ?? ""), o = i.kind ?? (t.startsWith("lawn_mower.") ? "mower" : t.startsWith("vacuum.") ? "vacuum" : "washer"), a = (j, X, Z = "sensor") => ({ name: j, label: X, selector: { entity: { domain: Z } } }), s = (j, X, Z, oe) => ({ name: j, label: X, helper: Z, selector: { entity: { multiple: !0, ...oe ? { domain: oe } : {} } } }), n = e ? Bt(e, i) : { la_marzocco: i.la_marzocco, home_connect: i.home_connect }, r = !!n.la_marzocco || !!n.home_connect, l = !r && ["coffee", "dishwasher", "dryer", "oven", "computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), d = ["computer", "purifier", "speaker", "heat_pump", "aircon"].includes(o), p = (j, X, Z) => ({ name: j, label: X, helper: Z, selector: { ui_action: {} } }), m = {
       ...f("kind", [
         ["", "From the entity"],
         ["coffee", "Coffee machine"],
@@ -7377,45 +7398,45 @@ const Cl = {
       ]),
       label: "Appliance",
       helper: "Lays out its sidebar from a template: the device's entities that fit are filled in"
-    }, h = a.kind ?? "", _ = { custom: "tiles", name: "view", default: "bar", options: $l }, y = [
-      p,
+    }, h = i.kind ?? "", g = { custom: "tiles", name: "view", default: "bar", options: $l }, y = [
+      m,
       ...h === "coffee" ? [{ name: "shot_time", label: "Shot target (s)", helper: "The ring full at this many seconds (default 30)", selector: { number: { min: 10, max: 90, mode: "box" } } }] : []
-    ], g = { coffee: "Power", dishwasher: "Status", dryer: "Status", oven: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" }, w = [
-      { name: "entity", ...g[o] ? { label: g[o] } : {}, selector: { entity: {} } },
+    ], b = { coffee: "Power", dishwasher: "Status", dryer: "Status", oven: "Status", washer: "Status", computer: "Power", mower: "Mower", vacuum: "Vacuum", purifier: "Air purifier", speaker: "Speaker", heat_pump: "Heating (climate)", aircon: "Air conditioner" }, w = [
+      { name: "entity", ...b[o] ? { label: b[o] } : {}, selector: { entity: {} } },
       ...r ? [{ custom: "hint", text: "Its other entities are found from this one." }] : []
     ], v = {
       coffee: [
         { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
-        b(i("brewing", "Brewing", ["binary_sensor", "switch"]), i("shot", "Shot timer")),
-        b(i("temperature", "Boiler temperature"), i("target", "Target temperature", ["number", "input_number", "sensor"])),
-        i("ready_at", "Ready at"),
+        _(a("brewing", "Brewing", ["binary_sensor", "switch"]), a("shot", "Shot timer")),
+        _(a("temperature", "Boiler temperature"), a("target", "Target temperature", ["number", "input_number", "sensor"])),
+        a("ready_at", "Ready at"),
         s("alerts", "Alerts", "Water tank, beans, drip tray: on while it wants a hand – the first one stops it", "binary_sensor"),
-        { ...i("program", "Drink", ["select", "input_select", "sensor"]) },
+        { ...a("program", "Drink", ["select", "input_select", "sensor"]) },
         s("counters", "Counters", "How many it made", "sensor")
       ],
       dishwasher: [
         { custom: "hint", text: "Fill in what your machine has – a slot left empty isn't shown." },
-        b(i("progress", "Progress"), i("remaining", "Time left")),
-        b(i("completion", "Ends at"), i("program", "Program", ["sensor", "select"])),
-        b(i("door", "Door", ["binary_sensor", "sensor"]), i("power", "Power", ["switch", "binary_sensor", "sensor"])),
+        _(a("progress", "Progress"), a("remaining", "Time left")),
+        _(a("completion", "Ends at"), a("program", "Program", ["sensor", "select"])),
+        _(a("door", "Door", ["binary_sensor", "sensor"]), a("power", "Power", ["switch", "binary_sensor", "sensor"])),
         s("alerts", "Alerts", "Rinse aid, salt, a fault: on while it wants a hand", "binary_sensor")
       ],
       computer: [
         { custom: "hint", text: "Its health and one reading on the bar; graphs and more in its sidebar." },
-        b(i("status", "Health", ["sensor", "binary_sensor"]), i("value", "Reading")),
+        _(a("status", "Health", ["sensor", "binary_sensor"]), a("value", "Reading")),
         s("alerts", "Alerts", "Overheating, disk full, a fault: on while it wants a hand", "binary_sensor")
       ]
     };
     v.dryer = v.dishwasher, v.oven = v.dishwasher, v.washer = [
       { custom: "hint", text: "Empty slots aren't shown. Without progress it's worked out from the end time." },
-      b(i("progress", "Progress"), i("remaining", "Time left")),
-      b(i("completion", "Ends at"), i("machine", "Machine state")),
-      b(i("power", "Power", ["switch", "binary_sensor", "sensor"]), i("door", "Door", ["binary_sensor", "sensor"])),
+      _(a("progress", "Progress"), a("remaining", "Time left")),
+      _(a("completion", "Ends at"), a("machine", "Machine state")),
+      _(a("power", "Power", ["switch", "binary_sensor", "sensor"]), a("door", "Door", ["binary_sensor", "sensor"])),
       s("alerts", "Alerts", "Detergent, a fault: on while it wants a hand", "binary_sensor")
     ], v.purifier = [
       { custom: "hint", text: "Its modes and speed come from the fan itself; fill in what it measures." },
-      b(i("air_quality", "Air quality"), i("filter", "Filter life")),
-      i("value", "Reading"),
+      _(a("air_quality", "Air quality"), a("filter", "Filter life")),
+      a("value", "Reading"),
       s("alerts", "Alerts", "Filter to change, a fault: on while it wants a hand", "binary_sensor")
     ], v.speaker = [s("alerts", "Alerts", "A fault, offline: on while it wants a hand", "binary_sensor")], v.heat_pump = [
       { custom: "hint", text: "The heat pump's other entities (outside, water, hot water, its modes) are found from its device." },
@@ -7429,9 +7450,9 @@ const Cl = {
       key: "controls",
       title: "Controls",
       secondary: "Optional",
-      schema: o === "vacuum" ? [m("start", "Start", "Instead of vacuum.start (e.g. a script)")] : [
-        b(m("pause", "Pause", "Instead of lawn_mower.pause"), m("resume", "Resume", "Instead of lawn_mower.start_mowing")),
-        m("stop", "End the job", "Instead of mammotion.cancel_job"),
+      schema: o === "vacuum" ? [p("start", "Start", "Instead of vacuum.start (e.g. a script)")] : [
+        _(p("pause", "Pause", "Instead of lawn_mower.pause"), p("resume", "Resume", "Instead of lawn_mower.start_mowing")),
+        p("stop", "End the job", "Instead of mammotion.cancel_job"),
         { custom: "hint", text: "Nudge buttons: shown while it stands paused out on the lawn; held, they keep pressing." },
         {
           type: "grid",
@@ -7445,30 +7466,30 @@ const Cl = {
         }
       ]
     }, L = [
-      b(i("battery", "Battery"), i("progress", "Progress")),
-      b(i("charging", "Charging", ["binary_sensor", "sensor"]), i("remaining", "Time left")),
+      _(a("battery", "Battery"), a("progress", "Progress")),
+      _(a("charging", "Charging", ["binary_sensor", "sensor"]), a("remaining", "Time left")),
       s("alerts", "Alerts", o === "mower" ? "Stuck, lifted, rain: on while it wants a hand" : "Bin full, brush stuck: on while it wants a hand", "binary_sensor")
-    ], B = e ? lt(e, a) : void 0, T = a.panel ?? (B ? Vo(B, a) : void 0), P = kl.find(([F]) => F === o)?.[1] ?? "", E = a.sidebar === "lists" && !a.panel, C = E ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], D = E ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (F, X) => Ia(X, F) }] : [], N = {
+    ], B = e ? lt(e, i) : void 0, T = i.panel ?? (B ? Vo(B, i) : void 0), P = kl.find(([j]) => j === o)?.[1] ?? "", E = i.sidebar === "lists" && !i.panel, C = E ? [{ custom: "hint", text: c("{0}: its sidebar from a template – what the device has is filled in. A row marked “not found”: pick its entity, or delete it.").replace("{0}", c(P || "Appliance")) }] : [{ custom: "hint", text: "Opens a sidebar with additional information." }], D = E ? [{ custom: "action", sidebar: !0, icon: "mdi:auto-fix", text: "Fill in again from the device", run: (j, X) => Ia(X, j) }] : [], N = {
       custom: "section",
       key: "sidebar",
       title: "Sidebar",
       secondary: "Optional",
       schema: [
         ...C,
-        { custom: "picks", lists: [...a.programs ? ["programs"] : [], ...ae.map((F) => F.name)], add: "+ Add to the sidebar", sidebar: !0 },
+        { custom: "picks", lists: [...i.programs ? ["programs"] : [], ...ae.map((j) => j.name)], add: "+ Add to the sidebar", sidebar: !0 },
         ...D,
         { custom: "sidebar", card: T }
       ]
     }, M = n.home_connect ? [
       { custom: "hint", text: "Found automatically – fill in to use your own sensor." },
-      b(i("progress", "Progress"), i("remaining", "Time left")),
-      b(i("completion", "Ends at"), i("door", "Door", ["binary_sensor", "sensor"]))
-    ] : [], q = [...L, ...o === "vacuum" && a.view !== "tile" ? [R("room_names")] : []], U = r ? M : o === "washer" ? v.washer : $ ? q : l ? v[o] : [], I = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
-    if (a.view === "tile") {
-      const F = ci.form({
-        ...a,
+      _(a("progress", "Progress"), a("remaining", "Time left")),
+      _(a("completion", "Ends at"), a("door", "Door", ["binary_sensor", "sensor"]))
+    ] : [], q = [...L, ...o === "vacuum" && i.view !== "tile" ? [R("room_names")] : []], U = r ? M : o === "washer" ? v.washer : $ ? q : l ? v[o] : [], I = ["dishwasher", "dryer", "oven", "washer", "vacuum", "mower"].includes(o) || !!n.home_connect;
+    if (i.view === "tile") {
+      const j = ci.form({
+        ...i,
         __sidebar: T,
-        __sidebarHead: a.panel ? void 0 : C,
+        __sidebarHead: i.panel ? void 0 : C,
         __sidebarTail: D,
         __appliance: !0,
         __machine: r || l && !d || $ || o === "washer",
@@ -7477,9 +7498,9 @@ const Cl = {
         __slots: U,
         // its reading is a slot of its own (a computer's, a purifier's): not again in the tile's Status line
         __hasValue: o === "computer" || o === "purifier",
-        __layout: [_, ...pi(a, I), ...I ? [di] : []]
-      }, e), X = F.map((oe) => oe.key), Z = (X.includes("buttons") ? X.indexOf("buttons") : X.indexOf("layout")) + 1;
-      return $ ? [...F.slice(0, Z), k, ...F.slice(Z)] : F;
+        __layout: [g, ...mi(i, I), ...I ? [di] : []]
+      }, e), X = j.map((oe) => oe.key), Z = (X.includes("buttons") ? X.indexOf("buttons") : X.indexOf("layout")) + 1;
+      return $ ? [...j.slice(0, Z), k, ...j.slice(Z)] : j;
     }
     return [
       {
@@ -7490,7 +7511,7 @@ const Cl = {
         schema: [
           ...y,
           ...w,
-          b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           ...U
         ]
       },
@@ -7501,8 +7522,8 @@ const Cl = {
         secondary: "Bar",
         open: !0,
         schema: [
-          _,
-          ...pi(a, I),
+          g,
+          ...mi(i, I),
           ...I ? [di] : []
         ]
       },
@@ -7512,10 +7533,10 @@ const Cl = {
         custom: "section",
         key: "picking",
         title: "Picking",
-        secondary: a.select_group ? "" : "Optional",
+        secondary: i.select_group ? "" : "Optional",
         schema: [
           { custom: "hint", text: 'A tap on the bar picks its id in the group: cards in a panel show for it with the visibility condition "Picked in a group".' },
-          b({ name: "select_group", label: "Group", selector: { text: {} } }, { name: "select", label: "Id", selector: { text: {} } }),
+          _({ name: "select_group", label: "Group", selector: { text: {} } }, { name: "select", label: "Id", selector: { text: {} } }),
           { name: "picked_first", label: "Picked at first", selector: { boolean: {} } }
         ]
       },
@@ -7531,12 +7552,12 @@ const Cl = {
         title: "Look",
         schema: [
           ...A("Bars", { ...Ce, label: "Material of the controls" }),
-          ...A("Bars", b({ ...f("bar_glass", [["", "Default"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
-          ...A("Bars", b({ ...f("picked_glass", [["", "Default"], ...z]), label: "Picked bar material" }, { ...x("picked_color"), label: "Picked bar colour" })),
-          ...A("Bars", b({ ...x("active_color"), label: "Colour at work" }, { ...x("fill_color"), label: "Fill colour" })),
+          ...A("Bars", _({ ...f("bar_glass", [["", "Default"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
+          ...A("Bars", _({ ...f("picked_glass", [["", "Default"], ...z]), label: "Picked bar material" }, { ...x("picked_color"), label: "Picked bar colour" })),
+          ...A("Bars", _({ ...x("active_color"), label: "Colour at work" }, { ...x("fill_color"), label: "Fill colour" })),
           ...A(
             "Bars",
-            b(
+            _(
               {
                 ...f("fill_style", [
                   ["fade", "Fading"],
@@ -7549,18 +7570,18 @@ const Cl = {
               { name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }
             )
           ),
-          ...A("Icon", b({ ...f("icon_glass", [["", "Default"], ...z]), label: "Icon material when idle" }, { ...f("icon_on_glass", [["", "Default"], ...z]), label: "Icon material at work" })),
+          ...A("Icon", _({ ...f("icon_glass", [["", "Default"], ...z]), label: "Icon material when idle" }, { ...f("icon_on_glass", [["", "Default"], ...z]), label: "Icon material at work" })),
           ...A("Icon", { ...x("icon_background"), label: "Icon background" }),
           ...A("Icon", be("bar", "Icon colour and size (idle / at work)", !0)),
-          ...A("Drawer", b({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })),
-          ...A("Drawer", b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })),
-          ...A("Drawer", b({ ...f("current_glass", [["", "Default"], ...z]), label: "Lit button material" }, { ...x("current_color"), label: "Lit button colour" })),
+          ...A("Drawer", _({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })),
+          ...A("Drawer", _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })),
+          ...A("Drawer", _({ ...f("current_glass", [["", "Default"], ...z]), label: "Lit button material" }, { ...x("current_color"), label: "Lit button colour" })),
           ...A("Drawer", be("buttons", "Button icons (lit = active)", !0)),
-          ...a.progress_overlay ? A("Progress over the card", { ...x("overlay_color"), label: "Progress colour" }) : [],
+          ...i.progress_overlay ? A("Progress over the card", { ...x("overlay_color"), label: "Progress colour" }) : [],
           ...A("Text", he("name", "Name (picked bar = active)", !0), he("state", "State (picked bar = active)", !0)),
           ...A("Battery", he("battery", "Battery text"), be("battery", "Battery icon")),
           // the sidebar of a coffee machine / dishwasher: its capsules (drinks, programs, options)
-          ...r || o === "coffee" || o === "dishwasher" ? A("Sidebar", b({ ...f("chip_glass", [["", "Default"], ...z]), label: "Capsules material" }, { ...x("chip_color"), label: "Capsules colour" })) : []
+          ...r || o === "coffee" || o === "dishwasher" ? A("Sidebar", _({ ...f("chip_glass", [["", "Default"], ...z]), label: "Capsules material" }, { ...x("chip_color"), label: "Capsules colour" })) : []
         ]
       },
       {
@@ -7576,11 +7597,11 @@ const Cl = {
             { name: "run_above", label: "Running above", selector: { number: { min: 0, max: 3e3, mode: "box", unit_of_measurement: "W" } } },
             R("stages")
           ] : [],
-          { ...j, group: "Card" },
+          { ...F, group: "Card" },
           R("styles")
         ]
       }
-    ].filter((F) => !(r || l) || !["status", "controls"].includes(F.key ?? ""));
+    ].filter((j) => !(r || l) || !["status", "controls"].includes(j.key ?? ""));
   }
 }, Il = {
   noGlass: !0,
@@ -7592,7 +7613,7 @@ const Cl = {
       open: !0,
       schema: [
         { custom: "hint", text: 'Picks one id in the group. Cards in a panel show for it with the visibility condition "Picked in a group".' },
-        b({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
+        _({ name: "group", label: "Group", selector: { text: {} } }, { name: "default", label: "Picked at first", selector: { text: {} } }),
         {
           ...f("style", [
             ["segmented", "One track, the picked tab in it (default)"],
@@ -7616,8 +7637,8 @@ const Cl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Tabs", b({ ...f("tabs_glass", [["", "Default"], ...z]), label: "Tabs material" }, { ...x("tabs_color"), label: "Tabs colour" })),
-        ...A("Tabs", b({ ...f("tab_glass", [["", "Default"], ...z]), label: "Chosen tab material" }, { ...x("tab_color"), label: "Chosen tab colour" })),
+        ...A("Tabs", _({ ...f("tabs_glass", [["", "Default"], ...z]), label: "Tabs material" }, { ...x("tabs_color"), label: "Tabs colour" })),
+        ...A("Tabs", _({ ...f("tab_glass", [["", "Default"], ...z]), label: "Chosen tab material" }, { ...x("tab_color"), label: "Chosen tab colour" })),
         ...A("Tabs", he("tab", "Tab text", !0), be("tab", "Tab icons", !0))
       ]
     }
@@ -7626,19 +7647,19 @@ const Cl = {
     {
       name: "tabs",
       title: "Tabs",
-      label: (a) => a.name ?? a.id ?? "Tab",
+      label: (i) => i.name ?? i.id ?? "Tab",
       create: () => ({ id: "" }),
       item: () => [
         { name: "id", selector: { text: {} } },
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "short_name", label: "Short name", helper: "Shown instead where the name doesn't fit (All devices: Devices)", selector: { text: {} } }
       ]
     }
   ]
 }, Wl = {
   defaults: { satellite: !0 },
-  form: (a) => {
-    const e = String(a.entity ?? "").startsWith("lawn_mower.");
+  form: (i) => {
+    const e = String(i.entity ?? "").startsWith("lawn_mower.");
     return [
       {
         custom: "section",
@@ -7667,7 +7688,7 @@ const Cl = {
         title: "Map",
         schema: e ? [
           { name: "satellite", label: "Aerial picture under the zones", selector: { boolean: {} } },
-          b({ name: "tiles", label: "Aerial picture", helper: "esri (default), cuzk, or a {z}/{y}/{x} URL", selector: { text: {} } }, { name: "max_zoom", selector: { number: { min: 12, max: 21, mode: "box" } } })
+          _({ name: "tiles", label: "Aerial picture", helper: "esri (default), cuzk, or a {z}/{y}/{x} URL", selector: { text: {} } }, { name: "max_zoom", selector: { number: { min: 12, max: 21, mode: "box" } } })
         ] : [{ name: "picture", label: "The robot's own map picture", selector: { boolean: {} } }]
       },
       {
@@ -7677,31 +7698,31 @@ const Cl = {
         schema: [
           ...A("Map", { ...x("accent_color"), label: "Picked rooms colour" }, he("map", "Room names on the map", !0, !1)),
           // the setting bars: a mower's (settings); the choices: only when there are some
-          ...e && a.settings ? A(
+          ...e && i.settings ? A(
             "Settings",
-            b({ ...f("settings_glass", [["", "Default"], ...z]), label: "Setting bars material" }, { ...x("settings_color"), label: "Setting bars colour" }),
+            _({ ...f("settings_glass", [["", "Default"], ...z]), label: "Setting bars material" }, { ...x("settings_color"), label: "Setting bars colour" }),
             { ...x("settings_fill_color"), label: "Setting bars fill colour" },
             he("setting", "Setting value text"),
             be("setting", "Setting icons"),
             be("steps", "− / + icons")
           ) : [],
-          ...a.options?.length ? A(
+          ...i.options?.length ? A(
             "Choices",
-            b({ ...f("options_glass", [["", "Default"], ...z]), label: "Choices material" }, { ...x("options_color"), label: "Choices colour" }),
+            _({ ...f("options_glass", [["", "Default"], ...z]), label: "Choices material" }, { ...x("options_color"), label: "Choices colour" }),
             he("option_name", "Choice name text"),
             he("option", "Choice value text"),
             be("option", "Choice icons"),
             be("chevron", "Chevron icon"),
             he("menu", "Menu text", !0)
           ) : [],
-          ...A("Rooms", b({ ...f("rooms_glass", [["", "Default"], ...z]), label: "Room pills material" }, { ...x("rooms_color"), label: "Room pills colour" })),
-          ...A("Rooms", b({ ...f("picked_glass", [["", "Default"], ...z]), label: "Picked pill material" }, { ...x("picked_color"), label: "Picked pill colour" })),
+          ...A("Rooms", _({ ...f("rooms_glass", [["", "Default"], ...z]), label: "Room pills material" }, { ...x("rooms_color"), label: "Room pills colour" })),
+          ...A("Rooms", _({ ...f("picked_glass", [["", "Default"], ...z]), label: "Picked pill material" }, { ...x("picked_color"), label: "Picked pill colour" })),
           ...A("Rooms", he("room", "Room pill text", !0), be("room", "Robot icon in a pill")),
-          ...A("Button", b({ ...f("button_glass", [["", "Default"], ...z]), label: "Clean button material" }, { ...x("button_color"), label: "Clean button colour" })),
+          ...A("Button", _({ ...f("button_glass", [["", "Default"], ...z]), label: "Clean button material" }, { ...x("button_color"), label: "Clean button colour" })),
           ...A("Button", he("button", "Button text"), be("button", "Button icon"))
         ]
       },
-      { custom: "section", key: "advanced", title: "Advanced", schema: [{ name: "service", selector: { text: {} } }, { ...j, group: "Card" }] }
+      { custom: "section", key: "advanced", title: "Advanced", schema: [{ name: "service", selector: { text: {} } }, { ...F, group: "Card" }] }
     ];
   }
 }, ql = {
@@ -7714,18 +7735,18 @@ const Cl = {
       helper: "Timer helpers (Settings → Helpers → Timer). Several: chips at the top pick the one on the dial",
       selector: { entity: { domain: "timer", multiple: !0 } }
     },
-    b({ name: "name", selector: { text: {} } }, { ...x("color"), label: "Arc colour", helper: "Default: the dashboard's accent" }),
-    b(
+    _({ name: "name", selector: { text: {} } }, { ...x("color"), label: "Arc colour", helper: "Default: the dashboard's accent" }),
+    _(
       { name: "max_minutes", label: "Arc's end (minutes)", selector: { number: { min: 5, max: 240, step: 5, mode: "box" } } },
       { name: "presets", label: "Quick starts (minutes)", helper: "E.g. [1, 3, 5, 10] – a tap starts the timer at once", selector: { object: {} } }
     ),
     ...A(
       "Buttons",
-      b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })
+      _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })
     ),
     ...A(
       "Timer chips",
-      b({ ...f("chips_glass", [["", "Default"], ...z]), label: "Picked chip material" }, { ...x("chips_color"), label: "Picked chip colour" })
+      _({ ...f("chips_glass", [["", "Default"], ...z]), label: "Picked chip material" }, { ...x("chips_color"), label: "Picked chip colour" })
     )
   ]
 }, Hl = {
@@ -7747,21 +7768,21 @@ const Cl = {
     show_saving: !0,
     haptics: !0
   },
-  form: (a) => {
-    const e = String(a.entity ?? "").startsWith("climate."), t = {
+  form: (i) => {
+    const e = String(i.entity ?? "").startsWith("climate."), t = {
       name: "number_size",
       label: "Number size",
       helper: "px. Empty: as big as the card allows",
       selector: { number: { min: 24, max: 200, step: 2, mode: "box", unit_of_measurement: "px" } }
-    }, o = { ...x("number_color"), label: "Number colour", helper: "Tints the glass digits, colours plain ones. Empty: by what lies under the number" }, i = (m) => m && !a.number_glass || a.number_glass === "liquid-gl" || a.number_glass === "dark-liquid-gl", s = (m) => A(
+    }, o = { ...x("number_color"), label: "Number colour", helper: "Tints the glass digits, colours plain ones. Empty: by what lies under the number" }, a = (p) => p && !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl", s = (p) => A(
       "Number",
-      b(
+      _(
         {
-          ...d("number_glass", "Number material", m ? "Default (liquid glass)" : "Default (text)"),
-          helper: m ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text"
+          ...d("number_glass", "Number material", p ? "Default (liquid glass)" : "Default (text)"),
+          helper: p ? "The set point. Default: liquid glass (WebGL) – rods of glass bent into the digits; any other: plain text" : "The number. Liquid glass (WebGL): rods of glass bent into the digits; any other: plain text"
         },
         o,
-        ...i(m) && a.number_color && a.number_color !== "none" ? [{ name: "number_tint", label: "Colour strength", helper: "Low: clear glass with a light tint; 100: the full colour", selector: { number: { min: 5, max: 100, step: 1, mode: "slider", unit_of_measurement: "%" } } }] : [],
+        ...a(p) && i.number_color && i.number_color !== "none" ? [{ name: "number_tint", label: "Colour strength", helper: "Low: clear glass with a light tint; 100: the full colour", selector: { number: { min: 5, max: 100, step: 1, mode: "slider", unit_of_measurement: "%" } } }] : [],
         {
           ...f("number_font", [
             ["", "SF Pro Rounded (default)"],
@@ -7807,7 +7828,7 @@ const Cl = {
           helper: "Optical: the same gap between any two characters (1 and the point closer); tabular: every digit as wide (glass only)"
         }
       )
-    ), n = e && (a.layout === "dial" || a.layout === "stepper" || a.layout === "room" || a.layout === "ruler") ? a.layout : "tile", r = n === "tile", l = n === "dial" || n === "ruler", d = (m, p, h = "Default") => ({ ...f(m, [["", h], ...z]), label: p });
+    ), n = e && (i.layout === "dial" || i.layout === "stepper" || i.layout === "room" || i.layout === "ruler") ? i.layout : "tile", r = n === "tile", l = n === "dial" || n === "ruler", d = (p, m, h = "Default") => ({ ...f(p, [["", h], ...z]), label: m });
     return [
       {
         custom: "section",
@@ -7817,8 +7838,8 @@ const Cl = {
         schema: [
           { name: "entity", selector: { entity: { domain: ["climate", "sensor"] } } },
           { name: "temperature_entity", helper: "Default: the thermostat's own current temperature", selector: { entity: { domain: "sensor" } } },
-          r ? b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }) : { name: "name", selector: { text: {} } },
-          r ? { name: "show_name", selector: { boolean: {} } } : b({ name: "show_name", selector: { boolean: {} } }, { name: "show_toggle", label: "On / off switch", helper: n === "stepper" ? "In the top right corner – without it the bar runs the card's full height" : "In the top right corner", selector: { boolean: {} } })
+          r ? _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }) : { name: "name", selector: { text: {} } },
+          r ? { name: "show_name", selector: { boolean: {} } } : _({ name: "show_name", selector: { boolean: {} } }, { name: "show_toggle", label: "On / off switch", helper: n === "stepper" ? "In the top right corner – without it the bar runs the card's full height" : "In the top right corner", selector: { boolean: {} } })
         ]
       },
       {
@@ -7838,21 +7859,21 @@ const Cl = {
           ] : [],
           ...n === "stepper" ? [{ name: "label", label: "Text under the name", helper: "Default: Now and what it's doing (Heating, Idle…)", selector: { text: {} } }] : [],
           ...n === "room" ? [
-            b(
+            _(
               { name: "device_name", label: "Device", helper: "Before what it's doing: Air conditioner · Cooling", selector: { text: {} } },
               { name: "show_humidity", label: "Humidity", helper: "Top right", selector: { boolean: {} } }
             ),
-            ...a.show_humidity === !1 ? [] : [{ name: "humidity_entity", label: "Humidity sensor", helper: "Default: the thermostat's own humidity", selector: { entity: { domain: "sensor" } } }],
-            b(
+            ...i.show_humidity === !1 ? [] : [{ name: "humidity_entity", label: "Humidity sensor", helper: "Default: the thermostat's own humidity", selector: { entity: { domain: "sensor" } } }],
+            _(
               { ...f("device_kind", [["", "None"], ["heat_pump", "Heat pump"], ["aircon", "Air conditioner"]]), label: "Device kind", helper: "Its sidebar: rows laid out for the kind, filled from the device" },
-              ...a.device_kind ? [{ name: "device_entity", label: "The device's entity", helper: "Default: the card's entity", selector: { entity: {} } }] : []
+              ...i.device_kind ? [{ name: "device_entity", label: "The device's entity", helper: "Default: the card's entity", selector: { entity: {} } }] : []
             ),
             { name: "link_name", label: "Link under the target", helper: "e.g. Air conditioner settings", selector: { text: {} } },
-            ...a.link_name ? [{ name: "link_action", label: "The link opens", helper: a.device_kind ? "Default: the device's sidebar" : void 0, selector: { ui_action: {} } }] : []
+            ...i.link_name ? [{ name: "link_action", label: "The link opens", helper: i.device_kind ? "Default: the device's sidebar" : void 0, selector: { ui_action: {} } }] : []
           ] : [],
           ...l ? [
-            b({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
-            ...a.show_modes === !1 ? [] : [
+            _({ name: "label", label: "Text under the name", selector: { text: {} } }, { name: "show_modes", label: "Show the mode pill", selector: { boolean: {} } }),
+            ...i.show_modes === !1 ? [] : [
               {
                 name: "modes",
                 label: "Mode buttons",
@@ -7875,7 +7896,7 @@ const Cl = {
             ]
           ] : [],
           ...r ? [
-            b(
+            _(
               {
                 ...f("controls", [
                   ["bottom", "Controls under the graph"],
@@ -7885,7 +7906,7 @@ const Cl = {
               },
               { name: "compact", label: "Compact", helper: "Smaller – for phones", selector: { boolean: {} } }
             ),
-            ...String(a.entity ?? "").startsWith("sensor.") ? [{ name: "inline_value", label: "Value on the name's line", helper: "For a sensor: no icon, the graph right under the name", selector: { boolean: {} } }] : [],
+            ...String(i.entity ?? "").startsWith("sensor.") ? [{ name: "inline_value", label: "Value on the name's line", helper: "For a sensor: no icon, the graph right under the name", selector: { boolean: {} } }] : [],
             { name: "min_max", label: "Highest and lowest", helper: "↑ / ↓ over the last hours set here – empty: hidden", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }
           ] : []
         ]
@@ -7895,15 +7916,15 @@ const Cl = {
           custom: "section",
           key: "graph",
           title: "Graph",
-          open: a.graph !== !1,
+          open: i.graph !== !1,
           schema: [
-            b(
+            _(
               { name: "graph", label: "Show the graph", selector: { boolean: {} } },
               { name: "hours", label: "Graph period", selector: { number: { min: 1, max: 168, mode: "box", unit_of_measurement: "h" } } }
             ),
-            ...a.graph === !1 ? [] : [
+            ...i.graph === !1 ? [] : [
               { name: "graph_entities", label: "More entities in the graph", helper: "Numbers as a line, on / off as shaded areas (e.g. when the heating ran)", selector: { entity: { multiple: !0 } } },
-              b(
+              _(
                 { name: "min_range", label: "Smallest range (°)", helper: "Small changes don't look big", selector: { number: { min: 0, max: 20, step: 0.5, mode: "box" } } },
                 { name: "smoothing", label: "Smoothing", helper: "0 = the raw values", selector: { number: { min: 0, max: 12, mode: "box" } } }
               ),
@@ -7928,37 +7949,37 @@ const Cl = {
         key: "look",
         title: "Look",
         schema: [
-          j,
+          F,
           ...r ? [
-            ...A("Bar", b({ ...d("pill_glass", "Bar material"), helper: "The bar with the − / + buttons" }, { ...x("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
-            ...A("Icon", b(d("icon_glass", "Icon material when off"), d("icon_on_glass", "Icon material when on"))),
+            ...A("Bar", _({ ...d("pill_glass", "Bar material"), helper: "The bar with the − / + buttons" }, { ...x("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
+            ...A("Icon", _(d("icon_glass", "Icon material when off"), d("icon_on_glass", "Icon material when on"))),
             ...A("Icon", { ...x("icon_background"), label: "Icon background" }),
-            ...A("− / + buttons", b(d("buttons_glass", "− / + buttons material"), { ...x("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" }))
-          ] : a.show_toggle === !1 ? [] : [
-            ...A("Switch", b({ ...d("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...x("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" }))
+            ...A("− / + buttons", _(d("buttons_glass", "− / + buttons material"), { ...x("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" }))
+          ] : i.show_toggle === !1 ? [] : [
+            ...A("Switch", _({ ...d("toggle_glass", "Switch material"), helper: "Default: liquid glass (WebGL)" }, { ...x("toggle_color"), label: "Switch colour", helper: "Tints a CSS material" }))
           ],
           ...l ? [
             ...A(
               "Handle",
-              b(
+              _(
                 { ...d("handle_glass", "Knob material"), helper: "The bead on the ring. Default: liquid glass (WebGL), bending the scale under it" },
                 { ...x("handle_color"), label: "Handle colour", helper: "Tints a CSS material" }
               )
             ),
             ...s(!0),
-            ...a.show_modes === !1 ? [] : A(
+            ...i.show_modes === !1 ? [] : A(
               "Mode buttons",
-              b(
+              _(
                 { ...d("modes_glass", "Mode pill material", "Default (liquid glass)"), helper: "The pill at the bottom right that opens the modes" },
                 { ...x("modes_color"), label: "Mode buttons colour", helper: "Tints a CSS material" }
               )
             )
           ] : [],
           ...n === "room" ? [
-            ...A("Number", b(t, o)),
+            ...A("Number", _(t, o)),
             ...A(
               "Divider",
-              b(
+              _(
                 {
                   ...f("divider", [
                     ["", "Line (default)"],
@@ -7970,22 +7991,22 @@ const Cl = {
                   label: "Under the graph"
                 },
                 { name: "divider_thickness", label: "Thickness (px)", selector: { number: { min: 1, max: 10, step: 1, mode: "box" } } },
-                ...a.divider === "glass" ? [d("divider_glass", "Material", "Default (frosted)")] : [],
+                ...i.divider === "glass" ? [d("divider_glass", "Material", "Default (frosted)")] : [],
                 { ...x("divider_color"), label: "Colour" }
               )
             ),
-            ...A("− / + buttons", b(d("buttons_glass", "Material", "Default (quiet pill, + in the card's colour)"), { ...x("buttons_color"), label: "Colour", helper: "Tints a CSS material" }))
+            ...A("− / + buttons", _(d("buttons_glass", "Material", "Default (quiet pill, + in the card's colour)"), { ...x("buttons_color"), label: "Colour", helper: "Tints a CSS material" }))
           ] : [],
           ...n === "stepper" ? [
-            ...A("Bar", b({ ...d("pill_glass", "Bar material", "Default (flat)"), helper: "The upright bar with ▲ / ▼" }, { ...x("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
-            ...A("▲ / ▼ buttons", b(d("buttons_glass", "▲ / ▼ buttons material", "Default (frosted)"), { ...x("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" })),
+            ...A("Bar", _({ ...d("pill_glass", "Bar material", "Default (flat)"), helper: "The upright bar with ▲ / ▼" }, { ...x("pill_color"), label: "Bar colour", helper: "Tints a CSS material" })),
+            ...A("▲ / ▼ buttons", _(d("buttons_glass", "▲ / ▼ buttons material", "Default (frosted)"), { ...x("buttons_color"), label: "Buttons colour", helper: "Tints a CSS material" })),
             ...s(!1)
           ] : [],
           // dial and stepper: the card's colour and glow, the modes' colours, the animations
           ...n === "tile" ? [] : [
             ...A(
               "Card",
-              b(
+              _(
                 {
                   ...f("color_source", [
                     ["", "Accent, else the mode's (default)"],
@@ -8000,7 +8021,7 @@ const Cl = {
             ...l ? [
               ...A(
                 "Dial",
-                b(
+                _(
                   { ...x("dial_band_color"), label: "Band", helper: "The recessed band with the scale" },
                   { ...x("dial_tick_color"), label: "Ticks" },
                   { ...x("dial_way_color"), label: "Ticks still to go", helper: "Between the room's temperature and the set point. Default: the card's colour" },
@@ -8015,11 +8036,11 @@ const Cl = {
               ...A("Handle", { name: "handle_zoom", label: "Magnification", helper: "How much the knob's glass enlarges the scale. Default 1.55", selector: { number: { min: 1, max: 2.5, step: 0.05, mode: "slider" } } })
             ] : n === "stepper" ? [
               ...A("Bar", { ...x("pill_fill_color"), label: "Fill colour", helper: "Default: the card's colour" }),
-              ...A("▲ / ▼ buttons", b({ name: "up_icon", label: "▲ icon", selector: { icon: {} } }, { name: "down_icon", label: "▼ icon", selector: { icon: {} } }))
+              ...A("▲ / ▼ buttons", _({ name: "up_icon", label: "▲ icon", selector: { icon: {} } }, { name: "down_icon", label: "▼ icon", selector: { icon: {} } }))
             ] : [],
             ...A(
               "Mode colours",
-              b(
+              _(
                 { ...x("cool_color"), label: "Cooling" },
                 { ...x("heat_color"), label: "Heating" },
                 { ...x("heat_cool_color"), label: "Heat / cool" },
@@ -8030,7 +8051,7 @@ const Cl = {
             )
           ],
           ...Ye(
-            a,
+            i,
             ...r || n === "room" ? [] : [{ name: "animate_entrance", label: "Entrance", helper: l ? "The number counts up, the scale turns in" : "The number counts up, the bar fills", selector: { boolean: {} } }],
             {
               ...f("animate_set", [
@@ -8058,7 +8079,7 @@ const Cl = {
           key: "behaviour",
           title: "Behaviour",
           schema: [
-            b(
+            _(
               {
                 name: "hold_time",
                 label: "Set point stays (s)",
@@ -8071,17 +8092,17 @@ const Cl = {
           ]
         }
       ],
-      ...r ? [{ custom: "section", key: "actions", title: "Actions", schema: ce(a, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
+      ...r ? [{ custom: "section", key: "actions", title: "Actions", schema: ce(i, ["tap_action", "hold_action", "double_tap_action"]) }] : [],
       { custom: "section", key: "advanced", title: "Advanced", schema: [...r ? [Ce] : [], R("styles")] }
     ];
   }
-}, ba = (a, e) => e === "sidebar" && (a.layout ?? "card") === "card" && a.show !== "library" && a.speaker_panel !== "menu" && (a.sidebar_tabs ?? a.show !== "player"), jl = {
+}, ba = (i, e) => e === "sidebar" && (i.layout ?? "card") === "card" && i.show !== "library" && i.speaker_panel !== "menu" && (i.sidebar_tabs ?? i.show !== "player"), jl = {
   parts: dn,
   lists: [
     {
       name: "speaker_images",
       title: "Speaker photos",
-      label: (a) => a.name || Y(a.entity) || le("Speaker"),
+      label: (i) => i.name || Y(i.entity) || le("Speaker"),
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", label: "Speaker", selector: { entity: { domain: "media_player" } } },
@@ -8092,7 +8113,7 @@ const Cl = {
     {
       name: "tv_sources",
       title: "Soundbars",
-      label: (a) => a.speaker ? Y(a.speaker) : le("The card's player"),
+      label: (i) => i.speaker ? Y(i.speaker) : le("The card's player"),
       create: () => ({ sources: [] }),
       item: () => [
         { name: "speaker", label: "Soundbar", helper: "Empty: the card's player", selector: { entity: { domain: "media_player" } } },
@@ -8107,9 +8128,9 @@ const Cl = {
     {
       name: "sources",
       title: "Devices on the TV",
-      label: (a) => [Y(a.entity) || le("Device"), a.input].filter(Boolean).join(" · "),
+      label: (i) => [Y(i.entity) || le("Device"), i.input].filter(Boolean).join(" · "),
       create: () => ({ entity: "" }),
-      item: (a, e) => [
+      item: (i, e) => [
         { name: "entity", label: "Device", helper: "An Apple TV, a PlayStation – or Plex, YouTube on it", selector: { entity: { domain: "media_player" } } },
         e?.tv ? { name: "input", label: "The TV's input", helper: "Where the device is plugged in, as the TV calls it", selector: { state: { entity_id: e.tv, attribute: "source" } } } : { name: "input", label: "The TV's input", helper: "As the TV entity calls it (its source) – pick the TV above for a list", selector: { text: {} } }
       ]
@@ -8117,7 +8138,7 @@ const Cl = {
   ],
   sidebarSections: ["controls"],
   // what the card does with a setting left out – some of it depends on where it sits and on its other settings
-  defaults: (a, e) => ({
+  defaults: (i, e) => ({
     layout: "card",
     show: "all",
     art_background: !0,
@@ -8130,12 +8151,12 @@ const Cl = {
     clock: !0,
     follow_playing: !0,
     volume_bar: "row",
-    sidebar_tabs: a.show !== "player",
-    sidebar_player: a.layout === "tile",
-    sidebar_library: ba(a, e) || a.show === "player"
+    sidebar_tabs: i.show !== "player",
+    sidebar_player: i.layout === "tile",
+    sidebar_library: ba(i, e) || i.show === "player"
   }),
-  form: (a, e, t) => {
-    const o = a.layout === "tile", i = a.layout === "screen", s = o || i ? "player" : a.show ?? "all", n = s !== "library", r = a.speaker_panel !== "menu" && !i, l = ba(a, t), d = r && !l && (a.sidebar_player ?? o), m = r && (l ? a.library !== !1 && a.sidebar_library !== !1 : a.sidebar_library ?? a.show === "player"), p = !o && !i && !l && (s === "library" || s === "all" && a.library !== !1), h = p && s === "all" && a.library_layout === "below", _ = new Set([a.entity, ...a.entities ?? []].filter(Boolean)).size > 1;
+  form: (i, e, t) => {
+    const o = i.layout === "tile", a = i.layout === "screen", s = o || a ? "player" : i.show ?? "all", n = s !== "library", r = i.speaker_panel !== "menu" && !a, l = ba(i, t), d = r && !l && (i.sidebar_player ?? o), p = r && (l ? i.library !== !1 && i.sidebar_library !== !1 : i.sidebar_library ?? i.show === "player"), m = !o && !a && !l && (s === "library" || s === "all" && i.library !== !1), h = m && s === "all" && i.library_layout === "below", g = new Set([i.entity, ...i.entities ?? []].filter(Boolean)).size > 1;
     return [
       {
         custom: "section",
@@ -8150,7 +8171,7 @@ const Cl = {
             helper: "It shows the one playing; a tap on the player's name picks another",
             selector: { entity: { domain: "media_player", multiple: !0 } }
           },
-          ..._ ? [
+          ...g ? [
             {
               name: "follow_playing",
               label: "Move to the one playing",
@@ -8158,7 +8179,7 @@ const Cl = {
               selector: { boolean: {} }
             }
           ] : [],
-          b(
+          _(
             { name: "name", label: "Name", selector: { text: {} } },
             {
               ...f("layout", [
@@ -8169,8 +8190,8 @@ const Cl = {
               label: "Layout"
             }
           ),
-          ...i ? [{ name: "clock", label: "Time and date", selector: { boolean: {} } }] : [],
-          ...o || i ? [] : [
+          ...a ? [{ name: "clock", label: "Time and date", selector: { boolean: {} } }] : [],
+          ...o || a ? [] : [
             {
               ...f("show", [
                 ["all", "All – the player with its library"],
@@ -8195,7 +8216,7 @@ const Cl = {
         title: "Controls",
         schema: [
           // (the tile has no menu of its own: only to get back from one)
-          ...i || o && r ? [] : [
+          ...a || o && r ? [] : [
             {
               ...f("speaker_panel", [
                 ["sidebar", "Sidebar – a tile with each speaker's photo"],
@@ -8222,11 +8243,11 @@ const Cl = {
               selector: { boolean: {} }
             }
           ] : [],
-          ...r ? [{ name: "speakers", label: "Play together in the sidebar", helper: "A tab with the speakers of the same kind to play along", selector: { boolean: {} } }] : i || o || s === "library" ? [] : [{ name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } }],
+          ...r ? [{ name: "speakers", label: "Play together in the sidebar", helper: "A tab with the speakers of the same kind to play along", selector: { boolean: {} } }] : a || o || s === "library" ? [] : [{ name: "speakers", label: "Speakers to group", helper: "The button by the volume: speakers of the same kind to play along", selector: { boolean: {} } }],
           ...r ? [
             {
               // (`library: false` takes the tab away too: that one is switched then)
-              name: l && a.library === !1 ? "library" : "sidebar_library",
+              name: l && i.library === !1 ? "library" : "sidebar_library",
               label: "Library in the sidebar",
               helper: l || o || !n ? "A tab with the player's playlists, albums and artists" : "A tab with the player's playlists, albums and artists – a tap on the player opens it",
               selector: { boolean: {} }
@@ -8235,9 +8256,9 @@ const Cl = {
               ...f("sidebar_tab", [
                 ["", "Automatic"],
                 ...l || d ? [["player", "Player"]] : [],
-                ...!l || _ ? [["play", "Speakers"]] : [],
-                ...a.speakers === !1 ? [] : [["group", "Play together"]],
-                ...m ? [["library", "Library"]] : []
+                ...!l || g ? [["play", "Speakers"]] : [],
+                ...i.speakers === !1 ? [] : [["group", "Play together"]],
+                ...p ? [["library", "Library"]] : []
               ]),
               label: "Sidebar opens on",
               helper: l ? "The tab shown first. Automatic: Player" : "The tab shown first. Automatic: Player where there is one, Library after a tap on the player, else Speakers"
@@ -8261,7 +8282,7 @@ const Cl = {
           ] : []
         ]
       },
-      ...!m && (o || i || l || s === "player") ? [] : [
+      ...!p && (o || a || l || s === "player") ? [] : [
         {
           custom: "section",
           key: "library",
@@ -8275,8 +8296,8 @@ const Cl = {
                 selector: { boolean: {} }
               }
             ] : [],
-            ...s === "all" && p ? [
-              b(
+            ...s === "all" && m ? [
+              _(
                 {
                   ...f("library_layout", [
                     ["sheet", "A sheet over the player, its handle on top"],
@@ -8294,7 +8315,7 @@ const Cl = {
                 ]
               )
             ] : [],
-            ...p || m ? [
+            ...m || p ? [
               {
                 name: "library_from",
                 label: "Library from",
@@ -8316,7 +8337,7 @@ const Cl = {
             custom: "hint",
             text: "Optional. With Music Assistant's address and a token the card talks to Music Assistant itself: the rows of its home (your mixes, top picks), every playlist and album opens to its tracks, a track plays the playlist on from there, the kind of each player. The token is stored in the dashboard's configuration in plain text – anyone who can open the dashboard's settings, or read the network traffic of a dashboard on plain http, can read it and control Music Assistant with it. Fill it in only if that's fine with you."
           },
-          b(
+          _(
             {
               name: "music_assistant_url",
               label: "Music Assistant address",
@@ -8337,8 +8358,8 @@ const Cl = {
         key: "look",
         title: "Look",
         schema: [
-          ...i ? [] : [j, ...A("Card", { name: "art_background", label: "Blurred cover behind the glass", selector: { boolean: {} } })],
-          ...i || a.art_background === !1 ? [] : A(
+          ...a ? [] : [F, ...A("Card", { name: "art_background", label: "Blurred cover behind the glass", selector: { boolean: {} } })],
+          ...a || i.art_background === !1 ? [] : A(
             "Card",
             {
               ...f("art_glass", [
@@ -8352,7 +8373,7 @@ const Cl = {
           ),
           ...A(
             "Buttons",
-            b(
+            _(
               { ...f("controls_glass", [["", "Default"], ...z]), label: "Buttons and bars material", helper: "Default: liquid glass (WebGL) over the blurred cover; dark at night" },
               { ...x("controls_color"), label: "Buttons colour" },
               {
@@ -8366,11 +8387,11 @@ const Cl = {
                 helper: "Default: graphite by day, light at night"
               }
             ),
-            ...i || o || !n || h || a.fill_height ? [] : [
+            ...a || o || !n || h || i.fill_height ? [] : [
               { ...f("volume_bar", [["row", "Under the player"], ["vertical", "Upright at the right"]]), label: "Volume bar", helper: "Upright: not on a phone, where the card stacks" },
-              ...a.volume_bar === "vertical" ? A(
+              ...i.volume_bar === "vertical" ? A(
                 "Volume bar",
-                b(
+                _(
                   {
                     ...f("volume_glass", [["", "Default"], ...z]),
                     label: "Volume bar material",
@@ -8378,7 +8399,7 @@ const Cl = {
                   },
                   { ...x("volume_color"), label: "Volume bar colour" }
                 ),
-                b(
+                _(
                   {
                     ...f("volume_buttons_glass", [["", "Default (frosted)"], ...z]),
                     label: "Mute and speakers buttons",
@@ -8390,7 +8411,7 @@ const Cl = {
             ],
             ...r ? A(
               "Speaker tiles",
-              b(
+              _(
                 { ...f("speakers_glass", [["", "Default"], ...z]), label: "Speaker tiles", helper: "The speakers in the sidebar" },
                 { ...x("speakers_color"), label: "Their colour" }
               )
@@ -8403,7 +8424,7 @@ const Cl = {
           custom: "section",
           key: "speaker_images",
           title: "Speaker photos",
-          secondary: a.speaker_images?.length ? "" : "Optional",
+          secondary: i.speaker_images?.length ? "" : "Optional",
           schema: [{ custom: "list", list: "speaker_images" }]
         }
       ] : [],
@@ -8412,7 +8433,7 @@ const Cl = {
           custom: "section",
           key: "tv",
           title: "Soundbar on the TV",
-          secondary: a.tv_sources?.length ? "" : "Optional",
+          secondary: i.tv_sources?.length ? "" : "Optional",
           schema: [
             {
               custom: "hint",
@@ -8424,10 +8445,10 @@ const Cl = {
               text: "Order matters: if an app on the Apple TV has its own player in Home Assistant (Plex, YouTube), put it above the Apple TV. The card then takes the poster or the video's picture from it – but only while the Apple TV itself plays."
             },
             // each soundbar's devices
-            ...(a.tv_sources ?? []).map((y, g) => ({
+            ...(i.tv_sources ?? []).map((y, b) => ({
               custom: "list",
               list: "sources",
-              at: ["tv_sources", g],
+              at: ["tv_sources", b],
               title: `${le("Devices on the TV")} – ${y.speaker ? Y(y.speaker) : le("the card's player")}`
             }))
           ]
@@ -8435,8 +8456,8 @@ const Cl = {
       ] : [],
       ...n ? [{ custom: "section", key: "actions", title: "Actions", schema: [
         // the visualizer takes the cover's tap: the tap action is left with the icon of a player at rest
-        ...!o && a.visualizer !== !1 ? [{ custom: "hint", text: i ? "A tap on the cover shows the visualizer – switch it off in Controls to use a tap action." : "While something plays, a tap on the cover shows the visualizer – the tap action works only with nothing playing. Switch the visualizer off in Controls to use it always." }] : [],
-        ...ce(a, i && a.visualizer !== !1 ? ["hold_action"] : ["tap_action", "hold_action"])
+        ...!o && i.visualizer !== !1 ? [{ custom: "hint", text: a ? "A tap on the cover shows the visualizer – switch it off in Controls to use a tap action." : "While something plays, a tap on the cover shows the visualizer – the tap action works only with nothing playing. Switch the visualizer off in Controls to use it always." }] : [],
+        ...ce(i, a && i.visualizer !== !1 ? ["hold_action"] : ["tap_action", "hold_action"])
       ] }] : [],
       {
         custom: "section",
@@ -8448,26 +8469,26 @@ const Cl = {
       }
     ];
   }
-}, ya = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((a) => [a, a]), Fl = {
+}, ya = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((i) => [i, i]), Fl = {
   parts: wn,
   // its background is its own (colour, gradient, picture)
   noGlass: !0,
-  defaults: (a) => ({
+  defaults: (i) => ({
     layout: "flip",
     appearance: "auto",
     fill_height: !0,
     height: 260,
-    size: a.layout === "glass" ? 80 : 100,
+    size: i.layout === "glass" ? 80 : 100,
     number_size: 100,
     direction: "auto",
     seconds: "none",
-    date: a.layout === "glass" ? "none" : "panels",
+    date: i.layout === "glass" ? "none" : "panels",
     date_style: "long",
-    date_size: (a.date ?? "panels") === "panels" && a.layout !== "glass" ? 6 : 14,
-    date_gap: a.layout === "glass" && !a.panel ? 14 : 8,
+    date_size: (i.date ?? "panels") === "panels" && i.layout !== "glass" ? 6 : 14,
+    date_gap: i.layout === "glass" && !i.panel ? 14 : 8,
     date_align: "center",
-    shift: !!a.fullscreen,
-    background: a.layout === "glass" ? "radial" : "color",
+    shift: !!i.fullscreen,
+    background: i.layout === "glass" ? "radial" : "color",
     background_angle: 160,
     image_dim: 20,
     dim: 0,
@@ -8486,25 +8507,25 @@ const Cl = {
     sensors_position: "bottom",
     sensors_direction: "auto",
     sensors_size: 3.5,
-    sensors_gap: a.sensors_glass && a.sensors_glass !== "none" ? 60 : 140,
+    sensors_gap: i.sensors_glass && i.sensors_glass !== "none" ? 60 : 140,
     sensors_on_player: !1
   }),
-  adjust: (a, e) => {
-    const t = { ...a };
-    for (const i of ["number_weight", "morph_weight"]) typeof t[i] == "string" && t[i] !== "" && (t[i] = Number(t[i]));
+  adjust: (i, e) => {
+    const t = { ...i };
+    for (const a of ["number_weight", "morph_weight"]) typeof t[a] == "string" && t[a] !== "" && (t[a] = Number(t[a]));
     t.layout !== e.layout && t.layout === "glass" && t.date === "panels" && (t.date = void 0);
-    const o = (i) => (i.date ?? "panels") === "panels" && i.layout !== "glass";
+    const o = (a) => (a.date ?? "panels") === "panels" && a.layout !== "glass";
     return o(t) !== o(e) && (t.date_size = void 0), t;
   },
-  normalize: (a) => ({
-    ...a,
-    ...a.number_weight ? { number_weight: String(a.number_weight) } : {},
-    ...a.morph_weight ? { morph_weight: String(a.morph_weight) } : {},
+  normalize: (i) => ({
+    ...i,
+    ...i.number_weight ? { number_weight: String(i.number_weight) } : {},
+    ...i.morph_weight ? { morph_weight: String(i.morph_weight) } : {},
     // HA's media picker keeps a picture as an object
-    ...typeof a.image == "string" && a.image ? { image: { media_content_id: a.image, media_content_type: "image/jpeg", metadata: {} } } : {}
+    ...typeof i.image == "string" && i.image ? { image: { media_content_id: i.image, media_content_type: "image/jpeg", metadata: {} } } : {}
   }),
-  form: (a) => {
-    const e = (_, y, g = "Default") => ({ ...f(_, [["", g], ...z]), label: y }), t = (_, y, g, w, v) => ({ name: _, label: y, ...v ? { helper: v } : {}, selector: { number: { min: g, max: w, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = a.layout === "player", i = a.layout === "glass", s = !o && !i, n = a.date ?? (i ? "none" : "panels"), r = a.date === "above" || a.date === "below", l = s || !!a.panel, d = a.background ?? (i ? "radial" : "color"), m = o || !!a.music, p = !!a.sensors?.length, h = !a.number_glass || a.number_glass === "liquid-gl" || a.number_glass === "dark-liquid-gl";
+  form: (i) => {
+    const e = (g, y, b = "Default") => ({ ...f(g, [["", b], ...z]), label: y }), t = (g, y, b, w, v) => ({ name: g, label: y, ...v ? { helper: v } : {}, selector: { number: { min: b, max: w, step: 1, mode: "slider", unit_of_measurement: "%" } } }), o = i.layout === "player", a = i.layout === "glass", s = !o && !a, n = i.date ?? (a ? "none" : "panels"), r = i.date === "above" || i.date === "below", l = s || !!i.panel, d = i.background ?? (a ? "radial" : "color"), p = o || !!i.music, m = !!i.sensors?.length, h = !i.number_glass || i.number_glass === "liquid-gl" || i.number_glass === "dark-liquid-gl";
     return [
       {
         custom: "section",
@@ -8527,9 +8548,9 @@ const Cl = {
             helper: "Over Home Assistant's header and sidebar too. A touch shows a cross that closes it, on a computer Esc does. Off while you edit the dashboard.",
             selector: { boolean: {} }
           },
-          b(
+          _(
             { name: "fill_height", label: "Fill the screen's height", helper: "Off: a card of its own height", selector: { boolean: {} } },
-            ...a.fill_height === !1 ? [{ name: "height", selector: { number: { min: 80, max: 2e3, mode: "box", unit_of_measurement: "px" } } }] : []
+            ...i.fill_height === !1 ? [{ name: "height", selector: { number: { min: 80, max: 2e3, mode: "box", unit_of_measurement: "px" } } }] : []
           ),
           { ...f("appearance", [["auto", "Follow the dashboard or the HA theme"], ["sun", "By the sun (dark at night)"], ["light", "Always light"], ["dark", "Always dark"]]), label: "Day / night", helper: "When the night look is used – set it in Appearance, At night" }
         ]
@@ -8544,7 +8565,7 @@ const Cl = {
             t("size", "Clock size", 10, 100, "Of the largest that fits the screen"),
             ...l ? [t("number_size", "Digits in the panels", 30, 120, "100 %: as large as their panel allows")] : [],
             { custom: "spot", name: "position", label: "Position on the screen", default: "middle", compact: !0, helper: "The clock with its date" },
-            b(
+            _(
               {
                 ...f("seconds", [
                   ["none", "None"],
@@ -8562,7 +8583,7 @@ const Cl = {
                 label: "Direction"
               }
             ),
-            ...i ? [
+            ...a ? [
               { name: "panel", label: "Panels behind the digits", helper: "As the flip clock has", selector: { boolean: {} } },
               ...h ? [
                 {
@@ -8584,7 +8605,7 @@ const Cl = {
           key: "date",
           title: "Date",
           schema: [
-            b(
+            _(
               {
                 ...f("date", [
                   ...s ? [["panels", "Small, on the panels"]] : [],
@@ -8626,17 +8647,17 @@ const Cl = {
         open: o,
         schema: [
           ...o ? [] : [{ name: "music", label: "Show the player while music plays", helper: "It takes the clock's place", selector: { boolean: {} } }],
-          ...m ? [
+          ...p ? [
             { name: "entity", label: "Player", selector: { entity: { domain: "media_player" } } },
             { name: "entities", label: "More players", helper: "The one playing shows", selector: { entity: { domain: "media_player", multiple: !0 } } },
-            b(
+            _(
               { name: "follow_playing", label: "Move to the one playing", selector: { boolean: {} } },
               { name: "clock", label: "Time and date", selector: { boolean: {} } },
               { name: "visualizer", label: "Visualizer", helper: "A tap on the cover shows its colours moving to the music", selector: { boolean: {} } },
               ...o ? [] : [{ name: "music_delay", label: "Clock comes back after", helper: "After a pause this long; within 3 s when nothing is left to play", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } }]
             ),
             ...o ? [] : [
-              b(
+              _(
                 {
                   ...f("transition", [
                     ["fade", "Fade – one into the other"],
@@ -8645,7 +8666,7 @@ const Cl = {
                   ]),
                   label: "Clock and player change"
                 },
-                ...(a.transition ?? "fade") === "none" ? [] : [{ name: "transition_time", label: "Takes", selector: { number: { min: 0.2, max: 5, step: 0.1, mode: "box", unit_of_measurement: "s" } } }]
+                ...(i.transition ?? "fade") === "none" ? [] : [{ name: "transition_time", label: "Takes", selector: { number: { min: 0.2, max: 5, step: 0.1, mode: "box", unit_of_measurement: "s" } } }]
               )
             ]
           ] : []
@@ -8655,13 +8676,13 @@ const Cl = {
         custom: "section",
         key: "sensors",
         title: "Sensors",
-        secondary: p ? `${a.sensors.length}` : "Optional",
+        secondary: m ? `${i.sensors.length}` : "Optional",
         schema: [
           { custom: "hint", text: "Values shown with the clock – the temperature outside, the power, what the doors say." },
           { custom: "list", list: "sensors" },
-          ...p ? [
+          ...m ? [
             { custom: "spot", name: "sensors_position", label: "Position on the screen", default: "bottom", compact: !0, helper: o ? "" : "In the middle: right under the clock" },
-            b(
+            _(
               {
                 ...f("sensors_direction", [
                   ["auto", "Automatic by the place"],
@@ -8670,7 +8691,7 @@ const Cl = {
                 ]),
                 label: "Direction"
               },
-              ...!o && a.music ? [{ name: "sensors_on_player", label: "Over the player too", selector: { boolean: {} } }] : []
+              ...!o && i.music ? [{ name: "sensors_on_player", label: "Over the player too", selector: { boolean: {} } }] : []
             ),
             { ...t("sensors_size", "Size", 1, 12, "Of the screen's shorter side"), selector: { number: { min: 1, max: 12, step: 0.5, mode: "slider", unit_of_measurement: "%" } } },
             t("sensors_gap", "Gap", 0, 400, "Of their text's size")
@@ -8702,36 +8723,36 @@ const Cl = {
           ...A("Background", t("dim", "Dim the whole screen", 0, 95, "For the night: set it under At night")),
           ...o ? [] : A(
             "Digits",
-            ...i ? [{ ...e("number_glass", "Digits material", "Default (liquid glass)"), helper: "Liquid glass (WebGL): rods of glass bent into the digits; any other: plain digits" }] : [],
+            ...a ? [{ ...e("number_glass", "Digits material", "Default (liquid glass)"), helper: "Liquid glass (WebGL): rods of glass bent into the digits; any other: plain digits" }] : [],
             { ...x("number_color"), label: "Digits colour" },
-            ...i && h && a.number_color && a.number_color !== "none" ? [t("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : [],
-            ...i ? [
-              b(
+            ...a && h && i.number_color && i.number_color !== "none" ? [t("number_tint", "Colour strength", 5, 100, "Low: a light tint in the glass")] : [],
+            ...a ? [
+              _(
                 { ...f("number_weight", ya), label: "Weight at rest" },
-                ...h && (a.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ya]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
+                ...h && (i.animate_number ?? "melt") === "melt" ? [{ ...f("morph_weight", [["", "As at rest"], ...ya]), label: "Weight while changing", helper: "Half-way from one digit to the next" }] : []
               )
             ] : []
           ),
           ...o || !l ? [] : A("Panels", e("panel_glass", "Panels material", "Default (plain colour)"), { ...x("panel_color"), label: "Panels colour" }, t("panel_opacity", "Panels opacity", 0, 100), t("panel_radius", "Rounded corners", 0, 40)),
-          ...o || n === "none" && (a.seconds ?? "none") !== "small" ? [] : A("Date", ...r ? [e("date_glass", "Date material", "None")] : [], { ...x("date_color"), label: "Date and small seconds colour" }),
-          ...p ? A(
+          ...o || n === "none" && (i.seconds ?? "none") !== "small" ? [] : A("Date", ...r ? [e("date_glass", "Date material", "None")] : [], { ...x("date_color"), label: "Date and small seconds colour" }),
+          ...m ? A(
             "Sensors",
             { ...e("sensors_glass", "Pill material", "None (default)"), helper: "None: the text alone" },
-            ...a.sensors_glass && a.sensors_glass !== "none" ? [{ ...x("sensors_color"), label: "Pill colour" }] : [],
+            ...i.sensors_glass && i.sensors_glass !== "none" ? [{ ...x("sensors_color"), label: "Pill colour" }] : [],
             { ...x("sensors_text_color"), label: "Text colour" }
           ) : [],
-          ...m ? A(
+          ...p ? A(
             "Player",
             { ...e("controls_glass", "Buttons and bars material") },
             { ...x("controls_color"), label: "Buttons colour" },
             { ...x("accent_color"), label: "Bars' fill colour", helper: "Default: the cover's colour" },
             { ...x("play_color"), label: "Play button colour" }
           ) : [],
-          ...a.fullscreen ? A("Close button", e("close_glass", "Close button material", "Default (dark glass)"), { ...x("close_color"), label: "Close button colour" }) : [],
-          ...Ye(a)
+          ...i.fullscreen ? A("Close button", e("close_glass", "Close button material", "Default (dark glass)"), { ...x("close_color"), label: "Close button colour" }) : [],
+          ...Ye(i)
         ]
       },
-      ...o ? [] : [{ custom: "section", key: "actions", title: "Actions", schema: ce(a, ["tap_action"]) }],
+      ...o ? [] : [{ custom: "section", key: "actions", title: "Actions", schema: ce(i, ["tap_action"]) }],
       { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
     ];
   },
@@ -8739,13 +8760,13 @@ const Cl = {
     {
       name: "sensors",
       title: "Sensors",
-      label: (a) => a.name ?? a.text ?? Y(a.entity) ?? "Sensor",
+      label: (i) => i.name ?? i.text ?? Y(i.entity) ?? "Sensor",
       create: () => ({ entity: "" }),
       defaults: { hide_unavailable: !0, format: "state" },
       item: () => [
         { name: "entity", selector: { entity: {} } },
-        b({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
-        b(
+        _({ name: "name", label: "Name", helper: "Before the value", selector: { text: {} } }, { name: "icon", helper: "none: without one", selector: { icon: {} } }),
+        _(
           f("format", [
             ["state", "State (default)"],
             ["number", "Number"],
@@ -8757,8 +8778,8 @@ const Cl = {
           ]),
           { name: "text", selector: { text: {} } }
         ),
-        b({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
-        b({ ...x("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
+        _({ name: "precision", selector: { number: { min: 0, max: 4, mode: "box" } } }, { name: "unit", selector: { text: {} } }),
+        _({ ...x("color"), label: "Icon colour" }, { name: "hide_unavailable", selector: { boolean: {} } }),
         G("Visibility and rules", [R("visible"), R("rules")])
       ]
     }
@@ -8766,7 +8787,7 @@ const Cl = {
 }, Gl = {
   sidebarSections: ["lights", "scenes"],
   parts: cn,
-  defaults: (a) => ({
+  defaults: (i) => ({
     active_color: "yellow",
     show_name: !0,
     show_light_name: !0,
@@ -8779,12 +8800,12 @@ const Cl = {
     icon_light: !0,
     show_choices: !0,
     modes_at: "header",
-    ...a.layout === "glass" ? { details: "sidebar", ticks: !0, snap: !0, modes_at: "center", switch_light: "active", switch_glow: !0, fill_tone: "warm" } : {},
-    ...a.layout === "ring" ? { fill_tone: "glass" } : {},
-    ...a.drawers === "panel" ? { panel_view: "all" } : {}
+    ...i.layout === "glass" ? { details: "sidebar", ticks: !0, snap: !0, modes_at: "center", switch_light: "active", switch_glow: !0, fill_tone: "warm" } : {},
+    ...i.layout === "ring" ? { fill_tone: "glass" } : {},
+    ...i.drawers === "panel" ? { panel_view: "all" } : {}
   }),
-  form: (a) => {
-    const e = !["buttons", "ring", "glass"].includes(a.layout), t = e && a.drawers === "panel", o = a.layout === "buttons" || t && a.panel_view !== "ring", i = !o && !(a.layout === "ring" && a.show_choices === !1), s = e && !t || a.layout === "glass" && a.details === "drawer", n = a.layout !== "buttons" && a.fill_style !== "none";
+  form: (i) => {
+    const e = !["buttons", "ring", "glass"].includes(i.layout), t = e && i.drawers === "panel", o = i.layout === "buttons" || t && i.panel_view !== "ring", a = !o && !(i.layout === "ring" && i.show_choices === !1), s = e && !t || i.layout === "glass" && i.details === "drawer", n = i.layout !== "buttons" && i.fill_style !== "none";
     return [
       {
         custom: "section",
@@ -8792,8 +8813,8 @@ const Cl = {
         title: "Card",
         open: !0,
         schema: [
-          b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-          b(
+          _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _(
             {
               ...f("layout", [
                 ["bars", "Bars – brightness slider"],
@@ -8805,7 +8826,7 @@ const Cl = {
             },
             { name: "show_name", selector: { boolean: {} } }
           ),
-          ...a.layout === "ring" ? [
+          ...i.layout === "ring" ? [
             {
               ...f("ring", [
                 ["colour", "Colour"],
@@ -8815,7 +8836,7 @@ const Cl = {
               label: "The ring sets",
               helper: "Empty: the first of these the light can do"
             },
-            b(
+            _(
               { name: "ticks", label: "Marks on the ring", helper: "Where the quick choices are", selector: { boolean: {} } },
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } }
             ),
@@ -8829,7 +8850,7 @@ const Cl = {
               helper: "For lights that can do both"
             },
             { name: "show_choices", label: "Quick choices under the ring", helper: "The round colours and whites to pick from", selector: { boolean: {} } }
-          ] : a.layout === "glass" ? [
+          ] : i.layout === "glass" ? [
             {
               ...f("details", [
                 ["sidebar", "The light on a glass ring, from the right"],
@@ -8839,12 +8860,12 @@ const Cl = {
               helper: "The round button at a bar's end opens them. One drawer at a time; a single light's is always open"
             },
             { name: "fill_height", label: "Bars fill the card", helper: "The bars and the temperatures under them grow with the card's height; off: as tall as on the appliance cards", selector: { boolean: {} } },
-            ...a.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px). In a card without the room the bars get lower", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }],
-            b(
+            ...i.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px). In a card without the room the bars get lower", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }],
+            _(
               { name: "ticks", label: "Marks on the colours", helper: "Where the quick choices are", selector: { boolean: {} } },
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the lens in as you drag it near", selector: { boolean: {} } }
             )
-          ] : a.layout === "buttons" ? [] : [
+          ] : i.layout === "buttons" ? [] : [
             { name: "fill_height", label: "As tall as its place", helper: "The last light's drawer grows down to the card's foot", selector: { boolean: {} } },
             {
               ...f("drawers", [
@@ -8854,7 +8875,7 @@ const Cl = {
               ]),
               label: "Drawers under the lights"
             },
-            ...a.drawers === "panel" ? [
+            ...i.drawers === "panel" ? [
               {
                 ...f("panel_view", [
                   ["all", "All its settings, one under another"],
@@ -8873,11 +8894,11 @@ const Cl = {
         open: !0,
         schema: [
           { custom: "list", list: "lights" },
-          b(
+          _(
             { name: "show_light_name", label: "Light name", selector: { boolean: {} } },
-            ...a.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]
+            ...i.layout === "buttons" ? [] : [{ name: "show_state", label: "Light state", selector: { boolean: {} } }]
           ),
-          ...a.layout === "ring" ? [] : [{ ...x("active_color"), label: "Colour when on", group: "Icon" }]
+          ...i.layout === "ring" ? [] : [{ ...x("active_color"), label: "Colour when on", group: "Icon" }]
         ]
       },
       ...o ? [] : [
@@ -8885,7 +8906,7 @@ const Cl = {
           custom: "section",
           key: "quick",
           title: "Quick choices",
-          secondary: (a.colors ?? []).length + (a.whites ?? []).length ? "" : "Optional",
+          secondary: (i.colors ?? []).length + (i.whites ?? []).length ? "" : "Optional",
           schema: [
             { custom: "hint", text: "The colours and whites offered under the light. Empty: the card's own." },
             { custom: "list", list: "colors" },
@@ -8897,12 +8918,12 @@ const Cl = {
         custom: "section",
         key: "scenes",
         title: "Scenes",
-        secondary: Mo(a) ? "" : "Optional",
-        open: !!Mo(a),
+        secondary: Mo(i) ? "" : "Optional",
+        open: !!Mo(i),
         schema: [
-          ...a.layout === "buttons" ? [] : [{ custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." }],
+          ...i.layout === "buttons" ? [] : [{ custom: "hint", text: "Round buttons with a photo, in the drawer under a light's bar; under the whole card when not meant for one light." }],
           // each light's own, then the card's
-          ...(a.layout === "buttons" ? [] : a.lights ?? []).map((r, l) => ({ custom: "list", list: "scenes", at: ["lights", l], title: r.name ?? Y(r.entity) ?? `${l + 1}` })),
+          ...(i.layout === "buttons" ? [] : i.lights ?? []).map((r, l) => ({ custom: "list", list: "scenes", at: ["lights", l], title: r.name ?? Y(r.entity) ?? `${l + 1}` })),
           { custom: "list", list: "scenes", title: "Under all the lights" }
         ]
       },
@@ -8911,26 +8932,26 @@ const Cl = {
         key: "look",
         title: "Look",
         schema: [
-          ...a.layout === "buttons" ? [] : A("Bar", b({ ...f("pill_glass", [["", a.layout === "ring" || a.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...z]), label: "Bar (pill) material" }, { ...x("pill_color"), label: "Bar colour" })),
+          ...i.layout === "buttons" ? [] : A("Bar", _({ ...f("pill_glass", [["", i.layout === "ring" || i.layout === "glass" ? "Default (liquid glass)" : "Default (flat)"], ...z]), label: "Bar (pill) material" }, { ...x("pill_color"), label: "Bar colour" })),
           // (in the sidebar's ring as well)
-          ...a.layout === "glass" || t && !o ? A(
+          ...i.layout === "glass" || t && !o ? A(
             "Colours",
-            b({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Colours' material" }, { ...x("ring_color"), label: "Colours' glass tint" }),
-            b(
-              ...a.ticks !== !1 ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
+            _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Colours' material" }, { ...x("ring_color"), label: "Colours' glass tint" }),
+            _(
+              ...i.ticks !== !1 ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
               { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: !0, auto: !0 } } }
             ),
-            b({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...x("knob_color"), label: "Knob colour" })
+            _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...x("knob_color"), label: "Knob colour" })
           ) : [],
-          ...a.layout === "ring" ? A(
+          ...i.layout === "ring" ? A(
             "Ring",
-            b({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Ring material" }, { ...x("ring_color"), label: "Ring glass tint" }),
+            _({ ...f("ring_glass", [["", "Default (liquid glass)"], ...z]), label: "Ring material" }, { ...x("ring_color"), label: "Ring glass tint" }),
             { ...x("active_color"), label: "Ring colour without colours", helper: "A switch, or a light that can't change its colour, when on" },
-            b(
-              ...a.ticks ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
+            _(
+              ...i.ticks ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0, auto: !0 } } }] : [],
               { name: "lens_mark_color", label: "Line in the lens", selector: { ui_color: { include_none: !0, auto: !0 } } }
             ),
-            b({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...x("knob_color"), label: "Knob colour" }),
+            _({ ...f("knob_glass", [["", "Default (liquid glass)"], ...z]), label: "Knob material" }, { ...x("knob_color"), label: "Knob colour" }),
             {
               ...f("accent", [
                 ["accent", "Accent colour"],
@@ -8943,12 +8964,12 @@ const Cl = {
           ) : [],
           ...A(
             "Icon",
-            b(
+            _(
               { ...f("icon_glass", [["", "Default (frosted)"], ...z]), label: "Icon material when off" },
               { ...f("icon_on_glass", [["", "Default (lit)"], ...z]), label: "Icon material when on" }
             ),
-            ...a.layout === "glass" ? [
-              b(
+            ...i.layout === "glass" ? [
+              _(
                 {
                   ...f("switch_light", [
                     ["active", "Warm (colour when on)"],
@@ -8957,21 +8978,21 @@ const Cl = {
                   ]),
                   label: "Lit switch"
                 },
-                ...a.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]
+                ...i.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]
               )
             ] : [],
-            ...a.layout === "ring" && a.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []
+            ...i.layout === "ring" && i.accent !== "none" ? [{ name: "icon_light", label: "Lit by the lens", helper: "The icons in the ring take on a little of the colour the lens is at", selector: { boolean: {} } }] : []
           ),
-          ...t || a.layout === "glass" ? A(
+          ...t || i.layout === "glass" ? A(
             "Settings button",
-            b(
-              { ...f("settings_glass", [["", a.layout === "glass" ? "Default (flat)" : "Default (frosted)"], ...z]), label: "Settings button material", helper: "The round button at a bar's end" },
+            _(
+              { ...f("settings_glass", [["", i.layout === "glass" ? "Default (flat)" : "Default (frosted)"], ...z]), label: "Settings button material", helper: "The round button at a bar's end" },
               { ...x("settings_color"), label: "Settings button colour" }
             )
           ) : [],
-          ...a.layout === "buttons" ? [] : A(
+          ...i.layout === "buttons" ? [] : A(
             "Bar",
-            b(
+            _(
               {
                 ...f("fill_style", [
                   ["fade", "Fading"],
@@ -8983,8 +9004,8 @@ const Cl = {
               },
               ...n ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []
             ),
-            ...n ? [b(
-              ...As(a.fill_color) ? [] : [a.layout === "glass" || a.layout === "ring" ? {
+            ...n ? [_(
+              ...As(i.fill_color) ? [] : [i.layout === "glass" || i.layout === "ring" ? {
                 ...f("fill_tone", [
                   ["warm", "Warm light"],
                   ["accent", "Accent colour"],
@@ -9002,12 +9023,12 @@ const Cl = {
             )] : []
           ),
           ...A("Icon", { ...x("icon_background"), label: "Icon background" }),
-          ...o ? [] : A("Modes", b({ ...f("modes_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("modes_color"), label: "Picked mode colour" })),
-          ...i ? A("Presets", b({ ...f("presets_glass", [["", "Default"], ...z]), label: "Picked preset material" }, { ...x("presets_color"), label: "Picked preset colour" })) : [],
-          ...i ? A("Presets", b({ ...f("chips_glass", [["", "Default"], ...z]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...x("chips_color"), label: "Other choices' colour" })) : [],
+          ...o ? [] : A("Modes", _({ ...f("modes_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("modes_color"), label: "Picked mode colour" })),
+          ...a ? A("Presets", _({ ...f("presets_glass", [["", "Default"], ...z]), label: "Picked preset material" }, { ...x("presets_color"), label: "Picked preset colour" })) : [],
+          ...a ? A("Presets", _({ ...f("chips_glass", [["", "Default"], ...z]), label: "Other choices' material", helper: "Temperatures and presets not picked" }, { ...x("chips_color"), label: "Other choices' colour" })) : [],
           // scene buttons: only when it has scenes (its own or a light's)
-          ...Mo(a) ? A("Scenes", b({ ...f("scenes_glass", [["", "Default"], ...z]), label: "Scene buttons material" }, { ...x("scenes_color"), label: "Scene buttons colour" })) : [],
-          ...s ? A("Drawer", b({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })) : []
+          ...Mo(i) ? A("Scenes", _({ ...f("scenes_glass", [["", "Default"], ...z]), label: "Scene buttons material" }, { ...x("scenes_color"), label: "Scene buttons colour" })) : [],
+          ...s ? A("Drawer", _({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })) : []
         ]
       },
       {
@@ -9015,7 +9036,7 @@ const Cl = {
         key: "advanced",
         title: "Advanced",
         schema: [
-          ...A("Card", { ...j, label: "Tile material" }),
+          ...A("Card", { ...F, label: "Tile material" }),
           ...A("Buttons", { ...Ce, label: "Bars and buttons material" }),
           R("styles")
         ]
@@ -9026,12 +9047,12 @@ const Cl = {
     {
       name: "lights",
       title: "Lights",
-      label: (a) => a.name ?? Y(a.entity) ?? "Light",
+      label: (i) => i.name ?? Y(i.entity) ?? "Light",
       create: () => ({ entity: "" }),
       // (the card's config: what its layout has no place for is left out)
-      item: (a, e) => [
+      item: (i, e) => [
         { name: "entity", selector: { entity: { domain: ["light", "switch", "scene"] } } },
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         ...["buttons", "ring", "glass"].includes(e?.layout) ? [] : [{ name: "presets", selector: { entity: { domain: "select" } } }],
         ...e?.layout === "buttons" || e?.layout === "ring" ? [] : [{ name: "temperatures", label: "Warm, neutral and cool chips", helper: "Under the bar, also while it dims, instead of the temperature on the bar – a light with white temperature", selector: { boolean: {} } }],
         G("Several lights as one", [
@@ -9042,7 +9063,7 @@ const Cl = {
           { name: "off_scene", label: "Scene that switches it off", helper: "With a scene as the entity: together they act as one switch", selector: { entity: { domain: "scene" } } },
           ...e?.layout === "buttons" ? [] : [R("levels")],
           ...["buttons", "ring", "glass"].includes(e?.layout) ? [] : [R("preset_options")],
-          ...ce(a, ["hold_action"])
+          ...ce(i, ["hold_action"])
         ])
       ]
     },
@@ -9050,7 +9071,7 @@ const Cl = {
       name: "colors",
       short: "color",
       title: "Colours",
-      label: (a) => a.name || a.color || "Colour",
+      label: (i) => i.name || i.color || "Colour",
       create: () => ({ color: "" }),
       item: () => [{ ...x("color"), label: "Colour" }, { name: "name", selector: { text: {} } }]
     },
@@ -9058,30 +9079,30 @@ const Cl = {
       name: "whites",
       short: "kelvin",
       title: "White temperatures",
-      label: (a) => a.name || `${a.kelvin ?? ""} K`,
+      label: (i) => i.name || `${i.kelvin ?? ""} K`,
       create: () => ({ kelvin: 2700 }),
       item: () => [{ name: "kelvin", label: "White temperature", selector: { number: { min: 1500, max: 9e3, step: 50, mode: "box", unit_of_measurement: "K" } } }, { name: "name", selector: { text: {} } }]
     },
     {
       name: "scenes",
       title: "Scenes",
-      label: (a) => a.name ?? Y(a.entity) ?? "Scene",
+      label: (i) => i.name ?? Y(i.entity) ?? "Scene",
       create: () => ({ entity: "" }),
       item: () => [
         { name: "entity", selector: { entity: { domain: "scene" } } },
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "image", label: "Photo", helper: "URL, e.g. /local/scenes/evening.jpg", selector: { text: {} } }
       ]
     }
   ]
 };
-function Mo(a) {
-  return (a.scenes ?? []).length + (a.lights ?? []).reduce((e, t) => e + (t.scenes ?? []).length, 0);
+function Mo(i) {
+  return (i.scenes ?? []).length + (i.lights ?? []).reduce((e, t) => e + (t.scenes ?? []).length, 0);
 }
 const Ul = {
   parts: nn,
   defaults: { show_animation: !0, show_modes: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "main",
@@ -9142,9 +9163,9 @@ const Ul = {
           expanded: !0,
           schema: [{ name: "mode", label: "Heating mode", helper: "A drop-down helper, a select or a thermostat: its options become the buttons", selector: { entity: { domain: ["input_select", "select", "climate"] } } }]
         },
-        ...a.entities?.mode ? [
+        ...i.entities?.mode ? [
           { name: "show_modes", label: "Show the modes", selector: { boolean: {} } },
-          ...a.show_modes === !1 ? [] : [{ ...f("modes_style", [["", "Automatic – a drop-down from five modes on"], ["buttons", "Buttons"], ["dropdown", "Drop-down"]]), label: "Shown as" }]
+          ...i.show_modes === !1 ? [] : [{ ...f("modes_style", [["", "Automatic – a drop-down from five modes on"], ["buttons", "Buttons"], ["dropdown", "Drop-down"]]), label: "Shown as" }]
         ] : []
       ]
     },
@@ -9154,11 +9175,11 @@ const Ul = {
       title: "Look",
       schema: [
         { name: "show_animation", label: "Animation", selector: { boolean: {} } },
-        ...A("Modes", b({ ...f("modes_glass", [["", "Default"], ...z]), label: "Modes' track material" }, { ...x("modes_color"), label: "Track colour" })),
-        ...A("Modes", b({ ...f("active_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("active_color"), label: "Picked mode colour" })),
-        ...A("Diagram", b({ ...x("gas_color"), label: "Gas node" }, { ...x("heating_color"), label: "Heating node" })),
-        ...A("Diagram", b({ ...x("dhw_color"), label: "Hot water node" }, { ...x("idle_color"), label: "Idle nodes" })),
-        j
+        ...A("Modes", _({ ...f("modes_glass", [["", "Default"], ...z]), label: "Modes' track material" }, { ...x("modes_color"), label: "Track colour" })),
+        ...A("Modes", _({ ...f("active_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("active_color"), label: "Picked mode colour" })),
+        ...A("Diagram", _({ ...x("gas_color"), label: "Gas node" }, { ...x("heating_color"), label: "Heating node" })),
+        ...A("Diagram", _({ ...x("dhw_color"), label: "Hot water node" }, { ...x("idle_color"), label: "Idle nodes" })),
+        F
       ]
     },
     G("Advanced", [R("styles")])
@@ -9182,8 +9203,8 @@ const Ul = {
       key: "show",
       title: "Show",
       schema: [
-        b({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Heating mode", selector: { boolean: {} } }),
-        b({ name: "show_dhw_setpoint", label: "Hot water − / +", selector: { boolean: {} } }, { name: "show_settings", label: "Settings drawer", selector: { boolean: {} } }),
+        _({ name: "show_animation", label: "Animation", selector: { boolean: {} } }, { name: "show_modes", label: "Heating mode", selector: { boolean: {} } }),
+        _({ name: "show_dhw_setpoint", label: "Hot water − / +", selector: { boolean: {} } }, { name: "show_settings", label: "Settings drawer", selector: { boolean: {} } }),
         { name: "settings_open", label: "Settings open to start", selector: { boolean: {} } }
       ]
     },
@@ -9244,34 +9265,34 @@ const Ul = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Modes", b({ ...f("modes_glass", [["", "Default"], ...z]), label: "Modes' track material" }, { ...x("modes_color"), label: "Track colour" })),
-        ...A("Modes", b({ ...f("active_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("active_color"), label: "Picked mode colour" })),
-        ...A("− / + buttons", b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "− / + buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })),
-        ...A("Diagram", b({ ...x("outside_color"), label: "Outside node" }, { ...x("heating_color"), label: "Heating node" })),
-        ...A("Diagram", b({ ...x("dhw_color"), label: "Hot water node" }, { ...x("rod_color"), label: "Heating rod" })),
+        ...A("Modes", _({ ...f("modes_glass", [["", "Default"], ...z]), label: "Modes' track material" }, { ...x("modes_color"), label: "Track colour" })),
+        ...A("Modes", _({ ...f("active_glass", [["", "Default"], ...z]), label: "Picked mode material" }, { ...x("active_color"), label: "Picked mode colour" })),
+        ...A("− / + buttons", _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "− / + buttons material" }, { ...x("buttons_color"), label: "Buttons colour" })),
+        ...A("Diagram", _({ ...x("outside_color"), label: "Outside node" }, { ...x("heating_color"), label: "Heating node" })),
+        ...A("Diagram", _({ ...x("dhw_color"), label: "Hot water node" }, { ...x("rod_color"), label: "Heating rod" })),
         ...A("Diagram", { ...x("idle_color"), label: "Idle nodes" }),
-        j
+        F
       ]
     },
     G("Advanced", [R("styles")])
   ]
-}, As = (a) => !!a && a !== "none";
-function mi(a, e) {
-  const t = e?.states[a.entity], o = t?.attributes ?? {}, i = o.supported_features, s = a.kind && a.kind !== "auto" ? a.kind : /^(input_)?number\./.test(a.entity ?? "") ? "desk" : ["gate", "garage", "door", "window", "damper"].includes(o.device_class) ? "gate" : !t || a.tilts?.length || a.slats === "full" || a.slats === "bar" || o.current_tilt_position !== void 0 || typeof i == "number" && (i & 176) !== 0 ? "blind" : "roller", n = s === "desk" || !t || (typeof i == "number" ? (i & 4) !== 0 : o.current_position !== void 0);
+}, As = (i) => !!i && i !== "none";
+function pi(i, e) {
+  const t = e?.states[i.entity], o = t?.attributes ?? {}, a = o.supported_features, s = i.kind && i.kind !== "auto" ? i.kind : /^(input_)?number\./.test(i.entity ?? "") ? "desk" : ["gate", "garage", "door", "window", "damper"].includes(o.device_class) ? "gate" : !t || i.tilts?.length || i.slats === "full" || i.slats === "bar" || o.current_tilt_position !== void 0 || typeof a == "number" && (a & 176) !== 0 ? "blind" : "roller", n = s === "desk" || !t || (typeof a == "number" ? (a & 4) !== 0 : o.current_position !== void 0);
   return { kind: s, slides: n };
 }
-function No(a, e = !0) {
-  return e && a.ticks !== void 0 ? !!a.ticks : a.layout !== "vertical" && !["gate", "desk"].includes(mi(a).kind) && !!a.positions?.some((t) => !t.script && typeof t.value == "number" && t.value > 0 && t.value < 100);
+function No(i, e = !0) {
+  return e && i.ticks !== void 0 ? !!i.ticks : i.layout !== "vertical" && !["gate", "desk"].includes(pi(i).kind) && !!i.positions?.some((t) => !t.script && typeof t.value == "number" && t.value > 0 && t.value < 100);
 }
 const Vl = {
   parts: Js,
   sidebarSections: ["positions", "tilts"],
-  defaults: (a) => ({
+  defaults: (i) => ({
     layout: "bars",
     kind: "auto",
-    ticks: No(a, !1),
+    ticks: No(i, !1),
     // the marks are magnets, a desk's saved places too
-    snap: No(a) || mi(a).kind === "desk",
+    snap: No(i) || pi(i).kind === "desk",
     show_icon: !0,
     show_title: !0,
     show_state: !0,
@@ -9281,10 +9302,10 @@ const Vl = {
     switch_light: "active",
     switch_glow: !0,
     fill_ink: "auto",
-    ...a.layout === "vertical" ? { show_name: !0 } : { fill_style: "fade", fill_strength: 34, show_bar_text: !0, tilts_glass: "dark" }
+    ...i.layout === "vertical" ? { show_name: !0 } : { fill_style: "fade", fill_strength: 34, show_bar_text: !0, tilts_glass: "dark" }
   }),
-  form: (a, e) => {
-    const t = a.layout === "vertical", { kind: o, slides: i } = mi(a, e), s = o === "blind" && a.slats !== "none", n = s && !t && a.slats === "sidebar", r = s && !t && !n, l = No(a), d = !!(l || a.snap), m = s || i, p = t && o === "desk", h = t ? !!a.show_choices : a.show_positions !== !1, _ = s && a.slats !== "bar" && (!t || !!a.show_choices), y = a.fill_style !== "none", g = !!a.pause && !a.hide_pause;
+  form: (i, e) => {
+    const t = i.layout === "vertical", { kind: o, slides: a } = pi(i, e), s = o === "blind" && i.slats !== "none", n = s && !t && i.slats === "sidebar", r = s && !t && !n, l = No(i), d = !!(l || i.snap), p = s || a, m = t && o === "desk", h = t ? !!i.show_choices : i.show_positions !== !1, g = s && i.slats !== "bar" && (!t || !!i.show_choices), y = i.fill_style !== "none", b = !!i.pause && !i.hide_pause;
     return [
       {
         custom: "section",
@@ -9311,42 +9332,42 @@ const Vl = {
             label: "Kind"
           },
           // (standing up only a desk's button shows it)
-          t && o !== "desk" ? { name: "name", selector: { text: {} } } : b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          t && o !== "desk" ? { name: "name", selector: { text: {} } } : _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           { name: "show_title", label: "Show the title – icon, name and state", helper: "Off, and with the pause button hidden too, the card is just its bars", selector: { boolean: {} } },
-          b(...t && a.show_title !== !1 ? [{ name: "show_name", label: "Show the name", selector: { boolean: {} } }] : [], { name: "show_state", label: "Show the state", selector: { boolean: {} } }),
-          ...a.show_state === !1 || o === "desk" || !i ? [] : [{ name: "percent_only", label: "Percentages only", helper: "The bars show only the percentage", selector: { boolean: {} } }],
+          _(...t && i.show_title !== !1 ? [{ name: "show_name", label: "Show the name", selector: { boolean: {} } }] : [], { name: "show_state", label: "Show the state", selector: { boolean: {} } }),
+          ...i.show_state === !1 || o === "desk" || !a ? [] : [{ name: "percent_only", label: "Percentages only", helper: "The bars show only the percentage", selector: { boolean: {} } }],
           ...t ? [
             { name: "bar_width", label: "Bar width", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 32, max: 120, mode: "box", unit_of_measurement: "px" } } },
             { name: "show_choices", label: "Quick choices under the bars", helper: "The positions and tilts as round buttons", selector: { boolean: {} } }
           ] : [
             { name: "fill_height", label: "The bar fills the card", helper: "The bar grows with the card's height, up to 72 px", selector: { boolean: {} } },
-            ...a.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }]
+            ...i.fill_height ? [] : [{ name: "bar_height", label: "Bar height", helper: "Empty: as on the appliance cards (48 px)", selector: { number: { min: 36, max: 120, mode: "box", unit_of_measurement: "px" } } }]
           ],
-          ...m ? [
-            b(
-              ...p ? [] : [{ name: "ticks", label: "Marks on the bars", helper: "Where the quick choices with a value are", selector: { boolean: {} } }],
+          ...p ? [
+            _(
+              ...m ? [] : [{ name: "ticks", label: "Marks on the bars", helper: "Where the quick choices with a value are", selector: { boolean: {} } }],
               { name: "snap", label: "Magnetic snapping", helper: "The quick choices pull the bar in as you drag it near", selector: { boolean: {} } }
             )
           ] : [],
           ...A("Bars", { ...x("active_color"), label: o === "gate" ? "Colour when open" : "Colour when down" }),
-          ...g ? A("Pause button", { ...x("pause_color"), label: "Pause ring colour" }) : [],
+          ...b ? A("Pause button", { ...x("pause_color"), label: "Pause ring colour" }) : [],
           ...t ? A("Card", { ...x("color"), label: "Card colour", helper: "A gradient, lighter at the top – empty: the card's glass" }) : []
         ]
       },
       // standing up: a desk's saved places, else only with the quick choices or their marks
-      ...t && o !== "desk" && !a.show_choices && !(d && i) ? [] : [
+      ...t && o !== "desk" && !i.show_choices && !(d && a) ? [] : [
         {
           custom: "section",
           key: "positions",
           title: "Positions",
-          secondary: (a.positions ?? []).length || o === "desk" ? "" : o === "gate" ? "Close and Open" : "Up and Down",
+          secondary: (i.positions ?? []).length || o === "desk" ? "" : o === "gate" ? "Close and Open" : "Up and Down",
           schema: [
             {
               custom: "hint",
               text: o === "desk" ? "The desk's saved places, in its own unit: Sitting 72, Standing 110." : o === "gate" ? "Quick choices on the bar: a script is run, or a position 0–100 % set (100 = open). None = Close and Open." : "Quick choices under the blind: a script is run, or a position 0–100 % set. None = Up and Down."
             },
-            ...t ? a.show_choices ? [{ name: "show_positions", label: "Show the position buttons", selector: { boolean: {} } }] : [] : [{ name: "show_positions", label: "Show the position buttons on the bar", helper: "The button at the start of the bar goes all the way up or down (a gate: open or closed) either way, or stops it while it moves", selector: { boolean: {} } }],
-            ...a.show_positions === !1 && !d && o !== "desk" ? [] : [{ custom: "list", list: "positions" }]
+            ...t ? i.show_choices ? [{ name: "show_positions", label: "Show the position buttons", selector: { boolean: {} } }] : [] : [{ name: "show_positions", label: "Show the position buttons on the bar", helper: "The button at the start of the bar goes all the way up or down (a gate: open or closed) either way, or stops it while it moves", selector: { boolean: {} } }],
+            ...i.show_positions === !1 && !d && o !== "desk" ? [] : [{ custom: "list", list: "positions" }]
           ]
         }
       ],
@@ -9355,18 +9376,18 @@ const Vl = {
           custom: "section",
           key: "tilts",
           title: "Slats",
-          secondary: a.slats === "none" ? "Hidden" : a.slats === "bar" ? "Bar only" : a.slats === "sidebar" && !t ? "In the sidebar" : (a.tilts ?? []).length ? "" : "Close, Half, Open",
+          secondary: i.slats === "none" ? "Hidden" : i.slats === "bar" ? "Bar only" : i.slats === "sidebar" && !t ? "In the sidebar" : (i.tilts ?? []).length ? "" : "Close, Half, Open",
           schema: [
             {
               ...f("slats", [
-                ["full", t && !a.show_choices ? "Shown" : "Bar and quick tilts"],
-                ...t && !a.show_choices && a.slats !== "bar" ? [] : [["bar", "Bar only"]],
-                ...t && a.slats !== "sidebar" ? [] : [["sidebar", "In the sidebar – a button on the bar opens it"]],
+                ["full", t && !i.show_choices ? "Shown" : "Bar and quick tilts"],
+                ...t && !i.show_choices && i.slats !== "bar" ? [] : [["bar", "Bar only"]],
+                ...t && i.slats !== "sidebar" ? [] : [["sidebar", "In the sidebar – a button on the bar opens it"]],
                 ["none", "Hidden"]
               ]),
               label: "Slats"
             },
-            ..._ || s && d ? [
+            ...g || s && d ? [
               { custom: "hint", text: "Tilts of the slats in the drawer: a script, or a value 0–100 % (0 = shut, 100 = open)." },
               { custom: "list", list: "tilts" }
             ] : []
@@ -9377,14 +9398,14 @@ const Vl = {
         custom: "section",
         key: "pause",
         title: "Automation pause",
-        secondary: a.pause ? "" : "Optional",
+        secondary: i.pause ? "" : "Optional",
         schema: [
           { custom: "hint", text: "The room's automation pause: shown with the time left as a ring." },
-          b(
+          _(
             { name: "pause", selector: { entity: { domain: ["switch", "input_boolean"] } } },
-            ...a.pause ? [{ name: "pause_duration", selector: { number: { min: 60, max: 86400, mode: "box", unit_of_measurement: "s" } } }] : []
+            ...i.pause ? [{ name: "pause_duration", selector: { number: { min: 60, max: 86400, mode: "box", unit_of_measurement: "s" } } }] : []
           ),
-          ...a.pause ? [{ name: "hide_pause", label: "Hide the pause button", selector: { boolean: {} } }] : []
+          ...i.pause ? [{ name: "hide_pause", label: "Hide the pause button", selector: { boolean: {} } }] : []
         ]
       },
       {
@@ -9393,11 +9414,11 @@ const Vl = {
         title: "Look",
         schema: [
           ...t ? [] : A("Bars", { ...Ce, label: "Material of the bars" }),
-          ...A("Bars", b({ ...f("bar_glass", [["", t ? "Default (flat)" : "Default"], ...z]), label: "Position bar material" }, { ...x("bar_color"), label: "Position: inactive part colour", helper: "Tints the bar's material" })),
-          ...s ? A("Bars", b({ ...f("slats_glass", [["", t ? "Default (flat)" : "Default"], ...z]), label: "Slats bar material" }, { ...x("slats_color"), label: "Slats: inactive part colour", helper: "Tints the bar's material" })) : [],
+          ...A("Bars", _({ ...f("bar_glass", [["", t ? "Default (flat)" : "Default"], ...z]), label: "Position bar material" }, { ...x("bar_color"), label: "Position: inactive part colour", helper: "Tints the bar's material" })),
+          ...s ? A("Bars", _({ ...f("slats_glass", [["", t ? "Default (flat)" : "Default"], ...z]), label: "Slats bar material" }, { ...x("slats_color"), label: "Slats: inactive part colour", helper: "Tints the bar's material" })) : [],
           ...A(
             "Bars",
-            b(
+            _(
               {
                 ...f("fill_style", [
                   ...t ? [["", "Default (full colour)"]] : [],
@@ -9411,11 +9432,11 @@ const Vl = {
               ...y ? [{ name: "fill_strength", label: "Fill strength (%)", selector: { number: { min: 5, max: 100, step: 1, mode: "slider" } } }] : []
             ),
             ...y ? [
-              b(
-                ...As(a.fill_color) ? [] : [
+              _(
+                ...As(i.fill_color) ? [] : [
                   {
                     ...f("fill_tone", [
-                      ["", t && !a.active_color ? "Default (accent colour)" : o === "gate" ? "Default (colour when open)" : "Default (colour when down)"],
+                      ["", t && !i.active_color ? "Default (accent colour)" : o === "gate" ? "Default (colour when open)" : "Default (colour when down)"],
                       ["accent", "Accent colour"],
                       ["down", o === "gate" ? "Colour when open" : "Colour when down"],
                       ["glass", "Lighter glass, no colour"]
@@ -9426,18 +9447,18 @@ const Vl = {
                 { ...x("fill_color"), label: "Active part: own colour" }
               )
             ] : [],
-            ...i ? [{ ...x("target_color"), label: "Target colour", helper: "Where it is going after a tap or a drag, until it gets there" }] : [],
-            ...m && l || p ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0 } } }] : []
+            ...a ? [{ ...x("target_color"), label: "Target colour", helper: "Where it is going after a tap or a drag, until it gets there" }] : [],
+            ...p && l || m ? [{ name: "tick_color", label: "Marks' colour", selector: { ui_color: { include_none: !0 } } }] : []
           ),
           ...A("Icon", { name: "show_icon", label: "Show the icon on the bar", selector: { boolean: {} } }),
-          ...t || a.show_state === !1 ? [] : A("Bars", { name: "show_bar_text", label: "Show the state on the bar", helper: "Off: the state and percentage go under the name", selector: { boolean: {} } }),
-          ...t || a.show_icon === !1 ? [] : A(
+          ...t || i.show_state === !1 ? [] : A("Bars", { name: "show_bar_text", label: "Show the state on the bar", helper: "Off: the state and percentage go under the name", selector: { boolean: {} } }),
+          ...t || i.show_icon === !1 ? [] : A(
             "Icon",
-            b(
+            _(
               { ...f("icon_glass", [["", "Default"], ...z]), label: o === "gate" ? "Icon material when closed" : "Icon material when up" },
               { ...f("icon_on_glass", [["", "Default"], ...z]), label: o === "gate" ? "Icon material when open" : "Icon material when down" }
             ),
-            b(
+            _(
               {
                 ...f("switch_light", [
                   ["active", o === "gate" ? "Colour when open" : "Colour when down"],
@@ -9445,14 +9466,14 @@ const Vl = {
                 ]),
                 label: "Lit button"
               },
-              ...a.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]
+              ...i.switch_light === "none" ? [] : [{ name: "switch_glow", label: "Glow", selector: { boolean: {} } }]
             ),
             { ...x("icon_background"), label: "Icon background" }
           ),
-          ...r ? A("Drawer", b({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })) : [],
-          ...n ? A("Settings button", b({ ...f("settings_glass", [["", "Default"], ...z]), label: "Settings button material", helper: "The round button at a bar's end" }, { ...x("settings_color"), label: "Settings button colour" })) : [],
+          ...r ? A("Drawer", _({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })) : [],
+          ...n ? A("Settings button", _({ ...f("settings_glass", [["", "Default"], ...z]), label: "Settings button material", helper: "The round button at a bar's end" }, { ...x("settings_color"), label: "Settings button colour" })) : [],
           ...t ? [
-            ...a.show_icon === !1 && !s ? [] : A("Icon", b({ ...f("buttons_glass", [["", "Default (frosted)"], ...z]), label: "Round buttons material" }, { ...x("buttons_color"), label: "Round buttons colour" }))
+            ...i.show_icon === !1 && !s ? [] : A("Icon", _({ ...f("buttons_glass", [["", "Default (frosted)"], ...z]), label: "Round buttons material" }, { ...x("buttons_color"), label: "Round buttons colour" }))
           ] : [],
           ...y ? A("Bars", {
             ...f("fill_ink", [
@@ -9462,45 +9483,45 @@ const Vl = {
             ]),
             label: "Text and icons on the fill"
           }) : [],
-          ...g ? A("Pause button", b({ ...f("pause_glass", yt), label: "Pause button material" }, { ...x("pause_button_color"), label: "Pause button colour" })) : [],
-          ...h || _ ? A(
+          ...b ? A("Pause button", _({ ...f("pause_glass", yt), label: "Pause button material" }, { ...x("pause_button_color"), label: "Pause button colour" })) : [],
+          ...h || g ? A(
             "Quick choices",
-            b(
+            _(
               ...h ? [{ ...f("positions_glass", [["", "Default"], ...z]), label: "Position buttons material" }] : [],
-              ..._ ? [{ ...f("tilts_glass", t ? [["", "Default"], ...z] : yt), label: "Tilt buttons material" }] : []
+              ...g ? [{ ...f("tilts_glass", t ? [["", "Default"], ...z] : yt), label: "Tilt buttons material" }] : []
             ),
             { ...x("choices_color"), label: "Quick choice buttons' colour" }
           ) : []
         ]
       },
-      { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...j, group: "Card" }, R("styles")] }
+      { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...F, group: "Card" }, R("styles")] }
     ];
   },
   lists: [
-    { name: "positions", title: "Positions", label: (a) => a.name ?? a.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: (a, e) => e?.kind === "desk" || /^(input_)?number\./.test(e?.entity ?? "") ? Yl : Ci },
-    { name: "tilts", title: "Slats", label: (a) => a.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => Jl, initial: () => Cn() }
+    { name: "positions", title: "Positions", label: (i) => i.name ?? i.icon ?? "Position", create: () => ({ name: "", value: 50 }), item: (i, e) => e?.kind === "desk" || /^(input_)?number\./.test(e?.entity ?? "") ? Yl : Ci },
+    { name: "tilts", title: "Slats", label: (i) => i.name ?? "Tilt", create: () => ({ name: "", value: 50 }), item: () => Jl, initial: () => Cn() }
   ]
 }, Ci = [
-  b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+  _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
   { name: "script", label: "Script", helper: "Run instead of setting a value", selector: { entity: { domain: "script" } } },
   { name: "value", label: "Value", selector: { number: { min: 0, max: 100, mode: "slider", unit_of_measurement: "%" } } }
 ], Yl = [...Ci.slice(0, 2), { name: "value", label: "Value", helper: "In the desk's own unit", selector: { number: { step: "any", mode: "box" } } }], Jl = [
-  b({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
+  _({ name: "name", selector: { text: {} } }, { name: "icon", helper: "Empty = the slats drawn as this tilt sets them", selector: { icon: {} } }),
   ...Ci.slice(1)
-], yt = z, Xl = (a) => ({
+], yt = z, Xl = (i) => ({
   custom: "section",
   key: "titles",
   title: "Title",
   schema: [
-    b({ name: "title", label: "Title", helper: a, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
+    _({ name: "title", label: "Title", helper: i, selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
   ]
 }), Zl = {
   name: "sheet_glass",
-  selector: { select: { mode: "dropdown", options: [{ value: "", label: "Its own glass" }, ...j.selector.select.options.filter((a) => a.value)] } }
+  selector: { select: { mode: "dropdown", options: [{ value: "", label: "Its own glass" }, ...F.selector.select.options.filter((i) => i.value)] } }
 }, Ql = "Calendars whose all-day events are days off: the Holiday integration's public holidays, a calendar of your holidays… An alarm on weekdays doesn't ring on them, an alarm with a weekend day rings on them as on a weekend (each alarm can turn that off in its settings). Events with a time – a meeting at 6:00 – don't count.", ec = {
   parts: Vs,
   defaults: { display: "modal", style: "photo", snooze: 10 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "ring",
@@ -9517,10 +9538,10 @@ const Vl = {
           label: "Show as",
           helper: "Modal needs nothing else. A Bubble Card pop-up: this card opens it – put a second one into the pop-up, shown as In this card"
         },
-        ...a.display === "popup" ? [
+        ...i.display === "popup" ? [
           { name: "popup", label: "The pop-up's hash", helper: "#alarm – the Bubble Card pop-up to open", selector: { text: {} } }
         ] : [],
-        ...a.display === "card" ? [{ name: "height", label: "Height", helper: "100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } }] : [],
+        ...i.display === "card" ? [{ name: "height", label: "Height", helper: "100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } }] : [],
         {
           ...f("snooze", [
             ["5", "5 minutes"],
@@ -9530,7 +9551,7 @@ const Vl = {
           ]),
           label: "Snooze"
         },
-        ...a.display === "card" || a.inline ? [{ name: "preview", label: "Show a sample", helper: "While nothing rings – to see its look", selector: { boolean: {} } }] : []
+        ...i.display === "card" || i.inline ? [{ name: "preview", label: "Show a sample", helper: "While nothing rings – to see its look", selector: { boolean: {} } }] : []
       ]
     },
     {
@@ -9545,13 +9566,13 @@ const Vl = {
           ]),
           label: "Layout"
         },
-        ...a.style !== "simple" ? [
+        ...i.style !== "simple" ? [
           { name: "image", label: "Photo", helper: "Empty = the cards' own morning photo", selector: { text: {} } },
-          b({ ...f("panel_glass", [["", "Default"], ...z]), label: "Glass over the photo" }, { ...x("panel_color"), label: "Its colour" }),
+          _({ ...f("panel_glass", [["", "Default"], ...z]), label: "Glass over the photo" }, { ...x("panel_color"), label: "Its colour" }),
           { name: "night_image", label: "Photo at night", helper: "While the sun is below the horizon (sun.sun). Empty = the cards' own night photo, none = the day photo all the time", selector: { text: {} } },
-          ...a.night_image !== "none" ? [b({ ...f("night_panel_glass", [["", "Default"], ...z]), label: "Glass at night" }, { ...x("night_panel_color"), label: "Its colour" })] : []
+          ...i.night_image !== "none" ? [_({ ...f("night_panel_glass", [["", "Default"], ...z]), label: "Glass at night" }, { ...x("night_panel_color"), label: "Its colour" })] : []
         ] : [],
-        b({ ...f("controls_glass", [["", "Default"], ...z]), label: "Buttons' material" }, { ...x("controls_color"), label: "Buttons' colour" })
+        _({ ...f("controls_glass", [["", "Default"], ...z]), label: "Buttons' material" }, { ...x("controls_color"), label: "Buttons' colour" })
       ]
     }
   ]
@@ -9559,7 +9580,7 @@ const Vl = {
   sidebarSections: ["alarms", "holidays", "sound"],
   parts: Ys,
   defaults: { show_next: !0, next_place: "below", layout: "list" },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "alarms",
@@ -9576,7 +9597,7 @@ const Vl = {
           label: "Layout"
         },
         { name: "show_next", label: "When the soonest alarm rings", helper: "Above the alarms: Alarm in 3 days, Mon 16. 11. 6:30", selector: { boolean: {} } },
-        ...a.show_next === !1 ? [] : [
+        ...i.show_next === !1 ? [] : [
           {
             ...f("next_place", [
               ["below", "Centred, under the title"],
@@ -9602,7 +9623,7 @@ const Vl = {
       custom: "section",
       key: "holidays",
       title: "Days off",
-      secondary: (a.skip_calendars ?? []).length ? "" : "Optional",
+      secondary: (i.skip_calendars ?? []).length ? "" : "Optional",
       schema: [
         { custom: "hint", text: Ql },
         { name: "skip_calendars", label: "Calendars with days off", selector: { entity: { domain: "calendar", multiple: !0 } } }
@@ -9612,7 +9633,7 @@ const Vl = {
       custom: "section",
       key: "sound",
       title: "Speakers and sound",
-      secondary: a.players?.length || a.sounds?.length ? "" : "Optional",
+      secondary: i.players?.length || i.sounds?.length ? "" : "Optional",
       schema: [
         { name: "players", label: "Speakers offered", helper: "Empty = every media player", selector: { entity: { domain: "media_player", multiple: !0 } } },
         { name: "tap_opens_panel", label: "A tap opens the alarms from the right", helper: "Anywhere on the card but its + and the alarms themselves", selector: { boolean: {} } },
@@ -9625,15 +9646,15 @@ const Vl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Alarms", b({ ...f("list_glass", [["", "Default"], ...z]), label: "Alarms' group material" }, { ...x("list_color"), label: "Alarms' group colour" })),
+        ...A("Alarms", _({ ...f("list_glass", [["", "Default"], ...z]), label: "Alarms' group material" }, { ...x("list_color"), label: "Alarms' group colour" })),
         ...A("Alarms", { ...x("days_color"), label: "Days it rings on" }),
-        ...A("Switches", b({ ...f("switch_glass", [["", "Plain track"], ...z]), label: "Switch material when off" }, { ...x("switch_color"), label: "Switch colour when on" })),
-        ...A("+ button", b({ ...f("add_glass", [["", "Default"], ...z]), label: "+ button material" }, { ...x("add_color"), label: "+ button colour" })),
-        ...A("Settings window", b({ ...Zl, label: "Window material" }, { ...x("sheet_color"), label: "Window colour" })),
-        ...A("Settings window", b({ ...f("controls_glass", [["", "Default"], ...z]), label: "Controls' material" }, { ...x("controls_color"), label: "Controls' colour" }))
+        ...A("Switches", _({ ...f("switch_glass", [["", "Plain track"], ...z]), label: "Switch material when off" }, { ...x("switch_color"), label: "Switch colour when on" })),
+        ...A("+ button", _({ ...f("add_glass", [["", "Default"], ...z]), label: "+ button material" }, { ...x("add_color"), label: "+ button colour" })),
+        ...A("Settings window", _({ ...Zl, label: "Window material" }, { ...x("sheet_color"), label: "Window colour" })),
+        ...A("Settings window", _({ ...f("controls_glass", [["", "Default"], ...z]), label: "Controls' material" }, { ...x("controls_color"), label: "Controls' colour" }))
       ]
     },
-    { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...j, group: "Card" }, R("styles")] }
+    { custom: "section", key: "advanced", title: "Advanced", schema: [{ ...F, group: "Card" }, R("styles")] }
   ]
 }, oc = {
   kind: "requires",
@@ -9649,24 +9670,24 @@ const Vl = {
   author: "dermotduffy",
   author_url: "https://github.com/dermotduffy",
   note: "Frigate's recordings next to the live picture, played in its place."
-}, fa = (a) => [
-  ...a ? [] : [{ name: "url", label: "Live picture: RTSP or go2rtc stream", helper: "Played by WebRTC Camera (HACS). Empty: the camera entity's own stream", selector: { text: {} } }],
+}, fa = (i) => [
+  ...i ? [] : [{ name: "url", label: "Live picture: RTSP or go2rtc stream", helper: "Played by WebRTC Camera (HACS). Empty: the camera entity's own stream", selector: { text: {} } }],
   {
     name: "poster",
     label: "Picture before the stream runs",
-    helper: a ? "An image's URL or a camera / image entity" : "An image's URL or a camera / image entity – default: the camera's own picture",
+    helper: i ? "An image's URL or a camera / image entity" : "An image's URL or a camera / image entity – default: the camera's own picture",
     selector: { text: {} }
   },
-  b(
+  _(
     { name: "mode", label: "Ways to play (in order)", helper: "webrtc,mse,hls,mjpeg", selector: { text: {} } },
     { name: "media", label: "Media", helper: "video,audio (microphone: talk back)", selector: { text: {} } }
   ),
-  b(
+  _(
     { name: "server", label: "go2rtc server", helper: "Default: the WebRTC integration's", selector: { text: {} } },
     { name: "intersection", label: "Plays when this much is seen", helper: "0–1, default 0.75; 0 = always", selector: { number: { min: 0, max: 1, step: 0.05, mode: "box" } } }
   ),
-  b({ name: "muted", label: "Muted", selector: { boolean: {} } }, { name: "ui", label: "Its own controls", selector: { boolean: {} } }),
-  b({ name: "background", label: "Plays when not seen", selector: { boolean: {} } }, { name: "poster_remote", label: "Poster from go2rtc", selector: { boolean: {} } }),
+  _({ name: "muted", label: "Muted", selector: { boolean: {} } }, { name: "ui", label: "Its own controls", selector: { boolean: {} } }),
+  _({ name: "background", label: "Plays when not seen", selector: { boolean: {} } }, { name: "poster_remote", label: "Poster from go2rtc", selector: { boolean: {} } }),
   { name: "title", label: "Its title", selector: { text: {} } },
   { custom: "hint", text: "Pan / tilt, shortcuts, digital zoom, more streams and its CSS – in YAML, as in its documentation." },
   R("ptz"),
@@ -9689,7 +9710,7 @@ const Vl = {
       label: "Layout"
     },
     { name: "height", label: "Height", helper: "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)", selector: { text: {} } },
-    b(
+    _(
       { name: "labels", label: "Names on the header's buttons", helper: "Off: round icons only (a phone)", selector: { boolean: {} } },
       { ...f("align", [["start", "At the start"], ["end", "At the end"], ["stretch", "Across the whole width"]]), label: "Header's buttons" }
     ),
@@ -9700,7 +9721,7 @@ const Vl = {
       helper: "The #hash of a Bubble Card pop-up with the keypad (layout: keypad). Empty: over the screen",
       selector: { text: {} }
     },
-    b({ name: "name", selector: { text: {} } }, { ...f("keypad", [["ask", "When an action needs it (over the screen)"], ["auto", "Whenever a code is needed (in the card)"], ["always", "Always"], ["never", "Never"]]), label: "Keypad" }),
+    _({ name: "name", selector: { text: {} } }, { ...f("keypad", [["ask", "When an action needs it (over the screen)"], ["auto", "Whenever a code is needed (in the card)"], ["always", "Always"], ["never", "Never"]]), label: "Keypad" }),
     {
       name: "modes",
       label: "Arm buttons",
@@ -9718,16 +9739,16 @@ const Vl = {
         }
       }
     },
-    b(
+    _(
       { name: "keyboard", label: "Physical keypad types into it", helper: "A USB / Bluetooth keypad or keyboard: digits, Enter, Backspace, Esc", selector: { boolean: {} } },
       { name: "close_popup", label: "Close the pop-up when it's over", helper: "In a Bubble Card pop-up: closes once the alarm is disarmed or armed", selector: { boolean: {} } }
     ),
-    b(
+    _(
       { name: "show_sensors", label: "Open and bypassed sensors", helper: "Under the state: what's open, what started it", selector: { boolean: {} } },
       { name: "drawer", label: "Sensors' drawer", helper: "A bar that says what's open; a tap shows every sensor", selector: { boolean: {} } }
     ),
     { name: "sensors", label: "Sensors", helper: "Default: Alarmo's sensors of this alarm", selector: { entity: { multiple: !0, domain: "binary_sensor" } } },
-    b(
+    _(
       { ...f("drawer_style", [["pill", "A pill with an arrow"], ["bar", "A bar with a round button"]]), label: "Drawer's bar" },
       { ...f("sensor_items", [["list", "Rows"], ["pills", "Pills"]]), label: "Sensors in the drawer" }
     ),
@@ -9736,23 +9757,23 @@ const Vl = {
       key: "look",
       title: "Look",
       schema: [
-        { ...j, group: "Card" },
+        { ...F, group: "Card" },
         { ...we("glass_tint", "Glass color"), group: "Card" },
         { ...Ce, group: "Buttons" },
-        ...A("Bar", b({ ...f("bar_glass", [["", "Control glass (default)"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
-        ...A("Mode buttons", b({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons' material" }, { ...x("buttons_color"), label: "Buttons' colour" })),
+        ...A("Bar", _({ ...f("bar_glass", [["", "Control glass (default)"], ...z]), label: "Bar material" }, { ...x("bar_color"), label: "Bar colour" })),
+        ...A("Mode buttons", _({ ...f("buttons_glass", [["", "Default"], ...z]), label: "Buttons' material" }, { ...x("buttons_color"), label: "Buttons' colour" })),
         ...A(
           "Round button, Arm anyway",
-          b({ ...f("actions_glass", [["", "Control glass (default)"], ...z]), label: "Material" }, { ...x("actions_color"), label: "Colour" })
+          _({ ...f("actions_glass", [["", "Control glass (default)"], ...z]), label: "Material" }, { ...x("actions_color"), label: "Colour" })
         ),
         ...A(
           "Header: the button in force",
-          b({ ...f("active_glass", [["", "Dark (default)"], ...z]), label: "Material" }, { ...x("active_color"), label: "Colour" })
+          _({ ...f("active_glass", [["", "Dark (default)"], ...z]), label: "Material" }, { ...x("active_color"), label: "Colour" })
         ),
-        ...A("Keypad", b({ ...f("keys_glass", [["", "Control glass (default)"], ...z]), label: "Keys' material" }, { ...x("keys_color"), label: "Keys' colour" })),
-        ...A("Sensors' drawer", b({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })),
-        ...A("Sensors", b({ ...f("sensors_glass", [["", "Control glass (default)"], ...z]), label: "Pills' material" }, { ...x("sensors_color"), label: "Pills' colour" })),
-        ...A("Message", b({ ...f("message_glass", [["", "Default"], ...z]), label: "Message material" }, { ...x("message_color"), label: "Message colour" }))
+        ...A("Keypad", _({ ...f("keys_glass", [["", "Control glass (default)"], ...z]), label: "Keys' material" }, { ...x("keys_color"), label: "Keys' colour" })),
+        ...A("Sensors' drawer", _({ ...f("tray_glass", [["", "Default"], ...z]), label: "Drawer material" }, { ...x("tray_color"), label: "Drawer colour" })),
+        ...A("Sensors", _({ ...f("sensors_glass", [["", "Control glass (default)"], ...z]), label: "Pills' material" }, { ...x("sensors_color"), label: "Pills' colour" })),
+        ...A("Message", _({ ...f("message_glass", [["", "Default"], ...z]), label: "Message material" }, { ...x("message_color"), label: "Message colour" }))
       ]
     },
     G("Advanced", [R("styles")])
@@ -9779,7 +9800,7 @@ const Vl = {
     sticky: !0,
     badge_position: "top-left"
   },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "view",
@@ -9794,13 +9815,13 @@ const Vl = {
           ]),
           label: "Layout"
         },
-        b(
+        _(
           { ...f("aspect_ratio", [["16/9", "16 : 9"], ["4/3", "4 : 3"], ["1/1", "1 : 1"], ["9/16", "9 : 16 (doorbell)"]]), label: "Picture shape" },
           { ...f("fit", [["cover", "Fill (crop the edges)"], ["contain", "Whole picture"]]), label: "Picture fit" }
         ),
         { ...f("controls", [["below", "Under the picture"], ["overlay", "On the picture"]]), label: "Camera's entities" },
-        b(
-          ...a.layout === "stacked" ? [] : [{ name: "list_width", label: "Recordings' column", helper: "Default as a dashboard's left side: minmax(320px, 0.36fr)", selector: { text: {} } }],
+        _(
+          ...i.layout === "stacked" ? [] : [{ name: "list_width", label: "Recordings' column", helper: "Default as a dashboard's left side: minmax(320px, 0.36fr)", selector: { text: {} } }],
           { name: "list_columns", label: "Thumbnails in a row", helper: "Empty = as many as fit", selector: { number: { min: 1, max: 6, mode: "box" } } }
         ),
         { name: "height", label: "Card height", helper: "Empty = as tall as the picture; fill = down to the dock / the screen's bottom; or CSS, e.g. 640px – the recordings fill it and scroll", selector: { text: {} } },
@@ -9813,7 +9834,7 @@ const Vl = {
           ]),
           label: "Where Live sits on the picture"
         },
-        ...a.layout === "side" ? [] : [{ name: "sticky", label: "Picture stays at the top while the recordings scroll", selector: { boolean: {} } }]
+        ...i.layout === "side" ? [] : [{ name: "sticky", label: "Picture stays at the top while the recordings scroll", selector: { boolean: {} } }]
       ]
     },
     {
@@ -9821,20 +9842,20 @@ const Vl = {
       key: "parts",
       title: "Parts",
       schema: [
-        b({ name: "show_live", label: "Live picture", selector: { boolean: {} } }, { name: "show_events", label: "Recordings", selector: { boolean: {} } }),
-        b(
+        _({ name: "show_live", label: "Live picture", selector: { boolean: {} } }, { name: "show_events", label: "Recordings", selector: { boolean: {} } }),
+        _(
           { name: "show_switcher", label: "Camera switch", helper: "Default: only when no camera is switched elsewhere (its `active`, e.g. a pop-up header's buttons)", selector: { boolean: {} } },
           { name: "show_controls", label: "Camera's entities", selector: { boolean: {} } }
         ),
         { name: "switch_group", label: "Cameras picked in a group", helper: "The cameras are offered in this group – a Tabs card with the same group (a drop-down in a pop-up's header) switches them", selector: { text: {} } },
         { name: "show_all", label: "All cameras at once", helper: "First every camera side by side; a tap shows one alone with its recordings", selector: { boolean: {} } },
-        b({ name: "show_detections", label: "What it sees now", selector: { boolean: {} } }, { name: "show_timeline", label: "Time line", selector: { boolean: {} } }),
-        b(
+        _({ name: "show_detections", label: "What it sees now", selector: { boolean: {} } }, { name: "show_timeline", label: "Time line", selector: { boolean: {} } }),
+        _(
           { name: "show_severity", label: "Alerts / detections switch", helper: "Above the recordings: All · Alerts · Detections", selector: { boolean: {} } },
           { name: "show_fullscreen", label: "Full-screen button", selector: { boolean: {} } }
         ),
-        ...a.show_severity === !1 ? [] : [{ ...f("severity_position", [["top", "Above the recordings"], ["bottom", "Under the recordings"]]), label: "Where the switch sits" }],
-        b(
+        ...i.show_severity === !1 ? [] : [{ ...f("severity_position", [["top", "Above the recordings"], ["bottom", "Under the recordings"]]), label: "Where the switch sits" }],
+        _(
           { name: "zoom", label: "Zoom into the picture", helper: "Mouse wheel or two fingers; a double tap back", selector: { boolean: {} } },
           { name: "show_today", label: '"Today" heading', helper: "Off: today's recordings start right at the top", selector: { boolean: {} } }
         )
@@ -9846,11 +9867,11 @@ const Vl = {
       title: "Recordings (Frigate)",
       schema: [
         { custom: "hint", text: "Recordings come from the Frigate integration (HACS) – Frigate's own cameras find them by themselves." },
-        b(
+        _(
           { ...f("severity", [["all", "Alerts and detections"], ["alert", "Alerts only"], ["detection", "Detections only"]]), label: "Which" },
           { name: "hours", label: "Hours back", selector: { number: { min: 1, max: 720, mode: "box" } } }
         ),
-        b(
+        _(
           { name: "return_after", label: "Back to live after (s)", helper: "After a recording ended or was paused; 0 = stay", selector: { number: { min: 0, max: 600, mode: "box" } } },
           { name: "all_cameras", label: "Every camera's recordings", selector: { boolean: {} } }
         )
@@ -9861,22 +9882,22 @@ const Vl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Recordings", b({ ...f("list_glass", [["", "Default"], ...z]), label: "Recordings' material" }, { ...x("list_color"), label: "Recordings' colour" })),
-        ...A("Recordings", b({ ...f("label_glass", [["", "Default"], ...z]), label: "Labels' material" }, { ...x("label_color"), label: "Labels' colour" })),
-        ...A("Recordings", b({ ...x("alert_color"), label: "Alerts' colour" }, { ...x("selected_color"), label: "The one playing" }, { ...x("event_color"), label: "Other recordings on the time line" })),
-        ...A("On the picture", b({ ...f("badge_glass", [["", "Default"], ...z]), label: "Live / time material" }, { ...x("badge_color"), label: "Live / time colour" })),
-        ...A("On the picture", b({ ...f("seen_glass", [["", "Default"], ...z]), label: "What it sees – material" }, { ...x("seen_color"), label: "What it sees – colour" })),
-        ...A("Player", b({ ...f("player_glass", [["", "Default"], ...z]), label: "Player's material" }, { ...x("player_color"), label: "Player's colour" })),
-        ...A("Cameras", b({ ...f("switcher_glass", [["", "Default"], ...z]), label: "Camera switch material" }, { ...x("switcher_color"), label: "Camera switch colour" })),
-        ...A("Camera's entities", b({ ...f("controls_glass", [["", "Default"], ...z]), label: "Pills' material" }, { ...x("controls_color"), label: "Pills' colour" })),
-        ...A("Time line", b({ ...f("timeline_glass", [["", "Default"], ...z]), label: "Time line material" }, { ...x("timeline_color"), label: "Time line colour" }))
+        ...A("Recordings", _({ ...f("list_glass", [["", "Default"], ...z]), label: "Recordings' material" }, { ...x("list_color"), label: "Recordings' colour" })),
+        ...A("Recordings", _({ ...f("label_glass", [["", "Default"], ...z]), label: "Labels' material" }, { ...x("label_color"), label: "Labels' colour" })),
+        ...A("Recordings", _({ ...x("alert_color"), label: "Alerts' colour" }, { ...x("selected_color"), label: "The one playing" }, { ...x("event_color"), label: "Other recordings on the time line" })),
+        ...A("On the picture", _({ ...f("badge_glass", [["", "Default"], ...z]), label: "Live / time material" }, { ...x("badge_color"), label: "Live / time colour" })),
+        ...A("On the picture", _({ ...f("seen_glass", [["", "Default"], ...z]), label: "What it sees – material" }, { ...x("seen_color"), label: "What it sees – colour" })),
+        ...A("Player", _({ ...f("player_glass", [["", "Default"], ...z]), label: "Player's material" }, { ...x("player_color"), label: "Player's colour" })),
+        ...A("Cameras", _({ ...f("switcher_glass", [["", "Default"], ...z]), label: "Camera switch material" }, { ...x("switcher_color"), label: "Camera switch colour" })),
+        ...A("Camera's entities", _({ ...f("controls_glass", [["", "Default"], ...z]), label: "Pills' material" }, { ...x("controls_color"), label: "Pills' colour" })),
+        ...A("Time line", _({ ...f("timeline_glass", [["", "Default"], ...z]), label: "Time line material" }, { ...x("timeline_color"), label: "Time line colour" }))
       ]
     },
     {
       custom: "section",
       key: "advanced",
       title: "Advanced",
-      schema: [{ ...j, group: "Card" }, R("styles")]
+      schema: [{ ...F, group: "Card" }, R("styles")]
     },
     {
       custom: "section",
@@ -9889,11 +9910,11 @@ const Vl = {
     {
       name: "cameras",
       title: "Cameras",
-      label: (a) => a.name ?? Y(a.camera) ?? "Camera",
+      label: (i) => i.name ?? Y(i.camera) ?? "Camera",
       create: () => ({ camera: "" }),
       item: () => [
         { name: "camera", label: "Camera", selector: { entity: { domain: "camera" } } },
-        b({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
+        _({ name: "name", label: "Name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }),
         { custom: "hint", text: "Entities under the picture (a light, night vision…) – as the status bar's pills: an entity, or { entity, dropdown: true, rules: … }." },
         R("items"),
         { custom: "hint", text: "Optional: shown while a condition holds (switched elsewhere, e.g. a pop-up header's buttons) – { entity: input_boolean.camera_1, state: on }." },
@@ -9908,7 +9929,7 @@ const Vl = {
 }, nc = {
   parts: gi,
   defaults: { show_title: !0, show_state: !0 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "main",
@@ -9916,7 +9937,7 @@ const Vl = {
       open: !0,
       schema: [
         { name: "entity", label: "Automation", helper: "Or any switch / input_boolean", selector: { entity: { domain: ["automation", "switch", "input_boolean"] } } },
-        b({ name: "icon", selector: { icon: {} } }, { name: "show_state", label: "On / Off beside the switch", selector: { boolean: {} } }),
+        _({ name: "icon", selector: { icon: {} } }, { name: "show_state", label: "On / Off beside the switch", selector: { boolean: {} } }),
         ...A("Switch", { ...x("color"), label: "Colour when on" })
       ]
     },
@@ -9930,14 +9951,14 @@ const Vl = {
       custom: "section",
       key: "pause",
       title: "Switching off for a while",
-      secondary: a.pause_for ? "" : "Optional",
+      secondary: i.pause_for ? "" : "Optional",
       schema: [
         {
           custom: "hint",
           text: "Three helpers of your own: a dropdown (input_select) with how long – e.g. 1 hour, Until tomorrow, Until a time, For good – a date and time when it comes back, and a time for “until a time”. The card shows and sets them; switching back on is a small automation in HA. See the documentation: Automation cards."
         },
         { name: "pause_for", label: "How long (input_select)", selector: { entity: { domain: "input_select" } } },
-        b(
+        _(
           { name: "resume_at", label: "Comes back at (input_datetime)", selector: { entity: { domain: "input_datetime" } } },
           { name: "pause_until", label: "Time for “until” (input_datetime)", selector: { entity: { domain: "input_datetime" } } }
         )
@@ -9949,40 +9970,40 @@ const Vl = {
 }, rc = {
   parts: gi,
   defaults: { show_title: !0, show_compass: !0, show_details: !0, layout: "side", compass_glass: "watch", sun_style: "icon", show_letters: !0, show_ticks: !0, size: 124, ring_width: 9 },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "main",
       title: "What it shows",
       open: !0,
       schema: [
-        b({ name: "sun", label: "Sun", selector: { entity: { domain: "sun" } } }, { name: "light", label: "Light outside (lx)", selector: { entity: { domain: "sensor" } } }),
-        b(
+        _({ name: "sun", label: "Sun", selector: { entity: { domain: "sun" } } }, { name: "light", label: "Light outside (lx)", selector: { entity: { domain: "sensor" } } }),
+        _(
           { name: "shading", label: "Shading decision", helper: "A sensor: open / min / mid / max", selector: { entity: {} } },
           { name: "target_tilt", label: "Target tilt", selector: { entity: {} } }
         ),
-        b({ name: "show_compass", label: "Compass", selector: { boolean: {} } }, { name: "show_details", label: "Text beside it", selector: { boolean: {} } }),
-        b({ name: "title", label: "Title", helper: "Empty = Current state", selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
+        _({ name: "show_compass", label: "Compass", selector: { boolean: {} } }, { name: "show_details", label: "Text beside it", selector: { boolean: {} } }),
+        _({ name: "title", label: "Title", helper: "Empty = Current state", selector: { text: {} } }, { name: "show_title", label: "Show the title", selector: { boolean: {} } })
       ]
     },
     {
       custom: "section",
       key: "azimuth",
       title: "Shading azimuth",
-      secondary: a.azimuth_from !== void 0 ? "" : "Optional",
+      secondary: i.azimuth_from !== void 0 ? "" : "Optional",
       schema: [
         {
           custom: "hint",
           text: "The sun's directions (azimuth) in which it shines into the room: 90° east, 180° south, 270° west. Inside this range the automation shades fully – also with a low sun, when the light sensor alone can't be relied on. Drawn on the compass as a sector."
         },
-        b(
+        _(
           { name: "azimuth_from", label: "From (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } },
           { name: "azimuth_to", label: "To (°)", selector: { number: { min: 0, max: 360, step: 1, mode: "slider", unit_of_measurement: "°" } } }
         ),
         G("When the sun is high", [
           { custom: "hint", text: "A high sun only glances off the glass from the side (a roof overhang, a balcony): above this height a narrower range applies. Leave empty if not needed." },
           { name: "azimuth_high_above", label: "Above (° of height)", selector: { number: { min: 0, max: 90, mode: "slider", unit_of_measurement: "°" } } },
-          b(
+          _(
             { name: "azimuth_high_from", label: "From (°)", selector: { number: { min: 0, max: 360, mode: "slider", unit_of_measurement: "°" } } },
             { name: "azimuth_high_to", label: "To (°)", selector: { number: { min: 0, max: 360, mode: "slider", unit_of_measurement: "°" } } }
           )
@@ -9995,17 +10016,17 @@ const Vl = {
       key: "look",
       title: "Look",
       schema: [
-        b(
+        _(
           ...A("Compass", { ...f("compass_glass", [["watch", "Watch face (glass, glare)"], ...yt]), label: "Compass material" }),
           { ...f("sun_style", [["icon", "Realistic sun"], ["dot", "Dot"]]), label: "Sun" }
         ),
-        b({ name: "show_letters", label: "Cardinal points (N E S W)", selector: { boolean: {} } }, { name: "show_ticks", label: "Ticks", selector: { boolean: {} } }),
-        b(
+        _({ name: "show_letters", label: "Cardinal points (N E S W)", selector: { boolean: {} } }, { name: "show_ticks", label: "Ticks", selector: { boolean: {} } }),
+        _(
           { ...f("layout", [["side", "Text beside the compass"], ["below", "Text under the compass"]]), label: "Layout" },
           { name: "size", label: "Compass size", selector: { number: { min: 80, max: 240, mode: "slider", unit_of_measurement: "px" } } }
         ),
         { name: "ring_width", label: "Light ring width", selector: { number: { min: 2, max: 14, mode: "slider" } } },
-        ...A("Compass", b({ ...x("band_color"), label: "Shading azimuth colour" }, { ...x("light_color"), label: "Light ring colour" })),
+        ...A("Compass", _({ ...x("band_color"), label: "Shading azimuth colour" }, { ...x("light_color"), label: "Light ring colour" })),
         ...A("Compass", { ...x("sun_color"), label: "Sun colour (dot)" })
       ]
     },
@@ -10024,7 +10045,7 @@ const Vl = {
 }, lc = {
   parts: gi,
   defaults: { show_title: !0, show_months: !0, current_glass: "dark", field_glass: "flat" },
-  form: (a) => [
+  form: (i) => [
     {
       custom: "section",
       key: "main",
@@ -10035,15 +10056,15 @@ const Vl = {
           custom: "hint",
           text: "Numbers (input_number) in a table with − / + on each. Columns are modes – e.g. Strong sun and Weak sun – rows the levels (Min, Medium, Max). The current column is marked: by its months, or by a sensor's state. The automation reads the numbers itself; the card only shows and sets them. See the documentation: Automation cards."
         },
-        b({ name: "title", label: "Title", selector: { text: {} } }, { name: "unit", label: "Unit", helper: "e.g. %", selector: { text: {} } }),
-        b({ name: "show_title", label: "Show the title", selector: { boolean: {} } }, { name: "show_months", label: "Months on the card", selector: { boolean: {} } })
+        _({ name: "title", label: "Title", selector: { text: {} } }, { name: "unit", label: "Unit", helper: "e.g. %", selector: { text: {} } }),
+        _({ name: "show_title", label: "Show the title", selector: { boolean: {} } }, { name: "show_months", label: "Months on the card", selector: { boolean: {} } })
       ]
     },
     {
       custom: "section",
       key: "columns",
       title: "Columns (modes)",
-      secondary: `${(a.columns ?? []).length}`,
+      secondary: `${(i.columns ?? []).length}`,
       schema: [
         { custom: "hint", text: "Each column: its months (from – to, 1–12; over New Year works too). The column without months is the rest of the year. Months in input_numbers can be changed right on the card." },
         { custom: "list", list: "columns" }
@@ -10053,14 +10074,14 @@ const Vl = {
       custom: "section",
       key: "rows",
       title: "Rows",
-      secondary: `${(a.rows ?? []).length}`,
+      secondary: `${(i.rows ?? []).length}`,
       schema: [{ custom: "hint", text: "Each row: its numbers, one per column in the columns' order." }, { custom: "list", list: "rows" }]
     },
     {
       custom: "section",
       key: "active",
       title: "Current column by a state",
-      secondary: a.active ? "" : "Optional",
+      secondary: i.active ? "" : "Optional",
       schema: [
         { custom: "hint", text: "Instead of months: a sensor whose state says the mode (e.g. summer / winter); each column then has the state it stands for." },
         { name: "active", label: "Sensor", selector: { entity: {} } }
@@ -10071,8 +10092,8 @@ const Vl = {
       key: "look",
       title: "Look",
       schema: [
-        ...A("Fields", b({ ...f("current_glass", yt), label: "Current column's fields material" }, { ...f("field_glass", yt), label: "Other fields material" })),
-        ...A("Fields", b({ ...x("active_color"), label: "Current column colour" }, { ...x("cell_color"), label: "Other fields' colour" }))
+        ...A("Fields", _({ ...f("current_glass", yt), label: "Current column's fields material" }, { ...f("field_glass", yt), label: "Other fields material" })),
+        ...A("Fields", _({ ...x("active_color"), label: "Current column colour" }, { ...x("cell_color"), label: "Other fields' colour" }))
       ]
     },
     { custom: "section", key: "advanced", title: "Advanced", schema: [R("styles")] }
@@ -10081,15 +10102,15 @@ const Vl = {
     {
       name: "columns",
       title: "Columns (modes)",
-      label: (a) => a.name ?? "Column",
+      label: (i) => i.name ?? "Column",
       create: () => ({ name: "" }),
       item: () => [
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        b(
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _(
           { name: "months_from", label: "From month (input_number)", selector: { entity: { domain: ["input_number", "number"] } } },
           { name: "months_to", label: "To month (input_number)", selector: { entity: { domain: ["input_number", "number"] } } }
         ),
-        b(
+        _(
           { name: "from_month", label: "Or fixed: from month", selector: { number: { min: 1, max: 12, mode: "box" } } },
           { name: "to_month", label: "to month", selector: { number: { min: 1, max: 12, mode: "box" } } }
         ),
@@ -10099,7 +10120,7 @@ const Vl = {
     {
       name: "rows",
       title: "Rows",
-      label: (a) => a.name ?? "Row",
+      label: (i) => i.name ?? "Row",
       create: () => ({ name: "", entities: [] }),
       item: () => [
         { name: "name", selector: { text: {} } },
@@ -10113,41 +10134,42 @@ const Vl = {
   defaults: { indicator: "pill", show_icons: !0, bare: !1, scroll: !1, fade: !1, side: "bottom" },
   // an old `inline: true` is the fourth place: `side: inline` (cards/dock takes both)
   // the phone's own place and size (responsive.mobile) as fields of their own
-  normalize: (a) => {
-    const e = a.inline && a.side !== "inline" ? { ...a, side: "inline" } : { ...a }, t = a.responsive?.mobile ?? {};
-    return e.mobile_side = t.side ?? "same", t.compact !== void 0 && (e.mobile_compact = t.compact), t.labels !== void 0 && (e.mobile_labels = t.labels), t.status !== void 0 && (e.mobile_status = t.status), t.stretch !== void 0 && (e.mobile_stretch = t.stretch), e;
+  normalize: (i) => {
+    const e = i.inline && i.side !== "inline" ? { ...i, side: "inline" } : { ...i }, t = i.responsive?.mobile ?? {};
+    return e.mobile_side = t.side ?? "same", t.compact !== void 0 && (e.mobile_compact = t.compact), t.labels !== void 0 && (e.mobile_labels = t.labels), t.status !== void 0 && (e.mobile_status = t.status), t.stretch !== void 0 && (e.mobile_stretch = t.stretch), t.size !== void 0 && (e.mobile_size = t.size), e;
   },
-  adjust: (a) => {
+  adjust: (i) => {
     const {
       inline: e,
       mobile_side: t,
       mobile_compact: o,
-      mobile_labels: i,
+      mobile_labels: a,
       mobile_stretch: s,
-      mobile_status: n,
-      ...r
-    } = a, l = { ...r.responsive ?? {} }, d = { ...l.mobile ?? {} };
-    return t && t !== "same" ? d.side = t : delete d.side, o !== void 0 && (d.compact = o), i !== void 0 && (d.labels = i), s !== void 0 && (d.stretch = s), n && typeof n == "object" && Object.keys(n).length ? d.status = n : delete d.status, Object.keys(d).length ? l.mobile = d : delete l.mobile, Object.keys(l).length ? r.responsive = l : delete r.responsive, r;
+      mobile_size: n,
+      mobile_status: r,
+      ...l
+    } = i, d = { ...l.responsive ?? {} }, p = { ...d.mobile ?? {} };
+    return t && t !== "same" ? p.side = t : delete p.side, o !== void 0 && (p.compact = o), a !== void 0 && (p.labels = a), s !== void 0 && (p.stretch = s), n ? p.size = n : delete p.size, r && typeof r == "object" && Object.keys(r).length ? p.status = r : delete p.status, Object.keys(p).length ? d.mobile = p : delete d.mobile, Object.keys(d).length ? l.responsive = d : delete l.responsive, l;
   },
   // only what applies where it is: at a side the names are tips and nothing scrolls under it,
   // in a panel it neither floats, shrinks nor fades
-  form: (a) => {
-    const e = a.inline || a.side === "inline" ? "inline" : a.side === "left" || a.side === "right" || a.side === "top" ? a.side : "bottom", t = e === "bottom", o = t || e === "top", i = [
+  form: (i) => {
+    const e = i.inline || i.side === "inline" ? "inline" : i.side === "left" || i.side === "right" || i.side === "top" ? i.side : "bottom", t = e === "bottom", o = t || e === "top", a = [
       ["bottom", "At the bottom of the screen"],
       ["top", "At the top of the screen"],
       ["left", "A column at the left edge"],
       ["right", "A column at the right edge"],
       ["inline", "In a panel"]
-    ], s = (a.items ?? []).length;
+    ], s = (i.items ?? []).length;
     return [
       {
         custom: "section",
         key: "place",
         title: "Position",
-        secondary: i.find(([n]) => n === e)?.[1] ?? "",
+        secondary: a.find(([n]) => n === e)?.[1] ?? "",
         open: !0,
         schema: [
-          { ...f("side", i), label: "Where" },
+          { ...f("side", a), label: "Where" },
           ...e === "inline" ? [{ name: "columns", label: "Buttons per row", helper: "More buttons make more rows in one rounded panel", selector: { number: { min: 1, max: 12, mode: "box" } } }] : [],
           ...t ? [
             {
@@ -10175,13 +10197,29 @@ const Vl = {
           ]
         ]
       },
+      // how thick and how long: a row's height and width, a column's width and height
+      ...e === "inline" ? [] : [
+        {
+          custom: "section",
+          key: "size",
+          title: "Size",
+          secondary: [i.size ? `${i.size} px` : "", i.length ? `${i.length}${/^\d+$/.test(String(i.length)) ? " px" : ""}` : ""].filter(Boolean).join(" · ") || "Optional",
+          schema: [
+            _(
+              { name: "size", label: o ? "Height" : "Width", helper: "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px", selector: { number: { min: 36, max: 160, mode: "box", unit_of_measurement: "px" } } },
+              ...o && (i.stretch || i.scroll) ? [] : [{ name: "length", label: o ? "Width" : "Height", helper: "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons", selector: { text: {} } }]
+            ),
+            { name: "mobile_size", label: "Height on a phone", helper: "Empty: as here", selector: { number: { min: 36, max: 160, mode: "box", unit_of_measurement: "px" } } }
+          ]
+        }
+      ],
       { custom: "section", key: "buttons", title: "Buttons", secondary: `${s}`, open: !0, schema: [{ custom: "list", list: "items" }] },
       ...o ? [
         {
           custom: "section",
           key: "scrolling",
           title: "Scrolling",
-          secondary: a.fade || a.scroll ? "" : "Optional",
+          secondary: i.fade || i.scroll ? "" : "Optional",
           schema: [
             ...t ? [
               { name: "fade", label: "Fade what scrolls under it", helper: "The page fades into the wallpaper above the dock", selector: { boolean: {} } }
@@ -10195,7 +10233,7 @@ const Vl = {
           custom: "section",
           key: "status",
           title: "Status pill",
-          secondary: a.status || a.mobile_status ? "" : "Optional",
+          secondary: i.status || i.mobile_status ? "" : "Optional",
           schema: [
             {
               custom: "hint",
@@ -10210,7 +10248,7 @@ const Vl = {
         custom: "section",
         key: "pages",
         title: "Pages without pop-ups",
-        secondary: a.group ? String(a.group) : "Optional",
+        secondary: i.group ? String(i.group) : "Optional",
         schema: [
           { custom: "hint", text: "Buttons with a page id pick it in this group; cards show for it with the condition “select”." },
           { name: "group", label: "Page group", selector: { text: {} } }
@@ -10245,11 +10283,11 @@ const Vl = {
             },
             ...e === "left" || e === "right" ? [] : [
               { name: "labels", label: "Names beside the icons", selector: { boolean: {} } },
-              ...a.labels ? [{ name: "show_icons", label: "Icons with the names", selector: { boolean: {} } }] : []
+              ...i.labels ? [{ name: "show_icons", label: "Icons with the names", selector: { boolean: {} } }] : []
             ],
             ...e === "inline" ? [] : [
               { name: "keep", label: "Stays while a pop-up is open", helper: "The pop-up's pages and periods show in its own header instead (on a phone only a dock at the top stays)", selector: { boolean: {} } },
-              b(
+              _(
                 {
                   name: "mobile_compact",
                   label: "Small on a phone",
@@ -10261,7 +10299,7 @@ const Vl = {
                   selector: { boolean: {} }
                 }
               ),
-              ...e === "top" || e === "bottom" || a.mobile_side === "top" || a.mobile_side === "bottom" ? [b(
+              ...e === "top" || e === "bottom" || i.mobile_side === "top" || i.mobile_side === "bottom" ? [_(
                 { name: "stretch", label: "The screen's full width", helper: "Less 16 px a side; the buttons share it", selector: { boolean: {} } },
                 { name: "mobile_stretch", label: "Full width on a phone", selector: { boolean: {} } }
               )] : []
@@ -10269,7 +10307,7 @@ const Vl = {
           ),
           ...A(
             "Dock",
-            b(
+            _(
               {
                 ...f("pill_glass", [["", "Default"], ...z]),
                 label: "The open one's material"
@@ -10277,9 +10315,9 @@ const Vl = {
               { ...x("pill_color"), label: "The open one's colour" }
             )
           ),
-          ...a.status || a.mobile_status ? A(
+          ...i.status || i.mobile_status ? A(
             "Status pill",
-            b(
+            _(
               {
                 ...f("status_glass", [
                   ["", "As the dock"],
@@ -10313,11 +10351,11 @@ const Vl = {
       name: "items",
       title: "Buttons",
       clip: !0,
-      label: (a) => a.name ?? a.id ?? a.link ?? a.icon ?? "Button",
+      label: (i) => i.name ?? i.id ?? i.link ?? i.icon ?? "Button",
       create: () => ({ icon: "mdi:circle-outline", link: "#" }),
-      item: (a, e) => [
-        b({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
-        b(uo("link"), { name: "home", selector: { boolean: {} } }),
+      item: (i, e) => [
+        _({ name: "icon", selector: { icon: {} } }, { name: "name", selector: { text: {} } }),
+        _(uo("link"), { name: "home", selector: { boolean: {} } }),
         // a page id only means something with the dock's page group; a capsule of its own not in a panel
         ...e?.group ? [{ name: "id", label: "Page id", selector: { text: {} } }] : [],
         ...e?.inline || e?.side === "inline" ? [] : [{ name: "break", label: "A capsule of its own from this button on", selector: { boolean: {} } }],
@@ -10327,22 +10365,22 @@ const Vl = {
           helper: "A number on the button while important messages of this notifications sensor wait (sensor.glass_notifications)",
           selector: { entity: { filter: { domain: "sensor" } } }
         },
-        G("Actions", ce(a, ["tap_action"]))
+        G("Actions", ce(i, ["tap_action"]))
       ]
     }
   ]
 }, dc = {
-  parts: mn,
+  parts: pn,
   // the card hides itself while nothing is on unless told otherwise
   defaults: { hide_empty: !0, density: "normal", dividers: !0 },
-  form: (a) => {
-    const e = (a.lights ?? []).length, t = (a.items ?? []).length;
+  form: (i) => {
+    const e = (i.lights ?? []).length, t = (i.items ?? []).length;
     return [
       {
         custom: "section",
         key: "now-card",
         title: "Card",
-        secondary: a.title ?? "",
+        secondary: i.title ?? "",
         open: !0,
         schema: [
           { name: "title", label: "Title", helper: "E.g. “Running now”; empty = no heading.", selector: { text: {} } },
@@ -10358,7 +10396,7 @@ const Vl = {
         schema: [
           { custom: "hint", text: "Lights that are on are counted in one row: “4 lights · Living room 2 · Bathroom”. Its button switches off one room or all." },
           { custom: "list", list: "lights" },
-          b({ name: "light_icon", label: "Icon", selector: { icon: {} } }, x("light_color"))
+          _({ name: "light_icon", label: "Icon", selector: { icon: {} } }, x("light_color"))
         ]
       },
       {
@@ -10377,7 +10415,7 @@ const Vl = {
         key: "look",
         title: "Look",
         schema: [
-          b(
+          _(
             { group: "Rows", ...f("density", [
               ["compact", "Compact"],
               ["normal", "Normal"],
@@ -10396,20 +10434,20 @@ const Vl = {
     {
       name: "lights",
       title: "Lights by room",
-      label: (a) => a.name ?? "Room",
+      label: (i) => i.name ?? "Room",
       create: () => ({ name: "", entities: [] }),
       item: () => [
-        b({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+        _({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
         { name: "entities", label: "Lights", helper: "A light group counts its members.", selector: { entity: { multiple: !0 } } }
       ]
     },
     {
       name: "items",
       title: "Devices",
-      label: (a) => a.name ?? Y(a.entity) ?? "Device",
+      label: (i) => i.name ?? Y(i.entity) ?? "Device",
       create: () => ({ entity: "" }),
-      item: (a) => {
-        const e = a.type ?? "entity", t = e === "mower" || e === "vacuum";
+      item: (i) => {
+        const e = i.type ?? "entity", t = e === "mower" || e === "vacuum";
         return [
           f("type", [
             ["entity", "On / off (switched off with the button)"],
@@ -10418,16 +10456,16 @@ const Vl = {
             ["vacuum", "Robot vacuum"]
           ]),
           { name: "entity", selector: { entity: {} } },
-          b(
+          _(
             { name: "name", selector: { text: {} } },
             { name: "room", helper: e === "vacuum" ? "Text, or the entity of the room it is in" : void 0, selector: { text: {} } }
           ),
-          b({ name: "icon", selector: { icon: {} } }, x("color")),
+          _({ name: "icon", selector: { icon: {} } }, x("color")),
           ...e === "entity" ? [{ name: "detail", helper: "A value after the room, e.g. a CPU load.", selector: { entity: {} } }] : [],
           ...e === "washer" ? [{ name: "completion", helper: "Empty = found from the job state's name.", selector: { entity: {} } }] : [],
-          ...t ? [b({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
+          ...t ? [_({ name: "progress", selector: { entity: {} } }, { name: "time_left", selector: { entity: {} } }), ...e === "mower" ? [{ name: "area", selector: { entity: {} } }] : []] : [],
           ...e === "entity" ? [G("When it counts as on and how it switches off", [R("active"), R("off_action")])] : [],
-          G("Actions", ce(a, ["tap_action"]))
+          G("Actions", ce(i, ["tap_action"]))
         ];
       }
     }
@@ -10436,13 +10474,13 @@ const Vl = {
   { id: "security", name: "Security", icon: "mdi:shield-home-outline" },
   { id: "devices", name: "Devices", icon: "mdi:devices" },
   { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" }
-], pc = {
-  parts: pn,
+], mc = {
+  parts: mn,
   defaults: { entity: "sensor.glass_notifications", place: "between", size: 36, snooze: 3600, row_style: "lines", icon_tint: "category", badge: "important", badge_style: "count", overlay_position: "top" },
-  form: (a, e) => {
-    const t = a.place === "list", o = !!e && !e.states[a.entity ?? "sensor.glass_notifications"];
+  form: (i, e) => {
+    const t = i.place === "list", o = !!e && !e.states[i.entity ?? "sensor.glass_notifications"];
     return [
-      b(
+      _(
         {
           ...f("place", [
             ["between", "Inline – in the free space beside the cards before it"],
@@ -10460,7 +10498,7 @@ const Vl = {
           text: "One message shows: the most serious (Alert, then Warning, then Info), the newest of them. The others are counted beside it (+2) – a tap opens them all."
         }
       ],
-      ...a.place === "overlay" ? [{ custom: "spot", name: "overlay_position", label: "Where on the panel", default: "top", helper: "The middle column: across the panel; a side: a shorter pill there. The panel's other cards stay under it." }] : [],
+      ...i.place === "overlay" ? [{ custom: "spot", name: "overlay_position", label: "Where on the panel", default: "top", helper: "The middle column: across the panel; a side: a shorter pill there. The panel's other cards stay under it." }] : [],
       {
         custom: "section",
         key: "badge",
@@ -10471,7 +10509,7 @@ const Vl = {
             custom: "hint",
             text: "In a glass pop-up: the dock's button that opens it shows a badge while messages wait – also while the pop-up is closed. Important: the alerts with Important on, and the messages an automation sends with important: true."
           },
-          b(
+          _(
             {
               ...f("badge", [
                 ["important", "Important messages (default)"],
@@ -10480,7 +10518,7 @@ const Vl = {
               ]),
               label: "Counts"
             },
-            ...a.badge === "none" ? [] : [
+            ...i.badge === "none" ? [] : [
               {
                 ...f("badge_style", [
                   ["count", "The number (default)"],
@@ -10492,7 +10530,7 @@ const Vl = {
           )
         ]
       },
-      ...a.badge === "none" ? [] : [
+      ...i.badge === "none" ? [] : [
         {
           custom: "section",
           key: "look",
@@ -10527,7 +10565,7 @@ const Vl = {
         ]
       },
       ...t ? [
-        ...a.filters === !1 ? [] : [
+        ...i.filters === !1 ? [] : [
           {
             name: "controls_in_header",
             label: "Filters in the pop-up's header",
@@ -10535,7 +10573,7 @@ const Vl = {
             selector: { boolean: {} }
           }
         ],
-        b({ name: "filters", label: "Filters on top", default: !0, selector: { boolean: {} } }, {
+        _({ name: "filters", label: "Filters on top", default: !0, selector: { boolean: {} } }, {
           ...f("icon_tint", [
             ["category", "By category and level (default)"],
             ["level", "By level only"],
@@ -10561,7 +10599,7 @@ const Vl = {
               label: "Rows",
               group: "Rows"
             },
-            ...a.row_style === "tiles" ? [
+            ...i.row_style === "tiles" ? [
               { ...f("row_glass", [["", "Liquid glass (WebGL, default)"], ...z]), label: "Rows material", group: "Rows" },
               { ...x("row_color"), label: "Rows colour", group: "Rows" }
             ] : [],
@@ -10580,9 +10618,9 @@ const Vl = {
       name: "alerts",
       title: "Alerts from your sensors",
       hint: "Each shows while its sensor is in the state you pick (or above / below a number).",
-      label: (a) => a.title || a.condition?.entity || c("New alert"),
+      label: (i) => i.title || i.condition?.entity || c("New alert"),
       create: () => ({ id: `alert_${Date.now().toString(36)}`, level: "warning", condition: { entity: "", state: "on" } }),
-      item: (a, e) => {
+      item: (i, e) => {
         const t = e?.categories ?? wa;
         return [
           {
@@ -10595,9 +10633,9 @@ const Vl = {
               { name: "below", label: "Or below", selector: { number: { mode: "box", step: "any" } } }
             ]
           },
-          b({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
+          _({ name: "title", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
           { name: "message", label: "Message", helper: "{state} – the sensor's state", selector: { text: {} } },
-          b(
+          _(
             {
               ...f("level", [
                 ["info", "Info"],
@@ -10612,7 +10650,7 @@ const Vl = {
               selector: { select: { mode: "dropdown", custom_value: !0, options: t.map((o) => ({ value: o.id, label: c(o.name ?? o.id) })) } }
             }
           ),
-          b(uo("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
+          _(uo("link"), { name: "important", label: "Important – counted on the dock", selector: { boolean: {} } }),
           G("More", [{ name: "id", helper: "Dismissing it hides it everywhere for the snooze time", selector: { text: {} } }, { ...R("condition"), label: "Condition (YAML)", helper: "Several sensors: and / or / not" }])
         ];
       }
@@ -10620,12 +10658,12 @@ const Vl = {
     {
       name: "categories",
       title: "Categories",
-      label: (a) => c(a.name ?? a.id ?? "Category"),
+      label: (i) => c(i.name ?? i.id ?? "Category"),
       create: () => ({ id: `cat_${Date.now().toString(36)}`, name: "", icon: "mdi:tag-outline" }),
-      initial: () => wa.map((a) => ({ ...a })),
+      initial: () => wa.map((i) => ({ ...i })),
       item: () => [
-        b({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
-        b({ name: "icon", selector: { icon: {} } }, x("color")),
+        _({ name: "name", selector: { text: {} } }, { name: "id", helper: "What messages send as category", selector: { text: {} } }),
+        _({ name: "icon", selector: { icon: {} } }, x("color")),
         { ...uo("link"), helper: "A tap on its messages goes there – those with no link of their own" }
       ]
     }
@@ -10634,7 +10672,7 @@ const Vl = {
   __proto__: null,
   PANEL_LISTS: ae,
   PROGRAMS_LIST: ge,
-  activitySpec: pl,
+  activitySpec: ml,
   airQualitySpec: Ll,
   alarmRingSpec: ec,
   alarmsSpec: tc,
@@ -10655,10 +10693,10 @@ const Vl = {
   heatPumpSpec: Kl,
   lightSpec: Gl,
   mediaSpec: jl,
-  notificationsSpec: pc,
+  notificationsSpec: mc,
   nowSpec: dc,
   panelSpec: yl,
-  peopleSpec: ml,
+  peopleSpec: pl,
   periodBarSpec: zl,
   popupHeaderSpec: Ml,
   popupSpec: Bl,
@@ -10676,15 +10714,15 @@ const Vl = {
   timerSpec: ql,
   valueGridSpec: lc
 }, Symbol.toStringTag, { value: "Module" }));
-function hi(a, e, t) {
-  if (Array.isArray(a)) return a.filter((n) => !(n?.type === "custom:glass-popup" && t.includes(n.hash))).map((n) => hi(n, e, t));
-  if (!a || typeof a != "object") return a;
-  const o = Object.fromEntries(Object.entries(a).map(([n, r]) => [n, hi(r, e, t)]));
-  if (a.type !== "custom:glass-popup") return o;
-  const i = (n) => n?.background_opacity === void 0 ? n : { ...n, background_opacity: Math.max(e, n.background_opacity) }, s = o.responsive && { responsive: Object.fromEntries(Object.entries(o.responsive).map(([n, r]) => [n, i(r)])) };
-  return { ...o, ...s, background_opacity: Math.max(e, a.background_opacity ?? 0), background_blur: 24, opening: "fade", scrim: "frosted" };
+function hi(i, e, t) {
+  if (Array.isArray(i)) return i.filter((n) => !(n?.type === "custom:glass-popup" && t.includes(n.hash))).map((n) => hi(n, e, t));
+  if (!i || typeof i != "object") return i;
+  const o = Object.fromEntries(Object.entries(i).map(([n, r]) => [n, hi(r, e, t)]));
+  if (i.type !== "custom:glass-popup") return o;
+  const a = (n) => n?.background_opacity === void 0 ? n : { ...n, background_opacity: Math.max(e, n.background_opacity) }, s = o.responsive && { responsive: Object.fromEntries(Object.entries(o.responsive).map(([n, r]) => [n, a(r)])) };
+  return { ...o, ...s, background_opacity: Math.max(e, i.background_opacity ?? 0), background_blur: 24, opening: "fade", scrim: "frosted" };
 }
-const mc = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, hc = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
+const pc = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "panel", cards: [{ type: "custom:glass-dashboard", left_width: "minmax(340px, 0.36fr)", left: [{ type: "custom:glass-panel", padding: "26px 28px", cards: [{ type: "custom:glass-panel", layout: "row", align: "start", gap: 8, padding: 0, cards: [{ type: "custom:glass-date-header", align: "start", styles: { date_size: "15px", date_line_size: "13px" }, view_layout: { grow: 1 }, nameday: "sensor.nameday", holidays: "calendar.holidays" }, { type: "custom:glass-notifications", entity: "sensor.glass_notifications", size: 28, alerts: [{ id: "mower_error", level: "alert", icon: "mdi:robot-mower-outline", title: "The mower reports an error", message: "Probably stuck", condition: { entity: "lawn_mower.mower", state: "error" } }, { id: "mower_low", level: "warning", icon: "mdi:battery-alert-variant-outline", title: "The mower's battery is low", message: "Under 10 % and not charging", condition: { entity: "sensor.mower_battery", below: 10, and: { entity: "binary_sensor.mower_charging", state: "off" } } }, { id: "braava_error", level: "warning", icon: "mdi:robot-vacuum-alert", title: "The mop reports an error", message: "{state}", condition: { entity: "sensor.mop_error", state_not: ["unknown", "unavailable", "none", ""] } }], visible_on: ["tablet", "desktop"] }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], responsive: { mobile: { size: 36, gap: 8, battery_style: "ring", show_location: "never", view_layout: { shrink: 0, align: "start" } } }, view_layout: { shrink: 0 }, visible_on: ["tablet", "desktop"], size: 30 }], view_layout: { height: "auto", grow: 0 }, glass: "none" }, { type: "custom:glass-clock-weather", weather: "weather.home", forecast_type: "hourly", forecast_rows: 5, show_weather: !1, clock_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature" }, { type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 5, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !0, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "center", temperature_entity: "sensor.heat_pump_outside_temperature", icons: { weather: { color: "rgba(255,255,255,0.92)" } } }, { type: "custom:glass-divider" }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !0, view_layout: { margin: "0 11px" }, pack: !0, styles: { chip_padding: "0 12px 0 10px" } }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 6, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0, fit: !0 }], visible_on: ["tablet", "desktop"], justify: "start", styles: { home_side_a: 0.35, liquid_edge_intensity: 0.18, liquid_edge_distance: 0.12 }, gap: 22 }], main: [{ type: "custom:glass-panel", layout: "column", gap: 14, padding: 20, cards: [{ type: "custom:glass-panel", layout: "grid", columns: 3, rows: 3, gap: 14, padding: 0, view_layout: { grow: 1, basis: "0" }, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "split", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }] }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }] }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 1, bar: "split", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2 }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] } }], glass: "none" }, { type: "custom:glass-panel", layout: "grid", columns: 2, gap: 14, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "split" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "split", image_position: "35% 80%" }], view_layout: { height: "auto", shrink: 0 }, glass: "none" }], responsive: { mobile: { columns: 2, rows: null, gap: 8, padding: 6 } }, control_tint: { strength: 0, color: [0, 0, 0] }, styles: { home_border: "rgba(255, 255, 255, 0.12)", home_surface: "transparent" } }], breakpoints: { mobile: 700, desktop: 1500 }, responsive: { mobile: { gap: 12, padding: "10px 12px 12px", overlay_source: { dashboard: "glass-demo-popups", view: "mobile", nav: !1 }, styles: { room_button_size: "46px", room_icon_size: "40px" }, left: null, main: [{ type: "custom:glass-panel", glass: "none", layout: "row", align: "center", gap: 10, padding: 0, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, hourly_forecast: 0, rain_nowcast: !0, daily_forecast: 0, show_condition: !0, dividers: !1, now_style: "line", icon_style: "mdi", forecast_style: "columns", rain_bars: !1, now_align: "start", temperature_entity: "sensor.heat_pump_outside_temperature", view_layout: { grow: 1 }, icons: { weather: { color: "rgba(255,255,255,0.92)" } }, glass: "none" }, { type: "custom:glass-people", people: [{ entity: "person.alex", battery: "sensor.alex_phone_battery", battery_state: "sensor.alex_phone_battery_state" }, { entity: "person.sam", battery: "sensor.sam_phone_battery", battery_state: "sensor.sam_phone_battery_state" }], view_layout: { shrink: 0 }, size: 34, gap: 6, battery_style: "ring", show_location: "never" }] }, { type: "custom:glass-date-header", greeting: !0, align: "start", styles: { date_size: "26px", date_line_size: "14px" } }, { type: "custom:glass-status-bar", items: [{ entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-check-outline", text: "Secured", visible: { state_not: ["disarmed", "unavailable", "unknown"] } }, { entity: "alarm_control_panel.home_alarm", icon: "mdi:shield-off-outline", text: "Not secured", visible: { state: "disarmed" } }, { entity: "sensor.hot_water_temperature", icon: "dot", text: "Hot water {value}°", precision: 0, color: "blue", rules: [{ above: 43, color: "yellow" }, { above: 45, color: "red" }, { entity: "sensor.water_heating_on", state: "on", animation: "glow" }] }, { entity: "sensor.active_power", format: "power", abs: !0, icon: "mdi:arrow-up-bold", rules: [{ below: 0, icon: "mdi:arrow-down-bold" }, { state: ["0", "0.0"], icon: "mdi:minus", color: "gray" }] }, { entity: "sensor.energy_virtual_batery_day", icon: "mdi:battery-outline", unit: "kWh", rules: [{ above: 0, icon: "mdi:battery-charging" }], precision: 0 }, { entity: "sensor.router_download_speed", format: "data_rate", icon: "mdi:swap-vertical-bold", visible: { above: 0 } }, { entities: ["sensor.sabnzbd_speed", "sensor.qbittorrent_download_speed"], aggregate: "sum", format: "data_rate", icon: "mdi:download", visible: { or: [{ entity: "sensor.sabnzbd_status", state: "Downloading" }, { entity: "sensor.qbittorrent_status", state: ["downloading", "up_down"] }] } }, { entity: "sensor.washer_remaining_time", icon: "mdi:washing-machine", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }, { entity: "binary_sensor.heat_pump_compressor", icon: "mdi:heat-pump-outline", text: "Heat pump", animation: "pulse", visible: { state: "on" } }, { entity: "lawn_mower.mower", icon: "mdi:robot-mower", format: "none", animation: "bounce", visible: { state: "mowing" }, text: "Mowing" }, { entity: "input_boolean.alarmed_toggle", icon: "mdi:alarm-note", format: "none", visible: { state: "on" }, text: "Alarm" }, { entity: "sensor.media_server_streams", icon: "mdi:plex", text: "Plex: {value}", precision: 0, visible: { above: 0 } }], size: 26, gap: 5, wrap: !1 }, { type: "custom:glass-divider", name: "Rooms", line: !1 }, { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: [{ type: "custom:glass-room-card", name: "Living room", icon: "mdi:sofa", entities: [{ entity: "light.living_room", icon: "mdi:lightbulb-outline" }, { entity: "media_player.apple_tv_4k", icon: "mdi:television", name: "TV" }, { entity: "media_player.playstation_5", icon: "mdi:sony-playstation", active_states: ["on"], name: "PS5", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }], layout: "image-full", image: "https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=1800&q=80&auto=format&fit=crop", image_position: "center 92%", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, image_entities: ["light.living_room", "media_player.apple_tv_4k", "media_player.playstation_5"], max_entities: 2, bar: "full", contextual: [{ entity: "media_player.playstation_5", name: "PS5", icon: "mdi:sony-playstation", visible: { state_not: ["off", "standby", "unavailable", "unknown"] }, active: { state_not: ["off", "standby", "unavailable", "unknown"] }, artwork: !1 }], status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Office", icon: "mdi:desk", entities: [{ entity: "sensor.portainer_containers_status", icon: "mdi:server-outline", tap_action: { action: "more-info" }, rules: [{ state: "running", color: "blue" }, { state: "unhealthy", color: "orange", animation: "pulse", badge: "!" }, { state: "stopped", color: "red", badge: "!" }] }, { entity: "cover.office", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_office_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_office_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_office_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_office", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_office", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.office_blinds_user_switch" }, active: { entity: "switch.office_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.office_blinds_user_switch", duration: 3600 } }] } }, { entity: "sensor.office_pc_cpu_load", icon: "mdi:laptop", name: "PC", active: { state_not: ["unavailable", "unknown"] } }], image: "https://images.unsplash.com/photo-1606223226350-4cf4cd93a221?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature", precision: 1 }], max_entities: 2, image_position: "center 55%", image_on: { entity: "sensor.office_pc_cpu_load", state_not: ["unavailable", "unknown"] }, contextual: [{ entity: "sensor.office_pc_cpu_load", name: "PC", icon: "mdi:laptop", visible: { state_not: ["unavailable", "unknown"] }, active: { state_not: ["unavailable", "unknown"] } }], status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kitchen", icon: "mdi:silverware-fork-knife", entities: [{ entity: "binary_sensor.kitchen_lights_any_on", icon: "mdi:lightbulb-outline", active_color: "yellow", tap_action: { action: "menu", items: [{ icon: "mdi:power", active: { entity: "binary_sensor.kitchen_lights_off_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lights off" } }, { icon: "mdi:arrow-up-bold-circle", active: { entity: "binary_sensor.kitchen_lights_upper_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Upper light" } }, { icon: "mdi:arrow-down-bold-circle", active: { entity: "binary_sensor.kitchen_lights_lower_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "Lower light" } }, { icon: "mdi:lightbulb-group", active: { entity: "binary_sensor.kitchen_lights_all_on", state: "on" }, perform_action: "select.select_option", data: { entity_id: "select.kitchen_led_preset", option: "All lights" } }, { icon: "mdi:ceiling-light", name: "Bar", perform_action: "light.toggle", target: { entity_id: "light.kitchen_bar" }, active: { entity: "light.kitchen_bar", state: "on" } }] }, active: { or: [{ entity: "binary_sensor.kitchen_lights_any_on", state: "on" }, { entity: "light.kitchen_bar", state: "on" }] }, count: ["binary_sensor.kitchen_lights_any_on", "light.kitchen_bar"] }, { entity: "media_player.office", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1723470917889-31b8a36056f9?w=2400&q=82&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_4", precision: 1 }], view_layout: { span: 2 }, max_entities: 2, bar: "full", contextual: [{ entity: "media_player.office", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_position: "center 60%", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Kids' room", icon: "mdi:teddy-bear", entities: [{ entity: "input_boolean.kids_radio", icon: "mdi:weather-night", name: "bedtime", active_color: "blue", active: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] }, tap_action: { action: "menu", labels: !0, items: [{ icon: "mdi:music-note", name: "Stories", tap_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" }, active: { entity: "input_boolean.kids_radio", state: "on" } }, { icon: "mdi:projector", name: "Projector", tap_action: { action: "perform-action", perform_action: "input_boolean.toggle", target: { entity_id: "input_boolean.star_projector" } }, active: { entity: "input_boolean.star_projector", state: "on" } }, { icon: "mdi:power", name: "Both off", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "off" } }, visible: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } }, { icon: "mdi:weather-night", name: "Both on", tap_action: { action: "perform-action", perform_action: "script.kids_bedtime", data: { volba: "both" } }, visible: { not: { or: [{ entity: "input_boolean.kids_radio", state: "on" }, { entity: "input_boolean.star_projector", state: "on" }] } } }] }, hold_action: { action: "perform-action", perform_action: "script.kids_bedtime" } }, { entity: "cover.kids_room", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_kids_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_kids_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_kids_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_kids", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_kids", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.kids_blinds_user_switch" }, active: { entity: "switch.kids_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.kids_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1721395288477-b546804ce392?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_4", precision: 1, visible: { entity: "input_boolean.kids_radio", state_not: "on" } }], image_entities: ["input_boolean.star_projector", "input_boolean.kids_radio"], max_entities: 2, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bedroom", icon: "mdi:bed", entities: [{ entity: "media_player.bedroom_speaker", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music" }, { entity: "cover.balcony", icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" }, tap_action: { action: "menu", items: [{ icon: "mdi:numeric-1-box", perform_action: "script.tilt_blinds_bedroom_min" }, { icon: "mdi:numeric-2-box", perform_action: "script.tilt_blinds_bedroom_mid" }, { icon: "mdi:numeric-3-box", perform_action: "script.tilt_blinds_bedroom_max" }, { icon: "mdi:window-shutter-open", perform_action: "script.open_blinds_bedroom", active: { state: "open" } }, { icon: "mdi:window-shutter", perform_action: "script.close_blinds_bedroom", active: { state: "closed" } }, { icon: "mdi:timer-pause-outline", name: "Pause the automation for an hour", perform_action: "switch.toggle", target: { entity_id: "switch.bedroom_blinds_user_switch" }, active: { entity: "switch.bedroom_blinds_user_switch", state: "on" }, color: "orange", countdown: { entity: "switch.bedroom_blinds_user_switch", duration: 3600 } }] } }], image: "https://images.unsplash.com/photo-1766431066492-9bec8410a57b?w=1100&q=80&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_3", precision: 1 }], image_entities: ["media_player.bedroom_speaker"], max_entities: 2, image_position: "center 85%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Laundry", icon: "mdi:tshirt-crew-outline", entities: [{ entity: "switch.wall_switch_2", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "sensor.washer_job_state", icon: "mdi:washing-machine", active_color: "blue", tap_action: { action: "more-info" } }], image: "glass:demo/laundry.jpg", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.washer_remaining_time", visible: { entity: "sensor.washer_machine_state", state: "run", and: { entity: "sensor.washer_job_state", state_not: ["finish", "none", "unknown", "unavailable"] } } }], max_entities: 2, image_position: "center 74%", status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Bathroom", icon: "mdi:bathtub-outline", entities: [{ entity: "switch.switch_switch2", icon: "mdi:lightbulb-outline", active_color: "yellow", active: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, tap_action: { action: "perform-action", perform_action: "script.bathroom_lights_toggle" }, count: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"] }, { entity: "binary_sensor.motion_sensor", icon: "mdi:minus-circle", tap_action: { action: "none" }, active: { or: [{ state: "on" }, { entity: "media_player.bathroom", state: "playing" }] } }, { entity: "media_player.bathroom", icon: "mdi:speaker", active_states: ["playing"], tap_action: { action: "toggle" }, name: "music", active: { state: "playing" } }], image: "https://images.unsplash.com/photo-1688786219616-598ed96aa19d?w=1100&q=80&auto=format&fit=crop", layout: "image-full", show_name: !0, info: [], max_entities: 2, image_position: "center 100%", contextual: [{ entity: "media_player.bathroom", name: "music", visible: { state: "playing" }, active: { state: "playing" }, icon: "mdi:music-note", artwork: !1 }], image_on: { or: [{ entity: "switch.switch", state: "on" }, { entity: "switch.switch_switch1", state: "on" }, { entity: "switch.switch_switch2", state: "on" }] }, status_below: !0, bar: "full", buttons: "top-center" }, { type: "custom:glass-room-card", name: "Hallway", icon: "mdi:coat-rack", entities: [{ entity: "light.hallway", icon: "mdi:lightbulb-outline" }], image: "https://images.unsplash.com/photo-1689263132088-c9d2233ca5b1?fm=jpg&q=70&w=900&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.room_temperature_2", precision: 1 }], max_entities: 2, bar: "full", status_below: !0, buttons: "top-center" }, { type: "custom:glass-room-card", name: "Toilet", icon: "mdi:toilet", entities: [{ entity: "switch.wall_switch", icon: "mdi:lightbulb-outline", active_color: "yellow" }, { entity: "binary_sensor.toilet_occupied", icon: "mdi:minus-circle", tap_action: { action: "none" }, name: "occupied" }], image: "https://images.unsplash.com/photo-1737233536991-8ee3f92b7781?w=900&q=75&auto=format&fit=crop", layout: "image-full", image_color: "active", show_name: !0, info: [{ entity: "sensor.radiator_current_temperature_2", precision: 1 }], max_entities: 2, bar: "full", image_position: "35% 80%", status_below: !0, buttons: "top-center" }] }, { type: "custom:glass-divider", name: "Running now", line: !1 }, { type: "custom:glass-now", lights: [{ name: "Living room", entities: ["light.living_room"], icon: "mdi:sofa" }, { name: "Kitchen", entities: ["light.wled_segment_1", "light.wled_segment_2", "light.kitchen_bar"], icon: "mdi:silverware-fork-knife" }, { name: "Laundry", entities: ["switch.wall_switch_2"], icon: "mdi:tshirt-crew-outline" }, { name: "Bathroom", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], icon: "mdi:bathtub-outline" }, { name: "Hallway", entities: ["light.hallway"], icon: "mdi:coat-rack" }, { name: "Toilet", entities: ["switch.wall_switch"], icon: "mdi:toilet" }], items: [{ entity: "media_player.apple_tv_4k", name: "TV", room: "Living room", icon: "mdi:television" }, { entity: "media_player.playstation_5", name: "PS5", room: "Living room", icon: "mdi:sony-playstation", active: { state_not: ["off", "standby", "unavailable", "unknown"] } }, { entity: "sensor.office_pc_cpu_load", name: "PC", room: "Office", icon: "mdi:laptop", detail: "sensor.office_pc_cpu_load" }, { entity: "media_player.office", name: "Music", room: "Kitchen", icon: "mdi:music-note" }, { entity: "media_player.bedroom_speaker", name: "Music", room: "Bedroom", icon: "mdi:music-note" }, { entity: "media_player.bathroom", name: "Music", room: "Bathroom", icon: "mdi:music-note" }, { entity: "input_boolean.kids_radio", name: "Stories", room: "Kids' room", icon: "mdi:music-note", off_action: { action: "perform-action", perform_action: "script.kids_radio_button_toggle" } }, { entity: "input_boolean.star_projector", name: "Projector", room: "Kids' room", icon: "mdi:projector" }, { type: "washer", entity: "sensor.washer_job_state", name: "Washing machine", room: "Laundry" }, { type: "mower", entity: "lawn_mower.mower", name: "Mower", progress: "sensor.mower_progress", time_left: "sensor.mower_time_left", area: "sensor.mower_work_area" }, { type: "vacuum", entity: "vacuum.vacuum", name: "Vacuuming", room: "device_tracker.vacuum", progress: "sensor.vacuum_mission_progress" }, { type: "vacuum", entity: "vacuum.mop", name: "Mopping", icon: "mdi:robot-mop", room: "device_tracker.mop", progress: "sensor.mop_mission_progress" }] }, { type: "custom:glass-divider", name: "Soon", line: !1 }, { type: "custom:glass-calendar", calendar_view: { days_off: ["calendar.holidays"] }, days: 14, max_events: 2, calendars: [{ entity: "calendar.family", color: "blue" }, { entity: "calendar.utilities", color: "orange" }], hide_empty: !0 }], overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, scroll: !0, fade: !0 }] } }, liquid: { rim_width: 1.25 }, appearance: "sun", time_tint: !1, overlay_source: { dashboard: "glass-demo-popups", view: "tablet", nav: !1 }, styles: { room_button_size: "46px", corner_shape: "round", liquid_squircle: 0, radius: "32px", room_strip_radius: "999px", liquid_edge_intensity: 0.09, liquid_edge_distance: 0.08, liquid_specular: 0.55, liquid_rim_light: 0.6, liquid_tint: 0.2 }, wallpaper: "glass:hills-day", look: "apple-home", overlay: [{ type: "custom:glass-alarm-ring" }, { type: "custom:glass-dock", items: [{ icon: "mdi:lightbulb-group", link: "#lights" }, { icon: "mdi:blinds-horizontal", link: "#blinds" }, { icon: "mdi:weather-partly-cloudy", link: "#weather" }, { icon: "mdi:music-note", link: "#media" }, { icon: "mdi:solar-power-variant", link: "#energy" }, { icon: "mdi:radiator", link: "#heating" }, { icon: "mdi:cctv", link: "#security" }, { icon: "mdi:broom", link: "#cleaning" }, { icon: "mdi:dots-horizontal-circle-outline", link: "#more" }], indicator: "dot", bare: !0, fade: !0 }], preset: "sidebar", dark: { wallpaper: "glass:hills-night-blue-soft" }, demo: !0 }] }] }, hc = { title: "Glass demo – pop-ups", views: [{ title: "Tablet", path: "tablet", type: "sections", max_columns: 4, sections: [{ type: "grid", cards: [{ type: "custom:glass-popup", hash: "#heating", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:radiator", name: "Room heating", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Room heating", icon: "mdi:radiator" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 26, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-heat-pump", view_layout: { shrink: 0 }, entities: { climate: "climate.heat_pump_heating", water_heater: "water_heater.heat_pump_domestic_hot_water", compressor: "binary_sensor.heat_pump_compressor", pump: "binary_sensor.heat_pump_circulation_pump", frost: "binary_sensor.heat_pump_frost_protection", phase: "sensor.heat_pump_compressor_phase", outside: "sensor.heat_pump_outside_temperature", supply: "sensor.heat_pump_secondary_circuit_supply_temperature", return: "sensor.heat_pump_return_temperature", dhw: "sensor.hot_water_temperature", dhw_mode: "select.heat_pump_dhw_operating_mode", curve_shift: "number.heat_pump_heating_curve_shift", curve_slope: "number.heat_pump_heating_curve_slope", compressor_starts: "sensor.heat_pump_compressor_starts", compressor_hours: "sensor.heat_pump_compressor_hours", rod_starts: "sensor.heat_pump_heating_rod_starts", rod_hours: "sensor.heat_pump_heating_rod_hours", pressure: "sensor.heat_pump_supply_pressure", flow: "sensor.heat_pump_volumetric_flow", dhw_active: "sensor.water_heating_on", rod: "binary_sensor.heat_pump_heating_rod" }, show_dhw_setpoint: !1 }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_supply_temperature", name: "Heating water", icon: "mdi:radiator", hours: 12, graph_entities: ["sensor.heating_on"], active: { entity: "sensor.heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }, { type: "custom:glass-thermostat", entity: "sensor.current_water_temperature", name: "Water temperature", icon: "mdi:water-boiler", hours: 12, graph_entities: ["sensor.water_temperature"], active: { entity: "sensor.water_heating_on", state: "on" }, view_layout: { grow: 1, basis: "80px" }, smoothing: 4, active_color: "orange", inline_value: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, rows: 3, gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-thermostat", entity: "climate.radiator_6", temperature_entity: "sensor.room_temperature_4", name: "Living room", icon: "mdi:sofa", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_5", temperature_entity: "sensor.room_temperature_4", name: "Kitchen", icon: "mdi:silverware-fork-knife", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator", temperature_entity: "sensor.room_temperature", name: "Office", icon: "mdi:chair-rolling", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_7", temperature_entity: "sensor.room_temperature_3", name: "Bedroom", icon: "mdi:bed-queen", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_4", name: "Kids' room", icon: "mdi:teddy-bear", hours: 24, temperature_entity: "sensor.radiator_current_temperature_4" }, { type: "custom:glass-thermostat", entity: "climate.radiator_3", temperature_entity: "sensor.room_temperature_2", name: "Hallway", icon: "mdi:hanger", hours: 24 }, { type: "custom:glass-thermostat", entity: "climate.radiator_2", name: "Toilet", icon: "mdi:toilet", hours: 24, temperature_entity: "sensor.radiator_current_temperature_2" }, { type: "custom:glass-thermostat", entity: "sensor.heat_pump_outside_temperature", name: "Outside", icon: "mdi:bench-back", hours: 48, view_layout: { span: 2 }, min_max: 24 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#lights", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:lightbulb-group", name: "Lights", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Lights", icon: "mdi:lightbulb-group", buttons: [{ name: "All on", icon: "mdi:lightbulb-group", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_on", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }, { name: "All off", icon: "mdi:lightbulb-group-off", tap_action: { action: "perform-action", perform_action: "homeassistant.turn_off", target: { entity_id: ["light.living_room", "light.kitchen", "light.kitchen_led", "light.hallway", "switch.wall_switch", "switch.wall_switch_2", "switch.switch", "switch.switch_switch1", "switch.switch_switch2", "light.hub_light"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, justify: "space-between", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 1, items: [{ entity: "automation.living_room_lights_by_daylight", icon: "mdi:brightness-auto", name: "Living room by daylight", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.living_room_lights_by_daylight", "automation.living_room_ligts_luminance_day_on_bright", "automation.living_room_ligts_luminance_dusk_on", "automation.living_room_ligts_luminance_day_off", "automation.living_room_ligts_luminance_night_nightlight", "automation.living_room_ligts_luminance_night_off", "automation.living_room_lights_off_by_sensor"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.living_room_circadian", icon: "mdi:sun-clock-outline", name: "Living room – circadian", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.netflix_playing_living_room", icon: "mdi:television-play", name: "Living room during TV", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.turn_wled_kitchen_presence_on", icon: "mdi:account-arrow-right", name: "Counter by presence", text: "Off", tap_action: { action: "perform-action", perform_action: "automation.toggle", target: { entity_id: ["automation.turn_wled_kitchen_presence_on", "automation.turn_wled_kitchen_presence_off"] } }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_kitchen_wled_water_temperature", icon: "mdi:water-thermometer-outline", name: "Counter – water temperature", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.hallway_night_light", icon: "mdi:weather-night", name: "Hallway – night light", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.toilet_light_by_motion", icon: "mdi:motion-sensor", name: "Toilet by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.lights_bathroom", icon: "mdi:motion-sensor", name: "Bathroom by motion", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.kids_star_projector", icon: "mdi:clock-star-four-points-outline", name: "Projector on a timer", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }, { entity: "automation.garden_lights_at_the_entrance", icon: "mdi:walk", name: "Garden by the entrance", text: "Off", tap_action: { action: "toggle" }, rules: [{ state: "on", text: "On", icon_color: "orange" }] }], view_layout: { grow: 1 }, gap: 6, styles: { pill_height: "44px" }, detail: "last_triggered" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, view_layout: { shrink: 0, height: "auto" }, cards: [{ type: "custom:glass-light", name: "Living room", lights: [{ entity: "light.living_room", name: "Sofa", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.living_room_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.living_room_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.living_room_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.living_room_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.living_room_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }] }, { type: "custom:glass-light", name: "Kitchen", lights: [{ entity: "light.kitchen", name: "Bar", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.kitchen_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.kitchen_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.kitchen_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.kitchen_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.kitchen_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.kitchen_led", name: "Counter LED", presets: "select.kitchen_led_preset", preset_options: [{ option: "Upper light", name: "Upper", icon: "mdi:light-flood-up" }, { option: "Lower light", name: "Lower", icon: "mdi:light-flood-down" }, { option: "All lights", name: "All", icon: "mdi:led-strip-variant" }] }] }, { type: "custom:glass-light", name: "Hallway", lights: [{ entity: "light.hallway", name: "Ceiling", levels: [25, 50, 75, 100], scenes: [{ entity: "scene.hallway_relax", name: "Relax", image: "glass:demo/scene-relax.png" }, { entity: "scene.hallway_concentrate", name: "Focus", image: "glass:demo/scene-concentrate.png" }, { entity: "scene.hallway_read", name: "Read", image: "glass:demo/scene-read.png" }, { entity: "scene.hallway_nightlight", name: "Night", image: "glass:demo/scene-night.png" }, { entity: "scene.hallway_natural_light", name: "Natural", image: "glass:demo/scene-natural.png" }] }, { entity: "light.hub_light", name: "Hub", icon: "mdi:lightbulb-night-outline" }] }, { type: "custom:glass-light", name: "Kids' room", lights: [{ entity: "input_boolean.star_projector", name: "Star projector", icon: "mdi:star-shooting-outline" }] }, { type: "custom:glass-light", name: "Bathroom", lights: [{ entity: "switch.switch", entities: ["switch.switch", "switch.switch_switch1", "switch.switch_switch2"], name: "Lights", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Toilet", lights: [{ entity: "switch.wall_switch", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Laundry", lights: [{ entity: "switch.wall_switch_2", name: "Ceiling", icon: "mdi:ceiling-light" }] }, { type: "custom:glass-light", name: "Garden", lights: [{ entity: "light.garden_front", name: "Path lights" }] }], equal_rows: !1, masonry: !0 }], justify: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#blinds", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1120px", auto_close: 60, scrim: "none", icon: "mdi:blinds-horizontal", name: "Blinds", cards: [{ type: "custom:glass-popup-header", name: "Blinds", icon: "mdi:blinds-horizontal", buttons: [{ name: "All up", icon: "mdi:arrow-collapse-up", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.open_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }, { name: "All down", icon: "mdi:arrow-collapse-down", confirm: !0, tap_action: { action: "perform-action", perform_action: "cover.close_cover", target: { entity_id: ["cover.office", "cover.kids_room", "cover.balcony"] } } }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 10, padding: 16, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-automation", entity: "automation.blinds_auto", title: "Blinds automation", pause_for: "input_select.blinds_auto_pause", resume_at: "input_datetime.blinds_auto_resume", pause_until: "input_datetime.blinds_auto_until" }, { type: "custom:glass-sun-shading", sun: "sun.sun", light: "sensor.sun_sensor_luminance", shading: "sensor.blinds_shading_level", target_tilt: "sensor.blinds_target_tilt", horizon: 4, azimuth_from: 195, azimuth_to: 305, azimuth_high_from: 215, azimuth_high_to: 305, azimuth_high_above: 20 }, { type: "custom:glass-value-grid", title: "Slat tilt", columns: [{ name: "Strong sun", icon: "mdi:white-balance-sunny", months_from: "input_number.blinds_summer_from", months_to: "input_number.blinds_summer_to" }, { name: "Weak sun", icon: "mdi:weather-sunny-off" }], rows: [{ name: "Min", entities: ["input_number.blinds_summer_min", "input_number.blinds_winter_min"] }, { name: "Mid", entities: ["input_number.blinds_summer_medium", "input_number.blinds_winter_medium"] }, { name: "Max", entities: ["input_number.blinds_summer_max", "input_number.blinds_winter_max"] }] }] }, { type: "custom:glass-panel", glass: "none", layout: "grid", columns: 3, gap: 16, padding: 0, equal_rows: !1, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-blind", entity: "cover.office", name: "Office", icon: "mdi:desk", pause: "switch.office_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_office" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_office" }], tilts: [{ name: "Min", script: "script.tilt_blinds_office_min" }, { name: "Mid", script: "script.tilt_blinds_office_mid" }, { name: "Max", script: "script.tilt_blinds_office_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.kids_room", name: "Kids' room", icon: "mdi:teddy-bear", pause: "switch.kids_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_kids" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_kids" }], tilts: [{ name: "Min", script: "script.tilt_blinds_kids_min" }, { name: "Mid", script: "script.tilt_blinds_kids_mid" }, { name: "Max", script: "script.tilt_blinds_kids_max" }], view_layout: { align: "start" } }, { type: "custom:glass-blind", entity: "cover.balcony", name: "Bedroom", icon: "mdi:bed", pause: "switch.bedroom_blinds_user_switch", pause_duration: 3600, positions: [{ name: "Up", icon: "mdi:chevron-up", script: "script.open_blinds_bedroom" }, { name: "Down", icon: "mdi:chevron-down", script: "script.close_blinds_bedroom" }], tilts: [{ name: "Min", script: "script.tilt_blinds_bedroom_min" }, { name: "Mid", script: "script.tilt_blinds_bedroom_mid" }, { name: "Max", script: "script.tilt_blinds_bedroom_max" }], view_layout: { align: "start" } }], align: "start" }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#cleaning", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 60, icon: "mdi:broom", name: "Cleaning", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Cleaning", icon: "mdi:broom", buttons: [{ name: "Vacuum everywhere", icon: "mdi:robot-vacuum-variant", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.vacuum" } }, confirm: !0 }, { name: "Mop everywhere", icon: "mdi:water-outline", tap_action: { action: "perform-action", perform_action: "vacuum.start", target: { entity_id: "vacuum.mop" } }, confirm: !0 }, { name: "Vacuum and mop", icon: "mdi:broom", tap_action: { action: "perform-action", perform_action: "script.turn_on", target: { entity_id: "script.vacuum_and_mop" } }, confirm: !0 }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: "0 6px", align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", layout: "column", gap: 18, padding: 22, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, cards: [{ type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.vacuum", name: "Vacuum", icon: "mdi:robot-vacuum-variant", battery: "sensor.vacuum_battery", select: "roomba", progress: "sensor.vacuum_mission_progress", charging: "sensor.vacuum_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "vacuum.mop", name: "Mop", icon: "mdi:robot-vacuum", battery: "sensor.mop_battery", select: "braava", progress: "sensor.mop_mission_progress", charging: "sensor.mop_phase", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" } }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "lawn_mower.mower", name: "Mower", icon: "mdi:robot-mower", progress: "sensor.mower_progress", battery: "sensor.mower_battery", charging: "binary_sensor.mower_charging", pause: { action: "perform-action", perform_action: "script.mower_pause" }, resume: { action: "perform-action", perform_action: "script.mower_unpause" }, nudge: { up: "button.mower_emergency_nudge_forward", left: "button.mower_emergency_nudge_left", right: "button.mower_emergency_nudge_right", down: "button.mower_emergency_nudge_back" }, select: "mower", picked_first: !0 }, { type: "custom:glass-appliance", select_group: "cleaning", entity: "sensor.washer_job_state", name: "Washing machine", icon: "mdi:washing-machine", machine: "sensor.washer_machine_state", remaining: "sensor.washer_remaining_time", kind: "washer" }] }, { type: "custom:glass-panel", bar: !0, layout: "column", gap: 12, padding: 14, view_layout: { grow: 1, basis: "0px" }, cards: [{ type: "custom:glass-room-map", entity: "vacuum.vacuum", map: "image.vacuum_rooms_map", room_names: { Hallway: "Hallway", "Living Room": "Living room", Kitchen: "Kitchen" }, options: [{ entity: "select.vacuum_carpet_boost_select", name: "Suction", icon: "mdi:fan", option_names: { automatic: "Automatic", eco: "Eco", performance: "Strong" } }, { entity: "select.vacuum_cleaning_passes", name: "Passes", icon: "mdi:repeat", option_names: { Auto: "Automatic", "One pass": "Once", "Two passes": "Twice" } }], visibility: [{ condition: "select", group: "cleaning", id: "roomba" }], view_layout: { grow: 1 } }, { type: "custom:glass-room-map", entity: "vacuum.mop", map: "image.mop_rooms_map", room_names: { "Living room": "Living room", Hallway: "Hallway" }, options: [{ entity: "select.mop_reusable_pad_wetness", name: "Water", icon: "mdi:water-outline", option_names: { 1: "A little", 2: "Medium", 3: "A lot" } }], visibility: [{ condition: "select", group: "cleaning", id: "braava" }], view_layout: { grow: 1 } }, { type: "custom:glass-tabs", group: "cleaning_mower", default: "front", tabs: [{ id: "front", name: "Camera", icon: "mdi:cctv" }, { id: "zones", name: "Zones", icon: "mdi:map-marker-radius-outline" }], visibility: [{ condition: "select", group: "cleaning", id: "mower" }] }, { type: "picture", image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1100&q=80&auto=format&fit=crop&h=619", view_layout: { grow: 1 }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "front" }] }, { type: "custom:glass-room-map", entity: "lawn_mower.mower", tracker: "device_tracker.mower", room_names: { "Area 3": "Zone 3", "Area 5": "Zone 5" }, settings: { angle: "number.mower_cutting_path_angle", height: "number.mower_blade_height", speed: "number.mower_working_speed", spacing: "number.mower_path_spacing" }, visibility: [{ condition: "select", group: "cleaning", id: "mower" }, { condition: "select", group: "cleaning_mower", id: "zones" }], view_layout: { grow: 1 }, satellite: !1 }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#weather", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1080px", auto_close: 60, icon: "mdi:weather-partly-cloudy", name: "Weather", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Weather", icon: "mdi:weather-partly-cloudy" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-clock-weather", weather: "weather.home", show_clock: !1, show_date: !1, show_condition: !0, daily_forecast: 4, hourly_forecast: 4, details: ["humidity", "pressure", "wind", "apparent_temperature", "cloud_coverage", "precipitation", "sunrise", "sunset"], details_columns: 2, tap_action: { action: "none" }, dividers: !0, temperature_entity: "sensor.heat_pump_outside_temperature" }] }, { type: "custom:glass-panel", glass: "none", layout: "column", gap: 16, padding: 0, view_layout: { grow: 1 }, cards: [{ type: "custom:glass-radar", controls_glass: "liquid-gl", zoom: 7, frames: 7, height: "fill", style: "rain", styles: ["rain", "clouds"], view_layout: { grow: 1, basis: "0px" }, forecast: 3 }, { type: "custom:glass-air-quality", entity: "sensor.air_quality_index_air_quality_index", view_layout: { shrink: 0 }, pollutants: ["sensor.air_quality_index_nitrogen_dioxide", "sensor.air_quality_index_ozone", "sensor.air_quality_index_pm10", "sensor.air_quality_index_pm2_5", "sensor.air_quality_index_sulphur_dioxide"] }] }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#media", fit: "dashboard", background_opacity: 0, background_blur: 90, width: "1280px", auto_close: 120, icon: "mdi:music-note", name: "Music", scrim: "none", cards: [{ type: "custom:glass-popup-header", name: "Music", icon: "mdi:music-note", search: !0, search_placeholder: "Search music", title_width: "calc(max(340px, calc((100cqw - 22px) * 0.36 / 1.36)) - 20px)" }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 16, padding: 0, align: "stretch", height: "100%", cards: [{ type: "custom:glass-panel", role: "sidebar", view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, padding: 22, cards: [{ type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "player" }] }, { type: "custom:glass-media", entity: "media_player.kitchen_speaker", entities: ["media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker"], library_from: "media_player.youtube_music", music_assistant_url: "http://music-assistant.demo.invalid:8095", music_assistant_token: "demo", tv_sources: [{ speaker: "media_player.living_room_speaker", tv: "media_player.living_room_tv", sources: [{ entity: "media_player.living_room_youtube", input: "Apple TV" }, { entity: "media_player.living_room_apple_tv", input: "Apple TV" }] }], show: "library", view_layout: { grow: 1, basis: "0px" } }] }], header: !1 }] }, { type: "grid", cards: [{ type: "custom:glass-popup", hash: "#energy", fit: "dashboard", background_opacity: 0, background_blur: 50, width: "1280px", auto_close: 60, icon: "mdi:solar-power-variant", name: "Energy", scrim: "none", cards: [{ type: "custom:glass-panel", glass: "none", layout: "column", gap: 10, padding: "0 6px", height: "100%", cards: [{ type: "custom:glass-popup-header", name: "Energy", icon: "mdi:solar-power-variant", view_layout: { height: "auto" }, cards: [{ type: "custom:glass-period-bar", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", current_entity: "input_boolean.switch_current", now_label: "Now" }] }, { type: "custom:glass-panel", glass: "none", layout: "row", gap: 22, padding: 0, align: "stretch", cards: [{ type: "custom:glass-panel", role: "sidebar", gap: 20, padding: 18, view_layout: { grow: 0, shrink: 0, basis: "max(340px, calc((100% - 22px) * 0.36 / 1.36))" }, styles: { "--mod-card-background": "transparent", "--mod-card-border": "transparent", "--mod-card-shadow": "transparent", "--mod-card-inset-shadow": "transparent", "--mod-card-gradient-start": "transparent", "--mod-card-gradient-mid": "transparent", "--mod-card-gradient-end": "transparent", "--text-color": "var(--glass-text, #fff)" }, cards: [{ type: "custom:solar-arc-card", arc: { solar_production: "sensor.pv_power", house_consumption: "sensor.house_consumption", grid_power: "sensor.active_power", arc_title_show: !1, flow_style: "laser", flow_count_slow: 4, flow_count_fast: 2, style: { arc_pill_bg_color: "var(--glass-energy-pill, rgba(255,255,255,0.14))", arc_pill_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_text_color: "var(--glass-energy-text, var(--glass-text, #fff))", arc_home_color: "#ff9f0a", arc_sun_flow_color: "#febc2e", arc_flow_line_color: "color-mix(in srgb, var(--glass-energy-text, var(--glass-text, #fff)) 12%, transparent)" } }, sankey: { sankey_show: !0, sankey_title_show: !1, layout: "horizontal", sections: [{ entities: [{ entity_id: "sensor.grid_consumption", name: "Grid", color: "#0084FF", children: ["sensor.house_consumption"] }, { entity_id: "sensor.pv_power", name: "Sun", color: "#febc2e", children: ["sensor.house_consumption", "sensor.power_sell"] }] }, { entities: [{ entity_id: "sensor.house_consumption", name: "House", color: "#ff9f0a", children: ["sensor.house_consumption_1floor", "sensor.house_consumption_0floor", "sensor.house_consumption_rest", "sensor.consumption_inverter"] }, { entity_id: "sensor.power_sell", type: "remaining_parent_state", name: "Export", color: "#32D74B" }] }, { entities: [{ entity_id: "sensor.house_consumption_1floor", name: "Phase 1", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_0floor", name: "Phase 2", color: "#5AC8FA" }, { entity_id: "sensor.house_consumption_rest", name: "Phase 3", color: "#5AC8FA" }, { entity_id: "sensor.consumption_inverter", name: "Inverter", color: "#5AC8FA" }] }], style: { sankey_text_color_primary: "var(--glass-energy-text, var(--glass-text, #fff))", sankey_text_color_secondary: "var(--glass-energy-text-2, var(--glass-text-secondary, rgba(235,235,245,0.85)))" }, sankey_title_icon_show: !1 }, view_layout: { shadow_css: ".card { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; } .card::before, .card::after { display: none !important; } #sun-pill foreignObject { transform-box: fill-box; transform-origin: center; transform: scale(1.18); }" } }, { type: "custom:glass-status-bar", layout: "figures", columns: 3, items: [{ name: "Total", entity: "sensor.virtual_battery_contract", unit: "kWh", secondary: { entity: "sensor.electricity_cost_year", unit: "USD" }, tap_action: { action: "none" } }, { name: "Month", entity: "sensor.virtual_battery_month", unit: "kWh", secondary: { entity: "sensor.electricity_cost_month", unit: "USD" }, tap_action: { action: "none" } }, { name: "Today", entity: "sensor.energy_virtual_batery_day", unit: "kWh", secondary: { entity: "sensor.electricity_cost_day", unit: "USD" }, tap_action: { action: "none" } }], graph: { entity: "sensor.energy_virtual_batery_day", hours: 24 }, styles: { "--glass-graph-height": "36px" } }], justify: "start" }, { type: "custom:glass-panel", layout: "column", gap: 10, padding: 16, cards: [{ type: "custom:glass-status-bar", layout: "pills", columns: 4, items: [{ name: "Export", icon: "mdi:transmission-tower-import", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Production", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_buy_daily", attribute: null }] }, { name: "Use", icon: "mdi:home-import-outline", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.Consumption", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_consumption_daily", attribute: null }] }, { name: "Bought", icon: "mdi:transmission-tower-export", icon_color: "orange", entity: "sensor.electricity_statistics", attribute: "data.GridBuy", unit: "kWh", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: [{ entity: "input_select.graph_day_month_year", state: "Day" }, { entity: "input_number.counter_graph", above: -1 }], entity: "sensor.energy_sell_daily", attribute: null }] }, { name: "Solar", icon: "mdi:solar-power-variant-outline", icon_color: "orange", entity: "sensor.energy_generation_daily", tap_action: { action: "none" }, hold_action: { action: "none" }, rules: [{ when: { entity: "input_select.graph_day_month_year", state: "Month" }, entity: "sensor.energy_generation_monthly" }, { when: { entity: "input_select.graph_day_month_year", state: "Year" }, entity: "sensor.energy_generation_yearly" }] }] }, { type: "custom:glass-divider", name: "Solar and use", icon: "mdi:home-lightning-bolt-outline", margin: 0, line: !1 }, { type: "custom:glass-chart", offset_entity: "input_number.counter_graph", select_entity: "input_select.graph_day_month_year", card: { type: "custom:apexcharts-card", stacked: !0, apex_config: { chart: { type: "area" } } }, day: { update_interval: "15m", series: [{ entity: "sensor.total_load", name: "Use", unit: "kW", transform: "return -x", type: "column", group_by: { func: "diff", start_with_last: !0 }, opacity: 0.5 }, { entity: "sensor.today_s_pv_generation", name: "Solar", unit: "kW", type: "column", group_by: { func: "diff", start_with_last: !0 } }] }, month: { update_interval: "1h", series: [{ entity: "sensor.pnd_data", name: "Use", unit: "kW", type: "column", attribute: "consumption", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
   return [new Date(pnd).getTime(), Number(entity.attributes.consumption[index])];
 });
 `, invert: !0, group_by: { func: "sum" }, opacity: 0.5 }, { entity: "sensor.pnd_data", name: "Export", unit: "kW", type: "column", attribute: "production", data_generator: `return entity.attributes.pnddate.map((pnd, index) => {
@@ -10730,209 +10768,209 @@ const mc = { title: "Glass demo", views: [{ title: "Home", path: "home", type: "
   "Rooms on a phone – the rooms demo laid out for a phone: the rooms at the top, the pop-ups at the bottom, sidebars over the whole screen",
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too"
 ];
-async function re(a) {
+async function re(i) {
   const [e, t] = await Promise.all([
-    a.callWS({ type: "lovelace/dashboards/list" }).catch(() => []),
-    a.callWS({ type: "lovelace/info" }).catch(() => ({ mode: "storage" }))
+    i.callWS({ type: "lovelace/dashboards/list" }).catch(() => []),
+    i.callWS({ type: "lovelace/info" }).catch(() => ({ mode: "storage" }))
   ]);
   return [
     { url: null, title: "Overview", mode: t?.mode === "yaml" ? "yaml" : "storage" },
     ...e.map((o) => ({ url: String(o.url_path), title: String(o.title ?? o.url_path), mode: o.mode === "yaml" ? "yaml" : "storage", hidden: o.show_in_sidebar === !1 }))
   ];
 }
-async function Pe(a, e) {
+async function Pe(i, e) {
   try {
-    return await a.callWS({ type: "lovelace/config", url_path: e, force: !0 });
+    return await i.callWS({ type: "lovelace/config", url_path: e, force: !0 });
   } catch (t) {
     if (t?.code === "config_not_found") return { views: [] };
     throw t;
   }
 }
-function Ke(a, e, t) {
-  return a.callWS({ type: "lovelace/config/save", url_path: e, config: t });
+function Ke(i, e, t) {
+  return i.callWS({ type: "lovelace/config/save", url_path: e, config: t });
 }
-const Vc = (a) => Object.values(J).find((e) => $e(e.url) === a)?.popups, J = {
+const Vc = (i) => Object.values(J).find((e) => $e(e.url) === i)?.popups, J = {
   rooms: { kind: "rooms", ...So.rooms, title: "Glass demo – rooms", icon: "mdi:view-dashboard-variant-outline", name: "By room", text: "One room at a time, its devices in pictures. Pop-ups open from the side, rooms are picked at the bottom.", dash: uc, popups: Cs, version: $o.rooms },
   house: { kind: "house", ...So.house, title: "Glass demo – house", icon: "mdi:home-outline", name: "House", text: "A photo of your house by day and at night, the home's most used cards beside it. On a phone the photo is at the top.", dash: _c, popups: gc, version: $o.house },
-  classic: { kind: "classic", ...So.classic, title: "Glass demo", icon: "mdi:creation-outline", name: "Classic", text: "The whole home on one page: a photo of every room, the time and weather beside them, pop-ups at the bottom.", dash: mc, popups: hc, version: $o.classic }
+  classic: { kind: "classic", ...So.classic, title: "Glass demo", icon: "mdi:creation-outline", name: "Classic", text: "The whole home on one page: a photo of every room, the time and weather beside them, pop-ups at the bottom.", dash: pc, popups: hc, version: $o.classic }
 }, bc = J.classic.url;
 J.classic.latest;
 J.classic.version;
-function Ae(a) {
-  return Object.values(J).find((e) => e.url === a || e.latest === a);
+function Ae(i) {
+  return Object.values(J).find((e) => e.url === i || e.latest === i);
 }
-const He = (a) => {
-  const e = Ae(a);
-  return e ? a === e.latest ? `${e.title} – newest` : e.title : a;
+const He = (i) => {
+  const e = Ae(i);
+  return e ? i === e.latest ? `${e.title} – newest` : e.title : i;
 };
-function _o(a, e, t) {
-  return a === e ? t : Array.isArray(a) ? a.map((o) => _o(o, e, t)) : a && typeof a == "object" ? Object.fromEntries(Object.entries(a).map(([o, i]) => [o, _o(i, e, t)])) : a;
+function _o(i, e, t) {
+  return i === e ? t : Array.isArray(i) ? i.map((o) => _o(o, e, t)) : i && typeof i == "object" ? Object.fromEntries(Object.entries(i).map(([o, a]) => [o, _o(a, e, t)])) : i;
 }
-const Ts = (a, e) => ({ ...a, glass_demo: { v: e.version, k: e.kind, sum: bi(a), news: Os.length } });
-async function ze(a) {
-  return a.callWS({ type: "lovelace/dashboards/list" });
+const Ts = (i, e) => ({ ...i, glass_demo: { v: e.version, k: e.kind, sum: bi(i), news: Os.length } });
+async function ze(i) {
+  return i.callWS({ type: "lovelace/dashboards/list" });
 }
-async function zt(a, e, t, o = He(t), i = !0) {
-  const s = await ze(a), n = $e(t), r = { ..._o(structuredClone(e.dash), $e(e.url), n), title: o }, l = { ...structuredClone(e.popups), title: `${o} – pop-ups` };
-  for (const [d, m, p] of [
+async function zt(i, e, t, o = He(t), a = !0) {
+  const s = await ze(i), n = $e(t), r = { ..._o(structuredClone(e.dash), $e(e.url), n), title: o }, l = { ...structuredClone(e.popups), title: `${o} – pop-ups` };
+  for (const [d, p, m] of [
     [n, l, !1],
     [t, r, !0]
   ]) {
     if (s.some((h) => h.url_path === d)) {
-      const h = await Pe(a, d).catch(() => {
+      const h = await Pe(i, d).catch(() => {
       });
       h?.views?.length && await Xt(d, h);
     } else
-      await a.callWS({ type: "lovelace/dashboards/create", url_path: d, title: p ? o : `${o} – pop-ups`, icon: p ? e.icon : "mdi:window-restore", show_in_sidebar: p && i, require_admin: !1, mode: "storage" });
-    await Ke(a, d, Ts(m, e));
+      await i.callWS({ type: "lovelace/dashboards/create", url_path: d, title: m ? o : `${o} – pop-ups`, icon: m ? e.icon : "mdi:window-restore", show_in_sidebar: m && a, require_admin: !1, mode: "storage" });
+    await Ke(i, d, Ts(p, e));
   }
 }
-async function go(a, e = "classic", t = !0) {
-  const o = J[e], i = await ze(a);
-  if (i.some((s) => s.url_path === o.url)) {
+async function go(i, e = "classic", t = !0) {
+  const o = J[e], a = await ze(i);
+  if (a.some((s) => s.url_path === o.url)) {
     const s = $e(o.url);
-    return i.some((n) => n.url_path === s) || (await a.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ke(a, s, Ts({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
+    return a.some((n) => n.url_path === s) || (await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: `${o.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ke(i, s, Ts({ ...structuredClone(o.popups), title: `${o.title} – pop-ups` }, o))), o.url;
   }
-  return await zt(a, o, o.url, o.title, t), o.url;
+  return await zt(i, o, o.url, o.title, t), o.url;
 }
 const Ps = "glass-rooms-demo";
-async function Oi(a) {
-  return (await a.callWS({ type: "frontend/get_user_data", key: Ps }).catch(() => {
+async function Oi(i) {
+  return (await i.callWS({ type: "frontend/get_user_data", key: Ps }).catch(() => {
   }))?.value ?? {};
 }
-async function Ti(a, e) {
-  await a.callWS({ type: "frontend/set_user_data", key: Ps, value: { ...await Oi(a), ...e } }).catch(() => {
+async function Ti(i, e) {
+  await i.callWS({ type: "frontend/set_user_data", key: Ps, value: { ...await Oi(i), ...e } }).catch(() => {
   });
 }
-async function yc(a, e = "rooms") {
-  const t = J[e === "rooms" ? "classic" : "rooms"], o = (await ze(a)).some((s) => s.url_path === t.url), i = await go(a, e);
-  return o || await go(a, t.kind, !1), await Ti(a, { added: !0 }), { url: i, also: o ? void 0 : t };
+async function yc(i, e = "rooms") {
+  const t = J[e === "rooms" ? "classic" : "rooms"], o = (await ze(i)).some((s) => s.url_path === t.url), a = await go(i, e);
+  return o || await go(i, t.kind, !1), await Ti(i, { added: !0 }), { url: a, also: o ? void 0 : t };
 }
-async function fc(a) {
-  const e = await ze(a);
-  if (!e.some((o) => o.url_path === J.classic.url) || (await Oi(a)).added) return !1;
+async function fc(i) {
+  const e = await ze(i);
+  if (!e.some((o) => o.url_path === J.classic.url) || (await Oi(i)).added) return !1;
   const t = e.some((o) => o.url_path === J.rooms.url);
-  return t || await go(a, "rooms", !1), await Ti(a, { added: !0 }), !t;
+  return t || await go(i, "rooms", !1), await Ti(i, { added: !0 }), !t;
 }
-async function wc(a) {
-  return (await ze(a)).some((t) => t.url_path === J.classic.url || t.url_path === J.rooms.url) ? !1 : (await Oi(a)).later !== J.rooms.version;
+async function wc(i) {
+  return (await ze(i)).some((t) => t.url_path === J.classic.url || t.url_path === J.rooms.url) ? !1 : (await Oi(i)).later !== J.rooms.version;
 }
-const vc = (a) => Ti(a, { later: J.rooms.version });
-async function kc(a, e) {
-  const t = (await ze(a)).find((o) => o.url_path === e);
-  t && await a.callWS({ type: "lovelace/dashboards/update", dashboard_id: t.id, show_in_sidebar: !0 });
+const vc = (i) => Ti(i, { later: J.rooms.version });
+async function kc(i, e) {
+  const t = (await ze(i)).find((o) => o.url_path === e);
+  t && await i.callWS({ type: "lovelace/dashboards/update", dashboard_id: t.id, show_in_sidebar: !0 });
 }
-async function xc(a, e) {
+async function xc(i, e) {
   const t = Ae(e);
   if (!t) return;
-  const o = await Pn(a, t.kind, e);
+  const o = await Pn(i, t.kind, e);
   return o && { url: e, outdated: o.outdated, changed: o.changed, news: Os.slice(o.news) };
 }
-async function $c(a, e) {
-  const t = await ze(a).catch(() => []), o = { updated: [], outdated: [] };
-  for (const i of Object.values(J)) {
-    const s = t.some((n) => n.url_path === i.latest);
-    for (const n of [i.url, i.latest]) {
+async function $c(i, e) {
+  const t = await ze(i).catch(() => []), o = { updated: [], outdated: [] };
+  for (const a of Object.values(J)) {
+    const s = t.some((n) => n.url_path === a.latest);
+    for (const n of [a.url, a.latest]) {
       if (!t.some((l) => l.url_path === n)) continue;
-      const r = await xc(a, n).catch(() => {
+      const r = await xc(i, n).catch(() => {
       });
-      r?.outdated && (r.changed ? (n !== i.url || !s) && o.outdated.push(r) : n !== e && (await zt(a, i, n), o.updated.push(n)));
+      r?.outdated && (r.changed ? (n !== a.url || !s) && o.outdated.push(r) : n !== e && (await zt(i, a, n), o.updated.push(n)));
     }
   }
   return o;
 }
-async function Sc(a, e = bc) {
+async function Sc(i, e = bc) {
   const t = Ae(e) ?? J.classic;
-  return await zt(a, t, t.latest), t.latest;
+  return await zt(i, t, t.latest), t.latest;
 }
-async function Ac(a, e) {
-  return await zt(a, Ae(e) ?? J.classic, e), e;
+async function Ac(i, e) {
+  return await zt(i, Ae(e) ?? J.classic, e), e;
 }
-async function Cc(a, e) {
-  const t = Ae(e) ?? J.classic, o = await ze(a);
-  let i = 1;
-  for (; o.some((m) => m.url_path === `${t.url}-mine-${i}`); ) i++;
-  const s = `${t.url}-mine-${i}`, n = `${t.title} – mine${i > 1 ? ` ${i}` : ""}`, [r, l] = await Promise.all([Pe(a, e), Pe(a, $e(e)).catch(() => {
-  })]), d = (m) => {
-    const { glass_demo: p, ...h } = m;
+async function Cc(i, e) {
+  const t = Ae(e) ?? J.classic, o = await ze(i);
+  let a = 1;
+  for (; o.some((p) => p.url_path === `${t.url}-mine-${a}`); ) a++;
+  const s = `${t.url}-mine-${a}`, n = `${t.title} – mine${a > 1 ? ` ${a}` : ""}`, [r, l] = await Promise.all([Pe(i, e), Pe(i, $e(e)).catch(() => {
+  })]), d = (p) => {
+    const { glass_demo: m, ...h } = p;
     return h;
   };
-  return l?.views?.length && (await a.callWS({ type: "lovelace/dashboards/create", url_path: $e(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ke(a, $e(s), { ...d(l), title: `${n} – pop-ups` })), await a.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ke(a, s, { ..._o(d(r), $e(e), $e(s)), title: n }), await zt(a, t, e), { url: s, title: n };
+  return l?.views?.length && (await i.callWS({ type: "lovelace/dashboards/create", url_path: $e(s), title: `${n} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: !1, require_admin: !1, mode: "storage" }), await Ke(i, $e(s), { ...d(l), title: `${n} – pop-ups` })), await i.callWS({ type: "lovelace/dashboards/create", url_path: s, title: n, icon: "mdi:creation-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ke(i, s, { ..._o(d(r), $e(e), $e(s)), title: n }), await zt(i, t, e), { url: s, title: n };
 }
-async function Oc(a, e) {
-  const t = await ze(a);
+async function Oc(i, e) {
+  const t = await ze(i);
   for (const o of [e, $e(e)]) {
-    const i = t.find((s) => s.url_path === o);
-    i && await a.callWS({ type: "lovelace/dashboards/delete", dashboard_id: i.id });
+    const a = t.find((s) => s.url_path === o);
+    a && await i.callWS({ type: "lovelace/dashboards/delete", dashboard_id: a.id });
   }
 }
-function qt(a) {
-  const e = [], t = (o, i, s) => {
+function qt(i) {
+  const e = [], t = (o, a, s) => {
     if (!(!o || typeof o != "object")) {
       if (o.type === "custom:glass-dashboard") {
-        e.push({ path: i, label: s });
+        e.push({ path: a, label: s });
         return;
       }
-      Array.isArray(o.cards) && o.cards.forEach((n, r) => t(n, [...i, "cards", r], s)), o.card && t(o.card, [...i, "card"], s);
+      Array.isArray(o.cards) && o.cards.forEach((n, r) => t(n, [...a, "cards", r], s)), o.card && t(o.card, [...a, "card"], s);
     }
   };
-  return (a.views ?? []).forEach((o, i) => {
-    const s = String(o.title ?? o.path ?? `${i + 1}`);
-    (o.cards ?? []).forEach((n, r) => t(n, ["views", i, "cards", r], s)), (o.sections ?? []).forEach((n, r) => (n.cards ?? []).forEach((l, d) => t(l, ["views", i, "sections", r, "cards", d], s)));
+  return (i.views ?? []).forEach((o, a) => {
+    const s = String(o.title ?? o.path ?? `${a + 1}`);
+    (o.cards ?? []).forEach((n, r) => t(n, ["views", a, "cards", r], s)), (o.sections ?? []).forEach((n, r) => (n.cards ?? []).forEach((l, d) => t(l, ["views", a, "sections", r, "cards", d], s)));
   }), e;
 }
-function va(a, e, t) {
-  const o = structuredClone(a);
-  let i = o;
-  for (const s of e.slice(0, -1)) i = i[s] ??= {};
-  return i[e[e.length - 1]] = t, o;
+function va(i, e, t) {
+  const o = structuredClone(i);
+  let a = o;
+  for (const s of e.slice(0, -1)) a = a[s] ??= {};
+  return a[e[e.length - 1]] = t, o;
 }
 const Tc = 5;
 function xo() {
-  return new Promise((a, e) => {
+  return new Promise((i, e) => {
     const t = indexedDB.open("glass-studio", 1);
-    t.onupgradeneeded = () => t.result.createObjectStore("backups", { keyPath: "id", autoIncrement: !0 }).createIndex("url", "url"), t.onsuccess = () => a(t.result), t.onerror = () => e(t.error);
+    t.onupgradeneeded = () => t.result.createObjectStore("backups", { keyPath: "id", autoIncrement: !0 }).createIndex("url", "url"), t.onsuccess = () => i(t.result), t.onerror = () => e(t.error);
   });
 }
-const Pc = (a, e) => a.over === void 0 ? void 0 : a.over === bi(e);
-async function Ls(a) {
+const Pc = (i, e) => i.over === void 0 ? void 0 : i.over === bi(e);
+async function Ls(i) {
   const e = await xo();
   return new Promise((t, o) => {
-    const i = e.transaction("backups").objectStore("backups").index("url").getAll(a ?? "");
-    i.onsuccess = () => t(i.result.sort((s, n) => n.time - s.time)), i.onerror = () => o(i.error);
+    const a = e.transaction("backups").objectStore("backups").index("url").getAll(i ?? "");
+    a.onsuccess = () => t(a.result.sort((s, n) => n.time - s.time)), a.onerror = () => o(a.error);
   });
 }
-async function Xt(a, e, t) {
+async function Xt(i, e, t) {
   try {
-    const o = await Ls(a), s = (await xo()).transaction("backups", "readwrite").objectStore("backups");
-    s.add({ url: a ?? "", time: Date.now(), config: e, ...t ? { over: bi(t) } : {} });
+    const o = await Ls(i), s = (await xo()).transaction("backups", "readwrite").objectStore("backups");
+    s.add({ url: i ?? "", time: Date.now(), config: e, ...t ? { over: bi(t) } : {} });
     for (const n of o.slice(Tc - 1)) s.delete(n.id);
   } catch (o) {
     console.warn("glass-studio: backup", o);
   }
 }
-async function Lc(a) {
+async function Lc(i) {
   try {
-    return (await Ls(a))[0];
+    return (await Ls(i))[0];
   } catch {
     return;
   }
 }
-async function Dc(a) {
+async function Dc(i) {
   try {
-    const e = await a.callWS({ type: "lovelace/dashboards/list" });
+    const e = await i.callWS({ type: "lovelace/dashboards/list" });
     if (!Array.isArray(e)) return;
-    const t = /* @__PURE__ */ new Set(["", "lovelace", ...e.map((n) => String(n.url_path))]), i = (await xo()).transaction("backups", "readwrite").objectStore("backups"), s = i.getAll();
+    const t = /* @__PURE__ */ new Set(["", "lovelace", ...e.map((n) => String(n.url_path))]), a = (await xo()).transaction("backups", "readwrite").objectStore("backups"), s = a.getAll();
     s.onsuccess = () => {
-      for (const n of s.result) !t.has(n.url) && Date.now() - n.time > 720 * 3600 * 1e3 && i.delete(n.id);
+      for (const n of s.result) !t.has(n.url) && Date.now() - n.time > 720 * 3600 * 1e3 && a.delete(n.id);
     };
   } catch {
   }
 }
-async function zc(a) {
-  (await xo()).transaction("backups", "readwrite").objectStore("backups").delete(a);
+async function zc(i) {
+  (await xo()).transaction("backups", "readwrite").objectStore("backups").delete(i);
 }
-const tt = "glass-home", mt = [
+const tt = "glass-home", pt = [
   { name: "Living room", re: /living|lounge|obyv|wohn/i, icon: "mdi:sofa", image: "photo-1631679706909-1844bbd07221", position: "center 92%" },
   { name: "Office", re: /office|study|pracov|b[uü]ro|arbeit/i, icon: "mdi:desk", image: "photo-1606223226350-4cf4cd93a221", position: "center 55%" },
   // i18n-ok
@@ -10952,33 +10990,33 @@ const tt = "glass-home", mt = [
   { name: "Garage", re: /garage|gar[aá][zž]/i, icon: "mdi:garage" },
   // i18n-ok
   { name: "Garden", re: /garden|yard|terrace|zahrad|terasa|garten|terrasse/i, icon: "mdi:flower-outline" }
-], Ec = (a) => `https://images.unsplash.com/${a}?w=1100&q=80&auto=format&fit=crop`, Ds = ["unavailable", "unknown"];
-function Rc(a) {
+], Ec = (i) => `https://images.unsplash.com/${i}?w=1100&q=80&auto=format&fit=crop`, Ds = ["unavailable", "unknown"];
+function Rc(i) {
   const e = /* @__PURE__ */ new Map();
-  for (const t of Object.values(a.entities ?? {})) {
-    if (t.hidden || t.entity_category || !a.states[t.entity_id]) continue;
-    const o = t.area_id ?? (t.device_id ? a.devices?.[t.device_id]?.area_id : void 0);
+  for (const t of Object.values(i.entities ?? {})) {
+    if (t.hidden || t.entity_category || !i.states[t.entity_id]) continue;
+    const o = t.area_id ?? (t.device_id ? i.devices?.[t.device_id]?.area_id : void 0);
     o && e.set(o, [...e.get(o) ?? [], t.entity_id]);
   }
   return e;
 }
-const ye = (a) => a.split(".")[0], rt = (a, e) => a.states[e]?.attributes.device_class;
-function zs(a, e, t) {
-  const o = t.filter((p) => ye(p) === "light"), i = t.filter((p) => ye(p) === "cover" && rt(a, p) !== "garage" && rt(a, p) !== "gate"), s = t.filter((p) => ye(p) === "climate"), n = t.filter((p) => ye(p) === "media_player" && !a.states[p].attributes.entity_id), r = t.find((p) => ye(p) === "sensor" && rt(a, p) === "temperature" && !Ds.includes(a.states[p].state)) ?? s.find((p) => a.states[p].attributes.current_temperature !== void 0);
-  if (!o.length && !i.length && !s.length && !n.length && !r) return;
+const ye = (i) => i.split(".")[0], rt = (i, e) => i.states[e]?.attributes.device_class;
+function zs(i, e, t) {
+  const o = t.filter((m) => ye(m) === "light"), a = t.filter((m) => ye(m) === "cover" && rt(i, m) !== "garage" && rt(i, m) !== "gate"), s = t.filter((m) => ye(m) === "climate"), n = t.filter((m) => ye(m) === "media_player" && !i.states[m].attributes.entity_id), r = t.find((m) => ye(m) === "sensor" && rt(i, m) === "temperature" && !Ds.includes(i.states[m].state)) ?? s.find((m) => i.states[m].attributes.current_temperature !== void 0);
+  if (!o.length && !a.length && !s.length && !n.length && !r) return;
   const l = [
     // a light group first: the button then counts its members
-    ...o.sort((p, h) => +!!a.states[h].attributes.entity_id - +!!a.states[p].attributes.entity_id).slice(0, 2).map((p) => ({ entity: p, icon: "mdi:lightbulb-outline" })),
-    ...i.slice(0, 1).map((p) => ({ entity: p, icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" } })),
-    ...s.slice(0, 1).map((p) => ({ entity: p, icon: "mdi:radiator", active_states: ["heat", "cool", "heat_cool", "auto"] })),
-    ...n.slice(0, 1).map((p) => ({ entity: p, icon: rt(a, p) === "tv" ? "mdi:television" : "mdi:speaker", active: { state_not: ["off", "standby", "idle", "unavailable", "unknown"] } }))
-  ], d = mt.find((p) => p.re.test(e.name) || le(p.name) === e.name), m = e.picture || (d?.image ? Ec(d.image) : void 0);
+    ...o.sort((m, h) => +!!i.states[h].attributes.entity_id - +!!i.states[m].attributes.entity_id).slice(0, 2).map((m) => ({ entity: m, icon: "mdi:lightbulb-outline" })),
+    ...a.slice(0, 1).map((m) => ({ entity: m, icon: "mdi:blinds-horizontal", active_states: ["closed"], state_icons: { closed: "mdi:blinds-horizontal-closed" } })),
+    ...s.slice(0, 1).map((m) => ({ entity: m, icon: "mdi:radiator", active_states: ["heat", "cool", "heat_cool", "auto"] })),
+    ...n.slice(0, 1).map((m) => ({ entity: m, icon: rt(i, m) === "tv" ? "mdi:television" : "mdi:speaker", active: { state_not: ["off", "standby", "idle", "unavailable", "unknown"] } }))
+  ], d = pt.find((m) => m.re.test(e.name) || le(m.name) === e.name), p = e.picture || (d?.image ? Ec(d.image) : void 0);
   return {
     type: "custom:glass-room-card",
     name: e.name,
     icon: e.icon || d?.icon || "mdi:home-outline",
     entities: l,
-    ...m ? { layout: "image-full", bar_radius: 32, image: m, image_color: "active", ...d?.position && !e.picture ? { image_position: d.position } : {} } : {},
+    ...p ? { layout: "image-full", bar_radius: 32, image: p, image_color: "active", ...d?.position && !e.picture ? { image_position: d.position } : {} } : {},
     show_name: !0,
     ...r ? { info: [ye(r) === "climate" ? { entity: r, attribute: "current_temperature", precision: 1, unit: "°" } : { entity: r, precision: 1 }] } : {},
     max_entities: 2,
@@ -10986,26 +11024,26 @@ function zs(a, e, t) {
     ...o.length ? { image_entities: o.slice(0, 2) } : {}
   };
 }
-function Bc(a) {
-  const e = Object.keys(a.states).filter((r) => {
-    const l = a.entities?.[r];
-    if (l?.hidden || l?.entity_category || Ds.includes(a.states[r].state)) return !1;
+function Bc(i) {
+  const e = Object.keys(i.states).filter((r) => {
+    const l = i.entities?.[r];
+    if (l?.hidden || l?.entity_category || Ds.includes(i.states[r].state)) return !1;
     const d = ye(r);
-    return d === "light" || d === "climate" || d === "media_player" || d === "cover" && !["garage", "gate"].includes(rt(a, r) ?? "") || d === "sensor" && rt(a, r) === "temperature";
-  }), t = (r) => `${r.split(".")[1].replace(/_/g, " ")} ${a.states[r].attributes.friendly_name ?? ""}`, o = /* @__PURE__ */ new Map(), i = [];
+    return d === "light" || d === "climate" || d === "media_player" || d === "cover" && !["garage", "gate"].includes(rt(i, r) ?? "") || d === "sensor" && rt(i, r) === "temperature";
+  }), t = (r) => `${r.split(".")[1].replace(/_/g, " ")} ${i.states[r].attributes.friendly_name ?? ""}`, o = /* @__PURE__ */ new Map(), a = [];
   for (const r of e) {
-    const l = mt.find((d) => d.re.test(t(r)));
-    l ? o.set(l, [...o.get(l) ?? [], r]) : i.push(r);
+    const l = pt.find((d) => d.re.test(t(r)));
+    l ? o.set(l, [...o.get(l) ?? [], r]) : a.push(r);
   }
-  const s = mt.slice(0, 5), n = (r) => i.filter((l) => ye(l) === r);
+  const s = pt.slice(0, 5), n = (r) => a.filter((l) => ye(l) === r);
   for (const r of ["light", "cover", "climate", "media_player"])
     n(r).forEach((l, d) => {
-      const m = s[d % s.length];
-      o.set(m, [...o.get(m) ?? [], l]);
+      const p = s[d % s.length];
+      o.set(p, [...o.get(p) ?? [], l]);
     });
-  return mt.filter((r) => o.has(r)).map((r) => zs(a, { name: le(r.name) }, o.get(r))).filter((r) => !!r);
+  return pt.filter((r) => o.has(r)).map((r) => zs(i, { name: le(r.name) }, o.get(r))).filter((r) => !!r);
 }
-function Mc(a) {
+function Mc(i) {
   return {
     type: "custom:glass-popup",
     hash: "#weather",
@@ -11037,7 +11075,7 @@ function Mc(a) {
             cards: [
               {
                 type: "custom:glass-clock-weather",
-                weather: a,
+                weather: i,
                 show_clock: !1,
                 show_date: !1,
                 show_condition: !0,
@@ -11056,11 +11094,11 @@ function Mc(a) {
     ]
   };
 }
-function Nc(a) {
-  const e = Object.keys(a.states), t = e.find((g) => ye(g) === "weather"), o = e.filter((g) => ye(g) === "person").map((g) => ({ entity: g })), i = e.filter((g) => ye(g) === "calendar").slice(0, 4).map((g) => ({ entity: g })), s = Rc(a);
-  let n = Object.values(a.areas ?? {}).map((g) => zs(a, g, s.get(g.area_id) ?? [])).filter((g) => !!g);
-  n.length || (n = Bc(a));
-  const r = n.findIndex((g) => mt[0].re.test(g.name) || g.name === le(mt[0].name)), l = r >= 0 ? r : n.reduce((g, w, v) => w.entities.length > (n[g]?.entities.length ?? -1) ? v : g, -1), d = n.map((g, w) => w === l && n.length > 2 ? { ...g, view_layout: { span: 2 } } : g), m = [
+function Nc(i) {
+  const e = Object.keys(i.states), t = e.find((b) => ye(b) === "weather"), o = e.filter((b) => ye(b) === "person").map((b) => ({ entity: b })), a = e.filter((b) => ye(b) === "calendar").slice(0, 4).map((b) => ({ entity: b })), s = Rc(i);
+  let n = Object.values(i.areas ?? {}).map((b) => zs(i, b, s.get(b.area_id) ?? [])).filter((b) => !!b);
+  n.length || (n = Bc(i));
+  const r = n.findIndex((b) => pt[0].re.test(b.name) || b.name === le(pt[0].name)), l = r >= 0 ? r : n.reduce((b, w, v) => w.entities.length > (n[b]?.entities.length ?? -1) ? v : b, -1), d = n.map((b, w) => w === l && n.length > 2 ? { ...b, view_layout: { span: 2 } } : b), p = [
     {
       type: "custom:glass-panel",
       layout: "row",
@@ -11094,8 +11132,8 @@ function Nc(a) {
         tap_action: { action: "navigate", navigation_path: "#weather" }
       }
     ] : [],
-    ...i.length ? [{ type: "custom:glass-divider" }, { type: "custom:glass-calendar", days: 14, max_events: 6, calendars: i, hide_empty: !0, fit: !0 }] : []
-  ], p = {
+    ...a.length ? [{ type: "custom:glass-divider" }, { type: "custom:glass-calendar", days: 14, max_events: 6, calendars: a, hide_empty: !0, fit: !0 }] : []
+  ], m = {
     type: "custom:glass-panel",
     glass: "none",
     layout: "row",
@@ -11106,7 +11144,7 @@ function Nc(a) {
       t ? { type: "custom:glass-clock-weather", variant: "compact", weather: t, glass: "none", view_layout: { grow: 1 }, tap_action: { action: "navigate", navigation_path: "#weather" } } : { type: "custom:glass-date-header", align: "start", view_layout: { grow: 1 } },
       ...o.length ? [{ type: "custom:glass-people", people: o, size: 34, gap: 6, view_layout: { shrink: 0 } }] : []
     ]
-  }, h = t ? [Mc(t)] : [], _ = h.length ? [{ type: "custom:glass-dock", items: [{ icon: "mdi:weather-partly-cloudy", link: "#weather" }], indicator: "dot", bare: !0, fade: !0 }] : [], y = { type: "markdown", content: le("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
+  }, h = t ? [Mc(t)] : [], g = h.length ? [{ type: "custom:glass-dock", items: [{ icon: "mdi:weather-partly-cloudy", link: "#weather" }], indicator: "dot", bare: !0, fade: !0 }] : [], y = { type: "markdown", content: le("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
   return {
     title: "Glass",
     views: [
@@ -11119,7 +11157,7 @@ function Nc(a) {
             type: "custom:glass-dashboard",
             preset: "sidebar",
             left_width: "minmax(340px, 0.36fr)",
-            left: [{ type: "custom:glass-panel", padding: "26px 28px", gap: 22, justify: "start", cards: m, visible_on: ["tablet", "desktop"] }],
+            left: [{ type: "custom:glass-panel", padding: "26px 28px", gap: 22, justify: "start", cards: p, visible_on: ["tablet", "desktop"] }],
             main: [
               {
                 type: "custom:glass-panel",
@@ -11144,16 +11182,16 @@ function Nc(a) {
                     gap: 12,
                     padding: 0,
                     cards: [
-                      p,
+                      m,
                       { type: "custom:glass-divider", name: le("Rooms"), line: !1 },
                       n.length ? { type: "custom:glass-panel", glass: "none", layout: "row", scroll: !0, item_width: "max(150px, calc((100vw - 48px) / 2.25))", height: "clamp(200px, 34dvh, 320px)", gap: 12, padding: 0, cards: n } : y
                     ]
                   }
                 ],
-                ..._.length ? { overlay: [...h, { ..._[0], scroll: !0 }] } : {}
+                ...g.length ? { overlay: [...h, { ...g[0], scroll: !0 }] } : {}
               }
             },
-            ..._.length ? { overlay: [...h, ..._] } : {},
+            ...g.length ? { overlay: [...h, ...g] } : {},
             appearance: "sun",
             time_tint: !1,
             look: "apple-home",
@@ -11177,76 +11215,76 @@ function Nc(a) {
     ]
   };
 }
-async function Ic(a) {
-  if ((await a.callWS({ type: "lovelace/dashboards/list" })).some((o) => o.url_path === tt)) return tt;
-  const t = Nc(a);
-  return await a.callWS({ type: "lovelace/dashboards/create", url_path: tt, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ke(a, tt, t), tt;
+async function Ic(i) {
+  if ((await i.callWS({ type: "lovelace/dashboards/list" })).some((o) => o.url_path === tt)) return tt;
+  const t = Nc(i);
+  return await i.callWS({ type: "lovelace/dashboards/create", url_path: tt, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: !0, require_admin: !1, mode: "storage" }), await Ke(i, tt, t), tt;
 }
-const ot = (a) => !!a && typeof a == "object" && !Array.isArray(a), ht = (a) => JSON.stringify(a, (e, t) => ot(t) ? Object.fromEntries(Object.entries(t).sort(([o], [i]) => o < i ? -1 : 1)) : t) ?? "", ie = (a, e) => a === e || ht(a) === ht(e), Wc = (a) => {
-  const e = ["hash", "path", "id"].filter((t) => typeof a[t] == "string" && a[t]);
-  return ["type", ...e.length ? e : ["entity", "name", "title"]].map((t) => `${t}=${ht(a[t])}`).join();
+const ot = (i) => !!i && typeof i == "object" && !Array.isArray(i), ht = (i) => JSON.stringify(i, (e, t) => ot(t) ? Object.fromEntries(Object.entries(t).sort(([o], [a]) => o < a ? -1 : 1)) : t) ?? "", ie = (i, e) => i === e || ht(i) === ht(e), Wc = (i) => {
+  const e = ["hash", "path", "id"].filter((t) => typeof i[t] == "string" && i[t]);
+  return ["type", ...e.length ? e : ["entity", "name", "title"]].map((t) => `${t}=${ht(i[t])}`).join();
 };
-function ka(a, e) {
-  const t = Array.from({ length: a.length + 1 }, () => new Array(e.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) for (let s = e.length - 1; s >= 0; s--) t[i][s] = a[i] === e[s] ? t[i + 1][s + 1] + 1 : Math.max(t[i + 1][s], t[i][s + 1]);
+function ka(i, e) {
+  const t = Array.from({ length: i.length + 1 }, () => new Array(e.length + 1).fill(0));
+  for (let a = i.length - 1; a >= 0; a--) for (let s = e.length - 1; s >= 0; s--) t[a][s] = i[a] === e[s] ? t[a + 1][s + 1] + 1 : Math.max(t[a + 1][s], t[a][s + 1]);
   const o = /* @__PURE__ */ new Map();
-  for (let i = 0, s = 0; i < a.length && s < e.length; )
-    a[i] === e[s] ? o.set(i++, s++) : t[i + 1][s] >= t[i][s + 1] ? i++ : s++;
+  for (let a = 0, s = 0; a < i.length && s < e.length; )
+    i[a] === e[s] ? o.set(a++, s++) : t[a + 1][s] >= t[a][s + 1] ? a++ : s++;
   return o;
 }
-function Io(a, e, t) {
-  const o = [], i = (h, _) => (o.includes(h) || o.push(h), _), s = (h, _, y, g) => {
-    if (ie(_, y) || ie(y, h)) return _;
-    if (ie(_, h)) return y;
-    if (ot(h) && ot(_) && ot(y)) {
-      if (h.type !== _.type || h.type !== y.type) return i(g, _);
-      const w = typeof _.type == "string" || Array.isArray(_.cards) ? _ : g, v = {};
-      for (const $ of /* @__PURE__ */ new Set([...Object.keys(_), ...Object.keys(y)])) {
-        const k = s(h[$], _[$], y[$], w);
+function Io(i, e, t) {
+  const o = [], a = (h, g) => (o.includes(h) || o.push(h), g), s = (h, g, y, b) => {
+    if (ie(g, y) || ie(y, h)) return g;
+    if (ie(g, h)) return y;
+    if (ot(h) && ot(g) && ot(y)) {
+      if (h.type !== g.type || h.type !== y.type) return a(b, g);
+      const w = typeof g.type == "string" || Array.isArray(g.cards) ? g : b, v = {};
+      for (const $ of /* @__PURE__ */ new Set([...Object.keys(g), ...Object.keys(y)])) {
+        const k = s(h[$], g[$], y[$], w);
         k !== void 0 && (v[$] = k);
       }
       return v;
     }
-    return Array.isArray(h) && Array.isArray(_) && Array.isArray(y) && [...h, ..._, ...y].every(ot) ? n(h, _, y, g) : i(g, _);
-  }, n = (h, _, y, g) => {
-    const w = h.map(ht), v = ka(w, _.map(ht)), $ = ka(w, y.map(ht)), k = [];
+    return Array.isArray(h) && Array.isArray(g) && Array.isArray(y) && [...h, ...g, ...y].every(ot) ? n(h, g, y, b) : a(b, g);
+  }, n = (h, g, y, b) => {
+    const w = h.map(ht), v = ka(w, g.map(ht)), $ = ka(w, y.map(ht)), k = [];
     let [L, B, T] = [0, 0, 0];
     for (let P = 0; P <= h.length; P++) {
       const E = P === h.length;
       if (!E && !(v.has(P) && $.has(P))) continue;
-      const C = E ? _.length : v.get(P), D = E ? y.length : $.get(P);
-      k.push(...r(h.slice(L, P), _.slice(B, C), y.slice(T, D), g)), E || k.push(_[C]), [L, B, T] = [P + 1, C + 1, D + 1];
+      const C = E ? g.length : v.get(P), D = E ? y.length : $.get(P);
+      k.push(...r(h.slice(L, P), g.slice(B, C), y.slice(T, D), b)), E || k.push(g[C]), [L, B, T] = [P + 1, C + 1, D + 1];
     }
     return k;
-  }, r = (h, _, y, g) => {
-    if (ie(_, y) || ie(y, h)) return _;
-    if (ie(_, h)) return y;
-    const [w, v, $] = [h, _, y].map((T) => T.map(Wc));
-    if (!h.length && !v.some((T) => $.includes(T))) return [...y, ..._];
-    const k = [w, v, $].every((T) => new Set(T).size === T.length), L = ie(v, w) ? { ids: $, from: y } : ie($, w) || ie(v, $) ? { ids: v, from: _ } : void 0;
+  }, r = (h, g, y, b) => {
+    if (ie(g, y) || ie(y, h)) return g;
+    if (ie(g, h)) return y;
+    const [w, v, $] = [h, g, y].map((T) => T.map(Wc));
+    if (!h.length && !v.some((T) => $.includes(T))) return [...y, ...g];
+    const k = [w, v, $].every((T) => new Set(T).size === T.length), L = ie(v, w) ? { ids: $, from: y } : ie($, w) || ie(v, $) ? { ids: v, from: g } : void 0;
     if (k && L) {
-      const T = L.from === _ ? { ids: $, l: y } : { ids: v, l: _ };
-      return w.some((E, C) => !L.ids.includes(E) && !ie(T.l[T.ids.indexOf(E)], h[C])) ? i(g, _) : L.ids.map((E, C) => {
+      const T = L.from === g ? { ids: $, l: y } : { ids: v, l: g };
+      return w.some((E, C) => !L.ids.includes(E) && !ie(T.l[T.ids.indexOf(E)], h[C])) ? a(b, g) : L.ids.map((E, C) => {
         const [D, N, M] = [w, v, $].map((q) => q.indexOf(E));
-        return D < 0 ? L.from[C] : s(h[D], _[N], y[M], g);
+        return D < 0 ? L.from[C] : s(h[D], g[N], y[M], b);
       });
     }
     const B = (T) => T.some((P, E) => h.some((C, D) => E !== D && ie(P, C)));
-    return h.length === _.length && h.length === y.length && !B(_) && !B(y) && h.every((T, P) => ie(_[P], T) || ie(y[P], T) || w[P] === v[P] && w[P] === $[P]) ? h.map((T, P) => s(T, _[P], y[P], g)) : i(g, _);
-  }, l = (h) => JSON.parse(JSON.stringify(h)), [d, m, p] = [l(a), l(e), l(t)];
-  return { value: s(d, m, p, ot(m) ? m : {}), conflicts: o };
+    return h.length === g.length && h.length === y.length && !B(g) && !B(y) && h.every((T, P) => ie(g[P], T) || ie(y[P], T) || w[P] === v[P] && w[P] === $[P]) ? h.map((T, P) => s(T, g[P], y[P], b)) : a(b, g);
+  }, l = (h) => JSON.parse(JSON.stringify(h)), [d, p, m] = [l(i), l(e), l(t)];
+  return { value: s(d, p, m, ot(p) ? p : {}), conflicts: o };
 }
-const Wo = "__glass_here", qo = ["header", "top", "left", "main", "right"], O = (a, e) => e.reduce((t, o) => t?.[o], a);
-function Ht(a) {
-  const e = a?.visibility, o = (Array.isArray(e) ? e : e ? [e] : []).find((i) => i?.condition === "select" && i.group && i.id !== void 0);
+const Wo = "__glass_here", qo = ["header", "top", "left", "main", "right"], O = (i, e) => e.reduce((t, o) => t?.[o], i);
+function Ht(i) {
+  const e = i?.visibility, o = (Array.isArray(e) ? e : e ? [e] : []).find((a) => a?.condition === "select" && a.group && a.id !== void 0);
   return o ? { group: String(o.group), id: String(Array.isArray(o.id) ? o.id[0] : o.id) } : void 0;
 }
-const xa = (a) => Array.isArray(a) ? a.find((e) => e?.type === "custom:glass-tabs" && Array.isArray(e.tabs) && e.tabs.length > 1) : void 0, Zt = (a) => String(a.group ?? "main");
-function $a(a, e, t) {
-  const o = Zt(e), i = [a.visibility ?? []].flat().filter((s) => !(s?.condition === "select" && String(s.group) === o));
-  return Ja(a, t === void 0 ? i : [{ condition: "select", group: o, id: t }, ...i]);
+const xa = (i) => Array.isArray(i) ? i.find((e) => e?.type === "custom:glass-tabs" && Array.isArray(e.tabs) && e.tabs.length > 1) : void 0, Zt = (i) => String(i.group ?? "main");
+function $a(i, e, t) {
+  const o = Zt(e), a = [i.visibility ?? []].flat().filter((s) => !(s?.condition === "select" && String(s.group) === o));
+  return Ja(i, t === void 0 ? a : [{ condition: "select", group: o, id: t }, ...a]);
 }
-const W = (a, e) => a.length === e.length && a.every((t, o) => t === e[o]), de = (a, e) => a.length >= e.length && e.every((t, o) => a[o] === t), Ze = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], qc = {
+const W = (i, e) => i.length === e.length && i.every((t, o) => t === e[o]), de = (i, e) => i.length >= e.length && e.every((t, o) => i[o] === t), Ze = ["programs", "switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "cards", "sidebar_cards", "footer"], qc = {
   left: void 0,
   glass: void 0,
   tint: void 0,
@@ -11263,15 +11301,15 @@ const W = (a, e) => a.length === e.length && a.every((t, o) => t === e[o]), de =
   closeOutside: void 0,
   push: void 0,
   autoClose: void 0
-}, _e = ["cards", "sidebar_cards"], Qe = ["pills", "buttons", "counters"], Hc = { selects: ["selects", "numbers"] }, Ho = (a) => a === "numbers" ? "selects" : _e.includes(a) ? "cards" : a === "programs" ? "top" : a, jo = (a, e) => (Hc[a] ?? [a]).filter((t) => t === a || (e[t] ?? []).length), jc = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+}, _e = ["cards", "sidebar_cards"], Qe = ["pills", "buttons", "counters"], Hc = { selects: ["selects", "numbers"] }, Ho = (i) => i === "numbers" ? "selects" : _e.includes(i) ? "cards" : i === "programs" ? "top" : i, jo = (i, e) => (Hc[i] ?? [i]).filter((t) => t === i || (e[t] ?? []).length), jc = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 let St = 0;
-const Oe = (a) => Math.min(St, Math.max(0, (a.pages?.length ?? 1) - 1)), ve = (a) => a?.type === "custom:glass-popup" && Array.isArray(a.pages) && a.pages.length > 0;
-function ue(a) {
-  if (ve(a)) {
-    const e = Oe(a);
-    return { at: ["pages", e, "cards"], list: a.pages[e]?.cards ?? [] };
+const Oe = (i) => Math.min(St, Math.max(0, (i.pages?.length ?? 1) - 1)), ve = (i) => i?.type === "custom:glass-popup" && Array.isArray(i.pages) && i.pages.length > 0;
+function ue(i) {
+  if (ve(i)) {
+    const e = Oe(i);
+    return { at: ["pages", e, "cards"], list: i.pages[e]?.cards ?? [] };
   }
-  if (Array.isArray(a?.cards)) return { at: ["cards"], list: a.cards };
+  if (Array.isArray(i?.cards)) return { at: ["cards"], list: i.cards };
 }
 const jt = [
   { name: "Phone – small (iPhone SE)", w: 375, h: 667 },
@@ -11286,24 +11324,24 @@ const jt = [
   { name: 'iPad Pro 13"', w: 1376, h: 1032 },
   { name: "Laptop", w: 1440, h: 900 },
   { name: "Computer (Full HD)", w: 1920, h: 1080 }
-], et = (a) => typeof a[a.length - 1] == "number";
-function qe(a, e = V(a)) {
-  return a.name && !a.studio_name ? [String(a.name), Q(a) ? e.title : Za(a)] : [e.title, e.sub];
+], et = (i) => typeof i[i.length - 1] == "number";
+function qe(i, e = V(i)) {
+  return i.name && !i.studio_name ? [String(i.name), Q(i) ? e.title : Za(i)] : [e.title, e.sub];
 }
 const Es = "glass-studio-size", Sa = "glass-studio-welcome", Fc = "https://glass.argalas.org/docs/studio", Gc = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", Aa = "glass-studio-panes", Fo = "glass-studio-zoom", Ca = "glass-studio-placement", Rs = "glass-studio-dashboard", Oa = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2], Go = { tree: 280, insp: 420, yaml: 640 }, Ta = { tree: 180, insp: 280, yaml: 360 }, ut = "This window";
 function ui() {
-  const a = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
-  return { w: window.innerWidth, h: window.innerHeight - a };
+  const i = parseFloat(getComputedStyle(document.querySelector("home-assistant") ?? document.documentElement).getPropertyValue("--header-height")) || 56;
+  return { w: window.innerWidth, h: window.innerHeight - i };
 }
 function Qt() {
-  let a = {};
+  let i = {};
   try {
-    a = JSON.parse(localStorage.getItem(Es) ?? "{}");
+    i = JSON.parse(localStorage.getItem(Es) ?? "{}");
   } catch {
   }
   const e = ui();
-  for (const t of ["mobile", "tablet"]) a[t]?.name === ut && (a[t] = { ...e, name: ut });
-  return !a.tablet && e.w >= 700 && (a.tablet = { ...e, name: ut }), a;
+  for (const t of ["mobile", "tablet"]) i[t]?.name === ut && (i[t] = { ...e, name: ut });
+  return !i.tablet && e.w >= 700 && (i.tablet = { ...e, name: ut }), i;
 }
 const vo = class vo extends Dt {
   constructor() {
@@ -11337,38 +11375,38 @@ const vo = class vo extends Dt {
           e.stopPropagation(), e.preventDefault(), this._panning = { id: o.pointerId, x: o.clientX, y: o.clientY, sl: t.scrollLeft, st: t.scrollTop, moved: !1 }, t.setPointerCapture?.(o.pointerId), t.classList.add("panning");
           return;
         }
-        const i = this._panning;
-        if (!(!i || o.pointerId !== i.id)) {
+        const a = this._panning;
+        if (!(!a || o.pointerId !== a.id)) {
           if (e.stopPropagation(), e.type === "pointermove") {
-            const s = o.clientX - i.x, n = o.clientY - i.y;
-            Math.abs(s) + Math.abs(n) > 3 && (i.moved = !0), t.scrollLeft = i.sl - s, t.scrollTop = i.st - n;
+            const s = o.clientX - a.x, n = o.clientY - a.y;
+            Math.abs(s) + Math.abs(n) > 3 && (a.moved = !0), t.scrollLeft = a.sl - s, t.scrollTop = a.st - n;
             return;
           }
-          this._panned = i.moved, this._panning = void 0, t.releasePointerCapture?.(o.pointerId), t.classList.remove("panning");
+          this._panned = a.moved, this._panning = void 0, t.releasePointerCapture?.(o.pointerId), t.classList.remove("panning");
         }
       }
     }, this._onPreviewClick = (e) => {
       const t = e.composedPath(), o = this._sideOpen;
-      if (o && t.some((p) => p.classList?.contains("glass-studio-side")) && !this._sbHits(e).length) {
+      if (o && t.some((m) => m.classList?.contains("glass-studio-side")) && !this._sbHits(e).length) {
         if (e.stopPropagation(), e.preventDefault(), e.type !== "click" || this._dragged) return;
         if (this._addAt || this._del) {
           this._addAt = void 0, this._del = void 0;
           return;
         }
-        const p = t.find((h) => h.classList?.contains("side-add"));
-        if (p) {
-          const h = this._box(p.getBoundingClientRect());
+        const m = t.find((h) => h.classList?.contains("side-add"));
+        if (m) {
+          const h = this._box(m.getBoundingClientRect());
           this._addAt = { list: [...o, "pills"], i: -1, x: h.x + h.w / 2, y: h.y + h.h };
           return;
         }
         this._sel = t.some((h) => h.localName === "button" && h.classList?.contains("x")) ? this._sbOwner(o) : [...o, "__sidebar"];
         return;
       }
-      if (e.composedPath().some((p) => p.classList?.contains("grid-grip") || p.classList?.contains("flex-grip")) || e.composedPath().some((p) => p.hasAttribute?.("data-studio-live"))) return;
+      if (e.composedPath().some((m) => m.classList?.contains("grid-grip") || m.classList?.contains("flex-grip")) || e.composedPath().some((m) => m.hasAttribute?.("data-studio-live"))) return;
       if (!this._lock || Pa(e.composedPath())) {
         if (e.type === "click" && !this._dragged) {
-          const p = this._cards(e)[0];
-          p && (this._sel = p.path);
+          const m = this._cards(e)[0];
+          m && (this._sel = m.path);
         }
         return;
       }
@@ -11376,22 +11414,22 @@ const vo = class vo extends Dt {
       if (s && e.type !== "click" && e.type !== "contextmenu" || (e.stopPropagation(), e.preventDefault(), s?.hasAttribute("data-dragged"))) return;
       const n = e.type === "contextmenu" || e.type === "pointerdown" ? this._buttonAt(e) : void 0;
       if (e.type === "contextmenu" && n) {
-        const p = e;
-        this._menu = { path: n.path, x: p.clientX, y: p.clientY + 4, button: n.i };
+        const m = e;
+        this._menu = { path: n.path, x: m.clientX, y: m.clientY + 4, button: n.i };
         return;
       }
       if (e.type === "pointerdown") {
-        const p = e;
-        if (p.button !== 0) return;
+        const m = e;
+        if (m.button !== 0) return;
         if (n) {
           const y = n.el.getBoundingClientRect();
-          this._press = { path: n.path, x: p.clientX, y: p.clientY, w: y.width, h: y.height, dx: p.clientX - y.left, dy: p.clientY - y.top, button: { i: n.i } }, this._dragged = !1;
+          this._press = { path: n.path, x: m.clientX, y: m.clientY, w: y.width, h: y.height, dx: m.clientX - y.left, dy: m.clientY - y.top, button: { i: n.i } }, this._dragged = !1;
           return;
         }
         const h = this._cards(e)[0];
         if (!h) return;
-        const _ = this._rect(h.el);
-        this._press = { path: h.path, x: p.clientX, y: p.clientY, w: _.width, h: _.height, dx: p.clientX - _.left, dy: p.clientY - _.top }, this._dragged = !1;
+        const g = this._rect(h.el);
+        this._press = { path: h.path, x: m.clientX, y: m.clientY, w: g.width, h: g.height, dx: m.clientX - g.left, dy: m.clientY - g.top }, this._dragged = !1;
         return;
       }
       if (e.type === "pointerup") {
@@ -11403,27 +11441,27 @@ const vo = class vo extends Dt {
         this._addAt = void 0, this._del = void 0;
         return;
       }
-      if (e.composedPath().some((p) => p.localName === "glass-dock" && p._loan)) {
+      if (e.composedPath().some((m) => m.localName === "glass-dock" && m._loan)) {
         if (this._dockNav(e), this._popAt) {
-          const p = O(this._config, this._popAt), h = p?.type === "custom:glass-popup" ? -1 : (p?.cards ?? []).findIndex((g) => g.type === "custom:glass-popup"), _ = h < 0 ? this._popAt : [...this._popAt, "cards", h], y = O(this._config, _);
-          this._keepPop = !0, this._sel = _, y?.type === "custom:glass-popup" && ta("glass-popup", ["pages", "dots"].includes(to(y).kind) ? ["bottom_menu", "pages"] : ["bottom_menu"]);
+          const m = O(this._config, this._popAt), h = m?.type === "custom:glass-popup" ? -1 : (m?.cards ?? []).findIndex((b) => b.type === "custom:glass-popup"), g = h < 0 ? this._popAt : [...this._popAt, "cards", h], y = O(this._config, g);
+          this._keepPop = !0, this._sel = g, y?.type === "custom:glass-popup" && ta("glass-popup", ["pages", "dots"].includes(to(y).kind) ? ["bottom_menu", "pages"] : ["bottom_menu"]);
         }
         return;
       }
-      const l = t.find((p) => p.lentBy)?.lentBy;
+      const l = t.find((m) => m.lentBy)?.lentBy;
       if (l && te.has(l)) {
-        const p = this._find(te.get(l), l);
-        if (p) {
-          this._sel = p;
+        const m = this._find(te.get(l), l);
+        if (m) {
+          this._sel = m;
           return;
         }
       }
-      const d = this._cards(e)[0], m = e;
-      if (d && (this._marking || m.metaKey || m.ctrlKey || m.shiftKey) && et(d.path) && !this._sbCardOf(d.path)) {
-        m.shiftKey ? this._markTo(d.path) : this._mark(d.path);
+      const d = this._cards(e)[0], p = e;
+      if (d && (this._marking || p.metaKey || p.ctrlKey || p.shiftKey) && et(d.path) && !this._sbCardOf(d.path)) {
+        p.shiftKey ? this._markTo(d.path) : this._mark(d.path);
         return;
       }
-      d ? this._sel = d.path : this._popAt && e.composedPath().some((p) => p.classList?.contains("glass-studio-pop")) && (this._sel = this._popAt), this._dockNav(e);
+      d ? this._sel = d.path : this._popAt && e.composedPath().some((m) => m.classList?.contains("glass-studio-pop")) && (this._sel = this._popAt), this._dockNav(e);
     }, this._onPreviewMove = (e) => {
       const t = this._press;
       if (t && e.buttons & 1 && (this._dragged || Math.hypot(e.clientX - t.x, e.clientY - t.y) > 6)) {
@@ -11438,8 +11476,8 @@ const vo = class vo extends Dt {
         const n = this._box(new DOMRect(e.clientX, e.clientY, 0, 0));
         if (n.x >= Math.min(o.x, o.x + o.w - 80) && n.x <= o.x + o.w + 4 && n.y >= this._toolsTop(o) - 4 && n.y <= o.y + 2) return;
       }
-      const i = this._cards(e)[0];
-      this._hover = i ? this._box(this._rect(i.el)) : void 0, this._hoverPath = i?.path;
+      const a = this._cards(e)[0];
+      this._hover = a ? this._box(this._rect(a.el)) : void 0, this._hoverPath = a?.path;
       const s = e.composedPath();
       this._gapEvent = { clientX: e.clientX, clientY: e.clientY, composedPath: () => s }, !this._addAt && !this._gapRaf && (this._gapRaf = requestAnimationFrame(() => {
         this._gapRaf = 0;
@@ -11470,8 +11508,8 @@ const vo = class vo extends Dt {
         (!n != !r || n && r && (!W(n.list, r.list) || n.i !== r.i || !!n.into != !!r.into)) && (this._drop = n), this._autoScroll(e);
         return;
       }
-      const i = this._press;
-      i && this._dragged && e.buttons & 1 && !e.composedPath().includes(this.renderRoot.querySelector(".stage")) && (this._pdrag = this._box(new DOMRect(e.clientX - i.dx, e.clientY - i.dy, i.w, i.h)), this._target = void 0, this._autoScroll(void 0));
+      const a = this._press;
+      a && this._dragged && e.buttons & 1 && !e.composedPath().includes(this.renderRoot.querySelector(".stage")) && (this._pdrag = this._box(new DOMRect(e.clientX - a.dx, e.clientY - a.dy, a.w, a.h)), this._target = void 0, this._autoScroll(void 0));
     }, this._onWinUp = () => {
       this._wdrag && (this._target && this._dropAt(this._wdrag.path, this._target), this._target = void 0, setTimeout(() => this._dragged = !1)), this._wpress = void 0, this._wdrag = void 0, this._wclone?.remove(), this._wclone = void 0, this._tdrag && (this._drop && this._dropAt(this._tdrag.path, { list: this._drop.list, i: this._drop.i, label: "" }), this._tclick = !0, setTimeout(() => this._tclick = !1)), this._tpress = void 0, this._tdrag = void 0, this._drop = void 0, this._press && (this._press = void 0, this._pdrag = void 0, this._target = void 0), this._autoScroll(void 0);
     }, this._pgCache = /* @__PURE__ */ new WeakMap(), this._popEls = [], this._keepPop = !1, this._onEditSidebar = (e) => {
@@ -11487,7 +11525,7 @@ const vo = class vo extends Dt {
     })(), this._onResizeMove = (e) => {
       const t = this._rz;
       if (!t) return;
-      const o = 8, i = (t.w - o * (t.span - 1)) / t.span, s = (t.h - o * (t.rows - 1)) / t.rows, n = Math.max(1, Math.min(t.cols, Math.round((t.w + e.clientX - t.x + o) / (i + o)))), r = Math.max(1, Math.min(6, Math.round((t.h + e.clientY - t.y + o) / (s + o))));
+      const o = 8, a = (t.w - o * (t.span - 1)) / t.span, s = (t.h - o * (t.rows - 1)) / t.rows, n = Math.max(1, Math.min(t.cols, Math.round((t.w + e.clientX - t.x + o) / (a + o)))), r = Math.max(1, Math.min(6, Math.round((t.h + e.clientY - t.y + o) / (s + o))));
       (n !== this._resizing?.span || r !== this._resizing?.rows) && (this._resizing = { path: t.path, span: n, rows: r });
     }, this._onResizeUp = () => {
       window.removeEventListener("pointermove", this._onResizeMove), window.removeEventListener("pointerup", this._onResizeUp);
@@ -11513,10 +11551,10 @@ const vo = class vo extends Dt {
       this._barSize || (this._barSize = new ResizeObserver(this._fitBar)).observe(e);
       const t = `${e.clientWidth}|${e.childElementCount}|${e.textContent.length}|${Pt()}|${e.querySelectorAll("select").length}`;
       if (t === this._barKey) return;
-      const o = [1, 2, 3, 4, 5, 6, 7, 8].map((s) => `f${s}`), i = [...e.children].filter((s) => !s.classList.contains("bar-confirm")).pop();
+      const o = [1, 2, 3, 4, 5, 6, 7, 8].map((s) => `f${s}`), a = [...e.children].filter((s) => !s.classList.contains("bar-confirm")).pop();
       e.classList.remove(...o);
       for (const s of o) {
-        if (i.getBoundingClientRect().right <= e.getBoundingClientRect().right - 11) break;
+        if (a.getBoundingClientRect().right <= e.getBoundingClientRect().right - 11) break;
         e.classList.add(s);
       }
       this._barKey = t;
@@ -11620,19 +11658,19 @@ const vo = class vo extends Dt {
    * dashboards (large) only the parts at `touch` – the rest stays shared with the history.
    */
   _draft(...e) {
-    const { __sources: t, ...o } = this._config, i = structuredClone(o);
-    if (!t) return i;
-    i.__sources = t;
+    const { __sources: t, ...o } = this._config, a = structuredClone(o);
+    if (!t) return a;
+    a.__sources = t;
     for (const s of e) {
       if (s[0] !== "__sources") continue;
-      let n = i;
+      let n = a;
       for (let r = 0; r < s.length; r++) {
         const l = n?.[s[r]];
         if (!l || typeof l != "object") break;
         n[s[r]] = r === s.length - 1 ? structuredClone(l) : Array.isArray(l) ? [...l] : { ...l }, n = n[s[r]];
       }
     }
-    return i;
+    return a;
   }
   _main() {
     if (this._mainOf?.from !== this._config) {
@@ -11649,7 +11687,7 @@ const vo = class vo extends Dt {
   }
   /** Is a change of the card at `path` for the phone alone now. */
   _phoneAt(e) {
-    return me() && this._phoneOk(e);
+    return pe() && this._phoneOk(e);
   }
   /** The card at `path` as its settings show it: on a phone with the phone's own. */
   _viewOf(e, t) {
@@ -11662,18 +11700,18 @@ const vo = class vo extends Dt {
   }
   /** The dashboard card's own settings, likewise. */
   _dashView() {
-    return me() ? Ue(this._main(), !0) : this._main();
+    return pe() ? Ue(this._main(), !0) : this._main();
   }
   _with(e, t) {
-    const o = this._draft(e.slice(0, -1)), i = O(o, e.slice(0, -1)), s = e[e.length - 1];
-    return Array.isArray(i) && typeof s == "number" ? t === void 0 ? i.splice(s, 1) : i[s] = t : i && (t === void 0 ? delete i[s] : i[s] = t), o;
+    const o = this._draft(e.slice(0, -1)), a = O(o, e.slice(0, -1)), s = e[e.length - 1];
+    return Array.isArray(a) && typeof s == "number" ? t === void 0 ? a.splice(s, 1) : a[s] = t : a && (t === void 0 ? delete a[s] : a[s] = t), o;
   }
   /** The areas shown for the device being previewed: its own (responsive) list if it has one. */
   _areas() {
-    const e = this._config, t = H.mode, o = e.responsive?.[t] ?? {}, i = xe(it((o.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !qo.includes(r) && !(r in (e.areas ?? {}))), s = [...qo, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...i.map((r) => `areas.${r}`), "overlay"], n = [];
+    const e = this._config, t = H.mode, o = e.responsive?.[t] ?? {}, a = xe(it((o.grid ?? e.grid)?.areas)).filter((r) => r !== "." && !qo.includes(r) && !(r in (e.areas ?? {}))), s = [...qo, ...Object.keys(e.areas ?? {}).map((r) => `areas.${r}`), ...a.map((r) => `areas.${r}`), "overlay"], n = [];
     for (const r of s) {
       const l = r.startsWith("areas.") ? ["areas", r.slice(6)] : [r], d = r.startsWith("areas.") ? o.areas?.[r.slice(6)] : o[r];
-      d !== null && (Array.isArray(d) ? n.push({ name: r, path: ["responsive", t, ...l], own: !0 }) : (Array.isArray(O(e, l)) || r === "overlay" || r.startsWith("areas.") && i.includes(r.slice(6)) || qo.includes(r) && xe(it((o.grid ?? e.grid)?.areas)).includes(r)) && n.push({ name: r, path: l, own: !1 }));
+      d !== null && (Array.isArray(d) ? n.push({ name: r, path: ["responsive", t, ...l], own: !0 }) : (Array.isArray(O(e, l)) || r === "overlay" || r.startsWith("areas.") && a.includes(r.slice(6)) || qo.includes(r) && xe(it((o.grid ?? e.grid)?.areas)).includes(r)) && n.push({ name: r, path: l, own: !1 }));
     }
     return n;
   }
@@ -11686,31 +11724,31 @@ const vo = class vo extends Dt {
     let o = this._index;
     if (!o || o.cfg !== this._config || o.mode !== H.mode) {
       o = { cfg: this._config, mode: H.mode, byObj: /* @__PURE__ */ new Map(), byJson: /* @__PURE__ */ new Map() };
-      const _ = (g, w) => {
-        o.byObj.set(g, w);
-        const v = this._jsonOf(g);
+      const g = (b, w) => {
+        o.byObj.set(b, w);
+        const v = this._jsonOf(b);
         o.byJson.set(v, [...o.byJson.get(v) ?? [], w]);
-        const $ = ue(g);
+        const $ = ue(b);
         $ && y($.list, [...w, ...$.at]);
-      }, y = (g, w) => g.forEach((v, $) => _(v, [...w, $]));
-      for (const g of this._areas()) y(O(this._config, g.path) ?? [], g.path);
-      for (const g of this._srcLists())
-        g.list.forEach((w, v) => {
-          Q(w) && _(w, [...g.path, v]);
+      }, y = (b, w) => b.forEach((v, $) => g(v, [...w, $]));
+      for (const b of this._areas()) y(O(this._config, b.path) ?? [], b.path);
+      for (const b of this._srcLists())
+        b.list.forEach((w, v) => {
+          Q(w) && g(w, [...b.path, v]);
         });
       this._index = o;
     }
-    const i = o.byObj.get(e);
-    if (i) return i;
+    const a = o.byObj.get(e);
+    if (a) return a;
     const s = o.byJson.get(this._jsonOf(e)) ?? [];
     if (s.length < 2 || !t) return s[0];
-    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], l = this._areas().find((_) => _.name === r || _.name === `areas.${r}`), d = l ? s.filter((_) => W(_.slice(0, l.path.length), l.path)) : s;
+    const n = this._sectionOf(t), r = (n?.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], l = this._areas().find((g) => g.name === r || g.name === `areas.${r}`), d = l ? s.filter((g) => W(g.slice(0, l.path.length), l.path)) : s;
     if (d.length < 2 || !n) return d[0] ?? s[0];
-    const m = this._jsonOf(e), p = [], h = (_, y) => {
-      for (const g of _.querySelectorAll("*"))
-        te.has(g) && this._jsonOf(te.get(g)) === m && p.push(g), g.shadowRoot && y < 8 && h(g.shadowRoot, y + 1);
+    const p = this._jsonOf(e), m = [], h = (g, y) => {
+      for (const b of g.querySelectorAll("*"))
+        te.has(b) && this._jsonOf(te.get(b)) === p && m.push(b), b.shadowRoot && y < 8 && h(b.shadowRoot, y + 1);
     };
-    return h(n, 0), d[p.indexOf(t)] ?? d[0];
+    return h(n, 0), d[m.indexOf(t)] ?? d[0];
   }
   /** The dashboard area (its `section.area`) an element of the preview sits in. */
   _sectionOf(e) {
@@ -11748,7 +11786,7 @@ const vo = class vo extends Dt {
    * a single one would, the others right after it.
    */
   _dropAll(e, t) {
-    const [o, ...i] = e;
+    const [o, ...a] = e;
     if (e.some((w) => de(t.list, w) || t.group && de(t.group.anchor, w)) || !Array.isArray(O(this._config, t.list))) return;
     const s = this._config, n = this._past;
     if (t.anchor && e.every((w) => W(w.slice(0, -1), t.list) && this._phoneOrder(w))) {
@@ -11759,20 +11797,20 @@ const vo = class vo extends Dt {
       }), this._config !== s && (this._past = [...n.slice(-49), s]), this._setMarks(e);
       return;
     }
-    const r = (w, v) => i.filter(($) => W($.slice(0, -1), w) && $[$.length - 1] < v).length, l = (w) => w.map((v, $) => typeof v == "number" ? v - r(w.slice(0, $), v) : v), d = i.map((w) => structuredClone(O(s, w))), m = this._draft(...i.map((w) => w.slice(0, -1)));
-    for (const w of [...i].reverse()) O(m, w.slice(0, -1)).splice(w[w.length - 1], 1);
-    this._set(m, !1), this._sel = l(o), this._dropOne(this._sel, {
+    const r = (w, v) => a.filter(($) => W($.slice(0, -1), w) && $[$.length - 1] < v).length, l = (w) => w.map((v, $) => typeof v == "number" ? v - r(w.slice(0, $), v) : v), d = a.map((w) => structuredClone(O(s, w))), p = this._draft(...a.map((w) => w.slice(0, -1)));
+    for (const w of [...a].reverse()) O(p, w.slice(0, -1)).splice(w[w.length - 1], 1);
+    this._set(p, !1), this._sel = l(o), this._dropOne(this._sel, {
       ...t,
       list: l(t.list),
       i: t.i - r(t.list, t.i),
       ...t.group ? { group: { ...t.group, anchor: l(t.group.anchor) } } : {}
     }), this._insertRest(d);
-    const p = this._sel, h = p.slice(0, -1), _ = p[p.length - 1], y = e.map((w, v) => [...h, _ + v]);
+    const m = this._sel, h = m.slice(0, -1), g = m[m.length - 1], y = e.map((w, v) => [...h, g + v]);
     if (t.anchor)
       for (let w = 1; w < y.length; w++)
         this._sel = y[w], this._reorder(h, O(this._config, y[w - 1]), !0);
-    const g = JSON.stringify(this._config) !== JSON.stringify(s);
-    this._past = g ? [...n.slice(-49), s] : n, g ? this._future = [] : this._set(s, !1), this._setMarks(y);
+    const b = JSON.stringify(this._config) !== JSON.stringify(s);
+    this._past = b ? [...n.slice(-49), s] : n, b ? this._future = [] : this._set(s, !1), this._setMarks(y);
   }
   _dropOne(e, t) {
     if (t.group) return this._group(e, t.group.anchor, t.group.layout, t.group.after);
@@ -11783,38 +11821,38 @@ const vo = class vo extends Dt {
     this._move(e, t.list, t.i), t.anchor && this._reorder(t.list, t.anchor, t.after);
   }
   /** Wraps the card at `anchor` and the dragged one into a new row / column panel. */
-  _group(e, t, o, i) {
+  _group(e, t, o, a) {
     if (de(t, e) || W(t, e)) return;
-    const s = this._draft(e.slice(0, -1), t.slice(0, -1)), n = O(s, e), r = O(s, t), { view_layout: l, ...d } = r, m = {
+    const s = this._draft(e.slice(0, -1), t.slice(0, -1)), n = O(s, e), r = O(s, t), { view_layout: l, ...d } = r, p = {
       type: "custom:glass-panel",
       layout: o,
       gap: 14,
       padding: 0,
       transparent: !0,
       ...l ? { view_layout: l } : {},
-      cards: i ? [d, n] : [n, d]
-    }, p = O(s, t.slice(0, -1));
-    p[t[t.length - 1]] = m;
+      cards: a ? [d, n] : [n, d]
+    }, m = O(s, t.slice(0, -1));
+    m[t[t.length - 1]] = p;
     const h = O(s, e.slice(0, -1));
     h.splice(h.indexOf(n), 1), this._set(s);
-    const _ = this._findIn(s, m);
-    this._sel = _ ? [..._, "cards", i ? 1 : 0] : [];
+    const g = this._findIn(s, p);
+    this._sel = g ? [...g, "cards", a ? 1 : 0] : [];
   }
   /**
    * A new card beside `anchor`, across its container's axis. The only card of a panel:
    * the panel turns that way; otherwise the anchor and the new card become a group.
    */
   _groupAdd(e, t) {
-    const o = this._draft(e.anchor.slice(0, -2)), i = O(o, e.anchor.slice(0, -1)), s = O(o, e.anchor.slice(0, -2)), n = e.anchor[e.anchor.length - 1];
+    const o = this._draft(e.anchor.slice(0, -2)), a = O(o, e.anchor.slice(0, -1)), s = O(o, e.anchor.slice(0, -2)), n = e.anchor[e.anchor.length - 1];
     if (!Array.isArray(s) && s?.type === "custom:glass-panel" && this._parentLayout(e.anchor) === "grid") {
-      i.splice(e.after ? n + 1 : n, 0, t), this._set(o), this._sel = [...e.anchor.slice(0, -1), e.after ? n + 1 : n];
+      a.splice(e.after ? n + 1 : n, 0, t), this._set(o), this._sel = [...e.anchor.slice(0, -1), e.after ? n + 1 : n];
       return;
     }
-    if (!Array.isArray(s) && s?.type === "custom:glass-panel" && i.length === 1) {
-      s.layout = e.layout, i.splice(e.after ? 1 : 0, 0, t), this._set(o), this._sel = [...e.anchor.slice(0, -1), e.after ? 1 : 0];
+    if (!Array.isArray(s) && s?.type === "custom:glass-panel" && a.length === 1) {
+      s.layout = e.layout, a.splice(e.after ? 1 : 0, 0, t), this._set(o), this._sel = [...e.anchor.slice(0, -1), e.after ? 1 : 0];
       return;
     }
-    const r = i[n], { view_layout: l, ...d } = r, m = {
+    const r = a[n], { view_layout: l, ...d } = r, p = {
       type: "custom:glass-panel",
       layout: e.layout,
       gap: 14,
@@ -11823,14 +11861,14 @@ const vo = class vo extends Dt {
       ...l ? { view_layout: l } : {},
       cards: e.after ? [d, t] : [t, d]
     };
-    i[n] = m, this._set(o), this._sel = [...e.anchor, "cards", e.after ? 1 : 0];
+    a[n] = p, this._set(o), this._sel = [...e.anchor, "cards", e.after ? 1 : 0];
   }
   _findIn(e, t) {
-    const o = (i, s) => {
-      if (i === t) return s;
-      if (i && typeof i == "object")
-        for (const [n, r] of Object.entries(i)) {
-          const l = o(r, [...s, Array.isArray(i) ? Number(n) : n]);
+    const o = (a, s) => {
+      if (a === t) return s;
+      if (a && typeof a == "object")
+        for (const [n, r] of Object.entries(a)) {
+          const l = o(r, [...s, Array.isArray(a) ? Number(n) : n]);
           if (l) return l;
         }
     };
@@ -11841,19 +11879,19 @@ const vo = class vo extends Dt {
    * order, not the list's – so the moved card is put next to the anchor there too
    * (every card of the list gets its place on this device).
    */
-  _reorder(e, t, o, i = !1) {
+  _reorder(e, t, o, a = !1) {
     const s = H.mode, n = O(this._config, e), r = this._sel.length ? O(this._config, this._sel) : void 0;
-    if (!n || !r || !i && !n.some((h) => oi(h, s) !== "")) return;
+    if (!n || !r || !a && !n.some((h) => oi(h, s) !== "")) return;
     const l = this._inOrder(n).filter((h) => h !== r), d = l.findIndex((h) => this._jsonOf(h) === this._jsonOf(t));
     if (d < 0) return;
     l.splice(o ? d + 1 : d, 0, r);
-    const m = this._draft(e), p = O(m, e);
-    n.forEach((h, _) => p[_] = Jt(p[_], s, String(l.indexOf(h) + 1))), this._set(m, i);
+    const p = this._draft(e), m = O(p, e);
+    n.forEach((h, g) => m[g] = Jt(m[g], s, String(l.indexOf(h) + 1))), this._set(p, a);
   }
   /** The cards of a list as the previewed device orders them. */
   _inOrder(e, t = H.mode) {
-    const o = (i, s) => (Number(oi(i, t)) || 0) * 1e3 + s;
-    return e.map((i, s) => ({ c: i, k: o(i, s) })).sort((i, s) => i.k - s.k).map((i) => i.c);
+    const o = (a, s) => (Number(oi(a, t)) || 0) * 1e3 + s;
+    return e.map((a, s) => ({ c: a, k: o(a, s) })).sort((a, s) => a.k - s.k).map((a) => a.c);
   }
   /** The indexes of a list in the order the previewed device shows them. */
   _seenIdx(e) {
@@ -11862,8 +11900,8 @@ const vo = class vo extends Dt {
   }
   /** Where a new card goes in the list to show right before its card `k` on the previewed device: after the one shown before it. */
   _before(e, t) {
-    const o = this._seenIdx(e), i = o.indexOf(t);
-    return i < 0 ? t : i ? o[i - 1] + 1 : 0;
+    const o = this._seenIdx(e), a = o.indexOf(t);
+    return a < 0 ? t : a ? o[a - 1] + 1 : 0;
   }
   /** Is the card moved among its siblings for the phone alone (a panel with pages has one order for all). */
   _phoneOrder(e) {
@@ -11874,10 +11912,10 @@ const vo = class vo extends Dt {
   /** A card new in a list whose cards have an order of their own on a device: it follows the one before it there too. */
   _settleIn(e, t) {
     for (const o of Fe) {
-      const i = (l) => l?.responsive?.[o]?.view_layout?.order !== void 0;
-      i(e[t]) && (e[t] = Jt(e[t], o, ""));
+      const a = (l) => l?.responsive?.[o]?.view_layout?.order !== void 0;
+      a(e[t]) && (e[t] = Jt(e[t], o, ""));
       const s = e[t], n = e.filter((l, d) => d !== t);
-      if (!n.some(i)) continue;
+      if (!n.some(a)) continue;
       const r = this._inOrder(n, o);
       r.splice(t ? r.indexOf(e[t - 1]) + 1 : 0, 0, s), e.splice(0, e.length, ...e.map((l) => Jt(l, o, String(r.indexOf(l) + 1))));
     }
@@ -11885,39 +11923,39 @@ const vo = class vo extends Dt {
   /** Moves the node at `from` into list `to` before index `i`. */
   _move(e, t, o) {
     if (de(t, e)) return;
-    const i = this._draft(e.slice(0, -1), t), s = O(i, e.slice(0, -1)), n = O(i, t), r = e[e.length - 1];
+    const a = this._draft(e.slice(0, -1), t), s = O(a, e.slice(0, -1)), n = O(a, t), r = e[e.length - 1];
     if (!Array.isArray(s) || !Array.isArray(n)) return;
     if (s === n) {
       if (o === r || o === r + 1) return;
-      const p = Re(s, r, o > r ? o - 1 : o);
-      s.splice(0, s.length, ...p), this._set(i), this._sel = [...t, o > r ? o - 1 : o];
+      const m = Re(s, r, o > r ? o - 1 : o);
+      s.splice(0, s.length, ...m), this._set(a), this._sel = [...t, o > r ? o - 1 : o];
       return;
     }
     const [l] = s.splice(r, 1), d = W(t.slice(0, e.length - 1), e.slice(0, -1)) && typeof t[e.length - 1] == "number" && t[e.length - 1] > r;
-    n.splice(o, 0, l), this._settleIn(n, o), this._set(i);
-    const m = d ? [...t.slice(0, e.length - 1), t[e.length - 1] - 1, ...t.slice(e.length)] : t;
-    this._sel = [...m, o];
+    n.splice(o, 0, l), this._settleIn(n, o), this._set(a);
+    const p = d ? [...t.slice(0, e.length - 1), t[e.length - 1] - 1, ...t.slice(e.length)] : t;
+    this._sel = [...p, o];
   }
   _insert(e, t, o) {
-    const i = this._draft(e);
-    let s = O(i, e);
+    const a = this._draft(e);
+    let s = O(a, e);
     if (!Array.isArray(s)) {
-      let r = i;
+      let r = a;
       for (const l of e.slice(0, -1)) r = r[l] ??= {};
       s = r[e[e.length - 1]] = [];
     }
     const n = o ?? s.length;
-    s.splice(n, 0, t), this._settleIn(s, n), this._set(i), this._sel = [...e, n], this._checkPage(e, t, n);
+    s.splice(n, 0, t), this._settleIn(s, n), this._set(a), this._sel = [...e, n], this._checkPage(e, t, n);
   }
   /** The preview's paged panel that shows `list`. */
   _pagedPanel(e) {
     const t = this._dash?.shadowRoot;
     if (!t) return;
     let o;
-    const i = JSON.stringify(e), s = (n, r) => {
+    const a = JSON.stringify(e), s = (n, r) => {
       for (const l of n.querySelectorAll("*")) {
         if (o) return;
-        l.localName === "glass-panel" && l._paged && (l._config?.cards === e || JSON.stringify(l._config?.cards) === i) && (o = l), l.shadowRoot && r < 8 && s(l.shadowRoot, r + 1);
+        l.localName === "glass-panel" && l._paged && (l._config?.cards === e || JSON.stringify(l._config?.cards) === a) && (o = l), l.shadowRoot && r < 8 && s(l.shadowRoot, r + 1);
       }
     };
     return s(t, 0), o;
@@ -11928,38 +11966,38 @@ const vo = class vo extends Dt {
    */
   _checkPage(e, t, o) {
     this._pageAsk = void 0, setTimeout(() => {
-      const i = O(this._config, e);
-      if (!Array.isArray(i) || !i.includes(t)) return;
-      const s = this._pagedPanel(i), n = s?._starts;
+      const a = O(this._config, e);
+      if (!Array.isArray(a) || !a.includes(t)) return;
+      const s = this._pagedPanel(a), n = s?._starts;
       if (!s || !n) return;
-      const r = (_) => {
+      const r = (g) => {
         let y = 0;
-        for (; y + 1 < n.length && _ >= n[y + 1]; ) y++;
+        for (; y + 1 < n.length && g >= n[y + 1]; ) y++;
         return y;
-      }, l = (_) => s._children.find((y) => te.get(y) === _ && y.isConnected && y.offsetHeight), d = l(t), m = i.slice(0, i.indexOf(t)).reverse().map(l).find(Boolean);
-      if (!d || !m) return;
-      const p = r(m.offsetTop), h = r(d.offsetTop);
-      h <= p || (this._pageAsk = { list: e, card: t, page: p, rows: this._fitRows(s, p, d), text: `${c("The card didn't fit on page")} ${p + 1} – ${c("it is on page")} ${h + 1}.` });
+      }, l = (g) => s._children.find((y) => te.get(y) === g && y.isConnected && y.offsetHeight), d = l(t), p = a.slice(0, a.indexOf(t)).reverse().map(l).find(Boolean);
+      if (!d || !p) return;
+      const m = r(p.offsetTop), h = r(d.offsetTop);
+      h <= m || (this._pageAsk = { list: e, card: t, page: m, rows: this._fitRows(s, m, d), text: `${c("The card didn't fit on page")} ${m + 1} – ${c("it is on page")} ${h + 1}.` });
     }, 700);
   }
   /** Row heights that fit the page's rows and the card's row on the page (px rows scaled down, at most by 40 %). */
   _fitRows(e, t, o) {
-    const i = e.shadowRoot?.querySelector(".body");
-    if (!i) return;
-    const s = getComputedStyle(i).gridTemplateRows.split(/\s+/).map((k) => parseFloat(k) || 0), n = e._config?.gap ?? 16, r = [];
+    const a = e.shadowRoot?.querySelector(".body");
+    if (!a) return;
+    const s = getComputedStyle(a).gridTemplateRows.split(/\s+/).map((k) => parseFloat(k) || 0), n = e._config?.gap ?? 16, r = [];
     let l = 0;
     for (const k of s)
       r.push(l), l += k + n;
-    const d = (k) => r.findIndex((L, B) => k >= L - 1 && k < (r[B + 1] ?? 1 / 0) - 1), m = d(e._starts[t]), p = d(o.offsetTop + o.offsetHeight - 1);
-    if (m < 0 || p < m) return;
-    const h = De(e._config?.row_heights).map(String), _ = (k) => /^\d*\.?\d+px$/.test(h[k] ?? "");
-    let y = 0, g = 0;
-    for (let k = m; k <= p; k++) _(k) ? y += s[k] : g += s[k];
-    const v = (e._pageH - g - (p - m) * n) / y;
+    const d = (k) => r.findIndex((L, B) => k >= L - 1 && k < (r[B + 1] ?? 1 / 0) - 1), p = d(e._starts[t]), m = d(o.offsetTop + o.offsetHeight - 1);
+    if (p < 0 || m < p) return;
+    const h = De(e._config?.row_heights).map(String), g = (k) => /^\d*\.?\d+px$/.test(h[k] ?? "");
+    let y = 0, b = 0;
+    for (let k = p; k <= m; k++) g(k) ? y += s[k] : b += s[k];
+    const v = (e._pageH - b - (m - p) * n) / y;
     if (!y || v >= 1 || v < 0.6) return;
     const $ = s.map((k, L) => h[L] ?? `${Math.round(k)}px`);
-    for (let k = m; k <= p; k++) _(k) && ($[k] = `${Math.floor(s[k] * v)}px`);
-    return $.slice(0, Math.max(h.length, p + 1)).join(" ");
+    for (let k = p; k <= m; k++) g(k) && ($[k] = `${Math.floor(s[k] * v)}px`);
+    return $.slice(0, Math.max(h.length, m + 1)).join(" ");
   }
   /** Fits the added card on its page: the panel's rows there a little lower. */
   _fitPage() {
@@ -11976,8 +12014,8 @@ const vo = class vo extends Dt {
     for (const o of e.composedPath()) {
       if (o === this._dash) break;
       if (o instanceof Element && te.has(o)) {
-        const i = this._find(te.get(o), o);
-        i && t.push({ el: o, path: i });
+        const a = this._find(te.get(o), o);
+        a && t.push({ el: o, path: a });
       }
     }
     return t;
@@ -11987,8 +12025,8 @@ const vo = class vo extends Dt {
     for (const t of e.composedPath()) {
       if (t === this._dash) break;
       if (t instanceof Element && t.localName === "section" && t.classList.contains("area")) {
-        const o = (t.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], i = this._areas().find((s) => s.name === o || s.name === `areas.${o}`);
-        if (i) return { el: t, path: i.path };
+        const o = (t.getAttribute("style") ?? "").match(/grid-area:\s*([\w-]+)/)?.[1], a = this._areas().find((s) => s.name === o || s.name === `areas.${o}`);
+        if (a) return { el: t, path: a.path };
       }
     }
   }
@@ -12003,7 +12041,7 @@ const vo = class vo extends Dt {
   }
   /** Where a drop at the pointer would go. */
   _targetAt(e) {
-    const t = this._press.path, o = (r) => V(O(this._config, r)), i = (r) => {
+    const t = this._press.path, o = (r) => V(O(this._config, r)), a = (r) => {
       if (this._sbCardOf(r)) return this._sbLabel(r);
       const l = o(r);
       return l.sub && l.title === c("Room") ? l.sub : l.sub ? `${l.title} ${l.sub}` : l.title;
@@ -12011,24 +12049,24 @@ const vo = class vo extends Dt {
     for (const { el: r, path: l } of this._cards(e)) {
       if (this._inDrag(t, l)) return;
       if (this._sbCardOf(t)) return this._sbTargetAt(e, t, r, l) ?? void 0;
-      const d = this._rect(r), m = O(this._config, l), p = ue(m), h = e.clientX > d.left + s && e.clientX < d.right - s && e.clientY > d.top + s && e.clientY < d.bottom - s;
-      if (p && h) return { list: [...l, ...p.at], i: p.list.length, into: this._box(d), label: `${c("Into")} ${i(l)}` };
-      const _ = l.slice(0, -1), y = l[l.length - 1], g = this._parentLayout(l), w = g === "row" || g === "grid", v = (e.clientX - d.left) / d.width, $ = (e.clientY - d.top) / d.height;
-      if (!p && g !== "grid" && !this._sbCardOf(l)) {
+      const d = this._rect(r), p = O(this._config, l), m = ue(p), h = e.clientX > d.left + s && e.clientX < d.right - s && e.clientY > d.top + s && e.clientY < d.bottom - s;
+      if (m && h) return { list: [...l, ...m.at], i: m.list.length, into: this._box(d), label: `${c("Into")} ${a(l)}` };
+      const g = l.slice(0, -1), y = l[l.length - 1], b = this._parentLayout(l), w = b === "row" || b === "grid", v = (e.clientX - d.left) / d.width, $ = (e.clientY - d.top) / d.height;
+      if (!m && b !== "grid" && !this._sbCardOf(l)) {
         const B = w ? $ < 0.25 ? "before" : $ > 0.75 ? "after" : "" : v < 0.25 ? "before" : v > 0.75 ? "after" : "";
         if (B) {
           const T = B === "after", P = w ? this._box(new DOMRect(d.left, (T ? d.bottom : d.top) - 2, d.width, 4)) : this._box(new DOMRect((T ? d.right : d.left) - 2, d.top, 4, d.height));
           return {
-            list: _,
+            list: g,
             i: y,
             line: P,
             group: { anchor: l, layout: w ? "column" : "row", after: T },
-            label: `${c(w ? T ? "Below" : "Above" : T ? "Right of" : "Left of")} ${i(l)} (${c(w ? "new column" : "new row")})`
+            label: `${c(w ? T ? "Below" : "Above" : T ? "Right of" : "Left of")} ${a(l)} (${c(w ? "new column" : "new row")})`
           };
         }
       }
       const k = w ? v > 0.5 : $ > 0.5, L = w ? this._box(new DOMRect((k ? d.right : d.left) - 2, d.top, 4, d.height)) : this._box(new DOMRect(d.left, (k ? d.bottom : d.top) - 2, d.width, 4));
-      return { list: _, i: k ? y + 1 : y, line: L, anchor: m, after: k, label: `${c(k ? "After" : "Before")} ${i(l)}` };
+      return { list: g, i: k ? y + 1 : y, line: L, anchor: p, after: k, label: `${c(k ? "After" : "Before")} ${a(l)}` };
     }
     if (this._sbCardOf(t)) return;
     const n = this._areaAt(e);
@@ -12056,29 +12094,29 @@ const vo = class vo extends Dt {
    * leaving the studio (a link to another dashboard is not followed: the edits would be lost).
    */
   _dockNav(e) {
-    const t = e.composedPath(), o = t.find((p) => p.dataset?.i !== void 0 && p.localName === "button"), i = o && t.find((p) => p.localName === "glass-dock");
-    if (!o || !i?._config) return;
-    const s = i._loan;
+    const t = e.composedPath(), o = t.find((m) => m.dataset?.i !== void 0 && m.localName === "button"), a = o && t.find((m) => m.localName === "glass-dock");
+    if (!o || !a?._config) return;
+    const s = a._loan;
     if (s) {
-      const p = s.items[Number(o.dataset.i)];
-      p && s.pick(p.id);
+      const m = s.items[Number(o.dataset.i)];
+      m && s.pick(m.id);
       return;
     }
-    const n = i._config.items?.[Number(o.dataset.i)];
+    const n = a._config.items?.[Number(o.dataset.i)];
     if (!n) return;
-    const r = i._config;
+    const r = a._config;
     if (r.group && n.id && !n.tap_action)
-      return i._tap?.(n, e), this._revealRoom(String(r.group), String(n.id));
-    const l = String(n.link ?? (n.tap_action?.action === "navigate" ? n.tap_action.navigation_path : "") ?? ""), d = i._dots;
+      return a._tap?.(n, e), this._revealRoom(String(r.group), String(n.id));
+    const l = String(n.link ?? (n.tap_action?.action === "navigate" ? n.tap_action.navigation_path : "") ?? ""), d = a._dots;
     if (d && l === d.dots) return zn(d);
-    const m = (p) => {
-      i._hash = p ?? "", i.requestUpdate();
+    const p = (m) => {
+      a._hash = m ?? "", a.requestUpdate();
     };
     if (n.home || l === "#" || !l && !n.tap_action)
-      return this._closePopup(), this._dash && Ao(Co(this._dash), 0), m("");
-    if (l.startsWith("#") && (this._popPath(l) || this._srcPops?.some((p) => p.items.some((h) => h.hash === l)))) {
-      const p = this._popPath(l);
-      p ? this._sel = p : this._selShown = this._sel, this._showPopup(l), m(l), p && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(p))}"]`);
+      return this._closePopup(), this._dash && Ao(Co(this._dash), 0), p("");
+    if (l.startsWith("#") && (this._popPath(l) || this._srcPops?.some((m) => m.items.some((h) => h.hash === l)))) {
+      const m = this._popPath(l);
+      m ? this._sel = m : this._selShown = this._sel, this._showPopup(l), p(l), m && this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(m))}"]`);
     }
   }
   _autoScroll(e) {
@@ -12086,59 +12124,59 @@ const vo = class vo extends Dt {
     const t = 48;
     for (const o of e.composedPath()) {
       if (!(o instanceof Element)) continue;
-      const i = getComputedStyle(o), s = o.scrollWidth > o.clientWidth + 1 && /(auto|scroll)/.test(i.overflowX), n = o.scrollHeight > o.clientHeight + 1 && /(auto|scroll)/.test(i.overflowY);
+      const a = getComputedStyle(o), s = o.scrollWidth > o.clientWidth + 1 && /(auto|scroll)/.test(a.overflowX), n = o.scrollHeight > o.clientHeight + 1 && /(auto|scroll)/.test(a.overflowY);
       if (!s && !n) {
         if (o === this.renderRoot.querySelector(".stage")) break;
         continue;
       }
       const r = o.getBoundingClientRect(), l = s ? e.clientX < r.left + t ? -1 : e.clientX > r.right - t ? 1 : 0 : 0, d = n ? e.clientY < r.top + t ? -1 : e.clientY > r.bottom - t ? 1 : 0 : 0;
       if (!l && !d) continue;
-      const m = () => {
-        o.scrollBy(l * 12, d * 12), this._scroll = { el: o, dx: l, dy: d, raf: requestAnimationFrame(m) };
+      const p = () => {
+        o.scrollBy(l * 12, d * 12), this._scroll = { el: o, dx: l, dy: d, raf: requestAnimationFrame(p) };
       };
-      m();
+      p();
       return;
     }
   }
   /** The cards of a list as they sit in the preview: their elements, by index. */
   _childEls(e, t) {
-    const o = /* @__PURE__ */ new Map(), i = (s, n) => {
+    const o = /* @__PURE__ */ new Map(), a = (s, n) => {
       for (const r of s.querySelectorAll("*")) {
         if (te.has(r)) {
           const l = this._find(te.get(r), r);
           l && l.length === e.length + 1 && W(l.slice(0, -1), e) && o.set(l[l.length - 1], r);
           continue;
         }
-        r.shadowRoot && n < 8 && i(r.shadowRoot, n + 1);
+        r.shadowRoot && n < 8 && a(r.shadowRoot, n + 1);
       }
     };
-    return i(t, 0), o;
+    return a(t, 0), o;
   }
   /** Where a "+" goes for the pointer in the free space of a container (panel or area). */
   _gapAt(e) {
     const t = this._cards(e);
-    let o, i, s = "column";
+    let o, a, s = "column";
     const n = t[0];
     if (n && this._sbCardOf(n.path)) return this._sbGapAt(e, n);
     if (n && O(this._config, n.path)?.type === "custom:glass-dock") return this._dockPlus(n);
     if (n) {
-      const m = O(this._config, n.path), p = ue(m);
-      if (!p) {
-        const h = t.slice(1).find((y) => ue(O(this._config, y.path))) ?? this._areaAt(e), _ = () => {
+      const p = O(this._config, n.path), m = ue(p);
+      if (!m) {
+        const h = t.slice(1).find((y) => ue(O(this._config, y.path))) ?? this._areaAt(e), g = () => {
           if (!h) return [];
-          const y = n.path.slice(0, -1), g = this._childEls(y, h.el.shadowRoot ?? h.el), w = (O(this._config, y) ?? []).length;
-          return [...Array(w).keys()].map((v) => g.get(v) ? this._rect(g.get(v)) : void 0);
+          const y = n.path.slice(0, -1), b = this._childEls(y, h.el.shadowRoot ?? h.el), w = (O(this._config, y) ?? []).length;
+          return [...Array(w).keys()].map((v) => b.get(v) ? this._rect(b.get(v)) : void 0);
         };
-        return this._edgeAt(e, n, void 0, _);
+        return this._edgeAt(e, n, void 0, g);
       }
-      o = [...n.path, ...p.at], i = n.el.shadowRoot ?? n.el, s = m.layout === "grid" && m.masonry ? "masonry" : m.layout ?? "column";
+      o = [...n.path, ...m.at], a = n.el.shadowRoot ?? n.el, s = p.layout === "grid" && p.masonry ? "masonry" : p.layout ?? "column";
     } else {
-      const m = this._areaAt(e);
-      if (!m) return;
-      o = m.path, i = m.el;
+      const p = this._areaAt(e);
+      if (!p) return;
+      o = p.path, a = p.el;
     }
-    const r = this._childEls(o, i), l = (O(this._config, o) ?? []).length, d = [...Array(l).keys()].map((m) => r.get(m) ? this._rect(r.get(m)) : void 0);
-    return this._gapPlus(e, o, d, s, () => this._rect(n ? n.el : i));
+    const r = this._childEls(o, a), l = (O(this._config, o) ?? []).length, d = [...Array(l).keys()].map((p) => r.get(p) ? this._rect(r.get(p)) : void 0);
+    return this._gapPlus(e, o, d, s, () => this._rect(n ? n.el : a));
   }
   /**
    * A dock's "+": after its last button – under it in a dock at the side, right of it at the bottom.
@@ -12147,18 +12185,18 @@ const vo = class vo extends Dt {
   _dockPlus(e) {
     const t = e.el, o = O(this._config, e.path);
     if (t._loan || o.side === "inline") return;
-    const i = [...t.shadowRoot?.querySelectorAll("nav.dock") ?? []].map((d) => this._rect(d)).filter((d) => d.width && d.height), s = i.length ? new DOMRect(
-      Math.min(...i.map((d) => d.left)),
-      Math.min(...i.map((d) => d.top)),
-      Math.max(...i.map((d) => d.right)) - Math.min(...i.map((d) => d.left)),
-      Math.max(...i.map((d) => d.bottom)) - Math.min(...i.map((d) => d.top))
+    const a = [...t.shadowRoot?.querySelectorAll("nav.dock") ?? []].map((d) => this._rect(d)).filter((d) => d.width && d.height), s = a.length ? new DOMRect(
+      Math.min(...a.map((d) => d.left)),
+      Math.min(...a.map((d) => d.top)),
+      Math.max(...a.map((d) => d.right)) - Math.min(...a.map((d) => d.left)),
+      Math.max(...a.map((d) => d.bottom)) - Math.min(...a.map((d) => d.top))
     ) : this._rect(t), n = o.side === "left" || o.side === "right", r = this._box(new DOMRect(n ? s.left + s.width / 2 : s.right + 14, n ? s.bottom + 14 : s.top + s.height / 2, 0, 0)), l = (o.items ?? []).length;
     return { list: [...e.path, "items"], i: l, x: r.x, y: r.y, dock: e.path };
   }
   /* ── a dock's buttons moved: dragged in the preview, copied, cut and pasted ── */
   /** The dock's button under the pointer (not one lent to a pop-up). */
   _buttonAt(e) {
-    const t = e.composedPath(), o = t.find((d) => d.localName === "glass-dock"), { clientX: i, clientY: s } = e, n = (d) => Math.hypot(Math.max(d.left - i, 0, i - d.right), Math.max(d.top - s, 0, s - d.bottom)), r = t.find((d) => d.localName === "button" && d.dataset?.i !== void 0) ?? [...o?.shadowRoot?.querySelectorAll("nav.dock:not(.lent) button[data-i]") ?? []].map((d) => ({ b: d, d: n(d.getBoundingClientRect()) })).filter(({ d }) => d <= 8).sort((d, m) => d.d - m.d)[0]?.b;
+    const t = e.composedPath(), o = t.find((d) => d.localName === "glass-dock"), { clientX: a, clientY: s } = e, n = (d) => Math.hypot(Math.max(d.left - a, 0, a - d.right), Math.max(d.top - s, 0, s - d.bottom)), r = t.find((d) => d.localName === "button" && d.dataset?.i !== void 0) ?? [...o?.shadowRoot?.querySelectorAll("nav.dock:not(.lent) button[data-i]") ?? []].map((d) => ({ b: d, d: n(d.getBoundingClientRect()) })).filter(({ d }) => d <= 8).sort((d, p) => d.d - p.d)[0]?.b;
     if (!r || !o || o._loan || !te.has(o)) return;
     const l = this._find(te.get(o), o);
     return l && O(this._config, l)?.type === "custom:glass-dock" ? { el: r, path: l, i: Number(r.dataset.i) } : void 0;
@@ -12170,33 +12208,33 @@ const vo = class vo extends Dt {
   /** The docks shown in the preview, wherever they stand. */
   _docks() {
     const e = [], t = (o) => {
-      for (const i of o.querySelectorAll("*"))
-        i.localName === "glass-dock" ? e.push(i) : i.shadowRoot && t(i.shadowRoot);
+      for (const a of o.querySelectorAll("*"))
+        a.localName === "glass-dock" ? e.push(a) : a.shadowRoot && t(a.shadowRoot);
     };
     return this._dash?.shadowRoot && t(this._dash.shadowRoot), e.filter((o) => !o._loan && te.has(o));
   }
   /** Where a dragged button would go: between the buttons of the dock at the pointer. */
   _buttonTarget(e) {
-    const t = this._press, o = t.button, i = 28;
+    const t = this._press, o = t.button, a = 28;
     for (const s of o.docks ??= this._docks()) {
-      if (![...s.shadowRoot?.querySelectorAll("nav.dock:not(.lent)") ?? []].map((k) => k.getBoundingClientRect()).filter((k) => k.width && k.height).some((k) => e.clientX > k.left - i && e.clientX < k.right + i && e.clientY > k.top - i && e.clientY < k.bottom + i)) continue;
+      if (![...s.shadowRoot?.querySelectorAll("nav.dock:not(.lent)") ?? []].map((k) => k.getBoundingClientRect()).filter((k) => k.width && k.height).some((k) => e.clientX > k.left - a && e.clientX < k.right + a && e.clientY > k.top - a && e.clientY < k.bottom + a)) continue;
       const r = this._find(te.get(s), s);
       if (!r) continue;
-      const l = this._dockCfg(r), d = this._dockCfg(t.path), m = d.items?.[o.i];
-      if (!m) return;
-      if (!Kt(l, m, d.group)) return { list: [...r, "items"], i: 0, no: !0, label: c("This button switches the pages of its own dock – it works only there.") };
-      const p = [...s.shadowRoot.querySelectorAll("nav.dock:not(.lent) button[data-i]")].map((k) => ({ i: Number(k.dataset.i), r: k.getBoundingClientRect() })).filter((k) => k.r.width && k.r.height);
+      const l = this._dockCfg(r), d = this._dockCfg(t.path), p = d.items?.[o.i];
+      if (!p) return;
+      if (!Kt(l, p, d.group)) return { list: [...r, "items"], i: 0, no: !0, label: c("This button switches the pages of its own dock – it works only there.") };
+      const m = [...s.shadowRoot.querySelectorAll("nav.dock:not(.lent) button[data-i]")].map((k) => ({ i: Number(k.dataset.i), r: k.getBoundingClientRect() })).filter((k) => k.r.width && k.r.height);
       if (d.items.length < 2 && !W(r, t.path)) return { list: [...r, "items"], i: 0, no: !0, label: c("A dock needs at least one button.") };
-      if (!p.length) return { list: [...r, "items"], i: 0, label: c("Into") + " " + V(l).title };
-      const h = (k) => Math.hypot(e.clientX - (k.left + k.width / 2), e.clientY - (k.top + k.height / 2)), _ = p.reduce((k, L) => h(L.r) < h(k.r) ? L : k), y = l.side === "left" || l.side === "right", { r: g } = _, w = y ? e.clientY > g.top + g.height / 2 : e.clientX > g.left + g.width / 2, v = _.i + (w ? 1 : 0);
-      if (W(r, t.path) && (_.i === o.i || (v === o.i || v === o.i + 1) && !(l.items[_.i]?.break && !w) && !m.break)) return;
-      const $ = y ? new DOMRect(g.left, (w ? g.bottom : g.top) - 1.5, g.width, 3) : new DOMRect((w ? g.right : g.left) - 1.5, g.top, 3, g.height);
-      return { list: [...r, "items"], i: v, ahead: !w, line: this._box($), label: `${c(w ? "After" : "Before")} ${no(l.items[_.i])}` };
+      if (!m.length) return { list: [...r, "items"], i: 0, label: c("Into") + " " + V(l).title };
+      const h = (k) => Math.hypot(e.clientX - (k.left + k.width / 2), e.clientY - (k.top + k.height / 2)), g = m.reduce((k, L) => h(L.r) < h(k.r) ? L : k), y = l.side === "left" || l.side === "right", { r: b } = g, w = y ? e.clientY > b.top + b.height / 2 : e.clientX > b.left + b.width / 2, v = g.i + (w ? 1 : 0);
+      if (W(r, t.path) && (g.i === o.i || (v === o.i || v === o.i + 1) && !(l.items[g.i]?.break && !w) && !p.break)) return;
+      const $ = y ? new DOMRect(b.left, (w ? b.bottom : b.top) - 1.5, b.width, 3) : new DOMRect((w ? b.right : b.left) - 1.5, b.top, 3, b.height);
+      return { list: [...r, "items"], i: v, ahead: !w, line: this._box($), label: `${c(w ? "After" : "Before")} ${no(l.items[g.i])}` };
     }
   }
   /** The dock at `path` with its buttons changed, in the draft `root`. */
   _editDock(e, t, o) {
-    const i = O(e, t), s = st(gr(se(i), H.mode, this._phoneAt(t), o), i.studio_name);
+    const a = O(e, t), s = st(gr(se(a), H.mode, this._phoneAt(t), o), a.studio_name);
     O(e, t.slice(0, -1))[t[t.length - 1]] = s;
   }
   /** The pop-up a button opens: its name and icon. */
@@ -12206,20 +12244,20 @@ const vo = class vo extends Dt {
   }
   _dropButton(e, t, o) {
     if (o.no) return this._say(o.label);
-    const i = o.list.slice(0, -1), s = this._dockCfg(e), n = s.items[t], r = this._draft(e, i);
-    this._editDock(r, e, { take: t }), this._editDock(r, i, { put: n, i: W(e, i) && o.i > t ? o.i - 1 : o.i, from: s.group, ahead: o.ahead, pop: this._popOfButton(n) }), this._set(r), this._sel = i;
+    const a = o.list.slice(0, -1), s = this._dockCfg(e), n = s.items[t], r = this._draft(e, a);
+    this._editDock(r, e, { take: t }), this._editDock(r, a, { put: n, i: W(e, a) && o.i > t ? o.i - 1 : o.i, from: s.group, ahead: o.ahead, pop: this._popOfButton(n) }), this._set(r), this._sel = a;
   }
   /** A button's own menu (a right click on it in the preview). */
   _buttonActions(e, t) {
-    const o = this._dockCfg(e), i = o.items?.[t];
-    if (!i) return [];
+    const o = this._dockCfg(e), a = o.items?.[t];
+    if (!a) return [];
     const s = o.items.length < 2, n = () => {
       const l = this._draft(e);
       this._editDock(l, e, { take: t }), this._set(l), this._sel = e;
     }, r = Yt();
     return [
-      { icon: "mdi:content-copy", label: "Copy", run: () => pt(i, o.group) },
-      { icon: "mdi:content-cut", label: "Cut", disabled: s, run: () => (pt(i, o.group, !0), n()) },
+      { icon: "mdi:content-copy", label: "Copy", run: () => mt(a, o.group) },
+      { icon: "mdi:content-cut", label: "Cut", disabled: s, run: () => (mt(a, o.group, !0), n()) },
       ...r ? [{ icon: "mdi:content-paste", label: "Paste after", disabled: !Kt(o, r.item, r.group), run: () => this._pasteDock(e, t + 1) }] : [],
       { icon: "mdi:delete-outline", label: "Remove", disabled: s, run: n }
     ];
@@ -12228,95 +12266,95 @@ const vo = class vo extends Dt {
   _pasteDock(e, t) {
     const o = Yt();
     if (!o) return;
-    const i = this._draft(e);
-    this._editDock(i, e, { put: o.item, i: t ?? (this._dockCfg(e).items ?? []).length, from: o.group, pop: this._popOfButton(o.item) }), this._addAt = void 0, this._plus = void 0, this._set(i), this._sel = e, o.cut && pt();
+    const a = this._draft(e);
+    this._editDock(a, e, { put: o.item, i: t ?? (this._dockCfg(e).items ?? []).length, from: o.group, pop: this._popOfButton(o.item) }), this._addAt = void 0, this._plus = void 0, this._set(a), this._sel = e, o.cut && mt();
   }
   /** The pop-ups a dock button can open: this dashboard's and those from another one. */
   _allPops() {
-    const e = this._areas().find((i) => i.name === "overlay"), o = ((e ? O(this._config, e.path) : []) ?? []).map((i) => Q(i)).filter(Boolean);
-    for (const i of this._srcPops ?? []) for (const s of i.items) o.some((n) => n.hash === s.hash) || o.push(s);
+    const e = this._areas().find((a) => a.name === "overlay"), o = ((e ? O(this._config, e.path) : []) ?? []).map((a) => Q(a)).filter(Boolean);
+    for (const a of this._srcPops ?? []) for (const s of a.items) o.some((n) => n.hash === s.hash) || o.push(s);
     return o;
   }
   /** The dock's "+": a button for a pop-up – a new one (named here, made in the dashboard's pop-ups) or one there is. */
   _dockAdd(e, t) {
     const o = this._areas().find((d) => d.name === "overlay");
-    let i = t?.hash, s = t?.name, n = t?.icon;
+    let a = t?.hash, s = t?.name, n = t?.icon;
     const r = this._draft(e, ...o ? [o.path] : []), l = O(r, e);
     if (l.group && !t) {
       const d = this._newPop.trim();
       if (!d) return;
-      const m = d.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "room", p = new Set((l.items ?? []).map((_) => String(_.id ?? "")));
-      let h = m;
-      for (let _ = 2; p.has(h); _++) h = `${m}_${_}`;
+      const p = d.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "room", m = new Set((l.items ?? []).map((g) => String(g.id ?? "")));
+      let h = p;
+      for (let g = 2; m.has(h); g++) h = `${p}_${g}`;
       l.items = [...l.items ?? [], { id: h, name: d, icon: "mdi:door" }], this._newPop = "", this._addAt = void 0, this._plus = void 0, this._set(r), this._sel = e;
       return;
     }
     if (!t) {
       if (s = this._newPop.trim(), !s || !o) return;
-      const d = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), m = new Set(this._allPops().map((_) => _.hash));
-      i = `#${d || "page"}`;
-      for (let _ = 2; m.has(i); _++) i = `#${d || "page"}-${_}`;
+      const d = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), p = new Set(this._allPops().map((g) => g.hash));
+      a = `#${d || "page"}`;
+      for (let g = 2; p.has(a); g++) a = `#${d || "page"}-${g}`;
       n = "mdi:window-maximize";
-      const p = { hash: i, name: s, icon: n, cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
+      const m = { hash: a, name: s, icon: n, cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
       let h = O(r, o.path);
       if (!Array.isArray(h)) {
-        let _ = r;
-        for (const y of o.path.slice(0, -1)) _ = _[y] ??= {};
-        h = _[o.path[o.path.length - 1]] = [];
+        let g = r;
+        for (const y of o.path.slice(0, -1)) g = g[y] ??= {};
+        h = g[o.path[o.path.length - 1]] = [];
       }
-      h.push({ type: "custom:glass-popup", ...p });
+      h.push({ type: "custom:glass-popup", ...m });
     }
-    l.items = [...l.items ?? [], { icon: n ?? "mdi:window-maximize", name: s ?? i, link: i }], this._newPop = "", this._addAt = void 0, this._plus = void 0, this._set(r), this._sel = e;
+    l.items = [...l.items ?? [], { icon: n ?? "mdi:window-maximize", name: s ?? a, link: a }], this._newPop = "", this._addAt = void 0, this._plus = void 0, this._set(r), this._sel = e;
   }
   /** The "+" between the cards of a container: the insertion index before the pointer and its spot. */
-  _gapPlus(e, t, o, i, s) {
-    if (i === "masonry") {
+  _gapPlus(e, t, o, a, s) {
+    if (a === "masonry") {
       const w = o.flatMap((v, $) => v && e.clientX >= v.left && e.clientX <= v.right ? [{ r: v, k: $ }] : []).sort((v, $) => v.r.top - $.r.top);
       if (w.length) {
         const v = w.filter((P) => P.r.top + P.r.height / 2 < e.clientY), $ = v[v.length - 1], k = w[v.length], L = ($ ?? k).r, B = $ && k ? ($.r.bottom + k.r.top) / 2 : $ ? $.r.bottom + 8 : k.r.top - 8, T = this._box(new DOMRect(L.left + L.width / 2, B, 0, 0));
         return { list: t, i: $ ? $.k + 1 : this._before(t, k.k), x: T.x, y: T.y };
       }
-      i = "grid";
+      a = "grid";
     }
-    const n = i === "row", r = i === "grid", l = this._seenIdx(t), d = l.length === o.length ? l.map((w) => o[w]) : o;
-    let m = 0;
+    const n = a === "row", r = a === "grid", l = this._seenIdx(t), d = l.length === o.length ? l.map((w) => o[w]) : o;
+    let p = 0;
     d.forEach((w, v) => {
       if (!w) return;
-      (n ? e.clientX > w.left + w.width / 2 : r ? e.clientY > w.bottom || e.clientY >= w.top && e.clientX > w.left + w.width / 2 : e.clientY > w.top + w.height / 2) && (m = v + 1);
+      (n ? e.clientX > w.left + w.width / 2 : r ? e.clientY > w.bottom || e.clientY >= w.top && e.clientX > w.left + w.width / 2 : e.clientY > w.top + w.height / 2) && (p = v + 1);
     });
-    const p = d[m - 1], h = d[m];
-    let _, y;
-    if (!p && !h) {
+    const m = d[p - 1], h = d[p];
+    let g, y;
+    if (!m && !h) {
       const w = s();
-      _ = w.left + w.width / 2, y = w.top + w.height / 2;
-    } else if (n || r && p && h && Math.abs(p.top - h.top) < 4 || r && p && !h) {
-      const w = p ?? h;
-      _ = p && h ? (p.right + h.left) / 2 : p ? p.right + 8 : h.left - 8, y = w.top + w.height / 2;
+      g = w.left + w.width / 2, y = w.top + w.height / 2;
+    } else if (n || r && m && h && Math.abs(m.top - h.top) < 4 || r && m && !h) {
+      const w = m ?? h;
+      g = m && h ? (m.right + h.left) / 2 : m ? m.right + 8 : h.left - 8, y = w.top + w.height / 2;
     } else {
-      const w = p ?? h;
-      _ = w.left + w.width / 2, y = p && h ? (p.bottom + h.top) / 2 : p ? p.bottom + 8 : h.top - 8;
+      const w = m ?? h;
+      g = w.left + w.width / 2, y = m && h ? (m.bottom + h.top) / 2 : m ? m.bottom + 8 : h.top - 8;
     }
-    const g = this._box(new DOMRect(_, y, 0, 0));
-    return { list: t, i: d === o ? m : m ? l[m - 1] + 1 : 0, x: g.x, y: g.y };
+    const b = this._box(new DOMRect(g, y, 0, 0));
+    return { list: t, i: d === o ? p : p ? l[p - 1] + 1 : 0, x: b.x, y: b.y };
   }
   /**
    * Near the edge of a card along its container's axis (left / right in a row or
    * grid, top / bottom in a column): a "+" on that edge. The first and last card of
    * a row or column have no gap outside them, so this is the way to add there.
    */
-  _edgeAt(e, t, o, i) {
-    const n = o ?? this._rect(t.el), r = t.path.slice(0, -1), l = t.path[t.path.length - 1], d = this._parentLayout(t.path), m = d === "row" || d === "grid", p = e.clientX < n.left + 16 ? -1 : e.clientX > n.right - 16 ? 1 : 0, h = e.clientY < n.top + 16 ? -1 : e.clientY > n.bottom - 16 ? 1 : 0, _ = (w, v) => {
+  _edgeAt(e, t, o, a) {
+    const n = o ?? this._rect(t.el), r = t.path.slice(0, -1), l = t.path[t.path.length - 1], d = this._parentLayout(t.path), p = d === "row" || d === "grid", m = e.clientX < n.left + 16 ? -1 : e.clientX > n.right - 16 ? 1 : 0, h = e.clientY < n.top + 16 ? -1 : e.clientY > n.bottom - 16 ? 1 : 0, g = (w, v) => {
       const $ = this._box(new DOMRect(w === "x" ? v > 0 ? n.right : n.left : n.left + n.width / 2, w === "y" ? v > 0 ? n.bottom : n.top : n.top + n.height / 2, 0, 0));
       return { x: $.x, y: $.y };
-    }, y = m ? p : h;
-    if (y) return { list: r, i: y > 0 ? l + 1 : this._before(r, l), ..._(m ? "x" : "y", y) };
-    if (d === "grid" && h > 0 && i) {
-      const w = i(), v = w.flatMap((P, E) => P && E !== l && P.top >= n.bottom - 1 ? [{ s: P, k: E }] : []), $ = Math.min(...v.map((P) => P.s.top)), k = v.filter((P) => Math.abs(P.s.top - $) < 4).sort((P, E) => P.s.left - E.s.left), L = k.find((P) => P.s.right > n.left + 1), B = L ? this._before(r, L.k) : k.length ? k[k.length - 1].k + 1 : w.length, T = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
+    }, y = p ? m : h;
+    if (y) return { list: r, i: y > 0 ? l + 1 : this._before(r, l), ...g(p ? "x" : "y", y) };
+    if (d === "grid" && h > 0 && a) {
+      const w = a(), v = w.flatMap((P, E) => P && E !== l && P.top >= n.bottom - 1 ? [{ s: P, k: E }] : []), $ = Math.min(...v.map((P) => P.s.top)), k = v.filter((P) => Math.abs(P.s.top - $) < 4).sort((P, E) => P.s.left - E.s.left), L = k.find((P) => P.s.right > n.left + 1), B = L ? this._before(r, L.k) : k.length ? k[k.length - 1].k + 1 : w.length, T = this._box(new DOMRect(n.left + n.width / 2, n.bottom, 0, 0));
       return { list: r, i: B, x: T.x, y: T.y, below: !0 };
     }
-    const g = m ? h : p;
-    if (g && d !== "grid")
-      return { list: r, i: l, ..._(m ? "y" : "x", g), group: { anchor: t.path, layout: m ? "column" : "row", after: g > 0 } };
+    const b = p ? h : m;
+    if (b && d !== "grid")
+      return { list: r, i: l, ...g(p ? "y" : "x", b), group: { anchor: t.path, layout: p ? "column" : "row", after: b > 0 } };
   }
   _mountPreview() {
     const e = this.renderRoot.querySelector(".stage-inner");
@@ -12361,16 +12399,16 @@ const vo = class vo extends Dt {
           return;
         }
         if (!r && this.isConnected && this._marks?.length > 1) {
-          const l = n.metaKey || n.ctrlKey, d = n.key.toLowerCase(), m = this._markActions().find((p) => l ? p.k === d : p.danger && (n.key === "Delete" || n.key === "Backspace"));
-          if (m) {
-            n.preventDefault(), n.stopPropagation(), m.run();
+          const l = n.metaKey || n.ctrlKey, d = n.key.toLowerCase(), p = this._markActions().find((m) => l ? m.k === d : m.danger && (n.key === "Delete" || n.key === "Backspace"));
+          if (p) {
+            n.preventDefault(), n.stopPropagation(), p.run();
             return;
           }
         }
         if (!r && this.isConnected && this._sel.length && typeof this._sel[this._sel.length - 1] == "number") {
-          const l = n.metaKey || n.ctrlKey, d = n.key.toLowerCase(), m = n.key === "Delete" || n.key === "Backspace" ? "Remove" : l && d === "d" ? "Duplicate" : l && d === "c" ? "Copy" : l && d === "x" ? "Cut" : l && d === "v" ? "Paste after" : n.key === "F2" ? "Rename…" : "", p = m && this._actions(this._sel).find((h) => h.label === m && !h.disabled);
-          if (p) {
-            n.preventDefault(), n.stopPropagation(), p.run();
+          const l = n.metaKey || n.ctrlKey, d = n.key.toLowerCase(), p = n.key === "Delete" || n.key === "Backspace" ? "Remove" : l && d === "d" ? "Duplicate" : l && d === "c" ? "Copy" : l && d === "x" ? "Cut" : l && d === "v" ? "Paste after" : n.key === "F2" ? "Rename…" : "", m = p && this._actions(this._sel).find((h) => h.label === p && !h.disabled);
+          if (m) {
+            n.preventDefault(), n.stopPropagation(), m.run();
             return;
           }
         }
@@ -12381,10 +12419,10 @@ const vo = class vo extends Dt {
     (t.previewBackground !== this._pvBg || t.previewDark !== this._pvDark) && (t.previewBackground = this._pvBg, t.previewDark = this._pvDark, t.requestUpdate());
     const o = this._fast ? "fast" : "glass";
     if (this._shown === this._config && this._shownKey === o) return;
-    const i = this._popOpen, s = this._shownKey !== o;
+    const a = this._popOpen, s = this._shownKey !== o;
     this._shown = this._config, this._shownKey = o, this._settle.forEach(clearTimeout), this._settle = [150, 450, 900].map((n) => window.setTimeout(() => this.isConnected && this._placeSelBox(), n)), this._dash.hass = this.hass;
     try {
-      this._dash.style.setProperty("--glass-blur-scale", this._fast ? "0" : "1"), this._dash.toggleAttribute("glass-fast", this._fast), s && En.refreshPreview(), this._dash.setConfig(this._main()), i && requestAnimationFrame(() => this._popOpen === i && this._showPopup(i));
+      this._dash.style.setProperty("--glass-blur-scale", this._fast ? "0" : "1"), this._dash.toggleAttribute("glass-fast", this._fast), s && En.refreshPreview(), this._dash.setConfig(this._main()), a && requestAnimationFrame(() => this._popOpen === a && this._showPopup(a));
       const n = this._sideOpen;
       n && requestAnimationFrame(() => this._sideOpen === n && this._showSidebar(n));
     } catch (n) {
@@ -12403,7 +12441,7 @@ const vo = class vo extends Dt {
     if (this._sideOpen && requestAnimationFrame(() => this._sbTheme()), this._fitAddPop(), this._loadSources(), this._dashEditor && this._dashEditor._studioCfg !== this._dashView()) {
       this._dashEditor._studioCfg = this._dashView();
       const e = this._past[0] ?? this._main();
-      this._dashEditor.savedConfig = me() ? Ue(e, !0) : e, this._dashEditor.hass = this._cardHass, this._dashEditor.lovelace = this.lovelace, this._dashEditor.setConfig(this._dashView());
+      this._dashEditor.savedConfig = pe() ? Ue(e, !0) : e, this._dashEditor.hass = this._cardHass, this._dashEditor.lovelace = this.lovelace, this._dashEditor.setConfig(this._dashView());
     }
   }
   _setMarks(e) {
@@ -12425,9 +12463,9 @@ const vo = class vo extends Dt {
   }
   /** Shift + click: every card between the picked one and this one, as the structure shows them. */
   _markTo(e) {
-    const t = this._marked(), o = [...this.renderRoot.querySelectorAll(".tree .node[data-path]")].map((r) => JSON.parse(r.dataset.path)), i = o.findIndex((r) => t.length && W(r, t[t.length - 1])), s = o.findIndex((r) => W(r, e));
-    if (i < 0 || s < 0) return this._mark(e);
-    const n = o.slice(Math.min(i, s), Math.max(i, s) + 1).filter((r) => et(r) && !W(r, e) && !t.some((l) => W(l, r)));
+    const t = this._marked(), o = [...this.renderRoot.querySelectorAll(".tree .node[data-path]")].map((r) => JSON.parse(r.dataset.path)), a = o.findIndex((r) => t.length && W(r, t[t.length - 1])), s = o.findIndex((r) => W(r, e));
+    if (a < 0 || s < 0) return this._mark(e);
+    const n = o.slice(Math.min(a, s), Math.max(a, s) + 1).filter((r) => et(r) && !W(r, e) && !t.some((l) => W(l, r)));
     this._setMarks([...t.filter((r) => !W(r, e)), ...n, e]);
   }
   /** The ticked cards in the dashboard's order; one inside another ticked card comes with it. */
@@ -12442,8 +12480,8 @@ const vo = class vo extends Dt {
         if (s[l] !== n[l])
           return typeof s[l] == "number" && typeof n[l] == "number" ? s[l] - n[l] : String(s[l]).localeCompare(String(n[l]));
       return s.length - n.length;
-    }, i = this._marks ?? [];
-    return i.filter((s) => O(this._config, s) && !i.some((n) => !W(s, n) && de(s, n))).sort(o);
+    }, a = this._marks ?? [];
+    return a.filter((s) => O(this._config, s) && !a.some((n) => !W(s, n) && de(s, n))).sort(o);
   }
   /** What the ticked cards can do together – each one step for Undo. */
   _markActions() {
@@ -12451,7 +12489,7 @@ const vo = class vo extends Dt {
       const n = this._draft(...e.map((r) => r.slice(0, -1)));
       for (const r of [...e].reverse()) s(O(n, r.slice(0, -1)), r[r.length - 1]);
       this._set(n);
-    }, i = () => {
+    }, a = () => {
       o((s, n) => s.splice(n, 1)), this._endMarks(), this._sel = e[0].slice(0, -1);
     };
     return [
@@ -12462,7 +12500,7 @@ const vo = class vo extends Dt {
         key: "⌘X",
         k: "x",
         run: () => {
-          Te(t(), !0), i();
+          Te(t(), !0), a();
         }
       },
       {
@@ -12474,7 +12512,7 @@ const vo = class vo extends Dt {
           o((s, n) => s.splice(n + 1, 0, structuredClone(s[n]))), this._endMarks(), this._sel = e[0];
         }
       },
-      { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: i, danger: !0 }
+      { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: a, danger: !0 }
     ];
   }
   /** The settings' place while several cards are picked: which ones, and what to do with them. */
@@ -12483,8 +12521,8 @@ const vo = class vo extends Dt {
     return u`<div class="pane-title"><span class="pt-name">${c("Cards picked: {n}", { n: e.length })}</span></div>
       <div class="marks">
         ${e.map((t) => {
-      const o = O(this._config, t), i = V(o), [s, n] = qe(o, i);
-      return u`<div><ha-icon .icon=${i.icon}></ha-icon><span class="label"><b>${s}</b>${n ? u`<small>${n}</small>` : S}</span></div>`;
+      const o = O(this._config, t), a = V(o), [s, n] = qe(o, a);
+      return u`<div><ha-icon .icon=${a.icon}></ha-icon><span class="label"><b>${s}</b>${n ? u`<small>${n}</small>` : S}</span></div>`;
     })}
       </div>
       <div class="mark-acts">
@@ -12502,8 +12540,8 @@ const vo = class vo extends Dt {
     });
   }
   _renameBox(e, t) {
-    const o = (i) => {
-      this._rename && (this._rename = !1, i.trim() !== String(e.studio_name ?? "") && this._set(this._with(t, st(e, i))));
+    const o = (a) => {
+      this._rename && (this._rename = !1, a.trim() !== String(e.studio_name ?? "") && this._set(this._with(t, st(e, a))));
     };
     return u`<div class="rename">
       <input
@@ -12511,10 +12549,10 @@ const vo = class vo extends Dt {
         placeholder=${qe(se(e))[0]}
         aria-label=${c("Name in the Studio")}
         .value=${String(e.studio_name ?? "")}
-        @keydown=${(i) => {
-      i.stopPropagation(), i.key === "Enter" ? o(i.target.value) : i.key === "Escape" && (i.preventDefault(), this._rename = !1);
+        @keydown=${(a) => {
+      a.stopPropagation(), a.key === "Enter" ? o(a.target.value) : a.key === "Escape" && (a.preventDefault(), this._rename = !1);
     }}
-        @blur=${(i) => o(i.target.value)}
+        @blur=${(a) => o(a.target.value)}
       />
       <div class="hint">${c("A name for the Studio only, to find the card when copying. The dashboard doesn't show it; leave it empty for none.")}</div>
     </div>`;
@@ -12544,57 +12582,57 @@ const vo = class vo extends Dt {
   _actionsRest(e, t) {
     if (t && e[e.length - 1] !== "__sidebar") {
       const o = /* @__PURE__ */ new Set(["Move up", "Move down", "Duplicate", "Remove"]);
-      return this._cardActions(e).filter((i) => o.has(i.label));
+      return this._cardActions(e).filter((a) => o.has(a.label));
     }
     return this._cardActions(e);
   }
   _cardActions(e) {
     const t = O(this._config, e);
     if (!t || typeof e[e.length - 1] != "number") return [];
-    const o = e.slice(0, -1), i = e[e.length - 1], s = (O(this._config, o) ?? []).length, n = Ge(), r = yi(), l = Br(t, this._cardHass), d = ue(t), m = this._phoneOrder(e) ? this._inOrder(O(this._config, o).filter((g) => Ne(g, "mobile"))) : void 0, p = m?.indexOf(t) ?? -1, h = (g) => {
-      if (!m || p < 0) return this._move(e, o, g < 0 ? i - 1 : i + 2);
-      this._sel = e, this._reorder(o, m[p + g], g > 0, !0);
-    }, _ = () => {
-      this._set(this._with(e, void 0)), de(this._sel, e) && (this._sel = s > 1 ? [...o, Math.min(i, s - 2)] : o);
-    }, y = (g, w) => {
-      n && this._pasteClip(g, w);
+    const o = e.slice(0, -1), a = e[e.length - 1], s = (O(this._config, o) ?? []).length, n = Ge(), r = yi(), l = Br(t, this._cardHass), d = ue(t), p = this._phoneOrder(e) ? this._inOrder(O(this._config, o).filter((b) => Ne(b, "mobile"))) : void 0, m = p?.indexOf(t) ?? -1, h = (b) => {
+      if (!p || m < 0) return this._move(e, o, b < 0 ? a - 1 : a + 2);
+      this._sel = e, this._reorder(o, p[m + b], b > 0, !0);
+    }, g = () => {
+      this._set(this._with(e, void 0)), de(this._sel, e) && (this._sel = s > 1 ? [...o, Math.min(a, s - 2)] : o);
+    }, y = (b, w) => {
+      n && this._pasteClip(b, w);
     };
     return [
-      { icon: "mdi:arrow-up", label: "Move up", run: () => h(-1), disabled: p < 0 ? i === 0 : p === 0 },
-      { icon: "mdi:arrow-down", label: "Move down", run: () => h(1), disabled: p < 0 ? i >= s - 1 : p >= m.length - 1 },
+      { icon: "mdi:arrow-up", label: "Move up", run: () => h(-1), disabled: m < 0 ? a === 0 : m === 0 },
+      { icon: "mdi:arrow-down", label: "Move down", run: () => h(1), disabled: m < 0 ? a >= s - 1 : m >= p.length - 1 },
       { icon: "mdi:rename-outline", label: "Rename…", key: "F2", run: () => this._startRename(e) },
-      { icon: "mdi:content-duplicate", label: "Duplicate", key: "⌘D", run: () => this._insert(o, structuredClone(t), i + 1) },
+      { icon: "mdi:content-duplicate", label: "Duplicate", key: "⌘D", run: () => this._insert(o, structuredClone(t), a + 1) },
       { icon: "mdi:content-copy", label: "Copy", key: "⌘C", run: () => Te([t]) },
       {
         icon: "mdi:content-cut",
         label: "Cut",
         key: "⌘X",
         run: () => {
-          Te([t], !0), _();
+          Te([t], !0), g();
         }
       },
-      ...n ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => y(o, i + 1) }] : [],
+      ...n ? [{ icon: "mdi:content-paste", label: "Paste after", key: "⌘V", run: () => y(o, a + 1) }] : [],
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
       ...l ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => fi({ kind: "card", title: V(t).title, items: wi(l, t) }) }] : [],
       ...l && r && JSON.stringify(co(t, l, r)) !== JSON.stringify(t) ? [{ icon: "mdi:format-paint", label: r.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._writeCard(e, co(this._viewOf(e, t), l, r)) }] : [],
       ...n && d ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => y([...e, ...d.at]) }] : [],
       // in a paged panel: this card starts a page of its own (or not any more)
       ...(() => {
-        const g = O(this._config, o.slice(0, -1));
-        return g && ke(g, H.mode)?.pages;
+        const b = O(this._config, o.slice(0, -1));
+        return b && ke(b, H.mode)?.pages;
       })() ? [
         {
           icon: "mdi:format-page-break",
           label: t.view_layout?.page_break ? "Don't start a new page here" : "Start a new page here",
           run: () => {
-            const g = { ...t.view_layout ?? {} };
-            g.page_break ? delete g.page_break : g.page_break = !0;
+            const b = { ...t.view_layout ?? {} };
+            b.page_break ? delete b.page_break : b.page_break = !0;
             const w = { ...t };
-            Object.keys(g).length ? w.view_layout = g : delete w.view_layout, this._set(this._with(e, w));
+            Object.keys(b).length ? w.view_layout = b : delete w.view_layout, this._set(this._with(e, w));
           }
         }
       ] : [],
-      { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: _, danger: !0 }
+      { icon: "mdi:delete-outline", label: "Remove", key: "Del", run: g, danger: !0 }
     ];
   }
   /** The "⋮" button that opens the menu for `path`. */
@@ -12605,8 +12643,8 @@ const vo = class vo extends Dt {
       @pointerdown=${(o) => o.stopPropagation()}
       @click=${(o) => {
       o.stopPropagation();
-      const i = o.currentTarget.getBoundingClientRect();
-      this._menu = this._menu && W(this._menu.path, e) ? void 0 : { path: e, x: i.right, y: i.bottom + 4 };
+      const a = o.currentTarget.getBoundingClientRect();
+      this._menu = this._menu && W(this._menu.path, e) ? void 0 : { path: e, x: a.right, y: a.bottom + 4 };
     }}
     >
       <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
@@ -12617,8 +12655,8 @@ const vo = class vo extends Dt {
     if (!e) return S;
     const t = e.button !== void 0 ? this._buttonActions(e.path, e.button) : this._actions(e.path).filter((s) => !s.danger);
     if (!t.length) return S;
-    const o = t.length * 36 + 12, i = e.y + o > window.innerHeight - 8 ? Math.max(8, e.y - o - 40) : e.y;
-    return u`<div class="ctxmenu" style="left:${Math.max(200, e.x)}px;top:${i}px" @pointerdown=${(s) => s.stopPropagation()}>
+    const o = t.length * 36 + 12, a = e.y + o > window.innerHeight - 8 ? Math.max(8, e.y - o - 40) : e.y;
+    return u`<div class="ctxmenu" style="left:${Math.max(200, e.x)}px;top:${a}px" @pointerdown=${(s) => s.stopPropagation()}>
       ${t.map(
       (s) => u`<button
           class=${s.danger ? "warn" : ""}
@@ -12641,13 +12679,13 @@ const vo = class vo extends Dt {
   _elOf(e) {
     if (!e.length || !this._dash?.shadowRoot) return;
     const t = (o) => {
-      for (const i of o.querySelectorAll("*")) {
-        if (te.has(i)) {
-          const s = this._find(te.get(i), i);
-          if (s && W(s, e)) return i;
+      for (const a of o.querySelectorAll("*")) {
+        if (te.has(a)) {
+          const s = this._find(te.get(a), a);
+          if (s && W(s, e)) return a;
         }
-        if (i.shadowRoot) {
-          const s = t(i.shadowRoot);
+        if (a.shadowRoot) {
+          const s = t(a.shadowRoot);
           if (s) return s;
         }
       }
@@ -12659,24 +12697,24 @@ const vo = class vo extends Dt {
   _revealRoom(e, t) {
     const o = `#${e}:${t}`;
     if (this._collapsed?.size) {
-      const i = new Set(this._collapsed), s = (n, r) => {
+      const a = new Set(this._collapsed), s = (n, r) => {
         if (!n || typeof n != "object") return;
-        if (Array.isArray(n)) return n.forEach((d, m) => s(d, [...r, m]));
+        if (Array.isArray(n)) return n.forEach((d, p) => s(d, [...r, p]));
         const l = Ht(n);
         if (l && l.group === e && l.id === t) {
-          for (let d = 1; d < r.length; d++) i.delete(JSON.stringify(r.slice(0, d)));
-          i.delete(`${JSON.stringify(r.slice(0, -1))}${o}`);
+          for (let d = 1; d < r.length; d++) a.delete(JSON.stringify(r.slice(0, d)));
+          a.delete(`${JSON.stringify(r.slice(0, -1))}${o}`);
         }
-        for (const [d, m] of Object.entries(n)) d !== "__sources" && m && typeof m == "object" && s(m, [...r, d]);
+        for (const [d, p] of Object.entries(n)) d !== "__sources" && p && typeof p == "object" && s(p, [...r, d]);
       };
       s(this._config, []);
       for (const n of this._collapsed) {
         if (!n.endsWith(o)) continue;
-        i.delete(n);
+        a.delete(n);
         const r = JSON.parse(n.slice(0, -o.length));
-        for (let l = 1; l <= r.length; l++) i.delete(JSON.stringify(r.slice(0, l)));
+        for (let l = 1; l <= r.length; l++) a.delete(JSON.stringify(r.slice(0, l)));
       }
-      i.size !== this._collapsed.size && (this._collapsed = i);
+      a.size !== this._collapsed.size && (this._collapsed = a);
     }
     this._flashRow(`.left .node[data-room="${CSS.escape(`${e}:${t}`)}"]`);
   }
@@ -12686,8 +12724,8 @@ const vo = class vo extends Dt {
       () => requestAnimationFrame(() => {
         const t = this.renderRoot.querySelector(e), o = t?.closest(".left");
         if (!t || !o) return;
-        const i = t.getBoundingClientRect(), s = o.getBoundingClientRect();
-        (i.top < Math.max(s.top, 0) || i.bottom > Math.min(s.bottom, window.innerHeight)) && t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }), t.classList.remove("flash"), t.offsetWidth, t.classList.add("flash");
+        const a = t.getBoundingClientRect(), s = o.getBoundingClientRect();
+        (a.top < Math.max(s.top, 0) || a.bottom > Math.min(s.bottom, window.innerHeight)) && t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }), t.classList.remove("flash"), t.offsetWidth, t.classList.add("flash");
       })
     );
   }
@@ -12695,10 +12733,10 @@ const vo = class vo extends Dt {
   _revealPage() {
     const e = this._popAt;
     if (e && this._collapsed?.size) {
-      const t = O(this._config, e), o = t?.type === "custom:glass-popup" ? -1 : (t?.cards ?? []).findIndex((r) => r.type === "custom:glass-popup"), i = o < 0 ? e : [...e, "cards", o], s = new Set(this._collapsed);
-      for (let r = 1; r <= i.length; r++) s.delete(JSON.stringify(i.slice(0, r)));
-      const n = O(this._config, i);
-      n && ve(n) && s.delete(JSON.stringify([...i, "pages", Oe(n)])), ["bar", "pops"].forEach((r) => s.delete(r)), s.size !== this._collapsed.size && (this._collapsed = s);
+      const t = O(this._config, e), o = t?.type === "custom:glass-popup" ? -1 : (t?.cards ?? []).findIndex((r) => r.type === "custom:glass-popup"), a = o < 0 ? e : [...e, "cards", o], s = new Set(this._collapsed);
+      for (let r = 1; r <= a.length; r++) s.delete(JSON.stringify(a.slice(0, r)));
+      const n = O(this._config, a);
+      n && ve(n) && s.delete(JSON.stringify([...a, "pages", Oe(n)])), ["bar", "pops"].forEach((r) => s.delete(r)), s.size !== this._collapsed.size && (this._collapsed = s);
     }
     this._flashRow(".left .branch.page > .node.shown");
   }
@@ -12708,16 +12746,16 @@ const vo = class vo extends Dt {
       const t = new Set(this._collapsed);
       for (let o = 1; o < e.length; o++)
         if (t.delete(JSON.stringify(e.slice(0, o))), typeof e[o] == "number") {
-          const i = Ht(O(this._config, e.slice(0, o + 1)));
-          i && t.delete(`${JSON.stringify(e.slice(0, o))}#${i.group}:${i.id}`);
+          const a = Ht(O(this._config, e.slice(0, o + 1)));
+          a && t.delete(`${JSON.stringify(e.slice(0, o))}#${a.group}:${a.id}`);
         }
       e[0] === "overlay" && ["bar", "pops"].forEach((o) => t.delete(o)), t.size !== this._collapsed.size && (this._collapsed = t);
     }
     requestAnimationFrame(() => {
-      const t = JSON.stringify(e), o = { block: "nearest", inline: "nearest" }, i = [...this.renderRoot.querySelectorAll(".left .node[data-path], .left .node[data-sbpath]")].find((n) => (n.dataset.path ?? n.dataset.sbpath) === t), s = i?.closest(".left");
-      if (i && s) {
-        const n = i.getBoundingClientRect(), r = s.getBoundingClientRect();
-        (n.top < Math.max(r.top, 0) || n.bottom > Math.min(r.bottom, window.innerHeight)) && i.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+      const t = JSON.stringify(e), o = { block: "nearest", inline: "nearest" }, a = [...this.renderRoot.querySelectorAll(".left .node[data-path], .left .node[data-sbpath]")].find((n) => (n.dataset.path ?? n.dataset.sbpath) === t), s = a?.closest(".left");
+      if (a && s) {
+        const n = a.getBoundingClientRect(), r = s.getBoundingClientRect();
+        (n.top < Math.max(r.top, 0) || n.bottom > Math.min(r.bottom, window.innerHeight)) && a.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
       }
       this._wire ? [...this.renderRoot.querySelectorAll(".wire [data-path]")].find((n) => n.dataset.path === t)?.scrollIntoView(o) : this._selEl()?.scrollIntoView(o), this._placeSelBox();
     });
@@ -12725,8 +12763,8 @@ const vo = class vo extends Dt {
   _placeSelBox() {
     const e = this._wire ? void 0 : this._selEl(), t = e ? this._box(this._rect(e)) : void 0, o = this._selBox;
     (t ? !o || Math.abs(t.x - o.x) > 0.5 || Math.abs(t.y - o.y) > 0.5 || Math.abs(t.w - o.w) > 0.5 || Math.abs(t.h - o.h) > 0.5 : o) && (this._selBox = t);
-    const i = this._wire || !(this._marks?.length > 1) ? [] : this._marks.filter((s) => !W(s, this._sel)).flatMap((s) => this._box(((n) => n && this._rect(n))(this._elOf(s))) ?? []);
-    JSON.stringify(i) !== JSON.stringify(this._markBoxes ?? []) && (this._markBoxes = i), this._placeCover();
+    const a = this._wire || !(this._marks?.length > 1) ? [] : this._marks.filter((s) => !W(s, this._sel)).flatMap((s) => this._box(((n) => n && this._rect(n))(this._elOf(s))) ?? []);
+    JSON.stringify(a) !== JSON.stringify(this._markBoxes ?? []) && (this._markBoxes = a), this._placeCover();
   }
   _placeCover() {
     const e = this._sideOpen && !this._wire ? this._sbEl([...this._sideOpen, "__sidebar"]) : void 0, t = e ? this._box(e.getBoundingClientRect()) : void 0, o = this._cover;
@@ -12738,26 +12776,26 @@ const vo = class vo extends Dt {
   }
   /** A dashboard point (the "+") under the open sidebar. */
   _coverHides(e, t, o) {
-    const i = this._cover;
-    return !!i && !this._inSide(o) && e >= i.x && e <= i.x + i.w && t >= i.y && t <= i.y + i.h;
+    const a = this._cover;
+    return !!a && !this._inSide(o) && e >= a.x && e <= a.x + a.w && t >= a.y && t <= a.y + a.h;
   }
   /** A dashboard outline at `b` with the open sidebar cut out of it. */
   _underCover(e, t) {
     const o = this._cover;
     if (!o || this._inSide(t)) return "";
-    const i = o.x - e.x, s = o.y - e.y, n = i + o.w, r = s + o.h;
-    return n <= 0 || r <= 0 || i >= e.w || s >= e.h ? "" : `clip-path:path(evenodd,"M-8 -8H${e.w + 8}V${e.h + 8}H-8Z M${i} ${s}H${n}V${r}H${i}Z");`;
+    const a = o.x - e.x, s = o.y - e.y, n = a + o.w, r = s + o.h;
+    return n <= 0 || r <= 0 || a >= e.w || s >= e.h ? "" : `clip-path:path(evenodd,"M-8 -8H${e.w + 8}V${e.h + 8}H-8Z M${a} ${s}H${n}V${r}H${a}Z");`;
   }
   /* ── render ────────────────────────────────────────────────────────────── */
   /** Drag on a side panel's edge: the panel follows the pointer; the width is kept for next time. */
   _resizePane(e, t) {
     if (t.button !== 0) return;
     t.preventDefault();
-    const o = t.currentTarget, i = o.parentElement;
+    const o = t.currentTarget, a = o.parentElement;
     o.setPointerCapture(t.pointerId), o.classList.add("on");
     const s = t.clientX, n = this._panes[e], r = (d) => {
-      const m = e === "tree" ? this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"] : this._hideTree ? 0 : this._panes.tree, p = Math.max(Ta[e], i.clientWidth - m - 360), h = d.clientX - s, _ = Math.round(Math.min(p, Math.max(Ta[e], n + (e === "tree" ? h : -h))));
-      this._panes[e] = _, i.style.setProperty(e === "tree" ? "--tree-w" : "--insp-w", `${_}px`);
+      const p = e === "tree" ? this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"] : this._hideTree ? 0 : this._panes.tree, m = Math.max(Ta[e], a.clientWidth - p - 360), h = d.clientX - s, g = Math.round(Math.min(m, Math.max(Ta[e], n + (e === "tree" ? h : -h))));
+      this._panes[e] = g, a.style.setProperty(e === "tree" ? "--tree-w" : "--insp-w", `${g}px`);
     }, l = () => {
       o.removeEventListener("pointermove", r), o.removeEventListener("pointerup", l), o.removeEventListener("pointercancel", l), o.classList.remove("on"), this._savePanes();
     };
@@ -12772,26 +12810,26 @@ const vo = class vo extends Dt {
   _panelResize(e) {
     const t = this._find(te.get(e.panel), e.panel);
     if (!t) return;
-    const o = O(this._config, t), i = e.mode === "mobile" ? o.responsive?.mobile : void 0, n = this._phoneAt(t) || i && (e.key in i || "layout" in i || "columns" in i || "rows" in i) ? { ...o, responsive: { ...o.responsive, mobile: { ...i, [e.key]: e.value } } } : { ...o, [e.key]: e.value };
+    const o = O(this._config, t), a = e.mode === "mobile" ? o.responsive?.mobile : void 0, n = this._phoneAt(t) || a && (e.key in a || "layout" in a || "columns" in a || "rows" in a) ? { ...o, responsive: { ...o.responsive, mobile: { ...a, [e.key]: e.value } } } : { ...o, [e.key]: e.value };
     this._set(this._with(t, n)), this._sel = t, this.requestUpdate();
   }
   /** A card's edge dragged in a line / column panel: its view_layout width / height (on a phone its own mobile one if it has it). */
   _cardResize(e) {
     const t = this._find(te.get(e.card), e.card);
     if (!t) return;
-    const o = O(this._config, t), i = (l) => {
+    const o = O(this._config, t), a = (l) => {
       const d = { ...l ?? {} };
       return e.value === void 0 ? delete d[e.key] : (d[e.key] = e.value, delete d.grow), Object.keys(d).length ? d : void 0;
     }, s = (l, d) => {
-      const { view_layout: m, ...p } = l;
-      return d ? { ...p, view_layout: d } : p;
+      const { view_layout: p, ...m } = l;
+      return d ? { ...m, view_layout: d } : m;
     }, n = e.mode === "mobile" ? o.responsive?.mobile : void 0;
     if (this._phoneAt(t)) {
       const l = this._viewOf(t, o);
-      this._writeCard(t, s(l, i(l.view_layout))), this._sel = t, this.requestUpdate();
+      this._writeCard(t, s(l, a(l.view_layout))), this._sel = t, this.requestUpdate();
       return;
     }
-    const r = n?.view_layout ? { ...o, responsive: { ...o.responsive, mobile: s(n, i(n.view_layout)) } } : s(o, i(o.view_layout));
+    const r = n?.view_layout ? { ...o, responsive: { ...o.responsive, mobile: s(n, a(n.view_layout)) } } : s(o, a(o.view_layout));
     this._set(this._with(t, r)), this._sel = t, this.requestUpdate();
   }
   _resetPane(e) {
@@ -12810,7 +12848,7 @@ const vo = class vo extends Dt {
   /** A screen size: mobile below the dashboard's mobile breakpoint, tablet / computer above. */
   _setSize(e, t, o) {
     e = Math.round(Math.min(3840, Math.max(240, e || 0))), t = Math.round(Math.min(2400, Math.max(240, t || 0)));
-    const i = this._config, s = e < (i.breakpoints?.mobile ?? i.breakpoint ?? 700) ? "mobile" : "tablet";
+    const a = this._config, s = e < (a.breakpoints?.mobile ?? a.breakpoint ?? 700) ? "mobile" : "tablet";
     try {
       localStorage.setItem(Es, JSON.stringify({ ...Qt(), [s]: { w: e, h: t, name: o } }));
     } catch {
@@ -12818,28 +12856,28 @@ const vo = class vo extends Dt {
     s !== H.mode ? this._device(s) : (Ko(s, { w: e, h: t }), this.requestUpdate());
   }
   _sizeBar() {
-    const { w: e, h: t } = Rn(H.mode), o = Qt()[H.mode]?.name, i = (m) => m.w === e && m.h === t, s = jt.findIndex((m) => i(m) && m.name === o), n = ui(), r = o === ut && n.w === e && n.h === t, l = r ? -2 : s >= 0 ? s : jt.findIndex(i), d = (m, p, h) => u`<input type="number" title=${c(h)} .value=${String(m)} min="240" max="3840" @change=${(_) => p(Number(_.target.value))} />`;
+    const { w: e, h: t } = Rn(H.mode), o = Qt()[H.mode]?.name, a = (p) => p.w === e && p.h === t, s = jt.findIndex((p) => a(p) && p.name === o), n = ui(), r = o === ut && n.w === e && n.h === t, l = r ? -2 : s >= 0 ? s : jt.findIndex(a), d = (p, m, h) => u`<input type="number" title=${c(h)} .value=${String(p)} min="240" max="3840" @change=${(g) => m(Number(g.target.value))} />`;
     return u`<span class="size">
       <select
         title=${c("Device")}
-        @change=${(m) => {
-      const p = Number(m.target.value), h = p === -2 ? { ...ui(), name: ut } : jt[p];
+        @change=${(p) => {
+      const m = Number(p.target.value), h = m === -2 ? { ...ui(), name: ut } : jt[m];
       h && this._setSize(h.w, h.h, h.name);
     }}
       >
         <option value="-2" ?selected=${r}>${c(ut)} (${n.w} × ${n.h})</option>
-        ${jt.map((m, p) => u`<option value=${p} ?selected=${p === l}>${c(m.name)}</option>`)}
+        ${jt.map((p, m) => u`<option value=${m} ?selected=${m === l}>${c(p.name)}</option>`)}
         <option value="-1" ?selected=${l === -1} disabled>${c("Custom size")}</option>
       </select>
-      ${d(e, (m) => this._setSize(m, t), "Width (px)")}<span class="x">×</span>${d(t, (m) => this._setSize(e, m), "Height (px)")}
+      ${d(e, (p) => this._setSize(p, t), "Width (px)")}<span class="x">×</span>${d(t, (p) => this._setSize(e, p), "Height (px)")}
       <button class="icon small" title=${c("Rotate")} @click=${() => this._setSize(t, e)}><ha-icon .icon=${"mdi:phone-rotate-landscape"}></ha-icon></button>
       <select
         class="zoom ${Math.abs(this._pvZoom - 1) > 5e-3 ? "scaled" : ""}"
         title=${c("Preview scale – 100 % is the device's real size")}
-        @change=${(m) => this._setZoom(m.target.value)}
+        @change=${(p) => this._setZoom(p.target.value)}
       >
         <option value="fit" ?selected=${this._zoomPick === void 0}>${c("Fit")} (${Math.round(this._pvZoom * 100)} %)</option>
-        ${Oa.map((m) => u`<option value=${m} ?selected=${this._zoomPick === m}>${Math.round(m * 100)} %</option>`)}
+        ${Oa.map((p) => u`<option value=${p} ?selected=${this._zoomPick === p}>${Math.round(p * 100)} %</option>`)}
       </select>
     </span>`;
   }
@@ -12856,19 +12894,19 @@ const vo = class vo extends Dt {
    * A glass pop-up with pages in the tree: its own cards (over every page), then each page as a branch
    * of its own with its cards – the one shown in the preview marked. A page's row shows that page.
    */
-  _pageNodes(e, t, o, i) {
+  _pageNodes(e, t, o, a) {
     const s = Oe(e);
-    return u`${Array.isArray(e.cards) && e.cards.length ? i(e.cards, [...t, "cards"], o) : S}
+    return u`${Array.isArray(e.cards) && e.cards.length ? a(e.cards, [...t, "cards"], o) : S}
     ${e.pages.map((n, r) => {
-      const l = [...t, "pages", r], d = JSON.stringify(l), m = n.cards ?? [], p = r === s;
+      const l = [...t, "pages", r], d = JSON.stringify(l), p = n.cards ?? [], m = r === s;
       return u`<div class="branch page">
-        <div class="node group ${p ? "shown" : ""}" style="--depth:${o}" title=${c("Show it in the preview")} @click=${() => this._showPage(t, r)}>
+        <div class="node group ${m ? "shown" : ""}" style="--depth:${o}" title=${c("Show it in the preview")} @click=${() => this._showPage(t, r)}>
           ${this._twisty(d)}
           <ha-icon .icon=${String(n.icon ?? "mdi:book-open-page-variant-outline")}></ha-icon>
-          <span class="label"><b>${String(n.name ?? `${c("Page")} ${r + 1}`)}</b><small>${c("Page")} · ${m.length} ${c(m.length === 1 ? "card" : "cards")}</small></span>
-          ${p ? u`<span class="badge">${c("Shown")}</span>` : S}
+          <span class="label"><b>${String(n.name ?? `${c("Page")} ${r + 1}`)}</b><small>${c("Page")} · ${p.length} ${c(p.length === 1 ? "card" : "cards")}</small></span>
+          ${m ? u`<span class="badge">${c("Shown")}</span>` : S}
         </div>
-        ${this._isOpen(d) ? i(m, [...l, "cards"], o + 1) : S}
+        ${this._isOpen(d) ? a(p, [...l, "cards"], o + 1) : S}
       </div>`;
     })}`;
   }
@@ -12877,8 +12915,8 @@ const vo = class vo extends Dt {
     const o = O(this._config, e);
     if (!o || !ve(o)) return;
     St = t, this._index = void 0, ta("glass-popup", ["pages"]);
-    const i = this._popOfSel(e);
-    i && i === this._popOpen && this._showPopup(i), this._sel = e, this.requestUpdate();
+    const a = this._popOfSel(e);
+    a && a === this._popOpen && this._showPopup(a), this._sel = e, this.requestUpdate();
   }
   /** A card on a pop-up's page picked (in the tree): that page shown in the preview. */
   _pageOfSel(e) {
@@ -12924,36 +12962,36 @@ const vo = class vo extends Dt {
       <ha-icon .icon=${t ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
     </button>`;
   }
-  _row(e, t, o, i, s, n) {
-    const r = W(i, this._sel), l = typeof i[i.length - 1] == "number", d = l ? i.slice(0, -1) : void 0, m = l ? i[i.length - 1] : 0, p = d ? O(this._config, d)?.length ?? 0 : 0, h = d && this._drop && W(this._drop.list, d) ? this._drop.i === m ? "before" : this._drop.i === m + 1 && m === p - 1 ? "after" : "" : "", _ = l && !!n?.draggable, y = _ && !!this._marks?.some((g) => W(g, i));
+  _row(e, t, o, a, s, n) {
+    const r = W(a, this._sel), l = typeof a[a.length - 1] == "number", d = l ? a.slice(0, -1) : void 0, p = l ? a[a.length - 1] : 0, m = d ? O(this._config, d)?.length ?? 0 : 0, h = d && this._drop && W(this._drop.list, d) ? this._drop.i === p ? "before" : this._drop.i === p + 1 && p === m - 1 ? "after" : "" : "", g = l && !!n?.draggable, y = g && !!this._marks?.some((b) => W(b, a));
     return u`<div
-      class="node ${r || y ? "on" : ""} ${h} ${this._tdrag && this._inDrag(this._tdrag.path, i) ? "dragging" : ""}"
+      class="node ${r || y ? "on" : ""} ${h} ${this._tdrag && this._inDrag(this._tdrag.path, a) ? "dragging" : ""}"
       style="--depth:${s}"
-      data-path=${JSON.stringify(i)}
-      @click=${(g) => {
-      this._tclick || (_ && g.shiftKey ? this._markTo(i) : _ && (this._marking || g.metaKey || g.ctrlKey) ? this._mark(i) : this._sel = i);
+      data-path=${JSON.stringify(a)}
+      @click=${(b) => {
+      this._tclick || (g && b.shiftKey ? this._markTo(a) : g && (this._marking || b.metaKey || b.ctrlKey) ? this._mark(a) : this._sel = a);
     }}
-      @dblclick=${() => _ && !this._marking && this._startRename(i)}
-      @pointerdown=${(g) => {
-      !n?.draggable || g.button !== 0 || (this._tpress = { path: i, label: e, x: g.clientX, y: g.clientY });
+      @dblclick=${() => g && !this._marking && this._startRename(a)}
+      @pointerdown=${(b) => {
+      !n?.draggable || b.button !== 0 || (this._tpress = { path: a, label: e, x: b.clientX, y: b.clientY });
     }}
     >
       ${this._twisty(n?.fold)}
-      <ha-icon .icon=${_ && this._marking ? y ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline" : o}></ha-icon>
+      <ha-icon .icon=${g && this._marking ? y ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline" : o}></ha-icon>
       <span class="label"><b>${e}</b>${t ? u`<small>${t}</small>` : S}</span>
-      ${(n?.badges ?? []).map((g) => u`<span class="badge">${g}</span>`)}
-      ${_ && !this._marking && !(y && this._marks.length > 1) ? u`<span class="rowtools">
-            ${this._actions(i).filter((g) => g.icon === "mdi:arrow-up" || g.icon === "mdi:arrow-down" || g.danger).map(
-      (g) => u`<button
-                  class="menubtn ${g.danger ? "warn" : ""}"
-                  title=${c(g.label)}
-                  ?disabled=${g.disabled}
+      ${(n?.badges ?? []).map((b) => u`<span class="badge">${b}</span>`)}
+      ${g && !this._marking && !(y && this._marks.length > 1) ? u`<span class="rowtools">
+            ${this._actions(a).filter((b) => b.icon === "mdi:arrow-up" || b.icon === "mdi:arrow-down" || b.danger).map(
+      (b) => u`<button
+                  class="menubtn ${b.danger ? "warn" : ""}"
+                  title=${c(b.label)}
+                  ?disabled=${b.disabled}
                   @pointerdown=${(w) => w.stopPropagation()}
                   @click=${(w) => {
-        w.stopPropagation(), g.run();
+        w.stopPropagation(), b.run();
       }}
                 >
-                  <ha-icon .icon=${g.icon}></ha-icon>
+                  <ha-icon .icon=${b.icon}></ha-icon>
                 </button>`
     )}
           </span>` : S}
@@ -12961,25 +12999,25 @@ const vo = class vo extends Dt {
   }
   /** The tree row under the pointer → where the dragged node would go. */
   _treeTarget(e) {
-    const t = this._tdrag.path, o = e.composedPath().find((m) => m instanceof HTMLElement && m.classList.contains("node") && this.renderRoot.contains(m));
+    const t = this._tdrag.path, o = e.composedPath().find((p) => p instanceof HTMLElement && p.classList.contains("node") && this.renderRoot.contains(p));
     if (!o?.dataset.path) return;
-    const i = JSON.parse(o.dataset.path), s = o.getBoundingClientRect(), n = (e.clientY - s.top) / s.height, r = typeof i[i.length - 1] == "number";
-    if (!i.length) return;
-    if (!r) return { list: i, i: n < 0.5 ? 0 : O(this._config, i)?.length ?? 0 };
-    if (this._inDrag(t, i)) return;
-    const l = ue(O(this._config, i));
-    if (l && n > 0.25 && n < 0.75) return { list: [...i, ...l.at], i: l.list.length, into: !0 };
-    const d = i[i.length - 1];
-    return { list: i.slice(0, -1), i: n < 0.5 ? d : d + 1 };
+    const a = JSON.parse(o.dataset.path), s = o.getBoundingClientRect(), n = (e.clientY - s.top) / s.height, r = typeof a[a.length - 1] == "number";
+    if (!a.length) return;
+    if (!r) return { list: a, i: n < 0.5 ? 0 : O(this._config, a)?.length ?? 0 };
+    if (this._inDrag(t, a)) return;
+    const l = ue(O(this._config, a));
+    if (l && n > 0.25 && n < 0.75) return { list: [...a, ...l.at], i: l.list.length, into: !0 };
+    const d = a[a.length - 1];
+    return { list: a.slice(0, -1), i: n < 0.5 ? d : d + 1 };
   }
   /** The rooms a dock (or tabs) of the dashboard picks in `group`: their names and icons, in its order. */
   _roomNames(e) {
-    const t = [], o = (i) => {
-      if (!(!i || typeof i != "object")) {
-        if (Array.isArray(i)) return i.forEach(o);
-        if (i.group === e && Array.isArray(i.items))
-          for (const s of i.items) s?.id !== void 0 && !t.some((n) => n.id === String(s.id)) && t.push({ id: String(s.id), name: s.name ?? String(s.id), icon: s.icon });
-        Object.values(i).forEach(o);
+    const t = [], o = (a) => {
+      if (!(!a || typeof a != "object")) {
+        if (Array.isArray(a)) return a.forEach(o);
+        if (a.group === e && Array.isArray(a.items))
+          for (const s of a.items) s?.id !== void 0 && !t.some((n) => n.id === String(s.id)) && t.push({ id: String(s.id), name: s.name ?? String(s.id), icon: s.icon });
+        Object.values(a).forEach(o);
       }
     };
     return o(this._config), t;
@@ -12993,74 +13031,74 @@ const vo = class vo extends Dt {
   _pagesFound(e) {
     const t = this._dash?.shadowRoot;
     if (!t) return;
-    const o = [], i = (m, p) => {
-      for (const h of m.querySelectorAll("*"))
-        h.localName === "glass-panel" && h._paged && o.push(h), h.shadowRoot && p < 8 && i(h.shadowRoot, p + 1);
+    const o = [], a = (p, m) => {
+      for (const h of p.querySelectorAll("*"))
+        h.localName === "glass-panel" && h._paged && o.push(h), h.shadowRoot && m < 8 && a(h.shadowRoot, m + 1);
     };
-    i(t, 0);
-    const s = JSON.stringify(e), n = o.find((m) => m._config?.cards === e || JSON.stringify(m._config?.cards) === s), r = n?._starts;
+    a(t, 0);
+    const s = JSON.stringify(e), n = o.find((p) => p._config?.cards === e || JSON.stringify(p._config?.cards) === s), r = n?._starts;
     if (!n || !r || r.length < 2) return;
     const l = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Set();
-    for (const m of n._children) {
-      if (!m.isConnected || !m.offsetHeight) continue;
-      const p = te.get(m), h = p && JSON.stringify(p), _ = e.find((g) => !d.has(g) && (g === p || JSON.stringify(g) === h));
-      if (!_) continue;
-      d.add(_);
+    for (const p of n._children) {
+      if (!p.isConnected || !p.offsetHeight) continue;
+      const m = te.get(p), h = m && JSON.stringify(m), g = e.find((b) => !d.has(b) && (b === m || JSON.stringify(b) === h));
+      if (!g) continue;
+      d.add(g);
       let y = 0;
-      for (; y + 1 < r.length && m.offsetTop >= r[y + 1]; ) y++;
-      l.set(_, y);
+      for (; y + 1 < r.length && p.offsetTop >= r[y + 1]; ) y++;
+      l.set(g, y);
     }
     return l;
   }
   /** A picked card of another room (or page): the preview switches to it. */
   _showRoomOf(e) {
-    for (let i = e.length; i > 0; i--) {
-      const s = Ht(O(this._config, e.slice(0, i)));
+    for (let a = e.length; a > 0; a--) {
+      const s = Ht(O(this._config, e.slice(0, a)));
       s && Mt(s.group) !== s.id && Nt(s.group, s.id);
     }
     const t = O(this._config, e), o = O(this._config, e.slice(0, -1));
     !t || !Array.isArray(o) || setTimeout(() => {
       this._pgCache = /* @__PURE__ */ new WeakMap();
-      const i = this._pagesOf(o)?.get(t);
-      i !== void 0 && this._dash && Ao(Co(this._dash), i);
+      const a = this._pagesOf(o)?.get(t);
+      a !== void 0 && this._dash && Ao(Co(this._dash), a);
     }, 650);
   }
   _tree() {
-    const e = (t, o, i, s) => {
+    const e = (t, o, a, s) => {
       const n = t.map((l) => Ht(l)), r = n.find(Boolean)?.group;
       if (!s && r && n.filter((l) => l?.group === r).length >= 2) {
-        const l = this._roomNames(r), d = [...new Set(n.filter((_) => _?.group === r).map((_) => _.id))].sort((_, y) => {
-          const g = l.findIndex((v) => v.id === _), w = l.findIndex((v) => v.id === y);
-          return (g < 0 ? 999 : g) - (w < 0 ? 999 : w);
-        }), m = Mt(r) ?? l[0]?.id, p = this._pagesOf(t), h = t.filter((_, y) => n[y]?.group !== r);
+        const l = this._roomNames(r), d = [...new Set(n.filter((g) => g?.group === r).map((g) => g.id))].sort((g, y) => {
+          const b = l.findIndex((v) => v.id === g), w = l.findIndex((v) => v.id === y);
+          return (b < 0 ? 999 : b) - (w < 0 ? 999 : w);
+        }), p = Mt(r) ?? l[0]?.id, m = this._pagesOf(t), h = t.filter((g, y) => n[y]?.group !== r);
         return [
-          ...d.map((_) => {
-            const y = l.find((k) => k.id === _), g = t.filter((k, L) => n[L]?.group === r && n[L].id === _), w = `${JSON.stringify(o)}#${r}:${_}`, v = _ === m, $ = v && p ? [...new Set(g.map((k) => p.get(k) ?? 0))].sort((k, L) => k - L) : [];
+          ...d.map((g) => {
+            const y = l.find((k) => k.id === g), b = t.filter((k, L) => n[L]?.group === r && n[L].id === g), w = `${JSON.stringify(o)}#${r}:${g}`, v = g === p, $ = v && m ? [...new Set(b.map((k) => m.get(k) ?? 0))].sort((k, L) => k - L) : [];
             return u`<div class="branch room">
-              <div class="node group ${v ? "shown" : ""}" data-room=${`${r}:${_}`} style="--depth:${i}" @click=${() => Nt(r, _)} title=${c("Show it in the preview")}>
+              <div class="node group ${v ? "shown" : ""}" data-room=${`${r}:${g}`} style="--depth:${a}" @click=${() => Nt(r, g)} title=${c("Show it in the preview")}>
                 ${this._twisty(w)}
                 <ha-icon .icon=${y?.icon ?? "mdi:door"}></ha-icon>
-                <span class="label"><b>${y?.name ?? _}</b><small>${g.length} ${c(g.length === 1 ? "card" : "cards")}</small></span>
+                <span class="label"><b>${y?.name ?? g}</b><small>${b.length} ${c(b.length === 1 ? "card" : "cards")}</small></span>
                 ${v ? u`<span class="badge">${c("Shown")}</span>` : S}
               </div>
               ${this._isOpen(w) ? $.length > 1 ? $.map(
-              (k) => u`<div class="node group page" style="--depth:${i + 1}" @click=${() => this._dash && Ao(Co(this._dash), k)}>
+              (k) => u`<div class="node group page" style="--depth:${a + 1}" @click=${() => this._dash && Ao(Co(this._dash), k)}>
                           <span class="tw"></span><ha-icon .icon=${"mdi:book-open-page-variant-outline"}></ha-icon>
                           <span class="label"><b>${c("Page")} ${k + 1}</b></span>
                         </div>
-                        ${e(t, o, i + 2, (L) => g.includes(L) && (p.get(L) ?? 0) === k)}`
-            ) : e(t, o, i + 1, (k) => g.includes(k)) : S}
+                        ${e(t, o, a + 2, (L) => b.includes(L) && (m.get(L) ?? 0) === k)}`
+            ) : e(t, o, a + 1, (k) => b.includes(k)) : S}
             </div>`;
           }),
-          ...h.length ? e(t, o, i, (_) => h.includes(_)) : []
+          ...h.length ? e(t, o, a, (g) => h.includes(g)) : []
         ];
       }
       return t.map((l, d) => {
         if (s && !s(l)) return S;
-        const m = [...o, d], p = V(l), h = ue(l), _ = this._drop?.into && h && W(this._drop.list, [...m, ...h.at]) ? "into" : "", y = this._sbTree(l, m, i + 1), g = h || y !== S ? JSON.stringify(m) : void 0, w = !g || this._isOpen(g);
-        return u`<div class="branch ${_}">
-          ${this._row(...qe(l, p), p.icon, m, i, { badges: p.badges, draggable: !0, fold: g })}
-          ${h && w ? ve(l) ? this._pageNodes(l, m, i + 1, e) : e(h.list, [...m, ...h.at], i + 1) : S}
+        const p = [...o, d], m = V(l), h = ue(l), g = this._drop?.into && h && W(this._drop.list, [...p, ...h.at]) ? "into" : "", y = this._sbTree(l, p, a + 1), b = h || y !== S ? JSON.stringify(p) : void 0, w = !b || this._isOpen(b);
+        return u`<div class="branch ${g}">
+          ${this._row(...qe(l, m), m.icon, p, a, { badges: m.badges, draggable: !0, fold: b })}
+          ${h && w ? ve(l) ? this._pageNodes(l, p, a + 1, e) : e(h.list, [...p, ...h.at], a + 1) : S}
           ${w ? y : S}
         </div>`;
       });
@@ -13080,13 +13118,13 @@ const vo = class vo extends Dt {
       ${this._row(c("Dashboard"), c("Layout, look, sizes"), "mdi:view-dashboard-outline", [], 0)}
       ${this._areas().map((t) => {
       if (t.name === "overlay") return S;
-      const o = c(Le[t.name.replace(/^areas\./, "")]?.[0] ?? t.name.replace(/^areas\./, "")), i = O(this._config, t.path) ?? [];
+      const o = c(Le[t.name.replace(/^areas\./, "")]?.[0] ?? t.name.replace(/^areas\./, "")), a = O(this._config, t.path) ?? [];
       return u`<div class="area">
-          ${this._row(o, `${i.length} ${c(i.length === 1 ? "card" : "cards")}`, "mdi:view-grid-outline", t.path, 0, {
+          ${this._row(o, `${a.length} ${c(a.length === 1 ? "card" : "cards")}`, "mdi:view-grid-outline", t.path, 0, {
         badges: t.own ? [c(Me[H.mode])] : [],
         fold: JSON.stringify(t.path)
       })}
-          ${this._isOpen(JSON.stringify(t.path)) ? e(i, t.path, 1) : S}
+          ${this._isOpen(JSON.stringify(t.path)) ? e(a, t.path, 1) : S}
         </div>`;
     })}
       ${this._overlayTree(e)}
@@ -13111,12 +13149,12 @@ const vo = class vo extends Dt {
     const e = this._sources(), t = JSON.stringify(e);
     if (t === this._srcKey || !this.hass) return;
     this._srcKey = t;
-    const o = [], i = this.standalone ? void 0 : this.lovelace?.urlPath ?? (this.haDialog && this._panel()?.lovelace?.urlPath);
+    const o = [], a = this.standalone ? void 0 : this.lovelace?.urlPath ?? (this.haDialog && this._panel()?.lovelace?.urlPath);
     this._dashList ??= await re(this.hass).catch(() => []);
     const s = {};
     for (const n of e) {
       const r = await Ea(this.hass, n).catch(() => {
-      }) ?? [], l = this._dashList.find((d) => d.url === n.dashboard)?.mode === "storage" && n.dashboard !== i;
+      }) ?? [], l = this._dashList.find((d) => d.url === n.dashboard)?.mode === "storage" && n.dashboard !== a;
       if (l && !this._config.__sources?.[n.dashboard]) {
         const d = await Pe(this.hass, n.dashboard).catch(() => {
         });
@@ -13141,10 +13179,10 @@ const vo = class vo extends Dt {
   /** The lists of the opened pop-up dashboards that hold pop-ups (only the views the source names). */
   _srcLists(e) {
     const t = [];
-    for (const [o, i] of Object.entries(this._config.__sources ?? {})) {
+    for (const [o, a] of Object.entries(this._config.__sources ?? {})) {
       if (e && e.dashboard !== o) continue;
       const s = e && (e.views ?? (e.view !== void 0 ? [e.view] : void 0));
-      (i.views ?? []).forEach((n, r) => {
+      (a.views ?? []).forEach((n, r) => {
         s && !s.some((l) => l === r || l === n.path || l === n.title || String(l) === String(r)) || (Array.isArray(n.cards) && t.push({ url: o, list: n.cards, path: ["__sources", o, "views", r, "cards"] }), Array.isArray(n.sections) && t.push({ url: o, list: n.sections, path: ["__sources", o, "views", r, "sections"] }));
       });
     }
@@ -13152,7 +13190,7 @@ const vo = class vo extends Dt {
   }
   /** "#hash" links used anywhere but in the pop-ups themselves (dock, actions, menus). */
   _usedLinks() {
-    const e = (t) => Array.isArray(t) ? t.map(e) : !t || typeof t != "object" ? t : Q(t) ? null : Object.fromEntries(Object.entries(t).map(([o, i]) => [o, e(i)]));
+    const e = (t) => Array.isArray(t) ? t.map(e) : !t || typeof t != "object" ? t : Q(t) ? null : Object.fromEntries(Object.entries(t).map(([o, a]) => [o, e(a)]));
     return new Set(JSON.stringify(e(this._main())).match(/#[A-Za-z0-9_-]+/g) ?? []);
   }
   /** What a pop-up shows: a standalone pop-up's own `cards`, or the cards after it in its stack. */
@@ -13161,8 +13199,8 @@ const vo = class vo extends Dt {
     if ((e.type === "custom:bubble-card" || e.type === "custom:glass-popup") && Array.isArray(e.cards)) return e.cards;
     const t = Array.isArray(e.cards) ? e.cards : [], o = t.findIndex((s) => Q(s));
     if (o < 0) return [];
-    const i = t[o];
-    return ve(i) ? this._popContent(i) : (i.type === "custom:bubble-card" || i.type === "custom:glass-popup") && Array.isArray(i.cards) ? i.cards : t.slice(o + 1);
+    const a = t[o];
+    return ve(a) ? this._popContent(a) : (a.type === "custom:bubble-card" || a.type === "custom:glass-popup") && Array.isArray(a.cards) ? a.cards : t.slice(o + 1);
   }
   /**
    * Shows a pop-up in the preview: its content drawn in a sheet over the dashboard
@@ -13170,7 +13208,7 @@ const vo = class vo extends Dt {
    * the URL, which HA rewrites while editing – so the studio draws them itself.
    */
   _showPopup(e) {
-    const t = this._popPath(e), o = (t ? O(this._config, t) : void 0) ?? this._srcPops?.flatMap((I) => I.items).find((I) => I.hash === e)?.card, i = H.mode === "mobile", s = this._dash?.shadowRoot, n = s?.querySelector(i ? ".pv-frame.phone" : ".pv-screen") ?? s?.querySelector(".dash");
+    const t = this._popPath(e), o = (t ? O(this._config, t) : void 0) ?? this._srcPops?.flatMap((I) => I.items).find((I) => I.hash === e)?.card, a = H.mode === "mobile", s = this._dash?.shadowRoot, n = s?.querySelector(a ? ".pv-frame.phone" : ".pv-screen") ?? s?.querySelector(".dash");
     if (!o || !n) return;
     const r = Q(o), l = r.card;
     let d = this._popOpen === e ? n.querySelector(":scope > .glass-studio-pop") : null;
@@ -13179,32 +13217,34 @@ const vo = class vo extends Dt {
       const I = document.createElement("div");
       I.className = "pop-body", I.style.cssText = "display:flex;flex-direction:column;gap:14px", d.appendChild(I), getComputedStyle(n).position === "static" && (n.style.position = "relative"), this._dash.style.setProperty("--glass-grips", "none"), d.style.setProperty("--glass-grips", "block"), n.appendChild(d);
     }
-    const m = d.querySelector(":scope > .pop-body"), p = l.type === "custom:glass-popup", h = (I, F) => I === void 0 || I === "" ? F : /^-?\d+(\.\d+)?$/.test(String(I)) ? `${I}px` : String(I), _ = p ? h(l.top, "0px") : String((i ? l.margin_top_mobile : l.margin_top_desktop) ?? "0px"), y = i ? "100%" : `min(100%, ${p ? h(l.width, "540px") : l.width_desktop ?? "540px"})`, g = Math.min(100, Math.max(0, Number(l.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100, w = p ? this._sbDark() ? `rgba(36, 36, 40, ${g})` : `rgba(255, 255, 255, ${g})` : `color-mix(in srgb, ${l.bg_color ?? "var(--card-background-color, #fff)"} ${l.bg_opacity ?? 88}%, transparent)`, v = p ? Bn(l.glass_tint) : void 0, $ = v ? `linear-gradient(rgba(${v.rgb}, ${v.a}), rgba(${v.rgb}, ${v.a})), `.repeat(l.glass ? 2 : 1) : "", k = p ? `${Number(l.background_blur ?? 30) || 0}px` : `${parseFloat(l.bg_blur ?? 10) || 0}px`, L = p && l.fit === "screen" && !i ? { l: 0, t: n.scrollTop, w: n.offsetWidth, h: n.clientHeight, radius: "0px", pad: void 0 } : void 0;
+    const p = d.querySelector(":scope > .pop-body"), m = l.type === "custom:glass-popup", h = (I, j) => I === void 0 || I === "" ? j : /^-?\d+(\.\d+)?$/.test(String(I)) ? `${I}px` : String(I), g = m ? h(l.top, "0px") : String((a ? l.margin_top_mobile : l.margin_top_desktop) ?? "0px"), y = a ? "100%" : `min(100%, ${m ? h(l.width, "540px") : l.width_desktop ?? "540px"})`, b = Math.min(100, Math.max(0, Number(l.background_opacity ?? (this._sbDark() ? 74 : 80)))) / 100, w = m ? this._sbDark() ? `rgba(36, 36, 40, ${b})` : `rgba(255, 255, 255, ${b})` : `color-mix(in srgb, ${l.bg_color ?? "var(--card-background-color, #fff)"} ${l.bg_opacity ?? 88}%, transparent)`, v = m ? Bn(l.glass_tint) : void 0, $ = v ? `linear-gradient(rgba(${v.rgb}, ${v.a}), rgba(${v.rgb}, ${v.a})), `.repeat(l.glass ? 2 : 1) : "", k = m ? `${Number(l.background_blur ?? 30) || 0}px` : `${parseFloat(l.bg_blur ?? 10) || 0}px`, L = m && l.fit === "screen" && !a ? { l: 0, t: n.scrollTop, w: n.offsetWidth, h: n.clientHeight, radius: "0px", pad: void 0 } : void 0;
     this._dash?.toggleAttribute("pv-cover", !!L);
-    const B = L ?? (p && l.fit === "dashboard" && !i ? this._popFit(n) : void 0), T = p ? h(l.radius, B?.radius ?? "30px") : l.border_radius ?? "32px", P = B ? `left:${B.l}px;top:${B.t}px;width:${B.w}px;height:${B.h}px;padding:${B.pad ?? "18px"};border-radius:${T};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(_) ? `${_}px` : _});bottom:0;transform:translateX(-50%);width:${y};padding:18px;border-radius:${T} ${T} 0 0;`;
-    d.style.cssText = `position:absolute;z-index:50;${P}box-sizing:border-box;overflow:auto;scrollbar-width:none;background:${$}${w};-webkit-backdrop-filter:blur(${k});backdrop-filter:blur(${k});border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${p ? this._sbDark() ? "#fff" : "#1c1c1e" : "var(--primary-text-color)"}`;
-    const E = i && p ? n.querySelector(":scope > .pv-bar:not(.pv-top)") : null;
+    const B = L ?? (m && l.fit === "dashboard" && !a ? this._popFit(n) : void 0), T = m ? h(l.radius, B?.radius ?? "30px") : l.border_radius ?? "32px", P = B ? `left:${B.l}px;top:${B.t}px;width:${B.w}px;height:${B.h}px;padding:${B.pad ?? "18px"};border-radius:${T};` : `left:50%;top:max(0px, ${/^-?\d+$/.test(g) ? `${g}px` : g});bottom:0;transform:translateX(-50%);width:${y};padding:18px;border-radius:${T} ${T} 0 0;`;
+    d.style.cssText = `position:absolute;z-index:50;${P}box-sizing:border-box;overflow:auto;scrollbar-width:none;background:${$}${w};-webkit-backdrop-filter:blur(${k});backdrop-filter:blur(${k});border:1px solid ${this._sbDark() ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.7)"};box-shadow:0 -6px 40px rgba(0,0,0,.2);color:${m ? this._sbDark() ? "#fff" : "#1c1c1e" : "var(--primary-text-color)"}`;
+    const E = a && m ? n.querySelector(":scope > .pv-bar:not(.pv-top)") : null;
     E && (d.style.paddingBottom = `${18 + E.offsetHeight}px`);
-    const C = this._popContent(o), D = B, N = p ? Mn(ve(l) ? { ...l, cards: C } : l, this._cardHass, { mode: H.mode, fill: !!D, reuse: this._popEls }) : void 0, M = N?.els ?? Nn(C, this._cardHass, { nested: !1, glass: "frosted", mode: H.mode, reuse: this._popEls });
-    if (N && (m.style.cssText = N.box.style.cssText, D || (m.style.height = "")), p && l.header_sticky !== !1) {
-      const I = C[0], F = I?.type !== "custom:glass-popup-header", X = parseFloat(F ? String(I?.gap ?? 14) : m.style.gap) || 0;
-      !F && M[0] && (M[0].style.marginBottom = ""), d.style.setProperty("--glass-popup-header-gap", `${6 - X}px`);
+    const C = this._popContent(o), D = B, N = m ? Mn(ve(l) ? { ...l, cards: C } : l, this._cardHass, { mode: H.mode, fill: !!D, reuse: this._popEls }) : void 0, M = N?.els ?? Nn(C, this._cardHass, { nested: !1, glass: "frosted", mode: H.mode, reuse: this._popEls });
+    if (N && (p.style.cssText = N.box.style.cssText, D || (p.style.height = "")), m && l.header_sticky !== !1) {
+      const I = C[0], j = I?.type !== "custom:glass-popup-header", X = parseFloat(j ? String(I?.gap ?? 14) : p.style.gap) || 0;
+      !j && M[0] && (M[0].style.marginBottom = ""), d.style.setProperty("--glass-popup-header-gap", `${6 - X}px`);
     }
+    for (const [I, j] of [["--glass-popup-header-h", l.header_height], ["--glass-popup-close", l.close_size]])
+      m && j && d.style.setProperty(I, h(j, ""));
     d.glassPopup = this;
     const q = new Set(M);
-    for (const I of [...m.children]) q.has(I) || I.remove();
-    if ((p ? l.header !== !1 : l.show_header !== !1) && !JSON.stringify(C).includes('"custom:glass-popup-header"')) {
+    for (const I of [...p.children]) q.has(I) || I.remove();
+    if ((m ? l.header !== !1 : l.show_header !== !1) && !JSON.stringify(C).includes('"custom:glass-popup-header"')) {
       const I = document.createElement("div");
-      I.className = "pop-head", I.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600";
-      const F = document.createElement("ha-icon");
-      F.icon = r.icon ?? "mdi:window-maximize";
+      I.className = "pop-head", I.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;min-height:var(--glass-popup-header-h, 0px)";
+      const j = document.createElement("ha-icon");
+      j.icon = r.icon ?? "mdi:window-maximize";
       const X = document.createElement("span");
-      X.textContent = r.name ?? e, I.append(F, X), m.appendChild(I);
+      X.textContent = r.name ?? e, I.append(j, X), p.appendChild(I);
     }
-    for (const I of M) m.appendChild(I);
+    for (const I of M) p.appendChild(I);
     if (!M.length) {
       const I = document.createElement("div");
-      I.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", I.textContent = c("This pop-up has no cards yet – add them in its settings."), m.appendChild(I);
+      I.style.cssText = "opacity:.7;padding:30px;text-align:center;border:2px dashed rgba(127,127,127,.4);border-radius:16px", I.textContent = c("This pop-up has no cards yet – add them in its settings."), p.appendChild(I);
     }
     const U = this._cardHass;
     U && Ri(M, U), this._popEls = M, this._popOpen = e, this._lendPop(e, l), requestAnimationFrame(() => d.isConnected && (this._popTop = Math.max(8, d.getBoundingClientRect().top - 44))), this._popAt = t;
@@ -13215,13 +13255,13 @@ const vo = class vo extends Dt {
    */
   _reopen(e, t, o = 0) {
     requestAnimationFrame(() => {
-      const i = this._popPath(e), s = this._srcKey !== JSON.stringify(this._sources()) || this._sources().some((n) => !this._srcPops?.some((r) => r.dashboard === n.dashboard));
-      if (!i && s && o < 40) return void setTimeout(() => this._reopen(e, t, o + 1), 150);
-      if (this._closePopup(), !i && !this._srcPops?.some((n) => n.items.some((r) => r.hash === e))) {
+      const a = this._popPath(e), s = this._srcKey !== JSON.stringify(this._sources()) || this._sources().some((n) => !this._srcPops?.some((r) => r.dashboard === n.dashboard));
+      if (!a && s && o < 40) return void setTimeout(() => this._reopen(e, t, o + 1), 150);
+      if (this._closePopup(), !a && !this._srcPops?.some((n) => n.items.some((r) => r.hash === e))) {
         t && (this._sel = []);
         return;
       }
-      t && i && (this._sel = i), this._showPopup(e);
+      t && a && (this._sel = a), this._showPopup(e);
     });
   }
   /**
@@ -13229,15 +13269,15 @@ const vo = class vo extends Dt {
    * in the coordinates of the element it is drawn in, and its panel's corners and edge (as on the dashboard).
    */
   _popFit(e) {
-    const t = this._dash, i = [...t?.shadowRoot?.querySelectorAll("section.area") ?? []].filter((h) => !h.closest(".overlay")).map((h) => h.getBoundingClientRect()).filter((h) => h.width && h.height);
-    if (!i.length) return;
-    const s = e.getBoundingClientRect(), n = e.offsetWidth ? s.width / e.offsetWidth : 1, r = Math.min(...i.map((h) => h.left)), l = Math.min(...i.map((h) => h.top)), d = Math.max(...i.map((h) => h.right)), m = Math.min(s.bottom, Math.max(...i.map((h) => h.bottom))), p = t?._areaShell?.();
-    return { l: (r - s.left) / n, t: (l - s.top) / n + e.scrollTop, w: (d - r) / n, h: (m - l) / n, radius: p?.radius, pad: p?.pad };
+    const t = this._dash, a = [...t?.shadowRoot?.querySelectorAll("section.area") ?? []].filter((h) => !h.closest(".overlay")).map((h) => h.getBoundingClientRect()).filter((h) => h.width && h.height);
+    if (!a.length) return;
+    const s = e.getBoundingClientRect(), n = e.offsetWidth ? s.width / e.offsetWidth : 1, r = Math.min(...a.map((h) => h.left)), l = Math.min(...a.map((h) => h.top)), d = Math.max(...a.map((h) => h.right)), p = Math.min(s.bottom, Math.max(...a.map((h) => h.bottom))), m = t?._areaShell?.();
+    return { l: (r - s.left) / n, t: (l - s.top) / n + e.scrollTop, w: (d - r) / n, h: (p - l) / n, radius: m?.radius, pad: m?.pad };
   }
   /** A pop-up's place: this dashboard's own overlay, else an opened pop-up dashboard. */
   _popPath(e) {
-    const t = this._areas().find((s) => s.name === "overlay"), i = (t ? O(this._config, t.path) ?? [] : []).findIndex((s) => Q(s)?.hash === e);
-    if (t && i >= 0) return [...t.path, i];
+    const t = this._areas().find((s) => s.name === "overlay"), a = (t ? O(this._config, t.path) ?? [] : []).findIndex((s) => Q(s)?.hash === e);
+    if (t && a >= 0) return [...t.path, a];
     for (const s of this._sources().flatMap((n) => this._srcLists(n))) {
       const n = s.list.findIndex((r) => Q(r)?.hash === e);
       if (n >= 0) return [...s.path, n];
@@ -13248,13 +13288,13 @@ const vo = class vo extends Dt {
     const t = O(this._config, e);
     if (ve(t)) return [...e, "pages", Oe(t), "cards"];
     if ((t?.type === "custom:bubble-card" || t?.type === "custom:glass-popup") && Array.isArray(t.cards)) return [...e, "cards"];
-    const o = Array.isArray(t?.cards) ? t.cards : [], i = o.findIndex((n) => Q(n)), s = o[i];
-    return ve(s) ? [...e, "cards", i, "pages", Oe(s), "cards"] : (s?.type === "custom:bubble-card" || s?.type === "custom:glass-popup") && Array.isArray(s.cards) ? [...e, "cards", i, "cards"] : [...e, "cards"];
+    const o = Array.isArray(t?.cards) ? t.cards : [], a = o.findIndex((n) => Q(n)), s = o[a];
+    return ve(s) ? [...e, "cards", a, "pages", Oe(s), "cards"] : (s?.type === "custom:bubble-card" || s?.type === "custom:glass-popup") && Array.isArray(s.cards) ? [...e, "cards", a, "cards"] : [...e, "cards"];
   }
   /** The pop-up a picked node belongs to (the pop-up itself or anything in it). */
   _popOfSel(e) {
-    const t = this._areas().find((n) => n.name === "overlay"), o = t && de(e, t.path) && e.length > t.path.length, i = e[0] === "__sources";
-    if (!o && !i) return;
+    const t = this._areas().find((n) => n.name === "overlay"), o = t && de(e, t.path) && e.length > t.path.length, a = e[0] === "__sources";
+    if (!o && !a) return;
     const s = o ? t.path.length + 1 : 6;
     if (!(e.length < s))
       return Q(O(this._config, e.slice(0, s)) ?? {})?.hash;
@@ -13262,52 +13302,52 @@ const vo = class vo extends Dt {
   /** The preview's bottom dock lent to the shown pop-up, as on the dashboard: its pages (picked: that
    *  page shown and edited here), or the pop-ups of its theme (bottom_menu: popups – that one shown). */
   _lendPop(e, t) {
-    const i = t.type === "custom:glass-popup" ? to(t) : void 0, s = i?.kind === "pages" || i?.kind === "dots", n = i?.kind === "popups";
-    if (i?.kind === "periods")
+    const a = t.type === "custom:glass-popup" ? to(t) : void 0, s = a?.kind === "pages" || a?.kind === "dots", n = a?.kind === "popups";
+    if (a?.kind === "periods")
       return In(this._cardHass), vt({
         owner: this,
         studio: !0,
-        items: i.periods.map((m) => ({ id: m, name: jn(m) })),
-        current: () => Hn(this._cardHass, i.source, i.periods).kind,
-        pick: (m) => qn(i.source, { kind: m, offset: 0 }),
-        subscribe: (m) => Bi(Wn(i.source), m)
+        items: a.periods.map((p) => ({ id: p, name: jn(p) })),
+        current: () => Hn(this._cardHass, a.source, a.periods).kind,
+        pick: (p) => qn(a.source, { kind: p, offset: 0 }),
+        subscribe: (p) => Bi(Wn(a.source), p)
       });
     const r = { current: () => {
     }, pick: () => {
     }, subscribe: () => () => {
     } };
-    if (i?.kind === "hidden") return vt({ owner: this, studio: !0, hidden: !0, items: [], ...r });
-    if (i?.kind === "select") {
-      const m = i.group, p = () => {
+    if (a?.kind === "hidden") return vt({ owner: this, studio: !0, hidden: !0, items: [], ...r });
+    if (a?.kind === "select") {
+      const p = a.group, m = () => {
         if (this._popOpen !== e) return;
-        const h = (Zn(m) ?? []).map((y) => ({ id: y.id, name: y.name ?? y.id })), _ = () => {
-          const y = Mt(m);
-          return h.some((g) => g.id === y) ? y : h[0]?.id;
+        const h = (Zn(p) ?? []).map((y) => ({ id: y.id, name: y.name ?? y.id })), g = () => {
+          const y = Mt(p);
+          return h.some((b) => b.id === y) ? y : h[0]?.id;
         };
         vt({
           owner: this,
           studio: !0,
           hidden: h.length < 2,
           items: h,
-          current: _,
-          pick: (y) => Nt(m, y),
+          current: g,
+          pick: (y) => Nt(p, y),
           subscribe: (y) => {
-            const g = Bi(m, y), w = Qn(m, () => p());
-            return () => (g(), w());
+            const b = Bi(p, y), w = Qn(p, () => m());
+            return () => (b(), w());
           }
         });
       };
-      return p();
+      return m();
     }
-    if (i?.kind === "buttons") {
-      const m = () => this._cardHass;
+    if (a?.kind === "buttons") {
+      const p = () => this._cardHass;
       return vt({
         owner: this,
         studio: !0,
-        items: i.buttons.map((p, h) => ({ id: String(h), name: p.name })),
+        items: a.buttons.map((m, h) => ({ id: String(h), name: m.name })),
         current: () => {
-          const p = m() ? i.buttons.findIndex((h) => h.active !== void 0 && Fn(h.active, m())) : -1;
-          return p < 0 ? void 0 : String(p);
+          const m = p() ? a.buttons.findIndex((h) => h.active !== void 0 && Fn(h.active, p())) : -1;
+          return m < 0 ? void 0 : String(m);
         },
         pick: () => {
         },
@@ -13316,24 +13356,24 @@ const vo = class vo extends Dt {
       });
     }
     if (!s && !n) return Mi(this);
-    const l = (m) => `#${String(m).replace(/^#/, "")}`;
+    const l = (p) => `#${String(p).replace(/^#/, "")}`;
     let d;
     vt({
       owner: this,
       studio: !0,
-      dots: i?.kind === "dots" && H.mode !== "mobile" ? l(e) : void 0,
-      items: s ? t.pages.map((m, p) => ({ id: String(p), name: String(m.name ?? p + 1) })) : i.popups.map((m) => ({ id: l(m.hash), name: String(m.name ?? m.hash) })),
+      dots: a?.kind === "dots" && H.mode !== "mobile" ? l(e) : void 0,
+      items: s ? t.pages.map((p, m) => ({ id: String(m), name: String(p.name ?? m + 1) })) : a.popups.map((p) => ({ id: l(p.hash), name: String(p.name ?? p.hash) })),
       current: () => s ? String(Oe(t)) : e,
-      pick: (m) => {
+      pick: (p) => {
         if (s) {
-          if (Number(m) === Oe(t)) return;
-          St = Number(m), this._index = void 0, this._showPopup(e), this.requestUpdate(), d?.(), this._revealPage();
-        } else if (m !== e && (this._popPath(m) || this._srcPops?.some((p) => p.items.some((h) => h.hash === m)))) {
-          const p = this._popPath(m);
-          p && (this._sel = p), this._showPopup(m);
+          if (Number(p) === Oe(t)) return;
+          St = Number(p), this._index = void 0, this._showPopup(e), this.requestUpdate(), d?.(), this._revealPage();
+        } else if (p !== e && (this._popPath(p) || this._srcPops?.some((m) => m.items.some((h) => h.hash === p)))) {
+          const m = this._popPath(p);
+          m && (this._sel = m), this._showPopup(p);
         }
       },
-      subscribe: (m) => (d = m, () => d = void 0)
+      subscribe: (p) => (d = p, () => d = void 0)
     });
   }
   _closePopup() {
@@ -13393,7 +13433,7 @@ const vo = class vo extends Dt {
   /** Its rows: [list, index, row] in the order the sidebar shows them. */
   _sbRows(e) {
     const t = [];
-    for (const o of Ze) (e[o] ?? []).forEach((i, s) => t.push({ list: o, i: s, row: typeof i == "string" ? { entity: i } : i }));
+    for (const o of Ze) (e[o] ?? []).forEach((a, s) => t.push({ list: o, i: s, row: typeof a == "string" ? { entity: a } : a }));
     return t;
   }
   /** The kind's template not laid out yet (a card written by hand): offered in its sidebar's settings. */
@@ -13414,8 +13454,8 @@ const vo = class vo extends Dt {
     for (const n of Ze) (e[n] ?? []).length && n !== "programs" && !_e.includes(n) && (t[n] = e[n]);
     const o = [...e.cards ?? [], ...e.sidebar_cards ?? []];
     o.length && (t.cards = o);
-    const i = "custom:glass-device-panel";
-    if (e.panel) return { config: { type: i, card: e.panel, ...t }, top: "__panel" };
+    const a = "custom:glass-device-panel";
+    if (e.panel) return { config: { type: a, card: e.panel, ...t }, top: "__panel" };
     const s = String(e.type).endsWith("glass-appliance");
     if (s && e.sidebar === "lists") {
       const n = lt(this._cardHass, e);
@@ -13426,9 +13466,9 @@ const vo = class vo extends Dt {
       for (const l of Ze) delete n[l];
       delete n.sidebar_cards;
       const r = lt(this._cardHass, n);
-      if (r) return { config: { type: i, card: Vo(r, n), ...t }, top: "__panel" };
+      if (r) return { config: { type: a, card: Vo(r, n), ...t }, top: "__panel" };
     }
-    return { config: { type: i, ...t }, top: "programs:0" };
+    return { config: { type: a, ...t }, top: "programs:0" };
   }
   /** Where a sidebar's own keys sit: a glass card's in its `sidebar` (plain), an appliance's / a tile's on the card ("panel_"). */
   _sbPre(e) {
@@ -13436,44 +13476,44 @@ const vo = class vo extends Dt {
   }
   /** Its parts top to bottom, as it shows them (its `order`, the rest after in their usual order). */
   _sbOrder(e) {
-    const o = ((O(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((i) => Ni.includes(i));
+    const o = ((O(this._config, e) ?? {})[`${this._sbPre(e)}order`] ?? []).filter((a) => Ni.includes(a));
     return [.../* @__PURE__ */ new Set([...o, ...Ni])];
   }
   /** The parts a sidebar shows, in its order: what the card shows by itself, each group of rows, its cards. */
   _sbParts(e) {
-    const t = O(this._config, e) ?? {}, o = [], i = (n) => (t[n] ?? []).length, s = (n) => `${n} ${c(n === 1 ? "row" : "rows")}`;
+    const t = O(this._config, e) ?? {}, o = [], a = (n) => (t[n] ?? []).length, s = (n) => `${n} ${c(n === 1 ? "row" : "rows")}`;
     for (const n of this._sbOrder(e))
       if (n === "top")
-        this._sbHasTop(t) || this._sbOwnTop(e) ? o.push({ part: n, path: [...e, "__panel"], label: this._sbLabel([...e, "__panel"]), sub: c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself"), icon: t.panel ? V(t.panel).icon : "mdi:dock-right" }) : this._sbConfigBase(t).top === "programs:0" && i("programs") && o.push({ part: n, path: [...e, "programs", 0], label: this._sbLabel([...e, "programs", 0]), sub: c(ge.title), icon: ge.icon ?? "mdi:play-box-outline" });
+        this._sbHasTop(t) || this._sbOwnTop(e) ? o.push({ part: n, path: [...e, "__panel"], label: this._sbLabel([...e, "__panel"]), sub: c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself"), icon: t.panel ? V(t.panel).icon : "mdi:dock-right" }) : this._sbConfigBase(t).top === "programs:0" && a("programs") && o.push({ part: n, path: [...e, "programs", 0], label: this._sbLabel([...e, "programs", 0]), sub: c(ge.title), icon: ge.icon ?? "mdi:play-box-outline" });
       else if (n === "cards") {
         const r = this._sbCardsKey(e);
-        i(r) && o.push({ part: n, path: [...e, r, 0], label: c("Cards"), sub: `${i(r)} ${c(i(r) === 1 ? "card" : "cards")}`, icon: "mdi:card-multiple-outline" });
+        a(r) && o.push({ part: n, path: [...e, r, 0], label: c("Cards"), sub: `${a(r)} ${c(a(r) === 1 ? "card" : "cards")}`, icon: "mdi:card-multiple-outline" });
       } else {
-        const r = n === "selects" && !i("selects") ? "numbers" : n, l = n === "selects" ? i("selects") + i("numbers") : i(r), d = ae.find((m) => m.name === r);
+        const r = n === "selects" && !a("selects") ? "numbers" : n, l = n === "selects" ? a("selects") + a("numbers") : a(r), d = ae.find((p) => p.name === r);
         l && o.push({ part: n, path: [...e, r], label: this._sbLabel([...e, r]), sub: s(l), icon: d?.icon ?? "mdi:view-agenda-outline" });
       }
-    return i("footer") && o.push({ part: "footer", path: [...e, "footer"], label: this._sbLabel([...e, "footer"]), sub: s(i("footer")), icon: "mdi:dock-bottom" }), o;
+    return a("footer") && o.push({ part: "footer", path: [...e, "footer"], label: this._sbLabel([...e, "footer"]), sub: s(a("footer")), icon: "mdi:dock-bottom" }), o;
   }
   /** A sidebar's own keys written (an empty value: the key removed; a glass card's `sidebar` left with nothing: gone). */
   _sbSetKeys(e, t) {
     const o = { ...O(this._config, e) ?? {} };
-    for (const [i, s] of Object.entries(t))
-      s === void 0 || s === "" || s === null || Array.isArray(s) && !s.length ? delete o[i] : o[i] = s;
+    for (const [a, s] of Object.entries(t))
+      s === void 0 || s === "" || s === null || Array.isArray(s) && !s.length ? delete o[a] : o[a] = s;
     this._set(this._with(e, Object.keys(o).length || this._sbPre(e) ? o : void 0));
   }
   /** A part of the sidebar one place up / down (the parts it shows, in its `order`). */
   _sbMovePart(e, t, o) {
-    const i = this._sbParts(e).map((r) => r.part).filter((r) => r !== "footer"), s = i.indexOf(t), n = s + o;
-    s < 0 || n < 0 || n >= i.length || ([i[s], i[n]] = [i[n], i[s]], this._sbSetKeys(e, { [`${this._sbPre(e)}order`]: i }));
+    const a = this._sbParts(e).map((r) => r.part).filter((r) => r !== "footer"), s = a.indexOf(t), n = s + o;
+    s < 0 || n < 0 || n >= a.length || ([a[s], a[n]] = [a[n], a[s]], this._sbSetKeys(e, { [`${this._sbPre(e)}order`]: a }));
   }
   /** The "Move up / down" of a sidebar's part (its own part, a group of rows) in the menus. */
   _sbPartMoves(e, t) {
-    const o = this._sbParts(e), i = o.findIndex((n) => W(n.path, t) || n.part === "selects" && W([...e, "selects"], t) || n.part === "selects" && W([...e, "numbers"], t));
-    if (i < 0 || o.length < 2) return [];
-    const s = o[i].part;
+    const o = this._sbParts(e), a = o.findIndex((n) => W(n.path, t) || n.part === "selects" && W([...e, "selects"], t) || n.part === "selects" && W([...e, "numbers"], t));
+    if (a < 0 || o.length < 2) return [];
+    const s = o[a].part;
     return [
-      { icon: "mdi:arrow-up", label: "Move up", run: () => this._sbMovePart(e, s, -1), disabled: i === 0 },
-      { icon: "mdi:arrow-down", label: "Move down", run: () => this._sbMovePart(e, s, 1), disabled: i === o.length - 1 }
+      { icon: "mdi:arrow-up", label: "Move up", run: () => this._sbMovePart(e, s, -1), disabled: a === 0 },
+      { icon: "mdi:arrow-down", label: "Move down", run: () => this._sbMovePart(e, s, 1), disabled: a === o.length - 1 }
     ];
   }
   /** The appliance's own sidebar is shown on top (a card of its own, or its machine's). */
@@ -13494,15 +13534,15 @@ const vo = class vo extends Dt {
   }
   /** The add chooser for a new row under the part on top (as its "+"). */
   _sbAddBelowTop(e) {
-    const t = this._sbEl([...e, "__panel"]), o = t ? this._rect(t) : void 0, i = o ? this._box(new DOMRect(o.left + o.width / 2, o.bottom + 4, 0, 0)) : void 0;
-    this._addAt = { list: [...e, "pills"], i: -1, x: i?.x ?? 400, y: i?.y ?? 200 };
+    const t = this._sbEl([...e, "__panel"]), o = t ? this._rect(t) : void 0, a = o ? this._box(new DOMRect(o.left + o.width / 2, o.bottom + 4, 0, 0)) : void 0;
+    this._addAt = { list: [...e, "pills"], i: -1, x: a?.x ?? 400, y: a?.y ?? 200 };
   }
   _sbOwnPart(e) {
     const t = O(this._config, e), o = JSON.stringify([e, t]);
     if (this._sideOwn?.key === o) return this._sideOwn;
-    let i = this._elOf(e);
-    !i?.ownSidebar && t && (i = document.createElement(String(t.type ?? "").replace(/^custom:/, "")), i.setConfig(t), i.hass = this._cardHass);
-    const s = i?.ownSidebar?.();
+    let a = this._elOf(e);
+    !a?.ownSidebar && t && (a = document.createElement(String(t.type ?? "").replace(/^custom:/, "")), a.setConfig(t), a.hass = this._cardHass);
+    const s = a?.ownSidebar?.();
     return this._sideOwn = { key: o, el: s?.el, title: s?.title }, this._sideOwn;
   }
   _sbHasTop(e) {
@@ -13519,14 +13559,14 @@ const vo = class vo extends Dt {
   _sbHits(e) {
     const t = this._sideOpen, o = [];
     if (!t) return o;
-    for (const i of e.composedPath())
-      if (i instanceof HTMLElement) {
-        if (i.classList.contains("glass-studio-side")) break;
-        if (i.dataset.row === "__panel") o.push({ el: i, path: [...t, "__panel"] });
-        else if (i.dataset.row) {
-          const [s, n] = i.dataset.row.split(":");
-          o.push({ el: i, path: [...t, s, Number(n)] });
-        } else i.dataset.group && o.push({ el: i, path: [...t, i.dataset.group] });
+    for (const a of e.composedPath())
+      if (a instanceof HTMLElement) {
+        if (a.classList.contains("glass-studio-side")) break;
+        if (a.dataset.row === "__panel") o.push({ el: a, path: [...t, "__panel"] });
+        else if (a.dataset.row) {
+          const [s, n] = a.dataset.row.split(":");
+          o.push({ el: a, path: [...t, s, Number(n)] });
+        } else a.dataset.group && o.push({ el: a, path: [...t, a.dataset.group] });
       }
     return o;
   }
@@ -13534,9 +13574,9 @@ const vo = class vo extends Dt {
   _sbEl(e) {
     const t = this._dash?.shadowRoot?.querySelector("glass-sheet.glass-studio-side"), o = e[e.length - 1];
     if (!t || o === "__sidebar") return t?.shadowRoot?.querySelector(".sheet") ?? t;
-    const i = this._sidePanel?.shadowRoot;
-    if (i)
-      return o === "__panel" ? i.querySelector('[data-row="__panel"]') ?? void 0 : typeof o == "number" ? i.querySelector(`[data-row="${e[e.length - 2]}:${o}"]`) ?? void 0 : i.querySelector(`[data-group="${o}"]`) ?? i.querySelector(`[data-row^="${o}:"]`)?.parentElement ?? void 0;
+    const a = this._sidePanel?.shadowRoot;
+    if (a)
+      return o === "__panel" ? a.querySelector('[data-row="__panel"]') ?? void 0 : typeof o == "number" ? a.querySelector(`[data-row="${e[e.length - 2]}:${o}"]`) ?? void 0 : a.querySelector(`[data-group="${o}"]`) ?? a.querySelector(`[data-row^="${o}:"]`)?.parentElement ?? void 0;
   }
   /** A row's / group's name, for labels. */
   _sbLabel(e) {
@@ -13545,18 +13585,18 @@ const vo = class vo extends Dt {
       const r = O(this._config, e.slice(0, -1));
       return r?.panel ? V(r.panel).title : this._sbOwnTop(e.slice(0, -1)) && this._sbOwnPart(e.slice(0, -2)).title || c("Its own sidebar");
     }
-    const o = String(typeof t == "number" ? e[e.length - 2] : t), i = [...ae, ge].find((r) => r.name === o);
-    if (typeof t != "number") return c(i?.title ?? (_e.includes(o) ? "Cards" : o));
+    const o = String(typeof t == "number" ? e[e.length - 2] : t), a = [...ae, ge].find((r) => r.name === o);
+    if (typeof t != "number") return c(a?.title ?? (_e.includes(o) ? "Cards" : o));
     const s = O(this._config, e);
     if (_e.includes(o) && s && typeof s == "object") return String(s.name ?? s.title ?? V(s).title);
     const n = typeof s == "string" ? { entity: s } : s ?? {};
-    return String(n.name ?? (n.entity ? this._cardHass?.states[n.entity]?.attributes.friendly_name ?? n.entity : c(i?.title ?? o)));
+    return String(n.name ?? (n.entity ? this._cardHass?.states[n.entity]?.attributes.friendly_name ?? n.entity : c(a?.title ?? o)));
   }
   /** The rows of a sidebar's list as they show: their boxes, by index. */
   _sbRects(e) {
-    const t = this._sidePanel?.shadowRoot, o = (O(this._config, e) ?? []).length, i = String(e[e.length - 1]);
+    const t = this._sidePanel?.shadowRoot, o = (O(this._config, e) ?? []).length, a = String(e[e.length - 1]);
     return [...Array(o).keys()].map((s) => {
-      const n = t?.querySelector(`[data-row="${i}:${s}"]`);
+      const n = t?.querySelector(`[data-row="${a}:${s}"]`);
       return n ? n.getBoundingClientRect() : void 0;
     });
   }
@@ -13566,45 +13606,45 @@ const vo = class vo extends Dt {
     if (o === "__panel") {
       const d = this._rect(t.el);
       if (e.clientY < d.bottom - Math.min(16, d.height / 4)) return;
-      const m = this._box(new DOMRect(d.left + d.width / 2, d.bottom + 4, 0, 0));
-      return { list: [...t.path.slice(0, -1), "pills"], i: -1, x: m.x, y: m.y };
+      const p = this._box(new DOMRect(d.left + d.width / 2, d.bottom + 4, 0, 0));
+      return { list: [...t.path.slice(0, -1), "pills"], i: -1, x: p.x, y: p.y };
     }
     if (typeof o != "number") {
       const d = t.path;
       return this._gapPlus(e, d, this._sbRects(d), Qe.includes(String(o)) ? "grid" : "column", () => this._rect(t.el));
     }
-    const i = this._rect(t.el), s = this._parentLayout(t.path) === "row", n = Math.min(16, (s ? i.width : i.height) / 3), r = this._edgeAt(e, t, i);
-    return !r || r.group ? void 0 : (s ? e.clientX < i.left + n || e.clientX > i.right - n : e.clientY < i.top + n || e.clientY > i.bottom - n) ? r : void 0;
+    const a = this._rect(t.el), s = this._parentLayout(t.path) === "row", n = Math.min(16, (s ? a.width : a.height) / 3), r = this._edgeAt(e, t, a);
+    return !r || r.group ? void 0 : (s ? e.clientX < a.left + n || e.clientX > a.right - n : e.clientY < a.top + n || e.clientY > a.bottom - n) ? r : void 0;
   }
   /** Where a dragged sidebar row would go: before / after a row of its own list (null: not over the sidebar). */
-  _sbTargetAt(e, t, o, i) {
-    if (!this._sbCardOf(i)) return null;
-    const s = t.slice(0, -1), n = i[i.length - 1];
+  _sbTargetAt(e, t, o, a) {
+    if (!this._sbCardOf(a)) return null;
+    const s = t.slice(0, -1), n = a[a.length - 1];
     if (typeof n != "number") {
-      if (!W(i, s)) return;
-      const p = this._gapPlus(e, s, this._sbRects(s), Qe.includes(String(n)) ? "grid" : "column", () => this._rect(o));
-      if (!p) return;
-      const h = this._rect(o), _ = this._box(h), y = Qe.includes(String(n)) ? { x: p.x - 2, y: p.y - 12, w: 4, h: 24 } : { x: _.x, y: p.y - 2, w: _.w, h: 4 };
-      return { list: s, i: p.i, line: y, label: `${c("Into")} ${this._sbLabel(i)}` };
+      if (!W(a, s)) return;
+      const m = this._gapPlus(e, s, this._sbRects(s), Qe.includes(String(n)) ? "grid" : "column", () => this._rect(o));
+      if (!m) return;
+      const h = this._rect(o), g = this._box(h), y = Qe.includes(String(n)) ? { x: m.x - 2, y: m.y - 12, w: 4, h: 24 } : { x: g.x, y: m.y - 2, w: g.w, h: 4 };
+      return { list: s, i: m.i, line: y, label: `${c("Into")} ${this._sbLabel(a)}` };
     }
-    if (!W(i.slice(0, -1), s)) return;
-    const r = this._rect(o), l = this._parentLayout(i) === "row", d = l ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5, m = l ? this._box(new DOMRect((d ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (d ? r.bottom : r.top) - 2, r.width, 4));
-    return { list: s, i: d ? n + 1 : n, line: m, label: `${c(d ? "After" : "Before")} ${this._sbLabel(i)}` };
+    if (!W(a.slice(0, -1), s)) return;
+    const r = this._rect(o), l = this._parentLayout(a) === "row", d = l ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5, p = l ? this._box(new DOMRect((d ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (d ? r.bottom : r.top) - 2, r.width, 4));
+    return { list: s, i: d ? n + 1 : n, line: p, label: `${c(d ? "After" : "Before")} ${this._sbLabel(a)}` };
   }
   /** A group of the sidebar removed: every list it shows. */
   _sbRemoveGroup(e, t) {
-    const o = O(this._config, e) ?? {}, i = { ...o };
+    const o = O(this._config, e) ?? {}, a = { ...o };
     if (t === "__panel") {
-      delete i.panel, this._set(this._with(e, i)), this._sel = [...e, "__sidebar"];
+      delete a.panel, this._set(this._with(e, a)), this._sel = [...e, "__sidebar"];
       return;
     }
-    for (const s of jo(t, o)) delete i[s];
-    String(o.type).endsWith("glass-appliance") && (i.sidebar = "lists"), this._set(this._with(e, i)), this._sel = [...e, "__sidebar"];
+    for (const s of jo(t, o)) delete a[s];
+    String(o.type).endsWith("glass-appliance") && (a.sidebar = "lists"), this._set(this._with(e, a)), this._sel = [...e, "__sidebar"];
   }
   /** A new row of a sidebar's list at `i`, picked. */
   _sbAddAt(e, t) {
-    const o = this._sbCardOf(e), i = String(e[e.length - 1]), s = [...ae, ge].find((r) => r.name === i), n = [...O(this._config, e) ?? []];
-    n.splice(t, 0, s ? s.create() : { entity: "" }), this._plus = void 0, this._sbSet(o, i, n, [...e, t]);
+    const o = this._sbCardOf(e), a = String(e[e.length - 1]), s = [...ae, ge].find((r) => r.name === a), n = [...O(this._config, e) ?? []];
+    n.splice(t, 0, s ? s.create() : { entity: "" }), this._plus = void 0, this._sbSet(o, a, n, [...e, t]);
   }
   /** The hover's buttons: inside its top edge, above it when it is too small to hold them. */
   _toolsTop(e) {
@@ -13614,13 +13654,13 @@ const vo = class vo extends Dt {
   _toolsRight(e, t) {
     const o = e.x + e.w;
     if (!this._coverHides(o - 40, this._toolsTop(e) + 16, t ?? []) && !this._coverHides(o - 76, this._toolsTop(e) + 16, t ?? [])) return o;
-    const i = this._cover.x - 4;
-    return i - 80 >= e.x ? i : void 0;
+    const a = this._cover.x - 4;
+    return a - 80 >= e.x ? a : void 0;
   }
   /** The add modal in a sidebar: what kind of row – one of the list the "+" sits in goes right there, another at the end of its own. */
   /** The dock's "+" opened: a new page by name, or a button for a pop-up the dock has no button for yet. */
   _dockChoices(e) {
-    const t = O(this._config, e), o = new Set((t?.items ?? []).map((n) => String(n.link ?? n.tap_action?.navigation_path ?? ""))), i = Yt(), s = t?.group ? [] : this._allPops().filter((n) => !o.has(n.hash));
+    const t = O(this._config, e), o = new Set((t?.items ?? []).map((n) => String(n.link ?? n.tap_action?.navigation_path ?? ""))), a = Yt(), s = t?.group ? [] : this._allPops().filter((n) => !o.has(n.hash));
     return u`<div class="hint">${c(t?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : "A new glass pop-up and its button in the dock.")}</div>
       <div class="newpop">
         <input
@@ -13631,8 +13671,8 @@ const vo = class vo extends Dt {
         />
         <button class="done" ?disabled=${!(this._newPop ?? "").trim()} @click=${() => this._dockAdd(e)}>${c("Create")}</button>
       </div>
-      ${i && Kt(this._dockCfg(e), i.item, i.group) ? u`<span class="paste-row"
-            ><button class="link paste" @click=${() => this._pasteDock(e)}><ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${no(i.item)}</button></span
+      ${a && Kt(this._dockCfg(e), a.item, a.group) ? u`<span class="paste-row"
+            ><button class="link paste" @click=${() => this._pasteDock(e)}><ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${c("Paste")}: ${no(a.item)}</button></span
           >` : S}
       ${s.length ? u`<div class="add-sub">${c("Or a button for a pop-up there is")}</div>
             <div class="add-list">
@@ -13644,10 +13684,10 @@ const vo = class vo extends Dt {
             </div>` : S}`;
   }
   _sbChoices(e) {
-    const t = this._sbCardOf([...e.list, 0]), o = e.i >= 0 ? String(e.list[e.list.length - 1]) : "", i = O(this._config, t) ?? {}, s = this._sbCardsKey(t), n = (l) => {
+    const t = this._sbCardOf([...e.list, 0]), o = e.i >= 0 ? String(e.list[e.list.length - 1]) : "", a = O(this._config, t) ?? {}, s = this._sbCardsKey(t), n = (l) => {
       this._addAt = void 0, this._plus = void 0;
-      const d = [...i[s] ?? []], m = o === s ? e.i : d.length, p = xa(d), h = p && (Mt(Zt(p), p.default) ?? p.tabs[0]?.id);
-      d.splice(m, 0, p && h && !l.visibility && l.type !== "custom:glass-tabs" ? $a(l, p, String(h)) : l), this._sbSet(t, s, d, [...t, s, m]);
+      const d = [...a[s] ?? []], p = o === s ? e.i : d.length, m = xa(d), h = m && (Mt(Zt(m), m.default) ?? m.tabs[0]?.id);
+      d.splice(p, 0, m && h && !l.visibility && l.type !== "custom:glass-tabs" ? $a(l, m, String(h)) : l), this._sbSet(t, s, d, [...t, s, p]);
     };
     if (_e.includes(o)) return u`${this._choices((l) => n(l))}`;
     const r = [...ae].sort((l, d) => l.name === o ? -1 : d.name === o ? 1 : 0);
@@ -13656,7 +13696,7 @@ const vo = class vo extends Dt {
       (l) => u`<button
           class="sbpick"
           @click=${() => {
-        this._addAt = void 0, this._plus = void 0, this._sbAddAt([...t, l.name], l.name === o ? e.i : (i[l.name] ?? []).length);
+        this._addAt = void 0, this._plus = void 0, this._sbAddAt([...t, l.name], l.name === o ? e.i : (a[l.name] ?? []).length);
       }}
         >
           <ha-icon .icon=${l.icon ?? "mdi:plus"}></ha-icon><b>${c(l.title)}</b><small>${l.hint ? c(l.hint) : ""}</small>
@@ -13671,15 +13711,15 @@ const vo = class vo extends Dt {
    * on a phone from the bottom, by day or by night as the preview – its rows to pick, move and add as cards.
    */
   _showSidebar(e) {
-    const t = this._sbOwner(e), o = O(this._config, t), i = o ? O(this._config, e) ?? {} : void 0, s = H.mode === "mobile", n = this._dash?.shadowRoot, r = n?.querySelector(s ? ".pv-frame.phone" : ".pv-screen") ?? n?.querySelector(".dash");
-    if (!i || !r) return;
+    const t = this._sbOwner(e), o = O(this._config, t), a = o ? O(this._config, e) ?? {} : void 0, s = H.mode === "mobile", n = this._dash?.shadowRoot, r = n?.querySelector(s ? ".pv-frame.phone" : ".pv-screen") ?? n?.querySelector(".dash");
+    if (!a || !r) return;
     this._popOpen && this._closePopup();
-    const d = this._sbOwnTop(e) ? this._sbOwnPart(t) : void 0, m = this._sbPre(e), p = String(i[`${m}title`] ?? (m ? void 0 : o.sidebar_title) ?? d?.title ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? c("Sidebar")), h = i[`${m}icon`];
-    let _ = r.querySelector(":scope > glass-sheet.glass-studio-side");
-    if (!_ || !W(this._sideOpen ?? [], e)) {
-      _?.remove();
+    const d = this._sbOwnTop(e) ? this._sbOwnPart(t) : void 0, p = this._sbPre(e), m = String(a[`${p}title`] ?? (p ? void 0 : o.sidebar_title) ?? d?.title ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? c("Sidebar")), h = a[`${p}icon`];
+    let g = r.querySelector(":scope > glass-sheet.glass-studio-side");
+    if (!g || !W(this._sideOpen ?? [], e)) {
+      g?.remove();
       const v = document.createElement("glass-device-panel");
-      v.studio = !0, v.setAttribute("glass-inherited", ""), v.setAttribute("glass", "none"), v.style.setProperty("--g-text", "inherit"), v.style.setProperty("--g-text-2", "inherit"), this._sidePanel = v, _ = document.createElement("glass-sheet"), _.className = "glass-studio-side", _.opts = {
+      v.studio = !0, v.setAttribute("glass-inherited", ""), v.setAttribute("glass", "none"), v.style.setProperty("--g-text", "inherit"), v.style.setProperty("--g-text-2", "inherit"), this._sidePanel = v, g = document.createElement("glass-sheet"), g.className = "glass-studio-side", g.opts = {
         inline: !0,
         side: !0,
         // an empty sidebar: the one way in (with rows, a "+" at their edges adds)
@@ -13692,14 +13732,14 @@ const vo = class vo extends Dt {
                 ${c("+ Add to the sidebar")}
               </button>` : S}`;
         }
-      }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(_);
+      }, getComputedStyle(r).position === "static" && (r.style.position = "relative"), r.appendChild(g);
     }
-    const y = !_.opts.title;
-    Object.assign(_.opts, { title: p, icon: h, phone: s, dark: this._sbDark(), host: this._elOf(t), ...qc, ...Kn(i, m) }), y && setTimeout(() => this._placeSelBox(), 420), _.requestUpdate();
-    const g = this._sidePanel;
-    g.hass = this._cardHass, g.selected = this._sbItemKey(this._sel);
-    const w = this._sbConfig(i);
-    g.topKey = d?.el ? "__panel" : w.top, g.topEl = d?.el, g.cardsKey = this._sbCardsKey(e), g.setConfig(w.config), g.requestUpdate(), this._sideOpen = e;
+    const y = !g.opts.title;
+    Object.assign(g.opts, { title: m, icon: h, phone: s, dark: this._sbDark(), host: this._elOf(t), ...qc, ...Kn(a, p) }), y && setTimeout(() => this._placeSelBox(), 420), g.requestUpdate();
+    const b = this._sidePanel;
+    b.hass = this._cardHass, b.selected = this._sbItemKey(this._sel);
+    const w = this._sbConfig(a);
+    b.topKey = d?.el ? "__panel" : w.top, b.topEl = d?.el, b.cardsKey = this._sbCardsKey(e), b.setConfig(w.config), b.requestUpdate(), this._sideOpen = e;
   }
   /** Night in the preview (its day / night switch, else the dashboard's own). */
   _sbDark() {
@@ -13714,42 +13754,42 @@ const vo = class vo extends Dt {
     this._sideOpen = void 0, this._sidePanel = void 0, this._sideOwn = void 0, this._cover = void 0, this._dash?.shadowRoot?.querySelectorAll("glass-sheet.glass-studio-side").forEach((e) => e.close());
   }
   /** Writes the card's row at `list`/`i` (undefined removes it); the pick follows. */
-  _sbSet(e, t, o, i) {
+  _sbSet(e, t, o, a) {
     const s = O(this._config, e) ?? {}, n = { ...s, [t]: o };
-    o.length || delete n[t], String(s.type).endsWith("glass-appliance") && (n.sidebar = "lists"), this._set(this._with(e, n)), i && (this._sel = i);
+    o.length || delete n[t], String(s.type).endsWith("glass-appliance") && (n.sidebar = "lists"), this._set(this._with(e, n)), a && (this._sel = a);
   }
   /** The tree's "Sidebar" branch under a card: its rows, picked, reordered by dragging, removed. */
   _sbTree(e, t, o) {
-    const i = this._sbHolderOf(t);
-    if (!i) return S;
-    const s = O(this._config, i) ?? {}, n = this._sbOwnTop(i);
-    if (!W(i, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(i)) return S;
+    const a = this._sbHolderOf(t);
+    if (!a) return S;
+    const s = O(this._config, a) ?? {}, n = this._sbOwnTop(a);
+    if (!W(a, t) && !e.sidebar_opens && !this._sbRows(s).length && !this._sbOwnable(a)) return S;
     const r = this._sbRows(s), l = String(s.type).endsWith("glass-appliance"), d = this._sbHasTop(s) || n;
-    if (W(i, t) && !r.length && !d && !(l && this._sbTemplate(s))) return S;
-    const m = `sb:${JSON.stringify(i)}`, h = !!this._sbCardOf(this._sel) && de(this._sel, i) || !!this._collapsed?.has(m), _ = r.filter((g) => this._sbMissing(g.list, g.row)).length, y = [...i, "__sidebar"];
+    if (W(a, t) && !r.length && !d && !(l && this._sbTemplate(s))) return S;
+    const p = `sb:${JSON.stringify(a)}`, h = !!this._sbCardOf(this._sel) && de(this._sel, a) || !!this._collapsed?.has(p), g = r.filter((b) => this._sbMissing(b.list, b.row)).length, y = [...a, "__sidebar"];
     return u`<div class="branch sb">
       <div class="node ${W(this._sel, y) ? "on" : ""}" style="--depth:${o}" data-sbpath=${JSON.stringify(y)} @click=${() => this._sel = y}>
         <button
           class="tw"
           title=${c(h ? "Collapse" : "Expand")}
-          @click=${(g) => {
-      g.stopPropagation(), this._toggle(m);
+          @click=${(b) => {
+      b.stopPropagation(), this._toggle(p);
     }}
         >
           <ha-icon .icon=${h ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
         </button>
         <ha-icon .icon=${"mdi:dock-right"}></ha-icon>
-        <span class="label"><b>${c("Sidebar")}</b><small>${d && !r.length ? this._sbLabel([...i, "__panel"]) : `${r.length} ${c(r.length === 1 ? "row" : "rows")}`}</small></span>
-        ${_ ? u`<span class="badge warn">${_} ${c("not found")}</span>` : S}
+        <span class="label"><b>${c("Sidebar")}</b><small>${d && !r.length ? this._sbLabel([...a, "__panel"]) : `${r.length} ${c(r.length === 1 ? "row" : "rows")}`}</small></span>
+        ${g ? u`<span class="badge warn">${g} ${c("not found")}</span>` : S}
       </div>
-      ${h ? this._sbTreeSeq(i, r, d).map((g) => {
-      if (g === "top")
-        return u`<div class="node sbrow ${W(this._sel, [...i, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...i, "__panel"])} @click=${() => this._sel = [...i, "__panel"]}>
+      ${h ? this._sbTreeSeq(a, r, d).map((b) => {
+      if (b === "top")
+        return u`<div class="node sbrow ${W(this._sel, [...a, "__panel"]) ? "on" : ""}" style="--depth:${o + 1}" data-sbpath=${JSON.stringify([...a, "__panel"])} @click=${() => this._sel = [...a, "__panel"]}>
                 <span class="tw"></span>
                 <ha-icon .icon=${s.panel ? V(s.panel).icon : "mdi:dock-right"}></ha-icon>
-                <span class="label"><b>${this._sbLabel([...i, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
+                <span class="label"><b>${this._sbLabel([...a, "__panel"])}</b><small>${c(s.panel ? "A card of its own" : n ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               </div>`;
-      const { list: w, i: v, row: $ } = g, k = [...i, w, v], L = this._sbMissing(w, $), B = [...ae, ge].find((P) => P.name === w), T = this._sbDrag && W(this._sbDrag.card, i) && this._sbDrag.list === w;
+      const { list: w, i: v, row: $ } = b, k = [...a, w, v], L = this._sbMissing(w, $), B = [...ae, ge].find((P) => P.name === w), T = this._sbDrag && W(this._sbDrag.card, a) && this._sbDrag.list === w;
       return u`<div
               class="node sbrow ${W(this._sel, k) ? "on" : ""}"
               style="--depth:${o + 1}"
@@ -13757,7 +13797,7 @@ const vo = class vo extends Dt {
               draggable="true"
               @click=${() => this._sel = k}
               @dragstart=${(P) => {
-        this._sbDrag = { card: i, list: w, i: v }, P.dataTransfer?.setData("text/plain", "");
+        this._sbDrag = { card: a, list: w, i: v }, P.dataTransfer?.setData("text/plain", "");
       }}
               @dragend=${() => this._sbDrag = void 0}
               @dragover=${(P) => T && P.preventDefault()}
@@ -13766,7 +13806,7 @@ const vo = class vo extends Dt {
         const E = this._sbDrag;
         if (this._sbDrag = void 0, !E || !T || E.i === v) return;
         const C = [...s[w] ?? []], [D] = C.splice(E.i, 1);
-        C.splice(v, 0, D), this._sbSet(i, w, C, [...i, w, v]);
+        C.splice(v, 0, D), this._sbSet(a, w, C, [...a, w, v]);
       }}
             >
               <span class="tw"></span>
@@ -13774,9 +13814,9 @@ const vo = class vo extends Dt {
               <span class="label"><b>${this._sbLabel(k)}</b><small>${c(B?.title ?? (_e.includes(w) ? "Card" : w))}</small></span>
               ${L ? u`<span class="badge warn">${c("Not found")}</span>` : S}
               <span class="rowtools">
-                <button class="menubtn" title=${c("Up")} ?disabled=${v === 0} @click=${(P) => (P.stopPropagation(), this._sbMove(i, w, v, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
-                <button class="menubtn" title=${c("Down")} ?disabled=${v === (s[w] ?? []).length - 1} @click=${(P) => (P.stopPropagation(), this._sbMove(i, w, v, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
-                <button class="menubtn warn" title=${c("Remove")} @click=${(P) => (P.stopPropagation(), this._sbRemove(i, w, v))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+                <button class="menubtn" title=${c("Up")} ?disabled=${v === 0} @click=${(P) => (P.stopPropagation(), this._sbMove(a, w, v, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
+                <button class="menubtn" title=${c("Down")} ?disabled=${v === (s[w] ?? []).length - 1} @click=${(P) => (P.stopPropagation(), this._sbMove(a, w, v, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
+                <button class="menubtn warn" title=${c("Remove")} @click=${(P) => (P.stopPropagation(), this._sbRemove(a, w, v))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
               </span>
             </div>`;
     }) : S}
@@ -13789,8 +13829,8 @@ const vo = class vo extends Dt {
       (o) => u`<button
           class="sbpick"
           @click=${() => {
-        const i = [...t[o.name] ?? [], o.create()];
-        this._sbSet(e, o.name, i, [...e, o.name, i.length - 1]);
+        const a = [...t[o.name] ?? [], o.create()];
+        this._sbSet(e, o.name, a, [...e, o.name, a.length - 1]);
       }}
         >
           <ha-icon .icon=${o.icon ?? "mdi:plus"}></ha-icon><b>${c(o.title)}</b><small>${o.hint ? c(o.hint) : ""}</small>
@@ -13807,9 +13847,9 @@ const vo = class vo extends Dt {
    * glass: the window, its cards and wells, its controls). `extra`: what goes on top of "Content" (a template).
    */
   _sbPartsView(e, t, o = S) {
-    const i = this._sbParts(e), s = i.filter((E) => E.part !== "footer").length, n = this._sbPre(e), r = O(this._config, e) ?? {}, l = (E) => E.part === "top" ? this._actions(E.path).some((C) => C.danger) : E.part !== "cards", d = (E) => {
+    const a = this._sbParts(e), s = a.filter((E) => E.part !== "footer").length, n = this._sbPre(e), r = O(this._config, e) ?? {}, l = (E) => E.part === "top" ? this._actions(E.path).some((C) => C.danger) : E.part !== "cards", d = (E) => {
       E.part === "top" ? this._actions(E.path).find((C) => C.danger)?.run() : this._sbRemoveGroup(e, String(E.path[E.path.length - 1]));
-    }, m = (E) => E.map(([C, D]) => ({ value: C, label: c(D) })), p = (E, C, D = {}) => {
+    }, p = (E) => E.map(([C, D]) => ({ value: C, label: c(D) })), m = (E, C, D = {}) => {
       const N = { ...D };
       for (const M of E) r[n + M] !== void 0 && (N[M] = r[n + M]);
       return u`<ha-form
@@ -13828,7 +13868,7 @@ const vo = class vo extends Dt {
     }, h = (E, C, D, N, M = !1) => u`<ha-expansion-panel outlined class="sbsec" .header=${c(E)} .secondary=${D} ?expanded=${M}>
         <ha-icon slot="leading-icon" .icon=${C}></ha-icon>
         <div class="sbsec-body">${N}</div>
-      </ha-expansion-panel>`, _ = [
+      </ha-expansion-panel>`, g = [
       ["liquid", "Liquid glass (WebGL)"],
       ["dark-liquid", "Dark liquid glass (WebGL, Apple Home sidebar)"],
       ["frosted", "Frosted glass"],
@@ -13841,19 +13881,19 @@ const vo = class vo extends Dt {
       ["glass", "glass_tint", "The window", "The sidebar's own glass, behind everything in it.", "Its own glass"],
       ["tile_glass", "tile_tint", "Cards and groups", "The cards in it and the boxes around groups of rows and graphs.", "On the window"],
       ["control_glass", "control_tint", "Buttons and chips", "Buttons, choices, values, switches and − / + – also in its cards.", "As they are"]
-    ], g = (E, C) => c(_.find(([D]) => D === E)?.[1] ?? C), w = ([E, C, D, N, M]) => {
-      const q = r[n + C], U = [g(r[n + E], M), q?.color ? `${c("color")} ${q.strength ?? 30} %` : ""].filter(Boolean).join(" · "), I = { type: r[n + E] ?? "", color: q?.color, strength: q?.strength ?? 30 }, F = [{ name: n + E, selector: { select: { options: [{ value: "" }, ..._.map(([Z]) => ({ value: Z }))] } } }, { name: n + C, tint: !0 }], X = (Z) => {
-        const oe = Lt(r, F, Z);
+    ], b = (E, C) => c(g.find(([D]) => D === E)?.[1] ?? C), w = ([E, C, D, N, M]) => {
+      const q = r[n + C], U = [b(r[n + E], M), q?.color ? `${c("color")} ${q.strength ?? 30} %` : ""].filter(Boolean).join(" · "), I = { type: r[n + E] ?? "", color: q?.color, strength: q?.strength ?? 30 }, j = [{ name: n + E, selector: { select: { options: [{ value: "" }, ...g.map(([Z]) => ({ value: Z }))] } } }, { name: n + C, tint: !0 }], X = (Z) => {
+        const oe = Lt(r, j, Z);
         this._sbSetKeys(e, { [n + E]: oe[n + E], [n + C]: oe[n + C] });
       };
       return u`<ha-expansion-panel outlined class="sblevel" .header=${c(D)} .secondary=${U}>
-        ${ti(c(D), F, r, X)}
+        ${ti(c(D), j, r, X)}
         <div class="hint">${c(N)}</div>
         <ha-form
           .hass=${this._cardHass}
           .data=${I}
           .schema=${Ft([
-        { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(M) }, ...m(_)] } } },
+        { name: "type", label: "Glass", selector: { select: { mode: "dropdown", options: [{ value: "", label: c(M) }, ...p(g)] } } },
         {
           type: "grid",
           name: "",
@@ -13876,8 +13916,8 @@ const vo = class vo extends Dt {
         ${q?.color ? u`<button class="link" @click=${() => this._sbSetKeys(e, { [n + C]: void 0 })}>${c("Remove color")}</button>` : S}
       </ha-expansion-panel>`;
     }, v = [["stretch", "Stretch"], ["start", "Start"], ["center", "Center"], ["end", "End"]], $ = [["start", "Start"], ["center", "Center"], ["end", "End"], ["space-between", "Space between"], ["space-evenly", "Space evenly"]], k = r[n + "gap"], L = r[n + "side"] === "left" ? "left" : "right", B = u`${o}
-      ${i.length ? u`<div class="sbparts">
-            ${i.map(
+      ${a.length ? u`<div class="sbparts">
+            ${a.map(
       (E, C) => u`<div class="sbpart ${W(t, E.path) ? "on" : ""}" @click=${() => this._sel = E.path}>
                 <ha-icon .icon=${E.icon}></ha-icon>
                 <span class="label"><b>${E.label}</b><small>${E.sub}</small></span>
@@ -13895,26 +13935,30 @@ const vo = class vo extends Dt {
       [
         "Settings",
         "mdi:tune-variant",
-        () => u`${h("Content", "mdi:format-list-bulleted", `${i.length} ${c(i.length === 1 ? "part" : "parts")}`, B, !0)}
+        () => u`${h("Content", "mdi:format-list-bulleted", `${a.length} ${c(a.length === 1 ? "part" : "parts")}`, B, !0)}
           ${h(
           "Window",
           "mdi:dock-window",
           [r[n + "title"] ? String(r[n + "title"]) : "", c(L === "left" ? "From the left" : "From the right")].filter(Boolean).join(" · "),
-          p(["title", "icon", "side", "header", "close_button", "header_sticky"], [
+          m(["title", "icon", "side", "header", "close_button", "header_sticky", "header_height", "close_size"], [
             { type: "grid", name: "", schema: [{ name: "title", label: "Title", helper: "Empty: the card's name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }] },
-            { name: "side", label: "Comes in from", selector: { select: { mode: "box", options: m([["right", "The right edge"], ["left", "The left edge"]]) } } },
+            { name: "side", label: "Comes in from", selector: { select: { mode: "box", options: p([["right", "The right edge"], ["left", "The left edge"]]) } } },
             { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (its × or a button with “Then close the sidebar” closes it)", selector: { boolean: {} } },
-            ...r[n + "header"] === !1 ? [] : [{ type: "grid", name: "", schema: [{ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } }] }]
+            ...r[n + "header"] === !1 ? [] : [{ type: "grid", name: "", schema: [{ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } }] }],
+            { type: "grid", name: "", schema: [
+              { name: "header_height", label: "Header height", helper: "The title bar or the header card on top; empty: its usual one", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+              { name: "close_size", label: "Close button size", helper: "Empty: its usual one", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } }
+            ] }
           ], { side: "right", header: !0, close_button: !0, header_sticky: !0 })
         )}
           ${h(
           "Size",
           "mdi:arrow-expand-horizontal",
           [`${r[n + "width"] ?? 400}${/^\d+$/.test(String(r[n + "width"] ?? 400)) ? " px" : ""}`, c(r[n + "height"] === "auto" ? "As tall as its content" : "The whole height")].join(" · "),
-          p(["width", "height", "position"], [
+          m(["width", "height", "position"], [
             { name: "width", label: "Width", helper: "px, or e.g. 30vw", selector: { text: {} } },
-            { name: "height", label: "Height", selector: { select: { mode: "box", options: m([["full", "The whole height"], ["auto", "As tall as its content"]]) } } },
-            ...r[n + "height"] === "auto" ? [{ name: "position", label: "Where", selector: { select: { mode: "box", options: m([["top", "Top"], ["center", "Center"], ["bottom", "Bottom"]]) } } }] : []
+            { name: "height", label: "Height", selector: { select: { mode: "box", options: p([["full", "The whole height"], ["auto", "As tall as its content"]]) } } },
+            ...r[n + "height"] === "auto" ? [{ name: "position", label: "Where", selector: { select: { mode: "box", options: p([["top", "Top"], ["center", "Center"], ["bottom", "Bottom"]]) } } }] : []
           ], { height: "full", position: "center" })
         )}
           ${h(
@@ -13922,7 +13966,7 @@ const vo = class vo extends Dt {
           "mdi:view-agenda-outline",
           `${c("One column")} · ${k ?? 14} px`,
           u`<div class="hint">${c("A column: one part under another.")}</div>
-              ${p(["gap"], [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }])}`
+              ${m(["gap"], [{ name: "gap", label: "Gap", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }])}`
         )}
           ${h(
           "Behaviour",
@@ -13933,14 +13977,14 @@ const vo = class vo extends Dt {
             r[n + "auto_close"] ? `${c("closes after")} ${r[n + "auto_close"]} s` : "",
             r[n + "id"] ? `#${r[n + "id"]}` : ""
           ].filter(Boolean).join(" · "),
-          p(["scrim", "close_outside", "push", "auto_close", "phone", "id"], [
-            { name: "scrim", label: "Behind it", selector: { select: { mode: "dropdown", options: m([["dim", "The page dimmed"], ["blur", "The page blurred"], ["none", "Nothing – the page stays usable"]]) } } },
+          m(["scrim", "close_outside", "push", "auto_close", "phone", "id"], [
+            { name: "scrim", label: "Behind it", selector: { select: { mode: "dropdown", options: p([["dim", "The page dimmed"], ["blur", "The page blurred"], ["none", "Nothing – the page stays usable"]]) } } },
             { type: "grid", name: "", schema: [
               { name: "close_outside", label: "A tap beside it closes it", selector: { boolean: {} } },
               { name: "push", label: "Pushes the dashboard aside", selector: { boolean: {} } }
             ] },
             { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
-            { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: m([["full", "The whole screen (default)"], ["side", "From the side, as here"], ["bottom", "A sheet from the bottom"]]) } } },
+            { name: "phone", label: "On a phone", selector: { select: { mode: "dropdown", options: p([["full", "The whole screen (default)"], ["side", "From the side, as here"], ["bottom", "A sheet from the bottom"]]) } } },
             { name: "id", label: "ID", helper: "Opens it from anywhere: a button's “Open the sidebar”, the action open-sidebar or a link to #id", selector: { text: {} } }
           ], { scrim: "dim", close_outside: !0, push: !1, phone: "full" })
         )}`
@@ -13950,13 +13994,13 @@ const vo = class vo extends Dt {
         "Advanced",
         "mdi:code-braces",
         () => u`<div class="hint">${c("How its parts sit in the column: the space around them, their width and where they gather.")}</div>
-          ${p(["padding", "align", "justify", "inset", "radius"], [
+          ${m(["padding", "align", "justify", "inset", "radius"], [
           { name: "padding", label: "Padding", helper: "e.g. 0 4px", selector: { text: {} } },
           { type: "grid", name: "", schema: [
             { name: "inset", label: "From the screen's edges", helper: "px, default 12", selector: { number: { min: 0, max: 80, mode: "box", unit_of_measurement: "px" } } },
             { name: "radius", label: "Corners", helper: "px, default 30", selector: { number: { min: 0, max: 60, mode: "box", unit_of_measurement: "px" } } }
           ] },
-          { type: "grid", name: "", schema: [{ name: "align", label: "Align", selector: { select: { mode: "dropdown", options: m(v) } } }, { name: "justify", label: "Justify", selector: { select: { mode: "dropdown", options: m($) } } }] }
+          { type: "grid", name: "", schema: [{ name: "align", label: "Align", selector: { select: { mode: "dropdown", options: p(v) } } }, { name: "justify", label: "Justify", selector: { select: { mode: "dropdown", options: p($) } } }] }
         ])}`
       ]
     ], P = Math.min(this._sbTab ?? 0, T.length - 1);
@@ -13971,24 +14015,24 @@ const vo = class vo extends Dt {
   }
   /** The sidebar's tree in its order: its own part ("top") where it shows, each list's rows where their part does. */
   _sbTreeSeq(e, t, o) {
-    const i = [];
+    const a = [];
     for (const s of this._sbOrder(e))
-      s === "top" && o && i.push("top"), i.push(...t.filter((n) => Ho(n.list) === s));
-    return i.push(...t.filter((s) => s.list === "footer")), i;
+      s === "top" && o && a.push("top"), a.push(...t.filter((n) => Ho(n.list) === s));
+    return a.push(...t.filter((s) => s.list === "footer")), a;
   }
-  _sbMove(e, t, o, i) {
-    const s = [...O(this._config, [...e, t]) ?? []], n = o + i;
+  _sbMove(e, t, o, a) {
+    const s = [...O(this._config, [...e, t]) ?? []], n = o + a;
     n < 0 || n >= s.length || ([s[o], s[n]] = [s[n], s[o]], this._sbSet(e, t, s, [...e, t, n]));
   }
   _sbRemove(e, t, o) {
-    const i = (O(this._config, [...e, t]) ?? []).filter((s, n) => n !== o);
-    this._sbSet(e, t, i, [...e, "__sidebar"]);
+    const a = (O(this._config, [...e, t]) ?? []).filter((s, n) => n !== o);
+    this._sbSet(e, t, a, [...e, "__sidebar"]);
   }
   /** The settings of the sidebar (what it is, adding a row, the template) or of one of its rows. */
   _sbInspector(e) {
-    const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, i = String(o.kind ?? ""), s = u`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
+    const t = this._sbCardOf(e), o = O(this._config, t) ?? {}, a = String(o.kind ?? ""), s = u`<button class="link" @click=${() => this._sel = this._sbOwner(t)}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Back to the card")}</button>`;
     if (e[e.length - 1] === "__sidebar") {
-      const L = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, B = jc[i], T = o[this._sbPre(t) + "side"] === "left";
+      const L = this._sbRows(o).filter((P) => !P.row.entity && !P.row.action && !P.row.home_connect && !P.row.close && !P.row.open_sidebar).length, B = jc[a], T = o[this._sbPre(t) + "side"] === "left";
       return u`<div class="pane-title"><ha-icon .icon=${T ? "mdi:dock-left" : "mdi:dock-right"}></ha-icon><span>${c("Sidebar")}</span><span class="grow"></span></div>
         ${s}
         <div class="hint">
@@ -14000,7 +14044,7 @@ const vo = class vo extends Dt {
         u`${this._sbTemplate(o) ? u`<button class="done sbwide" @click=${() => this._set(this._with(t, { ...o, ...Jo(this._cardHass, o), sidebar: "lists" }))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Lay it out from the template")}
               </button>` : S}
-          ${L && Yo[i] ? u`<button class="link" @click=${() => this._set(this._with(t, Ia(this._cardHass, o)))}>
+          ${L && Yo[a] ? u`<button class="link" @click=${() => this._set(this._with(t, Ia(this._cardHass, o)))}>
                 <ha-icon .icon=${"mdi:auto-fix"}></ha-icon> ${c("Fill in again from the device")}
               </button>` : S}`
       )}`;
@@ -14045,12 +14089,12 @@ const vo = class vo extends Dt {
     }
     const n = String(e[e.length - 2]), r = e[e.length - 1], l = o[n] ?? [], d = l[r];
     if (d === void 0) return u`${s}`;
-    const m = typeof d == "string" ? { entity: d } : d, p = [...ae, ge].find((k) => k.name === n), h = p ? p.item(m) : [], _ = h.find((k) => k.name === "entity")?.selector?.entity?.domain ?? void 0, y = !m.entity && !m.action && !m.home_connect && !m.close && !m.open_sidebar, g = this._cardHass, w = new Set(this._sbRows(o).map((k) => k.row.entity).filter(Boolean)), v = n === "programs" ? [] : Vn(g, o.entity).filter((k) => (!_ || _.includes(k.split(".")[0])) && k !== m.entity && !w.has(k)).slice(0, 12), $ = (k) => {
+    const p = typeof d == "string" ? { entity: d } : d, m = [...ae, ge].find((k) => k.name === n), h = m ? m.item(p) : [], g = h.find((k) => k.name === "entity")?.selector?.entity?.domain ?? void 0, y = !p.entity && !p.action && !p.home_connect && !p.close && !p.open_sidebar, b = this._cardHass, w = new Set(this._sbRows(o).map((k) => k.row.entity).filter(Boolean)), v = n === "programs" ? [] : Vn(b, o.entity).filter((k) => (!g || g.includes(k.split(".")[0])) && k !== p.entity && !w.has(k)).slice(0, 12), $ = (k) => {
       const L = [...l];
       L[r] = k, this._sbSet(t, n, L);
     };
     return u`<div class="pane-title">
-        <ha-icon .icon=${m.icon ?? p?.icon ?? "mdi:circle-small"}></ha-icon><span>${m.name ?? c(p?.title ?? n)}</span>
+        <ha-icon .icon=${p.icon ?? m?.icon ?? "mdi:circle-small"}></ha-icon><span>${p.name ?? c(m?.title ?? n)}</span>
         <span class="grow"></span>
         <button class="menubtn" title=${c("Up")} ?disabled=${r === 0} @click=${() => this._sbMove(t, n, r, -1)}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
         <button class="menubtn" title=${c("Down")} ?disabled=${r === l.length - 1} @click=${() => this._sbMove(t, n, r, 1)}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
@@ -14059,26 +14103,26 @@ const vo = class vo extends Dt {
           title=${c("Duplicate")}
           @click=${() => {
       const k = [...l];
-      k.splice(r + 1, 0, structuredClone(m)), this._sbSet(t, n, k, [...t, n, r + 1]);
+      k.splice(r + 1, 0, structuredClone(p)), this._sbSet(t, n, k, [...t, n, r + 1]);
     }}
         >
           <ha-icon .icon=${"mdi:content-copy"}></ha-icon>
         </button>
         <button class="menubtn warn" title=${c("Remove")} @click=${() => this._sbRemove(t, n, r)}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
       </div>
-      <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")} · ${c(p?.title ?? n)}</button>
+      <button class="link" @click=${() => this._sel = [...t, "__sidebar"]}><ha-icon .icon=${"mdi:arrow-left"}></ha-icon> ${c("Sidebar")} · ${c(m?.title ?? n)}</button>
       ${y ? u`<div class="hint warn">${c("Not found on the device – pick its entity, or delete the row.")}</div>` : S}
       ${v.length ? u`<div class="pane-title sub">${c("On this device")}</div>
             <div class="sbnear">
               ${v.map(
-      (k) => u`<button class="sbchip" title=${k} @click=${() => $({ ...m, entity: k })}>
-                  ${g?.states[k]?.attributes.friendly_name ?? k}
+      (k) => u`<button class="sbchip" title=${k} @click=${() => $({ ...p, entity: k })}>
+                  ${b?.states[k]?.attributes.friendly_name ?? k}
                 </button>`
     )}
             </div>` : S}
       <ha-form
-        .hass=${g}
-        .data=${m}
+        .hass=${b}
+        .data=${p}
         .schema=${Ft(h)}
         .computeLabel=${(k) => k.label ?? c(String(k.name).charAt(0).toUpperCase() + String(k.name).slice(1))}
         .computeHelper=${(k) => k.helper}
@@ -14086,7 +14130,7 @@ const vo = class vo extends Dt {
       k.stopPropagation();
       const L = { ...k.detail.value };
       for (const B of Object.keys(L)) (L[B] === "" || L[B] === void 0) && delete L[B];
-      $(n === "programs" ? { ...L, home_connect: m.home_connect } : { entity: "", ...L });
+      $(n === "programs" ? { ...L, home_connect: p.home_connect } : { entity: "", ...L });
     }}
       ></ha-form>`;
   }
@@ -14095,44 +14139,44 @@ const vo = class vo extends Dt {
     if (!t) return;
     const o = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     this._newPop = "";
-    const i = { hash: `#${o || "popup"}`, name: t, icon: "mdi:window-maximize", cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
-    this._insert(e, { type: "custom:glass-popup", ...i });
+    const a = { hash: `#${o || "popup"}`, name: t, icon: "mdi:window-maximize", cards: [{ type: "custom:glass-panel", layout: "column", cards: [] }] };
+    this._insert(e, { type: "custom:glass-popup", ...a });
   }
   /**
    * The overlay split the way people think of it: the bottom bar (dock and anything else
    * floating) and one Pop-ups group – this dashboard's own and those loaded from another.
    */
   _overlayTree(e) {
-    const t = this._areas().find((_) => _.name === "overlay");
+    const t = this._areas().find((g) => g.name === "overlay");
     if (!t) return S;
-    const o = O(this._config, t.path) ?? [], i = o.filter((_) => !Q(_)), s = [...new Set(i.filter((_) => _.type === "custom:glass-dock").map((_) => Xa(_)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], l = o.filter((_) => Q(_)), d = this._srcPops ?? [], m = this._usedLinks(), p = (_) => m.has(_) ? [] : [c("unused")], h = t.own ? [c(Me[H.mode])] : [];
-    return u`${i.length ? u`<div class="area">
+    const o = O(this._config, t.path) ?? [], a = o.filter((g) => !Q(g)), s = [...new Set(a.filter((g) => g.type === "custom:glass-dock").map((g) => Xa(g)[1]))], [n, r] = s.length > 1 ? ["Bars", "mdi:dock-window"] : s[0] === "mdi:dock-left" ? ["Bar on the left", "mdi:dock-left"] : s[0] === "mdi:dock-right" ? ["Bar on the right", "mdi:dock-right"] : ["Bottom bar", "mdi:dock-bottom"], l = o.filter((g) => Q(g)), d = this._srcPops ?? [], p = this._usedLinks(), m = (g) => p.has(g) ? [] : [c("unused")], h = t.own ? [c(Me[H.mode])] : [];
+    return u`${a.length ? u`<div class="area">
             <div class="node static" style="--depth:0">
               ${this._twisty("bar")}
               <ha-icon .icon=${r}></ha-icon>
               <span class="label"><b>${c(n)}</b><small>${c("Over the whole dashboard")}</small></span>
-              ${h.map((_) => u`<span class="badge">${_}</span>`)}
+              ${h.map((g) => u`<span class="badge">${g}</span>`)}
             </div>
-            ${this._isOpen("bar") ? e(o, t.path, 1, (_) => !Q(_)) : S}
+            ${this._isOpen("bar") ? e(o, t.path, 1, (g) => !Q(g)) : S}
           </div>` : S}
       ${u`<div class="area">
-        ${this._row(c("Pop-ups"), `${l.length + d.reduce((_, y) => _ + y.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
-        ${customElements.get("bubble-card") || !l.some((_) => Uo(_)) ? S : u`<div class="tree-notice">${ni()}</div>`}
-        ${this._isOpen("pops") ? u`${e(o, t.path, 1, (_) => !!Q(_))}
+        ${this._row(c("Pop-ups"), `${l.length + d.reduce((g, y) => g + y.items.length, 0)} · ${c("opened by a #link")}`, "mdi:window-maximize", t.path, 0, { badges: h, fold: "pops" })}
+        ${customElements.get("bubble-card") || !l.some((g) => Uo(g)) ? S : u`<div class="tree-notice">${ni()}</div>`}
+        ${this._isOpen("pops") ? u`${e(o, t.path, 1, (g) => !!Q(g))}
         ${d.map(
-      (_) => _.editable ? u`<div class="node static" style="--depth:1">
+      (g) => g.editable ? u`<div class="node static" style="--depth:1">
                   ${this._twisty()}
                   <ha-icon .icon=${"mdi:link-variant"}></ha-icon>
-                  <span class="label"><b>${_.label}</b><small>${c("Pop-ups from another dashboard")} · ${c("saved there with Save")}</small></span>
-                  <a class="ext" href=${`${_.url}?edit=1`} target="_blank" title=${c("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
+                  <span class="label"><b>${g.label}</b><small>${c("Pop-ups from another dashboard")} · ${c("saved there with Save")}</small></span>
+                  <a class="ext" href=${`${g.url}?edit=1`} target="_blank" title=${c("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
                 </div>
-                ${this._srcLists(_.src).map((y) => e(y.list, y.path, 2, (g) => !!Q(g)))}` : _.items.map(
+                ${this._srcLists(g.src).map((y) => e(y.list, y.path, 2, (b) => !!Q(b)))}` : g.items.map(
         (y) => u`<div class="node ${this._popOpen === y.hash ? "on" : ""}" style="--depth:1" @click=${() => this._showPopup(y.hash)}>
               ${this._twisty()}
               <ha-icon .icon=${y.icon ?? "mdi:window-maximize"}></ha-icon>
-              <span class="label"><b>${y.name ?? y.hash}</b><small>${y.hash} · ${c("edited in")} ${_.label}</small></span>
-              ${p(y.hash).map((g) => u`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${g}</span>`)}
-              <a class="ext" href=${`${_.url}?edit=1`} target="_blank" title=${c("Edit there")} @click=${(g) => g.stopPropagation()}
+              <span class="label"><b>${y.name ?? y.hash}</b><small>${y.hash} · ${c("edited in")} ${g.label}</small></span>
+              ${m(y.hash).map((b) => u`<span class="badge warn" title=${c("Nothing on this dashboard opens it")}>${b}</span>`)}
+              <a class="ext" href=${`${g.url}?edit=1`} target="_blank" title=${c("Edit there")} @click=${(b) => b.stopPropagation()}
                 ><ha-icon .icon=${"mdi:open-in-new"}></ha-icon
               ></a>
             </div>`
@@ -14147,12 +14191,12 @@ const vo = class vo extends Dt {
   }
   /** The dashboard's grid for the previewed device, as the dashboard card builds it. */
   _wireGrid() {
-    const e = H.mode, t = ke(this._config, e) ?? this._config, o = pe[t.preset ?? "classic"] ?? pe.classic, i = it(t.grid?.areas);
-    let s = i.length ? i : it(o.areas.map((d) => `"${d}"`));
+    const e = H.mode, t = ke(this._config, e) ?? this._config, o = me[t.preset ?? "classic"] ?? me.classic, a = it(t.grid?.areas);
+    let s = a.length ? a : it(o.areas.map((d) => `"${d}"`));
     const n = new Map(this._areas().map((d) => [d.name.replace(/^areas\./, ""), d])), r = Math.max(1, ...s.map((d) => d.length));
     for (const d of n.keys()) d !== "overlay" && !xe(s).includes(d) && (s = [...s, Array(r).fill(d)]);
-    s = s.filter((d) => d.some((m) => n.has(m)));
-    let l = t.grid?.columns ?? (i.length ? `repeat(${r}, minmax(0, 1fr))` : o.columns(t.left_width ?? "minmax(320px, 0.36fr)"));
+    s = s.filter((d) => d.some((p) => n.has(p)));
+    let l = t.grid?.columns ?? (a.length ? `repeat(${r}, minmax(0, 1fr))` : o.columns(t.left_width ?? "minmax(320px, 0.36fr)"));
     return e === "mobile" && !t.grid && (s = xe(s).map((d) => [d]), l = "minmax(0, 1fr)"), { template: s, columns: l, shown: n };
   }
   _spanOf(e) {
@@ -14161,19 +14205,19 @@ const vo = class vo extends Dt {
   }
   /** The card at `path` with a new span (1 = no key): the phone's own, or the one of all screens – a phone's own then goes. */
   _setSpan(e, t, o) {
-    let i = O(this._config, e);
-    const s = i.responsive?.mobile;
+    let a = O(this._config, e);
+    const s = a.responsive?.mobile;
     if (H.mode === "mobile" && !this._phoneAt(e) && s?.view_layout) {
-      const { span: n, row_span: r, ...l } = s.view_layout, { view_layout: d, ...m } = s, p = Object.keys(l).length ? { ...m, view_layout: l } : m, { mobile: h, ..._ } = i.responsive, y = Object.keys(p).length ? { ..._, mobile: p } : _, { responsive: g, ...w } = i;
-      i = Object.keys(y).length ? { ...w, responsive: y } : w;
+      const { span: n, row_span: r, ...l } = s.view_layout, { view_layout: d, ...p } = s, m = Object.keys(l).length ? { ...p, view_layout: l } : p, { mobile: h, ...g } = a.responsive, y = Object.keys(m).length ? { ...g, mobile: m } : g, { responsive: b, ...w } = a;
+      a = Object.keys(y).length ? { ...w, responsive: y } : w;
     }
-    this._writeCard(e, this._withSpan(this._viewOf(e, i), t, o));
+    this._writeCard(e, this._withSpan(this._viewOf(e, a), t, o));
   }
   _withSpan(e, t, o) {
-    const i = { ...e.view_layout ?? {} };
-    t > 1 ? i.span = t : delete i.span, o > 1 ? i.row_span = o : delete i.row_span;
+    const a = { ...e.view_layout ?? {} };
+    t > 1 ? a.span = t : delete a.span, o > 1 ? a.row_span = o : delete a.row_span;
     const { view_layout: s, ...n } = e;
-    return Object.keys(i).length ? { ...n, view_layout: i } : n;
+    return Object.keys(a).length ? { ...n, view_layout: a } : n;
   }
   /** Columns of the grid panel a card sits in (0: not in a grid). */
   _gridCols(e) {
@@ -14202,14 +14246,14 @@ const vo = class vo extends Dt {
    * collapsible box with that on its second line (open or closed as left, per browser).
    */
   _placement(e, t) {
-    const o = this._parentLayout(e) === "grid", i = o ? this._gridCols(e) : 0, s = this._spanOf(t), n = (y, g) => this._setSpan(e, y, g), r = Fe.filter((y) => Ne(t, y)), l = t.type === "custom:glass-tabs" ? void 0 : xa(O(this._config, e.slice(0, -1))), d = l ? [t.visibility ?? []].flat().filter((y) => y?.condition === "select" && String(y.group) === Zt(l)).flatMap((y) => [y.id].flat().map(String)) : [], m = (y) => String(y.name ?? y.id), p = (y) => {
+    const o = this._parentLayout(e) === "grid", a = o ? this._gridCols(e) : 0, s = this._spanOf(t), n = (y, b) => this._setSpan(e, y, b), r = Fe.filter((y) => Ne(t, y)), l = t.type === "custom:glass-tabs" ? void 0 : xa(O(this._config, e.slice(0, -1))), d = l ? [t.visibility ?? []].flat().filter((y) => y?.condition === "select" && String(y.group) === Zt(l)).flatMap((y) => [y.id].flat().map(String)) : [], p = (y) => String(y.name ?? y.id), m = (y) => {
       this._set(this._with(e, $a(t, l, y))), y !== void 0 && Nt(Zt(l), y);
     }, h = [
-      l && d.length ? l.tabs.filter((y) => d.includes(String(y.id))).map(m).join(", ") : "",
+      l && d.length ? l.tabs.filter((y) => d.includes(String(y.id))).map(p).join(", ") : "",
       o ? `${s.span} × ${s.rows}` : "",
       r.length === Fe.length ? c("everywhere") : r.length ? r.map((y) => c(Me[y])).join(", ") : c("hidden")
-    ].filter(Boolean).join(" · "), _ = (y, g, w, v) => u`<span class="stepper"
-        >${c(y)} <button ?disabled=${g <= 1} @click=${() => v(g - 1)}>−</button><b>${g}</b><button ?disabled=${g >= w} @click=${() => v(g + 1)}>+</button></span
+    ].filter(Boolean).join(" · "), g = (y, b, w, v) => u`<span class="stepper"
+        >${c(y)} <button ?disabled=${b <= 1} @click=${() => v(b - 1)}>−</button><b>${b}</b><button ?disabled=${b >= w} @click=${() => v(b + 1)}>+</button></span
       >`;
     return u`<ha-expansion-panel
       outlined
@@ -14238,21 +14282,21 @@ const vo = class vo extends Dt {
         </span>
         ${l ? u`<span>${c("Shown in tab")}</span>
               <span class="chips">
-                <button class=${d.length ? "" : "on"} @click=${() => p(void 0)}>${c("All")}</button>
-                ${l.tabs.map((y) => u`<button class=${d.includes(String(y.id)) ? "on" : ""} @click=${() => p(String(y.id))}>${m(y)}</button>`)}
+                <button class=${d.length ? "" : "on"} @click=${() => m(void 0)}>${c("All")}</button>
+                ${l.tabs.map((y) => u`<button class=${d.includes(String(y.id)) ? "on" : ""} @click=${() => m(String(y.id))}>${p(y)}</button>`)}
               </span>` : S}
         ${o ? u`<span>${c("Size in the grid")}</span>
-              <span class="steppers">${_("Width", s.span, i, (y) => n(y, s.rows))} ${_("Height", s.rows, 6, (y) => n(s.span, y))}</span>` : S}
+              <span class="steppers">${g("Width", s.span, a, (y) => n(y, s.rows))} ${g("Height", s.rows, 6, (y) => n(s.span, y))}</span>` : S}
       </div>
     </ha-expansion-panel>`;
   }
   /** A list's boxes in the order the previewed device shows its cards. */
   _wireList(e, t, o) {
-    return this._inOrder(e).map((i) => this._wireBox(i, [...t, e.indexOf(i)], o));
+    return this._inOrder(e).map((a) => this._wireBox(a, [...t, e.indexOf(a)], o));
   }
   _wireBox(e, t, o) {
-    const i = H.mode;
-    if (!Ne(e, i)) return S;
+    const a = H.mode;
+    if (!Ne(e, a)) return S;
     const s = this._resizing && W(this._resizing.path, t) ? this._resizing : this._spanOf(e), n = o === "grid" ? `grid-column:span ${s.span};grid-row:span ${s.rows}` : "", r = o === "grid" ? u`<span
             class="wresize"
             title=${c("Drag to span more columns or rows")}
@@ -14262,11 +14306,11 @@ const vo = class vo extends Dt {
       const k = $.currentTarget.parentElement.getBoundingClientRect(), L = this._spanOf(e);
       this._rz = { path: t, x: $.clientX, y: $.clientY, w: k.width, h: k.height, span: L.span, rows: L.rows, cols: this._gridCols(t) || 3 }, window.addEventListener("pointermove", this._onResizeMove), window.addEventListener("pointerup", this._onResizeUp);
     }}
-          ></span>${s.span > 1 || s.rows > 1 ? u`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, l = V(e), d = ue(e), m = W(t, this._sel) || !!this._marks?.some(($) => W($, t)), [p, h] = qe(e, l), _ = this._wdrag && this._inDrag(this._wdrag.path, t), y = ($) => `wbox ${$} ${m ? "on" : ""} ${_ ? "dragging" : ""}`, g = ($) => {
+          ></span>${s.span > 1 || s.rows > 1 ? u`<span class="wspan">${s.span}×${s.rows}</span>` : S}` : S, l = V(e), d = ue(e), p = W(t, this._sel) || !!this._marks?.some(($) => W($, t)), [m, h] = qe(e, l), g = this._wdrag && this._inDrag(this._wdrag.path, t), y = ($) => `wbox ${$} ${p ? "on" : ""} ${g ? "dragging" : ""}`, b = ($) => {
       if ($.button !== 0) return;
       $.stopPropagation();
       const k = $.currentTarget, L = k.getBoundingClientRect();
-      this._dragged = !1, this._wpress = { path: t, label: p, x: $.clientX, y: $.clientY, el: k, dx: $.clientX - L.left, dy: $.clientY - L.top, w: L.width, h: L.height };
+      this._dragged = !1, this._wpress = { path: t, label: m, x: $.clientX, y: $.clientY, el: k, dx: $.clientX - L.left, dy: $.clientY - L.top, w: L.width, h: L.height };
     }, w = ($) => {
       $.stopPropagation(), !this._dragged && ($.shiftKey ? this._markTo(t) : this._marking || $.metaKey || $.ctrlKey ? this._mark(t) : this._sel = t);
     }, v = u`<span class="wtools">
@@ -14274,13 +14318,13 @@ const vo = class vo extends Dt {
       <button title=${c("Remove")} @pointerdown=${($) => $.stopPropagation()} @click=${($) => {
       $.stopPropagation();
       const k = $.currentTarget.getBoundingClientRect(), L = this._box(k);
-      this._del = { path: t, x: L.x + 20, y: L.y + 30, label: p };
+      this._del = { path: t, x: L.x + 20, y: L.y + 30, label: m };
     }}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
     </span>`;
     if (d) {
-      const $ = ke(e, i) ?? e, k = $.layout ?? "column", L = De($.column_widths).length || Number($.columns) || 3, B = k === "grid" ? `display:grid;grid-template-columns:repeat(${L},minmax(0,1fr))` : `display:flex;flex-direction:${k === "row" ? "row" : "column"}`;
-      return u`<div class=${y("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${k} @pointerdown=${g} @click=${w}>
-        <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${p}<small>${c(k === "grid" ? "Grid" : k === "row" ? "Line" : "Column")}${k === "grid" ? ` ${L}` : ""}</small>${v}</div>
+      const $ = ke(e, a) ?? e, k = $.layout ?? "column", L = De($.column_widths).length || Number($.columns) || 3, B = k === "grid" ? `display:grid;grid-template-columns:repeat(${L},minmax(0,1fr))` : `display:flex;flex-direction:${k === "row" ? "row" : "column"}`;
+      return u`<div class=${y("wpanel")} style=${n} data-path=${JSON.stringify(t)} data-layout=${k} @pointerdown=${b} @click=${w}>
+        <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${m}<small>${c(k === "grid" ? "Grid" : k === "row" ? "Line" : "Column")}${k === "grid" ? ` ${L}` : ""}</small>${v}</div>
         <div class="wbody" style=${B}>
           ${this._wireList(d.list, [...t, ...d.at], k)}
           ${this._wireAdd([...t, ...d.at], d.list.length)}
@@ -14288,9 +14332,9 @@ const vo = class vo extends Dt {
         ${r}
       </div>`;
     }
-    return u`<div class=${y("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${g} @click=${w}>
+    return u`<div class=${y("wcard")} style=${n} data-path=${JSON.stringify(t)} @pointerdown=${b} @click=${w}>
       <ha-icon .icon=${l.icon}></ha-icon>
-      <span class="wname"><b>${p}</b>${h ? u`<small>${h}</small>` : S}</span>
+      <span class="wname"><b>${m}</b>${h ? u`<small>${h}</small>` : S}</span>
       ${v} ${r}
     </div>`;
   }
@@ -14302,8 +14346,8 @@ const vo = class vo extends Dt {
       @pointerdown=${(o) => o.stopPropagation()}
       @click=${(o) => {
       o.stopPropagation();
-      const i = this._box(o.currentTarget.getBoundingClientRect());
-      this._addAt = { list: e, i: t, x: i.x + i.w / 2, y: i.y + i.h / 2 };
+      const a = this._box(o.currentTarget.getBoundingClientRect());
+      this._addAt = { list: e, i: t, x: a.x + a.w / 2, y: a.y + a.h / 2 };
     }}
     >
       <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -14315,23 +14359,23 @@ const vo = class vo extends Dt {
     if (this._popOpen) {
       const l = this._popAt;
       if (!l) return u`<div class="hint">${c("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")}</div>`;
-      const d = this._popList(l), m = O(this._config, d) ?? [], p = Q(O(this._config, l) ?? {});
+      const d = this._popList(l), p = O(this._config, d) ?? [], m = Q(O(this._config, l) ?? {});
       return u`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
         <section class="warea" data-path=${JSON.stringify(d)} data-layout="column">
-          <div class="wlabel">${c("Pop-up")}: ${p?.name ?? this._popOpen}</div>
-          ${this._wireList(m, d, "column")}
-          ${this._wireAdd(d, m.length)}
+          <div class="wlabel">${c("Pop-up")}: ${m?.name ?? this._popOpen}</div>
+          ${this._wireList(p, d, "column")}
+          ${this._wireAdd(d, p.length)}
         </section>
       </div>`;
     }
-    const { template: t, columns: o, shown: i } = this._wireGrid(), s = xe(t), n = i.get("overlay"), r = (l) => {
-      const d = i.get(l);
+    const { template: t, columns: o, shown: a } = this._wireGrid(), s = xe(t), n = a.get("overlay"), r = (l) => {
+      const d = a.get(l);
       if (!d) return S;
-      const m = O(this._config, d.path) ?? [], p = c(Le[l]?.[0] ?? (l === "overlay" ? "Bottom bar and pop-ups" : l));
+      const p = O(this._config, d.path) ?? [], m = c(Le[l]?.[0] ?? (l === "overlay" ? "Bottom bar and pop-ups" : l));
       return u`<section class="warea" style="grid-area:${l}" data-path=${JSON.stringify(d.path)} data-layout="column">
-        <div class="wlabel">${p}</div>
-        ${this._wireList(m, d.path, "column")}
-        ${this._wireAdd(d.path, m.length)}
+        <div class="wlabel">${m}</div>
+        ${this._wireList(p, d.path, "column")}
+        ${this._wireAdd(d.path, p.length)}
       </section>`;
     };
     return u`<div
@@ -14349,24 +14393,24 @@ const vo = class vo extends Dt {
    * and added with the schematic's own tools, as cards are.
    */
   _sbWire(e) {
-    const t = O(this._config, e) ?? {}, o = O(this._config, this._sbOwner(e)) ?? {}, i = this._sbRows(t), s = (d, m, p) => {
-      const h = [...e, d, m], _ = [...ae, ge].find((w) => w.name === d), y = this._sbLabel(h), g = this._sbMissing(d, p);
+    const t = O(this._config, e) ?? {}, o = O(this._config, this._sbOwner(e)) ?? {}, a = this._sbRows(t), s = (d, p, m) => {
+      const h = [...e, d, p], g = [...ae, ge].find((w) => w.name === d), y = this._sbLabel(h), b = this._sbMissing(d, m);
       return u`<div
         class="wbox wcard ${W(h, this._sel) ? "on" : ""} ${this._wdrag && W(this._wdrag.path, h) ? "dragging" : ""}"
         data-path=${JSON.stringify(h)}
         @pointerdown=${(w) => this._wirePress(w, h, y)}
         @click=${(w) => (w.stopPropagation(), !this._dragged && (this._sel = h))}
       >
-        <ha-icon .icon=${this._sbIcon(d, p)}></ha-icon>
-        <span class="wname"><b>${y}</b><small>${c(_?.title ?? (_e.includes(d) ? "Card" : d))}</small></span>
-        ${g ? u`<span class="badge warn">${c("Not found")}</span>` : S}
+        <ha-icon .icon=${this._sbIcon(d, m)}></ha-icon>
+        <span class="wname"><b>${y}</b><small>${c(g?.title ?? (_e.includes(d) ? "Card" : d))}</small></span>
+        ${b ? u`<span class="badge warn">${c("Not found")}</span>` : S}
         ${this._wireTools(h, y)}
       </div>`;
     }, n = [];
     for (const d of Ze)
       (t[d] ?? []).length && (d === "numbers" && (t.selects ?? []).length || n.push(d === "charts" || d === "programs" || _e.includes(d) ? { lists: [d] } : { group: d, lists: jo(d, t) }));
     const r = this._sbOrder(e);
-    n.sort((d, m) => r.indexOf(Ho(d.lists[0])) - r.indexOf(Ho(m.lists[0])));
+    n.sort((d, p) => r.indexOf(Ho(d.lists[0])) - r.indexOf(Ho(p.lists[0])));
     const l = String(t[`${this._sbPre(e)}title`] ?? o.name ?? o.title ?? this._cardHass?.states[o.entity]?.attributes.friendly_name ?? "");
     return u`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
       <section class="warea" data-path=${JSON.stringify([...e, "__sidebar"])} data-layout="column">
@@ -14380,19 +14424,19 @@ const vo = class vo extends Dt {
               <span class="wname"><b>${this._sbLabel([...e, "__panel"])}</b><small>${c(t.panel ? "A card of its own" : this._sbOwnTop(e) ? "What the card shows by itself" : "What the appliance shows by itself")}</small></span>
               ${t.panel ? this._wireTools([...e, "__panel"], this._sbLabel([...e, "__panel"])) : S}
             </div>` : S}
-        ${n.map(({ group: d, lists: m }) => {
-      const p = i.filter((g) => m.includes(g.list));
-      if (!d) return p.map((g) => s(g.list, g.i, g.row));
-      const h = [...e, d], _ = Qe.includes(d), y = this._sbLabel(h);
+        ${n.map(({ group: d, lists: p }) => {
+      const m = a.filter((b) => p.includes(b.list));
+      if (!d) return m.map((b) => s(b.list, b.i, b.row));
+      const h = [...e, d], g = Qe.includes(d), y = this._sbLabel(h);
       return u`<div
             class="wbox wpanel ${W(h, this._sel) ? "on" : ""}"
             data-path=${JSON.stringify(h)}
-            data-layout=${_ ? "grid" : "column"}
-            @click=${(g) => (g.stopPropagation(), !this._dragged && (this._sel = h))}
+            data-layout=${g ? "grid" : "column"}
+            @click=${(b) => (b.stopPropagation(), !this._dragged && (this._sel = h))}
           >
-            <div class="whead"><ha-icon .icon=${"mdi:view-agenda-outline"}></ha-icon>${m.map((g) => this._sbLabel([...e, g])).join(" · ")}${this._wireTools(h, y)}</div>
-            <div class="wbody" style=${_ ? "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" : "display:flex;flex-direction:column"}>
-              ${p.map((g) => s(g.list, g.i, g.row))} ${this._wireAdd([...e, d], (t[d] ?? []).length)}
+            <div class="whead"><ha-icon .icon=${"mdi:view-agenda-outline"}></ha-icon>${p.map((b) => this._sbLabel([...e, b])).join(" · ")}${this._wireTools(h, y)}</div>
+            <div class="wbody" style=${g ? "display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))" : "display:flex;flex-direction:column"}>
+              ${m.map((b) => s(b.list, b.i, b.row))} ${this._wireAdd([...e, d], (t[d] ?? []).length)}
             </div>
           </div>`;
     })}
@@ -14404,8 +14448,8 @@ const vo = class vo extends Dt {
   _wirePress(e, t, o) {
     if (e.button !== 0) return;
     e.stopPropagation();
-    const i = e.currentTarget, s = i.getBoundingClientRect();
-    this._dragged = !1, this._wpress = { path: t, label: o, x: e.clientX, y: e.clientY, el: i, dx: e.clientX - s.left, dy: e.clientY - s.top, w: s.width, h: s.height };
+    const a = e.currentTarget, s = a.getBoundingClientRect();
+    this._dragged = !1, this._wpress = { path: t, label: o, x: e.clientX, y: e.clientY, el: a, dx: e.clientX - s.left, dy: e.clientY - s.top, w: s.width, h: s.height };
   }
   /** A schematic box's "⋮" and trash. */
   _wireTools(e, t) {
@@ -14416,8 +14460,8 @@ const vo = class vo extends Dt {
         @pointerdown=${(o) => o.stopPropagation()}
         @click=${(o) => {
       o.stopPropagation();
-      const i = this._box(o.currentTarget.getBoundingClientRect());
-      this._del = { path: e, x: i.x + 20, y: i.y + 30, label: t };
+      const a = this._box(o.currentTarget.getBoundingClientRect());
+      this._del = { path: e, x: a.x + 20, y: a.y + 30, label: t };
     }}
       >
         <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
@@ -14426,88 +14470,88 @@ const vo = class vo extends Dt {
   }
   /** Schematic: the "+" for the pointer – between the boxes of an area / panel, or on a card's edge. */
   _wireGapAt(e) {
-    const t = e.composedPath().find((p) => p instanceof HTMLElement && p.dataset?.path && this.renderRoot.contains(p) && !p.classList.contains("wclone"));
+    const t = e.composedPath().find((m) => m instanceof HTMLElement && m.dataset?.path && this.renderRoot.contains(m) && !m.classList.contains("wclone"));
     if (!t) return;
     const o = JSON.parse(t.dataset.path);
     if (this._sbCardOf(o) || o[o.length - 1] === "__sidebar") {
-      const p = o[o.length - 1];
-      if (p === "__sidebar" || p === "__panel") return;
-      if (typeof p != "number") {
-        const _ = [];
+      const m = o[o.length - 1];
+      if (m === "__sidebar" || m === "__panel") return;
+      if (typeof m != "number") {
+        const g = [];
         for (const y of t.querySelectorAll("[data-path]")) {
-          const g = JSON.parse(y.dataset.path);
-          g[g.length - 2] === p && !y.classList.contains("wclone") && (_[g[g.length - 1]] = y.getBoundingClientRect());
+          const b = JSON.parse(y.dataset.path);
+          b[b.length - 2] === m && !y.classList.contains("wclone") && (g[b[b.length - 1]] = y.getBoundingClientRect());
         }
-        return _.length = (O(this._config, o) ?? []).length, this._gapPlus(e, o, _, Qe.includes(String(p)) ? "grid" : "column", () => t.getBoundingClientRect());
+        return g.length = (O(this._config, o) ?? []).length, this._gapPlus(e, o, g, Qe.includes(String(m)) ? "grid" : "column", () => t.getBoundingClientRect());
       }
       const h = this._edgeAt(e, { el: t, path: o }, t.getBoundingClientRect());
       return h && !h.group ? h : void 0;
     }
-    const i = t.classList.contains("warea"), s = i ? void 0 : O(this._config, o), n = s && ue(s);
-    if (!i && !n) {
-      const p = () => {
-        const h = o.slice(0, -1), _ = t.parentElement?.closest("[data-path]"), y = [];
-        for (const g of _?.querySelectorAll("[data-path]") ?? []) {
-          if (g.classList.contains("wclone")) continue;
-          const w = JSON.parse(g.dataset.path);
-          w.length === h.length + 1 && W(w.slice(0, -1), h) && (y[w[w.length - 1]] = g.getBoundingClientRect());
+    const a = t.classList.contains("warea"), s = a ? void 0 : O(this._config, o), n = s && ue(s);
+    if (!a && !n) {
+      const m = () => {
+        const h = o.slice(0, -1), g = t.parentElement?.closest("[data-path]"), y = [];
+        for (const b of g?.querySelectorAll("[data-path]") ?? []) {
+          if (b.classList.contains("wclone")) continue;
+          const w = JSON.parse(b.dataset.path);
+          w.length === h.length + 1 && W(w.slice(0, -1), h) && (y[w[w.length - 1]] = b.getBoundingClientRect());
         }
         return y.length = (O(this._config, h) ?? []).length, y;
       };
-      return this._edgeAt(e, { el: t, path: o }, t.getBoundingClientRect(), p);
+      return this._edgeAt(e, { el: t, path: o }, t.getBoundingClientRect(), m);
     }
-    const r = i ? o : [...o, ...n.at], l = [];
-    for (const p of t.querySelectorAll("[data-path]")) {
-      if (p.classList.contains("wclone")) continue;
-      const h = JSON.parse(p.dataset.path);
-      h.length === r.length + 1 && W(h.slice(0, -1), r) && (l[h[h.length - 1]] = p.getBoundingClientRect());
+    const r = a ? o : [...o, ...n.at], l = [];
+    for (const m of t.querySelectorAll("[data-path]")) {
+      if (m.classList.contains("wclone")) continue;
+      const h = JSON.parse(m.dataset.path);
+      h.length === r.length + 1 && W(h.slice(0, -1), r) && (l[h[h.length - 1]] = m.getBoundingClientRect());
     }
     const d = (O(this._config, r) ?? []).length;
     l.length = d;
-    const m = s && (ke(s, H.mode) ?? s);
-    return this._gapPlus(e, r, l, m ? m.layout === "grid" && m.masonry ? "masonry" : m.layout ?? "column" : "column", () => t.getBoundingClientRect());
+    const p = s && (ke(s, H.mode) ?? s);
+    return this._gapPlus(e, r, l, p ? p.layout === "grid" && p.masonry ? "masonry" : p.layout ?? "column" : "column", () => t.getBoundingClientRect());
   }
   /** Where a schematic drop goes: before / after a box (its container's axis), into a panel's middle. */
   _wireTarget(e) {
     const t = this._wdrag.path, o = e.composedPath().find((w) => w instanceof HTMLElement && w.dataset?.path && this.renderRoot.contains(w) && !w.classList.contains("wclone"));
     if (!o || this._inDrag(t, JSON.parse(o.dataset.path))) return;
-    const i = JSON.parse(o.dataset.path), s = o.getBoundingClientRect();
+    const a = JSON.parse(o.dataset.path), s = o.getBoundingClientRect();
     if (this._sbCardOf(t)) {
-      const w = t.slice(0, -1), v = i[i.length - 1];
+      const w = t.slice(0, -1), v = a[a.length - 1];
       if (typeof v != "number") {
         const B = w.slice(0, -1), T = String(w[w.length - 1]), P = T === "numbers" && (O(this._config, [...B, "selects"]) ?? []).length ? "selects" : T;
-        return W(i, [...B, P]) ? { list: w, i: (O(this._config, w) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(i)}` } : void 0;
+        return W(a, [...B, P]) ? { list: w, i: (O(this._config, w) ?? []).length, into: this._box(s), label: `${c("Into")} ${this._sbLabel(a)}` } : void 0;
       }
-      if (!W(i.slice(0, -1), w)) return;
-      const $ = this._parentLayout(i) === "row", k = $ ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, L = $ ? this._box(new DOMRect((k ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (k ? s.bottom : s.top) - 2, s.width, 4));
-      return { list: w, i: k ? v + 1 : v, line: L, label: `${c(k ? "After" : "Before")} ${this._sbLabel(i)}` };
+      if (!W(a.slice(0, -1), w)) return;
+      const $ = this._parentLayout(a) === "row", k = $ ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, L = $ ? this._box(new DOMRect((k ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (k ? s.bottom : s.top) - 2, s.width, 4));
+      return { list: w, i: k ? v + 1 : v, line: L, label: `${c(k ? "After" : "Before")} ${this._sbLabel(a)}` };
     }
-    const n = o.classList.contains("warea"), r = n ? void 0 : O(this._config, i), l = r && ue(r), d = e.clientX > s.left + 16 && e.clientX < s.right - 16 && e.clientY > s.top + 16 && e.clientY < s.bottom - 16;
+    const n = o.classList.contains("warea"), r = n ? void 0 : O(this._config, a), l = r && ue(r), d = e.clientX > s.left + 16 && e.clientX < s.right - 16 && e.clientY > s.top + 16 && e.clientY < s.bottom - 16;
     if (n || l && d) {
-      const w = n ? i : [...i, ...l.at], v = O(this._config, w) ?? [], $ = this._inOrder(v.filter((k) => k !== O(this._config, t))).pop();
-      return { list: w, i: v.length, ...$ ? { anchor: $, after: !0 } : {}, into: this._box(s), label: `${c("Into")} ${n ? c(Le[String(i[i.length - 1])]?.[0] ?? "") : qe(r)[0]}` };
+      const w = n ? a : [...a, ...l.at], v = O(this._config, w) ?? [], $ = this._inOrder(v.filter((k) => k !== O(this._config, t))).pop();
+      return { list: w, i: v.length, ...$ ? { anchor: $, after: !0 } : {}, into: this._box(s), label: `${c("Into")} ${n ? c(Le[String(a[a.length - 1])]?.[0] ?? "") : qe(r)[0]}` };
     }
-    const m = i.slice(0, -1), p = i[i.length - 1], h = this._parentLayout(i) !== "column", _ = h ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, y = h ? this._box(new DOMRect((_ ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (_ ? s.bottom : s.top) - 2, s.width, 4)), g = r ? qe(r)[0] : "";
-    return { list: m, i: _ ? p + 1 : p, line: y, anchor: r, after: _, label: `${c(_ ? "After" : "Before")} ${g}` };
+    const p = a.slice(0, -1), m = a[a.length - 1], h = this._parentLayout(a) !== "column", g = h ? e.clientX > s.left + s.width / 2 : e.clientY > s.top + s.height / 2, y = h ? this._box(new DOMRect((g ? s.right : s.left) - 2, s.top, 4, s.height)) : this._box(new DOMRect(s.left, (g ? s.bottom : s.top) - 2, s.width, 4)), b = r ? qe(r)[0] : "";
+    return { list: p, i: g ? m + 1 : m, line: y, anchor: r, after: g, label: `${c(g ? "After" : "Before")} ${b}` };
   }
   /** Every card of a dashboard (also inside stacks, panels and areas), for importing one. */
   async _loadImport(e) {
     this._impDash = e, this._impCards = "loading", this._impSel = void 0;
     try {
-      const t = await Pe(this.hass, e === "" ? null : e), o = [], i = (s, n, r, l = -1) => {
+      const t = await Pe(this.hass, e === "" ? null : e), o = [], a = (s, n, r, l = -1) => {
         if (!s || typeof s != "object" || n > 6) return;
         const d = typeof s.type == "string" ? o.push({ card: s, depth: n, where: r, up: l }) - 1 : l;
-        for (const [m, p] of Object.entries(s))
-          if (m !== "type") {
-            if (Array.isArray(p)) p.forEach((h) => h && typeof h == "object" && typeof h.type == "string" && i(h, n + 1, r, d));
-            else if (p && typeof p == "object" && typeof p.type == "string") i(p, n + 1, r, d);
-            else if (p && typeof p == "object" && !Array.isArray(p) && m === "areas")
-              for (const h of Object.values(p)) Array.isArray(h) && h.forEach((_) => i(_, n + 1, r, d));
+        for (const [p, m] of Object.entries(s))
+          if (p !== "type") {
+            if (Array.isArray(m)) m.forEach((h) => h && typeof h == "object" && typeof h.type == "string" && a(h, n + 1, r, d));
+            else if (m && typeof m == "object" && typeof m.type == "string") a(m, n + 1, r, d);
+            else if (m && typeof m == "object" && !Array.isArray(m) && p === "areas")
+              for (const h of Object.values(m)) Array.isArray(h) && h.forEach((g) => a(g, n + 1, r, d));
           }
       };
       (t.views ?? []).forEach((s, n) => {
         const r = String(s.title ?? s.path ?? n + 1);
-        (s.cards ?? []).forEach((l) => i(l, 0, r)), (s.sections ?? []).forEach((l) => (l.cards ?? []).forEach((d) => i(d, 0, r)));
+        (s.cards ?? []).forEach((l) => a(l, 0, r)), (s.sections ?? []).forEach((l) => (l.cards ?? []).forEach((d) => a(d, 0, r)));
       }), this._impDash === e && (this._impCards = o);
     } catch {
       this._impDash === e && (this._impCards = "error");
@@ -14516,7 +14560,7 @@ const vo = class vo extends Dt {
   /** The ticked cards in the dashboard's order; one inside another ticked card comes with it. */
   _impPicked() {
     const e = this._impCards, t = this._impSel;
-    return !Array.isArray(e) || !t ? [] : [...t].sort((o, i) => o - i).filter((o) => !this._impInside(o)).map((o) => structuredClone(e[o].card));
+    return !Array.isArray(e) || !t ? [] : [...t].sort((o, a) => o - a).filter((o) => !this._impInside(o)).map((o) => structuredClone(e[o].card));
   }
   /** Is a card around this one ticked? */
   _impInside(e) {
@@ -14529,7 +14573,7 @@ const vo = class vo extends Dt {
   _insertRest(e) {
     const t = this._sel, o = t?.[t.length - 1];
     if (!e.length || !t || typeof o != "number") return;
-    const i = t.slice(0, -1), s = this._draft(i), n = O(s, i);
+    const a = t.slice(0, -1), s = this._draft(a), n = O(s, a);
     e.forEach((r, l) => {
       n.splice(o + 1 + l, 0, r), this._settleIn(n, o + 1 + l);
     }), this._set(s, !1);
@@ -14544,8 +14588,8 @@ const vo = class vo extends Dt {
       if (Array.isArray(l)) return l.forEach(o);
       if (!(!l || typeof l != "object")) {
         if (l.group && typeof l.type == "string" && !l.condition) {
-          const d = String(l.group), p = [l.items, l.tabs].find(Array.isArray)?.map((h) => h?.id).filter((h) => h !== void 0).map(String);
-          p?.length ? t.has(d) ? p.forEach((h) => t.get(d)?.add(h)) : t.set(d, new Set(p)) : t.set(d, void 0);
+          const d = String(l.group), m = [l.items, l.tabs].find(Array.isArray)?.map((h) => h?.id).filter((h) => h !== void 0).map(String);
+          m?.length ? t.has(d) ? m.forEach((h) => t.get(d)?.add(h)) : t.set(d, new Set(m)) : t.set(d, void 0);
         }
         Object.values(l).forEach(o);
       }
@@ -14553,41 +14597,41 @@ const vo = class vo extends Dt {
     o(this._main());
     for (const l of this._srcPops ?? []) o(l.items);
     o(e);
-    const i = (l) => l?.condition === "select" && l.group && (!t.has(String(l.group)) || t.get(String(l.group)) && ![l.id].flat().some((d) => t.get(String(l.group)).has(String(d))));
+    const a = (l) => l?.condition === "select" && l.group && (!t.has(String(l.group)) || t.get(String(l.group)) && ![l.id].flat().some((d) => t.get(String(l.group)).has(String(d))));
     let s = 0;
     for (const l of e) {
-      const d = [l.visibility ?? []].flat(), m = d.filter((p) => !i(p));
-      m.length !== d.length && (s++, m.length ? l.visibility = m : delete l.visibility);
+      const d = [l.visibility ?? []].flat(), p = d.filter((m) => !a(m));
+      p.length !== d.length && (s++, p.length ? l.visibility = p : delete l.visibility);
     }
     let n = 0;
     const r = (l) => {
       if (Array.isArray(l)) return l.forEach(r);
-      !l || typeof l != "object" || (typeof l.type == "string" && !e.includes(l) && [l.visibility ?? []].flat().some(i) && n++, Object.values(l).forEach(r));
+      !l || typeof l != "object" || (typeof l.type == "string" && !e.includes(l) && [l.visibility ?? []].flat().some(a) && n++, Object.values(l).forEach(r));
     };
     return r(e), { freed: s, hidden: n };
   }
   /** Cards from another dashboard, made to work here and added; what the user should know about them is said. */
   _import(e, t) {
-    const { freed: o, hidden: i } = this._freeRooms(e), s = this._missingPops(e);
+    const { freed: o, hidden: a } = this._freeRooms(e), s = this._missingPops(e);
     t(), this._notice = void 0;
     const n = [
       o ? c("Cards that showed only for one room there show always here: {n}.", { n: o }) : "",
-      i ? c("Cards inside that show only for a room picked in a dock or tabs: {n}. Copy that dock or tabs too, or they stay hidden.", { n: i }) : "",
+      a ? c("Cards inside that show only for a room picked in a dock or tabs: {n}. Copy that dock or tabs too, or they stay hidden.", { n: a }) : "",
       s.length ? c("This dashboard has no pop-up for {list} – add the pop-up too, or change what a tap does.", { list: s.join(", ") }) : ""
     ].filter(Boolean);
     n.length && (this._notice = { kind: "warn", text: n.join(" ") });
   }
   /** The pop-ups cards from elsewhere open and this dashboard doesn't have (their links). */
   _missingPops(e) {
-    const t = ["link", "navigation_path", "url_path"], o = /* @__PURE__ */ new Set(), i = new Set(this._allPops().map((n) => n.hash)), s = (n, r) => {
+    const t = ["link", "navigation_path", "url_path"], o = /* @__PURE__ */ new Set(), a = new Set(this._allPops().map((n) => n.hash)), s = (n, r) => {
       if (Array.isArray(n)) return n.forEach((l) => s(l, r));
       if (!(!n || typeof n != "object"))
         for (const [l, d] of Object.entries(n))
-          typeof d != "string" ? s(d, r) : l === "hash" && d.startsWith("#") ? i.add(d) : t.includes(l) && /^#[\w-]+$/.test(d) && (r ? o : i).add(d);
+          typeof d != "string" ? s(d, r) : l === "hash" && d.startsWith("#") ? a.add(d) : t.includes(l) && /^#[\w-]+$/.test(d) && (r ? o : a).add(d);
     };
     s(this._main(), !1);
     for (const n of this._srcPops ?? []) s(n.items, !1);
-    return s(e, !0), [...o].filter((n) => !i.has(n));
+    return s(e, !0), [...o].filter((n) => !a.has(n));
   }
   /**
    * The picker's "From another dashboard": a dashboard, then any of its cards – a copy is added.
@@ -14595,7 +14639,7 @@ const vo = class vo extends Dt {
    */
   _importGroup(e, t, o) {
     this._dashList || re(this.hass).then((s) => this._dashList = s).catch(() => this._dashList = []);
-    const i = Array.isArray(this._impCards) ? this._impCards.map((s, n) => ({ ...s, i: n })).filter((s) => {
+    const a = Array.isArray(this._impCards) ? this._impCards.map((s, n) => ({ ...s, i: n })).filter((s) => {
       const n = V(s.card);
       return t(n.title, n.sub, s.card.type, s.where);
     }) : [];
@@ -14609,26 +14653,26 @@ const vo = class vo extends Dt {
         <option value="-" ?selected=${this._impDash === void 0}>${c("Choose a dashboard…")}</option>
         ${(this._dashList ?? []).map((s) => u`<option value=${s.url ?? ""} ?selected=${this._impDash === (s.url ?? "")}>${s.title}</option>`)}
       </select>
-      ${this._impCards === "loading" ? u`<div class="hint">${c("Loading…")}</div>` : this._impCards === "error" ? u`<div class="hint">${c("The dashboard could not be loaded.")}</div>` : this._impCards && !i.length ? u`<div class="hint">${c("No cards")}</div>` : u`${o && i.length ? u`<div class="hint">${c("Click a card to add it, or tick several and add them together.")}</div>` : S}
-              ${i.map(({ card: s, depth: n, where: r, i: l }) => {
-      const d = V(s), m = !!o && this._impInside(l);
+      ${this._impCards === "loading" ? u`<div class="hint">${c("Loading…")}</div>` : this._impCards === "error" ? u`<div class="hint">${c("The dashboard could not be loaded.")}</div>` : this._impCards && !a.length ? u`<div class="hint">${c("No cards")}</div>` : u`${o && a.length ? u`<div class="hint">${c("Click a card to add it, or tick several and add them together.")}</div>` : S}
+              ${a.map(({ card: s, depth: n, where: r, i: l }) => {
+      const d = V(s), p = !!o && this._impInside(l);
       return u`<div class="imp" style=${n ? `margin-left:${Math.min(n, 4) * 14}px` : ""}>
                   ${o ? u`<input
                         type="checkbox"
                         aria-label=${`${c("Select")}: ${d.title}`}
-                        title=${c(m ? "Comes with the card it is in" : "Select")}
-                        .checked=${m || !!this._impSel?.has(l)}
-                        ?disabled=${m}
-                        @change=${(p) => {
+                        title=${c(p ? "Comes with the card it is in" : "Select")}
+                        .checked=${p || !!this._impSel?.has(l)}
+                        ?disabled=${p}
+                        @change=${(m) => {
         const h = new Set(this._impSel);
-        p.target.checked ? h.add(l) : h.delete(l), this._impSel = h;
+        m.target.checked ? h.add(l) : h.delete(l), this._impSel = h;
       }}
                       />` : S}
                   <button
                     class="pick"
                     @click=${() => {
-        const p = structuredClone(s);
-        this._import([p], () => e(p));
+        const m = structuredClone(s);
+        this._import([m], () => e(m));
       }}
                   >
                     <ha-icon .icon=${d.icon}></ha-icon>
@@ -14654,7 +14698,7 @@ const vo = class vo extends Dt {
    * custom cards installed (HACS) – the ones the user already has elsewhere.
    */
   _choices(e, t) {
-    const o = (this._q ?? "").trim().toLowerCase(), i = (..._) => !o || _.some((y) => y?.toLowerCase().includes(o)), s = ss.filter(([_, y, , g]) => _ !== "markdown" && i(_, c(y), c(g), y)), n = (_) => Object.keys(this._cardHass?.states ?? {}).find((y) => y.startsWith(`${_}.`)) ?? "", l = [
+    const o = (this._q ?? "").trim().toLowerCase(), a = (...g) => !o || g.some((y) => y?.toLowerCase().includes(o)), s = ss.filter(([g, y, , b]) => g !== "markdown" && a(g, c(y), c(b), y)), n = (g) => Object.keys(this._cardHass?.states ?? {}).find((y) => y.startsWith(`${g}.`)) ?? "", l = [
       ["tile", "Tile", "mdi:card-outline", () => ({ type: "tile", entity: n("light") || n("switch") })],
       ["entities", "Entities", "mdi:format-list-bulleted", () => ({ type: "entities", entities: [n("light") || n("sensor")].filter(Boolean) })],
       ["button", "Button", "mdi:gesture-tap-button", () => ({ type: "button", entity: n("light") || n("switch") })],
@@ -14667,18 +14711,18 @@ const vo = class vo extends Dt {
       ["picture-entity", "Picture entity", "mdi:image-outline", () => ({ type: "picture-entity", entity: n("camera") || n("light") })],
       ["map", "Map", "mdi:map-outline", () => ({ type: "map", entities: [n("person")].filter(Boolean) })],
       ["area", "Area", "mdi:texture-box", () => ({ type: "area", area: Object.keys(this.hass?.areas ?? {})[0] ?? "" })]
-    ].filter(([_, y]) => i(_, y, c(y))), d = (window.customCards ?? []).filter((_) => _?.type && !String(_.type).startsWith("glass-") && i(_.type, _.name, _.description)).sort((_, y) => String(_.name ?? _.type).localeCompare(String(y.name ?? y.type))), m = (_) => {
-      const y = customElements.get(_);
+    ].filter(([g, y]) => a(g, y, c(y))), d = (window.customCards ?? []).filter((g) => g?.type && !String(g.type).startsWith("glass-") && a(g.type, g.name, g.description)).sort((g, y) => String(g.name ?? g.type).localeCompare(String(y.name ?? y.type))), p = (g) => {
+      const y = customElements.get(g);
       try {
-        return { type: `custom:${_}`, ...y?.getStubConfig?.(this._cardHass) ?? {} };
+        return { type: `custom:${g}`, ...y?.getStubConfig?.(this._cardHass) ?? {} };
       } catch {
-        return { type: `custom:${_}` };
+        return { type: `custom:${g}` };
       }
-    }, p = (_, y, g, w, v) => u`<button class="pick" ?disabled=${!!v} @click=${() => e(w())}>
-      <ha-icon .icon=${_}></ha-icon>
-      <span><b>${y}</b>${v ? u`<small class="missing">${v}</small>` : g ? u`<small>${g}</small>` : S}</span>
-    </button>`, h = (_, y, g, w) => g === 0 ? S : u`<details class="pick-fold" ?open=${!!o && g > 0}>
-            <summary class="pick-group">${y}${g > 0 ? u`<span class="count">${g}</span>` : S}</summary>
+    }, m = (g, y, b, w, v) => u`<button class="pick" ?disabled=${!!v} @click=${() => e(w())}>
+      <ha-icon .icon=${g}></ha-icon>
+      <span><b>${y}</b>${v ? u`<small class="missing">${v}</small>` : b ? u`<small>${b}</small>` : S}</span>
+    </button>`, h = (g, y, b, w) => b === 0 ? S : u`<details class="pick-fold" ?open=${!!o && b > 0}>
+            <summary class="pick-group">${y}${b > 0 ? u`<span class="count">${b}</span>` : S}</summary>
             <div class="picker">${w}</div>
           </details>`;
     return u`<div class="picker">
@@ -14687,13 +14731,13 @@ const vo = class vo extends Dt {
         type="search"
         placeholder=${c("Search cards (also HACS)…")}
         .value=${this._q ?? ""}
-        @input=${(_) => this._q = _.target.value}
+        @input=${(g) => this._q = g.target.value}
       />
-      ${h("glass", c("Glass cards"), s.length, s.map(([_, y, g, w]) => p(g, c(y), c(w), () => ai(_, this._cardHass), os(_))))}
-      ${h("ha", c("Home Assistant cards"), l.length, l.map(([, _, y, g]) => p(y, c(_), "", g)))}
-      ${h("custom", c("Custom cards (HACS)"), d.length, d.map((_) => p("mdi:puzzle-outline", _.name ?? _.type, _.description ?? "", () => m(_.type))))}
-      ${h("import", c("From another dashboard"), -1, this._importGroup(e, i, t))}
-      ${h("other", c("Anything else"), -1, p("mdi:code-braces", c("Other card (YAML)"), c("Any card by its YAML – switch the editor to code after adding"), () => ({ type: "markdown", content: "Change `type:` in this card's YAML to any card you like." })))}
+      ${h("glass", c("Glass cards"), s.length, s.map(([g, y, b, w]) => m(b, c(y), c(w), () => ai(g, this._cardHass), os(g))))}
+      ${h("ha", c("Home Assistant cards"), l.length, l.map(([, g, y, b]) => m(y, c(g), "", b)))}
+      ${h("custom", c("Custom cards (HACS)"), d.length, d.map((g) => m("mdi:puzzle-outline", g.name ?? g.type, g.description ?? "", () => p(g.type))))}
+      ${h("import", c("From another dashboard"), -1, this._importGroup(e, a, t))}
+      ${h("other", c("Anything else"), -1, m("mdi:code-braces", c("Other card (YAML)"), c("Any card by its YAML – switch the editor to code after adding"), () => ({ type: "markdown", content: "Change `type:` in this card's YAML to any card you like." })))}
     </div>`;
   }
   /** The wide YAML editor on / off: it opens on the picked card, else on the whole dashboard. */
@@ -14708,29 +14752,29 @@ const vo = class vo extends Dt {
       const n = e[e.length - 1], r = O(this._config, t), l = typeof n == "number" ? O(this._config, e) : void 0;
       e = n === "__panel" && r?.panel ? [...t, "panel"] : l && typeof l == "object" ? e : this._sbOwner(t);
     }
-    const o = e.length ? O(this._config, e) : void 0, i = o && typeof o == "object" && !Array.isArray(o) ? e : void 0;
+    const o = e.length ? O(this._config, e) : void 0, a = o && typeof o == "object" && !Array.isArray(o) ? e : void 0;
     let s;
     for (let n = e.length; n > 0 && !s; n--) O(this._config, e.slice(0, n))?.type === "custom:glass-panel" && (s = e.slice(0, n));
-    return { card: i, panel: s };
+    return { card: a, panel: s };
   }
   /**
    * The wide YAML editor: the card, its panel or the whole dashboard as YAML, the preview
    * beside it following as you type. Text that doesn't parse is not applied.
    */
   _yamlPane() {
-    const e = this._yamlScopes(), t = this._wide === "card" && !e.card ? e.panel ? "panel" : "dashboard" : this._wide === "panel" && !e.panel ? "dashboard" : this._wide, o = t === "card" ? e.card : t === "panel" ? e.panel : [], { __sources: i, ...s } = this._config, n = o.length ? O(this._config, o) : s, r = JSON.stringify(n), l = `${t}|${JSON.stringify(o)}`;
+    const e = this._yamlScopes(), t = this._wide === "card" && !e.card ? e.panel ? "panel" : "dashboard" : this._wide === "panel" && !e.panel ? "dashboard" : this._wide, o = t === "card" ? e.card : t === "panel" ? e.panel : [], { __sources: a, ...s } = this._config, n = o.length ? O(this._config, o) : s, r = JSON.stringify(n), l = `${t}|${JSON.stringify(o)}`;
     (r !== this._yamlShown || l !== this._yamlKey) && (this._yamlShown = r, this._yamlKey = l, this._yamlRev++, this._yamlErr = !1);
     const d = (h) => {
       clearTimeout(this._yamlTimer), this._yamlTimer = window.setTimeout(() => {
         if (!h || typeof h != "object" || Array.isArray(h) || o.length && !h.type && n?.type) return void (this._yamlErr = !0);
-        this._yamlShown = JSON.stringify(h), this._set(o.length ? this._with(o, h) : i ? { ...h, __sources: i } : h);
+        this._yamlShown = JSON.stringify(h), this._set(o.length ? this._with(o, h) : a ? { ...h, __sources: a } : h);
       }, 350);
-    }, m = e.card ? V(O(this._config, e.card)) : void 0, p = (h, _, y) => u`<button class=${t === h ? "on" : ""} ?disabled=${!y} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${_}</button>`;
+    }, p = e.card ? V(O(this._config, e.card)) : void 0, m = (h, g, y) => u`<button class=${t === h ? "on" : ""} ?disabled=${!y} @click=${() => (this._wide = h, this._yamlShown = void 0)}>${g}</button>`;
     return u`<div class="pane-title">
         <ha-icon .icon=${"mdi:code-json"}></ha-icon><span>${c("YAML")}</span>
         <span class="grow"></span>
         <span class="seg">
-          ${p("card", m?.title ?? c("Card"), !!e.card)} ${p("panel", c("Panel"), !!e.panel)} ${p("dashboard", c("Dashboard"), !0)}
+          ${m("card", p?.title ?? c("Card"), !!e.card)} ${m("panel", c("Panel"), !!e.panel)} ${m("dashboard", c("Dashboard"), !0)}
         </span>
         <button class="icon small" title=${c("Close")} @click=${() => this._toggleWide()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
       </div>
@@ -14756,7 +14800,7 @@ const vo = class vo extends Dt {
     if (!e.length)
       return this._dashEditor || (this._dashEditor = Ur(vs), this._dashEditor.addEventListener("config-changed", (n) => {
         n.stopPropagation();
-        const r = n.detail?.config, l = r && me() ? dt(this._main(), r, !0) : r;
+        const r = n.detail?.config, l = r && pe() ? dt(this._main(), r, !0) : r;
         l && this._set(this._config.__sources ? { ...l, __sources: this._config.__sources } : l);
       })), u`<div class="pane-title">${c("Dashboard")}</div>
         ${Tt(this._main(), (n) => this._set(this._config.__sources ? { ...n, __sources: this._config.__sources } : n), !0)} ${this._dashEditor}`;
@@ -14781,11 +14825,11 @@ const vo = class vo extends Dt {
         <div class="hint">${c("Drag cards in the tree on the left to reorder them or move them to another area or panel.")}</div>
         ${this._paste(e)} ${this._addPicker(e)}`;
     }
-    const o = t, i = V(o), s = ue(o);
+    const o = t, a = V(o), s = ue(o);
     return u`<div class="pane-title">
-        <ha-icon .icon=${i.icon}></ha-icon
+        <ha-icon .icon=${a.icon}></ha-icon
         ><span class="pt-name"
-          >${i.title}<small class="pane-kind" title=${String(o.type ?? "")}
+          >${a.title}<small class="pane-kind" title=${String(o.type ?? "")}
             >${Za(o)}${o.layout ? u` · ${c(String(o.layout).charAt(0).toUpperCase() + String(o.layout).slice(1))}` : S}<code>${String(o.type ?? "")}</code></small
           ></span
         >
@@ -14860,9 +14904,9 @@ const vo = class vo extends Dt {
   _pasteClip(e, t) {
     const o = Ge();
     if (!o) return;
-    const i = structuredClone(o.cards);
-    this._import(i, () => {
-      this._insert(e, i[0], t), this._insertRest(i.slice(1));
+    const a = structuredClone(o.cards);
+    this._import(a, () => {
+      this._insert(e, a[0], t), this._insertRest(a.slice(1));
     }), o.cut && Te();
   }
   _setWire(e) {
@@ -14893,18 +14937,18 @@ const vo = class vo extends Dt {
    * in this browser (Undo the last save).
    */
   async _write(e, t, o = !1) {
-    const i = this.hass, s = /* @__PURE__ */ new Map(), n = [];
+    const a = this.hass, s = /* @__PURE__ */ new Map(), n = [];
     for (const [r, l] of e) {
-      const d = await Pe(i, r), m = JSON.parse(l.base), p = JSON.parse(JSON.stringify(l.next));
-      if (ie(d, m)) {
-        s.set(r, { now: d, cfg: p, path: l.card, merged: !1 });
+      const d = await Pe(a, r), p = JSON.parse(l.base), m = JSON.parse(JSON.stringify(l.next));
+      if (ie(d, p)) {
+        s.set(r, { now: d, cfg: m, path: l.card, merged: !1 });
         continue;
       }
-      l.card && (O(p, l.card)[Wo] = !0);
-      const { value: h, conflicts: _ } = Io(m, p, d), y = l.card && qt(h).find((g) => O(h, g.path)[Wo])?.path;
+      l.card && (O(m, l.card)[Wo] = !0);
+      const { value: h, conflicts: g } = Io(p, m, d), y = l.card && qt(h).find((b) => O(h, b.path)[Wo])?.path;
       y && delete O(h, y)[Wo];
-      for (const g of _) {
-        const w = typeof g.type == "string" && g.type.startsWith("custom:") ? V(g).title : String(g.title ?? g.path ?? r ?? c("Overview"));
+      for (const b of g) {
+        const w = typeof b.type == "string" && b.type.startsWith("custom:") ? V(b).title : String(b.title ?? b.path ?? r ?? c("Overview"));
         n.includes(w) || n.push(w);
       }
       s.set(r, { now: d, cfg: h, path: y, merged: !0 });
@@ -14916,10 +14960,10 @@ const vo = class vo extends Dt {
     for (const [r, l] of s) {
       await Xt(r, l.now, l.cfg);
       const d = e.get(r).save;
-      if (await (d ? d(l.cfg) : Ke(i, r, l.cfg)), r !== null && this._srcBase[r] !== void 0) {
+      if (await (d ? d(l.cfg) : Ke(a, r, l.cfg)), r !== null && this._srcBase[r] !== void 0) {
         this._srcBase[r] = JSON.stringify(l.cfg);
-        const m = this._config.__sources?.[r];
-        l.merged && m && this._attachSources({ [r]: Io(e.get(r).next, m, l.cfg).value });
+        const p = this._config.__sources?.[r];
+        l.merged && p && this._attachSources({ [r]: Io(e.get(r).next, p, l.cfg).value });
       }
     }
     return s;
@@ -14943,31 +14987,31 @@ const vo = class vo extends Dt {
     this._busy = !0, this._conflict = void 0;
     const o = () => void this._saveDirect(!0);
     try {
-      const i = this._sourceTargets(), s = this._config, n = this._main(), r = JSON.stringify(n);
+      const a = this._sourceTargets(), s = this._config, n = this._main(), r = JSON.stringify(n);
       let l;
       if (r !== t.card || t.newView) {
-        const m = i.get(t.url) ?? { base: t.base, next: t.full };
-        let p, h = t.path;
-        if (t.newView ? (p = structuredClone(m.next), p.views = [...p.views ?? [], { title: "Glass", path: "glass", type: "panel", cards: [n] }], h = ["views", p.views.length - 1, "cards", 0]) : p = va(m.next, t.path, n), i.set(t.url, { base: m.base, next: p, card: h }), !(l = await this._write(i, o, e))) return;
-        const _ = l.get(t.url), y = _.path ?? h, g = O(_.cfg, y), w = qt(_.cfg);
-        if (this._host = { ...t, full: _.cfg, base: JSON.stringify(_.cfg), path: y, card: JSON.stringify(g), newView: !1, hits: w, which: Math.max(0, w.findIndex((v) => W(v.path, y))) }, _.merged) {
-          const { __sources: v } = this._config, $ = Io(n, this._main(), g).value;
+        const p = a.get(t.url) ?? { base: t.base, next: t.full };
+        let m, h = t.path;
+        if (t.newView ? (m = structuredClone(p.next), m.views = [...m.views ?? [], { title: "Glass", path: "glass", type: "panel", cards: [n] }], h = ["views", m.views.length - 1, "cards", 0]) : m = va(p.next, t.path, n), a.set(t.url, { base: p.base, next: m, card: h }), !(l = await this._write(a, o, e))) return;
+        const g = l.get(t.url), y = g.path ?? h, b = O(g.cfg, y), w = qt(g.cfg);
+        if (this._host = { ...t, full: g.cfg, base: JSON.stringify(g.cfg), path: y, card: JSON.stringify(b), newView: !1, hits: w, which: Math.max(0, w.findIndex((v) => W(v.path, y))) }, g.merged) {
+          const { __sources: v } = this._config, $ = Io(n, this._main(), b).value;
           this._config = v ? { ...$, __sources: v } : $, this._sent = this._main(), this._sel = [];
         }
-        t.url !== null && this._config.__sources?.[t.url] && (this._attachSources({ [t.url]: _.cfg }), this._srcBase[t.url] = JSON.stringify(_.cfg));
+        t.url !== null && this._config.__sources?.[t.url] && (this._attachSources({ [t.url]: g.cfg }), this._srcBase[t.url] = JSON.stringify(g.cfg));
       } else {
-        if (!i.size) {
+        if (!a.size) {
           this._notice = { kind: "ok", text: c("Everything is saved – nothing has changed since") };
           return;
         }
-        if (!(l = await this._write(i, o, e))) return;
-        const m = l.get(t.url);
-        m && !m.merged && (this._host = { ...t, full: m.cfg, base: JSON.stringify(m.cfg) });
+        if (!(l = await this._write(a, o, e))) return;
+        const p = l.get(t.url);
+        p && !p.merged && (this._host = { ...t, full: p.cfg, base: JSON.stringify(p.cfg) });
       }
-      const d = [...l.values()].some((m) => m.merged);
+      const d = [...l.values()].some((p) => p.merged);
       (d || this._config === s) && (this._past = [], this._future = []), this._notice = { kind: "ok", text: c(d ? "Saved – together with what was changed elsewhere meanwhile" : "Saved") };
-    } catch (i) {
-      this._notice = { kind: "error", text: `${c("Saving failed:")} ${i?.message ?? i}` };
+    } catch (a) {
+      this._notice = { kind: "error", text: `${c("Saving failed:")} ${a?.message ?? a}` };
     } finally {
       this._busy = !1;
     }
@@ -14982,9 +15026,9 @@ const vo = class vo extends Dt {
       return;
     }
     try {
-      const o = await Pe(this.hass, e.url), i = Pc(t, o), s = i === !1 ? ` ${c("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
+      const o = await Pe(this.hass, e.url), a = Pc(t, o), s = a === !1 ? ` ${c("The dashboard was changed again after that save – those changes go too. The version in place now is kept, Undo the last save brings it back.")}` : "";
       if (!confirm(`${c("Put back the version saved over at")} ${new Date(t.time).toLocaleString()}?${s} ${c("Changes not saved here are lost.")}`)) return;
-      i || await Xt(e.url, o, t.config), await Ke(this.hass, e.url, t.config), await zc(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
+      a || await Xt(e.url, o, t.config), await Ke(this.hass, e.url, t.config), await zc(t.id), this._past = [], await this.openDashboard(e.url, e.which), this._notice = { kind: "ok", text: c("The earlier version is back") };
     } catch (o) {
       this._notice = { kind: "error", text: `${c("Saving failed:")} ${o?.message ?? o}` };
     }
@@ -14998,8 +15042,8 @@ const vo = class vo extends Dt {
     this._busy = !0;
     try {
       this._dashList ??= await re(this.hass);
-      const o = this._dashList.find((l) => l.url === e) ?? { url: e, title: e ?? "Overview", mode: "storage" }, i = await Pe(this.hass, e), s = qt(i), n = s[t] ?? s[0], r = n ? O(i, n.path) : { type: "custom:glass-dashboard", ...structuredClone(Wa), time_tint: !1 };
-      this._host = { url: e, mode: o.mode, full: i, base: JSON.stringify(i), path: n?.path ?? [], card: n ? JSON.stringify(r) : "", newView: !n, hits: s, which: n ? s.indexOf(n) : 0 }, this.lovelace = { config: i, urlPath: e, mode: o.mode, editMode: !0, locale: this.hass?.locale }, this._closePopup(), this._conflict = void 0, this._srcKey = void 0, this._srcBase = {}, this._srcPops = [], this._config = structuredClone(r), this._past = [], this._future = [], this._sel = [], this._notice = o.mode === "yaml" ? { kind: "warn", text: c("This dashboard is kept in YAML files – the editor shows it but cannot save it.") } : n ? void 0 : { kind: "warn", text: c("This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.") };
+      const o = this._dashList.find((l) => l.url === e) ?? { url: e, title: e ?? "Overview", mode: "storage" }, a = await Pe(this.hass, e), s = qt(a), n = s[t] ?? s[0], r = n ? O(a, n.path) : { type: "custom:glass-dashboard", ...structuredClone(Wa), time_tint: !1 };
+      this._host = { url: e, mode: o.mode, full: a, base: JSON.stringify(a), path: n?.path ?? [], card: n ? JSON.stringify(r) : "", newView: !n, hits: s, which: n ? s.indexOf(n) : 0 }, this.lovelace = { config: a, urlPath: e, mode: o.mode, editMode: !0, locale: this.hass?.locale }, this._closePopup(), this._conflict = void 0, this._srcKey = void 0, this._srcBase = {}, this._srcPops = [], this._config = structuredClone(r), this._past = [], this._future = [], this._sel = [], this._notice = o.mode === "yaml" ? { kind: "warn", text: c("This dashboard is kept in YAML files – the editor shows it but cannot save it.") } : n ? void 0 : { kind: "warn", text: c("This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.") };
       try {
         localStorage.setItem(Rs, JSON.stringify(e));
       } catch {
@@ -15019,14 +15063,14 @@ const vo = class vo extends Dt {
         title=${c("Dashboard to edit")}
         ?disabled=${this._busy}
         @change=${(o) => {
-      const i = o.target.value;
-      this.openDashboard(i === "" ? null : i);
+      const a = o.target.value;
+      this.openDashboard(a === "" ? null : a);
     }}
       >
         ${t.map((o) => u`<option value=${o.url ?? ""} ?selected=${e?.url === o.url}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
       </select>
       ${e && e.hits.length > 1 ? u`<select title=${c("Glass dashboard in it")} @change=${(o) => void this.openDashboard(e.url, Number(o.target.value))}>
-            ${e.hits.map((o, i) => u`<option value=${i} ?selected=${i === e.which}>${o.label}</option>`)}
+            ${e.hits.map((o, a) => u`<option value=${a} ?selected=${a === e.which}>${o.label}</option>`)}
           </select>` : S}
       ${this._galleryButton()}
     </span>`;
@@ -15040,8 +15084,8 @@ const vo = class vo extends Dt {
             title=${c("Dashboard to edit")}
             ?disabled=${this._busy}
             @change=${(o) => {
-      const i = o.target;
-      this._mayLeave() ? this._goTo(i.value) : i.value = e ?? "";
+      const a = o.target;
+      this._mayLeave() ? this._goTo(a.value) : a.value = e ?? "";
     }}
           >
             ${t.map((o) => u`<option value=${o.url ?? ""} ?selected=${o.url === e}>${o.url === null ? c("Overview") : o.title}${o.mode === "yaml" ? " (YAML)" : ""}</option>`)}
@@ -15061,7 +15105,7 @@ const vo = class vo extends Dt {
   }
   /** The dashboards to add, by their pictures: the demos, and one built from the user's own rooms. */
   _galleryView() {
-    const e = !!this._galleryNight, t = (i) => this._dashList?.find((s) => s.url === i), o = (i, s, n) => u`<button class=${e === i ? "on" : ""} aria-pressed=${e === i} @click=${() => this._galleryNight = i}>
+    const e = !!this._galleryNight, t = (a) => this._dashList?.find((s) => s.url === a), o = (a, s, n) => u`<button class=${e === a ? "on" : ""} aria-pressed=${e === a} @click=${() => this._galleryNight = a}>
       <ha-icon .icon=${s}></ha-icon><span>${c(n)}</span>
     </button>`;
     return u`<div class="gallery" role="dialog" aria-modal="true" aria-label=${c("New dashboard")}>
@@ -15075,15 +15119,15 @@ const vo = class vo extends Dt {
           <button class="icon" title=${c("Close")} @click=${() => this._gallery = !1}><ha-icon .icon=${"mdi:close"}></ha-icon></button>
         </header>
         <div class="gallery-grid">
-          ${Object.values(J).map((i) => {
-      const s = t(i.url), n = (r) => u`<img class=${r === e ? "on" : ""} src=${Yn(`glass:demo/preview-${i.kind}${r ? "-night" : ""}.webp`)} alt="" draggable="false" />`;
+          ${Object.values(J).map((a) => {
+      const s = t(a.url), n = (r) => u`<img class=${r === e ? "on" : ""} src=${Yn(`glass:demo/preview-${a.kind}${r ? "-night" : ""}.webp`)} alt="" draggable="false" />`;
       return u`<article>
-              <button class="shot" aria-label=${`${c(s ? "Open it" : "Add")}: ${c(i.name)}`} ?disabled=${this._busy} @click=${() => void this._addDemo(i.kind)}>${n(!1)}${n(!0)}</button>
+              <button class="shot" aria-label=${`${c(s ? "Open it" : "Add")}: ${c(a.name)}`} ?disabled=${this._busy} @click=${() => void this._addDemo(a.kind)}>${n(!1)}${n(!0)}</button>
               <div class="about">
-                <div><h3>${c(i.name)}</h3><p>${c(i.text)}</p></div>
-                <button class="done" ?disabled=${this._busy} @click=${() => void this._addDemo(i.kind)}>${c(s ? "Open it" : "Add")}</button>
+                <div><h3>${c(a.name)}</h3><p>${c(a.text)}</p></div>
+                <button class="done" ?disabled=${this._busy} @click=${() => void this._addDemo(a.kind)}>${c(s ? "Open it" : "Add")}</button>
               </div>
-              ${s?.hidden ? u`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(i.url)}>${c("Show in the sidebar")}</button>` : S}
+              ${s?.hidden ? u`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(a.url)}>${c("Show in the sidebar")}</button>` : S}
             </article>`;
     })}
         </div>
@@ -15126,21 +15170,21 @@ const vo = class vo extends Dt {
     const e = await $c(this.hass, this._editedUrl()).catch(() => {
     });
     if (!e) return;
-    this.hass?.callWS({ type: "frontend/get_user_data", key: Sa }).then((i) => this._welcome = !i?.value).catch(() => {
+    this.hass?.callWS({ type: "frontend/get_user_data", key: Sa }).then((a) => this._welcome = !a?.value).catch(() => {
     });
     const t = (() => {
       try {
-        const i = sessionStorage.getItem(Oo);
-        return sessionStorage.removeItem(Oo), i;
+        const a = sessionStorage.getItem(Oo);
+        return sessionStorage.removeItem(Oo), a;
       } catch {
         return null;
       }
     })();
     t && (this._hiddenDemo = { url: t, why: "also" });
     const o = this.hass;
-    await fc(o).catch(() => !1) ? (this._dashList = await re(o).catch(() => this._dashList), this._hiddenDemo = { url: J.rooms.url, why: "added" }) : this._roomsOffer = await wc(o).catch(() => !1), e.updated.length && (this._dashList = await re(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((i) => {
+    await fc(o).catch(() => !1) ? (this._dashList = await re(o).catch(() => this._dashList), this._hiddenDemo = { url: J.rooms.url, why: "added" }) : this._roomsOffer = await wc(o).catch(() => !1), e.updated.length && (this._dashList = await re(this.hass).catch(() => this._dashList), this.standalone && e.updated.includes(this._host?.url ?? "") && !this._dirty && await this.openDashboard(this._host.url), this._notice = { kind: "ok", text: c("The demo dashboard was brought up to the newest demo.") }), this._demoOffer = e.outdated.filter((a) => {
       try {
-        return localStorage.getItem(`glass-demo-skip:${i.url}`) !== Ae(i.url)?.version;
+        return localStorage.getItem(`glass-demo-skip:${a.url}`) !== Ae(a.url)?.version;
       } catch {
         return !0;
       }
@@ -15211,18 +15255,18 @@ const vo = class vo extends Dt {
   /** Under the bar: a newer demo for a changed one; on the newest demo, what it is. */
   _demoBars() {
     const e = (this._demoOffer ?? []).map((d) => {
-      const m = d.url === Ae(d.url)?.latest, p = d.news.map((h) => c(h)).join(" · ");
+      const p = d.url === Ae(d.url)?.latest, m = d.news.map((h) => c(h)).join(" · ");
       return u`<div class="notice demo">
         <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
         <span
-          >${m ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: He(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: He(d.url) })}${p ? u`<small>${c("New:")} ${p}</small>` : S}</span
+          >${p ? c("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: He(d.url) }) : c("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: He(d.url) })}${m ? u`<small>${c("New:")} ${m}</small>` : S}</span
         >
-        ${m ? u`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${c("Keep mine as my own")}</button>
+        ${p ? u`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${c("Keep mine as my own")}</button>
               <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace with the newest")}</button>` : u`<button class="done" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "newest")}>${c("Open the newest demo")}</button>
               <button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "replace")}>${c("Replace mine")}</button>`}
         <button class="quiet" @click=${() => void this._demoAct(d, "later")}>${c("Not now")}</button>
       </div>`;
-    }), t = this._editedUrl(), o = Ae(t)?.latest, i = o && t === o && !this._demoOffer?.some((d) => d.url === o) ? u`<div class="notice warn">
+    }), t = this._editedUrl(), o = Ae(t)?.latest, a = o && t === o && !this._demoOffer?.some((d) => d.url === o) ? u`<div class="notice warn">
             <ha-icon .icon=${"mdi:information-outline"}></ha-icon>
             <span>${c("The newest demo: the next version of the cards writes over it. Keep your changes with Keep as my own.")}</span>
             <button class="quiet" ?disabled=${this._busy || this._dirty} title=${this._dirty ? c("Save first") : ""} @click=${() => void this._demoAct({ url: o, outdated: !1, changed: !0, news: [] }, "keep")}>
@@ -15257,17 +15301,17 @@ const vo = class vo extends Dt {
           <a class="quiet" href=${Fc} target="_blank" rel="noopener" @click=${() => this._welcomeSeen()}>${c("Learn more")}</a>
           <button class="done" @click=${() => this._welcomeSeen()}>${c("OK")}</button>
         </div>` : S;
-    return u`${l}${e}${r}${s}${i}`;
+    return u`${l}${e}${r}${s}${a}`;
   }
   /** Adds the demo dashboard to HA (once) and opens it here. */
   async _addDemo(e) {
     if (this._mayLeave()) {
       this._gallery = !1, this._busy = !0;
       try {
-        const t = this._dashList ??= await re(this.hass), o = (e === "classic" || e === "rooms") && !t.some((n) => n.url === J.classic.url || n.url === J.rooms.url), { url: i, also: s } = o ? await yc(this.hass, e) : { url: await go(this.hass, e), also: void 0 };
+        const t = this._dashList ??= await re(this.hass), o = (e === "classic" || e === "rooms") && !t.some((n) => n.url === J.classic.url || n.url === J.rooms.url), { url: a, also: s } = o ? await yc(this.hass, e) : { url: await go(this.hass, e), also: void 0 };
         if (!this.standalone)
-          return s && sessionStorage.setItem(Oo, s.url), this._goTo(i);
-        this._dashList = await re(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(i), this._roomsOffer = !1, s && (this._hiddenDemo = { url: s.url, why: "also" }), this._notice = {
+          return s && sessionStorage.setItem(Oo, s.url), this._goTo(a);
+        this._dashList = await re(this.hass).catch(() => this._dashList), this._busy = !1, await this.openDashboard(a), this._roomsOffer = !1, s && (this._hiddenDemo = { url: s.url, why: "also" }), this._notice = {
           kind: "ok",
           text: c("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: J[e].title })
         };
@@ -15291,15 +15335,15 @@ const vo = class vo extends Dt {
     const t = this.haDialog;
     let o = !1;
     try {
-      this.flush(), await new Promise((m) => setTimeout(m, 50));
+      this.flush(), await new Promise((p) => setTimeout(p, 50));
       const s = () => void this._save(!0), n = this._sourceTargets(), r = t && this._panel()?.lovelace, l = r?.rawConfig;
       let d;
       if (r && l && r.mode === "storage" && !l.strategy) {
-        const m = r.urlPath ?? null, p = await Pe(this.hass, m), h = t._params?.cardConfig, _ = qt(l), y = _.filter((v) => ie(O(l, v.path), h)), g = (_.find((v) => O(l, v.path) === h) ?? (y.length === 1 ? y[0] : void 0))?.path, w = g && va(l, g, t._cardConfig ?? this._main());
-        if (ie(p, l)) d = { url: m, now: p, next: w };
+        const p = r.urlPath ?? null, m = await Pe(this.hass, p), h = t._params?.cardConfig, g = qt(l), y = g.filter((v) => ie(O(l, v.path), h)), b = (g.find((v) => O(l, v.path) === h) ?? (y.length === 1 ? y[0] : void 0))?.path, w = b && va(l, b, t._cardConfig ?? this._main());
+        if (ie(m, l)) d = { url: p, now: m, next: w };
         else if (w)
-          o = !0, n.set(m, { base: JSON.stringify(l), next: w, card: g, save: (v) => r.saveConfig(v) });
-        else if (e) d = { url: m, now: p };
+          o = !0, n.set(p, { base: JSON.stringify(l), next: w, card: b, save: (v) => r.saveConfig(v) });
+        else if (e) d = { url: p, now: m };
         else {
           this._askConflict(c("The dashboard was changed elsewhere meanwhile and the two versions can't be put together – nothing was saved yet."), s);
           return;
@@ -15317,10 +15361,10 @@ const vo = class vo extends Dt {
       this._cancel(!0);
       return;
     }
-    const i = t && (typeof t._save == "function" ? t._save : void 0);
-    if (this.onClose?.(), !!i)
+    const a = t && (typeof t._save == "function" ? t._save : void 0);
+    if (this.onClose?.(), !!a)
       try {
-        await i.call(t);
+        await a.call(t);
       } catch (s) {
         console.warn("glass-studio: save", s);
       }
@@ -15378,18 +15422,18 @@ const vo = class vo extends Dt {
   _fitAddPop() {
     const e = this.shadowRoot?.querySelector(".add-pop"), t = e?.offsetParent;
     if (!e || !t || !this._addAt) return;
-    const o = e.offsetWidth, i = e.offsetHeight, s = Math.min(Math.max(this._addAt.x, t.scrollLeft + o / 2 + 8), t.scrollLeft + t.clientWidth - o / 2 - 8), n = this._addAt.y + 22, r = t.scrollTop + t.clientHeight - 8, l = n + i <= r ? n : this._addAt.y - 22 - i >= t.scrollTop + 8 ? this._addAt.y - 22 - i : Math.max(t.scrollTop + 8, r - i);
+    const o = e.offsetWidth, a = e.offsetHeight, s = Math.min(Math.max(this._addAt.x, t.scrollLeft + o / 2 + 8), t.scrollLeft + t.clientWidth - o / 2 - 8), n = this._addAt.y + 22, r = t.scrollTop + t.clientHeight - 8, l = n + a <= r ? n : this._addAt.y - 22 - a >= t.scrollTop + 8 ? this._addAt.y - 22 - a : Math.max(t.scrollTop + 8, r - a);
     e.style.left = `${s}px`, e.style.top = `${l}px`;
   }
   _ownSidebarEditor(e) {
-    const t = O(this._config, e), o = String(t?.type ?? "").replace(/^custom:/, ""), i = customElements.get(o);
-    if (!t || !i?.getConfigElement) return S;
+    const t = O(this._config, e), o = String(t?.type ?? "").replace(/^custom:/, ""), a = customElements.get(o);
+    if (!t || !a?.getConfigElement) return S;
     if (this._ownSb?.type !== o) {
-      const l = i.getConfigElement();
+      const l = a.getConfigElement();
       l.addEventListener("config-changed", (d) => {
         d.stopPropagation();
-        const m = d.detail?.config, p = this._ownSb.owner, h = O(this._config, p);
-        m && h && JSON.stringify(m) !== JSON.stringify(h) && this._set(this._with(p, { type: h.type, ...m }));
+        const p = d.detail?.config, m = this._ownSb.owner, h = O(this._config, m);
+        p && h && JSON.stringify(p) !== JSON.stringify(h) && this._set(this._with(m, { type: h.type, ...p }));
       }), this._ownSb = { type: o, el: l, owner: e };
     }
     this._ownSb.owner = e;
@@ -15400,22 +15444,22 @@ const vo = class vo extends Dt {
   }
   /** Where a card sits for its editor: right on a sidebar's window, deeper in one, or not in one (undefined). */
   _placeOf(e) {
-    const t = e.length, o = e[t - 1] === "panel", i = typeof e[t - 1] == "number" && (e[t - 2] === "sidebar_cards" || e[t - 2] === "cards" && e[t - 3] === "sidebar");
-    if (o || i) {
+    const t = e.length, o = e[t - 1] === "panel", a = typeof e[t - 1] == "number" && (e[t - 2] === "sidebar_cards" || e[t - 2] === "cards" && e[t - 3] === "sidebar");
+    if (o || a) {
       const s = e.slice(0, o ? -1 : -2);
-      return (O(this._config, s) ?? {})[`${this._sbPre(s)}tile_glass`] || i && O(this._config, e)?.glass ? "inner" : "sidebar";
+      return (O(this._config, s) ?? {})[`${this._sbPre(s)}tile_glass`] || a && O(this._config, e)?.glass ? "inner" : "sidebar";
     }
     return e.includes("sidebar_cards") || e.some((s, n) => s === "sidebar" && e[n + 1] === "cards" || s === "panel" && n < t - 1) ? "inner" : void 0;
   }
   _ownEditor(e, t) {
-    const o = String(e.type ?? "").replace(/^custom:/, ""), i = customElements.get(o);
-    if (!i?.getConfigElement) return u`<div class="hint">${c("Open the editor from the dashboard card's settings to edit this card.")}</div>`;
+    const o = String(e.type ?? "").replace(/^custom:/, ""), a = customElements.get(o);
+    if (!a?.getConfigElement) return u`<div class="hint">${c("Open the editor from the dashboard card's settings to edit this card.")}</div>`;
     if (this._own?.type !== o) {
-      const l = i.getConfigElement();
+      const l = a.getConfigElement();
       l.addEventListener("config-changed", (d) => {
         d.stopPropagation();
-        const m = this._sel, p = d.detail?.config, h = O(this._config, m);
-        p && JSON.stringify(p) !== JSON.stringify(h && this._viewOf(m, h)) && this._writeCard(m, { type: h?.type ?? e.type, ...p });
+        const p = this._sel, m = d.detail?.config, h = O(this._config, p);
+        m && JSON.stringify(m) !== JSON.stringify(h && this._viewOf(p, h)) && this._writeCard(p, { type: h?.type ?? e.type, ...m });
       }), this._own = { type: o, el: l };
     }
     const s = this._own.el;
@@ -15622,8 +15666,8 @@ const vo = class vo extends Dt {
                 style="left:${this._toolsRight(this._hover, this._hoverPath) - 40}px;top:${this._toolsTop(this._hover)}px"
                 title=${c("Remove")}
                 @click=${() => {
-      const t = this._hoverPath, o = O(this._config, t), i = this._sbCardOf(t) ? this._sbLabel(t) : qe(o)[0];
-      this._del = { path: t, x: this._toolsRight(this._hover, t) - 20, y: this._toolsTop(this._hover) + 36, label: i };
+      const t = this._hoverPath, o = O(this._config, t), a = this._sbCardOf(t) ? this._sbLabel(t) : qe(o)[0];
+      this._del = { path: t, x: this._toolsRight(this._hover, t) - 20, y: this._toolsTop(this._hover) + 36, label: a };
     }}
               >
                 <ha-icon .icon=${"mdi:delete-outline"}></ha-icon>
@@ -17786,29 +17830,29 @@ vo.properties = {
 ];
 let _i = vo;
 customElements.get("glass-studio") || customElements.define("glass-studio", _i);
-function Bs(a) {
-  a.mode && (H.mode = a.mode), H.mode === "desktop" && (H.mode = "tablet");
+function Bs(i) {
+  i.mode && (H.mode = i.mode), H.mode === "desktop" && (H.mode = "tablet");
   const e = Qt()[H.mode];
   H.w = e?.w, H.h = e?.h;
   const t = document.createElement("dialog");
   t.className = "glass-studio-dialog", t.style.cssText = "position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:none;background:transparent;overflow:hidden";
   const o = document.createElement("glass-studio");
-  o.hass = a.hass, o.lovelace = a.lovelace, o.config = structuredClone(a.config), o.onChange = a.onChange;
-  const i = () => {
+  o.hass = i.hass, o.lovelace = i.lovelace, o.config = structuredClone(i.config), o.onChange = i.onChange;
+  const a = () => {
     o.flush(), t.close(), t.remove(), window.dispatchEvent(new CustomEvent("glass-preview-mode", { detail: H.mode }));
   };
-  return o.onClose = i, o.haDialog = a.dialog, o.standalone = !!a.standalone, o.footer = a.footer, t.addEventListener("cancel", (s) => {
-    s.preventDefault(), i();
+  return o.onClose = a, o.haDialog = i.dialog, o.standalone = !!i.standalone, o.footer = i.footer, t.addEventListener("cancel", (s) => {
+    s.preventDefault(), a();
   }), t.appendChild(o), (document.querySelector("home-assistant")?.shadowRoot ?? document.body).appendChild(t), t.showModal(), o;
 }
-window.addEventListener("glass-open-studio", (a) => {
-  const e = a.detail;
+window.addEventListener("glass-open-studio", (i) => {
+  const e = i.detail;
   e.studio = Bs(e);
 });
-function Pa(a) {
-  return a.some((e) => e instanceof Element && (e.getAttribute("role") === "tab" || e.hasAttribute("data-view-switch")));
+function Pa(i) {
+  return i.some((e) => e instanceof Element && (e.getAttribute("role") === "tab" || e.hasAttribute("data-view-switch")));
 }
-async function Yc(a) {
+async function Yc(i) {
   const e = document.querySelector("home-assistant");
   if (!e?.hass || document.querySelector("home-assistant")?.shadowRoot?.querySelector("dialog.glass-studio-dialog")) return;
   (async () => {
@@ -17824,14 +17868,14 @@ async function Yc(a) {
   } catch {
     t = void 0;
   }
-  const o = location.pathname.split("/")[1], i = a !== void 0 ? a : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = Bs({ config: {}, hass: e.hass, onChange: () => {
+  const o = location.pathname.split("/")[1], a = i !== void 0 ? i : o && o !== "lovelace" && !o.startsWith("config") ? o : t ?? null, s = Bs({ config: {}, hass: e.hass, onChange: () => {
   }, standalone: !0 });
   customElements.whenDefined("hui-card-element-editor").then(() => s.requestUpdate());
   const n = window.setInterval(() => {
     if (!s.isConnected) return window.clearInterval(n);
     e.hass && s.hass !== e.hass && (s.hass = e.hass);
   }, 1e3);
-  return await s.openDashboard(i), s;
+  return await s.openDashboard(a), s;
 }
 export {
   yc as addDemos,

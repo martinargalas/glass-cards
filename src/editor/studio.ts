@@ -3405,6 +3405,9 @@ export class GlassStudio extends LitElement {
       if (!inPanel && els[0]) els[0].style.marginBottom = "";
       sheet.style.setProperty("--glass-popup-header-gap", `${6 - gap}px`);
     }
+    // its header's height and its ×'s size, as the window has them (core/sheet)
+    for (const [name, v] of [["--glass-popup-header-h", p.header_height], ["--glass-popup-close", p.close_size]] as const)
+      if (glassPop && v) sheet.style.setProperty(name, px(v, ""));
     // whose drawing this is: its header takes the menu lent to it, as on a phone
     (sheet as HTMLElement & { glassPopup?: object }).glassPopup = this;
     const keep = new Set<Element>(els);
@@ -3414,7 +3417,7 @@ export class GlassStudio extends LitElement {
     if ((glassPop ? p.header !== false : p.show_header !== false) && !JSON.stringify(content).includes('"custom:glass-popup-header"')) {
       const head = document.createElement("div");
       head.className = "pop-head";
-      head.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600";
+      head.style.cssText = "display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;min-height:var(--glass-popup-header-h, 0px)";
       // built from elements, not markup: the name and icon come from the dashboard's config
       const icon = document.createElement("ha-icon") as HTMLElement & { icon?: string };
       icon.icon = info.icon ?? "mdi:window-maximize";
@@ -4441,13 +4444,17 @@ export class GlassStudio extends LitElement {
             "Window",
             "mdi:dock-window",
             [c[pre + "title"] ? String(c[pre + "title"]) : "", t(side === "left" ? "From the left" : "From the right")].filter(Boolean).join(" · "),
-            form(["title", "icon", "side", "header", "close_button", "header_sticky"], [
+            form(["title", "icon", "side", "header", "close_button", "header_sticky", "header_height", "close_size"], [
               { type: "grid", name: "", schema: [{ name: "title", label: "Title", helper: "Empty: the card's name", selector: { text: {} } }, { name: "icon", label: "Icon", selector: { icon: {} } }] },
               { name: "side", label: "Comes in from", selector: { select: { mode: "box", options: opt([["right", "The right edge"], ["left", "The left edge"]]) } } },
               { name: "header", label: "Title bar", helper: "Off: a header card of your own on top instead (its × or a button with “Then close the sidebar” closes it)", selector: { boolean: {} } },
               ...(c[pre + "header"] === false
                 ? []
                 : [{ type: "grid", name: "", schema: [{ name: "close_button", label: "Close button", selector: { boolean: {} } }, { name: "header_sticky", label: "Stays at the top", selector: { boolean: {} } }] }]),
+              { type: "grid", name: "", schema: [
+                { name: "header_height", label: "Header height", helper: "The title bar or the header card on top; empty: its usual one", selector: { number: { min: 24, max: 160, mode: "box", unit_of_measurement: "px" } } },
+                { name: "close_size", label: "Close button size", helper: "Empty: its usual one", selector: { number: { min: 24, max: 96, mode: "box", unit_of_measurement: "px" } } },
+              ] },
             ], { side: "right", header: true, close_button: true, header_sticky: true }),
           )}
           ${section(

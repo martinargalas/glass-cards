@@ -106,6 +106,30 @@ When the dashboard opens, its cards rise into place one after another – top to
 
 `animations: false` stops every motion on the dashboard: the entrance, each card's own animations (beams, glowing chips, counting numbers), the dock's highlight, sliding pop-ups and sidebars. For a weak tablet, or a calmer screen. A single card holds still with its own `animations: false`.
 
+### Full screen
+
+`fullscreen: true` hides Home Assistant's header and sidebar while the dashboard is shown, without a separate kiosk plugin. In Dashboard Studio: **Layout → Full screen**.
+
+```yaml
+type: custom:glass-dashboard
+fullscreen: true
+```
+
+The page's address has the last word on one device:
+
+| Address | On this device |
+| --- | --- |
+| `/my-dashboard/home` | as the dashboard is set |
+| `/my-dashboard/home?fullscreen=on` | full screen, also with the setting off – e.g. only the wall tablet |
+| `/my-dashboard/home?fullscreen=off` | the header and sidebar are back, also with the setting on |
+
+What the address says stays in it as you move between the dashboard's pages.
+
+- **Only on tablets or phones** – the setting can differ by screen: `responsive: { mobile: { fullscreen: false } }`.
+- **The way back** – `?fullscreen=off`. In edit mode the bars are always there.
+- **Home Assistant's version** – the sidebar is hidden by its own kiosk mode; a version without it hides only the header.
+- **The browser's own bars** stay: a kiosk app, or the page added to the home screen, hides those.
+
 ## Options
 
 <!-- options -->
@@ -146,6 +170,7 @@ When the dashboard opens, its cards rise into place one after another – top to
 | `demo` | boolean | Run every card on the made-up demo home instead of this Home Assistant's devices (src/demo). |
 | `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |
 | `animations` | boolean | false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. |
+| `fullscreen` | boolean | Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. |
 
 ## Look
 
