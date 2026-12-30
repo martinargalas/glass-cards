@@ -1,6 +1,7 @@
 import { checkDemosOnce } from "../demo/stamp";
 import { onPageScrim, scrimIn } from "../core/page-scrim";
-import { scheduleAll, setWallpaper, wallpaperUrl } from "../core/liquid-gl";
+import { HouseWeather, WEATHERS, gardenNow, houseOf, housePhoto, weatherNow, type HouseConfig } from "../core/house";
+import { scheduleAll, setWallpaper, swapWallpaper, wallpaperElement, wallpaperUrl } from "../core/liquid-gl";
 
 /** The wallpaper last shown: put back as soon as the page loads, before the dashboard
  *  knows day from night – so a reload at night doesn't flash the bright day picture.
@@ -121,6 +122,8 @@ interface DashboardConfig extends BaseCardConfig {
   appearance?: "auto" | "light" | "dark" | "sun";
   /** Wallpaper over the HA theme's; the night one in `dark: { wallpaper }`, switched with the appearance. */
   wallpaper?: string;
+  /** A house that follows the weather, in the wallpaper's place by day and at night: `scene`, `weather`, `garden`, `snow` – see docs/live-weather.md. A phone shows its photo, or its own wallpaper. */
+  house?: HouseConfig;
   /** Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). */
   liquid?: Record<string, number>;
   /** A faint warm tint of the glass at sunrise and sunset (on when not set; new dashboards have it off). */
@@ -288,6 +291,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   previewBackground = false;
   /** Editor preview: day (false) or night (true) instead of the appearance setting. */
   previewDark?: boolean;
+  /** Editor preview: the house in this weather instead of the entity's (core/house WEATHERS). */
+  previewWeather?: string;
   private _pvDarkShown?: boolean;
   private _zoom = 1;
   private _swallowVisibility = (e: Event) => e.stopPropagation();
@@ -810,6 +815,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   protected override updated(changed: Map<string, unknown>) {
     super.updated(changed);
+    this._applyHouse(this._night(this._hass));
     this._applyOverlayTheme();
     this._fitPopups();
     const fold = JSON.stringify(this.foldSetting());
@@ -1115,11 +1121,50 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   /** The wallpaper of the time of day on this device: a phone may have its own (`responsive: { mobile: { wallpaper } }`). */
   private _wallpaperNow(dark: boolean): string | undefined {
     const c = nightConfig<DashboardConfig>(this._rawConfig ?? ({} as DashboardConfig), dark);
+    const house = this._houseNow();
+    if (house) return housePhoto(house, dark, this._mode === "mobile");
     return (configForMode(c, this._mode) as DashboardConfig | null)?.wallpaper ?? c.wallpaper;
   }
   /** The phone's own wallpaper is the one shown: it keeps its top, whatever the screen's height. */
   private get _wallpaperTop(): boolean {
-    return this._mode === "mobile" && !!(this._rawConfig?.responsive as { mobile?: DashboardConfig } | undefined)?.mobile?.wallpaper;
+    return this._mode === "mobile" && (this._phoneWallpaper || !!this._houseNow()?.phoneDay);
+  }
+  private get _phoneWallpaper(): boolean {
+    return !!(this._rawConfig?.responsive as { mobile?: DashboardConfig } | undefined)?.mobile?.wallpaper;
+  }
+
+  /** The house in the wallpaper's place (`house:`); on a phone its own wallpaper comes first. */
+  private _houseNow() {
+    if (this._mode === "mobile" && this._phoneWallpaper) return undefined;
+    return houseOf(this._rawConfig?.house);
+  }
+  private _house?: HouseWeather;
+  private _houseWeather = "clear";
+  /** The weather over the house, on the page's background or in the editor's preview; a phone keeps the photo. */
+  private _applyHouse(dark: boolean) {
+    const cfg = this._rawConfig?.house;
+    const house = this.isConnected && this._mode !== "mobile" && !(this._preview && (!this.previewBackground || this._hiddenPreview())) ? this._houseNow() : undefined;
+    if (!house || !cfg) return this._house?.stop();
+    const host = this._preview ? this.renderRoot.querySelector(".pv-house") : wallpaperElement();
+    // the page's background only once the photo is on it (_applyWallpaper tries until then)
+    if (!host || (!this._preview && !this._wallpaper)) return;
+    // ?weather=snow&garden=autumn in the page's address: a look at them on one device
+    const q = this._preview ? undefined : new URLSearchParams(location.search);
+    const asked = this._preview ? this.previewWeather : q!.get("weather");
+    const w = asked && WEATHERS[asked] ? asked : weatherNow(cfg, this._hass);
+    if (w) this._houseWeather = w;
+    this._house ??= new HouseWeather(this._preview, (url, old, on) => {
+      if (this._preview) this.requestUpdate();
+      else if (url) swapWallpaper(on, url);
+      else if (this._wallpaper) swapWallpaper(on, wallpaperUrl(this._wallpaper)!, old);
+    });
+    this._house.set(host, {
+      house,
+      dark,
+      weather: this._houseWeather,
+      garden: gardenNow(house, { ...cfg, garden: q?.get("garden") ?? cfg.garden }, this._houseWeather, this._hass),
+      calm: this._rawConfig?.animations === false || matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
   }
 
   /** The configured day / night wallpaper on HA's view background (it may not exist yet on first render). */
@@ -1395,6 +1440,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       if (on !== this.hasAttribute("editing")) this.toggleAttribute("editing", on);
     };
     const tick = () => {
+      // the weather, the month, the preview shown again: the house looks for itself
+      if (this._rawConfig?.house) this._applyHouse(this._night(this._hass));
       if (!this._preview && this._config) syncFullscreen(this, (this._eff ?? this._config).fullscreen === true);
       measure();
       editing();
@@ -1407,6 +1454,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._house?.stop();
     leaveFullscreen(this);
     expectDocks(this, []);
     // another page of Home Assistant: its animations are its own again
@@ -1495,7 +1543,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // editor preview: the dashboard with its dock below, scaled to fit, on the wallpaper if asked
     let bg = "";
     if (this.previewBackground) {
-      const url = wallpaperUrl(this._wallpaperNow(this.hasAttribute("dark")));
+      const url = this._house?.still ?? wallpaperUrl(this._wallpaperNow(this.hasAttribute("dark")));
       bg = `background:${url ? `url('${url}') center ${this._wallpaperTop ? "top" : "center"} / cover no-repeat` : "var(--lovelace-background, var(--primary-background-color))"}`;
     }
     // the device's screen: a phone's content scrolls under the dock at the bottom edge; a tablet's
@@ -1508,7 +1556,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         class="pv-frame ${bg ? "bg" : ""} ${phone ? "phone" : ""}"
         style="zoom:${this._zoom};height:${pvH}px;${bg}"
       >
-        <div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}${phone ? html`<div class="pv-room"></div>` : nothing}</div>${phone
+        ${bg && this._houseNow() ? html`<div class="pv-house"></div>` : nothing}<div class="pv-scroll" @scroll=${this._onPvScroll}>${dash}${phone ? html`<div class="pv-room"></div>` : nothing}</div>${phone
           ? nothing
           : html`<div class="pv-screen" style="height:calc(100% - ${dockPx}px)"></div>`}${this._pvSide.length && !phone
           ? html`<div class="pv-side">${this._pvSide}</div>`
@@ -1741,6 +1789,12 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       .pv-frame.bg {
         border-radius: 18px;
         overflow: hidden;
+      }
+      .pv-house {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
       }
       /* Studio: a pop-up over the whole screen (fit: screen) – the docks under it */
       :host([pv-cover]) .pv-bar,

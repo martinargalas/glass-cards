@@ -17,6 +17,7 @@ scene, so HA can switch them with its dark mode.
 | Topo | `topo-day.jpg` | `topo-night.jpg` | soft colour fields with thin contour lines |
 | Paper | `paper-day.jpg` | `paper-night.jpg` | linen / paper texture |
 | House | `house-day.jpg`, `house-phone-day.jpg` | `house-night.jpg`, `house-phone-night.jpg` | the house demo's photo, generated with AI |
+| Classic house | `house-classic-day.jpg` | `house-classic-night.jpg` | generated with AI; with live weather its layers are in `houses/` |
 
 ## Use
 

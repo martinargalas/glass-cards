@@ -23,6 +23,9 @@ function viewsOf(hass: HomeAssistant, url: string) {
   }
   return p;
 }
+import { editHouse } from "./house-editor";
+import { GARDENS, HOUSES, houseOf, ownHouse, type House, type HouseConfig } from "../core/house";
+import { wallpaperUrl } from "../core/liquid-gl";
 import { lookOf, phoneScope, preview, resolveGlass, setPreviewMode, settings, THEME_COLORS, type Look } from "../core/settings";
 import { editorLang, editorLangPref, setEditorLang, t, tSchema } from "./i18n";
 import { LANGS, langReady, syncLang } from "../i18n";
@@ -2009,9 +2012,30 @@ export class GlassCardEditor extends LitElement {
     const current = custom ? "custom" : picked;
     // by night `c` is the night look (see _config); the look presets are the day's
     const night = this._open.night === 1;
-    if (part === "wallpaper")
-      return html`<div class="list-hint">${t("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
+    if (part === "wallpaper") {
+      const house = houseOf(c.house);
+      const phone = phoneScope();
+      if (house && night && !phone) return html`<div class="list-hint">${t("The house is picked by day – at night it shows its night by itself.")}</div>`;
+      // the kind is the dashboard's, by day; the phone and the night have only a picture of their own
+      const kinds =
+        night || phone
+          ? nothing
+          : html`<div class="look-row" role="radiogroup" aria-label=${t("Background")}>
+              <button role="radio" aria-checked=${house ? "false" : "true"} class="look ${house ? "" : "on"}" @click=${() => {
+                if (!house) return;
+                const next = { ...c };
+                this._lastHouse = next.house;
+                // the person's own house stays in the config, for the way back
+                if (next.house.own) next.house = { ...next.house, scene: "none" };
+                else delete next.house;
+                this._emit(next);
+              }}>${t("Picture")}</button>
+              <button role="radio" aria-checked=${house ? "true" : "false"} class="look ${house ? "on" : ""}" @click=${() => !house && this._emit({ ...c, house: this._lastHouse ?? { ...c.house, scene: c.house?.own ? "own" : HOUSES[0].id } })}>${t("House with weather")}</button>
+            </div>`;
+      if (house && !phone) return html`${kinds}${this._houseForm(house)}`;
+      return html`${kinds}${house ? html`<div class="list-hint">${t("A phone shows the house as a still photo, by day and at night. A picture of its own goes here.")}</div>` : nothing}<div class="list-hint">${t("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: c.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (v) => this._emit({ ...c, wallpaper: v.wallpaper || undefined }))}`;
+    }
     if (part === "foreign") {
       const n = dash ? foreignCards(c) : foreign;
       const where = dash ? "on this dashboard" : "in this panel";
@@ -2113,6 +2137,58 @@ export class GlassCardEditor extends LitElement {
       </ha-expansion-panel>`;
     })}
 `;
+  }
+
+  /** the house left for a picture: back as it was set */
+  private _lastHouse?: HouseConfig;
+
+  /** The person's own house: made or changed over the whole screen, then shown here. */
+  private _ownHouse() {
+    editHouse(this.hass, (own) => {
+      const c = this._config ?? {};
+      this._emit({ ...c, house: { ...c.house, scene: "own", own } });
+    });
+  }
+
+  /** Background: a house that follows the weather (core/house) – which one, by what, and its garden. */
+  private _houseForm(house: House) {
+    const c = this._config ?? {};
+    const cfg: HouseConfig = c.house ?? {};
+    const set = (patch: HouseConfig) => {
+      const next = Object.fromEntries(Object.entries({ ...cfg, ...patch }).filter(([, v]) => v !== undefined && v !== ""));
+      if (next.garden === "auto") delete next.garden;
+      this._emit({ ...c, house: next });
+    };
+    const seasons = house.gardens.length > 1;
+    const mine = ownHouse(cfg.own);
+    const auto = !cfg.garden || cfg.garden === "auto";
+    return html`<div class="list-hint">${t("A photo of a house with live clouds, rain, snow, fog and storms, by day and at night. On a phone it is a still photo.")}</div>
+      <div class="houses" role="radiogroup" aria-label=${t("House")}>
+        ${HOUSES.map(
+          (h) => html`<button role="radio" aria-checked=${h === house ? "true" : "false"} class="house ${h === house ? "on" : ""}" @click=${() => h !== house && set({ scene: h.id })}>
+            <img src=${wallpaperUrl(`glass:house/${h.id}-preview.webp`)!} alt="" loading="lazy" />
+            <span>${t(h.label)}</span>
+          </button>`,
+        )}
+        <button role="radio" aria-checked=${house.id === "own" ? "true" : "false"} class="house ${house.id === "own" ? "on" : ""}" @click=${() => (mine ? house !== mine && set({ scene: "own" }) : this._ownHouse())}>
+          ${mine ? html`<img src=${mine.day.replace(/\/original$/, "/512x512")} alt="" loading="lazy" />` : html`<span class="add-photo"><ha-icon .icon=${"mdi:image-plus-outline"}></ha-icon></span>`}
+          <span>${t(mine ? "Your house" : "Your own photo")}</span>
+        </button>
+      </div>
+      ${house.id === "own" ? html`<button class="add act" @click=${() => this._ownHouse()}><ha-icon .icon=${"mdi:image-edit-outline"}></ha-icon>${t("Edit your house")}</button>` : nothing}
+      ${this._form(
+        { weather: cfg.weather, garden: cfg.garden ?? "auto", snow: cfg.snow },
+        [
+          { name: "weather", label: "Weather by", helper: "Empty = the first weather in Home Assistant", selector: { entity: { domain: "weather" } } },
+          ...(seasons
+            ? [
+                { name: "garden", label: "Garden", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: "By the date and snow" }, ...GARDENS.filter(([g]) => house.gardens.includes(g)).map(([value, label]) => ({ value, label }))] } } },
+                ...(auto && house.gardens.includes("snow") ? [{ name: "snow", label: "Snow lying", helper: "A sensor that is on while snow lies. Empty = the garden is white only while it snows.", selector: { entity: { domain: ["binary_sensor", "input_boolean"] } } }] : []),
+              ]
+            : []),
+        ],
+        (v) => set({ weather: v.weather, ...(seasons ? { garden: v.garden } : {}), ...(seasons && auto && house.gardens.includes("snow") ? { snow: v.snow } : {}) }),
+      )}`;
   }
 
   /** A collapsible section of a tab (TabSpec.sections): its fields and blocks, what is set on its second line. */
@@ -3967,6 +4043,49 @@ export class GlassCardEditor extends LitElement {
       justify-content: center;
       gap: 6px;
       --mdc-icon-size: 18px;
+    }
+    .houses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .house {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--divider-color);
+      background: none;
+      color: var(--primary-text-color);
+      font: inherit;
+      cursor: pointer;
+    }
+    .house img {
+      width: 100%;
+      aspect-ratio: 480 / 334;
+      object-fit: cover;
+      display: block;
+    }
+    .house span {
+      padding: 8px 10px;
+    }
+    .house .add-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 480 / 334;
+      padding: 0;
+      color: var(--secondary-text-color);
+      background: var(--secondary-background-color);
+    }
+    .house.on {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 1px var(--primary-color);
+    }
+    .house:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
     }
     .look-row {
       display: flex;

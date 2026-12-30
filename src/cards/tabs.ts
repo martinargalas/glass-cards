@@ -44,8 +44,9 @@ import type { HeaderItem } from "../core/header-lend";
  */
 interface TabsConfig extends BaseCardConfig {
   group: string;
+  /** the tab picked until one is tapped (its id) */
   default?: string;
-  /** the tabs – left out: what the group's cards offer (the rooms of panels with a room_group) */
+  /** the tabs – left out: what the group's cards offer (the rooms or floors of panels with a room_group or a floor_group) */
   tabs?: { id: string; name?: string; short_name?: string; icon?: string }[];
   tabs_glass?: Material;
   tabs_color?: string;
@@ -62,7 +63,7 @@ interface TabsConfig extends BaseCardConfig {
   count_color?: string;
   /** what a tab shows: its icon and name, or its icon alone (none: its short word). Empty: names in a row, icons in a column */
   show?: "names" | "icons";
-  /** at the floating dock at that edge instead of in its place (core/dock-tabs) */
+  /** left, right, top or bottom: at the dashboard's dock on that edge, in a capsule of its own, instead of in its place */
   dock?: DockPlace;
   /** in a pop-up's header: fills the width left, shared with other tabs set so */
   stretch?: boolean;

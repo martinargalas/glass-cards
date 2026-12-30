@@ -1,4 +1,5 @@
 import type { HomeAssistant } from "../core/types";
+import { houseOf } from "../core/house";
 import { PALETTES } from "../core/settings";
 import { PRESETS, trackList } from "../core/layout";
 import { t } from "./i18n";
@@ -1382,7 +1383,7 @@ export const dashboardSpec: EditorSpec = {
             return t(c.accent || c.palette === "custom" ? "Custom" : (p ?? "None"));
           },
         },
-        { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
+        { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (houseOf(c.house) ? t(houseOf(c.house)!.label) : c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
         { key: "glass", title: "Glass", open: true, blocks: ["looks", "levels"], summary: (c) => t(LOOK_NAMES[c.look ?? "liquid"] ?? c.look) },
         {
           key: "buttons",

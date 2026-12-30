@@ -7,6 +7,7 @@ const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), 
 const ENTRY = "glass-cards.js";
 const CORE = "glass-core.js";
 const EDITOR = "glass-editor.js";
+const HOUSE = "glass-house.js";
 const sha = (...texts: (string | Buffer)[]) => {
   const h = createHash("sha256");
   texts.forEach((t) => h.update(t));
@@ -15,7 +16,7 @@ const sha = (...texts: (string | Buffer)[]) => {
 
 /** The pictures copied beside the bundle: they are asked for with the core's hash, so a changed one changes it too. */
 const pictures = () =>
-  ["demo-assets", "wallpapers", "calendar-photos"].flatMap((dir) => {
+  ["demo-assets", "wallpapers", "houses", "calendar-photos"].flatMap((dir) => {
     const at = new URL(`./${dir}/`, import.meta.url);
     return readdirSync(at, { withFileTypes: true })
       .filter((f) => f.isFile() && !f.name.startsWith("."))
@@ -27,7 +28,8 @@ const pictures = () =>
 /**
  * What is in dist/: glass-cards.js – the resource's address, only an import of glass-core.js; the
  * cards in glass-core.js; glass-editor.js – the editors, Dashboard Studio and the demo dashboards,
- * downloaded when someone edits; lang-<code>.js – a language each.
+ * downloaded when someone edits; glass-house.js – the drawing of the house's live weather, only for a
+ * dashboard with one; glass-house-work.js – the worker measuring one's own photo of a house; lang-<code>.js – a language each.
  *
  * The files keep their names, so an update replaces them; each is asked for with a hash, or a browser
  * would go on using the old one from its cache. The core has the same address everywhere (one hash
@@ -59,11 +61,11 @@ const fileHashes = (): Plugin => ({
     if (strays.length) this.error(`${CORE} has the editor's modules in it: ${strays}`);
     for (const f of Object.values(bundle)) {
       if (f === entry || f === core || f === editor) continue;
-      if (f.type !== "chunk" || !/^lang-\w+\.js$/.test(f.fileName)) this.error(`unexpected file ${f.fileName}: only the editor and the language packs are split off`);
+      if (f.type !== "chunk" || !/^(lang-\w+|glass-house)\.js$/.test(f.fileName)) this.error(`unexpected file ${f.fileName}: only the editor, the house and the language packs are split off`);
       else if (f.imports.length) this.error(`${f.fileName} imports ${f.imports}: a pack may import only types`);
       else point(core, f.fileName, sha(f.code));
     }
-    const both = sha(core.code, editor.code, ...pictures());
+    const both = sha(core.code, editor.code, readFileSync(new URL("./dist/glass-house-work.js", import.meta.url)), ...pictures());
     point(entry, CORE, both);
     point(core, EDITOR, both);
     point(editor, CORE, both);
@@ -86,7 +88,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: { core: ["src/index.ts"] },
-        chunkFileNames: (c) => (c.name === "core" ? CORE : c.facadeModuleId?.endsWith("/src/editor/index.ts") ? EDITOR : "lang-[name].js"),
+        chunkFileNames: (c) => (c.name === "core" ? CORE : c.facadeModuleId?.endsWith("/src/editor/index.ts") ? EDITOR : c.facadeModuleId?.endsWith("/src/core/house-scene.ts") ? HOUSE : "lang-[name].js"),
       },
     },
   },

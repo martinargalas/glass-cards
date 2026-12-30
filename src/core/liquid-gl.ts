@@ -496,6 +496,12 @@ export function setWallpaper(url: string | undefined, top = false) {
   return true;
 }
 
+/** Another picture on the wallpaper's element, laid the same (a still of the house's weather); `instead`: only of that one – another dashboard may have put its own there. */
+export function swapWallpaper(el: HTMLElement, url: string, instead?: string) {
+  if (instead && !el.style.backgroundImage.includes(instead)) return;
+  el.style.setProperty("background-image", `url("${url}")`, "important");
+}
+
 /** HA's wallpaper element – as `under` for glass that sits on the wallpaper but is nested (a compact room strip). */
 export const wallpaperElement = () => deepFind(document, "hui-view-background");
 
@@ -630,6 +636,12 @@ function loadImage(url: string) {
     images.set(url, entry);
   }
   return entry;
+}
+
+/** Lets a picture go that will not be shown again (a still of the house's weather). */
+export function forgetPicture(url: string) {
+  images.delete(url);
+  for (const k of thumbs.keys()) if (k.startsWith(`${url}|`)) thumbs.delete(k);
 }
 
 /** The wallpaper's colour behind an element, on average; undefined while it loads or without a wallpaper. */

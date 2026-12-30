@@ -5,6 +5,7 @@ import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
+import { WEATHERS, houseOf, type HouseConfig } from "../core/house";
 import { language, phoneScope, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
 import { phoneView, withPhone } from "../core/phone";
 import { phoneRow, phoneRowStyles, phoneSame } from "./phone-row";
@@ -209,6 +210,7 @@ export class GlassStudio extends LitElement {
     _pvZoom: { state: true },
     _pvBg: { state: true },
     _pvDark: { state: true },
+    _pvWeather: { state: true },
     _tdrag: { state: true },
     _plus: { state: true },
     _yaml: { state: true },
@@ -280,6 +282,8 @@ export class GlassStudio extends LitElement {
   declare _pvBg: boolean;
   /** Preview by day / by night; undefined = as the appearance setting says. */
   declare _pvDark?: boolean;
+  /** the house's weather in the preview (core/house WEATHERS); undefined = as the entity says */
+  declare _pvWeather?: string;
   declare _hideTree: boolean;
   /** Tree branches rolled up (areas, panels, overlay groups), remembered per browser. */
   declare _collapsed: Set<string>;
@@ -1223,6 +1227,7 @@ export class GlassStudio extends LitElement {
     const typing = (e.composedPath()[0] as HTMLElement)?.matches?.("input, textarea, select, [contenteditable], ha-code-editor, .cm-content");
     if (typing || !this.isConnected) return;
     const st = this.renderRoot.querySelector<HTMLElement>("main.stage");
+    if (document.querySelector("glass-house-editor")) return;
     if (e.type === "keydown") {
       if (!this._overStage && !this._space) return;
       // not a click on a focused button, not the page scrolling
@@ -1998,6 +2003,8 @@ export class GlassStudio extends LitElement {
         this._hover = undefined;
       });
       window.addEventListener("keydown", (e) => {
+        // the editor of one's own house lies over the studio: its keys are its own
+        if (document.querySelector("glass-house-editor")) return;
         const typing = (e.composedPath()[0] as HTMLElement)?.matches?.("input, textarea, [contenteditable]");
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z" && !typing && this.isConnected) {
           e.preventDefault();
@@ -2060,7 +2067,8 @@ export class GlassStudio extends LitElement {
       }, { capture: true });
     }
     const d = this._dash as any;
-    if (d.previewBackground !== this._pvBg || d.previewDark !== this._pvDark) {
+    if (d.previewBackground !== this._pvBg || d.previewDark !== this._pvDark || d.previewWeather !== this._pvWeather) {
+      d.previewWeather = this._pvWeather;
       d.previewBackground = this._pvBg;
       d.previewDark = this._pvDark;
       d.requestUpdate();
@@ -7171,6 +7179,17 @@ export class GlassStudio extends LitElement {
             >
               <ha-icon .icon=${this._pvDark === undefined ? "mdi:theme-light-dark" : this._pvDark ? "mdi:weather-night" : "mdi:weather-sunny"}></ha-icon>
             </button>
+            ${this._pvBg && preview.mode !== "mobile" && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)
+              ? html`<select
+                  class="weather"
+                  aria-label=${t("Weather in the preview")}
+                  title=${t("Try the house in any weather – only here, in the preview")}
+                  @change=${(e: Event) => (this._pvWeather = (e.target as HTMLSelectElement).value || undefined)}
+                >
+                  <option value="" ?selected=${!this._pvWeather}>${t("Weather as now")}</option>
+                  ${Object.entries(WEATHERS).map(([k, w]) => html`<option value=${k} ?selected=${this._pvWeather === k}>${t(w.label)}</option>`)}
+                </select>`
+              : nothing}
           </div>`}
           <div class="stage-inner"></div>
           ${this._wire ? this._wireView() : nothing}
@@ -7901,6 +7920,14 @@ export class GlassStudio extends LitElement {
     }
     .stage-bar .fast {
       margin: 0 2px;
+    }
+    .stage-bar .weather {
+      padding: 8px 10px;
+      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
+      border-radius: 8px;
+      background: var(--card-background-color, #fff);
+      color: inherit;
+      font: inherit;
     }
     .stage-inner {
       max-width: 100%;
