@@ -4174,6 +4174,8 @@ const e = {
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Couleurs du thème – la démo par pièces prend ses couleurs dans un thème : choisissez-en un autre sous Apparence → Couleurs du thème et les appareils changent aussi",
   "Hide Home Assistant's header and sidebar": "Masquer l'en-tête et la barre latérale de Home Assistant",
   "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Sur tous les appareils. Pour revenir sur l'un d'eux : ?fullscreen=off dans l'adresse de la page ; ?fullscreen=on les masque sur un seul appareil",
+  "Fit the cards to Home Assistant's header": "Adapter les cartes à l'en-tête de Home Assistant",
+  "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.": "Quand l'en-tête est visible, les cartes perdent sa hauteur pour rester sur une seule page. Désactivé : elles gardent leur hauteur et ce qui ne tient pas passe à la page suivante. Pour les panneaux avec « Pages » et « Remplir l'écran » activés.",
   "Header height": "Hauteur de l'en-tête",
   "The title bar or the header card on top; empty: its usual one": "La barre de titre ou la carte d'en-tête en haut ; vide : la hauteur habituelle",
   "Close button size": "Taille du bouton de fermeture",

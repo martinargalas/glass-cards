@@ -1229,6 +1229,7 @@ export const dashboardSpec: EditorSpec = {
     gap: 22,
     appearance: "auto",
     motion: true,
+    fit_header: true,
     animations: true,
     // shown on the sliders; keys mirror GLASS_DEFAULTS in core/liquid-gl.ts
     liquid: {
@@ -1291,6 +1292,12 @@ export const dashboardSpec: EditorSpec = {
               name: "fullscreen",
               label: "Hide Home Assistant's header and sidebar",
               helper: "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only",
+              selector: { boolean: {} },
+            },
+            {
+              name: "fit_header",
+              label: "Fit the cards to Home Assistant's header",
+              helper: "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.",
               selector: { boolean: {} },
             },
           ],

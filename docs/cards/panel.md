@@ -187,7 +187,7 @@ The visibility conditions go on panels inside a panel: a pop-up's own cards alwa
 | `pages` | boolean | Pages: only as many rows of cards as fit the screen (under the header, down to the dashboard's bottom), the rest on the next pages – turned from a menu (a tap on the picked room again, its dots), by a swipe up / down or the wheel. A page breaks only between rows no card spans. |
 | `page_dots` | boolean \| "true" \| "false" | pages: the panel's own dots at its right edge – default: only while no menu shows the pages |
 | `pages_avoid_dock` | boolean | pages: the dock at the screen's bottom keeps its room – no card under it |
-| `pages_fill` | boolean | pages, grid: all on one page – its rows (the px ones row_heights sets) grow alike down to the screen's bottom; empty rows (another room's) left out |
+| `pages_fill` | boolean | pages, grid: all on one page – its rows (the px ones row_heights sets) grow alike down to the screen's bottom; empty rows (another room's) left out. Rows that fit only without Home Assistant's header get lower by it, so all stays on one page with the header too (the dashboard's `fit_header: false` turns this off) |
 | `pages_off` | string[] | pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling |
 | `room_group` | string | only the cards of the room picked in this select group (a card's `room`, else its entity's area; `all`: every one) – the panel hidden while none is left; the rooms of its cards are offered to the group's pickers (glass-tabs, the dock) |
 | `scrim` | "none" \| "frosted" | a page of the dashboard (shown for a dock's button): frosted – the wallpaper behind it turns to milky glass while it is shown, as behind a pop-up |

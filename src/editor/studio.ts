@@ -36,6 +36,7 @@ import { lendDock, pickNext, returnDock, type DockLoan } from "../core/dock-lend
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
 import { getOptions, onAnyOptions, onOptions, onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
+import { onDockTabs } from "../core/dock-tabs";
 
 /**
  * Dashboard Studio: the dashboard editor on the whole screen, laid out like Home
@@ -104,7 +105,7 @@ const sbGroupLists = (list: string, c: Cfg) => (SB_GROUP[list] ?? [list]).filter
 const KIND_NAMES: Record<string, string> = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
 
 /** A dock in the preview; `_loan`: lent to the open pop-up, its buttons are not its own then. */
-type DockEl = HTMLElement & { _loan?: unknown };
+type DockEl = HTMLElement & { _loan?: unknown; _hash?: string; requestUpdate?: () => void };
 
 /** The page of a glass pop-up with pages shown in the preview (its dock, lent, switches it). */
 let popPage = 0;
@@ -1057,6 +1058,19 @@ export class GlassStudio extends LitElement {
     return out;
   }
 
+  /** Tabs shown at a dock, under the pointer: their capsule there stands for their own card, which draws nothing in its place. */
+  private _dockTabsAt(e: Event): { el: Element; path: Path } | undefined {
+    const el = e.composedPath().find((n) => n instanceof Element && n.matches("nav.dock.tabs")) as (Element & { lentBy?: Element }) | undefined;
+    const card = el?.lentBy;
+    const path = card && cardSource.has(card) ? this._find(cardSource.get(card) as Cfg, card) : undefined;
+    return el && path ? { el, path } : undefined;
+  }
+
+  /** What a click picks: the innermost card under the pointer. */
+  private _hit(e: Event) {
+    return this._dockTabsAt(e) ?? this._cards(e)[0];
+  }
+
   /** The dashboard area under the pointer (its `section.area`), if any. */
   private _areaAt(e: Event): { el: Element; path: Path } | undefined {
     for (const n of e.composedPath()) {
@@ -1071,10 +1085,29 @@ export class GlassStudio extends LitElement {
   }
 
   private _rect(el: Element) {
+    if (el.matches("nav.dock")) return el.getBoundingClientRect();
+    // tabs shown at a dock: their capsule there; the dock itself: its own capsules, without them
+    if (el.localName === "glass-tabs" && el.hasAttribute("docked")) {
+      const nav = this._docks().flatMap((d) => [...d.shadowRoot!.querySelectorAll<HTMLElement & { lentBy?: Element }>("nav.dock.tabs")]).find((n) => n.lentBy === el);
+      if (nav) return nav.getBoundingClientRect();
+    }
+    if (el.localName === "glass-dock" && el.shadowRoot?.querySelector("nav.dock.tabs")) {
+      const own = this._ownCaps(el);
+      if (own) return own;
+    }
     // third-party cards sit in a display:contents holder
     const own = (el as HTMLElement).dataset?.row !== undefined || (el as HTMLElement).dataset?.group !== undefined || el.classList.contains("sheet");
     const box = !own && el.firstElementChild && !(el as HTMLElement).shadowRoot ? el.firstElementChild : el;
     return box.getBoundingClientRect();
+  }
+
+  /** The box around a dock's own capsules (one more after each break), without the tabs shown at it. */
+  private _ownCaps(dock: Element): DOMRect | undefined {
+    const caps = [...(dock.shadowRoot?.querySelectorAll("nav.dock:not(.tabs)") ?? [])].map((n) => n.getBoundingClientRect()).filter((x) => x.width && x.height);
+    if (!caps.length) return undefined;
+    const x = Math.min(...caps.map((r) => r.left));
+    const y = Math.min(...caps.map((r) => r.top));
+    return new DOMRect(x, y, Math.max(...caps.map((r) => r.right)) - x, Math.max(...caps.map((r) => r.bottom)) - y);
   }
 
   /** A viewport rect in the stage's (scrolling) coordinates. */
@@ -1292,9 +1325,12 @@ export class GlassStudio extends LitElement {
     // unlocked: every control of the cards works, the card still picked
     const passes = !this._lock || viewSwitch(e.composedPath());
     if (passes) {
+      if (e.type === "pointerdown") this._dragged = false;
       if (e.type === "click" && !this._dragged) {
-        const hit = this._cards(e)[0];
+        const hit = this._hit(e);
         if (hit) this._sel = hit.path;
+        // (one button opens into all the tabs, a tab picked folds them again)
+        if (this._dockTabsAt(e)) this._settleBox();
       }
       return;
     }
@@ -1319,6 +1355,12 @@ export class GlassStudio extends LitElement {
       if (button) {
         const b = button.el.getBoundingClientRect();
         this._press = { path: button.path, x: pe.clientX, y: pe.clientY, w: b.width, h: b.height, dx: pe.clientX - b.left, dy: pe.clientY - b.top, button: { i: button.i } };
+        this._dragged = false;
+        return;
+      }
+      // tabs shown at a dock: picked there, not dragged (their card's place is in the page)
+      if (this._dockTabsAt(e)) {
+        this._press = undefined;
         this._dragged = false;
         return;
       }
@@ -1373,7 +1415,7 @@ export class GlassStudio extends LitElement {
         return;
       }
     }
-    const hit = this._cards(e)[0];
+    const hit = this._hit(e);
     const me = e as MouseEvent;
     if (hit && (this._marking || me.metaKey || me.ctrlKey || me.shiftKey) && isCard(hit.path) && !this._sbCardOf(hit.path)) {
       if (me.shiftKey) this._markTo(hit.path);
@@ -1504,6 +1546,7 @@ export class GlassStudio extends LitElement {
 
   /** Where a "+" goes for the pointer in the free space of a container (panel or area). */
   private _gapAt(e: PointerEvent): typeof this._plus {
+    if (this._dockTabsAt(e)) return undefined;
     const cards = this._cards(e);
     let list: Path | undefined;
     let root: Element | ShadowRoot | undefined;
@@ -1550,18 +1593,11 @@ export class GlassStudio extends LitElement {
     const el = top.el as HTMLElement & { _loan?: unknown };
     const c = get(this._config, top.path) as Cfg;
     if (el._loan || c.side === "inline") return undefined;
-    // its capsules (one more after each break), not the dock's whole strip
-    const caps = [...(el.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock") ?? [])].map((n) => this._rect(n)).filter((x) => x.width && x.height);
-    const r = caps.length
-      ? new DOMRect(
-          Math.min(...caps.map((x) => x.left)),
-          Math.min(...caps.map((x) => x.top)),
-          Math.max(...caps.map((x) => x.right)) - Math.min(...caps.map((x) => x.left)),
-          Math.max(...caps.map((x) => x.bottom)) - Math.min(...caps.map((x) => x.top)),
-        )
-      : this._rect(el);
+    // its capsules, not the dock's whole strip; before the tabs shown at it: in the gap to them
+    const r = this._ownCaps(el) ?? this._rect(el);
+    const off = el.shadowRoot?.querySelector("nav.dock.tabs") ? 6 : 14;
     const side = c.side === "left" || c.side === "right";
-    const b = this._box(new DOMRect(side ? r.left + r.width / 2 : r.right + 14, side ? r.bottom + 14 : r.top + r.height / 2, 0, 0))!;
+    const b = this._box(new DOMRect(side ? r.left + r.width / 2 : r.right + off, side ? r.bottom + off : r.top + r.height / 2, 0, 0))!;
     const items = ((c.items ?? []) as Cfg[]).length;
     return { list: [...top.path, "items"], i: items, x: b.x, y: b.y, dock: top.path };
   }
@@ -1593,6 +1629,10 @@ export class GlassStudio extends LitElement {
 
   /** The docks shown in the preview, wherever they stand. */
   private _docks(): DockEl[] {
+    return this._allDocks().filter((d) => !d._loan && cardSource.has(d));
+  }
+  /** …the ones lent to a pop-up too. */
+  private _allDocks(): DockEl[] {
     const out: DockEl[] = [];
     const walk = (root: ShadowRoot | Element) => {
       for (const n of root.querySelectorAll("*")) {
@@ -1601,7 +1641,7 @@ export class GlassStudio extends LitElement {
       }
     };
     if (this._dash?.shadowRoot) walk(this._dash.shadowRoot);
-    return out.filter((d) => !d._loan && cardSource.has(d));
+    return out;
   }
 
   /** Where a dragged button would go: between the buttons of the dock at the pointer. */
@@ -1874,7 +1914,14 @@ export class GlassStudio extends LitElement {
       const at = this._box(new DOMRect(e.clientX, e.clientY, 0, 0))!;
       if (at.x >= Math.min(hv.x, hv.x + hv.w - 80) && at.x <= hv.x + hv.w + 4 && at.y >= this._toolsTop(hv) - 4 && at.y <= hv.y + 2) return;
     }
-    const hit = this._cards(e)[0];
+    // …and on the way to those beside a dock's column
+    if (hv && this._toolsBeside(hv, this._hoverPath)) {
+      const at = this._box(new DOMRect(e.clientX, e.clientY, 0, 0))!;
+      const right = this._toolsRight(hv, this._hoverPath)!;
+      const top = this._toolsTop(hv);
+      if (at.x >= Math.min(right - 80, hv.x + hv.w) && at.x <= Math.max(right, hv.x) && at.y >= top - 4 && at.y <= top + 36) return;
+    }
+    const hit = this._hit(e);
     this._hover = hit ? this._box(this._rect(hit.el)) : undefined;
     this._hoverPath = hit?.path;
     // the "+": at most once a frame (it measures the cards around the pointer)
@@ -2015,8 +2062,7 @@ export class GlassStudio extends LitElement {
     this._shown = this._config;
     this._shownKey = key;
     // the cards take a few frames to settle in their new places: the outlines follow them there
-    this._settle.forEach(clearTimeout);
-    this._settle = [150, 450, 900].map((ms) => window.setTimeout(() => this.isConnected && this._placeSelBox(), ms));
+    this._settleBox();
     this._dash!.hass = this.hass;
     try {
       // fast: no blur anywhere in the preview – it is what makes big dashboards slow to redraw.
@@ -2534,6 +2580,11 @@ export class GlassStudio extends LitElement {
   }
 
   private _settle: number[] = [];
+  private _settleBox = () => {
+    this._settle.forEach(clearTimeout);
+    // (tabs flow out of their dock and may fold into one button: the longest way)
+    this._settle = [150, 450, 900, 1600, 2600].map((ms) => window.setTimeout(() => this.isConnected && this._placeSelBox(), ms));
+  };
   private _placeSelBox() {
     const el = this._wire ? undefined : this._selEl();
     const b = el ? this._box(this._rect(el)) : undefined;
@@ -3624,6 +3675,13 @@ export class GlassStudio extends LitElement {
 
   private _closePopup() {
     returnDock(this);
+    // the dock's button that opened it: no longer lit, the page's tabs at the dock back
+    if (this._popOpen)
+      for (const d of this._allDocks())
+        if (d._hash === this._popOpen) {
+          d._hash = "";
+          d.requestUpdate?.();
+        }
     this._popOpen = undefined;
     this._popAt = undefined;
     this._popEls = [];
@@ -4027,8 +4085,20 @@ export class GlassStudio extends LitElement {
     return b.h < 56 ? b.y - 34 : b.y + 8;
   }
 
+  /** A dock's narrow column (its buttons, or the tabs shown at it): the "⋮" and trash stand beside it, not over its buttons. */
+  private _toolsBeside(b: { w: number; h: number }, path: Path | undefined): boolean {
+    if (b.w >= 80 || b.h < 56 || !path) return false;
+    const c = get(this._config, path) as Cfg | undefined;
+    return c?.type === "custom:glass-dock" || (c?.type === "custom:glass-tabs" && !!c.dock);
+  }
+
   /** The right edge of a dashboard card's "⋮" and trash: left of the open sidebar when it covers them (none: no room left). */
   private _toolsRight(b: { x: number; y: number; w: number; h: number }, path: Path | undefined): number | undefined {
+    if (this._toolsBeside(b, path)) {
+      const stage = this.renderRoot.querySelector<HTMLElement>(".stage");
+      const room = stage ? stage.scrollLeft + stage.clientWidth : Infinity;
+      return b.x + b.w + 84 <= room ? b.x + b.w + 80 : b.x + 4;
+    }
     const right = b.x + b.w;
     if (!this._coverHides(right - 40, this._toolsTop(b) + 16, path ?? []) && !this._coverHides(right - 76, this._toolsTop(b) + 16, path ?? [])) return right;
     const left = this._cover!.x - 4;
@@ -6664,11 +6734,13 @@ export class GlassStudio extends LitElement {
     this._unRooms = onAnySelected(again);
     // a tabs card's floors or rooms, known once the preview has drawn its panels
     this._unOffers = onAnyOptions(again);
+    this._unDockTabs = onDockTabs(this._settleBox);
     this._unPages = onPages(again);
     this._syncDemo();
   }
   private _unRooms?: () => void;
   private _unOffers?: () => void;
+  private _unDockTabs?: () => void;
   private _unPages?: () => void;
 
   /** Shift + the wheel: the stage scrolls sideways (a preview wider than the stage), whatever is under the pointer. */
@@ -6719,6 +6791,7 @@ export class GlassStudio extends LitElement {
     window.removeEventListener("blur", this._onBlur);
     window.removeEventListener("glass-preview-dark", this._onPreviewDark);
     this._unOffers?.();
+    this._unDockTabs?.();
     this._unRooms?.();
     this._unPages?.();
     this._autoScroll(undefined);

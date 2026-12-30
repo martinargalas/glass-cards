@@ -856,6 +856,7 @@ class GlassDock extends GlassElement<DockConfig> {
         aria-pressed=${one ? nothing : on ? "true" : "false"}
         aria-expanded=${one ? "false" : nothing}
         ?data-on=${on}
+        data-view-switch
         @click=${() => {
           this._arm();
           if (one) return void (this._tabsOpen = true);
@@ -868,7 +869,7 @@ class GlassDock extends GlassElement<DockConfig> {
         ${i.count ? html`<span class="badge count" style=${t.count_color ? `background:${cssColor(t.count_color)};color:#fff` : ""}>${i.count}</span>` : nothing}
       </button>`;
     };
-    return html`<nav class="dock tabs ${one ? "one" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style="--dock-gaps:0"><div class="strip">
+    return html`<nav class="dock tabs ${one ? "one" : ""} ${c.bare ? "bare" : ""} ${side ? "col" : ""}" style="--dock-gaps:0" .lentBy=${t.owner}><div class="strip">
         <div class="goo"><i class="pill">${this._pillMat()}</i><i class="drop">${this._pillMat()}</i></div>
         ${(one ? [cur] : t.items).map(btn)}
       </div></nav>`;

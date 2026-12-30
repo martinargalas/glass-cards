@@ -162,6 +162,8 @@ interface DashboardConfig extends BaseCardConfig {
   animations?: boolean;
   /** Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. */
   fullscreen?: boolean;
+  /** With Home Assistant's header shown, a panel's pages (`pages_fill`) get lower by it, so all stays on one page (default on). */
+  fit_header?: boolean;
 }
 
 /**
@@ -554,6 +556,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
   }
 
+  /** Its panels' rows make room for Home Assistant's header (fit_header). */
+  fitsHeader(): boolean {
+    return (this._eff ?? this._config)?.fit_header !== false;
+  }
+
   /** No dock will float at the bottom here: its own docks stand elsewhere (undefined: not known until its overlay loads). */
   noBottomDock(): boolean | undefined {
     const c = this._config;
@@ -895,6 +902,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (t !== this._viewT) {
       this._viewT = t;
       this.style.setProperty("--glass-view-t", `${t}px`);
+      window.dispatchEvent(new Event("glass-view-top"));
     }
     if (l === this._view.l && r === this._view.r) return;
     this._view = { l, r };

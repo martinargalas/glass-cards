@@ -306,6 +306,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
     const tabs = this._tabs();
     giveTabs(this, {
       place: c.dock!,
+      owner: this,
       current: this._cur ?? c.default ?? tabs[0]?.id,
       drop: c.style === "dropdown",
       ...(has(c.count_color) ? { count_color: c.count_color } : {}),

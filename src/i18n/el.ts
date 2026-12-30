@@ -4178,6 +4178,8 @@ export const el: Dict = {
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Χρώματα θέματος – το demo με τα δωμάτια παίρνει τα χρώματά του από ένα θέμα: διαλέξτε άλλο στο Εμφάνιση → Χρώματα θέματος και αλλάζουν και οι συσκευές",
   "Hide Home Assistant's header and sidebar": "Απόκρυψη της κεφαλίδας και της πλαϊνής μπάρας του Home Assistant",
   "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Σε κάθε συσκευή. Επαναφορά σε μία: ?fullscreen=off στη διεύθυνση της σελίδας· το ?fullscreen=on τις κρύβει μόνο σε μία συσκευή",
+  "Fit the cards to Home Assistant's header": "Προσαρμογή των καρτών στην κεφαλίδα του Home Assistant",
+  "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.": "Όταν φαίνεται η κεφαλίδα, οι κάρτες χαμηλώνουν κατά το ύψος της, ώστε να μένουν σε μία σελίδα. Ανενεργό: κρατούν το ύψος τους και ό,τι δεν χωράει πάει στην επόμενη σελίδα. Για πάνελ με ενεργά τα «Σελίδες» και «Γέμισμα της οθόνης».",
   "Header height": "Ύψος κεφαλίδας",
   "The title bar or the header card on top; empty: its usual one": "Η γραμμή τίτλου ή η κάρτα κεφαλίδας πάνω· κενό: το συνηθισμένο",
   "Close button size": "Μέγεθος κουμπιού κλεισίματος",

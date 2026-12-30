@@ -4177,6 +4177,8 @@ export const es: Dict = {
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Colores del tema – la demo por habitaciones toma sus colores de un tema: elige otro en Apariencia → Colores del tema y también cambian los electrodomésticos",
   "Hide Home Assistant's header and sidebar": "Ocultar la cabecera y la barra lateral de Home Assistant",
   "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "En todos los dispositivos. Para volver en uno: ?fullscreen=off en la dirección de la página; ?fullscreen=on las oculta solo en un dispositivo",
+  "Fit the cards to Home Assistant's header": "Ajustar las tarjetas a la cabecera de Home Assistant",
+  "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.": "Con la cabecera visible, las tarjetas se reducen en su altura para seguir en una sola página. Desactivado: mantienen su altura y lo que no cabe pasa a la página siguiente. Para paneles con «Páginas» y «Llenar la pantalla» activados.",
   "Header height": "Altura de la cabecera",
   "The title bar or the header card on top; empty: its usual one": "La barra de título o la tarjeta de cabecera de arriba; vacío: la habitual",
   "Close button size": "Tamaño del botón de cerrar",

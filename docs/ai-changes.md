@@ -99,8 +99,8 @@ A room on a tablet, in one grid with `column_widths: 2.8 1 1 1 1` and `row_heigh
 - Every room uses the same grid: only its cards change. Asked for one room first? Give it a panel of its own with
   the new grid, the others follow when the user likes it.
 - Cards fill the grid in the order they are written.
-- `pages_fill: true` stretches the rows to the screen's bottom, it never shrinks them: what doesn't fit goes to a
-  second page. A room with more rows on purpose: put its id in `pages_off` and it scrolls.
+- `pages_fill: true` stretches the rows to the screen's bottom. It makes them lower only by Home Assistant's header:
+  rows that fit without it stay on one page with it (off: `fit_header: false` on the dashboard). Anything else that doesn't fit goes to a second page. A room with more rows on purpose: put its id in `pages_off` and it scrolls.
 - On the phone: `column_widths: 1 1`, `row_heights: ""`, and each wide card its own
   `responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }`.
 

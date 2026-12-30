@@ -226,12 +226,13 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
   }
   /** what the glass bends: the card's own background, painted – with none of its own the wallpaper */
   private _behind(_el: HTMLElement): Element | undefined {
-    return this._bgKind() === "none" ? (document.querySelector("home-assistant") && this._wall()) || this._under.canvas : this._under.canvas;
+    return (this._bgKind() === "none" && this._wall()) || this._under.canvas;
   }
   private _wall(): Element | undefined {
     for (let n: Node | null = this; n; n = n.parentNode ?? (n as ShadowRoot).host ?? null) {
       const bg = (n as Element).querySelector?.("hui-view-background");
-      if (bg) return bg;
+      // outside Home Assistant (the web demo) only one with a picture
+      if (bg) return document.querySelector("home-assistant") || getComputedStyle(bg).backgroundImage !== "none" ? bg : undefined;
     }
     return undefined;
   }

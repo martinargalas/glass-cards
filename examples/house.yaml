@@ -1,4 +1,4 @@
-# The demo home, house layout: a photo of the house, the time of day's greeting on it and the home's cards at the side (`demo: true`).
+# The demo home, house layout: a photo of the house, a big clock on it (a tablet) and the home's cards at the side (`demo: true`).
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
 # Its pop-ups are the rooms demo's (rooms-popups.yaml).
 title: Glass demo – house
@@ -59,7 +59,7 @@ views:
                     column_widths: null
                     gap: 14
                 cards:
-                  # on the photo: the greeting and how the home is
+                  # on the photo: the time and how the home is
                   - type: custom:glass-panel
                     layout: column
                     glass: none
@@ -71,23 +71,37 @@ views:
                         padding: 4px 4px 0
                         height: 38vh
                     cards:
-                      - type: custom:glass-date-header
-                        greeting: true
-                        align: start
-                        styles:
-                          date_size: 34px
-                          date_line_size: 15px
-                        responsive:
-                          mobile:
-                            styles:
-                              date_size: 28px
-                              date_line_size: 14px
+                      # a tablet on the wall: a big clock in round glass digits (a phone has its own)
+                      - type: custom:glass-screensaver
+                        layout: glass
+                        background: none
+                        fill_height: false
+                        height: 190
+                        position: top-left
+                        direction: row
+                        size: 80
+                        # dark glass on the bright sky, light glass at night
+                        number_color: "#34444f"
+                        number_tint: 82
+                        dark:
+                          number_color: "#ffffff"
+                        date: above
+                        date_align: left
+                        shift: false
+                        visible_on:
+                          - tablet
+                          - desktop
+                        # takes the photo's height: the chips stand by the player
+                        view_layout:
+                          grow: 1
                       - type: custom:glass-panel
                         layout: row
                         glass: none
                         justify: start
                         align: center
                         gap: 12
+                        view_layout:
+                          grow: 0
                         cards:
                           - type: custom:glass-status-bar
                             control_glass: liquid-gl
@@ -144,7 +158,7 @@ views:
                           - tablet
                           - desktop
                         view_layout:
-                          grow: 1
+                          grow: 0
                         cards:
                           - type: custom:glass-media
                             entity: media_player.living_room_speaker

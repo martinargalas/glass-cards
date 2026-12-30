@@ -136,6 +136,9 @@ const ALL_ROOMS = "all";
 /** states in which a card's device counts as off (the title's count) */
 const OFF_STATES = ["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "locked", "paused"];
 
+/** The most a header above the dashboard makes pages_fill's rows lower (px): HA's own is 56, a notch adds to it */
+const MAX_HEADER = 100;
+
 class GlassPanel extends GlassElement<PanelConfig> {
   static override popupCapable = false;
   static override parts = PANEL_PARTS;
@@ -524,7 +527,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   }
 
   /** The dashboard's screen around the panel (its `.dash`: under the header, above a bottom dock) – the box pages fit. */
-  private _screenBox(): { bottom: number; pad: number } | undefined {
+  private _screenBox(): { bottom: number; pad: number; header: number } | undefined {
     const body = this.shadowRoot?.querySelector<HTMLElement>(".body");
     if (!body) return undefined;
     let pad = 0;
@@ -547,12 +550,15 @@ class GlassPanel extends GlassElement<PanelConfig> {
         // screen ends where its frame does, the dock over the cards as on the screen
         const frame = el.classList.contains("grows") ? el.closest(".pv-frame")?.getBoundingClientRect() : undefined;
         const bottom = frame ? frame.bottom : inStudio(this) || el.classList.contains("fill") ? r.bottom : window.innerHeight;
-        return { bottom: bottom / k, pad };
+        // what Home Assistant's header takes of the screen (a preview has none)
+        const dashboard = (el.getRootNode() as ShadowRoot).host as (Element & { fitsHeader?: () => boolean }) | undefined;
+        const top = frame || inStudio(this) || dashboard?.fitsHeader?.() === false ? 0 : r.top + window.scrollY;
+        return { bottom: bottom / k, pad, header: Math.min(MAX_HEADER, Math.max(0, top)) / k };
       }
       if (el.localName === "glass-overlay-view" || el.localName === "bubble-card" || el.localName === "hui-view") break;
       n = el.parentNode;
     }
-    return { bottom: window.innerHeight, pad: 16 };
+    return { bottom: window.innerHeight, pad: 16, header: 0 };
   }
 
   /** The dashboard has no dock at the bottom to wait for. */
@@ -630,7 +636,9 @@ class GlassPanel extends GlassElement<PanelConfig> {
     // floor_group: the other floors' places count too – the rows and the page are as tall as with every floor
     const places = [...body.querySelectorAll<HTMLElement>(":scope > .place")].map((el) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, brk: false }));
     const all = [...boxes, ...places];
-    const fillRows = this._fillGrid(body, all, fillAvail, gap);
+    const fill = this._fillGrid(body, all, fillAvail, gap, avail, box.header);
+    const fillRows = fill?.rows;
+    if (fill) fillAvail = fill.height;
     if (this._config.pages_fill) this._fillSettle(`${Math.round(fillAvail)}|${Math.round(r.top)}|${fillRows ?? ""}`, this._config.pages_avoid_dock || this._dockTop() !== undefined);
     if (fillRows) {
       const grew = Math.abs(fillAvail - this._pageH) > 2;
@@ -741,9 +749,11 @@ class GlassPanel extends GlassElement<PanelConfig> {
   /**
    * pages_fill: the grid's track list with the rows its cards use grown to `avail` – each px row of
    * row_heights by the same factor, the others as laid out – when all of it fits on one page; else none.
+   * Rows that would fit the page (`most`) but for Home Assistant's header (`header`, its height) are made
+   * lower by it at most: they end where they do without it.
    * Rows below the last card (another room's, hidden now) keep their size: the body's height ends above them.
    */
-  private _fillGrid(body: HTMLElement, boxes: { bottom: number }[], avail: number, gap: number): string | undefined {
+  private _fillGrid(body: HTMLElement, boxes: { bottom: number }[], avail: number, gap: number, most: number, header: number): { rows: string; height: number } | undefined {
     const c = this._config;
     if (!c.pages_fill || (c.layout ?? "column") !== "grid" || !boxes.length) return undefined;
     const set = trackList(c.row_heights);
@@ -760,9 +770,13 @@ class GlassPanel extends GlassElement<PanelConfig> {
     let grow = 0;
     let fixed = (n - 1) * gap;
     for (let i = 0; i < n; i++) px[i] !== undefined ? (grow += px[i]!) : (fixed += now[i]);
-    if (!grow || grow + fixed > avail) return undefined;
-    const f = (avail - fixed) / grow;
-    return now.map((v, i) => (i < n && px[i] !== undefined ? `${(px[i]! * f).toFixed(2)}px` : i < set.length ? trackOne(set[i]) : `${v}px`)).join(" ");
+    const need = grow + fixed;
+    if (!grow || (need > avail && (!header || need > most + header))) return undefined;
+    const height = Math.max(avail, need - header);
+    if (height <= fixed) return undefined;
+    const f = (height - fixed) / grow;
+    const rows = now.map((v, i) => (i < n && px[i] !== undefined ? `${(px[i]! * f).toFixed(2)}px` : i < set.length ? trackOne(set[i]) : `${v}px`)).join(" ");
+    return { rows, height };
   }
 
   /** Which cards make the pages (by their place in the panel) and where they break: another room's differ. */
@@ -866,6 +880,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     this._undrag = this._dragEl = undefined;
     super.disconnectedCallback();
     this._pagesRo?.disconnect();
+    window.removeEventListener("glass-view-top", this._layPages);
     this._unpages?.();
     this._ungo?.();
     // gone from its dashboard: no pages left there (the scope found while it was in it)
@@ -887,6 +902,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
     super.connectedCallback();
     this._syncScrim();
     window.addEventListener("resize", this._onResize);
+    // HA's header shown or hidden: the room for the pages changes with no box resized
+    window.addEventListener("glass-view-top", this._layPages);
     this._unsel = onAnySelected(this._onSelect);
     this._unback = onPageBack(() => {
       if (this._shown && this._areaTop() && !inStudio(this)) enter(this.movers());

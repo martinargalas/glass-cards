@@ -127,6 +127,7 @@ What the address says stays in it as you move between the dashboard's pages.
 
 - **Only on tablets or phones** – the setting can differ by screen: `responsive: { mobile: { fullscreen: false } }`.
 - **The way back** – `?fullscreen=off`. In edit mode the bars are always there.
+- **With the header shown** – a [panel](panel.md)'s rows with `pages` and `pages_fill` get lower by its height, so the cards stay on one page as they do without it. `fit_header: false` keeps their height: what doesn't fit goes to the next page. In Dashboard Studio: **Layout → Full screen → Fit the cards to Home Assistant's header**.
 - **Home Assistant's version** – the sidebar is hidden by its own kiosk mode; a version without it hides only the header.
 - **The browser's own bars** stay: a kiosk app, or the page added to the home screen, hides those.
 
@@ -171,6 +172,7 @@ What the address says stays in it as you move between the dashboard's pages.
 | `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |
 | `animations` | boolean | false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. |
 | `fullscreen` | boolean | Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. |
+| `fit_header` | boolean | With Home Assistant's header shown, the rows of panels with `pages` and `pages_fill` get lower by it, so all stays on one page (default on) |
 
 ## Look
 

@@ -4178,6 +4178,8 @@ export const cs: Dict = {
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Barvy motivu – ukázka podle místností bere barvy z motivu: vyberte jiný v Vzhled → Barvy motivu a změní se i spotřebiče",
   "Hide Home Assistant's header and sidebar": "Skrýt hlavičku a postranní panel Home Assistantu",
   "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Na všech zařízeních. Zpět na jednom: ?fullscreen=off v adrese stránky; ?fullscreen=on je skryje jen na jednom zařízení",
+  "Fit the cards to Home Assistant's header": "Přizpůsobit karty hlavičce Home Assistantu",
+  "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.": "Když je hlavička vidět, karty se o její výšku sníží, aby zůstaly na jedné stránce. Vypnuto: výšku si nechají a co se nevejde, přejde na další stránku. Pro panely se zapnutým „Stránky“ a „Vyplnit obrazovku“.",
   "Header height": "Výška hlavičky",
   "The title bar or the header card on top; empty: its usual one": "Lišta s titulkem nebo karta hlavičky nahoře; prázdné: obvyklá",
   "Close button size": "Velikost zavíracího tlačítka",

@@ -4172,6 +4172,8 @@ const e = {
   "Theme colours – the rooms demo takes its colours from a theme: pick another under Appearance → Theme colours and the appliances change too": "Cores do tema – a demo por cômodos usa as cores de um tema: escolha outro em Aparência → Cores do tema e os eletrodomésticos também mudam",
   "Hide Home Assistant's header and sidebar": "Ocultar o cabeçalho e a barra lateral do Home Assistant",
   "On every device. Back on one: ?fullscreen=off in the page's address; ?fullscreen=on hides them on one device only": "Em todos os dispositivos. Para voltar em um deles: ?fullscreen=off no endereço da página; ?fullscreen=on oculta só em um dispositivo",
+  "Fit the cards to Home Assistant's header": "Ajustar os cartões ao cabeçalho do Home Assistant",
+  "With the header shown, the cards get lower by its height, so they stay on one page. Off: they keep their height and what doesn't fit goes to the next page. For panels with Pages and Fill the screen on.": "Com o cabeçalho visível, os cartões diminuem na altura dele para continuar em uma só página. Desativado: mantêm a altura e o que não couber vai para a próxima página. Para painéis com “Páginas” e “Preencher a tela” ativados.",
   "Header height": "Altura do cabeçalho",
   "The title bar or the header card on top; empty: its usual one": "A barra de título ou o cartão de cabeçalho no topo; vazio: a de costume",
   "Close button size": "Tamanho do botão de fechar",

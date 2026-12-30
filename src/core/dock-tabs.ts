@@ -25,6 +25,8 @@ export interface DockTabs {
   /** one button with the picked tab, the others after a tap (style: dropdown) */
   drop: boolean;
   count_color?: string;
+  /** the card they are of: Glass Studio picks it by its capsule at the dock */
+  owner?: Element;
   pick(id: string): void;
 }
 
@@ -99,7 +101,7 @@ export function giveTabs(card: Element, t: DockTabs | undefined) {
     }
     return;
   }
-  const { pick: _pick, ...said } = t;
+  const { pick: _pick, owner: _owner, ...said } = t;
   const key = JSON.stringify(said);
   const scope = pageScope(card);
   if (was?.key === key && was.scope === scope) return;
