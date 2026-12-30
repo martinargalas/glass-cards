@@ -7,6 +7,11 @@ cards inside are drawn flat, nothing animates off screen. On a weak tablet pick 
 look – it looks nearly frosted and costs almost nothing – or **Solid** for the oldest devices.
 See [Looks](appearance.md#looks).
 
+## The cards cover my wallpaper. Can I move them away?
+
+Yes. Turn on **Layout → Folding panels** in the dashboard's settings and drag a panel's edge over its cards; a round
+button brings them back. See [Folding panels](cards/dashboard.md#folding-panels).
+
 ## Do I need card_mod?
 
 No. Every colour, material, font and size is a setting of the card or the dashboard. Glass

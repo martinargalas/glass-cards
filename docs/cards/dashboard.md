@@ -133,6 +133,29 @@ What the address says stays in it as you move between the dashboard's pages.
 - **Home Assistant's version** – the sidebar is hidden by its own kiosk mode; a version without it hides only the header.
 - **The browser's own bars** stay: a kiosk app, or the page added to the home screen, hides those.
 
+### Folding panels
+
+See more of the picture behind the cards: drag a panel's left or right edge over them and it folds away, column by column. The edge catches at each column, like a magnet; past the last one the panel is gone. A round button brings it back.
+
+![A panel with one column folded away](../images/dashboard/fold-column.webp)
+
+![The panel folded away, the button that brings it back at the right](../images/dashboard/fold-away.webp)
+
+In Dashboard Studio: **Layout → Folding panels → Fold panels away by their edge**.
+
+```yaml
+type: custom:glass-dashboard
+fold_panels: true
+fold_glass: frosted   # the round button's material; left out: as the panel
+```
+
+- **A column** is as wide as its widest card. A card across the whole panel makes it one column: it folds away at once.
+- **The edge** has no handle to see: with a mouse the pointer changes over it, on a touch screen put a finger on the edge and drag. With a keyboard, Tab to the edge and use the arrow keys.
+- **The round button** is always at the panel's side nearer the screen's edge, whichever edge you dragged. Tap it, or drag it to open only some of the columns.
+- **Remembered on the device** – the panel stays folded after a reload, only on the tablet or computer where you folded it.
+- **Which panels** – those with a grid of cards. One stays put with its own `fold: false` (**Folds away by its edge** in the [panel](panel.md)'s settings). Panels in pop-ups don't fold.
+- **On a phone** nothing folds; in Dashboard Studio's preview the edges can't be dragged.
+
 ## Options
 
 <!-- options -->

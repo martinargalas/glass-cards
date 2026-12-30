@@ -90,7 +90,7 @@ their own: [Working with cards](studio-cards.md).
 
 Pick **Dashboard** at the top of the structure:
 
-- **Layout** – **Devices**: one layout for every screen, or automatic by width with the width under which the phone layout is used (700 px). **Screen layout**: which areas the screen has – the classic column on the left or right, a side column of full height, three columns, no side column, the main area only (as the rooms dashboard), or your own. **Sizes and spacing** – the columns' widths, the gaps, the margins.
+- **Layout** – **Devices**: one layout for every screen, or automatic by width with the width under which the phone layout is used (700 px). **Screen layout**: which areas the screen has – the classic column on the left or right, a side column of full height, three columns, no side column, the main area only (as the rooms dashboard), or your own. **Sizes and spacing** – the columns' widths, the gaps, the margins. **[Folding panels](cards/dashboard.md#folding-panels)** – panels that fold away by their edge.
 - **Appearance** – the look, the [theme colours](appearance.md#theme-colours), the wallpaper by day and at night, the materials of the whole dashboard.
 - **Credits** – what the dashboard uses that isn't Glass Cards' own.
 

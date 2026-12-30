@@ -46,6 +46,10 @@ cards:
   - type: custom:glass-alarms
 ```
 
+### Folding away by its edge
+
+On a dashboard with [folding panels](dashboard.md#folding-panels) on, a panel with a grid of cards folds away as you drag its left or right edge, column by column. `fold: false` keeps this one in place – in the editor **Folds away by its edge**.
+
 ### A strip you swipe
 
 A row can scroll sideways: the cards keep their width, the ones that don't fit wait past the edge and a swipe brings them in. Each stops in line with the panel's left side; with a mouse you drag the strip. It keeps a long list short on a phone – in the demo's **Devices** each category is one strip.

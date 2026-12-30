@@ -164,6 +164,27 @@ dark:
   image_color: never         # grey photos at night, even with a light on
 ```
 
+## See more of the picture
+
+A photo of the house is the wallpaper and the cards cover half of it. Let them fold away: drag the panel's edge, column by
+column, and a round button brings it back.
+
+![The panel folded away, the button that brings it back at the right](images/dashboard/fold-away.webp)
+
+1. Open the dashboard in [Dashboard Studio](studio.md) and pick **Dashboard** at the top of the structure.
+2. **Layout → Folding panels**: turn on **Fold panels away by their edge**.
+3. **Material of the button that brings it back** – leave it as the panel, or pick your own.
+4. A panel that should stay put: pick it and turn off **Folds away by its edge** in its **Layout**.
+5. Save. On the tablet, put a finger on the panel's left or right edge and drag it over the cards.
+
+```yaml
+type: custom:glass-dashboard
+wallpaper: /local/house.jpg
+fold_panels: true
+```
+
+How the columns are counted and what is remembered: [Folding panels](cards/dashboard.md#folding-panels).
+
 ## Blinds that follow the sun
 
 A whole page with the automation switch, the sun over the compass and the season's slat

@@ -47,6 +47,8 @@ view (type: panel)
 - `preset: sidebar` adds a full-height column, `left` – for weather and a calendar always in sight. Asked for
   one room at a time? `single`, on a wall tablet too.
 - Cards go in a `glass-panel`, not in Home Assistant's grid or stacks.
+- A photo as the wallpaper, and the user wants to see more of it: `fold_panels: true` on the dashboard lets them drag
+  a panel away by its edge (tablets and computers). Off unless they ask.
 - In a grid a card's size is `view_layout: { span: 2, row_span: 2 }`; the row's height is the panel's
   `row_height`, or `row_heights: 205px 205px 230px` for each row.
 
