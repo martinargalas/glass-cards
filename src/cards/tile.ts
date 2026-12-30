@@ -2901,9 +2901,20 @@ class GlassTile extends GlassElement<TileConfig> {
         padding: 14px;
         gap: 6px;
       }
+      /* no glass of its own in a panel: the panel's text colour (white on a light sheet could not be read) */
+      :host([nested][glass="none"]) .frame.small:not(.on) {
+        --g-text: var(--glass-room-fg, #fff);
+        --g-text-2: var(--glass-room-fg-2, rgba(255, 255, 255, 0.82));
+        color: var(--g-text);
+      }
       /* a tiny small tile: its switch stays, the state's word gives way; its readings smaller */
       :host([tiny]) .frame.small {
         padding: 10px;
+      }
+      /* …its name closer to the edges, so that a word like Natural stays whole with five tiles in a phone's row */
+      :host([tiny]) .frame.small .name {
+        max-width: calc(100% + 12px);
+        margin-inline: -6px;
       }
       :host([tiny]) .frame.small .head .state {
         display: none;

@@ -369,6 +369,11 @@ export const DAILY: Record<string, number> = {
 };
 
 export const WORLD: Record<string, DemoState> = { ...HOME, ...LIVE, ...ROOMS_ENERGY };
+// Relax was run last in these rooms: every lamp it lights is on (else its count would change with a tap on the same scene)
+for (const [id, brightness] of [["light.sofa_lamps", 90], ["light.kitchen", 110], ["light.hallway", 110]] as const) {
+  const st = WORLD[id];
+  if (Array.isArray(st)) WORLD[id] = ["on", { ...st[1], brightness }];
+}
 // the family calendar a local one (add, change, delete), utilities as Google's (add, delete)
 {
   const fam = WORLD["calendar.family"];

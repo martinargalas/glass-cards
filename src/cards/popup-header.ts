@@ -221,6 +221,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     forward(this._children, hass);
     if (this._dockEl) this._dockEl.hass = hass;
     if (this._lentEl) this._lentEl.hass = hass;
+    if (this._checkEl) this._checkEl.hass = hass;
   }
 
   /** As Bubble Card closes a pop-up: drop the #hash and tell the frontend the location changed. */
@@ -408,9 +409,12 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       </button>`;
     };
     const tabs = items.filter((i) => i.tab);
+    const checks = items.filter((i) => i.check);
+    const rest = items.filter((i) => !i.tab && !i.check);
+    const drop = checks.length ? this._checkDrop(checks) : nothing;
     // a phone: the choices (a schedule's rooms) one drop-down across what the buttons leave – never two lines, never cut
-    if (this._mode === "mobile" && tabs.length > 1) return html`${this._lentDrop(tabs)}${items.filter((i) => !i.tab).map(btn)}`;
-    return html`${tabs.map(btn)}${tabs.length ? html`<span class="spacer"></span>` : nothing}${items.filter((i) => !i.tab).map(btn)}`;
+    if (this._mode === "mobile" && tabs.length > 1) return html`${this._lentDrop(tabs)}${drop}${rest.map(btn)}`;
+    return html`${tabs.map(btn)}${tabs.length ? html`<span class="spacer"></span>` : nothing}${drop}${rest.map(btn)}`;
   }
 
   /** The pop-up's own menu (its pages) as the header's buttons, the open one in the accent (menu_glass / menu_color: its own look). */
@@ -425,6 +429,26 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
           <span>${it.name}</span>
         </button>`;
       })}<span class="spacer"></span>`;
+  }
+
+  /** What is shown or hidden, each on its own (a calendar's calendars), as one drop-down with checkboxes. */
+  private _checkEl?: HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant; checks?: HeaderItem[] };
+  private _checkWide?: boolean;
+  private _checkDrop(items: HeaderItem[]) {
+    const el: NonNullable<GlassPopupHeader["_checkEl"]> = this._checkEl ?? document.createElement("glass-tabs");
+    if (!this._checkEl) {
+      this._checkEl = el;
+      el.style.setProperty("--glass-tabs-drop-bg", ACCENT_BG);
+      this._checkWide = undefined;
+    }
+    const wide = this._mode === "mobile";
+    if (wide !== this._checkWide) {
+      this._checkWide = wide;
+      el.setConfig?.({ type: "custom:glass-tabs", group: `${this._lentGroup}-checks`, style: "dropdown", stretch: wide });
+    }
+    if (this._hass) el.hass = this._hass;
+    el.checks = items;
+    return el;
   }
 
   /** The lent choices as a Tabs drop-down: its own group, offered the choices; a pick runs the choice. */
@@ -909,12 +933,26 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         --glass-tabs-drop-width: 100%;
         --glass-tabs-drop-max: none;
       }
-      /* the alarm's modes, a drop-down too: as tall, as wide as its word – the camera's name gets the rest */
+      /* the alarm's modes, a drop-down too: as tall and as wide as the one beside it */
       :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > glass-security {
         --ctl: calc(var(--h) - 10px);
-        flex: 0 1 auto;
+        flex: 1 1 0;
         min-width: 0;
-        max-width: 60%;
+      }
+      /* one drop-down alone (an activity's groups): half the bar at the most, at its end – the pop-up's name beside it */
+      :host([phone]) .bar.tabs:has(> .title .name):has(> .mid > glass-tabs[look="dropdown"]:only-child) > .title {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      :host([phone]) .bar.tabs:has(> .title .name):has(> .mid > glass-tabs[look="dropdown"]:only-child) .name {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      :host([phone]) .bar.tabs:has(> .title .name):has(> .mid > glass-tabs[look="dropdown"]:only-child) > .mid {
+        flex: 0 0 50%;
       }
       /* …and the buttons beside a drop-down (a schedule's settings, +): as tall, the last one concentric with the bar's end */
       :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act {

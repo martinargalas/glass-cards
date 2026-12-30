@@ -1625,6 +1625,14 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         --g-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
       }
+      /* …and white text on a light photo a soft shade along its bottom edge */
+      :host([ink="l"]) .full:has(.strip.mat-none) > .pic::before {
+        content: "";
+        position: absolute;
+        inset: 45% 0 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+        pointer-events: none;
+      }
       /* bar_glass: solid – a smoky bar, nothing blurred behind it */
       .strip.mat-solid,
       .btns.mat-solid,

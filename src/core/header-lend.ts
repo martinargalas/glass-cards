@@ -16,6 +16,8 @@ export interface HeaderItem {
   /** shown or hidden, each on its own (a calendar) – with its colour as a dot */
   shown?: boolean;
   dot?: string;
+  /** …with others like it in a drop-down of checkboxes, named so (Calendars) – not a button of its own */
+  check?: string;
   /** the lending card's own material for it (its tabs_glass / tabs_color) – else the header's buttons' */
   glass?: string;
   color?: string;

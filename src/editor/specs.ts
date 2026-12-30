@@ -2208,7 +2208,18 @@ export const calendarViewSpec: EditorSpec = {
         { name: "agenda_days", label: "Agenda: days ahead", selector: { number: { min: 7, max: 120, mode: "box" } } },
         { name: "height", label: "Height on the dashboard", helper: "Default 640px", selector: { text: {} } },
         { name: "controls_in_header", label: "Views in the pop-up's header", helper: "In a pop-up with a glass header: Month, Week, Day and Agenda in the header instead of over the photo", selector: { boolean: {} } },
-        { name: "calendars_in_header", label: "Calendars in the pop-up's header", helper: "Show and hide the calendars from the header; on a phone they stay over the photo", selector: { boolean: {} } },
+        { name: "calendars_in_header", label: "Calendars in the pop-up's header", helper: "Show and hide the calendars from the header", selector: { boolean: {} } },
+        ...(c.calendars_in_header
+          ? [
+              {
+                ...select("calendars_style", [
+                  ["", "A button each – on a phone over the photo"],
+                  ["dropdown", "One drop-down with checkboxes, on a phone too"],
+                ]),
+                label: "Calendars in the header as",
+              },
+            ]
+          : []),
         { name: "close", label: "Close button in a pop-up", helper: "In a Bubble Card pop-up: ✕ closes the pop-up", selector: { boolean: {} } },
       ],
     },

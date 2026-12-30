@@ -44,7 +44,7 @@ The views, the calendars and ‹ Today › are segmented switches: one track of 
 
 ### In a pop-up's header
 
-In a pop-up with a [glass header](popup-header.md) the views can sit in the header (`controls_in_header: true`), and the calendars too (`calendars_in_header: true`): a tap hides one or shows it again, its dot a ring while hidden. The calendar gets the room they took over the photo. On a phone the calendars stay over the photo.
+In a pop-up with a [glass header](popup-header.md) the views can sit in the header (`controls_in_header: true`), and the calendars too (`calendars_in_header: true`): a tap hides one or shows it again, its dot a ring while hidden. The calendar gets the room they took over the photo. On a phone the calendars stay over the photo – or, with `calendars_style: dropdown`, they are one drop-down with a checkbox for each, on a phone too, beside the views.
 
 ```yaml
 type: custom:glass-calendar-view
@@ -145,6 +145,7 @@ As every card, the **Appearance** tab sets each part: the material and colour of
 | `close` | boolean | in a Bubble Card pop-up: a close button (✕) that closes the pop-up (default true) |
 | `controls_in_header` | boolean | in a pop-up with a glass header: month / week / day / agenda in the header instead of over the photo |
 | `calendars_in_header` | boolean | … and the calendars, each shown or hidden (on a phone they stay over the photo) |
+| `calendars_style` | string | the calendars in the header: a button each (default), or `dropdown` – one drop-down with checkboxes, on a phone too |
 
 ## Look
 

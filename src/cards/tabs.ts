@@ -13,6 +13,7 @@ import { iconShift, textShift } from "../core/optical-center";
 import { materials, matTint, type Material } from "../core/materials";
 import { chipRow, chipStyles, revealPicked } from "../core/chips";
 import { dropMenu } from "../core/drop-menu";
+import type { HeaderItem } from "../core/header-lend";
 
 /**
  * A segmented switch: picks one id in a group. Cards in a glass panel show for it with
@@ -78,7 +79,9 @@ class GlassTabs extends GlassElement<TabsConfig> {
   static override popupCapable = false;
   /** no tile of its own: with `glass` set, it gets one (liquid glass included) */
   static override wrapTile = true;
-  static override properties = { ...GlassElement.properties, _cur: { state: true }, _offered: { state: true }, _open: { state: true }, _docked: { state: true } };
+  static override properties = { ...GlassElement.properties, _cur: { state: true }, _offered: { state: true }, _open: { state: true }, _docked: { state: true }, checks: { attribute: false } };
+  /** set by a pop-up's header: a drop-down of checkboxes instead of tabs, each on or off by itself */
+  declare checks?: HeaderItem[];
   /** shown by the dock (`dock`), not here */
   declare _docked?: boolean;
   private _undock?: () => void;
@@ -177,8 +180,32 @@ class GlassTabs extends GlassElement<TabsConfig> {
   }
 
   private _outside = (e: Event) => {
-    if (!e.composedPath().includes(this)) this._toggle(false);
+    if (e.composedPath().includes(this)) return;
+    // checkboxes are closed by a press beside them: it does nothing else there (a new event in the calendar below)
+    if (this.checks) this._swallow(e);
+    this._toggle(false);
   };
+  /** this press and what comes of it (its release, its click) reach nothing */
+  private _swallow(down: Event) {
+    const types = ["pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click"];
+    const eat = (e: Event) => {
+      e.stopImmediatePropagation();
+      if (e.type === "click") done();
+    };
+    const done = () => {
+      clearTimeout(timer);
+      types.forEach((t) => window.removeEventListener(t, eat, true));
+      window.removeEventListener("pointerdown", done, true);
+    };
+    // (a drag has no click: until the next press, a second at most)
+    const timer = setTimeout(done, 1000);
+    down.stopImmediatePropagation();
+    types.forEach((t) => window.addEventListener(t, eat, true));
+    window.addEventListener("pointerdown", done, true);
+  }
+
+  /** the screen turned or resized: its button is elsewhere now */
+  private _resized = () => this._toggle(false);
 
   private _toggle(open: boolean) {
     const btn = this.renderRoot.querySelector<HTMLElement>(".drop-btn");
@@ -186,9 +213,11 @@ class GlassTabs extends GlassElement<TabsConfig> {
       const r = btn.getBoundingClientRect();
       this._open = { top: r.bottom + 8, right: window.innerWidth - r.right };
       document.addEventListener("pointerdown", this._outside, true);
+      window.addEventListener("resize", this._resized);
     } else {
       this._open = undefined;
       document.removeEventListener("pointerdown", this._outside, true);
+      window.removeEventListener("resize", this._resized);
     }
   }
 
@@ -291,6 +320,7 @@ class GlassTabs extends GlassElement<TabsConfig> {
     // a narrow drop-down's word for a choice (All devices: Devices)
     const short = (t?: { short_name?: string; short?: string }) => t?.short_name ?? t?.short;
     if (!c) return nothing;
+    if (this.checks) return this._checkList(this.checks);
     const tabs = this._tabs();
     const v = this._cur ?? c.default ?? tabs[0]?.id;
     if (c.style === "dropdown") {
@@ -353,6 +383,32 @@ class GlassTabs extends GlassElement<TabsConfig> {
     </div>`;
   }
 
+  /** The drop-down of checkboxes: it stays open while they are ticked. */
+  private _checkList(items: HeaderItem[]) {
+    const c = this._config!;
+    const own = part(c.tab_glass, c.tab_color, "dark");
+    const open = this._open;
+    const n = items.filter((i) => i.shown).length;
+    return html`<button
+        class="drop drop-btn ${own.cls} ${open ? "open" : ""}"
+        style=${own.style}
+        aria-haspopup="menu"
+        aria-expanded=${open ? "true" : "false"}
+        @click=${() => (haptic("selection"), this._toggle(!open))}
+      >
+        <span class="nm">${items[0]?.check ?? ""}</span>${n < items.length ? html`<span class="some">${n}/${items.length}</span>` : nothing}<ha-icon class="chev" icon="mdi:chevron-down"></ha-icon>
+      </button>
+      ${open
+        ? html`<div class="menu checks" role="menu" popover="manual" style="top:${open.top}px;right:${open.right}px">
+            ${items.map(
+              (i) => html`<button role="menuitemcheckbox" aria-checked=${i.shown ? "true" : "false"} style=${i.dot ? `--c:${i.dot}` : ""} @click=${() => i.act()}>
+                <i class="box ${i.shown ? "on" : ""}"><ha-icon icon="mdi:check-bold"></ha-icon></i><span>${i.name ?? i.title ?? i.id}</span>
+              </button>`,
+            )}
+          </div>`
+        : nothing}`;
+  }
+
   override getCardSize() {
     return 1;
   }
@@ -409,6 +465,10 @@ class GlassTabs extends GlassElement<TabsConfig> {
         :host([stretch]) .drop .chev {
           --mdc-icon-size: 18px;
         }
+        /* (the name whole rather than the count) */
+        :host([stretch]) .drop .some {
+          display: none;
+        }
         :host([stretch]) .drop:has(.short) .nm:not(.short) {
           display: none;
         }
@@ -455,6 +515,50 @@ class GlassTabs extends GlassElement<TabsConfig> {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      /* checkboxes: how many of them are on, once not all are */
+      .drop .some {
+        flex: none;
+        margin-left: auto;
+        font-size: 12px;
+        opacity: 0.8;
+        font-variant-numeric: tabular-nums;
+      }
+      .menu.checks button {
+        justify-content: flex-start;
+        min-height: 44px;
+      }
+      /* the box in the choice's own colour: filled with a tick, or its outline */
+      .box {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        box-sizing: border-box;
+        border-radius: 7px;
+        border: 2px solid var(--c, var(--glass-accent, #0a84ff));
+        color: #fff;
+        transition: background 0.18s ease;
+      }
+      .box.on {
+        background: var(--c, var(--glass-accent, #0a84ff));
+      }
+      .box ha-icon {
+        --mdc-icon-size: 14px;
+        display: flex;
+        opacity: 0;
+        transform: scale(0.5);
+        transition:
+          opacity 0.18s ease,
+          transform 0.22s cubic-bezier(0.34, 1.6, 0.64, 1);
+      }
+      .box.on ha-icon {
+        opacity: 1;
+        transform: none;
+      }
+      .menu.checks button:not([aria-checked="true"]) span {
+        opacity: 0.6;
       }
       .drop .chev {
         flex: none;

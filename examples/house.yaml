@@ -1428,6 +1428,10 @@ views:
                 view: week
                 controls_in_header: true
                 calendars_in_header: true
+                # a phone: one drop-down with a checkbox for each, beside the views
+                responsive:
+                  mobile:
+                    calendars_style: dropdown
                 days_off:
                   - calendar.holidays
                 calendars:
@@ -1565,6 +1569,7 @@ views:
                 icon: mdi:palette-outline
                 name: Scenes
               # a row for each room: its photo, in colour while its light is on, and its scenes
+              # (a phone: the name straight on the photo, the scenes without tiles – only the one that is on has its colour)
               - type: custom:glass-panel
                 glass: none
                 layout: grid
@@ -1575,7 +1580,8 @@ views:
                 padding: 0
                 responsive:
                   mobile:
-                    column_widths: 1 1 1
+                    column_widths: 1 1 1 1 1
+                    gap: 8
                     row_heights: ""
                     height: auto
                 cards:
@@ -1616,9 +1622,10 @@ views:
                                 entity_id: [light.floor_lamp, light.sofa_lamps]
                     responsive:
                       mobile:
+                        bar_glass: none
                         view_layout:
-                          span: 3
-                          height: 160px
+                          span: 5
+                          height: 132px
                   - type: custom:glass-tile
                     entity: scene.living_room_relax
                     # lit: the last scene run in the room, while a light there is on
@@ -1631,6 +1638,7 @@ views:
                     icon: mdi:weather-sunset
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1648,6 +1656,7 @@ views:
                     icon: mdi:target
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1665,6 +1674,7 @@ views:
                     icon: mdi:book-open-variant-outline
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1682,6 +1692,7 @@ views:
                     icon: mdi:weather-night
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1699,6 +1710,7 @@ views:
                     icon: mdi:white-balance-sunny
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1741,9 +1753,12 @@ views:
                                 entity_id: [light.dining, light.kitchen, light.kitchen_led]
                     responsive:
                       mobile:
+                        bar_glass: none
                         view_layout:
-                          span: 3
-                          height: 160px
+                          span: 5
+                          height: 132px
+                          # the rooms further apart than their own tiles
+                          margin: 22px 0 0
                   - type: custom:glass-tile
                     entity: scene.kitchen_relax
                     # lit: the last scene run in the room, while a light there is on
@@ -1757,6 +1772,7 @@ views:
                     icon: mdi:weather-sunset
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1775,6 +1791,7 @@ views:
                     icon: mdi:target
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1793,6 +1810,7 @@ views:
                     icon: mdi:book-open-variant-outline
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1811,6 +1829,7 @@ views:
                     icon: mdi:weather-night
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1829,6 +1848,7 @@ views:
                     icon: mdi:white-balance-sunny
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1871,9 +1891,12 @@ views:
                                 entity_id: [light.porch, light.hallway]
                     responsive:
                       mobile:
+                        bar_glass: none
                         view_layout:
-                          span: 3
-                          height: 160px
+                          span: 5
+                          height: 132px
+                          # the rooms further apart than their own tiles
+                          margin: 22px 0 0
                   - type: custom:glass-tile
                     entity: scene.hallway_relax
                     # lit: the last scene run in the room, while a light there is on
@@ -1886,6 +1909,7 @@ views:
                     icon: mdi:weather-sunset
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1903,6 +1927,7 @@ views:
                     icon: mdi:target
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1920,6 +1945,7 @@ views:
                     icon: mdi:book-open-variant-outline
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1937,6 +1963,7 @@ views:
                     icon: mdi:weather-night
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on
@@ -1954,6 +1981,7 @@ views:
                     icon: mdi:white-balance-sunny
                     size: small
                     show_toggle: false
+                    responsive: { mobile: { glass: none } }
                     tap_action:
                       action: perform-action
                       perform_action: scene.turn_on

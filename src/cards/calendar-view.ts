@@ -37,6 +37,7 @@ import "../core/time-picker";
  *   agenda_days: 30
  *   controls_in_header: true  # in a pop-up with a glass header: the views in the header …
  *   calendars_in_header: true # … and the calendars (not on a phone)
+ *   calendars_style: dropdown # … as one drop-down with checkboxes, on a phone too
  *   panel_glass: …            # the calendar's own glass (default frosted CSS glass; liquid-gl if you want it)
  *   controls_glass: liquid-gl # the buttons not picked (views, calendars, ‹ ›); the picked one is dark
  */
@@ -91,6 +92,9 @@ interface ViewConfig extends BaseCardConfig {
   controls_in_header?: boolean;
   /** … and the calendars, each shown or hidden (on a phone they stay over the photo) */
   calendars_in_header?: boolean;
+  /** the calendars in the header: a button each (default; a phone keeps them over the photo), or dropdown – one drop-down
+   *  with a checkbox for each, on a phone too */
+  calendars_style?: "buttons" | "dropdown" | "";
   /** internal: the copy over the page (opened from the Calendar card) */
   overlay?: boolean;
 }
@@ -860,7 +864,8 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   };
 
   private _calsUp() {
-    return !!this._config.calendars_in_header && this._w >= 720;
+    const c = this._config;
+    return !!c.calendars_in_header && (this._w >= 720 || c.calendars_style === "dropdown") && this._cals.length > 0;
   }
 
   private _controls(): HeaderItem[] {
@@ -869,7 +874,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     const views = c.controls_in_header ? this._views() : [];
     return [
       ...(views.length > 1 ? views.map((v) => ({ id: `calendar-${v}`, name: tr(VIEW_NAME[v]), tab: true, on: v === this._view, color: c.picked_color, act: () => this._pick(v) })) : []),
-      ...(this._calsUp() ? this._cals.map((s) => ({ id: s.entity, name: s.name, dot: s.color, shown: !this._hidden.has(s.entity), act: () => this._toggle(s.entity) })) : []),
+      ...(this._calsUp() ? this._cals.map((s) => ({ id: s.entity, name: s.name, dot: s.color, shown: !this._hidden.has(s.entity), check: c.calendars_style === "dropdown" ? tr("Calendars") : undefined, act: () => this._toggle(s.entity) })) : []),
     ];
   }
 

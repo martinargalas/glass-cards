@@ -1617,6 +1617,7 @@ views:
                       - type: custom:glass-tabs
                         group: alerts-filter
                         style: dropdown
+                    show_name: true
                     icon_place: inline
               - type: custom:glass-panel
                 padding: 0
