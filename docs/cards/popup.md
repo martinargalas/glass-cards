@@ -156,6 +156,7 @@ pop-up:
 | [The bottom menu](#the-bottom-menu) – its pages, Day · Week · Month · Year or other pop-ups in the dock | ✓ | – |
 | A card's controls in the header – e.g. the [schedule's](schedule.md) tabs, undo and settings (in Bubble Card's they stay on the card) | ✓ | – |
 | `fit: dashboard` – over the dashboard's own box, beside its docks | ✓ | – |
+| [`fit: page`](#a-page-of-the-dashboard) – a page of the dashboard instead of a window | ✓ | – |
 | Its window's glass, material and colour as the rest of Glass Cards ([materials](../appearance.md)) | ✓ | Bubble Card's own background, blur and opacity |
 | In Dashboard Studio: its pages as branches of the tree, the dock's click opening *Bottom menu* | ✓ | – |
 | Bubble Card's own extras in its header (its buttons, sub-buttons, sliders) | – | ✓ |
@@ -168,6 +169,30 @@ copy the cards into its `cards`.
 
 A closed pop-up is an empty element: its cards are made when it opens and dropped when it closes, and
 only an open one follows the states of the house.
+
+### A page of the dashboard
+
+With `fit: page` a pop-up is kept among the pop-ups and opened by its `#hash`, but its cards are drawn in the
+dashboard itself, as one of the pages its dock switches. No window: it scrolls with the page, other pop-ups open
+over it, and its tabs can sit [at a dock](tabs.md).
+
+```yaml
+overlay:
+  - type: custom:glass-dock
+    group: page            # the dock's pages
+    items:
+      - { icon: mdi:home-variant-outline, name: Home, id: home }
+      - { icon: mdi:sofa-outline, name: Rooms, link: "#rooms" }
+  - type: custom:glass-popup
+    hash: "#rooms"
+    fit: page
+    name: Rooms
+    cards: [ … ]
+```
+
+It needs a dock with a `group` and a button linking to the pop-up, and a panel holding a card shown for that
+group (`visibility` with `condition: select`), where the page goes. Without them it opens as a window over the
+dashboard, as `fit: dashboard`. Pop-ups from `overlay_source` always open as a window.
 
 ### In Dashboard Studio
 
@@ -192,7 +217,7 @@ preview): its cards are there all the time, a click on a page – or on a card o
 | `name` | string | Its title |
 | `icon` | string | Its icon, by the title |
 | `cards` | list | What is in it, one under another |
-| `fit` | string | `width` (default): its `width`, from `top`. `dashboard`: over a glass dashboard's own box on a tablet or computer – beside its docks, within its top, left and right edges, with the corners and the inner edge of the panel filling the dashboard. `screen`: the whole screen, over the dashboard's docks too – a camera, a keypad, a ringing alarm (a phone's is the whole screen either way). A card with `height: 100%` fills the window in both |
+| `fit` | string | `width` (default): its `width`, from `top`. `dashboard`: over a glass dashboard's own box on a tablet or computer – beside its docks, within its top, left and right edges, with the corners and the inner edge of the panel filling the dashboard. `screen`: the whole screen, over the dashboard's docks too – a camera, a keypad, a ringing alarm (a phone's is the whole screen either way). `page`: [a page of the dashboard](#a-page-of-the-dashboard), no window. A card with `height: 100%` fills the window in both |
 | `width` | length | On a tablet or a computer (`540px`); a phone's whole width |
 | `top` | length | Its distance from the screen's top (`0`) |
 | `header` | boolean | The title bar (default `true`) |

@@ -3715,6 +3715,8 @@ export const cs: Dict = {
   "Cards' corners": "Zakulacení karet",
   "Concentric: the window's corners less the room around the cards": "Soustředné: zakulacení okna minus mezera kolem karet",
   "The whole screen (over the docks too)": "Celá obrazovka (i přes docky)",
+  "A page of the dashboard (no window)": "Stránka dashboardu (bez okna)",
+  "Its cards are drawn in the dashboard, beside the pages of the dock that has a button for it. Without such a dock it opens as a window over the dashboard.": "Karty se kreslí přímo v dashboardu, vedle stránek docku, který na něj má tlačítko. Bez takového docku se otevře jako okno přes dashboard.",
   "100% – the whole pop-up (its size: over the dashboard or the whole screen)": "100 % – celý pop-up (jeho velikost: přes dashboard nebo celá obrazovka)",
   "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)": "Rozvržení klávesnice: 100 % – celý pop-up (jeho velikost: přes dashboard nebo celá obrazovka)",
   "Where the alerts come from": "Odkud se upozornění berou",

@@ -2818,17 +2818,19 @@ export const popupSpec: EditorSpec = {
       custom: "section",
       key: "size",
       title: "Size",
-      secondary: c.fit === "dashboard" ? t("Over the dashboard (beside its docks)") : c.fit === "screen" ? t("The whole screen (over the docks too)") : `${c.width ?? 540}${/^\d+$/.test(String(c.width ?? 540)) ? " px" : ""}`,
+      secondary: c.fit === "dashboard" ? t("Over the dashboard (beside its docks)") : c.fit === "screen" ? t("The whole screen (over the docks too)") : c.fit === "page" ? t("A page of the dashboard (no window)") : `${c.width ?? 540}${/^\d+$/.test(String(c.width ?? 540)) ? " px" : ""}`,
       schema: [
         {
           ...select("fit", [
             ["width", "Its width, from the top"],
             ["dashboard", "Over the dashboard (beside its docks)"],
             ["screen", "The whole screen (over the docks too)"],
+            ["page", "A page of the dashboard (no window)"],
           ]),
           label: "Size",
+          ...(c.fit === "page" ? { helper: "Its cards are drawn in the dashboard, beside the pages of the dock that has a button for it. Without such a dock it opens as a window over the dashboard." } : {}),
         },
-        ...(c.fit === "dashboard" || c.fit === "screen"
+        ...(c.fit === "dashboard" || c.fit === "screen" || c.fit === "page"
           ? []
           : [
               grid(
@@ -2836,7 +2838,7 @@ export const popupSpec: EditorSpec = {
                 { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } },
               ),
             ]),
-        { name: "phone_fill", label: "Edge to edge on a phone", helper: "One card with height 100% takes the whole screen below the header – a calendar, a map", selector: { boolean: {} } },
+        ...(c.fit === "page" ? [] : [{ name: "phone_fill", label: "Edge to edge on a phone", helper: "One card with height 100% takes the whole screen below the header – a calendar, a map", selector: { boolean: {} } }]),
       ],
     },
     {

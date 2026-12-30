@@ -51,6 +51,7 @@ import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, loo
 import { nightConfig } from "../core/night";
 import { dockReserve, findSideDocks } from "../core/dock-space";
 import { expectDocks, type DockPlace } from "../core/dock-tabs";
+import { pagePlaces, placePages, type PagePlace } from "../core/page-popups";
 import { dockClaimed, dockLoan, dockStays, onDockLoan } from "../core/dock-lend";
 import { leaveFullscreen, syncFullscreen } from "../core/fullscreen";
 import { holdStill, setMotion, startIntro } from "../core/motion";
@@ -375,7 +376,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
    * mobile ↔ tablet swaps in the other mode's cards instead of rebuilding them all.
    */
   private _areasFor(mode: Mode) {
-    const c = configForMode(this._config, mode) as DashboardConfig;
+    // (pop-ups that are pages of it: their cards in the page)
+    const c = placePages(configForMode(this._config, mode) as DashboardConfig);
     const look = lookOf(c.look);
     const glass = resolveGlass(c.glass ?? look?.glass);
     // every area with cards: the legacy shorthand keys plus `areas:`
@@ -554,6 +556,11 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       if (idle) idle(run, { timeout: 1500 });
       else this._overlayRetry = window.setTimeout(run, 200);
     }
+  }
+
+  /** A pop-up that is a page of this dashboard (`fit: page`): what picks it. */
+  pagePlace(hash: string): PagePlace | undefined {
+    return this._config && pagePlaces(configForMode(this._config, this._mode) as DashboardConfig).get(hash);
   }
 
   /** Its panels' rows make room for Home Assistant's header (fit_header). */

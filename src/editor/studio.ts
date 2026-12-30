@@ -37,6 +37,7 @@ import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from 
 import { getOptions, onAnyOptions, onOptions, onSelected } from "../core/select";
 import { setStill, stillTree } from "../core/motion";
 import { onDockTabs } from "../core/dock-tabs";
+import { cardOrigin, pagePlaces, type PagePlace } from "../core/page-popups";
 
 /**
  * Dashboard Studio: the dashboard editor on the whole screen, laid out like Home
@@ -624,6 +625,8 @@ export class GlassStudio extends LitElement {
 
   /** Where a config object sits: the same object, else an equal one – the one `el` shows, if given. */
   private _find(target: Cfg, el?: Element): Path | undefined {
+    // (a pop-up that is a page: drawn in the dashboard, its card here among the pop-ups)
+    target = cardOrigin(target);
     let ix = this._index;
     if (!ix || ix.cfg !== this._config || ix.mode !== preview.mode) {
       ix = { cfg: this._config, mode: preview.mode, byObj: new Map(), byJson: new Map() };
@@ -1458,6 +1461,13 @@ export class GlassStudio extends LitElement {
     const c = dock._config;
     // a grouped dock (rooms): its own pick – nothing leaves the page
     if (c.group && it.id && !it.tap_action) {
+      // a page that is a pop-up: picked as any other pop-up, its page shown
+      const at = this._pagePlace(`#${it.id}`)?.group === String(c.group) ? this._popPath(`#${it.id}`) : undefined;
+      if (at) {
+        this._sel = at;
+        this._showPopup(`#${it.id}`);
+        return this._flashRow(`.left .node[data-path="${CSS.escape(JSON.stringify(at))}"]`);
+      }
       dock._tap?.(it, e);
       // the room's branch in the tree: opened and scrolled to
       return this._revealRoom(String(c.group), String(it.id));
@@ -3130,6 +3140,9 @@ export class GlassStudio extends LitElement {
 
   /** A picked card of another room (or page): the preview switches to it. */
   private _showRoomOf(path: Path) {
+    const hash = this._popHashOf(path);
+    const pg = hash ? this._pagePlace(hash) : undefined;
+    if (pg && getSelected(pg.group) !== pg.id) setSelected(pg.group, pg.id);
     for (let i = path.length; i > 0; i--) {
       const r = roomOf(get(this._config, path.slice(0, i)) as Cfg | undefined);
       if (r && getSelected(r.group) !== r.id) setSelected(r.group, r.id);
@@ -3376,6 +3389,12 @@ export class GlassStudio extends LitElement {
    * the URL, which HA rewrites while editing – so the studio draws them itself.
    */
   private _showPopup(hash: string) {
+    // a page of the dashboard: turned to, nothing over it
+    const pg = this._pagePlace(hash);
+    if (pg) {
+      this._closePopup();
+      return setSelected(pg.group, pg.id);
+    }
     const at = this._popPath(hash);
     const card = (at ? get(this._config, at) : undefined) ?? this._srcPops?.flatMap((s) => s.items).find((p) => p.hash === hash)?.card;
     const phone = preview.mode === "mobile";
@@ -3569,6 +3588,17 @@ export class GlassStudio extends LitElement {
 
   /** The pop-up a picked node belongs to (the pop-up itself or anything in it). */
   private _popOfSel(sel: Path): string | undefined {
+    const hash = this._popHashOf(sel);
+    return hash && this._pagePlace(hash) ? undefined : hash;
+  }
+  /** The dashboard's pop-up drawn as a page of it (fit: page): what picks it. */
+  private _pagePlace(hash: string): PagePlace | undefined {
+    const c = this._main();
+    if (this._placesOf?.c !== c || this._placesOf.mode !== preview.mode) this._placesOf = { c, mode: preview.mode, places: pagePlaces(configForMode(c as never, preview.mode) as Cfg) };
+    return this._placesOf.places.get(hash);
+  }
+  private _placesOf?: { c: unknown; mode: string; places: Map<string, PagePlace> };
+  private _popHashOf(sel: Path): string | undefined {
     const ov = this._areas().find((a) => a.name === "overlay");
     const inOverlay = ov && within(sel, ov.path) && sel.length > ov.path.length;
     const inSource = sel[0] === "__sources";

@@ -3714,6 +3714,8 @@ export const fr: Dict = {
   "Cards' corners": "Coins des cartes",
   "Concentric: the window's corners less the room around the cards": "Concentriques : les coins de la fenêtre moins l'espace autour des cartes",
   "The whole screen (over the docks too)": "Tout l'écran (par-dessus les docks aussi)",
+  "A page of the dashboard (no window)": "Une page du tableau de bord (sans fenêtre)",
+  "Its cards are drawn in the dashboard, beside the pages of the dock that has a button for it. Without such a dock it opens as a window over the dashboard.": "Ses cartes sont dessinées dans le tableau de bord, à côté des pages du dock qui a un bouton pour lui. Sans un tel dock, il s'ouvre comme une fenêtre par-dessus le tableau de bord.",
   "100% – the whole pop-up (its size: over the dashboard or the whole screen)": "100% – tout le pop-up (sa taille : par-dessus le tableau de bord ou tout l'écran)",
   "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)": "Disposition clavier : 100% – tout le pop-up (sa taille : par-dessus le tableau de bord ou tout l'écran)",
   "Where the alerts come from": "D'où viennent les alertes",

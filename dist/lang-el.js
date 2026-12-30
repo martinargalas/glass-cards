@@ -3695,6 +3695,8 @@ const e = {
   "Cards' corners": "Γωνίες καρτών",
   "Concentric: the window's corners less the room around the cards": "Ομόκεντρες: οι γωνίες του παραθύρου μείον τον χώρο γύρω από τις κάρτες",
   "The whole screen (over the docks too)": "Ολόκληρη η οθόνη (και πάνω από τα dock)",
+  "A page of the dashboard (no window)": "Σελίδα του πίνακα (χωρίς παράθυρο)",
+  "Its cards are drawn in the dashboard, beside the pages of the dock that has a button for it. Without such a dock it opens as a window over the dashboard.": "Οι κάρτες του εμφανίζονται μέσα στον πίνακα, δίπλα στις σελίδες του dock που έχει κουμπί για αυτό. Χωρίς τέτοιο dock ανοίγει ως παράθυρο πάνω από τον πίνακα.",
   "100% – the whole pop-up (its size: over the dashboard or the whole screen)": "100% – ολόκληρο το αναδυόμενο (το μέγεθός του: πάνω από τον πίνακα ή ολόκληρη η οθόνη)",
   "Layout keypad: 100% – the whole pop-up (its size: over the dashboard or the whole screen)": "Διάταξη keypad: 100% – ολόκληρο το αναδυόμενο (το μέγεθός του: πάνω από τον πίνακα ή ολόκληρη η οθόνη)",
   "Where the alerts come from": "Από πού έρχονται οι ειδοποιήσεις",

@@ -387,7 +387,868 @@ views:
                                 aspect_ratio: 9/4
                                 view_layout:
                                   span: 2
-              # the rooms: a photo of each, its lights and devices on it
+        overlay:
+          - type: custom:glass-alarm-ring
+            display: popup
+            popup: "#alarm"
+          # the pages and the big pop-ups by name at the top; a phone has them at the bottom
+          - type: custom:glass-dock
+            group: page
+            side: top
+            indicator: light
+            labels: true
+            show_icons: false
+            # the main menu: always there, a pop-up's own menu goes to its header
+            keep: true
+            styles:
+              --g-icon-shadow: none
+              --glass-dock-button: 44px
+              --glass-dock-padding: 5px
+              --glass-dock-edge: 24px
+            # who is home, in the right corner
+            status_place: edge
+            status_glass: none
+            status:
+              type: custom:glass-people
+              size: 34
+              gap: 8
+              people:
+                - entity: person.alex
+                  battery: sensor.alex_phone_battery
+                  battery_state: sensor.alex_phone_battery_state
+                - entity: person.sam
+                  battery: sensor.sam_phone_battery
+                  battery_state: sensor.sam_phone_battery_state
+            items:
+              - icon: mdi:home-variant-outline
+                name: Home
+                id: home
+              - icon: mdi:sofa-outline
+                name: Rooms
+                link: "#rooms"
+              - icon: mdi:devices
+                name: Devices
+                link: "#devices"
+              - icon: mdi:home-thermometer-outline
+                name: Climate
+                link: "#heating"
+              - icon: mdi:lightning-bolt-outline
+                name: Energy
+                link: "#energy-overview"
+            responsive:
+              mobile:
+                side: bottom
+                compact: true
+                show_icons: true
+                status: null
+                styles:
+                  --g-icon-shadow: none
+                items:
+                  - icon: mdi:home-variant-outline
+                    name: Home
+                    id: home
+                  - icon: mdi:sofa-outline
+                    name: Rooms
+                    link: "#rooms"
+                  - icon: mdi:devices
+                    name: Devices
+                    link: "#devices"
+                  - icon: mdi:home-thermometer-outline
+                    name: Climate
+                    link: "#heating"
+                  - icon: mdi:lightning-bolt-outline
+                    name: Energy
+                    link: "#energy-overview"
+                  - icon: mdi:bell-outline
+                    name: Alerts
+                    link: "#alerts"
+                    badge: sensor.glass_notifications
+          # only what the top dock doesn't have (the schedule and the air are tabs of Climate)
+          - type: custom:glass-dock
+            side: left
+            offset: 20
+            # a phone: icons across the top; the main menu at the bottom has Alerts
+            responsive:
+              mobile:
+                side: top
+                # it stays while a pop-up is open: the pop-ups open below it
+                keep: true
+                offset: null
+                compact: true
+                stretch: true
+                labels: false
+                items:
+                  - icon: mdi:timeline-clock-outline
+                    name: Activity
+                    link: "#activity"
+                  - icon: mdi:calendar-month-outline
+                    name: Calendar
+                    link: "#calendar"
+                  - icon: mdi:cctv
+                    name: Security
+                    link: "#security"
+                  - icon: mdi:palette-outline
+                    name: Scenes
+                    link: "#scenes"
+                  - icon: mdi:music
+                    name: Music
+                    link: "#music"
+            items:
+              - icon: mdi:bell-outline
+                name: Alerts
+                link: "#alerts"
+                badge: sensor.glass_notifications
+              - icon: mdi:timeline-clock-outline
+                name: Activity
+                link: "#activity"
+              - icon: mdi:calendar-month-outline
+                name: Calendar
+                link: "#calendar"
+              - icon: mdi:cctv
+                name: Security
+                link: "#security"
+              - icon: mdi:palette-outline
+                name: Scenes
+                link: "#scenes"
+              - icon: mdi:music
+                name: Music
+                link: "#music"
+          # its own pop-ups; the others come from overlay_source
+          - type: custom:glass-popup
+            hash: "#activity"
+            fit: dashboard
+            opening: fade
+            width: 1280px
+            auto_close: 120
+            icon: mdi:timeline-clock-outline
+            name: Activity
+            scrim: frosted
+            header: false
+            background_opacity: 86
+            background_blur: 24
+            cards:
+              - type: custom:glass-popup-header
+                menu_color: accent
+                icon: mdi:timeline-clock-outline
+                name: Activity
+              - type: custom:glass-panel
+                layout: column
+                glass: none
+                tile_glass: home
+                height: 100%
+                padding: 0
+                responsive:
+                  mobile:
+                    height: auto
+                cards:
+                  - type: custom:glass-activity
+                    height: 100%
+                    hours: 48
+                    responsive:
+                      mobile:
+                        height: auto
+                    groups:
+                      - name: Devices
+                        entities:
+                          - entity: light.floor_lamp
+                            name: Floor lamp
+                            icon: mdi:floor-lamp-outline
+                          - entity: light.garden_path
+                            name: Path lights
+                            icon: mdi:outdoor-lamp
+                          - entity: cover.office
+                            name: Office blinds
+                            icon: mdi:blinds-horizontal
+                          - entity: climate.living_room_ac
+                            name: Air conditioner
+                            icon: mdi:air-conditioner
+                          - entity: vacuum.vacuum
+                            name: Vacuum
+                            icon: mdi:robot-vacuum
+                      - name: Security
+                        entities:
+                          - entity: lock.front_door
+                            name: Front door
+                            icon: mdi:lock-outline
+                          - entity: alarm_control_panel.home_alarm
+                            name: Alarm
+                            icon: mdi:shield-home-outline
+                          - entity: binary_sensor.garage_motion
+                            name: Garage motion
+                            icon: mdi:motion-sensor
+                      - name: Family
+                        entities:
+                          - entity: person.alex
+                            name: Alex
+                            icon: mdi:account-outline
+                          - entity: person.sam
+                            name: Sam
+                            icon: mdi:account-outline
+                      - name: Energy
+                        entities:
+                          - entity: switch.car_charger
+                            name: Car charger
+                            icon: mdi:ev-station
+          - type: custom:glass-popup
+            hash: "#calendar"
+            fit: dashboard
+            phone_fill: true
+            opening: fade
+            width: 1280px
+            auto_close: 0
+            icon: mdi:calendar-month-outline
+            name: Calendar
+            scrim: frosted
+            header: false
+            background_opacity: 86
+            background_blur: 24
+            cards:
+              - type: custom:glass-popup-header
+                menu_color: accent
+                icon: mdi:calendar-month-outline
+                icon_place: inline
+                name: Calendar
+              - type: custom:glass-calendar-view
+                height: 100%
+                close: false
+                view: week
+                controls_in_header: true
+                calendars_in_header: true
+                # a phone: one drop-down with a checkbox for each, beside the views
+                responsive:
+                  mobile:
+                    calendars_style: dropdown
+                days_off:
+                  - calendar.holidays
+                calendars:
+                  - entity: calendar.family
+                    color: blue
+                  - entity: calendar.house
+                    color: green
+                  - entity: calendar.utilities
+                    color: orange
+          - type: custom:glass-popup
+            hash: "#security"
+            fit: dashboard
+            opening: fade
+            width: 1280px
+            auto_close: 120
+            icon: mdi:cctv
+            name: Security
+            scrim: frosted
+            header: false
+            background_opacity: 86
+            background_blur: 24
+            cards:
+              - type: custom:glass-popup-header
+                menu_color: accent
+                name: Security
+                icon: mdi:cctv
+                cards:
+                  - type: custom:glass-security
+                    entity: alarm_control_panel.home_alarm
+                    layout: header
+                    modes:
+                      - home
+                      - away
+                      - night
+                    keypad_popup: "#alarm-keypad"
+                    align: start
+                    responsive:
+                      mobile:
+                        align: stretch
+                        dropdown: true
+                  # the camera shown: all four, or one
+                  - type: custom:glass-tabs
+                    group: security_camera
+                    style: dropdown
+                    responsive:
+                      mobile:
+                        stretch: true
+                responsive:
+                  mobile:
+                    icon_place: inline
+              # all four at once, every recording beside them; a tap shows one alone
+              - type: custom:glass-camera
+                layout: side
+                glass: none
+                list_glass: home
+                height: 100%
+                show_all: true
+                switch_group: security_camera
+                show_timeline: true
+                timeline_glass: home
+                controls_glass: home
+                player_glass: liquid-gl
+                badge_glass: liquid-gl
+                alert_color: accent
+                event_color: accent
+                severity_position: bottom
+                responsive:
+                  mobile:
+                    layout: stacked
+                    height: auto
+                cameras:
+                  - camera: camera.front_door
+                    name: Entrance
+                    icon: mdi:door
+                    frigate_camera: frontdoor
+                    items:
+                      - entity: switch.front_door_light
+                        name: Light
+                        icon: mdi:lightbulb-outline
+                        text: "Off"
+                        rules:
+                          - state: "on"
+                            text: "On"
+                            icon_color: accent
+                      - entity: select.front_door_nightvision
+                        name: Night vision
+                        icon: mdi:weather-night
+                        rules:
+                          - state_not: "Off"
+                            icon_color: accent
+                        dropdown: true
+                  - camera: camera.garden
+                    name: Garden
+                    icon: mdi:tree-outline
+                    frigate_camera: garden
+                    items:
+                      - entity: switch.garden_light
+                        name: Light
+                        icon: mdi:lightbulb-outline
+                        text: "Off"
+                        rules:
+                          - state: "on"
+                            text: "On"
+                            icon_color: accent
+                      - entity: select.garden_nightvision
+                        name: Night vision
+                        icon: mdi:weather-night
+                        rules:
+                          - state_not: "Off"
+                            icon_color: accent
+                        dropdown: true
+                  - camera: camera.garage
+                    name: Garage
+                    icon: mdi:garage
+                    frigate_camera: garage
+                  - camera: camera.terrace
+                    name: Terrace
+                    icon: mdi:table-furniture
+                    frigate_camera: terrace
+          - type: custom:glass-popup
+            hash: "#scenes"
+            fit: dashboard
+            opening: fade
+            width: 1280px
+            auto_close: 60
+            icon: mdi:palette-outline
+            name: Scenes
+            scrim: frosted
+            header: false
+            background_opacity: 86
+            background_blur: 24
+            cards:
+              - type: custom:glass-popup-header
+                menu_color: accent
+                icon: mdi:palette-outline
+                name: Scenes
+              # a row for each room: its photo, in colour while its light is on, and its scenes
+              # (a phone: the name straight on the photo, the scenes without tiles – only the one that is on has its colour)
+              - type: custom:glass-panel
+                glass: none
+                layout: grid
+                column_widths: 2 1 1 1 1 1
+                row_heights: 1fr 1fr 1fr
+                height: 100%
+                gap: 14
+                padding: 0
+                responsive:
+                  mobile:
+                    column_widths: 1 1 1 1 1
+                    gap: 8
+                    row_heights: ""
+                    height: auto
+                cards:
+                  - type: custom:glass-room-card
+                    name: Living room
+                    icon: mdi:sofa
+                    layout: image-full
+                    bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
+                    button_colors: accent
+                    image: glass:demo/room-living.webp
+                    image_position: center 60%
+                    image_color: active
+                    image_light: true
+                    image_entities:
+                      - light.floor_lamp
+                      - light.sofa_lamps
+                    show_name: true
+                    entities:
+                      - entity: light.floor_lamp
+                        icon: mdi:lightbulb-outline
+                        # the whole room: lit while any lamp is on, a tap then turns them all off
+                        active:
+                          or:
+                            - { entity: light.floor_lamp, state: "on" }
+                            - { entity: light.sofa_lamps, state: "on" }
+                        count: [light.floor_lamp, light.sofa_lamps]
+                        rules:
+                          - when:
+                              or:
+                                - { entity: light.floor_lamp, state: "on" }
+                                - { entity: light.sofa_lamps, state: "on" }
+                            tap_action:
+                              action: perform-action
+                              perform_action: light.turn_off
+                              target:
+                                entity_id: [light.floor_lamp, light.sofa_lamps]
+                    responsive:
+                      mobile:
+                        bar_glass: none
+                        view_layout:
+                          span: 5
+                          height: 132px
+                  - type: custom:glass-tile
+                    entity: scene.living_room_relax
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
+                      or:
+                        - { entity: light.floor_lamp, state: "on" }
+                        - { entity: light.sofa_lamps, state: "on" }
+                    name: Relax
+                    icon: mdi:weather-sunset
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.living_room_relax
+                  - type: custom:glass-tile
+                    entity: scene.living_room_concentrate
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
+                      or:
+                        - { entity: light.floor_lamp, state: "on" }
+                        - { entity: light.sofa_lamps, state: "on" }
+                    name: Focus
+                    icon: mdi:target
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.living_room_concentrate
+                  - type: custom:glass-tile
+                    entity: scene.living_room_read
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
+                      or:
+                        - { entity: light.floor_lamp, state: "on" }
+                        - { entity: light.sofa_lamps, state: "on" }
+                    name: Read
+                    icon: mdi:book-open-variant-outline
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.living_room_read
+                  - type: custom:glass-tile
+                    entity: scene.living_room_nightlight
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
+                      or:
+                        - { entity: light.floor_lamp, state: "on" }
+                        - { entity: light.sofa_lamps, state: "on" }
+                    name: Night
+                    icon: mdi:weather-night
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.living_room_nightlight
+                  - type: custom:glass-tile
+                    entity: scene.living_room_natural_light
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
+                      or:
+                        - { entity: light.floor_lamp, state: "on" }
+                        - { entity: light.sofa_lamps, state: "on" }
+                    name: Natural
+                    icon: mdi:white-balance-sunny
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.living_room_natural_light
+                  - type: custom:glass-room-card
+                    name: Kitchen
+                    icon: mdi:silverware-fork-knife
+                    layout: image-full
+                    bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
+                    button_colors: accent
+                    image: glass:demo/room-kitchen.webp
+                    image_position: center 45%
+                    image_color: active
+                    image_light: true
+                    image_entities:
+                      - light.dining
+                      - light.kitchen
+                    show_name: true
+                    entities:
+                      - entity: light.dining
+                        icon: mdi:lightbulb-outline
+                        # the whole room: lit while any lamp is on, a tap then turns them all off
+                        active:
+                          or:
+                            - { entity: light.dining, state: "on" }
+                            - { entity: light.kitchen, state: "on" }
+                        count: [light.dining, light.kitchen]
+                        rules:
+                          - when:
+                              or:
+                                - { entity: light.dining, state: "on" }
+                                - { entity: light.kitchen, state: "on" }
+                            tap_action:
+                              action: perform-action
+                              perform_action: light.turn_off
+                              target:
+                                entity_id: [light.dining, light.kitchen, light.kitchen_led]
+                    responsive:
+                      mobile:
+                        bar_glass: none
+                        view_layout:
+                          span: 5
+                          height: 132px
+                          # the rooms further apart than their own tiles
+                          margin: 22px 0 0
+                  - type: custom:glass-tile
+                    entity: scene.kitchen_relax
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
+                      or:
+                        - { entity: light.dining, state: "on" }
+                        - { entity: light.kitchen, state: "on" }
+                        - { entity: light.kitchen_led, state: "on" }
+                    name: Relax
+                    icon: mdi:weather-sunset
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.kitchen_relax
+                  - type: custom:glass-tile
+                    entity: scene.kitchen_concentrate
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
+                      or:
+                        - { entity: light.dining, state: "on" }
+                        - { entity: light.kitchen, state: "on" }
+                        - { entity: light.kitchen_led, state: "on" }
+                    name: Focus
+                    icon: mdi:target
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.kitchen_concentrate
+                  - type: custom:glass-tile
+                    entity: scene.kitchen_read
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
+                      or:
+                        - { entity: light.dining, state: "on" }
+                        - { entity: light.kitchen, state: "on" }
+                        - { entity: light.kitchen_led, state: "on" }
+                    name: Read
+                    icon: mdi:book-open-variant-outline
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.kitchen_read
+                  - type: custom:glass-tile
+                    entity: scene.kitchen_nightlight
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
+                      or:
+                        - { entity: light.dining, state: "on" }
+                        - { entity: light.kitchen, state: "on" }
+                        - { entity: light.kitchen_led, state: "on" }
+                    name: Night
+                    icon: mdi:weather-night
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.kitchen_nightlight
+                  - type: custom:glass-tile
+                    entity: scene.kitchen_natural_light
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
+                      or:
+                        - { entity: light.dining, state: "on" }
+                        - { entity: light.kitchen, state: "on" }
+                        - { entity: light.kitchen_led, state: "on" }
+                    name: Natural
+                    icon: mdi:white-balance-sunny
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.kitchen_natural_light
+                  - type: custom:glass-room-card
+                    name: Entrance
+                    icon: mdi:door
+                    layout: image-full
+                    bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
+                    button_colors: accent
+                    image: glass:demo/camera-front.jpg
+                    image_position: center 30%
+                    image_color: active
+                    image_light: true
+                    image_entities:
+                      - light.porch
+                      - light.hallway
+                    show_name: true
+                    entities:
+                      - entity: light.porch
+                        icon: mdi:lightbulb-outline
+                        # the whole room: lit while any lamp is on, a tap then turns them all off
+                        active:
+                          or:
+                            - { entity: light.porch, state: "on" }
+                            - { entity: light.hallway, state: "on" }
+                        count: [light.porch, light.hallway]
+                        rules:
+                          - when:
+                              or:
+                                - { entity: light.porch, state: "on" }
+                                - { entity: light.hallway, state: "on" }
+                            tap_action:
+                              action: perform-action
+                              perform_action: light.turn_off
+                              target:
+                                entity_id: [light.porch, light.hallway]
+                    responsive:
+                      mobile:
+                        bar_glass: none
+                        view_layout:
+                          span: 5
+                          height: 132px
+                          # the rooms further apart than their own tiles
+                          margin: 22px 0 0
+                  - type: custom:glass-tile
+                    entity: scene.hallway_relax
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
+                      or:
+                        - { entity: light.porch, state: "on" }
+                        - { entity: light.hallway, state: "on" }
+                    name: Relax
+                    icon: mdi:weather-sunset
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.hallway_relax
+                  - type: custom:glass-tile
+                    entity: scene.hallway_concentrate
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
+                      or:
+                        - { entity: light.porch, state: "on" }
+                        - { entity: light.hallway, state: "on" }
+                    name: Focus
+                    icon: mdi:target
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.hallway_concentrate
+                  - type: custom:glass-tile
+                    entity: scene.hallway_read
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
+                      or:
+                        - { entity: light.porch, state: "on" }
+                        - { entity: light.hallway, state: "on" }
+                    name: Read
+                    icon: mdi:book-open-variant-outline
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.hallway_read
+                  - type: custom:glass-tile
+                    entity: scene.hallway_nightlight
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
+                      or:
+                        - { entity: light.porch, state: "on" }
+                        - { entity: light.hallway, state: "on" }
+                    name: Night
+                    icon: mdi:weather-night
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.hallway_nightlight
+                  - type: custom:glass-tile
+                    entity: scene.hallway_natural_light
+                    # lit: the last scene run in the room, while a light there is on
+                    active:
+                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
+                      or:
+                        - { entity: light.porch, state: "on" }
+                        - { entity: light.hallway, state: "on" }
+                    name: Natural
+                    icon: mdi:white-balance-sunny
+                    size: small
+                    show_toggle: false
+                    responsive: { mobile: { glass: none } }
+                    tap_action:
+                      action: perform-action
+                      perform_action: scene.turn_on
+                      target:
+                        entity_id: scene.hallway_natural_light
+          - type: custom:glass-popup
+            hash: "#music"
+            fit: dashboard
+            opening: fade
+            width: 1280px
+            auto_close: 60
+            icon: mdi:music
+            name: Music
+            scrim: frosted
+            header: false
+            background_opacity: 86
+            background_blur: 24
+            cards:
+              - type: custom:glass-popup-header
+                menu_color: accent
+                icon: mdi:music
+                name: Music
+                search: true
+                search_placeholder: Search music
+              - type: custom:glass-panel
+                glass: none
+                layout: row
+                gap: 14
+                padding: 0
+                align: stretch
+                height: 100%
+                responsive:
+                  mobile:
+                    layout: column
+                    height: auto
+                cards:
+                  - type: custom:glass-panel
+                    role: sidebar
+                    padding: 20
+                    view_layout:
+                      grow: 0
+                      shrink: 0
+                      basis: 36%
+                    cards:
+                      - type: custom:glass-media
+                        entity: media_player.living_room_speaker
+                        entities:
+                          - media_player.kitchen_speaker
+                          - media_player.office_speaker
+                          - media_player.bathroom_speaker
+                        library_from: media_player.youtube_music
+                        music_assistant_url: http://music-assistant.demo.invalid:8095   # the demo's own Music Assistant
+                        music_assistant_token: demo
+                        show: player
+                  - type: custom:glass-media
+                    entity: media_player.living_room_speaker
+                    entities:
+                      - media_player.kitchen_speaker
+                      - media_player.office_speaker
+                      - media_player.bathroom_speaker
+                    library_from: media_player.youtube_music
+                    music_assistant_url: http://music-assistant.demo.invalid:8095   # the demo's own Music Assistant
+                    music_assistant_token: demo
+                    show: library
+                    responsive:
+                      mobile:
+                        view_layout:
+                          grow: 0
+                          basis: auto
+                          height: 620px
+                    view_layout:
+                      grow: 1
+                      basis: 0px
+          # the rooms: a photo of each, its lights and devices on it – a pop-up drawn as a page of the dashboard, beside Home
+          - type: custom:glass-popup
+            hash: "#rooms"
+            fit: page
+            icon: mdi:sofa-outline
+            name: Rooms
+            header: false
+            cards:
               - type: custom:glass-panel
                 layout: column
                 padding: 12
@@ -402,10 +1263,6 @@ views:
                     --glass-frosted-saturate: 100%
                 # the photo behind it clouds over, as behind the pop-ups
                 scrim: frosted
-                visibility:
-                  - condition: select
-                    group: page
-                    id: rooms
                 cards:
                   # the floors, as a capsule of its own at the left dock while this page is open (a phone: a round button at the top)
                   - type: custom:glass-tabs
@@ -1215,860 +2072,6 @@ views:
                             buttons: top-end
                             view_layout:
                               span: 2
-        overlay:
-          - type: custom:glass-alarm-ring
-            display: popup
-            popup: "#alarm"
-          # the pages and the big pop-ups by name at the top; a phone has them at the bottom
-          - type: custom:glass-dock
-            group: page
-            side: top
-            indicator: light
-            labels: true
-            show_icons: false
-            # the main menu: always there, a pop-up's own menu goes to its header
-            keep: true
-            styles:
-              --g-icon-shadow: none
-              --glass-dock-button: 44px
-              --glass-dock-padding: 5px
-              --glass-dock-edge: 24px
-            # who is home, in the right corner
-            status_place: edge
-            status_glass: none
-            status:
-              type: custom:glass-people
-              size: 34
-              gap: 8
-              people:
-                - entity: person.alex
-                  battery: sensor.alex_phone_battery
-                  battery_state: sensor.alex_phone_battery_state
-                - entity: person.sam
-                  battery: sensor.sam_phone_battery
-                  battery_state: sensor.sam_phone_battery_state
-            items:
-              - icon: mdi:home-variant-outline
-                name: Home
-                id: home
-              - icon: mdi:sofa-outline
-                name: Rooms
-                id: rooms
-              - icon: mdi:devices
-                name: Devices
-                link: "#devices"
-              - icon: mdi:home-thermometer-outline
-                name: Climate
-                link: "#heating"
-              - icon: mdi:lightning-bolt-outline
-                name: Energy
-                link: "#energy-overview"
-            responsive:
-              mobile:
-                side: bottom
-                compact: true
-                show_icons: true
-                status: null
-                styles:
-                  --g-icon-shadow: none
-                items:
-                  - icon: mdi:home-variant-outline
-                    name: Home
-                    id: home
-                  - icon: mdi:sofa-outline
-                    name: Rooms
-                    id: rooms
-                  - icon: mdi:devices
-                    name: Devices
-                    link: "#devices"
-                  - icon: mdi:home-thermometer-outline
-                    name: Climate
-                    link: "#heating"
-                  - icon: mdi:lightning-bolt-outline
-                    name: Energy
-                    link: "#energy-overview"
-                  - icon: mdi:bell-outline
-                    name: Alerts
-                    link: "#alerts"
-                    badge: sensor.glass_notifications
-          # only what the top dock doesn't have (the schedule and the air are tabs of Climate)
-          - type: custom:glass-dock
-            side: left
-            offset: 20
-            # a phone: icons across the top; the main menu at the bottom has Alerts
-            responsive:
-              mobile:
-                side: top
-                # it stays while a pop-up is open: the pop-ups open below it
-                keep: true
-                offset: null
-                compact: true
-                stretch: true
-                labels: false
-                items:
-                  - icon: mdi:timeline-clock-outline
-                    name: Activity
-                    link: "#activity"
-                  - icon: mdi:calendar-month-outline
-                    name: Calendar
-                    link: "#calendar"
-                  - icon: mdi:cctv
-                    name: Security
-                    link: "#security"
-                  - icon: mdi:palette-outline
-                    name: Scenes
-                    link: "#scenes"
-                  - icon: mdi:music
-                    name: Music
-                    link: "#music"
-            items:
-              - icon: mdi:bell-outline
-                name: Alerts
-                link: "#alerts"
-                badge: sensor.glass_notifications
-              - icon: mdi:timeline-clock-outline
-                name: Activity
-                link: "#activity"
-              - icon: mdi:calendar-month-outline
-                name: Calendar
-                link: "#calendar"
-              - icon: mdi:cctv
-                name: Security
-                link: "#security"
-              - icon: mdi:palette-outline
-                name: Scenes
-                link: "#scenes"
-              - icon: mdi:music
-                name: Music
-                link: "#music"
-          # its own pop-ups; the others come from overlay_source
-          - type: custom:glass-popup
-            hash: "#activity"
-            fit: dashboard
-            opening: fade
-            width: 1280px
-            auto_close: 120
-            icon: mdi:timeline-clock-outline
-            name: Activity
-            scrim: frosted
-            header: false
-            background_opacity: 86
-            background_blur: 24
-            cards:
-              - type: custom:glass-popup-header
-                menu_color: accent
-                icon: mdi:timeline-clock-outline
-                name: Activity
-              - type: custom:glass-panel
-                layout: column
-                glass: none
-                tile_glass: home
-                height: 100%
-                padding: 0
-                responsive:
-                  mobile:
-                    height: auto
-                cards:
-                  - type: custom:glass-activity
-                    height: 100%
-                    hours: 48
-                    responsive:
-                      mobile:
-                        height: auto
-                    groups:
-                      - name: Devices
-                        entities:
-                          - entity: light.floor_lamp
-                            name: Floor lamp
-                            icon: mdi:floor-lamp-outline
-                          - entity: light.garden_path
-                            name: Path lights
-                            icon: mdi:outdoor-lamp
-                          - entity: cover.office
-                            name: Office blinds
-                            icon: mdi:blinds-horizontal
-                          - entity: climate.living_room_ac
-                            name: Air conditioner
-                            icon: mdi:air-conditioner
-                          - entity: vacuum.vacuum
-                            name: Vacuum
-                            icon: mdi:robot-vacuum
-                      - name: Security
-                        entities:
-                          - entity: lock.front_door
-                            name: Front door
-                            icon: mdi:lock-outline
-                          - entity: alarm_control_panel.home_alarm
-                            name: Alarm
-                            icon: mdi:shield-home-outline
-                          - entity: binary_sensor.garage_motion
-                            name: Garage motion
-                            icon: mdi:motion-sensor
-                      - name: Family
-                        entities:
-                          - entity: person.alex
-                            name: Alex
-                            icon: mdi:account-outline
-                          - entity: person.sam
-                            name: Sam
-                            icon: mdi:account-outline
-                      - name: Energy
-                        entities:
-                          - entity: switch.car_charger
-                            name: Car charger
-                            icon: mdi:ev-station
-          - type: custom:glass-popup
-            hash: "#calendar"
-            fit: dashboard
-            phone_fill: true
-            opening: fade
-            width: 1280px
-            auto_close: 0
-            icon: mdi:calendar-month-outline
-            name: Calendar
-            scrim: frosted
-            header: false
-            background_opacity: 86
-            background_blur: 24
-            cards:
-              - type: custom:glass-popup-header
-                menu_color: accent
-                icon: mdi:calendar-month-outline
-                icon_place: inline
-                name: Calendar
-              - type: custom:glass-calendar-view
-                height: 100%
-                close: false
-                view: week
-                controls_in_header: true
-                calendars_in_header: true
-                # a phone: one drop-down with a checkbox for each, beside the views
-                responsive:
-                  mobile:
-                    calendars_style: dropdown
-                days_off:
-                  - calendar.holidays
-                calendars:
-                  - entity: calendar.family
-                    color: blue
-                  - entity: calendar.house
-                    color: green
-                  - entity: calendar.utilities
-                    color: orange
-          - type: custom:glass-popup
-            hash: "#security"
-            fit: dashboard
-            opening: fade
-            width: 1280px
-            auto_close: 120
-            icon: mdi:cctv
-            name: Security
-            scrim: frosted
-            header: false
-            background_opacity: 86
-            background_blur: 24
-            cards:
-              - type: custom:glass-popup-header
-                menu_color: accent
-                name: Security
-                icon: mdi:cctv
-                cards:
-                  - type: custom:glass-security
-                    entity: alarm_control_panel.home_alarm
-                    layout: header
-                    modes:
-                      - home
-                      - away
-                      - night
-                    keypad_popup: "#alarm-keypad"
-                    align: start
-                    responsive:
-                      mobile:
-                        align: stretch
-                        dropdown: true
-                  # the camera shown: all four, or one
-                  - type: custom:glass-tabs
-                    group: security_camera
-                    style: dropdown
-                    responsive:
-                      mobile:
-                        stretch: true
-                responsive:
-                  mobile:
-                    icon_place: inline
-              # all four at once, every recording beside them; a tap shows one alone
-              - type: custom:glass-camera
-                layout: side
-                glass: none
-                list_glass: home
-                height: 100%
-                show_all: true
-                switch_group: security_camera
-                show_timeline: true
-                timeline_glass: home
-                controls_glass: home
-                player_glass: liquid-gl
-                badge_glass: liquid-gl
-                alert_color: accent
-                event_color: accent
-                severity_position: bottom
-                responsive:
-                  mobile:
-                    layout: stacked
-                    height: auto
-                cameras:
-                  - camera: camera.front_door
-                    name: Entrance
-                    icon: mdi:door
-                    frigate_camera: frontdoor
-                    items:
-                      - entity: switch.front_door_light
-                        name: Light
-                        icon: mdi:lightbulb-outline
-                        text: "Off"
-                        rules:
-                          - state: "on"
-                            text: "On"
-                            icon_color: accent
-                      - entity: select.front_door_nightvision
-                        name: Night vision
-                        icon: mdi:weather-night
-                        rules:
-                          - state_not: "Off"
-                            icon_color: accent
-                        dropdown: true
-                  - camera: camera.garden
-                    name: Garden
-                    icon: mdi:tree-outline
-                    frigate_camera: garden
-                    items:
-                      - entity: switch.garden_light
-                        name: Light
-                        icon: mdi:lightbulb-outline
-                        text: "Off"
-                        rules:
-                          - state: "on"
-                            text: "On"
-                            icon_color: accent
-                      - entity: select.garden_nightvision
-                        name: Night vision
-                        icon: mdi:weather-night
-                        rules:
-                          - state_not: "Off"
-                            icon_color: accent
-                        dropdown: true
-                  - camera: camera.garage
-                    name: Garage
-                    icon: mdi:garage
-                    frigate_camera: garage
-                  - camera: camera.terrace
-                    name: Terrace
-                    icon: mdi:table-furniture
-                    frigate_camera: terrace
-          - type: custom:glass-popup
-            hash: "#scenes"
-            fit: dashboard
-            opening: fade
-            width: 1280px
-            auto_close: 60
-            icon: mdi:palette-outline
-            name: Scenes
-            scrim: frosted
-            header: false
-            background_opacity: 86
-            background_blur: 24
-            cards:
-              - type: custom:glass-popup-header
-                menu_color: accent
-                icon: mdi:palette-outline
-                name: Scenes
-              # a row for each room: its photo, in colour while its light is on, and its scenes
-              # (a phone: the name straight on the photo, the scenes without tiles – only the one that is on has its colour)
-              - type: custom:glass-panel
-                glass: none
-                layout: grid
-                column_widths: 2 1 1 1 1 1
-                row_heights: 1fr 1fr 1fr
-                height: 100%
-                gap: 14
-                padding: 0
-                responsive:
-                  mobile:
-                    column_widths: 1 1 1 1 1
-                    gap: 8
-                    row_heights: ""
-                    height: auto
-                cards:
-                  - type: custom:glass-room-card
-                    name: Living room
-                    icon: mdi:sofa
-                    layout: image-full
-                    bar_radius: 32
-                    ink: light
-                    bar_tint: { color: "#2b2622", strength: 34 }
-                    button_colors: accent
-                    image: glass:demo/room-living.webp
-                    image_position: center 60%
-                    image_color: active
-                    image_light: true
-                    image_entities:
-                      - light.floor_lamp
-                      - light.sofa_lamps
-                    show_name: true
-                    entities:
-                      - entity: light.floor_lamp
-                        icon: mdi:lightbulb-outline
-                        # the whole room: lit while any lamp is on, a tap then turns them all off
-                        active:
-                          or:
-                            - { entity: light.floor_lamp, state: "on" }
-                            - { entity: light.sofa_lamps, state: "on" }
-                        count: [light.floor_lamp, light.sofa_lamps]
-                        rules:
-                          - when:
-                              or:
-                                - { entity: light.floor_lamp, state: "on" }
-                                - { entity: light.sofa_lamps, state: "on" }
-                            tap_action:
-                              action: perform-action
-                              perform_action: light.turn_off
-                              target:
-                                entity_id: [light.floor_lamp, light.sofa_lamps]
-                    responsive:
-                      mobile:
-                        bar_glass: none
-                        view_layout:
-                          span: 5
-                          height: 132px
-                  - type: custom:glass-tile
-                    entity: scene.living_room_relax
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
-                      or:
-                        - { entity: light.floor_lamp, state: "on" }
-                        - { entity: light.sofa_lamps, state: "on" }
-                    name: Relax
-                    icon: mdi:weather-sunset
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.living_room_relax
-                  - type: custom:glass-tile
-                    entity: scene.living_room_concentrate
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
-                      or:
-                        - { entity: light.floor_lamp, state: "on" }
-                        - { entity: light.sofa_lamps, state: "on" }
-                    name: Focus
-                    icon: mdi:target
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.living_room_concentrate
-                  - type: custom:glass-tile
-                    entity: scene.living_room_read
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
-                      or:
-                        - { entity: light.floor_lamp, state: "on" }
-                        - { entity: light.sofa_lamps, state: "on" }
-                    name: Read
-                    icon: mdi:book-open-variant-outline
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.living_room_read
-                  - type: custom:glass-tile
-                    entity: scene.living_room_nightlight
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
-                      or:
-                        - { entity: light.floor_lamp, state: "on" }
-                        - { entity: light.sofa_lamps, state: "on" }
-                    name: Night
-                    icon: mdi:weather-night
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.living_room_nightlight
-                  - type: custom:glass-tile
-                    entity: scene.living_room_natural_light
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.living_room_relax, scene.living_room_concentrate, scene.living_room_read, scene.living_room_nightlight, scene.living_room_natural_light]
-                      or:
-                        - { entity: light.floor_lamp, state: "on" }
-                        - { entity: light.sofa_lamps, state: "on" }
-                    name: Natural
-                    icon: mdi:white-balance-sunny
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.living_room_natural_light
-                  - type: custom:glass-room-card
-                    name: Kitchen
-                    icon: mdi:silverware-fork-knife
-                    layout: image-full
-                    bar_radius: 32
-                    ink: light
-                    bar_tint: { color: "#2b2622", strength: 34 }
-                    button_colors: accent
-                    image: glass:demo/room-kitchen.webp
-                    image_position: center 45%
-                    image_color: active
-                    image_light: true
-                    image_entities:
-                      - light.dining
-                      - light.kitchen
-                    show_name: true
-                    entities:
-                      - entity: light.dining
-                        icon: mdi:lightbulb-outline
-                        # the whole room: lit while any lamp is on, a tap then turns them all off
-                        active:
-                          or:
-                            - { entity: light.dining, state: "on" }
-                            - { entity: light.kitchen, state: "on" }
-                        count: [light.dining, light.kitchen]
-                        rules:
-                          - when:
-                              or:
-                                - { entity: light.dining, state: "on" }
-                                - { entity: light.kitchen, state: "on" }
-                            tap_action:
-                              action: perform-action
-                              perform_action: light.turn_off
-                              target:
-                                entity_id: [light.dining, light.kitchen, light.kitchen_led]
-                    responsive:
-                      mobile:
-                        bar_glass: none
-                        view_layout:
-                          span: 5
-                          height: 132px
-                          # the rooms further apart than their own tiles
-                          margin: 22px 0 0
-                  - type: custom:glass-tile
-                    entity: scene.kitchen_relax
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
-                      or:
-                        - { entity: light.dining, state: "on" }
-                        - { entity: light.kitchen, state: "on" }
-                        - { entity: light.kitchen_led, state: "on" }
-                    name: Relax
-                    icon: mdi:weather-sunset
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.kitchen_relax
-                  - type: custom:glass-tile
-                    entity: scene.kitchen_concentrate
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
-                      or:
-                        - { entity: light.dining, state: "on" }
-                        - { entity: light.kitchen, state: "on" }
-                        - { entity: light.kitchen_led, state: "on" }
-                    name: Focus
-                    icon: mdi:target
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.kitchen_concentrate
-                  - type: custom:glass-tile
-                    entity: scene.kitchen_read
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
-                      or:
-                        - { entity: light.dining, state: "on" }
-                        - { entity: light.kitchen, state: "on" }
-                        - { entity: light.kitchen_led, state: "on" }
-                    name: Read
-                    icon: mdi:book-open-variant-outline
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.kitchen_read
-                  - type: custom:glass-tile
-                    entity: scene.kitchen_nightlight
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
-                      or:
-                        - { entity: light.dining, state: "on" }
-                        - { entity: light.kitchen, state: "on" }
-                        - { entity: light.kitchen_led, state: "on" }
-                    name: Night
-                    icon: mdi:weather-night
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.kitchen_nightlight
-                  - type: custom:glass-tile
-                    entity: scene.kitchen_natural_light
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.kitchen_relax, scene.kitchen_concentrate, scene.kitchen_read, scene.kitchen_nightlight, scene.kitchen_natural_light]
-                      or:
-                        - { entity: light.dining, state: "on" }
-                        - { entity: light.kitchen, state: "on" }
-                        - { entity: light.kitchen_led, state: "on" }
-                    name: Natural
-                    icon: mdi:white-balance-sunny
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.kitchen_natural_light
-                  - type: custom:glass-room-card
-                    name: Entrance
-                    icon: mdi:door
-                    layout: image-full
-                    bar_radius: 32
-                    ink: light
-                    bar_tint: { color: "#2b2622", strength: 34 }
-                    button_colors: accent
-                    image: glass:demo/camera-front.jpg
-                    image_position: center 30%
-                    image_color: active
-                    image_light: true
-                    image_entities:
-                      - light.porch
-                      - light.hallway
-                    show_name: true
-                    entities:
-                      - entity: light.porch
-                        icon: mdi:lightbulb-outline
-                        # the whole room: lit while any lamp is on, a tap then turns them all off
-                        active:
-                          or:
-                            - { entity: light.porch, state: "on" }
-                            - { entity: light.hallway, state: "on" }
-                        count: [light.porch, light.hallway]
-                        rules:
-                          - when:
-                              or:
-                                - { entity: light.porch, state: "on" }
-                                - { entity: light.hallway, state: "on" }
-                            tap_action:
-                              action: perform-action
-                              perform_action: light.turn_off
-                              target:
-                                entity_id: [light.porch, light.hallway]
-                    responsive:
-                      mobile:
-                        bar_glass: none
-                        view_layout:
-                          span: 5
-                          height: 132px
-                          # the rooms further apart than their own tiles
-                          margin: 22px 0 0
-                  - type: custom:glass-tile
-                    entity: scene.hallway_relax
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
-                      or:
-                        - { entity: light.porch, state: "on" }
-                        - { entity: light.hallway, state: "on" }
-                    name: Relax
-                    icon: mdi:weather-sunset
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.hallway_relax
-                  - type: custom:glass-tile
-                    entity: scene.hallway_concentrate
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
-                      or:
-                        - { entity: light.porch, state: "on" }
-                        - { entity: light.hallway, state: "on" }
-                    name: Focus
-                    icon: mdi:target
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.hallway_concentrate
-                  - type: custom:glass-tile
-                    entity: scene.hallway_read
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
-                      or:
-                        - { entity: light.porch, state: "on" }
-                        - { entity: light.hallway, state: "on" }
-                    name: Read
-                    icon: mdi:book-open-variant-outline
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.hallway_read
-                  - type: custom:glass-tile
-                    entity: scene.hallway_nightlight
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
-                      or:
-                        - { entity: light.porch, state: "on" }
-                        - { entity: light.hallway, state: "on" }
-                    name: Night
-                    icon: mdi:weather-night
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.hallway_nightlight
-                  - type: custom:glass-tile
-                    entity: scene.hallway_natural_light
-                    # lit: the last scene run in the room, while a light there is on
-                    active:
-                      last_of: [scene.hallway_relax, scene.hallway_concentrate, scene.hallway_read, scene.hallway_nightlight, scene.hallway_natural_light]
-                      or:
-                        - { entity: light.porch, state: "on" }
-                        - { entity: light.hallway, state: "on" }
-                    name: Natural
-                    icon: mdi:white-balance-sunny
-                    size: small
-                    show_toggle: false
-                    responsive: { mobile: { glass: none } }
-                    tap_action:
-                      action: perform-action
-                      perform_action: scene.turn_on
-                      target:
-                        entity_id: scene.hallway_natural_light
-          - type: custom:glass-popup
-            hash: "#music"
-            fit: dashboard
-            opening: fade
-            width: 1280px
-            auto_close: 60
-            icon: mdi:music
-            name: Music
-            scrim: frosted
-            header: false
-            background_opacity: 86
-            background_blur: 24
-            cards:
-              - type: custom:glass-popup-header
-                menu_color: accent
-                icon: mdi:music
-                name: Music
-                search: true
-                search_placeholder: Search music
-              - type: custom:glass-panel
-                glass: none
-                layout: row
-                gap: 14
-                padding: 0
-                align: stretch
-                height: 100%
-                responsive:
-                  mobile:
-                    layout: column
-                    height: auto
-                cards:
-                  - type: custom:glass-panel
-                    role: sidebar
-                    padding: 20
-                    view_layout:
-                      grow: 0
-                      shrink: 0
-                      basis: 36%
-                    cards:
-                      - type: custom:glass-media
-                        entity: media_player.living_room_speaker
-                        entities:
-                          - media_player.kitchen_speaker
-                          - media_player.office_speaker
-                          - media_player.bathroom_speaker
-                        library_from: media_player.youtube_music
-                        music_assistant_url: http://music-assistant.demo.invalid:8095   # the demo's own Music Assistant
-                        music_assistant_token: demo
-                        show: player
-                  - type: custom:glass-media
-                    entity: media_player.living_room_speaker
-                    entities:
-                      - media_player.kitchen_speaker
-                      - media_player.office_speaker
-                      - media_player.bathroom_speaker
-                    library_from: media_player.youtube_music
-                    music_assistant_url: http://music-assistant.demo.invalid:8095   # the demo's own Music Assistant
-                    music_assistant_token: demo
-                    show: library
-                    responsive:
-                      mobile:
-                        view_layout:
-                          grow: 0
-                          basis: auto
-                          height: 620px
-                    view_layout:
-                      grow: 1
-                      basis: 0px
           # a room each: what a tap on its card opens
           - type: custom:glass-popup
             hash: "#room-living"

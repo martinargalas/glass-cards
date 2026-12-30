@@ -8,6 +8,7 @@ import { resolveGlass, settings } from "../core/settings";
 import { openSheet, type SheetHandle } from "../core/sheet";
 import { setColumnStyle, type Tint } from "../core/card-sidebar";
 import { dockHome, dockKept, dockStays, isDockPage, lendDock, returnDock } from "../core/dock-lend";
+import type { PagePlace } from "../core/page-popups";
 import { popupMenu, type MenuKind } from "../core/popup-menu";
 export { popupMenu };
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind, type PeriodSource } from "../core/period";
@@ -33,6 +34,7 @@ import type { MenuButton } from "../core/popup-menu";
  *   width: 1280px        # in the middle of a tablet or computer (default 540px); a phone's whole width
  *   top: 40px            # its distance from the screen's top (default 0)
  *   fit: dashboard       # over the glass dashboard's own box instead (beside its docks, within its edges)
+ *   fit: page            # …or a page of the dashboard, not a window: beside the pages of the dock (its group) with a button for it
  *   header: false        # no title bar – e.g. with a glass-popup-header card as the first card
  *   header_height: 60    # the title bar's height, px (a glass-popup-header in it the same)
  *   close_size: 52       # its ×, px (default 44; a glass-popup-header's: as tall as its bar)
@@ -87,8 +89,9 @@ interface PopupConfig extends BaseCardConfig {
   close_outside?: boolean;
   auto_close?: number;
   /** dashboard: over a glass dashboard's own box on a tablet or a computer (beside its docks, within its
-   *  edges) instead of `width` and `top`; screen: the whole screen, over its docks too; a phone's is the whole screen either way */
-  fit?: "width" | "dashboard" | "screen";
+   *  edges) instead of `width` and `top`; screen: the whole screen, over its docks too; a phone's is the whole screen either way;
+   *  page: a page of the dashboard, drawn in it (core/page-popups) – on every device */
+  fit?: "width" | "dashboard" | "screen" | "page";
   /** on a phone: its cards take the whole window below its header, edge to edge and down under the bottom dock – for one
    *  card with `height: 100%` (a calendar, a map) */
   phone_fill?: boolean;
@@ -273,7 +276,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
 
   /** As tall as its window, a card with `height: 100%` taking what the others leave. */
   private _fills(c: PopupConfig, within: boolean): boolean {
-    return within && (settings.mode === "mobile" ? !!c.phone_fill : c.fit === "dashboard" || c.fit === "screen");
+    return within && (settings.mode === "mobile" ? !!c.phone_fill : c.fit === "dashboard" || c.fit === "page" || c.fit === "screen");
   }
 
   /** A dashboard with a main menu (a dock with keep: true) has a button for it: a page there, not a window over it. */
@@ -362,11 +365,24 @@ class GlassPopup extends GlassElement<PopupConfig> {
     this.openSidebar();
   }
 
+  /** fit: page – its page of the dashboard picked instead of a window; its hash goes away, as with the dock's other pages. */
+  private _toDashboardPage(): boolean {
+    if (this._config?.fit !== "page") return false;
+    const root = this._overlay()?.getRootNode();
+    const dash = root instanceof ShadowRoot ? (root.host as HTMLElement & { pagePlace?(hash: string): PagePlace | undefined }) : undefined;
+    const at = dash?.pagePlace?.(this._config.hash);
+    if (!at) return false;
+    setSelected(at.group, at.id);
+    this.sidebarClosed();
+    return true;
+  }
+
   /** Its cards, made when it opens and dropped when it closes: an unopened pop-up costs nothing. */
   override openSidebar() {
     // its settings for this device (responsive.mobile: a lighter or clearer window, other corners…)
     const c = this._config ? ((configForMode(this._config, settings.mode) as typeof this._config | null) ?? this._config) : undefined;
     if (!c) return;
+    if (this._toDashboardPage()) return;
     // pages: open already – a page's hash (its own address, as the dock switched it) turns to that page
     const at = this._pageHashes().indexOf(decodeURIComponent(location.hash));
     if (this._sheet?.open && c.pages?.length) {
@@ -411,7 +427,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       autoClose: () => (this.isPage() ? 0 : (c.pages?.[this._page]?.auto_close ?? c.auto_close)),
       // in a glass dashboard's overlay: drawn there, under its docks and beside its side docks
       within,
-      fit: c.fit === "dashboard",
+      fit: c.fit === "dashboard" || c.fit === "page",
       cover: c.fit === "screen",
       bleed: settings.mode === "mobile" && !!c.phone_fill,
       fade: c.opening === "fade",
