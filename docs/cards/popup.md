@@ -60,6 +60,8 @@ opening: fade
 scrim: frosted
 ```
 
+When one pop-up opens in place of another, the window's glass stays and only its content changes.
+
 ### Its own header
 
 The window has a title bar with the icon, the name and ×. For a glass bar with buttons instead, turn

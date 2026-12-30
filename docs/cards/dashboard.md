@@ -81,6 +81,8 @@ Below `breakpoints.mobile` (700 px) the areas stack and every card takes its pho
 
 `look` sets every card's materials at once, `wallpaper` the picture behind (the night one under `dark:`), `appearance` light, dark, by the system or by the sun. All of it: [Look and feel](../appearance.md).
 
+`house` puts [a house that follows the weather](../live-weather.md) in the wallpaper's place.
+
 ### Pop-ups and docks
 
 What floats over the page – the [docks](dock.md), [pop-ups](popup.md), [notifications](notifications.md) – goes into `overlay:`; or from another dashboard with `overlay_source`, so several dashboards share them.
@@ -150,6 +152,7 @@ What the address says stays in it as you move between the dashboard's pages.
 | `dock_space` | number \| "auto" | Space kept free at the bottom for a floating dock (bubble navigation). |
 | `appearance` | "auto" \| "light" \| "dark" \| "sun" | Light / dark mode |
 | `wallpaper` | string | Wallpaper over the HA theme's; the night one in `dark: { wallpaper }`, switched with the appearance. |
+| `house` | HouseConfig | A house that follows the weather, in the wallpaper's place by day and at night: `scene`, `weather`, `garden`, `snow` – see docs/live-weather.md. A phone shows its photo, or its own wallpaper. |
 | `liquid` | map of number | Liquid glass shader parameters (edge_intensity, rim_intensity, blur, tint, dispersion…). |
 | `round_button_size` | number | Every card's round button one size, px (default 40) – the player's play / pause round_button_primary_size (default 48) |
 | `round_button_primary_size` | number | Play / pause – The player's main button (px, default 48) |
@@ -172,7 +175,8 @@ What the address says stays in it as you move between the dashboard's pages.
 | `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |
 | `animations` | boolean | false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. |
 | `fullscreen` | boolean | Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. |
-| `fit_header` | boolean | With Home Assistant's header shown, the rows of panels with `pages` and `pages_fill` get lower by it, so all stays on one page (default on) |
+| `fit_header` | boolean | With Home Assistant's header shown, a panel's pages (`pages_fill`) get lower by it, so all stays on one page (default on). |
+| `fold_panels` | boolean | A panel of cards folds away by its edge, dragged column by column until it is gone – to see more of the picture behind it; a round button brings it back. Tablets and computers. A panel's `fold: false` keeps it in place. |
 
 ## Look
 
@@ -185,6 +189,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | `control_glass` | GlassMode | Material of the items inside |
 | `fill_height` | boolean | Full height |
 | `time_tint` | boolean | A faint warm tint of the glass at sunrise and sunset (on when not set; new dashboards have it off). |
+| `fold_glass` | material | fold_panels: the material of the button that brings a panel back (default: the panel's own glass) |
 <!-- /options -->
 
 ## Tips

@@ -59,7 +59,13 @@ browser. See [The demo dashboard](demo.md).
 
 In the dashboard's configuration in Home Assistant, like any card's. The only things kept in
 the browser are Dashboard Studio's own preferences (panel widths, the preview device), the last
-wallpaper (so a reload doesn't flash) and the version before your last save.
+wallpaper (so a reload doesn't flash), the version before your last save, and unfinished work on
+[your own house](live-weather.md#6-try-it-and-save).
+
+## Can the background show the weather outside?
+
+Yes: a house with live clouds, rain, snow and fog, by season, day and night – a ready one or a photo of your own.
+See [A house that follows the weather](live-weather.md).
 
 ## Something is wrong / I have an idea
 

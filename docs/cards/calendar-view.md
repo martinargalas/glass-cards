@@ -145,7 +145,7 @@ As every card, the **Appearance** tab sets each part: the material and colour of
 | `close` | boolean | in a Bubble Card pop-up: a close button (✕) that closes the pop-up (default true) |
 | `controls_in_header` | boolean | in a pop-up with a glass header: month / week / day / agenda in the header instead of over the photo |
 | `calendars_in_header` | boolean | … and the calendars, each shown or hidden (on a phone they stay over the photo) |
-| `calendars_style` | string | the calendars in the header: a button each (default), or `dropdown` – one drop-down with checkboxes, on a phone too |
+| `calendars_style` | "buttons" \| "dropdown" \| "" | the calendars in the header: a button each (default; a phone keeps them over the photo), or dropdown – one drop-down with a checkbox for each, on a phone too |
 
 ## Look
 

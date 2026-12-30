@@ -56,7 +56,7 @@ cards:
 
 On a phone, add `align: stretch`. The buttons then fill the row, and if the names don't fit, only the active button keeps its name.
 
-![On a phone: Night arming, 15 seconds left](../images/security/header-mobile.webp)
+![On a phone: Night arming, 18 seconds left](../images/security/header-mobile.webp)
 
 ![The Security pop-up on a phone](../images/rooms/phone-security.webp "phone")
 

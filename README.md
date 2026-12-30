@@ -31,6 +31,8 @@ app – or, for older tablets, the same look at almost no cost.
   Galaxy Tab, Nest Hub…), drag and drop, pop-ups, undo and safe saving.
 - **One dashboard for every screen** – it rearranges itself for phones, tablets and computers.
 - **Day and night** – its own wallpaper and look after sunset, per card if you want.
+- **The weather outside, behind the cards** – a [house with live clouds, rain, snow and fog](docs/live-weather.md),
+  in all four seasons – a ready one, or a photo of your own.
 - **Fast on wall tablets** – only panels blur; five looks from *liquid* to *solid*.
 - **A demo home inside** – one click adds a dashboard of a made-up home to try everything on,
   without touching your devices: one room at a time with a dock, or all the rooms on one page.

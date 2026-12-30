@@ -159,6 +159,10 @@ The dock is never wider than the screen. The buttons that don't fit scroll insid
 
 With a paged panel (`pages: true`, see [Panel → Pages](panel.md#pages)) the room picked shows the pages as dots under its name (beside it at the side); a tap on it again turns to the next page, a dot picks one.
 
+### Tabs at a dock
+
+A [Tabs](tabs.md#at-a-dock) card with `dock: left` shows its tabs here, in a capsule of their own after the dock's buttons, while the page it is on is shown – the floors of a house on the page of rooms, for example.
+
 ### Lent to a pop-up
 
 ![The dock lent to the Energy pop-up](../images/dock/popup.webp)

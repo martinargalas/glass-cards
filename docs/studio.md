@@ -63,6 +63,7 @@ Above the preview:
 - **Animations** – off: the preview holds still, no animations or transitions.
 - **Lock cards** – on: the cards in the preview can't be operated (no hover, wheel or typing changes them); only the docks' buttons and the view switches react – handy while you arrange.
 - **Day / night** – follow the dashboard's setting, or force day or night to tune the night look.
+- **Weather as now** – with a [house that follows the weather](live-weather.md) in the background: the house in any weather, only here in the preview.
 
 ### When it doesn't fit the window
 
@@ -161,6 +162,8 @@ The structure has a **Pop-ups** section:
   dock (names or icons alone); a name or an icon it lacks there is taken from the pop-up it opens. One that switches the pages of its dock (a
   `group` and an `id`) works only in a dock of the same group, and a dock keeps at least one button. In a
   dock with more buttons than fit a drag scrolls it: use the menu there.
+- A click on [tabs shown at a dock](cards/tabs.md#at-a-dock) switches the tab and opens the settings of their Tabs card.
+- A pop-up that is [a page of the dashboard](cards/popup.md#a-page-of-the-dashboard) – its **Size** is *A page of the dashboard (no window)* – opens as that page: a click on its dock button picks it here and turns to it.
 - **Pop-ups from another dashboard** keeps them in one place for several dashboards (a tablet
   and a phone dashboard sharing the same windows).
 - Pop-ups no button opens are marked *unused*.

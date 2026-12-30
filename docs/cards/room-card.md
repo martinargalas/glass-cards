@@ -37,7 +37,7 @@ entities:
 
 ### Image full
 
-`layout: image-full` – the photo edge to edge, the name, the status and the buttons on a glass bar over it; `bar: split` puts them on capsules of their own – the picture at the top. `bar_radius` is how round the bar is, in px. A new card starts at 32, fully round ends; without it the bar follows the card's corners, so cards made earlier look the same.
+`layout: image-full` – the photo edge to edge, the name, the status and the buttons on a glass bar over it; `bar: split` puts them on capsules of their own – the picture at the top. `bar_radius` is how round the bar is, in px. A new card starts at 32, fully round ends; without it the bar follows the card's corners, so cards made earlier look the same. With `bar_glass: none` the name and buttons sit on the photo itself; white text gets a soft shade along the photo's bottom edge.
 
 ![Image full](../images/room-card/image-full.webp)
 

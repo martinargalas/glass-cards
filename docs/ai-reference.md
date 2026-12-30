@@ -124,6 +124,8 @@ responsive: { mobile: { view_layout: { span: 2 } } }
 | The weather | [`glass-clock-weather`](cards/clock-weather.md) | `variant: tile` for a grid |
 | A whole room on one tile | [`glass-room-card`](cards/room-card.md) | for an overview of rooms |
 | What is on right now | [`glass-now`](cards/now.md) | |
+| What happened at home and who did it | [`glass-activity`](cards/activity.md) | in a pop-up; list its entities in groups |
+| Rooms on several floors | [`glass-tabs`](cards/tabs.md#floors-of-the-house) with a panel's `floor_group` | the floors come from Home Assistant; `dock: left` puts them at the dock |
 | Short facts in a line | [`glass-status-bar`](cards/status-bar.md) | |
 
 All of them: [the cards](README.md#the-cards).
@@ -155,6 +157,8 @@ All of them: [the cards](README.md#the-cards).
   coloured devices `color: accent-2` and `color: accent-3` instead of a hex, so the whole dashboard follows when the user picks
   another theme. The user's own three: `palette: custom` with `custom_palette`. See [Theme colours](appearance.md#theme-colours).
 - **Gradients** (`card_background`, after version 1.12.4) only when the user asks, and on one card a screen: see [Card backgrounds](appearance.md#card-backgrounds).
+- A house that follows the weather behind the cards is one block, `house: { scene: modern }` – [how](live-weather.md#in-yaml). The user's own photo is
+  made in Dashboard Studio only: point them to [the steps](live-weather.md#your-own-house), don't write `own` yourself.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
 - Names and texts in Home Assistant's language (`language` in its config), whatever language you chat in; units, currency

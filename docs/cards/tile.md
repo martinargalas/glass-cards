@@ -84,6 +84,19 @@ entity: light.floor_lamp
 color: "#e0a040"
 ```
 
+### When it is lit
+
+A tile is lit while its device is on. `active` takes any [condition](../actions-and-conditions.md#conditions) instead. A scene or a button has no on or off, a tap only runs it – `last_of` lights the one that was run last:
+
+```yaml
+type: custom:glass-tile
+entity: scene.living_room_relax
+name: Relax
+size: small
+active:
+  last_of: [scene.living_room_relax, scene.living_room_read, scene.living_room_movie]
+```
+
 ### Level
 
 The bar of a large tile is the device's level – drag along it. It sets a light's brightness, a speaker's volume, a fan's speed or a blind's position. On a small tile the same drag goes across the whole tile; `drag_level: false` turns it off.

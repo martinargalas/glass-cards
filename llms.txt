@@ -16,6 +16,7 @@ Read the reference first, then the page of each card you use: every page ends wi
 
 - [Layout](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/layout.md): areas, panels, pages, phones and tablets
 - [Look and feel](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/appearance.md): looks, materials, colours, wallpapers, day and night
+- [A house that follows the weather](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/live-weather.md): `house:` of the dashboard – live weather and seasons over a photo of a house, the snow sensor, the user's own photo
 - [Actions and conditions](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/actions-and-conditions.md): taps, menus, visibility, rules
 - [Sidebar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/sidebar.md): the panel a card opens at the side
 - [Periods](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/periods.md): day, week, month and year on energy pages
@@ -23,6 +24,7 @@ Read the reference first, then the page of each card you use: every page ends wi
 
 ## Cards
 
+- [Activity](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/activity.md): `custom:glass-activity` – What happened at home, day by day, and who did it – from Home Assistant's logbook
 - [Calendar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/calendar.md): `custom:glass-calendar` – Upcoming events, grouped by day
 - [Clock and weather](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/clock-weather.md): `custom:glass-clock-weather` – Big clock, the weather now and a forecast with temperature bars
 - [Date header](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/cards/date-header.md): `custom:glass-date-header` – The date or a greeting, holidays, name days, one-line facts

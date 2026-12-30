@@ -34,9 +34,14 @@ The same made-up home comes laid out three ways – pick one, or add more:
 - **Security** shows four cameras at once, with the recordings of all of them beside; a tap on one shows it alone.
 - **Calendar** has its views and calendars in the pop-up's header.
 - **Activity** is the [activity card](cards/activity.md): what happened at home and who did it.
-- **Rooms** – nine [room cards](cards/room-card.md) of one size, a photo of each; they fill the screen's height. A photo is in colour while the room's lights are on, grey when they are off. The blinds' button opens a ring of choices. A tap on a card opens the room: its thermostat, lights, blinds, player and appliances.
-- **On a phone** the photo is at the top, the cards under it and the dock at the bottom.
-- **Your own house** – put its photo under *Appearance → Wallpaper*, the night one under `dark:`. A phone can have its own: `responsive: { mobile: { wallpaper: /local/house-phone.jpg } }`.
+- **Rooms** – nine [room cards](cards/room-card.md) of one size, a photo of each; they fill the screen's height. A photo is in colour while the room's lights are on, grey when they are off, and takes their brightness and warmth. The floors are a capsule under the dock at the side: pick one and only its rooms stay. The buttons of the blinds, the TV, speakers, the lock and the mower open a ring of choices. A tap on a card opens the room: its thermostat, lights, blinds, player and appliances.
+- **A clock** in white round digits stands on the photo, with the alarm and the solar power above the player.
+- **On a phone** the photo is at the top, the cards under it. The main menu is at the bottom; Activity, Calendar, Security, Scenes and Music are at the top.
+- **Live weather and your own house** – pick **House with weather** under *Appearance → Background*: the weather outside over one of two houses, or over yours, [step by step](live-weather.md). A plain photo works too: *Background → Picture*, the night one after switching to **At night**. A phone can have its own: `responsive: { mobile: { wallpaper: /local/house-phone.jpg } }`.
+
+| Rooms | On a phone |
+| --- | --- |
+| ![The House demo's rooms, the floors at the left](images/house/rooms.webp) | ![The House demo on a phone](images/house/phone.webp "phone") |
 
 They are different approaches, so they live side by side as dashboards of their own – changing one
 never touches the others.

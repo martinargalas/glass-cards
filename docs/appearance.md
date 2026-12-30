@@ -305,6 +305,9 @@ with the cards; any image URL works too (`/local/wallpapers/my-day.jpg`). Empty 
 | Warm room | `glass:room-brown-day` | `glass:room-brown-night` |
 | House | `glass:house-day`, for a phone `glass:house-phone-day` | `glass:house-night`, `glass:house-phone-night` |
 
+**A house that follows the weather** instead of a picture: **Background → House with weather** – live clouds, rain, snow and
+fog, a garden for each season, day and night. How to set it up, and how to use a photo of your own house: [A house that follows the weather](live-weather.md).
+
 A phone can have a picture of its own – `responsive: { mobile: { wallpaper: … } }`, its night one under `dark:` the same way.
 
 The wallpaper is set by the glass dashboard and remembered by the browser, so a reload at night

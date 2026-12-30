@@ -136,8 +136,6 @@ sidebar:
 | `animated_icons` | boolean | Animated icons |
 | `icon_style` | "realistic" \| "flat" \| "mdi" | Big icon: flat (default, the original set) \| realistic \| mdi. Forecast icons always stay flat. |
 | `bar_style` | "temperature" \| "theme" \| "single" | forecast bars: temperature (default, warm to cold colours), theme (the theme's colours: from its second one to its accent) or single (bar_color); track_color under them |
-| `bar_cold_color` | string | bar_style theme: the coldest end's own colour |
-| `bar_warm_color` | string | bar_style theme: the warmest end's own colour |
 | `divider_size` | number | Divider thickness |
 | `divider_style` | "line" \| "fade" | their look: line (default) or fade – thin, fading out to both ends (as the room thermostat's) |
 | `tap_action` | action | Tap |
@@ -148,6 +146,8 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 
 | Option | Type | What it does |
 | --- | --- | --- |
+| `bar_cold_color` | string | bar_style theme: the coldest and the warmest end's own colours |
+| `bar_warm_color` | string | Colour of the bar warm (a tint of its material). |
 | `bar_color` | string | Colour of the bar (a tint of its material). |
 | `track_color` | string | Colour of the track (a tint of its material). |
 | `precip_color` | string | the precipitation figures in the forecast and the rain bars of the next two hours |

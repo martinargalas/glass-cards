@@ -35,13 +35,15 @@ Set the pop-up's own header off – `header: false` on a [glass pop-up](popup.md
 
 ### Cards in the middle
 
-`cards:` go between the title and the buttons – a [period bar](period-bar.md), [tabs](tabs.md), the [alarm's modes](security.md#in-a-pop-ups-header). Here the Devices pop-up: its categories as chips, its rooms as a drop-down, no name beside the icon.
+`cards:` go between the title and the buttons – a [period bar](period-bar.md), [tabs](tabs.md), the [alarm's modes](security.md#in-a-pop-ups-header). Here the Devices pop-up: its categories as chips, its rooms as a drop-down.
 
 ![The Devices pop-up's header: chips and a drop-down](../images/popup-header/devices.webp)
 
 ### On a phone
 
-A phone's header shows the pop-up's [bottom menu](popup.md#the-bottom-menu) – its periods or pages – and puts the header's cards in a row under it. The icon and the close button stand at its sides. `dock: false` leaves the menu in the dock.
+A phone's header shows the pop-up's [bottom menu](popup.md#the-bottom-menu) – its periods or pages – and puts the header's cards in a row under it. The icon sits in the bar, the close button beside it. `dock: false` leaves the menu in the dock.
+
+Drop-downs side by side share the width equally; one alone takes the end of the bar, beside the pop-up's name. A period bar and its kinds fit one row, the kinds as a drop-down, and the period shortens to the room there is: *Wednesday 12/30*, *Wed 12/30*, *12/30*.
 
 ![The Energy pop-up's header on a phone](../images/popup-header/phone.webp "phone")
 
@@ -51,7 +53,7 @@ On a dashboard whose [dock is the main menu](dock.md) (`keep: true`), the header
 
 ### The icon
 
-`icon_place` says where the icon goes: `inline` in the bar, `apart` in a round of its own, or `none`. `menu_glass` and `menu_color` are the look of the picked item.
+`icon_place` says where the icon goes: `inline` in the bar, `apart` in a round of its own, or `none`. `show_name: false` leaves the icon alone, so tabs and filters have more room. `menu_glass` and `menu_color` are the look of the picked item; `menu_color: accent` colours the header's drop-downs too.
 
 ### Buttons
 
@@ -86,7 +88,7 @@ With `title_width` the field starts where the content under it starts (e.g. the 
 | `bar_height` | number | the bar's height, px (default: the pop-up's `header_height`, else as the dashboard's own header or 56) |
 | `close_size` | number | the close button's size, px (default: the pop-up's `close_size`, else as tall as the bar) |
 | `dock` | boolean | on a phone: the pop-up's bottom menu (its periods, its pages) shown in the header, the header's cards in a row under it (default true) |
-| `icon_place` | "none" \| "apart" \| "inline" \| "" | the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without the name; `none`. Default: apart when the header shows the menu on a phone, else inline |
+| `icon_place` | "none" \| "apart" \| "inline" \| "" | the pop-up's icon: `inline` – in the bar before the name; `apart` – a round of its own before the bar, without the name; `none`. Default: inline |
 | `search` | boolean | a search field: what's typed searches the library of a media player card in the same pop-up |
 | `search_placeholder` | string | the search field's text (default Search) |
 | `buttons` | { name?: string; icon?: string; tap_action?: action; active?: condition; align?: "start" \| "end"; confirm?: boolean }[] | Buttons (name, icon, tap_action) |

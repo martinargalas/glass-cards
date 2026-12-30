@@ -67,6 +67,8 @@ by [Sian-Lee-SA](https://github.com/Sian-Lee-SA).
         countdown: { entity: switch.office_blind_pause, duration: 3600 }
 ```
 
+The items open in a half ring round the button; in a corner of the screen the ring turns inwards. `color: accent` on an item gives it the dashboard's accent.
+
 ## Conditions
 
 Conditions decide when something is lit, coloured, shown or hidden – without templates.

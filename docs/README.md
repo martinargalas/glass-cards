@@ -97,6 +97,7 @@ YAML is there for when you want to copy, share or fine-tune.
 
 - [Recipes](recipes.md) – a wall tablet, a phone dashboard, energy charts, a quiet night look
 - [Day, Week, Month, Year](periods.md) – values, charts and headings that follow the period picked: energy pages step by step
+- [A house that follows the weather](live-weather.md) – clouds, rain, snow and fog over a photo of a house, all four seasons, day and night – with your own house step by step
 - [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
 - [Blinds that follow the sun](automation-cards.md) – the automation cards, with the helpers and the automation behind them
 - [Questions and answers](faq.md) – performance, themes, card_mod, other cards inside, troubleshooting
