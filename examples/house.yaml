@@ -1,6 +1,6 @@
 # The demo home, house layout: a photo of the house, a big clock on it (a tablet) and the home's cards at the side (`demo: true`).
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
-# Its pop-ups are the rooms demo's (rooms-popups.yaml).
+# Its own pop-ups are here; those of the rooms demo it doesn't have (rooms-popups.yaml, tablet) the build puts in its overlay.
 title: Glass demo – house
 views:
   - title: Home
@@ -27,10 +27,6 @@ views:
         breakpoints:
           mobile: 900
           desktop: 1500
-        overlay_source:
-          dashboard: glass-demo-house-popups
-          view: tablet
-          nav: false
         responsive:
           mobile:
             wallpaper: glass:house-phone-day
@@ -70,30 +66,48 @@ views:
                       mobile:
                         padding: 4px 4px 0
                         height: 38vh
+                        # people at the top, the chips right above the cards
+                        justify: space-between
                     cards:
-                      # a tablet on the wall: a big clock in round glass digits (a phone has its own)
+                      # a phone: who is home at the right (a tablet has them in the top dock's status)
+                      - type: custom:glass-people
+                        size: 32
+                        align: end
+                        visible_on:
+                          - mobile
+                        people:
+                          - entity: person.alex
+                            battery: sensor.alex_phone_battery
+                            battery_state: sensor.alex_phone_battery_state
+                          - entity: person.sam
+                            battery: sensor.sam_phone_battery
+                            battery_state: sensor.sam_phone_battery_state
+                        view_layout:
+                          grow: 0
+                          # the badges reach past the avatars: they end at the dock's edge
+                          margin: 0 6px 0 0
+                      # a tablet: the time in round digits on the sky, white by day and night (a phone has its own)
                       - type: custom:glass-screensaver
                         layout: glass
                         background: none
                         fill_height: false
-                        height: 190
+                        height: 80
                         position: top-left
                         direction: row
-                        size: 80
-                        # dark glass on the bright sky, light glass at night
-                        number_color: "#34444f"
-                        number_tint: 82
-                        dark:
-                          number_color: "#ffffff"
-                        date: above
-                        date_align: left
+                        size: 50
+                        number_glass: flat
+                        number_color: "#ffffff"
+                        number_weight: 500
+                        date: none
+                        date_color: "#ffffff"
                         shift: false
                         visible_on:
                           - tablet
                           - desktop
-                        # takes the photo's height: the chips stand by the player
+                        # takes the photo's height: the chips stand by the player; its digits begin at the chips' edge
                         view_layout:
                           grow: 1
+                          margin: 0 0 0 -18px
                       - type: custom:glass-panel
                         layout: row
                         glass: none
@@ -104,9 +118,12 @@ views:
                           grow: 0
                         cards:
                           - type: custom:glass-status-bar
-                            control_glass: liquid-gl
+                            # the player's material, right under them
+                            pill_glass: frosted
+                            dark:
+                              pill_color: "#0e0f11"
                             align: start
-                            size: 40
+                            size: 34
                             items:
                               - entity: alarm_control_panel.home_alarm
                                 icon: mdi:shield-check-outline
@@ -135,20 +152,6 @@ views:
                                   navigation_path: "#energy-overview"
                             view_layout:
                               grow: 0
-                          - type: custom:glass-people
-                            size: 32
-                            # a tablet has them in the top right corner (the top dock's status)
-                            visible_on:
-                              - mobile
-                            people:
-                              - entity: person.alex
-                                battery: sensor.alex_phone_battery
-                                battery_state: sensor.alex_phone_battery_state
-                              - entity: person.sam
-                                battery: sensor.sam_phone_battery
-                                battery_state: sensor.sam_phone_battery_state
-                            view_layout:
-                              grow: 0
                       - type: custom:glass-panel
                         layout: column
                         glass: none
@@ -159,6 +162,7 @@ views:
                           - desktop
                         view_layout:
                           grow: 0
+                          shrink: 0
                         cards:
                           - type: custom:glass-media
                             entity: media_player.living_room_speaker
@@ -513,7 +517,7 @@ views:
               - icon: mdi:music
                 name: Music
                 link: "#music"
-          # its own pop-ups; the others come from overlay_source
+          # its own pop-ups; the others (Climate, Devices, Alerts, Energy, the alarm…) come from rooms-popups.yaml with the build
           - type: custom:glass-popup
             hash: "#activity"
             fit: dashboard

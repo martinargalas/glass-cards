@@ -62,9 +62,13 @@ sidebar, and Dashboard Studio tells you (**Show in the sidebar**). Delete it and
 
 > You need to be an administrator to add a dashboard.
 
-Each layout adds two dashboards: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
+The classic and the rooms layout add two dashboards each: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
 (the pop-up windows live there, as Glass Cards keeps them – see [Layout → Pop-ups](layout.md#pop-ups)).
-The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**; the house one the same with **– house**.
+The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**.
+The house layout is one dashboard, **Glass demo – house**: its pop-ups are inside it.
+
+> A house demo you added earlier and changed keeps its pop-ups in **Glass demo – house – pop-ups**. Keep
+> that dashboard too; the newest house demo doesn't use it.
 
 > **Keep the pop-ups dashboard.** It is hidden from the sidebar but listed in *Settings → Dashboards*.
 > The demo's pop-ups – and what you change in them – live there. Deleted by mistake? Pick the same

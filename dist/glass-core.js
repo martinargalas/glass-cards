@@ -29,7 +29,7 @@ const wt = (n) => new V_(typeof n == "string" ? n : n + "", void 0, a0), it = (n
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(s) + n[a + 1], n[0]);
   return new V_(e, n, a0);
-}, Ww = (n, t) => {
+}, jw = (n, t) => {
   if (s0) n.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
   else for (const e of t) {
     const i = document.createElement("style"), s = fl.litNonce;
@@ -45,10 +45,10 @@ const wt = (n) => new V_(typeof n == "string" ? n : n + "", void 0, a0), it = (n
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: jw, defineProperty: Uw, getOwnPropertyDescriptor: Bw, getOwnPropertyNames: Hw, getOwnPropertySymbols: Gw, getPrototypeOf: Kw } = Object, jc = globalThis, cg = jc.trustedTypes, Yw = cg ? cg.emptyScript : "", Vw = jc.reactiveElementPolyfillSupport, bo = (n, t) => n, Nh = { toAttribute(n, t) {
+const { is: Uw, defineProperty: Bw, getOwnPropertyDescriptor: Hw, getOwnPropertyNames: Gw, getOwnPropertySymbols: Kw, getPrototypeOf: Yw } = Object, jc = globalThis, cg = jc.trustedTypes, Vw = cg ? cg.emptyScript : "", Xw = jc.reactiveElementPolyfillSupport, bo = (n, t) => n, Nh = { toAttribute(n, t) {
   switch (t) {
     case Boolean:
-      n = n ? Yw : null;
+      n = n ? Vw : null;
       break;
     case Object:
     case Array:
@@ -73,7 +73,7 @@ const { is: jw, defineProperty: Uw, getOwnPropertyDescriptor: Bw, getOwnProperty
       }
   }
   return e;
-} }, X_ = (n, t) => !jw(n, t), dg = { attribute: !0, type: String, converter: Nh, reflect: !1, useDefault: !1, hasChanged: X_ };
+} }, X_ = (n, t) => !Uw(n, t), dg = { attribute: !0, type: String, converter: Nh, reflect: !1, useDefault: !1, hasChanged: X_ };
 Symbol.metadata ??= Symbol("metadata"), jc.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let qa = class extends HTMLElement {
   static addInitializer(t) {
@@ -85,11 +85,11 @@ let qa = class extends HTMLElement {
   static createProperty(t, e = dg) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
       const i = Symbol(), s = this.getPropertyDescriptor(t, i, e);
-      s !== void 0 && Uw(this.prototype, t, s);
+      s !== void 0 && Bw(this.prototype, t, s);
     }
   }
   static getPropertyDescriptor(t, e, i) {
-    const { get: s, set: a } = Bw(this.prototype, t) ?? { get() {
+    const { get: s, set: a } = Hw(this.prototype, t) ?? { get() {
       return this[e];
     }, set(o) {
       this[e] = o;
@@ -104,13 +104,13 @@ let qa = class extends HTMLElement {
   }
   static _$Ei() {
     if (this.hasOwnProperty(bo("elementProperties"))) return;
-    const t = Kw(this);
+    const t = Yw(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
     if (this.hasOwnProperty(bo("finalized"))) return;
     if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(bo("properties"))) {
-      const e = this.properties, i = [...Hw(e), ...Gw(e)];
+      const e = this.properties, i = [...Gw(e), ...Kw(e)];
       for (const s of i) this.createProperty(s, e[s]);
     }
     const t = this[Symbol.metadata];
@@ -156,7 +156,7 @@ let qa = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Ww(t, this.constructor.elementStyles), t;
+    return jw(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((t) => t.hostConnected?.());
@@ -256,20 +256,20 @@ let qa = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-qa.elementStyles = [], qa.shadowRootOptions = { mode: "open" }, qa[bo("elementProperties")] = /* @__PURE__ */ new Map(), qa[bo("finalized")] = /* @__PURE__ */ new Map(), Vw?.({ ReactiveElement: qa }), (jc.reactiveElementVersions ??= []).push("2.1.2");
+qa.elementStyles = [], qa.shadowRootOptions = { mode: "open" }, qa[bo("elementProperties")] = /* @__PURE__ */ new Map(), qa[bo("finalized")] = /* @__PURE__ */ new Map(), Xw?.({ ReactiveElement: qa }), (jc.reactiveElementVersions ??= []).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const n0 = globalThis, hg = (n) => n, Ol = n0.trustedTypes, pg = Ol ? Ol.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, J_ = "$lit$", rs = `lit$${Math.random().toFixed(9).slice(2)}$`, Q_ = "?" + rs, Xw = `<${Q_}>`, Qs = document, Bo = () => Qs.createComment(""), Ho = (n) => n === null || typeof n != "object" && typeof n != "function", o0 = Array.isArray, Jw = (n) => o0(n) || typeof n?.[Symbol.iterator] == "function", id = `[ 	
+const n0 = globalThis, hg = (n) => n, Ol = n0.trustedTypes, pg = Ol ? Ol.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, J_ = "$lit$", rs = `lit$${Math.random().toFixed(9).slice(2)}$`, Q_ = "?" + rs, Jw = `<${Q_}>`, Qs = document, Bo = () => Qs.createComment(""), Ho = (n) => n === null || typeof n != "object" && typeof n != "function", o0 = Array.isArray, Qw = (n) => o0(n) || typeof n?.[Symbol.iterator] == "function", id = `[ 	
 \f\r]`, Tn = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ug = /-->/g, gg = />/g, zs = RegExp(`>|${id}(?:([^\\s"'>=/]+)(${id}*=${id}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), mg = /'/g, fg = /"/g, Z_ = /^(?:script|style|textarea|title)$/i, tb = (n) => (t, ...e) => ({ _$litType$: n, strings: t, values: e }), u = tb(1), B = tb(2), ys = Symbol.for("lit-noChange"), f = Symbol.for("lit-nothing"), _g = /* @__PURE__ */ new WeakMap(), Us = Qs.createTreeWalker(Qs, 129);
 function eb(n, t) {
   if (!o0(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return pg !== void 0 ? pg.createHTML(t) : t;
 }
-const Qw = (n, t) => {
+const Zw = (n, t) => {
   const e = n.length - 1, i = [];
   let s, a = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = Tn;
   for (let r = 0; r < e; r++) {
@@ -277,7 +277,7 @@ const Qw = (n, t) => {
     let c, d, h = -1, p = 0;
     for (; p < l.length && (o.lastIndex = p, d = o.exec(l), d !== null); ) p = o.lastIndex, o === Tn ? d[1] === "!--" ? o = ug : d[1] !== void 0 ? o = gg : d[2] !== void 0 ? (Z_.test(d[2]) && (s = RegExp("</" + d[2], "g")), o = zs) : d[3] !== void 0 && (o = zs) : o === zs ? d[0] === ">" ? (o = s ?? Tn, h = -1) : d[1] === void 0 ? h = -2 : (h = o.lastIndex - d[2].length, c = d[1], o = d[3] === void 0 ? zs : d[3] === '"' ? fg : mg) : o === fg || o === mg ? o = zs : o === ug || o === gg ? o = Tn : (o = zs, s = void 0);
     const g = o === zs && n[r + 1].startsWith("/>") ? " " : "";
-    a += o === Tn ? l + Xw : h >= 0 ? (i.push(c), l.slice(0, h) + J_ + l.slice(h) + rs + g) : l + rs + (h === -2 ? r : g);
+    a += o === Tn ? l + Jw : h >= 0 ? (i.push(c), l.slice(0, h) + J_ + l.slice(h) + rs + g) : l + rs + (h === -2 ? r : g);
   }
   return [eb(n, a + (n[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
@@ -286,7 +286,7 @@ let Ph = class ib {
     let s;
     this.parts = [];
     let a = 0, o = 0;
-    const r = t.length - 1, l = this.parts, [c, d] = Qw(t, e);
+    const r = t.length - 1, l = this.parts, [c, d] = Zw(t, e);
     if (this.el = ib.createElement(c, i), Us.currentNode = this.el.content, e === 2 || e === 3) {
       const h = this.el.content.firstChild;
       h.replaceWith(...h.childNodes);
@@ -295,7 +295,7 @@ let Ph = class ib {
       if (s.nodeType === 1) {
         if (s.hasAttributes()) for (const h of s.getAttributeNames()) if (h.endsWith(J_)) {
           const p = d[o++], g = s.getAttribute(h).split(rs), m = /([.?@])?(.*)/.exec(p);
-          l.push({ type: 1, index: a, name: m[2], strings: g, ctor: m[1] === "." ? ty : m[1] === "?" ? ey : m[1] === "@" ? iy : Uc }), s.removeAttribute(h);
+          l.push({ type: 1, index: a, name: m[2], strings: g, ctor: m[1] === "." ? ey : m[1] === "?" ? iy : m[1] === "@" ? sy : Uc }), s.removeAttribute(h);
         } else h.startsWith(rs) && (l.push({ type: 6, index: a }), s.removeAttribute(h));
         if (Z_.test(s.tagName)) {
           const h = s.textContent.split(rs), p = h.length - 1;
@@ -324,7 +324,7 @@ function pn(n, t, e = n, i) {
   const a = Ho(t) ? void 0 : t._$litDirective$;
   return s?.constructor !== a && (s?._$AO?.(!1), a === void 0 ? s = void 0 : (s = new a(n), s._$AT(n, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = s : e._$Cl = s), s !== void 0 && (t = pn(n, s._$AS(n, t.values), s, i)), t;
 }
-let Zw = class {
+let ty = class {
   constructor(t, e) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = e;
   }
@@ -341,7 +341,7 @@ let Zw = class {
     for (; l !== void 0; ) {
       if (o === l.index) {
         let c;
-        l.type === 2 ? c = new Sn(a, a.nextSibling, this, t) : l.type === 1 ? c = new l.ctor(a, l.name, l.strings, this, t) : l.type === 6 && (c = new sy(a, this, t)), this._$AV.push(c), l = i[++r];
+        l.type === 2 ? c = new Sn(a, a.nextSibling, this, t) : l.type === 1 ? c = new l.ctor(a, l.name, l.strings, this, t) : l.type === 6 && (c = new ay(a, this, t)), this._$AV.push(c), l = i[++r];
       }
       o !== l?.index && (a = Us.nextNode(), o++);
     }
@@ -371,7 +371,7 @@ class Sn {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = pn(this, t, e), Ho(t) ? t === f || t == null || t === "" ? (this._$AH !== f && this._$AR(), this._$AH = f) : t !== this._$AH && t !== ys && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Jw(t) ? this.k(t) : this._(t);
+    t = pn(this, t, e), Ho(t) ? t === f || t == null || t === "" ? (this._$AH !== f && this._$AR(), this._$AH = f) : t !== this._$AH && t !== ys && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Qw(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -386,7 +386,7 @@ class Sn {
     const { values: e, _$litType$: i } = t, s = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = Ph.createElement(eb(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === s) this._$AH.p(e);
     else {
-      const a = new Zw(s, this), o = a.u(this.options);
+      const a = new ty(s, this), o = a.u(this.options);
       a.p(e), this.T(o), this._$AH = a;
     }
   }
@@ -436,7 +436,7 @@ let Uc = class {
     t === f ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 };
-class ty extends Uc {
+class ey extends Uc {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -444,7 +444,7 @@ class ty extends Uc {
     this.element[this.name] = t === f ? void 0 : t;
   }
 }
-class ey extends Uc {
+class iy extends Uc {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -452,7 +452,7 @@ class ey extends Uc {
     this.element.toggleAttribute(this.name, !!t && t !== f);
   }
 }
-class iy extends Uc {
+class sy extends Uc {
   constructor(t, e, i, s, a) {
     super(t, e, i, s, a), this.type = 5;
   }
@@ -465,7 +465,7 @@ class iy extends Uc {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-let sy = class {
+let ay = class {
   constructor(t, e, i) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = e, this.options = i;
   }
@@ -476,8 +476,8 @@ let sy = class {
     pn(this, t);
   }
 };
-const ay = { I: Sn }, ny = n0.litHtmlPolyfillSupport;
-ny?.(Ph, Sn), (n0.litHtmlVersions ??= []).push("3.3.3");
+const ny = { I: Sn }, oy = n0.litHtmlPolyfillSupport;
+oy?.(Ph, Sn), (n0.litHtmlVersions ??= []).push("3.3.3");
 const sb = (n, t, e) => {
   const i = e?.renderBefore ?? t;
   let s = i._$litPart$;
@@ -516,10 +516,10 @@ let be = class extends qa {
   }
 };
 be._$litElement$ = !0, be.finalized = !0, r0.litElementHydrateSupport?.({ LitElement: be });
-const oy = r0.litElementPolyfillSupport;
-oy?.({ LitElement: be });
+const ry = r0.litElementPolyfillSupport;
+ry?.({ LitElement: be });
 (r0.litElementVersions ??= []).push("4.2.2");
-const ry = {
+const ly = {
   "{n} lights": { one: "{n} light", other: "{n} lights" },
   "{n} cards": { one: "{n} card", other: "{n} cards" },
   "{n} pop-ups": { one: "{n} pop-up", other: "{n} pop-ups" },
@@ -560,7 +560,7 @@ const ry = {
   es: () => import("./lang-es.js?v=0fd504d84c").then((n) => n.es),
   fr: () => import("./lang-fr.js?v=9e6c74e1b1").then((n) => n.fr),
   "pt-BR": () => import("./lang-ptBR.js?v=36f08dc902").then((n) => n.ptBR)
-}, W3 = [
+}, j3 = [
   ["en", "English"],
   ["cs", "Čeština"],
   // i18n-ok
@@ -573,7 +573,7 @@ const ry = {
   // i18n-ok
   ["pt-BR", "Português (Brasil)"]
   // i18n-ok
-], Bc = (n) => n in Dh ? n : n.split("-")[0] in Dh ? n.split("-")[0] : "", l0 = {}, ab = {}, ly = 1500, vo = {};
+], Bc = (n) => n in Dh ? n : n.split("-")[0] in Dh ? n.split("-")[0] : "", l0 = {}, ab = {}, cy = 1500, vo = {};
 let Zs = "en";
 function Hc(n = Zs) {
   const t = Bc(n);
@@ -588,24 +588,24 @@ function c0(n = Zs) {
   if (!(!t || l0[t])) {
     if (!(t in ab)) {
       const e = Hc(n);
-      vo[t] = Promise.race([e, new Promise((i) => setTimeout(i, ly))]).then(() => {
+      vo[t] = Promise.race([e, new Promise((i) => setTimeout(i, cy))]).then(() => {
         vo[t] = void 0;
       });
     }
     return vo[t];
   }
 }
-const Nt = () => Zs, cy = () => Bc(Zs) ? Zs : "en";
+const Nt = () => Zs, dy = () => Bc(Zs) ? Zs : "en";
 function pr(n) {
   const t = n?.locale?.language || n?.language;
   !t || t === Zs || (Zs = t, c0(), window.dispatchEvent(new CustomEvent("glass-lang", { detail: t })));
 }
 function v(n, t) {
-  return dy(cy(), n, t);
+  return hy(dy(), n, t);
 }
-function dy(n, t, e) {
+function hy(n, t, e) {
   const i = l0[Bc(n)];
-  let s = i?.[t] ?? ry[t] ?? t;
+  let s = i?.[t] ?? ly[t] ?? t;
   if (typeof s == "object") {
     const a = Number(e?.n ?? 0);
     s = s[new Intl.PluralRules(i ? n : "en").select(a)] ?? s.other ?? t;
@@ -626,7 +626,7 @@ function me() {
     return !1;
   }
 }
-const hy = me;
+const py = me;
 function It(n) {
   if (me()) return !1;
   for (let t = n; t; t = t instanceof ShadowRoot ? t.host : t.parentNode)
@@ -634,10 +634,10 @@ function It(n) {
   return !0;
 }
 let ds;
-function py(n) {
+function uy(n) {
   nb = n;
 }
-function uy(n, t) {
+function gy(n, t) {
   ds || (ds = new CSSStyleSheet(), ds.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }"));
   const e = ds, i = (a) => {
     const o = a.adoptedStyleSheets.includes(e);
@@ -660,7 +660,7 @@ function uy(n, t) {
 let yr;
 function bg(n) {
   if (n === (yr !== void 0)) return;
-  py(n), ds || (ds = new CSSStyleSheet(), ds.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }"));
+  uy(n), ds || (ds = new CSSStyleSheet(), ds.replaceSync("*, *::before, *::after { animation: none !important; transition: none !important; }"));
   const t = ds, e = () => {
     const s = [document], a = (o) => {
       for (const r of Array.from(o.querySelectorAll("*")))
@@ -687,37 +687,37 @@ function ob(n) {
   return [...n].flatMap((t) => t.inner?.() ?? [t]);
 }
 let rb = !0, Lh = 0;
-const gy = 2500;
-function my(n) {
+const my = 2500;
+function fy(n) {
   rb = n;
 }
-function fy() {
+function _y() {
   Lh = performance.now();
 }
 function gs() {
-  return rb && !hy();
+  return rb && !py();
 }
 const Oh = /* @__PURE__ */ new Set();
-function _y(n) {
+function by(n) {
   return Oh.add(n), () => Oh.delete(n);
 }
 function vg() {
   gs() && Oh.forEach((n) => n());
 }
 function ta() {
-  return gs() && Lh > 0 && performance.now() - Lh < gy;
+  return gs() && Lh > 0 && performance.now() - Lh < my;
 }
 function le(n) {
   for (let t = n; t; t = t instanceof ShadowRoot ? t.host : t.parentNode) if (t.localName === "glass-studio") return !0;
   return !1;
 }
-const by = "cubic-bezier(0.16, 1, 0.3, 1)", vy = "cubic-bezier(0.34, 1.35, 0.64, 1)", wg = (n) => n.offsetHeight > 0 && n.offsetHeight < 150, wy = (n) => !!n.backdropFilter && n.backdropFilter !== "none", yy = (n) => n === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(n);
+const vy = "cubic-bezier(0.16, 1, 0.3, 1)", wy = "cubic-bezier(0.34, 1.35, 0.64, 1)", wg = (n) => n.offsetHeight > 0 && n.offsetHeight < 150, yy = (n) => !!n.backdropFilter && n.backdropFilter !== "none", xy = (n) => n === "transparent" || /,\s*0\)$|\/\s*0\)$/.test(n);
 function lb(n) {
   const t = (e, i) => {
     const s = getComputedStyle(e);
     if (s.display === "none") return;
-    if (wy(s)) return [e];
-    if (i > 12 || s.display !== "contents" && (s.backgroundImage !== "none" || !yy(s.backgroundColor))) return;
+    if (yy(s)) return [e];
+    if (i > 12 || s.display !== "contents" && (s.backgroundImage !== "none" || !xy(s.backgroundColor))) return;
     const a = e.shadowRoot, o = e.localName === "slot" ? e.assignedElements() : [], r = (o.length ? o : [...(a ?? e).children]).filter((c) => !["style", "script", "link", "template"].includes(c.localName)), l = r.map((c) => t(c, i + 1));
     return l.some(Boolean) ? r.flatMap((c, d) => l[d] ?? [c]) : void 0;
   };
@@ -728,7 +728,7 @@ const Fh = /* @__PURE__ */ new Map();
 function Gc(n, t) {
   return Fh.set(n, t), () => Fh.delete(n);
 }
-function xy(n, t) {
+function ky(n, t) {
   for (let e = n; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e === t) return !0;
   return !1;
 }
@@ -759,10 +759,10 @@ function lo(n, t = 0) {
           { transform: "none" }
         ];
         p.style.removeProperty("opacity");
-        const w = { duration: g ? 800 : 700, delay: _, easing: g ? vy : by, fill: "backwards" };
+        const w = { duration: g ? 800 : 700, delay: _, easing: g ? wy : vy, fill: "backwards" };
         p.animate(b, w);
         for (const y of s.get(p)) y.animate([{ offset: 0, opacity: 0 }], { duration: g ? 200 : 160, delay: _, easing: "ease-out", fill: "backwards" });
-        for (const [y, k] of Fh) xy(y, p) && k(_);
+        for (const [y, k] of Fh) ky(y, p) && k(_);
       }
     }));
   }
@@ -780,35 +780,35 @@ function yg(n) {
   return Promise.all(i.map((s) => s.finished.catch(() => {
   }))).then(() => () => i.forEach((s) => s.cancel()));
 }
-const ot = { glass: "auto", mode: "tablet" }, ky = [
+const ot = { glass: "auto", mode: "tablet" }, $y = [
   ["teal", "#0f7f86"],
   ["blue", "#3563ea"],
   ["rust", "#c4501f"],
   ["green", "#2c7a47"],
   ["slate", "#56677f"]
-], $y = [
+], Sy = [
   ["lagoon", "Lagoon", ["#0f7f86", "#5fb3a6", "#7c8cf0"]],
   ["harbour", "Harbour", ["#2b6a8c", "#8cc3cc", "#e0a458"]],
   ["ember", "Ember", ["#b4481f", "#e8b04f", "#7f9073"]],
   ["grove", "Grove", ["#2c7a47", "#b9cf73", "#c98a52"]],
   ["slate", "Slate", ["#56677f", "#e28f6f", "#9db5c4"]],
   ["dune", "Dune", ["#9a6b45", "#dcbc92", "#5f858a"]]
-], Sy = {
+], My = {
   cool: { day: ["150, 195, 255", 0.08], night: ["50, 95, 170", 0.1] },
   warm: { day: ["255, 205, 140", 0.085], night: ["150, 95, 45", 0.09] }
-}, j3 = ["accent", "accent-2", "accent-3"], un = ["#5fb3a6", "#7c8cf0"];
-function My(n) {
-  const t = n.palette === "custom" ? n.custom_palette : $y.find(([e]) => e === n.palette)?.[2];
-  return [zy(n.accent) ?? (t?.[0] || void 0), t?.[1] || un[0], t?.[2] || un[1]];
+}, U3 = ["accent", "accent-2", "accent-3"], un = ["#5fb3a6", "#7c8cf0"];
+function zy(n) {
+  const t = n.palette === "custom" ? n.custom_palette : Sy.find(([e]) => e === n.palette)?.[2];
+  return [Cy(n.accent) ?? (t?.[0] || void 0), t?.[1] || un[0], t?.[2] || un[1]];
 }
-const zy = (n) => n ? ky.find(([t]) => t === n)?.[1] ?? n : void 0;
+const Cy = (n) => n ? $y.find(([t]) => t === n)?.[1] ?? n : void 0;
 function Si(n, t) {
   return ot.accent && ot.accent_first ? ot.accent : n ?? ot.accent ?? t;
 }
 function pi(n, t) {
   return cb(t, "glassNight") ?? ot.dark ?? !!n?.themes?.darkMode;
 }
-function Cy(n) {
+function Ay(n) {
   return cb(n, "glassPreviewNight");
 }
 function cb(n, t) {
@@ -843,11 +843,11 @@ function $e(n) {
   }
   return qn;
 }
-const ce = { mode: "tablet" }, U3 = () => ce.mode === "mobile" && !ce.all;
-function B3(n) {
+const ce = { mode: "tablet" }, B3 = () => ce.mode === "mobile" && !ce.all;
+function H3(n) {
   ce.all = n, window.dispatchEvent(new CustomEvent("glass-phone-scope"));
 }
-function H3(n, t) {
+function G3(n, t) {
   n !== ce.mode && (ce.all = !1), ce.mode = n, ce.w = t?.w, ce.h = t?.h, window.dispatchEvent(new CustomEvent("glass-preview-mode", { detail: n }));
 }
 function Fl(n) {
@@ -1962,7 +1962,7 @@ const gb = it`
       .grid-grip.on::after {
         opacity: 0.9;
       }
-`, Ih = "glass-pages", Wh = "glass-page-go", Ul = /* @__PURE__ */ new WeakMap(), Ay = { count: 1, current: 0, layout: "", indicators: 0 };
+`, Ih = "glass-pages", Wh = "glass-page-go", Ul = /* @__PURE__ */ new WeakMap(), Ty = { count: 1, current: 0, layout: "", indicators: 0 };
 function pe(n) {
   let t = n;
   for (let e = 0; t && e < 40; e++) {
@@ -1971,7 +1971,7 @@ function pe(n) {
   }
   return document;
 }
-const ea = (n) => Ul.get(n) ?? Ay, jh = (n) => window.dispatchEvent(new CustomEvent(Ih, { detail: n }));
+const ea = (n) => Ul.get(n) ?? Ty, jh = (n) => window.dispatchEvent(new CustomEvent(Ih, { detail: n }));
 function xg(n) {
   return ea(n);
 }
@@ -1985,21 +1985,21 @@ function mb(n, t) {
   const i = (t % e.count + e.count) % e.count;
   window.dispatchEvent(new CustomEvent(Wh, { detail: { scope: n, i } }));
 }
-function Ty(n) {
+function qy(n) {
   mb(n, ea(n).current + 1);
 }
 function fb(n) {
   const t = (e) => n(e.detail);
   return window.addEventListener(Ih, t), () => window.removeEventListener(Ih, t);
 }
-function qy(n, t) {
+function Ey(n, t) {
   const e = (i) => {
     const s = i.detail;
     s.scope === n() && t(s.i);
   };
   return window.addEventListener(Wh, e), () => window.removeEventListener(Wh, e);
 }
-function Ey(n) {
+function Ry(n) {
   const t = ea(n);
   Ul.set(n, { ...t, indicators: t.indicators + 1 }), jh(n);
   let e = !1;
@@ -2010,7 +2010,7 @@ function Ey(n) {
     Ul.set(n, { ...i, indicators: Math.max(0, i.indicators - 1) }), jh(n);
   };
 }
-function Ry(n) {
+function Ny(n) {
   return ea(n).indicators > 0;
 }
 function Uh(n) {
@@ -2021,7 +2021,7 @@ function Uh(n) {
   }
   return !1;
 }
-const Ny = 132, Xe = 580, Py = -20, p0 = {
+const Py = 132, Xe = 580, Dy = -20, p0 = {
   0: { w: Xe, e: [[310, -350, 200, 305]] },
   1: { w: Xe, d: ["M 175 -530 L 365 -655 L 365 -45"] },
   2: { w: Xe, d: ["M 122 -505 C 140 -610 220 -655 312 -655 C 422 -655 502 -585 502 -482 C 502 -405 465 -350 398 -287 L 115 -45 L 512 -45"] },
@@ -2058,12 +2058,12 @@ function Go(n) {
 function u0(n, t) {
   return (p0[n]?.w ?? Xe) * t / 1e3;
 }
-function Dy(n, t, e, i, s) {
+function Ly(n, t, e, i, s) {
   const a = p0[t];
   if (!a) return;
   n.save(), n.translate(e, i);
   const o = s / 1e3;
-  n.scale(o, o), a.w === Xe && n.translate(Py, 0), n.strokeStyle = n.fillStyle = "#fff", n.lineWidth = Ny, n.lineCap = "round", n.lineJoin = "round";
+  n.scale(o, o), a.w === Xe && n.translate(Dy, 0), n.strokeStyle = n.fillStyle = "#fff", n.lineWidth = Py, n.lineCap = "round", n.lineJoin = "round";
   let r = kg.get(t);
   if (!r) {
     r = (a.d ?? []).map((l) => new Path2D(l));
@@ -2199,7 +2199,7 @@ function _l(n, t, e, i) {
 }
 const ca = /* @__PURE__ */ new Map();
 let is;
-const Ly = (n) => `${n.size}px ${n.family}`;
+const Oy = (n) => `${n.size}px ${n.family}`;
 function Mg(n, t) {
   const e = n.measureText("0"), i = e.fontBoundingBoxAscent ?? t.size * 0.8, s = e.fontBoundingBoxDescent ?? t.size * 0.2;
   return (t.lineHeight - (i + s)) / 2 + i;
@@ -2211,7 +2211,7 @@ function Bh(n, t) {
   const s = `${t.weight} ${t.size}px ${t.family}`, a = !!t.digits && Go(n), o = document.createElement("canvas"), r = o.getContext("2d", { willReadFrequently: !0 });
   r.font = s;
   const l = a ? u0(n, t.size) : r.measureText(n).width, c = Math.ceil(t.size * 0.12 * ee), d = Math.ceil(l * ee) + 2 * c, h = Math.ceil(t.lineHeight * ee) + 2 * c;
-  o.width = d, o.height = h, r.scale(ee, ee), r.font = s, r.textBaseline = "alphabetic", r.fillStyle = "#fff", a ? Dy(r, n, c / ee, c / ee + Mg(r, t), t.size) : r.fillText(n, c / ee, c / ee + Mg(r, t));
+  o.width = d, o.height = h, r.scale(ee, ee), r.font = s, r.textBaseline = "alphabetic", r.fillStyle = "#fff", a ? Ly(r, n, c / ee, c / ee + Mg(r, t), t.size) : r.fillText(n, c / ee, c / ee + Mg(r, t));
   const p = r.getImageData(0, 0, d, h).data;
   let g = !1;
   for (let S = 3; S < p.length && !g; S += 4) g = p[S] > 127;
@@ -2293,8 +2293,8 @@ function g0(n) {
   }
 }
 const Rn = /* @__PURE__ */ new Map();
-function Oy(n, t, e, i, s) {
-  const a = `${n}|${!!t.fine}|${!!t.digits}|${!!t.optical}|${t.weight} ${Ly(t)}|${t.letterSpacing}|${t.lineHeight}|${t.padX}|${t.padY}|${e}x${i}@${s}`, o = Rn.get(a);
+function Fy(n, t, e, i, s) {
+  const a = `${n}|${!!t.fine}|${!!t.digits}|${!!t.optical}|${t.weight} ${Oy(t)}|${t.letterSpacing}|${t.lineHeight}|${t.padX}|${t.padY}|${e}x${i}@${s}`, o = Rn.get(a);
   if (o) return o;
   is ??= document.createElement("canvas").getContext("2d");
   const r = is;
@@ -2325,10 +2325,10 @@ function Oy(n, t, e, i, s) {
 }
 function en(n, t, e, i, s = Math.min(window.devicePixelRatio || 1, 2)) {
   if (!e || !i) return;
-  const a = Math.max(2, Math.round(e * s)), o = Math.max(2, Math.round(i * s)), r = Oy(n, t, a, o, s);
+  const a = Math.max(2, Math.round(e * s)), o = Math.max(2, Math.round(i * s)), r = Fy(n, t, a, o, s);
   return { field: r.field, w: a, h: o, scale: s, tube: r.tube, cap: t.size * 0.1, fine: t.fine };
 }
-function Fy(n, t, e) {
+function Iy(n, t, e) {
   if (n.h !== e) return;
   if (n.w === t) return n;
   const i = new Float32Array(t * e).fill(Ko * 8), s = Math.min(t, n.w);
@@ -2360,12 +2360,12 @@ function Hh(n, t, e, i, s = 0) {
     }
     C[N] = S[N] < 0 ? -S[N] : 0;
   });
-  const A = Wy(C, w, o, m), q = Math.sin(Math.PI * e), T = l.slice(), P = new Float32Array(a * o).fill(p / g);
+  const A = jy(C, w, o, m), q = Math.sin(Math.PI * e), T = l.slice(), P = new Float32Array(a * o).fill(p / g);
   return k((N, E, L) => {
     T[E] = S[N], !(s && !L) && (P[E] = 1 + (Math.min(1, Math.max(0.3, A[N] / g)) - 1) * q);
   }), { ...t, field: T, tube: g, thick: P };
 }
-function Iy(n) {
+function Wy(n) {
   for (let t = n.w - 1; t >= 0; t--) for (let e = 0, i = t; e < n.h; e++, i += n.w) if (n.field[i] < 0) return (t + 1) / n.scale;
   return 0;
 }
@@ -2383,7 +2383,7 @@ function wo(n, t) {
   }
   return { data: i, w: n.w, h: n.h, scale: n.scale, tube: n.tube, key: t };
 }
-function Wy(n, t, e, i) {
+function jy(n, t, e, i) {
   const s = 2 * i + 1, a = (o, r, l, c, d) => {
     const h = new Float32Array(o.length), p = r + s, g = new Float32Array(p), m = new Float32Array(p), _ = new Float32Array(p);
     for (let b = 0; b < l; b++) {
@@ -2415,7 +2415,7 @@ function Gh(n, t, e, i, s) {
   }
   return { ...t, field: g, tube: Math.max(n.tube, t.tube) };
 }
-const jy = (() => {
+const Uy = (() => {
   try {
     const n = document.createElement("canvas");
     n.width = n.height = 9;
@@ -2425,7 +2425,7 @@ const jy = (() => {
     return !1;
   }
 })();
-function Uy(n) {
+function By(n) {
   let t = 0;
   const e = [];
   for (const i of n.matchAll(/([a-z-]+)\(([^()]*)\)/g)) {
@@ -2445,7 +2445,7 @@ function Uy(n) {
   }
   return { blur: t, ops: e };
 }
-function By({ fn: n, v: t }) {
+function Hy({ fn: n, v: t }) {
   const i = 1 - Math.min(1, Math.max(0, t));
   switch (n) {
     case "grayscale":
@@ -2473,10 +2473,10 @@ function By({ fn: n, v: t }) {
   }
   return null;
 }
-function Hy(n, t) {
+function Gy(n, t) {
   const e = n.getContext("2d", { willReadFrequently: !0 }), i = e.getImageData(0, 0, n.width, n.height), s = i.data, a = (o) => o < 0 ? 0 : o > 255 ? 255 : o;
   for (const o of t) {
-    const r = By(o);
+    const r = Hy(o);
     if (r) {
       for (let c = 0; c < s.length; c += 4) {
         const d = s[c], h = s[c + 1], p = s[c + 2];
@@ -2506,7 +2506,7 @@ function yo(n, t) {
   const e = document.createElement("canvas");
   return e.width = n, e.height = t, e;
 }
-function Gy(n, t) {
+function Ky(n, t) {
   const e = n.width, i = n.height, s = Math.max(1, t * 1.6), a = Math.max(2, Math.round(e / s)), o = Math.max(2, Math.round(i / s));
   let r = n;
   const l = [];
@@ -2532,15 +2532,15 @@ function oa(n, t, e, i, s, a, o) {
     n.drawImage(t, e, i, s, a);
     return;
   }
-  if (jy) {
+  if (Uy) {
     const _ = n.filter;
     n.filter = r, n.drawImage(t, e, i, s, a), n.filter = _;
     return;
   }
-  const { blur: c, ops: d } = Uy(r), h = Math.max(1, Math.round(s)), p = Math.max(1, Math.round(a));
+  const { blur: c, ops: d } = By(r), h = Math.max(1, Math.round(s)), p = Math.max(1, Math.round(a));
   let g = yo(h, p);
   const m = g.getContext("2d", { willReadFrequently: !0 });
-  m.imageSmoothingQuality = "high", m.drawImage(t, 0, 0, h, p), c > 0.3 && (g = Gy(g, c)), d.length && Hy(g, d), n.drawImage(g, e, i, s, a);
+  m.imageSmoothingQuality = "high", m.drawImage(t, 0, 0, h, p), c > 0.3 && (g = Ky(g, c)), d.length && Gy(g, d), n.drawImage(g, e, i, s, a);
 }
 const Kh = {
   edgeIntensity: 0.06,
@@ -2576,13 +2576,13 @@ const Kh = {
   blobR: 0,
   blobK: 0,
   hole: 0
-}, Ky = `
+}, Yy = `
 attribute vec2 a_pos;
 varying vec2 v_uv;
 void main() {
   v_uv = vec2((a_pos.x + 1.0) * 0.5, (1.0 - a_pos.y) * 0.5);
   gl_Position = vec4(a_pos, 0.0, 1.0);
-}`, Yy = `
+}`, Vy = `
 precision highp float;
 uniform sampler2D u_bg;
 uniform vec2 u_size;
@@ -2930,7 +2930,7 @@ function gn(n) {
 }
 const Vh = /* @__PURE__ */ new WeakMap(), Eg = /* @__PURE__ */ new WeakMap();
 let Rg = 0;
-const Vy = (n) => Eg.get(n) ?? (Eg.set(n, ++Rg), Rg);
+const Xy = (n) => Eg.get(n) ?? (Eg.set(n, ++Rg), Rg);
 function m0(n) {
   if (n instanceof HTMLCanvasElement) {
     if (!n.width || !n.height) return;
@@ -3004,7 +3004,7 @@ function b0(n) {
   return c ? l.map((d) => Math.round(d / c)) : void 0;
 }
 const $r = /* @__PURE__ */ new Map();
-function Xy(n, t) {
+function Jy(n, t) {
   const e = hs(n);
   if (!e) return;
   const i = `${e.url}|${e.filter ?? ""}`, s = $r.get(i);
@@ -3022,7 +3022,7 @@ function Xy(n, t) {
     }).catch(() => $r.delete(i));
   }
 }
-class Jy {
+class Qy {
   constructor() {
     this.canvas = document.createElement("canvas"), this.gl = null, this.texs = /* @__PURE__ */ new Map(), this.loc = {}, this.shapeTex = /* @__PURE__ */ new WeakMap(), this.lost = !1, this.revives = 0, this.styled = /* @__PURE__ */ new WeakMap(), this.vkey = "", this.vcanvas = document.createElement("canvas"), this.ccanvas = document.createElement("canvas"), this.bcanvas = document.createElement("canvas"), this.vthumb = document.createElement("canvas"), this.vthumbAt = 0, this.vblank = !1, this.ctex = /* @__PURE__ */ new Map(), this.part = [0, 0, 1, 1], this.open(), document.addEventListener("visibilitychange", () => !document.hidden && this.lost && this.reviveIn(300));
   }
@@ -3061,7 +3061,7 @@ class Jy {
     };
     try {
       const i = t.createProgram();
-      if (t.attachShader(i, e(t.VERTEX_SHADER, Ky)), t.attachShader(i, e(t.FRAGMENT_SHADER, Yy)), t.linkProgram(i), !t.getProgramParameter(i, t.LINK_STATUS)) throw new Error("link");
+      if (t.attachShader(i, e(t.VERTEX_SHADER, Yy)), t.attachShader(i, e(t.FRAGMENT_SHADER, Vy)), t.linkProgram(i), !t.getProgramParameter(i, t.LINK_STATUS)) throw new Error("link");
       t.useProgram(i);
       const s = t.createBuffer();
       t.bindBuffer(t.ARRAY_BUFFER, s), t.bufferData(t.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), t.STATIC_DRAW);
@@ -3100,7 +3100,7 @@ class Jy {
       const y = (z, C) => Math.min(C - 32, Math.max(0, Math.floor((z * C - 2) / 32) * 32)), k = (z, C) => Math.min(C, Math.max(32, Math.ceil((z * C + 2) / 32) * 32)), [M, $, x, S] = [y(s[0], c), y(s[1], d), k(s[2], c), k(s[3], d)];
       M >= 0 && $ >= 0 && x > M && S > $ && (x - M) * (S - $) < c * d * 0.7 && ([p, g, m, _] = [M, $, x - M, S - $], this.part = [M / c, $ / d, m / c, _ / d]);
     }
-    const b = m < c || _ < d, w = o ? `${t.currentTime}|${r}` : `canvas${Vy(t)}.${Vh.get(t) ?? 0}|${r}x${l}|${h}|${b ? [p, g, m, _] : ""}`;
+    const b = m < c || _ < d, w = o ? `${t.currentTime}|${r}` : `canvas${Xy(t)}.${Vh.get(t) ?? 0}|${r}x${l}|${h}|${b ? [p, g, m, _] : ""}`;
     if (!o) {
       const y = this.ctex.get(w);
       if (y)
@@ -3279,7 +3279,7 @@ function xo(n, t) {
 }
 let ld;
 function cd() {
-  return ld ??= new Jy(), ld.ok ? ld : void 0;
+  return ld ??= new Qy(), ld.ok ? ld : void 0;
 }
 const yi = (() => {
   try {
@@ -3288,7 +3288,7 @@ const yi = (() => {
     return !1;
   }
 })();
-function Qy(n, t, e = 0) {
+function Zy(n, t, e = 0) {
   const i = hs(n);
   if (!i || i.video) return;
   const s = Yo.get(i.url);
@@ -3322,7 +3322,7 @@ function Qh(n) {
     co.delete(n), co.size || (window.removeEventListener("resize", We), window.removeEventListener("scroll", Pg, { capture: !0 }));
   };
 }
-let Zy = 0;
+let t1 = 0;
 const hd = (() => {
   try {
     return CSS.supports("backdrop-filter", "url(#a)") && /Chrome\/\d+/.test(navigator.userAgent);
@@ -3330,7 +3330,7 @@ const hd = (() => {
     return !1;
   }
 })(), Dg = /* @__PURE__ */ new Map(), Sr = 0.25;
-function t1(n, t, e, i) {
+function e1(n, t, e, i) {
   const s = `${n}x${t}r${e}b${i}`, a = Dg.get(s);
   if (a) return a;
   const o = Math.max(2, Math.round(n * Sr)), r = Math.max(2, Math.round(t * Sr)), l = document.createElement("canvas");
@@ -3351,14 +3351,14 @@ function t1(n, t, e, i) {
   const m = l.toDataURL("image/png");
   return Dg.set(s, m), m;
 }
-function e1(n) {
+function i1(n) {
   for (let t = n; t; t = t instanceof ShadowRoot ? t.host : t.parentNode)
     if (t.hasAttribute?.("glass-fast")) return !0;
   return !1;
 }
-const i1 = ".mat-liquid-gl, .mat-dark-liquid-gl, .liq", v0 = [".mat-liquid-gl", ".mat-dark-liquid-gl"].map((n) => `${n}:not(input):not(textarea):not(select):not(.on):not(.cur):not(.active):not(.lit)`).join(", ");
+const s1 = ".mat-liquid-gl, .mat-dark-liquid-gl, .liq", v0 = [".mat-liquid-gl", ".mat-dark-liquid-gl"].map((n) => `${n}:not(input):not(textarea):not(select):not(.on):not(.cur):not(.active):not(.lit)`).join(", ");
 let Cs;
-function s1(n) {
+function a1(n) {
   const t = n.trim();
   if (!t || t === "initial") return;
   Cs ??= Object.assign(document.createElement("i"), { hidden: !0 }), Cs.isConnected || document.body.append(Cs), Cs.style.color = "", Cs.style.color = t;
@@ -3379,7 +3379,7 @@ function $b() {
     if (sn.delete(t), t(), performance.now() - n > 6) break;
   sn.size && (Zh = requestAnimationFrame($b));
 }
-function a1(n) {
+function n1(n) {
   for (let t = n; t; t = t instanceof ShadowRoot ? t.host : t.parentNode)
     if (t instanceof Element && Number(getComputedStyle(t).opacity) < 0.05) return !1;
   return !0;
@@ -3412,7 +3412,7 @@ const Da = class Da {
     }, this.fakes = /* @__PURE__ */ new Set(), this.placeFake = () => {
       for (const l of this.fakes) {
         if (!l.isConnected) continue;
-        const c = Xy(l, () => this.placeFake());
+        const c = Jy(l, () => this.placeFake());
         if (!c) continue;
         const d = l.getBoundingClientRect(), h = l.offsetWidth ? d.width / l.offsetWidth : 1;
         l.style.setProperty("--fake-img", `url("${c.url}")`), l.style.setProperty("--fake-size", `${c.rect.w / h}px ${c.rect.h / h}px`), l.style.setProperty("--fake-pos", `${(c.rect.x - d.x) / h}px ${(c.rect.y - d.y) / h}px`), l.classList.add("fake-on");
@@ -3424,7 +3424,7 @@ const Da = class Da {
     for (const t of Da.connected) t.host.requestUpdate();
   }
   get active() {
-    if (e1(this.host) || this.when && !this.when()) return !1;
+    if (i1(this.host) || this.when && !this.when()) return !1;
     if (this.under) return yi || hd;
     const t = this.host.getAttribute("glass"), e = !this.host.hasAttribute("nested") || this.host.hasAttribute("own-tile"), i = t === "liquid" || t === "dark-liquid" || t === "home" && !this.host.hasAttribute("nested") || !!this.legibilitySelector && t === "none";
     return (yi || hd) && i && e;
@@ -3460,7 +3460,7 @@ const Da = class Da {
       a && this.flush();
     });
     for (const s of i)
-      this.lenses.has(s) || (this.lenses.set(s, { id: `glass-liquid-${++Zy}`, w: 0, h: 0, markup: "" }), this.ro.observe(s));
+      this.lenses.has(s) || (this.lenses.set(s, { id: `glass-liquid-${++t1}`, w: 0, h: 0, markup: "" }), this.ro.observe(s));
   }
   hostConnected() {
     Da.connected.add(this), this.host.hasUpdated && this.host.requestUpdate();
@@ -3478,7 +3478,7 @@ const Da = class Da {
     }
     const s = e.getPropertyValue("--glass-panel-tint").split(",").map((r) => parseFloat(r)), a = parseFloat(e.getPropertyValue("--glass-panel-tint-a"));
     s.length === 3 && s.every((r) => !Number.isNaN(r)) && !Number.isNaN(a) && ([i.tintR, i.tintG, i.tintB] = s, i.tintA = a);
-    const o = t.matches(i1) && e.getPropertyValue("--mat-tinted").trim() === "1" ? s1(e.getPropertyValue("--mat-tint")) : void 0;
+    const o = t.matches(s1) && e.getPropertyValue("--mat-tinted").trim() === "1" ? a1(e.getPropertyValue("--mat-tint")) : void 0;
     return o && ([i.tintR, i.tintG, i.tintB, i.tintA] = o), i;
   }
   /** Re-renders the glass now – for cards animating its shape (--glass-liquid-blob-*). With
@@ -3511,7 +3511,7 @@ const Da = class Da {
    *  plain glass that stood in for it, which goes only then: no jump from one to the other. */
   arrive(t, e) {
     if (!(t.classList.contains("lg-on") || this.arriving.has(e))) {
-      if (this.frames || me() || performance.now() - (this.born.get(e) ?? 0) < 120 || !a1(t)) return void t.classList.add("lg-on");
+      if (this.frames || me() || performance.now() - (this.born.get(e) ?? 0) < 120 || !n1(t)) return void t.classList.add("lg-on");
       this.arriving.add(e), e.animate([{ offset: 0, opacity: 0 }], { duration: 280, easing: "ease-out" }).finished.catch(() => {
       }).then(() => {
         this.arriving.delete(e), this.canvases.get(t) === e && t.classList.add("lg-on");
@@ -3564,7 +3564,7 @@ const Da = class Da {
     const i = Math.round(t.offsetWidth), s = Math.round(t.offsetHeight);
     if (!i || !s || i === e.w && s === e.h) return !1;
     e.w = i, e.h = s;
-    const a = Math.min(parseFloat(getComputedStyle(t).borderTopLeftRadius) || 24, i / 2, s / 2), o = Math.max(6, Math.min(30, Math.min(i, s) / 3)), r = this.strength ?? Math.round(Math.min(56, o * 1.9)), l = parseFloat(getComputedStyle(this.host).getPropertyValue("--glass-liquid-dispersion")), c = Number.isNaN(l) ? 1 : l, d = `<feImage href="${t1(i, s, a, o)}" x="0" y="0" width="${i}" height="${s}" preserveAspectRatio="none" result="map"/>`, h = (b, w) => `<feDisplacementMap in="SourceGraphic" in2="map" scale="${(r * b).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${w}"/>`, p = (b, w, y) => {
+    const a = Math.min(parseFloat(getComputedStyle(t).borderTopLeftRadius) || 24, i / 2, s / 2), o = Math.max(6, Math.min(30, Math.min(i, s) / 3)), r = this.strength ?? Math.round(Math.min(56, o * 1.9)), l = parseFloat(getComputedStyle(this.host).getPropertyValue("--glass-liquid-dispersion")), c = Number.isNaN(l) ? 1 : l, d = `<feImage href="${e1(i, s, a, o)}" x="0" y="0" width="${i}" height="${s}" preserveAspectRatio="none" result="map"/>`, h = (b, w) => `<feDisplacementMap in="SourceGraphic" in2="map" scale="${(r * b).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${w}"/>`, p = (b, w, y) => {
       const k = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0];
       return k[w * 5 + w] = 1, `<feColorMatrix in="${b}" type="matrix" values="${k.join(" ")}" result="${y}"/>`;
     }, g = 0.08 * c, m = c > 0 ? `${d}${h(1, "dr")}${h(1 - g, "dg")}${h(1 - g * 2, "db")}${p("dr", 0, "r")}${p("dg", 1, "g")}${p("db", 2, "b")}<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>` : `${d}${h(1, "out")}`;
@@ -3628,7 +3628,7 @@ function ni(n, t) {
   };
   return window.addEventListener(ia, e), () => window.removeEventListener(ia, e);
 }
-function n1(n, t = !1) {
+function o1(n, t = !1) {
   if (!n.some((i) => i.level !== void 0)) return n;
   const e = (i) => i.id === "all" ? -1 / 0 : i.level === void 0 ? 1 / 0 : i.level * (t ? -1 : 1);
   return [...n].sort((i, s) => e(i) === e(s) ? 0 : e(i) - e(s));
@@ -3649,7 +3649,7 @@ function xi(n, t, e = ko) {
 function Yl(n) {
   return ko.get(n)?.size ? Kl(n) : void 0;
 }
-function G3(n) {
+function K3(n) {
   return window.addEventListener(Vo, n), () => window.removeEventListener(Vo, n);
 }
 function Vl(n, t) {
@@ -3658,7 +3658,7 @@ function Vl(n, t) {
   };
   return window.addEventListener(Vo, e), () => window.removeEventListener(Vo, e);
 }
-const o1 = /* @__PURE__ */ new Set([
+const r1 = /* @__PURE__ */ new Set([
   "condition",
   "entity",
   "attribute",
@@ -3671,7 +3671,7 @@ const o1 = /* @__PURE__ */ new Set([
   "or",
   "not",
   "conditions"
-]), r1 = /^[a-z_]+\.[a-z0-9_]+$/, Xo = (n) => typeof n == "string" && r1.test(n);
+]), l1 = /^[a-z_]+\.[a-z0-9_]+$/, Xo = (n) => typeof n == "string" && l1.test(n);
 function ep(n, t, e) {
   if (!t) return;
   const i = n.states[t];
@@ -3722,7 +3722,7 @@ function Mb(n) {
     return { when: i, set: s };
   }
   const t = {}, e = {};
-  for (const [i, s] of Object.entries(n)) (o1.has(i) ? t : e)[i] = s;
+  for (const [i, s] of Object.entries(n)) (r1.has(i) ? t : e)[i] = s;
   return { when: t, set: e };
 }
 function mn(n, t, e, i) {
@@ -3774,23 +3774,23 @@ const ap = {
   "blue-grey": "#7d8ea3",
   "light-grey": "#d1d1d6",
   "dark-grey": "#48484a"
-}, K3 = ap, l1 = /* @__PURE__ */ new Set(["none", "state", ""]);
+}, Y3 = ap, c1 = /* @__PURE__ */ new Set(["none", "state", ""]);
 function I(n) {
   if (!n) return;
   const t = n.trim().toLowerCase();
-  if (!l1.has(t))
+  if (!c1.has(t))
     return t === "accent" ? "var(--glass-accent, var(--accent-color))" : t === "accent-2" ? `var(--glass-accent-2, ${un[0]})` : t === "accent-3" ? `var(--glass-accent-3, ${un[1]})` : t === "primary" ? "var(--primary-color)" : t === "auto" ? "var(--g-text)" : ap[t] ? `var(--glass-color-${t}, ${ap[t]})` : n;
 }
 function Jo(n) {
   const t = getComputedStyle(n);
   return ["--glass-accent", "--glass-accent-2", "--glass-accent-3"].map((e) => t.getPropertyValue(e).trim()).join();
 }
-function c1(n) {
+function d1(n) {
   if (n === "accent") return ot.accent ?? "var(--accent-color)";
   if (n === "accent-2") return ot.accent_2 ?? un[0];
   if (n === "accent-3") return ot.accent_3 ?? un[1];
 }
-function d1(n) {
+function h1(n) {
   if (!/^(oklab|oklch|lab|lch)\(/.test(n)) return;
   const t = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d");
   if (t)
@@ -3804,7 +3804,7 @@ function zb(n) {
   }
   if (typeof n != "string") return;
   if (/^#?[0-9a-f]{6}$/i.test(n)) return [0, 2, 4].map((l) => parseInt(n.replace("#", "").slice(l, l + 2), 16));
-  const t = n.trim().toLowerCase(), e = c1(t) ?? I(n);
+  const t = n.trim().toLowerCase(), e = d1(t) ?? I(n);
   if (!e) return;
   if (pd.has(e)) return pd.get(e);
   const i = document.createElement("i");
@@ -3812,7 +3812,7 @@ function zb(n) {
   document.body.append(i);
   const s = getComputedStyle(i).color;
   i.remove();
-  const a = s.startsWith("color(") ? 255 : 1, o = d1(s) ?? s.match(/[\d.]+/g)?.slice(0, 3).map((l) => Math.round(Number(l) * a)), r = o?.length === 3 ? o : void 0;
+  const a = s.startsWith("color(") ? 255 : 1, o = h1(s) ?? s.match(/[\d.]+/g)?.slice(0, 3).map((l) => Math.round(Number(l) * a)), r = o?.length === 3 ? o : void 0;
   return e.includes("var(") || pd.set(e, r), r;
 }
 function ve(n, t = 68) {
@@ -4015,7 +4015,7 @@ Tc.properties = { _open: { state: !0 }, _ready: { state: !0 } }, Tc.styles = it`
   `;
 let np = Tc;
 customElements.get("glass-action-menu") || customElements.define("glass-action-menu", np);
-function h1(n, t, e, i, s) {
+function p1(n, t, e, i, s) {
   document.querySelectorAll("glass-action-menu").forEach((c) => c.close());
   const o = (s ?? n).getBoundingClientRect(), r = document.createElement("glass-action-menu");
   if (r.host = n, r.hass = t, r.entity = i, r.items = e.items ?? [], e.radius && (r.radius = Number(e.radius)), r.labels = !!e.labels, s) {
@@ -4030,14 +4030,14 @@ function h1(n, t, e, i, s) {
   }
   document.body.appendChild(r);
 }
-const p1 = /* @__PURE__ */ new Set(["light", "switch", "input_boolean", "fan", "siren", "humidifier", "script", "group"]);
-function u1(n) {
-  return n ? p1.has(n.split(".")[0]) ? { action: "toggle" } : { action: "more-info" } : { action: "none" };
+const u1 = /* @__PURE__ */ new Set(["light", "switch", "input_boolean", "fan", "siren", "humidifier", "script", "group"]);
+function g1(n) {
+  return n ? u1.has(n.split(".")[0]) ? { action: "toggle" } : { action: "more-info" } : { action: "none" };
 }
 function Ue(n, t = {}) {
   return {
     entity: n.entity,
-    tap_action: n.tap_action ?? t.tap_action ?? u1(n.entity),
+    tap_action: n.tap_action ?? t.tap_action ?? g1(n.entity),
     hold_action: n.hold_action ?? t.hold_action ?? (n.entity ? { action: "more-info" } : void 0),
     double_tap_action: n.double_tap_action ?? t.double_tap_action
   };
@@ -4059,7 +4059,7 @@ function $t(n, t, e, i, s) {
     return;
   }
   if (a.action === "menu") {
-    t && h1(n, t, a, e.entity, s);
+    t && p1(n, t, a, e.entity, s);
     return;
   }
   t?.demo?.action(a, e.entity) || n.dispatchEvent(
@@ -4070,7 +4070,7 @@ function $t(n, t, e, i, s) {
     })
   );
 }
-const Pn = /* @__PURE__ */ new WeakMap(), g1 = 500, m1 = 250, Mr = 10;
+const Pn = /* @__PURE__ */ new WeakMap(), m1 = 500, f1 = 250, Mr = 10;
 function _e(n, t) {
   return {
     down: (e) => {
@@ -4078,7 +4078,7 @@ function _e(n, t) {
       const i = e.currentTarget, s = Pn.get(i), a = { held: !1, x: e.clientX, y: e.clientY, pending: s?.pending ?? !1, tapTimer: s?.tapTimer };
       Pn.set(i, a), Jl(n().hold_action) && (a.timer = window.setTimeout(() => {
         a.held = !0, t("hold", i);
-      }, g1));
+      }, m1));
     },
     move: (e) => {
       const i = Pn.get(e.currentTarget);
@@ -4093,7 +4093,7 @@ function _e(n, t) {
         if (Jl(n().double_tap_action)) {
           s.pending ? (clearTimeout(s.tapTimer), s.pending = !1, t("double_tap", i)) : (s.pending = !0, s.tapTimer = window.setTimeout(() => {
             s.pending = !1, t("tap", i);
-          }, m1));
+          }, f1));
           return;
         }
         t("tap", i);
@@ -4109,14 +4109,14 @@ function _e(n, t) {
     context: (e) => e.preventDefault()
   };
 }
-const f1 = new Set(
+const _1 = new Set(
   ["roboto", "system-ui", "-apple-system", "sf pro", "sf pro display", "sf pro text", "helvetica", "helvetica neue", "arial", "sans-serif", "serif", "monospace", "inherit"].map(
     (n) => n.toLowerCase()
   )
 ), Fg = /* @__PURE__ */ new Set();
-function _1(n, t, e) {
+function b1(n, t, e) {
   const i = n.trim();
-  if (!i || f1.has(i.toLowerCase())) return;
+  if (!i || _1.has(i.toLowerCase())) return;
   const s = String(t ?? 400), a = `${i}|${s}|${e}`;
   if (Fg.has(a)) return;
   Fg.add(a);
@@ -4124,7 +4124,7 @@ function _1(n, t, e) {
   o.rel = "stylesheet", o.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(i).replace(/%20/g, "+")}:ital,wght@${e ? 1 : 0},${s}&display=swap`, document.head.appendChild(o);
 }
 const op = (n) => n === void 0 || n === "" ? void 0 : typeof n == "number" ? `${n}px` : n;
-function b1(n) {
+function v1(n) {
   if (!n) return "";
   let t = "";
   for (const [e, i] of Object.entries(n)) {
@@ -4132,11 +4132,11 @@ function b1(n) {
     const s = (a, o) => {
       o !== void 0 && o !== "" && (t += `--gt-${e}-${a}:${o};`);
     };
-    i.font && (_1(i.font, i.weight, i.style === "italic"), s("font", `"${i.font.replace(/"/g, "")}", var(--g-font)`)), s("size", op(i.size)), s("weight", i.weight !== void 0 ? String(i.weight) : void 0), s("style", i.style), s("color", I(i.color)), s("spacing", op(i.spacing));
+    i.font && (b1(i.font, i.weight, i.style === "italic"), s("font", `"${i.font.replace(/"/g, "")}", var(--g-font)`)), s("size", op(i.size)), s("weight", i.weight !== void 0 ? String(i.weight) : void 0), s("style", i.style), s("color", I(i.color)), s("spacing", op(i.spacing));
   }
   return t;
 }
-function v1(n) {
+function w1(n) {
   if (!n) return "";
   let t = "";
   for (const [e, i] of Object.entries(n)) {
@@ -4171,7 +4171,7 @@ const k0 = (n) => fn(Mi(n.size, 100), 5, 300) / 100, $0 = (n, t) => {
   const e = y0(n);
   return (e.length === 1 ? [e[0], e[0]] : e).map((i) => `${$0(i.color, i.opacity)} ${+(i.at * t).toFixed(2)}%`).join(", ");
 };
-function w1(n) {
+function y1(n) {
   if (!Ys(n)) return "none";
   if (n.type === "color") return $0(n.color, fn(Mi(n.opacity, 100), 0, 100));
   if (n.type === "linear") return `linear-gradient(${Mi(n.angle, 180)}deg, ${Ig(n)})`;
@@ -4179,7 +4179,7 @@ function w1(n) {
   return `radial-gradient(circle farthest-corner at ${t}% ${e}%, ${Ig(n, k0(n))})`;
 }
 const mr = /* @__PURE__ */ new WeakMap();
-function y1(n, t) {
+function x1(n, t) {
   const e = document.createElement("i");
   e.style.cssText = `position:absolute;visibility:hidden;color:${t}`, n.append(e);
   const i = getComputedStyle(e).color;
@@ -4187,7 +4187,7 @@ function y1(n, t) {
   const s = i.match(/-?[\d.]+(?:e-?\d+)?/g)?.map(Number) ?? [], a = i.startsWith("color(") ? 255 : 1;
   return [(s[0] ?? 0) * a, (s[1] ?? 0) * a, (s[2] ?? 0) * a, s[3] ?? 1];
 }
-const x1 = (n, t, e) => {
+const k1 = (n, t, e) => {
   const i = n[3] + (t[3] - n[3]) * e;
   if (i <= 0) return [n[0], n[1], n[2], 0];
   const s = (a) => (n[a] * n[3] * (1 - e) + t[a] * t[3] * e) / i;
@@ -4198,7 +4198,7 @@ function Wg(n, t) {
   for (let e = 1; e < n.length; e++)
     if (t <= n[e].at) {
       const i = n[e].at - n[e - 1].at;
-      return i > 0 ? x1(n[e - 1].c, n[e].c, (t - n[e - 1].at) / i) : n[e].c;
+      return i > 0 ? k1(n[e - 1].c, n[e].c, (t - n[e - 1].at) / i) : n[e].c;
     }
   return n[n.length - 1].c;
 }
@@ -4231,7 +4231,7 @@ function S0(n) {
   }
   return a[3] > 0 ? [a[0] / a[3], a[1] / a[3], a[2] / a[3], a[3] / (o * o)] : [0, 0, 0, 0];
 }
-function k1(n, t, e, i) {
+function $1(n, t, e, i) {
   const s = Yc(t);
   if (!s) return;
   const { bg: a, stops: o } = mr.get(s), r = (c) => `rgba(${c.slice(0, 3).map(Math.round).join(",")},${c[3]})`;
@@ -4246,7 +4246,7 @@ function k1(n, t, e, i) {
   if (typeof l != "string") for (const c of o) l.addColorStop(c.at / 100, r(c.c));
   n.fillStyle = l, n.fillRect(0, 0, e, i);
 }
-function $1(n, t) {
+function S1(n, t) {
   if (!n) return !1;
   let e = Yc(n);
   if (!Ys(t))
@@ -4257,10 +4257,10 @@ function $1(n, t) {
     const r = n.querySelector(":scope > canvas.lg");
     r ? r.after(e) : n.prepend(e);
   }
-  const s = w1(t), a = (t.type === "color" ? [{ at: 0, color: t.color, opacity: Mi(t.opacity, 100) }] : y0(t)).map((r) => ({ at: r.at, c: y1(e, $0(r.color, r.opacity)) })), o = `${s}|${a.map((r) => r.c.join()).join()}`;
+  const s = y1(t), a = (t.type === "color" ? [{ at: 0, color: t.color, opacity: Mi(t.opacity, 100) }] : y0(t)).map((r) => ({ at: r.at, c: x1(e, $0(r.color, r.opacity)) })), o = `${s}|${a.map((r) => r.c.join()).join()}`;
   return !i && e.dataset.bg === o ? !1 : (e.dataset.bg = o, e.style.background = s, mr.set(e, { bg: t, stops: a }), !0);
 }
-const R = (n, t, e, i, s, a = !0) => ({ key: n, kind: "text", sel: t, on: s, title: e, group: i, size: a }), Ce = (n) => ({ ...n, always: !0 }), ud = (n, t, e, i, s) => ({ key: n, kind: "icon", sel: t, on: s, title: e, group: i, svg: !0 }), Y = (n, t, e, i, s) => ({ key: n, kind: "icon", sel: t, on: s, title: e, group: i }), S1 = (n) => n === void 0 || n === "" || n === null ? void 0 : typeof n == "number" || /^\d*\.?\d+$/.test(n) ? `${n}px` : n;
+const R = (n, t, e, i, s, a = !0) => ({ key: n, kind: "text", sel: t, on: s, title: e, group: i, size: a }), Ce = (n) => ({ ...n, always: !0 }), ud = (n, t, e, i, s) => ({ key: n, kind: "icon", sel: t, on: s, title: e, group: i, svg: !0 }), Y = (n, t, e, i, s) => ({ key: n, kind: "icon", sel: t, on: s, title: e, group: i }), M1 = (n) => n === void 0 || n === "" || n === null ? void 0 : typeof n == "number" || /^\d*\.?\d+$/.test(n) ? `${n}px` : n;
 function Tb(n, t, e) {
   let i = "";
   for (const s of [!1, !0])
@@ -4272,13 +4272,13 @@ function Tb(n, t, e) {
       let c = "";
       const d = String(l.color ?? "").trim().toLowerCase() === "auto" ? void 0 : I(l.color);
       d && (c += `color:${d} !important;`);
-      const h = a.size === !1 ? void 0 : S1(l.size);
+      const h = a.size === !1 ? void 0 : M1(l.size);
       h && (c += a.svg ? `width:${h} !important;height:${h} !important;` : a.kind === "icon" ? `--mdc-icon-size:${h} !important;` : `font-size:${h} !important;`), a.kind === "text" && l.weight !== void 0 && l.weight !== "" && (c += `font-weight:${l.weight} !important;`), c && (i += `${o}{${c}}
 `);
     }
   return i;
 }
-function M1(n, t, e) {
+function z1(n, t, e) {
   const i = [];
   for (const s of [!1, !0])
     for (const a of n) {
@@ -4292,7 +4292,7 @@ const cs = (n) => {
   if (!t) return;
   const e = t[1].split(/[\s,/]+/).filter(Boolean).map(Number);
   return n.includes("color(srgb") ? [e[0] * 255, e[1] * 255, e[2] * 255, e[3] ?? 1] : [e[0], e[1], e[2], e[3] ?? 1];
-}, z1 = (n) => n.parentElement ?? n.getRootNode().host ?? null;
+}, C1 = (n) => n.parentElement ?? n.getRootNode().host ?? null;
 function Li(n, t = 0, e = n) {
   if (t > 40) return [240, 240, 242];
   const i = n.localName.startsWith("hui-") || n.classList.contains("pv-frame") ? b0(e) : void 0;
@@ -4312,7 +4312,7 @@ function jg(n, t, e) {
     const d = parseFloat(i.getPropertyValue("--glass-liquid-dark")) > 0.5 || n.classList.contains("ldark") || /mat-dark/.test(n.className) ? [34, 36, 44] : [236, 236, 240], h = i.getPropertyValue("--mat-tinted").trim() === "1" ? cs(i.getPropertyValue("--mat-tint")) : void 0;
     return h ? d.map((p, g) => p * (1 - h[3]) + h[g] * h[3]) : d;
   }
-  const s = cs(i.backgroundColor), a = i.backgroundImage !== "none" ? [...i.backgroundImage.matchAll(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g)].map((c) => cs(c[0])).find((c) => c && c[3] > 0.05) : void 0, o = s && s[3] > 0.05 ? s : a, r = z1(n);
+  const s = cs(i.backgroundColor), a = i.backgroundImage !== "none" ? [...i.backgroundImage.matchAll(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g)].map((c) => cs(c[0])).find((c) => c && c[3] > 0.05) : void 0, o = s && s[3] > 0.05 ? s : a, r = C1(n);
   if (o && o[3] >= 0.97) return [o[0], o[1], o[2]];
   const l = r ? Li(r, t + 1, e) : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--glass-dark-now") || "0") > 0.5 ? [20, 20, 24] : [236, 236, 240];
   return o ? l.map((c, d) => c * (1 - o[3]) + o[d] * o[3]) : l;
@@ -4323,12 +4323,12 @@ const Ql = (n) => {
 }, Ai = (n, t) => {
   const [e, i] = [Ql(n), Ql(t)];
   return (Math.max(e, i) + 0.05) / (Math.min(e, i) + 0.05);
-}, C1 = (n) => Ql(n) > 0.25;
+}, A1 = (n) => Ql(n) > 0.25;
 function $o(n) {
   return Ql(n) > 0.36 ? "rgba(0, 0, 0, 0.88)" : "#fff";
 }
 const Ug = /* @__PURE__ */ new WeakMap();
-function A1(n, t) {
+function T1(n, t) {
   const e = Ug.get(n) ?? /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
   if (t.length)
     for (const s of n.querySelectorAll(t.join(",")))
@@ -4348,19 +4348,19 @@ function rp(n, t) {
   const { appearance: s, ...a } = e;
   return qb(i, a);
 }
-function T1(n, t) {
+function q1(n, t) {
   const e = {};
   for (const i of /* @__PURE__ */ new Set([...Object.keys(n), ...Object.keys(t)])) {
     if (i === "dark") continue;
     const s = n[i], a = t[i];
     if (Qo(s) && Qo(a)) {
-      const o = T1(s, a);
+      const o = q1(s, a);
       o && (e[i] = o);
     } else JSON.stringify(s) !== JSON.stringify(a) && a !== void 0 && (e[i] = a);
   }
   return Object.keys(e).length ? e : void 0;
 }
-const Y3 = [
+const V3 = [
   ["dark", "Dark glass (Apple Home)"],
   ["liquid", "Liquid glass (CSS)"],
   ["dark-liquid", "Dark liquid glass (CSS)"],
@@ -4509,7 +4509,7 @@ const Rt = it`
     background: var(--mat-sheen, linear-gradient(transparent, transparent)), linear-gradient(var(--mat-tint, transparent), var(--mat-tint, transparent));
     box-shadow: none;
   }
-`, q1 = ["top", "switches", "buttons", "pills", "selects", "counters", "charts", "meters", "cards"], E1 = ["order", "gap", "padding", "align", "justify", "tile_glass", "tile_tint", "control_glass", "control_tint"], Dn = (n) => n == null || n === "" ? void 0 : typeof n == "number" || /^\d*\.?\d+$/.test(String(n).trim()) ? `${String(n).trim()}px` : String(n);
+`, E1 = ["top", "switches", "buttons", "pills", "selects", "counters", "charts", "meters", "cards"], R1 = ["order", "gap", "padding", "align", "justify", "tile_glass", "tile_tint", "control_glass", "control_tint"], Dn = (n) => n == null || n === "" ? void 0 : typeof n == "number" || /^\d*\.?\d+$/.test(String(n).trim()) ? `${String(n).trim()}px` : String(n);
 function Vc(n) {
   if (!n || typeof n != "object") return;
   const t = zb(n.color);
@@ -4517,7 +4517,7 @@ function Vc(n) {
   const e = Math.min(100, Math.max(0, Number(n.strength ?? 30)));
   return { rgb: t.join(", "), a: e / 100 * 0.6 };
 }
-function R1(n) {
+function N1(n) {
   return { liquid: "liquid", "dark-liquid": "dark-liquid", frosted: "frosted", light: "frosted", flat: "flat", solid: "dark", home: "home", none: "none" }[n] ?? "liquid";
 }
 function M0(n, t = "") {
@@ -4550,13 +4550,13 @@ function lp(n) {
 }
 function _n(n, t = "") {
   const e = {};
-  for (const i of E1) {
+  for (const i of R1) {
     const s = n?.[t + i];
     s !== void 0 && s !== "" && !(Array.isArray(s) && !s.length) && (e[i] = s);
   }
   return e;
 }
-function N1(n) {
+function P1(n) {
   const t = n.gap, e = n.align, i = n.justify, s = {
     gap: typeof t == "number" ? `${t}px` : t ? String(t) : void 0,
     padding: n.padding ? String(n.padding) : void 0,
@@ -4570,27 +4570,27 @@ function N1(n) {
   return s;
 }
 function Eb(n, t) {
-  for (const [e, i] of Object.entries(N1(t))) i ? n.style.setProperty(e, i) : n.style.removeProperty(e);
+  for (const [e, i] of Object.entries(P1(t))) i ? n.style.setProperty(e, i) : n.style.removeProperty(e);
 }
 function Zo(n, t) {
   return Object.keys(t).length ? n.type === "custom:glass-device-panel" ? { ...n, ...t } : { type: "custom:glass-device-panel", card: n, ...t } : n;
 }
-const P1 = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "footer"];
-function D1(n) {
+const D1 = ["switches", "buttons", "pills", "selects", "numbers", "charts", "meters", "footer"];
+function L1(n) {
   if (!n || typeof n != "object") return;
   const t = { type: "custom:glass-device-panel" };
-  for (const e of P1) Array.isArray(n[e]) && n[e].length && (t[e] = n[e]);
+  for (const e of D1) Array.isArray(n[e]) && n[e].length && (t[e] = n[e]);
   return Array.isArray(n.cards) && n.cards.length && (t.cards = n.cards), Object.keys(t).length > 1 ? { ...t, ..._n(n) } : void 0;
 }
 let cp = !1, Hg = 0;
 const Zl = /* @__PURE__ */ new Set();
-function L1() {
+function O1() {
   const n = [document];
   for (let t = 0; t < n.length; t++)
     for (const e of n[t].querySelectorAll("*")) e.shadowRoot && n.push(e.shadowRoot);
   return n;
 }
-function O1(n) {
+function F1(n) {
   let t = n;
   for (let e = 0; t && e < 80; e++) {
     if (t instanceof HTMLElement && t.localName === "glass-sheet") return !0;
@@ -4600,14 +4600,14 @@ function O1(n) {
 }
 function Gg() {
   if (cp)
-    for (const n of L1())
+    for (const n of O1())
       for (const t of n.getAnimations()) {
         if (Zl.has(t) || t.playState !== "running" || t.effect?.getComputedTiming().iterations !== 1 / 0) continue;
         const e = t.effect?.target ?? null;
-        !e || O1(e) || (t.pause(), Zl.add(t));
+        !e || F1(e) || (t.pause(), Zl.add(t));
       }
 }
-function F1(n) {
+function I1(n) {
   if (n !== cp) {
     if (cp = n, clearInterval(Hg), n) {
       setTimeout(Gg, 450), Hg = window.setInterval(Gg, 4e3);
@@ -4620,7 +4620,7 @@ function F1(n) {
     Zl.clear();
   }
 }
-const I1 = [
+const W1 = [
   // the dashboard's liquid glass settings (the shader reads them from the element it draws)
   ...Object.keys(Kh).map((n) => `--glass-liquid-${n.replace(/[A-Z]/g, (t) => "-" + t.toLowerCase())}`),
   "--glass-corner-shape",
@@ -4690,7 +4690,7 @@ const I1 = [
     const t = this.opts.host;
     if (!t) return "";
     const e = getComputedStyle(t);
-    return I1.map((i) => [i, e.getPropertyValue(i).trim()]).filter(([, i]) => i).map(([i, s]) => `${i}:${s}`).join(";");
+    return W1.map((i) => [i, e.getPropertyValue(i).trim()]).filter(([, i]) => i).map(([i, s]) => `${i}:${s}`).join(";");
   }
   /**
    * The WebGL glass drawn where the window will come to rest, before it moves: it then slides / grows
@@ -5602,14 +5602,14 @@ qc.properties = { _open: { state: !0 } }, qc.styles = [
 ];
 let dp = qc;
 customElements.get("glass-sheet") || customElements.define("glass-sheet", dp);
-const Hs = /* @__PURE__ */ new Set(), W1 = () => [...Hs].some((n) => n.isConnected);
+const Hs = /* @__PURE__ */ new Set(), j1 = () => [...Hs].some((n) => n.isConnected);
 let Ln;
 function Rb(n) {
-  F1(n);
+  I1(n);
   const t = document.documentElement;
   n && Ln === void 0 ? (Ln = t.style.overflow, t.style.overflow = "hidden") : !n && Ln !== void 0 && (t.style.overflow = Ln, Ln = void 0);
 }
-function j1(n) {
+function U1(n) {
   const t = /* @__PURE__ */ new Set();
   let e = n;
   for (let i = 0; e && i < 60; i++)
@@ -5617,7 +5617,7 @@ function j1(n) {
   return t;
 }
 function fr(n) {
-  const t = j1(n.host), e = /* @__PURE__ */ new Set([...document.querySelectorAll("glass-sheet"), ...Hs]), i = !!n.popup && [...e].some((r) => !t.has(r) && r.isConnected && r.opts?.popup), a = (i ? [...e].find((r) => !t.has(r) && r.opts?.popup && r.isStanding) : void 0)?.renderRoot.querySelector(".sheet")?.getBoundingClientRect();
+  const t = U1(n.host), e = /* @__PURE__ */ new Set([...document.querySelectorAll("glass-sheet"), ...Hs]), i = !!n.popup && [...e].some((r) => !t.has(r) && r.isConnected && r.opts?.popup), a = (i ? [...e].find((r) => !t.has(r) && r.opts?.popup && r.isStanding) : void 0)?.renderRoot.querySelector(".sheet")?.getBoundingClientRect();
   for (const r of e) t.has(r) || r.close(i && !!r.opts?.popup);
   const o = document.createElement("glass-sheet");
   return o.opts = n, o.swap = i, o.swapFrom = a, Hs.add(o), n.popup && Rb(!0), (n.within?.isConnected ? n.within : document.body).appendChild(o), {
@@ -5642,7 +5642,7 @@ function Yg(n) {
   }), l = r.filter((m) => m.hasAttribute("top")).map(o), c = r.filter((m) => !m.hasAttribute("top")).map(o), d = l.length ? (Math.min(...l.map((m) => m.top)) - a.top) / s : 12, h = c.length ? (a.bottom - Math.max(...c.map((m) => m.bottom))) / s : 12, p = [...l, ...c], g = p.length ? Math.min(16, Math.max(0, (Math.min(...p.map((m) => m.left)) - a.left) / s)) : 12;
   return { top: Math.max(0, Math.round(d)), bottom: Math.max(0, Math.round(h)), x: Math.round(g) };
 }
-function U1(n) {
+function B1(n) {
   if (!n || typeof n != "object") return;
   const t = zb(n.color);
   if (!t) return;
@@ -5736,10 +5736,10 @@ const Di = class Di extends be {
   applyParts() {
     const t = this.constructor.parts, e = this.shadowRoot;
     if (!t?.length || !e) return;
-    const i = this.styleConfig(), s = Tb(t, i?.fonts, i?.icons), a = M1(t, i?.fonts, i?.icons);
+    const i = this.styleConfig(), s = Tb(t, i?.fonts, i?.icons), a = z1(t, i?.fonts, i?.icons);
     if (a.length || this._autoOn) {
       this._autoOn = a.length > 0;
-      const o = () => this.shadowRoot && A1(this.shadowRoot, a);
+      const o = () => this.shadowRoot && T1(this.shadowRoot, a);
       requestAnimationFrame(o), setTimeout(o, 400);
     }
     s !== this._partsCss && (this._partsCss = s, this._partsSheet || (this._partsSheet = new CSSStyleSheet(), e.adoptedStyleSheets = [...e.adoptedStyleSheets, this._partsSheet]), this._partsSheet.replaceSync(s));
@@ -5796,7 +5796,7 @@ const Di = class Di extends be {
     if (!t && !this._inked) return;
     this._inked = !!t;
     const e = this.shadowRoot?.querySelector(this.backgroundOn) ?? null;
-    if ($1(e, t)) {
+    if (S1(e, t)) {
       const r = this;
       typeof r._painted == "string" && (r._painted = "");
     }
@@ -5820,7 +5820,7 @@ const Di = class Di extends be {
     super.connectedCallback(), hp.add(this);
     const t = typeof location < "u" ? decodeURIComponent(location.hash.slice(1)) : "";
     t && setTimeout(() => {
-      (lp(this._config) === t || this.sidebarAliases().includes(t)) && !document.querySelector("glass-sheet") && !W1() && this.getClientRects().length && this.showSidebar(!0);
+      (lp(this._config) === t || this.sidebarAliases().includes(t)) && !document.querySelector("glass-sheet") && !j1() && this.getClientRects().length && this.showSidebar(!0);
     }, 300);
     for (const e of ["pointerdown", "pointermove", "pointerup", "pointercancel", "click", "contextmenu"]) this.addEventListener(e, this._sbGesture, { capture: !0 });
     this.toggleAttribute("standalone", !this._insideGlass()), window.addEventListener("glass-lang", this._onLang);
@@ -5907,7 +5907,7 @@ const Di = class Di extends be {
   openSidebar(t = this.ownSidebar()) {
     const e = this._config;
     e?.sidebar?.own === !1 && (t = void 0);
-    const i = D1(e?.sidebar) ?? (t ? { type: "custom:glass-device-panel", ..._n(e?.sidebar) } : void 0);
+    const i = L1(e?.sidebar) ?? (t ? { type: "custom:glass-device-panel", ..._n(e?.sidebar) } : void 0);
     if (!i) return;
     this._sbSheet?.close();
     const s = document.createElement("glass-device-panel");
@@ -5946,7 +5946,7 @@ const Di = class Di extends be {
   updated(t) {
     super.updated(t), this.applyStyleOverrides(), this.applyBackground();
     const e = this._config?.animations === !1;
-    (e || this.hasAttribute("still")) && (this.toggleAttribute("still", e), this.shadowRoot && uy(this.shadowRoot, e)), this.applyParts();
+    (e || this.hasAttribute("still")) && (this.toggleAttribute("still", e), this.shadowRoot && gy(this.shadowRoot, e)), this.applyParts();
     const i = this.styleConfig(), s = JSON.stringify([i?.bar_glass, i?.bar_tint]);
     this._barKey !== void 0 && s !== this._barKey && this.shadowRoot && z0(this.shadowRoot), this._barKey = s;
   }
@@ -5959,7 +5959,7 @@ const Di = class Di extends be {
     for (const o of this._appliedStyles) this.style.removeProperty(o);
     this._appliedStyles = [];
     const e = this.styleConfig();
-    for (const o of `${b1(e?.fonts)}${v1(e?.icons)}`.split(";")) {
+    for (const o of `${v1(e?.fonts)}${w1(e?.icons)}`.split(";")) {
       const r = o.indexOf(":");
       if (r < 0) continue;
       const l = o.slice(0, r);
@@ -5977,7 +5977,7 @@ const Di = class Di extends be {
       ["glass_tint", "own"]
     ];
     for (const [o, r] of a) {
-      const l = U1(i?.[o]);
+      const l = B1(i?.[o]);
       if (l)
         for (const [c, d] of [["", l.rgb], ["-a", l.a]]) {
           const h = `--glass-${r}-tint${c}`;
@@ -6046,7 +6046,7 @@ function Xg(n, t) {
   const e = document.createElement("div");
   return e.style.cssText = "padding:12px 16px;border-radius:18px;background:rgba(255,69,58,.25);color:#fff;font:500 13px/1.4 Roboto,system-ui;border:1px solid rgba(255,69,58,.6)", e.textContent = `${t?.type ?? "card"}: ${n}`, e;
 }
-const Nb = ["day", "week", "month", "year"], B1 = "period", xs = (n) => n.group || B1, ss = (n) => !!n.offset_entity, H1 = [
+const Nb = ["day", "week", "month", "year"], H1 = "period", xs = (n) => n.group || H1, ss = (n) => !!n.offset_entity, G1 = [
   ["day", ["day", "den", "dny", "dni", "tag", "jour", "día", "dia", "dzie"]],
   // i18n-ok
   ["week", ["week", "týd", "tyd", "woche", "sem", "tydz", "týž"]],
@@ -6056,16 +6056,16 @@ const Nb = ["day", "week", "month", "year"], B1 = "period", xs = (n) => n.group 
   ["year", ["year", "rok", "jahr", "an", "año", "ano"]]
   // i18n-ok
 ];
-function G1(n, t) {
+function K1(n, t) {
   if (!n) return;
   if (t?.[n]) return t[n];
   const e = n.trim().toLowerCase();
-  return H1.find(([, i]) => i.some((s) => e.startsWith(s)))?.[0];
+  return G1.find(([, i]) => i.some((s) => e.startsWith(s)))?.[0];
 }
 function Vs(n, t, e = ["day", "month", "year"]) {
   if (ss(t)) {
     const r = Number(n?.states[t.offset_entity]?.state), l = t.select_entity ? n?.states[t.select_entity]?.state : void 0;
-    return { kind: G1(l, t.kinds) ?? "day", offset: Number.isFinite(r) ? Math.min(0, r) : 0 };
+    return { kind: K1(l, t.kinds) ?? "day", offset: Number.isFinite(r) ? Math.min(0, r) : 0 };
   }
   const [i, s] = (Te(xs(t)) ?? "").split(":"), a = Nb.includes(i) ? i : e[0] ?? "day", o = Number(s);
   return { kind: a, offset: Number.isFinite(o) ? Math.min(0, Math.round(o)) : 0 };
@@ -6081,7 +6081,7 @@ function Pb(n, t = /* @__PURE__ */ new Date()) {
   const e = bn(n, t);
   return n.kind === "day" ? e.setDate(e.getDate() + 1) : n.kind === "week" ? e.setDate(e.getDate() + 7) : n.kind === "month" ? e.setMonth(e.getMonth() + 1) : e.setFullYear(e.getFullYear() + 1), e;
 }
-function K1(n) {
+function Y1(n) {
   const t = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
   return t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7)), Math.ceil(((t.getTime() - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
 }
@@ -6094,31 +6094,31 @@ function vl(n, t, e = !1, i = /* @__PURE__ */ new Date()) {
     const a = s.toLocaleDateString(t, { day: "numeric", month: "numeric" });
     return `${Jg(s.toLocaleDateString(t, { weekday: e ? "short" : "long" }))} ${a}`;
   }
-  if (n.kind === "week") return v(e ? "W{n}" : "Week {n}", { n: K1(s) });
+  if (n.kind === "week") return v(e ? "W{n}" : "Week {n}", { n: Y1(s) });
   if (n.kind === "month") {
     const a = Jg(s.toLocaleDateString(t, { month: e && s.getFullYear() !== i.getFullYear() ? "short" : "long" })).replace(/\.$/, "");
     return s.getFullYear() === i.getFullYear() ? a : `${a} ${s.getFullYear()}`;
   }
   return String(s.getFullYear());
 }
-function Y1(n, t) {
+function V1(n, t) {
   const e = { day: "Today", week: "This week", month: "This month", year: "This year" }, i = { day: "Yesterday", week: "Last week", month: "Last month", year: "Last year" };
   return n.offset === 0 ? v(e[n.kind]) : n.offset === -1 ? v(i[n.kind]) : vl(n, t);
 }
 function Db(n, t) {
   return v({ day: "Day", week: "Week", month: "Month", year: "Year" }[n]);
 }
-const pp = "glass-statistics", V1 = 6e4, gd = /* @__PURE__ */ new Map();
-function X1(n, t) {
+const pp = "glass-statistics", X1 = 6e4, gd = /* @__PURE__ */ new Map();
+function J1(n, t) {
   if (t.period === "bar") {
     const e = Vs(n, t, ["day", "week", "month", "year"]);
     return { period: e.kind, offset: e.offset };
   }
   return { period: t.period ?? "day", offset: Math.min(0, Math.round(t.offset ?? 0)) };
 }
-function J1(n, t, e) {
-  const i = X1(n, e), s = e.type ?? "change", a = `${t}|${i.period}|${i.offset}|${s}`, o = gd.get(a);
-  if (!o || !o.pending && Date.now() - o.at > V1) {
+function Q1(n, t, e) {
+  const i = J1(n, e), s = e.type ?? "change", a = `${t}|${i.period}|${i.offset}|${s}`, o = gd.get(a);
+  if (!o || !o.pending && Date.now() - o.at > X1) {
     const r = { value: o?.value, at: Date.now(), pending: !0 };
     gd.set(a, r), n.callWS({
       type: "recorder/statistic_during_period",
@@ -6136,17 +6136,17 @@ function J1(n, t, e) {
   }
   return gd.get(a)?.value;
 }
-const Q1 = /* @__PURE__ */ new Set(["unavailable", "unknown"]);
+const Z1 = /* @__PURE__ */ new Set(["unavailable", "unknown"]);
 function Lb(n, t) {
   if (n)
     return t in n.attributes ? n.attributes[t] : t.split(".").reduce((e, i) => e?.[i], n.attributes);
 }
-const ms = (n) => !n || Q1.has(n.state);
+const ms = (n) => !n || Z1.has(n.state);
 function md(n, t, e) {
   const i = n.locale?.number_format, s = i === "comma_decimal" ? "en-US" : i === "decimal_comma" ? "de" : i === "space_comma" ? "fr" : i === "none" ? "en-US" : t, a = { useGrouping: i !== "none" };
   return e !== void 0 ? (a.minimumFractionDigits = e, a.maximumFractionDigits = e) : a.maximumFractionDigits = 2, new Intl.NumberFormat(s, a);
 }
-function Z1(n, t, e) {
+function tx(n, t, e) {
   switch (n) {
     case "power": {
       const i = e === "kW" ? t * 1e3 : t;
@@ -6164,7 +6164,7 @@ function Z1(n, t, e) {
       return { value: t, unit: e ?? "", precision: 1 };
   }
 }
-function tx(n) {
+function ex(n) {
   const t = Math.max(0, Math.round(n)), e = Math.floor(t / 3600), i = Math.floor(t % 3600 / 60);
   return e ? `${e} h ${i.toString().padStart(2, "0")} min` : i ? `${i} min` : `${t} s`;
 }
@@ -6172,7 +6172,7 @@ function C0(n, t) {
   const e = t.entities ?? (t.entity ? [t.entity] : []), i = e.map((g) => n.states[g]), s = _t(n);
   if (!e.length) return { value: "", unit: "", number: NaN, available: !0 };
   if (i.every(ms)) return { value: "", unit: "", number: NaN, available: !1 };
-  const a = t.statistic ? e.map((g) => J1(n, g, t.statistic)) : i.map((g) => g ? t.attribute ? Lb(g, t.attribute) : g.state : void 0);
+  const a = t.statistic ? e.map((g) => Q1(n, g, t.statistic)) : i.map((g) => g ? t.attribute ? Lb(g, t.attribute) : g.state : void 0);
   if (t.statistic && a.every((g) => g === void 0)) return { value: "–", unit: "", number: NaN, available: !0 };
   const o = a.map(Number).filter((g) => !Number.isNaN(g)), r = i.find((g) => g), l = t.attribute ? void 0 : r.attributes.unit_of_measurement, c = t.format ?? (t.attribute || t.statistic || e.length > 1 ? "number" : "state");
   if (c === "none") return { value: "", unit: "", number: o[0] ?? NaN, available: !0 };
@@ -6211,10 +6211,10 @@ function C0(n, t) {
   }
   if (d *= t.scale ?? 1, t.abs && (d = Math.abs(d)), c === "duration") {
     const g = l === "min" ? d * 60 : l === "h" ? d * 3600 : d;
-    return { value: tx(g), unit: "", number: d, available: !0 };
+    return { value: ex(g), unit: "", number: d, available: !0 };
   }
   if (c === "power" || c === "energy" || c === "data_rate") {
-    const g = Z1(c, d, l);
+    const g = tx(c, d, l);
     return {
       value: md(n, s, t.precision ?? g.precision).format(g.value),
       unit: t.unit ?? g.unit,
@@ -6224,7 +6224,7 @@ function C0(n, t) {
   }
   return { value: md(n, s, t.precision ?? (p ? 0 : void 0)).format(d), unit: t.unit ?? (p ? "%" : l ?? ""), number: d, available: !0 };
 }
-function ex(n, t, e, i) {
+function ix(n, t, e, i) {
   const s = i.entity ? t.states[i.entity] : void 0;
   return n.replace(/\{([a-z_]+)(?::([^}]+))?\}/gi, (a, o, r) => {
     switch (o) {
@@ -6245,9 +6245,9 @@ function ex(n, t, e, i) {
 }
 function je(n, t) {
   const e = C0(n, t);
-  return e.available ? t.text !== void 0 ? { text: ex(t.text, n, e, t).replace(/\s+/g, " ").trim(), available: !0, number: e.number } : { text: e.unit ? `${e.value} ${e.unit}` : e.value, available: !0, number: e.number } : { text: "", available: !1, number: NaN };
+  return e.available ? t.text !== void 0 ? { text: ix(t.text, n, e, t).replace(/\s+/g, " ").trim(), available: !0, number: e.number } : { text: e.unit ? `${e.value} ${e.unit}` : e.value, available: !0, number: e.number } : { text: "", available: !1, number: NaN };
 }
-const ix = {
+const sx = {
   "input_boolean.glass_alarm_1_ringing": [
     "off",
     {
@@ -10975,8 +10975,8 @@ const ix = {
       friendly_name: "Mower zone By the path 2"
     }
   ]
-}, sx = { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [13.9999386, 49.9999513] }, properties: { hash: 0, title: "Dock", type_name: "station", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.000143, 50.0001273], [14.000134, 50.000132], [14.0001311, 50.0001324], [14.0001141, 50.0001303], [14.0001132, 50.0001301], [14.0001039, 50.0001273], [14.0000972, 50.0001266], [14.0000949, 50.0001256], [14.0000948, 50.0001253], [14.0000887, 50.0001243], [14.0000771, 50.0001252], [14.0000763, 50.0001252], [14.0000666, 50.0001246], [14.0000658, 50.0001245], [14.0000559, 50.0001222], [14.0000549, 50.0001218], [14.0000514, 50.0001201], [14.00005, 50.0001178], [14.0000512, 50.0001134], [14.0000515, 50.0001128], [14.0000576, 50.0001047], [14.000057, 50.000101], [14.0000541, 50.0000983], [14.0000459, 50.000095], [14.0000376, 50.0000952], [14.0000328, 50.0000969], [14.0000301, 50.0000993], [14.0000284, 50.0001022], [14.0000282, 50.0001052], [14.000029, 50.0001071], [14.0000347, 50.0001118], [14.0000353, 50.0001139], [14.0000335, 50.0001181], [14.0000324, 50.0001192], [14.0000299, 50.0001208], [14.0000272, 50.0001214], [13.9999909, 50.0001194], [13.999988, 50.0001193], [13.9999861, 50.0001189], [13.99998, 50.000116], [13.9999787, 50.0001148], [13.999977, 50.000111], [13.9999775, 50.000109], [13.9999812, 50.0001055], [13.9999831, 50.0001046], [13.9999932, 50.0001025], [13.9999943, 50.0001014], [13.9999943, 50.0001008], [13.9999934, 50.0000996], [13.9999858, 50.0000963], [13.9999847, 50.0000955], [13.9999787, 50.0000893], [13.9999783, 50.0000875], [13.99998, 50.0000835], [13.9999793, 50.0000797], [13.9999795, 50.0000787], [13.9999826, 50.0000726], [13.9999825, 50.0000725], [13.9999743, 50.0000708], [13.9999707, 50.0000716], [13.9999666, 50.000074], [13.9999634, 50.0000745], [13.9999508, 50.0000728], [13.9999499, 50.0000726], [13.9999414, 50.0000698], [13.9999397, 50.0000686], [13.999937, 50.0000645], [13.9999367, 50.0000634], [13.9999411, 50.0000321], [13.9999411, 50.000032], [13.999946, 50.0000067], [13.999946, 50.0000065], [13.9999537, 49.999983], [13.9999537, 49.9999828], [13.999961, 49.9999663], [13.9999628, 49.9999648], [13.9999649, 49.9999641], [13.9999673, 49.9999639], [14.000081, 49.9999789], [14.0000973, 49.9999742], [14.0000977, 49.9999718], [14.000097, 49.999968], [14.0000973, 49.9999667], [14.0001004, 49.9999628], [14.000102, 49.9999618], [14.0001042, 49.9999616], [14.0001245, 49.9999639], [14.0001268, 49.9999634], [14.0001293, 49.9999478], [14.0001307, 49.9999466], [14.0001267, 49.9999427], [14.0001261, 49.9999414], [14.0001261, 49.9999392], [14.0001269, 49.9999377], [14.0001328, 49.999933], [14.0001359, 49.9999322], [14.0001435, 49.9999327], [14.0001455, 49.9999332], [14.0001708, 49.9999473], [14.0001719, 49.9999485], [14.0001752, 49.9999568], [14.0001798, 49.9999635], [14.0001882, 49.99997], [14.0001981, 49.9999753], [14.0002056, 49.9999775], [14.0002197, 49.9999787], [14.0002212, 49.9999791], [14.0002255, 49.9999808], [14.0002264, 49.9999813], [14.0002333, 49.999987], [14.000234, 49.9999883], [14.0002343, 49.9999925], [14.0002342, 49.999993], [14.0002325, 50.0000001], [14.0002322, 50.0000008], [14.0002289, 50.0000048], [14.0002281, 50.0000055], [14.0002242, 50.0000077], [14.0002234, 50.0000081], [14.0002137, 50.0000113], [14.0002123, 50.0000116], [14.000203, 50.000012], [14.000198, 50.0000129], [14.0001961, 50.0000137], [14.0001935, 50.0000164], [14.0001903, 50.0000275], [14.0001901, 50.000028], [14.0001873, 50.0000321], [14.0001872, 50.0000345], [14.0001878, 50.0000352], [14.0001974, 50.0000384], [14.000198, 50.0000387], [14.0002029, 50.0000414], [14.0002042, 50.0000428], [14.0002057, 50.0000493], [14.0002187, 50.0000685], [14.0002236, 50.0000738], [14.0002281, 50.0000754], [14.0002494, 50.0000744], [14.0002501, 50.0000744], [14.0002699, 50.0000759], [14.0002924, 50.0000759], [14.000293, 50.000076], [14.0003106, 50.0000776], [14.0003107, 50.0000776], [14.0003338, 50.0000802], [14.0003345, 50.0000803], [14.0003417, 50.0000821], [14.0003429, 50.0000826], [14.0003489, 50.0000863], [14.00035, 50.0000877], [14.0003494, 50.0000892], [14.0003454, 50.0000934], [14.0003414, 50.0001092], [14.0003397, 50.0001109], [14.0003374, 50.0001117], [14.0003363, 50.000112], [14.0003233, 50.0001137], [14.0003229, 50.0001141], [14.0003207, 50.0001146], [14.0002952, 50.0001144], [14.0002948, 50.0001144], [14.0002857, 50.0001136], [14.0002843, 50.0001141], [14.0002754, 50.0001212], [14.0002743, 50.0001245], [14.0002757, 50.000127], [14.0002804, 50.0001306], [14.0002811, 50.0001329], [14.000274, 50.0001458], [14.0002724, 50.00015], [14.0002722, 50.0001503], [14.0002708, 50.0001526], [14.0002698, 50.0001535], [14.0002661, 50.0001555], [14.0002646, 50.000156], [14.0002612, 50.0001565], [14.0002576, 50.0001586], [14.0002541, 50.0001592], [14.0002488, 50.0001581], [14.0002467, 50.000157], [14.0002432, 50.0001529], [14.0002345, 50.0001499], [14.0002331, 50.000149], [14.0002312, 50.000147], [14.0002307, 50.0001463], [14.0002293, 50.0001426], [14.0002213, 50.000143], [14.0002108, 50.0001465], [14.0002071, 50.0001463], [14.0002051, 50.0001454], [14.0002036, 50.000143], [14.0002171, 50.0001043], [14.0002118, 50.0001029], [14.0001976, 50.0001012], [14.0001974, 50.0001012], [14.0001759, 50.0000974], [14.0001721, 50.0001015], [14.0001633, 50.0001227], [14.0001624, 50.0001237], [14.0001608, 50.0001248], [14.0001594, 50.0001253], [14.0001528, 50.0001269], [14.0001517, 50.0001271], [14.000143, 50.0001273]]] }, properties: { hash: 1, title: "Middle", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9993357, 50.0002443], [13.9993523, 50.0001759], [13.9993523, 50.0001758], [13.9993691, 50.000125], [13.9993692, 50.0001247], [13.9993759, 50.0001123], [13.9993816, 50.0000964], [13.9993922, 50.0000602], [13.9993927, 50.0000593], [13.9993948, 50.0000573], [13.9993965, 50.0000564], [13.999403, 50.0000548], [13.9994057, 50.0000548], [13.9994116, 50.0000564], [13.999422, 50.0000552], [13.9994231, 50.0000552], [13.9994469, 50.0000574], [13.9994547, 50.0000575], [13.9994753, 50.0000532], [13.9994761, 50.0000531], [13.9994844, 50.0000527], [13.9994856, 50.0000527], [13.9994907, 50.0000536], [13.9994929, 50.0000535], [13.9994962, 50.0000521], [13.9995007, 50.0000487], [13.9995016, 50.0000482], [13.9995068, 50.0000463], [13.9995089, 50.000046], [13.9995188, 50.0000466], [13.9995251, 50.0000448], [13.9995265, 50.0000446], [13.9995421, 50.0000443], [13.9995436, 50.0000445], [13.9995492, 50.0000462], [13.9995502, 50.0000466], [13.9995566, 50.0000505], [13.9995598, 50.0000506], [13.9995734, 50.0000474], [13.9995798, 50.0000445], [13.9995813, 50.0000441], [13.9995916, 50.000043], [13.9995918, 50.0000424], [13.9995942, 50.0000414], [13.9996019, 50.0000407], [13.9996031, 50.0000407], [13.9996111, 50.0000417], [13.999613, 50.0000424], [13.9996131, 50.000043], [13.9996138, 50.0000433], [13.9996157, 50.0000476], [13.9996159, 50.0000479], [13.999619, 50.0000625], [13.999619, 50.0000627], [13.9996195, 50.0000675], [13.9996203, 50.0000706], [13.9996221, 50.0000746], [13.9996222, 50.0000749], [13.9996265, 50.0000902], [13.9996265, 50.000091], [13.9996229, 50.0001052], [13.9996246, 50.0001114], [13.9996332, 50.000132], [13.9996333, 50.0001322], [13.9996382, 50.0001515], [13.9996422, 50.0001597], [13.9996423, 50.00016], [13.9996435, 50.0001654], [13.999644, 50.0001656], [13.9996454, 50.0001666], [13.9996475, 50.0001695], [13.9996478, 50.0001704], [13.9996487, 50.0001795], [13.9996486, 50.0001803], [13.9996465, 50.0001846], [13.9996464, 50.0001868], [13.9996513, 50.0001974], [13.9996514, 50.000198], [13.9996526, 50.0002117], [13.999654, 50.0002168], [13.9996592, 50.0002258], [13.999671, 50.000242], [13.9996713, 50.0002428], [13.9996715, 50.0002444], [13.999672, 50.0002472], [13.9996719, 50.0002481], [13.9996699, 50.0002528], [13.9996682, 50.0002542], [13.9996667, 50.0002543], [13.9996637, 50.000255], [13.9996638, 50.0002556], [13.9996634, 50.0002568], [13.9996612, 50.0002596], [13.9996586, 50.0002672], [13.9996583, 50.0002677], [13.999656, 50.000271], [13.9996553, 50.0002748], [13.9996615, 50.0003012], [13.9996629, 50.0003038], [13.9996696, 50.0003095], [13.9996701, 50.0003101], [13.9996732, 50.0003159], [13.9996723, 50.0003184], [13.9996654, 50.0003226], [13.9996628, 50.0003232], [13.999635, 50.0003225], [13.9996334, 50.0003223], [13.9996314, 50.0003216], [13.9996298, 50.0003203], [13.9996277, 50.0003165], [13.9996275, 50.0003155], [13.9996287, 50.000308], [13.9996238, 50.000302], [13.9996126, 50.000299], [13.9996019, 50.0002988], [13.9995915, 50.0003001], [13.9995799, 50.0003057], [13.9995774, 50.0003061], [13.999575, 50.0003053], [13.9995707, 50.000302], [13.9995688, 50.0003022], [13.999561, 50.0003045], [13.9995591, 50.0003047], [13.9995465, 50.0003039], [13.9995459, 50.0003038], [13.9994647, 50.0002896], [13.9994644, 50.0002895], [13.9994478, 50.0002856], [13.9994198, 50.0002815], [13.9993998, 50.0002795], [13.9993995, 50.0002795], [13.9993321, 50.0002687], [13.9993297, 50.0002675], [13.9993288, 50.0002663], [13.9993285, 50.0002648], [13.9993357, 50.0002443]]] }, properties: { hash: 2, title: "Meadow", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0001265, 49.9998736], [14.0001342, 49.9998578], [14.0001413, 49.9998351], [14.000143, 49.9998335], [14.0001469, 49.999832], [14.0001482, 49.9998318], [14.0001541, 49.9998312], [14.0001552, 49.9998312], [14.0001743, 49.9998332], [14.0001748, 49.9998333], [14.0001833, 49.9998351], [14.0001852, 49.999836], [14.0001878, 49.9998385], [14.0001883, 49.9998391], [14.0001925, 49.9998475], [14.0001927, 49.9998483], [14.0001923, 49.9998619], [14.0001922, 49.9998623], [14.0001878, 49.9998781], [14.0001877, 49.9998783], [14.0001814, 49.9998938], [14.0001757, 49.9999125], [14.0001755, 49.9999128], [14.0001706, 49.999921], [14.0001693, 49.999922], [14.0001648, 49.9999241], [14.0001633, 49.9999245], [14.0001517, 49.9999257], [14.0001488, 49.9999252], [14.0001336, 49.9999168], [14.0001308, 49.9999163], [14.0001271, 49.9999168], [14.0001252, 49.9999168], [14.000123, 49.9999163], [14.000122, 49.999916], [14.0001146, 49.9999125], [14.0001098, 49.9999107], [14.0001092, 49.9999105], [14.0001083, 49.99991], [14.0001073, 49.9999091], [14.0001065, 49.9999078], [14.0001063, 49.9999073], [14.0001052, 49.9999031], [14.0001053, 49.9999026], [14.0001051, 49.9999025], [14.0001063, 49.9998939], [14.0001064, 49.9998937], [14.0001095, 49.9998827], [14.0001104, 49.9998816], [14.0001136, 49.9998792], [14.0001143, 49.9998788], [14.0001265, 49.9998736]]] }, properties: { hash: 3, title: "Area 3", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999226, 49.9998488], [13.9999312, 49.999833], [13.9999338, 49.9998231], [13.9999309, 49.9998087], [13.9999309, 49.9998081], [13.9999317, 49.9998026], [13.9999329, 49.999801], [13.9999354, 49.9997997], [13.9999374, 49.9997992], [13.9999481, 49.9997986], [13.9999515, 49.9997997], [13.9999531, 49.9998015], [13.9999536, 49.9998029], [13.9999531, 49.9998065], [13.9999528, 49.9998072], [13.9999465, 49.9998165], [13.9999464, 49.9998206], [13.9999462, 49.9998212], [13.9999387, 49.9998375], [13.9999386, 49.9998377], [13.9999283, 49.9998536], [13.9999185, 49.9998868], [13.9999176, 49.9998879], [13.9999122, 49.9998918], [13.9999115, 49.9998922], [13.9999004, 49.9998967], [13.9998998, 49.9998969], [13.9998968, 49.9998977], [13.9998964, 49.9998977], [13.999893, 49.9998984], [13.9998926, 49.9998984], [13.9998891, 49.9998987], [13.9998884, 49.9998988], [13.999885, 49.9998986], [13.9998828, 49.999898], [13.9998817, 49.9998966], [13.9998813, 49.9998949], [13.9998797, 49.9998906], [13.9998798, 49.9998892], [13.9998799, 49.9998891], [13.9998799, 49.9998891], [13.9998821, 49.9998859], [13.9998847, 49.9998846], [13.99989, 49.9998839], [13.9998907, 49.9998838], [13.9999024, 49.9998838], [13.999907, 49.9998813], [13.9999093, 49.9998759], [13.9999107, 49.9998654], [13.9999109, 49.999865], [13.9999135, 49.9998588], [13.9999139, 49.9998583], [13.9999226, 49.9998488]]] }, properties: { hash: 4, title: "Rockery", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996513, 49.9997271], [13.9996898, 49.9997318], [13.9996904, 49.9997319], [13.9997068, 49.9997358], [13.9997078, 49.9997363], [13.9997081, 49.9997363], [13.9997129, 49.9997395], [13.9997131, 49.9997396], [13.9997166, 49.9997423], [13.9997174, 49.9997444], [13.9997164, 49.9997471], [13.9997143, 49.9997488], [13.999707, 49.9997507], [13.9997043, 49.9997507], [13.9996921, 49.9997474], [13.9996701, 49.9997473], [13.9996698, 49.9997473], [13.9996528, 49.9997462], [13.9996388, 49.9997471], [13.9996372, 49.9997469], [13.9996217, 49.9997432], [13.9996001, 49.9997407], [13.9995999, 49.9997406], [13.9995647, 49.9997349], [13.9995641, 49.9997348], [13.9995576, 49.9997329], [13.9995327, 49.9997307], [13.9995323, 49.9997307], [13.9995079, 49.9997265], [13.9995063, 49.9997258], [13.9995034, 49.9997239], [13.9995024, 49.9997221], [13.9995039, 49.9997104], [13.9995051, 49.9997088], [13.999508, 49.9997072], [13.9995097, 49.9997067], [13.9995135, 49.9997062], [13.9995149, 49.9997062], [13.9996082, 49.9997195], [13.9996083, 49.9997196], [13.9996513, 49.9997271]]] }, properties: { hash: 5, title: "Area 5", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000416, 49.9998131], [14.0000417, 49.9998131], [14.0000751, 49.9998186], [14.000077, 49.9998193], [14.0000828, 49.9998239], [14.0000936, 49.9998262], [14.0000963, 49.999826], [14.0001019, 49.9998234], [14.0001038, 49.999823], [14.0001114, 49.9998227], [14.0001142, 49.9998234], [14.0001152, 49.9998251], [14.0001151, 49.9998278], [14.000115, 49.9998281], [14.0001073, 49.9998554], [14.0001073, 49.9998555], [14.0001053, 49.9998612], [14.0001047, 49.999862], [14.0001019, 49.9998645], [14.000101, 49.999865], [14.0000961, 49.999867], [14.0000941, 49.9998674], [14.0000827, 49.9998672], [14.0000821, 49.9998671], [14.0000549, 49.9998634], [14.0000434, 49.9998625], [14.0000403, 49.9998606], [14.0000377, 49.9998526], [14.0000335, 49.9998495], [14.0000309, 49.9998488], [14.0000267, 49.9998488], [14.0000227, 49.9998504], [14.0000201, 49.9998544], [14.000019, 49.9998553], [14.0000172, 49.9998562], [14.0000154, 49.9998567], [14.0000056, 49.9998572], [14.0000049, 49.9998572], [13.9999745, 49.9998553], [13.9999716, 49.9998538], [13.9999699, 49.9998512], [13.9999696, 49.9998502], [13.9999699, 49.9998472], [13.9999701, 49.9998466], [13.9999776, 49.9998313], [13.9999782, 49.9998306], [13.9999812, 49.999828], [13.9999834, 49.9998226], [13.9999835, 49.9998224], [13.9999836, 49.9998223], [13.9999839, 49.9998218], [13.9999855, 49.9998202], [13.999987, 49.9998169], [13.9999872, 49.9998166], [13.9999899, 49.9998129], [13.9999905, 49.9998115], [13.9999931, 49.9998098], [13.9999984, 49.999809], [13.9999992, 49.9998089], [14.0000048, 49.9998088], [14.0000052, 49.9998088], [14.0000107, 49.9998091], [14.0000111, 49.9998092], [14.0000415, 49.9998131], [14.0000416, 49.9998131]]] }, properties: { hash: 6, title: "Front garden", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996035, 49.9999805], [13.9995973, 49.9999618], [13.9995972, 49.9999613], [13.9995973, 49.9999587], [13.999598, 49.9999573], [13.9996059, 49.9999508], [13.9996072, 49.9999473], [13.9995946, 49.9999006], [13.9995902, 49.9998886], [13.9995874, 49.9998857], [13.9995869, 49.9998848], [13.999586, 49.999881], [13.9995861, 49.99988], [13.9995882, 49.9998756], [13.9995904, 49.9998741], [13.9995959, 49.9998728], [13.9995972, 49.9998727], [13.9996021, 49.9998727], [13.9996028, 49.9998728], [13.999663, 49.9998815], [13.999664, 49.9998818], [13.999674, 49.9998854], [13.9996755, 49.9998864], [13.9996758, 49.9998879], [13.9996751, 49.9998898], [13.9996757, 49.9998928], [13.9996764, 49.9998935], [13.9996994, 49.9998975], [13.9997019, 49.9998974], [13.999705, 49.9998962], [13.9997124, 49.9998913], [13.9997146, 49.9998883], [13.9997145, 49.9998839], [13.9997152, 49.9998825], [13.9997172, 49.9998807], [13.9997196, 49.9998798], [13.9997261, 49.9998791], [13.999727, 49.9998791], [13.9997394, 49.99988], [13.9997398, 49.9998801], [13.9998752, 49.999898], [13.9998759, 49.9998982], [13.9998809, 49.9998995], [13.9998826, 49.9999004], [13.9998831, 49.9999019], [13.9998827, 49.9999048], [13.9998824, 49.9999056], [13.9998779, 49.9999121], [13.9998797, 49.999915], [13.9998811, 49.9999161], [13.9998857, 49.9999178], [13.9998979, 49.9999172], [13.9998995, 49.9999173], [13.9999095, 49.9999198], [13.9999276, 49.9999204], [13.99993, 49.9999211], [13.9999322, 49.9999225], [13.9999332, 49.9999245], [13.9999259, 49.9999529], [13.9999267, 49.9999552], [13.9999378, 49.9999559], [13.9999392, 49.9999562], [13.9999423, 49.9999574], [13.9999435, 49.9999581], [13.9999466, 49.9999609], [13.9999483, 49.9999617], [13.9999684, 49.9999642], [13.9999696, 49.9999645], [13.9999734, 49.9999659], [13.9999751, 49.9999678], [13.9999753, 49.9999716], [13.9999752, 49.9999721], [13.9999592, 50.0000245], [13.9999517, 50.0000602], [13.9999515, 50.0000606], [13.9999489, 50.0000655], [13.9999476, 50.0000666], [13.9999446, 50.0000681], [13.9999425, 50.0000685], [13.9999392, 50.0000686], [13.9999381, 50.0000685], [13.9999241, 50.0000659], [13.9998301, 50.0000551], [13.9998299, 50.0000551], [13.9998205, 50.0000536], [13.9998197, 50.0000548], [13.9998194, 50.0000621], [13.9998194, 50.0000625], [13.9998168, 50.0000712], [13.9998158, 50.0000835], [13.9998154, 50.0000845], [13.9998144, 50.0000858], [13.9998107, 50.000087], [13.9997942, 50.0000856], [13.9997937, 50.0000855], [13.9997697, 50.0000812], [13.9997677, 50.0000803], [13.9997664, 50.0000791], [13.9997657, 50.0000782], [13.9997645, 50.0000738], [13.9997645, 50.000073], [13.9997664, 50.000064], [13.9997655, 50.0000621], [13.9997637, 50.0000617], [13.9997427, 50.0000602], [13.9997424, 50.0000604], [13.9997411, 50.0000657], [13.9997401, 50.0000669], [13.9997328, 50.0000718], [13.9997316, 50.000075], [13.9997316, 50.0000768], [13.9997318, 50.0000781], [13.9997303, 50.0000802], [13.9997286, 50.000081], [13.9997274, 50.0000814], [13.9997244, 50.0000819], [13.9997226, 50.0000819], [13.999716, 50.0000809], [13.999634, 50.0000697], [13.9996321, 50.000069], [13.999628, 50.0000662], [13.9996272, 50.0000653], [13.9996243, 50.000059], [13.9996242, 50.0000587], [13.9996212, 50.0000473], [13.9996213, 50.0000463], [13.9996235, 50.0000412], [13.9996236, 50.000038], [13.9996211, 50.0000318], [13.9996201, 50.0000307], [13.9996198, 50.0000302], [13.999615, 50.0000209], [13.9996149, 50.0000203], [13.9996144, 50.000016], [13.9996145, 50.0000153], [13.9996159, 50.0000118], [13.9996167, 50.0000108], [13.9996224, 50.0000068], [13.9996258, 50.0000003], [13.9996232, 49.9999991], [13.9996118, 49.9999957], [13.9996107, 49.9999952], [13.9996073, 49.999993], [13.9996066, 49.9999922], [13.9996052, 49.9999901], [13.999605, 49.9999895], [13.9996035, 49.9999805]]] }, properties: { hash: 7, title: "Upper", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004296, 50.0000534], [14.0004387, 50.0000558], [14.0004447, 50.0000562], [14.0004557, 50.000054], [14.0004587, 50.0000527], [14.0004646, 50.000043], [14.0004656, 50.0000421], [14.0004702, 50.0000394], [14.0004725, 50.0000368], [14.000473, 50.0000331], [14.0004707, 50.0000208], [14.0004701, 50.0000203], [14.0004622, 50.0000171], [14.000461, 50.0000162], [14.0004593, 50.0000143], [14.0004589, 50.0000132], [14.0004589, 50.0000109], [14.0004593, 50.0000097], [14.0004611, 50.0000077], [14.0004623, 50.0000069], [14.0004655, 50.0000055], [14.0004674, 50.0000051], [14.0004781, 50.000005], [14.0004798, 50.0000053], [14.000484, 50.0000068], [14.0004858, 50.0000083], [14.0004871, 50.000012], [14.0004877, 50.0000124], [14.0004882, 50.0000125], [14.0004887, 50.0000127], [14.00049, 50.0000132], [14.0005127, 50.0000151], [14.0005132, 50.0000151], [14.0005151, 50.0000071], [14.0005154, 50.0000065], [14.0005186, 50.0000019], [14.00052, 50.0000009], [14.0005229, 49.9999997], [14.0005258, 49.9999995], [14.0005352, 50.0000012], [14.0005361, 50.0000014], [14.0005448, 50.0000049], [14.0005464, 50.0000073], [14.000544, 50.0000161], [14.0005448, 50.0000174], [14.0005468, 50.0000173], [14.0005601, 50.0000193], [14.0005809, 50.000021], [14.0005812, 50.000021], [14.0006019, 50.0000239], [14.0006033, 50.0000243], [14.000608, 50.0000267], [14.0006093, 50.0000288], [14.0006076, 50.0000398], [14.0006067, 50.0000607], [14.0006067, 50.000061], [14.0006036, 50.0000742], [14.0006043, 50.0000766], [14.000605, 50.0000779], [14.0006052, 50.0000787], [14.0006041, 50.0000993], [14.000604, 50.0000999], [14.0006004, 50.0001079], [14.0005993, 50.000109], [14.0005882, 50.0001153], [14.0005874, 50.0001229], [14.000591, 50.0001263], [14.0005978, 50.0001288], [14.0005995, 50.0001303], [14.0006009, 50.0001341], [14.000601, 50.0001348], [14.0005977, 50.0001696], [14.0005977, 50.0001698], [14.0005952, 50.0001789], [14.0005948, 50.0001796], [14.0005915, 50.0001835], [14.0005924, 50.0001846], [14.0005911, 50.0001968], [14.0005904, 50.0001979], [14.0005865, 50.0002017], [14.0005827, 50.0002027], [14.0005791, 50.0002022], [14.0005781, 50.0002019], [14.0005732, 50.0002], [14.0005517, 50.0001956], [14.0005425, 50.0001944], [14.0005419, 50.0001943], [14.00052, 50.0001887], [14.0005152, 50.0001885], [14.000502, 50.0001901], [14.0005004, 50.0001901], [14.0004945, 50.0001891], [14.0004934, 50.0001888], [14.0004877, 50.0001862], [14.000481, 50.0001871], [14.0004774, 50.0001863], [14.000473, 50.0001828], [14.0004621, 50.0001846], [14.0004573, 50.000187], [14.0004556, 50.0001875], [14.0004532, 50.0001877], [14.0004518, 50.0001877], [14.0004405, 50.0001858], [14.0004395, 50.0001855], [14.0004302, 50.000182], [14.0004288, 50.0001811], [14.0004258, 50.0001775], [14.0004221, 50.0001754], [14.0004185, 50.0001745], [14.000412, 50.000174], [14.0004101, 50.0001736], [14.0003905, 50.0001636], [14.0003833, 50.0001606], [14.0003742, 50.0001589], [14.0003512, 50.0001568], [14.0003494, 50.0001563], [14.0003353, 50.0001485], [14.0003273, 50.0001515], [14.0003183, 50.0001566], [14.0003172, 50.000157], [14.0003072, 50.0001595], [14.0003006, 50.0001645], [14.0002983, 50.0001654], [14.0002957, 50.0001649], [14.0002887, 50.0001615], [14.0002876, 50.0001608], [14.0002857, 50.0001583], [14.0002733, 50.0001558], [14.0002722, 50.0001555], [14.0002656, 50.0001524], [14.0002641, 50.0001508], [14.000263, 50.0001455], [14.000263, 50.0001446], [14.0002668, 50.0001358], [14.0002671, 50.0001353], [14.0002699, 50.0001321], [14.0002712, 50.0001312], [14.0002777, 50.0001287], [14.0002789, 50.0001285], [14.0002885, 50.0001273], [14.0002916, 50.0001279], [14.0003121, 50.00014], [14.0003244, 50.0001308], [14.0003229, 50.000129], [14.0003226, 50.0001285], [14.0003207, 50.000124], [14.0003207, 50.0001226], [14.0003218, 50.0001207], [14.0003223, 50.0001175], [14.0003224, 50.000117], [14.0003402, 50.0000793], [14.0003397, 50.0000788], [14.0003394, 50.000077], [14.0003411, 50.0000756], [14.0003519, 50.0000715], [14.0003542, 50.00007], [14.0003604, 50.0000488], [14.000361, 50.0000479], [14.0003641, 50.0000451], [14.0003655, 50.0000443], [14.0003743, 50.0000416], [14.0003756, 50.0000413], [14.000384, 50.000041], [14.0003852, 50.000041], [14.000413, 50.0000457], [14.0004137, 50.0000458], [14.0004182, 50.0000473], [14.0004188, 50.0000476], [14.0004296, 50.0000534]]] }, properties: { hash: 8, title: "Lower", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999244, 49.9997925], [13.9999243, 49.9997925], [13.9998962, 49.999788], [13.999894, 49.999787], [13.9998915, 49.9997845], [13.9998909, 49.9997828], [13.9998919, 49.9997793], [13.9998923, 49.9997786], [13.9998967, 49.9997731], [13.9998976, 49.9997724], [13.999903, 49.9997696], [13.9999042, 49.9997692], [13.9999081, 49.9997684], [13.9999097, 49.9997683], [13.9999393, 49.9997713], [13.9999397, 49.9997713], [13.9999596, 49.9997749], [13.9999602, 49.9997751], [13.9999615, 49.9997755], [13.9999623, 49.9997759], [13.9999644, 49.9997771], [13.9999651, 49.9997777], [13.9999669, 49.99978], [13.9999672, 49.9997805], [13.9999679, 49.9997822], [13.999968, 49.999783], [13.9999671, 49.9997892], [13.999967, 49.9997895], [13.9999657, 49.9997929], [13.9999636, 49.9997945], [13.9999585, 49.9997959], [13.9999572, 49.9997961], [13.9999517, 49.9997961], [13.9999511, 49.9997961], [13.9999456, 49.9997956], [13.9999453, 49.9997956], [13.9999244, 49.9997925], [13.9999244, 49.9997925]]] }, properties: { hash: 9, title: "By the path 1", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000003, 49.9997807], [14.0000017, 49.9997802], [14.000006, 49.9997805], [14.0000064, 49.9997806], [14.0000776, 49.9997907], [14.0000778, 49.9997907], [14.0001306, 49.9997999], [14.0001314, 49.9998002], [14.0001533, 49.999808], [14.0001547, 49.9998089], [14.000157, 49.9998117], [14.0001573, 49.9998122], [14.0001594, 49.9998179], [14.000162, 49.9998203], [14.0001644, 49.9998213], [14.000166, 49.9998226], [14.0001665, 49.9998239], [14.0001664, 49.9998255], [14.0001647, 49.9998266], [14.0001607, 49.9998279], [14.0001591, 49.9998281], [14.0001537, 49.9998281], [14.0001528, 49.9998281], [14.0000033, 49.9998049], [14.0000018, 49.9998044], [13.9999971, 49.999802], [13.9999958, 49.9998004], [13.9999948, 49.9997953], [13.9999945, 49.9997946], [13.9999944, 49.999794], [13.9999943, 49.9997905], [13.9999944, 49.9997902], [13.9999948, 49.9997876], [13.9999951, 49.9997869], [13.9999963, 49.9997852], [13.9999969, 49.9997845], [13.9999974, 49.9997842], [13.9999974, 49.9997841], [13.9999977, 49.9997822], [13.9999981, 49.9997817], [13.999998, 49.9997815], [13.9999983, 49.9997814], [13.9999987, 49.9997809], [14.0000003, 49.9997807]]] }, properties: { hash: 10, title: "By the path 2", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9996111, 50.0000457], [13.9996258, 50.0000444]] }, properties: { hash: 11, title: "Path 1", type_name: "path", parent_hash_a: 7, parent_hash_b: 2 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9998843, 49.999893], [13.9998825, 49.9998989], [13.9998785, 49.9999014]] }, properties: { hash: 12, title: "Path 2", type_name: "path", parent_hash_a: 7, parent_hash_b: 4 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[14.0000027, 49.9998112], [13.9999754, 49.999807], [13.9999623, 49.9998073], [13.9999475, 49.9998093]] }, properties: { hash: 13, title: "Path 4", type_name: "path", parent_hash_a: 4, parent_hash_b: 6 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.999926, 49.9999381], [13.9999418, 49.9999398]] }, properties: { hash: 14, title: "Path 5", type_name: "path", parent_hash_a: 0, parent_hash_b: 7 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9997126, 49.9997429], [13.9997507, 49.9997464], [13.9997941, 49.999754], [13.9998382, 49.9997574], [13.9998707, 49.9997613], [13.9999008, 49.9997662], [13.9999048, 49.9997682], [13.9999074, 49.9997709]] }, properties: { hash: 15, title: "Path 6", type_name: "path", parent_hash_a: 9, parent_hash_b: 5 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999639, 49.9997865], [13.9999695, 49.9997903], [13.9999714, 49.9997937], [13.9999665, 49.9998095], [13.9999633, 49.9998125], [13.9999592, 49.999814], [13.9999441, 49.9998144]] }, properties: { hash: 16, title: "Path 7", type_name: "path", parent_hash_a: 4, parent_hash_b: 9 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999999, 49.9997859], [13.9999849, 49.9997826], [13.9999628, 49.99978]] }, properties: { hash: 17, title: "Path 9", type_name: "path", parent_hash_a: 9, parent_hash_b: 10 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004199, 50.0000686], [14.0004178, 50.0000688], [14.0004168, 50.0000706], [14.0004164, 50.0000712], [14.0004142, 50.0000731], [14.0004142, 50.0000734], [14.0004159, 50.0000745], [14.000431, 50.0000762], [14.0004337, 50.0000776], [14.000436, 50.0000813], [14.0004404, 50.0000822], [14.0004446, 50.0000811], [14.0004446, 50.0000797], [14.0004412, 50.0000749], [14.0004344, 50.0000707], [14.0004309, 50.0000705], [14.0004301, 50.0000705], [14.0004199, 50.0000686]]] }, properties: { hash: 18, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002795, 50.0001467], [14.0002807, 50.0001468], [14.0002813, 50.0001464], [14.0002821, 50.0001439], [14.0002818, 50.0001434], [14.0002795, 50.0001416], [14.0002772, 50.0001416], [14.0002762, 50.0001445], [14.0002773, 50.000146], [14.0002795, 50.0001467]]] }, properties: { hash: 19, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003435, 50.0001347], [14.0003446, 50.0001341], [14.0003451, 50.000134], [14.0003451, 50.0001338], [14.0003442, 50.0001327], [14.0003429, 50.0001324], [14.0003414, 50.0001329], [14.0003411, 50.000133], [14.000342, 50.0001339], [14.0003424, 50.0001346], [14.0003435, 50.0001347]]] }, properties: { hash: 20, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002957, 50.0001491], [14.0002992, 50.0001487], [14.0002991, 50.0001485], [14.0002989, 50.0001472], [14.0002997, 50.0001442], [14.0002981, 50.0001437], [14.0002972, 50.0001429], [14.0002963, 50.0001428], [14.000293, 50.0001437], [14.0002919, 50.0001463], [14.0002922, 50.0001477], [14.0002939, 50.0001488], [14.0002957, 50.0001491]]] }, properties: { hash: 21, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999844, 49.9998433], [13.9999855, 49.9998433], [13.9999862, 49.9998421], [13.999986, 49.9998415], [13.9999854, 49.999841], [13.9999827, 49.9998412], [13.9999817, 49.9998423], [13.9999817, 49.9998425], [13.9999844, 49.9998433]]] }, properties: { hash: 22, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000739, 49.9998309], [14.0000711, 49.9998307], [14.0000709, 49.9998312], [14.0000727, 49.9998326], [14.0000746, 49.9998329], [14.0000756, 49.9998325], [14.0000756, 49.999832], [14.0000739, 49.9998309]]] }, properties: { hash: 23, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003634, 50.0001358], [14.0003626, 50.0001353], [14.0003624, 50.0001357], [14.0003628, 50.0001364], [14.0003631, 50.0001366], [14.0003639, 50.0001364], [14.0003634, 50.0001358]]] }, properties: { hash: 24, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000183, 49.9998359], [14.0000251, 49.9998336], [14.0000269, 49.9998324], [14.0000319, 49.9998259], [14.0000334, 49.9998216], [14.000034, 49.9998207], [14.0000355, 49.9998195], [14.0000321, 49.9998187], [14.0000026, 49.9998217], [13.9999989, 49.9998232], [13.9999981, 49.9998248], [13.9999984, 49.9998271], [14.0000071, 49.9998351], [14.0000183, 49.9998359]]] }, properties: { hash: 25, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9997037, 50.0000559], [13.9997025, 50.0000561], [13.9997022, 50.0000563], [13.9997024, 50.0000588], [13.9997024, 50.0000592], [13.9997002, 50.0000695], [13.9997044, 50.0000696], [13.9997051, 50.0000696], [13.9997218, 50.0000719], [13.9997227, 50.0000718], [13.9997265, 50.0000606], [13.9997264, 50.0000586], [13.9997261, 50.0000585], [13.9997181, 50.0000581], [13.9997176, 50.000058], [13.9997037, 50.0000559]]] }, properties: { hash: 26, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999854, 50], [13.9998592, 49.9999965], [13.9998587, 49.9999949], [13.9998556, 49.9999904], [13.9998513, 49.9999899], [13.9998486, 49.9999909], [13.9998476, 49.9999921], [13.9998469, 49.9999952], [13.9998485, 49.9999981], [13.9998508, 49.9999997], [13.999854, 50]]] }, properties: { hash: 27, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999828, 50.0000065], [13.9999786, 50.0000101], [13.9999751, 50.0000184], [13.9999746, 50.0000217], [13.9999772, 50.0000238], [13.9999832, 50.0000245], [13.9999869, 50.0000244], [13.9999883, 50.0000232], [13.9999929, 50.0000116], [13.9999928, 50.0000113], [13.9999887, 50.0000069], [13.9999864, 50.0000058], [13.9999828, 50.0000065]]] }, properties: { hash: 28, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996089, 49.9998909], [13.999614, 49.9998893], [13.9996173, 49.9998874], [13.9996177, 49.9998867], [13.9996177, 49.9998832], [13.9996165, 49.9998824], [13.9996101, 49.9998801], [13.9996063, 49.9998801], [13.9996031, 49.9998812], [13.9996017, 49.9998824], [13.9996006, 49.9998855], [13.9996008, 49.9998878], [13.9996033, 49.9998914], [13.9996035, 49.9998913], [13.9996089, 49.9998909]]] }, properties: { hash: 29, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000917, 50.0000282], [14.0001014, 50.000026], [14.0001019, 50.0000259], [14.0001119, 50.0000246], [14.0001178, 50.0000189], [14.0001192, 50.0000181], [14.000122, 50.0000172], [14.0001215, 50.0000163], [14.0001124, 50.0000113], [14.0001112, 50.0000101], [14.0001104, 50.0000078], [14.0001078, 50.0000055], [14.0001072, 50.0000041], [14.0001072, 50.0000041], [14.0001072, 50.0000026], [14.0001024, 50.0000004], [14.0001009, 49.9999991], [14.0001002, 49.9999975], [14.0000995, 49.9999971], [14.000092, 49.9999984], [14.0000912, 49.9999987], [14.0000899, 50.0000009], [14.0000871, 50.0000023], [14.0000848, 50.0000026], [14.0000823, 50.0000022], [14.0000786, 50.0000007], [14.000076, 50.0000013], [14.0000739, 50.000001], [14.0000712, 49.9999994], [14.0000704, 49.9999979], [14.0000685, 49.9999985], [14.0000672, 49.9999995], [14.0000662, 50.000003], [14.0000658, 50.0000037], [14.0000638, 50.000006], [14.000062, 50.0000071], [14.0000595, 50.0000071], [14.0000591, 50.000007], [14.0000549, 50.0000078], [14.000047, 50.0000148], [14.0000453, 50.000018], [14.0000465, 50.0000189], [14.0000504, 50.0000199], [14.0000619, 50.0000204], [14.0000627, 50.0000205], [14.0000725, 50.0000223], [14.0000731, 50.0000224], [14.0000917, 50.0000282]]] }, properties: { hash: 30, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9998745, 49.9999647], [13.9998744, 49.9999648], [13.9998716, 49.9999746], [13.9998721, 49.9999757], [13.9998867, 49.9999779], [13.9998881, 49.9999776], [13.9998908, 49.9999661], [13.9998893, 49.9999658], [13.9998745, 49.9999647]]] }, properties: { hash: 31, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999749, 49.9999215], [13.9997401, 49.9999227], [13.9997385, 49.9999227], [13.9997278, 49.9999211], [13.9997181, 49.9999212], [13.9997176, 49.9999212], [13.9996967, 49.9999195], [13.9996894, 49.9999222], [13.9996871, 49.9999239], [13.9996837, 49.9999281], [13.9996753, 49.9999453], [13.9996741, 49.9999464], [13.9996568, 49.9999552], [13.999656, 49.9999575], [13.999656, 49.9999629], [13.9996576, 49.9999698], [13.999661, 49.9999722], [13.9996661, 49.9999738], [13.9996849, 49.9999746], [13.9996861, 49.9999747], [13.9996939, 49.9999768], [13.9996955, 49.9999776], [13.9997034, 49.9999852], [13.9997077, 49.999988], [13.9997164, 49.9999917], [13.9997237, 49.9999935], [13.9997303, 49.9999941], [13.9997389, 49.999994], [13.9997551, 49.9999901], [13.9997568, 49.99999], [13.9997972, 49.9999932], [13.9998015, 49.9999928], [13.9998079, 49.9999909], [13.999809, 49.9999907], [13.9998145, 49.9999903], [13.9998157, 49.9999904], [13.9998284, 49.9999922], [13.9998297, 49.999992], [13.9998297, 49.999992], [13.9998402, 49.9999446], [13.9998403, 49.9999444], [13.999843, 49.9999367], [13.9998425, 49.9999364], [13.9997992, 49.9999335], [13.9997985, 49.9999334], [13.9997879, 49.9999313], [13.999773, 49.9999305], [13.999772, 49.9999303], [13.9997556, 49.9999263], [13.9997539, 49.9999255], [13.9997496, 49.9999216], [13.999749, 49.9999215]]] }, properties: { hash: 32, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996405, 49.9999033], [13.9996349, 49.9999039], [13.9996303, 49.9999054], [13.9996265, 49.9999084], [13.9996245, 49.9999113], [13.9996222, 49.9999216], [13.9996229, 49.9999305], [13.9996237, 49.9999322], [13.9996271, 49.9999352], [13.9996301, 49.9999362], [13.999656, 49.999921], [13.9996594, 49.9999149], [13.9996599, 49.9999122], [13.9996564, 49.999909], [13.9996465, 49.9999042], [13.9996405, 49.9999033]]] }, properties: { hash: 33, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004415, 50.000107], [14.0004374, 50.0001104], [14.0004365, 50.0001109], [14.0004328, 50.0001124], [14.0004317, 50.0001132], [14.0004315, 50.0001146], [14.0004329, 50.0001172], [14.0004353, 50.0001186], [14.0004457, 50.0001174], [14.0004474, 50.0001164], [14.0004483, 50.0001144], [14.0004477, 50.0001106], [14.000444, 50.0001078], [14.0004419, 50.000107], [14.0004415, 50.000107]]] }, properties: { hash: 34, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000008, 50.0000491], [13.9999979, 50.0000516], [13.9999973, 50.0000572], [13.9999981, 50.0000596], [14.0000059, 50.0000628], [14.0000085, 50.0000556], [14.0000081, 50.0000533], [14.0000065, 50.0000511], [14.0000008, 50.0000491]]] }, properties: { hash: 35, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }] }, ax = { "sensor.heat_pump_supply_temperature": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85740, "60.3"], [85680, "59.8"], [85621, "36.8"], [85560, "30.4"], [85380, "29.9"], [84957, "29.9"], [84897, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74756, "41.8"], [74336, "41.3"], [73856, "41.8"], [73796, "39.3"], [73736, "38.8"], [73676, "38.3"], [73196, "37.8"], [72522, "37.3"], [71945, "36.8"], [71434, "36.3"], [70954, "35.8"], [70414, "35.3"], [69934, "34.8"], [69454, "34.3"], [68973, "33.8"], [68434, "33.3"], [67954, "32.8"], [67354, "32.3"], [66874, "31.8"], [66274, "31.3"], [65674, "30.8"], [65074, "30.3"], [64414, "29.8"], [63754, "29.3"], [63094, "28.8"], [62314, "28.3"], [61534, "27.8"], [60694, "27.3"], [59854, "26.8"], [58894, "26.3"], [57874, "25.8"], [56734, "25.3"], [55594, "24.8"], [54394, "24.3"], [52954, "23.8"], [51454, "23.3"], [49774, "22.8"], [47974, "22.3"], [47194, "22.9"], [47134, "32.3"], [47074, "32.8"], [45394, "27.9"], [45334, "23.6"], [45274, "20.7"], [40338, "20.2"], [38238, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35898, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32598, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32298, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29418, "60.4"], [29358, "57.4"], [29298, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.current_water_temperature": [[86186, "47.6"], [78865, "46.6"], [75685, "45.6"], [74758, "45.6"], [74696, "45.6"], [68395, "44.6"], [63175, "43.6"], [58855, "42.6"], [51235, "41.9"], [43915, "40.9"], [40315, "39.9"], [38574, "38.9"], [37974, "37.9"], [37794, "36.9"], [37614, "35.9"], [36234, "34.9"], [34254, "33.9"], [33354, "34.9"], [33114, "35.9"], [32934, "36.9"], [32754, "37.9"], [32454, "38.9"], [31493, "39.9"], [31314, "40.9"], [31299, "40.9"], [31134, "41.9"], [30954, "42.9"], [30714, "43.9"], [30534, "44.9"], [30293, "45.9"], [30137, "46.9"], [29813, "47.9"], [29502, "47.9"], [24773, "46.9"], [17213, "46.5"], [9593, "45.9"], [2873, "44.9"]], "sensor.water_temperature": [[74758, "47"], [74696, "47"], [34254, "47"], [31299, "47"], [29502, "47"]], "sensor.heating_on": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85766, "60.8"], [85740, "60.3"], [84865, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74758, "41.8"], [74696, "41.8"], [74336, "41.3"], [73856, "41.8"], [38214, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36114, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35874, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32574, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32274, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31299, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29453, "60.9"], [29418, "60.4"], [29358, "57.4"], [29273, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.water_heating_on": [[85231, "off"], [74758, "off"], [33138, "on"], [31300, "off"], [31300, "on"], [31299, "on"], [29502, "on"], [28698, "off"]] }, Oi = (n) => new Date(Date.now() + n * 6e4).toISOString();
-function nx() {
+}, ax = { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [13.9999386, 49.9999513] }, properties: { hash: 0, title: "Dock", type_name: "station", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.000143, 50.0001273], [14.000134, 50.000132], [14.0001311, 50.0001324], [14.0001141, 50.0001303], [14.0001132, 50.0001301], [14.0001039, 50.0001273], [14.0000972, 50.0001266], [14.0000949, 50.0001256], [14.0000948, 50.0001253], [14.0000887, 50.0001243], [14.0000771, 50.0001252], [14.0000763, 50.0001252], [14.0000666, 50.0001246], [14.0000658, 50.0001245], [14.0000559, 50.0001222], [14.0000549, 50.0001218], [14.0000514, 50.0001201], [14.00005, 50.0001178], [14.0000512, 50.0001134], [14.0000515, 50.0001128], [14.0000576, 50.0001047], [14.000057, 50.000101], [14.0000541, 50.0000983], [14.0000459, 50.000095], [14.0000376, 50.0000952], [14.0000328, 50.0000969], [14.0000301, 50.0000993], [14.0000284, 50.0001022], [14.0000282, 50.0001052], [14.000029, 50.0001071], [14.0000347, 50.0001118], [14.0000353, 50.0001139], [14.0000335, 50.0001181], [14.0000324, 50.0001192], [14.0000299, 50.0001208], [14.0000272, 50.0001214], [13.9999909, 50.0001194], [13.999988, 50.0001193], [13.9999861, 50.0001189], [13.99998, 50.000116], [13.9999787, 50.0001148], [13.999977, 50.000111], [13.9999775, 50.000109], [13.9999812, 50.0001055], [13.9999831, 50.0001046], [13.9999932, 50.0001025], [13.9999943, 50.0001014], [13.9999943, 50.0001008], [13.9999934, 50.0000996], [13.9999858, 50.0000963], [13.9999847, 50.0000955], [13.9999787, 50.0000893], [13.9999783, 50.0000875], [13.99998, 50.0000835], [13.9999793, 50.0000797], [13.9999795, 50.0000787], [13.9999826, 50.0000726], [13.9999825, 50.0000725], [13.9999743, 50.0000708], [13.9999707, 50.0000716], [13.9999666, 50.000074], [13.9999634, 50.0000745], [13.9999508, 50.0000728], [13.9999499, 50.0000726], [13.9999414, 50.0000698], [13.9999397, 50.0000686], [13.999937, 50.0000645], [13.9999367, 50.0000634], [13.9999411, 50.0000321], [13.9999411, 50.000032], [13.999946, 50.0000067], [13.999946, 50.0000065], [13.9999537, 49.999983], [13.9999537, 49.9999828], [13.999961, 49.9999663], [13.9999628, 49.9999648], [13.9999649, 49.9999641], [13.9999673, 49.9999639], [14.000081, 49.9999789], [14.0000973, 49.9999742], [14.0000977, 49.9999718], [14.000097, 49.999968], [14.0000973, 49.9999667], [14.0001004, 49.9999628], [14.000102, 49.9999618], [14.0001042, 49.9999616], [14.0001245, 49.9999639], [14.0001268, 49.9999634], [14.0001293, 49.9999478], [14.0001307, 49.9999466], [14.0001267, 49.9999427], [14.0001261, 49.9999414], [14.0001261, 49.9999392], [14.0001269, 49.9999377], [14.0001328, 49.999933], [14.0001359, 49.9999322], [14.0001435, 49.9999327], [14.0001455, 49.9999332], [14.0001708, 49.9999473], [14.0001719, 49.9999485], [14.0001752, 49.9999568], [14.0001798, 49.9999635], [14.0001882, 49.99997], [14.0001981, 49.9999753], [14.0002056, 49.9999775], [14.0002197, 49.9999787], [14.0002212, 49.9999791], [14.0002255, 49.9999808], [14.0002264, 49.9999813], [14.0002333, 49.999987], [14.000234, 49.9999883], [14.0002343, 49.9999925], [14.0002342, 49.999993], [14.0002325, 50.0000001], [14.0002322, 50.0000008], [14.0002289, 50.0000048], [14.0002281, 50.0000055], [14.0002242, 50.0000077], [14.0002234, 50.0000081], [14.0002137, 50.0000113], [14.0002123, 50.0000116], [14.000203, 50.000012], [14.000198, 50.0000129], [14.0001961, 50.0000137], [14.0001935, 50.0000164], [14.0001903, 50.0000275], [14.0001901, 50.000028], [14.0001873, 50.0000321], [14.0001872, 50.0000345], [14.0001878, 50.0000352], [14.0001974, 50.0000384], [14.000198, 50.0000387], [14.0002029, 50.0000414], [14.0002042, 50.0000428], [14.0002057, 50.0000493], [14.0002187, 50.0000685], [14.0002236, 50.0000738], [14.0002281, 50.0000754], [14.0002494, 50.0000744], [14.0002501, 50.0000744], [14.0002699, 50.0000759], [14.0002924, 50.0000759], [14.000293, 50.000076], [14.0003106, 50.0000776], [14.0003107, 50.0000776], [14.0003338, 50.0000802], [14.0003345, 50.0000803], [14.0003417, 50.0000821], [14.0003429, 50.0000826], [14.0003489, 50.0000863], [14.00035, 50.0000877], [14.0003494, 50.0000892], [14.0003454, 50.0000934], [14.0003414, 50.0001092], [14.0003397, 50.0001109], [14.0003374, 50.0001117], [14.0003363, 50.000112], [14.0003233, 50.0001137], [14.0003229, 50.0001141], [14.0003207, 50.0001146], [14.0002952, 50.0001144], [14.0002948, 50.0001144], [14.0002857, 50.0001136], [14.0002843, 50.0001141], [14.0002754, 50.0001212], [14.0002743, 50.0001245], [14.0002757, 50.000127], [14.0002804, 50.0001306], [14.0002811, 50.0001329], [14.000274, 50.0001458], [14.0002724, 50.00015], [14.0002722, 50.0001503], [14.0002708, 50.0001526], [14.0002698, 50.0001535], [14.0002661, 50.0001555], [14.0002646, 50.000156], [14.0002612, 50.0001565], [14.0002576, 50.0001586], [14.0002541, 50.0001592], [14.0002488, 50.0001581], [14.0002467, 50.000157], [14.0002432, 50.0001529], [14.0002345, 50.0001499], [14.0002331, 50.000149], [14.0002312, 50.000147], [14.0002307, 50.0001463], [14.0002293, 50.0001426], [14.0002213, 50.000143], [14.0002108, 50.0001465], [14.0002071, 50.0001463], [14.0002051, 50.0001454], [14.0002036, 50.000143], [14.0002171, 50.0001043], [14.0002118, 50.0001029], [14.0001976, 50.0001012], [14.0001974, 50.0001012], [14.0001759, 50.0000974], [14.0001721, 50.0001015], [14.0001633, 50.0001227], [14.0001624, 50.0001237], [14.0001608, 50.0001248], [14.0001594, 50.0001253], [14.0001528, 50.0001269], [14.0001517, 50.0001271], [14.000143, 50.0001273]]] }, properties: { hash: 1, title: "Middle", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9993357, 50.0002443], [13.9993523, 50.0001759], [13.9993523, 50.0001758], [13.9993691, 50.000125], [13.9993692, 50.0001247], [13.9993759, 50.0001123], [13.9993816, 50.0000964], [13.9993922, 50.0000602], [13.9993927, 50.0000593], [13.9993948, 50.0000573], [13.9993965, 50.0000564], [13.999403, 50.0000548], [13.9994057, 50.0000548], [13.9994116, 50.0000564], [13.999422, 50.0000552], [13.9994231, 50.0000552], [13.9994469, 50.0000574], [13.9994547, 50.0000575], [13.9994753, 50.0000532], [13.9994761, 50.0000531], [13.9994844, 50.0000527], [13.9994856, 50.0000527], [13.9994907, 50.0000536], [13.9994929, 50.0000535], [13.9994962, 50.0000521], [13.9995007, 50.0000487], [13.9995016, 50.0000482], [13.9995068, 50.0000463], [13.9995089, 50.000046], [13.9995188, 50.0000466], [13.9995251, 50.0000448], [13.9995265, 50.0000446], [13.9995421, 50.0000443], [13.9995436, 50.0000445], [13.9995492, 50.0000462], [13.9995502, 50.0000466], [13.9995566, 50.0000505], [13.9995598, 50.0000506], [13.9995734, 50.0000474], [13.9995798, 50.0000445], [13.9995813, 50.0000441], [13.9995916, 50.000043], [13.9995918, 50.0000424], [13.9995942, 50.0000414], [13.9996019, 50.0000407], [13.9996031, 50.0000407], [13.9996111, 50.0000417], [13.999613, 50.0000424], [13.9996131, 50.000043], [13.9996138, 50.0000433], [13.9996157, 50.0000476], [13.9996159, 50.0000479], [13.999619, 50.0000625], [13.999619, 50.0000627], [13.9996195, 50.0000675], [13.9996203, 50.0000706], [13.9996221, 50.0000746], [13.9996222, 50.0000749], [13.9996265, 50.0000902], [13.9996265, 50.000091], [13.9996229, 50.0001052], [13.9996246, 50.0001114], [13.9996332, 50.000132], [13.9996333, 50.0001322], [13.9996382, 50.0001515], [13.9996422, 50.0001597], [13.9996423, 50.00016], [13.9996435, 50.0001654], [13.999644, 50.0001656], [13.9996454, 50.0001666], [13.9996475, 50.0001695], [13.9996478, 50.0001704], [13.9996487, 50.0001795], [13.9996486, 50.0001803], [13.9996465, 50.0001846], [13.9996464, 50.0001868], [13.9996513, 50.0001974], [13.9996514, 50.000198], [13.9996526, 50.0002117], [13.999654, 50.0002168], [13.9996592, 50.0002258], [13.999671, 50.000242], [13.9996713, 50.0002428], [13.9996715, 50.0002444], [13.999672, 50.0002472], [13.9996719, 50.0002481], [13.9996699, 50.0002528], [13.9996682, 50.0002542], [13.9996667, 50.0002543], [13.9996637, 50.000255], [13.9996638, 50.0002556], [13.9996634, 50.0002568], [13.9996612, 50.0002596], [13.9996586, 50.0002672], [13.9996583, 50.0002677], [13.999656, 50.000271], [13.9996553, 50.0002748], [13.9996615, 50.0003012], [13.9996629, 50.0003038], [13.9996696, 50.0003095], [13.9996701, 50.0003101], [13.9996732, 50.0003159], [13.9996723, 50.0003184], [13.9996654, 50.0003226], [13.9996628, 50.0003232], [13.999635, 50.0003225], [13.9996334, 50.0003223], [13.9996314, 50.0003216], [13.9996298, 50.0003203], [13.9996277, 50.0003165], [13.9996275, 50.0003155], [13.9996287, 50.000308], [13.9996238, 50.000302], [13.9996126, 50.000299], [13.9996019, 50.0002988], [13.9995915, 50.0003001], [13.9995799, 50.0003057], [13.9995774, 50.0003061], [13.999575, 50.0003053], [13.9995707, 50.000302], [13.9995688, 50.0003022], [13.999561, 50.0003045], [13.9995591, 50.0003047], [13.9995465, 50.0003039], [13.9995459, 50.0003038], [13.9994647, 50.0002896], [13.9994644, 50.0002895], [13.9994478, 50.0002856], [13.9994198, 50.0002815], [13.9993998, 50.0002795], [13.9993995, 50.0002795], [13.9993321, 50.0002687], [13.9993297, 50.0002675], [13.9993288, 50.0002663], [13.9993285, 50.0002648], [13.9993357, 50.0002443]]] }, properties: { hash: 2, title: "Meadow", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0001265, 49.9998736], [14.0001342, 49.9998578], [14.0001413, 49.9998351], [14.000143, 49.9998335], [14.0001469, 49.999832], [14.0001482, 49.9998318], [14.0001541, 49.9998312], [14.0001552, 49.9998312], [14.0001743, 49.9998332], [14.0001748, 49.9998333], [14.0001833, 49.9998351], [14.0001852, 49.999836], [14.0001878, 49.9998385], [14.0001883, 49.9998391], [14.0001925, 49.9998475], [14.0001927, 49.9998483], [14.0001923, 49.9998619], [14.0001922, 49.9998623], [14.0001878, 49.9998781], [14.0001877, 49.9998783], [14.0001814, 49.9998938], [14.0001757, 49.9999125], [14.0001755, 49.9999128], [14.0001706, 49.999921], [14.0001693, 49.999922], [14.0001648, 49.9999241], [14.0001633, 49.9999245], [14.0001517, 49.9999257], [14.0001488, 49.9999252], [14.0001336, 49.9999168], [14.0001308, 49.9999163], [14.0001271, 49.9999168], [14.0001252, 49.9999168], [14.000123, 49.9999163], [14.000122, 49.999916], [14.0001146, 49.9999125], [14.0001098, 49.9999107], [14.0001092, 49.9999105], [14.0001083, 49.99991], [14.0001073, 49.9999091], [14.0001065, 49.9999078], [14.0001063, 49.9999073], [14.0001052, 49.9999031], [14.0001053, 49.9999026], [14.0001051, 49.9999025], [14.0001063, 49.9998939], [14.0001064, 49.9998937], [14.0001095, 49.9998827], [14.0001104, 49.9998816], [14.0001136, 49.9998792], [14.0001143, 49.9998788], [14.0001265, 49.9998736]]] }, properties: { hash: 3, title: "Area 3", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999226, 49.9998488], [13.9999312, 49.999833], [13.9999338, 49.9998231], [13.9999309, 49.9998087], [13.9999309, 49.9998081], [13.9999317, 49.9998026], [13.9999329, 49.999801], [13.9999354, 49.9997997], [13.9999374, 49.9997992], [13.9999481, 49.9997986], [13.9999515, 49.9997997], [13.9999531, 49.9998015], [13.9999536, 49.9998029], [13.9999531, 49.9998065], [13.9999528, 49.9998072], [13.9999465, 49.9998165], [13.9999464, 49.9998206], [13.9999462, 49.9998212], [13.9999387, 49.9998375], [13.9999386, 49.9998377], [13.9999283, 49.9998536], [13.9999185, 49.9998868], [13.9999176, 49.9998879], [13.9999122, 49.9998918], [13.9999115, 49.9998922], [13.9999004, 49.9998967], [13.9998998, 49.9998969], [13.9998968, 49.9998977], [13.9998964, 49.9998977], [13.999893, 49.9998984], [13.9998926, 49.9998984], [13.9998891, 49.9998987], [13.9998884, 49.9998988], [13.999885, 49.9998986], [13.9998828, 49.999898], [13.9998817, 49.9998966], [13.9998813, 49.9998949], [13.9998797, 49.9998906], [13.9998798, 49.9998892], [13.9998799, 49.9998891], [13.9998799, 49.9998891], [13.9998821, 49.9998859], [13.9998847, 49.9998846], [13.99989, 49.9998839], [13.9998907, 49.9998838], [13.9999024, 49.9998838], [13.999907, 49.9998813], [13.9999093, 49.9998759], [13.9999107, 49.9998654], [13.9999109, 49.999865], [13.9999135, 49.9998588], [13.9999139, 49.9998583], [13.9999226, 49.9998488]]] }, properties: { hash: 4, title: "Rockery", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996513, 49.9997271], [13.9996898, 49.9997318], [13.9996904, 49.9997319], [13.9997068, 49.9997358], [13.9997078, 49.9997363], [13.9997081, 49.9997363], [13.9997129, 49.9997395], [13.9997131, 49.9997396], [13.9997166, 49.9997423], [13.9997174, 49.9997444], [13.9997164, 49.9997471], [13.9997143, 49.9997488], [13.999707, 49.9997507], [13.9997043, 49.9997507], [13.9996921, 49.9997474], [13.9996701, 49.9997473], [13.9996698, 49.9997473], [13.9996528, 49.9997462], [13.9996388, 49.9997471], [13.9996372, 49.9997469], [13.9996217, 49.9997432], [13.9996001, 49.9997407], [13.9995999, 49.9997406], [13.9995647, 49.9997349], [13.9995641, 49.9997348], [13.9995576, 49.9997329], [13.9995327, 49.9997307], [13.9995323, 49.9997307], [13.9995079, 49.9997265], [13.9995063, 49.9997258], [13.9995034, 49.9997239], [13.9995024, 49.9997221], [13.9995039, 49.9997104], [13.9995051, 49.9997088], [13.999508, 49.9997072], [13.9995097, 49.9997067], [13.9995135, 49.9997062], [13.9995149, 49.9997062], [13.9996082, 49.9997195], [13.9996083, 49.9997196], [13.9996513, 49.9997271]]] }, properties: { hash: 5, title: "Area 5", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000416, 49.9998131], [14.0000417, 49.9998131], [14.0000751, 49.9998186], [14.000077, 49.9998193], [14.0000828, 49.9998239], [14.0000936, 49.9998262], [14.0000963, 49.999826], [14.0001019, 49.9998234], [14.0001038, 49.999823], [14.0001114, 49.9998227], [14.0001142, 49.9998234], [14.0001152, 49.9998251], [14.0001151, 49.9998278], [14.000115, 49.9998281], [14.0001073, 49.9998554], [14.0001073, 49.9998555], [14.0001053, 49.9998612], [14.0001047, 49.999862], [14.0001019, 49.9998645], [14.000101, 49.999865], [14.0000961, 49.999867], [14.0000941, 49.9998674], [14.0000827, 49.9998672], [14.0000821, 49.9998671], [14.0000549, 49.9998634], [14.0000434, 49.9998625], [14.0000403, 49.9998606], [14.0000377, 49.9998526], [14.0000335, 49.9998495], [14.0000309, 49.9998488], [14.0000267, 49.9998488], [14.0000227, 49.9998504], [14.0000201, 49.9998544], [14.000019, 49.9998553], [14.0000172, 49.9998562], [14.0000154, 49.9998567], [14.0000056, 49.9998572], [14.0000049, 49.9998572], [13.9999745, 49.9998553], [13.9999716, 49.9998538], [13.9999699, 49.9998512], [13.9999696, 49.9998502], [13.9999699, 49.9998472], [13.9999701, 49.9998466], [13.9999776, 49.9998313], [13.9999782, 49.9998306], [13.9999812, 49.999828], [13.9999834, 49.9998226], [13.9999835, 49.9998224], [13.9999836, 49.9998223], [13.9999839, 49.9998218], [13.9999855, 49.9998202], [13.999987, 49.9998169], [13.9999872, 49.9998166], [13.9999899, 49.9998129], [13.9999905, 49.9998115], [13.9999931, 49.9998098], [13.9999984, 49.999809], [13.9999992, 49.9998089], [14.0000048, 49.9998088], [14.0000052, 49.9998088], [14.0000107, 49.9998091], [14.0000111, 49.9998092], [14.0000415, 49.9998131], [14.0000416, 49.9998131]]] }, properties: { hash: 6, title: "Front garden", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996035, 49.9999805], [13.9995973, 49.9999618], [13.9995972, 49.9999613], [13.9995973, 49.9999587], [13.999598, 49.9999573], [13.9996059, 49.9999508], [13.9996072, 49.9999473], [13.9995946, 49.9999006], [13.9995902, 49.9998886], [13.9995874, 49.9998857], [13.9995869, 49.9998848], [13.999586, 49.999881], [13.9995861, 49.99988], [13.9995882, 49.9998756], [13.9995904, 49.9998741], [13.9995959, 49.9998728], [13.9995972, 49.9998727], [13.9996021, 49.9998727], [13.9996028, 49.9998728], [13.999663, 49.9998815], [13.999664, 49.9998818], [13.999674, 49.9998854], [13.9996755, 49.9998864], [13.9996758, 49.9998879], [13.9996751, 49.9998898], [13.9996757, 49.9998928], [13.9996764, 49.9998935], [13.9996994, 49.9998975], [13.9997019, 49.9998974], [13.999705, 49.9998962], [13.9997124, 49.9998913], [13.9997146, 49.9998883], [13.9997145, 49.9998839], [13.9997152, 49.9998825], [13.9997172, 49.9998807], [13.9997196, 49.9998798], [13.9997261, 49.9998791], [13.999727, 49.9998791], [13.9997394, 49.99988], [13.9997398, 49.9998801], [13.9998752, 49.999898], [13.9998759, 49.9998982], [13.9998809, 49.9998995], [13.9998826, 49.9999004], [13.9998831, 49.9999019], [13.9998827, 49.9999048], [13.9998824, 49.9999056], [13.9998779, 49.9999121], [13.9998797, 49.999915], [13.9998811, 49.9999161], [13.9998857, 49.9999178], [13.9998979, 49.9999172], [13.9998995, 49.9999173], [13.9999095, 49.9999198], [13.9999276, 49.9999204], [13.99993, 49.9999211], [13.9999322, 49.9999225], [13.9999332, 49.9999245], [13.9999259, 49.9999529], [13.9999267, 49.9999552], [13.9999378, 49.9999559], [13.9999392, 49.9999562], [13.9999423, 49.9999574], [13.9999435, 49.9999581], [13.9999466, 49.9999609], [13.9999483, 49.9999617], [13.9999684, 49.9999642], [13.9999696, 49.9999645], [13.9999734, 49.9999659], [13.9999751, 49.9999678], [13.9999753, 49.9999716], [13.9999752, 49.9999721], [13.9999592, 50.0000245], [13.9999517, 50.0000602], [13.9999515, 50.0000606], [13.9999489, 50.0000655], [13.9999476, 50.0000666], [13.9999446, 50.0000681], [13.9999425, 50.0000685], [13.9999392, 50.0000686], [13.9999381, 50.0000685], [13.9999241, 50.0000659], [13.9998301, 50.0000551], [13.9998299, 50.0000551], [13.9998205, 50.0000536], [13.9998197, 50.0000548], [13.9998194, 50.0000621], [13.9998194, 50.0000625], [13.9998168, 50.0000712], [13.9998158, 50.0000835], [13.9998154, 50.0000845], [13.9998144, 50.0000858], [13.9998107, 50.000087], [13.9997942, 50.0000856], [13.9997937, 50.0000855], [13.9997697, 50.0000812], [13.9997677, 50.0000803], [13.9997664, 50.0000791], [13.9997657, 50.0000782], [13.9997645, 50.0000738], [13.9997645, 50.000073], [13.9997664, 50.000064], [13.9997655, 50.0000621], [13.9997637, 50.0000617], [13.9997427, 50.0000602], [13.9997424, 50.0000604], [13.9997411, 50.0000657], [13.9997401, 50.0000669], [13.9997328, 50.0000718], [13.9997316, 50.000075], [13.9997316, 50.0000768], [13.9997318, 50.0000781], [13.9997303, 50.0000802], [13.9997286, 50.000081], [13.9997274, 50.0000814], [13.9997244, 50.0000819], [13.9997226, 50.0000819], [13.999716, 50.0000809], [13.999634, 50.0000697], [13.9996321, 50.000069], [13.999628, 50.0000662], [13.9996272, 50.0000653], [13.9996243, 50.000059], [13.9996242, 50.0000587], [13.9996212, 50.0000473], [13.9996213, 50.0000463], [13.9996235, 50.0000412], [13.9996236, 50.000038], [13.9996211, 50.0000318], [13.9996201, 50.0000307], [13.9996198, 50.0000302], [13.999615, 50.0000209], [13.9996149, 50.0000203], [13.9996144, 50.000016], [13.9996145, 50.0000153], [13.9996159, 50.0000118], [13.9996167, 50.0000108], [13.9996224, 50.0000068], [13.9996258, 50.0000003], [13.9996232, 49.9999991], [13.9996118, 49.9999957], [13.9996107, 49.9999952], [13.9996073, 49.999993], [13.9996066, 49.9999922], [13.9996052, 49.9999901], [13.999605, 49.9999895], [13.9996035, 49.9999805]]] }, properties: { hash: 7, title: "Upper", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004296, 50.0000534], [14.0004387, 50.0000558], [14.0004447, 50.0000562], [14.0004557, 50.000054], [14.0004587, 50.0000527], [14.0004646, 50.000043], [14.0004656, 50.0000421], [14.0004702, 50.0000394], [14.0004725, 50.0000368], [14.000473, 50.0000331], [14.0004707, 50.0000208], [14.0004701, 50.0000203], [14.0004622, 50.0000171], [14.000461, 50.0000162], [14.0004593, 50.0000143], [14.0004589, 50.0000132], [14.0004589, 50.0000109], [14.0004593, 50.0000097], [14.0004611, 50.0000077], [14.0004623, 50.0000069], [14.0004655, 50.0000055], [14.0004674, 50.0000051], [14.0004781, 50.000005], [14.0004798, 50.0000053], [14.000484, 50.0000068], [14.0004858, 50.0000083], [14.0004871, 50.000012], [14.0004877, 50.0000124], [14.0004882, 50.0000125], [14.0004887, 50.0000127], [14.00049, 50.0000132], [14.0005127, 50.0000151], [14.0005132, 50.0000151], [14.0005151, 50.0000071], [14.0005154, 50.0000065], [14.0005186, 50.0000019], [14.00052, 50.0000009], [14.0005229, 49.9999997], [14.0005258, 49.9999995], [14.0005352, 50.0000012], [14.0005361, 50.0000014], [14.0005448, 50.0000049], [14.0005464, 50.0000073], [14.000544, 50.0000161], [14.0005448, 50.0000174], [14.0005468, 50.0000173], [14.0005601, 50.0000193], [14.0005809, 50.000021], [14.0005812, 50.000021], [14.0006019, 50.0000239], [14.0006033, 50.0000243], [14.000608, 50.0000267], [14.0006093, 50.0000288], [14.0006076, 50.0000398], [14.0006067, 50.0000607], [14.0006067, 50.000061], [14.0006036, 50.0000742], [14.0006043, 50.0000766], [14.000605, 50.0000779], [14.0006052, 50.0000787], [14.0006041, 50.0000993], [14.000604, 50.0000999], [14.0006004, 50.0001079], [14.0005993, 50.000109], [14.0005882, 50.0001153], [14.0005874, 50.0001229], [14.000591, 50.0001263], [14.0005978, 50.0001288], [14.0005995, 50.0001303], [14.0006009, 50.0001341], [14.000601, 50.0001348], [14.0005977, 50.0001696], [14.0005977, 50.0001698], [14.0005952, 50.0001789], [14.0005948, 50.0001796], [14.0005915, 50.0001835], [14.0005924, 50.0001846], [14.0005911, 50.0001968], [14.0005904, 50.0001979], [14.0005865, 50.0002017], [14.0005827, 50.0002027], [14.0005791, 50.0002022], [14.0005781, 50.0002019], [14.0005732, 50.0002], [14.0005517, 50.0001956], [14.0005425, 50.0001944], [14.0005419, 50.0001943], [14.00052, 50.0001887], [14.0005152, 50.0001885], [14.000502, 50.0001901], [14.0005004, 50.0001901], [14.0004945, 50.0001891], [14.0004934, 50.0001888], [14.0004877, 50.0001862], [14.000481, 50.0001871], [14.0004774, 50.0001863], [14.000473, 50.0001828], [14.0004621, 50.0001846], [14.0004573, 50.000187], [14.0004556, 50.0001875], [14.0004532, 50.0001877], [14.0004518, 50.0001877], [14.0004405, 50.0001858], [14.0004395, 50.0001855], [14.0004302, 50.000182], [14.0004288, 50.0001811], [14.0004258, 50.0001775], [14.0004221, 50.0001754], [14.0004185, 50.0001745], [14.000412, 50.000174], [14.0004101, 50.0001736], [14.0003905, 50.0001636], [14.0003833, 50.0001606], [14.0003742, 50.0001589], [14.0003512, 50.0001568], [14.0003494, 50.0001563], [14.0003353, 50.0001485], [14.0003273, 50.0001515], [14.0003183, 50.0001566], [14.0003172, 50.000157], [14.0003072, 50.0001595], [14.0003006, 50.0001645], [14.0002983, 50.0001654], [14.0002957, 50.0001649], [14.0002887, 50.0001615], [14.0002876, 50.0001608], [14.0002857, 50.0001583], [14.0002733, 50.0001558], [14.0002722, 50.0001555], [14.0002656, 50.0001524], [14.0002641, 50.0001508], [14.000263, 50.0001455], [14.000263, 50.0001446], [14.0002668, 50.0001358], [14.0002671, 50.0001353], [14.0002699, 50.0001321], [14.0002712, 50.0001312], [14.0002777, 50.0001287], [14.0002789, 50.0001285], [14.0002885, 50.0001273], [14.0002916, 50.0001279], [14.0003121, 50.00014], [14.0003244, 50.0001308], [14.0003229, 50.000129], [14.0003226, 50.0001285], [14.0003207, 50.000124], [14.0003207, 50.0001226], [14.0003218, 50.0001207], [14.0003223, 50.0001175], [14.0003224, 50.000117], [14.0003402, 50.0000793], [14.0003397, 50.0000788], [14.0003394, 50.000077], [14.0003411, 50.0000756], [14.0003519, 50.0000715], [14.0003542, 50.00007], [14.0003604, 50.0000488], [14.000361, 50.0000479], [14.0003641, 50.0000451], [14.0003655, 50.0000443], [14.0003743, 50.0000416], [14.0003756, 50.0000413], [14.000384, 50.000041], [14.0003852, 50.000041], [14.000413, 50.0000457], [14.0004137, 50.0000458], [14.0004182, 50.0000473], [14.0004188, 50.0000476], [14.0004296, 50.0000534]]] }, properties: { hash: 8, title: "Lower", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999244, 49.9997925], [13.9999243, 49.9997925], [13.9998962, 49.999788], [13.999894, 49.999787], [13.9998915, 49.9997845], [13.9998909, 49.9997828], [13.9998919, 49.9997793], [13.9998923, 49.9997786], [13.9998967, 49.9997731], [13.9998976, 49.9997724], [13.999903, 49.9997696], [13.9999042, 49.9997692], [13.9999081, 49.9997684], [13.9999097, 49.9997683], [13.9999393, 49.9997713], [13.9999397, 49.9997713], [13.9999596, 49.9997749], [13.9999602, 49.9997751], [13.9999615, 49.9997755], [13.9999623, 49.9997759], [13.9999644, 49.9997771], [13.9999651, 49.9997777], [13.9999669, 49.99978], [13.9999672, 49.9997805], [13.9999679, 49.9997822], [13.999968, 49.999783], [13.9999671, 49.9997892], [13.999967, 49.9997895], [13.9999657, 49.9997929], [13.9999636, 49.9997945], [13.9999585, 49.9997959], [13.9999572, 49.9997961], [13.9999517, 49.9997961], [13.9999511, 49.9997961], [13.9999456, 49.9997956], [13.9999453, 49.9997956], [13.9999244, 49.9997925], [13.9999244, 49.9997925]]] }, properties: { hash: 9, title: "By the path 1", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000003, 49.9997807], [14.0000017, 49.9997802], [14.000006, 49.9997805], [14.0000064, 49.9997806], [14.0000776, 49.9997907], [14.0000778, 49.9997907], [14.0001306, 49.9997999], [14.0001314, 49.9998002], [14.0001533, 49.999808], [14.0001547, 49.9998089], [14.000157, 49.9998117], [14.0001573, 49.9998122], [14.0001594, 49.9998179], [14.000162, 49.9998203], [14.0001644, 49.9998213], [14.000166, 49.9998226], [14.0001665, 49.9998239], [14.0001664, 49.9998255], [14.0001647, 49.9998266], [14.0001607, 49.9998279], [14.0001591, 49.9998281], [14.0001537, 49.9998281], [14.0001528, 49.9998281], [14.0000033, 49.9998049], [14.0000018, 49.9998044], [13.9999971, 49.999802], [13.9999958, 49.9998004], [13.9999948, 49.9997953], [13.9999945, 49.9997946], [13.9999944, 49.999794], [13.9999943, 49.9997905], [13.9999944, 49.9997902], [13.9999948, 49.9997876], [13.9999951, 49.9997869], [13.9999963, 49.9997852], [13.9999969, 49.9997845], [13.9999974, 49.9997842], [13.9999974, 49.9997841], [13.9999977, 49.9997822], [13.9999981, 49.9997817], [13.999998, 49.9997815], [13.9999983, 49.9997814], [13.9999987, 49.9997809], [14.0000003, 49.9997807]]] }, properties: { hash: 10, title: "By the path 2", type_name: "area", parent_hash_a: 0, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9996111, 50.0000457], [13.9996258, 50.0000444]] }, properties: { hash: 11, title: "Path 1", type_name: "path", parent_hash_a: 7, parent_hash_b: 2 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9998843, 49.999893], [13.9998825, 49.9998989], [13.9998785, 49.9999014]] }, properties: { hash: 12, title: "Path 2", type_name: "path", parent_hash_a: 7, parent_hash_b: 4 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[14.0000027, 49.9998112], [13.9999754, 49.999807], [13.9999623, 49.9998073], [13.9999475, 49.9998093]] }, properties: { hash: 13, title: "Path 4", type_name: "path", parent_hash_a: 4, parent_hash_b: 6 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.999926, 49.9999381], [13.9999418, 49.9999398]] }, properties: { hash: 14, title: "Path 5", type_name: "path", parent_hash_a: 0, parent_hash_b: 7 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9997126, 49.9997429], [13.9997507, 49.9997464], [13.9997941, 49.999754], [13.9998382, 49.9997574], [13.9998707, 49.9997613], [13.9999008, 49.9997662], [13.9999048, 49.9997682], [13.9999074, 49.9997709]] }, properties: { hash: 15, title: "Path 6", type_name: "path", parent_hash_a: 9, parent_hash_b: 5 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999639, 49.9997865], [13.9999695, 49.9997903], [13.9999714, 49.9997937], [13.9999665, 49.9998095], [13.9999633, 49.9998125], [13.9999592, 49.999814], [13.9999441, 49.9998144]] }, properties: { hash: 16, title: "Path 7", type_name: "path", parent_hash_a: 4, parent_hash_b: 9 } }, { type: "Feature", geometry: { type: "LineString", coordinates: [[13.9999999, 49.9997859], [13.9999849, 49.9997826], [13.9999628, 49.99978]] }, properties: { hash: 17, title: "Path 9", type_name: "path", parent_hash_a: 9, parent_hash_b: 10 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004199, 50.0000686], [14.0004178, 50.0000688], [14.0004168, 50.0000706], [14.0004164, 50.0000712], [14.0004142, 50.0000731], [14.0004142, 50.0000734], [14.0004159, 50.0000745], [14.000431, 50.0000762], [14.0004337, 50.0000776], [14.000436, 50.0000813], [14.0004404, 50.0000822], [14.0004446, 50.0000811], [14.0004446, 50.0000797], [14.0004412, 50.0000749], [14.0004344, 50.0000707], [14.0004309, 50.0000705], [14.0004301, 50.0000705], [14.0004199, 50.0000686]]] }, properties: { hash: 18, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002795, 50.0001467], [14.0002807, 50.0001468], [14.0002813, 50.0001464], [14.0002821, 50.0001439], [14.0002818, 50.0001434], [14.0002795, 50.0001416], [14.0002772, 50.0001416], [14.0002762, 50.0001445], [14.0002773, 50.000146], [14.0002795, 50.0001467]]] }, properties: { hash: 19, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003435, 50.0001347], [14.0003446, 50.0001341], [14.0003451, 50.000134], [14.0003451, 50.0001338], [14.0003442, 50.0001327], [14.0003429, 50.0001324], [14.0003414, 50.0001329], [14.0003411, 50.000133], [14.000342, 50.0001339], [14.0003424, 50.0001346], [14.0003435, 50.0001347]]] }, properties: { hash: 20, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0002957, 50.0001491], [14.0002992, 50.0001487], [14.0002991, 50.0001485], [14.0002989, 50.0001472], [14.0002997, 50.0001442], [14.0002981, 50.0001437], [14.0002972, 50.0001429], [14.0002963, 50.0001428], [14.000293, 50.0001437], [14.0002919, 50.0001463], [14.0002922, 50.0001477], [14.0002939, 50.0001488], [14.0002957, 50.0001491]]] }, properties: { hash: 21, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999844, 49.9998433], [13.9999855, 49.9998433], [13.9999862, 49.9998421], [13.999986, 49.9998415], [13.9999854, 49.999841], [13.9999827, 49.9998412], [13.9999817, 49.9998423], [13.9999817, 49.9998425], [13.9999844, 49.9998433]]] }, properties: { hash: 22, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000739, 49.9998309], [14.0000711, 49.9998307], [14.0000709, 49.9998312], [14.0000727, 49.9998326], [14.0000746, 49.9998329], [14.0000756, 49.9998325], [14.0000756, 49.999832], [14.0000739, 49.9998309]]] }, properties: { hash: 23, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0003634, 50.0001358], [14.0003626, 50.0001353], [14.0003624, 50.0001357], [14.0003628, 50.0001364], [14.0003631, 50.0001366], [14.0003639, 50.0001364], [14.0003634, 50.0001358]]] }, properties: { hash: 24, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000183, 49.9998359], [14.0000251, 49.9998336], [14.0000269, 49.9998324], [14.0000319, 49.9998259], [14.0000334, 49.9998216], [14.000034, 49.9998207], [14.0000355, 49.9998195], [14.0000321, 49.9998187], [14.0000026, 49.9998217], [13.9999989, 49.9998232], [13.9999981, 49.9998248], [13.9999984, 49.9998271], [14.0000071, 49.9998351], [14.0000183, 49.9998359]]] }, properties: { hash: 25, title: "Obstacle", type_name: "obstacle", parent_hash_a: 6, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9997037, 50.0000559], [13.9997025, 50.0000561], [13.9997022, 50.0000563], [13.9997024, 50.0000588], [13.9997024, 50.0000592], [13.9997002, 50.0000695], [13.9997044, 50.0000696], [13.9997051, 50.0000696], [13.9997218, 50.0000719], [13.9997227, 50.0000718], [13.9997265, 50.0000606], [13.9997264, 50.0000586], [13.9997261, 50.0000585], [13.9997181, 50.0000581], [13.9997176, 50.000058], [13.9997037, 50.0000559]]] }, properties: { hash: 26, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999854, 50], [13.9998592, 49.9999965], [13.9998587, 49.9999949], [13.9998556, 49.9999904], [13.9998513, 49.9999899], [13.9998486, 49.9999909], [13.9998476, 49.9999921], [13.9998469, 49.9999952], [13.9998485, 49.9999981], [13.9998508, 49.9999997], [13.999854, 50]]] }, properties: { hash: 27, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9999828, 50.0000065], [13.9999786, 50.0000101], [13.9999751, 50.0000184], [13.9999746, 50.0000217], [13.9999772, 50.0000238], [13.9999832, 50.0000245], [13.9999869, 50.0000244], [13.9999883, 50.0000232], [13.9999929, 50.0000116], [13.9999928, 50.0000113], [13.9999887, 50.0000069], [13.9999864, 50.0000058], [13.9999828, 50.0000065]]] }, properties: { hash: 28, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996089, 49.9998909], [13.999614, 49.9998893], [13.9996173, 49.9998874], [13.9996177, 49.9998867], [13.9996177, 49.9998832], [13.9996165, 49.9998824], [13.9996101, 49.9998801], [13.9996063, 49.9998801], [13.9996031, 49.9998812], [13.9996017, 49.9998824], [13.9996006, 49.9998855], [13.9996008, 49.9998878], [13.9996033, 49.9998914], [13.9996035, 49.9998913], [13.9996089, 49.9998909]]] }, properties: { hash: 29, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000917, 50.0000282], [14.0001014, 50.000026], [14.0001019, 50.0000259], [14.0001119, 50.0000246], [14.0001178, 50.0000189], [14.0001192, 50.0000181], [14.000122, 50.0000172], [14.0001215, 50.0000163], [14.0001124, 50.0000113], [14.0001112, 50.0000101], [14.0001104, 50.0000078], [14.0001078, 50.0000055], [14.0001072, 50.0000041], [14.0001072, 50.0000041], [14.0001072, 50.0000026], [14.0001024, 50.0000004], [14.0001009, 49.9999991], [14.0001002, 49.9999975], [14.0000995, 49.9999971], [14.000092, 49.9999984], [14.0000912, 49.9999987], [14.0000899, 50.0000009], [14.0000871, 50.0000023], [14.0000848, 50.0000026], [14.0000823, 50.0000022], [14.0000786, 50.0000007], [14.000076, 50.0000013], [14.0000739, 50.000001], [14.0000712, 49.9999994], [14.0000704, 49.9999979], [14.0000685, 49.9999985], [14.0000672, 49.9999995], [14.0000662, 50.000003], [14.0000658, 50.0000037], [14.0000638, 50.000006], [14.000062, 50.0000071], [14.0000595, 50.0000071], [14.0000591, 50.000007], [14.0000549, 50.0000078], [14.000047, 50.0000148], [14.0000453, 50.000018], [14.0000465, 50.0000189], [14.0000504, 50.0000199], [14.0000619, 50.0000204], [14.0000627, 50.0000205], [14.0000725, 50.0000223], [14.0000731, 50.0000224], [14.0000917, 50.0000282]]] }, properties: { hash: 30, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9998745, 49.9999647], [13.9998744, 49.9999648], [13.9998716, 49.9999746], [13.9998721, 49.9999757], [13.9998867, 49.9999779], [13.9998881, 49.9999776], [13.9998908, 49.9999661], [13.9998893, 49.9999658], [13.9998745, 49.9999647]]] }, properties: { hash: 31, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.999749, 49.9999215], [13.9997401, 49.9999227], [13.9997385, 49.9999227], [13.9997278, 49.9999211], [13.9997181, 49.9999212], [13.9997176, 49.9999212], [13.9996967, 49.9999195], [13.9996894, 49.9999222], [13.9996871, 49.9999239], [13.9996837, 49.9999281], [13.9996753, 49.9999453], [13.9996741, 49.9999464], [13.9996568, 49.9999552], [13.999656, 49.9999575], [13.999656, 49.9999629], [13.9996576, 49.9999698], [13.999661, 49.9999722], [13.9996661, 49.9999738], [13.9996849, 49.9999746], [13.9996861, 49.9999747], [13.9996939, 49.9999768], [13.9996955, 49.9999776], [13.9997034, 49.9999852], [13.9997077, 49.999988], [13.9997164, 49.9999917], [13.9997237, 49.9999935], [13.9997303, 49.9999941], [13.9997389, 49.999994], [13.9997551, 49.9999901], [13.9997568, 49.99999], [13.9997972, 49.9999932], [13.9998015, 49.9999928], [13.9998079, 49.9999909], [13.999809, 49.9999907], [13.9998145, 49.9999903], [13.9998157, 49.9999904], [13.9998284, 49.9999922], [13.9998297, 49.999992], [13.9998297, 49.999992], [13.9998402, 49.9999446], [13.9998403, 49.9999444], [13.999843, 49.9999367], [13.9998425, 49.9999364], [13.9997992, 49.9999335], [13.9997985, 49.9999334], [13.9997879, 49.9999313], [13.999773, 49.9999305], [13.999772, 49.9999303], [13.9997556, 49.9999263], [13.9997539, 49.9999255], [13.9997496, 49.9999216], [13.999749, 49.9999215]]] }, properties: { hash: 32, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[13.9996405, 49.9999033], [13.9996349, 49.9999039], [13.9996303, 49.9999054], [13.9996265, 49.9999084], [13.9996245, 49.9999113], [13.9996222, 49.9999216], [13.9996229, 49.9999305], [13.9996237, 49.9999322], [13.9996271, 49.9999352], [13.9996301, 49.9999362], [13.999656, 49.999921], [13.9996594, 49.9999149], [13.9996599, 49.9999122], [13.9996564, 49.999909], [13.9996465, 49.9999042], [13.9996405, 49.9999033]]] }, properties: { hash: 33, title: "Obstacle", type_name: "obstacle", parent_hash_a: 7, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0004415, 50.000107], [14.0004374, 50.0001104], [14.0004365, 50.0001109], [14.0004328, 50.0001124], [14.0004317, 50.0001132], [14.0004315, 50.0001146], [14.0004329, 50.0001172], [14.0004353, 50.0001186], [14.0004457, 50.0001174], [14.0004474, 50.0001164], [14.0004483, 50.0001144], [14.0004477, 50.0001106], [14.000444, 50.0001078], [14.0004419, 50.000107], [14.0004415, 50.000107]]] }, properties: { hash: 34, title: "Obstacle", type_name: "obstacle", parent_hash_a: 8, parent_hash_b: 0 } }, { type: "Feature", geometry: { type: "Polygon", coordinates: [[[14.0000008, 50.0000491], [13.9999979, 50.0000516], [13.9999973, 50.0000572], [13.9999981, 50.0000596], [14.0000059, 50.0000628], [14.0000085, 50.0000556], [14.0000081, 50.0000533], [14.0000065, 50.0000511], [14.0000008, 50.0000491]]] }, properties: { hash: 35, title: "Obstacle", type_name: "obstacle", parent_hash_a: 1, parent_hash_b: 0 } }] }, nx = { "sensor.heat_pump_supply_temperature": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85740, "60.3"], [85680, "59.8"], [85621, "36.8"], [85560, "30.4"], [85380, "29.9"], [84957, "29.9"], [84897, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74756, "41.8"], [74336, "41.3"], [73856, "41.8"], [73796, "39.3"], [73736, "38.8"], [73676, "38.3"], [73196, "37.8"], [72522, "37.3"], [71945, "36.8"], [71434, "36.3"], [70954, "35.8"], [70414, "35.3"], [69934, "34.8"], [69454, "34.3"], [68973, "33.8"], [68434, "33.3"], [67954, "32.8"], [67354, "32.3"], [66874, "31.8"], [66274, "31.3"], [65674, "30.8"], [65074, "30.3"], [64414, "29.8"], [63754, "29.3"], [63094, "28.8"], [62314, "28.3"], [61534, "27.8"], [60694, "27.3"], [59854, "26.8"], [58894, "26.3"], [57874, "25.8"], [56734, "25.3"], [55594, "24.8"], [54394, "24.3"], [52954, "23.8"], [51454, "23.3"], [49774, "22.8"], [47974, "22.3"], [47194, "22.9"], [47134, "32.3"], [47074, "32.8"], [45394, "27.9"], [45334, "23.6"], [45274, "20.7"], [40338, "20.2"], [38238, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35898, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32598, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32298, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29418, "60.4"], [29358, "57.4"], [29298, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.current_water_temperature": [[86186, "47.6"], [78865, "46.6"], [75685, "45.6"], [74758, "45.6"], [74696, "45.6"], [68395, "44.6"], [63175, "43.6"], [58855, "42.6"], [51235, "41.9"], [43915, "40.9"], [40315, "39.9"], [38574, "38.9"], [37974, "37.9"], [37794, "36.9"], [37614, "35.9"], [36234, "34.9"], [34254, "33.9"], [33354, "34.9"], [33114, "35.9"], [32934, "36.9"], [32754, "37.9"], [32454, "38.9"], [31493, "39.9"], [31314, "40.9"], [31299, "40.9"], [31134, "41.9"], [30954, "42.9"], [30714, "43.9"], [30534, "44.9"], [30293, "45.9"], [30137, "46.9"], [29813, "47.9"], [29502, "47.9"], [24773, "46.9"], [17213, "46.5"], [9593, "45.9"], [2873, "44.9"]], "sensor.water_temperature": [[74758, "47"], [74696, "47"], [34254, "47"], [31299, "47"], [29502, "47"]], "sensor.heating_on": [[86359, "56.3"], [86299, "36.8"], [86238, "31.7"], [86177, "32.8"], [86057, "42.3"], [85998, "46.6"], [85937, "55.1"], [85878, "60.8"], [85766, "60.8"], [85740, "60.3"], [84865, "29.4"], [84838, "26.4"], [84776, "27.1"], [84715, "30.5"], [84655, "32.2"], [84595, "32.7"], [84474, "33.2"], [84414, "36.7"], [84354, "37.3"], [84234, "37.8"], [84174, "38.8"], [84114, "39.3"], [84054, "39.8"], [83994, "40.8"], [83934, "41.3"], [83753, "41.8"], [83574, "41.3"], [81173, "41.8"], [74758, "41.8"], [74696, "41.8"], [74336, "41.3"], [73856, "41.8"], [38214, "22"], [38178, "24.8"], [38118, "26"], [38058, "26.5"], [37998, "28.1"], [37938, "28.6"], [37878, "29.1"], [37818, "30.1"], [37758, "30.6"], [37698, "31.6"], [37638, "32.1"], [37578, "32.6"], [37517, "33.6"], [37458, "34.1"], [37398, "34.6"], [37338, "35.6"], [37278, "36.6"], [37218, "37.1"], [37158, "37.6"], [37098, "38.6"], [37038, "39.1"], [36978, "39.6"], [36918, "40.1"], [36858, "40.6"], [36738, "41.1"], [36678, "41.6"], [36558, "42.1"], [36498, "42.6"], [36378, "40.6"], [36318, "39.2"], [36258, "44.8"], [36198, "48.3"], [36114, "48.3"], [36077, "47.8"], [36018, "42"], [35958, "38.3"], [35874, "37.4"], [35838, "33.3"], [35778, "38.4"], [35718, "39.7"], [35658, "41.5"], [35598, "42"], [35538, "42.5"], [35478, "43"], [35418, "43.5"], [35358, "44.5"], [35178, "45"], [34938, "45.5"], [34818, "44.5"], [34698, "43.5"], [34638, "33.8"], [34578, "35.6"], [34518, "34.7"], [34398, "35.2"], [34338, "35.7"], [34278, "36.2"], [34218, "36.7"], [34158, "37.7"], [34098, "38.2"], [34038, "38.7"], [33978, "39.2"], [33918, "39.7"], [33858, "40.2"], [33798, "40.7"], [33738, "41.2"], [33678, "41.7"], [33618, "42.2"], [33498, "43.2"], [33438, "43.7"], [33318, "44.2"], [33258, "44.7"], [33138, "45.2"], [33078, "45.7"], [32958, "46.2"], [32898, "46.7"], [32778, "47.2"], [32718, "46.6"], [32658, "46.8"], [32574, "46.3"], [32478, "44.3"], [32417, "38.1"], [32358, "33.7"], [32274, "38.7"], [32238, "34.4"], [32178, "39"], [32118, "40.5"], [32058, "42.1"], [31998, "43.2"], [31938, "44.4"], [31878, "45.4"], [31818, "45.9"], [31758, "46.9"], [31698, "48.1"], [31638, "49.1"], [31578, "49.6"], [31518, "50.1"], [31458, "50.6"], [31299, "50.6"], [31278, "51.1"], [30978, "51.6"], [30918, "52.1"], [30858, "52.6"], [30798, "53.1"], [30618, "53.6"], [30498, "54.1"], [30438, "54.6"], [30378, "55.1"], [30258, "55.6"], [30138, "56.1"], [30078, "38.7"], [30018, "30.4"], [29958, "32.1"], [29838, "32.6"], [29778, "40.1"], [29718, "46.8"], [29658, "52.5"], [29598, "57.7"], [29538, "60.9"], [29453, "60.9"], [29418, "60.4"], [29358, "57.4"], [29273, "36.6"], [29238, "30.5"], [29178, "31.1"], [29118, "31.6"], [29058, "32.6"], [28938, "33.1"], [28818, "33.6"], [28757, "34.6"], [28698, "35.1"], [28578, "35.6"], [28518, "36.1"], [28398, "37.1"], [28338, "37.6"], [28218, "38.1"], [28158, "38.6"], [28098, "41.5"], [27978, "42"], [27918, "43"], [27858, "42"], [27798, "42.5"], [27678, "42"], [27258, "41.5"], [26358, "41"], [25638, "40.5"], [24797, "40"], [22697, "39.5"], [18437, "39"], [15797, "38.5"], [8176, "38.4"], [6976, "38.9"], [6256, "39.4"], [5956, "38.9"], [5416, "39.4"], [5236, "39.9"], [4996, "40.4"], [3676, "40.9"]], "sensor.water_heating_on": [[85231, "off"], [74758, "off"], [33138, "on"], [31300, "off"], [31300, "on"], [31299, "on"], [29502, "on"], [28698, "off"]] }, Oi = (n) => new Date(Date.now() + n * 6e4).toISOString();
+function ox() {
   const n = Date.now() / 1e3, t = (a) => n - a * 60, e = (a, o, r) => {
     const l = /* @__PURE__ */ new Date();
     return l.setDate(l.getDate() - a), l.setHours(o, r, 0, 0), Math.min(l.getTime() / 1e3, t(90 + a));
@@ -10997,7 +10997,7 @@ function Qg(n, t, e) {
   const i = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${e}"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><text x="48" y="60" font-family="system-ui,sans-serif" font-size="38" font-weight="600" fill="white" text-anchor="middle">${n}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(i)}`;
 }
-const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox = ho ? Math.round(6e4 * Math.sin((up + 0.5 - 7) / 12 * Math.PI)) : 0, fd = (n, t, e) => [
+const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, rx = ho ? Math.round(6e4 * Math.sin((up + 0.5 - 7) / 12 * Math.PI)) : 0, fd = (n, t, e) => [
   t > 0 ? "open" : "closed",
   { friendly_name: n, current_position: t, current_tilt_position: e, device_class: "blind", supported_features: 255 }
 ], gp = [
@@ -11008,7 +11008,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   ["glas_40", 110],
   ["night_wash", 225],
   ["pre_rinse", 15]
-], Ra = (n) => `dishcare_dishwasher_program_${n}`, rx = {
+], Ra = (n) => `dishcare_dishwasher_program_${n}`, lx = {
   "sensor.dishwasher_operation_state": ["run", { friendly_name: "Dishwasher Operation state", device_class: "enum", icon: "mdi:dishwasher", options: ["inactive", "ready", "delayedstart", "run", "pause", "actionrequired", "finished", "error", "aborting"] }],
   "sensor.dishwasher_program_progress": ["62", { friendly_name: "Dishwasher Program progress", unit_of_measurement: "%" }],
   "sensor.dishwasher_program_finish_time": [Oi(84), { friendly_name: "Dishwasher Program finish time", device_class: "timestamp" }],
@@ -11035,7 +11035,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   ["coffee_world_americano", 45],
   ["coffee_world_flat_white", 48],
   ["beverage_hot_water", 20]
-], wl = (n) => `consumer_products_coffee_maker_program_${n}`, Cr = (n, t) => `consumer_products_coffee_maker_enum_type_${n}_${t}`, lx = {
+], wl = (n) => `consumer_products_coffee_maker_program_${n}`, Cr = (n, t) => `consumer_products_coffee_maker_enum_type_${n}_${t}`, cx = {
   "sensor.coffee_maker_operation_state": ["ready", { friendly_name: "Coffee maker Operation state", device_class: "enum", icon: "mdi:coffee-maker", options: ["inactive", "ready", "run", "actionrequired", "finished", "error", "aborting"] }],
   "sensor.coffee_maker_program_progress": ["unknown", { friendly_name: "Coffee maker Program progress", unit_of_measurement: "%" }],
   "select.coffee_maker_selected_program": [wl("beverage_cappuccino"), { friendly_name: "Coffee maker Selected program", options: mp.map(([n]) => wl(n)) }],
@@ -11053,7 +11053,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "sensor.coffee_maker_coffee_counter": ["1284", { friendly_name: "Coffee maker Coffees", state_class: "total_increasing" }],
   "sensor.coffee_maker_espresso_counter": ["736", { friendly_name: "Coffee maker Espressos", state_class: "total_increasing" }],
   "sensor.coffee_maker_coffee_and_milk_counter": ["412", { friendly_name: "Coffee maker Coffee & milk", state_class: "total_increasing" }]
-}, cx = {
+}, dx = {
   "switch.linea_mini": ["on", { friendly_name: "Linea Mini", icon: "mdi:coffee-maker" }],
   "switch.linea_mini_steam_boiler": ["on", { friendly_name: "Linea Mini Steam boiler" }],
   "number.linea_mini_coffee_target_temperature": ["93.5", { friendly_name: "Linea Mini Coffee target temperature", unit_of_measurement: "°C", min: 85, max: 104, step: 0.1 }],
@@ -11069,7 +11069,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "sensor.linea_mini_total_coffees_made": ["2318", { friendly_name: "Linea Mini Total coffees made", state_class: "total_increasing" }],
   "sensor.linea_mini_total_flushes_made": ["164", { friendly_name: "Linea Mini Total flushes made", state_class: "total_increasing" }],
   "button.linea_mini_start_backflush": ["unknown", { friendly_name: "Linea Mini Start backflush" }]
-}, dx = {
+}, hx = {
   "person.alex": ["home", { friendly_name: "Alex", user_id: "demo-alex", entity_picture: Qg("A", "#7aa7ff", "#5161d6") }],
   "person.sam": ["Work", { friendly_name: "Sam", user_id: "demo-sam", entity_picture: Qg("S", "#ffb37a", "#e0617d") }],
   "zone.work": ["0", { friendly_name: "Work", icon: "mdi:briefcase" }],
@@ -11085,9 +11085,9 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "sensor.washer_completion_time": [Oi(42), { device_class: "timestamp", friendly_name: "Washer done at" }],
   "binary_sensor.washer_power": ["on", { friendly_name: "Washer power" }],
   "binary_sensor.heat_pump_compressor": ["on", { friendly_name: "Compressor" }],
-  "sensor.glass_notifications": ["1", { friendly_name: "Notifications", notes: nx() }],
+  "sensor.glass_notifications": ["1", { friendly_name: "Notifications", notes: ox() }],
   // the sun in the shading azimuth by day: the office and the kids' room shaded, the balcony open
-  "sensor.sun_sensor_luminance": [String(ox), { friendly_name: "Sun sensor luminance", unit_of_measurement: "lx", device_class: "illuminance", state_class: "measurement" }],
+  "sensor.sun_sensor_luminance": [String(rx), { friendly_name: "Sun sensor luminance", unit_of_measurement: "lx", device_class: "illuminance", state_class: "measurement" }],
   "sensor.blinds_shading_level": [ho ? "mid" : "open", { friendly_name: "Blinds shading level" }],
   "sensor.blinds_target_tilt": [ho ? "45" : "100", { friendly_name: "Blinds target tilt", unit_of_measurement: "%" }],
   "cover.office": fd("Office", 0, ho ? 45 : 0),
@@ -11148,11 +11148,11 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "input_boolean.dishwasher_paused": ["off", { friendly_name: "Dishwasher paused" }],
   "sensor.dishwasher_remaining": ["38", { friendly_name: "Dishwasher time left", unit_of_measurement: "min", device_class: "duration" }],
   // a Home Connect dishwasher (Bosch / Siemens) as the integration names it: the tile's home_connect, its program panel
-  ...rx,
-  // a Home Connect coffee machine: drinks, strength, temperature, size, what wants a hand, how many it made
   ...lx,
-  // a La Marzocco Linea Mini: heats when switched on, pulls a shot from its panel's demo
+  // a Home Connect coffee machine: drinks, strength, temperature, size, what wants a hand, how many it made
   ...cx,
+  // a La Marzocco Linea Mini: heats when switched on, pulls a shot from its panel's demo
+  ...dx,
   // the kitchen: an oven preheating, the fridge (its door, its and its freezer's temperature), the coffee maker
   "sensor.vacuum_battery": ["100", { unit_of_measurement: "%", device_class: "battery", friendly_name: "Vacuum battery" }],
   "switch.oven": ["on", { friendly_name: "Oven", icon: "mdi:stove" }],
@@ -11246,7 +11246,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "switch.living_room_ac_turbo": ["off", { friendly_name: "Air conditioner turbo", icon: "mdi:rocket-launch-outline" }],
   "switch.living_room_ac_display": ["on", { friendly_name: "Air conditioner display", icon: "mdi:led-on" }],
   "sensor.living_room_ac_power": ["640", { friendly_name: "Air conditioner power", unit_of_measurement: "W", device_class: "power", state_class: "measurement" }]
-}, se = (n, t, e = "W") => [t, { friendly_name: n, unit_of_measurement: e, device_class: e === "W" ? "power" : "energy", state_class: e === "W" ? "measurement" : "total_increasing" }], hx = {
+}, se = (n, t, e = "W") => [t, { friendly_name: n, unit_of_measurement: e, device_class: e === "W" ? "power" : "energy", state_class: e === "W" ? "measurement" : "total_increasing" }], px = {
   "sensor.inverter_pv_power": se("Solar power", "3200"),
   "sensor.inverter_house_consumption": se("House consumption", "1450"),
   "sensor.inverter_load_l1": se("Phase 1", "520"),
@@ -11269,7 +11269,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "sensor.home_bedroom_energy": se("Bedroom energy", "1688.3", "kWh"),
   "timer.kitchen": ["idle", { friendly_name: "Kitchen", duration: "0:10:00", remaining: "0:10:00", editable: !0 }],
   "timer.eggs": ["idle", { friendly_name: "Eggs", duration: "0:07:00", remaining: "0:07:00", editable: !0 }]
-}, px = {
+}, ux = {
   "sensor.inverter_total_load": 14,
   "sensor.inverter_meter_total_energy_import": 6,
   "sensor.inverter_meter_total_energy_export": 9,
@@ -11279,7 +11279,7 @@ const up = (/* @__PURE__ */ new Date()).getHours(), ho = up >= 7 && up < 19, ox 
   "sensor.home_living_room_energy": 2.4,
   "sensor.home_office_energy": 1.9,
   "sensor.home_bedroom_energy": 0.8
-}, tr = { ...ix, ...dx, ...hx };
+}, tr = { ...sx, ...hx, ...px };
 for (const [n, t] of [["light.sofa_lamps", 90], ["light.kitchen", 110], ["light.hallway", 110]]) {
   const e = tr[n];
   Array.isArray(e) && (tr[n] = ["on", { ...e[1], brightness: t }]);
@@ -11288,12 +11288,12 @@ for (const [n, t] of [["light.sofa_lamps", 90], ["light.kitchen", 110], ["light.
   const n = tr["calendar.family"];
   Array.isArray(n) && (tr["calendar.family"] = [n[0], { ...n[1], supported_features: 7 }]);
 }
-const ux = (n, t, e) => {
+const gx = (n, t, e) => {
   for (const [i, s] of t) {
     const a = e && n.get(i)?.attributes.supported_color_modes?.includes("color_temp");
     n.set(i, s ? ["on", { brightness: s, ...a ? { color_mode: "color_temp", color_temp_kelvin: e } : {} }] : ["off", { brightness: null }]);
   }
-}, gx = { relax: 2700, read: 3600, concentrate: 5600, natural_light: 4400, nightlight: 2200 }, mx = {
+}, mx = { relax: 2700, read: 3600, concentrate: 5600, natural_light: 4400, nightlight: 2200 }, fx = {
   living_room: ["light.living_room", "light.floor_lamp", "light.sofa_lamps"],
   kitchen: ["light.kitchen", "light.dining"],
   hallway: ["light.hallway", "light.porch"]
@@ -11305,7 +11305,7 @@ const ux = (n, t, e) => {
   [`script.tilt_blinds_${n}_max`]: (e) => e.set(t, ["open", { current_tilt_position: 90 }])
 }), Ar = (n, t) => (e) => {
   e.set("binary_sensor.kitchen_lights_upper_on", n ? "on" : "off"), e.set("binary_sensor.kitchen_lights_lower_on", t ? "on" : "off"), e.set("binary_sensor.kitchen_lights_all_on", n && t ? "on" : "off"), e.set("binary_sensor.kitchen_lights_off_on", !n && !t ? "on" : "off"), e.set("binary_sensor.kitchen_lights_any_on", n || t ? "on" : "off"), e.set("light.kitchen_led", n || t ? ["on", { brightness: 200 }] : "off");
-}, fx = {
+}, _x = {
   // the notifications package's scripts: a message dismissed (or snoozed) on every screen
   "script.glass_notify_dismiss": ({ set: n, get: t, data: e }) => {
     const i = t("sensor.glass_notifications")?.attributes.notes ?? [];
@@ -11326,7 +11326,7 @@ const ux = (n, t, e) => {
       kitchen: { relax: [110, 110, 0], read: [230, 230, 0], concentrate: [255, 255, 0], natural_light: [190, 190, 0], nightlight: [18, 0, 0] },
       hallway: { relax: [110, 140, 0], read: [230, 0, 0], concentrate: [255, 255, 0], natural_light: [190, 190, 0], nightlight: [18, 60, 0] }
     }).flatMap(
-      ([n, t]) => Object.entries(t).map(([e, [i, s, a]]) => [`scene.${n}_${e}`, (o) => ux(o, mx[n].map((r, l) => [r, [i, s, a][l]]), gx[e])])
+      ([n, t]) => Object.entries(t).map(([e, [i, s, a]]) => [`scene.${n}_${e}`, (o) => gx(o, fx[n].map((r, l) => [r, [i, s, a][l]]), mx[e])])
     )
   ),
   ..._d("office", "cover.office"),
@@ -11398,7 +11398,7 @@ function Ie(n, t) {
   return (e >>> 0) % 1e3 / 1e3;
 }
 function bd(n, t, e, i) {
-  const s = [], a = ax[n];
+  const s = [], a = nx[n];
   if (a) {
     const k = a.findIndex(([M]) => i - M * 1e3 >= e);
     for (const [M, $] of a.slice(k < 0 ? -1 : Math.max(0, k - 1))) s.push({ s: $, lu: Math.max(e, i - M * 1e3) / 1e3 });
@@ -11461,7 +11461,7 @@ function bd(n, t, e, i) {
   return s.push({ s: t.state, lu: i / 1e3 }), s;
 }
 function Zg(n, t, e, i, s) {
-  const a = { "5minute": 3e5, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[s] ?? 36e5, o = px[n] ?? (Math.abs(parseFloat(t.state)) || 1), r = [];
+  const a = { "5minute": 3e5, hour: 36e5, day: 864e5, week: 6048e5, month: 2592e6 }[s] ?? 36e5, o = ux[n] ?? (Math.abs(parseFloat(t.state)) || 1), r = [];
   let l = 0;
   for (let c = e, d = 0; c < i; c += a, d++) {
     const h = new Date(c).getHours(), p = a < 864e5 ? Math.max(0, Math.sin((h - 6) / 24 * Math.PI * 2)) : 1, g = o / (a < 864e5 ? 24 : 1) * (0.4 + Ie(n, d) * 0.9) * (/pv|generation|export/.test(n) ? p : 1);
@@ -11470,7 +11470,7 @@ function Zg(n, t, e, i, s) {
   return r;
 }
 const ha = ["partlycloudy", "cloudy", "partlycloudy", "sunny", "rainy", "partlycloudy", "cloudy"];
-function _x(n) {
+function bx(n) {
   const t = /* @__PURE__ */ new Date();
   if (n === "daily")
     return Array.from({ length: 7 }, (i, s) => {
@@ -11498,11 +11498,11 @@ function _x(n) {
 }
 const fp = {}, _p = /* @__PURE__ */ new Set(), Ob = /* @__PURE__ */ new Map(), bp = /* @__PURE__ */ new Map();
 let tm = 0;
-const tc = (n) => String(n).padStart(2, "0"), ec = (n) => `${n.getFullYear()}-${tc(n.getMonth() + 1)}-${tc(n.getDate())}`, bx = (n) => {
+const tc = (n) => String(n).padStart(2, "0"), ec = (n) => `${n.getFullYear()}-${tc(n.getMonth() + 1)}-${tc(n.getDate())}`, vx = (n) => {
   const [t, e, i] = n.split("-").map(Number);
   return new Date(t, e - 1, i);
-}, ic = (n) => n.dateTime ? Date.parse(n.dateTime) : bx(n.date).getTime(), vx = (n, t) => ec(n).replace(/-/g, "") + (t ? "" : `T${tc(n.getHours())}${tc(n.getMinutes())}00`), em = (n) => new Date(+n.slice(0, 4), +n.slice(4, 6) - 1, +n.slice(6, 8), +(n.slice(9, 11) || 0), +(n.slice(11, 13) || 0)).getTime();
-function wx(n, t, e) {
+}, ic = (n) => n.dateTime ? Date.parse(n.dateTime) : vx(n.date).getTime(), wx = (n, t) => ec(n).replace(/-/g, "") + (t ? "" : `T${tc(n.getHours())}${tc(n.getMinutes())}00`), em = (n) => new Date(+n.slice(0, 4), +n.slice(4, 6) - 1, +n.slice(6, 8), +(n.slice(9, 11) || 0), +(n.slice(11, 13) || 0)).getTime();
+function yx(n, t, e) {
   const i = /FREQ=(\w+)/.exec(n.rrule ?? "")?.[1];
   if (!i) return [n];
   const s = !n.start.dateTime, a = new Date(ic(n.start)), o = ic(n.end) - a.getTime(), r = Math.round(o / 864e5), l = bp.get(n.uid) ?? 1 / 0, c = [];
@@ -11516,12 +11516,12 @@ function wx(n, t, e) {
       ...n,
       start: s ? { date: ec(h) } : { dateTime: h.toISOString() },
       end: s ? { date: ec(g) } : { dateTime: g.toISOString() },
-      recurrence_id: vx(h, s)
+      recurrence_id: wx(h, s)
     });
   }
   return c;
 }
-const yx = [
+const xx = [
   ["light.floor_lamp", 9, "on", "Alex"],
   ["binary_sensor.garage_motion", 22, "on"],
   ["cover.office", 41, "closed", "Blinds at sunset"],
@@ -11548,20 +11548,20 @@ const yx = [
   ["person.sam", 2040, "not_home"],
   ["lock.front_door", 2041, "locked", "Last one out"]
 ], yl = [];
-function xx(n, t) {
+function kx(n, t) {
   yl.push({ id: n, at: Date.now() / 1e3, state: t }), yl.length > 200 && yl.shift();
 }
-const im = /* @__PURE__ */ new Map([["Alex", "demo-alex"], ["Sam", "demo-sam"]]), kx = Date.now() / 1e3;
-function $x(n, t) {
+const im = /* @__PURE__ */ new Map([["Alex", "demo-alex"], ["Sam", "demo-sam"]]), $x = Date.now() / 1e3;
+function Sx(n, t) {
   const e = (i, s, a, o) => ({
     entity_id: i,
     when: s,
     state: a,
     ...o && im.has(o) ? { context_user_id: im.get(o) } : o ? { context_domain: "automation", context_name: o } : {}
   });
-  return [...yx.map(([i, s, a, o]) => e(i, kx - s * 60, a, o)), ...yl.map((i) => e(i.id, i.at, i.state, "Alex"))].filter((i) => n.includes(i.entity_id) && i.when >= t).sort((i, s) => i.when - s.when);
+  return [...xx.map(([i, s, a, o]) => e(i, $x - s * 60, a, o)), ...yl.map((i) => e(i.id, i.at, i.state, "Alex"))].filter((i) => n.includes(i.entity_id) && i.when >= t).sort((i, s) => i.when - s.when);
 }
-function Sx(n, t, e) {
+function Mx(n, t, e) {
   const i = (o, r, l = 0) => {
     const c = /* @__PURE__ */ new Date();
     return c.setDate(c.getDate() + o), r === void 0 ? { date: ec(c) } : (c.setHours(r, l, 0, 0), { dateTime: c.toISOString() });
@@ -11580,9 +11580,9 @@ function Sx(n, t, e) {
     { summary: "Dentist", start: i(1, 9, 0), end: i(1, 9, 45), location: "Main Street 12" },
     { summary: "Grandma's birthday", start: i(2), end: i(3) },
     { summary: "Car service", start: i(3, 8, 0), end: i(3, 10, 0) }
-  ]).map((o, r) => ({ ...o, uid: `${n}-${r}` })), ...fp[n] ?? []].flatMap((o) => wx(o, t, e)).filter((o) => !_p.has(o.uid) && !(o.recurrence_id && _p.has(`${o.uid}|${o.recurrence_id}`))).map((o) => ({ ...o, ...Ob.get(o.recurrence_id ? `${o.uid}|${o.recurrence_id}` : o.uid) ?? {} })).filter((o) => ic(o.start) < e && ic(o.end) > t);
+  ]).map((o, r) => ({ ...o, uid: `${n}-${r}` })), ...fp[n] ?? []].flatMap((o) => yx(o, t, e)).filter((o) => !_p.has(o.uid) && !(o.recurrence_id && _p.has(`${o.uid}|${o.recurrence_id}`))).map((o) => ({ ...o, ...Ob.get(o.recurrence_id ? `${o.uid}|${o.recurrence_id}` : o.uid) ?? {} })).filter((o) => ic(o.start) < e && ic(o.end) > t);
 }
-function Mx(n) {
+function zx(n) {
   const t = String(n.entity_id), e = String(n.uid ?? ""), i = n.recurrence_id ? String(n.recurrence_id) : void 0, s = n.recurrence_range === "THISANDFUTURE" && !!i, a = n.event ?? {}, o = (c) => c && c.length > 10 ? { dateTime: new Date(c).toISOString() } : { date: c }, r = () => ({
     summary: a.summary ?? "",
     start: o(a.dtstart),
@@ -11596,7 +11596,7 @@ function Mx(n) {
 let xl, Fb;
 const Ib = () => document.querySelector("home-assistant");
 function ra() {
-  return Fb ??= import("./glass-editor.js?v=7dfd1d561b").then(
+  return Fb ??= import("./glass-editor.js?v=c344381d8f").then(
     (n) => {
       if (n.loadEditor !== ra) throw sm();
       return xl = n;
@@ -11715,19 +11715,19 @@ actions:
                   data:
                     temperature: "{{ temperature }}"
                   continue_on_error: true
-`, aa = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], zx = [
+`, aa = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], Cx = [
   { id: "comfort", name: "Comfort", temperature: 22, preset: "comfort", icon: "mdi:sofa-outline" },
   { id: "eco", name: "Eco", temperature: 19, preset: "eco", icon: "mdi:leaf" },
   { id: "away", name: "Away", temperature: 16, preset: "away", icon: "mdi:home-export-outline" }
 ], So = "glass-cards/glass_schedule.yaml", vi = (n) => {
   const t = /^glass_schedule_(\d+)$/.exec(n);
   return t ? Number(t[1]) : void 0;
-}, Zt = 48, Cx = () => aa.map(() => Array(Zt).fill("")), am = (n) => {
+}, Zt = 48, Ax = () => aa.map(() => Array(Zt).fill("")), am = (n) => {
   const [t, e] = n.split(":").map(Number);
   return t + (e || 0) / 60;
 }, po = (n) => `${String(Math.floor(n / 2) % 24).padStart(2, "0")}:${n % 2 ? "30" : "00"}`, nm = (n) => `${po(n)}:00`;
-function Ax(n, t) {
-  const e = Cx();
+function Tx(n, t) {
+  const e = Ax();
   return aa.forEach((i, s) => {
     for (const a of n[i] ?? []) {
       const o = a.data ?? {}, r = typeof o.mode == "string" && t.some((p) => p.id === o.mode) ? o.mode : void 0, l = Number(o.temperature), c = r ?? (Number.isFinite(l) ? `t:${l}` : t[0]?.id ?? ""), d = Math.round(am(a.from) * 2), h = Math.max(d + 1, Math.round(am(a.to) * 2));
@@ -11754,34 +11754,34 @@ const Ub = (n, t) => Object.fromEntries(aa.map((e, i) => [e, jb(n[i], t)]));
 async function A0(n) {
   return n.callWS({ type: "schedule/list" });
 }
-async function Tx(n, t, e, i) {
+async function qx(n, t, e, i) {
   return n.callWS({ type: "schedule/update", schedule_id: t.id, name: t.name, ...t.icon ? { icon: t.icon } : {}, ...Ub(e, i) });
 }
 async function Bb(n, t, e) {
   const { id: i, ...s } = t;
   return n.callWS({ type: "schedule/update", schedule_id: i, ...s, name: e });
 }
-async function qx(n, t) {
+async function Ex(n, t) {
   const i = (await n.callApi?.("GET", `config/automation/config/${t}`).catch(() => {
   }))?.use_blueprint?.input?.targets;
   return Array.isArray(i) ? i : i ? [i] : [];
 }
 async function Hb(n, t, e) {
-  await Dx(n), await n.callApi("POST", `config/automation/config/${t.id}`, Ex(t, e));
+  await Lx(n), await n.callApi("POST", `config/automation/config/${t.id}`, Rx(t, e));
 }
-const Ex = (n, t) => ({
+const Rx = (n, t) => ({
   alias: `Glass schedule – ${n.name}`,
   description: "Heats by the weekly schedule set in the Glass schedule card. Created by the card: change it there.",
   use_blueprint: { path: So, input: { schedule_entity: `schedule.${n.id}`, targets: t, use_presets: !0 } }
 });
-async function Rx(n, t) {
+async function Nx(n, t) {
   const e = new Set((await A0(n)).map((o) => vi(o.id)).filter((o) => o !== void 0));
   let i = 1;
   for (; e.has(i); ) i++;
   const s = await n.callWS({ type: "schedule/create", name: `Glass schedule ${i}`, icon: "mdi:calendar-clock", ...Ub(t.week, t.modes) }), a = await Bb(n, s, t.name || `Schedule ${i}`);
   return await Hb(n, a, t.targets), a;
 }
-async function Nx(n, t) {
+async function Px(n, t) {
   if (vi(t) === void 0) return;
   await n.callApi("DELETE", `config/automation/config/${t}`).catch(() => {
   }), await n.callWS({ type: "schedule/delete", schedule_id: t }).catch(() => {
@@ -11792,12 +11792,12 @@ async function Nx(n, t) {
   }), wp = !1);
 }
 let wp = !1;
-const Px = (() => {
+const Dx = (() => {
   let n = 5381;
   for (let t = 0; t < vp.length; t++) n = (n * 33 ^ vp.charCodeAt(t)) >>> 0;
   return n.toString(36);
-})(), om = `https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_schedule.yaml?v=${Px}`;
-async function Dx(n) {
+})(), om = `https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_schedule.yaml?v=${Dx}`;
+async function Lx(n) {
   if (wp) return;
   const t = await n.callWS({ type: "blueprint/list", domain: "automation" }).catch(() => ({}));
   t[So]?.metadata?.source_url !== om && (await n.callWS({ type: "blueprint/save", domain: "automation", path: So.replace(/\.yaml$/, ""), yaml: vp, source_url: om, allow_override: !0 }), t[So] && await n.callService("automation", "reload").catch(() => {
@@ -11810,11 +11810,11 @@ function Gb(n, t) {
   const i = Number(n.slice(2));
   return Number.isFinite(i) ? { temperature: i } : {};
 }
-const Lx = [
+const Ox = [
   { id: "comfort", name: "Comfort", temperature: 22, preset: "comfort" },
   { id: "eco", name: "Eco", temperature: 19, preset: "eco" },
   { id: "away", name: "Away", temperature: 16, preset: "away" }
-], vd = (n) => Object.fromEntries(aa.map((t, e) => [t, jb(Array.from({ length: Zt }, (i, s) => n(e, s / 2)), Lx)])), Bi = [
+], vd = (n) => Object.fromEntries(aa.map((t, e) => [t, jb(Array.from({ length: Zt }, (i, s) => n(e, s / 2)), Ox)])), Bi = [
   {
     id: "glass_schedule_1",
     name: "Whole house",
@@ -11846,14 +11846,14 @@ const Lx = [
   glass_schedule_1: { alias: "Glass schedule – Whole house", use_blueprint: { path: "glass-cards/glass_schedule.yaml", input: { schedule_entity: "schedule.glass_schedule_1", targets: ["climate.heat_pump_heating"] } } },
   glass_schedule_2: { alias: "Glass schedule – Bedroom", use_blueprint: { path: "glass-cards/glass_schedule.yaml", input: { schedule_entity: "schedule.glass_schedule_2", targets: ["climate.radiator_4"] } } },
   glass_schedule_3: { alias: "Glass schedule – Kids' room", use_blueprint: { path: "glass-cards/glass_schedule.yaml", input: { schedule_entity: "schedule.glass_schedule_3", targets: ["climate.radiator_5", "climate.radiator_6"] } } }
-}, Ox = (n) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-function Fx(n) {
+}, Fx = (n) => n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+function Ix(n) {
   const t = (e) => JSON.parse(JSON.stringify(e));
   switch (n.type) {
     case "schedule/list":
       return { result: t(Bi) };
     case "schedule/create": {
-      const { type: e, id: i, ...s } = n, a = { ...s, id: Ox(String(n.name)) };
+      const { type: e, id: i, ...s } = n, a = { ...s, id: Fx(String(n.name)) };
       return Bi.push(a), { result: t(a) };
     }
     case "schedule/update": {
@@ -11872,7 +11872,7 @@ function Fx(n) {
       return { result: null };
   }
 }
-function Ix(n, t, e) {
+function Wx(n, t, e) {
   const i = /^config\/automation\/config\/(glass_schedule_\d+)$/.exec(t);
   if (i)
     return n === "GET" ? { result: Tr[i[1]] ? JSON.parse(JSON.stringify(Tr[i[1]])) : void 0 } : (n === "POST" && (Tr[i[1]] = e ?? {}), n === "DELETE" && delete Tr[i[1]], { result: { result: "ok" } });
@@ -11913,7 +11913,7 @@ for (const [n, t] of [
   const e = vn["home|"].children.find((i) => i.title === n);
   e && (e.thumbnail = t[0].picture);
 }
-const uo = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], kl = 842303, rm = kl & -524289, jx = 449471, Ls = (n, t = 0) => {
+const uo = "media_player.youtube_music", jx = ["media_player.kitchen_speaker", "media_player.office_speaker", "media_player.living_room_speaker", "media_player.bathroom_speaker", "media_player.bedroom_display"], kl = 842303, rm = kl & -524289, Ux = 449471, Ls = (n, t = 0) => {
   const e = Be[n % Be.length];
   return {
     media_title: e.title,
@@ -11925,13 +11925,13 @@ const uo = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "
     media_position_updated_at: (/* @__PURE__ */ new Date()).toISOString(),
     track: n % Be.length
   };
-}, lm = ["media_player.kitchen_speaker", "media_player.bathroom_speaker"], Ux = {
+}, lm = ["media_player.kitchen_speaker", "media_player.bathroom_speaker"], Bx = {
   "media_player.kitchen_speaker": "glass_demo_sonos",
   "media_player.living_room_speaker": "glass_demo_sonos",
   "media_player.bathroom_speaker": "glass_demo_sonos",
   "media_player.office_speaker": "glass_demo_cast",
   "media_player.bedroom_display": "glass_demo_cast"
-}, Bx = {
+}, Hx = {
   media_title: "synthwave radio 🌌 beats to chill/game to",
   media_artist: "Lofi Girl",
   media_content_type: "video",
@@ -11958,7 +11958,7 @@ const uo = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "
   "media_player.living_room_tv": ["off", { friendly_name: "Living room TV", device_class: "tv", source_list: ["Apple TV", "PS5", "Netflix", "YouTube"], supported_features: 21437 }],
   "media_player.living_room_apple_tv": ["standby", { friendly_name: "Apple TV", supported_features: 21437 }],
   "media_player.living_room_youtube": ["idle", { friendly_name: "YouTube on TV", supported_features: 21437 }],
-  "media_player.bedroom_tv": ["playing", { friendly_name: "Bedroom TV", device_class: "tv", volume_level: 0.12, is_volume_muted: !1, source: "YouTube", supported_features: 21437, ...Bx }],
+  "media_player.bedroom_tv": ["playing", { friendly_name: "Bedroom TV", device_class: "tv", volume_level: 0.12, is_volume_muted: !1, source: "YouTube", supported_features: 21437, ...Hx }],
   "media_player.kitchen_speaker": [
     "playing",
     { friendly_name: "Kitchen", device_class: "speaker", supported_features: kl, volume_level: 0.22, is_volume_muted: !1, shuffle: !1, repeat: "all", group_members: lm, ...Ls(1, 74) }
@@ -11976,9 +11976,9 @@ const uo = "media_player.youtube_music", Wx = ["media_player.kitchen_speaker", "
     "playing",
     { friendly_name: "Bathroom", device_class: "speaker", supported_features: kl, volume_level: 0.18, is_volume_muted: !1, shuffle: !1, repeat: "all", group_members: lm, ...Ls(1, 74) }
   ],
-  "media_player.youtube_music": ["idle", { friendly_name: "YouTube Music", supported_features: jx, shuffle: !0, repeat: "all", remote_player_id: "media_player.kitchen_speaker" }]
+  "media_player.youtube_music": ["idle", { friendly_name: "YouTube Music", supported_features: Ux, shuffle: !0, repeat: "all", remote_player_id: "media_player.kitchen_speaker" }]
 };
-function Hx(n) {
+function Gx(n) {
   if (n.entity_id !== uo) return;
   const t = n.media_content_type === void 0 ? "root" : `${n.media_content_type}|${n.media_content_id ?? ""}`, e = vn[t];
   if (e) return structuredClone(e);
@@ -11996,15 +11996,15 @@ function Hx(n) {
   }
   return { title: String(n.media_content_id ?? "YouTube Music"), media_class: "directory", media_content_type: n.media_content_type, media_content_id: n.media_content_id ?? "", can_play: !1, can_expand: !0, children: [] };
 }
-function Gx(n) {
+function Kx(n) {
   const t = /(?:^|\/)demo(\d+)$/.exec(n);
   if (t && Be[+t[1]]) return Kb([Be[+t[1]]])[0];
   for (const e of Object.values(vn)) for (const i of e.children ?? []) if (i.media_content_id === n) return i;
 }
-function Kx(n) {
+function Yx(n) {
   return Object.fromEntries(["media_title", "media_artist", "entity_picture", "media_duration", "media_position", "media_position_updated_at", "track", "shuffle", "repeat"].filter((e) => e in n).map((e) => [e, n[e]]));
 }
-function Yx(n, t, e, i, s) {
+function Vx(n, t, e, i, s) {
   const a = t.filter((c) => c in $l);
   if (!a.length) return !1;
   const o = (c) => {
@@ -12056,7 +12056,7 @@ function Yx(n, t, e, i, s) {
         break;
       case "join": {
         const p = (Array.isArray(e.group_members) ? e.group_members : [e.group_members]).filter((m) => m in $l), g = [.../* @__PURE__ */ new Set([...o(c), ...p])];
-        for (const m of g) s(m, [d.state, { group_members: g, ...m === c ? {} : Kx(h) }]);
+        for (const m of g) s(m, [d.state, { group_members: g, ...m === c ? {} : Yx(h) }]);
         break;
       }
       case "unjoin": {
@@ -12066,7 +12066,7 @@ function Yx(n, t, e, i, s) {
         break;
       }
       case "play_media": {
-        const p = Gx(String(e.media_content_id ?? "")), g = c === uo ? String(h.remote_player_id ?? Wx[0]) : c, m = String(p?.title ?? "Music"), _ = m.lastIndexOf(" - "), b = {
+        const p = Kx(String(e.media_content_id ?? "")), g = c === uo ? String(h.remote_player_id ?? jx[0]) : c, m = String(p?.title ?? "Music"), _ = m.lastIndexOf(" - "), b = {
           ...Ls(Number(h.track ?? 0) + 1),
           media_title: _ > 0 ? m.slice(0, _) : m,
           media_artist: _ > 0 ? m.slice(_ + 3) : "YouTube Music",
@@ -12082,7 +12082,7 @@ function Yx(n, t, e, i, s) {
   }
   return !0;
 }
-const Vx = (n) => vn[`home2|${n}`]?.children ?? [], Yb = (n) => n ? { path: n, type: "thumb", provider: "ytmusic", remotely_accessible: !0 } : void 0, qr = (n, t) => ({
+const Xx = (n) => vn[`home2|${n}`]?.children ?? [], Yb = (n) => n ? { path: n, type: "thumb", provider: "ytmusic", remotely_accessible: !0 } : void 0, qr = (n, t) => ({
   item_id: `t${t}`,
   provider: "ytmusic",
   media_type: "track",
@@ -12090,8 +12090,8 @@ const Vx = (n) => vn[`home2|${n}`]?.children ?? [], Yb = (n) => n ? { path: n, t
   name: n.title,
   artists: [{ name: n.artist }],
   image: Yb(n.picture)
-}), Er = (n, t) => Vx(n).filter((e) => e.thumbnail).map((e, i) => ({ item_id: `${n}-${i}`, provider: "ytmusic", media_type: t, uri: String(e.media_content_id), name: String(e.title), owner: "YouTube Music", image: Yb(String(e.thumbnail)) })), cm = ["Taylor Swift", "Miles Davis", "Harry Styles", "Daft Punk", "M83", "Fleetwood Mac", "Gorillaz"], Xx = () => [...Be].sort((n, t) => (cm.indexOf(n.artist) + 99) % 99 - (cm.indexOf(t.artist) + 99) % 99 || 0);
-function Jx(n, t) {
+}), Er = (n, t) => Xx(n).filter((e) => e.thumbnail).map((e, i) => ({ item_id: `${n}-${i}`, provider: "ytmusic", media_type: t, uri: String(e.media_content_id), name: String(e.title), owner: "YouTube Music", image: Yb(String(e.thumbnail)) })), cm = ["Taylor Swift", "Miles Davis", "Harry Styles", "Daft Punk", "M83", "Fleetwood Mac", "Gorillaz"], Jx = () => [...Be].sort((n, t) => (cm.indexOf(n.artist) + 99) % 99 - (cm.indexOf(t.artist) + 99) % 99 || 0);
+function Qx(n, t) {
   switch (n) {
     case "music/search": {
       const e = (o) => o.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), i = e(String(t?.search_query ?? "").trim());
@@ -12110,7 +12110,7 @@ function Jx(n, t) {
     }
     case "music/recommendations":
       return [
-        { item_id: "listen", provider: "ytmusic", name: "Listen again", items: Xx().map(qr) },
+        { item_id: "listen", provider: "ytmusic", name: "Listen again", items: Jx().map(qr) },
         { item_id: "mixed", provider: "ytmusic", name: "Mixed for you", items: [...Er("Today's biggest hits", "playlist"), ...Er("All hits", "playlist")].filter((e) => !/Gaming/.test(e.name)) },
         { item_id: "albums", provider: "ytmusic", name: "Albums for you", items: Er("New releases", "album") },
         { item_id: "recent", provider: "library", name: "Recently played", items: [...Be].reverse().map(qr) }
@@ -12122,11 +12122,11 @@ function Jx(n, t) {
       return [];
   }
 }
-globalThis.__glassMaDemo = Jx;
+globalThis.__glassMaDemo = Qx;
 const gt = {}, yp = /* @__PURE__ */ new Set(), sc = (/* @__PURE__ */ new Date()).toISOString();
 function lt(n, t) {
   const e = gt[n], [i, s = {}] = typeof t == "string" ? [t, {}] : t, a = !e || e.state !== i;
-  e && a && xx(n, i);
+  e && a && kx(n, i);
   const o = (/* @__PURE__ */ new Date()).toISOString();
   gt[n] = {
     entity_id: n,
@@ -12150,19 +12150,19 @@ function Xb(n, t, e = {}) {
   lt(n, [t, e]), ke();
 }
 globalThis.__glassDemoState = Xb;
-const Qx = {
+const Zx = {
   media_player: ["playing", "paused"],
   cover: ["open", "closed"],
   lock: ["locked", "unlocked"],
   vacuum: ["cleaning", "docked"],
   lawn_mower: ["mowing", "docked"]
-}, Zx = (n) => !!n && !["off", "closed", "idle", "paused", "standby", "docked", "unlocked", "unavailable", "unknown"].includes(n.state);
-function t2(n, t) {
+}, t2 = (n) => !!n && !["off", "closed", "idle", "paused", "standby", "docked", "unlocked", "unavailable", "unknown"].includes(n.state);
+function e2(n, t) {
   const e = t?.entity_id ?? n?.entity_id;
   return (Array.isArray(e) ? e : e ? [e] : []).filter((i) => gt[i]);
 }
 function yd(n, t, e = {}) {
-  const i = n.split(".")[0], [s, a] = Qx[i] ?? ["on", "off"];
+  const i = n.split(".")[0], [s, a] = Zx[i] ?? ["on", "off"];
   i === "light" && t && !gt[n].attributes.brightness && !e.brightness && (e = { brightness: 200, ...e }), i === "light" && !t && (e = { brightness: null, ...e }), i === "cover" && (e = { current_position: t ? 100 : 0, ...e }), lt(n, [t ? s : a, e]);
 }
 const wn = /* @__PURE__ */ new Map();
@@ -12181,7 +12181,7 @@ function xd(n, t) {
     }, 250)
   );
 }
-function e2(n, t) {
+function i2(n, t) {
   clearInterval(wn.get(n));
   let e = parseFloat(gt[n].state);
   if (!Number.isFinite(e) || Math.abs(e - t) < 0.5) return lt(n, String(t));
@@ -12195,7 +12195,7 @@ function e2(n, t) {
 function T0(n) {
   clearInterval(wn.get(n)), wn.delete(n);
 }
-function i2(n) {
+function s2(n) {
   const t = {};
   return n.brightness_pct !== void 0 && (t.brightness = Math.round(Number(n.brightness_pct) / 100 * 255)), n.brightness !== void 0 && (t.brightness = Number(n.brightness)), n.color_temp_kelvin !== void 0 && (t.color_temp_kelvin = Number(n.color_temp_kelvin)), n.hs_color !== void 0 && (t.hs_color = n.hs_color), n.rgb_color !== void 0 && (t.rgb_color = n.rgb_color), t;
 }
@@ -12203,7 +12203,7 @@ const pa = (n) => String(n ?? "0").replace(/^\+/, "").split(":").map(Number).red
   const t = Math.max(0, Math.round(n));
   return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }, Nr = /* @__PURE__ */ new Map();
-function s2(n, t, e) {
+function a2(n, t, e) {
   const i = gt[n].attributes, s = () => gt[n].state === "active" ? (Date.parse(i.finishes_at) - Date.now()) / 1e3 : pa(i.remaining ?? i.duration), a = (o, r = i.duration) => {
     window.clearTimeout(Nr.get(n)), Nr.set(n, window.setTimeout(() => (lt(n, ["idle", { remaining: gt[n].attributes.duration, finishes_at: void 0 }]), ke()), o * 1e3)), lt(n, ["active", { duration: r, remaining: Rr(o), finishes_at: new Date(Date.now() + o * 1e3).toISOString() }]);
   };
@@ -12218,13 +12218,13 @@ function s2(n, t, e) {
     gt[n].state === "active" ? a(Math.max(1, s() + o)) : gt[n].state === "paused" && lt(n, ["paused", { remaining: Rr(Math.max(1, s() + o)) }]);
   }
 }
-function a2(n, t) {
+function n2(n, t) {
   const e = /* @__PURE__ */ new Date();
   let i, s;
   return n === "week" ? (i = new Date(e.getFullYear(), e.getMonth(), e.getDate() - (e.getDay() + 6) % 7 + t * 7), s = new Date(i.getFullYear(), i.getMonth(), i.getDate() + 7)) : n === "month" ? (i = new Date(e.getFullYear(), e.getMonth() + t, 1), s = new Date(i.getFullYear(), i.getMonth() + 1, 1)) : n === "year" ? (i = new Date(e.getFullYear() + t, 0, 1), s = new Date(i.getFullYear() + 1, 0, 1)) : (i = new Date(e.getFullYear(), e.getMonth(), e.getDate() + t), s = new Date(i.getFullYear(), i.getMonth(), i.getDate() + 1)), [i.getTime(), s.getTime()];
 }
 async function ac(n, t, e, i) {
-  const s = t2(e, i), a = e ?? {};
+  const s = e2(e, i), a = e ?? {};
   if ((n === "scene" || n === "script") && (t === "turn_on" || t === "toggle")) {
     for (const o of s)
       Hi[o]?.(a), n === "scene" && lt(o, (/* @__PURE__ */ new Date()).toISOString());
@@ -12238,12 +12238,12 @@ async function ac(n, t, e, i) {
     }
     return;
   }
-  if (n === "media_player" && Yx(t, s, a, (o) => gt[o], lt)) {
+  if (n === "media_player" && Vx(t, s, a, (o) => gt[o], lt)) {
     ke();
     return;
   }
   if (n === "timer") {
-    for (const o of s) gt[o] && s2(o, t, a);
+    for (const o of s) gt[o] && a2(o, t, a);
     ke();
     return;
   }
@@ -12255,10 +12255,10 @@ async function ac(n, t, e, i) {
     const r = gt[o], l = o.split(".")[0];
     switch (t) {
       case "toggle":
-        yd(o, !Zx(r));
+        yd(o, !t2(r));
         break;
       case "turn_on":
-        l === "media_player" ? lt(o, "on") : yd(o, !0, l === "light" ? i2(a) : {});
+        l === "media_player" ? lt(o, "on") : yd(o, !0, l === "light" ? s2(a) : {});
         break;
       case "turn_off":
         l === "media_player" ? lt(o, "off") : yd(o, !1);
@@ -12313,7 +12313,7 @@ async function ac(n, t, e, i) {
         lt(o, [String(a.operation_mode), {}]);
         break;
       case "set_value":
-        r.attributes.unit_of_measurement === "cm" && o.includes("desk") ? e2(o, Number(a.value)) : lt(o, String(a.value));
+        r.attributes.unit_of_measurement === "cm" && o.includes("desk") ? i2(o, Number(a.value)) : lt(o, String(a.value));
         break;
       case "increment":
       case "decrement": {
@@ -12376,7 +12376,7 @@ async function ac(n, t, e, i) {
       default:
         Hi[`${n}.${t}`]?.(a);
     }
-    (o === "fan.air_purifier" || o === "fan.bedroom_purifier") && r2(), o === "switch.gaming_pc" && Jb(), l === "switch" && gt[o]?.state !== r.state && Hi[`${o}=${gt[o].state}`]?.(a);
+    (o === "fan.air_purifier" || o === "fan.bedroom_purifier") && l2(), o === "switch.gaming_pc" && Jb(), l === "switch" && gt[o]?.state !== r.state && Hi[`${o}=${gt[o].state}`]?.(a);
   }
   s.length || Hi[`${n}.${t}`]?.(a), ke();
 }
@@ -12394,13 +12394,13 @@ function Jb() {
   }, 3e3);
 }
 let dm;
-function n2() {
+function o2() {
   dm === void 0 && (gt["switch.gaming_pc"]?.state === "on" && Jb(), dm = window.setInterval(() => {
     gt["sensor.mac_mini_download"] && lt("sensor.mac_mini_download", (6 + Math.random() * 16).toFixed(1)), gt["sensor.mac_mini_upload"] && lt("sensor.mac_mini_upload", (1.2 + Math.random() * 4).toFixed(1)), ke();
   }, 3e3));
 }
 let hm;
-function o2() {
+function r2() {
   hm === void 0 && (hm = window.setInterval(() => {
     let n = !1;
     for (const [t, e] of Object.entries(gt)) {
@@ -12413,7 +12413,7 @@ function o2() {
     n && ke();
   }, 8e3));
 }
-function r2() {
+function l2() {
   for (const [n, t] of [
     ["fan.air_purifier", "sensor.air_purifier_airflow"],
     ["fan.bedroom_purifier", "sensor.bedroom_purifier_airflow"]
@@ -12425,7 +12425,7 @@ function r2() {
   }
 }
 const Hi = Object.fromEntries(
-  Object.entries(fx).map(([n, t]) => [
+  Object.entries(_x).map(([n, t]) => [
     n,
     (e) => t({ set: lt, get: (i) => gt[i], data: e, later: (i, s) => window.setTimeout(() => (s(), ke()), i) })
   ])
@@ -12433,7 +12433,7 @@ const Hi = Object.fromEntries(
 function xp(n) {
   return typeof n == "string" ? /^glass:demo\/[\w.-]+$/.test(n) ? ui(n) : n : Array.isArray(n) ? n.map(xp) : n && typeof n == "object" ? Object.fromEntries(Object.entries(n).map(([t, e]) => [t, xp(e)])) : n;
 }
-function l2(n, t) {
+function c2(n, t) {
   switch (n.action) {
     case "toggle":
       return t && ac(t.split(".")[0], "toggle", { entity_id: t }), !0;
@@ -12448,7 +12448,7 @@ function l2(n, t) {
       return !1;
   }
 }
-function c2(n, t) {
+function d2(n, t) {
   if (n) return n;
   const e = t === void 0 ? (/* @__PURE__ */ new Date()).getHours() : t ? 22 : 12, i = (a, o = 0) => {
     const r = /* @__PURE__ */ new Date();
@@ -12469,11 +12469,11 @@ function c2(n, t) {
     last_updated: sc
   };
 }
-const d2 = (n, t) => {
+const h2 = (n, t) => {
   const e = Number(n);
   return Number.isFinite(e) ? e.toLocaleString(t, { maximumFractionDigits: 1 }) : n;
 };
-function h2(n, t) {
+function p2(n, t) {
   if (n?.formatEntityState) return n.formatEntityState.bind(n);
   const e = {
     on: "On",
@@ -12502,32 +12502,32 @@ function h2(n, t) {
     "windy-variant": "Windy"
   };
   return (i, s = i.state) => {
-    const a = i.attributes.unit_of_measurement, o = a ? d2(s, t) : e[s] ?? s.replace(/_/g, " ").replace(/^./, (r) => r.toUpperCase());
+    const a = i.attributes.unit_of_measurement, o = a ? h2(s, t) : e[s] ?? s.replace(/_/g, " ").replace(/^./, (r) => r.toUpperCase());
     return a ? `${o} ${a}` : o;
   };
 }
-const pm = /* @__PURE__ */ new Set(), p2 = {
+const pm = /* @__PURE__ */ new Set(), u2 = {
   ground_floor: { floor_id: "ground_floor", name: "Ground floor", level: 0, icon: null },
   first_floor: { floor_id: "first_floor", name: "First floor", level: 1, icon: null },
   outside: { floor_id: "outside", name: "Outside", level: null, icon: "mdi:tree-outline" }
 };
 function Qb(n) {
-  n2(), o2();
-  const t = n?.locale?.language ?? n?.language ?? navigator.language?.slice(0, 2) ?? "en", e = { ...n?.states ?? {}, ...gt, "sun.sun": c2(n?.states?.["sun.sun"], n?.states ? void 0 : n?.themes?.darkMode) }, i = n?.connection, s = {
+  o2(), r2();
+  const t = n?.locale?.language ?? n?.language ?? navigator.language?.slice(0, 2) ?? "en", e = { ...n?.states ?? {}, ...gt, "sun.sun": d2(n?.states?.["sun.sun"], n?.states ? void 0 : n?.themes?.darkMode) }, i = n?.connection, s = {
     subscribeMessage: async (r, l) => {
       if (l.type === "weather/subscribe_forecast" && gt[String(l.entity_id)]) {
-        const c = () => r({ type: l.forecast_type, forecast: _x(String(l.forecast_type)) });
+        const c = () => r({ type: l.forecast_type, forecast: bx(String(l.forecast_type)) });
         return c(), pm.add(c), async () => void pm.delete(c);
       }
       return i?.subscribeMessage ? i.subscribeMessage(r, l) : async () => {
       };
     }
   }, a = n?.entities ?? {}, o = { ...a };
-  for (const [r, l] of Object.entries(Ux)) o[r] = { ...a[r] ?? {}, entity_id: r, platform: l };
+  for (const [r, l] of Object.entries(Bx)) o[r] = { ...a[r] ?? {}, entity_id: r, platform: l };
   return {
     ...n,
     entities: o,
-    floors: { ...n?.floors, ...p2 },
+    floors: { ...n?.floors, ...u2 },
     states: e,
     language: n?.language ?? t,
     locale: n?.locale ?? { language: t, number_format: "language", time_format: "language" },
@@ -12535,7 +12535,7 @@ function Qb(n) {
     config: { latitude: 50.08, longitude: 14.43, time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone, unit_system: { temperature: "°C" }, ...n?.config ?? {} },
     user: n?.user ?? { id: "demo", name: "Demo", is_admin: !1 },
     connection: s,
-    formatEntityState: h2(n, t),
+    formatEntityState: p2(n, t),
     localize: n?.localize ?? ((r) => r),
     // a service for real entities only (not the demo's) goes to Home Assistant
     callService: async (r, l, c, d, h, p) => {
@@ -12543,7 +12543,7 @@ function Qb(n) {
       return n?.callService && m.length && m.every((_) => !gt[_]) ? n.callService(r, l, c, d, h, p) : ac(r, l, c, d);
     },
     callWS: async (r) => {
-      const l = Fx(r);
+      const l = Ix(r);
       if (l) return l.result;
       if (r.type === "history/history_during_period") {
         const c = r.entity_ids ?? [], d = Date.parse(String(r.start_time)), h = {};
@@ -12559,9 +12559,9 @@ function Qb(n) {
         const p = c.filter((g) => !gt[g]);
         return p.length && n?.callWS && Object.assign(h, await n.callWS({ ...r, entity_ids: p }).catch(() => ({}))), h;
       }
-      if (r.type === "logbook/get_events") return $x(r.entity_ids ?? [], Date.parse(String(r.start_time)) / 1e3);
+      if (r.type === "logbook/get_events") return Sx(r.entity_ids ?? [], Date.parse(String(r.start_time)) / 1e3);
       if (r.type === "recorder/statistic_during_period" && gt[String(r.statistic_id)]) {
-        const c = String(r.statistic_id), d = r.calendar ?? { period: "day" }, [h, p] = a2(d.period, d.offset ?? 0), g = Zg(c, gt[c], h, Math.min(p, Date.now()), d.period === "day" ? "hour" : "day"), m = {};
+        const c = String(r.statistic_id), d = r.calendar ?? { period: "day" }, [h, p] = n2(d.period, d.offset ?? 0), g = Zg(c, gt[c], h, Math.min(p, Date.now()), d.period === "day" ? "hour" : "day"), m = {};
         for (const _ of r.types ?? ["change"])
           g.length ? _ === "change" ? m[_] = g.reduce((b, w) => b + w.change, 0) : _ === "max" ? m[_] = Math.max(...g.map((b) => b.max)) : _ === "min" ? m[_] = Math.min(...g.map((b) => b.min)) : _ === "mean" && (m[_] = g.reduce((b, w) => b + w.mean, 0) / g.length) : m[_] = null;
         return m;
@@ -12573,13 +12573,13 @@ function Qb(n) {
         return h.length && n?.callWS && Object.assign(d, await n.callWS({ ...r, statistic_ids: h }).catch(() => ({}))), d;
       }
       if (r.type === "media_player/browse_media") {
-        const c = Hx(r);
+        const c = Gx(r);
         if (c) return c;
       }
-      if (typeof r.type == "string" && r.type.startsWith("calendar/event/") && gt[String(r.entity_id)]) return Mx(r);
+      if (typeof r.type == "string" && r.type.startsWith("calendar/event/") && gt[String(r.entity_id)]) return zx(r);
       if (r.type === "call_service" && r.domain === "mammotion") {
         const c = { type: "FeatureCollection", features: [] };
-        return { response: r.service === "get_geojson" ? structuredClone(sx) : c };
+        return { response: r.service === "get_geojson" ? structuredClone(ax) : c };
       }
       if (r.type === "lovelace/config" && typeof r.url_path == "string" && /^glass-demo(-[\w-]+)?-popups$/.test(r.url_path)) {
         const d = (n?.callWS ? await n.callWS(r).catch(() => {
@@ -12591,10 +12591,10 @@ function Qb(n) {
       return n.callWS(r);
     },
     callApi: async (r, l, c) => {
-      const d = Ix(r, l, c);
+      const d = Wx(r, l, c);
       if (d) return d.result;
       const h = /^calendars\/([^?]+)\?start=([^&]+)&end=(.+)$/.exec(l);
-      if (h && gt[decodeURIComponent(h[1])]) return Sx(decodeURIComponent(h[1]), Date.parse(decodeURIComponent(h[2])), Date.parse(decodeURIComponent(h[3])));
+      if (h && gt[decodeURIComponent(h[1])]) return Mx(decodeURIComponent(h[1]), Date.parse(decodeURIComponent(h[2])), Date.parse(decodeURIComponent(h[3])));
       const p = /^history\/period(?:\/([^?]+))?\?(.*)$/.exec(l);
       if (p) {
         const g = new URLSearchParams(p[2]), m = (g.get("filter_entity_id") ?? "").split(",").filter((w) => e[w]), _ = p[1] ? Date.parse(decodeURIComponent(p[1])) : Date.now() - 864e5, b = g.get("end_time") ? Date.parse(g.get("end_time")) : Date.now();
@@ -12607,11 +12607,11 @@ function Qb(n) {
       }
       return n?.callApi ? n.callApi(r, l, c) : [];
     },
-    demo: { action: l2 }
+    demo: { action: c2 }
   };
 }
-const u2 = 2.4, mi = (n) => +n.toFixed(2);
-function kp(n, t, e, i, s = u2) {
+const g2 = 2.4, mi = (n) => +n.toFixed(2);
+function kp(n, t, e, i, s = g2) {
   const a = Math.hypot(e - n, i - t) || 1, o = s / 2, r = -(i - t) / a * o, l = (e - n) / a * o;
   return `M${mi(n + r)} ${mi(t + l)}L${mi(e + r)} ${mi(i + l)}A${o} ${o} 0 0 0 ${mi(e - r)} ${mi(i - l)}L${mi(n - r)} ${mi(t - l)}A${o} ${o} 0 0 0 ${mi(n + r)} ${mi(t + l)}Z`;
 }
@@ -12635,14 +12635,14 @@ const Mo = (n) => {
   "slats-half": { path: Ml(Mo(50)), keywords: ["slats", "tilt", "half", "blind"] },
   "slats-open": { path: Ml(Mo(100)), keywords: ["slats", "tilt", "open", "blind"] }
 };
-function g2() {
+function m2() {
   const n = window;
   n.customIcons ??= {}, !n.customIcons.glass && (n.customIcons.glass = {
     getIcon: async (t) => ({ path: gm[t]?.path ?? "" }),
     getIconList: async () => Object.entries(gm).map(([t, e]) => ({ name: t, keywords: e.keywords }))
   });
 }
-const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .btn ha-icon, ${n} .btn ha-state-icon`, m2 = [
+const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .btn ha-icon, ${n} .btn ha-state-icon`, f2 = [
   R("name", ".name", "Room name", "Room"),
   Y("room_icon", ".ricon", "Room icon", "Room"),
   R("light", ".lname", "Light name", "Bars", ".lbar.on .lname"),
@@ -12656,7 +12656,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("presets", ".segb ha-icon", "Preset icons", "Presets", ".segb.cur ha-icon"),
   Y("scenes", ".sbtn ha-icon", "Scene icons", "Scenes", ".sbtn.cur ha-icon"),
   Y("settings", ".tune ha-icon", "Settings button icon", "Bars")
-], f2 = [
+], _2 = [
   R("name", ".name", "Room name", "Room"),
   R("sub", ".sub", "Room subtitle", "Room"),
   Y("room_icon", ".ricon", "Room icon", "Room"),
@@ -12673,7 +12673,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("settings", ".tune ha-icon", "Settings button icon", "Settings button"),
   ud("tilts", ".round.side svg.glyph", "Tilt button icons", "Quick choices", ".round.side.cur svg.glyph"),
   Y("pause", ".round.pause ha-icon", "Pause icon", "Pause button")
-], _2 = [
+], b2 = [
   R("title", ".title", "Title", "Text"),
   R("time", ".time, .ap", "Time", "Text", ".alarm.on .time"),
   R("soon", ".soon-head", "Soonest alarm", "Text"),
@@ -12683,14 +12683,14 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   R("where", ".where", "Speakers", "Text"),
   Y("add", ".add ha-icon", "+ icon", "Icons"),
   Y("where", ".where ha-icon", "Speaker icon", "Icons")
-], b2 = [
+], v2 = [
   R("name", ".aname", "Alarm name", "Text"),
   R("now", ".now", "Time", "Text"),
   R("date", ".date", "Date", "Text"),
   R("snooze", ".snooze span", "Snooze", "Text"),
   R("hint", ".hint", "Slide to stop", "Text"),
   Y("alarm", ".label ha-icon", "Alarm icon", "Icons")
-], v2 = [
+], w2 = [
   R("name", ".name, .dname", "Name", "Text"),
   R("label", ".dlabel", "Under the name", "Text"),
   R("value", ".val, .val small", "Temperature", "Text"),
@@ -12707,12 +12707,12 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("hilo", ".rmm ha-icon", "Min / max arrows", "Text"),
   R("modes", ".dmode span", "Mode names", "Mode buttons", ".dmode.cur span"),
   Y("mode_icons", ".dmode ha-icon", "Mode icons", "Mode buttons", ".dmode.cur ha-icon")
-], w2 = [
+], y2 = [
   R("name", ".name", "Name", "Text"),
   R("chips", ".chip", "Timer chips", "Text"),
   R("buttons", ".tb span, .tb b", "Button labels", "Buttons"),
   Y("buttons", ".tb ha-icon", "Button icons", "Buttons")
-], y2 = [
+], x2 = [
   R("name", ".name", "Name", "Text"),
   R("info", ".info", "Info line", "Text"),
   R("badge", ".badge", "Badges", "Text"),
@@ -12724,7 +12724,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("info", ".info ha-icon", "Info icons", "Icons"),
   Y("badge", ".badge ha-icon", "Badge icons", "Icons"),
   Y("buttons", q0, "Button icons", "Icons", ".btn.active ha-icon, .btn.active ha-state-icon, .btn.mat.on ha-icon, .btn.mat.on ha-state-icon")
-], x2 = [
+], k2 = [
   R("chip", ".chip", "Chip text", "Text", ".chip.active"),
   R("name", ".primary", "Pill name", "Text"),
   R("value", ".secondary", "Pill value", "Text"),
@@ -12748,7 +12748,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("chip", ".chip ha-icon", "Chip icons", "Icons", ".chip.active ha-icon"),
   Y("icon", ".ico ha-icon", "Pill icons", "Icons", ".ico.on ha-icon, .ico.active ha-icon"),
   Y("row", ".row ha-icon", "Row icons", "Icons", ".row.lit ha-icon")
-], k2 = [
+], $2 = [
   R("title", ".title", "Title", "Text"),
   R("node", ".nval", "Node values", "Text"),
   R("outside", ".outside", "Outside temperature", "Text"),
@@ -12757,7 +12757,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("node", ".node ha-icon", "Node icons", "Icons", ".node.lit ha-icon"),
   Y("outside", ".outside ha-icon", "Outside icon", "Icons"),
   Y("mode", ".segb ha-icon, .drop ha-icon", "Mode icons", "Icons", ".segb.cur ha-icon")
-], $2 = [
+], S2 = [
   R("title", ".title", "Title", "Text"),
   R("node", ".nval", "Node values", "Text"),
   R("chip", ".chip", "Chips", "Text"),
@@ -12785,11 +12785,11 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("label", ".lbl ha-icon, .head ha-icon", "Label icons", "Icons"),
   Y("steps", ".set ha-icon", "− / + icons", "Icons"),
   Y("pause", ".pbtn ha-icon, .pmenu ha-icon", "Pause icons", "Icons")
-], S2 = [
+], M2 = [
   Y("icon", ".btn ha-icon", "Icons", "Icons", ".btn.on ha-icon"),
   R("name", ".btn .name", "Names", "Text", ".btn.on .name"),
   R("badge", ".badge", "Badge", "Text")
-], M2 = [
+], z2 = [
   R("title", ".title", "Title", "Text"),
   R("what", ".a", "What runs", "Text"),
   R("detail", ".b", "Detail", "Text"),
@@ -12805,7 +12805,7 @@ const q0 = ".btn ha-icon, .btn ha-state-icon, .btn svg.pw", Zb = (n) => `${n} .b
   Y("close", ".x ha-icon", "Close icon", "Icons")
 ].map(Ce);
 tv.push(R("chips", ".chip", "Filter chips", "Filter", ".chip.on"));
-const z2 = [
+const C2 = [
   R("name", ".main b", "Name", "Text"),
   R("state", ".what", "State", "Text"),
   R("time", "time", "Time", "Text"),
@@ -12813,13 +12813,13 @@ const z2 = [
   R("day", ".day", "Day", "Text"),
   R("filters", ".chip", "Filters", "Text", ".chip.on"),
   Y("icon", ".dot ha-icon, .dot ha-state-icon", "Icon", "Icons", ".dot.lit ha-icon, .dot.lit ha-state-icon")
-], C2 = [
+], A2 = [
   R("name", ".name", "Name", "Text"),
   R("info", ".info, .loc", "Place", "Text"),
   R("initials", ".initials", "Initials", "Text"),
   Y("battery", ".battery ha-icon", "Battery icon", "Icons"),
   Y("badge", ".badge ha-icon", "Badge icon", "Icons")
-], A2 = [
+], T2 = [
   R("label", ".label", "Period", "Text"),
   R("now", ".now", "Now button", "Text", ".now.on"),
   R("drop", ".drop span", "Period picker", "Text", ".drop.open span"),
@@ -12827,14 +12827,14 @@ const z2 = [
   Y("arrows", "ha-icon", "Icons", "Icons"),
   Y("now", ".now-icon", "Now icon", "Icons"),
   Ce(Y("menu", ".menu ha-icon", "Menu icons", "Icons"))
-], T2 = [
+], q2 = [
   R("title", ".title", "Title", "Text"),
   R("day", ".label", "Day", "Text"),
   R("event", ".ev", "Event", "Text"),
   R("time", ".ev .time", "Event time", "Text"),
   R("place", ".loc", "Place", "Text"),
   R("more", ".more, .empty", "Notes", "Text")
-], q2 = [
+], E2 = [
   R("title", ".title", "Title", "Header"),
   R("switches", ".seg .item span", "Switch labels", "Header", ".seg .item.on span"),
   Y("switches", ".seg .item ha-icon", "Switch icons", "Header", ".seg .item.on ha-icon"),
@@ -12848,7 +12848,7 @@ const z2 = [
   Ce(R("detail_title", ".sheet h3", "Detail title", "Detail")),
   Ce(R("detail", ".sheet .line", "Detail lines", "Detail")),
   Ce(Y("detail", ".sheet .line ha-icon", "Detail icons", "Detail"))
-], E2 = [
+], R2 = [
   R("time", ".time, .ampm", "Time", "Clock"),
   R("date", ".date", "Date under the time", "Clock"),
   R("temperature", ".temp, .c-temp, .w-now", "Temperature", "Text"),
@@ -12861,17 +12861,17 @@ const z2 = [
   Y("weather", ".big-icon ha-icon.mdi, .c-icon ha-icon.mdi, .line-icon ha-icon", "Weather icon (MDI)", "Icons"),
   Y("forecast", ".mini-icon ha-icon.mdi", "Forecast icons (MDI)", "Icons"),
   Y("details", ".details ha-icon:not(.arrow), .w-info", "Details icons", "Details")
-], R2 = [
+], N2 = [
   R("title", ".title", "Date", "Text"),
   R("lines", ".line, .line span", "Lines (name day…)", "Text"),
   Y("lines", "ha-icon", "Line icons", "Icons")
-], N2 = [
+], P2 = [
   { ...R("date", ".date, .side", "Date", "Date"), size: !1 },
   { ...R("sensor", ".sval", "Sensor value", "Sensors"), size: !1 },
   { ...R("sensor_name", ".sname", "Sensor name", "Sensors"), size: !1 },
   Y("sensor", ".sensor ha-icon, .sensor ha-state-icon", "Sensor icons", "Sensors"),
   Y("close", ".full-btn ha-icon", "Close icon", "Close button")
-], P2 = [
+], D2 = [
   R("title", ".title", "Title", "Text"),
   R("name", ".name", "Name", "Text"),
   R("index", ".big, .rbn", "Index", "Text"),
@@ -12879,19 +12879,19 @@ const z2 = [
   R("value", ".val, .rlab", "Pollutant value", "Text"),
   R("level", ".lvl", "Level", "Text"),
   R("unit", ".unit, .rbu", "Unit", "Text")
-], D2 = [
+], L2 = [
   R("title", ".title", "Title", "Text"),
   Ce(R("time", ".time", "Time", "Text")),
   Ce(R("tab", ".styles button", "Tab text", "Text", ".styles button.on")),
   Ce(Y("zoom", ".zoom button", "Zoom icons", "Icons")),
   Ce(Y("play", ".play", "Play icon", "Icons")),
   Ce(R("credits", ".attr", "Map credits", "Text"))
-], L2 = [
+], O2 = [
   R("title", ".title, .ftxt b", "Title", "Text"),
   R("description", ".ttxt small, .ftxt small", "Description", "Text"),
   Y("title", ".title ha-icon, .fold ha-icon:not(.chev)", "Title icon", "Icons"),
   Y("chevron", ".fold .chev", "Fold arrow", "Icons")
-], O2 = [
+], F2 = [
   R("name", ".name", "Name", "Text"),
   R("label", ".label, .state", "Label / state", "Text"),
   R("value", ".val, .vstate", "Bar value", "Text"),
@@ -12902,12 +12902,12 @@ const z2 = [
   Y("icon", ".disc ha-icon, .disc ha-state-icon, .bigicon ha-icon, .bigicon ha-state-icon", "Icon", "Icons", ".frame.on .disc ha-icon, .frame.on .disc ha-state-icon"),
   Y("bar_icon", ".bicon", "Bar icon", "Bar"),
   Y("button", ".bbtn ha-icon", "Round button icon", "Round button")
-], F2 = [
+], I2 = [
   R("name", ".name", "Name", "Heading"),
   R("sub", ".sub", "Value and time", "Heading"),
   R("tab", ".tab", "Tabs", "Tabs"),
   R("axis", ".axis", "Time axis", "Graph")
-], I2 = [
+], W2 = [
   R("name", ".name", "Name", "Heading"),
   R("sub", ".sub", "Now", "Heading"),
   R("tab", ".tab", "Tabs", "Tabs"),
@@ -12915,7 +12915,7 @@ const z2 = [
   R("hours", ".hl", "Hours", "Week"),
   R("run", ".run", "Blocks", "Week"),
   R("foot", ".foot", "Thermostats and note", "Footer")
-], W2 = [R("head", ".head", "Heading", "Text"), Y("head", ".head ha-icon", "Heading icon", "Icons")], j2 = [
+], j2 = [R("head", ".head", "Heading", "Text"), Y("head", ".head ha-icon", "Heading icon", "Icons")], U2 = [
   R("day", ".day", "Day", "Recordings"),
   R("when", ".foot", "Time and length", "Recordings"),
   R("tag", ".tag", "What was seen", "Recordings"),
@@ -12927,7 +12927,7 @@ const z2 = [
   R("ticks", ".tick", "Hours on the time line", "Time line"),
   R("zoom", ".zoom button", "Zoom (1 h / 6 h / 24 h)", "Time line", ".zoom button.on"),
   Y("nav", ".nav ha-icon", "Earlier / later arrows", "Time line")
-], U2 = [
+], B2 = [
   R("name", ".name", "Name", "State"),
   R("state", ".state", "State", "State"),
   R("detail", ".detail", "What's going on", "State"),
@@ -12938,7 +12938,7 @@ const z2 = [
   R("sensors", ".sname, .lbar .blabel", "Sensors' bar", "Sensors"),
   R("summary", ".ssum, .lbar .bval", "What's open", "Sensors"),
   Y("sensors", ".sico ha-icon, .lbar .btn ha-icon, .chev ha-icon", "Sensors' bar icons", "Sensors")
-], B2 = [
+], H2 = [
   R("name", ".name", "Name", "Bar"),
   Y("icon", ".ico ha-icon", "Icon", "Icon"),
   R("buttons", ".act", "Button text", "Buttons", ".act:not(.off)"),
@@ -12950,7 +12950,7 @@ const z2 = [
   R("axis", ".apexcharts-yaxis-label", "Value labels", "Text"),
   R("time", ".apexcharts-xaxis-label", "Time labels", "Text"),
   R("tooltip", ".apexcharts-tooltip, .apexcharts-tooltip-title", "Tooltip", "Text")
-].map(Ce), H2 = [
+].map(Ce), G2 = [
   R("title", ".title", "Title", "Text"),
   R("sub", ".sub", "Artist", "Text"),
   R("times", ".times", "Times", "Text"),
@@ -13046,7 +13046,7 @@ const z2 = [
     `;
   }
 };
-La.sidebarCapable = !0, La.wrapTile = !0, La.parts = R2, La.styles = [
+La.sidebarCapable = !0, La.wrapTile = !0, La.parts = N2, La.styles = [
   H.styles,
   it`
       :host {
@@ -13113,7 +13113,7 @@ ft("glass-date-header", $p, {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const G2 = { CHILD: 2 }, ev = (n) => (...t) => ({ _$litDirective$: n, values: t });
+const K2 = { CHILD: 2 }, ev = (n) => (...t) => ({ _$litDirective$: n, values: t });
 let iv = class {
   constructor(t) {
   }
@@ -13135,11 +13135,11 @@ let iv = class {
  * Copyright 2020 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { I: K2 } = ay, fm = (n) => n, _m = () => document.createComment(""), On = (n, t, e) => {
+const { I: Y2 } = ny, fm = (n) => n, _m = () => document.createComment(""), On = (n, t, e) => {
   const i = n._$AA.parentNode, s = t === void 0 ? n._$AB : t._$AA;
   if (e === void 0) {
     const a = i.insertBefore(_m(), s), o = i.insertBefore(_m(), s);
-    e = new K2(a, o, n, n.options);
+    e = new Y2(a, o, n, n.options);
   } else {
     const a = e._$AB.nextSibling, o = e._$AM, r = o !== n;
     if (r) {
@@ -13155,7 +13155,7 @@ const { I: K2 } = ay, fm = (n) => n, _m = () => document.createComment(""), On =
     }
   }
   return e;
-}, As = (n, t, e = n) => (n._$AI(t, e), n), Y2 = {}, sv = (n, t = Y2) => n._$AH = t, V2 = (n) => n._$AH, $d = (n) => {
+}, As = (n, t, e = n) => (n._$AI(t, e), n), V2 = {}, sv = (n, t = V2) => n._$AH = t, X2 = (n) => n._$AH, $d = (n) => {
   n._$AR(), n._$AA.remove();
 };
 /**
@@ -13169,7 +13169,7 @@ const bm = (n, t, e) => {
   return i;
 }, Gs = ev(class extends iv {
   constructor(n) {
-    if (super(n), n.type !== G2.CHILD) throw Error("repeat() can only be used in text expressions");
+    if (super(n), n.type !== K2.CHILD) throw Error("repeat() can only be used in text expressions");
   }
   dt(n, t, e) {
     let i;
@@ -13183,7 +13183,7 @@ const bm = (n, t, e) => {
     return this.dt(n, t, e).values;
   }
   update(n, [t, e, i]) {
-    const s = V2(n), { values: a, keys: o } = this.dt(t, e, i);
+    const s = X2(n), { values: a, keys: o } = this.dt(t, e, i);
     if (!Array.isArray(s)) return this.ut = o, a;
     const r = this.ut ??= [], l = [];
     let c, d, h = 0, p = s.length - 1, g = 0, m = a.length - 1;
@@ -13212,11 +13212,11 @@ const bm = (n, t, e) => {
     }
     return this.ut = o, sv(n, l), ys;
   }
-}), X2 = /* @__PURE__ */ new Set(["on", "heat", "heating", "open", "true", "home"]), J2 = /* @__PURE__ */ new Set(["off", "idle", "closed", "false", "not_home"]);
+}), J2 = /* @__PURE__ */ new Set(["on", "heat", "heating", "open", "true", "home"]), Q2 = /* @__PURE__ */ new Set(["off", "idle", "closed", "false", "not_home"]);
 function er(n) {
   if (n === void 0) return NaN;
   const t = parseFloat(n);
-  return Number.isNaN(t) ? X2.has(n) ? 1 : J2.has(n) ? 0 : NaN : t;
+  return Number.isNaN(t) ? J2.has(n) ? 1 : Q2.has(n) ? 0 : NaN : t;
 }
 const an = /* @__PURE__ */ new Map(), av = 300 * 1e3;
 async function Xc(n, t, e) {
@@ -13244,7 +13244,7 @@ async function Xc(n, t, e) {
   const a = {};
   return await Promise.all(t.map(async (o) => a[o] = [...await an.get(`${o}|${e}`)?.data ?? []])), a;
 }
-async function Q2(n, t, e, i) {
+async function Z2(n, t, e, i) {
   const s = Date.now(), a = `${t}#${e}|${i}`, o = an.get(a);
   if (!o || s - o.at > av) {
     const r = n.callWS({
@@ -13304,7 +13304,7 @@ function nc(n, t, e) {
   };
   return n.forEach((c, d) => c === void 0 ? l() : r.push([s(d), a(c)])), l(), o;
 }
-function Z2(n, t, e) {
+function t5(n, t, e) {
   const i = [], s = (r) => (Math.min(e, Math.max(t, r)) - t) / (e - t) * 100;
   let a, o = 0;
   for (const r of n) {
@@ -13736,7 +13736,7 @@ const Oa = class Oa extends H {
     </div>`);
   }
 };
-Oa.sidebarCapable = !0, Oa.parts = x2, Oa.properties = { ...H.properties, _menu: { state: !0 } }, Oa.styles = [
+Oa.sidebarCapable = !0, Oa.parts = k2, Oa.properties = { ...H.properties, _menu: { state: !0 } }, Oa.styles = [
   H.styles,
   Kt,
   we,
@@ -13833,6 +13833,10 @@ Oa.sidebarCapable = !0, Oa.parts = x2, Oa.properties = { ...H.properties, _menu:
       }
       /* macOS-style pill: a hairline highlight on the top edge, a fainter one at
          the bottom, a soft fill brighter at the top and a quiet two-layer shadow */
+      /* a material of its own (pill_glass): the control's round ends */
+      .chip.mat {
+        border-radius: 999px;
+      }
       :host([control-glass="liquid"]) .chip:not(.active) {
         background: var(--glass-liquid-pill, linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1)));
         --g-base-shadow: inset 0 0.5px 0 rgba(255, 255, 255, calc(0.55 * var(--glass-edge-k, 1))), inset 0 -0.5px 0 rgba(255, 255, 255, calc(0.15 * var(--glass-edge-k, 1))), 0 1px 2px rgba(0, 0, 0, 0.08),
@@ -14396,7 +14400,7 @@ ft("glass-status-bar", Sp, {
   name: "Glass – status bar",
   description: "Chips with entity values, conditional icons, colors and animations."
 });
-function t5(n, t) {
+function e5(n, t) {
   const e = Math.max(10, Math.min(100, Math.ceil(n / 10) * 10));
   return e === 100 ? t ? "mdi:battery-charging-100" : "mdi:battery" : `${t ? "mdi:battery-charging" : "mdi:battery"}-${e}`;
 }
@@ -14452,7 +14456,7 @@ const Ro = class Ro extends H {
       ${s.show_name || m || A ? u`<div class="info">
             ${s.show_name ? u`<span class="name">${$}</span>` : f}
             ${A ? u`<span class="battery"
-                  ><ha-icon .icon=${t5(b, y)} style="color:${I(k)}"></ha-icon>${Math.round(b)}%</span
+                  ><ha-icon .icon=${e5(b, y)} style="color:${I(k)}"></ha-icon>${Math.round(b)}%</span
                 >` : f}
             ${m ? u`<span class="loc">${h}</span>` : f}
           </div>` : f}
@@ -14495,7 +14499,7 @@ const Ro = class Ro extends H {
     </div>`;
   }
 };
-Ro.sidebarCapable = !0, Ro.parts = C2, Ro.styles = [
+Ro.sidebarCapable = !0, Ro.parts = A2, Ro.styles = [
   H.styles,
   Kt,
   we,
@@ -14747,31 +14751,31 @@ function rv(n, t) {
   };
   s();
 }
-const Cp = /* @__PURE__ */ new Map(), e5 = (n) => (
+const Cp = /* @__PURE__ */ new Map(), i5 = (n) => (
   // third-party cards sit in a display:contents holder: the ring goes on the card itself
   (getComputedStyle(n).display === "contents" ? n.firstElementChild : n) ?? n
 );
 function wm(n, t) {
   for (const e of Cp.get(n) ?? []) {
     const i = e.dataset.glassSelect === t;
-    e.toggleAttribute("glass-selected", i), e.isConnected && e5(e).toggleAttribute("glass-selected", i);
+    e.toggleAttribute("glass-selected", i), e.isConnected && i5(e).toggleAttribute("glass-selected", i);
   }
 }
-function i5(n, t) {
+function s5(n, t) {
   const e = String(t.group);
   n.dataset.glassSelect = String(t.id), n.setAttribute("glass-selectable", ""), n.addEventListener("click", () => Ae(e, n.dataset.glassSelect));
   let i = Cp.get(e);
   i || (i = /* @__PURE__ */ new Set(), Cp.set(e, i), ni(e, (s) => wm(e, s))), i.add(n), requestAnimationFrame(() => wm(e, Te(e)));
 }
-function s5(n, t) {
+function a5(n, t) {
   return t ? { ...n ?? {}, ...t.width ? { width: t.width } : {}, ...t.height ? { height: t.height } : {}, ...t.fill ? { grow: 1 } : {} } : n;
 }
-function a5(n, t) {
+function n5(n, t) {
   const e = n.style;
   if (e.minWidth = "0", !t) return;
   t.grow !== void 0 && (e.flexGrow = String(t.grow), e.minHeight = "0"), t.shrink !== void 0 && (e.flexShrink = String(t.shrink)), t.basis && (e.flexBasis = t.basis), t.align && (e.alignSelf = t.align), t.span && (e.gridColumn = `span ${t.span}`), t.column && (e.gridColumn = `${t.column} / span ${t.span ?? 1}`), t.row_span && (e.gridRow = `span ${t.row_span}`), t.order !== void 0 && (e.order = String(t.order));
   const i = (s) => /^\d*\.?\d+$/.test(String(s).trim()) ? `${String(s).trim()}px` : String(s);
-  t.height && (e.height = i(t.height)), t.width && (e.width = i(t.width)), t.margin && (e.margin = typeof t.margin == "number" ? `${t.margin}px` : t.margin), t.select?.group && t.select.id !== void 0 && i5(n, t.select), t.z_index !== void 0 && (e.position = "relative", e.zIndex = String(t.z_index));
+  t.height && (e.height = i(t.height)), t.width && (e.width = i(t.width)), t.margin && (e.margin = typeof t.margin == "number" ? `${t.margin}px` : t.margin), t.select?.group && t.select.id !== void 0 && s5(n, t.select), t.z_index !== void 0 && (e.position = "relative", e.zIndex = String(t.z_index));
 }
 const ci = /* @__PURE__ */ new WeakMap(), ua = /* @__PURE__ */ new WeakMap();
 function ji(n, t, e) {
@@ -14798,7 +14802,7 @@ function ji(n, t, e) {
       continue;
     }
     const b = zi(h, t);
-    ci.set(b, d), ua.set(b, { json: p, opts: o, layout: g, type: m }), Sd(b) && (e.nested && b.setAttribute("nested", ""), e.bare && b.setAttribute("on-bare", ""), ym(b, h, e), b.setMode?.(s)), a5(b, s5(h.view_layout, h.card_size));
+    ci.set(b, d), ua.set(b, { json: p, opts: o, layout: g, type: m }), Sd(b) && (e.nested && b.setAttribute("nested", ""), e.bare && b.setAttribute("on-bare", ""), ym(b, h, e), b.setMode?.(s)), n5(b, a5(h.view_layout, h.card_size));
     const w = h.view_layout?.shadow_css;
     w && rv(b, w), a.push(b);
   }
@@ -14824,7 +14828,7 @@ function lv(n = document, t = 0, e = []) {
     (i.localName === "glass-dock" || i.classList.contains("horizontal-buttons-stack-card")) && i.getBoundingClientRect().height > 0 && e.push(i), i.shadowRoot && t < 12 && lv(i.shadowRoot, t + 1, e);
   return e;
 }
-function n5(n) {
+function o5(n) {
   let t = n;
   for (; t; ) {
     const e = t.assignedSlot ?? t.parentNode ?? t.host ?? null;
@@ -14838,7 +14842,7 @@ function n5(n) {
 function oc(n, t = 320, e = 16) {
   const i = n.getBoundingClientRect(), s = n.offsetHeight, a = s > 0 && i.height > 0 ? i.height / s : 1, o = i.top;
   let r = window.innerHeight;
-  const l = n5(n);
+  const l = o5(n);
   if (l) {
     const c = l.getBoundingClientRect(), d = parseFloat(getComputedStyle(l).paddingBottom) || 0;
     c.height && (r = Math.min(r, c.bottom - d * a));
@@ -14868,7 +14872,7 @@ function Dr(n, t, e, i) {
   }, o = Ap(t) ?? (t.compact ? a("--glass-dock-compact-button", t.labels && e !== "side" ? 50 : 44) + 2 * a("--glass-dock-compact-padding", 5) : a("--glass-dock-button", 52) + 2 * a("--glass-dock-padding", 7)), r = Number.isFinite(t.offset) ? t.offset : a(`--glass-dock-${e}`, { top: 8, bottom: 6, side: 10 }[e]);
   return o + r + i;
 }
-function o5(n) {
+function r5(n) {
   const t = n.items.findIndex((i) => i.id === n.current()), e = n.items[(t + 1) % n.items.length];
   e && n.pick(e.id);
 }
@@ -14904,7 +14908,7 @@ function Mm(n, t, e = !1) {
   t.length || e ? cc.set(n, { main: e, hashes: t }) : cc.delete(n);
 }
 const dc = (n) => !!n && [...cc.values()].some((t) => t.main) && [...cc.values()].some((t) => t.hashes.includes(n)), qp = /* @__PURE__ */ new Set();
-function r5(n) {
+function l5(n) {
   return qp.add(n), () => qp.delete(n);
 }
 function zm() {
@@ -14913,13 +14917,13 @@ function zm() {
 function R0(n) {
   return yn.add(n), () => yn.delete(n);
 }
-const l5 = ["left", "right", "top", "bottom"], fs = /* @__PURE__ */ new Map(), Cl = /* @__PURE__ */ new Map(), Ep = "glass-dock-tabs";
+const c5 = ["left", "right", "top", "bottom"], fs = /* @__PURE__ */ new Map(), Cl = /* @__PURE__ */ new Map(), Ep = "glass-dock-tabs";
 let Md = !1;
 const hc = () => {
   Md || (Md = !0, queueMicrotask(() => {
     Md = !1, window.dispatchEvent(new Event(Ep));
   }));
-}, c5 = (n, t) => {
+}, d5 = (n, t) => {
   for (let e = n; e; e = e instanceof ShadowRoot ? e.host : e.parentNode) if (e === t) return !0;
   return !1;
 };
@@ -14931,15 +14935,15 @@ const Al = /* @__PURE__ */ new Map();
 function Am(n, t) {
   (Al.get(n) ?? []).join() !== t.join() && (t.length ? Al.set(n, t) : Al.delete(n), hc());
 }
-function d5(n, t) {
-  const e = pe(n);
-  return [...Al].some(([i, s]) => s.includes(t) && c5(n, i)) ? !0 : [...fs.values()].some((i) => i.scope === e && i.place === t);
-}
 function h5(n, t) {
+  const e = pe(n);
+  return [...Al].some(([i, s]) => s.includes(t) && d5(n, i)) ? !0 : [...fs.values()].some((i) => i.scope === e && i.place === t);
+}
+function p5(n, t) {
   const e = pe(n);
   return [...fs.values()].find((i) => i.scope === e && i.place === t)?.now;
 }
-function X3() {
+function J3() {
   const n = [...fs].filter(([i]) => i.isConnected), t = n.filter(([i]) => le(i)), e = /* @__PURE__ */ new Map();
   for (const [, i] of t.length ? t : n) e.has(i.place) || e.set(i.place, i.now);
   return [...e].map(([i, s]) => ({ place: i, now: s }));
@@ -14961,24 +14965,24 @@ function pv(n) {
   return window.addEventListener(Ep, n), () => window.removeEventListener(Ep, n);
 }
 const Tl = /* @__PURE__ */ new Map();
-function p5(n, t) {
+function u5(n, t) {
   for (const [e, i] of Tl) i === n && Tl.delete(e);
   for (const e of t) e && e !== n && Tl.set(e, n);
 }
 const Ts = (n) => Tl.get(decodeURIComponent(n)) ?? n;
-function u5(n, t, e = Date.now() / 1e3) {
+function g5(n, t, e = Date.now() / 1e3) {
   const i = (Array.isArray(n) ? n : []).filter((s) => s.level === "snooze" || !t || !s.until ? !s.expires || s.expires > e : s.until > e);
   return { kept: i.filter((s) => s.level !== "snooze"), snoozed: new Set(i.filter((s) => s.level === "snooze").map((s) => s.id.replace(/^snooze:/, ""))) };
 }
 const uv = "sensor.glass_notifications";
-function g5(n) {
+function m5(n) {
   if (Array.isArray(n) || typeof n != "object" || n === null) return n;
   const t = Object.fromEntries(Object.entries(n).filter(([, e]) => e !== "" && e !== null && e !== void 0));
   return "entity" in n && !t.entity ? { condition: "or", conditions: [] } : t;
 }
 function gv(n, t) {
-  const { kept: e, snoozed: i } = u5(t.states[n.entity ?? uv]?.attributes.notes, n.place === "list");
-  return [...(n.alerts ?? []).filter((a) => !i.has(a.id) && !!a.condition && Et(g5(a.condition), t)).map((a) => {
+  const { kept: e, snoozed: i } = g5(t.states[n.entity ?? uv]?.attributes.notes, n.place === "list");
+  return [...(n.alerts ?? []).filter((a) => !i.has(a.id) && !!a.condition && Et(m5(a.condition), t)).map((a) => {
     const o = a.condition?.entity, r = (c) => c?.replace("{state}", o ? t.states[o]?.state ?? "" : ""), l = o ? Date.parse(t.states[o]?.last_changed ?? "") / 1e3 : NaN;
     return {
       id: a.id,
@@ -14994,22 +14998,22 @@ function gv(n, t) {
     };
   }), ...e];
 }
-function m5(n) {
+function f5(n) {
   const t = /* @__PURE__ */ new Set([n.entity ?? uv]);
   for (const e of n.alerts ?? []) fe(e.condition, void 0, t);
   return [...t];
 }
-function f5(n, t) {
+function _5(n, t) {
   if (n.badge === "none") return 0;
   const e = gv({ ...n, place: "list" }, t);
   return (n.badge === "all" ? e : e.filter((i) => i.important)).length;
 }
 const zo = /* @__PURE__ */ new Map(), Rp = /* @__PURE__ */ new Set();
-function _5(n, t) {
+function b5(n, t) {
   const e = JSON.stringify(zo.get(n) ?? null);
   t ? zo.set(n, t) : zo.delete(n), e !== JSON.stringify(t ?? null) && Rp.forEach((i) => i());
 }
-function b5(n) {
+function v5(n) {
   return Rp.add(n), () => Rp.delete(n);
 }
 function Np(n, t = 0) {
@@ -15028,8 +15032,8 @@ function Np(n, t = 0) {
     if (s) return s;
   }
 }
-const v5 = 300, w5 = 48, mv = (n) => [...n.querySelectorAll(".btn")].filter((t) => t.offsetWidth), Co = (n) => n.classList.contains("over");
-function y5(n) {
+const w5 = 300, y5 = 48, mv = (n) => [...n.querySelectorAll(".btn")].filter((t) => t.offsetWidth), Co = (n) => n.classList.contains("over");
+function x5(n) {
   const t = mv(n).pop();
   if (!t || !n.clientWidth) return;
   const e = t.offsetLeft + t.offsetWidth + (parseFloat(getComputedStyle(n).paddingRight) || 0), i = e > n.clientWidth + 1;
@@ -15039,13 +15043,13 @@ function fv(n) {
   const t = n.scrollLeft, e = n.scrollWidth - n.clientWidth - t;
   n.style.setProperty("--fade-l", `${Math.max(0, Math.min(36, t))}px`), n.style.setProperty("--fade-r", `${Math.max(0, Math.min(36, e))}px`);
 }
-function J3(n) {
+function Q3(n) {
   return n.find((t) => t instanceof HTMLElement && t.classList.contains("strip") && Co(t) && !!t.closest("nav.dock"));
 }
-function x5(n, t, e) {
+function k5(n, t, e) {
   Co(n) && n.scrollTo({ left: t.offsetLeft + t.offsetWidth / 2 - n.clientWidth / 2, behavior: e ? "smooth" : "auto" });
 }
-function k5(n, t) {
+function $5(n, t) {
   let e, i = "press", s = !1, a = !1, o = 0, r = 0, l = 0, c = 0, d = !1, h = !1, p, g = 0, m;
   const _ = () => n.getBoundingClientRect().width / n.offsetWidth || 1, b = () => {
     const L = n.querySelector(".pill"), W = mv(n);
@@ -15058,7 +15062,7 @@ function k5(n, t) {
   }, w = () => {
     if (!(i !== "grab" || e === void 0)) {
       if (d && Co(n)) {
-        const L = n.getBoundingClientRect(), W = w5 * _(), O = Math.min(1, Math.max(0, (L.left + W - l) / W)), U = Math.min(1, Math.max(0, (l - (L.right - W)) / W)), F = n.scrollLeft;
+        const L = n.getBoundingClientRect(), W = y5 * _(), O = Math.min(1, Math.max(0, (L.left + W - l) / W)), U = Math.min(1, Math.max(0, (l - (L.right - W)) / W)), F = n.scrollLeft;
         (O || U) && (n.scrollLeft += (U - O) * 9), n.scrollLeft !== F && b();
       }
       g = requestAnimationFrame(w);
@@ -15075,7 +15079,7 @@ function k5(n, t) {
   }, $ = (L) => {
     if (h = !1, e !== void 0 || L.button !== 0 || !L.isPrimary || t.off()) return;
     const W = L.target.closest?.(".btn");
-    e = L.pointerId, i = "press", s = L.pointerType === "mouse", a = !!W?.classList.contains("on"), l = o = L.clientX, r = L.clientY, c = n.scrollLeft, d = !1, m = void 0, W && (p = window.setTimeout(k, v5));
+    e = L.pointerId, i = "press", s = L.pointerType === "mouse", a = !!W?.classList.contains("on"), l = o = L.clientX, r = L.clientY, c = n.scrollLeft, d = !1, m = void 0, W && (p = window.setTimeout(k, w5));
   }, x = (L) => {
     if (L.pointerId !== e) return;
     l = L.clientX;
@@ -15119,9 +15123,9 @@ const Fs = class Fs extends H {
     super(), this._bud = { at: 0, v: 0, to: 0, run: 0, wait: 0 }, this._tabsNeed = { key: "", need: 0 }, this._sizeW = 0, this._strips = [], this._stripOff = [], this._grab = !1, this._shown = /* @__PURE__ */ new WeakMap(), this._measureStrips = () => {
       for (const t of this._strips) {
         if (t.parentElement?.style.width) continue;
-        y5(t);
+        x5(t);
         const e = t.querySelector(".btn.on");
-        e && this._fitPill(t, e), !(!e || this._grab || this._shown.get(t) === e || !t.classList.contains("over")) && (x5(t, e, this._shown.has(t) && !me()), this._shown.set(t, e));
+        e && this._fitPill(t, e), !(!e || this._grab || this._shown.get(t) === e || !t.classList.contains("over")) && (k5(t, e, this._shown.has(t) && !me()), this._shown.set(t, e));
       }
     }, this._syncLit = () => {
       if (!this._grab) {
@@ -15150,7 +15154,7 @@ const Fs = class Fs extends H {
       const e = this.isConnected && !!t?.keep && !t.inline && !t.in_header && !this._side() && !le(this);
       $m(this, e && this._keeps());
       const i = this.isConnected && !!t && !t.inline && !t.in_header && !le(this), s = !e && this._top();
-      Mm(this, i && !s ? (t.items ?? []).flatMap((h) => h.link?.startsWith("#") ? [Ts(h.link)] : []) : [], e), this._offHome?.(), this._offHome = e ? r5(this._goHome) : void 0, window.removeEventListener("click", this._beside), this._offHome && this._keeps() && window.addEventListener("click", this._beside);
+      Mm(this, i && !s ? (t.items ?? []).flatMap((h) => h.link?.startsWith("#") ? [Ts(h.link)] : []) : [], e), this._offHome?.(), this._offHome = e ? l5(this._goHome) : void 0, window.removeEventListener("click", this._beside), this._offHome && this._keeps() && window.addEventListener("click", this._beside);
       const a = this.parentNode?.classList?.contains("pv-bar"), o = rc(), r = !dv() && (this._top() ? !o?.hidden : !this._topDockBeside()), l = t?.in_header ? o && !o.hidden ? o : void 0 : t && !t.inline && !this._side() && !this._keeps() && !(t.keep && o?.hidden) && r && (o?.studio ? le(this) : !a && !le(this)) ? o : void 0, c = l?.dots && !t?.in_header && t?.items?.some((h) => this._opens(h, l.dots)) ? l : void 0, d = c ? void 0 : l;
       if (c !== this._dots && (this._undots?.(), this._undots = c?.subscribe(() => this.requestUpdate()), this._dots = c), d !== this._loan) {
         if (d && !d.hidden && !d.studio && !t?.in_header && d !== this._ripe && this.hasUpdated && !this.shadowRoot?.querySelector("nav.lent")) {
@@ -15165,7 +15169,7 @@ const Fs = class Fs extends H {
     }, this._inkAuto = !1, this._ink = () => {
       const t = this.shadowRoot;
       if (!t) return;
-      const e = this.hasAttribute("dark") ? 0.55 : 1, i = this._config?.labels ? 0.5 : $5;
+      const e = this.hasAttribute("dark") ? 0.55 : 1, i = this._config?.labels ? 0.5 : S5;
       t.querySelectorAll(".dock:not(.bare)").forEach((s) => {
         if (!this._inkAuto) return s.removeAttribute("data-ink");
         if (this._live()) {
@@ -15173,7 +15177,7 @@ const Fs = class Fs extends H {
           s.dataset.ink !== l && (s.dataset.ink = l);
           return;
         }
-        const a = Qy(s, void 0, 24);
+        const a = Zy(s, void 0, 24);
         if (a === void 0) return;
         const o = a * e, r = (s.dataset.ink === "dark" ? o > i - 0.04 : o > i + 0.04) ? "dark" : "light";
         s.dataset.ink !== r && (s.dataset.ink = r);
@@ -15195,7 +15199,7 @@ const Fs = class Fs extends H {
   watchedEntities(t) {
     const e = [], i = (t.items ?? []).flatMap((s) => {
       const a = this._badgeSrc(s);
-      return a ? m5(a) : [];
+      return a ? f5(a) : [];
     });
     return [...e, ...i];
   }
@@ -15242,7 +15246,7 @@ const Fs = class Fs extends H {
   _watchStrips() {
     const e = !this._config?.inline && !this._side() ? [...this.shadowRoot?.querySelectorAll("nav.dock > .strip") ?? []] : [];
     if ((e.length !== this._strips.length || e.some((i, s) => i !== this._strips[s])) && (this._dropStrips(), this._strips = e, this._stripOff = e.map(
-      (i) => k5(i, {
+      (i) => $5(i, {
         off: () => this._mini,
         grab: () => this._grabPill(i),
         drop: (s, a) => this._dropPill(i, s, a)
@@ -15623,7 +15627,7 @@ const Fs = class Fs extends H {
       Object.assign(c.style, m(y));
       const x = o.querySelector(".goo");
       for (const T of [l, c]) T.style.removeProperty("background-color"), T.style.removeProperty("box-shadow");
-      const S = this.hasAttribute("pill-mat") ? l.querySelector(".pm") : null, z = S5(getComputedStyle(S ?? l).backgroundColor);
+      const S = this.hasAttribute("pill-mat") ? l.querySelector(".pm") : null, z = M5(getComputedStyle(S ?? l).backgroundColor);
       if (x && z) {
         x.style.opacity = String(z.a);
         for (const T of [l, c]) Object.assign(T.style, { backgroundColor: z.rgb, boxShadow: "none" });
@@ -15744,8 +15748,8 @@ const Fs = class Fs extends H {
     t.animate([{ width: `${e}px` }, { width: `${a}px` }], { duration: 520, easing: "cubic-bezier(0.32, 1.18, 0.6, 1)" }).finished.then(o, o);
   }
   connectedCallback() {
-    super.connectedCallback(), this._offInk = Qh(this._ink), this.hasUpdated && this.requestUpdate(), this._offBadges = b5(() => this._rawConfig && this.setConfig(this._rawConfig)), this._config && [...this.watchedEntities(this._config)].some((t) => !this._watched.includes(t)) && this.setConfig(this._rawConfig), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav), window.addEventListener("hashchange", this._onNav), this._unsel = gr(this._onPick), this._unloan = R0(this._onLoan), this._untabs = pv(() => this.requestUpdate()), window.addEventListener("resize", this._onResize), document.addEventListener("pointerdown", this._onOutside, !0), queueMicrotask(this._onLoan), this._onPick(), this._arm(), this._config?.group && (requestAnimationFrame(() => {
-      !this.isConnected || this._unindicate || (this._unindicate = Ey(pe(this)));
+    super.connectedCallback(), this._offInk = Qh(this._ink), this.hasUpdated && this.requestUpdate(), this._offBadges = v5(() => this._rawConfig && this.setConfig(this._rawConfig)), this._config && [...this.watchedEntities(this._config)].some((t) => !this._watched.includes(t)) && this.setConfig(this._rawConfig), window.addEventListener("location-changed", this._onNav), window.addEventListener("popstate", this._onNav), window.addEventListener("hashchange", this._onNav), this._unsel = gr(this._onPick), this._unloan = R0(this._onLoan), this._untabs = pv(() => this.requestUpdate()), window.addEventListener("resize", this._onResize), document.addEventListener("pointerdown", this._onOutside, !0), queueMicrotask(this._onLoan), this._onPick(), this._arm(), this._config?.group && (requestAnimationFrame(() => {
+      !this.isConnected || this._unindicate || (this._unindicate = Ry(pe(this)));
     }), this._pagesOf = this._picked, this._unpages = fb((t) => {
       t === pe(this) && (this._pagesOf = this._picked, this.requestUpdate());
     }));
@@ -15801,7 +15805,7 @@ const Fs = class Fs extends H {
       this._mini = !1, this._arm();
       return;
     }
-    if (this._arm(), this._dots && this._opens(t, this._dots.dots)) return o5(this._dots);
+    if (this._arm(), this._dots && this._opens(t, this._dots.dots)) return r5(this._dots);
     const i = !!this._config?.keep && (dc(Ts(this._hash)) || lc() && this._hash.length > 1);
     if (!this.hasAttribute("inline")) {
       const o = new CustomEvent("glass-dock-tap", { cancelable: !0, detail: { link: t.tap_action ? t.tap_action.navigation_path : t.link } });
@@ -15811,7 +15815,7 @@ const Fs = class Fs extends H {
     if (s && t.id && !t.tap_action) {
       if (i && this._picked === t.id) return vg();
       if (this._keeps() && this._picked === t.id && this._homeItem()?.id !== t.id) return this._goHome();
-      if (this._picked === t.id && this._pagesOf === t.id && xg(pe(this)).count > 1) return Ty(pe(this));
+      if (this._picked === t.id && this._pagesOf === t.id && xg(pe(this)).count > 1) return qy(pe(this));
       Ae(s, t.id, this._config.items.flatMap((o) => o.id ? [o.id] : []));
       return;
     }
@@ -15863,7 +15867,7 @@ const Fs = class Fs extends H {
       const y = w.link ?? w.tap_action?.navigation_path;
       return t.group && w.id ? !c && this._picked === w.id : w.home ? !this._hash || this._hash === "#" : !!y && y.startsWith("#") && (y === this._hash || y === Ts(this._hash));
     }, _ = Math.max(0, t.items.findIndex(m)), b = (w) => {
-      const y = w.link ?? w.tap_action?.navigation_path, k = t.group && w.id ? !c && this._picked === w.id : w.home ? !this._hash || this._hash === "#" : !!y && y.startsWith("#") && (y === this._hash || y === Ts(this._hash)), M = this._badgeSrc(w), $ = M && this._hass ? f5(M, this._hass) : 0, x = M?.badge_style === "dot", S = M?.badge_glass ? `mat mat-${M.badge_glass}` : "", z = M?.badge_glass ? ct(M.badge_color) : M?.badge_color ? `background:${I(M.badge_color)}` : "", C = !!t.labels && !e && !!w.name;
+      const y = w.link ?? w.tap_action?.navigation_path, k = t.group && w.id ? !c && this._picked === w.id : w.home ? !this._hash || this._hash === "#" : !!y && y.startsWith("#") && (y === this._hash || y === Ts(this._hash)), M = this._badgeSrc(w), $ = M && this._hass ? _5(M, this._hass) : 0, x = M?.badge_style === "dot", S = M?.badge_glass ? `mat mat-${M.badge_glass}` : "", z = M?.badge_glass ? ct(M.badge_color) : M?.badge_color ? `background:${I(M.badge_color)}` : "", C = !!t.labels && !e && !!w.name;
       return u`<button
         class="btn ${k ? "on" : ""} ${C ? "lab" : ""} ${t.items.indexOf(w) === _ ? "keep" : ""}"
         title=${e ? "" : w.name ?? ""}
@@ -15902,7 +15906,7 @@ const Fs = class Fs extends H {
       </svg>`;
   }
 };
-Fs.popupCapable = !1, Fs.backgroundCapable = !1, Fs.parts = S2, Fs.properties = { ...H.properties, _hash: { state: !0 }, _picked: { state: !0 }, _mini: { state: !0 }, _loan: { state: !0 }, _dots: { state: !0 }, _tabsOpen: { state: !0 }, _tabsFold: { state: !0 } }, Fs.styles = [
+Fs.popupCapable = !1, Fs.backgroundCapable = !1, Fs.parts = M2, Fs.properties = { ...H.properties, _hash: { state: !0 }, _picked: { state: !0 }, _mini: { state: !0 }, _loan: { state: !0 }, _dots: { state: !0 }, _tabsOpen: { state: !0 }, _tabsFold: { state: !0 } }, Fs.styles = [
   H.styles,
   Rt,
   it`
@@ -16748,14 +16752,14 @@ ft("glass-dock", Pp, {
   name: "Glass – dock",
   description: "Navigation buttons on one liquid glass capsule at the bottom."
 });
-const qm = 46, $5 = 0.6;
+const qm = 46, S5 = 0.6;
 let Gi;
-function S5(n) {
+function M5(n) {
   const t = n.match(/[\d.]+/g)?.map(Number);
   if (!(!t || t.length < 3))
     return { rgb: `rgb(${t[0]}, ${t[1]}, ${t[2]})`, a: t[3] ?? 1 };
 }
-const M5 = [
+const z5 = [
   "run",
   "running",
   "in_use",
@@ -16802,7 +16806,7 @@ const M5 = [
   "predrain",
   "dryingwithdooropen",
   "sanitizing"
-], z5 = ["pause", "paused", "rinse_hold", "action_required", "actionrequired", "interrupted"], C5 = ["finish", "finished", "end", "ended", "program_ended", "complete", "completed", "done", "end_of_cycle"], ps = (n) => (n ?? "").toLowerCase().replace(/[\s-]+/g, "_"), _v = (n, t, e) => {
+], C5 = ["pause", "paused", "rinse_hold", "action_required", "actionrequired", "interrupted"], A5 = ["finish", "finished", "end", "ended", "program_ended", "complete", "completed", "done", "end_of_cycle"], ps = (n) => (n ?? "").toLowerCase().replace(/[\s-]+/g, "_"), _v = (n, t, e) => {
   const i = (t ?? n).match(/^sensor\.(.+?)_washer_(?:machine|job)_state$/)?.[1];
   return {
     machine: t ?? (i ? `sensor.${i}_washer_machine_state` : void 0),
@@ -16817,7 +16821,7 @@ function _r(n, t) {
   const o = parseFloat(i.state);
   if (Number.isFinite(o) && /^(W|kW)$/.test(i.attributes.unit_of_measurement ?? ""))
     return o * (i.attributes.unit_of_measurement === "kW" ? 1e3 : 1) > (t.run_above ?? 5) ? "run" : "off";
-  if (a(t.done_states, C5)) {
+  if (a(t.done_states, A5)) {
     const l = n?.states[e.power ?? ""]?.state, c = Date.now() - new Date(i.last_changed).getTime();
     return c < 3 * 36e5 && (l === "on" || l === void 0 && c < 30 * 6e4) ? "done" : "off";
   }
@@ -16827,7 +16831,7 @@ function _r(n, t) {
     const l = ps(r.state);
     return l === "run" || l === "active" ? "run" : l === "pause" ? "pause" : "off";
   }
-  return a(t.pause_states, z5) ? "pause" : a(t.run_states, M5) ? "run" : "off";
+  return a(t.pause_states, C5) ? "pause" : a(t.run_states, z5) ? "run" : "off";
 }
 const P0 = (n) => {
   const t = _v(n.entity, n.machine, n.power);
@@ -16891,7 +16895,7 @@ function bv(n, t) {
   }
   return !Number.isFinite(c) || c <= o ? NaN : Math.min(100, Math.max(0, (Date.now() - o) / (c - o) * 100));
 }
-const A5 = ["playing", "paused", "on", "buffering"], T5 = ["on", "open", "unlocked"], q5 = [
+const T5 = ["playing", "paused", "on", "buffering"], q5 = ["on", "open", "unlocked"], E5 = [
   "off",
   "unavailable",
   "unknown",
@@ -16899,12 +16903,12 @@ const A5 = ["playing", "paused", "on", "buffering"], T5 = ["on", "open", "unlock
   "idle",
   "docked",
   ""
-], E5 = ["mowing", "returning", "paused", "error"], R5 = {
+], R5 = ["mowing", "returning", "paused", "error"], N5 = {
   mowing: ["mdi:robot-mower", "mowing"],
   returning: ["mdi:home-import-outline", "returning"],
   paused: ["mdi:pause", "paused"],
   error: ["mdi:alert-circle-outline", "error"]
-}, N5 = ["cleaning", "returning", "paused", "error"], P5 = {
+}, P5 = ["cleaning", "returning", "paused", "error"], D5 = {
   cleaning: ["mdi:play", "cleaning"],
   returning: ["mdi:home-import-outline", "returning"],
   paused: ["mdi:pause", "paused"],
@@ -17043,10 +17047,10 @@ const A5 = ["playing", "paused", "on", "buffering"], T5 = ["on", "open", "unlock
         continue;
       }
       if (h === "mower" || h === "vacuum") {
-        const $ = h === "mower" ? E5 : N5;
+        const $ = h === "mower" ? R5 : P5;
         if (!(c.active ? Et(c.active, t, c.entity) : $.includes(d.state)))
           continue;
-        const [x, S] = (h === "mower" ? R5 : P5)[d.state] ?? ["mdi:dots-horizontal", ""], z = S ? v(S) : d.state, C = parseFloat(Fn(t.states[c.progress ?? ""]) ?? ""), A = parseFloat(Fn(t.states[c.time_left ?? ""]) ?? ""), q = Fn(t.states[c.area ?? ""]), T = p ?? (q && !/not working/i.test(q) ? q : void 0);
+        const [x, S] = (h === "mower" ? N5 : D5)[d.state] ?? ["mdi:dots-horizontal", ""], z = S ? v(S) : d.state, C = parseFloat(Fn(t.states[c.progress ?? ""]) ?? ""), A = parseFloat(Fn(t.states[c.time_left ?? ""]) ?? ""), q = Fn(t.states[c.area ?? ""]), T = p ?? (q && !/not working/i.test(q) ? q : void 0);
         i.push({
           key: c.entity,
           icon: c.icon ?? (h === "mower" ? "mdi:robot-mower" : "mdi:robot-vacuum"),
@@ -17083,7 +17087,7 @@ const A5 = ["playing", "paused", "on", "buffering"], T5 = ["on", "open", "unlock
         continue;
       }
       const _ = c.entity.split(".")[0];
-      if (!(c.active ? Et(c.active, t, c.entity) : _ === "media_player" ? A5.includes(d.state) : _ === "sensor" ? !q5.includes(d.state) : T5.includes(d.state))) continue;
+      if (!(c.active ? Et(c.active, t, c.entity) : _ === "media_player" ? T5.includes(d.state) : _ === "sensor" ? !E5.includes(d.state) : q5.includes(d.state))) continue;
       const w = c.detail ? t.states[c.detail] : void 0, y = Fn(w), k = _ === "media_player" ? [d.attributes.media_title, d.attributes.app_name].find(
         ($) => typeof $ == "string" && $
       ) : void 0, M = c.off_action;
@@ -17150,7 +17154,7 @@ const A5 = ["playing", "paused", "on", "buffering"], T5 = ["on", "open", "unlock
     return this.tile ? u`<div class=${this.tile}>${a}</div>` : a;
   }
 };
-No.sidebarCapable = !0, No.parts = M2, No.styles = [
+No.sidebarCapable = !0, No.parts = z2, No.styles = [
   H.styles,
   Kt,
   we,
@@ -17303,16 +17307,16 @@ function vv(n) {
     e(t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04)
   ];
 }
-const D5 = vv(3600);
-function L5(n) {
+const L5 = vv(3600);
+function O5(n) {
   const t = (s, a) => {
     const o = Math.max(...s, 1);
     return s.map((r) => 1 - a + r / o * a);
   }, e = n.color_mode === "color_temp" || !n.color_mode && n.color_temp_kelvin, i = Number(n.color_temp_kelvin);
-  if (e && i > 0) return t(vv(i).map((s, a) => s / D5[a]), i > 3600 ? 0.22 : 0.5);
+  if (e && i > 0) return t(vv(i).map((s, a) => s / L5[a]), i > 3600 ? 0.22 : 0.5);
   if (Array.isArray(n.rgb_color) && n.color_mode !== "brightness" && n.color_mode !== "white") return t(n.rgb_color.map(Number), 0.45);
 }
-function O5(n, t) {
+function F5(n, t) {
   const e = [...new Set(t)].filter((l) => l.startsWith("light.")).flatMap((l) => {
     const c = n.states[l];
     return c && c.state !== "unavailable" && c.state !== "unknown" ? [c] : [];
@@ -17321,7 +17325,7 @@ function O5(n, t) {
   const i = e.map((l) => l.state !== "on" ? 0 : l.attributes.brightness == null ? 1 : Math.min(1, Number(l.attributes.brightness) / 255)), s = 0.75 * Math.max(...i) + 0.25 * i.reduce((l, c) => l + c, 0) / i.length, a = [0, 0, 0];
   let o = 0;
   e.forEach((l, c) => {
-    const d = i[c] ? L5(l.attributes) : void 0;
+    const d = i[c] ? O5(l.attributes) : void 0;
     d && (o += i[c], d.forEach((h, p) => a[p] += h * i[c]));
   });
   const r = (l, c) => Math.round(l / c) * c;
@@ -17333,7 +17337,7 @@ function O5(n, t) {
 const Rm = ({ level: n, rgb: [t, e, i] }, s) => {
   const a = n ** 0.75, o = (0.2126 * t + 0.7152 * e + 0.0722 * i) / 255;
   return Number(((s ? 0.4 + 0.65 * a : 0.8 + 0.36 * a) / o ** 0.8).toFixed(3));
-}, Ti = ["on"], F5 = {
+}, Ti = ["on"], I5 = {
   light: Ti,
   switch: Ti,
   input_boolean: Ti,
@@ -17354,7 +17358,7 @@ const Rm = ({ level: n, rgb: [t, e, i] }, s) => {
   // a camera's stream: on while it streams or records (idle / unavailable – off)
   camera: ["streaming", "recording"]
 }, wv = { light: "yellow", binary_sensor: "red", lock: "red", alarm_control_panel: "red" };
-function I5(n, t = "kind") {
+function W5(n, t = "kind") {
   return t === "theme" && n === "light" ? "accent-2" : t === "theme" && n === "media_player" ? "accent-3" : wv[n] ?? (t === "kind" ? "blue" : "accent");
 }
 function Fp(n) {
@@ -17367,7 +17371,7 @@ function bi(n, t, e) {
   const i = Fp(n);
   if (i) return _r(e, i) === "run";
   const s = n.entity.split(".")[0];
-  return n.active_states ? n.active_states.includes(t.state) : s === "climate" ? t.state !== "off" : (F5[s] ?? []).includes(t.state);
+  return n.active_states ? n.active_states.includes(t.state) : s === "climate" ? t.state !== "off" : (I5[s] ?? []).includes(t.state);
 }
 function yv(n) {
   if (n && (n.state === "opening" || n.state === "closing"))
@@ -17406,7 +17410,7 @@ function xv(n, t = "50% 50%") {
     }, a.onerror = () => s(void 0), a.src = n;
   }), Nm.set(e, i), i);
 }
-const Pm = /* @__PURE__ */ new Map(), W5 = (() => {
+const Pm = /* @__PURE__ */ new Map(), j5 = (() => {
   try {
     const n = document.createElement("canvas").getContext("2d");
     return !!n && "filter" in n;
@@ -17415,7 +17419,7 @@ const Pm = /* @__PURE__ */ new Map(), W5 = (() => {
   }
 })();
 function kv(n, t, e, i) {
-  if (!W5 || !n || !t) return;
+  if (!j5 || !n || !t) return;
   const s = `${n}x${t}r${e}f${i}`, a = Pm.get(s);
   if (a) return a;
   const o = 0.5, r = document.createElement("canvas");
@@ -17574,7 +17578,7 @@ const Po = class Po extends H {
     if (!Et(t.visible, s, t.entity)) return f;
     const a = s.states[t.entity], o = t.entity.split(".")[0], r = bi(t, a, s), l = {
       ...t,
-      color: t.color ?? (r ? t.active_color ?? this._config?.active_color ?? I5(o, this._config?.button_colors) : void 0),
+      color: t.color ?? (r ? t.active_color ?? this._config?.active_color ?? W5(o, this._config?.button_colors) : void 0),
       icon: r && t.icon_active || a && t.state_icons?.[a.state] || t.icon,
       animation: t.animation ?? yv(a)
     }, c = mn(l, t.rules, s, t.entity), d = jl(c.animation), h = ve(c.color), p = I(c.color), g = Ue(c), m = _e(
@@ -17650,9 +17654,9 @@ const Po = class Po extends H {
   }
   /** image-full and compact: photo, then a strip with name, status and up to three (two) buttons. */
   _renderTile(t, e, i, s) {
-    const a = this._hass, o = t.layout === "compact", r = t.entities ?? [], l = r.filter((x) => Et(x.visible, a, x.entity)).slice(0, t.max_entities ?? (o ? 2 : 3)), c = this._imageUrl(t.image), d = Cy(this) ?? a.states["sun.sun"]?.state === "below_horizon";
+    const a = this._hass, o = t.layout === "compact", r = t.entities ?? [], l = r.filter((x) => Et(x.visible, a, x.entity)).slice(0, t.max_entities ?? (o ? 2 : 3)), c = this._imageUrl(t.image), d = Ay(this) ?? a.states["sun.sun"]?.state === "below_horizon";
     this._syncTone(o ? void 0 : c);
-    const h = t.image_entities?.some((x) => x.startsWith("light.")) ? t.image_entities : r.map((x) => x.entity), p = t.image_light && c ? O5(a, h) : void 0;
+    const h = t.image_entities?.some((x) => x.startsWith("light.")) ? t.image_entities : r.map((x) => x.entity), p = t.image_light && c ? F5(a, h) : void 0;
     this._inkWant = o || !c ? void 0 : d || this.hasAttribute("dark") ? t.ink === "dark" ? "d" : "l" : this._ink(t, "bottom", e, !1, [1, 0.4], p && e ? Rm(p, !1) : 1);
     const g = this._status(t, r, [...l, ...t.contextual ?? []]), m = t.bar === "split", _ = t.bar_glass ?? this._inherited("bar_glass") ?? ot.bar_glass ?? "liquid", b = !!(t.bar_tint ?? this._inherited("bar_tint")), w = `${_ === "liquid" || _ === "dark-liquid" ? "liq" : ""} mat-${_} ${b ? "bar-tinted" : ""}`, y = t.buttons === "top-center" || t.buttons === "top-end", k = (t.contextual ?? []).filter((x) => x.visible ? Et(x.visible, a, x.entity) : bi(x, a.states[x.entity], a)).slice(0, 2).map((x) => ({ ...x, visible: void 0, artwork: x.artwork ?? x.entity.startsWith("media_player.") })), M = l.length || k.length ? u`<div class="entities">${k.map((x, S) => this._button(x, 100 + S, "ctx"))}${l.map((x, S) => this._button(x, S))}</div>` : void 0, $ = c ? u`<div
           class="pic ${e ? "" : "off"} ${p ? "lamps" : ""}"
@@ -17775,7 +17779,7 @@ const Po = class Po extends H {
     </div>`;
   }
 };
-Po.sidebarCapable = !0, Po.parts = y2, Po.styles = [
+Po.sidebarCapable = !0, Po.parts = x2, Po.styles = [
   H.styles,
   Kt,
   we,
@@ -18716,20 +18720,20 @@ const Ad = B`<svg width="0" height="0" style="position:absolute" aria-hidden="tr
       <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#1b2a4a" flood-opacity=".22"/>
     </filter>
   </defs>
-</svg>`, j5 = "M19 47h27a10 10 0 0 0 1.3-19.9A14 14 0 0 0 20.6 24.4 11.4 11.4 0 0 0 19 47z", Dm = (n = "") => B`<g transform=${n}>
+</svg>`, U5 = "M19 47h27a10 10 0 0 0 1.3-19.9A14 14 0 0 0 20.6 24.4 11.4 11.4 0 0 0 19 47z", Dm = (n = "") => B`<g transform=${n}>
   <g class="rays">${[0, 45, 90, 135, 180, 225, 270, 315].map(
   (t) => B`<rect x="30.6" y="6" width="2.8" height="8" rx="1.4" fill="url(#wi-ray)" transform="rotate(${t} 32 32)"/>`
 )}</g>
   <circle cx="32" cy="32" r="12.5" fill="url(#wi-sun)" filter="url(#wi-soft)"/>
 </g>`, Td = (n = "") => B`<g transform=${n}><g class="moon">
   <path d="M38.5 14.5a17 17 0 1 0 11 27.8A14 14 0 0 1 38.5 14.5z" fill="url(#wi-moon)" filter="url(#wi-soft)"/>
-</g></g>`, He = (n = "wi-cloud", t = "", e = "cloud") => B`<g transform=${t}><g class=${e}><path d=${j5} fill="url(#${n})" filter="url(#wi-soft)"/></g></g>`, Lr = (n) => B`<g class="drops">${Array.from({ length: n }, (t, e) => {
+</g></g>`, He = (n = "wi-cloud", t = "", e = "cloud") => B`<g transform=${t}><g class=${e}><path d=${U5} fill="url(#${n})" filter="url(#wi-soft)"/></g></g>`, Lr = (n) => B`<g class="drops">${Array.from({ length: n }, (t, e) => {
   const i = 22 + e * (20 / Math.max(1, n - 1));
   return B`<path class="drop" style="animation-delay:${e * 0.23}s" d="M${i} 50.5l-2 5.5a2.1 2.1 0 1 0 4 0z" fill="url(#wi-drop)"/>`;
 })}</g>`, qd = (n) => B`<g class="flakes">${Array.from({ length: n }, (t, e) => {
   const i = 23 + e * (18 / Math.max(1, n - 1));
   return B`<circle class="flake" style="animation-delay:${e * 0.4}s" cx=${i} cy="54" r="2.1" fill="#fff" stroke="#c7d6ea" stroke-width=".6"/>`;
-})}</g>`, Lm = B`<path class="bolt" d="M33 44l-6 10h5l-3 8 9-12h-5l3-6z" fill="url(#wi-bolt)" filter="url(#wi-soft)"/>`, U5 = B`<g class="fog" stroke="#e8eef6" stroke-width="3" stroke-linecap="round">
+})}</g>`, Lm = B`<path class="bolt" d="M33 44l-6 10h5l-3 8 9-12h-5l3-6z" fill="url(#wi-bolt)" filter="url(#wi-soft)"/>`, B5 = B`<g class="fog" stroke="#e8eef6" stroke-width="3" stroke-linecap="round">
   <line x1="14" y1="51" x2="50" y2="51"/><line x1="18" y1="57" x2="46" y2="57"/>
 </g>`, Om = B`<g class="wind" fill="none" stroke="#eef4fb" stroke-width="3" stroke-linecap="round">
   <path d="M10 26h28a6 6 0 1 0-6-6"/><path d="M10 34h38a6 6 0 1 1-6 6"/><path d="M10 42h18"/>
@@ -18751,7 +18755,7 @@ function Ed(n, t = !1) {
       e = B`${He("wi-cloud-back", "translate(9 -7) scale(.8)", "cloud back")}${He("wi-cloud", "translate(-2 2)")}`;
       break;
     case "fog":
-      e = B`${He("wi-cloud", "translate(0 -6)")}${U5}`;
+      e = B`${He("wi-cloud", "translate(0 -6)")}${B5}`;
       break;
     case "rainy":
       e = B`${He("wi-cloud", "translate(0 -6)")}${Lr(3)}`;
@@ -18785,7 +18789,7 @@ function Ed(n, t = !1) {
   }
   return B`<svg class="wi" viewBox="0 0 64 64" role="img" aria-label=${n ?? ""}>${e}</svg>`;
 }
-const B5 = it`
+const H5 = it`
   .wi {
     display: block;
     width: 100%;
@@ -19083,7 +19087,7 @@ const B5 = it`
         </g>`;
 })}</g>`, Wm = B`<g class="bolt" fill="none" stroke="url(#gb-bolt)" stroke-linecap="round" stroke-linejoin="round" filter="url(#wr-glow)">
   <path d="M52 58l-7 13 8 3-10 18" stroke-width="3"/><path d="M45 71l-8 7" stroke-width="1.8"/><path d="M53 74l8 8" stroke-width="1.6"/><path d="M47 83l-5 3" stroke-width="1.2"/>
-</g>`, H5 = B`<g class="fog" filter="url(#wr-blur)" stroke="#f2f6fb" stroke-linecap="round" stroke-width="4.5" opacity=".9">
+</g>`, G5 = B`<g class="fog" filter="url(#wr-blur)" stroke="#f2f6fb" stroke-linecap="round" stroke-width="4.5" opacity=".9">
   <line x1="20" y1="78" x2="80" y2="78"/><line x1="28" y1="88" x2="72" y2="88"/>
 </g>`, jm = B`<g class="wind" fill="none" stroke="#f2f6fb" stroke-width="4.5" stroke-linecap="round" opacity=".92" filter="url(#wr-shadow)">
   <path d="M14 42h44a9 9 0 1 0-9-9"/><path d="M14 56h58a9 9 0 1 1-9 9"/><path d="M14 70h28"/>
@@ -19105,7 +19109,7 @@ function $v(n, t = !1) {
       e = B`${Ge("translate(24 -4) scale(.72)", !1, "cloud back")}${Ge("translate(0 12)")}`;
       break;
     case "fog":
-      e = B`${Ge("translate(0 -4)")}${H5}`;
+      e = B`${Ge("translate(0 -4)")}${G5}`;
       break;
     case "rainy":
       e = B`${Ge("translate(0 -6)")}${Or(3)}`;
@@ -19276,7 +19280,7 @@ const qs = [
   [28, [255, 159, 10]],
   [35, [255, 95, 87]]
 ];
-function G5(n, t = "°C") {
+function K5(n, t = "°C") {
   const e = t === "°F" ? (n - 32) * 5 / 9 : n;
   if (e <= qs[0][0]) return `rgb(${qs[0][1].join(",")})`;
   for (let i = 1; i < qs.length; i++) {
@@ -19302,7 +19306,7 @@ const Bm = {
   wind_gust_speed: "mdi:weather-windy-variant",
   sunrise: "mdi:weather-sunset-up",
   sunset: "mdi:weather-sunset-down"
-}, K5 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], Fa = class Fa extends H {
+}, Y5 = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], Fa = class Fa extends H {
   constructor() {
     super(), this._unsubs = [], this._monoRo = new ResizeObserver(() => this.hasUpdated && this._mono !== this._wasMono && this.requestUpdate()), new dt(this, ".frame");
   }
@@ -19502,7 +19506,7 @@ const Bm = {
       if (c === "wind") {
         const p = e.attributes.wind_speed;
         if (p == null) return f;
-        const g = e.attributes.wind_bearing, m = typeof g == "number" ? v(`compass.${K5[Math.round(g / 45) % 8]}`) : "";
+        const g = e.attributes.wind_bearing, m = typeof g == "number" ? v(`compass.${Y5[Math.round(g / 45) % 8]}`) : "";
         return u`<span>${l(c)}${m ? u`<ha-icon class="arrow" icon="mdi:navigation" style="transform:rotate(${g + 180}deg)"></ha-icon>${m}&nbsp;` : f}${a.format(p)}<small>${o[c] ?? ""}</small></span>`;
       }
       if (c === "sunrise" || c === "sunset") {
@@ -19542,7 +19546,7 @@ const Bm = {
           </div>`;
       })}
       </div>`;
-    const $ = a.show_precipitation ?? !1, x = t.states[a.weather]?.attributes.temperature_unit ?? "°C", S = t.states[a.weather]?.attributes.precipitation_unit ?? "mm", z = (C) => w ? `color-mix(in srgb, ${M} ${Math.round(Math.min(100, Math.max(0, m(C))))}%, ${k})` : G5(C, x);
+    const $ = a.show_precipitation ?? !1, x = t.states[a.weather]?.attributes.temperature_unit ?? "°C", S = t.states[a.weather]?.attributes.precipitation_unit ?? "mm", z = (C) => w ? `color-mix(in srgb, ${M} ${Math.round(Math.min(100, Math.max(0, m(C))))}%, ${k})` : K5(C, x);
     return u`<div class="forecast ${$ ? "with-precip" : ""}">
       ${c.map((C) => {
       const A = new Date(C.datetime), q = C.is_daytime === void 0 ? i === "hourly" && this._isNight(t, A) : !C.is_daytime, T = C.templow ?? C.temperature, P = C.precipitation_probability ?? (C.precipitation ? void 0 : 0), N = $ && ((C.precipitation ?? 0) > 0 || (C.precipitation_probability ?? 0) >= 20);
@@ -19619,10 +19623,10 @@ const Bm = {
     </div>`;
   }
 };
-Fa.sidebarCapable = !0, Fa.parts = E2, Fa.properties = { ...H.properties, _forecasts: { state: !0 }, _nowcast: { state: !0 } }, Fa.styles = [
+Fa.sidebarCapable = !0, Fa.parts = R2, Fa.properties = { ...H.properties, _forecasts: { state: !0 }, _nowcast: { state: !0 } }, Fa.styles = [
   H.styles,
   Kt,
-  B5,
+  H5,
   Sv,
   it`
       .big-icon ha-icon.mdi,
@@ -20155,7 +20159,7 @@ const Hm = /\{([a-z_]+\.[a-z0-9_]+)\}/g, Is = class Is extends H {
     if (!e) return;
     if (!t.period && typeof e == "string") return this._states(e);
     const i = Vs(this._hass, t.period ?? {}, Nb), s = typeof e == "string" ? e : e[i.kind] ?? Object.values(e)[0] ?? "";
-    return this._states(s.replace(/\{period\}/g, Y1(i, _t(this._hass))));
+    return this._states(s.replace(/\{period\}/g, V1(i, _t(this._hass))));
   }
   /** {sensor.x} in the line: its state as Home Assistant says it (14.8 °C) */
   _states(t) {
@@ -20182,7 +20186,7 @@ const Hm = /\{([a-z_]+\.[a-z0-9_]+)\}/g, Is = class Is extends H {
     ></div>`;
   }
 };
-Is.popupCapable = !1, Is.backgroundCapable = !1, Is.wrapTile = !0, Is.parts = W2, Is.styles = [
+Is.popupCapable = !1, Is.backgroundCapable = !1, Is.wrapTile = !0, Is.parts = j2, Is.styles = [
   H.styles,
   it`
       :host {
@@ -20673,10 +20677,10 @@ function Mv(n) {
   }
   return e.size ? e : void 0;
 }
-const El = (n) => n?.size ? de.filter((t) => n.has(t)).join(",") : "once", nn = (n, t) => !!n && n.size === t.length && t.every((e) => n.has(e)), Gm = (n) => de[(n.getDay() + 6) % 7], zv = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, Y5 = new Set(
+const El = (n) => n?.size ? de.filter((t) => n.has(t)).join(",") : "once", nn = (n, t) => !!n && n.size === t.length && t.every((e) => n.has(e)), Gm = (n) => de[(n.getDay() + 6) % 7], zv = (n) => `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, V5 = new Set(
   "AD AL AM AT AZ BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GE GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM TR UA VA XK".split(" ")
 );
-function V5(n) {
+function X5(n) {
   const t = n?.locale?.first_weekday;
   if (t && t !== "language") {
     const s = de.find((a) => t.startsWith(a));
@@ -20684,7 +20688,7 @@ function V5(n) {
   }
   if (n?.config?.time_zone?.startsWith("Europe/")) return "mon";
   const e = n?.config?.country?.toUpperCase();
-  if (e && Y5.has(e)) return "mon";
+  if (e && V5.has(e)) return "mon";
   const i = _t(n);
   try {
     const s = new Intl.Locale(i), a = s.getWeekInfo?.().firstDay ?? s.weekInfo?.firstDay;
@@ -20694,14 +20698,14 @@ function V5(n) {
   return i === "en" || i === "en-US" ? "sun" : "mon";
 }
 function on(n) {
-  const t = de.indexOf(V5(n));
+  const t = de.indexOf(X5(n));
   return [...de.slice(t), ...de.slice(0, t)];
 }
 function nr(n, t, e = "short") {
   const i = new Intl.DateTimeFormat(_t(n), { weekday: e }).format(new Date(2024, 0, 1 + de.indexOf(t)));
   return i.charAt(0).toUpperCase() + i.slice(1);
 }
-function X5(n, t) {
+function J5(n, t) {
   return t ? nn(t, de) ? v("Every day") : nn(t, ar) ? v("Weekdays") : nn(t, na) ? v("Weekends") : on(n).filter((e) => t.has(e)).map((e) => nr(n, e)).join(", ") : v("Once");
 }
 function L0(n) {
@@ -20718,7 +20722,7 @@ function Av(n, t) {
   return typeof s?.hour == "number" ? [s.hour, s.minute ?? 0] : void 0;
 }
 const Tv = (n) => !!n && n.size < 7 && na.some((t) => n.has(t));
-function J5(n, t, e, i) {
+function Q5(n, t, e, i) {
   if (!n) return;
   const s = /* @__PURE__ */ new Date(), a = Tv(e);
   let o;
@@ -20742,7 +20746,7 @@ function J5(n, t, e, i) {
   }
 }
 const Km = /* @__PURE__ */ new Map();
-function Q5(n, t, e) {
+function Z5(n, t, e) {
   if (!t || !n?.callApi) return;
   const i = Km.get(t);
   if (i && (i.pending || Date.now() - i.at < 36e5))
@@ -20761,11 +20765,11 @@ function Q5(n, t, e) {
     return r.days = c, r.pending = void 0, c;
   }).catch(() => (r.at = 0, r.pending = void 0, r.days)), Km.set(t, r), r.pending.then(e), r.days;
 }
-function Z5(n, t, e) {
+function tk(n, t, e) {
   const i = Rl(t);
   if (!i.length) return;
   const s = /* @__PURE__ */ new Map();
-  for (const a of i) for (const [o, r] of Q5(n, a, e) ?? []) s.has(o) || s.set(o, r);
+  for (const a of i) for (const [o, r] of Z5(n, a, e) ?? []) s.has(o) || s.set(o, r);
   return s;
 }
 const Rl = (n) => (Array.isArray(n) ? n : n ? [n] : []).filter((t) => typeof t == "string" && t.startsWith("calendar."));
@@ -20800,18 +20804,18 @@ function xn(n) {
   const t = /^input_datetime\.glass_alarm_(\d+)_time$/;
   return Object.keys(n.states).map((e) => t.exec(e)?.[1]).filter((e) => !!e).map(Number).sort((e, i) => e - i);
 }
-const tk = (n) => {
+const ek = (n) => {
   const t = /^input_datetime\.glass_alarm_(\d+)_time$/.exec(n.entity);
   return t ? Number(t[1]) : void 0;
 };
-async function ek(n, t) {
+async function ik(n, t) {
   const e = new Set(xn(n));
   let i = 1;
   for (; e.has(i); ) i++;
   const s = `Glass alarm ${i}`, a = (r) => n.callWS(r);
   await a({ type: "input_boolean/create", name: s, icon: "mdi:alarm" }), await a({ type: "input_datetime/create", name: `${s} time`, has_date: !1, has_time: !0, icon: "mdi:clock-outline" }), await a({ type: "input_text/create", name: `${s} days`, max: 100, icon: "mdi:calendar-week" }), await a({ type: "input_text/create", name: `${s} name`, max: 100, icon: "mdi:label-outline" }), await a({ type: "input_text/create", name: `${s} player`, max: 255, icon: "mdi:speaker" }), await a({ type: "input_text/create", name: `${s} sound`, max: 255, icon: "mdi:music-note" }), await a({ type: "input_boolean/create", name: `${s} holidays`, icon: "mdi:calendar-star" }), await Ev(n, i);
   const o = ks(i);
-  return await ok(n, [o.entity, o.days, o.name, o.player, o.sound]), await n.callService("input_datetime", "set_datetime", { entity_id: o.entity, time: t.time }), await n.callService("input_text", "set_value", { entity_id: o.days, value: t.days }), t.name && await n.callService("input_text", "set_value", { entity_id: o.name, value: t.name }), t.player && await n.callService("input_text", "set_value", { entity_id: o.player, value: t.player }), await n.callService("input_text", "set_value", { entity_id: o.sound, value: t.sound || _s() }), await n.callService("input_boolean", "turn_on", { entity_id: t.skip === !1 ? o.switch : [o.switch, o.skip_holidays] }), await Pv(n), await n.callApi("POST", `config/automation/config/${Jc}${i}`, {
+  return await rk(n, [o.entity, o.days, o.name, o.player, o.sound]), await n.callService("input_datetime", "set_datetime", { entity_id: o.entity, time: t.time }), await n.callService("input_text", "set_value", { entity_id: o.days, value: t.days }), t.name && await n.callService("input_text", "set_value", { entity_id: o.name, value: t.name }), t.player && await n.callService("input_text", "set_value", { entity_id: o.player, value: t.player }), await n.callService("input_text", "set_value", { entity_id: o.sound, value: t.sound || _s() }), await n.callService("input_boolean", "turn_on", { entity_id: t.skip === !1 ? o.switch : [o.switch, o.skip_holidays] }), await Pv(n), await n.callApi("POST", `config/automation/config/${Jc}${i}`, {
     alias: s,
     description: "Rings the alarm set in the Glass alarm cards. Created by the cards: change it there.",
     use_blueprint: {
@@ -20830,7 +20834,7 @@ async function ek(n, t) {
     }
   }), i;
 }
-async function ik(n) {
+async function sk(n) {
   for (const t of xn(n)) {
     const e = ks(t);
     if (n.states[e.ringing] && n.states[e.snooze]) continue;
@@ -20846,18 +20850,18 @@ async function Rv(n, t) {
   e.length && await n.callService("media_player", "media_stop", { entity_id: e }).catch(() => {
   });
 }
-async function sk(n, t, e = 10) {
+async function ak(n, t, e = 10) {
   if (t.snooze) {
     const i = new Date(Date.now() + e * 6e4), s = (o) => String(o).padStart(2, "0"), a = `${i.getFullYear()}-${s(i.getMonth() + 1)}-${s(i.getDate())} ${s(i.getHours())}:${s(i.getMinutes())}:${s(i.getSeconds())}`;
     await n.callService("input_datetime", "set_datetime", { entity_id: t.snooze, datetime: a });
   }
   await Rv(n, t);
 }
-const ak = (() => {
+const nk = (() => {
   let n = 5381;
   for (let t = 0; t < Up.length; t++) n = (n * 33 ^ Up.charCodeAt(t)) >>> 0;
   return n.toString(36);
-})(), Nv = `https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_alarm.yaml?v=${ak}`;
+})(), Nv = `https://github.com/martinargalas/glass-cards/blob/main/blueprints/automation/glass_alarm.yaml?v=${nk}`;
 async function Pv(n) {
   await n.callWS({
     type: "blueprint/save",
@@ -20874,12 +20878,12 @@ async function Dv(n) {
     Ym = !0;
     try {
       const e = (await n.callWS({ type: "blueprint/list", domain: "automation" }))[O0];
-      e && e.metadata?.source_url !== Nv && (await Pv(n), await n.callService("automation", "reload")), e && await ik(n);
+      e && e.metadata?.source_url !== Nv && (await Pv(n), await n.callService("automation", "reload")), e && await sk(n);
     } catch {
     }
   }
 }
-async function nk(n, t) {
+async function ok(n, t) {
   await n.callApi("DELETE", `config/automation/config/${Jc}${t}`).catch(() => {
   });
   const e = ks(t);
@@ -20889,7 +20893,7 @@ async function nk(n, t) {
     });
   }
 }
-function ok(n, t) {
+function rk(n, t) {
   return new Promise((e) => {
     const i = Date.now(), s = () => {
       const a = document.querySelector("home-assistant")?.hass?.states ?? n.states;
@@ -20920,7 +20924,7 @@ class Ci {
       const p = d.createLinearGradient(0, 0, r * 0.3, l);
       h.forEach((g, m) => p.addColorStop(m / (h.length - 1), g)), d.fillStyle = p;
     } else d.fillStyle = h[0] ?? "rgb(244, 244, 246)";
-    d.fillRect(0, 0, r, l), k1(d, t, r, l);
+    d.fillRect(0, 0, r, l), $1(d, t, r, l);
     for (const p of i) {
       if (!p || !p.complete || !p.naturalWidth) continue;
       const g = p.getBoundingClientRect();
@@ -20946,7 +20950,7 @@ function oi(n) {
   const t = getComputedStyle(n), e = t.backgroundImage.match(/rgba?\([^)]*\)|color\([^)]*\)/g) ?? [], i = t.getPropertyValue("--g-tint-layer").trim() === "1", s = e[i ? 2 : 0] ?? t.backgroundColor, a = i ? e[0]?.match(/[\d.]+/g)?.map(Number) ?? [] : [], o = a.length === 4 ? a[3] : 0, r = ie(n, s) ?? "rgb(244, 244, 246)", l = r.match(/[\d.]+/g)?.map(Number) ?? [], c = r.startsWith("color(") ? 255 : 1, [d, h, p] = [l[0] ?? 0.96, l[1] ?? 0.96, l[2] ?? 0.96].map((y) => y * c), g = l[3] ?? 1, m = (y) => Math.round(y * g + 255 * (1 - g)), _ = S0(n), b = (y, k) => o ? Math.round(a[k] * o + m(y) * (1 - o)) : m(y), w = (y, k) => _ ? Math.round(_[k] * _[3] + b(y, k) * (1 - _[3])) : b(y, k);
   return `rgb(${w(d, 0)}, ${w(h, 1)}, ${w(p, 2)})`;
 }
-function rk(n) {
+function lk(n) {
   const t = getComputedStyle(n), e = (a) => {
     const o = a.match(/[\d.]+/g)?.map(Number) ?? [], r = a.startsWith("color(") ? 255 : 1;
     return [(o[0] ?? 0) * r, (o[1] ?? 0) * r, (o[2] ?? 0) * r, o[3] ?? 1];
@@ -21103,7 +21107,7 @@ const zn = it`
   :host([dark]) .gsw.liq.clear.on .io {
     color: rgba(255, 255, 255, 0.95);
   }
-`, Ir = 40, lk = 5, Ec = class Ec extends be {
+`, Ir = 40, ck = 5, Ec = class Ec extends be {
   constructor() {
     super(), this._timers = /* @__PURE__ */ new Map(), this.hours = 7, this.minutes = 0, this.hour12 = !1, this.step = 1;
   }
@@ -21162,7 +21166,7 @@ const zn = it`
   }
   render() {
     const t = this._wheels();
-    return u`<div class="wheels" style="--row:${Ir}px;--rows:${lk}">
+    return u`<div class="wheels" style="--row:${Ir}px;--rows:${ck}">
       <div class="band"></div>
       ${t.map(
       (e, i) => u`${i === 1 ? u`<span class="colon">:</span>` : f}
@@ -21258,7 +21262,7 @@ Ec.properties = { hours: { type: Number }, minutes: { type: Number }, hour12: { 
   `;
 let Bp = Ec;
 customElements.get("glass-time-wheels") || customElements.define("glass-time-wheels", Bp);
-const ck = (n) => (n ?? "").split(/[\s,;]+/).map((t) => t.trim()).filter((t) => t.includes("."));
+const dk = (n) => (n ?? "").split(/[\s,;]+/).map((t) => t.trim()).filter((t) => t.includes("."));
 function Hp(n, t) {
   const e = (a) => a ? n.states[a]?.state : void 0, i = Av(n, t.entity) ?? [7, 0], s = t.name?.startsWith("input_text.") ? e(t.name) : t.name;
   return {
@@ -21267,17 +21271,17 @@ function Hp(n, t) {
     minutes: i[1],
     days: t.days ? Mv(e(t.days)) : new Set(de),
     skip: t.skip_holidays ? e(t.skip_holidays) === "on" : !0,
-    players: ck(e(t.player)),
+    players: dk(e(t.player)),
     sound: e(t.sound) && e(t.sound) !== "unknown" ? e(t.sound) : ""
   };
 }
-async function dk(n, t, e, i) {
+async function hk(n, t, e, i) {
   const s = [], a = `${String(e.hours).padStart(2, "0")}:${String(e.minutes).padStart(2, "0")}:00`;
-  (e.hours !== i.hours || e.minutes !== i.minutes) && s.push(n.callService("input_datetime", "set_datetime", { entity_id: t.entity, time: a })), t.days && El(e.days) !== El(i.days) && s.push(n.callService("input_text", "set_value", { entity_id: t.days, value: El(e.days) })), t.skip_holidays && e.skip !== i.skip && s.push(n.callService(hk(t.skip_holidays), e.skip ? "turn_on" : "turn_off", { entity_id: t.skip_holidays })), t.name?.startsWith("input_text.") && e.name !== i.name && s.push(n.callService("input_text", "set_value", { entity_id: t.name, value: e.name.slice(0, 100) })), t.player && e.players.join(",") !== i.players.join(",") && s.push(n.callService("input_text", "set_value", { entity_id: t.player, value: e.players.join(",").slice(0, 255) })), t.sound && e.sound !== i.sound && s.push(n.callService("input_text", "set_value", { entity_id: t.sound, value: e.sound.slice(0, 255) })), await Promise.all(s);
+  (e.hours !== i.hours || e.minutes !== i.minutes) && s.push(n.callService("input_datetime", "set_datetime", { entity_id: t.entity, time: a })), t.days && El(e.days) !== El(i.days) && s.push(n.callService("input_text", "set_value", { entity_id: t.days, value: El(e.days) })), t.skip_holidays && e.skip !== i.skip && s.push(n.callService(pk(t.skip_holidays), e.skip ? "turn_on" : "turn_off", { entity_id: t.skip_holidays })), t.name?.startsWith("input_text.") && e.name !== i.name && s.push(n.callService("input_text", "set_value", { entity_id: t.name, value: e.name.slice(0, 100) })), t.player && e.players.join(",") !== i.players.join(",") && s.push(n.callService("input_text", "set_value", { entity_id: t.player, value: e.players.join(",").slice(0, 255) })), t.sound && e.sound !== i.sound && s.push(n.callService("input_text", "set_value", { entity_id: t.sound, value: e.sound.slice(0, 255) })), await Promise.all(s);
 }
-const hk = (n) => n.split(".")[0] === "switch" ? "switch" : "input_boolean";
+const pk = (n) => n.split(".")[0] === "switch" ? "switch" : "input_boolean";
 function Xm(n) {
-  const t = n.hass, e = n.helpers, i = n.draft ? { ...pk(), ...n.draft } : Hp(t, e), s = { ...i, days: i.days ? new Set(i.days) : void 0, players: [...i.players] };
+  const t = n.hass, e = n.helpers, i = n.draft ? { ...uk(), ...n.draft } : Hp(t, e), s = { ...i, days: i.days ? new Set(i.days) : void 0, players: [...i.players] };
   let a = !1, o = "", r = !1, l = !1, c = !!s.sound && !Jm(s.sound, n.sounds);
   const d = (x) => {
     x(), M.update();
@@ -21288,7 +21292,7 @@ function Xm(n) {
     if (!a) {
       a = !0, o = "", M.update();
       try {
-        n.onSave ? await n.onSave(s) : await dk(t, e, s, i), M.close();
+        n.onSave ? await n.onSave(s) : await hk(t, e, s, i), M.close();
       } catch (x) {
         o = x?.message ?? String(x), a = !1, M.update();
       }
@@ -21384,7 +21388,7 @@ function Xm(n) {
   };
   return M;
 }
-const pk = () => ({ name: "", hours: 7, minutes: 0, days: new Set(ar), skip: !0, players: [], sound: "" }), In = (n, t) => n.states[t]?.attributes.friendly_name ?? t, Jm = (n, t) => !n || n === _s() || /sound-birds\.mp3$/.test(n) || !!t?.some((e) => e.url === n), pc = (n) => !!n && n !== "none";
+const uk = () => ({ name: "", hours: 7, minutes: 0, days: new Set(ar), skip: !0, players: [], sound: "" }), In = (n, t) => n.states[t]?.attributes.friendly_name ?? t, Jm = (n, t) => !n || n === _s() || /sound-birds\.mp3$/.test(n) || !!t?.some((e) => e.url === n), pc = (n) => !!n && n !== "none";
 function ii(n, t, e) {
   const i = n ?? (pc(t) ? e : void 0);
   return i ? { cls: `mat mat-${i}`, style: ct(pc(t) ? t : void 0) } : void 0;
@@ -21481,14 +21485,14 @@ const Ia = class Ia extends H {
     const e = this._hass;
     if (!e) return;
     D("light");
-    const i = t.created ?? tk(t);
+    const i = t.created ?? ek(t);
     this._sheet = Xm({
       ...this._opts(),
       hass: e,
       helpers: t,
       title: this._name(t) || v("Alarm"),
       full: !0,
-      onDelete: i !== void 0 && e.user?.is_admin ? () => nk(e, i) : void 0
+      onDelete: i !== void 0 && e.user?.is_admin ? () => ok(e, i) : void 0
     });
   }
   /** + : a new alarm in the editor; Done creates its helpers and automation. */
@@ -21508,7 +21512,7 @@ const Ia = class Ia extends H {
       onSave: async (i) => {
         this._busy = !0;
         try {
-          await ek(t, {
+          await ik(t, {
             name: i.name,
             time: `${String(i.hours).padStart(2, "0")}:${String(i.minutes).padStart(2, "0")}:00`,
             days: El(i.days),
@@ -21536,8 +21540,8 @@ const Ia = class Ia extends H {
   render() {
     const t = this._config, e = this._hass;
     if (!t || !e) return f;
-    const i = !!e.user?.is_admin, s = Z5(e, t.skip_calendars, () => this.requestUpdate()), a = t.only_players?.length ? new Set(t.only_players) : void 0, o = (_) => !a || !!_.player && Hp(e, _).players.some((b) => a.has(b)), r = this._alarms().filter(o).map((_) => {
-      const b = this._on(_), w = Av(e, _.entity), y = _.days ? Mv(e.states[_.days]?.state) : new Set(de), k = !!s && (!_.skip_holidays || e.states[_.skip_holidays]?.state === "on"), M = J5(w, !0, y, k ? s : void 0);
+    const i = !!e.user?.is_admin, s = tk(e, t.skip_calendars, () => this.requestUpdate()), a = t.only_players?.length ? new Set(t.only_players) : void 0, o = (_) => !a || !!_.player && Hp(e, _).players.some((b) => a.has(b)), r = this._alarms().filter(o).map((_) => {
+      const b = this._on(_), w = Av(e, _.entity), y = _.days ? Mv(e.states[_.days]?.state) : new Set(de), k = !!s && (!_.skip_holidays || e.states[_.skip_holidays]?.state === "on"), M = Q5(w, !0, y, k ? s : void 0);
       return { a: _, on: b, t: w, days: y, next: b ? M : void 0, date: M?.at, skipped: b ? M?.skipped?.name : void 0, dayOff: b ? M?.dayOff : void 0 };
     }), l = this._soonest(r), c = t.layout === "carousel" && r.length > 1, d = rt(ii(t.add_glass, t.add_color, "flat"), t, "add"), h = rt(ii(t.list_glass, t.list_color, "flat"), t, "list"), p = i ? u`<button class="add ${d?.cls ?? ""}" style=${d?.style ?? ""} title=${v("New alarm")} aria-label=${v("New alarm")} @click=${() => this._add()}>
           <ha-icon .icon=${"mdi:plus"}></ha-icon>
@@ -21579,7 +21583,7 @@ const Ia = class Ia extends H {
         ${l ? u`<div class="aname">${l}</div>` : f}
         <div class="clock"><span class="time">${r.time}</span>${r.ap ? u`<span class="ap">${r.ap}</span>` : f}</div>
         <div class="when">
-          ${o ? u`<span class="week" aria-label=${X5(e, o)}
+          ${o ? u`<span class="week" aria-label=${J5(e, o)}
                   >${on(e).map((p) => u`<b class=${o.has(p) ? "lit" : ""} title=${nr(e, p, "long")}>${nr(e, p, "narrow")}</b>`)}</span
                 >` : u`<span class="date">${t.date ? new Intl.DateTimeFormat(h, { weekday: "short", day: "numeric", month: "numeric" }).format(t.date) : v("Once")}</span>`}
           ${t.skipped || t.dayOff ? u`<span class="skip" title=${t.skipped ? v("{name} skipped", { name: t.skipped }) : v("{name}: rings as on a weekend", { name: t.dayOff })}
@@ -21604,7 +21608,7 @@ const Ia = class Ia extends H {
     e?.scrollTo({ left: t * e.clientWidth, behavior: "smooth" });
   }
 };
-Ia.sidebarCapable = !0, Ia.sidebarSkip = ".sw, .add", Ia.parts = _2, Ia.styles = [
+Ia.sidebarCapable = !0, Ia.sidebarSkip = ".sw, .add", Ia.parts = b2, Ia.styles = [
   H.styles,
   Kt,
   zn,
@@ -21980,7 +21984,7 @@ const I0 = (n, t) => {
   const e = Qm(n);
   return !!e && e === Qm(t);
 };
-function uk(n) {
+function gk(n) {
   rr.add(n);
   for (const t of bs) t.owner.dispatchEvent(new CustomEvent("glass-header-change"));
   return () => {
@@ -22005,19 +22009,19 @@ function $s(n) {
 function Zc(n) {
   for (const t of rr) t.isConnected && I0(t, n) && t.requestUpdate();
 }
-const Zm = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], tf = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Od = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, De = 44, Fd = 1, gk = 2, ef = 4, Id = [
+const Zm = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], tf = { month: "mdi:calendar-month-outline", week: "mdi:calendar-week-outline", day: "mdi:calendar-today-outline", agenda: "mdi:format-list-bulleted" }, Od = { month: "Month", week: "Week", day: "Day", agenda: "Agenda" }, De = 44, Fd = 1, mk = 2, ef = 4, Id = [
   ["", "Doesn't repeat"],
   ["FREQ=DAILY", "Every day"],
   ["FREQ=WEEKLY", "Every week"],
   ["FREQ=MONTHLY", "Every month"],
   ["FREQ=YEARLY", "Every year"]
-], mk = 900 * 1e3, Ke = (n) => {
+], fk = 900 * 1e3, Ke = (n) => {
   const [t, e, i] = n.split("-").map(Number);
   return new Date(t, e - 1, i);
 }, fi = (n) => new Date(n.getFullYear(), n.getMonth(), n.getDate()), oe = (n, t) => new Date(n.getFullYear(), n.getMonth(), n.getDate() + t), ye = (n, t) => n.getFullYear() === t.getFullYear() && n.getMonth() === t.getMonth() && n.getDate() === t.getDate(), Wn = (n) => na.includes(de[(n.getDay() + 6) % 7]), fa = (n) => n.charAt(0).toUpperCase() + n.slice(1), Ss = (n) => String(n).padStart(2, "0"), ge = (n) => `${n.getFullYear()}-${Ss(n.getMonth() + 1)}-${Ss(n.getDate())}`, Ea = (n) => `${Ss(n.getHours())}:${Ss(n.getMinutes())}`, Wr = (n) => {
   const t = -n.getTimezoneOffset();
   return `${ge(n)}T${Ea(n)}:00${t < 0 ? "-" : "+"}${Ss(Math.floor(Math.abs(t) / 60))}:${Ss(Math.abs(t) % 60)}`;
-}, fk = (n) => `glass:calendar/${String(n + 1).padStart(2, "0")}.webp`, as = class as extends H {
+}, _k = (n) => `glass:calendar/${String(n + 1).padStart(2, "0")}.webp`, as = class as extends H {
   constructor() {
     super(), this._popup = !1, this._cals = [], this._range = "", this._scrolled = "", this._ro = new ResizeObserver(([t]) => {
       const e = Math.round(t.contentRect.width);
@@ -22137,7 +22141,7 @@ const Zm = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     super.connectedCallback(), this._ro.observe(this), this.addEventListener("glass-header-change", this._headerChange), requestAnimationFrame(() => {
       const t = this._findPopup();
       t !== this._popup && (this._popup = t, this.requestUpdate());
-    }), this._timer = window.setInterval(() => (this._range = "", void this._fetch()), mk), this._config?.overlay && window.addEventListener("keydown", this._onKey);
+    }), this._timer = window.setInterval(() => (this._range = "", void this._fetch()), fk), this._config?.overlay && window.addEventListener("keydown", this._onKey);
   }
   disconnectedCallback() {
     super.disconnectedCallback(), this._ro.disconnect(), this.removeEventListener("glass-header-change", this._headerChange), $s(this), this._lent = !1, clearInterval(this._timer), window.removeEventListener("keydown", this._onKey), this._dragCancel();
@@ -22423,7 +22427,7 @@ const Zm = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
       if (t.image_url) return Bs(t.image_url);
     } else if (t.image && t.image !== "months") return Bs(t.image);
     const s = t.hemisphere === "south" || t.hemisphere !== "north" && (this._hass?.config?.latitude ?? 0) < 0;
-    return Bs(fk(s ? (e + 6) % 12 : e));
+    return Bs(_k(s ? (e + 6) % 12 : e));
   }
   glassUnder(t) {
     return t.closest(".frame")?.querySelector(".photo") ?? void 0;
@@ -22721,7 +22725,7 @@ const Zm = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
   }
   /** the detail's Edit and Delete – where the calendar allows them; a delete asked again */
   _actions(t) {
-    const e = this._cals[t.cal].entity, i = !!t.uid && this._can(e, ef), s = !!t.uid && this._can(e, gk);
+    const e = this._cals[t.cal].entity, i = !!t.uid && this._can(e, ef), s = !!t.uid && this._can(e, mk);
     if (!i && !s) return f;
     const a = this._confirm;
     return a && s ? u`<div class="ask">
@@ -22849,7 +22853,7 @@ as.properties = {
   _mOpen: { state: !0 },
   _mp: { state: !0 },
   _lent: { state: !0 }
-}, as.parts = q2, as.ROW = 46, as.styles = [
+}, as.parts = E2, as.ROW = 46, as.styles = [
   H.styles,
   it`
       :host {
@@ -24316,7 +24320,7 @@ as.properties = {
   Rt
 ];
 let Yp = as;
-function _k(n, t, e) {
+function bk(n, t, e) {
   document.querySelectorAll("glass-calendar-view[overlay]").forEach((a) => a.remove());
   const i = document.createElement("glass-calendar-view");
   i.opener = n, i.setConfig({ type: "custom:glass-calendar-view", ...e, overlay: !0 }), t && (i.hass = t), Kp(n).append(i);
@@ -24329,10 +24333,10 @@ ft("glass-calendar-view", Yp, {
   name: "Glass – full calendar",
   description: "A full-size calendar – month, week, day or agenda: add, edit and drag events. Opens from the Calendar card."
 });
-const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], bk = 900 * 1e3, af = (n) => {
+const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"], vk = 900 * 1e3, af = (n) => {
   const [t, e, i] = n.split("-").map(Number);
   return new Date(t, e - 1, i);
-}, vk = (n) => `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`, jr = (n) => new Date(n.getFullYear(), n.getMonth(), n.getDate()), Wa = class Wa extends H {
+}, wk = (n) => `${n.getFullYear()}-${n.getMonth()}-${n.getDate()}`, jr = (n) => new Date(n.getFullYear(), n.getMonth(), n.getDate()), Wa = class Wa extends H {
   constructor() {
     super(), this._sources = [], this._loading = !1, new dt(this, ".cal");
   }
@@ -24362,7 +24366,7 @@ const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     this._fetch();
   }
   connectedCallback() {
-    super.connectedCallback(), this._timer = window.setInterval(() => this._fetch(), bk), this._scheduleMidnight(), this._hass && this._config && this._fetch();
+    super.connectedCallback(), this._timer = window.setInterval(() => this._fetch(), vk), this._scheduleMidnight(), this._hass && this._config && this._fetch();
   }
   disconnectedCallback() {
     super.disconnectedCallback(), clearInterval(this._timer), clearTimeout(this._midnight);
@@ -24424,7 +24428,7 @@ const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     if (this._events && !a.length && t.hide_empty) return f;
     const o = (this._events?.length ?? 0) - a.length, r = jr(/* @__PURE__ */ new Date()), l = /* @__PURE__ */ new Map();
     for (const h of a) {
-      const p = h.start < r ? r : h.start, g = vk(p);
+      const p = h.start < r ? r : h.start, g = wk(p);
       l.has(g) || l.set(g, { label: this._dayLabel(p, i), events: [] }), l.get(g).events.push(h);
     }
     const c = { entity: this._sources[0]?.entity, tap_action: t.tap_action ?? (t.tap_opens === "ha" ? { action: "navigate", navigation_path: "/calendar" } : { action: "none" }) }, d = _e(
@@ -24432,7 +24436,7 @@ const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
       (h) => {
         if (h === "tap" && !t.tap_action && t.tap_opens !== "ha") {
           const p = t.calendars ?? t.entities;
-          this._full = _k(this, e, { ...p ? { calendars: p } : {}, ...t.calendar_view ?? {} });
+          this._full = bk(this, e, { ...p ? { calendars: p } : {}, ...t.calendar_view ?? {} });
         } else $t(this, e, c, h);
       }
     );
@@ -24456,7 +24460,7 @@ const sf = ["blue", "orange", "green", "purple", "pink", "teal", "yellow", "red"
     </div>`;
   }
 };
-Wa.sidebarCapable = !0, Wa.parts = T2, Wa.properties = { ...H.properties, _events: { state: !0 }, _error: { state: !0 } }, Wa.styles = [
+Wa.sidebarCapable = !0, Wa.parts = q2, Wa.properties = { ...H.properties, _events: { state: !0 }, _error: { state: !0 } }, Wa.styles = [
   H.styles,
   Kt,
   it`
@@ -24582,7 +24586,7 @@ const nf = {
   satellite: "Clouds",
   clouds: "Cloud cover",
   rain: "Rain"
-}, wk = [
+}, yk = [
   [150, 196, 255, 0.55],
   // light (grey in DWD's scheme)
   [70, 140, 255, 0.72],
@@ -24592,7 +24596,7 @@ const nf = {
   [150, 70, 220, 0.9]
   // extreme (violet / blue)
 ], jn = /* @__PURE__ */ new Map();
-function yk(n) {
+function xk(n) {
   let t = jn.get(n);
   if (t) return t;
   if (t = new Promise((e, i) => {
@@ -24606,7 +24610,7 @@ function yk(n) {
       for (let c = 0; c < l.length; c += 4) {
         const d = l[c + 3];
         if (d < 8) continue;
-        const h = l[c], p = l[c + 1], g = l[c + 2], _ = Math.max(h, p, g) - Math.min(h, p, g) < 24 ? 0 : h > 180 && p > 150 && g < 140 ? 1 : h > 170 && p < 150 ? 2 : 3, b = wk[_];
+        const h = l[c], p = l[c + 1], g = l[c + 2], _ = Math.max(h, p, g) - Math.min(h, p, g) < 24 ? 0 : h > 180 && p > 150 && g < 140 ? 1 : h > 170 && p < 150 ? 2 : 3, b = yk[_];
         l[c] = b[0], l[c + 1] = b[1], l[c + 2] = b[2], l[c + 3] = Math.round(b[3] * d);
       }
       o.putImageData(r, 0, 0), a.toBlob((c) => c ? e(URL.createObjectURL(c)) : i(new Error("blob")), "image/png");
@@ -24618,12 +24622,12 @@ function yk(n) {
   }
   return t;
 }
-const _a = 600, xk = (n) => Array.from({ length: n }, () => !0), kk = 600 * 1e3, $k = 6378137, Un = 2 * Math.PI * $k;
+const _a = 600, kk = (n) => Array.from({ length: n }, () => !0), $k = 600 * 1e3, Sk = 6378137, Un = 2 * Math.PI * Sk;
 let Bn, jd;
-function Sk() {
+function Mk() {
   return Bn && Date.now() - Bn.at < 300 * 1e3 ? Promise.resolve(Bn) : (jd ??= fetch("https://api.rainviewer.com/public/weather-maps.json").then((n) => n.json()).then((n) => Bn = { at: Date.now(), host: n.host, frames: (n.radar?.past ?? []).map((t) => ({ time: t.time, path: t.path })) }).catch(() => Bn).finally(() => jd = void 0), jd);
 }
-function Mk(n, t, e) {
+function zk(n, t, e) {
   const i = 256 * 2 ** e, s = Math.sin(Math.max(-85, Math.min(85, n)) * Math.PI / 180);
   return { x: (t + 180) / 360 * i, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * i, size: i };
 }
@@ -24635,7 +24639,7 @@ function Ud(n, t, e, i, s, a, o) {
         h.push({ url: o((g % l + l) % l, p, i), left: (g * 256 - c) * r, top: (p * 256 - d) * r, size: 256 * r });
   return h;
 }
-const zk = [
+const Ck = [
   [0, [110, 130, 160, 0]],
   [0.12, [118, 138, 168, 0.18]],
   [0.35, [160, 176, 200, 0.5]],
@@ -24643,7 +24647,7 @@ const zk = [
   [0.82, [248, 249, 252, 0.9]],
   [0.94, [232, 220, 255, 0.93]],
   [1, [206, 166, 255, 0.95]]
-], Ck = [
+], Ak = [
   [0, [96, 112, 140, 0]],
   [0.12, [96, 112, 140, 0.16]],
   [0.35, [88, 104, 134, 0.38]],
@@ -24652,8 +24656,8 @@ const zk = [
   [0.94, [92, 70, 150, 0.72]],
   [1, [110, 60, 170, 0.78]]
 ], Hn = /* @__PURE__ */ new Map(), of = /* @__PURE__ */ new Map();
-function Ak(n, t) {
-  const e = t ? Ck : zk, i = `${t ? "l" : "d"}|${n}`;
+function Tk(n, t) {
+  const e = t ? Ak : Ck, i = `${t ? "l" : "d"}|${n}`;
   let s = Hn.get(i);
   if (s) return s;
   if (s = new Promise((a, o) => {
@@ -24794,7 +24798,7 @@ const Do = class Do extends H {
     super.disconnectedCallback(), this._io?.disconnect(), this._ro?.disconnect(), this._ro = void 0, document.removeEventListener("visibilitychange", this._onDoc), this._stop(), clearInterval(this._refresh), this._refresh = void 0;
   }
   _setVisible(t) {
-    this._visible = t, t && document.visibilityState === "visible" ? (this._refresh || (this._load(), this._refresh = window.setInterval(() => this._load(), kk)), this._playing && this._start()) : (this._stop(), clearInterval(this._refresh), this._refresh = void 0);
+    this._visible = t, t && document.visibilityState === "visible" ? (this._refresh || (this._load(), this._refresh = window.setInterval(() => this._load(), $k)), this._playing && this._start()) : (this._stop(), clearInterval(this._refresh), this._refresh = void 0);
   }
   firstUpdated() {
     this._ro = new ResizeObserver(() => {
@@ -24813,7 +24817,7 @@ const Do = class Do extends H {
     let i = [];
     const s = t.radar_provider === "dwd";
     if (t.radar !== !1 && !s) {
-      const l = await Sk();
+      const l = await Mk();
       l && (this._host = l.host, i = l.frames.slice(-e));
     }
     if (!i.length) {
@@ -24859,7 +24863,7 @@ const Do = class Do extends H {
   }
   /** Home position in world units (0–1). */
   _homeWorld(t) {
-    const { lat: e, lon: i } = this._center(t), s = Mk(e, i, 0);
+    const { lat: e, lon: i } = this._center(t), s = zk(e, i, 0);
     return { x: s.x / s.size, y: s.y / s.size };
   }
   _recenter() {
@@ -24879,7 +24883,7 @@ const Do = class Do extends H {
   _forecastSrc(t) {
     const e = this._fc.get(t);
     if (e) return e;
-    this._fc.has(t) || (this._fc.set(t, ""), yk(t).then((i) => {
+    this._fc.has(t) || (this._fc.set(t, ""), xk(t).then((i) => {
       this._fc.set(t, i), this.requestUpdate();
     }).catch(() => {
     }));
@@ -24888,7 +24892,7 @@ const Do = class Do extends H {
   _cloudsSrc(t, e) {
     const i = `${e ? "l" : "d"}|${t}`, s = this._shaded.get(i);
     if (s) return s;
-    this._shaded.has(i) || (this._shaded.set(i, ""), Ak(t, e).then((a) => {
+    this._shaded.has(i) || (this._shaded.set(i, ""), Tk(t, e).then((a) => {
       this._shaded.set(i, a), this.requestUpdate();
     }).catch(() => {
     }));
@@ -24921,7 +24925,7 @@ const Do = class Do extends H {
   }
   _layers(t, e) {
     const i = this._config, s = this._zoom, a = this._homeWorld(t), o = this._view ?? a, r = 256 * 2 ** s, l = { x: o.x * r, y: o.y * r, size: r }, c = this._w, d = this._h, h = i.satellite !== !1 && this._style !== "rain", p = this._style === "clouds", g = i.styles ?? (i.satellite === !1 ? [] : ["satellite", "clouds"]);
-    this._ready = xk(this._frames.length);
+    this._ready = kk(this._frames.length);
     const m = pi(t, this);
     this.toggleAttribute("light", !m && this._style !== "satellite");
     const _ = (window.devicePixelRatio || 1) > 1.25, b = Math.min(s, 7), w = Number(i.radar_color ?? 2) || 0, y = (O) => (U, F, G) => `https://server.arcgisonline.com/ArcGIS/rest/services/${O}/MapServer/tile/${G}/${F}/${U}`, k = (O) => (U, F, G) => `https://basemaps.cartocdn.com/${O}/${G}/${U}/${F}${_ ? "@2x" : ""}.png`, M = i.map_provider ?? "esri", $ = M === "carto" ? k(m ? "dark_nolabels" : "light_nolabels") : M === "osm" ? (O, U, F) => `https://tile.openstreetmap.org/${F}/${O}/${U}.png` : y(m ? "Canvas/World_Dark_Gray_Base" : "Canvas/World_Light_Gray_Base"), x = h ? y("Reference/World_Boundaries_and_Places") : M === "carto" ? k(m ? "dark_only_labels" : "light_only_labels") : M === "osm" ? void 0 : y(m ? "Canvas/World_Dark_Gray_Reference" : "Canvas/World_Light_Gray_Reference"), S = Wd(i.controls_glass, i.controls_color, "liquid"), z = Wd(i.play_glass, i.play_color, "liquid"), C = Wd(i.tab_glass, i.tab_color, "liquid"), A = (O, U) => O.map(
@@ -24989,7 +24993,7 @@ const Do = class Do extends H {
     `;
   }
 };
-Do.parts = D2, Do.properties = {
+Do.parts = L2, Do.properties = {
   ...H.properties,
   _frames: { state: !0 },
   _idx: { state: !0 },
@@ -25380,21 +25384,21 @@ ft("glass-radar", Xp, {
   name: "Glass – radar",
   description: "Satellite clouds and precipitation radar, animated over the last hour."
 });
-const Tk = [
+const qk = [
   ["#7fb8f2", "#dcecfb"],
   ["#93bde6", "#e6edf0"],
   ["#a7bccd", "#e7e3d6"],
   ["#a4a69f", "#d8cfbd"],
   ["#8f857a", "#cbb89e"],
   ["#6f6056", "#a88f77"]
-], qk = [
+], Ek = [
   ["#14213d", "#3a5584"],
   ["#18243c", "#435673"],
   ["#1d2638", "#4d5566"],
   ["#22252c", "#55534d"],
   ["#262220", "#5c4f42"],
   ["#241c18", "#57463a"]
-], Ek = [1, 0.9, 0.7, 0.45, 0.3, 0.18], Rk = [0, 0.18, 0.36, 0.55, 0.72, 0.85], Bd = ["#fff4c2", "#fff0bd", "#ffe3a8", "#ffcf8f", "#ffb877", "#ff9f66"], Nk = [
+], Rk = [1, 0.9, 0.7, 0.45, 0.3, 0.18], Nk = [0, 0.18, 0.36, 0.55, 0.72, 0.85], Bd = ["#fff4c2", "#fff0bd", "#ffe3a8", "#ffcf8f", "#ffb877", "#ff9f66"], Pk = [
   ["M0 92 C30 78 55 80 80 88 C105 96 130 74 160 76 C180 78 192 84 200 86 V140 H0Z", "#a9c1df", "#2f4268"],
   ["M0 104 C25 94 50 92 78 100 C104 108 128 92 152 94 C172 96 188 102 200 100 V140 H0Z", "#86a6cf", "#27375a"],
   ["M0 118 C30 108 60 110 92 116 C122 122 150 108 176 110 C188 111 196 114 200 115 V140 H0Z", "#6489ba", "#1e2c4a"]
@@ -25406,20 +25410,20 @@ const Tk = [
     </g>
   </g>`, Hd = (n, t, e) => B`<g class="bird" style="--d:${e}s" transform="translate(${n} ${t})">
     <path class="wing" d="M-3 0 Q-1.5 -1.6 0 0 Q1.5 -1.6 3 0"></path>
-  </g>`, Pk = [
+  </g>`, Dk = [
   { houses: 0, day: "#ffffff", night: "#9aa3b5", op: 0, k: 1 },
   { houses: 2, day: "#bcc2ca", night: "#9aa3b5", op: 0.8, k: 2.4 },
   { houses: 3, day: "#a9a49c", night: "#8f939c", op: 0.8, k: 2.8 },
   { houses: 5, day: "#9a9389", night: "#7f7f82", op: 0.8, k: 3.2 },
   { houses: 5, day: "#7a7369", night: "#6c6866", op: 0.85, k: 3.6 },
   { houses: 5, day: "#5a534c", night: "#5a5552", op: 0.9, k: 4 }
-], Ov = (n, t, e, i, s, a = 22) => B`${Array.from({ length: e }, (o, r) => B`<circle class="puff" cx=${n} cy=${t} r=${i} style="--delay:${-(s + r * 4.8 / e)}s;--rise:${-a}px;--drift:${a * 0.5}px"></circle>`)}`, Dk = [
+], Ov = (n, t, e, i, s, a = 22) => B`${Array.from({ length: e }, (o, r) => B`<circle class="puff" cx=${n} cy=${t} r=${i} style="--delay:${-(s + r * 4.8 / e)}s;--rise:${-a}px;--drift:${a * 0.5}px"></circle>`)}`, Lk = [
   [81, 101.4, 0.95],
   [89, 102.5, 1.15],
   [97, 102.6, 1],
   [105, 101.7, 1.1],
   [113, 100.3, 0.9]
-], Lk = [1, 3, 0, 2, 4], Ok = (n, t, e, i, s, a) => {
+], Ok = [1, 3, 0, 2, 4], Fk = (n, t, e, i, s, a) => {
   const o = e * 1.25, r = 3.6 * o, l = 3.4 * o, c = 2.8 * o, d = n + r * 0.45, h = t - l - c * 0.75;
   return B`<g>
     <rect class="chim" x=${d} y=${h} width=${0.9 * o} height=${c}></rect>
@@ -25428,7 +25432,7 @@ const Tk = [
     ${a ? B`<rect class="win" x=${n - 0.6 * o} y=${t - l * 0.6} width=${1.2 * o} height=${1.1 * o}></rect>` : null}
     ${i ? Ov(d + 0.45 * o, h - 0.6, 4, 1.5 + s * 0.2, n * 0.07, 16 + s * 3) : null}
   </g>`;
-}, Fk = (n) => {
+}, Ik = (n) => {
   const t = n >= 5 ? [[113, 22], [121, 17]] : [[115, 18]];
   return B`<g class="factory" transform="translate(56 -2)">
     ${t.map(([e, i]) => B`<rect class="stack" x=${e - 1.3} y=${81 - i} width="2.6" height=${i}></rect>
@@ -25437,8 +25441,8 @@ const Tk = [
     ${t.map(([e, i], s) => Ov(e, 79 - i, 9, n >= 5 ? 2.6 : 2.1, s * 0.9, 30))}
   </g>`;
 };
-function Ik(n, t) {
-  const e = Math.min(5, Math.max(0, n)), [i, s] = (t ? qk : Tk)[e], a = Rk[e], o = t ? "#6b6a66" : e >= 3 ? "#b9ab92" : "#e8eef2", r = Pk[e];
+function Wk(n, t) {
+  const e = Math.min(5, Math.max(0, n)), [i, s] = (t ? Ek : qk)[e], a = Nk[e], o = t ? "#6b6a66" : e >= 3 ? "#b9ab92" : "#e8eef2", r = Dk[e];
   return B`<svg class="air-scene" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="as-sky" x1="0" y1="0" x2="0" y2="1">
@@ -25477,7 +25481,7 @@ function Ik(n, t) {
     [96, 34]
   ].map(([l, c], d) => B`<circle class="star" cx=${l} cy=${c} r="0.8" style="--delay:${d * 0.7}s"></circle>`)}
         </g>` : null}
-    <g class="sun" style="opacity:${Ek[e]}">
+    <g class="sun" style="opacity:${Rk[e]}">
       <circle cx="150" cy="36" r="26" fill="url(#as-glow)"></circle>
       ${t ? B`<mask id="as-crescent">
               <circle cx="150" cy="36" r="8" fill="#fff"></circle>
@@ -25489,14 +25493,14 @@ function Ik(n, t) {
       ${Ur(30, 1, 90, 0.25)}${Ur(22, 0.8, 110, 0.75)}${Ur(48, 0.7, 70, 0.55)}${Ur(40, 0.6, 80, 0.05)}
     </g>
     ${e <= 1 && !t ? B`<g class="birds">${Hd(30, 54, 0)}${Hd(38, 50, 0.3)}${Hd(25, 47, 0.6)}</g>` : null}
-    ${Nk.map(
+    ${Pk.map(
     ([l, c, d], h) => B`
         <path d=${l} fill=${t ? d : c}></path>
-        ${h === 0 && e >= 4 ? Fk(e) : null}
+        ${h === 0 && e >= 4 ? Ik(e) : null}
 
         <rect class="haze h${h}" x="-40" y=${70 + h * 14} width="280" height="70" fill="url(#as-haze)" style="opacity:${a * (0.55 + h * 0.2)}"></rect>
         ${h === 1 ? B`<g class="village ${t ? "night" : e >= 3 ? "dull" : ""}" style="--op:${r.op};--k:${r.k}">
-              ${Dk.map(([p, g, m], _) => Ok(p, g, m, Lk.indexOf(_) < r.houses, e, t))}
+              ${Lk.map(([p, g, m], _) => Fk(p, g, m, Ok.indexOf(_) < r.houses, e, t))}
             </g>` : null}`
   )}
     <g class="trees" fill=${t ? "#14203a" : e >= 3 ? "#6f7a82" : "#3f6a8f"}>
@@ -25512,7 +25516,7 @@ function Ik(n, t) {
     </g>
   </svg>`;
 }
-const Wk = it`
+const jk = it`
   .air-scene {
     position: absolute;
     inset: 0;
@@ -25676,17 +25680,17 @@ const Wk = it`
       animation: none !important;
     }
   }
-`, jk = [50, 100, 150, 200, 300];
-function W0(n, t = jk) {
+`, Uk = [50, 100, 150, 200, 300];
+function W0(n, t = Uk) {
   const e = (Array.isArray(n) ? n : String(n ?? "").split(/[,;\s]+/)).map((i) => parseFloat(String(i).replace(",", "."))).filter((i) => !Number.isNaN(i));
   return e.length === 5 ? e : t;
 }
-const Fv = [800, 1e3, 1400, 2e3, 5e3], Iv = [220, 660, 1430, 2200, 5500], Uk = [12, 35.4, 55.4, 150.4, 250.4], Bk = [54, 154, 254, 354, 424], Hk = /µg\/m³|ug\/m3|μg\/m³/i;
-function Gk(n) {
-  if (!n || !Hk.test(String(n.attributes.unit_of_measurement ?? ""))) return;
+const Fv = [800, 1e3, 1400, 2e3, 5e3], Iv = [220, 660, 1430, 2200, 5500], Bk = [12, 35.4, 55.4, 150.4, 250.4], Hk = [54, 154, 254, 354, 424], Gk = /µg\/m³|ug\/m3|μg\/m³/i;
+function Kk(n) {
+  if (!n || !Gk.test(String(n.attributes.unit_of_measurement ?? ""))) return;
   const t = n.attributes.device_class;
-  if (t === "pm25" || /pm_?2[._]?5|pm25/i.test(n.entity_id)) return Uk;
-  if (t === "pm10" || /pm_?10/i.test(n.entity_id)) return Bk;
+  if (t === "pm25" || /pm_?2[._]?5|pm25/i.test(n.entity_id)) return Bk;
+  if (t === "pm10" || /pm_?10/i.test(n.entity_id)) return Hk;
 }
 const Wv = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"], jv = (n) => !!n && (n.attributes.device_class === "volatile_organic_compounds_parts" || n.attributes.unit_of_measurement === "ppb" && /voc|volatile/i.test(n.entity_id)), lr = (n) => !!n && (n.attributes.device_class === "carbon_dioxide" || n.attributes.unit_of_measurement === "ppm" && /co2|carbon_dioxide/i.test(n.entity_id)), Ao = [
   [/pm_?2[._]?5|pm25/i, "PM2.5"],
@@ -25703,7 +25707,7 @@ const Wv = ["#34c759", "#a8d84e", "#ffcc00", "#ff9500", "#ff3b30"], jv = (n) => 
 function Uv(n, t) {
   const e = parseFloat(n?.state ?? "");
   if (!n || Number.isNaN(e)) return;
-  const i = lr(n), s = Gk(n);
+  const i = lr(n), s = Kk(n);
   if (!(i || !!s || t !== void 0 || n.attributes.device_class === "aqi" || Ao.some(([d]) => d.test(n.entity_id)))) return;
   const o = W0(t, i ? Fv : jv(n) ? Iv : s), r = o.findIndex((d) => e <= d), l = i ? 400 : 0, c = o[3] * 1.25;
   return { i: r < 0 ? 5 : r, frac: Math.min(1, Math.max(0.03, (e - l) / (c - l))) };
@@ -25730,7 +25734,7 @@ const rn = [
   { max: 200, color: "#ff3b30", en: "Unhealthy" },
   { max: 300, color: "#af52de", en: "Very unhealthy" },
   { max: 1 / 0, color: "#a2324a", en: "Hazardous" }
-], ba = (n) => `https://images.unsplash.com/photo-${n}?w=640&q=70&auto=format&fit=crop`, Kk = [
+], ba = (n) => `https://images.unsplash.com/photo-${n}?w=640&q=70&auto=format&fit=crop`, Yk = [
   ba("1623390003553-4fa3f9fceb89"),
   ba("1750089440008-fedc3d2760f3"),
   ba("1760112570747-8684a0b3e609"),
@@ -25859,7 +25863,7 @@ const rn = [
     if (!t || !e) return f;
     const i = e.states[t.entity];
     if (!i) return u`<div class="frame surface"><div class="missing">${t.entity}?</div></div>`;
-    const s = (b) => parseFloat(e.states[b]?.state ?? ""), a = (b) => (Math.round(b * 10) / 10).toLocaleString(Nt()), o = s(t.entity), r = !Number.isNaN(o), l = Gd(r ? o : 0, t.limits), c = r ? rn.indexOf(l) : 0, d = t.image ?? t.images?.[c] ?? Kk[c], h = (b) => I(t.level_colors?.[rn.indexOf(b)]) ?? b.color, p = (b, w, y) => {
+    const s = (b) => parseFloat(e.states[b]?.state ?? ""), a = (b) => (Math.round(b * 10) / 10).toLocaleString(Nt()), o = s(t.entity), r = !Number.isNaN(o), l = Gd(r ? o : 0, t.limits), c = r ? rn.indexOf(l) : 0, d = t.image ?? t.images?.[c] ?? Yk[c], h = (b) => I(t.level_colors?.[rn.indexOf(b)]) ?? b.color, p = (b, w, y) => {
       const k = b ?? (w && w !== "none" ? y : void 0);
       return k ? { cls: `mat mat-${k}`, style: ct(w && w !== "none" ? w : void 0) } : { cls: "", style: "" };
     }, g = p(t.hero_glass, t.hero_color, "frosted"), m = p(t.tiles_glass, t.tiles_color, "liquid"), _ = `lv-${t.level_style ?? "dot"}`;
@@ -25871,7 +25875,7 @@ const rn = [
             ${t.image || t.images?.length ? u`<div
                   class="photo ${(t.image_color ?? "active") === "always" || (t.image_color ?? "active") === "active" && c >= 2 ? "" : "grey"}"
                   style="background-image:url('${d}')"
-                ></div>` : u`<div class="photo scene">${Ik(c, pi(e, this))}</div>`}
+                ></div>` : u`<div class="photo scene">${Wk(c, pi(e, this))}</div>`}
           </div>
           <span class="name">${t.name ?? v("Air quality")}</span>
           <div class="hero-text">
@@ -25969,10 +25973,10 @@ const rn = [
     return e.hass = this._hass, e.items = [{ entity: t.entity, limits: t.limits }, ...this._list.length ? this._list : this._pollutants()], { title: t.name ?? v("Air quality"), el: e };
   }
 };
-ja.sidebarCapable = !0, ja.parts = P2, ja.styles = [
+ja.sidebarCapable = !0, ja.parts = D2, ja.styles = [
   H.styles,
   Kt,
-  Wk,
+  jk,
   it`
       :host {
         display: block;
@@ -26695,7 +26699,7 @@ ft("glass-air-quality", gc, {
   name: "Glass – air quality",
   description: "Air quality index with a gauge, its meaning and every pollutant on the same scale."
 });
-const Yk = 96, Vk = [
+const Vk = 96, Xk = [
   [/pm_?2[._]?5|pm25/i, "PM2.5"],
   [/pm_?10/i, "PM10"],
   [/carbon_?dioxide|co2/i, "CO₂"],
@@ -26722,7 +26726,7 @@ const Yk = 96, Vk = [
   _name(t) {
     const e = this._hass?.states[t.entity];
     if (t.name) return t.name;
-    const i = Vk.find(([a]) => a.test(t.entity));
+    const i = Xk.find(([a]) => a.test(t.entity));
     if (i) return i[1];
     const s = e?.attributes.device_class;
     return s === "humidity" ? v("Humidity") : s === "temperature" ? v("Temperature") : String(e?.attributes.friendly_name ?? t.entity);
@@ -26775,7 +26779,7 @@ const Yk = 96, Vk = [
   render() {
     const t = this._config, e = this._hass;
     if (!t || !e) return f;
-    const i = _t(e), s = this._list[this._sel] ?? this._list[0], a = e.states[s.entity], o = String(a?.attributes.unit_of_measurement ?? ""), r = t.hours ?? 24, l = Date.now(), c = l - r * 3600 * 1e3, d = Math.max(0, Math.min(12, Math.round(t.smoothing ?? 1))), h = ir(this._series[s.entity] ?? [], c, l, Yk, d), p = h.filter((T) => T !== void 0);
+    const i = _t(e), s = this._list[this._sel] ?? this._list[0], a = e.states[s.entity], o = String(a?.attributes.unit_of_measurement ?? ""), r = t.hours ?? 24, l = Date.now(), c = l - r * 3600 * 1e3, d = Math.max(0, Math.min(12, Math.round(t.smoothing ?? 1))), h = ir(this._series[s.entity] ?? [], c, l, Vk, d), p = h.filter((T) => T !== void 0);
     let g = 0, m = 1;
     if (p.length) {
       const T = Math.min(...p), P = Math.max(...p), N = Math.max(P - T, Math.abs(P) * 0.05, 1);
@@ -26830,7 +26834,7 @@ const Yk = 96, Vk = [
     return 4;
   }
 };
-Nc.parts = F2, Nc.styles = [
+Nc.parts = I2, Nc.styles = [
   H.styles,
   Kt,
   it`
@@ -27068,7 +27072,7 @@ ft("glass-graph", Qp, {
   name: "Glass – graph",
   description: "A few sensors' last hours, one at a time – their names as tabs, the line in the accent colour."
 });
-function Xk() {
+function Jk() {
   return aa.map(
     (n, t) => Array.from({ length: Zt }, (e, i) => {
       const s = i / 2, a = t >= 5;
@@ -27076,7 +27080,7 @@ function Xk() {
     })
   );
 }
-function Jk(n) {
+function Qk(n) {
   const t = getComputedStyle(n), i = (t.backgroundImage.match(/(rgba?\([^)]*\))/)?.[1] ?? t.backgroundColor).match(/[\d.]+/g)?.map(Number) ?? [], s = i[3] ?? 1, a = (o, r) => Math.round((o ?? r) * s + r * (1 - s));
   return `rgb(${a(i[0], 12)}, ${a(i[1], 13)}, ${a(i[2], 16)})`;
 }
@@ -27092,7 +27096,7 @@ function Br(n, t) {
   const i = Math.round(e.a * 100);
   return `radial-gradient(75% 120% at 50% 50%, color-mix(in srgb, ${e.c} ${i}%, transparent), color-mix(in srgb, ${e.c} ${Math.round(i * 0.45)}%, transparent))`;
 }
-const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFractionDigits: 1 }).format(n)}°`, ns = class ns extends H {
+const Zk = 10, t9 = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFractionDigits: 1 }).format(n)}°`, ns = class ns extends H {
   constructor() {
     super(), this._items = [], this._weeks = {}, this._modes = {}, this._targets = {}, this._sel = 0, this._own = 21, this._lentTo = !1, this._loaded = !1, this._loading = !1, this._error = "", this._known = "", this._undo = {}, this._liveEls = /* @__PURE__ */ new Set(), this._raf = 0, this._under = new Ci(), this._painted = "", this._headerChange = () => {
       const t = this._config?.controls_in_header !== !1 && kn(this);
@@ -27178,7 +27182,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
   }
   get _baseModes() {
     const t = this._config?.modes?.filter((e) => e?.id);
-    return t?.length ? t.map((e) => ({ ...e, temperature: Number(e.temperature) || 20 })) : zx.map((e) => ({ ...e, name: v(e.name) }));
+    return t?.length ? t.map((e) => ({ ...e, temperature: Number(e.temperature) || 20 })) : Cx.map((e) => ({ ...e, name: v(e.name) }));
   }
   /** The config's modes with the temperatures this schedule's blocks carry (each schedule its own). */
   _modesOf(t) {
@@ -27199,9 +27203,9 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
         this._items = s;
         for (const a of s) {
           const o = this._modesOf(a);
-          this._modes[a.id] = o, this._drag || (this._weeks[a.id] = Ax(a, o));
+          this._modes[a.id] = o, this._drag || (this._weeks[a.id] = Tx(a, o));
         }
-        this._error = "", await Promise.all(s.filter((a) => vi(a.id) !== void 0).map(async (a) => this._targets[a.id] = await qx(t, a.id)));
+        this._error = "", await Promise.all(s.filter((a) => vi(a.id) !== void 0).map(async (a) => this._targets[a.id] = await Ex(t, a.id)));
       } catch (e) {
         this._error = e?.message ?? String(e);
       } finally {
@@ -27241,7 +27245,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
   _paintUnder(t = !1) {
     const e = this.shadowRoot?.querySelector(".frame");
     if (!e) return;
-    const i = this.groundDark, s = i && !this.hasAttribute("card-ink") ? Jk(e) : oi(e), a = [...e.querySelectorAll(".run.liq[data-glow]")];
+    const i = this.groundDark, s = i && !this.hasAttribute("card-ink") ? Qk(e) : oi(e), a = [...e.querySelectorAll(".run.liq[data-glow]")];
     this._ink(e, s, a);
     const o = a.map((h) => h.getBoundingClientRect()), r = `${e.offsetWidth}x${e.offsetHeight}|${s}|${Jo(this)}|${a.map((h, p) => `${h.dataset.glow}/${h.dataset.a}@${Math.round(o[p].left)},${Math.round(o[p].top)},${Math.round(o[p].width)}`).join(";")}`;
     if (r === this._painted) return;
@@ -27257,7 +27261,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
       h.save(), c && (h.beginPath(), h.rect((c.left - p.left) * g, 0, c.width * g, p.height * g), h.clip()), a.forEach((m, _) => {
         const b = o[_], w = (ie(m, m.dataset.glow) ?? "").match(/[\d.]+/g)?.slice(0, 3).map(Number);
         if (!w) return;
-        const y = (i ? l(w) : w).join(","), k = Math.min(1, (Number(m.dataset.a) || 1) * (i ? 1.25 : 1)), M = `rgba(${y}, ${k})`, $ = (b.left - p.left) * g, x = (b.top - p.top) * g, S = b.width * g, z = b.height * g, C = this._vert, A = (C ? Zk : Qk) / 2 * g, q = $ + S / 2, T = x + z / 2, P = C ? Math.max(z / 2 + S * 0.2, S / 2 + A) : z / 2 + A, N = C ? S / 2 + A : Math.max(S / 2 + z * 0.2, P);
+        const y = (i ? l(w) : w).join(","), k = Math.min(1, (Number(m.dataset.a) || 1) * (i ? 1.25 : 1)), M = `rgba(${y}, ${k})`, $ = (b.left - p.left) * g, x = (b.top - p.top) * g, S = b.width * g, z = b.height * g, C = this._vert, A = (C ? t9 : Zk) / 2 * g, q = $ + S / 2, T = x + z / 2, P = C ? Math.max(z / 2 + S * 0.2, S / 2 + A) : z / 2 + A, N = C ? S / 2 + A : Math.max(S / 2 + z * 0.2, P);
         h.save(), h.beginPath(), C ? h.rect($ - A, x, S + A * 2, z) : h.rect($, x - A, S, z + A * 2), h.clip(), h.translate(q, T);
         const E = Math.min(N, P);
         h.scale(N / E, P / E);
@@ -27448,7 +27452,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
     const t = this._item, e = this._hass;
     if (this._save = void 0, !(!t || !e)) {
       try {
-        const i = await Tx(e, t, this._weeks[t.id], this._modes[t.id]);
+        const i = await qx(e, t, this._weeks[t.id], this._modes[t.id]);
         i?.id && (this._items = this._items.map((s) => s.id === i.id ? i : s)), this._error = "";
       } catch (i) {
         this._error = v("Couldn't save the schedule: {e}", { e: i?.message ?? String(i) });
@@ -27487,7 +27491,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
       t.busy = !0, this.requestUpdate();
       try {
         if (t.create) {
-          const i = this._item, s = i ? this._weeks[i.id].map((r) => [...r]) : Xk(), a = i ? this._modes[i.id] : this._baseModes, o = await Rx(e, { name: t.name.trim() || v("Schedule"), targets: t.targets, week: s, modes: a });
+          const i = this._item, s = i ? this._weeks[i.id].map((r) => [...r]) : Jk(), a = i ? this._modes[i.id] : this._baseModes, o = await Nx(e, { name: t.name.trim() || v("Schedule"), targets: t.targets, week: s, modes: a });
           this._known = "", await this._load(), this._sel = Math.max(0, this._items.findIndex((r) => r.id === o.id));
         } else if (this._item) {
           let i = this._item;
@@ -27507,7 +27511,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
         t.confirm = !0, D("medium"), this.requestUpdate();
         return;
       }
-      t.busy = !0, this.requestUpdate(), await Nx(i, e.id), delete this._weeks[e.id], delete this._modes[e.id], delete this._targets[e.id], this._closeEdit(), this._sel = Math.max(0, this._sel - 1), await this._load();
+      t.busy = !0, this.requestUpdate(), await Px(i, e.id), delete this._weeks[e.id], delete this._modes[e.id], delete this._targets[e.id], this._closeEdit(), this._sel = Math.max(0, this._sel - 1), await this._load();
     }
   }
   // ---- render ------------------------------------------------------------------------------
@@ -27699,7 +27703,7 @@ const Qk = 10, Zk = 6, Hr = (n, t) => `${new Intl.NumberFormat(t, { maximumFract
     return 6;
   }
 };
-ns.parts = I2, ns.styles = [
+ns.parts = W2, ns.styles = [
   H.styles,
   Kt,
   it`
@@ -28728,7 +28732,7 @@ function Hv(n, t, e = 30) {
   const r = Number(i(t.current ?? "")?.state), l = Number(i(t.temp)?.state);
   return Number.isFinite(r) && Number.isFinite(l) && r < l - 1.5 ? { phase: "heating", pct: Math.max(0, Math.min(99, (r - 20) / Math.max(1, l - 20) * 100)), word: v("Warming up") } : { phase: "ready", pct: 0, word: v("Ready") };
 }
-const eu = /* @__PURE__ */ new Set(["run", "pause", "delayedstart", "actionrequired", "aborting", "finished"]), t9 = /(^|_)(power|child_lock|lock|sabbath|light|sound|brightness|display|eco_as_default|cup_warmer)/, df = /(^|_)(selected_program|active_program|current_program|start_in|delayed_start|time_format|clock|language|water_hardness|cup_warmer|brightness|color|programs?)$/, e9 = ["extra_dry", "vario_speed", "intensive_zone", "hygiene", "half_load", "silence_on_demand", "brilliance_dry", "eco_dry", "zeolite_dry"], i9 = ["bean_amount", "coffee_temperature", "bean_container", "flow_rate", "coffee_milk_ratio", "hot_water_temperature"], s9 = ["fill_quantity"], a9 = ["bean_container_empty", "water_tank_empty", "drip_tray_full", "empty_milk_tank", "keep_milk_tank_cool", "descaling_in_20_cups", "descaling_in_15_cups", "descaling_in_10_cups", "descaling_in_5_cups", "device_should_be_descaled", "device_descaling_overdue", "device_descaling_blockage", "device_should_be_cleaned", "device_cleaning_overdue", "salt_nearly_empty", "rinse_aid_nearly_empty"], n9 = /(_empty|_full|tank_cool|descal|_cleaned|cleaning_overdue|calc_n_clean|nearly_empty)/, o9 = ["coffee_counter", "espresso_counter", "coffee_and_milk_counter", "milk_counter", "hot_water_counter"], r9 = /counter/, hf = {
+const eu = /* @__PURE__ */ new Set(["run", "pause", "delayedstart", "actionrequired", "aborting", "finished"]), e9 = /(^|_)(power|child_lock|lock|sabbath|light|sound|brightness|display|eco_as_default|cup_warmer)/, df = /(^|_)(selected_program|active_program|current_program|start_in|delayed_start|time_format|clock|language|water_hardness|cup_warmer|brightness|color|programs?)$/, i9 = ["extra_dry", "vario_speed", "intensive_zone", "hygiene", "half_load", "silence_on_demand", "brilliance_dry", "eco_dry", "zeolite_dry"], s9 = ["bean_amount", "coffee_temperature", "bean_container", "flow_rate", "coffee_milk_ratio", "hot_water_temperature"], a9 = ["fill_quantity"], n9 = ["bean_container_empty", "water_tank_empty", "drip_tray_full", "empty_milk_tank", "keep_milk_tank_cool", "descaling_in_20_cups", "descaling_in_15_cups", "descaling_in_10_cups", "descaling_in_5_cups", "device_should_be_descaled", "device_descaling_overdue", "device_descaling_blockage", "device_should_be_cleaned", "device_cleaning_overdue", "salt_nearly_empty", "rinse_aid_nearly_empty"], o9 = /(_empty|_full|tank_cool|descal|_cleaned|cleaning_overdue|calc_n_clean|nearly_empty)/, r9 = ["coffee_counter", "espresso_counter", "coffee_and_milk_counter", "milk_counter", "hot_water_counter"], l9 = /counter/, hf = {
   state: ["sensor", ["operation_state"]],
   progress: ["sensor", ["program_progress"]],
   finish: ["sensor", ["program_finish_time", "finish_time"]],
@@ -28746,7 +28750,7 @@ function Gv(n, t) {
   if (s && n?.states[s.selected]) return { ...s, kind: uf(n, s) };
   const a = t.includes(".") ? t.split(".")[1].replace(/_(operation_state|program_progress|program_finish_time|door|selected_program|active_program|power)$/, "") : t, o = {}, r = o;
   for (const [d, [h, p]] of Object.entries(hf)) r[d] = `${h}.${a}_${p[0]}`;
-  o.options = e9.map((d) => `switch.${a}_${d}`), o.choices = i9.map((d) => `select.${a}_${d}`), o.amounts = s9.map((d) => `number.${a}_${d}`), o.alerts = a9.map((d) => `sensor.${a}_${d}`), o.counters = o9.map((d) => `sensor.${a}_${d}`);
+  o.options = i9.map((d) => `switch.${a}_${d}`), o.choices = s9.map((d) => `select.${a}_${d}`), o.amounts = a9.map((d) => `number.${a}_${d}`), o.alerts = n9.map((d) => `sensor.${a}_${d}`), o.counters = r9.map((d) => `sensor.${a}_${d}`);
   const l = t.includes(".") ? t : o.state, c = e?.[l]?.device_id;
   if (e && c) {
     const d = Object.entries(e).filter(([, h]) => h.device_id === c && !h.hidden);
@@ -28754,7 +28758,7 @@ function Gv(n, t) {
     for (const [h, p] of d) {
       const g = h.split(".")[0], m = p.translation_key ?? h.split(".")[1].slice(a.length + 1);
       for (const [_, [b, w]] of Object.entries(hf)) b === g && w.some((y) => m === y || m.endsWith("_" + y)) && (r[_] = h);
-      g === "switch" && !t9.test(m) ? o.options.push(h) : g === "select" && !df.test(m) ? o.choices.push(h) : g === "number" && !df.test(m) ? o.amounts.push(h) : g === "sensor" && r9.test(m) ? o.counters.push(h) : g === "sensor" && n9.test(m) && o.alerts.push(h);
+      g === "switch" && !e9.test(m) ? o.options.push(h) : g === "select" && !df.test(m) ? o.choices.push(h) : g === "number" && !df.test(m) ? o.amounts.push(h) : g === "sensor" && l9.test(m) ? o.counters.push(h) : g === "sensor" && o9.test(m) && o.alerts.push(h);
     }
   }
   return o.kind = uf(n, o), i?.set(t, o), o;
@@ -28835,7 +28839,7 @@ function Yv(n, t, e = "dishwasher") {
   return s[t.state] ? v(s[t.state]) : t.state;
 }
 function Vv(n, t) {
-  return t.alerts.filter((e) => n?.states[e]?.state === "present").map((e) => ({ id: e, name: l9(n, t, e), urgent: !/_in_\d+_cups|nearly_empty|keep_milk/.test(e) }));
+  return t.alerts.filter((e) => n?.states[e]?.state === "present").map((e) => ({ id: e, name: c9(n, t, e), urgent: !/_in_\d+_cups|nearly_empty|keep_milk/.test(e) }));
 }
 const mf = {
   bean_container_empty: "Beans empty",
@@ -28850,7 +28854,7 @@ const mf = {
   salt_nearly_empty: "Salt nearly empty",
   rinse_aid_nearly_empty: "Rinse aid nearly empty"
 };
-function l9(n, t, e) {
+function c9(n, t, e) {
   const i = (n?.entities?.[e]?.translation_key ?? e.split(".")[1]).replace(/^.*?(bean_container_empty|water_tank_empty|drip_tray_full|empty_milk_tank|keep_milk_tank_cool|device_\w+|descaling_in_\d+_cups|salt_nearly_empty|rinse_aid_nearly_empty)$/, "$1");
   return /^descaling_in_\d+_cups$/.test(i) ? v("Descale in {n} cups").replace("{n}", i.match(/\d+/)[0]) : mf[i] ? v(mf[i]) : fc(n, t, e);
 }
@@ -28905,23 +28909,23 @@ const Jv = [
   ["rod_hours", "sensor", /heating_rod_hours$/],
   ["pressure", "sensor", /supply_pressure$|pressure$/],
   ["flow", "sensor", /volumetric_flow$/]
-], c9 = "#0084FF", bf = "#ff9500", d9 = "#ff3b30", h9 = "rgba(160, 160, 165, 0.78)", Gn = 300, di = 96, ti = 22, ei = 34, _c = [26, ei], wi = [110, ei], G0 = [194, ei], Na = [274, ei], va = {
+], d9 = "#0084FF", bf = "#ff9500", h9 = "#ff3b30", p9 = "rgba(160, 160, 165, 0.78)", Gn = 300, di = 96, ti = 22, ei = 34, _c = [26, ei], wi = [110, ei], G0 = [194, ei], Na = [274, ei], va = {
   out: `M${_c[0] + ti + 2},${ei} L${wi[0] - ti - 2},${ei}`,
   heat: `M${wi[0] + ti + 2},${ei} L${G0[0] - ti - 2},${ei}`,
   dhw: `M${wi[0]},${ei + ti + 2} L${wi[0]},${di - 22} Q${wi[0]},${di - 10} ${wi[0] + 12},${di - 10} L${Na[0] - 12},${di - 10} Q${Na[0]},${di - 10} ${Na[0]},${di - 22} L${Na[0]},${ei + ti + 2}`
-}, Kd = { out: wi[0] - _c[0] - 2 * ti - 4, heat: G0[0] - wi[0] - 2 * ti - 4, dhw: Na[0] - wi[0] + 2 * (di - 10 - ei - ti) }, p9 = 40, u9 = 34, Gr = 20, g9 = {
+}, Kd = { out: wi[0] - _c[0] - 2 * ti - 4, heat: G0[0] - wi[0] - 2 * ti - 4, dhw: Na[0] - wi[0] + 2 * (di - 10 - ei - ti) }, u9 = 40, g9 = 34, Gr = 20, m9 = {
   comfort: "Comfort",
   home: "Home",
   sleep: "Sleep",
   eco: "Eco",
   away: "Away"
-}, m9 = {
+}, f9 = {
   efficient: "Efficient",
   efficientWithMinComfort: "Efficient+",
   efficient_with_min_comfort: "Efficient+",
   comfort: "Comfort",
   off: "Off"
-}, f9 = {
+}, _9 = {
   ready: "ready",
   off: "off",
   heating: "heating",
@@ -28994,7 +28998,7 @@ const Jv = [
   }
   /** One beam (head, white core, fading tail) along a pipe, like the energy card's laser. */
   _beam(t, e, i, s) {
-    const a = e / p9, o = Math.min(u9 * a / e, a * 0.6), r = o / Gr, l = `offset-path:path('${t}');animation-duration:${a.toFixed(2)}s;`, c = (d) => `animation-delay:${(-o + d * r).toFixed(3)}s;`;
+    const a = e / u9, o = Math.min(g9 * a / e, a * 0.6), r = o / Gr, l = `offset-path:path('${t}');animation-duration:${a.toFixed(2)}s;`, c = (d) => `animation-delay:${(-o + d * r).toFixed(3)}s;`;
     return B`
       <g filter="url(#${s}-t)">
         ${Array.from({ length: Gr }, (d, h) => {
@@ -29008,7 +29012,7 @@ const Jv = [
   _node(t, e, i, s, a, o = "") {
     return u`<div
       class="node ${!!e ? "lit" : ""} ${o}"
-      style="left:${t[0] / Gn * 100}%;top:${t[1] / di * 100}%;--c:${e ?? `var(--hp-idle, ${h9})`}"
+      style="left:${t[0] / Gn * 100}%;top:${t[1] / di * 100}%;--c:${e ?? `var(--hp-idle, ${p9})`}"
       title=${a}
     >
       <ha-icon .icon=${i}></ha-icon>
@@ -29018,7 +29022,7 @@ const Jv = [
   render() {
     const t = this._config, e = this._hass;
     if (!t || !e) return f;
-    const i = (Q, j) => Q ? v(Q) : j, s = (Q, j = 1) => Q === void 0 ? "–" : Q.toLocaleString(Nt(), { maximumFractionDigits: j }), a = this._ids, o = this._st("climate"), r = this._st("water_heater"), l = this._st("compressor")?.state === "on", c = (Q) => ["on", "true", "heating"].includes(String(this._st(Q)?.state).toLowerCase()), d = this._st("pump")?.state === "on", h = a.dhw_active ? c("dhw_active") : !1, p = a.heating_active ? c("heating_active") : a.pump ? d && !h : l && o?.attributes.hvac_action === "heating", g = this._st("frost")?.state === "on", m = c("rod"), _ = "hp", b = (Q, j) => Q && Q !== "none" ? I(Q) ?? j : j, w = b(t.outside_color, c9), y = b(t.heating_color, bf), k = b(t.dhw_color, bf), M = b(t.rod_color, d9), $ = t.show_animation !== !1, x = u`<div class="scheme">
+    const i = (Q, j) => Q ? v(Q) : j, s = (Q, j = 1) => Q === void 0 ? "–" : Q.toLocaleString(Nt(), { maximumFractionDigits: j }), a = this._ids, o = this._st("climate"), r = this._st("water_heater"), l = this._st("compressor")?.state === "on", c = (Q) => ["on", "true", "heating"].includes(String(this._st(Q)?.state).toLowerCase()), d = this._st("pump")?.state === "on", h = a.dhw_active ? c("dhw_active") : !1, p = a.heating_active ? c("heating_active") : a.pump ? d && !h : l && o?.attributes.hvac_action === "heating", g = this._st("frost")?.state === "on", m = c("rod"), _ = "hp", b = (Q, j) => Q && Q !== "none" ? I(Q) ?? j : j, w = b(t.outside_color, d9), y = b(t.heating_color, bf), k = b(t.dhw_color, bf), M = b(t.rod_color, h9), $ = t.show_animation !== !1, x = u`<div class="scheme">
       <svg viewBox="0 0 ${Gn} ${di}" aria-hidden="true">
         <defs>
           <filter id="${_}-h" x="-300%" y="-300%" width="700%" height="700%">
@@ -29055,7 +29059,7 @@ const Jv = [
           ></span>` : f}
 
       ${this._node(G0, p ? y : void 0, "mdi:radiator", this._st("supply") ? `${s(this._num("supply"))}°` : "", v("Heating supply"), p ? "pulse" : "")}
-      ${this._node(wi, m ? M : l ? y : void 0, "mdi:pump", "", `${v("Heat pump")}: ${i(f9[this._st("phase")?.state ?? ""], this._st("phase")?.state ?? "")}${m ? v(" · heating rod") : ""}`, d && $ ? "pump spin" : "pump")}
+      ${this._node(wi, m ? M : l ? y : void 0, "mdi:pump", "", `${v("Heat pump")}: ${i(_9[this._st("phase")?.state ?? ""], this._st("phase")?.state ?? "")}${m ? v(" · heating rod") : ""}`, d && $ ? "pump spin" : "pump")}
       ${a.dhw || r ? this._node(Na, h ? k : void 0, "mdi:water-boiler", this._st("dhw") || r?.attributes.current_temperature !== void 0 ? `${s(this._num("dhw") ?? Number(r?.attributes.current_temperature))}°` : "", v("Hot water"), h ? "pulse" : "") : f}
 
     </div>`, S = [];
@@ -29093,7 +29097,7 @@ const Jv = [
         this._call("climate", "set_preset_mode", { entity_id: a.climate, preset_mode: Q });
       }}
               >
-                ${i(g9[Q], Q)}
+                ${i(m9[Q], Q)}
               </button>`
     )}
           </div>
@@ -29134,7 +29138,7 @@ const Jv = [
             ${F ? u`<div class=${`seg wide ${C.cls}`} style=${C.style}>
                   ${F.attributes.options.map(
       (Q) => u`<button class="segb ${F.state === Q ? `cur ${A.cls}` : ""}" style=${F.state === Q ? A.style : ""} @click=${() => this._call("select", "select_option", { entity_id: a.dhw_mode, option: Q })}>
-                      ${i(m9[Q], Q)}
+                      ${i(f9[Q], Q)}
                     </button>`
     )}
                 </div>` : f}
@@ -29190,7 +29194,7 @@ const Jv = [
     for (const t of this._timers.values()) clearTimeout(t);
   }
 };
-Lo.sidebarCapable = !0, Lo.parts = $2, Lo.styles = [
+Lo.sidebarCapable = !0, Lo.parts = S2, Lo.styles = [
   H.styles,
   Kt,
   it`
@@ -29757,30 +29761,30 @@ function Qv(n, t) {
 }
 function Yd(n, t) {
   const e = Qv(n, t), i = { ...t, ...e };
-  if (i.la_marzocco) return { ...b9(n, i), known: !0 };
-  if (i.home_connect) return { ...w9(n, i), known: !0 };
+  if (i.la_marzocco) return { ...v9(n, i), known: !0 };
+  if (i.home_connect) return { ...y9(n, i), known: !0 };
   if (i.entity) {
-    if (i.kind === "coffee") return v9(i);
+    if (i.kind === "coffee") return w9(i);
     if (i.kind === "dishwasher" || i.kind === "dryer" || i.kind === "oven") return yf(i);
     if (i.kind === "washer" || !i.kind && N0(i.entity)) return yf({ ...i, kind: "washer" });
-    if (i.kind === "computer") return S9(i);
-    if (i.kind === "purifier") return z9(i);
-    if (i.kind === "speaker") return C9(i);
-    if (i.kind === "heat_pump" || i.kind === "aircon") return A9(n, i, i.kind);
-    if (i.kind === "mower" || i.kind === "vacuum" || /^(lawn_mower|vacuum)\./.test(i.entity)) return M9(n, i);
+    if (i.kind === "computer") return M9(i);
+    if (i.kind === "purifier") return C9(i);
+    if (i.kind === "speaker") return A9(i);
+    if (i.kind === "heat_pump" || i.kind === "aircon") return T9(n, i, i.kind);
+    if (i.kind === "mower" || i.kind === "vacuum" || /^(lawn_mower|vacuum)\./.test(i.entity)) return z9(n, i);
   }
 }
-const _9 = ["chip_glass", "chip_color", "toggle_glass", "toggle_color"];
+const b9 = ["chip_glass", "chip_color", "toggle_glass", "toggle_color"];
 function Y0(n) {
   const t = {};
-  for (const e of _9) n[e] !== void 0 && (t[e] = n[e]);
+  for (const e of b9) n[e] !== void 0 && (t[e] = n[e]);
   return t;
 }
-function b9(n, t) {
+function v9(n, t) {
   const e = U0(n, t.la_marzocco);
   return Zv(e, t, { type: "custom:glass-espresso-panel", la_marzocco: t.la_marzocco, ...t.shot_time ? { shot_time: t.shot_time } : {}, ...Y0(t) });
 }
-function v9(n) {
+function w9(n) {
   const t = {
     power: n.entity,
     steam: "",
@@ -29822,7 +29826,7 @@ function Zv(n, t, e) {
     }
   };
 }
-function w9(n, t) {
+function y9(n, t) {
   const e = Gv(n, t.home_connect), i = { ...e, progress: t.progress ?? e.progress, door: t.door ?? e.door }, s = t.remaining ?? t.completion ?? e.finish, a = t.completion ?? (t.remaining ? "" : e.finish), o = i.kind === "coffee";
   return {
     entity: i.state,
@@ -29833,7 +29837,7 @@ function w9(n, t) {
     panel: { type: "custom:glass-program-panel", home_connect: t.home_connect, ...Y0(t) },
     watch: [i.state, i.progress, s, a, i.door, i.selected, i.active, i.remote, ...i.alerts],
     view(r, l) {
-      const c = r.states[i.state], d = c?.state ?? "unavailable", h = o ? !["inactive", "off", "unavailable", "unknown"].includes(d) : eu.has(d), p = !!c && eu.has(d) && (!o || d !== "finished"), g = d === "pause", m = p ? K0(Number(r.states[i.progress]?.state)) : 0, _ = Xs(r.states[s]), b = H0(r.states[a], Nt()), w = r.states[i.door]?.state === "open", y = r.states[i.active], k = y?.state && !["unknown", "unavailable"].includes(y.state) ? y : r.states[i.selected], M = t.program ?? $n(r, k), $ = Yv(r, c, i.kind), x = o ? "mdi:coffee" : i.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline", S = Vv(r, i).filter((T) => T.urgent), z = `${Math.round(m)} %`, C = v("{0} left").replace("{0}", _), [A, q] = S.length && d !== "run" ? ["mdi:alert-circle-outline", S[0].name + (S.length > 1 ? ` +${S.length - 1}` : "")] : o && d === "run" ? [x, l.solo ? `${M || $} · ${z}` : l.said && y9(r, i.choices, i.amounts) || $] : d === "run" && _ ? ["mdi:timer-outline", l.solo ? `${z} · ${C}` : C + (b ? ` · ${b}` : "")] : d === "run" && l.solo ? ["mdi:timer-outline", `${z} · ${$}`] : d === "delayedstart" ? ["mdi:clock-start", b ? `${$} · ${b}` : $] : ["pause", "finished", "actionrequired", "error", "aborting", "run"].includes(d) ? [d === "pause" ? "mdi:pause-circle-outline" : d === "finished" ? "mdi:check-circle-outline" : d === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", $] : w ? ["mdi:door-open", v("Door open")] : M && d !== "inactive" ? [x, M] : [x, $];
+      const c = r.states[i.state], d = c?.state ?? "unavailable", h = o ? !["inactive", "off", "unavailable", "unknown"].includes(d) : eu.has(d), p = !!c && eu.has(d) && (!o || d !== "finished"), g = d === "pause", m = p ? K0(Number(r.states[i.progress]?.state)) : 0, _ = Xs(r.states[s]), b = H0(r.states[a], Nt()), w = r.states[i.door]?.state === "open", y = r.states[i.active], k = y?.state && !["unknown", "unavailable"].includes(y.state) ? y : r.states[i.selected], M = t.program ?? $n(r, k), $ = Yv(r, c, i.kind), x = o ? "mdi:coffee" : i.kind === "dishwasher" ? "mdi:dishwasher" : "mdi:play-circle-outline", S = Vv(r, i).filter((T) => T.urgent), z = `${Math.round(m)} %`, C = v("{0} left").replace("{0}", _), [A, q] = S.length && d !== "run" ? ["mdi:alert-circle-outline", S[0].name + (S.length > 1 ? ` +${S.length - 1}` : "")] : o && d === "run" ? [x, l.solo ? `${M || $} · ${z}` : l.said && x9(r, i.choices, i.amounts) || $] : d === "run" && _ ? ["mdi:timer-outline", l.solo ? `${z} · ${C}` : C + (b ? ` · ${b}` : "")] : d === "run" && l.solo ? ["mdi:timer-outline", `${z} · ${$}`] : d === "delayedstart" ? ["mdi:clock-start", b ? `${$} · ${b}` : $] : ["pause", "finished", "actionrequired", "error", "aborting", "run"].includes(d) ? [d === "pause" ? "mdi:pause-circle-outline" : d === "finished" ? "mdi:check-circle-outline" : d === "run" ? "mdi:timer-outline" : "mdi:alert-circle-outline", $] : w ? ["mdi:door-open", v("Door open")] : M && d !== "inactive" ? [x, M] : [x, $];
       return {
         on: h,
         running: p,
@@ -29850,7 +29854,7 @@ function w9(n, t) {
     }
   };
 }
-function y9(n, t, e) {
+function x9(n, t, e) {
   const i = (o) => n.states[o] && !["unknown", "unavailable"].includes(n.states[o].state), s = t.filter(i).map((o) => B0(n, n.states[o], n.states[o].state)), a = e.filter(i).map((o) => `${n.states[o].state} ${n.states[o].attributes.unit_of_measurement ?? ""}`.trim());
   return [...s, ...a].slice(0, 3).join(" · ");
 }
@@ -29864,7 +29868,7 @@ function vr(n, t, e) {
   return a.slice(o).join(" ");
 }
 const tw = (n) => !!n && !["off", "standby", "unavailable", "unknown", "docked", "idle", "not_home", "closed"].includes(n.state), su = ["pills", "charts", "meters", "switches", "buttons", "selects", "numbers", "footer"];
-function x9(n) {
+function k9(n) {
   const t = n;
   return t.type !== "custom:glass-device-panel" || t.card || Array.isArray(t.cards) && t.cards.length ? !0 : Object.entries(t).some(([e, i]) => e !== "type" && Array.isArray(i) && i.some((s) => typeof s == "string" || !!s.entity || !!s.action));
 }
@@ -29877,10 +29881,10 @@ function vf(n, t) {
 }
 const bc = (n) => Array.isArray(n.sidebar_cards) && n.sidebar_cards.length ? n.sidebar_cards : void 0, ew = (n, t) => bc(t) ? { ...n, cards: bc(t) } : n;
 function Vd(n, t) {
-  const e = _n(t, "panel_"), i = k9(n, t), s = bc(t);
+  const e = _n(t, "panel_"), i = $9(n, t), s = bc(t);
   return s && i.type !== "custom:glass-device-panel" ? Zo({ type: "custom:glass-device-panel", card: i, cards: s }, e) : Zo(ew(i, t), e);
 }
-function k9(n, t) {
+function $9(n, t) {
   if (t.sidebar === "lists") {
     const s = { type: "custom:glass-device-panel" }, a = (t.programs ?? [])[0];
     a?.home_connect && (s.card = { type: "custom:glass-program-panel", home_connect: a.home_connect, ...Y0(t) });
@@ -29903,7 +29907,7 @@ function la(n) {
   for (const d of Object.keys(c)) Array.isArray(c[d]) && !c[d].length && delete c[d];
   return c;
 }
-function $9(n, t) {
+function S9(n, t) {
   const e = n, i = { type: "custom:glass-appliance", kind: "washer", entity: n.entity };
   for (const o of ["name", "icon", "machine", "remaining", "progress", "power", "run_states", "pause_states", "done_states", "run_above", "stages"]) e[o] !== void 0 && (i[o] = e[o]);
   t && (i.completion = t);
@@ -29917,7 +29921,7 @@ const wf = {
   oven: { icon: "mdi:stove", run: "Baking" }
 };
 function yf(n) {
-  const t = n.kind ?? "dishwasher", e = wf[t] ?? wf.dishwasher, i = n.entity.split(".")[0], s = D0(n), a = { entity: n.entity, machine: n.machine, power: n.power, run_states: n.run_states, pause_states: n.pause_states, done_states: n.done_states, run_above: n.run_above }, o = t === "washer" ? $9(n, s) : la(n);
+  const t = n.kind ?? "dishwasher", e = wf[t] ?? wf.dishwasher, i = n.entity.split(".")[0], s = D0(n), a = { entity: n.entity, machine: n.machine, power: n.power, run_states: n.run_states, pause_states: n.pause_states, done_states: n.done_states, run_above: n.run_above }, o = t === "washer" ? S9(n, s) : la(n);
   return {
     entity: n.entity,
     icon: e.icon,
@@ -29946,7 +29950,7 @@ function yf(n) {
     }
   };
 }
-function S9(n) {
+function M9(n) {
   return {
     plain: !0,
     entity: n.entity,
@@ -29962,7 +29966,7 @@ function S9(n) {
   };
 }
 const xf = { mowing: "Mowing", cleaning: "Cleaning", paused: "Paused", returning: "Returning", docked: "Docked", idle: "Idle", error: "Error" };
-function M9(n, t) {
+function z9(n, t) {
   const e = t, i = e.kind === "mower" || e.entity.startsWith("lawn_mower."), s = i ? "lawn_mower" : "vacuum", a = e.entity, o = (h, p, g) => ({ action: { action: "perform-action", perform_action: `${s}.${h}`, target: { entity_id: a } }, icon: p, name: v(g) }), r = n?.services, l = e.stop ?? (i && r?.mammotion?.cancel_job ? { action: "perform-action", perform_action: "mammotion.cancel_job", target: { entity_id: a } } : void 0), c = (h, p, g) => ({ action: h, icon: p, name: v(g) }), d = [
     e.start ? c(e.start, "mdi:play", i ? "Mow" : "Clean") : o(i ? "start_mowing" : "start", "mdi:play", i ? "Mow" : "Clean"),
     e.pause ? c(e.pause, "mdi:pause", "Pause") : o("pause", "mdi:pause", "Pause"),
@@ -30001,7 +30005,7 @@ function V0(n, t) {
   const e = t ? n.states[t] : void 0;
   return !e || ["unknown", "unavailable", "none", ""].includes(e.state) ? "" : /^(input_)?select\./.test(e.entity_id) ? $n(n, e) : n.formatEntityState?.(e) ?? e.state;
 }
-function z9(n) {
+function C9(n) {
   return {
     plain: !0,
     entity: n.entity,
@@ -30016,7 +30020,7 @@ function z9(n) {
     }
   };
 }
-function C9(n) {
+function A9(n) {
   return {
     plain: !0,
     entity: n.entity,
@@ -30043,7 +30047,7 @@ function C9(n) {
     }
   };
 }
-function A9(n, t, e) {
+function T9(n, t, e) {
   const i = t.entity, s = e === "heat_pump" && n ? Xv(td(n, i)).outside : void 0;
   return {
     plain: !0,
@@ -30078,7 +30082,7 @@ const et = (n, t, e, i, s = {}) => ({ list: n, name: t, icon: e, domain: i, ...s
   et("pills", "Door", "mdi:door", ["binary_sensor", "sensor"], { slot: "door", match: /door/, cls: ["door"] }),
   et("selects", "Program", "mdi:format-list-bulleted", ["select", "input_select"], { slot: "program", match: /program|cycle|mode/ }),
   et("buttons", "Start", "mdi:play", ["button", "script"], { match: /start/ })
-], T9 = {
+], q9 = {
   coffee: [
     et("switches", "Power", "mdi:power", ["switch"], { main: !0, esp: "power", match: /power|main/ }),
     et("switches", "Steam boiler", "mdi:kettle-steam-outline", ["switch"], { esp: "steam", match: /steam/ }),
@@ -30162,11 +30166,11 @@ const et = (n, t, e, i, s = {}) => ({ list: n, name: t, icon: e, domain: i, ...s
     et("switches", "Turbo", "mdi:rocket-launch-outline", ["switch"], { match: /turbo|boost|strong|powerful/ }),
     et("switches", "Display", "mdi:led-on", ["switch", "light"], { match: /display|screen|led|panel_light/ })
   ]
-}, q9 = { hvac_mode: "hvac_modes", fan_mode: "fan_modes", swing_mode: "swing_modes", preset_mode: "preset_modes", operation_mode: "operation_list" };
-function E9(n, t, e) {
+}, E9 = { hvac_mode: "hvac_modes", fan_mode: "fan_modes", swing_mode: "swing_modes", preset_mode: "preset_modes", operation_mode: "operation_list" };
+function R9(n, t, e) {
   const i = e.extra?.attribute, s = t.split(".")[0];
   if (!i || !["climate", "water_heater"].includes(s)) return !0;
-  const a = n.states[t]?.attributes ?? {}, o = q9[i];
+  const a = n.states[t]?.attributes ?? {}, o = E9[i];
   return o ? Array.isArray(a[o]) && a[o].length > 1 : a[i] !== void 0 && a[i] !== null;
 }
 const iw = (n) => n?.entities;
@@ -30181,7 +30185,7 @@ const kf = (n, t) => {
   const e = iw(n)?.[t], i = n.states[t];
   return `${t.split(".")[1]} ${e?.translation_key ?? ""} ${String(i?.attributes.friendly_name ?? "").toLowerCase().replace(/\s+/g, "_")}`;
 };
-function R9(n, t, e, i, s, a) {
+function N9(n, t, e, i, s, a) {
   const o = (c) => !!c && !s.has(c) && e.domain.includes(c.split(".")[0]) && (!n.states || !!n.states[c]);
   if (a && e.esp && o(a[e.esp])) return a[e.esp];
   if (a && e.counter !== void 0 && o(a.counters[e.counter])) return a.counters[e.counter];
@@ -30191,12 +30195,12 @@ function R9(n, t, e, i, s, a) {
   return l && (!e.match || e.match.test(kf(n, l)) || e.cls) ? l : e.match && r.find((c) => e.match.test(kf(n, c))) || "";
 }
 function sw(n, t) {
-  const e = {}, i = (h, p) => (e[h] ??= []).push(p), s = Qv(n, t), a = s.home_connect ? [] : T9[t.kind ?? ""] ?? [];
+  const e = {}, i = (h, p) => (e[h] ??= []).push(p), s = Qv(n, t), a = s.home_connect ? [] : q9[t.kind ?? ""] ?? [];
   s.home_connect && i("programs", { name: v("Programs"), icon: "mdi:format-list-checks", home_connect: s.home_connect });
   const o = s.la_marzocco ? U0(n, s.la_marzocco) : void 0, r = td(n, t.entity), l = /* @__PURE__ */ new Set(), c = /* @__PURE__ */ new Set();
   for (const h of a) {
-    let p = n ? R9(n, t, h, r, l, o) : "";
-    p && n && !E9(n, p, h) && (p = ""), p && p !== t.entity && l.add(p), i(h.list, { entity: p, name: v(h.name), icon: h.icon, ...h.extra ?? {} }), c.add(h.name.toLowerCase()), p && c.add(p);
+    let p = n ? N9(n, t, h, r, l, o) : "";
+    p && n && !R9(n, p, h) && (p = ""), p && p !== t.entity && l.add(p), i(h.list, { entity: p, name: v(h.name), icon: h.icon, ...h.extra ?? {} }), c.add(h.name.toLowerCase()), p && c.add(p);
   }
   const d = t.kind === "vacuum" || t.kind === "mower" ? t.kind === "mower" ? "lawn_mower" : "vacuum" : "";
   if (d && t.entity) {
@@ -30210,7 +30214,7 @@ function sw(n, t) {
     }
   return e;
 }
-function Q3(n, t) {
+function Z3(n, t) {
   const e = sw(n, { ...t, ...Object.fromEntries(Object.keys(Xd).map((a) => [a, void 0])) }), i = { ...t }, s = /* @__PURE__ */ new Set();
   for (const a of Object.keys(Xd)) for (const o of t[a] ?? []) o.entity && s.add(String(o.entity));
   for (const a of Object.keys(Xd)) {
@@ -30248,13 +30252,13 @@ function aw(n, t, e) {
   }
   return i;
 }
-const N9 = (n) => v(n === "heat_pump" ? "Heat pump" : "Air conditioner"), $f = 480, P9 = typeof CSS > "u" || CSS.supports("width", "1cqw"), nw = (n) => n >= 210;
-function D9(n, t, e) {
+const P9 = (n) => v(n === "heat_pump" ? "Heat pump" : "Air conditioner"), $f = 480, D9 = typeof CSS > "u" || CSS.supports("width", "1cqw"), nw = (n) => n >= 210;
+function L9(n, t, e) {
   const i = Math.round(Math.max(36, Math.min(54, t * 0.18)));
   return { cx: n / 2, cy: t - e - (nw(t) ? 20 : 2) - i / 2, R: 0, band: i, a0: e, a1: n - e, ak: n / 2, per: 22, flat: !0 };
 }
 const Yr = 190;
-function L9(n, t, e = 0, i = 0, s, a = 0, o = 0) {
+function O9(n, t, e = 0, i = 0, s, a = 0, o = 0) {
   const r = (x) => Math.max(22, Math.min(58, x * 0.24)), l = (x) => [n - x * 0.12, t - x * 0.28];
   let c = Math.max(56, Math.min(n * 0.64, t * 0.5));
   const d = (x, S, z) => !(e || i) || Math.hypot(x - Math.min(x, e), S - Math.min(S, i)) >= z + r(z) / 2 + 6, h = (x) => d(...l(x), x);
@@ -30429,7 +30433,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
     t.style.width = `${Math.ceil(G)}px`, t.closest(".dval")?.style.setProperty("--num-slack", `${Math.max(0, Math.ceil(F) - z).toFixed(1)}px`);
     const st = en(e, m, t.offsetWidth, t.offsetHeight);
     if (!st) return;
-    const V = A && N ? Fy(L >= 1 ? A.to : A.melt ? Hh(A.from, A.to, L, A.moving) : Gh(A.from, A.to, L, A.dir, A.moving), st.w, st.h) : void 0;
+    const V = A && N ? Iy(L >= 1 ? A.to : A.melt ? Hh(A.from, A.to, L, A.moving) : Gh(A.from, A.to, L, A.dir, A.moving), st.w, st.h) : void 0;
     cancelAnimationFrame(this._numRaf);
     const ut = t.nextElementSibling;
     if (ut && A && A.text !== e && !E && (ut.classList.add("wait"), clearTimeout(this._supTimer), this._supTimer = this._sweep !== void 0 ? 0 : window.setTimeout(() => (this._supTimer = 0, ut.classList.remove("wait")), r || !It(this) ? 0 : (N ? E ? Gt.MELT_MS : Gt.MORPH_MS : 0) + 320)), !V) {
@@ -30456,7 +30460,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
       if (xo(t, wo(tt, `m${++Wt}|${e}|${st.w}x${st.h}`)), ut && Z.melt) {
         const at = Dt * Dt * (3 - 2 * Dt), Lt = Math.min(1, Math.max(0, Z.toW < Z.fromW ? (at - 0.5) / 0.5 : at / 0.42));
         let Ot = Z.fromW + (Z.toW - Z.fromW) * Lt * Lt * (3 - 2 * Lt);
-        Dt < 1 && (Ot = Math.max(Ot, Iy(tt) - m.size * 0.06)), Z.unit = Ot, ut.style.transform = `translateX(${(Ot - Z.boxW).toFixed(2)}px)`;
+        Dt < 1 && (Ot = Math.max(Ot, Wy(tt) - m.size * 0.06)), Z.unit = Ot, ut.style.transform = `translateX(${(Ot - Z.boxW).toFixed(2)}px)`;
       }
       if (ut && !Z.melt && (ut.style.transform = Z.boxW - Z.toW > 0.5 ? `translateX(${(Z.toW - Z.boxW).toFixed(2)}px)` : ""), this._numGlass.refresh(), Tt = performance.now() - nt > 5, Dt < 1) this._numRaf = requestAnimationFrame(Vt);
       else if (Z.boxW > Math.ceil(Z.patW) + 0.5) {
@@ -30521,7 +30525,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
   }
   /** What shows under the card's glass parts: its own colour – on the wallpaper itself, that showing through it. */
   _ground(t) {
-    const e = this.hasAttribute("standalone") && !Ys(this._config.card_background) ? b0(t) : void 0, [i, s, a, o] = e ? rk(t) : [0, 0, 0, 1], r = !!e && o < 0.75;
+    const e = this.hasAttribute("standalone") && !Ys(this._config.card_background) ? b0(t) : void 0, [i, s, a, o] = e ? lk(t) : [0, 0, 0, 1], r = !!e && o < 0.75;
     return (r !== this._through || !!e !== this._bare) && (this._through = r, this._bare = !!e, this._numKey = "", this._painted = ""), e ? `rgb(${[i, s, a].map((l, c) => Math.round(l * o + e[c] * (1 - o))).join(", ")})` : oi(t);
   }
   /**
@@ -30630,7 +30634,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
         e.filter((a) => !a.includes("#")),
         i
       ),
-      ...s.map((a) => Q2(t, a.split("#")[0], a.split("#")[1], i))
+      ...s.map((a) => Z2(t, a.split("#")[0], a.split("#")[1], i))
     ]).then(([a, ...o]) => {
       s.forEach((r, l) => a[r] = o[l]);
       for (const r of Object.keys(a)) a[r] = a[r].map((l) => ({ ...l, v: this._home(r, l.v) }));
@@ -30683,7 +30687,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
     if (t.graph === !1) return f;
     const e = Date.now(), i = e - (t.hours ?? 24) * 3600 * 1e3, s = this._lineEntity, a = Math.max(0, Math.min(12, Math.round(t.smoothing ?? 1))), o = s ? ir(this._series[s] ?? [], i, e, Mf, a) : [], r = t.graph_entities.map(($) => {
       const x = this._series[$] ?? [], S = this._hass.states[$];
-      return $.startsWith("binary_sensor.") || (S ? Number.isNaN(parseFloat(S.state)) && !Number.isNaN(er(S.state)) : !1) ? { spans: Z2(x, i, e) } : { values: ir(x, i, e, Mf, a) };
+      return $.startsWith("binary_sensor.") || (S ? Number.isNaN(parseFloat(S.state)) && !Number.isNaN(er(S.state)) : !1) ? { spans: t5(x, i, e) } : { values: ir(x, i, e, Mf, a) };
     }), l = [...o, ...r.flatMap(($) => $.values ?? [])].filter(($) => $ !== void 0);
     if (!l.length) return u`<div class="graph"></div>`;
     let c = Math.min(...l), d = Math.max(...l);
@@ -30755,7 +30759,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
   /** the scale as it lies in the card now */
   _geo() {
     const t = this._config;
-    return t.layout === "ruler" ? D9(this._dw, this._dh, this._dpad) : L9(this._dw, this._dh, this._dtx, this._dty, this._dkeep, Ki(t.dial_x), Ki(t.dial_y));
+    return t.layout === "ruler" ? L9(this._dw, this._dh, this._dpad) : O9(this._dw, this._dh, this._dtx, this._dty, this._dkeep, Ki(t.dial_x), Ki(t.dial_y));
   }
   _toggleModes() {
     this._modesOpen = !this._modesOpen, this._modesOpen ? document.addEventListener("pointerdown", this._closeModes, !0) : document.removeEventListener("pointerdown", this._closeModes, !0), this.requestUpdate();
@@ -30785,7 +30789,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
     if (this._dialRo) return;
     const e = () => {
       const i = Math.round(t.clientWidth), s = Math.round(t.clientHeight);
-      if (!P9) {
+      if (!D9) {
         const _ = getComputedStyle(t), b = i - (parseFloat(_.paddingLeft) || 0) - (parseFloat(_.paddingRight) || 0), w = s - (parseFloat(_.paddingTop) || 0) - (parseFloat(_.paddingBottom) || 0), y = Math.round(Math.max(28, Math.min(0.3 * Math.min(b, w), (b - 36) / 2.6, 104)));
         if (y !== this._dnumFb) {
           this._dnumFb = y, this.requestUpdate(), this.updateComplete.then(e);
@@ -30973,7 +30977,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
     const t = this._config, e = this._hass;
     if (!t?.device_kind || !e) return;
     const i = aw(e, t.device_kind, t.device_entity ?? t.entity), s = document.createElement("glass-device-panel");
-    return s.setAttribute("glass-inherited", ""), s.setAttribute("glass", "none"), s.style.setProperty("--g-text", "inherit"), s.style.setProperty("--g-text-2", "inherit"), s.setConfig(i), s.hass = e, { title: t.device_name ?? N9(t.device_kind), el: s };
+    return s.setAttribute("glass-inherited", ""), s.setAttribute("glass", "none"), s.style.setProperty("--g-text", "inherit"), s.style.setProperty("--g-text-2", "inherit"), s.setConfig(i), s.hass = e, { title: t.device_name ?? P9(t.device_kind), el: s };
   }
   _room() {
     const t = this._config, e = this._hass, i = e.states[t.entity];
@@ -31290,7 +31294,7 @@ const vc = (n) => n * Math.PI / 180, Ki = (n) => Number.isFinite(Number(n)) ? Nu
     return { columns: 6, rows: 3, min_rows: 2 };
   }
 };
-Gt.sidebarCapable = !0, Gt.parts = v2, Gt.CLASSIC_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', Gt.MORPH_MS = 420, Gt.MELT_MS = 1400, Gt.styles = [
+Gt.sidebarCapable = !0, Gt.parts = w2, Gt.CLASSIC_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', Gt.MORPH_MS = 420, Gt.MELT_MS = 1400, Gt.styles = [
   H.styles,
   Kt,
   we,
@@ -33037,9 +33041,9 @@ ft("glass-thermostat", au, {
   name: "Glass – thermostat",
   description: "Room temperature with set point controls and a soft history graph, styled like the room cards."
 });
-const wa = 150, Ei = 240, _i = 78, O9 = 5 * 6e4, F9 = (n) => !!n && n !== "none";
+const wa = 150, Ei = 240, _i = 78, F9 = 5 * 6e4, I9 = (n) => !!n && n !== "none";
 function zf(n, t) {
-  const e = n ?? (F9(t) ? "frosted" : void 0);
+  const e = n ?? (I9(t) ? "frosted" : void 0);
   return e ? { cls: `mat mat-${e}`, style: ct(t) } : { cls: "", style: "" };
 }
 function Qd(n) {
@@ -33134,7 +33138,7 @@ const Kn = (n, t) => {
     if (!i.length) return u`<div class="frame surface"><span class="name">${v("Pick a timer helper")}</span></div>`;
     this._sel >= i.length && (this._sel = 0);
     const s = i[this._sel], a = e.states[s.entity], o = this._now(a), r = Math.max(t.max_minutes ?? 60, Math.ceil(o.dur / 60)), l = this._done.get(s.entity);
-    l && Date.now() - l > O9 && this._done.delete(s.entity);
+    l && Date.now() - l > F9 && this._done.delete(s.entity);
     const c = this._done.has(s.entity) && o.state === "idle", d = o.state === "active", h = o.state === "paused", p = !d && !h, g = this._drag ?? (p ? c ? 0 : o.dur / 60 : o.left / 60), m = Math.min(1, Math.max(0, g / r)), _ = I(Si(t.color, "orange")) ?? "#ff9f0a", [b, w] = Kn(wa, _i), [y, k] = Kn(wa + Ei, _i), [M, $] = Kn(wa + Ei * m, _i), x = Ei * m, S = `M ${b} ${w} A ${_i} ${_i} 0 1 1 ${y} ${k}`, z = m > 1e-3 ? `M ${b} ${w} A ${_i} ${_i} 0 ${x > 180 ? 1 : 0} 1 ${M} ${$}` : "", [C, A] = Kn(wa, _i + 13), [q, T] = Kn(wa + Ei, _i + 13), P = _t(e), N = d && a?.attributes.finishes_at ? new Intl.DateTimeFormat(P, { hour: "numeric", minute: "2-digit" }).format(new Date(a.attributes.finishes_at)) : "", E = this._drag !== void 0 ? Vr(this._drag * 60) : d || h ? Vr(o.left) : c ? "0:00" : Vr(o.dur), L = c ? v("Done") : d ? v("left") : h ? v("Paused") : this._drag !== void 0 ? v("Set to") : v("Timer"), W = zf(t.buttons_glass, t.buttons_color), O = zf(t.chips_glass, t.chips_color), U = t.name ?? s.name ?? a?.attributes.friendly_name ?? v("Timer"), F = t.presets ?? [1, 3, 5, 10], G = (V, ut, Pt, Ct = "") => u`<button class="tb ${Ct} ${Ct.includes("go") ? "" : W.cls}" style=${Ct.includes("go") ? "" : W.style} aria-label=${ut} title=${ut} @click=${Pt}>
         <ha-icon .icon=${V}></ha-icon><span>${ut}</span>
       </button>`, st = c ? [G("mdi:check", v("OK"), () => (this._done.delete(s.entity), this.requestUpdate()), "go")] : d ? [G("mdi:pause", v("Pause"), () => this._call("pause", s.entity)), G("mdi:plus", v("1 min"), () => this._call("start", s.entity, { duration: Cf(Math.round(this._now(e.states[s.entity]).left) + 60) })), G("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : h ? [G("mdi:play", v("Resume"), () => this._call("start", s.entity), "go"), G("mdi:close", v("Cancel"), () => this._call("cancel", s.entity))] : F.map(
@@ -33187,7 +33191,7 @@ const Kn = (n, t) => {
     </div>`;
   }
 };
-Pc.parts = w2, Pc.styles = [
+Pc.parts = y2, Pc.styles = [
   H.styles,
   Rt,
   it`
@@ -33624,7 +33628,7 @@ const X0 = it`
   _mat(t, e) {
     const i = Vc(e), s = i ? `rgb(${i.rgb})` : void 0;
     if (!t) return s ? { cls: "mat mat-frosted", style: ct(s, Math.round(i.a / 0.6 * 100)), mat: "frosted" } : { cls: "", style: "", mat: "" };
-    const a = R1(t);
+    const a = N1(t);
     return { cls: `mat mat-${a}`, style: s ? ct(s, Math.round(i.a / 0.6 * 100)) : "", mat: a };
   }
   /** A glass card in it: on the window as it is (no glass of its own), or in the sidebar's tile_glass, its controls in control_glass. */
@@ -33862,7 +33866,7 @@ const X0 = it`
         const S = t.cards[x].visibility;
         return !e && S && this.hass && !Et(S, this.hass) || e && this._otherTab(t.cards, S) ? f : e ? u`<div class="srow kid" data-row=${`${this.cardsKey ?? "cards"}:${x}`}>${$}</div>` : u`<div class="kid">${$}</div>`;
       }) : f
-    }, k = [...(t.order ?? []).filter(($) => $ in y), ...q1.filter(($) => !(t.order ?? []).includes($))], M = d.length ? u`<div class="btns foot" data-group=${b("footer")}>${d.map(($) => _("footer", $, (x) => this._button(x)))}</div>` : f;
+    }, k = [...(t.order ?? []).filter(($) => $ in y), ...E1.filter(($) => !(t.order ?? []).includes($))], M = d.length ? u`<div class="btns foot" data-group=${b("footer")}>${d.map(($) => _("footer", $, (x) => this._button(x)))}</div>` : f;
     return u`${[...new Set(k)].map(($) => y[$]())}${M}`;
   }
   /** Whether `cond` asks for a tab (of glass-tabs in the same list) that is not the open one. */
@@ -34277,7 +34281,7 @@ ft("glass-program-panel", ru, {
   name: "Glass – program panel",
   description: "A Home Connect appliance's side panel: its state, programs, options, start / pause / stop."
 });
-const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { comfort: "Comfort", confort: "Comfort", home: "Home", sleep: "Sleep", eco: "Eco", away: "Away" }, Xi = 300, Ee = 22, Ef = 13, U9 = 40, B9 = 34, Xr = 20, Oo = class Oo extends H {
+const W9 = "#0084FF", qf = "#ff9500", j9 = "rgba(160, 160, 165, 0.78)", U9 = { comfort: "Comfort", confort: "Comfort", home: "Home", sleep: "Sleep", eco: "Eco", away: "Away" }, Xi = 300, Ee = 22, Ef = 13, B9 = 40, H9 = 34, Xr = 20, Oo = class Oo extends H {
   constructor() {
     super(), this._outside = (t) => {
       t.composedPath().includes(this) || this._toggle(!1);
@@ -34310,7 +34314,7 @@ const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { c
   }
   /** One beam (head, white core, fading tail) along a pipe, like the energy card's laser. */
   _beam(t, e, i, s) {
-    const a = e / U9, o = Math.min(B9 * a / e, a * 0.6), r = o / Xr, l = `offset-path:path('${t}');animation-duration:${a.toFixed(2)}s;`, c = (d) => `animation-delay:${(-o + d * r).toFixed(3)}s;`;
+    const a = e / B9, o = Math.min(H9 * a / e, a * 0.6), r = o / Xr, l = `offset-path:path('${t}');animation-duration:${a.toFixed(2)}s;`, c = (d) => `animation-delay:${(-o + d * r).toFixed(3)}s;`;
     return B`
       <g filter="url(#${s}-t)">
         ${Array.from({ length: Xr }, (d, h) => {
@@ -34324,7 +34328,7 @@ const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { c
   _node(t, e, i, s, a, o, r = "") {
     return u`<div
       class="node ${!!i ? "lit" : ""} ${r}"
-      style="left:${t[0] / Xi * 100}%;top:${t[1] / e * 100}%;--c:${i ?? `var(--hp-idle, ${W9})`}"
+      style="left:${t[0] / Xi * 100}%;top:${t[1] / e * 100}%;--c:${i ?? `var(--hp-idle, ${j9})`}"
       title=${o}
     >
       <ha-icon .icon=${s}></ha-icon>
@@ -34348,7 +34352,7 @@ const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { c
     const i = this._config, s = this._st("mode");
     if (!s) return f;
     const a = i.entities.mode, o = a.split(".")[0], r = o === "climate", l = s.attributes.hvac_modes ?? [], c = l.find((y) => y !== "off"), d = !r || s.state !== "off", h = (r ? s.attributes.preset_modes : s.attributes.options) ?? [], p = r ? d ? s.attributes.preset_mode : void 0 : s.state, g = (y, k, M) => this._hass?.callService(y, k, { entity_id: a, ...M }), m = (y) => {
-      const k = j9[y.toLowerCase()];
+      const k = U9[y.toLowerCase()];
       return k ? v(k) : y.length > 3 && y === y.toUpperCase() ? y[0] + y.slice(1).toLowerCase() : y;
     }, _ = async (y) => {
       if (D("selection"), !r) return void g(o, "select_option", { option: y });
@@ -34379,7 +34383,7 @@ const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { c
   render() {
     const t = this._config, e = this._hass;
     if (!t || !e) return f;
-    const i = (G, st) => G && G !== "none" ? I(G) ?? st : st, s = i(t.gas_color, I9), a = i(t.heating_color, qf), o = i(t.dhw_color, qf), r = t.show_animation !== !1, l = "gb", c = this._on("boiler"), d = this._on("demand"), h = !!this._st("pump"), p = !!this._st("dhw") || !!this._st("dhw_active"), g = this._on("dhw_active"), m = !g && (h ? this._on("pump") : c && (!this._st("demand") || d)), _ = this._val("outside", "°"), b = _ ? 64 : 34, w = b + (p ? 62 : 34), y = h && p, k = y ? 4 : 3 + (h || p ? 1 : 0), M = y ? [26, 100, 206, 274] : Array.from({ length: k }, (G, st) => 26 + st * (Xi - 52) / (k - 1)), $ = M[1], x = p ? M[2] : M[k - 1], S = y ? ($ + x) / 2 : M[2], z = M[k - 1], C = y ? Ef : Ee, A = (G) => [G, b], q = (G, st, V, ut) => ({ d: `M${G + st + 2},${b} L${V - ut - 2},${b}`, len: V - G - st - ut - 4 }), T = [
+    const i = (G, st) => G && G !== "none" ? I(G) ?? st : st, s = i(t.gas_color, W9), a = i(t.heating_color, qf), o = i(t.dhw_color, qf), r = t.show_animation !== !1, l = "gb", c = this._on("boiler"), d = this._on("demand"), h = !!this._st("pump"), p = !!this._st("dhw") || !!this._st("dhw_active"), g = this._on("dhw_active"), m = !g && (h ? this._on("pump") : c && (!this._st("demand") || d)), _ = this._val("outside", "°"), b = _ ? 64 : 34, w = b + (p ? 62 : 34), y = h && p, k = y ? 4 : 3 + (h || p ? 1 : 0), M = y ? [26, 100, 206, 274] : Array.from({ length: k }, (G, st) => 26 + st * (Xi - 52) / (k - 1)), $ = M[1], x = p ? M[2] : M[k - 1], S = y ? ($ + x) / 2 : M[2], z = M[k - 1], C = y ? Ef : Ee, A = (G) => [G, b], q = (G, st, V, ut) => ({ d: `M${G + st + 2},${b} L${V - ut - 2},${b}`, len: V - G - st - ut - 4 }), T = [
       { ...q(M[0], Ee, $, Ee), on: c, color: s },
       ...h ? [
         { ...q($, Ee, S, C), on: m, color: a },
@@ -34434,7 +34438,7 @@ const I9 = "#0084FF", qf = "#ff9500", W9 = "rgba(160, 160, 165, 0.78)", j9 = { c
     return u`<div class="frame ${r ? "" : "still"} ${this.tile}" style=${F}>${t.name ? u`<div class="title">${t.name}</div>` : f} ${E} ${U}</div>`;
   }
 };
-Oo.sidebarCapable = !0, Oo.parts = k2, Oo.styles = [
+Oo.sidebarCapable = !0, Oo.parts = $2, Oo.styles = [
   H.styles,
   Kt,
   it`
@@ -34814,7 +34818,7 @@ const Rf = () => [
   { name: v("Close"), value: 0 },
   { name: v("Half"), value: 50 },
   { name: v("Open"), value: 100 }
-], eh = 4, Nf = 8, H9 = 176, G9 = ["gate", "garage", "door", "window", "damper"], K9 = {
+], eh = 4, Nf = 8, G9 = 176, K9 = ["gate", "garage", "door", "window", "damper"], Y9 = {
   gate: ["mdi:gate", "mdi:gate-open"],
   garage: ["mdi:garage", "mdi:garage-open"],
   door: ["mdi:door-closed", "mdi:door-open"],
@@ -35072,9 +35076,9 @@ const ih = (n) => B`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><p
     if (t.kind && t.kind !== "auto") return t.kind;
     if (/^(input_)?number\./.test(t.entity ?? "")) return "desk";
     const e = this._hass?.states[t.entity]?.attributes ?? {};
-    if (G9.includes(e.device_class)) return "gate";
+    if (K9.includes(e.device_class)) return "gate";
     const i = e.supported_features;
-    return !!t.tilts?.length || t.slats === "full" || t.slats === "bar" || e.current_tilt_position !== void 0 || typeof i == "number" && (i & H9) !== 0 ? "blind" : "roller";
+    return !!t.tilts?.length || t.slats === "full" || t.slats === "bar" || e.current_tilt_position !== void 0 || typeof i == "number" && (i & G9) !== 0 ? "blind" : "roller";
   }
   /** A cover feature; an entity without supported_features is taken to have it. */
   _can(t, e) {
@@ -35259,7 +35263,7 @@ const ih = (n) => B`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><p
       return u`<button class="round side ${Lt ? `mat-${Lt}` : "auto"} ${Me(t.choices_color) ? "tinted" : ""} ${zt ? "cur" : ""}" style=${ct(t.choices_color)} title=${at.name ?? ""} aria-label=${at.name ?? ""} aria-pressed=${zt ? "true" : "false"} @click=${() => this._choose(tt, at)}>
         ${at.deg !== void 0 && !at.icon ? sh(at.deg) : tt === "pos" && F(at) ? ih(at.value) : u`<ha-icon .icon=${at.icon ?? "mdi:circle-small"}></ha-icon>`}
       </button>`;
-    }, bt = (tt, at, Lt) => tt === "liquid-gl" || tt === "dark-liquid-gl" ? St(tt, at) : Jr(tt, at, Lt), Q = bt(t.bar_glass, t.bar_color, "frosted"), j = bt(t.slats_glass, t.slats_color, "flat"), X = Jr(t.tray_glass, t.tray_color, "flat"), mt = this._icon(A, l), Z = r || a && this._deskDir ? "moving" : "", Wt = K9[i.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], Tt = (tt) => (at) => this._slide(tt, at), Vt = `--c-on:${I(l) ?? "transparent"};--fill:${c ?? "var(--c-on)"};--c-pause:${I(t.pause_color ?? l) ?? "transparent"}`, nt = t.pause && !t.hide_pause ? u`<button
+    }, bt = (tt, at, Lt) => tt === "liquid-gl" || tt === "dark-liquid-gl" ? St(tt, at) : Jr(tt, at, Lt), Q = bt(t.bar_glass, t.bar_color, "frosted"), j = bt(t.slats_glass, t.slats_color, "flat"), X = Jr(t.tray_glass, t.tray_color, "flat"), mt = this._icon(A, l), Z = r || a && this._deskDir ? "moving" : "", Wt = Y9[i.attributes.device_class] ?? ["glass:blind", "glass:blind-open"], Tt = (tt) => (at) => this._slide(tt, at), Vt = `--c-on:${I(l) ?? "transparent"};--fill:${c ?? "var(--c-on)"};--c-pause:${I(t.pause_color ?? l) ?? "transparent"}`, nt = t.pause && !t.hide_pause ? u`<button
             class="round pause mat-${t.pause_glass ?? "dark"} ${d !== void 0 ? "on" : ""}"
             style=${ct(t.pause_button_color)}
             title=${d !== void 0 ? v("Automation paused for {n} more min – tap to resume", { n: Math.ceil(d * (t.pause_duration ?? 3600) / 60) }) : v("Pause the automation")}
@@ -35457,7 +35461,7 @@ const ih = (n) => B`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><p
     };
   }
 };
-Ua.sidebarCapable = !0, Ua.parts = f2, Ua.properties = { ...H.properties, _drag: { state: !0 } }, Ua.styles = [
+Ua.sidebarCapable = !0, Ua.parts = _2, Ua.properties = { ...H.properties, _drag: { state: !0 } }, Ua.styles = [
   H.styles,
   Kt,
   we,
@@ -36627,15 +36631,15 @@ ft("glass-blind", cu, {
   name: "Glass – blind",
   description: "A room's blind, roller or gate: position and tilt bars (tap or drag), stop while it moves, quick choices, the automation's pause."
 });
-function Y9() {
+function V9() {
   const n = import.meta.url;
   return new URL("./demo-alarm-morning.jpg?v=2", n).href;
 }
-function V9() {
+function X9() {
   return new URL("./demo-alarm-night.jpg?v=1", import.meta.url).href;
 }
 const Qr = /* @__PURE__ */ new Map(), ah = /* @__PURE__ */ new Map();
-function X9(n) {
+function J9(n) {
   try {
     const t = document.createElement("canvas");
     t.width = 32, t.height = 4;
@@ -36705,7 +36709,7 @@ const Ba = class Ba extends H {
       i.crossOrigin && (i.removeAttribute("crossorigin"), i.src = t);
     }, i.onload = () => {
       i.naturalWidth && i.naturalHeight && Qr.set(t, i.naturalWidth / i.naturalHeight);
-      const s = X9(i);
+      const s = J9(i);
       s && ah.set(t, s), this.requestUpdate();
     }, i.src = t;
   }
@@ -36767,7 +36771,7 @@ const Ba = class Ba extends H {
       }
       this._done.add(t.h.ringing), this.requestUpdate(), this._config.overlay && this.remove();
       try {
-        e ? await sk(this._hass, t.h, this._config.snooze ?? 10) : await Rv(this._hass, t.h);
+        e ? await ak(this._hass, t.h, this._config.snooze ?? 10) : await Rv(this._hass, t.h);
       } catch (i) {
         console.warn("glass-alarm-ring:", i), this._done.delete(t.h.ringing), this.requestUpdate();
       }
@@ -36810,7 +36814,7 @@ const Ba = class Ba extends H {
     if (!t.inline) return this._editing && !this._inBar() ? this._placeholder() : f;
     const e = this._ringing(), i = t.preview || this._sample || this._editing || !t.overlay && document.documentElement.hasAttribute("glass-ring-sample"), s = e[0] ?? (i ? { h: ks(1), name: v("Alarm"), sample: !0 } : void 0);
     if (!s) return f;
-    const a = t.style !== "simple", o = /* @__PURE__ */ new Date(), r = Cv(this._hass, o.getHours(), o.getMinutes()), l = new Intl.DateTimeFormat(_t(this._hass), { weekday: "long", day: "numeric", month: "long" }).format(o), c = a && this._night(), d = a ? c ? rt(ii(t.night_panel_glass ?? "dark-liquid-gl", t.night_panel_color, "dark-liquid-gl"), t, "night_panel") : rt(ii(t.panel_glass ?? "liquid-gl", t.panel_color, "liquid-gl"), t, "panel") : void 0, h = c ? t.night_image || V9() : t.image || Y9(), p = a ? this._ratio(h) : void 0, g = rt(ii(t.controls_glass, t.controls_color, "dark"), t, "controls"), m = t.snooze ?? 10, _ = e.length > 1 ? u`<span class="more">+${e.length - 1}</span>` : f;
+    const a = t.style !== "simple", o = /* @__PURE__ */ new Date(), r = Cv(this._hass, o.getHours(), o.getMinutes()), l = new Intl.DateTimeFormat(_t(this._hass), { weekday: "long", day: "numeric", month: "long" }).format(o), c = a && this._night(), d = a ? c ? rt(ii(t.night_panel_glass ?? "dark-liquid-gl", t.night_panel_color, "dark-liquid-gl"), t, "night_panel") : rt(ii(t.panel_glass ?? "liquid-gl", t.panel_color, "liquid-gl"), t, "panel") : void 0, h = c ? t.night_image || X9() : t.image || V9(), p = a ? this._ratio(h) : void 0, g = rt(ii(t.controls_glass, t.controls_color, "dark"), t, "controls"), m = t.snooze ?? 10, _ = e.length > 1 ? u`<span class="more">+${e.length - 1}</span>` : f;
     return u`<div
       class="frame ${this.tile} ${a ? "photo-style" : "simple"} ${c ? "night" : ""}"
       style=${[p ? `--ring-photo-ratio:${p}` : "", ah.has(h) ? `--ring-under:${ah.get(h)}` : ""].join(";")}
@@ -36844,7 +36848,7 @@ const Ba = class Ba extends H {
     </div>`;
   }
 };
-Ba.popupCapable = !1, Ba.parts = b2, Ba.properties = { ...H.properties, preview: { type: Boolean } }, Ba.styles = [
+Ba.popupCapable = !1, Ba.parts = v2, Ba.properties = { ...H.properties, preview: { type: Boolean } }, Ba.styles = [
   H.styles,
   Kt,
   it`
@@ -37196,7 +37200,7 @@ ft("glass-alarm-ring", du, {
   name: "Glass – alarm ringing",
   description: "An alarm of the Glass alarms card ringing: Snooze and slide to stop, over the dashboard or in a pop-up; a morning photo under liquid glass, or simple."
 });
-const J9 = { wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" } }, Df = {
+const Q9 = { wallpaper: "glass:room-brown-day", dark: { wallpaper: "glass:room-brown-night" } }, Df = {
   classic: { label: "Classic – column left", columns: (n) => `${n} minmax(0, 1fr)`, rows: "auto minmax(0, 1fr)", areas: ["header top", "left main"], thumb: { cols: "1fr 2.6fr", rows: "1fr 3.2fr" } },
   right: { label: "Column right", columns: (n) => `minmax(0, 1fr) ${n}`, rows: "auto minmax(0, 1fr)", areas: ["top header", "main left"], thumb: { cols: "2.6fr 1fr", rows: "1fr 3.2fr" } },
   sidebar: {
@@ -37235,14 +37239,14 @@ function cr(n, t, e = 0) {
   }
 }
 const wc = /* @__PURE__ */ new Map(), lw = (n) => n.type === "custom:bubble-card" && n.card_type === "pop-up" || n.type === "custom:glass-popup";
-function Q9(n) {
+function Z9(n) {
   const t = cr(n, lw);
   return t?.hash ? { hash: `#${String(t.hash).replace(/^#/, "")}`, name: t.name, icon: t.icon, card: t } : void 0;
 }
 function cw(n, t) {
   let e = !1;
   for (const i of n ?? []) {
-    const s = Q9(i);
+    const s = Z9(i);
     s && !wc.has(s.hash) && (wc.set(s.hash, { name: s.name, icon: s.icon, source: t }), e = !0);
   }
   e && window.dispatchEvent(new Event("glass-popups"));
@@ -37251,13 +37255,13 @@ function yc(n) {
   return cr(n, lw) ? "popup" : cr(n, (t) => t.type === "custom:bubble-card" && t.card_type === "horizontal-buttons-stack") ? "nav" : "other";
 }
 const nh = /* @__PURE__ */ new Map();
-function Z9(n, t) {
+function t$(n, t) {
   let e = nh.get(t);
   return e || (e = n.callWS({ type: "lovelace/config", url_path: t }).catch((i) => {
     console.warn(`glass-cards: overlay_source ${t} could not be loaded`, i), nh.delete(t);
   }), nh.set(t, e)), e;
 }
-function t$(n) {
+function e$(n) {
   if (!n || !Object.keys(n).length) return;
   const t = [document];
   for (; t.length; ) {
@@ -37277,17 +37281,17 @@ function t$(n) {
     e.querySelectorAll("*").forEach((s) => s.shadowRoot && t.push(s.shadowRoot));
   }
 }
-function e$(n) {
+function i$(n) {
   const t = n?.cards ?? [], e = t.findIndex((i) => yc(i) === "popup");
   return e < 0 || Array.isArray(t[e]?.cards) && t[e].type === "custom:bubble-card" ? t : [...t.slice(0, e), { type: "vertical-stack", cards: t.slice(e) }];
 }
-async function i$(n, t) {
-  const e = await Z9(n, t.dashboard);
+async function s$(n, t) {
+  const e = await t$(n, t.dashboard);
   if (!e) return;
-  t$(e.button_card_templates);
+  e$(e.button_card_templates);
   const i = t.views ?? (t.view !== void 0 ? [t.view] : void 0), a = (e.views ?? []).filter(
     (r, l) => !i || i.some((c) => c === l || c === r.path || c === r.title || String(c) === String(l))
-  ).flatMap((r) => [...r.cards ?? [], ...(r.sections ?? []).flatMap(e$)]), o = t.filter === "all" ? a : a.filter((r) => yc(r) !== "other");
+  ).flatMap((r) => [...r.cards ?? [], ...(r.sections ?? []).flatMap(i$)]), o = t.filter === "all" ? a : a.filter((r) => yc(r) !== "other");
   return cw(o, t.dashboard), t.nav === !1 ? o.filter((r) => yc(r) !== "nav") : o;
 }
 function ln(n) {
@@ -37334,15 +37338,15 @@ function hw(n) {
   const t = n.indexOf(Math.max(...n));
   return n.map((e, i) => i === t ? "1" : `${Math.round(e)}px`);
 }
-function s$(n) {
+function a$(n) {
   return !!cr(n, (t) => t.type === "custom:bubble-card");
 }
-const a$ = ["url", "entity", "streams", "poster", "poster_remote", "title", "mode", "media", "server", "ui", "muted", "background", "intersection", "style", "shortcuts", "ptz", "digital_ptz", "mse", "webrtc"], Of = (n) => !!n && n !== "none";
+const n$ = ["url", "entity", "streams", "poster", "poster_remote", "title", "mode", "media", "server", "ui", "muted", "background", "intersection", "style", "shortcuts", "ptz", "digital_ptz", "mse", "webrtc"], Of = (n) => !!n && n !== "none";
 function Ji(n, t, e) {
   const i = n ?? (Of(t) ? e : void 0);
   return i ? { cls: `mat mat-${i}`, style: ct(Of(t) ? t : void 0) } : { cls: "", style: "" };
 }
-const n$ = {
+const o$ = {
   person: "mdi:account",
   face: "mdi:face-recognition",
   car: "mdi:car",
@@ -37382,7 +37386,7 @@ const n$ = {
   rabbit: "Rabbit",
   bus: "Bus",
   truck: "Truck"
-}, oh = (n) => n$[n] ?? "mdi:shape-outline", rh = (n) => Ff[n] ? v(Ff[n]) : n.replace(/_/g, " ").replace(/^./, (t) => t.toUpperCase()), If = 6 * 3600, Wf = /* @__PURE__ */ new Map();
+}, oh = (n) => o$[n] ?? "mdi:shape-outline", rh = (n) => Ff[n] ? v(Ff[n]) : n.replace(/_/g, " ").replace(/^./, (t) => t.toUpperCase()), If = 6 * 3600, Wf = /* @__PURE__ */ new Map();
 async function jf(n, t) {
   const e = Wf.get(t);
   if (e && e.until > Date.now()) return e.url;
@@ -37390,14 +37394,14 @@ async function jf(n, t) {
   return Wf.set(t, { url: i.path, until: Date.now() + (If - 600) * 1e3 }), i.path;
 }
 let lh;
-function o$() {
+function r$() {
   if (lh === void 0) {
     const n = navigator.userAgent, t = !!window.webkit?.messageHandlers?.externalBus, e = /iPad|iPhone|iPod/.test(n) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1, i = /AppleWebKit/.test(n) && !/Chrome\/|Chromium|Android|Edg\//.test(n);
     lh = t || e || i;
   }
   return lh;
 }
-function r$(n) {
+function l$(n) {
   const t = (e) => (n[e] << 24 | n[e + 1] << 16 | n[e + 2] << 8 | n[e + 3]) >>> 0;
   for (let e = 0; e + 8 <= n.length; ) {
     let i = t(e);
@@ -37411,16 +37415,16 @@ function r$(n) {
     e += i;
   }
 }
-async function l$(n) {
+async function c$(n) {
   const t = await fetch(n, { credentials: "same-origin" });
   if (!t.ok) throw new Error(`clip ${t.status}`);
   const e = new Uint8Array(await t.arrayBuffer());
-  return r$(e), URL.createObjectURL(new Blob([e], { type: "video/mp4" }));
+  return l$(e), URL.createObjectURL(new Blob([e], { type: "video/mp4" }));
 }
-const c$ = (n) => !!n?.demo, hu = (n) => ui(`glass:demo/${n}`), Es = (n, t) => c$(n) && !!t && !t.url && !t.streams && !t.live_card && !t.frigate_instance, el = (n) => {
+const d$ = (n) => !!n?.demo, hu = (n) => ui(`glass:demo/${n}`), Es = (n, t) => d$(n) && !!t && !t.url && !t.streams && !t.live_card && !t.frigate_instance, el = (n) => {
   const t = `${n.frigate_camera ?? ""} ${n.camera ?? ""} ${n.name ?? ""}`;
   return /garage/i.test(t) ? "garage" : /terrace/i.test(t) ? "terrace" : /garden|zahrad/i.test(t) ? "garden" : "front";
-}, d$ = {
+}, h$ = {
   front: [
     [4, 18, 24, ["dog"], !1],
     [3, 165, 41, ["person"], !0],
@@ -37456,10 +37460,10 @@ function Bf(n) {
     a(), setInterval(a, 250);
   }, i.src = n, t;
 }
-function h$(n) {
+function p$(n) {
   const t = Date.now() / 1e3, e = [];
   for (const { i, cam: s } of n)
-    for (const [a, o, r, l, c] of d$[s]) {
+    for (const [a, o, r, l, c] of h$[s]) {
       const d = Math.floor(t - o * 60);
       e.push({ id: `demo-${s}-${a}`, cam: i, fcam: s, start: d, end: d + r, labels: l, alert: c, thumb: hu(`event-${s}-${a}.webp`), clip: "" });
     }
@@ -37698,7 +37702,7 @@ const Fo = class Fo extends H {
     }
     const l = this._sevNow();
     if (a.length && a.every((c) => Es(t, s[c]))) {
-      this._recs = h$(a.map((c) => ({ i: c, cam: el(s[c]) }))).filter((c) => l === "all" || c.alert === (l === "alert"));
+      this._recs = p$(a.map((c) => ({ i: c, cam: el(s[c]) }))).filter((c) => l === "all" || c.alert === (l === "alert"));
       return;
     }
     try {
@@ -37838,11 +37842,11 @@ const Fo = class Fo extends H {
    *  when another clip was asked for meanwhile. */
   async _clip(t, e) {
     const i = await jf(t, e);
-    if (!o$()) return { url: i, dl: i };
+    if (!r$()) return { url: i, dl: i };
     const s = ++this._clipKey;
     this._note = v("Loading…");
     try {
-      const a = await l$(i);
+      const a = await c$(i);
       return s !== this._clipKey ? void URL.revokeObjectURL(a) : { url: a, dl: i };
     } finally {
       s === this._clipKey && this._note === v("Loading…") && (this._note = void 0);
@@ -37957,7 +37961,7 @@ const Fo = class Fo extends H {
     else {
       const s = {};
       for (const o of [this._config, e])
-        for (const r of a$) o[r] !== void 0 && !(o === this._config && (r === "url" || r === "entity")) && (s[r] = o[r]);
+        for (const r of n$) o[r] !== void 0 && !(o === this._config && (r === "url" || r === "entity")) && (s[r] = o[r]);
       if (!s.url && !s.entity && !s.streams) {
         if (!e.camera) return;
         s.entity = e.camera;
@@ -38313,7 +38317,7 @@ const Fo = class Fo extends H {
     return 6;
   }
 };
-Fo.parts = j2, Fo.properties = {
+Fo.parts = U2, Fo.properties = {
   ...H.properties,
   _pick: { state: !0 },
   _play: { state: !0 },
@@ -39395,7 +39399,7 @@ const pw = it`
   .menu ha-icon {
     --mdc-icon-size: 18px;
   }
-`, p$ = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, ch = ["away", "home", "night", "vacation", "custom_bypass"], ri = {
+`, u$ = { home: 1, away: 2, night: 4, custom_bypass: 16, vacation: 32 }, ch = ["away", "home", "night", "vacation", "custom_bypass"], ri = {
   away: { label: "Away", icon: "mdi:shield-lock" },
   home: { label: "Home", icon: "mdi:shield-home" },
   night: { label: "Night", icon: "mdi:shield-moon" },
@@ -39412,7 +39416,7 @@ const pw = it`
   pending: { label: "Enter the code", icon: "mdi:shield-alert-outline", tone: "warn" },
   triggered: { label: "Alarm!", icon: "mdi:alarm-light", tone: "alarm" },
   disarming: { label: "Disarming", icon: "mdi:shield-sync-outline", tone: "wait" }
-}, u$ = (n) => n === "disarmed" || !!n?.startsWith("armed_"), uw = (n) => !!n && n !== "none", Hf = {
+}, g$ = (n) => n === "disarmed" || !!n?.startsWith("armed_"), uw = (n) => !!n && n !== "none", Hf = {
   door: ["mdi:door-closed", "mdi:door-open"],
   garage_door: ["mdi:garage", "mdi:garage-open"],
   opening: ["mdi:door-closed", "mdi:door-open"],
@@ -39434,7 +39438,7 @@ function Qi(n, t) {
   return n ? { cls: `mat mat-${n}`, style: uw(t) ? ct(t) : "" } : { cls: "", style: "" };
 }
 let dh, Yf;
-function g$(n) {
+function m$(n) {
   return (!dh || Yf?.connection !== n.connection) && (Yf = n, dh = n.callWS({ type: "alarmo/entities" }).then((t) => new Map(t.map((e) => [e.entity_id, String(e.area_id)]))).catch(() => {
   })), dh;
 }
@@ -39521,7 +39525,7 @@ const Vn = /* @__PURE__ */ new Set(), xa = /* @__PURE__ */ new Map(), Ha = class
   /* ---------- Alarmo ---------- */
   hassChanged(t) {
     const e = this._st?.state;
-    if (this._alarmo === void 0 && this._config && g$(t).then((s) => {
+    if (this._alarmo === void 0 && this._config && m$(t).then((s) => {
       const a = s?.get(this._config.entity);
       a !== void 0 && (this._alarmo = a, this._subscribe(), this._fetchReady(), this._fetchCountdown(), this._fetchSensors());
     }), xa.size && this._takeRequest(), e === this._last) return;
@@ -39530,7 +39534,7 @@ const Vn = /* @__PURE__ */ new Set(), xa = /* @__PURE__ */ new Map(), Ha = class
       const s = this._st, a = Number(s.attributes.delay), o = Date.parse(s.last_changed);
       a > 0 && o && (this._cd = { total: a, end: o + a * 1e3 }), this._now = Date.now(), this._fetchCountdown();
     } else this._cd = void 0;
-    this._alarmo !== void 0 && this._fetchReady(), i && u$(e) && this._alerted && (this._alerted = !1, this._config.close_popup !== !1 && this._config.layout !== "header" && this._closePopup());
+    this._alarmo !== void 0 && this._fetchReady(), i && g$(e) && this._alerted && (this._alerted = !1, this._config.close_popup !== !1 && this._config.layout !== "header" && this._closePopup());
   }
   async _fetchCountdown() {
     const t = this._hass;
@@ -39669,7 +39673,7 @@ const Vn = /* @__PURE__ */ new Set(), xa = /* @__PURE__ */ new Map(), Ha = class
   }
   /* ---------- drawing ---------- */
   _modes(t) {
-    const e = Number(t.attributes.supported_features ?? 0), i = ch.filter((s) => e & p$[s]);
+    const e = Number(t.attributes.supported_features ?? 0), i = ch.filter((s) => e & u$[s]);
     return this._config.modes?.length ? this._config.modes.filter((s) => ch.includes(s) && (!e || i.includes(s))) : i;
   }
   /** a code is needed for what can be done now */
@@ -40006,7 +40010,7 @@ const Vn = /* @__PURE__ */ new Set(), xa = /* @__PURE__ */ new Map(), Ha = class
     this._portalRender(o && this._onDemand() && !this._config.keypad_popup ? this._overlay(o) : f), this._cd && this._now > this._cd.end + 1500 && (this._cd = void 0);
   }
 };
-Ha.sidebarCapable = !0, Ha.parts = U2, Ha.properties = {
+Ha.sidebarCapable = !0, Ha.parts = B2, Ha.properties = {
   ...H.properties,
   _code: { state: !0 },
   _msg: { state: !0 },
@@ -40939,7 +40943,7 @@ ft("glass-security", gu, {
   name: "Glass – security",
   description: "An alarm panel for any alarm_control_panel: its state, arm modes, the countdown and a keypad; with Alarmo also readiness, a wrong code, skip delay and arm anyway."
 });
-class m$ {
+class f$ {
   constructor(t) {
     this.host = t, this.pending = /* @__PURE__ */ new Map(), this.timers = /* @__PURE__ */ new Map();
   }
@@ -41528,7 +41532,7 @@ ft("glass-sun-shading", fu, {
 });
 const Io = class Io extends H {
   constructor() {
-    super(...arguments), this._n = new m$({ requestUpdate: () => this.requestUpdate(), hass: () => this._hass });
+    super(...arguments), this._n = new f$({ requestUpdate: () => this.requestUpdate(), hass: () => this._hass });
   }
   static getConfigElement() {
     return yt("valueGridSpec");
@@ -41649,7 +41653,7 @@ ft("glass-value-grid", _u, {
   name: "Glass – value grid",
   description: "Numbers in a table with − / +, a column per mode (season); the current one marked by months or a state."
 });
-const re = 0.465, ae = 0.315, ze = 1.4, mo = (re + ae) / 2, f$ = (re - ae) * 0.86, gw = (re - ae) * 0.36, Q0 = (n) => {
+const re = 0.465, ae = 0.315, ze = 1.4, mo = (re + ae) / 2, _$ = (re - ae) * 0.86, gw = (re - ae) * 0.36, Q0 = (n) => {
   const t = parseInt(n.slice(1), 16);
   return [t >> 16, t >> 8 & 255, t & 255];
 }, ed = (n, t, e) => [n[0] + (t[0] - n[0]) * e, n[1] + (t[1] - n[1]) * e, n[2] + (t[2] - n[2]) * e];
@@ -41657,15 +41661,15 @@ function mw(n, t) {
   const e = Math.min(1, Math.max(0, t)) * (n.length - 1), i = Math.min(n.length - 2, Math.floor(e));
   return ed(n[i], n[i + 1], e - i);
 }
-const _$ = ["#ff9f43", "#ffbe75", "#ffe3b8", "#f3f1ee", "#cfe1ff", "#86b9ff"].map(Q0), il = (n) => mw(_$, n), b$ = ["#ff8412", "#ffa63d", "#ffd08a", "#fff3e2", "#a9ccff", "#4d94ff"].map(Q0), Xf = (n) => mw(b$, n), Jf = ["#ff453a", "#ff9f0a", "#ffd60a", "#8fd94a", "#30d158", "#40cfc4", "#3fb6ff", "#3f7dff", "#7a6bff", "#bf5af2", "#ff4fb4", "#ff375f", "#ff453a"].map(Q0), Xn = [0, 32, 52, 95, 135, 172, 202, 220, 247, 280, 325, 348, 360].map((n) => n / 360);
+const b$ = ["#ff9f43", "#ffbe75", "#ffe3b8", "#f3f1ee", "#cfe1ff", "#86b9ff"].map(Q0), il = (n) => mw(b$, n), v$ = ["#ff8412", "#ffa63d", "#ffd08a", "#fff3e2", "#a9ccff", "#4d94ff"].map(Q0), Xf = (n) => mw(v$, n), Jf = ["#ff453a", "#ff9f0a", "#ffd60a", "#8fd94a", "#30d158", "#40cfc4", "#3fb6ff", "#3f7dff", "#7a6bff", "#bf5af2", "#ff4fb4", "#ff375f", "#ff453a"].map(Q0), Xn = [0, 32, 52, 95, 135, 172, 202, 220, 247, 280, 325, 348, 360].map((n) => n / 360);
 function sl(n) {
   const t = (n % 1 + 1) % 1;
   let e = 0;
   for (; e < Xn.length - 2 && t > Xn[e + 1]; ) e++;
   return ed(Jf[e], Jf[e + 1], (t - Xn[e]) / (Xn[e + 1] - Xn[e]));
 }
-const v$ = (n, t, e, i = 1) => ed(e, n.color((t % 1 + 1) % 1), n.strength((t % 1 + 1) % 1) * i);
-function w$(n, t, e, i, s) {
+const w$ = (n, t, e, i = 1) => ed(e, n.color((t % 1 + 1) % 1), n.strength((t % 1 + 1) % 1) * i);
+function y$(n, t, e, i, s) {
   const a = Math.min(window.devicePixelRatio || 1, 1.5), o = Math.max(2, Math.round(t * ze * a)), r = o / ze;
   n.width !== o && (n.width = o), n.height !== o && (n.height = o);
   const l = n.getContext("2d", { willReadFrequently: !0 });
@@ -41688,7 +41692,7 @@ function w$(n, t, e, i, s) {
     }
   l.restore(), gn(n);
 }
-function y$(n, t, e, i, s) {
+function x$(n, t, e, i, s) {
   const a = Math.round(e * ze * Math.min(window.devicePixelRatio || 1, 2));
   n.width !== a && (n.width = a), n.height !== a && (n.height = a);
   const o = n.getContext("2d", { willReadFrequently: !0 });
@@ -41699,7 +41703,7 @@ function y$(n, t, e, i, s) {
     o.fillStyle = typeof s == "string" ? s : s[c], o.setTransform(1, 0, 0, 1, a / 2, a / 2), o.rotate(d * Math.PI * 2), o.fillRect(mo * e * r - l / 2, -r, l, 2 * r);
   gn(n);
 }
-const x$ = [
+const k$ = [
   [255, 147, 41],
   [255, 214, 120],
   [255, 255, 255],
@@ -41709,7 +41713,7 @@ const x$ = [
   [255, 80, 160],
   [255, 60, 50],
   [80, 220, 120]
-], k$ = [
+], $$ = [
   ["Warm", 2700],
   ["Neutral", 4e3],
   ["Daylight", 5500]
@@ -41743,7 +41747,7 @@ const Oc = class Oc extends be {
   /** The light's colour now (for its glow and the bar's fill). */
   _rgb(t) {
     const e = t.attributes;
-    return Array.isArray(e.rgb_color) ? e.rgb_color : Array.isArray(e.hs_color) ? $$(Number(e.hs_color[0]), Number(e.hs_color[1])) : e.color_temp_kelvin ? Jn(Number(e.color_temp_kelvin)) : [255, 196, 120];
+    return Array.isArray(e.rgb_color) ? e.rgb_color : Array.isArray(e.hs_color) ? S$(Number(e.hs_color[0]), Number(e.hs_color[1])) : e.color_temp_kelvin ? Jn(Number(e.color_temp_kelvin)) : [255, 196, 120];
   }
   _value(t, e) {
     if (this._drag?.kind === e) return this._drag.f;
@@ -41837,7 +41841,7 @@ const Oc = class Oc extends be {
       "mdi:thermometer"
     )}
             <div class="chips">
-              ${k$.filter(([, b]) => b >= d && b <= h).map(
+              ${$$.filter(([, b]) => b >= d && b <= h).map(
       ([b, w]) => u`<button class="chip ${_ !== void 0 && Math.abs(_ - w) < 150 ? "on" : ""}" @click=${() => (D("light"), this.hass.callService("light", "turn_on", { entity_id: this.entity, color_temp_kelvin: w }))}>
                     <i style="background:rgb(${Jn(w).join(",")})"></i>${v(b)}
                   </button>`
@@ -41848,7 +41852,7 @@ const Oc = class Oc extends be {
             <h4>${v("Colour")}</h4>
             ${this._bar("hue", g, "linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)", "", "mdi:palette")}
             <div class="swatches">
-              ${x$.map(
+              ${k$.map(
       (b) => u`<button
                     class="sw"
                     style="background:rgb(${b.join(",")})"
@@ -42092,7 +42096,7 @@ Oc.properties = { hass: { attribute: !1 }, entity: {}, scenes: { attribute: !1 }
   `
 ];
 let bu = Oc;
-function $$(n, t) {
+function S$(n, t) {
   const e = (i) => {
     const s = (i + n / 60) % 6;
     return Math.round(255 * (1 - t / 100 * Math.max(0, Math.min(s, 4 - s, 1))));
@@ -42116,18 +42120,18 @@ function fo(n) {
   const i = n.attributes.brightness;
   return typeof i == "number" ? Math.max(1, Math.round(i / 255 * 100)) : 100;
 }
-const S$ = ["hs", "xy", "rgb", "rgbw", "rgbww"];
+const M$ = ["hs", "xy", "rgb", "rgbw", "rgbww"];
 function Zn(n) {
   if (fo(n) === void 0) return [];
   const t = n.attributes.supported_color_modes ?? [], e = ["b"];
-  return t.includes("color_temp") && e.push("t"), t.some((i) => S$.includes(i)) && e.push("c"), e;
+  return t.includes("color_temp") && e.push("t"), t.some((i) => M$.includes(i)) && e.push("c"), e;
 }
-const Zi = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.attributes.max_color_temp_kelvin) || 6500], M$ = ["#ffb35c", "#fff4e0", "#cfe2ff"], z$ = [
+const Zi = (n) => [Number(n.attributes.min_color_temp_kelvin) || 2e3, Number(n.attributes.max_color_temp_kelvin) || 6500], z$ = ["#ffb35c", "#fff4e0", "#cfe2ff"], C$ = [
   [2700, "Warm"],
   [4e3, "Neutral"],
   [6500, "Cool"]
 ];
-function C$(n) {
+function A$(n) {
   if (!n || n.length < 2) return;
   const [t, e] = n;
   if (e < 0.25 || t < 0.25 && e < 0.35) return t > 0.35 ? 1e3 : 2e4;
@@ -42135,7 +42139,7 @@ function C$(n) {
   const i = (t - 0.332) / (0.1858 - e);
   return Math.min(2e4, Math.max(1e3, 449 * i ** 3 + 3525 * i ** 2 + 6823.3 * i + 5520.33));
 }
-function A$([n, t, e]) {
+function T$([n, t, e]) {
   const i = Math.max(n, t, e), s = i - Math.min(n, t, e);
   if (!s) return [0, 0];
   const a = i === n ? (t - e) / s % 6 : i === t ? (e - n) / s + 2 : (n - t) / s + 4;
@@ -42145,7 +42149,7 @@ function ka(n, t) {
   const e = Math.min(...n);
   return e <= t ? n.indexOf(e) : -1;
 }
-const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 0.88, T$ = { temperature: "t", colour: "c", brightness: "b" }, q$ = [0, 30, 330, 280, 220, 130], hh = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" }, Rs = 14, Ya = class Ya extends H {
+const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 0.88, q$ = { temperature: "t", colour: "c", brightness: "b" }, E$ = [0, 30, 330, 280, 220, 130], hh = { b: "mdi:brightness-6", t: "mdi:thermometer", c: "mdi:palette" }, Rs = 14, Ya = class Ya extends H {
   constructor() {
     super(), this._under = new Ci(), this._painted = "", this._waits = 0, this._scrolled = () => {
       clearTimeout(this._scrollTimer), this._scrollTimer = window.setTimeout(() => this.isConnected && this._config?.layout === "ring" && this._inkClear(), 120);
@@ -42211,10 +42215,10 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
     return this._quick = {
       of: i,
       colors: s.length ? s.map((o) => {
-        const r = this._rgb(I(o.color) ?? o.color), l = A$(r);
+        const r = this._rgb(I(o.color) ?? o.color), l = T$(r);
         return { css: `rgb(${r.join(", ")})`, name: o.name || `${l[0]}°`, hs: l };
-      }) : q$.map((o) => ({ css: `hsl(${o} 90% 58%)`, name: `${o}°`, hs: [o, 100] })),
-      whites: a.length ? a.map((o) => ({ css: `rgb(${il((o.k - 2e3) / 4500).map(Math.round).join(", ")})`, name: o.name || `${o.k} K`, k: o.k })) : z$.map(([o, r], l) => ({ css: M$[l], name: v(r), k: o }))
+      }) : E$.map((o) => ({ css: `hsl(${o} 90% 58%)`, name: `${o}°`, hs: [o, 100] })),
+      whites: a.length ? a.map((o) => ({ css: `rgb(${il((o.k - 2e3) / 4500).map(Math.round).join(", ")})`, name: o.name || `${o.k} K`, k: o.k })) : C$.map(([o, r], l) => ({ css: z$[l], name: v(r), k: o }))
     };
   }
   /** The switch's glyph on whole device pixels (its size, its line, its middle): between them its thin lines blur and step. */
@@ -42240,7 +42244,7 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
   _inkClear() {
     const t = this.getAttribute("glass") === "none" ? this.renderRoot.querySelector(".btn.face") : null;
     if (!t) return;
-    const e = C1(Li(t));
+    const e = A1(Li(t));
     t.parentElement.style.setProperty("--clear-ink", e ? "#1c1c1e" : "#fff"), t.parentElement.style.setProperty("--clear-halo", e ? "rgba(255, 255, 255, 0.45)" : "rgba(0, 0, 0, 0.45)");
   }
   /** While the ring is turned only what moves is drawn, once a frame (_drawRing) – not all the card's glass with every update. */
@@ -42337,7 +42341,7 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
       const m = hs(s)?.rect.w ?? window.innerWidth;
       s.style.setProperty("--glass-liquid-blur", (4.6 * Math.sqrt(a / 294)).toFixed(2)), s.style.setProperty("--glass-liquid-edge-intensity", (0.19 * a / m).toFixed(5)), s.style.setProperty("--glass-liquid-edge-distance", (35.3 / a).toFixed(4)), g && (g.style.setProperty("--glass-liquid-edge-intensity", (0.042 * a / m).toFixed(5)), g.style.setProperty("--glass-liquid-rim-intensity", (0.021 * a / m).toFixed(5)));
       const _ = this._ringLevel;
-      w$(e, a, { ...o, strength: (b) => o.strength(b) * _ }, l, c), i && y$(i, e, a, this._ringMarks, this._inks ?? d), s.classList.contains("liq") && p.unshift(s);
+      y$(e, a, { ...o, strength: (b) => o.strength(b) * _ }, l, c), i && x$(i, e, a, this._ringMarks, this._inks ?? d), s.classList.contains("liq") && p.unshift(s);
     }
     this._glass.renderOnly(p);
   }
@@ -42751,12 +42755,12 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
   _ring(t) {
     const e = this._config, i = this._lights[Math.min(this._picked, this._lights.length - 1)];
     if (!i) return f;
-    const s = i.entity, a = t.states[s], o = this._isOn(i, a), r = fo(a), l = Zn(a), c = i.name ?? a?.attributes.friendly_name ?? s, d = (K) => K && l.includes(K) ? K : void 0, h = d(this._ringMode.get(s)) ?? d(e.ring && T$[e.ring]) ?? d("c") ?? d("t") ?? d("b"), p = (K) => this._drag.get(`${s}|${K}`) ?? (this._held?.key === `${s}|${K}` ? this._held.f : void 0), g = o ? r === void 0 ? 100 : Math.max(1, Math.round((this._drag.get(`${s}|b`) ?? (this._pending.get(s) ?? r) / 100) * 100)) : 0, m = a?.attributes.rgb_color, _ = this._fillTone("glass"), b = () => u`<ha-icon icon="mdi:white-balance-sunny"></ha-icon>${e.show_state === !1 ? f : u`<span class="lstate">${wr}</span>`}`, w = this.hasAttribute("bare") && _ && e.fill_style !== "none" ? this._inkOn(_, (e.fill_strength ?? 60) / 100) : void 0, y = xe(e.fill_color) ? I(e.fill_color) : o && m && e.fill_source !== "accent" ? `rgb(${m.join(",")})` : I(e.active_color ?? "yellow");
+    const s = i.entity, a = t.states[s], o = this._isOn(i, a), r = fo(a), l = Zn(a), c = i.name ?? a?.attributes.friendly_name ?? s, d = (K) => K && l.includes(K) ? K : void 0, h = d(this._ringMode.get(s)) ?? d(e.ring && q$[e.ring]) ?? d("c") ?? d("t") ?? d("b"), p = (K) => this._drag.get(`${s}|${K}`) ?? (this._held?.key === `${s}|${K}` ? this._held.f : void 0), g = o ? r === void 0 ? 100 : Math.max(1, Math.round((this._drag.get(`${s}|b`) ?? (this._pending.get(s) ?? r) / 100) * 100)) : 0, m = a?.attributes.rgb_color, _ = this._fillTone("glass"), b = () => u`<ha-icon icon="mdi:white-balance-sunny"></ha-icon>${e.show_state === !1 ? f : u`<span class="lstate">${wr}</span>`}`, w = this.hasAttribute("bare") && _ && e.fill_style !== "none" ? this._inkOn(_, (e.fill_strength ?? 60) / 100) : void 0, y = xe(e.fill_color) ? I(e.fill_color) : o && m && e.fill_source !== "accent" ? `rgb(${m.join(",")})` : I(e.active_color ?? "yellow");
     let k, M = "", $;
     if (h === "t") {
       const [K, ht] = Zi(a), At = a.attributes.color_mode === "color_temp" || !a.attributes.color_mode;
       if (k = p("t") ?? (o && At ? ((Number(a.attributes.color_temp_kelvin) || K) - K) / (ht - K || 1) : void 0), k === void 0 && o) {
-        const Xt = C$(a.attributes.xy_color);
+        const Xt = A$(a.attributes.xy_color);
         Xt && (k = Math.min(1, Math.max(0, (Xt - K) / (ht - K || 1))));
       } else k !== void 0 && (M = `${$ = Math.round((K + k * (ht - K)) / 50) * 50} K`);
     } else if (h === "c") {
@@ -42814,7 +42818,7 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
     h === "t" && k !== void 0 && k > 0.04 && k < 0.96 && (this._marksLower = this._lower);
     const L = h !== "t" ? "" : this._marksLower ? "low" : "up", W = e.ticks ? h === "t" ? E.map((K) => (L === "low" ? K : -K) / 2) : h === "b" ? E.map((K) => K - 0.25) : E : [];
     this._ringMarks = W;
-    const O = this._ground?.rgb ?? (this.nightNow() ? [30, 32, 38] : [246, 246, 248]), U = (K) => $o(v$(this._ringLight, K, O, this._litLevel)), F = (K) => K?.trim().toLowerCase() === "auto";
+    const O = this._ground?.rgb ?? (this.nightNow() ? [30, 32, 38] : [246, 246, 248]), U = (K) => $o(w$(this._ringLight, K, O, this._litLevel)), F = (K) => K?.trim().toLowerCase() === "auto";
     this._inks = F(e.tick_color) ? W.map(U) : void 0;
     const G = (K) => this._inks ? `background:${this._inks[K]};` : xe(e.tick_color) ? `background:${I(e.tick_color)};` : "", st = F(e.lens_mark_color) ? `color:${U(z)};` : xe(e.lens_mark_color) ? `color:${I(e.lens_mark_color)};` : "", V = h ? (K) => this._turn(s, h, K, e.snap ? E : []) : f, ut = St(e.ring_glass ?? "liquid-gl", e.ring_color), Pt = St(e.knob_glass ?? "liquid-gl", e.knob_color), Ct = o ? e.icon_on_glass : e.icon_glass, bt = Ct === "liquid-gl" || Ct === "dark-liquid-gl" ? St(Ct, xe(e.icon_background) ? e.icon_background : void 0) : Se(Ct, xe(e.icon_background) ? e.icon_background : void 0, "flat"), Q = Qn(e.pill_glass ?? "liquid-gl", e.pill_color, "flat"), j = Se(e.chips_glass, e.chips_color, "flat"), X = Se(e.presets_glass, e.presets_color, "liquid"), mt = Se(e.modes_glass, e.modes_color, "dark"), Z = (K) => (D("light"), this._held = void 0, this._hass?.callService("light", "turn_on", { entity_id: s, ...K })), Wt = 50 + mo * 100 * Math.cos(z * Math.PI * 2), Tt = 50 + mo * 100 * Math.sin(z * Math.PI * 2), Vt = e.accent ?? "accent", nt = this._ringLight.color((z % 1 + 1) % 1).map(Math.round).join(", "), Bt = `--c:rgb(${nt});rotate:${(z * 360).toFixed(1)}deg;opacity:${Math.min(1, this._reveal * 2).toFixed(3)}`, Dt = k !== void 0 && Vt !== "none" && e.icon_light !== !1 && this._reveal > 0, tt = `--c:rgb(${nt});--by:${Math.round(this._reveal * 45)}%`, at = (K) => {
       const ht = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[K.key];
@@ -42826,7 +42830,7 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
       const [K, ht] = Zi(a);
       zt = u`<div class="rquick" style="--n:${J}">
         ${Lt.whites.map((At, Xt, Jt) => {
-        const qe = Math.min(ht, Math.max(K, At.k)), An = $ !== void 0 && ka(Jt.map((Iw) => Math.abs($ - Math.min(ht, Math.max(K, Iw.k)))), 250) === Xt, gi = An ? X : j;
+        const qe = Math.min(ht, Math.max(K, At.k)), An = $ !== void 0 && ka(Jt.map((Ww) => Math.abs($ - Math.min(ht, Math.max(K, Ww.k)))), 250) === Xt, gi = An ? X : j;
         return u`<button class="rchip ${An ? "cur" : ""} ${jt(gi) ? gi.cls : ""}" style="--c:${At.css};${jt(gi) ? gi.style : ""}" aria-pressed=${An ? "true" : "false"} aria-label=${At.name} title=${At.name} @click=${() => Z({ color_temp_kelvin: qe })}>
             <i class=${gi && !jt(gi) ? gi.cls : ""} style=${gi && !jt(gi) ? gi.style : ""}></i></button>`;
       })}
@@ -43213,7 +43217,7 @@ const Qf = (n, t) => Math.abs(((n - t) % 360 + 540) % 360 - 180), $a = ae * 2 * 
     return this._config?.layout === "ring" ? { columns: 6, rows: 6, min_rows: 4 } : { columns: 6, rows: 3, min_rows: 2 };
   }
 };
-Ya.sidebarCapable = !0, Ya.parts = m2, Ya.styles = [
+Ya.sidebarCapable = !0, Ya.parts = f2, Ya.styles = [
   H.styles,
   Kt,
   we,
@@ -44885,7 +44889,7 @@ Ya.sidebarCapable = !0, Ya.parts = m2, Ya.styles = [
       /* the lens: the bead of clear glass of the thermostat's dial, enlarging the colours under it */
       .knob {
         position: absolute;
-        width: ${wt((f$ * 100).toFixed(2))}%;
+        width: ${wt((_$ * 100).toFixed(2))}%;
         aspect-ratio: 1;
         transform: translate(-50%, -50%);
         /* it only fades in: its glass is drawn at the size it shows at, and growing from half of a small one's
@@ -45341,18 +45345,18 @@ ft("glass-light", vu, {
   name: "Glass – lights",
   description: "Room lights tile: scenes as round buttons and a liquid glass brightness bar per light."
 });
-const E$ = {}, fw = /* @__PURE__ */ new WeakMap(), wu = new EventTarget();
+const R$ = {}, fw = /* @__PURE__ */ new WeakMap(), wu = new EventTarget();
 function Z0(n) {
   let t = n;
   for (let e = 0; e < 40 && t; e++)
     if (t = t.parentElement ?? t.getRootNode().host ?? null, t && t.tagName === "BUBBLE-CARD") return t;
-  return E$;
+  return R$;
 }
-function R$(n, t) {
+function N$(n, t) {
   const e = Z0(n);
   fw.set(e, t), wu.dispatchEvent(new CustomEvent("search", { detail: { scope: e, text: t } }));
 }
-function N$(n) {
+function P$(n) {
   return fw.get(Z0(n)) ?? "";
 }
 const Ks = ["ring", "bars", "orbit"], Ye = 48, kt = 32, li = Math.PI * 2, Oe = (n) => {
@@ -45361,7 +45365,7 @@ const Ks = ["ring", "bars", "orbit"], Ye = 48, kt = 32, li = Math.PI * 2, Oe = (
 }, al = (n, t) => {
   const e = Math.floor(n), i = n - e, s = i * i * (3 - 2 * i);
   return Oe(e + t * 57.3) * (1 - s) + Oe(e + 1 + t * 57.3) * s;
-}, P$ = (n) => {
+}, D$ = (n) => {
   let t = 2166136261;
   for (let e = 0; e < n.length; e++) t = Math.imul(t ^ n.charCodeAt(e), 16777619);
   return (t >>> 0) % 1e5 / 7.3;
@@ -45380,7 +45384,7 @@ function _w(n) {
   const i = e.createRadialGradient(48, 48, 6, 48, 48, 48);
   return i.addColorStop(0, "rgba(0,0,0,1)"), i.addColorStop(0.55, "rgba(0,0,0,0.55)"), i.addColorStop(1, "rgba(0,0,0,0)"), e.fillStyle = i, e.fillRect(0, 0, 96, 96), t;
 }
-function D$(n) {
+function L$(n) {
   let t;
   try {
     t = n.getImageData(0, 0, kt, kt);
@@ -45406,7 +45410,7 @@ function D$(n) {
     n.putImageData(t, 0, 0);
   }
 }
-function L$(n) {
+function O$(n) {
   let t = Sa.get(n);
   return t || (t = new Promise((e) => {
     const i = (s) => {
@@ -45415,7 +45419,7 @@ function L$(n) {
         const o = document.createElement("canvas");
         o.width = o.height = kt;
         const r = o.getContext("2d"), l = Math.min(a.naturalWidth, a.naturalHeight) || 1;
-        r.imageSmoothingEnabled = !0, r.imageSmoothingQuality = "high", r.drawImage(a, (a.naturalWidth - l) / 2, (a.naturalHeight - l) / 2, l, l, 0, 0, kt, kt), D$(r), e({ img: a, px: o, glow: _w(o) });
+        r.imageSmoothingEnabled = !0, r.imageSmoothingQuality = "high", r.drawImage(a, (a.naturalWidth - l) / 2, (a.naturalHeight - l) / 2, l, l, 0, 0, kt, kt), L$(r), e({ img: a, px: o, glow: _w(o) });
       }, a.onerror = () => {
         if (s) return i(!1);
         Sa.delete(n), e(Nl());
@@ -45424,7 +45428,7 @@ function L$(n) {
     i(new URL(n, location.href).origin !== location.origin);
   }), Sa.set(n, t), Sa.size > 24 && Sa.delete(Sa.keys().next().value), t);
 }
-class O$ {
+class F$ {
   constructor(t) {
     this.cv = t, this.art = Nl(), this.onLight = !1, this.track = { playing: !1, pos: 0, at: 0, dur: 0, seed: "" }, this.seed = 0, this.bpm = 112, this.four = !0, this.style = "ring", this.bands = new Float32Array(Ye), this.target = new Float32Array(Ye), this.peaks = new Float32Array(Ye), this.kick = 0, this.lastKick = 0, this.energy = 0, this.rot = 0, this.flying = [], this.raf = 0, this.last = 0, this.size = 0, this.dpr = 1, this.visible = !0, this.wake = () => {
       !this.raf && this.visible && !document.hidden && this.cv.isConnected && (this.last = performance.now(), this.raf = requestAnimationFrame(this.frame));
@@ -45462,7 +45466,7 @@ class O$ {
         this.art = Nl(e);
         return;
       }
-      L$(t).then((i) => {
+      O$(t).then((i) => {
         this.artUrl === t && (this.art = i.img ? i : Nl(e));
       });
     }
@@ -45481,7 +45485,7 @@ class O$ {
     return i.globalCompositeOperation = "source-over", i.clearRect(0, 0, kt, kt), i.drawImage(t, 0, 0), i.globalCompositeOperation = this.onLight ? "multiply" : "screen", i.fillStyle = this.onLight ? "rgb(150,150,150)" : "rgba(255,255,255,0.26)", i.fillRect(0, 0, kt, kt), this.lit = e, this.litOf = t, e;
   }
   setTrack(t) {
-    t.seed !== this.track.seed && (this.seed = P$(t.seed), this.bpm = 84 + Math.floor(Oe(this.seed) * 48), this.four = Oe(this.seed + 1) > 0.3), this.track = t, this.wake();
+    t.seed !== this.track.seed && (this.seed = D$(t.seed), this.bpm = 84 + Math.floor(Oe(this.seed) * 48), this.four = Oe(this.seed + 1) > 0.3), this.track = t, this.wake();
   }
   fit() {
     const t = this.cv.getBoundingClientRect();
@@ -45626,7 +45630,7 @@ class O$ {
     t.globalAlpha = 1;
   }
 }
-class F$ {
+class I$ {
   constructor(t, e) {
     this.url = t, this.token = e, this.next = 1, this.waiting = /* @__PURE__ */ new Map();
   }
@@ -45681,7 +45685,7 @@ function Ds(n, t, e, i) {
   if (s && /^https?:\/\/[^/]*\.demo\.invalid(:\d+)?\/?$/.test(n)) return Promise.resolve(s(e, i));
   const a = `${n}|${t}`;
   let o = Zf.get(a);
-  return o || Zf.set(a, o = new F$(n, t)), o.command(e, i);
+  return o || Zf.set(a, o = new I$(n, t)), o.command(e, i);
 }
 function ph(n, t) {
   const e = [t?.image, ...t?.metadata?.images ?? []].filter(Boolean), i = e.find((s) => s.type === "thumb") ?? e[0];
@@ -45689,7 +45693,7 @@ function ph(n, t) {
     return /^https?:\/\//.test(i.path) && i.remotely_accessible !== !1 ? i.path : i.proxy_id ? `${n.replace(/\/$/, "")}/imageproxy/${i.proxy_id}?size=256` : void 0;
 }
 const uh = /* @__PURE__ */ new Map();
-function I$(n, t) {
+function W$(n, t) {
   const e = `${n}|${t}`, i = uh.get(e);
   if (i && Date.now() - i.at < 3e5) return i.p;
   const s = Ds(n, t, "players/all").then((a) => {
@@ -45706,10 +45710,10 @@ function I$(n, t) {
   });
   return s.catch(() => uh.delete(e)), uh.set(e, { at: Date.now(), p: s }), s;
 }
-const t_ = (n, t) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n}"><path d="${t}"/></svg>`)}")`, W$ = {
+const t_ = (n, t) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n}"><path d="${t}"/></svg>`)}")`, j$ = {
   chromecast: t_("0 0 21.97425 21.97425", "m0,17v3h3c0,-1.7-1.3,-3-3,-3zm0,-4v2c2.8,0 5,2.2 5,5h2c0,-3.9-3.1,-7-7,-7zM0,9V11c5,0 9,4 9,9h2C11,13.9 6.1,9 0,9ZM20,2H2c-1.1,0-2,0.9-2,2v3h2v-3H20V18h-7v2h7c1.1,0 2,-0.9 2,-2V4c0,-1.1-0.9,-2-2,-2z"),
   sendspin: t_("0 1 114.24 93.03", "M42.5 57.5C41.8 58.2 40.7 58.1 40.1 57.4C34.5 51.2 31.4 43.2 31.4 34.8C31.4 25.8 34.9 17.3 41.3 10.9C54.1-1.9 74.6-2.3 87.8 9.7C88.6 10.3 88.6 11.4 87.9 12.1L84.8 15.2C84.2 15.8 83.3 15.8 82.6 15.2C75.4 8.8 65.2 6.8 55.2 10.5C55.2 10.5 55.1 10.5 55 10.5C44.9 15.2 39 24.5 39 34.8C39 41.3 41.4 47.4 45.7 52.2C46.2 52.8 46.2 53.8 45.6 54.4L42.5 57.5V57.5ZM50.9 46.6C46.8 41.5 45.5 34.6 47.9 27.9C47.9 27.9 48 27.8 48 27.7C53.5 15.4 68 13 77 20.5C77.8 21.1 77.8 22.2 77.1 22.9L74 26C73.4 26.6 72.5 26.6 71.8 26.1C67.6 22.9 61.4 23.2 57.5 27.1C55.5 29.1 54.3 31.9 54.3 34.8C54.3 37.2 55.1 39.5 56.6 41.4C57.1 42.1 57 43 56.4 43.6L53.3 46.7C52.6 47.4 51.5 47.3 50.9 46.6H50.9ZM11.1 88.9C10.4 89.6 9.3 89.6 8.7 88.8C2.9 82.4 0 74.3 0 66.2C0 58.1 2.9 50 8.7 43.6C9.3 42.9 10.4 42.8 11.1 43.5L12.6 45L14.2 46.6C14.8 47.2 14.8 48.2 14.2 48.8C9.8 53.8 7.6 60 7.6 66.2C7.6 72.5 9.8 78.7 14.2 83.6C14.8 84.3 14.8 85.3 14.2 85.9L12.6 87.4L11.1 89V88.9ZM21.9 78.1C21.2 78.8 20.1 78.8 19.5 78C16.7 74.7 15.3 70.6 15.3 66.2C15.3 61.9 16.7 57.7 19.5 54.4C20.1 53.7 21.2 53.6 21.9 54.3L25 57.4C25.6 58 25.6 58.9 25.1 59.6C23.7 61.5 22.9 63.8 22.9 66.2C22.9 68.7 23.7 71 25.1 72.8C25.6 73.5 25.6 74.4 25 75L21.9 78.1V78.1ZM105.5 51.5C104.9 52.2 103.8 52.2 103.2 51.5L101.7 50L100.1 48.4C99.5 47.8 99.4 46.9 100 46.2C104.4 41.3 106.6 35 106.6 28.8C106.6 22.6 104.4 16.4 100 11.4C99.4 10.8 99.5 9.8 100.1 9.2L101.7 7.6L103.2 6.1C103.8 5.4 104.9 5.5 105.5 6.2C111.3 12.6 114.2 20.7 114.2 28.8C114.2 36.9 111.3 45 105.5 51.4V51.5ZM92.3 40.7L89.2 37.6C88.6 37 88.6 36.1 89.1 35.4C90.6 33.5 91.3 31.2 91.3 28.8C91.3 26.4 90.6 24.1 89.1 22.2C88.6 21.5 88.6 20.6 89.2 20L92.3 16.9C93 16.2 94.2 16.3 94.8 17C97.5 20.3 99 24.4 99 28.8C99 33.2 97.5 37.3 94.8 40.6C94.2 41.3 93 41.4 92.3 40.7V40.7ZM49 94C40.9 94 32.8 91.1 26.4 85.3C25.7 84.7 25.6 83.6 26.3 83L29.4 79.9C30 79.3 31 79.2 31.6 79.8C41.9 88.9 57.7 88.6 67.5 78.7C77.4 68.9 77.7 53.1 68.6 42.8C68 42.2 68.1 41.2 68.7 40.6L71.8 37.5C72.4 36.9 73.5 36.9 74.1 37.6C86.1 50.9 85.7 71.4 72.9 84.1C66.3 90.7 57.7 94 49 94H49ZM49 78.8C44.8 78.8 40.6 77.4 37.2 74.5C36.5 73.9 36.5 72.8 37.1 72.1L40.2 69C40.8 68.5 41.7 68.4 42.4 68.9C46.7 72.2 52.8 71.9 56.7 68C60.6 64 61 57.9 57.7 53.6C57.2 53 57.2 52 57.8 51.5L60.9 48.4C61.6 47.7 62.7 47.7 63.3 48.5C69.3 55.7 68.9 66.5 62.1 73.3C58.5 77 53.8 78.8 49 78.8V78.8Z")
-}, j$ = {
+}, U$ = {
   sonos: "mdi:speaker",
   chromecast: "mdi:cast",
   sendspin: "mdi:speaker-wireless",
@@ -45732,14 +45736,14 @@ const t_ = (n, t) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="
   hass: "Home Assistant",
   ma: "Music Assistant"
 };
-function U$(n) {
-  return { mask: W$[n], mdi: j$[n], word: n === "sonos" ? "SONOS" : void 0 };
-}
 function B$(n) {
+  return { mask: j$[n], mdi: U$[n], word: n === "sonos" ? "SONOS" : void 0 };
+}
+function H$(n) {
   if (n)
     return n === "hass" || n === "hass_players" ? "hass" : n === "cast" || n === "google_cast" ? "chromecast" : n === "slimproto" ? "squeezelite" : Pl[n] ? n : "ma";
 }
-function H$(n, t) {
+function G$(n, t) {
   const e = `${n ?? ""} ${t ?? ""}`;
   return /sonos/i.test(e) ? "sonos" : /web player|sendspin/i.test(e) ? "sendspin" : /google|nvidia|chromecast|nest/i.test(e) ? "chromecast" : /apple|airplay/i.test(e) ? "airplay" : /bluesound|bluos/i.test(e) ? "bluesound" : /squeeze|slim/i.test(e) ? "squeezelite" : "ma";
 }
@@ -45763,7 +45767,7 @@ function e_(n, t, e, i = {}) {
   if (n)
     return tg(n) ? n.callService(t, e, i) : bw(n, `services/${t}/${e}`, i).catch((s) => console.warn("glass-cards: service call failed", s));
 }
-async function G$(n, t) {
+async function K$(n, t) {
   if (n) {
     if (tg(n)) return n.states[t];
     try {
@@ -45775,7 +45779,7 @@ async function G$(n, t) {
 }
 const Wi = /* @__PURE__ */ new Set();
 let us, cn, i_ = "";
-function K$() {
+function Y$() {
   const t = new Uint8Array(8044), e = new DataView(t.buffer), i = (a, o) => [...o].forEach((r, l) => t[a + l] = r.charCodeAt(0));
   i(0, "RIFF"), e.setUint32(4, 8036, !0), i(8, "WAVEfmt "), e.setUint32(16, 16, !0), e.setUint16(20, 1, !0), e.setUint16(22, 1, !0), e.setUint32(24, 8e3, !0), e.setUint32(28, 8e3, !0), e.setUint16(32, 1, !0), e.setUint16(34, 8, !0), i(36, "data"), e.setUint32(40, 8e3, !0), t.fill(128, 44);
   let s = "";
@@ -45783,14 +45787,14 @@ function K$() {
   return `data:audio/wav;base64,${btoa(s)}`;
 }
 function yu() {
-  !("mediaSession" in navigator) || !Wi.size || (cn ??= Object.assign(new Audio(K$()), { loop: !0 }), cn.paused && cn.play().catch(() => {
+  !("mediaSession" in navigator) || !Wi.size || (cn ??= Object.assign(new Audio(Y$()), { loop: !0 }), cn.paused && cn.play().catch(() => {
   }));
 }
-function Y$() {
+function V$() {
   cn?.pause(), "mediaSession" in navigator && (navigator.mediaSession.metadata = null, navigator.mediaSession.playbackState = "none");
 }
 let s_ = !1;
-function V$() {
+function X$() {
   if (s_) return;
   s_ = !0;
   const n = () => {
@@ -45814,16 +45818,16 @@ function V$() {
 function xu() {
   return us && Wi.has(us) ? us : us = [...Wi].find((n) => n.isConnected) ?? [...Wi][0];
 }
-function X$(n) {
-  "mediaSession" in navigator && (Wi.add(n), us ??= n, V$(), yu());
-}
 function J$(n) {
-  Wi.delete(n), us === n && (us = [...Wi][0]), Wi.size || Y$();
+  "mediaSession" in navigator && (Wi.add(n), us ??= n, X$(), yu());
 }
 function Q$(n) {
-  Wi.has(n) && (us = n);
+  Wi.delete(n), us === n && (us = [...Wi][0]), Wi.size || V$();
 }
 function Z$(n) {
+  Wi.has(n) && (us = n);
+}
+function t4(n) {
   if (!("mediaSession" in navigator) || xu() !== n) return;
   const t = n.mediaKeyInfo(), e = navigator.mediaSession, i = JSON.stringify([t?.title, t?.artist, t?.album, t?.art]);
   i !== i_ && (i_ = i, e.metadata = t?.title ? new MediaMetadata({
@@ -45854,7 +45858,7 @@ function vw(n, t, e) {
   if (o)
     return [((c + h) / 2 + r / o) / 2 / Fi, ((d + p) / 2 + l / o) / 2 / Fi];
 }
-function t4(n) {
+function e4(n) {
   const t = n.textContent?.trim() ?? "", e = getComputedStyle(n), i = `${e.fontWeight} ${e.fontSize} ${e.fontFamily}`, s = `${i}|${t}`, a = Sc.get(s);
   if (a) return a;
   const o = document.createElement("canvas").getContext("2d");
@@ -45867,7 +45871,7 @@ function t4(n) {
   const p = (l.actualBoundingBoxAscent - l.actualBoundingBoxDescent) / 2 - (r.fontBoundingBoxAscent - r.fontBoundingBoxDescent) / 2, g = [c + r.width / 2 - h[0], p];
   return Sc.set(s, g), g;
 }
-function e4(n) {
+function i4(n) {
   const t = n.shadowRoot?.querySelector("ha-svg-icon"), e = t?.shadowRoot?.querySelector("path")?.getAttribute("d"), i = t?.shadowRoot?.querySelector("svg")?.viewBox.baseVal, s = n.offsetWidth;
   if (!e || !i?.width || !s) return;
   const a = `${s}|${i.x},${i.y},${i.width}|${e}`, o = Sc.get(a);
@@ -45877,7 +45881,7 @@ function e4(n) {
   }), c = l ? [s / 2 - l[0], s / 2 - l[1]] : [0, 0];
   return Sc.set(a, c), c;
 }
-function i4(n, t, e, i = { cls: "control glass", style: "" }, s) {
+function s4(n, t, e, i = { cls: "control glass", style: "" }, s) {
   return u`<div class="chips" role="tablist" aria-label=${f}>
     ${n.map((a) => {
     const o = a.id === t;
@@ -45895,7 +45899,7 @@ function i4(n, t, e, i = { cls: "control glass", style: "" }, s) {
   })}
   </div>`;
 }
-function s4(n) {
+function a4(n) {
   n.querySelectorAll(".chips").forEach((t) => {
     const e = t.querySelector(".chip.on");
     if (!e || t.scrollWidth <= t.clientWidth) return;
@@ -45903,7 +45907,7 @@ function s4(n) {
     a < t.scrollLeft ? t.scrollTo({ left: Math.max(0, a - 12), behavior: "smooth" }) : o > t.scrollLeft + t.clientWidth - 40 && t.scrollTo({ left: o - t.clientWidth + 44, behavior: "smooth" });
   });
 }
-const a4 = it`
+const n4 = it`
   /* one row: what doesn't fit scrolls sideways (a phone, a pop-up's header) */
   .chips {
     display: flex;
@@ -45971,12 +45975,12 @@ const Va = class Va extends H {
   constructor() {
     super(...arguments), this._dockSeen = () => {
       const t = this._config?.dock, e = this._docked;
-      this._docked = !!t && l5.includes(t) && this.isConnected && !this._inPopup() && d5(this, t), e && this._docked && this.requestUpdate();
+      this._docked = !!t && c5.includes(t) && this.isConnected && !this._inPopup() && h5(this, t), e && this._docked && this.requestUpdate();
     }, this._outside = (t) => {
       t.composedPath().includes(this) || (this.checks && this._swallow(t), this._toggle(!1));
     }, this._resized = () => this._toggle(!1), this._centerTimers = [], this._center = () => {
       for (const t of this.renderRoot.querySelectorAll(".marks .tab > ha-icon, .marks .mark")) {
-        const e = this._config?.count_on ? void 0 : t.matches(".mark") ? t4(t) : e4(t);
+        const e = this._config?.count_on ? void 0 : t.matches(".mark") ? e4(t) : i4(t);
         t.style.transform = e ? `translate(${e[0].toFixed(2)}px, ${e[1].toFixed(2)}px)` : "";
       }
     }, this._fit = () => {
@@ -46011,7 +46015,7 @@ const Va = class Va extends H {
   }
   /** A column: set so, or at a side dock. */
   _column() {
-    const t = this._config, e = this._docked ? h5(this, t.dock) : void 0;
+    const t = this._config, e = this._docked ? p5(this, t.dock) : void 0;
     return e ? e === "left" || e === "right" : t.style === "vertical";
   }
   /** Icons (short words) without names. */
@@ -46023,7 +46027,7 @@ const Va = class Va extends H {
    *  group's cards offer, floors in the house's order (in a column the top floor at the top). */
   _tabs() {
     const t = this._config, e = this._column(), i = (this._offered ?? []).map((s) => this._docked || this._marks() || s.id !== "all" ? s : { ...s, icon: void 0 });
-    return t.tabs?.length ? t.tabs.map((s) => ({ ...i.find((a) => a.id === s.id), ...s })) : n1(i, e);
+    return t.tabs?.length ? t.tabs.map((s) => ({ ...i.find((a) => a.id === s.id), ...s })) : o1(i, e);
   }
   /** How many lights or devices are on on a floor, in a room (count_on). */
   _on(t) {
@@ -46058,7 +46062,7 @@ const Va = class Va extends H {
   updated(t) {
     super.updated(t), t.has("_config") && this._dockSeen(), this.toggleAttribute("docked", !!this._docked), this._give(), this._fit(), !this._fitRo && (this._config?.tabs ?? this._offered)?.some((s) => s.short_name || s.short) && (this._fitRo = new ResizeObserver(this._fit), this._fitRo.observe(this), document.fonts?.ready.then(() => this.isConnected && this._fit()));
     const e = this._config?.style ?? "segmented";
-    this.getAttribute("look") !== e && this.setAttribute("look", e), this.toggleAttribute("stretch", !!this._config?.stretch), this._centerTimers.forEach(clearTimeout), this._centerTimers = [], this._marks() && !this._docked && (this._center(), this._centerTimers = [100, 500, 2e3].map((s) => setTimeout(this._center, s))), e === "chips" && s4(this.renderRoot);
+    this.getAttribute("look") !== e && this.setAttribute("look", e), this.toggleAttribute("stretch", !!this._config?.stretch), this._centerTimers.forEach(clearTimeout), this._centerTimers = [], this._marks() && !this._docked && (this._center(), this._centerTimers = [100, 500, 2e3].map((s) => setTimeout(this._center, s))), e === "chips" && a4(this.renderRoot);
     const i = this.renderRoot.querySelector(".menu");
     if (i?.showPopover && !i.matches(":popover-open") && i.showPopover(), i && this._open) {
       const s = window.innerWidth;
@@ -46115,7 +46119,7 @@ const Va = class Va extends H {
     }
     if (t.style === "chips") {
       const d = To(t.tab_color) || t.tab_glass ? to(t.tab_glass, t.tab_color, "dark") : { cls: "control glass", style: "" };
-      return i4(t.count_on ? i.map((h) => ({ ...h, count: this._on(h) || void 0 })) : i, s, (h) => Ae(t.group, h, t.tabs?.map((p) => p.id)), d);
+      return s4(t.count_on ? i.map((h) => ({ ...h, count: this._on(h) || void 0 })) : i, s, (h) => Ae(t.group, h, t.tabs?.map((p) => p.id)), d);
     }
     const a = to(t.tabs_glass, t.tabs_color, "home"), o = to(t.tab_glass, t.tab_color, "dark"), r = this._column(), l = this._marks(), c = (d) => d.icon ? u`<ha-icon .icon=${d.icon}></ha-icon>` : u`<span class="mark">${d.level ?? e(d) ?? d.name ?? d.id}</span>`;
     return u`<div class="tabs ${r ? "column" : ""} ${l ? `marks ${t.count_on ? "counted" : ""}` : !r && i.some((d) => d.level !== void 0) ? "floors" : ""} ${a.cls}" style=${a.style} role="tablist" aria-orientation=${r ? "vertical" : f}>
@@ -46162,7 +46166,7 @@ Va.popupCapable = !1, Va.wrapTile = !0, Va.properties = { ...H.properties, _cur:
   H.styles,
   h0,
   we,
-  a4,
+  n4,
   pw,
   it`
       :host {
@@ -46996,7 +47000,7 @@ const o_ = {
   radio: "Radio",
   podcast: "Podcast",
   audiobook: "Audiobook"
-}, n4 = /^(line[- ]?in|tv|hdmi|optical|spdif|s\/pdif|aux|bluetooth|airplay|music assistant queue|analog|coaxial|phono|usb)\b/i, ww = "glass-media-viz", es = (() => {
+}, o4 = /^(line[- ]?in|tv|hdmi|optical|spdif|s\/pdif|aux|bluetooth|airplay|music assistant queue|analog|coaxial|phono|usb)\b/i, ww = "glass-media-viz", es = (() => {
   try {
     const n = JSON.parse(localStorage.getItem(ww) ?? "{}");
     return {
@@ -47014,8 +47018,8 @@ function r_() {
   }
   Su.dispatchEvent(new Event("change"));
 }
-const qt = (n, t) => !!n && ((Number(n.attributes.supported_features) || 0) & t) === t, io = /* @__PURE__ */ new Set(["playing", "paused", "buffering", "on"]), Yt = /* @__PURE__ */ new Set(["playing", "paused", "buffering"]), o4 = 32, gh = /* @__PURE__ */ new WeakMap(), Ve = (n) => !!n?.attributes.mass_player_type;
-function r4(n) {
+const qt = (n, t) => !!n && ((Number(n.attributes.supported_features) || 0) & t) === t, io = /* @__PURE__ */ new Set(["playing", "paused", "buffering", "on"]), Yt = /* @__PURE__ */ new Set(["playing", "paused", "buffering"]), r4 = 32, gh = /* @__PURE__ */ new WeakMap(), Ve = (n) => !!n?.attributes.mass_player_type;
+function l4(n) {
   const t = n.media_content_id;
   if (!t) return;
   const e = n.media_content_type ?? n.kind;
@@ -47024,7 +47028,7 @@ function r4(n) {
   if (e === "album") return `ytmusic://album/${t}`;
   if (e === "artist") return `ytmusic://artist/${t}`;
 }
-const Fe = /* @__PURE__ */ new Map(), l4 = 5 * 6e4, yw = "glass-media-players", Mc = /* @__PURE__ */ new Map();
+const Fe = /* @__PURE__ */ new Map(), c4 = 5 * 6e4, yw = "glass-media-players", Mc = /* @__PURE__ */ new Map();
 try {
   const n = JSON.parse(localStorage.getItem(yw) ?? "{}");
   for (const [t, e] of Object.entries(n))
@@ -47040,11 +47044,11 @@ function so() {
   } catch {
   }
 }
-const c4 = /* @__PURE__ */ new Set(["media_next_track", "media_previous_track", "shuffle_set", "repeat_set", "media_play", "media_pause", "media_seek"]), ao = new EventTarget(), Ri = /* @__PURE__ */ new Map(), si = /* @__PURE__ */ new Map(), xw = 36e5, Mu = new EventTarget(), l_ = /* @__PURE__ */ new Map(), dr = /* @__PURE__ */ new Map(), kw = 4e3, zc = 2e4;
+const d4 = /* @__PURE__ */ new Set(["media_next_track", "media_previous_track", "shuffle_set", "repeat_set", "media_play", "media_pause", "media_seek"]), ao = new EventTarget(), Ri = /* @__PURE__ */ new Map(), si = /* @__PURE__ */ new Map(), xw = 36e5, Mu = new EventTarget(), l_ = /* @__PURE__ */ new Map(), dr = /* @__PURE__ */ new Map(), kw = 4e3, zc = 2e4;
 function c_(n, ...t) {
   return n && t.some((e) => Date.now() - (dr.get(e) ?? 0) < zc) ? zc : 8e3;
 }
-const d4 = 8e3, d_ = 1500;
+const h4 = 8e3, d_ = 1500;
 function rl(n, t = !1) {
   if (!n) return n;
   const e = n.entity_id;
@@ -47054,7 +47058,7 @@ function rl(n, t = !1) {
   if (o && ((n.state === "playing" || n.state === "buffering") && r || n.state === "off" || n.state === "unavailable" || a && a !== o.title || s - o.at > xw) && si.delete(e), Yt.has(n.state)) {
     i.idle = void 0;
     const c = i.last?.attributes.media_title;
-    if (i.last && a && c && a !== c && !((dr.get(e) ?? 0) > i.replacedAt) && s - i.replacedAt < d4) {
+    if (i.last && a && c && a !== c && !((dr.get(e) ?? 0) > i.replacedAt) && s - i.replacedAt < h4) {
       let h = i.pending;
       if ((!h || h.title !== a) && (h = i.pending = { title: a, since: s }), s - h.since < d_)
         return window.setTimeout(() => Mu.dispatchEvent(new Event("check")), d_ + 50), i.last;
@@ -47063,7 +47067,7 @@ function rl(n, t = !1) {
   }
   const l = Date.parse(n.last_changed) || s;
   if (t) {
-    const c = h4(n, i, e, a, l, s);
+    const c = p4(n, i, e, a, l, s);
     if (c) return c;
   } else if (n.state === "idle" && i.last && s - i.lastAt < kw) {
     if (!i.idle) {
@@ -47074,9 +47078,9 @@ function rl(n, t = !1) {
     }
     return { ...i.last, attributes: { ...i.last.attributes, media_position: i.idle.pos, media_position_frozen: !0 } };
   }
-  return p4(n, i, e, a, l, s, t);
+  return u4(n, i, e, a, l, s, t);
 }
-function h4(n, t, e, i, s, a) {
+function p4(n, t, e, i, s, a) {
   const o = (dr.get(e) ?? 0) > s - 5e3 && a - (dr.get(e) ?? 0) < zc;
   if (n.state === "idle" && t.last && a - s < (o ? zc : kw)) {
     const r = t.last.attributes.media_title;
@@ -47093,7 +47097,7 @@ function h4(n, t, e, i, s, a) {
     return { ...t.last, attributes: { ...t.last.attributes, media_position: t.idle.pos, media_position_frozen: !0 } };
   }
 }
-function p4(n, t, e, i, s, a, o) {
+function u4(n, t, e, i, s, a, o) {
   let r = si.get(e);
   if (!r && n.state === "idle" && i) {
     const l = n.attributes, c = Number(l.media_duration), d = Number(l.media_position), h = Date.parse(l.media_position_updated_at ?? "");
@@ -47138,7 +47142,7 @@ function Ns(n) {
   return `url("${String(n).replace(/["\\\n\r\f]/g, (t) => encodeURIComponent(t))}")`;
 }
 const _h = /* @__PURE__ */ new Map(), u_ = /* @__PURE__ */ new Map();
-function u4(n) {
+function g4(n) {
   let t = u_.get(n);
   return t || (t = new Promise((e) => {
     const i = new Image();
@@ -47215,7 +47219,7 @@ const Ni = (n) => ({
       menu: (t, e) => (i) => {
         this._canOpen(e) && (i.preventDefault(), !(this._held || this._stack[this._stack.length - 1]?.detail === e) && (this._hold.end(), this._openDetail(t, e)));
       }
-    }, this._handleTpl = f, this._qInfo = /* @__PURE__ */ new Map(), this.keepFace = !1, this._faced = !1, this._groupWant = /* @__PURE__ */ new Map(), this._fullH = 0, new dt(this, ".frame"), this._vglass = new dt(this, ".vbar.liq, .vbar .vbtn.liq", void 0, void 0, (t) => this.glassUnder(t) ?? this._under.canvas), this.addEventListener("pointerdown", () => Q$(this));
+    }, this._handleTpl = f, this._qInfo = /* @__PURE__ */ new Map(), this.keepFace = !1, this._faced = !1, this._groupWant = /* @__PURE__ */ new Map(), this._fullH = 0, new dt(this, ".frame"), this._vglass = new dt(this, ".vbar.liq, .vbar .vbtn.liq", void 0, void 0, (t) => this.glassUnder(t) ?? this._under.canvas), this.addEventListener("pointerdown", () => Z$(this));
   }
   static getConfigElement() {
     return yt("mediaSpec");
@@ -47487,7 +47491,7 @@ const Ni = (n) => ({
   _pickMain(t) {
     const e = this._shown && this._ids.includes(this._shown) ? t[this._shown] : void 0, i = (d) => Date.parse(t[d]?.last_changed ?? "") || 0, s = (d) => this._kind(d) === "chromecast" || this._hass?.entities?.[d]?.platform === "cast", a = (d) => s(d) && !!t[d] && Yt.has(rl(t[d], !1)?.state ?? ""), o = (d) => Yt.has(t[d]?.state ?? "") || Ri.has(d) || si.has(d) || a(d), r = new Set(this._ids.map((d) => t[d]?.attributes.remote_player_id).filter(Boolean)), l = Fe.get(this._linkKey) ?? this._chosen;
     if (this._config.follow_playing === !1) {
-      const d = l && l.id !== this._ids[0] && this._ids.includes(l.id) && (this._busy(l) || o(l.id) || Date.now() - l.at < l4);
+      const d = l && l.id !== this._ids[0] && this._ids.includes(l.id) && (this._busy(l) || o(l.id) || Date.now() - l.at < c4);
       return this._shown = d ? l.id : this._ids[0];
     }
     if (l && this._ids.includes(l.id)) {
@@ -47630,7 +47634,7 @@ const Ni = (n) => ({
       try {
         const a = await t.callWS({ type: "config/entity_registry/get_entries", entity_ids: e }), o = Array.isArray(a) ? a : Object.entries(a).map(([r, l]) => ({ entity_id: r, unique_id: l?.unique_id }));
         for (const r of o) r.unique_id && this._maUids.set(r.entity_id, r.unique_id);
-        this._maProv = await I$(i, s);
+        this._maProv = await W$(i, s);
       } catch {
       }
     this._kinds.clear(), this.requestUpdate();
@@ -47642,15 +47646,15 @@ const Ni = (n) => ({
     let a = "hass";
     if (s) {
       const o = this._maUids.get(s);
-      if (a = B$(o ? this._maProv?.get(o) : void 0) ?? "ma", a === "ma") {
+      if (a = H$(o ? this._maProv?.get(o) : void 0) ?? "ma", a === "ma") {
         const r = i, l = r.devices?.[r.entities?.[s]?.device_id ?? ""];
-        a = H$(l?.manufacturer, l?.model);
+        a = G$(l?.manufacturer, l?.model);
       }
     }
     return (!s || this._twins.has(t) || Ve(i.states[t])) && this._kinds.set(t, a), a;
   }
   _kindBadge(t) {
-    const e = this._kind(t), i = U$(e);
+    const e = this._kind(t), i = B$(e);
     return i.word ? u`<i class="pkind word" title=${Pl[e]}>${i.word}</i>` : u`<i class="pkind" title=${Pl[e]} aria-label=${Pl[e]}
       >${i.mask ? u`<b style=${`-webkit-mask-image:${i.mask};mask-image:${i.mask}`}></b>` : u`<ha-icon .icon=${i.mdi}></ha-icon>`}</i
     >`;
@@ -47882,7 +47886,7 @@ const Ni = (n) => ({
       const e = this.clientWidth > 0 && this.clientWidth < 600, i = this.clientWidth > 0 && this.clientWidth <= 320;
       (e !== this._narrow || i !== this._stacks) && (this._narrow = e, this._stacks = i, this.requestUpdate()), this._fitRest();
     }), this._ro.observe(this), window.addEventListener("resize", this._onFill), window.addEventListener("location-changed", this._onOpen), window.addEventListener("hashchange", this._onOpen), this._config?.layout === "screen" && (this._clockT ??= window.setInterval(() => this.requestUpdate(), 1e4), this._wake()), this._onOpen();
-    const t = N$(this);
+    const t = P$(this);
     t !== this._q && this._setQuery(t);
   }
   disconnectedCallback() {
@@ -47919,7 +47923,7 @@ const Ni = (n) => ({
         this._color = void 0, this._light = void 0;
         return;
       }
-      u4(t).then((e) => {
+      g4(t).then((e) => {
         this._art === t && (this._color = e?.color, this._light = e?.light, this.requestUpdate());
       });
     }
@@ -47934,7 +47938,7 @@ const Ni = (n) => ({
     return (e ? s * this._light * 0.7 + (1 - s) * 0.15 : s * this._light + (1 - s) * 0.92) > 0.58 ? "ink-dark" : "ink-light";
   }
   _call(t, e = {}, i = this._main()) {
-    if (i === this._main() && c4.has(t) && (i = this._queueVia(i) ?? i), t === "media_previous_track" || t === "media_next_track") for (const s of [this._main(), i]) dr.set(s, Date.now());
+    if (i === this._main() && d4.has(t) && (i = this._queueVia(i) ?? i), t === "media_previous_track" || t === "media_next_track") for (const s of [this._main(), i]) dr.set(s, Date.now());
     e_(this._hass, "media_player", t, {
       entity_id: i,
       ...e
@@ -48155,7 +48159,7 @@ const Ni = (n) => ({
   /** The visualizer told what plays, its cover and look (after each render). */
   _syncViz() {
     const t = this.renderRoot.querySelector("canvas.viz") ?? void 0;
-    if (t !== this._vizCv && (this._viz?.destroy(), this._viz = t ? new O$(t) : void 0, this._vizCv = t), !this._viz) return;
+    if (t !== this._vizCv && (this._viz?.destroy(), this._viz = t ? new F$(t) : void 0, this._vizCv = t), !this._viz) return;
     const e = this._shownState(), i = e?.attributes ?? {};
     this._viz.setStyle(es.style), this._viz.setInk(this._tone(e) === "ink-dark"), this._viz.setArt(this._artUrl(e), this._color ? ie(this, this._color) : void 0), this._viz.setTrack({
       playing: this._isPlaying(e),
@@ -48268,7 +48272,7 @@ const Ni = (n) => ({
       } catch {
       }
     if (s.length <= a && qt(i, vt.SELECT_SOURCE)) {
-      const l = (i?.attributes.source_list ?? []).filter((c) => !n4.test(c));
+      const l = (i?.attributes.source_list ?? []).filter((c) => !o4.test(c));
       l.length && s.push({
         title: v("Favorites"),
         items: l.map((c) => ({ name: c, source: c, play: !0 }))
@@ -48649,7 +48653,7 @@ const Ni = (n) => ({
         return;
       }
     }
-    const r = this._libId(), l = r !== e && this._platform(r) === "ytube_music_player" ? r4(t) : void 0, c = l ? Ve(i) ? e : await this._twin(e) : void 0;
+    const r = this._libId(), l = r !== e && this._platform(r) === "ytube_music_player" ? l4(t) : void 0, c = l ? Ve(i) ? e : await this._twin(e) : void 0;
     if (l && c) {
       this._hass?.callService("media_player", "play_media", {
         entity_id: c,
@@ -49130,7 +49134,7 @@ const Ni = (n) => ({
   updated(t) {
     super.updated(t), this._volInk(), this._paintUnder(), this._spkEl?.isConnected && this._spkEl.requestUpdate(), this._sbLib?.isConnected && this._sbLib.hass !== this._hass && (this._sbLib.hass = this._hass), this._sbPlay?.isConnected && this._sbPlay.hass !== this._hass && (this._sbPlay.hass = this._hass);
     const e = this.renderRoot.querySelector(".frame.cardf");
-    e && (e.classList.contains("rest") ? e.style.minHeight = this._fullH ? `${this._fullH}px` : "" : (e.style.minHeight = "", this._fullH = e.offsetHeight)), this._fitRest(), this._libOn && this._hass && this._loadLib(this._libId()), this._config?.library_from && this._hass && !this._twins.has(this._main()) && this._twin(this._main()), this._fitPanel(), this._syncViz(), this._marquee(), this._config?.media_keys ? (X$(this), Z$(this)) : J$(this);
+    e && (e.classList.contains("rest") ? e.style.minHeight = this._fullH ? `${this._fullH}px` : "" : (e.style.minHeight = "", this._fullH = e.offsetHeight)), this._fitRest(), this._libOn && this._hass && this._loadLib(this._libId()), this._config?.library_from && this._hass && !this._twins.has(this._main()) && this._twin(this._main()), this._fitPanel(), this._syncViz(), this._marquee(), this._config?.media_keys ? (J$(this), t4(this)) : Q$(this);
   }
   /**
    * A line too long for its place drifts slowly to its end, glides quickly back, waits a moment and
@@ -49150,7 +49154,7 @@ const Ni = (n) => ({
           continue;
         }
         e.classList.add("mq");
-        const l = 2e3, c = 1e3, d = 600, h = r / o4 * 1e3, p = l + h + c + d, g = (_) => _ / p, m = t.animate(
+        const l = 2e3, c = 1e3, d = 600, h = r / r4 * 1e3, p = l + h + c + d, g = (_) => _ / p, m = t.animate(
           [
             { transform: "translateX(0)", offset: 0 },
             { transform: "translateX(0)", offset: g(l), easing: "linear" },
@@ -49190,7 +49194,7 @@ const Ni = (n) => ({
     if (t === "next") return this._call("media_next_track");
     if (t === "previous") return this._call("media_previous_track");
     if (t === "seek") return e === void 0 ? void 0 : this._call("media_seek", { seek_position: Math.round(e) });
-    const s = await G$(this._hass, i);
+    const s = await K$(this._hass, i);
     s && (s.state === "playing" ? this._call(qt(s, vt.PAUSE) ? "media_pause" : "media_stop") : s.state === "off" && qt(s, vt.TURN_ON) ? this._call("turn_on") : this._call("media_play"));
   }
   /** A card in a closed pop-up may not get Home Assistant's changes: the page's current state. */
@@ -49238,7 +49242,7 @@ const Ni = (n) => ({
     return this._config?.layout === "tile" ? { columns: 6, rows: 1, min_rows: 1 } : { columns: 6, rows: 3, min_rows: 2 };
   }
 };
-os.sidebarCapable = !0, os.sidebarGestures = ["tap"], os.sidebarZone = ".spk", os.parts = H2, os.styles = [
+os.sidebarCapable = !0, os.sidebarGestures = ["tap"], os.sidebarZone = ".spk", os.parts = G2, os.styles = [
   H.styles,
   Kt,
   we,
@@ -52211,12 +52215,12 @@ ft("glass-media", Cu, {
   name: "Glass – media player",
   description: "What plays with its album art, the controls, a liquid glass volume bar and the speakers to group."
 });
-const g4 = B`<svg class="goo-defs" aria-hidden="true" style="position:absolute;width:0;height:0">
+const m4 = B`<svg class="goo-defs" aria-hidden="true" style="position:absolute;width:0;height:0">
   <filter id="glass-goo" x="-50%" y="-50%" width="200%" height="200%">
     <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b" />
     <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" />
   </filter>
-</svg>`, m4 = `
+</svg>`, f4 = `
   .goo { position: absolute; inset: 0; z-index: 0; pointer-events: none; filter: url(#glass-goo); opacity: 0; }
   .goo i { position: absolute; border-radius: 999px; transform-origin: center; }
   .dividing .goo { opacity: var(--goo-a, 1); }
@@ -52225,7 +52229,7 @@ const g4 = B`<svg class="goo-defs" aria-hidden="true" style="position:absolute;w
   if (!(!t || t.length < 3))
     return { rgb: `rgb(${t[0]}, ${t[1]}, ${t[2]})`, a: t[3] ?? 1 };
 };
-function f4(n, t, e) {
+function _4(n, t, e) {
   const i = n.querySelector(":scope > .goo"), s = i?.querySelector(".pill"), a = i?.querySelector(".drop");
   if (!i || !s || !a || !It(i) || t === e) return;
   const o = getComputedStyle(e), r = f_(o.backgroundColor), l = o.backgroundImage !== "none" ? o.backgroundImage : "", c = l ? f_(l.match(/rgba?\([^)]*\)(?![\s\S]*rgba?\()/)?.[0] ?? "") : void 0, d = r && r.a > 0 ? r : c;
@@ -52264,7 +52268,7 @@ function bh(n, t, e) {
   const i = n ?? (__(t) ? e : void 0);
   return i ? { cls: `mat mat-${i}`, style: __(t) ? ct(t) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
-const _4 = { day: "Today", week: "This week", month: "This month", year: "This year" }, Ws = class Ws extends H {
+const b4 = { day: "Today", week: "This week", month: "This month", year: "This year" }, Ws = class Ws extends H {
   constructor() {
     super(), this._centre = () => {
       const t = this.shadowRoot?.querySelector(".bar.center > .mid"), e = this.shadowRoot?.querySelector(".bar.center > .end");
@@ -52297,7 +52301,7 @@ const _4 = { day: "Today", week: "This week", month: "This month", year: "This y
   updated(t) {
     super.updated(t), this.toggleAttribute("compact", !!this._config?.compact), this.toggleAttribute("no-menu-anim", this._config?.animate_menu === !1), (this._config?.center || this.withKinds) && this._centre(), this._fitLabel(), this._layMenu();
     const e = [...this.shadowRoot?.querySelectorAll(".seg") ?? []], i = e.findIndex((a) => a.classList.contains("on")), s = this._segAt;
-    this._segAt = i, s !== void 0 && s >= 0 && i >= 0 && s !== i && e[s] && this._config?.animate_kind !== !1 && f4(e[i].parentElement, e[s], e[i]);
+    this._segAt = i, s !== void 0 && s >= 0 && i >= 0 && s !== i && e[s] && this._config?.animate_kind !== !1 && _4(e[i].parentElement, e[s], e[i]);
   }
   /** The period's name as long as there is room for: Wednesday 12/30, Wed 12/30, 12/30. */
   _fitLabel() {
@@ -52372,7 +52376,7 @@ const _4 = { day: "Today", week: "This week", month: "This month", year: "This y
       <span class="now-text">${t.now_label ?? v("Now")}</span><ha-icon class="now-icon" icon="mdi:calendar-today"></ha-icon>
     </button>`, A = g.length > 1 && t.segmented ? u`<div class="segs">
             <div class="goo"><i class="pill"></i><i class="drop"></i></div>
-            ${g4}
+            ${m4}
             ${g.map(
       ([E, L]) => u`<button class="seg ${E === m ? `on ${x.cls}` : ""}" style=${E === m ? x.style : ""} aria-pressed=${E === m ? "true" : "false"} @click=${() => this._pick(E)}>
                   ${L}
@@ -52404,7 +52408,7 @@ const _4 = { day: "Today", week: "This week", month: "This month", year: "This y
         ${s ? this._config?.label_now ? u`<button class="label to-now ${i ? "" : "away"} ${o ? "two" : ""}" aria-label=${this._config.now_label ?? v("Now")} ?disabled=${i} @click=${() => this._now()}>
                 ${o ? (
       // two lines: the period, under it where you are – this week; looking at another: ↩ back to it
-      u`<span class="main">${s}</span><span class="cap">${i ? f : u`<ha-icon icon="mdi:arrow-u-left-top"></ha-icon>`}${v(_4[o] ?? "Now")}</span>`
+      u`<span class="main">${s}</span><span class="cap">${i ? f : u`<ha-icon icon="mdi:arrow-u-left-top"></ha-icon>`}${v(b4[o] ?? "Now")}</span>`
     ) : s}
               </button>` : u`<span class="label">${s}</span>` : f}
         <button class="nav ${this._hit === 1 ? "hit" : ""} ${r.cls}" style=${r.style} aria-label=${v("Next")} ?disabled=${i} @click=${() => this._step(1)}>
@@ -52424,11 +52428,11 @@ const _4 = { day: "Today", week: "This week", month: "This month", year: "This y
     return 1;
   }
 };
-Ws.popupCapable = !1, Ws.wrapTile = !0, Ws.parts = A2, Ws.properties = { ...H.properties, _open: { state: !0 }, _hit: { state: !0 }, withKinds: { attribute: !1 }, oneRow: { attribute: !1 } }, Ws.styles = [
+Ws.popupCapable = !1, Ws.wrapTile = !0, Ws.parts = T2, Ws.properties = { ...H.properties, _open: { state: !0 }, _hit: { state: !0 }, withKinds: { attribute: !1 }, oneRow: { attribute: !1 } }, Ws.styles = [
   H.styles,
   we,
   Ms,
-  wt(m4),
+  wt(f4),
   it`
       :host {
         display: block;
@@ -52909,7 +52913,7 @@ function vs(n, t) {
   for (const [i, s] of Object.entries(t)) e[i] = hi(s) && hi(e[i]) ? vs(e[i], s) : s;
   return e;
 }
-function b4(n, t = /* @__PURE__ */ new Date()) {
+function v4(n, t = /* @__PURE__ */ new Date()) {
   const e = bn(n, t), i = Pb(n, t), s = Math.round((i.getTime() - e.getTime()) / 864e5), a = { day: "day", week: "isoWeek", month: "month", year: "year" }, o = { graph_span: `${s}d`, span: { start: a[n.kind] }, apex_config: { xaxis: { min: e.getTime(), max: i.getTime() } } };
   if (n.offset < 0) {
     const r = bn({ ...n, offset: 0 }, t).getTime() - e.getTime();
@@ -52917,14 +52921,14 @@ function b4(n, t = /* @__PURE__ */ new Date()) {
   }
   return o;
 }
-const v4 = {
+const w4 = {
   day: ["1h", "hour", "d. M. HH:mm"],
   week: ["1d", "day", "d. M. yyyy"],
   month: ["1d", "day", "d. M. yyyy"],
   year: ["1month", "month", "M / yyyy"]
 };
-function w4(n, t, e) {
-  const [i, s, a] = v4[t], o = Array.isArray(n.series) ? n.series.map((r) => hi(r) ? hi(r.statistics) ? { ...r, statistics: { period: s, ...r.statistics } } : hi(r.group_by) ? { ...r, group_by: { duration: i, ...r.group_by } } : r : r) : n.series;
+function y4(n, t, e) {
+  const [i, s, a] = w4[t], o = Array.isArray(n.series) ? n.series.map((r) => hi(r) ? hi(r.statistics) ? { ...r, statistics: { period: s, ...r.statistics } } : hi(r.group_by) ? { ...r, group_by: { duration: i, ...r.group_by } } : r : r) : n.series;
   if (e && Array.isArray(o) && o.length && o.every((r) => hi(r) && r.type === "column")) {
     const r = bn(e).getTime(), l = Pb(e).getTime(), c = o[0];
     o.push({
@@ -52947,8 +52951,8 @@ function vh(n, t) {
   const i = getComputedStyle(e).color.match(/[\d.]+/g);
   return e.remove(), i && i.length >= 3 ? [Number(i[0]), Number(i[1]), Number(i[2])] : void 0;
 }
-const Tu = (n) => `#${n.map((t) => Math.round(t).toString(16).padStart(2, "0")).join("")}`, y4 = (n) => Tu(n.map((t) => t + (255 - t) * 0.25));
-function x4(n, t, e, i) {
+const Tu = (n) => `#${n.map((t) => Math.round(t).toString(16).padStart(2, "0")).join("")}`, x4 = (n) => Tu(n.map((t) => t + (255 - t) * 0.25));
+function k4(n, t, e, i) {
   const s = vh(I(t.color) ?? "var(--glass-chart-color, #ff9f0a)", e) ?? [255, 159, 10], a = (Array.isArray(n.series) ? n.series : []).map((d) => {
     if (!hi(d)) return d;
     const h = typeof d.color == "string" ? I(d.color) : void 0;
@@ -52967,7 +52971,7 @@ function x4(n, t, e, i) {
     },
     fill: {
       type: t.gradient === !1 ? "solid" : "gradient",
-      gradient: { type: "vertical", shade: "light", shadeIntensity: 0, gradientToColors: o.map(y4), inverseColors: !1, opacityFrom: 1, opacityTo: 0.85, stops: [0, 100] }
+      gradient: { type: "vertical", shade: "light", shadeIntensity: 0, gradientToColors: o.map(x4), inverseColors: !1, opacityFrom: 1, opacityTo: 0.85, stops: [0, 100] }
     },
     xaxis: { labels: { show: !!t.time, datetimeUTC: !1 }, axisBorder: { show: !1 }, axisTicks: { show: !1 }, tooltip: { enabled: !1 }, crosshairs: { show: !1 } },
     ...t.values === !1 ? { yaxis: { labels: { show: !1 } } } : {},
@@ -52981,7 +52985,7 @@ function x4(n, t, e, i) {
   };
   return vs({ header: { show: !1 }, series: a }, { ...n, series: a, apex_config: vs(c, hi(n.apex_config) ? n.apex_config : {}) });
 }
-function k4(n) {
+function $4(n) {
   const t = n?.el, e = t?.querySelector(".apexcharts-yaxis-annotations line"), i = t ? [...t.querySelectorAll(".apexcharts-bar-area")] : [];
   if (!e || !i.length) return;
   let s = 1 / 0, a = -1 / 0;
@@ -52991,8 +52995,8 @@ function k4(n) {
   }
   Number.isFinite(s) && (e.setAttribute("x1", String(Math.min(s, Number(e.getAttribute("x1"))))), e.setAttribute("x2", String(Math.max(a, Number(e.getAttribute("x2"))))));
 }
-window.glassChartZeroLine = k4;
-const b_ = "EVAL:(chart) => window.glassChartZeroLine && window.glassChartZeroLine(chart)", $4 = `
+window.glassChartZeroLine = $4;
+const b_ = "EVAL:(chart) => window.glassChartZeroLine && window.glassChartZeroLine(chart)", S4 = `
 .apexcharts-legend-series[seriesname="glassspan"] { display: none !important; }
 ha-card { background: none !important; border: 0 !important; box-shadow: none !important; color: inherit !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
@@ -53059,15 +53063,15 @@ ha-card { background: none !important; border: 0 !important; box-shadow: none !i
     if (i !== this._key || !this._card) {
       this._key = i;
       const s = e ? t[e.kind] : void 0;
-      let a = e ? w4(vs(vs(t.card, b4(e)), hi(s) ? s : {}), e.kind, e) : { ...t.card };
-      t.look !== "apex" && (a = x4(a, t, this, e?.kind)), this._card = zi(a, this._hass), this._style(this._card);
+      let a = e ? y4(vs(vs(t.card, v4(e)), hi(s) ? s : {}), e.kind, e) : { ...t.card };
+      t.look !== "apex" && (a = k4(a, t, this, e?.kind)), this._card = zi(a, this._hass), this._style(this._card);
     }
     return this._card;
   }
   /** The glass CSS and the `fonts` of its parts into the chart card's shadow root (once it has one). */
   _style(t) {
     if (this._config.look === "apex") return;
-    this._sheet ??= new CSSStyleSheet(), this._sheet.replaceSync($4 + Tb(mm, this._config.fonts));
+    this._sheet ??= new CSSStyleSheet(), this._sheet.replaceSync(S4 + Tb(mm, this._config.fonts));
     const e = this._sheet;
     let i = 0;
     const s = () => {
@@ -53143,10 +53147,10 @@ const js = class js extends H {
     }, this._lentGroup = `glass-header-lent-${Math.random().toString(36).slice(2, 8)}`, this._lentItems = [], this._ask = -1, this._q = "";
   }
   _search(t) {
-    this._q = t, R$(this, t);
+    this._q = t, N$(this, t);
   }
   connectedCallback() {
-    super.connectedCallback(), this._unreg = uk(this), this._undock = R0(this._onDock), queueMicrotask(this._onDock), window.addEventListener("location-changed", this._onLoc), window.addEventListener("popstate", this._onLoc);
+    super.connectedCallback(), this._unreg = gk(this), this._undock = R0(this._onDock), queueMicrotask(this._onDock), window.addEventListener("location-changed", this._onLoc), window.addEventListener("popstate", this._onLoc);
   }
   _searchField() {
     const t = () => {
@@ -53390,7 +53394,7 @@ const js = class js extends H {
     return 1;
   }
 };
-js.popupCapable = !1, js.wrapTile = !0, js.parts = B2, js.properties = { ...H.properties, _ask: { state: !0 }, _q: { state: !0 } }, js.styles = [
+js.popupCapable = !1, js.wrapTile = !0, js.parts = H2, js.properties = { ...H.properties, _ask: { state: !0 }, _q: { state: !0 } }, js.styles = [
   H.styles,
   we,
   Ms,
@@ -54025,7 +54029,7 @@ ft("glass-popup-header", Eu, {
   name: "Glass – pop-up header",
   description: "Header for a pop-up with its own header hidden: icon, name, cards in the middle and a close button."
 });
-function S4(n) {
+function M4(n) {
   const t = Array.isArray(n.menu_buttons) ? n.menu_buttons.filter((c) => c && typeof c == "object") : [], e = n.dock && typeof n.dock == "object" ? n.dock : void 0, i = Array.isArray(n.pages) && n.pages.length > 0, s = (Array.isArray(n.menu_popups) && n.menu_popups.length ? n.menu_popups : e?.pages) ?? [], a = (Array.isArray(n.periods) && n.periods.length ? n.periods : e?.periods?.length ? e.periods : void 0) ?? ["day", "week", "month", "year"], o = n.bottom_menu ?? (i && !e?.periods?.length ? "pages" : e?.pages?.length ? "popups" : e ? "periods" : Array.isArray(n.menu_popups) && n.menu_popups.length ? "popups" : n.period_group || n.periods ? "periods" : "off"), r = { ...e ?? {}, group: n.period_group || e?.group };
   delete r.periods, delete r.pages;
   const l = typeof n.menu_group == "string" ? n.menu_group : "";
@@ -54104,7 +54108,7 @@ const Ma = (n) => n === void 0 || n === "" ? void 0 : typeof n == "number" || /^
   validateConfig(t) {
     if (!t.hash || !String(t.hash).replace(/^#/, "")) throw new Error('`hash` is required, e.g. "#lights"');
     const e = `#${String(t.hash).replace(/^#/, "")}`;
-    return p5(e, (t.pages ?? []).map((i, s) => cl(i.hash) ?? (s === 0 ? e : `${e}-${s + 1}`))), _5(e, Np([t.cards, t.card, t.pages])), { ...t, hash: e };
+    return u5(e, (t.pages ?? []).map((i, s) => cl(i.hash) ?? (s === 0 ? e : `${e}-${s + 1}`))), b5(e, Np([t.cards, t.card, t.pages])), { ...t, hash: e };
   }
   watchedEntities() {
     return [];
@@ -54227,7 +54231,7 @@ const Ma = (n) => n === void 0 || n === "" ? void 0 : typeof n == "number" || /^
   }
   /** Its bottom menu lent to the dashboard's dock while it is open (core/dock-lend): its pages, periods or pop-ups. */
   _lend() {
-    const t = S4(this._config ?? {});
+    const t = M4(this._config ?? {});
     if (t.kind === "pages" || t.kind === "dots") {
       ga({
         owner: this,
@@ -54450,7 +54454,7 @@ ft("glass-espresso-panel", Nu, {
   name: "Glass – espresso panel",
   description: "A La Marzocco espresso machine's side panel: temperature, steam, prebrew, backflush and its shots."
 });
-const Os = (n) => !!n && n !== "none", M4 = [
+const Os = (n) => !!n && n !== "none", z4 = [
   "view",
   "home_connect",
   "la_marzocco",
@@ -54529,7 +54533,7 @@ const za = {
   mowing: "Mowing",
   unavailable: "Unavailable",
   unknown: "Unknown"
-}, x_ = (n) => Array.isArray(n) ? n : [n], k_ = { vacuum: ["cleaning", "paused", "returning"], mower: ["mowing", "paused", "returning"] }, z4 = ["on", "charging", "recharging", "charging_mid_mission"], C4 = (n) => n >= 95 ? "mdi:battery" : n < 5 ? "mdi:battery-outline" : `mdi:battery-${Math.round(n / 10) * 10}`, $_ = { washer: "mdi:washing-machine", dishwasher: "mdi:dishwasher", dryer: "mdi:tumble-dryer", oven: "mdi:stove" }, Ic = class Ic extends H {
+}, x_ = (n) => Array.isArray(n) ? n : [n], k_ = { vacuum: ["cleaning", "paused", "returning"], mower: ["mowing", "paused", "returning"] }, C4 = ["on", "charging", "recharging", "charging_mid_mission"], A4 = (n) => n >= 95 ? "mdi:battery" : n < 5 ? "mdi:battery-outline" : `mdi:battery-${Math.round(n / 10) * 10}`, $_ = { washer: "mdi:washing-machine", dishwasher: "mdi:dishwasher", dryer: "mdi:tumble-dryer", oven: "mdi:stove" }, Ic = class Ic extends H {
   constructor() {
     super(), this.backgroundOn = ".lbar", new dt(this, ".list");
   }
@@ -54605,7 +54609,7 @@ const za = {
     return _r(this._hass, t);
   }
   _charging(t) {
-    return z4.includes(this._hass?.states[t.charging ?? ""]?.state ?? "");
+    return C4.includes(this._hass?.states[t.charging ?? ""]?.state ?? "");
   }
   _call(t, e, i) {
     D(), this._hass?.callService(t, e, { entity_id: i });
@@ -54680,7 +54684,7 @@ const za = {
           <span class="lstate">${b}</span>
         </div>
         ${m && Number.isFinite(h) ? u`<span class="batt" title=${`${v("Battery")} ${Math.round(h)} %`}>
-              <ha-icon .icon=${C4(h)}></ha-icon>${Math.round(h)} %
+              <ha-icon .icon=${A4(h)}></ha-icon>${Math.round(h)} %
             </span>` : f}
       </div>
       <div class="tray ${$?.cls ?? ""}" style=${$?.style ?? ""}>${this._tray(t, i, s)}</div>
@@ -54806,7 +54810,7 @@ const za = {
   }
   _tileView(t, e) {
     const i = this._machine, s = { ...t };
-    for (const r of M4) delete s[r];
+    for (const r of z4) delete s[r];
     if (i && !i.plain) for (const r of ["progress", "remaining", "battery", "program"]) delete s[r];
     const a = {
       ...i?.tile ?? {},
@@ -54821,7 +54825,7 @@ const za = {
         show_state: t.show_state ?? !0,
         show_toggle: t.show_toggle ?? i.toggle,
         // a panel with nothing in it (a speaker without sources) isn't offered
-        ...t.panel || x9(Vd(i, t)) ? { tap_opens: t.tap_opens ?? "panel", panel: t.panel ? vf(t.panel, t) : Vd(i, t), panel_title: t.panel_title, panel_icon: t.panel_icon } : {}
+        ...t.panel || k9(Vd(i, t)) ? { tap_opens: t.tap_opens ?? "panel", panel: t.panel ? vf(t.panel, t) : Vd(i, t), panel_title: t.panel_title, panel_icon: t.panel_icon } : {}
       } : {}
     };
     for (const r of Object.keys(a)) a[r] === void 0 && delete a[r];
@@ -55338,7 +55342,7 @@ function Ca(n, t, e) {
   const i = n ?? (Cc(t) ? e : void 0);
   return i ? { cls: `mat mat-${i}`, style: Cc(t) ? ct(t) : "--mat-tint:initial;--mat-tinted:initial;--mat-sheen:initial" } : { cls: "", style: "" };
 }
-function A4(n) {
+function T4(n) {
   if (!n || n.length < 3) return;
   const [t, e, i] = n, s = t.vacuum.x * (e.vacuum.y - i.vacuum.y) - t.vacuum.y * (e.vacuum.x - i.vacuum.x) + (e.vacuum.x * i.vacuum.y - i.vacuum.x * e.vacuum.y);
   if (!s) return;
@@ -55351,7 +55355,7 @@ function A4(n) {
 const Du = 22, Lu = 256 * 2 ** Du, _o = ([n, t]) => {
   const e = Math.sin(t * Math.PI / 180);
   return [(n + 180) / 360 * Lu, (0.5 - Math.log((1 + e) / (1 - e)) / (4 * Math.PI)) * Lu];
-}, T4 = {
+}, q4 = {
   esri: { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", max: 18 },
   cuzk: { url: "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}", max: 20 }
 };
@@ -55380,7 +55384,7 @@ function kh(n, t) {
   }
 }
 const $h = /* @__PURE__ */ new Map();
-function q4(n, t) {
+function E4(n, t) {
   let e = $h.get(t);
   return e || (e = n.callWS({
     type: "call_service",
@@ -55392,7 +55396,7 @@ function q4(n, t) {
     $h.delete(t);
   }), $h.set(t, e)), e;
 }
-function E4(n) {
+function R4(n) {
   let [t, e, i, s] = [1 / 0, 1 / 0, -1 / 0, -1 / 0];
   for (const [c, d] of n) [t, e, i, s] = [Math.min(t, c), Math.min(e, d), Math.max(i, c), Math.max(s, d)];
   const a = (c, d) => {
@@ -55526,7 +55530,7 @@ const Wc = class Wc extends H {
     for (const e of ["pointerdown", "pointermove", "touchstart", "touchmove", "mousedown", "mousemove"]) this.renderRoot.addEventListener(e, t);
   }
   updated(t) {
-    super.updated(t), this._busy && this._picked.length && (this._picked = []), this._lawn && !this._geo && this._hass && q4(this._hass, this._config.entity).then((s) => s && (this._geo = s));
+    super.updated(t), this._busy && this._picked.length && (this._picked = []), this._lawn && !this._geo && this._hass && E4(this._hass, this._config.entity).then((s) => s && (this._geo = s));
     const e = this._lawn && no.includes(this._hass?.states[this._config.entity]?.state ?? "");
     if (e && !this._poll && (this._hass.callService("mammotion", "fetch_mow_path", {}, { entity_id: this._config.entity }).catch(() => {
     }), this._loadJob(), this._poll = window.setInterval(() => this._loadJob(), 3e4)), this._lawn) {
@@ -55572,7 +55576,7 @@ const Wc = class Wc extends H {
   }
   /** Rooms from the Roomba+ map picture, in its pixels. */
   _rooms() {
-    const t = this._hass.states[this._config.map], e = t?.attributes.rooms ?? {}, i = A4(t?.attributes.calibration_points), [s, a] = this._size ?? [0, 0];
+    const t = this._hass.states[this._config.map], e = t?.attributes.rooms ?? {}, i = T4(t?.attributes.calibration_points), [s, a] = this._size ?? [0, 0];
     return { shapes: Object.keys(e).map((r) => ({ key: r, name: this._name(r), pts: i && e[r].outline ? e[r].outline.map(i) : [] })), view: i && s ? [0, 0, s, a] : void 0, url: t?.attributes.entity_picture };
   }
   /** Zones of the lawn: each one picked through its area switch (matched by the zone's hash). */
@@ -55603,7 +55607,7 @@ const Wc = class Wc extends H {
   }
   /** Esri satellite tiles under the view, at the zoom closest to the screen's own sharpness (drawn from the view's corner). */
   _tiles([t, e, i, s]) {
-    const a = window.devicePixelRatio || 1, o = Math.round(Du - Math.log2(i / (this._box[0] * a))), r = T4[this._config.tiles ?? "esri"] ?? { url: this._config.tiles, max: 19 }, l = this._config.max_zoom ?? r.max;
+    const a = window.devicePixelRatio || 1, o = Math.round(Du - Math.log2(i / (this._box[0] * a))), r = q4[this._config.tiles ?? "esri"] ?? { url: this._config.tiles, max: 19 }, l = this._config.max_zoom ?? r.max;
     if (o > l + 1) return;
     const c = Math.max(12, Math.min(l, o)), d = 256 * 2 ** (Du - c), h = [];
     for (let p = Math.floor(e / d); p * d < e + s; p++)
@@ -55824,7 +55828,7 @@ const Wc = class Wc extends H {
       const [s, a] = i.pts[0], o = `${i.key}|${i.pts.length}|${(i.pts[1][0] - s).toFixed(2)}|${(i.pts[1][1] - a).toFixed(2)}`;
       let r = this._spots.get(o);
       if (!r) {
-        const [p, g, m] = E4(i.pts);
+        const [p, g, m] = R4(i.pts);
         r = [p - s, g - a, m], this._spots.set(o, r);
       }
       const [l, c, d] = [r[0] + s, r[1] + a, r[2]], h = d / e;
@@ -56663,16 +56667,16 @@ ft("glass-room-map", Fu, {
   name: "Glass – room map",
   description: "A robot's map (vacuum rooms or Mammotion lawn zones): pick them on the map or in the list and clean / mow just those."
 });
-const eg = (n) => (n ?? "").split(".")[0], R4 = /* @__PURE__ */ new Set(["light", "media_player", "fan", "number", "input_number", "cover"]), qo = (n) => !!n && eg(n.entity_id) === "media_player" && n.attributes.supported_features !== void 0 && !(Number(n.attributes.supported_features) & 256);
-function N4(n, t, e) {
+const eg = (n) => (n ?? "").split(".")[0], N4 = /* @__PURE__ */ new Set(["light", "media_player", "fan", "number", "input_number", "cover"]), qo = (n) => !!n && eg(n.entity_id) === "media_player" && n.attributes.supported_features !== void 0 && !(Number(n.attributes.supported_features) & 256);
+function P4(n, t, e) {
   const i = eg(n.entity);
-  return i === "climate" || i === "water_heater" ? "none" : e.machine ? e.panel ? "sidebar" : "none" : n.progress ? "run" : i === "vacuum" && !n.value ? "clean" : i === "cover" && !e.panel ? t?.attributes.current_tilt_position !== void 0 ? "slats" : "open_close" : (i === "media_player" || i === "fan") && !e.panel ? qo(t) ? "play_pause" : "power" : e.panel ? "sidebar" : !n.value && !R4.has(i) ? "power" : "dialog";
+  return i === "climate" || i === "water_heater" ? "none" : e.machine ? e.panel ? "sidebar" : "none" : n.progress ? "run" : i === "vacuum" && !n.value ? "clean" : i === "cover" && !e.panel ? t?.attributes.current_tilt_position !== void 0 ? "slats" : "open_close" : (i === "media_player" || i === "fan") && !e.panel ? qo(t) ? "play_pause" : "power" : e.panel ? "sidebar" : !n.value && !N4.has(i) ? "power" : "dialog";
 }
-function Z3(n, t, e = !1) {
+function t6(n, t, e = !1) {
   const i = eg(n.entity), s = [];
   return n.progress && !e && s.push("run"), i === "vacuum" && s.push("clean"), i === "cover" && s.push("open_close", ...t?.attributes.current_tilt_position !== void 0 ? ["slats"] : []), i === "media_player" && s.push("play_pause"), s.push("sidebar"), !["sensor", "binary_sensor", "climate", "water_heater"].includes(i) && !(e && i === "sensor") && s.push("power"), s.push("dialog"), (typeof n.button == "object" && n.button || n.button === "action" || n.button_action) && s.push("action"), s.push("none"), s;
 }
-const P4 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home", "locked", "disarmed"]), Sh = /* @__PURE__ */ new Set(["binary_sensor", "sensor", "number", "input_number", "alarm_control_panel"]), D4 = {
+const D4 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "not_home", "locked", "disarmed"]), Sh = /* @__PURE__ */ new Set(["binary_sensor", "sensor", "number", "input_number", "alarm_control_panel"]), L4 = {
   light: "amber",
   media_player: "green",
   fan: "teal",
@@ -56730,17 +56734,17 @@ const P4 = /* @__PURE__ */ new Set(["off", "idle", "standby", "closed", "unavail
   if (!e) return "";
   const i = t.getBoundingClientRect(), s = i.width ? 100 / i.width : 1;
   return `${Math.round((e.left - i.left) * s)},${Math.round((e.top - i.top) * s)},${Math.round(e.width * s)}`;
-}, L4 = {
+}, O4 = {
   icon: "mdi:angle-acute",
   get: (n) => n.attributes.current_tilt_position === void 0 || n.attributes.current_tilt_position === null ? void 0 : Number(n.attributes.current_tilt_position) / 100,
   set: (n, t, e) => n.callService("cover", "set_cover_tilt_position", { entity_id: t, tilt_position: Math.round(e * 100) })
-}, xt = (n) => (n ?? "").split(".")[0], Sw = /* @__PURE__ */ new Set(["scene", "button", "input_button"]), T_ = (n) => !!n && !Sw.has(xt(n.entity_id)) && (qo(n) ? n.state === "playing" : !P4.has(n.state));
+}, xt = (n) => (n ?? "").split(".")[0], Sw = /* @__PURE__ */ new Set(["scene", "button", "input_button"]), T_ = (n) => !!n && !Sw.has(xt(n.entity_id)) && (qo(n) ? n.state === "playing" : !D4.has(n.state));
 try {
   CSS.registerProperty?.({ name: "--edge-a", syntax: "<angle>", inherits: !1, initialValue: "0deg" });
 } catch {
 }
 const q_ = /* @__PURE__ */ new Map();
-function O4(n, t, e) {
+function F4(n, t, e) {
   const s = Math.round(t * 2), a = Math.round(e * 2), o = `${n.currentSrc}|${s}x${a}`, r = q_.get(o);
   if (r) return r;
   if (!n.naturalWidth || !s || !a) return;
@@ -56793,7 +56797,7 @@ const Qa = class Qa extends H {
         const e = this.shadowRoot?.querySelector(".frame");
         if (!e) return;
         if (this._cover) return this._glass.refresh();
-        const i = e.classList.contains("on"), s = e.querySelector(".pic img"), a = e.querySelector(".pic .edge"), o = a && s?.complete ? O4(s, s.offsetWidth, s.offsetHeight) : void 0;
+        const i = e.classList.contains("on"), s = e.querySelector(".pic img"), a = e.querySelector(".pic .edge"), o = a && s?.complete ? F4(s, s.offsetWidth, s.offsetHeight) : void 0;
         a && s && o && a.setAttribute("style", `left:${s.offsetLeft}px;top:${s.offsetTop}px;width:${s.offsetWidth}px;height:${s.offsetHeight}px;--edge-mask:url("${o}");visibility:visible`);
         const r = e.querySelector(".bar.airbar"), l = r ? parseFloat(r.style.getPropertyValue("--pct")) || 0 : -1, c = `${e.offsetWidth}x${e.offsetHeight}|${i}|${i ? ie(e, this._color) : oi(e)}|${this._gk.toFixed(3)}|${this.hasAttribute("dark")}|${s?.currentSrc}|${s?.complete}|${A_(s, e)}|${l}|${r ? A_(r, e) : ""}`;
         if (c === this._painted) return;
@@ -57221,7 +57225,7 @@ const Qa = class Qa extends H {
   /** What the bar sets: the level by the domain – a blind's slats while its tilt is picked. */
   _lv() {
     const t = xt(this._config.entity);
-    return t === "cover" && this._tilt ? L4 : oo[t];
+    return t === "cover" && this._tilt ? O4 : oo[t];
   }
   /** A blind whose slats tilt (it reports their tilt). */
   _tilts(t) {
@@ -57255,7 +57259,7 @@ const Qa = class Qa extends H {
       const z = t?.attributes.unit_of_measurement ?? "";
       h = `${Iu(t, d).toLocaleString(Nt())}${z ? ` ${z}` : ""}`;
     } else d !== void 0 ? h = r ? (this._tilt ? v("Slats {0} %") : v("{0} % open")).replace("{0}", String(Math.round(d * 100))) : `${Math.round(d * 100)} %` : h = t ? s.formatEntityState?.(t) ?? t.state : "";
-    const p = l ? l.attributes.icon ?? "mdi:information-outline" : o?.icon ?? "mdi:information-outline", g = d !== void 0 && !l && !!o, m = this._job(N4(i, t, { panel: this._hasPanel() })), _ = !l && !o && !r && m === "power" && xt(i.entity) !== "media_player" && xt(i.entity) !== "fan", b = m === "slats" && this._tilts(t) ? this._roundBtn(this._tilt ? "mdi:arrow-up-down" : "mdi:angle-acute", this._tilt ? v("Position") : v("Slats"), () => (D("selection"), this._tilt = !this._tilt), a) : (m === "open_close" || m === "slats") && r ? this._roundBtn(e ? "mdi:chevron-down" : "mdi:chevron-up", v(e ? "Close" : "Open"), () => this._toggle(), a) : this._jobBtn(m, a, t), w = i.status ? this._status() : void 0, y = rt(St(i.bar_glass, i.bar_color), i, "bar"), k = i.value_scale === "air" && l ? Uv(l) : void 0, M = g ? this._presetFs() : [], $ = d === void 0 ? void 0 : M.find((z) => Math.abs(z.f - d) < 0.015);
+    const p = l ? l.attributes.icon ?? "mdi:information-outline" : o?.icon ?? "mdi:information-outline", g = d !== void 0 && !l && !!o, m = this._job(P4(i, t, { panel: this._hasPanel() })), _ = !l && !o && !r && m === "power" && xt(i.entity) !== "media_player" && xt(i.entity) !== "fan", b = m === "slats" && this._tilts(t) ? this._roundBtn(this._tilt ? "mdi:arrow-up-down" : "mdi:angle-acute", this._tilt ? v("Position") : v("Slats"), () => (D("selection"), this._tilt = !this._tilt), a) : (m === "open_close" || m === "slats") && r ? this._roundBtn(e ? "mdi:chevron-down" : "mdi:chevron-up", v(e ? "Close" : "Open"), () => this._toggle(), a) : this._jobBtn(m, a, t), w = i.status ? this._status() : void 0, y = rt(St(i.bar_glass, i.bar_color), i, "bar"), k = i.value_scale === "air" && l ? Uv(l) : void 0, M = g ? this._presetFs() : [], $ = d === void 0 ? void 0 : M.find((z) => Math.abs(z.f - d) < 0.015);
     $ && (h = `${$.name} · ${h}`);
     const x = u`<div
       class="bar ${y.cls} ${g ? "slide" : ""} ${w ? "st" : ""} ${this._drag !== void 0 ? "dragging" : ""} ${k ? "airbar" : ""}"
@@ -57457,7 +57461,7 @@ const Qa = class Qa extends H {
     this._opt && i?.state !== this._opt.from && (this._opt = void 0);
     const s = this._opt ? this._opt.on : this._isOn(i), a = !i || i.state === "unavailable", o = t.tile_color ?? (this._large() && t.image && !this._cover ? "always" : "active"), r = s || o === "always" && !a, l = this._large();
     this._syncTone();
-    const c = I(Si(t.color, D4[xt(t.entity)] ?? "blue"));
+    const c = I(Si(t.color, L4[xt(t.entity)] ?? "blue"));
     this._color = c ?? "";
     const d = t.ink ?? "auto";
     this._ink = r && !(l && this._cover) && (d === "auto" ? !!c && or(this, c) : d === "dark");
@@ -57499,7 +57503,7 @@ const Qa = class Qa extends H {
     </div>`;
   }
 };
-Qa.parts = O2, Qa.properties = { ...H.properties, _drag: { state: !0 }, _count: { state: !0 }, _tilt: { state: !0 }, _volSet: { state: !0 } }, Qa.styles = [
+Qa.parts = F2, Qa.properties = { ...H.properties, _drag: { state: !0 }, _count: { state: !0 }, _tilt: { state: !0 }, _volSet: { state: !0 } }, Qa.styles = [
   H.styles,
   Rt,
   zn,
@@ -58911,12 +58915,12 @@ const Mw = (n, t) => {
   const e = n?.entities?.[t];
   return e?.area_id || (e?.device_id ? n?.devices?.[e.device_id]?.area_id : void 0) || void 0;
 };
-function F4(n, t) {
+function I4(n, t) {
   if (!t) return;
   const e = n, i = Mw(e, t);
   return i ? e?.areas?.[i]?.name ?? i : void 0;
 }
-function I4(n, t) {
+function W4(n, t) {
   return n?.areas?.[t]?.name ?? t;
 }
 function zw(n) {
@@ -58942,11 +58946,11 @@ function E_(n, t) {
     if (a) return a;
   }
 }
-const W4 = ["light", "switch", "fan", "media_player", "climate", "vacuum", "lawn_mower", "humidifier", "water_heater", "input_boolean"];
+const j4 = ["light", "switch", "fan", "media_player", "climate", "vacuum", "lawn_mower", "humidifier", "water_heater", "input_boolean"];
 function R_(n, t) {
-  return t ? zw(t).filter((e) => W4.includes(e.split(".")[0]) && bi({ entity: e }, n.states[e], n)) : [];
+  return t ? zw(t).filter((e) => j4.includes(e.split(".")[0]) && bi({ entity: e }, n.states[e], n)) : [];
 }
-function j4(n) {
+function U4(n) {
   let t, e = 0, i = 0, s = 0, a = !1, o = !1;
   const r = (p) => {
     p.button !== 0 || n.scrollWidth <= n.clientWidth + 1 || (t = p.pointerId, e = p.clientX, i = p.clientY, s = n.scrollLeft, a = !1, o = !1);
@@ -58990,16 +58994,16 @@ const Dl = /* @__PURE__ */ new Set(), ju = /* @__PURE__ */ new Set();
 function N_(n, t) {
   Dl.has(n) !== t && (t ? Dl.add(n) : Dl.delete(n), ju.forEach((e) => e()));
 }
-function U4(n) {
+function B4(n) {
   return [...Dl].some((t) => {
     for (let e = t; e; e = e.parentNode ?? e.host ?? null) if (e === n) return !0;
     return !1;
   });
 }
-function B4(n) {
+function H4(n) {
   return ju.add(n), () => ju.delete(n);
 }
-const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), Mh.get(n)), Aa = "all", H4 = ["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "locked", "paused"], G4 = 100, jo = class jo extends H {
+const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), Mh.get(n)), Aa = "all", G4 = ["off", "idle", "standby", "closed", "unavailable", "unknown", "docked", "locked", "paused"], K4 = 100, jo = class jo extends H {
   constructor() {
     super(), this._children = [], this._mode = ot.mode, this._onResize = () => {
       (this._config?.cards ?? []).some((t) => sp(t.visibility)) && this.requestUpdate();
@@ -59161,7 +59165,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
   /** A card's room: its own `room` (a name, or an area's id), else its entity's area. */
   _roomOfCard(t) {
     const e = ci.get(t);
-    return e?.room ? I4(this._hass, String(e.room)) : F4(this._hass, e?.entity);
+    return e?.room ? W4(this._hass, String(e.room)) : I4(this._hass, e?.entity);
   }
   _offerRooms() {
     const t = this._config?.room_group;
@@ -59345,7 +59349,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
       const a = getComputedStyle(s);
       if (e += (parseFloat(a.paddingBottom) || 0) + (parseFloat(a.borderBottomWidth) || 0), s.classList?.contains("dash")) {
         const o = s.getBoundingClientRect(), r = s.offsetHeight ? o.height / s.offsetHeight : 1, l = s.classList.contains("grows") ? s.closest(".pv-frame")?.getBoundingClientRect() : void 0, c = l ? l.bottom : le(this) || s.classList.contains("fill") ? o.bottom : window.innerHeight, d = s.getRootNode().host, h = l || le(this) || d?.fitsHeader?.() === !1 ? 0 : o.top + window.scrollY;
-        return { bottom: c / r, pad: e, header: Math.min(G4, Math.max(0, h)) / r };
+        return { bottom: c / r, pad: e, header: Math.min(K4, Math.max(0, h)) / r };
       }
       if (s.localName === "glass-overlay-view" || s.localName === "bubble-card" || s.localName === "hui-view") break;
       i = s.parentNode;
@@ -59443,7 +59447,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
     const t = this._starts.length;
     if (!this._paged || t < 2) return f;
     const e = this._config.page_dots;
-    return (e === void 0 || e === "" ? !Ry(pe(this)) : e === !0 || e === "true") ? u`<div class="pdots" role="tablist">
+    return (e === void 0 || e === "" ? !Ny(pe(this)) : e === !0 || e === "true") ? u`<div class="pdots" role="tablist">
       ${this._starts.map(
       (s, a) => u`<button class=${a === this._page ? "on" : ""} role="tab" aria-selected=${a === this._page ? "true" : "false"} aria-label=${`${v("Page")} ${a + 1}`} @click=${() => this._go(a)}></button>`
     )}
@@ -59457,9 +59461,9 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
     this._undrag?.(), this._undrag = this._dragEl = void 0, super.disconnectedCallback(), this._pagesRo?.disconnect(), window.removeEventListener("glass-view-top", this._layPages), this._unpages?.(), this._ungo?.(), this._paged && this._scope && En(this._scope, 1, 0), window.removeEventListener("resize", this._onResize), this._unsel?.(), this._unback?.(), this._unoffer?.(), this._unoffer = void 0, this._unfloors?.(), this._unfloors = void 0, this._flexRo?.disconnect(), this._flexRo = void 0, this._masonryRo?.disconnect(), this._syncScrim();
   }
   connectedCallback() {
-    super.connectedCallback(), this._syncScrim(), window.addEventListener("resize", this._onResize), window.addEventListener("glass-view-top", this._layPages), this._unsel = gr(this._onSelect), this._unback = _y(() => {
+    super.connectedCallback(), this._syncScrim(), window.addEventListener("resize", this._onResize), window.addEventListener("glass-view-top", this._layPages), this._unsel = gr(this._onSelect), this._unback = by(() => {
       this._shown && this._areaTop() && !le(this) && lo(this.movers());
-    }), this._config?.room_group && (ur(this._config.room_group, Aa), this._unoffer = Vl(this._config.room_group, () => this.requestUpdate())), this._config?.floor_group && (this._unfloors = Vl(this._config.floor_group, () => this.requestUpdate())), this._unpages = fb((t) => this._paged && t === pe(this) && this.requestUpdate()), this._ungo = qy(() => pe(this), this._go), this._scope = pe(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
+    }), this._config?.room_group && (ur(this._config.room_group, Aa), this._unoffer = Vl(this._config.room_group, () => this.requestUpdate())), this._config?.floor_group && (this._unfloors = Vl(this._config.floor_group, () => this.requestUpdate())), this._unpages = fb((t) => this._paged && t === pe(this) && this.requestUpdate()), this._ungo = Ey(() => pe(this), this._go), this._scope = pe(this), this._studio = this._inStudio(), this.hasUpdated && this._masonry();
   }
   /** Cards of other authors inside (Mushroom, arr-stack…) read the text colour as an RGB triplet
    *  (HA's --rgb-primary-text-color): the panel's text, day or night – only while there is one. */
@@ -59471,7 +59475,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
   }
   _dragStrip() {
     const t = this.shadowRoot?.querySelector(".body.scroll") ?? void 0;
-    t !== this._dragEl && (this._undrag?.(), this._dragEl = t, this._undrag = t ? j4(t) : void 0);
+    t !== this._dragEl && (this._undrag?.(), this._dragEl = t, this._undrag = t ? U4(t) : void 0);
   }
   updated(t) {
     this._dragStrip(), this._syncScrim(), super.updated(t);
@@ -59610,7 +59614,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
   _count(t) {
     const e = this._hass?.states ?? {}, i = t.filter((s) => {
       const a = ci.get(s)?.entity, o = typeof a == "string" ? e[a]?.state : void 0;
-      return !!o && !H4.includes(o);
+      return !!o && !G4.includes(o);
     }).length;
     return i ? v("{on} of {n} on").replace("{on}", String(i)).replace("{n}", String(t.length)) : String(t.length);
   }
@@ -59628,7 +59632,7 @@ const Mh = /* @__PURE__ */ new Map(), dl = (n) => Mh.get(n) ?? (Mh.set(n, {}), M
     return !1;
   }
 };
-jo.popupCapable = !1, jo.parts = L2, jo.styles = [
+jo.popupCapable = !1, jo.parts = O2, jo.styles = [
   H.styles,
   h0,
   Kt,
@@ -60006,7 +60010,7 @@ const P_ = { alert: 3, warning: 2, info: 1 }, hl = { info: "mdi:information-outl
   { id: "security", name: "Security", icon: "mdi:shield-home-outline" },
   { id: "devices", name: "Devices", icon: "mdi:devices" },
   { id: "energy", name: "Energy", icon: "mdi:lightning-bolt-outline", color: "#e0a43a" }
-], K4 = { warning: "var(--n-warning)", alert: "var(--n-alert)" }, pl = "glass-alerts-seen", Za = class Za extends H {
+], Y4 = { warning: "var(--n-warning)", alert: "var(--n-alert)" }, pl = "glass-alerts-seen", Za = class Za extends H {
   constructor() {
     super(), this._heads = [], this._relend = () => this.requestUpdate(), this._gone = /* @__PURE__ */ new Set(), this._fromAbove = !1, this._known = /* @__PURE__ */ new Set(), this._seenLoaded = !1, this._shut = (t) => {
       const e = t.composedPath();
@@ -60203,7 +60207,7 @@ const P_ = { alert: 3, warning: 2, info: 1 }, hl = { info: "mdi:information-outl
     const p = (y) => {
       const k = t.icon_tint ?? "category";
       if (k !== "none")
-        return K4[y.level] ?? (k === "category" ? I(this._category(y.category)?.color) : void 0);
+        return Y4[y.level] ?? (k === "category" ? I(this._category(y.category)?.color) : void 0);
     }, g = (y) => `${y.id}@${y.time ?? ""}`, m = (y) => r ? Ae(r, y) : this._filter = y;
     this._heads = h.map(([y, k]) => ({ id: `alerts-${y}`, name: k, tab: !0, on: y === l, glass: t.filter_glass, color: t.filter_color, act: () => m(y) }));
     const _ = t.row_style === "tiles", b = _ ? rt(St(t.row_glass, t.row_color), t, "row") : void 0, w = t.icon_glass && t.icon_glass !== "none" ? rt(St(t.icon_glass, t.icon_color), t, "icon") : void 0;
@@ -60900,7 +60904,7 @@ ft("glass-notifications", Bu, {
   name: "Glass – notifications",
   description: "Messages from automations and alerts from conditions, in one pill that drops in from the top."
 });
-const L_ = (n) => (n ?? []).map((t) => typeof t == "string" ? { entity: t } : t).filter((t) => !!t?.entity), Y4 = /* @__PURE__ */ new Set(["unavailable", "unknown", ""]), V4 = /* @__PURE__ */ new Set(["off", "closed", "locked", "not_home", "idle", "standby", "paused", "docked", "disarmed", "clear"]), X4 = /* @__PURE__ */ new Set(["motion", "occupancy", "presence", "vibration", "sound", "moving"]), zh = "", Uo = class Uo extends H {
+const L_ = (n) => (n ?? []).map((t) => typeof t == "string" ? { entity: t } : t).filter((t) => !!t?.entity), V4 = /* @__PURE__ */ new Set(["unavailable", "unknown", ""]), X4 = /* @__PURE__ */ new Set(["off", "closed", "locked", "not_home", "idle", "standby", "paused", "docked", "disarmed", "clear"]), J4 = /* @__PURE__ */ new Set(["motion", "occupancy", "presence", "vibration", "sound", "moving"]), zh = "", Uo = class Uo extends H {
   constructor() {
     super(), this._byId = /* @__PURE__ */ new Map(), this._was = /* @__PURE__ */ new Map(), this._run = 0, this._group = zh, this._lent = !1, new dt(this, ".frame");
   }
@@ -60969,7 +60973,7 @@ const L_ = (n) => (n ?? []).map((t) => typeof t == "string" ? { entity: t } : t)
     const e = /* @__PURE__ */ new Map(), i = [];
     for (const s of [...t].sort((a, o) => a.when - o.when)) {
       const a = s.entity_id;
-      !a || !this._byId.has(a) || s.state === void 0 && !s.message || s.state !== void 0 && (Y4.has(s.state) || e.get(a) === s.state || (e.set(a, s.state), s.state === "off" && X4.has(this._hass?.states[a]?.attributes.device_class))) || i.push(s);
+      !a || !this._byId.has(a) || s.state === void 0 && !s.message || s.state !== void 0 && (V4.has(s.state) || e.get(a) === s.state || (e.set(a, s.state), s.state === "off" && J4.has(this._hass?.states[a]?.attributes.device_class))) || i.push(s);
     }
     return i.reverse();
   }
@@ -61022,7 +61026,7 @@ const L_ = (n) => (n ?? []).map((t) => typeof t == "string" ? { entity: t } : t)
     i !== this._lent ? this._lent = i : i && Zc(this);
   }
   _line(t) {
-    const e = this._config, i = this._byId.get(t.entity_id), s = this._hass.states[i.entity], a = e.icon_style === "colored" && t.state !== void 0 && !V4.has(t.state), o = e.icon_color ?? i.color ?? i.group?.color, r = e.show_by === !1 ? void 0 : this._who(t), l = new Date(t.when * 1e3), c = e.icon_glass ? rt({ cls: `mat mat-${e.icon_glass}`, style: ct(e.icon_color) }, e, "icon") : void 0, d = s && t.state !== void 0 ? { ...s, state: t.state } : s, h = i.icon ?? s?.attributes.icon ?? i.group?.icon;
+    const e = this._config, i = this._byId.get(t.entity_id), s = this._hass.states[i.entity], a = e.icon_style === "colored" && t.state !== void 0 && !X4.has(t.state), o = e.icon_color ?? i.color ?? i.group?.color, r = e.show_by === !1 ? void 0 : this._who(t), l = new Date(t.when * 1e3), c = e.icon_glass ? rt({ cls: `mat mat-${e.icon_glass}`, style: ct(e.icon_color) }, e, "icon") : void 0, d = s && t.state !== void 0 ? { ...s, state: t.state } : s, h = i.icon ?? s?.attributes.icon ?? i.group?.icon;
     return u`<button class="line" @click=${(p) => $t(this, this._hass, { entity: i.entity, tap_action: { action: "more-info" } }, "tap", p.currentTarget)}>
       <time datetime=${l.toISOString()}>${new Intl.DateTimeFormat(_t(this._hass), { hour: "2-digit", minute: "2-digit", hour12: ne(this._hass) }).format(l)}</time>
       <span class="dot ${a ? "lit" : ""} ${c?.cls ?? ""}" style="${o ? `--dot:${I(o)};` : ""}${c?.style ?? ""}"
@@ -61068,7 +61072,7 @@ const L_ = (n) => (n ?? []).map((t) => typeof t == "string" ? { entity: t } : t)
     return 6;
   }
 };
-Uo.parts = z2, Uo.properties = { ...H.properties, _rows: { state: !0 }, _group: { state: !0 }, _lent: { state: !0 } }, Uo.styles = [
+Uo.parts = C2, Uo.properties = { ...H.properties, _rows: { state: !0 }, _group: { state: !0 }, _lent: { state: !0 } }, Uo.styles = [
   H.styles,
   Kt,
   Rt,
@@ -61268,12 +61272,12 @@ function Gu(n, t) {
   return i;
 }
 const Th = /* @__PURE__ */ new WeakMap();
-function J4(n, t, e, i) {
+function Q4(n, t, e, i) {
   const s = i / ki, a = dn(e, t) * ki;
   n.style.width = `${((a + 2 * ws) * s).toFixed(2)}px`, n.style.height = `${((ki * ig + 2 * ws) * s).toFixed(2)}px`, n.style.margin = `${(-ws * s).toFixed(2)}px`, n.style.setProperty("--glass-liquid-rim-width", Math.max(1, Math.sqrt(s)).toFixed(2));
 }
-let Q4 = 0;
-function Z4(n, t, e, i, s) {
+let Z4 = 0;
+function t3(n, t, e, i, s) {
   const a = `${t}|${sg(e)}`, o = Th.get(n);
   if (o?.key === a) return;
   const r = dn(e, t) * ki + 2 * ws, l = ki * ig + 2 * ws, c = Gu(t, e), d = { ...e, padX: (r - ls(t, e)) / 2 + c.dx * ki, padY: ws + c.dy * ki }, h = en(t, d, r, l, Ch);
@@ -61289,25 +61293,25 @@ function Z4(n, t, e, i, s) {
   const _ = new Uint8Array(h.w).fill(1), b = i.weight && i.weight !== e.weight ? en("0", { ...e, weight: i.weight }, r, l, Ch) : void 0, w = b ? en("0", e, r, l, Ch) : void 0, y = b && w ? b.tube - w.tube : 0, k = performance.now(), M = () => {
     if (Th.get(n) !== p || !n.isConnected) return;
     const $ = Math.min(1, (performance.now() - k) / i.ms), x = $ >= 1 ? h : i.kind === "melt" ? Hh(m, h, $, _, y) : Gh(m, h, 1 - Math.pow(1 - $, 4), 1, _);
-    g(x, $ >= 1 ? a : `m${++Q4}`), $ < 1 && (p.raf = requestAnimationFrame(M));
+    g(x, $ >= 1 ? a : `m${++Z4}`), $ < 1 && (p.raf = requestAnimationFrame(M));
   };
   M();
 }
-const Ku = "Glass Flip", I_ = 0.711, t3 = [
+const Ku = "Glass Flip", I_ = 0.711, e3 = [
   ["font-roboto-condensed.woff2", "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212"],
   ["font-roboto-condensed-ext.woff2", "U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF"]
 ];
 let W_ = !1;
-function e3() {
+function i3() {
   if (W_) return;
   W_ = !0;
   const n = import.meta.url;
-  for (const [t, e] of t3) {
+  for (const [t, e] of e3) {
     const i = new URL(`./${t}`, n);
     i.search = new URL(n).search, document.fonts.add(new FontFace(Ku, `url("${i.href}")`, { weight: "400 900", unicodeRange: e, display: "swap" }));
   }
 }
-const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom: "flex-end", left: "flex-start", center: "center", right: "flex-end" }, qh = (n) => new Promise((t) => setTimeout(t, n)), Eh = 1.4, s3 = 0.42, a3 = /* @__PURE__ */ new Set(["playing", "buffering"]), te = (n, t, e, i) => {
+const Ta = 1.28, s3 = 0.026, gl = { top: "flex-start", middle: "center", bottom: "flex-end", left: "flex-start", center: "center", right: "flex-end" }, qh = (n) => new Promise((t) => setTimeout(t, n)), Eh = 1.4, a3 = 0.42, n3 = /* @__PURE__ */ new Set(["playing", "buffering"]), te = (n, t, e, i) => {
   const s = n == null || n === "" ? NaN : Number(n);
   return Number.isFinite(s) ? Math.min(e, Math.max(t, s)) : i;
 }, Qe = class Qe extends H {
@@ -61414,12 +61418,12 @@ const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom:
   /** The clock's lay-out: which way it runs and how tall one panel is (px). */
   _fit(t, e) {
     const i = this._config, s = i.layout !== "glass", a = s || !!i.panel, o = i.direction === "column" || i.direction !== "row" && this._h > this._w * 1.05, [r] = this._spot(i.position ?? "middle"), [l, c] = this._sensorsAt(), d = this._sh > 0, h = this._w * 0.025, p = this._sh * 1.4 + h, g = this._sw + 2 * h, m = d && l === "clock" ? this._sh * 1.9 : 0, _ = this._w - (d && l === "middle" && r === "middle" ? /left|right/.test(i.position ?? "") ? g : 2 * g : 0), b = this._h - m - (d && (l === "top" || l === "bottom") ? r === "middle" ? 2 * p : p : 0), w = t.length;
-    let y = Ta, k = i3;
+    let y = Ta, k = s3;
     if (!a) {
       const P = Ah(this._weight(), () => this.requestUpdate());
       y = 2 * dn(P) * Eh, k = o ? 0.12 : dn(P, ":") * Eh;
     }
-    const M = !a && (i.seconds === "small" || e) ? s3 : 0, $ = (o ? y : w * y + (w - 1) * k) + (/left|right/.test(i.position ?? "") ? M : 2 * M), x = o ? w + (w - 1) * k : 1, z = this._dateAt() === "above" || this._dateAt() === "below" ? (this._dateSize() * 1.25 + te(i.date_gap, 0, 100, i.layout === "glass" && !i.panel ? 14 : 8)) / 100 : 0, C = te(i.size, 10, 100, s ? 100 : 80) / 100, A = Math.max(8, Math.min(_ * 0.95 / $, b * 0.92 / (x + z)) * C), q = this._spot(i.position ?? "middle")[1], T = { top: 0, bottom: 0, left: 0, right: 0 };
+    const M = !a && (i.seconds === "small" || e) ? a3 : 0, $ = (o ? y : w * y + (w - 1) * k) + (/left|right/.test(i.position ?? "") ? M : 2 * M), x = o ? w + (w - 1) * k : 1, z = this._dateAt() === "above" || this._dateAt() === "below" ? (this._dateSize() * 1.25 + te(i.date_gap, 0, 100, i.layout === "glass" && !i.panel ? 14 : 8)) / 100 : 0, C = te(i.size, 10, 100, s ? 100 : 80) / 100, A = Math.max(8, Math.min(_ * 0.95 / $, b * 0.92 / (x + z)) * C), q = this._spot(i.position ?? "middle")[1], T = { top: 0, bottom: 0, left: 0, right: 0 };
     return d && l === r && l !== "middle" && (c === q || $ * A + this._sw + 4 * h > this._w) && (T[l] = p), d && l === "middle" && r === "middle" && c === q && q !== "center" && (T[c] = g), { column: o, panels: a, flip: s, u: A, pad: T, gap: k * A, side: /right/.test(i.position ?? "") ? M * A : 0 };
   }
   /** "top-left" → top, left; "top" → top, center */
@@ -61571,7 +61575,7 @@ const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom:
   /** It plays, by what Home Assistant says – unless the song is long over and nothing was heard of it since (a player lost in the middle). */
   _plays(t) {
     const e = this._hass?.states[t];
-    if (!e || !a3.has(e.state)) return !1;
+    if (!e || !n3.has(e.state)) return !1;
     const i = e.attributes, s = Date.parse(i.media_position_updated_at ?? ""), a = Number(i.media_duration) - Number(i.media_position);
     return !(Number(i.media_duration) > 0) || !Number.isFinite(a) || !Number.isFinite(s) ? !0 : Date.now() < Math.max(s + a * 1e3, Date.parse(e.last_updated)) + 12e4;
   }
@@ -61800,7 +61804,7 @@ const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom:
     i !== this._sensEl && (this._sensEl && this._ro.unobserve(this._sensEl), (this._sensEl = i) && this._ro.observe(i), this._measure()), this._player?.refill?.();
     const s = this._config;
     if (s.layout === "player") return;
-    s.layout !== "glass" && !Qe._font && (Qe._font = !0, e3(), document.fonts.load(`700 100px "${Ku}"`, "0").then(() => this.requestUpdate(), () => {
+    s.layout !== "glass" && !Qe._font && (Qe._font = !0, i3(), document.fonts.load(`700 100px "${Ku}"`, "0").then(() => this.requestUpdate(), () => {
     }));
     const a = e.querySelector(".dline .date");
     if (a) {
@@ -61817,15 +61821,15 @@ const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom:
       const i = this._config, s = Ah(this._weight(), () => this.requestUpdate()), a = parseFloat(t.querySelector(".clock").style.getPropertyValue("--u")), o = i.panel ? Math.min(Ta * 0.84 / (2 * dn(s)), 0.74 / 0.7) * a * (te(i.number_size, 30, 120, 100) / 100) : a * Eh, r = i.seconds === "panel", l = !It(this) || document.hidden || this._music ? "none" : i.animate_number ?? "melt";
       for (const c of e) {
         const d = c.dataset.ch;
-        if (J4(c, d, s, o), c.style.setProperty("--fs", `${o}`), !c.classList.contains("liq")) {
+        if (Q4(c, d, s, o), c.style.setProperty("--fs", `${o}`), !c.classList.contains("liq")) {
           const h = Gu(d, s);
           c.style.font = `${this._weight()} ${o}px/1 ${s.family}`, c.style.transform = `translate(${h.dx}em, ${h.dy}em)`;
           continue;
         }
-        Z4(c, d, s, { kind: l, ms: l === "roll" ? 420 : r && c.closest(".g-s") ? 700 : 1400, weight: te(i.morph_weight, 100, 900, 0) }, () => this._digits.renderOnly([c]));
+        t3(c, d, s, { kind: l, ms: l === "roll" ? 420 : r && c.closest(".g-s") ? 700 : 1400, weight: te(i.morph_weight, 100, 900, 0) }, () => this._digits.renderOnly([c]));
       }
     }
-    e.length && this._center(t), this._paint(t) && (e.length || n3(this._config)) && (this._digits.refresh(), this.partsGl.refresh());
+    e.length && this._center(t), this._paint(t) && (e.length || o3(this._config)) && (this._digits.refresh(), this.partsGl.refresh());
   }
   /**
    * What is seen stands in the middle, not the digits' cells: a 1 at one end is narrower than an 8 at
@@ -61849,7 +61853,7 @@ const Ta = 1.28, i3 = 0.026, gl = { top: "flex-start", middle: "center", bottom:
     return this._config?.fill_height === !1 ? { columns: 12, rows: 4, min_rows: 2, min_columns: 4 } : { columns: "full" };
   }
 };
-Qe.properties = { ...H.properties, preview: { type: Boolean } }, Qe.popupCapable = !1, Qe.backgroundCapable = !1, Qe.parts = N2, Qe._font = !1, Qe.styles = [
+Qe.properties = { ...H.properties, preview: { type: Boolean } }, Qe.popupCapable = !1, Qe.backgroundCapable = !1, Qe.parts = P2, Qe._font = !1, Qe.styles = [
   H.styles,
   Rt,
   it`
@@ -62264,92 +62268,92 @@ Qe.properties = { ...H.properties, preview: { type: Boolean } }, Qe.popupCapable
     `
 ];
 let Yu = Qe;
-const n3 = (n) => [n.panel_glass, n.date_glass, n.close_glass, n.sensors_glass].some((t) => /liquid-gl$/.test(t ?? ""));
+const o3 = (n) => [n.panel_glass, n.date_glass, n.close_glass, n.sensors_glass].some((t) => /liquid-gl$/.test(t ?? ""));
 ft("glass-screensaver", Yu, {
   name: "Glass – screensaver",
   description: "A flip clock, a clock in liquid glass or what plays – across a whole wall tablet, or as a card."
 });
-const o3 = { classic: "16h6iry", rooms: "1l2m3nk", house: "p5xcgh" }, j_ = {
+const r3 = { classic: "16h6iry", rooms: "1l2m3nk", house: "rsjavw" }, j_ = {
   classic: { url: "glass-demo", latest: "glass-demo-latest" },
   rooms: { url: "glass-demo-rooms", latest: "glass-demo-rooms-latest" },
   house: { url: "glass-demo-house", latest: "glass-demo-house-latest" }
-}, r3 = (n) => `${n}-popups`;
-function l3(n) {
+}, Cw = (n) => `${n}-popups`, l3 = (n, t) => !!n && JSON.stringify(n).includes(`"${Cw(t)}"`);
+function c3(n) {
   return JSON.stringify(n, (t, e) => e && typeof e == "object" && !Array.isArray(e) ? Object.fromEntries(Object.entries(e).sort(([i], [s]) => i < s ? -1 : 1)) : e);
 }
-function c3(n) {
+function d3(n) {
   let t = 5381;
   for (let e = 0; e < n.length; e++) t = (t * 33 ^ n.charCodeAt(e)) >>> 0;
   return t.toString(36);
 }
 const U_ = (n) => {
   const { glass_demo: t, ...e } = n;
-  return c3(l3(e));
+  return d3(c3(e));
 };
-async function d3(n, t, e) {
+async function h3(n, t, e) {
   const i = (l) => n.callWS({ type: "lovelace/config", url_path: l, force: !0 }).catch(() => {
-  }), [s, a] = await Promise.all([i(e), i(r3(e))]);
+  }), [s, a] = await Promise.all([i(e), i(Cw(e))]);
   if (!s?.views?.length) return;
   const o = s.glass_demo, r = a?.glass_demo;
   return {
-    outdated: o?.v !== o3[t],
-    changed: !o || o.sum !== U_(s) || !!a?.views?.length && (!r || r.sum !== U_(a)),
+    outdated: o?.v !== r3[t],
+    changed: !o || o.sum !== U_(s) || l3(s, e) && !!a?.views?.length && (!r || r.sum !== U_(a)),
     news: o?.news ?? 0
   };
 }
-async function h3(n) {
+async function p3(n) {
   const t = await n.callWS({ type: "lovelace/dashboards/list" });
   for (const e of Object.keys(j_))
     for (const i of Object.values(j_[e])) {
       if (!t.some((a) => a.url_path === i)) continue;
-      const s = await d3(n, e, i);
+      const s = await h3(n, e, i);
       if (s?.outdated && !s.changed) return !0;
     }
   return !1;
 }
-let p3;
-function u3(n) {
-  return p3 ??= h3(n).then((t) => t ? ra().then((e) => e.checkDemos(n)) : void 0).catch(() => {
+let u3;
+function g3(n) {
+  return u3 ??= p3(n).then((t) => t ? ra().then((e) => e.checkDemos(n)) : void 0).catch(() => {
   });
 }
 const Vu = /* @__PURE__ */ new WeakMap();
-function t6(n) {
+function e6(n) {
   let t = n;
   for (let e = Vu.get(t); e; e = Vu.get(t)) t = e;
   return t;
 }
-const ml = (n, t) => (Vu.set(n, t), n), Cw = (n) => `#${String(n ?? "").replace(/^#/, "")}`, Xu = (n) => n?.link ?? n?.tap_action?.navigation_path, Aw = (n) => n?.type === "custom:glass-popup" && n.fit === "page" && !!n.hash, Tw = (n) => n?.type === "custom:glass-dock" && !!n.group, qw = (n) => [n.items, ...Object.values(n.responsive ?? {}).map((t) => t?.items)].filter(Array.isArray), g3 = (n, t) => [n?.visibility ?? []].flat().some((e) => e?.condition === "select" && String(e.group) === t);
+const ml = (n, t) => (Vu.set(n, t), n), Aw = (n) => `#${String(n ?? "").replace(/^#/, "")}`, Xu = (n) => n?.link ?? n?.tap_action?.navigation_path, Tw = (n) => n?.type === "custom:glass-popup" && n.fit === "page" && !!n.hash, qw = (n) => n?.type === "custom:glass-dock" && !!n.group, Ew = (n) => [n.items, ...Object.values(n.responsive ?? {}).map((t) => t?.items)].filter(Array.isArray), m3 = (n, t) => [n?.visibility ?? []].flat().some((e) => e?.condition === "select" && String(e.group) === t);
 function ag(n, t) {
   for (const [e, i] of n.entries()) {
     if (!Array.isArray(i?.cards)) continue;
-    if (i.cards.some((a) => g3(a, t))) return [e];
+    if (i.cards.some((a) => m3(a, t))) return [e];
     const s = ag(i.cards, t);
     if (s) return [e, ...s];
   }
 }
-const m3 = ["header", "top", "left", "main", "right"], Ew = (n) => [
-  ...m3.filter((t) => Array.isArray(n[t])).map((t) => ({ list: n[t], put: (e, i) => void (e[t] = i) })),
+const f3 = ["header", "top", "left", "main", "right"], Rw = (n) => [
+  ...f3.filter((t) => Array.isArray(n[t])).map((t) => ({ list: n[t], put: (e, i) => void (e[t] = i) })),
   ...Object.keys(n.areas ?? {}).filter((t) => Array.isArray(n.areas[t])).map((t) => ({ list: n.areas[t], put: (e, i) => void (e.areas = { ...e.areas, [t]: i }) }))
 ];
-function Rw(n) {
+function Nw(n) {
   const t = /* @__PURE__ */ new Map(), e = n?.overlay ?? [];
   if (!Array.isArray(e)) return t;
   for (const i of e) {
-    if (!Aw(i)) continue;
-    const s = Cw(i.hash), a = e.find((r) => Tw(r) && qw(r).some((l) => l.some((c) => Xu(c) === s))), o = a && String(a.group);
-    o && Ew(n).some((r) => ag(r.list, o)) && t.set(s, { group: o, id: s.slice(1) });
+    if (!Tw(i)) continue;
+    const s = Aw(i.hash), a = e.find((r) => qw(r) && Ew(r).some((l) => l.some((c) => Xu(c) === s))), o = a && String(a.group);
+    o && Rw(n).some((r) => ag(r.list, o)) && t.set(s, { group: o, id: s.slice(1) });
   }
   return t;
 }
-function f3(n) {
-  const t = Rw(n);
+function _3(n) {
+  const t = Nw(n);
   if (!t.size) return n;
   const e = { ...n };
   for (const s of n.overlay) {
-    const a = Aw(s) ? t.get(Cw(s.hash)) : void 0;
+    const a = Tw(s) ? t.get(Aw(s.hash)) : void 0;
     if (!a) continue;
     const o = { condition: "select", group: a.group, id: a.id }, r = s.cards ?? [], l = r.length === 1 ? ml({ ...r[0], visibility: [...[r[0].visibility ?? []].flat(), o] }, r[0]) : ml({ type: "custom:glass-panel", layout: "column", glass: "none", padding: 0, gap: s.gap ?? 14, cards: r, visibility: [o] }, s);
-    for (const c of Ew(e)) {
+    for (const c of Rw(e)) {
       const d = ag(c.list, a.group);
       if (!d) continue;
       const h = (p, [g, ...m]) => p.map((_, b) => b === g ? ml({ ..._, cards: m.length ? h(_.cards, m) : [..._.cards, l] }, _) : _);
@@ -62364,45 +62368,45 @@ function f3(n) {
     return { ...d, id: r.id };
   });
   return e.overlay = e.overlay.map((s) => {
-    if (!Tw(s) || !qw(s).some((r) => r.some((l) => t.has(String(Xu(l)))))) return s;
+    if (!qw(s) || !Ew(s).some((r) => r.some((l) => t.has(String(Xu(l)))))) return s;
     const a = String(s.group), o = { ...s, ...Array.isArray(s.items) ? { items: i(s.items, a) } : {} };
     return s.responsive && (o.responsive = Object.fromEntries(Object.entries(s.responsive).map(([r, l]) => [r, Array.isArray(l?.items) ? { ...l, items: i(l.items, a) } : l]))), ml(o, s);
   }), e;
 }
-const _3 = `
+const b3 = `
   .header { display: none !important; }
   hui-view-container { --header-height: 0px; padding-top: var(--safe-area-inset-top, 0px) !important; }
 `;
 let hr, Ju, hn, Ll, Qu = !1, Zu;
-function Nw() {
+function Pw() {
   const n = new URLSearchParams(location.search).get("fullscreen");
   (n === "on" || n === "off") && (hr = n === "on");
 }
-Nw();
-function b3() {
+Pw();
+function v3() {
   hr === void 0 || new URLSearchParams(location.search).has("fullscreen") || history.replaceState(history.state, "", `${location.pathname}${location.search ? `${location.search}&` : "?"}fullscreen=${hr ? "on" : "off"}${location.hash}`);
 }
-const Pw = (n) => window.dispatchEvent(new CustomEvent("hass-kiosk-mode", { detail: { enable: n } }));
-function v3(n) {
+const Dw = (n) => window.dispatchEvent(new CustomEvent("hass-kiosk-mode", { detail: { enable: n } }));
+function w3(n) {
   for (let t = n; t; t = t.parentNode ?? t.host ?? null) if (t.localName === "hui-root") return t;
 }
-function w3(n, t = !1) {
-  Nw();
+function y3(n, t = !1) {
+  Pw();
   const e = hr ?? t;
   if (!e && !hn && hr === void 0) return;
-  const i = v3(n);
-  i && (clearTimeout(Zu), Ju = n, i.lovelace?.editMode || b3(), e && !i.lovelace?.editMode ? x3(i) : Dw());
-}
-function y3(n) {
-  Ju === n && (clearTimeout(Zu), Zu = window.setTimeout(() => {
-    Ju = void 0, Dw();
-  }, 300));
+  const i = w3(n);
+  i && (clearTimeout(Zu), Ju = n, i.lovelace?.editMode || v3(), e && !i.lovelace?.editMode ? k3(i) : Lw());
 }
 function x3(n) {
-  hn === n && Ll?.isConnected || (!hn && !document.querySelector("home-assistant")?.hass?.kioskMode && (Qu = !0, Pw(!0)), hn = n, Ll ??= Object.assign(document.createElement("style"), { textContent: _3 }), n.shadowRoot?.append(Ll));
+  Ju === n && (clearTimeout(Zu), Zu = window.setTimeout(() => {
+    Ju = void 0, Lw();
+  }, 300));
 }
-function Dw() {
-  hn && (hn = void 0, Ll?.remove(), Qu && Pw(!1), Qu = !1);
+function k3(n) {
+  hn === n && Ll?.isConnected || (!hn && !document.querySelector("home-assistant")?.hass?.kioskMode && (Qu = !0, Dw(!0)), hn = n, Ll ??= Object.assign(document.createElement("style"), { textContent: b3 }), n.shadowRoot?.append(Ll));
+}
+function Lw() {
+  hn && (hn = void 0, Ll?.remove(), Qu && Dw(!1), Qu = !1);
 }
 const Ac = "glass-wallpaper";
 (() => {
@@ -62435,16 +62439,16 @@ const Ac = "glass-wallpaper";
   };
   s();
 })();
-const k3 = ["header", "top", "left", "main"];
+const $3 = ["header", "top", "left", "main"];
 let B_ = !1;
-class $3 extends HTMLElement {
+class S3 extends HTMLElement {
   connectedCallback() {
     this.style.display = "contents";
   }
 }
-customElements.get("glass-overlay-view") || customElements.define("glass-overlay-view", $3);
+customElements.get("glass-overlay-view") || customElements.define("glass-overlay-view", S3);
 let ro;
-function S3() {
+function M3() {
   return ro || (ro = new CSSStyleSheet(), ro.replaceSync(`@media (min-width: 768px) {
     .bubble-pop-up.is-standalone-pop-up:not(.editor):not(.popup-mode-centered):not(.popup-mode-adaptive-dialog) {
       --glass-pop-start: max(var(--bubble-pop-up-content-inline-start, 0px), var(--glass-pop-l, 0px));
@@ -62499,11 +62503,11 @@ const tn = class tn extends H {
       const p = Math.max(0.5, (h - d) / r.width), g = e.side === "left" ? d - r.left : h - p * r.width - r.left;
       i.translate = `${Math.round(g)}px ${Math.round((1 - p) * (window.innerHeight / 2 - r.top))}px`, i.scale = p.toFixed(4);
     }, this._onScrim = () => {
-      this.renderRoot.querySelector(".page-scrim")?.classList.toggle("open", U4(this));
+      this.renderRoot.querySelector(".page-scrim")?.classList.toggle("open", B4(this));
     }, this._mode = ot.mode;
   }
   set hass(t) {
-    this._realHass = t, super.hass = this._rawConfig?.demo ? Qb(t) : t, this._rawConfig?.demo && t?.user?.is_admin && typeof t.callWS == "function" && !this._inEditor() && u3(t);
+    this._realHass = t, super.hass = this._rawConfig?.demo ? Qb(t) : t, this._rawConfig?.demo && t?.user?.is_admin && typeof t.callWS == "function" && !this._inEditor() && g3(t);
   }
   get hass() {
     return super.hass;
@@ -62518,7 +62522,7 @@ const tn = class tn extends H {
   }
   /** A new dashboard starts on the living-room wallpaper, by day and at night. */
   static getStubConfig() {
-    return { ...structuredClone(J9), time_tint: !1 };
+    return { ...structuredClone(Q9), time_tint: !1 };
   }
   _hiddenPreview() {
     if (!this.offsetWidth) return !0;
@@ -62569,8 +62573,8 @@ const tn = class tn extends H {
    * mobile ↔ tablet swaps in the other mode's cards instead of rebuilding them all.
    */
   _areasFor(t) {
-    const e = f3(Je(this._config, t)), i = nd(e.look), s = $e(e.glass ?? i?.glass), a = {};
-    for (const c of k3) e[c] && (a[c] = e[c]);
+    const e = _3(Je(this._config, t)), i = nd(e.look), s = $e(e.glass ?? i?.glass), a = {};
+    for (const c of $3) e[c] && (a[c] = e[c]);
     for (const [c, d] of Object.entries(e.areas ?? {})) a[rw(c)] = d;
     const o = s, r = (c, d) => {
       const h = i?.sidebar && (i.sidebar_areas?.[t] ?? ["left"]).includes(c) ? i.sidebar : o, p = `${h}|${JSON.stringify(d ?? null)}`, g = this._cache.get(`${t}|${c}`);
@@ -62597,7 +62601,7 @@ const tn = class tn extends H {
     if (this._eff = i, this._areas = o, e && this._hass) for (const E of Object.values(o)) $i(E, this._hass);
     this._prewarm();
     const l = i.overlay_source ? Array.isArray(i.overlay_source) ? i.overlay_source : [i.overlay_source] : [], c = `${t}|${s}|${JSON.stringify(i.overlay ?? null)}|${JSON.stringify(l)}`, d = this._cache.get("overlay");
-    cw(i.overlay, "overlay"), !customElements.get("bubble-card") && (i.overlay ?? []).some((E) => s$(E)) && !B_ && (B_ = !0, console.warn("glass-cards: pop-ups need Bubble Card (HACS) – it is not installed, so they stay empty"));
+    cw(i.overlay, "overlay"), !customElements.get("bubble-card") && (i.overlay ?? []).some((E) => a$(E)) && !B_ && (B_ = !0, console.warn("glass-cards: pop-ups need Bubble Card (HACS) – it is not installed, so they stay empty"));
     const h = this._preview && !this.studioOverlay, p = (E) => {
       if (E?.type !== "custom:glass-dock") return "bottom";
       const L = Je(E, t) ?? E;
@@ -62672,7 +62676,7 @@ const tn = class tn extends H {
   }
   /** A pop-up that is a page of this dashboard (`fit: page`): what picks it. */
   pagePlace(t) {
-    return this._config && Rw(Je(this._config, this._mode)).get(t);
+    return this._config && Nw(Je(this._config, this._mode)).get(t);
   }
   /** Its panels' rows make room for Home Assistant's header (fit_header). */
   fitsHeader() {
@@ -62690,7 +62694,7 @@ const tn = class tn extends H {
     if (!(!t || this._overlayBusy || this._preview && !this.studioOverlay || !this.isConnected || !this._hass)) {
       this._overlayBusy = !0;
       try {
-        const e = await Promise.all(t.srcs.map((a) => i$(this._hass, a).then((o) => o, () => {
+        const e = await Promise.all(t.srcs.map((a) => s$(this._hass, a).then((o) => o, () => {
         })));
         if (this._overlayJob !== t) return;
         if (e.some((a) => a === void 0) && t.tries < 5) {
@@ -62727,7 +62731,7 @@ const tn = class tn extends H {
       c.style.setProperty("--glass-cut-radius", l?.radius ?? "30px");
     } else for (const g of [...d, "--glass-cut-radius"]) c?.style.removeProperty(g);
     l ? (t.style.setProperty("--glass-area-radius", l.radius), t.style.setProperty("--glass-area-pad", l.pad)) : (t.style.removeProperty("--glass-area-radius"), t.style.removeProperty("--glass-area-pad")), l?.header ? t.style.setProperty("--glass-popup-header-h", l.header) : t.style.removeProperty("--glass-popup-header-h"), l?.headerEl !== this._headerSeen && (this._headerRo ??= new ResizeObserver(() => requestAnimationFrame(() => this.isConnected && this._fitPopups())), this._headerRo.disconnect(), this._headerSeen = l?.headerEl, this._headerSeen && this._headerRo.observe(this._headerSeen, { box: "border-box" })), t.style.setProperty("--glass-pop-fade", `${this._preview || e ? 0 : this._bottomDockRoom(t)}px`);
-    const h = S3(), p = (g, m) => {
+    const h = M3(), p = (g, m) => {
       for (const _ of g.querySelectorAll("*"))
         _.localName === "bubble-card" && _.shadowRoot && !_.shadowRoot.adoptedStyleSheets.includes(h) && (_.shadowRoot.adoptedStyleSheets = [..._.shadowRoot.adoptedStyleSheets, h]), _.shadowRoot && m < 6 && p(_.shadowRoot, m + 1);
     };
@@ -62957,7 +62961,7 @@ const tn = class tn extends H {
    * under a tint set for the dashboard's glass, and under any card's own.
    */
   _applyTone(t) {
-    const e = Sy[(this._eff ?? this._config).glass_tone ?? ""]?.[t ? "night" : "day"];
+    const e = My[(this._eff ?? this._config).glass_tone ?? ""]?.[t ? "night" : "day"];
     e ? this.style.setProperty("--glass-tone", `rgba(${e[0]}, ${e[1]})`) : this.style.removeProperty("--glass-tone");
     const i = this._eff ?? this._config, s = e ? ["panel", "tile"].filter((r) => !i[r === "panel" ? "glass_tint" : "tile_tint"]) : [];
     for (const r of this._toned.split(" ").filter((l) => l && !s.includes(l)))
@@ -62993,7 +62997,7 @@ const tn = class tn extends H {
   willUpdate(t) {
     if (super.willUpdate(t), !this._config) return;
     const e = this._night(this._hass);
-    ot.dark = e, this._preview && this.previewDark !== this._pvDarkShown && (this._pvDarkShown = this.previewDark, Lw(this.renderRoot), requestAnimationFrame(() => requestAnimationFrame(() => We()))), this._applyWallpaper(e), e !== this.hasAttribute("dark") && (this.toggleAttribute("dark", e), this._hass && this.forwardHass(this._hass), requestAnimationFrame(() => We())), this.style.setProperty("--glass-tint", this._tint(this._hass, e)), this._applyTone(e);
+    ot.dark = e, this._preview && this.previewDark !== this._pvDarkShown && (this._pvDarkShown = this.previewDark, Ow(this.renderRoot), requestAnimationFrame(() => requestAnimationFrame(() => We()))), this._applyWallpaper(e), e !== this.hasAttribute("dark") && (this.toggleAttribute("dark", e), this._hass && this.forwardHass(this._hass), requestAnimationFrame(() => We())), this.style.setProperty("--glass-tint", this._tint(this._hass, e)), this._applyTone(e);
     const i = this._eff ?? this._config;
     for (const [a, o] of [["--glass-round-button", i.round_button_size], ["--glass-round-button-primary", i.round_button_primary_size]])
       typeof o == "number" && o > 0 ? this.style.setProperty(a, `${o}px`) : this.style.removeProperty(a);
@@ -63008,7 +63012,7 @@ const tn = class tn extends H {
   /** What the cards read from the dashboard: its glass, its theme – this device's (a phone may have its own). */
   _applyGlobals(t) {
     const e = nd(t.look);
-    ot.glass = t.glass ?? e?.glass ?? "auto", ot.tile_glass = t.tile_glass ?? e?.tile_glass, ot.control_glass = t.control_glass ?? e?.control_glass, ot.sidebar = e?.sidebar, ot.bar_glass = e?.bar_glass, [ot.accent, ot.accent_2, ot.accent_3] = My(t), ot.accent_first = !!t.accent_first;
+    ot.glass = t.glass ?? e?.glass ?? "auto", ot.tile_glass = t.tile_glass ?? e?.tile_glass, ot.control_glass = t.control_glass ?? e?.control_glass, ot.sidebar = e?.sidebar, ot.bar_glass = e?.bar_glass, [ot.accent, ot.accent_2, ot.accent_3] = zy(t), ot.accent_first = !!t.accent_first;
     for (const [s, a] of [["--glass-accent", ot.accent], ["--glass-accent-2", ot.accent_2], ["--glass-accent-3", ot.accent_3]])
       a ? this.style.setProperty(s, a) : this.style.removeProperty(s);
     const i = [ot.accent, ot.accent_2, ot.accent_3].join();
@@ -63027,7 +63031,7 @@ const tn = class tn extends H {
       this._pending = window.setTimeout(() => this._build(this._modeFor(0)), this._areas.main || Object.keys(this._areas).length ? 40 : 0);
       return;
     }
-    my(t.motion !== !1), bg(t.animations === !1), this._introDone || (this._introDone = !0, fy()), this._build(this._modeFor(this.offsetWidth || window.innerWidth)), requestAnimationFrame(() => requestAnimationFrame(() => We()));
+    fy(t.motion !== !1), bg(t.animations === !1), this._introDone || (this._introDone = !0, _y()), this._build(this._modeFor(this.offsetWidth || window.innerWidth)), requestAnimationFrame(() => requestAnimationFrame(() => We()));
   }
   /** Day / night for the cards inside (read by isDark); undefined until configured. */
   glassNight() {
@@ -63049,7 +63053,7 @@ const tn = class tn extends H {
     this._overlayJob && !this._overlayBusy && this._scheduleOverlay();
   }
   connectedCallback() {
-    super.connectedCallback(), this._unloan = R0(() => requestAnimationFrame(() => this.isConnected && this._fitPopups())), this._unscrim = B4(this._onScrim), window.addEventListener("glass-sheet-push", this._onPush), window.addEventListener("hashchange", this._onPopHash), window.addEventListener("location-changed", this._onPopHash), this._syncDemo(), !this._preview && this._inEditor() && (this._preview = !0, this._config && this._build(ce.mode)), window.addEventListener("glass-preview-mode", this._onPreviewMode), this._overlayJob && (this._expect(this._eff ?? this._config), this._scheduleOverlay()), this.addEventListener("card-visibility-changed", this._swallowVisibility), this._ro = new ResizeObserver(([s]) => {
+    super.connectedCallback(), this._unloan = R0(() => requestAnimationFrame(() => this.isConnected && this._fitPopups())), this._unscrim = H4(this._onScrim), window.addEventListener("glass-sheet-push", this._onPush), window.addEventListener("hashchange", this._onPopHash), window.addEventListener("location-changed", this._onPopHash), this._syncDemo(), !this._preview && this._inEditor() && (this._preview = !0, this._config && this._build(ce.mode)), window.addEventListener("glass-preview-mode", this._onPreviewMode), this._overlayJob && (this._expect(this._eff ?? this._config), this._scheduleOverlay()), this.addEventListener("card-visibility-changed", this._swallowVisibility), this._ro = new ResizeObserver(([s]) => {
       if (!this._config) return;
       if (this._preview) {
         this._fitWidth = s.contentRect.width, this._stale && !this._hiddenPreview() ? this._onPreviewMode() : this._fitZoom();
@@ -63072,12 +63076,12 @@ const tn = class tn extends H {
       }
       a !== this.hasAttribute("editing") && this.toggleAttribute("editing", a);
     }, i = () => {
-      !this._preview && this._config && w3(this, (this._eff ?? this._config).fullscreen === !0), t(), e(), this._measureView(), this._measureDock();
+      !this._preview && this._config && y3(this, (this._eff ?? this._config).fullscreen === !0), t(), e(), this._measureView(), this._measureDock();
     };
     i(), this._measure = window.setInterval(i, 1e3);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), y3(this), Am(this, []), this._config?.animations === !1 && !this._preview && bg(!1), this._headerRo?.disconnect(), this._headerSeen = void 0, this._unscrim?.(), this._unloan?.(), this._unloan = void 0, window.removeEventListener("glass-sheet-push", this._onPush), clearTimeout(this._pushEnd), this._pushed = !1, window.removeEventListener("hashchange", this._onPopHash), window.removeEventListener("location-changed", this._onPopHash), this._demoUnsub?.(), this._demoUnsub = void 0, window.removeEventListener("glass-preview-mode", this._onPreviewMode), this.removeEventListener("card-visibility-changed", this._swallowVisibility), clearTimeout(this._pending), clearTimeout(this._overlayRetry), this._ro?.disconnect(), clearInterval(this._measure);
+    super.disconnectedCallback(), x3(this), Am(this, []), this._config?.animations === !1 && !this._preview && bg(!1), this._headerRo?.disconnect(), this._headerSeen = void 0, this._unscrim?.(), this._unloan?.(), this._unloan = void 0, window.removeEventListener("glass-sheet-push", this._onPush), clearTimeout(this._pushEnd), this._pushed = !1, window.removeEventListener("hashchange", this._onPopHash), window.removeEventListener("location-changed", this._onPopHash), this._demoUnsub?.(), this._demoUnsub = void 0, window.removeEventListener("glass-preview-mode", this._onPreviewMode), this.removeEventListener("card-visibility-changed", this._swallowVisibility), clearTimeout(this._pending), clearTimeout(this._overlayRetry), this._ro?.disconnect(), clearInterval(this._measure);
   }
   getCardSize() {
     return 12;
@@ -63394,20 +63398,20 @@ ft("glass-dashboard", t0, {
   name: "Glass – dashboard",
   description: "Full-screen layout of named areas (presets or a custom grid). Use it in a Panel view."
 });
-function Lw(n) {
+function Ow(n) {
   for (const t of n.querySelectorAll("*"))
-    t.requestUpdate?.(), t.shadowRoot && Lw(t.shadowRoot);
+    t.requestUpdate?.(), t.shadowRoot && Ow(t.shadowRoot);
 }
 const H_ = "glass-cards-starter";
-function Ow() {
+function Fw() {
   return document.querySelector("home-assistant")?.hass;
 }
-function M3(n) {
+function z3(n) {
   history.pushState(null, "", n), window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: !1 } }));
 }
-async function z3() {
+async function C3() {
   let n;
-  for (let i = 0; i < 40 && !(n = Ow())?.user; i++) await new Promise((s) => setTimeout(s, 500));
+  for (let i = 0; i < 40 && !(n = Fw())?.user; i++) await new Promise((s) => setTimeout(s, 500));
   if (!n?.user?.is_admin) return;
   if (!new URLSearchParams(location.search).has("glass-setup")) {
     const [i, s] = await Promise.all([
@@ -63422,28 +63426,28 @@ async function z3() {
   const t = location.pathname, e = [
     v("If you want to see what they can do, there's a demo dashboard where you can try them out on dummy entities and devices."),
     "",
-    `**[${v("Install the demo dashboard")} →](${t}?${A3})**`,
+    `**[${v("Install the demo dashboard")} →](${t}?${T3})**`,
     "",
-    `[${v("Open Dashboard Studio")}](${t}?glass-studio) · [${v("Videos on YouTube")}](${C3})`
+    `[${v("Open Dashboard Studio")}](${t}?glass-studio) · [${v("Videos on YouTube")}](${A3})`
   ].join(`
 `);
   await n.callService?.("persistent_notification", "create", { notification_id: e0, title: v("Glass Cards are installed"), message: e }).catch(() => {
   }), await n.callWS({ type: "frontend/set_user_data", key: H_, value: { notified: (/* @__PURE__ */ new Date()).toISOString() } }).catch(() => {
   });
 }
-const e0 = "glass_cards_demo", C3 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", A3 = "glass-demo=install", T3 = "glass-demo-also";
-async function Fw() {
+const e0 = "glass_cards_demo", A3 = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o", T3 = "glass-demo=install", q3 = "glass-demo-also";
+async function Iw() {
   const n = new URLSearchParams(location.search);
   if (n.get("glass-demo") !== "install") return;
   n.delete("glass-demo"), history.replaceState(history.state, "", `${location.pathname}${n.toString() ? `?${n}` : ""}${location.hash}`);
   let t;
-  for (let e = 0; e < 40 && !(t = Ow())?.user; e++) await new Promise((i) => setTimeout(i, 500));
+  for (let e = 0; e < 40 && !(t = Fw())?.user; e++) await new Promise((i) => setTimeout(i, 500));
   if (t?.user?.is_admin) {
     pr(t), await Hc();
     try {
       const { url: e, also: i } = await (await ra()).addDemos(t, "rooms");
       await t.callService?.("persistent_notification", "dismiss", { notification_id: e0 }).catch(() => {
-      }), i && sessionStorage.setItem(T3, i.url), M3(`/${e}/0?glass-studio=${e}`);
+      }), i && sessionStorage.setItem(q3, i.url), z3(`/${e}/0?glass-studio=${e}`);
     } catch (e) {
       await t.callService?.("persistent_notification", "create", {
         notification_id: e0,
@@ -63453,9 +63457,9 @@ async function Fw() {
     }
   }
 }
-Fw();
-window.addEventListener("location-changed", () => setTimeout(Fw, 0));
-const G_ = "glass-cards-version", K_ = "https://glass.argalas.org/docs/cards/", q3 = [
+Iw();
+window.addEventListener("location-changed", () => setTimeout(Iw, 0));
+const G_ = "glass-cards-version", K_ = "https://glass.argalas.org/docs/cards/", E3 = [
   {
     version: "1.11.7",
     items: [
@@ -63596,7 +63600,7 @@ function Rh(n, t) {
   for (let s = 0; s < 3; s++) if ((e[s] ?? 0) !== (i[s] ?? 0)) return (e[s] ?? 0) > (i[s] ?? 0);
   return !1;
 }
-async function E3(n) {
+async function R3(n) {
   if (!/^\d+\.\d+\.\d+$/.test(n)) return;
   let t;
   for (let o = 0; o < 40 && !(t = document.querySelector("home-assistant")?.hass)?.user; o++) await new Promise((r) => setTimeout(r, 500));
@@ -63608,14 +63612,14 @@ async function E3(n) {
   });
   if (!i) return void s();
   if (!Rh(n, i)) return;
-  const a = q3.filter((o) => Rh(o.version, i) && !Rh(o.version, n)).flatMap((o) => o.items);
+  const a = E3.filter((o) => Rh(o.version, i) && !Rh(o.version, n)).flatMap((o) => o.items);
   if (!a.length) return void s();
-  pr(t), await Hc(), R3(n, a, s);
+  pr(t), await Hc(), N3(n, a, s);
 }
 function ts(n) {
   return n.replace(/[&<>"']/g, (t) => `&#${t.charCodeAt(0)};`);
 }
-function R3(n, t, e) {
+function N3(n, t, e) {
   if (document.querySelector("glass-whats-new")) return;
   const i = document.createElement("glass-whats-new"), s = i.attachShadow({ mode: "open" });
   s.innerHTML = `
@@ -63673,15 +63677,15 @@ const i0 = "1.12.5", Y_ = {
   /** The made-up demo home (src/demo): a hass for pages without HA, and its changes. */
   demo: { hass: Qb, onChange: Vb, setState: Xb }
 };
-function N3() {
+function P3() {
   const n = (t, e) => (t.querySelectorAll("hui-error-card").forEach((i) => e.push(i)), t.querySelectorAll("*").forEach((i) => i.shadowRoot && n(i.shadowRoot, e)), e);
   for (const t of n(document, []))
     JSON.stringify(t._config ?? t.config ?? {}).includes("custom:glass-") && t.dispatchEvent(new CustomEvent("ll-rebuild", { bubbles: !0, composed: !0 }));
 }
-g2();
-window.GlassCards || (window.GlassCards = Y_, requestAnimationFrame(N3), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: Y_ })), z3(), E3(i0), console.info(`%c GLASS-CARDS %c ${i0} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));
+m2();
+window.GlassCards || (window.GlassCards = Y_, requestAnimationFrame(P3), window.dispatchEvent(new CustomEvent("glass-cards-ready", { detail: Y_ })), C3(), R3(i0), console.info(`%c GLASS-CARDS %c ${i0} `, "background:#0a84ff;color:#fff;border-radius:4px 0 0 4px;padding:2px 4px", "background:#fff;color:#0a84ff;border-radius:0 4px 4px 0;padding:2px 4px"));
 export {
-  R2 as $,
+  N2 as $,
   f as A,
   Lf as B,
   tl as C,
@@ -63690,138 +63694,139 @@ export {
   c0 as F,
   pr as G,
   Bg as H,
-  D1 as I,
+  L1 as I,
   zi as J,
-  H3 as K,
-  W3 as L,
+  G3 as K,
+  j3 as L,
   nd as M,
-  K3 as N,
-  z2 as O,
-  $y as P,
-  P2 as Q,
-  b2 as R,
-  _2 as S,
-  j3 as T,
+  Y3 as N,
+  C2 as O,
+  Sy as P,
+  D2 as Q,
+  v2 as R,
+  b2 as S,
+  U3 as T,
   E0 as U,
-  f2 as V,
-  T2 as W,
-  q2 as X,
-  j2 as Y,
+  _2 as V,
+  q2 as W,
+  E2 as X,
+  U2 as Y,
   mm as Z,
-  E2 as _,
+  R2 as _,
   qb as a,
-  Rw as a$,
-  W2 as a0,
-  S2 as a1,
-  k2 as a2,
-  F2 as a3,
-  $2 as a4,
-  m2 as a5,
-  H2 as a6,
+  ji as a$,
+  j2 as a0,
+  M2 as a1,
+  $2 as a2,
+  I2 as a3,
+  S2 as a4,
+  f2 as a5,
+  G2 as a6,
   tv as a7,
-  M2 as a8,
-  L2 as a9,
-  Q3 as aA,
-  N4 as aB,
-  X3 as aC,
-  l5 as aD,
-  o3 as aE,
+  z2 as a8,
+  O2 as a9,
+  Z3 as aA,
+  P4 as aB,
+  J3 as aC,
+  c5 as aD,
+  r3 as aE,
   j_ as aF,
-  r3 as aG,
-  d3 as aH,
-  U_ as aI,
-  J9 as aJ,
-  J3 as aK,
-  ci as aL,
-  Qb as aM,
-  $i as aN,
-  Vb as aO,
-  t6 as aP,
-  Q9 as aQ,
-  o5 as aR,
-  mb as aS,
-  pe as aT,
-  dt as aU,
-  Fl as aV,
-  Te as aW,
-  Ae as aX,
-  Vc as aY,
-  w_ as aZ,
-  ji as a_,
-  C2 as aa,
-  A2 as ab,
-  B2 as ac,
-  D2 as ad,
-  y2 as ae,
-  I2 as af,
-  N2 as ag,
-  U2 as ah,
-  x2 as ai,
-  v2 as aj,
-  O2 as ak,
-  w2 as al,
+  Cw as aG,
+  l3 as aH,
+  h3 as aI,
+  U_ as aJ,
+  Q9 as aK,
+  Q3 as aL,
+  ci as aM,
+  Qb as aN,
+  $i as aO,
+  Vb as aP,
+  e6 as aQ,
+  Z9 as aR,
+  r5 as aS,
+  mb as aT,
+  pe as aU,
+  dt as aV,
+  Fl as aW,
+  Te as aX,
+  Ae as aY,
+  Vc as aZ,
+  w_ as a_,
+  A2 as aa,
+  T2 as ab,
+  H2 as ac,
+  L2 as ad,
+  x2 as ae,
+  W2 as af,
+  P2 as ag,
+  B2 as ah,
+  k2 as ai,
+  w2 as aj,
+  F2 as ak,
+  y2 as al,
   Qv as am,
   Yd as an,
   Vd as ao,
-  T9 as ap,
+  q9 as ap,
   sw as aq,
-  Z3 as ar,
+  t6 as ar,
   Rf as as,
-  Y3 as at,
+  V3 as at,
   v as au,
-  n1 as av,
+  o1 as av,
   Yl as aw,
   Js as ax,
-  S4 as ay,
-  zx as az,
+  M4 as ay,
+  Cx as az,
   u as b,
-  _t as b0,
-  ga as b1,
-  ni as b2,
-  xs as b3,
-  bl as b4,
-  Vs as b5,
-  Db as b6,
-  Et as b7,
-  xm as b8,
-  Zo as b9,
-  _n as ba,
-  q1 as bb,
-  M0 as bc,
-  td as bd,
-  Ze as be,
-  ui as bf,
-  T3 as bg,
-  gr as bh,
-  G3 as bi,
-  pv as bj,
-  fb as bk,
-  uy as bl,
-  Vl as bm,
-  py as bn,
-  ra as bo,
+  Nw as b0,
+  _t as b1,
+  ga as b2,
+  ni as b3,
+  xs as b4,
+  bl as b5,
+  Vs as b6,
+  Db as b7,
+  Et as b8,
+  xm as b9,
+  Zo as ba,
+  _n as bb,
+  E1 as bc,
+  M0 as bd,
+  td as be,
+  Ze as bf,
+  ui as bg,
+  q3 as bh,
+  gr as bi,
+  K3 as bj,
+  pv as bk,
+  fb as bl,
+  gy as bm,
+  Vl as bn,
+  uy as bo,
+  ra as bp,
   be as c,
-  c1 as d,
+  d1 as d,
   Ig as e,
-  w1 as f,
+  y1 as f,
   x0 as g,
   y0 as h,
   it as i,
-  My as j,
+  zy as j,
   wc as k,
   yc as l,
   ov as m,
-  T1 as n,
+  q1 as n,
   rp as o,
   ce as p,
-  U3 as q,
+  B3 as q,
   zb as r,
-  B3 as s,
-  dy as t,
-  cy as u,
+  H3 as s,
+  hy as t,
+  dy as u,
   Je as v,
-  i$ as w,
+  s$ as w,
   $e as x,
   ot as y,
-  s$ as z
+  a$ as z
 };

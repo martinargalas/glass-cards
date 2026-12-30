@@ -7,7 +7,7 @@
 
 import { DEMO_DASHBOARD, DEMO_POPUPS, HOUSE_DASHBOARD, HOUSE_POPUPS, ROOMS_DASHBOARD, ROOMS_POPUPS } from "../demo/dashboard";
 import { DEMO_NEWS } from "../demo/news";
-import { DEMO_URLS, popupsOf, stampState, sumOf, type DemoKind, type Stamp } from "../demo/stamp";
+import { DEMO_URLS, popupsOf, stampState, sumOf, usesPopups, type DemoKind, type Stamp } from "../demo/stamp";
 import { DEMO_VERSIONS } from "../demo/versions";
 
 export { popupsOf, type DemoKind };
@@ -58,7 +58,7 @@ export function saveConfig(hass: WS, url: string | null, config: Cfg) {
  * Of each, two at most:
  *   <url>         the user's: added once; once they change it, never touched again
  *   <url>-latest  the cards': the newest demo, written over by every newer one
- * each with its pop-ups beside it (<url>-popups, a hidden dashboard). A demo written here carries
+ * each with its pop-ups beside it (<url>-popups, a hidden dashboard) – the house has them inside. A demo written here carries
  * a stamp (`glass_demo` at its root): which demo it is and a sum of what was written, so a later
  * version sees whether it is older and whether the user changed it. */
 
@@ -75,6 +75,7 @@ export interface DemoDef {
   name: string;
   text: string;
   dash: Cfg;
+  /** its pop-ups' dashboard (the house demo's: only for one from before they were inside it) */
   popups: Cfg;
   /** changes whenever its YAML does */
   version: string;
@@ -130,10 +131,8 @@ async function writeDemo(hass: WS, d: DemoDef, url: string, title = demoTitle(ur
   const pops = popupsOf(url);
   const dash = { ...renamed(structuredClone(d.dash), popupsOf(d.url), pops), title };
   const popups = { ...structuredClone(d.popups), title: `${title} – pop-ups` };
-  for (const [u, cfg, side] of [
-    [pops, popups, false],
-    [url, dash, true],
-  ] as const) {
+  // (pop-ups inside the demo: nothing beside it; what an older one left there stays)
+  for (const [u, cfg, side] of [...(usesPopups(dash, url) ? [[pops, popups, false] as const] : []), [url, dash, true] as const]) {
     if (list.some((x) => x.url_path === u)) {
       // what it was: "Undo the last save" in the studio puts it back
       const old = await loadConfig(hass, u).catch(() => undefined);
@@ -154,7 +153,9 @@ export async function addDemoDashboard(hass: WS, kind: DemoKind = "classic", sid
   if (list.some((x) => x.url_path === d.url)) {
     // its pop-ups gone (deleted by hand): back
     const pops = popupsOf(d.url);
-    if (!list.some((x) => x.url_path === pops)) {
+    const has = list.some((x) => x.url_path === pops) ? undefined : await loadConfig(hass, d.url).catch(() => undefined);
+    // (one with its pop-ups inside needs none)
+    if (has && (!has.views?.length || usesPopups(has, d.url))) {
       await hass.callWS({ type: "lovelace/dashboards/create", url_path: pops, title: `${d.title} – pop-ups`, icon: "mdi:window-restore", show_in_sidebar: false, require_admin: false, mode: "storage" });
       await saveConfig(hass, pops, stamped({ ...structuredClone(d.popups), title: `${d.title} – pop-ups` }, d));
     }
@@ -290,7 +291,8 @@ export async function keepDemoAsOwn(hass: WS, url: string): Promise<{ url: strin
   while (list.some((x) => x.url_path === `${d.url}-mine-${n}`)) n++;
   const mine = `${d.url}-mine-${n}`;
   const title = `${d.title} – mine${n > 1 ? ` ${n}` : ""}`;
-  const [dash, pops] = await Promise.all([loadConfig(hass, url), loadConfig(hass, popupsOf(url)).catch(() => undefined)]);
+  const dash = await loadConfig(hass, url);
+  const pops = usesPopups(dash, url) ? await loadConfig(hass, popupsOf(url)).catch(() => undefined) : undefined;
   const strip = (c: Cfg) => {
     const { glass_demo: _, ...rest } = c;
     return rest;
