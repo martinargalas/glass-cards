@@ -4191,4 +4191,13 @@ export const es: Dict = {
   "Empty: as here": "Vacío: como aquí",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Sus botones e iconos crecen y encogen con él; vacío: 66 px, pequeño 54 px",
   "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, o p. ej. 60% de la pantalla: los botones se reparten; vacío: tan largo como sus botones",
+  "Folding panels": "Plegado de paneles",
+  "Fold panels away by their edge": "Plegar los paneles por su borde",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Arrastra el borde de un panel para ver más de la imagen de detrás: se engancha en cada columna de tarjetas y, pasada la última, el panel desaparece. Un botón redondo lo recupera. En tabletas y ordenadores.",
+  "As the panel (default)": "Como el panel (predeterminado)",
+  "Material of the button that brings it back": "Material del botón que lo recupera",
+  "Unfold the panel": "Desplegar el panel",
+  "Drag to fold the panel": "Arrastra para plegar el panel",
+  "Folds away by its edge": "Se pliega por su borde",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "En un panel de control con el Plegado de paneles activado. Desactivado: este panel se queda en su sitio.",
 };

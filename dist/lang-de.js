@@ -4187,7 +4187,16 @@ const e = {
   "Height on a phone": "Höhe auf dem Handy",
   "Empty: as here": "Leer: wie hier",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Tasten und Symbole wachsen und schrumpfen mit; leer: 66 px, klein 54 px",
-  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px oder z. B. 60% des Bildschirms – die Tasten verteilen sich darauf; leer: so lang wie die Tasten"
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px oder z. B. 60% des Bildschirms – die Tasten verteilen sich darauf; leer: so lang wie die Tasten",
+  "Folding panels": "Panels einklappen",
+  "Fold panels away by their edge": "Panels am Rand einklappen",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Ziehen Sie am Rand eines Panels, um mehr vom Bild dahinter zu sehen: Er rastet an jeder Kartenspalte ein, hinter der letzten verschwindet das Panel. Eine runde Taste holt es zurück. Auf Tablets und Computern.",
+  "As the panel (default)": "Wie das Panel (Standard)",
+  "Material of the button that brings it back": "Material der Taste, die es zurückholt",
+  "Unfold the panel": "Panel ausklappen",
+  "Drag to fold the panel": "Ziehen, um das Panel einzuklappen",
+  "Folds away by its edge": "Lässt sich am Rand einklappen",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Auf einem Dashboard mit eingeschaltetem „Panels einklappen“. Aus: Dieses Panel bleibt an seinem Platz."
 };
 export {
   e as de

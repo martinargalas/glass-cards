@@ -4191,4 +4191,13 @@ export const fr: Dict = {
   "Empty: as here": "Vide : comme ici",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Ses boutons et icônes grandissent et rétrécissent avec lui ; vide : 66 px, petit 54 px",
   "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, ou p. ex. 60% de l'écran – les boutons s'y répartissent ; vide : aussi long que ses boutons",
+  "Folding panels": "Repli des panneaux",
+  "Fold panels away by their edge": "Replier les panneaux par leur bord",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Faites glisser le bord d'un panneau pour voir davantage de l'image derrière lui : il s'accroche à chaque colonne de cartes et, après la dernière, le panneau disparaît. Un bouton rond le ramène. Sur tablettes et ordinateurs.",
+  "As the panel (default)": "Comme le panneau (par défaut)",
+  "Material of the button that brings it back": "Matière du bouton qui le ramène",
+  "Unfold the panel": "Déplier le panneau",
+  "Drag to fold the panel": "Faites glisser pour replier le panneau",
+  "Folds away by its edge": "Se replie par son bord",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Sur un tableau de bord où le Repli des panneaux est activé. Désactivé : ce panneau reste en place.",
 };

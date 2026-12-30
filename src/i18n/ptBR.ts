@@ -4189,4 +4189,13 @@ export const ptBR: Dict = {
   "Empty: as here": "Vazio: como aqui",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Os botões e ícones crescem e diminuem com ele; vazio: 66 px, pequeno 54 px",
   "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, ou p. ex. 60% da tela – os botões se espalham; vazio: tão longo quanto os botões",
+  "Folding panels": "Recolher painéis",
+  "Fold panels away by their edge": "Recolher os painéis pela borda",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Arraste a borda de um painel para ver mais da imagem atrás dele: ela se encaixa em cada coluna de cartões e, depois da última, o painel some. Um botão redondo o traz de volta. Em tablets e computadores.",
+  "As the panel (default)": "Como o painel (padrão)",
+  "Material of the button that brings it back": "Material do botão que o traz de volta",
+  "Unfold the panel": "Expandir o painel",
+  "Drag to fold the panel": "Arraste para recolher o painel",
+  "Folds away by its edge": "Recolhe pela borda",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Em um dashboard com Recolher painéis ativado. Desativado: este painel fica no lugar.",
 };

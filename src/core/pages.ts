@@ -92,11 +92,11 @@ export function hasIndicator(scope: Scope) {
   return stateOf(scope).indicators > 0;
 }
 
-/** A card on a page not shown (glass-offpage on it or a container round it): it draws nothing, streams nothing. */
+/** A card on a page not shown (glass-offpage on it or a container round it) or folded away with its panel's column (glass-folded): it draws nothing, streams nothing. */
 export function asleep(el: Element): boolean {
   let n: Node | null = el;
   for (let i = 0; n && i < 12; i++) {
-    if ((n as Element).hasAttribute?.("glass-offpage")) return true;
+    if ((n as Element).hasAttribute?.("glass-offpage") || (n as Element).hasAttribute?.("glass-folded")) return true;
     n = (n as Element).parentNode ?? (n as ShadowRoot).host ?? null;
     if (n instanceof ShadowRoot) n = n.host;
   }

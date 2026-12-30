@@ -19,6 +19,7 @@ import { dragGridLine, dragResult, screenUnits, splitTracks, trackCss as tracks,
 import { PANEL_PARTS } from "../core/card-parts";
 import { dragScroll } from "../core/drag-scroll";
 import { pageScrim } from "../core/page-scrim";
+import { PanelFold, type FoldSetting } from "../core/fold";
 
 /**
  * Glass container that composes other cards. The panel owns the only backdrop blur;
@@ -125,7 +126,12 @@ interface PanelConfig extends BaseCardConfig {
   count?: boolean;
   /** a line in its place while none of its cards shows – each hidden, or a panel inside with none in the room picked */
   empty?: string;
+  /** false: this one stays put on a dashboard whose panels fold away by their edges (its `fold_panels`) */
+  fold?: boolean;
 }
+
+/** A grid somewhere in it that lays out its cards: its own, or of a panel inside. */
+const hasGrid = (c: any): boolean => c?.type === "custom:glass-panel" && ((c.layout === "grid" && (c.cards?.length ?? 0) > 1) || (c.cards ?? []).some(hasGrid));
 
 /** one object per offer key: the same panel (by what it holds) offers under the same source, however often it is built */
 const offerKeys = new Map<string, object>();
@@ -335,9 +341,48 @@ class GlassPanel extends GlassElement<PanelConfig> {
     return false;
   }
 
+  /** Folded away by its edges, column by column (the dashboard's fold_panels, core/fold). */
+  private _fold = new PanelFold(this, () => this._foldSetting());
+  private _foldSetting(): FoldSetting {
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode)
+      if ((n as Element).localName === "glass-dashboard") return (n as unknown as { foldSetting?: () => FoldSetting }).foldSetting?.() ?? { on: false };
+    return { on: false };
+  }
+  /** Glass with a grid of cards on it, or a grid of cards right on the wallpaper; a panel that only places others doesn't fold – they do. */
+  foldable(): boolean {
+    const c = this._config;
+    if (!c || c.fold === false || this._mode === "mobile") return false;
+    if (!(this._bare ? c.layout === "grid" && c.cards.some((x) => x.type !== "custom:glass-panel") && c.cards.length > 1 : hasGrid({ ...c, type: "custom:glass-panel" }))) return false;
+    // the outermost one that can, in the dashboard's areas (not in a pop-up)
+    for (let n: Node | null = this.parentNode; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      const el = n as Element;
+      if (el.localName === "glass-panel" && (!(el as GlassPanel)._bare || (el as GlassPanel).foldable())) return false;
+      if (el.localName === "section" && el.classList?.contains("area")) return true;
+      if (el.localName === "glass-overlay-view" || el.localName === "bubble-card") return false;
+    }
+    return false;
+  }
+  /** The cards shown, those of the panels without glass inside one by one: their edges make the columns. */
+  foldCards(): HTMLElement[] {
+    return this._visible().flatMap((el) => (el.localName === "glass-panel" && (el as unknown as GlassPanel)._bare ? (el as unknown as GlassPanel).foldCards() : [el as HTMLElement]));
+  }
+  get bare(): boolean {
+    return this._bare;
+  }
+  private _foldId?: string;
+  foldKey(): string {
+    if (this._foldId === undefined) {
+      let h = 5381;
+      for (const ch of JSON.stringify(this._config.cards)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
+      this._foldId = h.toString(36);
+    }
+    return `${location.pathname}#${this._foldId}`;
+  }
+  private _onFold = () => this.requestUpdate();
+
   constructor() {
     super();
-    new LiquidController(this, ".panel:not(.transparent)", undefined, ".panel.transparent:not(.tiles)");
+    new LiquidController(this, ".panel:not(.transparent), .unfold.surface", undefined, ".panel.transparent:not(.tiles)");
     // a panel inside lost (or found) its last card in the room picked: the `empty` line may come or go
     this.addEventListener("glass-room-empty", (e) => {
       // the event's own source (from inside the shadow root it reads as this panel)
@@ -371,6 +416,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     super.setConfig(config);
     this._keyOf = undefined;
     this._floorKeyOf = undefined;
+    this._foldId = undefined;
     this._build();
   }
 
@@ -879,6 +925,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
     this._undrag?.();
     this._undrag = this._dragEl = undefined;
     super.disconnectedCallback();
+    this._fold.disconnected();
+    window.removeEventListener("glass-fold", this._onFold);
     this._pagesRo?.disconnect();
     window.removeEventListener("glass-view-top", this._layPages);
     this._unpages?.();
@@ -901,6 +949,9 @@ class GlassPanel extends GlassElement<PanelConfig> {
   override connectedCallback() {
     super.connectedCallback();
     this._syncScrim();
+    window.addEventListener("glass-fold", this._onFold);
+    // back on its page: folded as it was left
+    if (this.hasUpdated) this.requestUpdate();
     window.addEventListener("resize", this._onResize);
     // HA's header shown or hidden: the room for the pages changes with no box resized
     window.addEventListener("glass-view-top", this._layPages);
@@ -1051,6 +1102,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     } else {
       this._flexRo?.disconnect();
     }
+    this._fold.updated();
   }
 
   /** Large editor, line / column panel: a handle on each card's end edge sets its own width / height. */
@@ -1237,7 +1289,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
             ? html`<i class="pspace" style="top:${this._starts[this._starts.length - 1] + this._pageH}px"></i>`
             : nothing}
       </div>`}${this._pageDots()}
-    </div>`;
+    </div>${this._fold.render()}`;
   }
 
   /** The title's count: how many cards it shows – "3 of 8 on" while some of their devices are on. */
@@ -1297,6 +1349,122 @@ class GlassPanel extends GlassElement<PanelConfig> {
          row still stretches it; view_layout grow lets it take the rest of a column) */
       :host([nested]:not([grid])) {
         height: auto;
+      }
+      /* the dashboard's fold_panels (core/fold): the glass between its edges as dragged, the cards where they
+         were – cut off at its sides only, the passed ones faded out */
+      :host([foldable]) {
+        position: relative;
+      }
+      :host([folding]) .panel:not(.transparent) {
+        margin-left: var(--fold-l, 0px);
+        margin-right: var(--fold-r, 0px);
+        opacity: var(--fold-a, 1);
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+      :host([folding]) .panel:not(.transparent) > :not(.pdots, canvas) {
+        position: relative;
+        left: calc(-1 * var(--fold-l, 0px));
+        box-sizing: border-box;
+        flex-shrink: 0;
+        align-self: flex-start;
+        width: var(--fold-w);
+      }
+      :host([folding]) .panel:not(.transparent) > .body {
+        flex-shrink: 1;
+      }
+      :host([folding]) .panel:not(.transparent) > .vscroll {
+        width: calc(var(--fold-w) + 12px);
+      }
+      :host([folded]) .panel {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      [glass-folded] {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .fold-edge {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 4;
+        width: 28px;
+        cursor: ew-resize;
+        touch-action: none;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
+      }
+      .fold-edge.l {
+        left: calc(var(--fold-l, 0px) - 18px);
+      }
+      .fold-edge.r {
+        right: calc(var(--fold-r, 0px) - 18px);
+      }
+      /* nothing to see on it, only the pointer changes; reached with the keyboard: a line at the edge */
+      .fold-edge:focus-visible {
+        background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)) center / 2px 100% no-repeat;
+      }
+      /* folded away: the round button that brings it back, always at the panel's outer edge */
+      .unfold {
+        box-sizing: border-box;
+        position: absolute !important;
+        right: 0;
+        top: 50%;
+        z-index: 4;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        margin: -26px 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50% !important;
+        font: inherit;
+        color: var(--g-text);
+        cursor: pointer;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        isolation: isolate;
+        animation: unfold-in 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+      }
+      /* milky glass by day: a dark arrow, a little more milk under it */
+      :host([glass="frosted"]:not([dark])) .unfold.surface,
+      :host([glass="light"]:not([dark])) .unfold.surface {
+        color: rgba(0, 0, 0, 0.72);
+      }
+      :host([glass="frosted"]:not([dark])) .unfold.surface::before,
+      :host([glass="light"]:not([dark])) .unfold.surface::before {
+        background: rgba(255, 255, 255, 0.35);
+        opacity: 1;
+      }
+      .unfold.left {
+        right: auto;
+        left: 0;
+      }
+      .unfold ha-icon {
+        --mdc-icon-size: 24px;
+        pointer-events: none;
+      }
+      .unfold:active {
+        scale: 0.94;
+      }
+      .unfold:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--g-text, #fff) 60%, transparent);
+        outline-offset: 2px;
+      }
+      @keyframes unfold-in {
+        from {
+          opacity: 0;
+          scale: 0.5;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .unfold {
+          animation: none;
+        }
       }
       /* large editor: a card's end edge in a line / column, dragged to size it */
       .flex-grip {

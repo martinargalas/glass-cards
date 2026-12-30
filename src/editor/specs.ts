@@ -1038,6 +1038,7 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
       helper: "A select group, e.g. floor: only the cards of the floor picked in it (a card's floor, else its room's or its entities' area's floor in Home Assistant). A tabs card of that group without tabs shows the floors.",
       selector: { text: {} },
     },
+    { name: "fold", label: "Folds away by its edge", helper: "On a dashboard with Folding panels on. Off: this panel stays put.", selector: { boolean: {} } },
     { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
     grid(
       select("layout", [
@@ -1182,7 +1183,7 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
 export const panelSpec: EditorSpec = {
   parts: PANEL_PARTS,
   // columns: 3 – what a grid without the setting uses, shown in the field
-  defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: false, columns: 3 },
+  defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: false, columns: 3, fold: true },
   // own column widths / row heights: the count follows them
   adjust: (n, p) => {
     const out = { ...n };
@@ -1302,6 +1303,20 @@ export const dashboardSpec: EditorSpec = {
             },
           ],
           summary: (c) => t(c.fullscreen ? "On" : "Off"),
+        },
+        {
+          key: "fold",
+          title: "Folding panels",
+          form: (c) => [
+            {
+              name: "fold_panels",
+              label: "Fold panels away by their edge",
+              helper: "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.",
+              selector: { boolean: {} },
+            },
+            ...(c.fold_panels ? [{ ...select("fold_glass", [["", "As the panel (default)"], ...MATERIALS]), label: "Material of the button that brings it back" }] : []),
+          ],
+          summary: (c) => t(c.fold_panels ? "On" : "Off"),
         },
         {
           key: "motion",

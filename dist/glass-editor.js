@@ -1,5 +1,5 @@
-import { t as Hs, u as js, m as Tt, n as Ea, a as oo, i as Ye, p as H, A as S, s as zi, b as _, c as Bt, T as we, N as Be, d as Ra, e as Fs, f as vt, g as Us, h as Ei, j as Nt, P as Ba, r as Gs, k as Ks, l as Pt, o as Ri, q as pe, v as ge, w as Ma, x as It, y as kt, z as Vo, B as st, C as $e, D as me, E as Na, F as Ia, G as Wa, L as qa, H as Vs, I as Bi, J as Ys, K as Yo, M as Js, O as Xs, Q as Zs, R as Qs, S as en, U as yi, V as tn, W as on, X as an, Y as sn, Z as nn, _ as rn, $ as ln, a0 as cn, a1 as dn, a2 as mn, a3 as pn, a4 as hn, a5 as un, a6 as _n, a7 as gn, a8 as bn, a9 as yn, aa as fn, ab as wn, ac as vn, ad as kn, ae as xn, af as $n, ag as Sn, ah as An, ai as On, aj as Cn, ak as Tn, al as Pn, am as Wt, an as dt, ao as Jo, ap as Xo, aq as Zo, ar as Ln, as as Dn, at as z, au as le, av as zn, aw as Ha, ax as De, ay as io, az as En, aA as ja, aB as Rn, aC as Bn, aD as Mn, aE as Ao, aF as Oo, aG as Se, aH as fi, aI as Nn, aJ as wi, aK as Fa, aL as Mi, aM as ee, aN as In, aO as Ni, aP as Wn, aQ as qn, aR as Q, aS as Hn, aT as Co, aU as To, aV as jn, aW as Fn, aX as Ze, aY as We, aZ as Un, a_ as Gn, a$ as Kn, b0 as Vn, b1 as Yn, b2 as xt, b3 as Ii, b4 as Jn, b5 as Xn, b6 as Zn, b7 as Qn, b8 as er, b9 as Wi, ba as tr, bb as or, bc as qi, bd as ir, be as ar, bf as Hi, bg as sr, bh as Po, bi as nr, bj as rr, bk as lr, bl as cr, bm as ji, bn as dr, bo as mr } from "./glass-core.js?v=c344381d8f";
-import { bp as md } from "./glass-core.js?v=c344381d8f";
+import { t as Hs, u as js, m as Tt, n as Ea, a as oo, i as Ye, p as H, A as S, s as zi, b as _, c as Bt, T as we, N as Be, d as Ra, e as Fs, f as vt, g as Us, h as Ei, j as Nt, P as Ba, r as Gs, k as Ks, l as Pt, o as Ri, q as pe, v as ge, w as Ma, x as It, y as kt, z as Vo, B as st, C as $e, D as me, E as Na, F as Ia, G as Wa, L as qa, H as Vs, I as Bi, J as Ys, K as Yo, M as Js, O as Xs, Q as Zs, R as Qs, S as en, U as yi, V as tn, W as on, X as an, Y as sn, Z as nn, _ as rn, $ as ln, a0 as cn, a1 as dn, a2 as mn, a3 as pn, a4 as hn, a5 as un, a6 as _n, a7 as gn, a8 as bn, a9 as yn, aa as fn, ab as wn, ac as vn, ad as kn, ae as xn, af as $n, ag as Sn, ah as An, ai as On, aj as Cn, ak as Tn, al as Pn, am as Wt, an as dt, ao as Jo, ap as Xo, aq as Zo, ar as Ln, as as Dn, at as z, au as le, av as zn, aw as Ha, ax as De, ay as io, az as En, aA as ja, aB as Rn, aC as Bn, aD as Mn, aE as Ao, aF as Oo, aG as Se, aH as fi, aI as Nn, aJ as wi, aK as Fa, aL as Mi, aM as ee, aN as In, aO as Ni, aP as Wn, aQ as qn, aR as Q, aS as Hn, aT as Co, aU as To, aV as jn, aW as Fn, aX as Ze, aY as We, aZ as Un, a_ as Gn, a$ as Kn, b0 as Vn, b1 as Yn, b2 as xt, b3 as Ii, b4 as Jn, b5 as Xn, b6 as Zn, b7 as Qn, b8 as er, b9 as Wi, ba as tr, bb as or, bc as qi, bd as ir, be as ar, bf as Hi, bg as sr, bh as Po, bi as nr, bj as rr, bk as lr, bl as cr, bm as ji, bn as dr, bo as mr } from "./glass-core.js?v=26b8e02e97";
+import { bp as md } from "./glass-core.js?v=26b8e02e97";
 const Ua = "glass-cards-editor-lang";
 let ao = (() => {
   try {
@@ -5539,6 +5539,7 @@ const Cl = {
       helper: "A select group, e.g. floor: only the cards of the floor picked in it (a card's floor, else its room's or its entities' area's floor in Home Assistant). A tabs card of that group without tabs shows the floors.",
       selector: { text: {} }
     },
+    { name: "fold", label: "Folds away by its edge", helper: "On a dashboard with Folding panels on. Off: this panel stays put.", selector: { boolean: {} } },
     { name: "empty", label: "When empty", helper: "A line in its place while none of its cards shows, e.g. No devices here", selector: { text: {} } },
     g(
       f("layout", [
@@ -5667,7 +5668,7 @@ const Cl = {
 }, Tl = {
   parts: yn,
   // columns: 3 – what a grid without the setting uses, shown in the field
-  defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3 },
+  defaults: { layout: "column", gap: 16, align: "stretch", justify: "start", wrap: !1, columns: 3, fold: !0 },
   // own column widths / row heights: the count follows them
   adjust: (i, e) => {
     const t = { ...i }, o = De(t.column_widths), a = De(t.row_heights);
@@ -5781,6 +5782,20 @@ const Cl = {
             }
           ],
           summary: (i) => c(i.fullscreen ? "On" : "Off")
+        },
+        {
+          key: "fold",
+          title: "Folding panels",
+          form: (i) => [
+            {
+              name: "fold_panels",
+              label: "Fold panels away by their edge",
+              helper: "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.",
+              selector: { boolean: {} }
+            },
+            ...i.fold_panels ? [{ ...f("fold_glass", [["", "As the panel (default)"], ...z]), label: "Material of the button that brings it back" }] : []
+          ],
+          summary: (i) => c(i.fold_panels ? "On" : "Off")
         },
         {
           key: "motion",

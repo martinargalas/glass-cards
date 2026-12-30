@@ -4187,7 +4187,16 @@ const e = {
   "Height on a phone": "Ύψος σε τηλέφωνο",
   "Empty: as here": "Κενό: όπως εδώ",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Τα κουμπιά και τα εικονίδια μεγαλώνουν και μικραίνουν μαζί του· κενό: 66 px, μικρό 54 px",
-  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, ή π.χ. 60% της οθόνης – τα κουμπιά απλώνονται σε αυτό· κενό: όσο τα κουμπιά του"
+  "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, ή π.χ. 60% της οθόνης – τα κουμπιά απλώνονται σε αυτό· κενό: όσο τα κουμπιά του",
+  "Folding panels": "Σύμπτυξη πάνελ",
+  "Fold panels away by their edge": "Σύμπτυξη των πάνελ από την άκρη τους",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Σύρετε την άκρη ενός πάνελ για να δείτε περισσότερο από την εικόνα πίσω του: κουμπώνει σε κάθε στήλη καρτών και μετά την τελευταία το πάνελ εξαφανίζεται. Ένα στρογγυλό κουμπί το επαναφέρει. Σε tablet και υπολογιστές.",
+  "As the panel (default)": "Όπως το πάνελ (προεπιλογή)",
+  "Material of the button that brings it back": "Υλικό του κουμπιού που το επαναφέρει",
+  "Unfold the panel": "Ανάπτυξη του πάνελ",
+  "Drag to fold the panel": "Σύρετε για σύμπτυξη του πάνελ",
+  "Folds away by its edge": "Συμπτύσσεται από την άκρη του",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Σε dashboard με ενεργή τη Σύμπτυξη πάνελ. Ανενεργό: αυτό το πάνελ μένει στη θέση του."
 };
 export {
   e as el

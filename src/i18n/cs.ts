@@ -4192,4 +4192,13 @@ export const cs: Dict = {
   "Empty: as here": "Prázdné: jako tady",
   "Its buttons and icons grow and shrink with it; empty: 66 px, small 54 px": "Tlačítka a ikony se zvětší a zmenší s ním; prázdné: 66 px, malý 54 px",
   "px, or e.g. 60% of the screen – the buttons spread over it; empty: as long as its buttons": "px, nebo třeba 60% obrazovky – tlačítka se po něm rozloží; prázdné: podle tlačítek",
+  "Folding panels": "Sbalování panelů",
+  "Fold panels away by their edge": "Sbalovat panely za okraj",
+  "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.": "Tažením za okraj panelu odkryješ víc z obrázku za ním: přichytává se po sloupcích karet a za posledním panel zmizí. Vrátí ho kulaté tlačítko. Na tabletech a počítačích.",
+  "As the panel (default)": "Jako panel (výchozí)",
+  "Material of the button that brings it back": "Materiál tlačítka, které panel vrátí",
+  "Unfold the panel": "Rozbalit panel",
+  "Drag to fold the panel": "Tažením panel sbalíš",
+  "Folds away by its edge": "Sbaluje se za okraj",
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Na dashboardu se zapnutým Sbalováním panelů. Vypnuto: tento panel zůstane na místě.",
 };
