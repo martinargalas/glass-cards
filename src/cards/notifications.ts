@@ -1,3 +1,4 @@
+import { hasHeader, lendHeader, returnHeader, type HeaderItem } from "../core/header-lend";
 import { knownPopups } from "../core/layout";
 import { getSelected, onSelected, setDefault, setOptions, setSelected, type SelectOption } from "../core/select";
 import { tr } from "../i18n";
@@ -100,6 +101,8 @@ interface NotificationsConfig extends BaseCardConfig {
   categories?: CategoryConfig[];
   /** list: the filters on top (default on) */
   filters?: boolean;
+  /** list: the filters in the glass header of its pop-up instead of over the list (on a phone a drop-down) */
+  controls_in_header?: boolean;
   /** list: the filter is picked by a Tabs card with this `group` – e.g. a drop-down in the pop-up's header; with
    *  `filters: false` the list has none of its own */
   filter_group?: string;
@@ -134,9 +137,14 @@ const SEEN_KEY = "glass-alerts-seen";
 class GlassNotifications extends GlassElement<NotificationsConfig> {
   static override wrapTile = true;
   static override parts = NOTIFICATIONS_PARTS;
-  static override properties = { ...GlassElement.properties, _open: { state: true }, _shift: { state: true }, _maxw: { state: true }, _leaving: { state: true }, _filter: { state: true }, _seenAt: { state: true } };
+  static override properties = { ...GlassElement.properties, _open: { state: true }, _shift: { state: true }, _maxw: { state: true }, _leaving: { state: true }, _filter: { state: true }, _lent: { state: true }, _seenAt: { state: true } };
   /** list: the filter picked (all, unread or a category's id) */
   declare _filter: string;
+  /** list: a header in its pop-up shows the filters */
+  declare _lent: boolean;
+  /** list: the filters now, for the header */
+  private _heads: HeaderItem[] = [];
+  private _relend = () => this.requestUpdate();
   /** list: when this user looked last before now – newer ones are unread */
   declare _seenAt: number | undefined;
   /** dismissed, sliding up and away (then hidden here until the sensor drops it) */
@@ -165,6 +173,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     this._open = false;
     this._leaving = [];
     this._filter = "all";
+    this._lent = false;
   }
 
   static getConfigElement() {
@@ -236,6 +245,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     window.addEventListener("scroll", this._shut, { capture: true, passive: true });
     window.addEventListener("resize", this._float);
     if (this._config?.place === "list") void this._loadSeen();
+    this.addEventListener("glass-header-change", this._relend);
     this._watchGroup();
   }
   private _ungroup?: () => void;
@@ -278,6 +288,9 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this.removeEventListener("glass-header-change", this._relend);
+    returnHeader(this);
+    this._lent = false;
     this._watchGroup();
     clearInterval(this._tick);
     this._ro?.disconnect();
@@ -396,6 +409,11 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
     this._watchGroup();
     if (this._groupOf && this._offer) setOptions(this._groupOf, this._offer, this);
     super.updated(changed);
+    const c = this._config;
+    const up = !!c?.controls_in_header && c.place === "list" && c.filters !== false && this._heads.length > 0 && hasHeader(this);
+    if (!up && this._lent) returnHeader(this);
+    const lent = up && lendHeader({ owner: this, items: () => this._heads });
+    if (lent !== this._lent) this._lent = lent;
     // the list holds the scroll only while it scrolls itself: run its whole length (a phone's pop-up),
     // the swipe goes on to the window around it
     const rows = this.shadowRoot?.querySelector<HTMLElement>(".rows");
@@ -521,11 +539,13 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
       return LEVEL_COLOR[n.level as Level] ?? (t === "category" ? cssColor(this._category(n.category)?.color) : undefined);
     };
     const key = (n: Note) => `${n.id}@${n.time ?? ""}`;
+    const pick = (id: string) => (g ? setSelected(g, id) : (this._filter = id));
+    this._heads = chips.map(([id, name]) => ({ id: `alerts-${id}`, name, tab: true, on: id === filter, glass: c.filter_glass, color: c.filter_color, act: () => pick(id) }));
     // the rows as tiles: each its own glass (WebGL liquid glass unless row_glass names another)
     const tiles = c.row_style === "tiles";
     const tile = tiles ? act(liqPart(c.row_glass, c.row_color), c, "row") : undefined;
     const disc = c.icon_glass && c.icon_glass !== "none" ? act(liqPart(c.icon_glass, c.icon_color), c, "icon") : undefined;
-    return html`<div class="frame surface">${c.filters === false
+    return html`<div class="frame surface">${c.filters === false || this._lent
         ? nothing
         : html`<div class="filters" role="tablist">
             ${chips.map(
@@ -534,7 +554,7 @@ class GlassNotifications extends GlassElement<NotificationsConfig> {
                 style=${id === filter ? "" : chip.style}
                 role="tab"
                 aria-selected=${id === filter ? "true" : "false"}
-                @click=${() => (haptic("selection"), g ? setSelected(g, id) : (this._filter = id))}
+                @click=${() => (haptic("selection"), pick(id))}
               >
                 ${name}
               </button>`,

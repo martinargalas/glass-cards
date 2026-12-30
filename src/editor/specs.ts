@@ -976,12 +976,21 @@ export const clockWeatherSpec: EditorSpec = {
             {
               ...select("bar_style", [
                 ["temperature", "By temperature"],
+                ["theme", "Theme colours"],
                 ["single", "One colour"],
               ]),
               label: "Temperature bars",
             },
-            { ...COLOR_FIELD("bar_color"), label: "Bar colour" },
+            ...(c.bar_style === "theme" ? [] : [{ ...COLOR_FIELD("bar_color"), label: "Bar colour" }]),
           ),
+          ...(c.bar_style === "theme"
+            ? [
+                grid(
+                  { ...COLOR_FIELD("bar_cold_color"), label: "The coldest end", helper: "Default: the theme's second colour" },
+                  { ...COLOR_FIELD("bar_warm_color"), label: "The warmest end", helper: "Default: the theme's accent" },
+                ),
+              ]
+            : []),
           grid({ ...COLOR_FIELD("track_color"), label: "Track colour" }, { ...COLOR_FIELD("precip_color"), label: "Precipitation colour" }),
         ),
         ...part("Rain", { ...COLOR_FIELD("rain_color"), label: "Rain bars colour" }),
@@ -2904,7 +2913,7 @@ export const popupSpec: EditorSpec = {
 
 export const popupHeaderSpec: EditorSpec = {
   parts: POPUP_HEADER_PARTS,
-  defaults: { close: true, dock: true },
+  defaults: { close: true, dock: true, show_name: true },
   form: (c) => [
     {
       custom: "section",
@@ -2913,7 +2922,10 @@ export const popupHeaderSpec: EditorSpec = {
       open: true,
       schema: [
         grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
-        { name: "close", label: "Close button", selector: { boolean: {} } },
+        grid(
+          { name: "show_name", label: "Name beside the icon", helper: "Off: the icon alone – more room for tabs and filters", selector: { boolean: {} } },
+          { name: "close", label: "Close button", selector: { boolean: {} } },
+        ),
         {
           ...select("icon_place", [
             ["", "Default: apart beside a phone's dock, else with the rest"],
@@ -6423,6 +6435,7 @@ export const dockSpec: EditorSpec = {
     {
       name: "items",
       title: "Buttons",
+      clip: true,
       label: (i) => i.name ?? i.id ?? i.link ?? i.icon ?? "Button",
       create: () => ({ icon: "mdi:circle-outline", link: "#" }),
       item: (i, p) => [
@@ -6662,6 +6675,16 @@ export const notificationsSpec: EditorSpec = {
       },
       ...(list
         ? [
+            ...(c.filters === false
+              ? []
+              : [
+                  {
+                    name: "controls_in_header",
+                    label: "Filters in the pop-up's header",
+                    helper: "In a pop-up with a glass header: in its bar instead of over the list; on a phone as a drop-down. More room for them: switch off the name in the header",
+                    selector: { boolean: {} },
+                  },
+                ]),
             grid({ name: "filters", label: "Filters on top", default: true, selector: { boolean: {} } }, {
               ...select("icon_tint", [
                 ["category", "By category and level (default)"],

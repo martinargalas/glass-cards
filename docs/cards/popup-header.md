@@ -78,6 +78,7 @@ With `title_width` the field starts where the content under it starts (e.g. the 
 | Option | Type | What it does |
 | --- | --- | --- |
 | `name` | string | Name |
+| `show_name` | boolean | false: the icon alone, the name not shown – more room for tabs and filters (default true) |
 | `icon` | string | Icon |
 | `cards` | BaseCardConfig[] | Cards (YAML) |
 | `title_width` | string | Where the cards start – e.g. 352px or 30cqw – in line with the content under a side panel |

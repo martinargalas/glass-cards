@@ -1489,6 +1489,13 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
       .bar.split .txt .nm {
         min-width: 0;
       }
+      /* over the bar's glass the grey one is lost: as strong as the name */
+      .tile .chev {
+        width: 7px;
+        height: 7px;
+        border-color: currentColor;
+        opacity: 0.8;
+      }
       .tile .nm {
         text-shadow: var(--glass-text-shadow, none);
         display: flex;
@@ -1702,6 +1709,10 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         --glass-room-title-color: var(--room-ink);
         --glass-icon-inactive: var(--room-ink);
         --glass-text-shadow: var(--room-ink-shadow);
+      }
+      /* a button that is off: white like the text beside it (the home glass would leave it dark) */
+      :host([ink="l"]) .full :is(.strip, .btns) .btn:not(.active) {
+        color: var(--room-ink);
       }
       :host([ink]) .room.has-image:not(.pos-bottom) .info {
         color: var(--room-ink-2);

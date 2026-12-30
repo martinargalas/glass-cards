@@ -75,8 +75,12 @@ interface ClockWeatherConfig extends BaseCardConfig {
   animated_icons?: boolean;
   /** Big icon: flat (default, the original set) | realistic | mdi. Forecast icons always stay flat. */
   icon_style?: "realistic" | "flat" | "mdi";
-  /** forecast bars: temperature (default, warm to cold colours) or single (bar_color); track_color under them */
-  bar_style?: "temperature" | "single";
+  /** forecast bars: temperature (default, warm to cold colours), theme (the theme's colours: from its second one to its
+   *  accent) or single (bar_color); track_color under them */
+  bar_style?: "temperature" | "theme" | "single";
+  /** bar_style theme: the coldest and the warmest end's own colours */
+  bar_cold_color?: string;
+  bar_warm_color?: string;
   bar_color?: string;
   track_color?: string;
   /** the precipitation figures in the forecast and the rain bars of the next two hours */
@@ -540,7 +544,10 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
       </div>`;
     const mono = this._mono;
     // one colour for the bars: the mono look (MDI icons) or bar_style: single
-    const one = mono || this._config.bar_style === "single";
+    const themed = c.bar_style === "theme";
+    const one = (mono && !themed) || c.bar_style === "single";
+    const cold = cssColor(c.bar_cold_color) || "var(--glass-accent-2, color-mix(in srgb, var(--glass-accent, #5fb3a6) 38%, #fff))";
+    const warm = cssColor(c.bar_warm_color) || "var(--glass-accent, #5fb3a6)";
     // forecast_style: columns – time, icon and temperature side by side (Apple's hourly strip)
     if (c.forecast_style === "columns")
       return html`<div class="forecast-cols" style="grid-template-columns:repeat(${rows.length},1fr)">
@@ -560,6 +567,8 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
     const showPrecip = c.show_precipitation ?? false;
     const unit = (hass.states[c.weather]?.attributes.temperature_unit as string | undefined) ?? "°C";
     const rainUnit = (hass.states[c.weather]?.attributes.precipitation_unit as string | undefined) ?? "mm";
+    // a temperature's colour: its own, or its place between the forecast's coldest and warmest in the theme's
+    const heat = (v: number) => (themed ? `color-mix(in srgb, ${warm} ${Math.round(Math.min(100, Math.max(0, pos(v))))}%, ${cold})` : tempColor(v, unit));
     return html`<div class="forecast ${showPrecip ? "with-precip" : ""}">
       ${rows.map((r) => {
         const when = new Date(r.datetime);
@@ -579,11 +588,11 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
                   class="range"
                   style="left:${pos(lo)}%;width:${Math.max(4, pos(r.temperature) - pos(lo))}%;background:${one
                     ? "var(--glass-bar-mono, currentColor)"
-                    : `linear-gradient(90deg,${tempColor(lo, unit)},${tempColor(r.temperature, unit)})`}"
+                    : `linear-gradient(90deg,${heat(lo)},${heat(r.temperature)})`}"
                 ></i>`
               : html`<i
                   class="dot"
-                  style="left:calc(10px + (100% - 20px) * ${pos(r.temperature) / 100});background:${one ? "var(--glass-bar-mono, currentColor)" : tempColor(r.temperature, unit)}"
+                  style="left:calc(10px + (100% - 20px) * ${pos(r.temperature) / 100});background:${one ? "var(--glass-bar-mono, currentColor)" : heat(r.temperature)}"
                 ></i>`}
           </span>
           <span class="t hi">${Math.round(r.temperature)}${unit}</span>

@@ -91,7 +91,7 @@ sidebar:
 
 ### The forecast
 
-`forecast_style: bars` (the default) draws each hour or day as a bar from its low to its high, coloured warm to cold (`bar_style: single` for one colour); `text` writes "Tue 3° / 9°" with no bars; `columns` puts the hours side by side. `dividers: true` draws lines between the parts.
+`forecast_style: bars` (the default) draws each hour or day as a bar from its low to its high, coloured warm to cold (`bar_style: theme` runs from the [theme's](../appearance.md#theme-colours) second colour to its accent – `bar_cold_color` and `bar_warm_color` change the ends; `single` is one colour); `text` writes "Tue 3° / 9°" with no bars; `columns` puts the hours side by side. `dividers: true` draws lines between the parts.
 
 ### Details
 
@@ -135,7 +135,9 @@ sidebar:
 | `details_columns` | number | Details as a grid with this many columns (default: one wrapping line). |
 | `animated_icons` | boolean | Animated icons |
 | `icon_style` | "realistic" \| "flat" \| "mdi" | Big icon: flat (default, the original set) \| realistic \| mdi. Forecast icons always stay flat. |
-| `bar_style` | "temperature" \| "single" | forecast bars: temperature (default, warm to cold colours) or single (bar_color); track_color under them |
+| `bar_style` | "temperature" \| "theme" \| "single" | forecast bars: temperature (default, warm to cold colours), theme (the theme's colours: from its second one to its accent) or single (bar_color); track_color under them |
+| `bar_cold_color` | string | bar_style theme: the coldest end's own colour |
+| `bar_warm_color` | string | bar_style theme: the warmest end's own colour |
 | `divider_size` | number | Divider thickness |
 | `divider_style` | "line" \| "fade" | their look: line (default) or fade – thin, fading out to both ends (as the room thermostat's) |
 | `tap_action` | action | Tap |

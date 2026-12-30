@@ -271,6 +271,63 @@ views:
                             variant: tile
                             icon_style: realistic
                             caption: Outside
+                            sidebar_opens: tap
+                            sidebar:
+                              title: Weather
+                              own: false
+                              width: 420
+                              cards:
+                                - type: custom:glass-tabs
+                                  group: weather_side
+                                  default: forecast
+                                  tabs:
+                                    - id: forecast
+                                      name: Forecast
+                                      icon: mdi:weather-partly-cloudy
+                                    - id: radar
+                                      name: Radar
+                                      icon: mdi:radar
+                                - type: custom:glass-clock-weather
+                                  weather: weather.home
+                                  show_clock: false
+                                  show_date: false
+                                  show_condition: true
+                                  daily_forecast: 5
+                                  hourly_forecast: 5
+                                  details:
+                                    - humidity
+                                    - pressure
+                                    - wind
+                                    - apparent_temperature
+                                    - cloud_coverage
+                                    - precipitation
+                                    - sunrise
+                                    - sunset
+                                  details_columns: 2
+                                  dividers: true
+                                  tap_action:
+                                    action: none
+                                  temperature_entity: sensor.heat_pump_outside_temperature
+                                  visibility:
+                                    - condition: select
+                                      group: weather_side
+                                      id: forecast
+                                  icon_style: realistic
+                                  divider_style: fade
+                                  bar_style: theme
+                                - type: custom:glass-radar
+                                  zoom: 7
+                                  frames: 7
+                                  height: 560
+                                  style: rain
+                                  styles:
+                                    - rain
+                                    - clouds
+                                  forecast: 3
+                                  visibility:
+                                    - condition: select
+                                      group: weather_side
+                                      id: radar
                             view_layout:
                               span: 2
                             responsive:
@@ -359,6 +416,8 @@ views:
                         icon: mdi:sofa
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-living.webp
                         image_position: center 60%
@@ -405,6 +464,8 @@ views:
                         icon: mdi:silverware-fork-knife
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-kitchen.webp
                         image_position: center 45%
@@ -456,6 +517,8 @@ views:
                         icon: mdi:bed
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-bedroom.webp
                         image_position: center 60%
@@ -538,6 +601,8 @@ views:
                         icon: mdi:desk
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-office.webp
                         image_position: center 45%
@@ -620,6 +685,8 @@ views:
                         icon: mdi:teddy-bear
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-kids.webp
                         image_position: center 55%
@@ -760,6 +827,8 @@ views:
                         icon: mdi:bathtub-outline
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-bathroom.webp
                         image_position: center 50%
@@ -808,6 +877,8 @@ views:
                         icon: mdi:garage-variant
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/room-garage.webp
                         image_position: center 55%
@@ -853,6 +924,8 @@ views:
                         icon: mdi:door
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/camera-front.jpg
                         image_position: center 30%
@@ -899,6 +972,8 @@ views:
                         icon: mdi:tree-outline
                         layout: image-full
                         bar_radius: 32
+                        ink: light
+                        bar_tint: { color: "#2b2622", strength: 34 }
                         button_colors: accent
                         image: glass:demo/camera-garden.jpg
                         image_position: center 40%
@@ -1324,6 +1399,8 @@ views:
                     icon: mdi:sofa
                     layout: image-full
                     bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
                     button_colors: accent
                     image: glass:demo/room-living.webp
                     image_position: center 60%
@@ -1447,6 +1524,8 @@ views:
                     icon: mdi:silverware-fork-knife
                     layout: image-full
                     bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
                     button_colors: accent
                     image: glass:demo/room-kitchen.webp
                     image_position: center 45%
@@ -1575,6 +1654,8 @@ views:
                     icon: mdi:door
                     layout: image-full
                     bar_radius: 32
+                    ink: light
+                    bar_tint: { color: "#2b2622", strength: 34 }
                     button_colors: accent
                     image: glass:demo/camera-front.jpg
                     image_position: center 30%
@@ -1987,6 +2068,7 @@ views:
                               id: forecast
                           icon_style: realistic
                           divider_style: fade
+                          bar_style: theme
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -2437,6 +2519,7 @@ views:
                               id: forecast
                           icon_style: realistic
                           divider_style: fade
+                          bar_style: theme
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -2780,6 +2863,7 @@ views:
                               id: forecast
                           icon_style: realistic
                           divider_style: fade
+                          bar_style: theme
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -3736,6 +3820,7 @@ views:
                               id: forecast
                           icon_style: realistic
                           divider_style: fade
+                          bar_style: theme
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7
@@ -3950,6 +4035,7 @@ views:
                               id: forecast
                           icon_style: realistic
                           divider_style: fade
+                          bar_style: theme
                         - type: custom:glass-radar
                           zoom: 7
                           frames: 7

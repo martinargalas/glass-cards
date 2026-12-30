@@ -1608,6 +1608,8 @@ views:
               - type: custom:glass-popup-header
                 menu_color: accent
                 name: Alerts
+                # the filters in its place
+                show_name: false
                 icon: mdi:bell-outline
                 responsive:
                   mobile:
@@ -1624,6 +1626,7 @@ views:
                     entity: sensor.glass_notifications
                     place: list
                     badge_style: dot
+                    controls_in_header: true
                     filter_group: alerts-filter
                     responsive:
                       mobile:

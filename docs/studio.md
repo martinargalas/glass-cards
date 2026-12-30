@@ -154,6 +154,13 @@ The structure has a **Pop-ups** section:
 - A click on a dock button in the preview (the side dock, the bottom bar) shows where it leads:
   the pop-up it opens (picked, its settings on the right), the dashboard itself (home), or the
   room of a grouped dock. A link to another dashboard is not followed – your edits would be lost.
+- **Move a dock's button**: drag it in the preview – to another place in its dock, or to another dock (from
+  the top one to the left one). A right click on it has *Copy*, *Cut*, *Paste after* and *Remove*; the same
+  is in the **⋮** of the button in the dock's settings, with *Paste* under the list – also on another
+  dashboard. The button keeps its icon, name, action and badge and looks as the others in its new
+  dock (names or icons alone); a name or an icon it lacks there is taken from the pop-up it opens. One that switches the pages of its dock (a
+  `group` and an `id`) works only in a dock of the same group, and a dock keeps at least one button. In a
+  dock with more buttons than fit a drag scrolls it: use the menu there.
 - **Pop-ups from another dashboard** keeps them in one place for several dashboards (a tablet
   and a phone dashboard sharing the same windows).
 - Pop-ups no button opens are marked *unused*.

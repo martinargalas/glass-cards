@@ -37,6 +37,7 @@ import { createCard } from "../core/registry";
 import { sidebarPanel, type CardSidebar } from "../core/card-sidebar";
 import { copyLook, getLookClip, lookButtons, lookClipStyles, pasteLook, setLookClip, type LookClip } from "./look-clip";
 import "../core/light-panel";
+import { buttonFits, buttonName, getButtonClip, putButton, setButtonClip, takeButton } from "./dock-buttons";
 
 /**
  * Generic visual editor built on HA's own <ha-form>, so it looks and behaves like
@@ -56,6 +57,8 @@ export interface ListSpec {
   short?: string;
   name: string;
   title: string;
+  /** A dock's buttons: copied, cut and pasted between docks (editor/dock-buttons). */
+  clip?: boolean;
   /** Schema for one item; may depend on the item (e.g. menu action → YAML). */
   item: (item: Record<string, any>, parent?: Record<string, any>) => Schema[];
   label: (item: Record<string, any>, index: number) => string;
@@ -1382,10 +1385,30 @@ export class GlassCardEditor extends LitElement {
     const set = src ? src.set : (next: Record<string, any>[]) => this._emit({ ...this._config, [spec.name]: next });
     const okey = src?.id ?? spec.name;
     const open = this._open[okey] ?? -1;
+    const menu = spec.clip ? (this._open[`menu:${okey}`] ?? -1) : -1;
+    const more = (item: Record<string, any>, i: number) => html`<span class="more">
+      <button title=${t("More")} @click=${() => (this._open = { ...this._open, [`menu:${okey}`]: menu === i ? -1 : i })}>
+        <ha-icon .icon=${"mdi:dots-vertical"}></ha-icon>
+      </button>
+      ${menu === i
+        ? html`<span class="menu" @click=${() => (this._open = { ...this._open, [`menu:${okey}`]: -1 })}>
+            <button @click=${() => setButtonClip(item, this._config?.group)}><ha-icon .icon=${"mdi:content-copy"}></ha-icon>${t("Copy")}</button>
+            <button
+              ?disabled=${items.length < 2}
+              @click=${() => {
+                setButtonClip(item, this._config?.group, true);
+                set(takeButton({ items }, i).items);
+              }}
+            >
+              <ha-icon .icon=${"mdi:content-cut"}></ha-icon>${t("Cut (paste it in another dock)")}
+            </button>
+          </span>`
+        : nothing}
+    </span>`;
     return html`<div class="list ${src ? "nested" : ""}">
       <div class="list-title">${t(src?.title ?? spec.title)}</div>
       ${items.map(
-        (item, i) => html`<div class="item ${open === i ? "open" : ""}">
+        (item, i) => html`<div class="item ${open === i ? "open" : ""} ${menu === i ? "menu-open" : ""}">
           <div class="item-head" @click=${() => (this._open = { ...this._open, [okey]: open === i ? -1 : i })}>
             ${item.icon && typeof item.icon === "string" && /^(mdi|glass):/.test(item.icon) ? html`<ha-icon .icon=${item.icon}></ha-icon>` : nothing}
             <span class="item-label">${spec.label(item, i)}</span>
@@ -1393,6 +1416,7 @@ export class GlassCardEditor extends LitElement {
             <span class="tools" @click=${(e: Event) => e.stopPropagation()}>
               <button title=${t("Up")} ?disabled=${i === 0} @click=${() => set(move(items, i, i - 1))}>▲</button>
               <button title=${t("Down")} ?disabled=${i === items.length - 1} @click=${() => set(move(items, i, i + 1))}>▼</button>
+              ${spec.clip ? more(item, i) : nothing}
               <button title=${t("Remove")} class="del" @click=${() => set(items.filter((_, k) => k !== i))}>✕</button>
             </span>
           </div>
@@ -1421,7 +1445,27 @@ export class GlassCardEditor extends LitElement {
           >
             ${t("+ Add")}
           </button>`}
+      ${spec.clip ? this._pasteButton(items, set) : nothing}
     </div>`;
+  }
+
+  /** "Paste: Climate" under a dock's buttons: the copied or cut one, at the end. */
+  private _pasteButton(items: Record<string, any>[], set: (next: Record<string, any>[]) => void) {
+    const c = getButtonClip();
+    if (!c) return nothing;
+    const dock = { ...this._config, items };
+    const fits = buttonFits(dock, c.item, c.group);
+    return html`<button
+      class="add"
+      ?disabled=${!fits}
+      title=${fits ? "" : t("This button switches the pages of its own dock – it works only there.")}
+      @click=${() => {
+        set(putButton(dock, c.item, items.length, c.group).items);
+        if (c.cut) setButtonClip();
+      }}
+    >
+      <ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${buttonName(c.item)}
+    </button>`;
   }
 
   /** Several lists behind one "add" button: the ones with items as lists, the add opens a choice of what to add. */

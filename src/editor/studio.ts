@@ -31,6 +31,7 @@ import { demoHass, onDemoChange } from "../demo/hass";
 import { getSelected, onAnySelected, setSelected } from "../core/select";
 import { goPage, onPages, pageScope } from "../core/pages";
 import { evalCondition } from "../core/conditions";
+import { buttonFits, buttonName, dockShown, editButtons, getButtonClip, setButtonClip, type ButtonOp } from "./dock-buttons";
 import { lendDock, pickNext, returnDock, type DockLoan } from "../core/dock-lend";
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
 import { getOptions, onOptions, onSelected } from "../core/select";
@@ -101,6 +102,9 @@ const SB_GROUP: Record<string, string[]> = { selects: ["selects", "numbers"] };
 const partOfList = (l: string) => (l === "numbers" ? "selects" : SB_CARDS.includes(l) ? "cards" : l === "programs" ? "top" : l);
 const sbGroupLists = (list: string, c: Cfg) => (SB_GROUP[list] ?? [list]).filter((l) => l === list || (c[l] ?? []).length);
 const KIND_NAMES: Record<string, string> = { coffee: "Coffee machine", dishwasher: "Dishwasher", washer: "Washer", dryer: "Dryer", vacuum: "Vacuum", mower: "Mower", computer: "Computer", purifier: "Air purifier", speaker: "Speaker" };
+
+/** A dock in the preview; `_loan`: lent to the open pop-up, its buttons are not its own then. */
+type DockEl = HTMLElement & { _loan?: unknown };
 
 /** The page of a glass pop-up with pages shown in the preview (its dock, lent, switches it). */
 let popPage = 0;
@@ -1082,7 +1086,7 @@ export class GlassStudio extends LitElement {
   }
 
   /* drag in the preview: the card under the pointer moves like a card in HA's sections editor */
-  private _press?: { path: Path; x: number; y: number; w: number; h: number; dx: number; dy: number };
+  private _press?: { path: Path; x: number; y: number; w: number; h: number; dx: number; dy: number; button?: { i: number; docks?: DockEl[] } };
   declare _pdrag?: { x: number; y: number; w: number; h: number };
   declare _target?: {
     list: Path;
@@ -1095,6 +1099,9 @@ export class GlassStudio extends LitElement {
     after?: boolean;
     /** a new row / column made of this card and the dragged one */
     group?: { anchor: Path; layout: "row" | "column"; after: boolean };
+    /** a dock's button: at the start of the capsule its next one begins; `no`: it can't go there */
+    ahead?: boolean;
+    no?: boolean;
   };
   private _dragged = false;
 
@@ -1292,15 +1299,29 @@ export class GlassStudio extends LitElement {
       return;
     }
     // a dock with more buttons than fit: dragged and swiped here too (the click still picks its button – not the one a drag ends with)
-    const strip = scrollingStrip(e.composedPath());
+    const strip = this._dragged && this._press ? undefined : scrollingStrip(e.composedPath());
     if (strip && e.type !== "click" && e.type !== "contextmenu") return;
     // design mode: a click picks the card instead of switching a light
     e.stopPropagation();
     e.preventDefault();
     if (strip?.hasAttribute("data-dragged")) return;
+    // a dock's button: its own menu on a right click
+    const button = e.type === "contextmenu" || e.type === "pointerdown" ? this._buttonAt(e) : undefined;
+    if (e.type === "contextmenu" && button) {
+      const me = e as MouseEvent;
+      this._menu = { path: button.path, x: me.clientX, y: me.clientY + 4, button: button.i };
+      return;
+    }
     if (e.type === "pointerdown") {
       const pe = e as PointerEvent;
       if (pe.button !== 0) return;
+      // …and it is dragged alone, within its dock or to another one
+      if (button) {
+        const b = button.el.getBoundingClientRect();
+        this._press = { path: button.path, x: pe.clientX, y: pe.clientY, w: b.width, h: b.height, dx: pe.clientX - b.left, dy: pe.clientY - b.top, button: { i: button.i } };
+        this._dragged = false;
+        return;
+      }
       const hit = this._cards(e)[0];
       if (!hit) return;
       const r = this._rect(hit.el);
@@ -1309,7 +1330,10 @@ export class GlassStudio extends LitElement {
       return;
     }
     if (e.type === "pointerup") {
-      if (this._dragged && this._press && this._target) this._dropAt(this._press.path, this._target);
+      if (this._dragged && this._press && this._target) {
+        if (this._press.button) this._dropButton(this._press.path, this._press.button.i, this._target);
+        else this._dropAt(this._press.path, this._target);
+      }
       this._autoScroll(undefined);
       this._press = undefined;
       this._pdrag = undefined;
@@ -1542,6 +1566,140 @@ export class GlassStudio extends LitElement {
     return { list: [...top.path, "items"], i: items, x: b.x, y: b.y, dock: top.path };
   }
 
+  /* ── a dock's buttons moved: dragged in the preview, copied, cut and pasted ── */
+
+  /** The dock's button under the pointer (not one lent to a pop-up). */
+  private _buttonAt(e: Event): { el: HTMLElement; path: Path; i: number } | undefined {
+    const cp = e.composedPath() as HTMLElement[];
+    const dock = cp.find((n) => n.localName === "glass-dock") as DockEl | undefined;
+    // the gap between two buttons belongs to the nearest one
+    const { clientX: x, clientY: y } = e as MouseEvent;
+    const gap = (r: DOMRect) => Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+    const el =
+      cp.find((n) => n.localName === "button" && n.dataset?.i !== undefined) ??
+      [...(dock?.shadowRoot?.querySelectorAll<HTMLElement>("nav.dock:not(.lent) button[data-i]") ?? [])]
+        .map((b) => ({ b, d: gap(b.getBoundingClientRect()) }))
+        .filter(({ d }) => d <= 8)
+        .sort((a, b) => a.d - b.d)[0]?.b;
+    if (!el || !dock || dock._loan || !cardSource.has(dock)) return undefined;
+    const path = this._find(cardSource.get(dock) as Cfg, dock);
+    return path && (get(this._config, path) as Cfg)?.type === "custom:glass-dock" ? { el, path, i: Number(el.dataset.i) } : undefined;
+  }
+
+  /** The dock at `path` as the preview shows it. */
+  private _dockCfg(path: Path): Cfg {
+    return dockShown(bareCard(get(this._config, path) as Cfg), preview.mode);
+  }
+
+  /** The docks shown in the preview, wherever they stand. */
+  private _docks(): DockEl[] {
+    const out: DockEl[] = [];
+    const walk = (root: ShadowRoot | Element) => {
+      for (const n of root.querySelectorAll("*")) {
+        if (n.localName === "glass-dock") out.push(n as DockEl);
+        else if (n.shadowRoot) walk(n.shadowRoot);
+      }
+    };
+    if (this._dash?.shadowRoot) walk(this._dash.shadowRoot);
+    return out.filter((d) => !d._loan && cardSource.has(d));
+  }
+
+  /** Where a dragged button would go: between the buttons of the dock at the pointer. */
+  private _buttonTarget(e: PointerEvent): typeof this._target {
+    const press = this._press!;
+    const drag = press.button!;
+    const NEAR = 28;
+    for (const dock of (drag.docks ??= this._docks())) {
+      const caps = [...(dock.shadowRoot?.querySelectorAll("nav.dock:not(.lent)") ?? [])].map((n) => n.getBoundingClientRect()).filter((r) => r.width && r.height);
+      if (!caps.some((r) => e.clientX > r.left - NEAR && e.clientX < r.right + NEAR && e.clientY > r.top - NEAR && e.clientY < r.bottom + NEAR)) continue;
+      const path = this._find(cardSource.get(dock) as Cfg, dock);
+      if (!path) continue;
+      const to = this._dockCfg(path);
+      const from = this._dockCfg(press.path);
+      const item = from.items?.[drag.i] as Cfg | undefined;
+      if (!item) return undefined;
+      if (!buttonFits(to, item, from.group)) return { list: [...path, "items"], i: 0, no: true, label: t("This button switches the pages of its own dock – it works only there.") };
+      const buttons = [...dock.shadowRoot!.querySelectorAll<HTMLElement>("nav.dock:not(.lent) button[data-i]")]
+        .map((b) => ({ i: Number(b.dataset.i), r: b.getBoundingClientRect() }))
+        .filter((b) => b.r.width && b.r.height);
+      // a dock can't be left without buttons
+      if (from.items.length < 2 && !same(path, press.path)) return { list: [...path, "items"], i: 0, no: true, label: t("A dock needs at least one button.") };
+      if (!buttons.length) return { list: [...path, "items"], i: 0, label: t("Into") + " " + describeCard(to).title };
+      const far = (r: DOMRect) => Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+      const near = buttons.reduce((a, b) => (far(b.r) < far(a.r) ? b : a));
+      const column = to.side === "left" || to.side === "right";
+      const { r } = near;
+      const after = column ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2;
+      const i = near.i + (after ? 1 : 0);
+      // beside itself: it stays
+      if (same(path, press.path) && (near.i === drag.i || ((i === drag.i || i === drag.i + 1) && !(to.items[near.i]?.break && !after) && !item.break))) return undefined;
+      const line = column
+        ? new DOMRect(r.left, (after ? r.bottom : r.top) - 1.5, r.width, 3)
+        : new DOMRect((after ? r.right : r.left) - 1.5, r.top, 3, r.height);
+      return { list: [...path, "items"], i, ahead: !after, line: this._box(line), label: `${t(after ? "After" : "Before")} ${buttonName(to.items[near.i])}` };
+    }
+    return undefined;
+  }
+
+  /** The dock at `path` with its buttons changed, in the draft `root`. */
+  private _editDock(root: Cfg, path: Path, op: ButtonOp) {
+    const raw = get(root, path) as Cfg;
+    const next = withStudioName(editButtons(bareCard(raw), preview.mode, this._phoneAt(path), op), raw.studio_name);
+    (get(root, path.slice(0, -1)) as Cfg[])[path[path.length - 1] as number] = next;
+  }
+
+  /** The pop-up a button opens: its name and icon. */
+  private _popOfButton(it: Cfg) {
+    const link = it.link ?? it.tap_action?.navigation_path;
+    return link ? this._allPops().find((p) => p.hash === link) : undefined;
+  }
+
+  private _dropButton(from: Path, i: number, tg: NonNullable<GlassStudio["_target"]>) {
+    if (tg.no) return this._say(tg.label);
+    const to = tg.list.slice(0, -1);
+    const src = this._dockCfg(from);
+    const item = src.items[i] as Cfg;
+    const root = this._draft(from, to);
+    this._editDock(root, from, { take: i });
+    this._editDock(root, to, { put: item, i: same(from, to) && tg.i > i ? tg.i - 1 : tg.i, from: src.group, ahead: tg.ahead, pop: this._popOfButton(item) });
+    this._set(root);
+    this._sel = to;
+  }
+
+  /** A button's own menu (a right click on it in the preview). */
+  private _buttonActions(path: Path, i: number): ReturnType<GlassStudio["_actions"]> {
+    const dock = this._dockCfg(path);
+    const item = dock.items?.[i] as Cfg | undefined;
+    if (!item) return [];
+    const last = dock.items.length < 2;
+    const take = () => {
+      const root = this._draft(path);
+      this._editDock(root, path, { take: i });
+      this._set(root);
+      this._sel = path;
+    };
+    const c = getButtonClip();
+    return [
+      { icon: "mdi:content-copy", label: "Copy", run: () => setButtonClip(item, dock.group) },
+      { icon: "mdi:content-cut", label: "Cut", disabled: last, run: () => (setButtonClip(item, dock.group, true), take()) },
+      ...(c ? [{ icon: "mdi:content-paste", label: "Paste after", disabled: !buttonFits(dock, c.item, c.group), run: () => this._pasteDock(path, i + 1) }] : []),
+      { icon: "mdi:delete-outline", label: "Remove", disabled: last, run: take },
+    ];
+  }
+
+  /** The copied or cut button into the dock, before its button `i` (none: at the end). */
+  private _pasteDock(path: Path, i?: number) {
+    const c = getButtonClip();
+    if (!c) return;
+    const root = this._draft(path);
+    this._editDock(root, path, { put: c.item, i: i ?? (this._dockCfg(path).items ?? []).length, from: c.group, pop: this._popOfButton(c.item) });
+    this._addAt = undefined;
+    this._plus = undefined;
+    this._set(root);
+    this._sel = path;
+    if (c.cut) setButtonClip();
+  }
+
   /** The pop-ups a dock button can open: this dashboard's and those from another one. */
   private _allPops(): { hash: string; name?: string; icon?: string }[] {
     const ov = this._areas().find((a) => a.name === "overlay");
@@ -1705,7 +1863,7 @@ export class GlassStudio extends LitElement {
       this._hover = undefined;
       const b = this._box(new DOMRect(e.clientX - p.dx, e.clientY - p.dy, p.w, p.h))!;
       this._pdrag = b;
-      this._target = this._targetAt(e);
+      this._target = p.button ? this._buttonTarget(e) : this._targetAt(e);
       this._autoScroll(e);
       return;
     }
@@ -2096,7 +2254,7 @@ export class GlassStudio extends LitElement {
   /* ── card actions: one menu for the tree, the schematic and the preview ─── */
 
   /** The "⋮" menu of a card, at a viewport point (the button that opened it). */
-  declare _menu?: { path: Path; x: number; y: number };
+  declare _menu?: { path: Path; x: number; y: number; button?: number };
 
   /** What one can do with the card at `path` (also the keyboard shortcuts). */
   private _actions(path: Path): { icon: string; label: string; key?: string; run: () => void; disabled?: boolean; danger?: boolean }[] {
@@ -2224,7 +2382,7 @@ export class GlassStudio extends LitElement {
   private _menuView() {
     const m = this._menu;
     if (!m) return nothing;
-    const acts = this._actions(m.path).filter((a) => !a.danger);
+    const acts = m.button !== undefined ? this._buttonActions(m.path, m.button) : this._actions(m.path).filter((a) => !a.danger);
     if (!acts.length) return nothing;
     // inside the window: right-aligned to the button, above it when there is no room below
     const h = acts.length * 36 + 12;
@@ -3878,6 +4036,7 @@ export class GlassStudio extends LitElement {
   private _dockChoices(dock: Path) {
     const d = get(this._config, dock) as Cfg;
     const linked = new Set(((d?.items ?? []) as Cfg[]).map((it) => String(it.link ?? it.tap_action?.navigation_path ?? "")));
+    const clip = getButtonClip();
     const free = d?.group ? [] : this._allPops().filter((p) => !linked.has(p.hash));
     return html`<div class="hint">${t(d?.group ? "A new room in the dock: show cards in it with a condition on the dock's group (Visibility)." : "A new glass pop-up and its button in the dock.")}</div>
       <div class="newpop">
@@ -3889,6 +4048,11 @@ export class GlassStudio extends LitElement {
         />
         <button class="done" ?disabled=${!(this._newPop ?? "").trim()} @click=${() => this._dockAdd(dock)}>${t("Create")}</button>
       </div>
+      ${clip && buttonFits(this._dockCfg(dock), clip.item, clip.group)
+        ? html`<span class="paste-row"
+            ><button class="link paste" @click=${() => this._pasteDock(dock)}><ha-icon .icon=${"mdi:content-paste"}></ha-icon> ${t("Paste")}: ${buttonName(clip.item)}</button></span
+          >`
+        : nothing}
       ${free.length
         ? html`<div class="add-sub">${t("Or a button for a pop-up there is")}</div>
             <div class="add-list">
@@ -6508,11 +6672,16 @@ export class GlassStudio extends LitElement {
 
   /** Something copied: said at the bottom for a moment – nothing else on the screen shows it. */
   private _onClip = (e: Event) => {
+    // a moment later: a cut or a paste in a card's editor reaches the Studio through HA's editor, which takes a
+    // while. Drawn before that, the Studio would give the editor the card from before the change – and it would be lost
+    setTimeout(() => this._clipSays(e), 80);
+  };
+  private _clipSays(e: Event) {
     const d = (e as CustomEvent).detail as { copied?: string; cut?: boolean; look?: string } | null | undefined;
     if (d?.copied) this._say(d.cut ? t("Cut: {what}. Paste it where it belongs.", { what: d.copied }) : t("Copied: {what}. Paste it here or on another dashboard.", { what: d.copied }));
     else if (d?.look) this._say(t("Look copied: {what}.", { what: d.look }));
     this.requestUpdate();
-  };
+  }
 
   /** A message that goes by itself. */
   declare _toast?: string;
@@ -6919,7 +7088,7 @@ export class GlassStudio extends LitElement {
             : nothing}
           ${this._pdrag ? html`<div class="ghost" style="left:${this._pdrag.x}px;top:${this._pdrag.y}px;width:${this._pdrag.w}px;height:${this._pdrag.h}px"></div>` : nothing}
           ${this._pdrag && this._target
-            ? html`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._dragCount(this._press?.path)}${this._target.label}</div>`
+            ? html`<div class="tip" style="left:${this._pdrag.x + this._pdrag.w / 2}px;top:${this._pdrag.y + this._pdrag.h + 8}px">${this._press?.button ? "" : this._dragCount(this._press?.path)}${this._target.label}</div>`
             : nothing}
         </main>
         ${this._hideInspector ? nothing : html`<aside class="right ${this._wide ? "yaml" : ""}">${this._wide ? this._yamlPane() : this._inspector()}</aside>`}

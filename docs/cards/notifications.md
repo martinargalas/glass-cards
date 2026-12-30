@@ -144,7 +144,16 @@ A tap on a message opens its own `link`. Without one it opens the `link` of its 
 
 ### The filter in the pop-up's header
 
-On a phone the filters can move to the header as a drop-down: give the list a `filter_group` and put [tabs](tabs.md) with the same `group` in the [pop-up header](popup-header.md).
+`controls_in_header: true` moves the filters from over the list into the pop-up's [glass header](popup-header.md) – on a phone they are a drop-down there. `show_name: false` in the header leaves its icon alone, so they have the room:
+
+```yaml
+- { type: custom:glass-popup-header, name: Alerts, icon: mdi:bell-outline, show_name: false }
+- { type: custom:glass-notifications, place: list, entity: sensor.glass_notifications, controls_in_header: true }
+```
+
+In the editor: **Filters in the pop-up's header** on the list, **Name beside the icon** on the header.
+
+Or pick the filter with a card of your own: give the list a `filter_group` and put [tabs](tabs.md) with the same `group` in the [pop-up header](popup-header.md).
 
 ![Alerts on a phone, the filter in the header](../images/rooms/phone-alerts.webp "phone")
 
@@ -192,6 +201,7 @@ icon_glass: frosted     # the round icons: a material of their own (default: a t
 | `snooze` | number | Dismissed alert hidden for |
 | `categories` | CategoryConfig[] | list: the categories' names, icons and colours (the filters on top, a message's tint) |
 | `filters` | boolean | list: the filters on top (default on) |
+| `controls_in_header` | boolean | list: the filters in the glass header of its pop-up instead of over the list (on a phone a drop-down) |
 | `filter_group` | string | list: the filter is picked by a Tabs card with this `group` – e.g. a drop-down in the pop-up's header; with `filters: false` the list has none of its own |
 | `row_style` | "lines" \| "tiles" | list: its rows – lines between them (default) or each a glass tile of its own (row_glass / row_color) |
 

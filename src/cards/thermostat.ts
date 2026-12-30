@@ -2814,6 +2814,10 @@ class GlassThermostat extends GlassElement<ThermostatConfig> {
         --dset: color-mix(in srgb, var(--mode) 62%, #fff);
         --dnow: #fff;
       }
+      /* a card with a dark or strong colour of its own behind it: the set point's mark white, as its text */
+      :host([card-ink="light"]) .dialcard.ring {
+        --dset: #fff;
+      }
       /* no color-mix() (older Android WebView, Safari < 16.2): a colour it can't read leaves the
          stroke out – the ticks between the room and the set point, and the one under the knob, gone.
          The same colours, near enough, without it */

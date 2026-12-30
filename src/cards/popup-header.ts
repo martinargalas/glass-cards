@@ -54,6 +54,8 @@ const ACCENT_BG = "linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 
  */
 interface PopupHeaderConfig extends BaseCardConfig {
   name?: string;
+  /** false: the icon alone, the name not shown (more room for tabs and filters) */
+  show_name?: boolean;
   icon?: string;
   cards?: BaseCardConfig[];
   title_width?: string;
@@ -455,7 +457,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     const place = this._iconPlace();
     const apart = place === "apart";
     // apart: the round is its title – no name beside it
-    const name = apart ? undefined : c.name;
+    const name = apart || c.show_name === false ? undefined : c.name;
     const plain = place !== "inline" && !name;
     const bar = mat(c.bar_glass, c.bar_color, "frosted");
     const ico = mat(c.icon_glass, undefined, "liquid");
