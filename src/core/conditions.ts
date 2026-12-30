@@ -7,6 +7,7 @@ import { getSelected } from "./select";
  *   state: "on" | ["on", "heat"]   state_not: ...
  *   above: 45 | sensor.limit       below: ...
  *   entity: sensor.x               attribute: current_position
+ *   last_of: [scene.a, scene.b]    of these, the entity (a scene, a button) is the one run last
  *   and: [...] / or: [...] / not: {...}
  *
  * A bare list means "all of". HA-style `condition: state|numeric_state|screen|user|and|or|not`
@@ -24,6 +25,7 @@ const CONDITION_KEYS = new Set([
   "state_not",
   "above",
   "below",
+  "last_of",
   "and",
   "or",
   "not",
@@ -73,6 +75,13 @@ export function evalCondition(cond: Condition | undefined, hass: HomeAssistant, 
   if (cond.state !== undefined && !asList(cond.state).map(String).includes(String(value))) return false;
   if (cond.state_not !== undefined && asList(cond.state_not).map(String).includes(String(value))) return false;
 
+  // a scene's (a button's) state is when it last ran
+  if (cond.last_of !== undefined) {
+    const ran = (id: unknown) => Date.parse(String(readValue(hass, id as string) ?? "")) || 0;
+    const at = ran(entity);
+    if (!at || asList(cond.last_of).some((id) => id !== entity && ran(id) > at)) return false;
+  }
+
   if (cond.above !== undefined || cond.below !== undefined) {
     const n = Number(value);
     if (Number.isNaN(n)) return false;
@@ -90,9 +99,10 @@ export function conditionEntities(cond: Condition | undefined, defaultEntity?: s
     return out;
   }
   const entity = cond.entity ?? defaultEntity;
-  if (entity && (cond.state !== undefined || cond.state_not !== undefined || cond.above !== undefined || cond.below !== undefined)) {
+  if (entity && (cond.state !== undefined || cond.state_not !== undefined || cond.above !== undefined || cond.below !== undefined || cond.last_of !== undefined)) {
     out.add(entity);
   }
+  if (cond.last_of !== undefined) asList(cond.last_of).filter(isEntityId).forEach((id) => out.add(id));
   for (const k of ["above", "below"]) if (isEntityId(cond[k])) out.add(cond[k]);
   for (const k of ["and", "or", "not", "conditions"]) if (cond[k]) conditionEntities(cond[k], defaultEntity, out);
   return out;

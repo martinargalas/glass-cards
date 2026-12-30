@@ -39,7 +39,7 @@ The default – the state, the modes and the sensors – the picture at the top.
 
 ### In a pop-up's header
 
-`layout: header` shows only the mode buttons and **Off**, as pills for a pop-up's header. The one in force is dark. While the alarm arms, it shows the seconds left instead of its name. If the names don't fit, the buttons that aren't in force drop theirs first.
+`layout: header` shows only the mode buttons and **Off**, as pills for a pop-up's header. The one in force is dark. While the alarm arms, it shows the seconds left instead of its name. If the names don't fit, the buttons that aren't in force drop theirs first. `dropdown: true` makes it one button with the mode in force; a tap lists the others – e.g. on a phone, beside a camera drop-down.
 
 ![In a pop-up's header](../images/security/header.webp)
 
@@ -178,6 +178,7 @@ The card doesn't set any of these times or rules. Alarmo does, for each mode and
 | `keypad_popup` | string | open the keypad in this Bubble Card pop-up (its #hash) instead of over the screen – a pop-up with a glass-security card in it (layout: keypad) |
 | `labels` | boolean | the header version: the buttons' names next to their icons (default on; off – round icons, e.g. on a phone) |
 | `align` | "start" \| "end" \| "stretch" | the header version: the buttons at the start of the space they get (default) or at its end |
+| `dropdown` | boolean | the header version: one button with the mode in force, the others in the list it opens (a phone's header) |
 
 ## Look
 

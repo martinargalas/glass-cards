@@ -33,6 +33,8 @@ export interface SheetOptions {
   /** the buttons at the bottom; none = one Done that closes it */
   actions?: () => TemplateResult | typeof nothing;
   onClose?: () => void;
+  /** a tap beside it is about to close it */
+  onOutside?: () => void;
   /** Enter (outside a text box): what it does – e.g. save */
   onEnter?: () => void;
   /** the card it opens from: its look's colours, materials and liquid glass settings carry over */
@@ -68,7 +70,7 @@ export interface SheetOptions {
   /** on a phone: full (the whole screen, default – its height never jumps) | side | bottom (the sheet from the bottom) */
   phoneMode?: "bottom" | "side" | "full";
   /** behind it: dim (default) | blur | none – none and push leave the page usable */
-  scrim?: "dim" | "blur" | "none";
+  scrim?: "dim" | "blur" | "frosted" | "none";
   /** false: a tap beside it doesn't close it (with scrim none / push only true closes it) */
   closeOutside?: boolean;
   /** the dashboard moves aside for it (glass-sheet-push on window) */
@@ -97,6 +99,10 @@ export interface SheetOptions {
   fit?: boolean;
   /** within a dashboard: the whole screen, over its docks too (a full-screen pop-up: a camera, a keypad, an alarm) */
   cover?: boolean;
+  /** a phone's pop-up within a dashboard: its content edge to edge below its header, down under the bottom dock */
+  bleed?: boolean;
+  /** a pop-up on a tablet or a computer comes in its place (a short fade) instead of sliding up */
+  fade?: boolean;
 }
 
 /** The card's look the materials and texts draw from: copied onto the modal, which lives outside the card. */
@@ -182,6 +188,8 @@ export class GlassSheet extends LitElement {
     this.toggleAttribute("within", !!this.opts.within);
     this.toggleAttribute("fit", !!this.opts.within && !!this.opts.fit && !this.opts.cover);
     this.toggleAttribute("cover", !!this.opts.within && !!this.opts.cover);
+    this.toggleAttribute("bleed", !!this.opts.within && !!this.opts.bleed);
+    this.toggleAttribute("fade", !!this.opts.popup && !!this.opts.fade);
   }
 
   /** A colour as "r, g, b" (the shader's tint). */
@@ -282,7 +290,11 @@ export class GlassSheet extends LitElement {
 
   /** When it opened: the click of the tap that opened it (a pointerup opens it, its click lands on the scrim a moment later) does not close it. */
   private _bornAt = performance.now();
-  private _scrimClick = () => this.opts.closeOutside !== false && performance.now() - this._bornAt > 400 && this.close();
+  private _scrimClick = () => {
+    if (this.opts.closeOutside === false || performance.now() - this._bornAt <= 400) return;
+    this.opts.onOutside?.();
+    this.close();
+  };
 
   private _closing = false;
   /** Closed: slides / fades out – or, `now` (another pop-up taking its place), gone at once. */
@@ -362,7 +374,7 @@ export class GlassSheet extends LitElement {
     return html`<dialog class="top ${this._free ? "free" : ""}" aria-label=${o.title ?? ""} @cancel=${(e: Event) => (e.preventDefault(), this.close())}>
       ${this._free
         ? nothing
-: html`<div class="scrim ${this._open || this.swap ? "open" : ""} ${this.swap ? "swap" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""} ${o.scrim === "blur" ? "blur" : ""} ${o.scrim === "none" ? "clear" : ""}" @click=${this._scrimClick}></div>`}
+: html`<div class="scrim ${this._open || this.swap ? "open" : ""} ${this.swap ? "swap" : ""} ${deep ? "deep" : ""} ${g === "none" ? "none" : ""} ${o.scrim === "blur" ? "blur" : ""} ${o.scrim === "frosted" ? `frosted ${day ? "milky" : ""} ${narrow ? "bare" : ""}` : ""} ${o.scrim === "none" ? "clear" : ""}" @click=${this._scrimClick}></div>`}
       ${sheet}
     </dialog>`;
   }
@@ -550,6 +562,30 @@ export class GlassSheet extends LitElement {
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
+    /* scrim: frosted – all behind it turns to milky glass (dark by night), clouding over as it opens;
+       only its opacity moves, the blur itself is drawn once */
+    .scrim.frosted {
+      background: linear-gradient(180deg, rgba(22, 24, 30, 0.4), rgba(22, 24, 30, 0.5));
+      -webkit-backdrop-filter: blur(32px) saturate(110%);
+      backdrop-filter: blur(32px) saturate(110%);
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+    }
+    .scrim.frosted.milky {
+      background: linear-gradient(180deg, rgba(244, 245, 247, 0.34), rgba(244, 245, 247, 0.44));
+    }
+    .scrim.frosted.open {
+      opacity: 1;
+    }
+    .scrim.frosted.swap {
+      transition: none;
+    }
+    /* a phone's covers the screen: nothing to see behind it */
+    .scrim.frosted.bare {
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
     .sheet.side.left.open {
       transform: none;
     }
@@ -657,6 +693,25 @@ export class GlassSheet extends LitElement {
     :host([cover]) .sheet.pop.open:not(.narrow) {
       transform: none;
     }
+    /* fade: in its place, no way to travel */
+    :host([fade]) .sheet.pop:not(.narrow) {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.985);
+      transition:
+        transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1),
+        opacity 0.16s ease;
+    }
+    :host([fade][fit]) .sheet.pop:not(.narrow),
+    :host([fade][cover]) .sheet.pop:not(.narrow) {
+      transform: scale(0.985);
+    }
+    :host([fade]) .sheet.pop.open:not(.narrow) {
+      opacity: 1;
+    }
+    :host([fade][fit]) .sheet.pop.open:not(.narrow),
+    :host([fade][cover]) .sheet.pop.open:not(.narrow) {
+      transform: none;
+    }
     /* a phone's: the whole screen, its content fading out over the bottom dock (and able to scroll above it) */
     :host([within]) .sheet.pop.narrow {
       padding-bottom: 0;
@@ -681,6 +736,17 @@ export class GlassSheet extends LitElement {
     :host([within]) .sheet.pop.narrow .body.under-head {
       -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
       mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - var(--glass-pop-fade, 0px)), transparent calc(100% - var(--glass-pop-fade, 0px) * 0.35));
+    }
+    /* bleed: one card to the screen's edges, on under the bottom dock (it keeps its own content above it) */
+    :host([within][bleed]) .sheet.pop.narrow .body,
+    :host([within][bleed]) .sheet.pop.narrow .body.under-head {
+      padding: 0 !important;
+      margin: 14px -18px 0;
+      overflow: hidden;
+      -webkit-mask-image: none;
+      mask-image: none;
+      --glass-bleed-b: calc(var(--glass-pop-fade, 0px) + env(safe-area-inset-bottom));
+      --glass-bleed-radius: 28px 28px 0 0;
     }
     :host([inline]) .sheet.pop {
       position: absolute;

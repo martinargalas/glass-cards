@@ -89,7 +89,9 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
   static override popupCapable = false;
   static override wrapTile = true;
   static override parts = PERIOD_PARTS;
-  static override properties = { ...GlassElement.properties, _open: { state: true }, _hit: { state: true } };
+  static override properties = { ...GlassElement.properties, _open: { state: true }, _hit: { state: true }, withKinds: { attribute: false } };
+  /** set by the pop-up header around it: the kinds of the pop-up's menu, as its drop-down at the end, ‹ the period › in the middle */
+  declare withKinds?: PeriodKind[];
   declare _open: boolean;
   /** The arrow just pressed, lit for a moment (touch screens show no :active). */
   declare _hit?: 1 | -1;
@@ -125,7 +127,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     super.updated(changed);
     this.toggleAttribute("compact", !!this._config?.compact);
     this.toggleAttribute("no-menu-anim", this._config?.animate_menu === false);
-    if (this._config?.center) this._centre();
+    if (this._config?.center || this.withKinds) this._centre();
     // segmented: the lit kind moves to another one as a cell divides (as the dock's highlight)
     const segs = [...(this.shadowRoot?.querySelectorAll<HTMLElement>(".seg") ?? [])];
     const at = segs.findIndex((b) => b.classList.contains("on"));
@@ -159,7 +161,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
   private _ro?: ResizeObserver;
   override firstUpdated() {
     this._ro?.disconnect();
-    this._ro = new ResizeObserver(() => this._config?.center && this._centre());
+    this._ro = new ResizeObserver(() => (this._config?.center || this.withKinds) && this._centre());
     this._ro.observe(this);
   }
 
@@ -227,6 +229,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
 
   /** Without helpers: the kinds in the drop-down. */
   private get _periods(): PeriodKind[] {
+    if (this.withKinds?.length) return this.withKinds;
     return this._config.periods?.length ? this._config.periods : ["day", "month", "year"];
   }
 
@@ -252,7 +255,8 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     // own name: a long and a short one, the bar shows the one that fits (CSS below)
     const own = c.label_entity ? hass.states[c.label_entity]?.state : undefined;
     const label = own ?? html`<span class="long">${periodLabel(period, lang)}</span><span class="short">${periodLabel(period, lang, true)}</span>`;
-    const parts = c.parts?.length ? c.parts : ["now", "nav", "kind"];
+    const shown = c.parts?.length ? c.parts : (["now", "nav", "kind"] as const);
+    const parts = this.withKinds && !shown.includes("kind") ? [...shown, "kind" as const] : [...shown];
     const has = (p: "now" | "nav" | "kind") => parts.includes(p);
     // a calendar's navigator: now, ‹ the period ›, and its kind as a drop-down – right-aligned
     const gap = html`<span class="gap"></span>`;
@@ -298,7 +302,7 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
     const pieces = order.map((x) => (x === "now" ? nowPart : x === "nav" ? this._nav(value, min, atNow, label, cs) : kindPart));
     // kinds first: they stand at the start, the rest at the end
     const kindsFirst = order[0] === "kind" && order.length > 1 && !c.spread;
-    const centred = !!c.center && !c.spread;
+    const centred = (!!c.center || !!this.withKinds) && !c.spread;
     if (c.nav_ends && has("nav")) {
       // the arrows at the ends, the name (and the way back to now) between – the rest left out
       return html`<div class="bar lbar ends ${bar.cls || "control"}" style=${bar.style}>${this._nav(value, min, atNow, label, cs, period.kind)}</div>`;
@@ -802,6 +806,9 @@ class GlassPeriodBar extends GlassElement<PeriodBarConfig> {
       .menu button.cur {
         font-weight: 600;
         color: var(--glass-color-blue, #0a84ff);
+      }
+      :host([accent]) .menu button.cur {
+        color: var(--glass-accent, #0a84ff);
       }
       .menu ha-icon {
         --mdc-icon-size: 18px;

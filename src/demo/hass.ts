@@ -1,6 +1,6 @@
 import type { ActionConfig, HassEntity, HomeAssistant } from "../core/types";
 import { MOWER_GEO } from "./home.generated";
-import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoStatistics, type DemoState } from "./world";
+import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoLogbook, demoLogged, demoStatistics, type DemoState } from "./world";
 import { assetUrl } from "../core/liquid-gl";
 import { loadEditor } from "../editor/lazy";
 import { demoScheduleApi, demoScheduleWS } from "./schedules";
@@ -31,6 +31,7 @@ function put(id: string, s: DemoState) {
   const old = states[id];
   const [state, attributes = {}] = typeof s === "string" ? [s, {}] : s;
   const changed = !old || old.state !== state;
+  if (old && changed) demoLogged(id, state);
   const at = new Date().toISOString();
   states[id] = {
     entity_id: id,
@@ -196,7 +197,11 @@ async function callService(domain: string, service: string, data?: ServiceData, 
   const d = data ?? {};
   // a scene, script or automation run: the world knows what it does
   if ((domain === "scene" || domain === "script") && (service === "turn_on" || service === "toggle")) {
-    for (const id of list) WORLD_EFFECTS[id]?.(d);
+    for (const id of list) {
+      WORLD_EFFECTS[id]?.(d);
+      // a scene's state is when it last ran
+      if (domain === "scene") put(id, new Date().toISOString());
+    }
     if (domain === "script" && !list.length) WORLD_EFFECTS[`${domain}.${service}`]?.(d);
     changed();
     return;
@@ -611,6 +616,7 @@ export function demoHass(base?: Partial<HomeAssistant>): HomeAssistant & { demo:
         if (rest.length && base?.callWS) Object.assign(out, await base.callWS<typeof out>({ ...msg, entity_ids: rest }).catch(() => ({})));
         return out as T;
       }
+      if (msg.type === "logbook/get_events") return demoLogbook((msg.entity_ids as string[]) ?? [], Date.parse(String(msg.start_time)) / 1000) as T;
       // one value over a calendar period (a status bar's "Over a period"): from the demo's statistics
       if (msg.type === "recorder/statistic_during_period" && states[String(msg.statistic_id)]) {
         const id = String(msg.statistic_id);

@@ -152,10 +152,23 @@ function blurred(src: HTMLCanvasElement, px: number): HTMLCanvasElement {
 
 /**
  * `ctx.drawImage(src, dx, dy, dw, dh)` through the CSS `filter` – with `ctx.filter` where it works,
- * by hand where it doesn't. Blur lengths are canvas px, as with `ctx.filter`.
+ * by hand where it doesn't. Blur lengths are canvas px, as with `ctx.filter`. Beside CSS's functions it knows
+ * `multiply(r,g,b)`: a colour multiplied over the picture before the others.
  */
 export function drawFiltered(ctx: CanvasRenderingContext2D, src: CanvasImageSource, dx: number, dy: number, dw: number, dh: number, filter?: string) {
-  const f = filter && filter !== "none" ? filter.trim() : "";
+  let f = filter && filter !== "none" ? filter.trim() : "";
+  const lamp = f.match(/multiply\(([\d,\s]+)\)/);
+  if (lamp) {
+    f = f.replace(lamp[0], "").trim();
+    const c = canvas(Math.max(1, Math.round(dw)), Math.max(1, Math.round(dh)));
+    const g = c.getContext("2d", { willReadFrequently: true })!;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(src, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = "multiply";
+    g.fillStyle = `rgb(${lamp[1]})`;
+    g.fillRect(0, 0, c.width, c.height);
+    src = c;
+  }
   if (!f) {
     ctx.drawImage(src, dx, dy, dw, dh);
     return;

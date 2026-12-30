@@ -45,6 +45,12 @@ A phone's header shows the pop-up's [bottom menu](popup.md#the-bottom-menu) – 
 
 ![The Energy pop-up's header on a phone](../images/popup-header/phone.webp "phone")
 
+### Beside a main menu
+
+On a dashboard whose [dock is the main menu](dock.md) (`keep: true`), the header shows the pop-up's menu on a tablet too, as small buttons after its name. When that menu is periods and the header holds their [period bar](period-bar.md), it all fits one row: the period with its arrows in the middle, day / week / month / year as a drop-down at the end.
+
+### The icon
+
 `icon_place` says where the icon goes: `inline` in the bar, `apart` in a round of its own, or `none`. `menu_glass` and `menu_color` are the look of the picked item.
 
 ### Buttons
@@ -89,7 +95,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 | Option | Type | What it does |
 | --- | --- | --- |
 | `menu_glass` | material | the menu in a phone's header: the material of its open item (default: dark) |
-| `menu_color` | string | the menu in a phone's header: the colour of its open item |
+| `menu_color` | string | the menu in the header: the colour of its open item; accent – the header's drop-downs too |
 | `bar_glass` | material | Material of the bar – see [Materials](../appearance.md#materials). |
 | `bar_color` | string | Colour of the bar (a tint of its material). |
 | `icon_glass` | material | Material of the icon – see [Materials](../appearance.md#materials). |

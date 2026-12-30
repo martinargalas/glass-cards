@@ -45,7 +45,7 @@ app – or, for older tablets, the same look at almost no cost.
 | [People](docs/cards/people.md) | [Thermostat](docs/cards/thermostat.md) | [Radar](docs/cards/radar.md) | [Pop-up header](docs/cards/popup-header.md) |
 | [Calendar](docs/cards/calendar.md) · [view](docs/cards/calendar-view.md) | [Blind](docs/cards/blind.md) | [Graph](docs/cards/graph.md) | [Tabs](docs/cards/tabs.md) |
 | [Running now](docs/cards/now.md) | [Appliance](docs/cards/appliance.md) | [Chart](docs/cards/chart.md) | [Dock](docs/cards/dock.md) |
-| [Notifications](docs/cards/notifications.md) | [Media player](docs/cards/media.md) | [Period bar](docs/cards/period-bar.md) | [Divider](docs/cards/divider.md) |
+| [Notifications](docs/cards/notifications.md) · [Activity](docs/cards/activity.md) | [Media player](docs/cards/media.md) | [Period bar](docs/cards/period-bar.md) | [Divider](docs/cards/divider.md) |
 | [Camera](docs/cards/camera.md) | [Room map](docs/cards/room-map.md) | [Value grid](docs/cards/value-grid.md) |  |
 | [Security](docs/cards/security.md) | [Alarms](docs/cards/alarms.md) | [Sun and shading](docs/cards/sun-shading.md) |  |
 | [Screensaver](docs/cards/screensaver.md) | [Alarm ringing](docs/cards/alarm-ring.md) | [Automation switch](docs/cards/automation.md) |  |

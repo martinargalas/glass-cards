@@ -30,7 +30,10 @@ The same made-up home comes laid out three ways – pick one, or add more:
 
 ![The house demo](images/tablet-house.webp)
 
-- **Home, Rooms, Devices, Climate, Energy** are in a dock at the top; what isn't there – Alerts, Security, Scenes and Music – at the side. The weekly schedule and the air are tabs of Climate. Scenes and Music are its own pop-ups, the others the rooms demo's.
+- **Home, Rooms, Devices, Climate, Energy** are in a dock at the top; what isn't there – Alerts, Activity, Calendar, Security, Scenes and Music – at the side; who is home is in the right corner. The weekly schedule and the air are tabs of Climate. Activity, Calendar, Security, Scenes and Music are its own pop-ups, the others the rooms demo's.
+- **Security** shows four cameras at once, with the recordings of all of them beside; a tap on one shows it alone.
+- **Calendar** has its views and calendars in the pop-up's header.
+- **Activity** is the [activity card](cards/activity.md): what happened at home and who did it.
 - **Rooms** – nine [room cards](cards/room-card.md) of one size, a photo of each; they fill the screen's height. A photo is in colour while the room's lights are on, grey when they are off. The blinds' button opens a ring of choices. A tap on a card opens the room: its thermostat, lights, blinds, player and appliances.
 - **On a phone** the photo is at the top, the cards under it and the dock at the bottom.
 - **Your own house** – put its photo under *Appearance → Wallpaper*, the night one under `dark:`. A phone can have its own: `responsive: { mobile: { wallpaper: /local/house-phone.jpg } }`.

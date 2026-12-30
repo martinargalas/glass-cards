@@ -42,6 +42,17 @@ A full-size calendar: a month, a week, a day or the agenda of your calendars –
 
 The views, the calendars and ‹ Today › are segmented switches: one track of liquid glass over the photo (`controls_glass`), the picked item a solid pill in it. Tap a calendar to hide it or show it again.
 
+### In a pop-up's header
+
+In a pop-up with a [glass header](popup-header.md) the views can sit in the header (`controls_in_header: true`), and the calendars too (`calendars_in_header: true`): a tap hides one or shows it again, its dot a ring while hidden. The calendar gets the room they took over the photo. On a phone the calendars stay over the photo.
+
+```yaml
+type: custom:glass-calendar-view
+height: 100%
+controls_in_header: true
+calendars_in_header: true
+```
+
 ### On a phone
 
 ![The day on a phone](../images/calendar-view/phone.webp "phone")
@@ -132,6 +143,8 @@ As every card, the **Appearance** tab sets each part: the material and colour of
 | `agenda_days` | number | the agenda: how many days ahead (default 30) |
 | `height` | string | the card's height on a dashboard (default 640px) |
 | `close` | boolean | in a Bubble Card pop-up: a close button (✕) that closes the pop-up (default true) |
+| `controls_in_header` | boolean | in a pop-up with a glass header: month / week / day / agenda in the header instead of over the photo |
+| `calendars_in_header` | boolean | … and the calendars, each shown or hidden (on a phone they stay over the photo) |
 
 ## Look
 

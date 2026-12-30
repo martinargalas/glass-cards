@@ -14,6 +14,7 @@ import { wallpaperUrl } from "../core/liquid-gl";
 import { WEEK, WEEKENDS, weekOrder } from "../core/alarm-model";
 import { matPart } from "./alarms";
 import { layerFor } from "../core/overlay";
+import { hasHeader, lendHeader, refreshHeaders, returnHeader, type HeaderItem } from "../core/header-lend";
 import "../core/time-picker";
 
 /**
@@ -34,6 +35,8 @@ import "../core/time-picker";
  *   hemisphere: auto          # auto (Home Assistant's location) | north | south – which photos
  *                             #   fit the season: July is summer in Prague, winter in Sydney
  *   agenda_days: 30
+ *   controls_in_header: true  # in a pop-up with a glass header: the views in the header …
+ *   calendars_in_header: true # … and the calendars (not on a phone)
  *   panel_glass: …            # the calendar's own glass (default frosted CSS glass; liquid-gl if you want it)
  *   controls_glass: liquid-gl # the buttons not picked (views, calendars, ‹ ›); the picked one is dark
  */
@@ -84,6 +87,10 @@ interface ViewConfig extends BaseCardConfig {
   today_color?: string;
   /** in a Bubble Card pop-up: a close button (✕) that closes the pop-up (default true) */
   close?: boolean;
+  /** in a pop-up with a glass header: month / week / day / agenda in the header instead of over the photo */
+  controls_in_header?: boolean;
+  /** … and the calendars, each shown or hidden (on a phone they stay over the photo) */
+  calendars_in_header?: boolean;
   /** internal: the copy over the page (opened from the Calendar card) */
   overlay?: boolean;
 }
@@ -195,6 +202,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     _w: { state: true },
     _mOpen: { state: true },
     _mp: { state: true },
+    _lent: { state: true },
   };
   declare _view: View;
   declare _cursor: Date;
@@ -210,6 +218,8 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   declare _confirm?: { busy?: boolean; error?: string };
   /** the card's width: a phone (< 720) and a small one (< 420) have a layout of their own */
   declare _w: number;
+  /** the header of its pop-up shows its views / calendars */
+  declare _lent: boolean;
 
   /** over the page: the card it opened from – its dashboard says when it's night */
   opener?: Element;
@@ -246,6 +256,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     this._cursor = startOfDay(new Date());
     this._hidden = new Set();
     this._w = 1000;
+    this._lent = false;
   }
 
   static override parts = CALENDAR_VIEW_PARTS;
@@ -281,6 +292,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   override connectedCallback() {
     super.connectedCallback();
     this._ro.observe(this);
+    this.addEventListener("glass-header-change", this._headerChange);
     // the pop-up's content is built after the card: looked for once it's in place
     requestAnimationFrame(() => {
       const p = this._findPopup();
@@ -292,6 +304,9 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
   override disconnectedCallback() {
     super.disconnectedCallback();
     this._ro.disconnect();
+    this.removeEventListener("glass-header-change", this._headerChange);
+    returnHeader(this);
+    this._lent = false;
     clearInterval(this._timer);
     window.removeEventListener("keydown", this._onKey);
     this._dragCancel();
@@ -838,6 +853,35 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     this._hidden = next;
   }
 
+  /* ---------- its controls in the pop-up's header ---------- */
+
+  private _headerChange = () => {
+    if (hasHeader(this) !== this._lent) this.requestUpdate();
+  };
+
+  private _calsUp() {
+    return !!this._config.calendars_in_header && this._w >= 720;
+  }
+
+  private _controls(): HeaderItem[] {
+    const c = this._config;
+    if (!c) return [];
+    const views = c.controls_in_header ? this._views() : [];
+    return [
+      ...(views.length > 1 ? views.map((v) => ({ id: `calendar-${v}`, name: tr(VIEW_NAME[v]), tab: true, on: v === this._view, color: c.picked_color, act: () => this._pick(v) })) : []),
+      ...(this._calsUp() ? this._cals.map((s) => ({ id: s.entity, name: s.name, dot: s.color, shown: !this._hidden.has(s.entity), act: () => this._toggle(s.entity) })) : []),
+    ];
+  }
+
+  private _lend() {
+    const c = this._config;
+    const up = !!c && !c.overlay && (!!c.controls_in_header || !!c.calendars_in_header) && hasHeader(this);
+    if (!up) returnHeader(this);
+    const lent = up ? lendHeader({ owner: this, items: () => this._controls() }) : false;
+    if (lent !== this._lent) this._lent = lent;
+    else if (lent) refreshHeaders(this);
+  }
+
   /* ---------- a phone's day: its week above it, pulled down into the whole month ---------- */
 
   /** the month pulled open (a reactive state) */
@@ -997,6 +1041,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     super.updated(changed);
     if (this._detail || this._form) requestAnimationFrame(() => this._placePop());
     void this._fetch();
+    this._lend();
     // the time line: scrolled to the morning (or now) once per day shown
     const tl = this.renderRoot.querySelector<HTMLElement>(".timeline");
     const k = `${this._view}|${this._cursor.getTime()}`;
@@ -1064,7 +1109,8 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
     // a segmented switch, as a toolbar's: one glass track (liquid glass over the photo), the
     // picked item a solid pill in it, the others just their icon and name on the glass
     const track = (cls: string, items: unknown) => html`<div class="seg ${cls} ${ctl?.cls ?? ""}" style=${ctl?.style ?? ""}>${items}</div>`;
-    const views = this._views();
+    const views = this._lent && this._config.controls_in_header ? [] : this._views();
+    const calsUp = this._lent && this._calsUp();
     const cals = html`<div class="scroll">
       ${track(
         "cals",
@@ -1092,7 +1138,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
           ? track("close", html`<button class="item round" title=${tr("Close")} @click=${() => this._close()}><ha-icon .icon=${"mdi:close"}></ha-icon></button>`)
           : nothing}
       </div>
-      <div class="row">
+      ${views.length < 2 && calsUp ? nothing : html`<div class="row">
         ${views.length > 1
           ? track(
               "views",
@@ -1103,8 +1149,8 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
               ),
             )
           : nothing}
-        ${cals}
-      </div>
+        ${calsUp ? nothing : cals}
+      </div>`}
     </div>`;
   }
 
@@ -1544,8 +1590,10 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
         border-radius: 0;
       }
       :host([phone]) .frame {
-        padding: 12px;
+        /* (edge to edge in a pop-up: its content ends above the dashboard's dock, the photo goes on under it) */
+        padding: 12px 12px calc(12px + var(--glass-bleed-b, 0px));
         gap: 10px;
+        border-radius: var(--glass-bleed-radius, var(--glass-radius, 28px));
       }
       .frame.dark {
         --cv-text: #fff;
@@ -1557,6 +1605,11 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
         inset: 0;
         background-size: cover;
         background-position: center;
+      }
+      /* edge to edge in a pop-up: it fades out under the dashboard's dock, whose names stay readable */
+      :host([phone]) .photo {
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-bleed-b, 0px)), transparent calc(100% - var(--glass-bleed-b, 0px) * 0.4));
+        mask-image: linear-gradient(to bottom, #000 calc(100% - var(--glass-bleed-b, 0px)), transparent calc(100% - var(--glass-bleed-b, 0px) * 0.4));
       }
       .frame.dark .photo {
         filter: brightness(0.6);
@@ -2423,7 +2476,7 @@ export class GlassCalendarView extends GlassElement<ViewConfig> {
       :host([phone]) .sheet {
         width: 100%;
         border-radius: 24px 24px 0 0;
-        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(20px + max(env(safe-area-inset-bottom, 0px), var(--glass-bleed-b, 0px)));
       }
       .sheet h3 {
         display: flex;

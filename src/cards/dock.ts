@@ -12,8 +12,8 @@ import { runAction } from "../core/actions";
 import { DOCK_PARTS } from "../core/card-parts";
 import { dropGone, getSelected, onAnySelected, setDefault, setSelected } from "../core/select";
 import { claimIndicator, goPage, nextPage, onPages, pageScope, pages } from "../core/pages";
-import { inIntro, inStudio, reducedMotion } from "../core/motion";
-import { dockClaimed, dockLoan, onDockLoan, pickNext, type DockLoan } from "../core/dock-lend";
+import { inIntro, inStudio, pageBack, reducedMotion } from "../core/motion";
+import { dockClaimed, dockKept, dockLoan, dockPages, isDockPage, keepDock, onDockHome, onDockLoan, pickNext, stayDock, type DockLoan } from "../core/dock-lend";
 import { popupOfHash } from "../core/popup-hashes";
 import { badgeCount, badgeSources, notesEntities, onBadgeSources, type NotesSource } from "../core/notes";
 import { materials, matTint, type Material } from "../core/materials";
@@ -59,6 +59,10 @@ import { measureStrip, showInStrip, stripGestures } from "../core/dock-strip";
  *   compact: true    # the small variant (a phone's tab bar): smaller buttons, with labels their names
  *                    #   small under the icons; without, the icons alone; one capsule (no breaks)
  *
+ * The dashboard's main menu, always there: `keep: true` – an open pop-up neither borrows the dock nor hides it
+ * (its pages or periods show in its own header), and the pop-ups it opens are pages: no close button, no closing by
+ * themselves – another button leaves them. `status_place: edge` – the status capsule at the screen's right edge.
+ *
  * On a phone a floating dock's liquid glass bends the cards scrolling under it, live.
  * Per screen with `responsive: { mobile: { side: bottom, compact: true, labels: true } }`.
  *
@@ -98,8 +102,14 @@ interface DockConfig extends BaseCardConfig {
   /** a card in a capsule of its own after the buttons (at the bottom or top) – e.g. a status bar with
    *  `layout: rotate` */
   status?: BaseCardConfig;
+  /** where that capsule stands: beside the buttons (default) or at the screen's right edge */
+  status_place?: "beside" | "edge";
+  /** its buttons stay while a pop-up is open: the pop-up's own menu (its pages, periods) goes to its header instead.
+   *  On a phone a dock at the top stays too, the pop-ups open below it; one at the bottom works as usual */
+  keep?: boolean;
   /** the status capsule's material (default: the dock's own glass) */
-  status_glass?: Material;
+  /** its material; none: the card alone, without a capsule */
+  status_glass?: Material | "none";
   /** the status capsule's colour */
   status_color?: string;
   /** the open button's highlight: its material */
@@ -115,6 +125,8 @@ interface DockConfig extends BaseCardConfig {
   show_icons?: boolean;
   /** at the screen's bottom (default) or top, a column at its left or right edge, or `inline` (in a panel) */
   side?: "bottom" | "top" | "left" | "right" | "inline";
+  /** how far from its edge of the screen, in px (default 10 at a side, 8 at the top, 6 at the bottom) */
+  offset?: number;
   /** smaller buttons; with `labels` the names stand small under the icons */
   compact?: boolean;
   /** at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width */
@@ -366,9 +378,19 @@ class GlassDock extends GlassElement<DockConfig> {
     if (side) this.setAttribute("side", side);
     else this.removeAttribute("side");
     this.toggleAttribute("top", this._top());
+    const off = this._config?.offset;
+    const far = Number.isFinite(off) && !this._config?.inline && !this._config?.in_header;
+    for (const at of ["side", "top", "bottom"]) {
+      const mine = far && at === (side ? "side" : this._top() ? "top" : "bottom");
+      const name = `--glass-dock-${at}`;
+      if (mine) this.style.setProperty(name, `${off}px`);
+      else if (this._offset === name) this.style.removeProperty(name);
+      if (mine) this._offset = name;
+    }
     // at the top a pop-up's own header would lie under it: it steps aside while one is open
     // (unless the pop-up lends it its menu: its periods, cameras, pages – the pop-up then opens below it)
-    this.toggleAttribute("away", this._top() && !this._loan && !!this._hash && this._hash !== "#" && !!popupOfHash(this._hash));
+    this.toggleAttribute("away", this._top() && !this._keeps() && !this._stays() && !this._loan && !!this._hash && this._hash !== "#" && !!popupOfHash(this._hash));
+    this.toggleAttribute("edge", this._config?.status_place === "edge" && !!this._statusEl && !this._config?.inline && !this._config?.in_header && !side);
     this.toggleAttribute("compact", !!this._config?.compact);
     this.toggleAttribute("stretch", !!this._config?.stretch && !this._config?.inline && !this._config?.in_header && !this._side());
     this.toggleAttribute("live", this._live());
@@ -379,7 +401,10 @@ class GlassDock extends GlassElement<DockConfig> {
     // scroll and fade belong to a dock at the bottom: at a side (or in a panel) they would stretch it across the screen
     this.toggleAttribute("scroll", !!this._config?.scroll && !this._config?.inline && !side);
     this.toggleAttribute("fade", !!this._config?.fade && !this._config?.inline && !side && !this._top());
-    if (changed.has("_config" as any)) this._arm();
+    if (changed.has("_config" as any)) {
+      this._arm();
+      this._onLoan();
+    }
     if (changed.has("_mini" as any) && changed.get("_mini" as any) !== undefined) {
       this.toggleAttribute("mini", this._mini);
       // the highlight set again under the button where it now stands; the capsule eases into its new size
@@ -649,19 +674,69 @@ class GlassDock extends GlassElement<DockConfig> {
     return (it.link ?? (it.tap_action as { navigation_path?: string } | undefined)?.navigation_path) === hash;
   }
 
+  private _offHome?: () => void;
+  /** A tap beside a pop-up: the first page of the main menu – shown, or picked. */
+  private _homeItem() {
+    return this._config?.items?.find((i) => i.id && !i.link && !i.tap_action);
+  }
+  /** The main menu's other pages (the rooms), as its pop-ups: a tap beside their cards goes home. */
+  private _beside = (e: MouseEvent) => {
+    if (!this._keeps() || !this._config.group || location.hash.length > 1) return;
+    const home = this._homeItem()?.id;
+    if (!home || !this._picked || this._picked === home) return;
+    const path = e.composedPath() as (HTMLElement & { _config?: { glass?: string } })[];
+    const dash = path.findIndex((n) => n.localName === "glass-dashboard");
+    // (not in this dashboard: Home Assistant's sidebar, a dialog)
+    if (dash < 0 || !path[dash].shadowRoot?.contains(this.getRootNode() === path[dash].shadowRoot ? this : ((this.getRootNode() as ShadowRoot).host ?? this))) return;
+    // on a card, or on a panel with a glass of its own; a bare panel only lays cards out
+    const card = path.slice(0, dash).some((n) => !!n.localName && (n.localName === "ha-card" || (n.localName.includes("-card") && !n.localName.startsWith("hui-")) || (n.localName.startsWith("glass-") && !(n.localName === "glass-panel" && n._config?.glass === "none"))));
+    if (!card) this._goHome();
+  };
+  private _goHome = () => {
+    const c = this._config;
+    const it = this._homeItem();
+    if (!c?.group || !it?.id) return;
+    if (this._picked === it.id) pageBack();
+    else setSelected(c.group, it.id, c.items!.flatMap((i) => (i.id ? [i.id] : [])));
+  };
+
+  /** keep: its buttons stay while a pop-up is open (the pop-up's header shows its menu) */
+  private _keeps(): boolean {
+    const c = this._config;
+    return !!c?.keep && !c.inline && !c.in_header && settings.mode !== "mobile";
+  }
+
+  /** keep on a phone's dock at the top: it stays, the pop-ups open below it. */
+  private _stays(): boolean {
+    const c = this._config;
+    return !!c?.keep && this._top() && !c.in_header && settings.mode === "mobile" && this.isConnected && !inStudio(this);
+  }
+
   private _onLoan = () => {
     const c = this._config;
+    stayDock(this, this._stays());
+    const main = this.isConnected && !!c?.keep && !c.inline && !c.in_header && !this._side() && !inStudio(this);
+    keepDock(this, main && this._keeps());
+    const floats = this.isConnected && !!c && !c.inline && !c.in_header && !inStudio(this);
+    // (a dock at the top steps aside for a pop-up (`away`): its pop-ups are windows over the page, with a close button)
+    const covered = !main && this._top();
+    dockPages(this, floats && !covered ? (c.items ?? []).flatMap((it) => (it.link?.startsWith("#") ? [popupOfHash(it.link)] : [])) : [], main);
+    this._offHome?.();
+    this._offHome = main ? onDockHome(this._goHome) : undefined;
+    window.removeEventListener("click", this._beside);
+    if (this._offHome && this._keeps()) window.addEventListener("click", this._beside);
     const preview = (this.parentNode as Element | null)?.classList?.contains("pv-bar");
     // the studio's preview takes only the studio's loans (a pop-up it shows), the dashboard only its own
     const l = dockLoan();
     // on a phone with a dock at the top, that one takes it: the tab bar at the bottom stays as it is
     // …unless the pop-up's own header shows it (a phone): then no dock at all at the top while it is open
     const mine = !dockClaimed() && (this._top() ? !l?.hidden : !this._topDockBeside());
+    // (the main menu is never hidden by a pop-up, on a phone either: without it nothing leads away)
     const lent = c?.in_header
       ? l && !l.hidden
         ? l
         : undefined
-      : c && !c.inline && !this._side() && mine && (l?.studio ? inStudio(this) : !preview && !inStudio(this))
+      : c && !c.inline && !this._side() && !this._keeps() && !(c.keep && l?.hidden) && mine && (l?.studio ? inStudio(this) : !preview && !inStudio(this))
         ? l
         : undefined;
     // pages as dots on the pop-up's own button – if this dock has one
@@ -730,6 +805,8 @@ class GlassDock extends GlassElement<DockConfig> {
 
   /** The buttons' colour follows the wallpaper (no --glass-dock-icon of the dashboard's / theme's). */
   private _inkAuto = false;
+  /** the property `offset` set last */
+  private _offset?: string;
   private _offInk?: () => void;
   /**
    * The buttons that aren't open: dark over a light wallpaper, white over a dark one – all of a
@@ -741,6 +818,8 @@ class GlassDock extends GlassElement<DockConfig> {
     if (!root) return;
     // by night the glass darkens what it bends: a lighter wallpaper still reads as dark
     const k = this.hasAttribute("dark") ? 0.55 : 1;
+    // names are thin: white ones need a darker wallpaper than icons do
+    const edge = this._config?.labels ? 0.5 : INK_DARK;
     root.querySelectorAll<HTMLElement>(".dock:not(.bare)").forEach((nav) => {
       if (!this._inkAuto) return nav.removeAttribute("data-ink");
       // live glass (a phone's): the cards under it, not the wallpaper – light ones by day, dark by night
@@ -753,7 +832,7 @@ class GlassDock extends GlassElement<DockConfig> {
       if (raw === undefined) return;
       const L = raw * k;
       // a step either side, so it doesn't flip to and fro while scrolling over the edge
-      const ink = (nav.dataset.ink === "dark" ? L > INK_DARK - 0.04 : L > INK_DARK + 0.04) ? "dark" : "light";
+      const ink = (nav.dataset.ink === "dark" ? L > edge - 0.04 : L > edge + 0.04) ? "dark" : "light";
       if (nav.dataset.ink !== ink) nav.dataset.ink = ink;
     });
   };
@@ -851,6 +930,11 @@ class GlassDock extends GlassElement<DockConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    keepDock(this, false);
+    stayDock(this, false);
+    dockPages(this, []);
+    this._offHome?.();
+    this._offHome = undefined;
     this._offInk?.();
     this._offBadges?.();
     this._ro?.disconnect();
@@ -894,6 +978,7 @@ class GlassDock extends GlassElement<DockConfig> {
     this._arm();
     // the open pop-up's own button, its pages as dots on it: the next page
     if (this._dots && this._opens(it, this._dots.dots!)) return pickNext(this._dots);
+    const page = !!this._config?.keep && (isDockPage(popupOfHash(this._hash)) || (dockKept() && this._hash.length > 1));
     // a floating dock's button: an open glass pop-up closes (cards/popup) – unless the button is its own
     // – its own button tapped again closes it: nothing more to do
     if (!this.hasAttribute("inline")) {
@@ -903,6 +988,10 @@ class GlassDock extends GlassElement<DockConfig> {
     }
     const g = this._config?.group;
     if (g && it.id && !it.tap_action) {
+      // back from a pop-up that is a page of this dock, to the page still picked under it
+      if (page && this._picked === it.id) return pageBack();
+      // the main menu's page shown, tapped again: home
+      if (this._keeps() && this._picked === it.id && this._homeItem()?.id !== it.id) return this._goHome();
       // the room picked, tapped again: its next page (a paged panel's)
       if (this._picked === it.id && this._pagesOf === it.id && pages(pageScope(this)).count > 1) return nextPage(pageScope(this));
       setSelected(g, it.id, this._config.items!.flatMap((i) => (i.id ? [i.id] : [])));
@@ -925,6 +1014,7 @@ class GlassDock extends GlassElement<DockConfig> {
     const c = this._config;
     if (!this._statusEl || !c || this._side()) return nothing;
     const own = c.status_glass;
+    if (own === "none") return html`<div class="stat alone">${this._statusEl}</div>`;
     return html`<div class="stat ${own ? `mat mat-${own}` : `dock ${c.bare ? "bare" : ""}`}" style=${matTint(c.status_color)}>${this._statusEl}</div>`;
   }
 
@@ -973,18 +1063,20 @@ class GlassDock extends GlassElement<DockConfig> {
           </filter>
         </svg>`;
     }
+    // keep: a pop-up of its own open is the page shown – the one under it isn't lit as well
+    const open = popupOfHash(this._hash);
+    const onPage = !!c.keep && !!open && (isDockPage(open) || c.items!.some((it) => !!it.link && it.link === open));
     const pg = pages(pageScope(this));
     // shrunk: the open button stays (none open: the first)
     const isOn = (it: DockItem) => {
       const link = it.link ?? it.tap_action?.navigation_path;
-      return c.group && it.id ? this._picked === it.id : it.home ? !this._hash || this._hash === "#" : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
+      return c.group && it.id ? !onPage && this._picked === it.id : it.home ? !this._hash || this._hash === "#" : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
     };
     const keep = Math.max(0, c.items!.findIndex(isOn));
     const btn = (it: DockItem) => {
       const link = it.link ?? it.tap_action?.navigation_path;
       const on =
-        c.group && it.id
-          ? this._picked === it.id
+        c.group && it.id ? !onPage && this._picked === it.id
           : it.home
             ? !this._hash || this._hash === "#"
             : !!link && link.startsWith("#") && (link === this._hash || link === popupOfHash(this._hash));
@@ -1129,6 +1221,9 @@ class GlassDock extends GlassElement<DockConfig> {
         border-radius: 999px;
         color: var(--glass-dock-ink-dark, rgba(28, 28, 30, 0.85));
         min-width: 0;
+      }
+      .stat.alone {
+        padding: 0;
       }
       :host([dark]) .stat {
         color: #fff;
@@ -1700,6 +1795,28 @@ class GlassDock extends GlassElement<DockConfig> {
         min-width: 0;
         max-width: none;
         margin: 0;
+      }
+      /* status_place: edge – the buttons in the middle, the status capsule at the right edge, as high as they are */
+      :host([edge][edge]:not([stretch])) {
+        left: calc(var(--glass-view-l, 0px) + var(--glass-dock-edge, 16px));
+        right: calc(var(--glass-view-r, 0px) + var(--glass-dock-edge, 16px));
+        /* against the dashboard's own rule for its bars (fit-content) */
+        width: calc(100vw - var(--glass-view-l, 0px) - var(--glass-view-r, 0px) - 2 * var(--glass-dock-edge, 16px)) !important;
+        max-width: none !important;
+        transform: none;
+        justify-content: center;
+        pointer-events: none;
+      }
+      :host([edge]:not([stretch])) > *,
+      :host([edge]:not([stretch])) nav.dock,
+      :host([edge]:not([stretch])) .stat {
+        pointer-events: auto;
+      }
+      :host([edge]:not([stretch])) .stat {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
       }
       :host([stretch]) nav.dock .btn {
         flex: 1 0 var(--dock-btn);

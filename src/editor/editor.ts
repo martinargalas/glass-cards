@@ -23,10 +23,12 @@ function viewsOf(hass: HomeAssistant, url: string) {
   }
   return p;
 }
-import { lookOf, preview, resolveGlass, setPreviewMode, settings, THEME_COLORS, type Look } from "../core/settings";
+import { lookOf, phoneScope, preview, resolveGlass, setPreviewMode, settings, THEME_COLORS, type Look } from "../core/settings";
 import { editorLang, editorLangPref, setEditorLang, t, tSchema } from "./i18n";
 import { LANGS, langReady, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
+import { phoneView, withPhone } from "../core/phone";
+import { phoneRow, phoneRowStyles } from "./phone-row";
 import { configForMode } from "../core/container";
 import "./color-field";
 import "./background-field";
@@ -392,6 +394,11 @@ export interface SectionSpec {
   summary?: (c: Record<string, any>, hass?: HomeAssistant) => string;
 }
 
+/** The dashboard's sections that are one for all screens (core/phone). */
+const ONE_FOR_ALL = new Set(["device", "motion", "demo", "dock", "popups", "night", "foreign"]);
+const withoutMobile = (schema: Schema[]): Schema[] =>
+  schema.filter((s) => !s.name?.startsWith("mobile_")).map((s) => (Array.isArray(s.schema) ? { ...s, schema: withoutMobile(s.schema as Schema[]) } : s));
+
 const OPEN_KEY = "glass-editor-open";
 let openState: Record<string, boolean> | undefined;
 /** Whether a section is open: as the user left it, else its default. */
@@ -494,6 +501,7 @@ export const NEW_CARDS: [string, string, string, string][] = [
   ["custom:glass-alarm-ring", "Alarm ringing", "mdi:alarm-bell", "Snooze and slide to stop when an alarm rings – over the dashboard or in a pop-up"],
   ["custom:glass-screensaver", "Screensaver", "mdi:clock-digital", "Flip clock, liquid glass clock or what plays – over a tablet's whole screen"],
   ["custom:glass-notifications", "Notifications", "mdi:bell-outline", "Messages and alerts in a pill from the top"],
+  ["custom:glass-activity", "Activity", "mdi:timeline-clock-outline", "What happened at home and who did it – Home Assistant's logbook"],
   ["custom:glass-air-quality", "Air quality", "mdi:air-filter", "Air quality index and every pollutant"],
   ["custom:glass-radar", "Radar", "mdi:radar", "Clouds and precipitation radar over the last hour"],
   ["custom:glass-chart", "Chart", "mdi:chart-areaspline", "apexcharts-card in the dashboard's look"],
@@ -1242,11 +1250,21 @@ export class GlassCardEditor extends LitElement {
   /** The config being edited: at night (the Appearance tab's day / night switch) the night look,
    *  `dark:` merged in – what is changed then goes to `dark:` (see _emit). */
   get _config(): Record<string, any> | undefined {
-    const c = this._open?.night === 1 && this._cfg ? nightConfig(this._cfg, true) : this._cfg;
+    const cfg = this._edited;
+    const c = this._open?.night === 1 && cfg ? nightConfig(cfg, true) : cfg;
     return c && this.spec?.normalize && this.hass ? normalized(c, this.hass, this.spec.normalize) : c;
   }
   set _config(v: Record<string, any> | undefined) {
     this._cfg = v;
+  }
+  /** The dashboard's editor in HA's dialog with the preview on a phone: its settings there (Dashboard Studio hands the
+   *  phone's view in by itself, as this editor does to the cards it lists). */
+  private get _onPhone() {
+    return !!this.spec?.previewSwitch && phoneScope() && !this._inStudio();
+  }
+  /** What is edited: the config as set, or the phone's view of it. */
+  private get _edited(): Record<string, any> | undefined {
+    return this._cfg && this._onPhone ? phoneView(this._cfg, true) : this._cfg;
   }
   spec!: EditorSpec;
   /** Shown inside a dashboard area that lists the panel's cards itself: no card tab. */
@@ -1303,17 +1321,24 @@ export class GlassCardEditor extends LitElement {
     this._config = config;
   }
 
+  /** The config as a whole, as given. */
+  private _replace(config: Record<string, any>) {
+    this._cfg = config;
+    this.dispatchEvent(new CustomEvent("config-changed", { detail: { config }, bubbles: true, composed: true }));
+  }
+
   private _emit(config: Record<string, any>) {
     // Drop empty values so the YAML stays as short as hand-written config.
     let clean = Object.fromEntries(Object.entries(config).filter(([, v]) => v !== undefined && v !== "" && v !== null));
     if (this._open.night === 1) {
       // the night look edited in full: what differs from the day goes to `dark:`
-      const { dark: _old, ...day } = this._cfg ?? {};
+      const { dark: _old, ...day } = this._edited ?? {};
       const dark = nightDiff(day, clean);
       clean = { ...day, ...(dark ? { dark } : {}) };
     }
     // "None" is only worth keeping by night, over the day's background
     if (clean.card_background?.type === "none") delete clean.card_background;
+    if (this._cfg && this._onPhone) clean = withPhone(this._cfg, clean, true);
     this._cfg = clean;
     this.dispatchEvent(new CustomEvent("config-changed", { detail: { config: clean }, bubbles: true, composed: true }));
   }
@@ -1324,6 +1349,8 @@ export class GlassCardEditor extends LitElement {
   private _helper = (s: Schema) => s.helper ?? (HELPERS[s.name] && (s.name !== "layout" || this.spec.previewSwitch) ? t(HELPERS[s.name]) : undefined);
 
   private _form(data: Record<string, any>, schema: Schema[], onChange: (v: Record<string, any>) => void): TemplateResult {
+    // fields that set the phone's own from every screen's settings (a dock's place there): on the phone the field itself does
+    if (phoneScope()) schema = withoutMobile(schema);
     const auto = autoNames(schema);
     const shown = auto.size ? { ...data } : data;
     for (const n of auto) if (shown[n] === undefined || shown[n] === "") shown[n] = AUTO;
@@ -1730,13 +1757,15 @@ export class GlassCardEditor extends LitElement {
               />
             </div>
             ${inPanel ? this._visibility(card, (v) => set(cards.map((x, k) => (k === i ? withVisibility(x, v) : x)))) : nothing}
+            ${phoneRow(bareCard(card), (c) => set(cards.map((x, k) => (k === i ? withStudioName(c, card.studio_name) : x))))}
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
-              .value=${bareCard(card)}
+              .value=${phoneScope() ? phoneView(bareCard(card)) : bareCard(card)}
               @config-changed=${(e: CustomEvent) => {
                 e.stopPropagation();
-                if (e.detail?.config) set(cards.map((x, k) => (k === i ? withStudioName(e.detail.config, card.studio_name) : x)));
+                const c = e.detail?.config;
+                if (c) set(cards.map((x, k) => (k === i ? withStudioName(phoneScope() ? withPhone(bareCard(card), c) : c, card.studio_name) : x)));
               }}
             ></hui-card-element-editor>
           </div>`
@@ -2047,7 +2076,9 @@ export class GlassCardEditor extends LitElement {
     const body =
       night && s.day
         ? html`<div class="list-hint">${t("Set by day – the same at night.")}</div>`
-        : html`${s.form ? this._blocks(typeof s.form === "function" ? s.form(c) : s.form) : nothing}${(s.blocks ?? []).map((b) => this._block(b))}`;
+        : this.spec.looks && phoneScope() && ONE_FOR_ALL.has(s.key)
+          ? html`<div class="list-hint">${t("The same on all screens – to change it, switch Changes apply to above.")}</div>`
+          : html`${s.form ? this._blocks(typeof s.form === "function" ? s.form(c) : s.form) : nothing}${(s.blocks ?? []).map((b) => this._block(b))}`;
     const key = `${this.spec.looks ? "dashboard" : "card"}.${s.key}`;
     return html`<ha-expansion-panel
       outlined
@@ -2099,7 +2130,7 @@ export class GlassCardEditor extends LitElement {
       this._open = { ...this._open, night: on ? 1 : 0 };
       window.dispatchEvent(new CustomEvent("glass-preview-dark", { detail: on }));
     };
-    const n = Object.keys(this._cfg?.dark ?? {}).length;
+    const n = Object.keys(this._edited?.dark ?? {}).length;
     return html`<div class="look-row daynight">
         <button class="look ${night ? "" : "on"}" @click=${() => setNight(false)}><ha-icon .icon=${"mdi:weather-sunny"}></ha-icon> ${t("By day")}</button>
         <button class="look ${night ? "on" : ""}" @click=${() => setNight(true)}><ha-icon .icon=${"mdi:weather-night"}></ha-icon> ${t("At night")}</button>
@@ -2109,7 +2140,7 @@ export class GlassCardEditor extends LitElement {
         ${n
           ? html`${t("Different at night:")} ${n}.
               <button class="link" @click=${() => {
-                const { dark: _old, ...day } = this._cfg ?? {};
+                const { dark: _old, ...day } = this._edited ?? {};
                 this._open = { ...this._open, night: 0 };
                 this._emit(day);
                 setNight(night);
@@ -2283,7 +2314,9 @@ export class GlassCardEditor extends LitElement {
       if (has && !names.includes(k)) names.push(k);
     }
     return html`
-      <div class="list-hint">
+      ${phoneScope()
+        ? html`<div class="list-hint">${t("The same on all screens – to change it, switch Changes apply to above.")}</div>`
+        : html`<div class="list-hint">
         ${t("The screen is made of areas, each with its own cards. The colored one is the main area (rooms); the icons show what usually goes in an area: date, status bar, clock and weather.")}
       </div>
       <div class="presets">
@@ -2303,7 +2336,7 @@ export class GlassCardEditor extends LitElement {
           setGrid({ areas: rows.map((r) => `"${r.join(" ")}"`).join("\n"), columns: p.columns(c.left_width ?? "minmax(320px, 0.36fr)"), rows: p.rows });
         })}
       </div>
-      ${custom ? this._gridWizard(rows, setGrid) : nothing}
+      ${custom ? this._gridWizard(rows, setGrid) : nothing}`}
       ${names.map((n) => {
         const key = LEGACY_AREAS.includes(n) ? n : `areas.${n}`;
         const area = this._areaCards(key);
@@ -2324,7 +2357,8 @@ export class GlassCardEditor extends LitElement {
                   set: (next) => area.set([{ ...panel, cards: next }]),
                 })}
                 <ha-expansion-panel outlined class="sub" .header=${t("Panel settings")} .secondary=${t("Layout, glass and colors of the frame around these cards")}>
-                  ${this._panelEditor(key, panel, (p) => area.set([{ ...p, cards: panel.cards }]))}
+                  ${phoneRow(panel, (p) => area.set([p]))}
+                  ${this._panelEditor(key, phoneScope() ? phoneView(panel) : panel, (p) => area.set([{ ...(phoneScope() ? withPhone(panel, p) : p), cards: panel.cards }]))}
                 </ha-expansion-panel>`
             : this._cardList({ name: key, title: n, hint: AREA_TITLES[n]?.[1] || undefined }, true)}
         </ha-expansion-panel>`;
@@ -2573,6 +2607,8 @@ export class GlassCardEditor extends LitElement {
       }
     }
     window.addEventListener("glass-lang", this._onLang);
+    window.addEventListener("glass-phone-scope", this._onLang);
+    window.addEventListener("glass-preview-mode", this._onLang);
     window.addEventListener("glass-clipboard", this._onLang);
     window.addEventListener("glass-look-clipboard", this._onLang);
   }
@@ -2580,6 +2616,8 @@ export class GlassCardEditor extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback();
     window.removeEventListener("glass-lang", this._onLang);
+    window.removeEventListener("glass-phone-scope", this._onLang);
+    window.removeEventListener("glass-preview-mode", this._onLang);
     window.removeEventListener("glass-clipboard", this._onLang);
     window.removeEventListener("glass-look-clipboard", this._onLang);
   }
@@ -3133,7 +3171,8 @@ export class GlassCardEditor extends LitElement {
               <ha-icon .icon=${i}></ha-icon>${l}
             </button>`,
           )}
-        </div>`
+        </div>
+        ${this._cfg ? phoneRow(this._cfg, (c) => this._replace(c), true) : nothing}`
       : nothing;
     return html`${pv}
       <div class="tabs" role="tablist">
@@ -3183,6 +3222,7 @@ export class GlassCardEditor extends LitElement {
   }
 
   static override styles = [
+    phoneRowStyles,
     css`
     :host {
       display: block;

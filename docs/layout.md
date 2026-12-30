@@ -85,8 +85,8 @@ A [dock](cards/dock.md#another-place-on-a-phone) can move too: at the side of a 
 areas (`left: null` hides the side column on phones, `main: [...]` gives phones their own cards).
 YAML anchors keep it short – the [demo](../examples/demo.yaml) reuses its pages on phones with `*pages`.
 
-Dashboard Studio's **Phone / Tablet** switch previews each mode. A card's order and **Shown on** can
-differ per mode right there; for other differences add a `responsive.mobile` block in the card's YAML.
+In Dashboard Studio switch the preview to **Mobile**: what you change there is for the phone alone and is saved
+in that `responsive.mobile` block – see [Settings for the phone](studio.md#settings-for-the-phone).
 
 ## Pages without pop-ups
 

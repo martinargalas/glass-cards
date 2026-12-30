@@ -7,13 +7,13 @@ import { buildChildren, cardSource, configForMode, forward, type ChildEl, type M
 import { resolveGlass, settings } from "../core/settings";
 import { openSheet, type SheetHandle } from "../core/sheet";
 import { setColumnStyle, type Tint } from "../core/card-sidebar";
-import { lendDock, returnDock } from "../core/dock-lend";
+import { dockHome, dockKept, dockStays, isDockPage, lendDock, returnDock } from "../core/dock-lend";
 import { popupMenu, type MenuKind } from "../core/popup-menu";
 export { popupMenu };
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind, type PeriodSource } from "../core/period";
 import { getOptions, getSelected, onOptions, onSelected, setSelected } from "../core/select";
 import { language } from "../core/settings";
-import { reducedMotion } from "../core/motion";
+import { enter, inStudio, motionOn, movers, reducedMotion } from "../core/motion";
 import { setPageHashes } from "../core/popup-hashes";
 import { findNotesCard, setBadgeSource } from "../core/notes";
 import { runAction } from "../core/actions";
@@ -38,7 +38,7 @@ import type { MenuButton } from "../core/popup-menu";
  *   glass: frosted       # its own glass (default: the window's dark / light glass)
  *   background_opacity: 0  # the window's own glass: its colour 0–100 (80 by day, 74 by night) –
  *   background_blur: 50    #   0 and a blur: only the page behind it, blurred (as Bubble's bg_opacity / bg_blur)
- *   scrim: none          # behind it: dim (default) | blur | none
+ *   scrim: none          # behind it: dim (default) | blur | frosted | none
  *   auto_close: 60       # closes after this many seconds untouched
  *   bottom_menu: periods # while open, the dashboard's dock at the bottom shows (instead of its rooms):
  *   periods: [day, week, month, year]   #   periods: these, for the cards of one glass-period-bar group
@@ -77,12 +77,17 @@ interface PopupConfig extends BaseCardConfig {
   /** its own glass (no `glass`): how much of its colour shows, 0–100, and its blur, px */
   background_opacity?: number;
   background_blur?: number;
-  scrim?: "dim" | "blur" | "none";
+  scrim?: "dim" | "blur" | "frosted" | "none";
   close_outside?: boolean;
   auto_close?: number;
   /** dashboard: over a glass dashboard's own box on a tablet or a computer (beside its docks, within its
    *  edges) instead of `width` and `top`; screen: the whole screen, over its docks too; a phone's is the whole screen either way */
   fit?: "width" | "dashboard" | "screen";
+  /** on a phone: its cards take the whole window below its header, edge to edge and down under the bottom dock – for one
+   *  card with `height: 100%` (a calendar, a map) */
+  phone_fill?: boolean;
+  /** how it comes on a tablet or a computer: slide – up from the bottom edge (default); fade – in its place, sooner there */
+  opening?: "slide" | "fade";
   /* its column, as a sidebar's (core/card-sidebar columnStyle) */
   /** between its cards, px (14) */
   gap?: number;
@@ -148,7 +153,8 @@ export function popupBody(c: PopupConfig, hass: HomeAssistant | undefined, o: { 
     if (hc) {
       head = buildChildren([hc], hass, { nested: false, mode: o.mode });
       if (hass) forward(head, hass);
-      head[0].style.marginBottom = "0";
+      // (none on this device: visible_on)
+      if (head[0]) head[0].style.marginBottom = "0";
     }
   }
   const els = buildChildren(cards, hass, {
@@ -259,6 +265,16 @@ class GlassPopup extends GlassElement<PopupConfig> {
     returnDock(this);
   }
 
+  /** As tall as its window, a card with `height: 100%` taking what the others leave. */
+  private _fills(c: PopupConfig, within: boolean): boolean {
+    return within && (settings.mode === "mobile" ? !!c.phone_fill : c.fit === "dashboard" || c.fit === "screen");
+  }
+
+  /** A dashboard with a main menu (a dock with keep: true) has a button for it: a page there, not a window over it. */
+  isPage(): boolean {
+    return isDockPage(this._config?.hash);
+  }
+
   /** A floating dock's button (home, another page, a room) closes it – its own button too (tapped again), not another
    *  pop-up's: that one's #hash closes it as it comes (_onNav) – closed now, it would take its own hash
    *  away first, lighting the dock's home for a moment (its highlight setting out from there). */
@@ -268,7 +284,11 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const own = !!link && !!this._config && [this._config.hash, ...this._pageHashes()].some((h) => !!h && (link === h || link.endsWith(h)));
     if (own && this._sheet?.open) {
       e.preventDefault();
-      this._sheet.close();
+      // beside a main menu: back to its first page (home); on a phone a page stays, as the tab bar's other pages do
+      // (beside a phone's top dock that stays, too)
+      const home = dockKept() || dockStays();
+      if (home) dockHome();
+      if (home || !this.isPage()) this._sheet.close();
       return;
     }
     if (link?.startsWith("#") || own) return;
@@ -314,12 +334,13 @@ class GlassPopup extends GlassElement<PopupConfig> {
     if (!c?.pages?.[i] || !this._sheet?.open || !this._box) return;
     if (i === this._page) return;
     this._page = i;
-    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && settings.mode !== "mobile" && !!this._overlay(), liftHead: true });
+    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: this._fills(c, !!this._overlay()), liftHead: true });
     this._box.replaceChildren(...box.childNodes);
     // a page's own header (its tabs) in place of the last one's
     this._headBox?.replaceChildren(...head);
     this._els = [...head, ...els];
-    if (!reducedMotion()) this._box.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+    if (c.opening === "fade") this._rise(els);
+    else if (!reducedMotion()) this._box.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
     const h = this._pageHashes()[i];
     if (decodeURIComponent(location.hash) !== h) {
       history.replaceState(history.state, "", location.pathname + location.search + h);
@@ -350,7 +371,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const within = this._overlay();
     // pages: the one its address names (the first otherwise)
     this._page = at > 0 ? at : 0;
-    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: (c.fit === "dashboard" || c.fit === "screen") && settings.mode !== "mobile" && !!within, liftHead: true });
+    const { box, els, head } = popupBody(this._pageConfig(), this._hass, { mode: settings.mode, fill: this._fills(c, !!within), liftHead: true });
     this._els = [...head, ...els];
     this._box = box;
     // its header card above the scrolling cards (header_sticky)
@@ -366,7 +387,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
       title: c.name ?? "",
       icon: c.icon,
       header: c.header,
-      closeButton: c.close_button,
+      closeButton: this.isPage() ? false : c.close_button,
       headerSticky: c.header_sticky,
       width: len(c.width),
       top: len(c.top),
@@ -379,15 +400,19 @@ class GlassPopup extends GlassElement<PopupConfig> {
       blur: c.background_blur,
       scrim: c.scrim,
       closeOutside: c.close_outside,
-      autoClose: () => c.pages?.[this._page]?.auto_close ?? c.auto_close,
+      autoClose: () => (this.isPage() ? 0 : (c.pages?.[this._page]?.auto_close ?? c.auto_close)),
       // in a glass dashboard's overlay: drawn there, under its docks and beside its side docks
       within,
       fit: c.fit === "dashboard",
       cover: c.fit === "screen",
+      bleed: settings.mode === "mobile" && !!c.phone_fill,
+      fade: c.opening === "fade",
       host: this,
       dark: this.nightNow(),
       render: () => html`${box}`,
       head: head.length ? () => html`${headBox}` : undefined,
+      // over a dashboard with a main menu (a dock with keep: true): out of it is home
+      onOutside: dockHome,
       onClose: () => {
         returnDock(this);
         this._els = [];
@@ -396,7 +421,23 @@ class GlassPopup extends GlassElement<PopupConfig> {
         this.sidebarClosed();
       },
     });
+    if (c.opening === "fade") this._rise(els);
     this._lend();
+  }
+
+  /** opening: fade – the window stands in its place at once, its cards rise in one by one, as a dashboard page's. */
+  private _rise(els: ChildEl[]) {
+    if (!motionOn() || inStudio(this) || settings.mode === "mobile") return;
+    const cards = () => movers(els).filter((el) => el.localName !== "glass-popup-header");
+    // unseen from the start; what is in the window is known once its panels have drawn
+    const held = cards();
+    for (const el of held) el.style.opacity = "0";
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        for (const el of held) el.style.removeProperty("opacity");
+        enter(cards());
+      }),
+    );
   }
 
   /** Its bottom menu lent to the dashboard's dock while it is open (core/dock-lend): its pages, periods or pop-ups. */
@@ -491,6 +532,7 @@ class GlassPopup extends GlassElement<PopupConfig> {
     const lang = language(this._hass);
     lendDock({
       owner: this,
+      period: periodGroup(m.source),
       items: m.periods.map((k) => ({ id: k, name: kindName(k, lang) })),
       current: () => readPeriod(this._hass, m.source, m.periods).kind,
       pick: (k) => writePeriod(m.source, { kind: k as PeriodKind, offset: 0 }),

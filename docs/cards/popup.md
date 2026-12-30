@@ -41,11 +41,24 @@ loads them from (see [Layout → Pop-ups](../layout.md#pop-ups)). In
 
 ### On a phone
 
-A pop-up takes the whole screen, and its [header](popup-header.md#on-a-phone) holds its menu.
+A pop-up takes the whole screen, and its [header](popup-header.md#on-a-phone) holds its menu. A [dock at the top](dock.md) with `keep: true` stays over it; the pop-up then opens below that dock.
+
+`phone_fill: true` gives the whole window below the header to one card with `height: 100%` – a calendar goes edge to edge, down under the dock at the bottom.
 
 | Energy | Devices | Climate |
 | --- | --- | --- |
 | ![Energy on a phone](../images/rooms/phone-energy.webp "phone") | ![Devices on a phone](../images/rooms/phone-devices.webp "phone") | ![Climate on a phone](../images/rooms/phone-heating.webp "phone") |
+
+### How it opens
+
+On a tablet or a computer a pop-up slides up from the bottom. `opening: fade` shows it in its place at once and its cards rise in one by one, as a dashboard page's do.
+
+`scrim` is what happens to the page behind it: `dim` (default), `blur`, `none`, or `frosted` – everything but the pop-up and the docks clouds over into milky glass, dark by night.
+
+```yaml
+opening: fade
+scrim: frosted
+```
 
 ### Its own header
 

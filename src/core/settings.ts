@@ -154,8 +154,18 @@ export function resolveGlass(mode: GlassMode | undefined): Exclude<GlassMode, "a
  * dialog is narrower than the device being designed for). Set from the editor;
  * dashboards in preview listen for `glass-preview-mode` on window.
  */
-export const preview: { mode: "mobile" | "tablet" | "desktop"; w?: number; h?: number } = { mode: "tablet" };
+export const preview: { mode: "mobile" | "tablet" | "desktop"; w?: number; h?: number; all?: boolean } = { mode: "tablet" };
+
+/** The preview shows a phone and what is changed there is for the phone alone (`all`: for every screen). */
+export const phoneScope = () => preview.mode === "mobile" && !preview.all;
+export function setPhoneScope(all: boolean) {
+  preview.all = all;
+  window.dispatchEvent(new CustomEvent("glass-phone-scope"));
+}
+
 export function setPreviewMode(mode: "mobile" | "tablet" | "desktop", size?: { w: number; h: number }) {
+  // another device: a phone starts with changes of its own
+  if (mode !== preview.mode) preview.all = false;
   preview.mode = mode;
   preview.w = size?.w;
   preview.h = size?.h;

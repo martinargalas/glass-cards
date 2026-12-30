@@ -13,6 +13,9 @@ export interface HeaderItem {
   on?: boolean;
   /** one of a group of choices (the tabs) – drawn together */
   tab?: boolean;
+  /** shown or hidden, each on its own (a calendar) – with its colour as a dot */
+  shown?: boolean;
+  dot?: string;
   /** the lending card's own material for it (its tabs_glass / tabs_color) – else the header's buttons' */
   glass?: string;
   color?: string;

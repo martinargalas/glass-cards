@@ -1,17 +1,28 @@
 import { defineConfig, type Plugin } from "vite";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 const ENTRY = "glass-cards.js";
 const CORE = "glass-core.js";
 const EDITOR = "glass-editor.js";
-const sha = (...texts: string[]) => {
+const sha = (...texts: (string | Buffer)[]) => {
   const h = createHash("sha256");
   texts.forEach((t) => h.update(t));
   return h.digest("hex").slice(0, 10);
 };
+
+/** The pictures copied beside the bundle: they are asked for with the core's hash, so a changed one changes it too. */
+const pictures = () =>
+  ["demo-assets", "wallpapers", "calendar-photos"].flatMap((dir) => {
+    const at = new URL(`./${dir}/`, import.meta.url);
+    return readdirSync(at, { withFileTypes: true })
+      .filter((f) => f.isFile() && !f.name.startsWith("."))
+      .map((f) => f.name)
+      .sort()
+      .flatMap((name) => [name, readFileSync(new URL(encodeURIComponent(name), at))]);
+  });
 
 /**
  * What is in dist/: glass-cards.js – the resource's address, only an import of glass-core.js; the
@@ -52,7 +63,7 @@ const fileHashes = (): Plugin => ({
       else if (f.imports.length) this.error(`${f.fileName} imports ${f.imports}: a pack may import only types`);
       else point(core, f.fileName, sha(f.code));
     }
-    const both = sha(core.code, editor.code);
+    const both = sha(core.code, editor.code, ...pictures());
     point(entry, CORE, both);
     point(core, EDITOR, both);
     point(editor, CORE, both);

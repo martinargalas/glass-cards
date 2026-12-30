@@ -157,6 +157,23 @@ cameras:
 
 `show_switcher: true` or `false` overrides this.
 
+### All cameras at once
+
+`show_all: true` starts with every camera in one grid: its name, and when it last recorded something and what. The list beside it holds the recordings of all of them. A tap on a picture shows that camera alone, with its time line and controls; **All** in the switch goes back.
+
+To pick the camera in a pop-up's header instead, give the card `switch_group: security_camera` and put a [Tabs](tabs.md) card with `group: security_camera` and `style: dropdown` in the header. The switch in the card goes away.
+
+```yaml
+type: custom:glass-camera
+layout: side
+show_all: true
+cameras:
+  - { camera: camera.front_door, name: Entrance }
+  - { camera: camera.garden, name: Garden }
+  - { camera: camera.garage, name: Garage }
+  - { camera: camera.terrace, name: Terrace }
+```
+
 ### Live picture
 
 The live picture is a WebRTC Camera card inside this card. WebRTC Camera plays the stream through go2rtc and reconnects when it drops. Its settings are passed on unchanged – set on a camera they apply to that camera, set on the card to all of them:
@@ -272,7 +289,9 @@ cameras:
 | `sticky` | boolean | stacked: the picture stays at the top while the recordings scroll under it |
 | `show_live` | boolean | Live picture |
 | `show_events` | boolean | Recordings |
+| `show_all` | boolean | first every camera's picture side by side (a tap shows one alone, All in the switch goes back) |
 | `show_switcher` | boolean | Camera switch – Default: only when no camera is switched elsewhere (its `active`, e.g. a pop-up header's buttons) |
+| `switch_group` | string | its cameras offered in this select group – a drop-down elsewhere picks one (glass-tabs with the same `group`, e.g. in a pop-up's header) |
 | `show_controls` | boolean | Camera's entities |
 | `show_detections` | boolean | What it sees now |
 | `show_timeline` | boolean | Time line |

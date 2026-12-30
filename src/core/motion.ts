@@ -119,6 +119,20 @@ export function holdStill(on: boolean) {
   }
 }
 
+/** A panel, as far as motion goes: whether its cards move instead of it. */
+export interface MovingPanel {
+  /** its cards rise in one by one (a transparent panel, glass holding tiles) – undefined: it moves whole */
+  inner?: () => HTMLElement[];
+}
+
+/** What rises in for these cards: the cards themselves, a panel's own cards where the panel stands still. */
+export function movers(els: Iterable<Element>): HTMLElement[] {
+  return [...els].flatMap((el) => {
+    const inside = (el as Element & MovingPanel).inner?.();
+    return inside ?? [el as HTMLElement];
+  });
+}
+
 /** The dashboard's `motion` (default on). */
 let enabled = true;
 /** When the dashboard first showed: cards that render soon after join its entrance. */
@@ -136,6 +150,16 @@ export function startIntro() {
 
 export function motionOn(): boolean {
   return enabled && !reduced();
+}
+
+/** A dock's page pop-up left for the page still picked under it: that page's cards rise in as on any page change. */
+const backs = new Set<() => void>();
+export function onPageBack(cb: () => void): () => void {
+  backs.add(cb);
+  return () => backs.delete(cb);
+}
+export function pageBack() {
+  if (motionOn()) backs.forEach((cb) => cb());
 }
 
 /** Within the dashboard's entrance: a card rendered now rises in with it. */
@@ -205,22 +229,30 @@ export function enter(els: HTMLElement[], delay = 0) {
     const base = items.reduce((m, q) => Math.max(m, q.delay), 0);
     let big = 0;
     let small = 0;
+    // a page of many cards comes in as quickly as one of a few: the last starts within 0.2 s
+    const tiles = items.filter((q) => isTile(q.el)).length;
+    const step = (n: number, each: number, all: number) => Math.min(each, all / Math.max(1, n - 1));
+    const bigStep = step(items.length - tiles, 50, 200);
+    const tileStep = step(tiles, 50, 240);
     for (const { el } of items) {
       const tile = isTile(el);
       const i = tile ? small++ : big++;
       // tiles follow the big cards a moment later, as their own sequence
-      const start = base + (tile ? 120 + i * 70 : i * 60);
+      const start = base + (tile ? 60 + i * tileStep : i * bigStep);
       const frames = tile
         ? [
             { opacity: 0, transform: `translateY(30px) rotate(${i % 2 ? 1.6 : -1.6}deg) scale(0.96)` },
+            { opacity: 1, offset: 0.4 },
             { opacity: 1, transform: "none" },
           ]
         : [
             { opacity: 0, transform: "translateY(26px) scale(0.988)" },
+            // seen early, still on its way
+            { opacity: 1, offset: 0.4 },
             { opacity: 1, transform: "none" },
           ];
       el.style.removeProperty("opacity");
-      el.animate(frames, { duration: tile ? 850 : 750, delay: start, easing: tile ? SPRING : EXPO_OUT, fill: "backwards" });
+      el.animate(frames, { duration: tile ? 800 : 700, delay: start, easing: tile ? SPRING : EXPO_OUT, fill: "backwards" });
       // its numbers count up again as it comes
       for (const [card, cb] of watchers) if (within(card, el)) cb(start);
     }
@@ -234,14 +266,14 @@ export function enter(els: HTMLElement[], delay = 0) {
  */
 export function leave(els: HTMLElement[]): Promise<() => void> {
   if (!motionOn() || !els.length) return Promise.resolve(() => {});
-  const step = Math.min(10, 60 / Math.max(1, els.length - 1));
+  const step = Math.min(8, 30 / Math.max(1, els.length - 1));
   const anims = els.map((el, i) =>
     el.animate(
       [
         { opacity: 1, transform: "none" },
         { opacity: 0, transform: "translateY(8px) scale(0.985)" },
       ],
-      { duration: 200, delay: i * step, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" },
+      { duration: 130, delay: i * step, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" },
     ),
   );
   return Promise.all(anims.map((a) => a.finished.catch(() => undefined))).then(() => () => anims.forEach((a) => a.cancel()));

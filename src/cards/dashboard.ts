@@ -1,4 +1,5 @@
 import { checkDemosOnce } from "../demo/stamp";
+import { onPageScrim, scrimIn } from "../core/page-scrim";
 import { scheduleAll, setWallpaper, wallpaperUrl } from "../core/liquid-gl";
 
 /** The wallpaper last shown: put back as soon as the page loads, before the dashboard
@@ -49,7 +50,7 @@ import { cardEditor } from "../editor/lazy";
 import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { findSideDocks } from "../core/dock-space";
-import { dockClaimed, dockLoan, onDockLoan } from "../core/dock-lend";
+import { dockClaimed, dockLoan, dockStays, onDockLoan } from "../core/dock-lend";
 import { holdStill, setMotion, startIntro } from "../core/motion";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, cardKind, ident, overlayCards, parseAreas, dragGridLine, dragResult, rememberPopups, splitTracks, trackList, trackOne, type OverlaySource, type Preset } from "../core/layout";
 import { buildChildren, configForMode, forward, type ChildEl, type Mode } from "../core/container";
@@ -354,9 +355,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return false;
   }
 
-  private _modeFor(width: number): Mode {
+  private _modeFor(width: number, c = this._config): Mode {
     if (this._preview) return preview.mode;
-    const c = this._config;
     if (c?.layout && c.layout !== "auto") return c.layout;
     const mobile = c?.breakpoints?.mobile ?? c?.breakpoint ?? 700;
     const desktop = c?.breakpoints?.desktop ?? 1500;
@@ -410,6 +410,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._mode = mode;
     settings.mode = mode;
     this.setAttribute("mode", mode);
+    if (flipped) this._applyGlobals(configForMode(this._config, mode) as DashboardConfig);
     const { c, g, sources, areas, area } = this._areasFor(mode);
     this._eff = c;
     this._areas = areas;
@@ -546,6 +547,16 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
   }
 
+  /** No dock will float at the bottom here: its own docks stand elsewhere (undefined: not known until its overlay loads). */
+  noBottomDock(): boolean | undefined {
+    const c = this._config;
+    if (!c) return undefined;
+    const docks = (c.overlay ?? []).filter((x) => (x as { type?: string }).type === "custom:glass-dock").map((x) => configForMode(x as BaseCardConfig, settings.mode) as Record<string, any> | null);
+    if (docks.some((d) => d && !d.inline && !["top", "left", "right", "inline"].includes(d.side))) return false;
+    // none of its own: one may come with the pop-ups' dashboard
+    return docks.length || !c.overlay_source ? true : undefined;
+  }
+
   private async _loadOverlay() {
     const job = this._overlayJob;
     if (!job || this._overlayBusy || (this._preview && !this.studioOverlay) || !this.isConnected || !this._hass) return;
@@ -585,9 +596,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // a glass pop-up's bottom edge: the dashboard's (its areas'), the bottom dock staying over it; on a phone
     // the screen's, its content fading out where the bottom dock is (and scrolling clear of it)
     ov.style.setProperty("--glass-pop-b", `${this._preview || !side ? 0 : this._areasRoom()}px`);
-    // a phone's dock at the top holding a pop-up's menu: the pop-up opens below it
+    // a phone's dock at the top holding a pop-up's menu, or staying as it is (keep): the pop-up opens below it
     const lent = dockLoan();
-    ov.style.setProperty("--glass-pop-t", `${!side && !this._preview && lent && !lent.hidden && !lent.studio && !dockClaimed() ? (this._dockTopRoom ?? 0) + (this._viewT > 0 ? this._viewT : 0) : 0}px`);
+    ov.style.setProperty("--glass-pop-t", `${!side && !this._preview && (dockStays() || (lent && !lent.hidden && !lent.studio && !dockClaimed())) ? (this._dockTopRoom ?? 0) + (this._viewT > 0 ? this._viewT : 0) : 0}px`);
     // a glass pop-up with `fit: dashboard`: the dashboard's box (its areas), its distance from the screen's edges
     const box = this._preview || !side ? undefined : this._areasBox();
     for (const [k, v] of Object.entries(box ?? { t: 0, l: 0, r: 0, b: 0 })) ov.style.setProperty(`--glass-area-${k}`, `${v}px`);
@@ -977,7 +988,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
    * warm at dawn, neutral during the day, faint amber at dusk, deep blue at night.
    */
   private _tint(hass: HomeAssistant | undefined, dark = false): string {
-    if (this._config.time_tint === false || !hass) return "transparent";
+    if ((this._eff ?? this._config).time_tint === false || !hass) return "transparent";
     // on dark glass a tint shows far more than on light: a third as strong there (no brown panels at dusk)
     const a = (x: number) => +(dark ? x / 3 : x).toFixed(3);
     // editor preview forced to day / night: no sunset tones, the night tint by the switch
@@ -994,17 +1005,18 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   }
 
   private _toned = "";
+  private _liquidSet: string[] = [];
 
   /**
    * The dashboard's glass tone (glass_tone: cool | warm) as the tint its panels and cards inherit –
    * under a tint set for the dashboard's glass, and under any card's own.
    */
   private _applyTone(dark: boolean) {
-    const tone = GLASS_TONES[this._config.glass_tone ?? ""]?.[dark ? "night" : "day"];
+    const tone = GLASS_TONES[(this._eff ?? this._config).glass_tone ?? ""]?.[dark ? "night" : "day"];
     // pills on the glass (Apple Home's): the tone alone, a tint of the tiles is not theirs
     if (tone) this.style.setProperty("--glass-tone", `rgba(${tone[0]}, ${tone[1]})`);
     else this.style.removeProperty("--glass-tone");
-    const c = this._config as Record<string, any>;
+    const c = (this._eff ?? this._config) as Record<string, any>;
     const levels = tone ? (["panel", "tile"] as const).filter((l) => !c[l === "panel" ? "glass_tint" : "tile_tint"]) : [];
     for (const l of this._toned.split(" ").filter((x) => x && !(levels as string[]).includes(x))) {
       // a tint set meanwhile stays
@@ -1083,25 +1095,25 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     }
     this.style.setProperty("--glass-tint", this._tint(this._hass, dark));
     this._applyTone(dark);
+    const eff = this._eff ?? this._config;
     // the round buttons one size across the cards (core/styles --g-round)
-    for (const [k, v] of [["--glass-round-button", this._config.round_button_size], ["--glass-round-button-primary", this._config.round_button_primary_size]] as const) {
+    for (const [k, v] of [["--glass-round-button", eff.round_button_size], ["--glass-round-button-primary", eff.round_button_primary_size]] as const) {
       if (typeof v === "number" && v > 0) this.style.setProperty(k, `${v}px`);
       else this.style.removeProperty(k);
     }
     // liquid: { rim_intensity: 0.05 } → --glass-liquid-rim-intensity, inherited by every card
-    for (const [k, v] of Object.entries(this._config.liquid ?? {})) {
-      this.style.setProperty(`--glass-liquid-${k.replace(/_/g, "-")}`, String(v));
-    }
+    const liquid = Object.entries(eff.liquid ?? {}).map(([k, v]) => [`--glass-liquid-${k.replace(/_/g, "-")}`, String(v)]);
+    for (const k of this._liquidSet) if (!liquid.some(([x]) => x === k)) this.style.removeProperty(k);
+    for (const [k, v] of liquid) this.style.setProperty(k, v);
+    this._liquidSet = liquid.map(([k]) => k);
   }
 
   protected override nightNow(): boolean {
     return this._night(this._hass);
   }
 
-  override setConfig(config: DashboardConfig) {
-    // Global defaults first, so children created below already see them – by night with its `dark:`
-    this._rawConfig = config;
-    const c = nightConfig(config, this.nightNow());
+  /** What the cards read from the dashboard: its glass, its theme – this device's (a phone may have its own). */
+  private _applyGlobals(c: DashboardConfig) {
     const look = lookOf(c.look);
     settings.glass = c.glass ?? look?.glass ?? "auto";
     settings.tile_glass = c.tile_glass ?? look?.tile_glass;
@@ -1124,6 +1136,13 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
         requestAnimationFrame(() => requestAnimationFrame(() => scheduleAll()));
       }, 80);
     this._theme = theme;
+  }
+
+  override setConfig(config: DashboardConfig) {
+    // Global defaults first, so children created below already see them – by night with its `dark:`
+    this._rawConfig = config;
+    const c = nightConfig(config, this.nightNow());
+    this._applyGlobals(configForMode(c, this._modeFor(this.offsetWidth || window.innerWidth, c)) as DashboardConfig);
     super.setConfig(config);
     this._syncDemo();
     // Editor typing sends a config per keystroke: rebuild once it settles.
@@ -1240,10 +1259,17 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     st.scale = k.toFixed(4);
   };
 
+  /** a page on milky glass (a panel with scrim: frosted) shown: the wallpaper clouds over */
+  private _unscrim?: () => void;
+  private _onScrim = () => {
+    this.renderRoot.querySelector(".page-scrim")?.classList.toggle("open", scrimIn(this));
+  };
+
   override connectedCallback() {
     super.connectedCallback();
     // a pop-up's menu lent to a phone's top dock: the pop-up then starts below it
     this._unloan = onDockLoan(() => requestAnimationFrame(() => this.isConnected && this._fitPopups()));
+    this._unscrim = onPageScrim(this._onScrim);
     window.addEventListener("glass-sheet-push", this._onPush);
     window.addEventListener("hashchange", this._onPopHash);
     window.addEventListener("location-changed", this._onPopHash);
@@ -1311,6 +1337,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (this._config?.animations === false && !this._preview) holdStill(false);
     this._headerRo?.disconnect();
     this._headerSeen = undefined;
+    this._unscrim?.();
     this._unloan?.();
     this._unloan = undefined;
     window.removeEventListener("glass-sheet-push", this._onPush);
@@ -1388,7 +1415,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       )}${this._grips()}
     </div>`;
     const overlay = html`<glass-overlay-view class="overlay">${this._areas.overlay ?? nothing}</glass-overlay-view>`;
-    if (!this._preview) return html`${dash}${overlay}`;
+    if (!this._preview) return html`<div class="page-scrim"></div>${dash}${overlay}`;
     // editor preview: the dashboard with its dock below, scaled to fit, on the wallpaper if asked
     let bg = "";
     if (this.previewBackground) {
@@ -1430,6 +1457,28 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       /* Dark appearance: same tokens, darker glass (core/styles nightVars). Inherited by every card inside. */
       :host([dark]) {
         ${nightVars}
+      }
+      /* behind the cards, over the wallpaper: a pop-up's frosted scrim (core/sheet) */
+      .page-scrim {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(244, 245, 247, 0.34), rgba(244, 245, 247, 0.44));
+        -webkit-backdrop-filter: blur(32px) saturate(110%);
+        backdrop-filter: blur(32px) saturate(110%);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.45s cubic-bezier(0.3, 0, 0.2, 1),
+          visibility 0s 0.45s;
+      }
+      :host([dark]) .page-scrim {
+        background: linear-gradient(180deg, rgba(22, 24, 30, 0.4), rgba(22, 24, 30, 0.5));
+      }
+      .page-scrim.open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.45s cubic-bezier(0.3, 0, 0.2, 1);
       }
       .dash {
         box-sizing: border-box;

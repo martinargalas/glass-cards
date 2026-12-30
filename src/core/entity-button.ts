@@ -56,6 +56,15 @@ export const DEFAULT_ACTIVE: Record<string, string[]> = {
 
 export const DEFAULT_COLOR: Record<string, string> = { light: "yellow", binary_sensor: "red", lock: "red", alarm_control_panel: "red" };
 
+/** Where the buttons' colours come from: `kind` – by what they are (lights yellow, warnings red, the rest blue); `accent` –
+ *  the same, the rest in the dashboard's accent; `theme` – its three colours: lights, players, the rest. Warnings stay red. */
+export type ButtonColors = "kind" | "accent" | "theme";
+export function kindColor(domain: string, by: ButtonColors = "kind"): string {
+  if (by === "theme" && domain === "light") return "accent-2";
+  if (by === "theme" && domain === "media_player") return "accent-3";
+  return DEFAULT_COLOR[domain] ?? (by === "kind" ? "blue" : "accent");
+}
+
 /** a washer's source, if this button is one */
 export function washerOf(e: RoomEntityConfig): WasherSource | undefined {
   if (e.washer === false || (!e.washer && !isSmartThingsJob(e.entity))) return undefined;

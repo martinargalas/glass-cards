@@ -31,6 +31,7 @@ YAML is there for when you want to copy, share or fine-tune.
 
 | Card | |
 | --- | --- |
+| [Activity](cards/activity.md) | What happened at home, day by day, and who did it – from Home Assistant's logbook |
 | [Calendar](cards/calendar.md) | Upcoming events, grouped by day |
 | [Clock and weather](cards/clock-weather.md) | Big clock, the weather now and a forecast with temperature bars |
 | [Date header](cards/date-header.md) | The date or a greeting, holidays, name days, one-line facts |

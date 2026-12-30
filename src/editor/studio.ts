@@ -5,7 +5,9 @@ import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
-import { language, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
+import { language, phoneScope, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
+import { phoneView, withPhone } from "../core/phone";
+import { phoneRow, phoneRowStyles, phoneSame } from "./phone-row";
 import { LiquidController } from "../core/liquid";
 import { assetUrl } from "../core/liquid-gl";
 import { addStarterDashboard, STARTER_URL } from "./starter";
@@ -547,6 +549,30 @@ export class GlassStudio extends LitElement {
     return this._mainOf.main;
   }
 
+  /** Can the card at `path` have settings of its own on a phone: built by a glass container, not in a sidebar. */
+  private _phoneOk(path: Path): boolean {
+    if (!isCard(path) || path[0] === "responsive" || this._sbCardOf(path) || this._placeOf(path)) return false;
+    const holder = path[path.length - 2] === "cards" ? (get(this._config, path.slice(0, -2)) as Cfg | undefined) : undefined;
+    return !holder?.type || String(holder.type).startsWith("custom:glass-");
+  }
+  /** Is a change of the card at `path` for the phone alone now. */
+  private _phoneAt(path: Path): boolean {
+    return phoneScope() && this._phoneOk(path);
+  }
+  /** The card at `path` as its settings show it: on a phone with the phone's own. */
+  private _viewOf(path: Path, card: Cfg): Cfg {
+    return this._phoneAt(path) ? phoneView(bareCard(card)) : bareCard(card);
+  }
+  /** Writes the card at `path`, changed on what `_viewOf` gave: for the phone alone, or for every screen. */
+  private _writeCard(path: Path, next: Cfg) {
+    const card = get(this._config, path) as Cfg;
+    this._set(this._with(path, withStudioName(this._phoneAt(path) ? withPhone(bareCard(card), next) : next, card?.studio_name)));
+  }
+  /** The dashboard card's own settings, likewise. */
+  private _dashView(): Cfg {
+    return phoneScope() ? phoneView(this._main(), true) : this._main();
+  }
+
   private _with(path: Path, value: Cfg | undefined): Cfg {
     const root = this._draft(path.slice(0, -1));
     const parent = get(root, path.slice(0, -1));
@@ -682,6 +708,19 @@ export class GlassStudio extends LitElement {
     if (all.some((p) => within(tg.list, p) || (tg.group && within(tg.group.anchor, p))) || !Array.isArray(get(this._config, tg.list))) return;
     const before = this._config;
     const past = this._past;
+    if (tg.anchor && all.every((p) => same(p.slice(0, -1), tg.list) && this._phoneOrder(p))) {
+      const cards = all.map((p) => get(before, p) as Cfg);
+      if (cards.some((c) => this._jsonOf(c) === this._jsonOf(tg.anchor!))) return;
+      let anchor = tg.anchor;
+      all.forEach((p, k) => {
+        this._sel = p;
+        this._reorder(tg.list, anchor, k ? true : tg.after!, true);
+        anchor = get(this._config, p) as Cfg;
+      });
+      if (this._config !== before) this._past = [...past.slice(-49), before];
+      this._setMarks(all);
+      return;
+    }
     // the places once the others are taken out
     const less = (list: Path, i: number) => rest.filter((p) => same(p.slice(0, -1), list) && (p[p.length - 1] as number) < i).length;
     const now = (p: Path) => p.map((k, d) => (typeof k === "number" ? k - less(p.slice(0, d), k) : k));
@@ -716,6 +755,12 @@ export class GlassStudio extends LitElement {
 
   private _dropOne(from: Path, tg: NonNullable<GlassStudio["_target"]>) {
     if (tg.group) return this._group(from, tg.group.anchor, tg.group.layout, tg.group.after);
+    // on a phone alone: its order there, the list stays as the other screens have it
+    if (tg.anchor && same(from.slice(0, -1), tg.list) && this._phoneOrder(from)) {
+      this._sel = from;
+      this._reorder(tg.list, tg.anchor, tg.after!, true);
+      return;
+    }
     this._move(from, tg.list, tg.i);
     if (tg.anchor) this._reorder(tg.list, tg.anchor, tg.after!);
   }
@@ -803,21 +848,58 @@ export class GlassStudio extends LitElement {
    * order, not the list's – so the moved card is put next to the anchor there too
    * (every card of the list gets its place on this device).
    */
-  private _reorder(list: Path, anchor: Cfg, after: boolean) {
+  private _reorder(list: Path, anchor: Cfg, after: boolean, own = false) {
     const mode = preview.mode;
     const cards = get(this._config, list) as Cfg[] | undefined;
     const moved = this._sel.length ? (get(this._config, this._sel) as Cfg) : undefined;
-    if (!cards || !moved || !cards.some((c) => orderOn(c, mode) !== "")) return;
-    const pos = (c: Cfg, i: number) => (orderOn(c, mode) === "" ? 0 : Number(orderOn(c, mode))) * 1000 + i;
-    const seen = cards.map((c, i) => ({ c, k: pos(c, i) })).sort((a, b) => a.k - b.k).map((x) => x.c);
-    const visual = seen.filter((c) => c !== moved);
+    if (!cards || !moved || (!own && !cards.some((c) => orderOn(c, mode) !== ""))) return;
+    const visual = this._inOrder(cards).filter((c) => c !== moved);
     const a = visual.findIndex((c) => this._jsonOf(c) === this._jsonOf(anchor));
     if (a < 0) return;
     visual.splice(after ? a + 1 : a, 0, moved);
     const root = this._draft(list);
     const arr = get(root, list) as Cfg[];
     cards.forEach((c, i) => (arr[i] = withOrder(arr[i], mode, String(visual.indexOf(c) + 1))));
-    this._set(root, false);
+    this._set(root, own);
+  }
+
+  /** The cards of a list as the previewed device orders them. */
+  private _inOrder(cards: Cfg[], mode: string = preview.mode): Cfg[] {
+    const pos = (c: Cfg, i: number) => (Number(orderOn(c, mode as any)) || 0) * 1000 + i;
+    return cards.map((c, i) => ({ c, k: pos(c, i) })).sort((a, b) => a.k - b.k).map((x) => x.c);
+  }
+
+  /** The indexes of a list in the order the previewed device shows them. */
+  private _seenIdx(list: Path): number[] {
+    const cards = (get(this._config, list) as Cfg[] | undefined) ?? [];
+    return this._inOrder(cards).map((c) => cards.indexOf(c));
+  }
+  /** Where a new card goes in the list to show right before its card `k` on the previewed device: after the one shown before it. */
+  private _before(list: Path, k: number): number {
+    const seen = this._seenIdx(list);
+    const at = seen.indexOf(k);
+    return at < 0 ? k : at ? seen[at - 1] + 1 : 0;
+  }
+
+  /** Is the card moved among its siblings for the phone alone (a panel with pages has one order for all). */
+  private _phoneOrder(path: Path): boolean {
+    if (!this._phoneAt(path)) return false;
+    const holder = path[path.length - 2] === "cards" ? (get(this._config, path.slice(0, -2)) as Cfg | undefined) : undefined;
+    return !holder || !(configForMode(holder as any, "mobile") as Cfg | null)?.pages;
+  }
+
+  /** A card new in a list whose cards have an order of their own on a device: it follows the one before it there too. */
+  private _settleIn(list: Cfg[], at: number) {
+    for (const m of DEVICE_MODES) {
+      const has = (c: Cfg) => c?.responsive?.[m]?.view_layout?.order !== undefined;
+      if (has(list[at])) list[at] = withOrder(list[at], m, "");
+      const card = list[at];
+      const others = list.filter((_, i) => i !== at);
+      if (!others.some(has)) continue;
+      const visual = this._inOrder(others, m);
+      visual.splice(at ? visual.indexOf(list[at - 1]) + 1 : 0, 0, card);
+      list.splice(0, list.length, ...list.map((c) => withOrder(c, m, String(visual.indexOf(c) + 1))));
+    }
   }
 
   /** Moves the node at `from` into list `to` before index `i`. */
@@ -840,6 +922,7 @@ export class GlassStudio extends LitElement {
     // `to` may run through the list the node left, past its index
     const shifted = same(to.slice(0, from.length - 1), from.slice(0, -1)) && typeof to[from.length - 1] === "number" && (to[from.length - 1] as number) > fi;
     dst.splice(i, 0, node);
+    this._settleIn(dst, i);
     this._set(root);
     const toPath = shifted ? [...to.slice(0, from.length - 1), (to[from.length - 1] as number) - 1, ...to.slice(from.length)] : to;
     this._sel = [...toPath, i];
@@ -856,6 +939,7 @@ export class GlassStudio extends LitElement {
     }
     const at = i ?? arr!.length;
     arr!.splice(at, 0, card);
+    this._settleIn(arr!, at);
     this._set(root);
     this._sel = [...list, at];
     this._checkPage(list, card, at);
@@ -949,7 +1033,7 @@ export class GlassStudio extends LitElement {
     const path = a.list.slice(0, -1);
     const panel = get(this._config, path) as Cfg | undefined;
     if (!panel) return;
-    this._set(this._with(path, { ...panel, row_heights: a.rows }));
+    this._writeCard(path, { ...this._viewOf(path, panel), row_heights: a.rows });
   }
 
   /* ── preview ───────────────────────────────────────────────────────────── */
@@ -1533,15 +1617,17 @@ export class GlassStudio extends LitElement {
         const ref = (prev ?? next)!.r;
         const y = prev && next ? (prev.r.bottom + next.r.top) / 2 : prev ? prev.r.bottom + 8 : next!.r.top - 8;
         const b = this._box(new DOMRect(ref.left + ref.width / 2, y, 0, 0))!;
-        return { list, i: prev ? prev.k + 1 : next!.k, x: b.x, y: b.y };
+        return { list, i: prev ? prev.k + 1 : this._before(list, next!.k), x: b.x, y: b.y };
       }
       layout = "grid";
     }
     const across = layout === "row";
     const grid = layout === "grid";
     // insertion index: the cards before the pointer (reading order in a grid)
+    const seen = this._seenIdx(list);
+    const shown = seen.length === rects.length ? seen.map((k) => rects[k]) : rects;
     let i = 0;
-    rects.forEach((r, k) => {
+    shown.forEach((r, k) => {
       if (!r) return;
       const before = across
         ? e.clientX > r.left + r.width / 2
@@ -1550,8 +1636,8 @@ export class GlassStudio extends LitElement {
           : e.clientY > r.top + r.height / 2;
       if (before) i = k + 1;
     });
-    const prev = rects[i - 1];
-    const next = rects[i];
+    const prev = shown[i - 1];
+    const next = shown[i];
     let x: number;
     let y: number;
     if (!prev && !next) {
@@ -1569,7 +1655,7 @@ export class GlassStudio extends LitElement {
       y = prev && next ? (prev.bottom + next.top) / 2 : prev ? prev.bottom + 8 : next!.top - 8;
     }
     const b = this._box(new DOMRect(x, y, 0, 0))!;
-    return { list, i, x: b.x, y: b.y };
+    return { list, i: shown === rects ? i : i ? seen[i - 1] + 1 : 0, x: b.x, y: b.y };
   }
 
   /**
@@ -1592,7 +1678,7 @@ export class GlassStudio extends LitElement {
     };
     // along the container's axis: a new card before / after this one
     const along = across ? nearX : nearY;
-    if (along) return { list, i: along > 0 ? i + 1 : i, ...at(across ? "x" : "y", along) };
+    if (along) return { list, i: along > 0 ? i + 1 : this._before(list, i), ...at(across ? "x" : "y", along) };
     // under a card in a grid: a new card in the same column of the next row – it takes the
     // place of the card below (which moves on by one); with no card below it goes last
     if (layout === "grid" && nearY > 0 && siblings) {
@@ -1601,7 +1687,7 @@ export class GlassStudio extends LitElement {
       const rowTop = Math.min(...below.map((b) => b.s.top));
       const next = below.filter((b) => Math.abs(b.s.top - rowTop) < 4).sort((a, b) => a.s.left - b.s.left);
       const under = next.find((b) => b.s.right > r.left + 1);
-      const at = under ? under.k : next.length ? next[next.length - 1].k + 1 : rects.length;
+      const at = under ? this._before(list, under.k) : next.length ? next[next.length - 1].k + 1 : rects.length;
       const b = this._box(new DOMRect(r.left + r.width / 2, r.bottom, 0, 0))!;
       return { list, i: at, x: b.x, y: b.y, below: true };
     }
@@ -1822,12 +1908,13 @@ export class GlassStudio extends LitElement {
     if (this._sideOpen) requestAnimationFrame(() => this._sbTheme());
     this._fitAddPop();
     void this._loadSources();
-    if (this._dashEditor && (this._dashEditor as any)._studioCfg !== this._main()) {
-      (this._dashEditor as any)._studioCfg = this._main();
-      (this._dashEditor as any).savedConfig = this._past[0] ?? this._main();
+    if (this._dashEditor && (this._dashEditor as any)._studioCfg !== this._dashView()) {
+      (this._dashEditor as any)._studioCfg = this._dashView();
+      const saved = this._past[0] ?? this._main();
+      (this._dashEditor as any).savedConfig = phoneScope() ? phoneView(saved, true) : saved;
       this._dashEditor.hass = this._cardHass;
       this._dashEditor.lovelace = this.lovelace;
-      this._dashEditor.setConfig(this._main());
+      this._dashEditor.setConfig(this._dashView());
     }
   }
 
@@ -2056,6 +2143,14 @@ export class GlassStudio extends LitElement {
     const lookClip = getLookClip();
     const look = lookSchemaFor(card, this._cardHass);
     const k = kids(card);
+    // for the phone alone: its neighbours as they show there
+    const seen = this._phoneOrder(path) ? this._inOrder((get(this._config, list) as Cfg[]).filter((c) => shownOn(c, "mobile"))) : undefined;
+    const at = seen?.indexOf(card) ?? -1;
+    const step = (d: 1 | -1) => {
+      if (!seen || at < 0) return this._move(path, list, d < 0 ? i - 1 : i + 2);
+      this._sel = path;
+      this._reorder(list, seen[at + d], d > 0, true);
+    };
     const remove = () => {
       this._set(this._with(path, undefined));
       if (within(this._sel, path)) this._sel = n > 1 ? [...list, Math.min(i, n - 2)] : list;
@@ -2064,8 +2159,8 @@ export class GlassStudio extends LitElement {
       if (clip) this._pasteClip(into, at);
     };
     return [
-      { icon: "mdi:arrow-up", label: "Move up", run: () => this._move(path, list, i - 1), disabled: i === 0 },
-      { icon: "mdi:arrow-down", label: "Move down", run: () => this._move(path, list, i + 2), disabled: i >= n - 1 },
+      { icon: "mdi:arrow-up", label: "Move up", run: () => step(-1), disabled: at < 0 ? i === 0 : at === 0 },
+      { icon: "mdi:arrow-down", label: "Move down", run: () => step(1), disabled: at < 0 ? i >= n - 1 : at >= seen!.length - 1 },
       { icon: "mdi:rename-outline", label: "Rename…", key: "F2", run: () => this._startRename(path) },
       { icon: "mdi:content-duplicate", label: "Duplicate", key: "⌘D", run: () => this._insert(list, structuredClone(card), i + 1) },
       { icon: "mdi:content-copy", label: "Copy", key: "⌘C", run: () => setClip([card]) },
@@ -2082,7 +2177,7 @@ export class GlassStudio extends LitElement {
       // its look: materials, colours, fonts and icons – no entities (see look-clip)
       ...(look ? [{ icon: "mdi:palette-swatch-outline", label: "Copy card look", run: () => setLookClip({ kind: "card", title: describeCard(card).title, items: copyLook(look, card) }) }] : []),
       ...(look && lookClip && JSON.stringify(pasteCardLook(card, look, lookClip)) !== JSON.stringify(card)
-        ? [{ icon: "mdi:format-paint", label: lookClip.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._set(this._with(path, pasteCardLook(card, look, lookClip))) }]
+        ? [{ icon: "mdi:format-paint", label: lookClip.kind === "card" ? "Paste look" : "Paste look on every part", run: () => this._writeCard(path, pasteCardLook(this._viewOf(path, card), look, lookClip)) }]
         : []),
       ...(clip && k ? [{ icon: "mdi:tray-arrow-down", label: "Paste into", run: () => paste([...path, ...k.at]) }] : []),
       // in a paged panel: this card starts a page of its own (or not any more)
@@ -2370,7 +2465,7 @@ export class GlassStudio extends LitElement {
     if (!path) return;
     const card = get(this._config, path) as Cfg;
     const mob = d.mode === "mobile" ? card.responsive?.mobile : undefined;
-    const own = mob && (d.key in mob || "layout" in mob || "columns" in mob || "rows" in mob);
+    const own = this._phoneAt(path) || (mob && (d.key in mob || "layout" in mob || "columns" in mob || "rows" in mob));
     const next = own ? { ...card, responsive: { ...card.responsive, mobile: { ...mob, [d.key]: d.value } } } : { ...card, [d.key]: d.value };
     this._set(this._with(path, next));
     this._sel = path;
@@ -2397,6 +2492,13 @@ export class GlassStudio extends LitElement {
       return vl ? { ...rest, view_layout: vl } : rest;
     };
     const mob = d.mode === "mobile" ? card.responsive?.mobile : undefined;
+    if (this._phoneAt(path)) {
+      const view = this._viewOf(path, card);
+      this._writeCard(path, put(view, size(view.view_layout)));
+      this._sel = path;
+      this.requestUpdate();
+      return;
+    }
     const next = mob?.view_layout ? { ...card, responsive: { ...card.responsive, mobile: put(mob, size(mob.view_layout)) } } : put(card, size(card.view_layout));
     this._set(this._with(path, next));
     this._sel = path;
@@ -4556,7 +4658,21 @@ export class GlassStudio extends LitElement {
     return { span: Number(eff.view_layout?.span) || 1, rows: Number(eff.view_layout?.row_span) || 1 };
   }
 
-  /** The card with a new span (1 = no key). */
+  /** The card at `path` with a new span (1 = no key): the phone's own, or the one of all screens – a phone's own then goes. */
+  private _setSpan(path: Path, span: number, rows: number) {
+    let card = get(this._config, path) as Cfg;
+    const mob = card.responsive?.mobile;
+    if (preview.mode === "mobile" && !this._phoneAt(path) && mob?.view_layout) {
+      const { span: _s, row_span: _r, ...vl } = mob.view_layout;
+      const { view_layout: _v, ...rest } = mob;
+      const mobile = Object.keys(vl).length ? { ...rest, view_layout: vl } : rest;
+      const { mobile: _m, ...others } = card.responsive;
+      const responsive = Object.keys(mobile).length ? { ...others, mobile } : others;
+      const { responsive: _, ...plain } = card;
+      card = Object.keys(responsive).length ? { ...plain, responsive } : plain;
+    }
+    this._writeCard(path, this._withSpan(this._viewOf(path, card), span, rows));
+  }
   private _withSpan(card: Cfg, span: number, rows: number): Cfg {
     const vl = { ...(card.view_layout ?? {}) };
     if (span > 1) vl.span = span;
@@ -4599,7 +4715,7 @@ export class GlassStudio extends LitElement {
     const grid = this._parentLayout(sel) === "grid";
     const cols = grid ? this._gridCols(sel) : 0;
     const cur = this._spanOf(card);
-    const setS = (span: number, rows: number) => this._set(this._with(sel, this._withSpan(card, span, rows)));
+    const setS = (span: number, rows: number) => this._setSpan(sel, span, rows);
     const on = DEVICE_MODES.filter((m) => shownOn(card, m));
     const tabs = card.type === "custom:glass-tabs" ? undefined : tabsAmong(get(this._config, sel.slice(0, -1)));
     const picks = tabs ? [card.visibility ?? []].flat().filter((v: any) => v?.condition === "select" && String(v.group) === tabsGroup(tabs)).flatMap((v: any) => [v.id].flat().map(String)) : [];
@@ -4685,9 +4801,14 @@ export class GlassStudio extends LitElement {
     this._rz = undefined;
     this._resizing = undefined;
     if (!r || !z || (z.span === r.span && z.rows === r.rows)) return;
-    this._set(this._with(r.path, this._withSpan(get(this._config, r.path) as Cfg, z.span, z.rows)));
+    this._setSpan(r.path, z.span, z.rows);
     this._sel = r.path;
   };
+
+  /** A list's boxes in the order the previewed device shows its cards. */
+  private _wireList(cards: Cfg[], list: Path, layout: string) {
+    return this._inOrder(cards).map((c) => this._wireBox(c, [...list, cards.indexOf(c)], layout));
+  }
 
   private _wireBox(card: Cfg, path: Path, parentLayout: string): unknown {
     const mode = preview.mode;
@@ -4743,16 +4864,18 @@ export class GlassStudio extends LitElement {
       }}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
     </span>`;
     if (k) {
-      const layout = card.layout ?? "column";
-      const cols = card.columns ?? 3;
+      // as the previewed device has it: a phone's own layout, columns and order
+      const eff = (configForMode(card as any, mode as any) ?? card) as Cfg;
+      const layout = eff.layout ?? "column";
+      const cols = trackList(eff.column_widths).length || Number(eff.columns) || 3;
       const style =
         layout === "grid"
-          ? `display:grid;grid-template-columns:repeat(${mode === "mobile" && card.responsive?.mobile?.columns ? card.responsive.mobile.columns : cols},minmax(0,1fr))`
+          ? `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr))`
           : `display:flex;flex-direction:${layout === "row" ? "row" : "column"}`;
       return html`<div class=${common("wpanel")} style=${place} data-path=${JSON.stringify(path)} data-layout=${layout} @pointerdown=${press} @click=${click}>
         <div class="whead"><ha-icon .icon=${"mdi:view-dashboard-outline"}></ha-icon>${name}<small>${t(layout === "grid" ? "Grid" : layout === "row" ? "Line" : "Column")}${layout === "grid" ? ` ${cols}` : ""}</small>${tools}</div>
         <div class="wbody" style=${style}>
-          ${k.list.map((c, i) => this._wireBox(c, [...path, ...k.at, i], layout))}
+          ${this._wireList(k.list, [...path, ...k.at], layout)}
           ${this._wireAdd([...path, ...k.at], k.list.length)}
         </div>
         ${handle}
@@ -4796,7 +4919,7 @@ export class GlassStudio extends LitElement {
       return html`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
         <section class="warea" data-path=${JSON.stringify(list)} data-layout="column">
           <div class="wlabel">${t("Pop-up")}: ${info?.name ?? this._popOpen}</div>
-          ${cards.map((c, i) => this._wireBox(c, [...list, i], "column"))}
+          ${this._wireList(cards, list, "column")}
           ${this._wireAdd(list, cards.length)}
         </section>
       </div>`;
@@ -4811,7 +4934,7 @@ export class GlassStudio extends LitElement {
       const title = t(AREA_TITLES[n]?.[0] ?? (n === "overlay" ? "Bottom bar and pop-ups" : n));
       return html`<section class="warea" style="grid-area:${n}" data-path=${JSON.stringify(a.path)} data-layout="column">
         <div class="wlabel">${title}</div>
-        ${list.map((c, i) => this._wireBox(c, [...a.path, i], "column"))}
+        ${this._wireList(list, a.path, "column")}
         ${this._wireAdd(a.path, list.length)}
       </section>`;
     };
@@ -4977,7 +5100,8 @@ export class GlassStudio extends LitElement {
     }
     const n = ((get(this._config, list) as Cfg[] | undefined) ?? []).length;
     rects.length = n;
-    return this._gapPlus(e, list, rects, isArea ? "column" : node!.layout === "grid" && node!.masonry ? "masonry" : (node!.layout ?? "column"), () => el.getBoundingClientRect());
+    const eff = (node && ((configForMode(node as any, preview.mode as any) as Cfg | null) ?? node)) as Cfg | undefined;
+    return this._gapPlus(e, list, rects, !eff ? "column" : eff.layout === "grid" && eff.masonry ? "masonry" : (eff.layout ?? "column"), () => el.getBoundingClientRect());
   }
 
   private _onWireMove = (e: PointerEvent) => {
@@ -5035,20 +5159,19 @@ export class GlassStudio extends LitElement {
     const inner = e.clientX > r.left + 16 && e.clientX < r.right - 16 && e.clientY > r.top + 16 && e.clientY < r.bottom - 16;
     if (isArea || (k && inner)) {
       const list = isArea ? path : [...path, ...k!.at];
-      const n = ((get(this._config, list) as Cfg[]) ?? []).length;
-      return { list, i: n, into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : rowText(node!)[0]}` };
+      const cards = (get(this._config, list) as Cfg[] | undefined) ?? [];
+      const last = this._inOrder(cards.filter((c) => c !== get(this._config, from))).pop();
+      return { list, i: cards.length, ...(last ? { anchor: last, after: true } : {}), into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : rowText(node!)[0]}` };
     }
     const list = path.slice(0, -1);
     const i = path[path.length - 1] as number;
-    const parent = get(this._config, list.slice(0, -1)) as Cfg | undefined;
-    const layout = Array.isArray(parent) ? "column" : (parent?.layout ?? "column");
-    const across = layout === "row" || layout === "grid";
+    const across = this._parentLayout(path) !== "column";
     const after = across ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
     const line = across
       ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
       : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
     const nm = node ? rowText(node)[0] : "";
-    return { list, i: after ? i + 1 : i, line, label: `${t(after ? "After" : "Before")} ${nm}` };
+    return { list, i: after ? i + 1 : i, line, anchor: node, after, label: `${t(after ? "After" : "Before")} ${nm}` };
   }
 
   /** Text typed into the card search. */
@@ -5116,7 +5239,11 @@ export class GlassStudio extends LitElement {
     if (!rest.length || !at || typeof i !== "number") return;
     const list = at.slice(0, -1);
     const root = this._draft(list);
-    (get(root, list) as Cfg[]).splice(i + 1, 0, ...rest);
+    const arr = get(root, list) as Cfg[];
+    rest.forEach((c, k) => {
+      arr.splice(i + 1 + k, 0, c);
+      this._settleIn(arr, i + 1 + k);
+    });
     this._set(root, false);
   }
 
@@ -5438,16 +5565,17 @@ export class GlassStudio extends LitElement {
         this._dashEditor = makeEditor(dashboardSpec) as EditorEl;
         this._dashEditor!.addEventListener("config-changed", (e: Event) => {
           e.stopPropagation();
-          const c = (e as CustomEvent).detail?.config;
+          const edited = (e as CustomEvent).detail?.config;
+          const c = edited && phoneScope() ? withPhone(this._main(), edited, true) : edited;
           if (c) this._set(this._config.__sources ? { ...c, __sources: this._config.__sources } : c);
         });
       }
       return html`<div class="pane-title">${t("Dashboard")}</div>
-        ${this._dashEditor}`;
+        ${phoneRow(this._main(), (c) => this._set(this._config.__sources ? { ...c, __sources: this._config.__sources } : c), true)} ${this._dashEditor}`;
     }
     this._dashEditor = undefined;
     // a whole card in a sidebar: its settings as any card's
-    if (this._sbCardOf(sel) && !(typeof sel[sel.length - 1] === "number" && SB_CARDS.includes(String(sel[sel.length - 2])))) return this._sbInspector(sel);
+    if (this._sbCardOf(sel) && !(typeof sel[sel.length - 1] === "number" && SB_CARDS.includes(String(sel[sel.length - 2])))) return html`${phoneSame()}${this._sbInspector(sel)}`;
     const node = get(this._config, sel);
     // an area: its cards and adding one
     if (Array.isArray(node) || node === undefined) {
@@ -5511,6 +5639,7 @@ export class GlassStudio extends LitElement {
             <button class="link" @click=${() => this._showPopup(popupOf(card)!.hash)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon> ${t("Show in the preview")}</button>
           </div>`
         : nothing}
+      ${this._phoneOk(sel) ? phoneRow(bareCard(card), (c) => this._set(this._with(sel, withStudioName(c, card.studio_name)))) : sel[0] === "responsive" ? nothing : phoneSame()}
       ${this._placement(sel, card)}
       ${k
         ? html`<div class="sub-add">
@@ -5527,7 +5656,7 @@ export class GlassStudio extends LitElement {
               html`<hui-card-element-editor
                 .hass=${this._cardHass}
                 .lovelace=${this.lovelace}
-                .value=${bareCard(card)}
+                .value=${this._viewOf(sel, card)}
                 .glassPlace=${this._placeOf(sel)}
                 @GUImode-changed=${(e: CustomEvent) => {
                   e.stopPropagation();
@@ -5539,7 +5668,7 @@ export class GlassStudio extends LitElement {
                   const c = e.detail?.config;
                   const was = get(this._config, sel) as Cfg | undefined;
                   // without its Studio name, which the editor never saw: the same card back is no change
-                  if (c && JSON.stringify(c) !== JSON.stringify(was && bareCard(was))) this._set(this._with(sel, withStudioName(c, was?.studio_name)));
+                  if (c && JSON.stringify(c) !== JSON.stringify(was && this._viewOf(sel, was))) this._writeCard(sel, c);
                 }}
               ></hui-card-element-editor>`,
             )}`
@@ -6307,6 +6436,7 @@ export class GlassStudio extends LitElement {
     window.addEventListener("glass-look-clipboard", this._onClip);
     this.addEventListener("glass-edit-sidebar", this._onEditSidebar);
     window.addEventListener("glass-lang", this._onLang);
+    window.addEventListener("glass-phone-scope", this._onLang);
     window.addEventListener("pointermove", this._onWinMove);
     window.addEventListener("pointerup", this._onWinUp);
     window.addEventListener("pointerdown", this._onWinDown, true);
@@ -6361,6 +6491,7 @@ export class GlassStudio extends LitElement {
     window.removeEventListener("glass-clipboard", this._onClip);
     window.removeEventListener("glass-look-clipboard", this._onClip);
     window.removeEventListener("glass-lang", this._onLang);
+    window.removeEventListener("glass-phone-scope", this._onLang);
     window.removeEventListener("pointermove", this._onWinMove);
     if (this._popOpen) this._closePopup();
     window.removeEventListener("pointerup", this._onWinUp);
@@ -6482,7 +6613,7 @@ export class GlassStudio extends LitElement {
         const at = this._sel;
         const c = (e as CustomEvent).detail?.config;
         const was = get(this._config, at) as Cfg | undefined;
-        if (c && JSON.stringify(c) !== JSON.stringify(was && bareCard(was))) this._set(this._with(at, withStudioName({ type: card.type, ...c }, was?.studio_name)));
+        if (c && JSON.stringify(c) !== JSON.stringify(was && this._viewOf(at, was))) this._writeCard(at, { type: was?.type ?? card.type, ...c });
       });
       this._own = { type: tag, el };
     }
@@ -6495,9 +6626,10 @@ export class GlassStudio extends LitElement {
       (el as any).cardPlace = place;
       (el as any).requestUpdate?.();
     }
-    if ((el as any)._studioCfg !== card) {
-      (el as any)._studioCfg = card;
-      el.setConfig(bareCard(card));
+    const view = this._viewOf(sel, card);
+    if ((el as any)._studioCfg !== view) {
+      (el as any)._studioCfg = view;
+      el.setConfig(view);
     }
     return el;
   }
@@ -6813,6 +6945,7 @@ export class GlassStudio extends LitElement {
   }
 
   static override styles = [
+    phoneRowStyles,
     css`
     /* the studio's own light / dark (studioTheme): Home Assistant's colours set anew for all inside it –
        its panes, the card editors, HA's fields. The dashboard previewed keeps its own day / night. */

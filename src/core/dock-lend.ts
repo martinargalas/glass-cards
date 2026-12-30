@@ -15,6 +15,8 @@ export interface DockLoan {
   /** a pop-up's #hash (bottom_menu: dots): a dock with a button for it keeps its buttons – that one shows the choices as
    *  dots, tapped again it picks the next; a dock without one shows them as any other loan */
   dots?: string;
+  /** the choices are the kinds of a period (day, week …): the group a glass-period-bar picks them for */
+  period?: string;
   items: { id: string; name: string }[];
   current(): string | undefined;
   pick(id: string): void;
@@ -57,6 +59,44 @@ export function claimDock(by: object, on: boolean) {
 }
 export function dockClaimed(): boolean {
   return !!taker && !!loan;
+}
+
+/** Docks that keep their own buttons while a pop-up is open (`keep: true`): the pop-up's header shows its menu then. */
+const keepers = new Set<object>();
+export function keepDock(by: object, on: boolean) {
+  if (on) keepers.add(by);
+  else keepers.delete(by);
+}
+export const dockKept = (): boolean => keepers.size > 0;
+
+/** A phone's dock at the top with `keep: true`: it stays over the pop-ups, which open below it. */
+const stayers = new Set<object>();
+export function stayDock(by: object, on: boolean) {
+  if (on === stayers.has(by)) return;
+  if (on) stayers.add(by);
+  else stayers.delete(by);
+  listeners.forEach((cb) => cb());
+}
+export const dockStays = (): boolean => stayers.size > 0;
+
+/** With such a dock – the main menu – the pop-ups any floating dock has a button for (its own, one's at the side) are
+ *  pages of the dashboard: left by another button, so without a close button and not closing by themselves. */
+const pages = new Map<object, { main: boolean; hashes: string[] }>();
+export function dockPages(by: object, hashes: string[], main = false) {
+  if (hashes.length || main) pages.set(by, { main, hashes });
+  else pages.delete(by);
+}
+export const isDockPage = (hash: string | undefined): boolean =>
+  !!hash && [...pages.values()].some((p) => p.main) && [...pages.values()].some((p) => p.hashes.includes(hash));
+
+/** A tap beside a pop-up: the main menu goes to its first page (home). */
+const homes = new Set<() => void>();
+export function onDockHome(cb: () => void): () => void {
+  homes.add(cb);
+  return () => homes.delete(cb);
+}
+export function dockHome() {
+  homes.forEach((cb) => cb());
 }
 
 /** A dock told when it is lent or given back. */

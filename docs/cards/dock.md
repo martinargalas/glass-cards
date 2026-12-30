@@ -101,6 +101,34 @@ status:
     - { entity: sensor.active_power, icon: mdi:arrow-down-bold, format: power, abs: true }
 ```
 
+`status_glass: none` leaves the card alone, without a capsule, and `status_place: edge` puts it in the screen's right corner while the buttons stay in the middle – e.g. [who is home](people.md):
+
+```yaml
+status_place: edge
+status_glass: none
+status: { type: custom:glass-people, size: 34, people: [person.alex, person.sam] }
+```
+
+### A main menu
+
+`keep: true` on a dock at the top or bottom makes it the dashboard's main menu: it stays while a pop-up is open, and a pop-up's own pages or periods show in the pop-up's header instead of in the dock. The pop-ups its buttons open – and those of a dock at the side – are then pages like the others: without a close button, left by another button and not closing by themselves. No other pop-up shows a close button either (a room's, opened from its card), and a tap beside any of them – or beside another page's cards, or on the lit button again – goes to the menu's first page. On a phone a dock at the **top** with `keep: true` stays as well: every pop-up opens below it, its button lit, and a tap on the lit button – there or in the tab bar at the bottom – goes home. A dock at the bottom works as usual there.
+
+```yaml
+type: custom:glass-dock
+side: top
+keep: true
+labels: true
+group: page
+items:
+  - { id: home, name: Home }
+  - { id: rooms, name: Rooms }
+  - { name: Climate, link: "#heating" }
+```
+
+### Distance from the edge
+
+`offset: 20` puts the dock 20 px from its edge of the screen – at a side as well as at the top or bottom.
+
 ### The highlight
 
 When another button lights up, the dark highlight divides like a cell: a drop of it swells out towards the new button, still joined to it by a neck that thins as it travels, and the old one shrinks away once they part. To a button in another capsule the drop flies over the gap. A pop-up's pages with addresses of their own (its Schedule page's `#schedule`) keep its button lit.
@@ -141,11 +169,14 @@ items:
 | `group` | string | the select group the buttons' `id`s pick in (core/select) |
 | `inline` | boolean | in a panel instead of floating |
 | `status` | BaseCardConfig | a card in a capsule of its own after the buttons (at the bottom or top) – e.g. a status bar with `layout: rotate` |
+| `status_place` | "beside" \| "edge" | where that capsule stands: beside the buttons (default) or at the screen's right edge |
+| `keep` | boolean | its buttons stay while a pop-up is open: the pop-up's own menu (its pages, periods) goes to its header instead. On a phone a dock at the top stays too, the pop-ups open below it; one at the bottom works as usual |
 | `columns` | number | Buttons per row – More buttons make more rows in one rounded panel |
 | `indicator` | "pill" \| "light" \| "dot" \| "accent" | the open button: a dark segment (pill, default), a white one (light), one in the accent colour (accent), or a dot |
 | `labels` | boolean | the names beside the icons (at the bottom or inline; at the side they are tips) |
 | `show_icons` | boolean | with labels: false hides the icons – the names alone (`icons:` is their look, as on every card) |
 | `side` | "bottom" \| "top" \| "left" \| "right" \| "inline" | at the screen's bottom (default) or top, a column at its left or right edge, or `inline` (in a panel) |
+| `offset` | number | how far from its edge of the screen, in px (default 10 at a side, 8 at the top, 6 at the bottom) |
 | `compact` | boolean | smaller buttons; with `labels` the names stand small under the icons |
 | `stretch` | boolean | at the screen's top or bottom: as wide as the screen, 16 px from its sides, the buttons sharing the width |
 | `align` | string | Centred under the area – A dashboard area's name (e.g. main); empty = the screen |
@@ -160,7 +191,7 @@ Materials and colours of the card's parts – set them in the card's **Appearanc
 
 | Option | Type | What it does |
 | --- | --- | --- |
-| `status_glass` | material | the status capsule's material (default: the dock's own glass) |
+| `status_glass` | material \| "none" | its material; none: the card alone, without a capsule |
 | `status_color` | string | the status capsule's colour |
 | `pill_glass` | material | the open button's highlight: its material |
 | `pill_color` | string | the open button's highlight: its colour |

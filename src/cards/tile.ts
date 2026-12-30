@@ -22,7 +22,7 @@ import { openSheet, type SheetHandle } from "../core/sheet";
 import "../core/light-panel";
 import { leftOf, type Machine, type MachineView } from "../core/machines";
 import { DEFAULT_COLOR, autoAnimation, isActive, type RoomEntityConfig } from "../core/entity-button";
-import { applyRules, evalCondition } from "../core/conditions";
+import { applyRules, conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { autoRound, playsOnly, type RoundJob } from "../core/round-job";
 import { animations, animationOf } from "../core/styles";
 import { sidebarLayout, sidebarWindow, withLayout } from "../core/card-sidebar";
@@ -101,6 +101,8 @@ interface TileConfig extends BaseCardConfig {
   tap_action?: ActionConfig;
   hold_action?: ActionConfig;
   double_tap_action?: ActionConfig;
+  /** when the tile is lit (default: by its entity's state) – any condition: a scene that is the last one run, a script by a helper */
+  active?: Condition;
   /** active (default): the picture greyscale while the device is off, in colour while on; always: in colour */
   image_color?: "active" | "always";
   /** active: the tile in its colour while the device is on, the card's surface while off; always: in its colour off too, the device resting (default on a large tile with its cut-out picture) */
@@ -636,13 +638,14 @@ class GlassTile extends GlassElement<TileConfig> {
   }
 
   private _isOn(st?: HassEntity): boolean {
+    if (this._config.active && this._hass) return evalCondition(this._config.active, this._hass, this._config.entity);
     const mv = this._mv();
     return mv ? mv.on : isOn(st);
   }
 
   protected watchedEntities(c: TileConfig) {
     return [
-      ...(this.machine?.watch ?? []), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.primary_entity ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity)),
+      ...(this.machine?.watch ?? []), ...conditionEntities(c.active, c.entity), c.entity ?? "", c.value ?? "", c.progress ?? "", c.remaining ?? "", c.pause_entity ?? "", c.battery ?? "", c.primary_entity ?? "", c.status ?? "", ...(c.stats ?? []).map((x) => (typeof x === "string" ? x : x.entity)),
       ...(c.bar_buttons ?? []).map((b) => (typeof b === "string" ? b : b.entity))];
   }
 

@@ -573,7 +573,9 @@ function backdropOf(el: Element): Backdrop | undefined {
   const y = box.y + (Number.isNaN(py) ? 0.5 : py) * (box.height - h);
   // data-lg-own-filter: the card greys the glass itself (--glass-liquid-grey / -bright), smoothly
   const filter = s.filter && s.filter !== "none" && !(el as HTMLElement).dataset?.lgOwnFilter ? s.filter : undefined;
-  return { url: m[1], rect: { x, y, w, h }, filter };
+  // data-lg-multiply="r,g,b": the light the card lays over the picture (a room's lamps)
+  const lamp = (el as HTMLElement).dataset?.lgMultiply;
+  return { url: m[1], rect: { x, y, w, h }, filter: lamp && lamp !== "255,255,255" ? `multiply(${lamp}) ${filter ?? ""}`.trim() : filter };
 }
 
 let cachedBg: Element | null = null;
@@ -602,7 +604,10 @@ function thumbOf(img: HTMLImageElement, filter?: string): Uint8ClampedArray {
     const ctx = t.getContext("2d", { willReadFrequently: true })!;
     drawFiltered(ctx, img, 0, 0, 48, 48, filter);
     d = ctx.getImageData(0, 0, 48, 48).data;
-    thumbs.set(key, d);
+    // still coming in (its size is known before its pixels): black for now, not to be kept
+    if (img.complete) thumbs.set(key, d);
+    // (a picture fading through many shades: the oldest let go)
+    if (thumbs.size > 200) thumbs.delete(thumbs.keys().next().value!);
   }
   return d;
 }
@@ -1032,7 +1037,7 @@ class Renderer {
     if (!bd) return;
     // the wallpaper's colours, not the last room photo's
     const entry = images.get(bd.url);
-    if (!entry?.img.naturalWidth) return;
+    if (!entry?.img.complete || !entry.img.naturalWidth) return;
     this.thumb = thumbOf(entry.img);
     const r = target.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -1237,7 +1242,7 @@ export function lightnessBehind(el: Element, under?: Element, pad = 0): number |
   const bd = under && under !== wallpaperElement() ? backdropOf(under) : backdropFor(el);
   if (!bd || bd.video) return undefined;
   const entry = images.get(bd.url);
-  if (!entry?.img.naturalWidth) return undefined;
+  if (!entry?.img.complete || !entry.img.naturalWidth) return undefined;
   const d = thumbOf(entry.img, bd.filter);
   const b = el.getBoundingClientRect();
   if (!b.width || !b.height || !bd.rect.w || !bd.rect.h) return undefined;

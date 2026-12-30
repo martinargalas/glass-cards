@@ -19,6 +19,7 @@ type: custom:glass-room-card
 name: Living room
 icon: mdi:sofa
 layout: image-full                 # the photo edge to edge, buttons on a glass bar
+bar_radius: 32                     # the bar with fully round ends
 image: /local/rooms/living-room.jpg
 image_color: active                # grey until something here is on
 info:
@@ -36,7 +37,7 @@ entities:
 
 ### Image full
 
-`layout: image-full` – the photo edge to edge, the name, the status and the buttons on a glass bar over it; `bar: split` puts them on capsules of their own – the picture at the top.
+`layout: image-full` – the photo edge to edge, the name, the status and the buttons on a glass bar over it; `bar: split` puts them on capsules of their own – the picture at the top. `bar_radius` is how round the bar is, in px. A new card starts at 32, fully round ends; without it the bar follows the card's corners, so cards made earlier look the same.
 
 ![Image full](../images/room-card/image-full.webp)
 
@@ -86,12 +87,18 @@ ink: auto        # auto (default) | light | dark
 
 `image_color: active` keeps the photo grey until something in the room is on; `image_entities` says which entities count (default: the card's buttons), `image_on` any condition of your own. `image_position` moves the photo's focus, `image_fade` and `image_opacity` how it fades into the tile.
 
+### Photo in the lamps' light
+
+`image_light: true` – the photo takes the light of the room: dimmed lamps darken it, warm ones turn it golden, cold or coloured ones tint it. Change the scene and the photo eases into it, no other pictures needed. The lamps are the lights in `image_entities`, else the card's buttons. By day the photo stays brighter than at night, as the windows light the room too. Works in `image-full` and `compact`.
+
 ### Buttons
 
 Every button is an entity with its icon. It lights in `active_color` while on and toggles on a
 tap. Make it do more with an action – e.g. a [menu](../actions-and-conditions.md#menus) with the
 blind's positions, or `tap_action: { action: navigate, navigation_path: "#lights" }` to open a pop-up.
 `rules` colour, animate or badge a button by state (a server that is *unhealthy* pulses orange).
+
+`button_colors` picks where the colours come from: `kind` (default) – lights yellow, the rest blue; `accent` – lights yellow, the rest in the dashboard's accent; `theme` – everything in the theme's three colours: lights, players, the rest. Locks, alarms and sensors stay red, as a warning, and a button's own `active_color` always wins.
 
 With a glass bar, labels under the buttons, badges and bigger buttons (`button_size`) stay inside it: the bar grows with them.
 
@@ -113,6 +120,8 @@ With a glass bar, labels under the buttons, badges and bigger buttons (`button_s
 | `status_below` | boolean | image-full: the status on a second line under the name (narrow tiles, phones) |
 | `buttons` | "bar" \| "top-center" \| "top-end" | image-full: the buttons' capsule on the photo's top edge instead of in the bar (narrow tiles, phones) |
 | `bar` | "full" \| "split" | image-full / compact: one glass bar across the tile with name, status and buttons (default), or split – a capsule as wide as the name and status, the buttons on a capsule of their own (wide tiles). |
+| `bar_radius` | number | image-full: how round the bar's corners are, px (32: its ends are half-circles – what a new card starts with; left out: concentric with the tile, as cards made before it) |
+| `button_colors` | ButtonColors | The colours of the buttons that are on: `kind` – lights yellow, warnings (locks, alarm, sensors) red, the rest blue (default); `accent` – the rest in the dashboard's accent; `theme` – lights, players and the rest in the theme's three colours. A colour of the button's own wins. |
 | `button_gap` | number | Button gap (empty = even) |
 | `image` | string | Image – URL (e.g. /local/rooms/kitchen.jpg) or an image. / camera. entity |
 | `image_position` | string | Image position |
@@ -120,6 +129,7 @@ With a glass bar, labels under the buttons, badges and bigger buttons (`button_s
 | `image_fade` | number | How far the photo fades out, 0–100 (default 50). |
 | `image_on` | condition | Full image only when (condition) |
 | `image_entities` | string[] | On means – Empty = any of the buttons |
+| `image_light` | boolean | image-full / compact: the photo takes the light of the room's lamps – its brightness and warmth follow theirs (a scene shows on it). The lamps are those in `image_entities`, else the card's buttons. |
 | `ink` | "auto" \| "light" \| "dark" | text and icons over the photo: auto (default – dark on a light photo, white on a dark one), light, dark |
 | `button_align` | "spread" \| "start" \| "center" \| "end" | image-background: spread over the full width (default), or packed left / centred / right. |
 | `info` | (ValueOptions & { icon?: string; visible?: condition })[] | Corner values (YAML) |

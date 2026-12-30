@@ -13,6 +13,7 @@ import { materials, matTint, type Material } from "../core/materials";
 import { SECURITY_PARTS } from "../core/card-parts";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
 import { language, resolveGlass, settings } from "../core/settings";
+import { dropMenu } from "../core/drop-menu";
 import "./status-bar";
 
 /**
@@ -79,6 +80,8 @@ interface SecurityConfig extends BaseCardConfig {
   labels?: boolean;
   /** the header version: the buttons at the start of the space they get (default) or at its end */
   align?: "start" | "end" | "stretch";
+  /** the header version: one button with the mode in force, the others in the list it opens (a phone's header) */
+  dropdown?: boolean;
   /** material of the bar: the state, the shield that disarms, the modes */
   bar_glass?: Material;
   bar_color?: string;
@@ -338,6 +341,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._toggleDrop(false);
     document.removeEventListener("keydown", this._onKey);
     LIVE.delete(this);
     this._ro?.disconnect();
@@ -912,6 +916,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
       </button>`;
     };
     const off = s === "disarmed";
+    if (this._config.dropdown) return this._modeDrop(st, modes, target, act);
     return html`<div class="hdr ${this._config.align === "end" ? "end" : stretch ? "stretch" : ""} tone-${(STATE[s] ?? STATE.disarmed).tone} state-${s}">
         ${modes.map((m) =>
           pill(m, MODE[m].icon, tr(MODE[m].label), target === m, () => this._modeTap(m, st), off && this._ready && !this._ready.includes(`armed_${m}`) ? "not-ready" : ""),
@@ -919,6 +924,43 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
         ${pill("off", "mdi:shield-off-outline", tr("Off"), off, () => this._offTap(st))}
       </div>
 `;
+  }
+
+  /** the header version as a drop-down: open, and where its list goes (in the top layer: the header's glass clips) */
+  private _drop?: { top: number; left: number };
+  private _dropOut = (e: Event) => {
+    if (!e.composedPath().includes(this)) this._toggleDrop(false);
+  };
+  private _toggleDrop(open: boolean) {
+    const r = open ? this.renderRoot.querySelector(".hb.dd")?.getBoundingClientRect() : undefined;
+    this._drop = r ? { top: r.bottom + 8, left: r.left } : undefined;
+    if (r) document.addEventListener("pointerdown", this._dropOut, true);
+    else document.removeEventListener("pointerdown", this._dropOut, true);
+    this.requestUpdate();
+  }
+  private _modeDrop(st: HassEntity, modes: ArmMode[], target: string, act: { cls: string; style: string }) {
+    const s = st.state;
+    const off = s === "disarmed";
+    const list = [
+      ...modes.map((m) => ({ on: target === m, icon: MODE[m].icon, name: tr(MODE[m].label), wait: off && !!this._ready && !this._ready.includes(`armed_${m}`), tap: () => this._modeTap(m, st) })),
+      { on: off, icon: "mdi:shield-off-outline", name: tr("Off"), wait: false, tap: () => void this._offTap(st) },
+    ];
+    const cur = list.find((x) => x.on);
+    const name = this._cd ? `${Math.ceil(this._secsLeft())} s` : (cur?.name ?? tr((STATE[s] ?? STATE.disarmed).label));
+    return html`<div class="hdr ${this._config.align === "stretch" ? "stretch" : this._config.align === "end" ? "end" : ""} tone-${(STATE[s] ?? STATE.disarmed).tone} state-${s}">
+      <button class="hb dd sel ${this._drop ? "open" : ""} ${act.cls}" style=${act.style} aria-haspopup="listbox" aria-expanded=${this._drop ? "true" : "false"} @click=${() => (haptic("selection"), this._toggleDrop(!this._drop))}>
+        <ha-icon .icon=${cur?.icon ?? (STATE[s] ?? STATE.disarmed).icon}></ha-icon><span>${name}</span><ha-icon class="ddc" icon="mdi:chevron-down"></ha-icon>
+      </button>
+      ${this._drop
+        ? html`<div class="menu" role="listbox" popover="manual" style="top:${this._drop.top}px;left:${this._drop.left}px;transform-origin:top left">
+            ${list.map(
+              (x) => html`<button role="option" aria-selected=${x.on ? "true" : "false"} class=${x.on ? "cur" : ""} @click=${() => (this._toggleDrop(false), x.tap())}>
+                <span class="mi"><ha-icon .icon=${x.icon}></ha-icon>${x.name}${x.wait ? html`<i class="dot"></i>` : nothing}</span>${x.on ? html`<ha-icon icon="mdi:check"></ha-icon>` : nothing}
+              </button>`,
+            )}
+          </div>`
+        : nothing}
+    </div>`;
   }
 
   /** The header's keypad goes over the whole screen: a pop-up header's glass (backdrop-filter) would
@@ -1114,6 +1156,8 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
     if (PENDING.size && !this._requested) this._takeRequest();
+    const menu = this.renderRoot.querySelector<HTMLElement & { showPopover?: () => void }>(".menu");
+    if (menu?.showPopover && !menu.matches(":popover-open")) menu.showPopover();
     // in a pop-up header's middle (flex: 1, min-width: 0) the buttons need their own width
     // the buttons that don't fit with their names lose them: first all but the one in force, then all
     const hdr = this._config?.layout === "header" && this._config.align !== "stretch" ? this.shadowRoot?.querySelector<HTMLElement>(".hdr") : null;
@@ -1136,6 +1180,7 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
     control,
     liquidBar,
     materials,
+    dropMenu,
     css`
       :host {
         display: block;
@@ -1632,6 +1677,51 @@ class GlassSecurity extends GlassElement<SecurityConfig> {
       /* stretched: the row fills the space it gets; growing buttons share what the round ones leave */
       .hdr.stretch {
         width: 100%;
+      }
+      .hb.dd {
+        min-width: 130px;
+      }
+      .hdr.stretch .hb.dd {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      /* across a phone's header: its word is enough, the icons are in the list */
+      .hdr.stretch .hb.dd ha-icon:first-child {
+        display: none;
+      }
+      .hdr.stretch .hb.dd {
+        gap: 4px;
+        padding: 0 8px 0 14px;
+        font-size: 14px;
+      }
+      .hb.dd span {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .hb.dd {
+        padding-right: 8px;
+      }
+      .hb .ddc {
+        --mdc-icon-size: 20px;
+        transition: transform 0.25s ease;
+      }
+      .hb.open .ddc {
+        transform: rotate(180deg);
+      }
+      .menu .mi {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .menu .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sec-warn);
       }
       .hb.grow {
         flex: 1 1 0;

@@ -32,6 +32,7 @@ views:
                     height: 100%
                     cards:
                       - type: custom:glass-popup-header
+                        menu_color: accent
                         name: Climate
                         icon: mdi:home-thermometer-outline
                         view_layout:
@@ -214,6 +215,7 @@ views:
                     height: 100%
                     cards:
                       - type: custom:glass-popup-header
+                        menu_color: accent
                         name: Climate
                         icon: mdi:home-thermometer-outline
                         view_layout:
@@ -266,6 +268,7 @@ views:
                     height: 100%
                     cards:
                       - type: custom:glass-popup-header
+                        menu_color: accent
                         name: Climate
                         icon: mdi:home-thermometer-outline
                         view_layout:
@@ -524,6 +527,8 @@ views:
             fit: dashboard
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
+                name: Devices
                 icon: mdi:devices
                 cards:
                   - type: custom:glass-tabs
@@ -1601,6 +1606,7 @@ views:
             scrim: none
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
                 name: Alerts
                 icon: mdi:bell-outline
                 responsive:
@@ -1659,6 +1665,7 @@ views:
             scrim: none
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
                 name: Security
                 icon: mdi:cctv
                 cards:
@@ -1802,6 +1809,7 @@ views:
             scrim: none
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
                 name: Security
                 icon: mdi:cctv
                 responsive:
@@ -1829,6 +1837,7 @@ views:
             scrim: none
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
                 name: Security
                 icon: mdi:cctv
                 responsive:
@@ -1883,6 +1892,7 @@ views:
                 height: 100%
                 cards:
                   - type: custom:glass-popup-header
+                    menu_color: accent
                     name: Energy
                     icon: mdi:lightning-bolt-outline
                     view_layout:
@@ -2413,6 +2423,7 @@ views:
                 padding: 0
                 cards:
                   - type: custom:glass-popup-header
+                    menu_color: accent
                     name: Climate
                     icon: mdi:home-thermometer-outline
                     view_layout:
@@ -2569,6 +2580,8 @@ views:
             fit: dashboard
             cards:
               - type: custom:glass-popup-header
+                menu_color: accent
+                name: Devices
                 icon: mdi:devices
                 cards:
                   - type: custom:glass-tabs
@@ -3637,11 +3650,13 @@ views:
                 padding: 0
                 cards:
                   - type: custom:glass-popup-header
+                    menu_color: accent
                     name: Security
                     icon: mdi:cctv
                     view_layout:
                       height: auto
                   - type: custom:glass-popup-header
+                    menu_color: accent
                     close: false
                     view_layout:
                       height: auto
@@ -3664,6 +3679,7 @@ views:
                       height: auto
                     cards:
                       - type: custom:glass-popup-header
+                        menu_color: accent
                         close: false
                         view_layout:
                           height: auto

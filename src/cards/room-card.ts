@@ -10,11 +10,12 @@ import { cssColor, tint } from "../core/colors";
 import { animations, animationOf, control, surface } from "../core/styles";
 import { pressHandlers, runAction, withDefaults, type ActionKind, type ActionTarget } from "../core/actions";
 import { LiquidController } from "../core/liquid";
-import { assetUrl, wallpaperElement } from "../core/liquid-gl";
+import { assetUrl, scheduleAll, wallpaperElement } from "../core/liquid-gl";
+import { photoBrightness, photoLight } from "../core/photo-light";
 import { drawFiltered } from "../core/canvas-filter";
 import { previewNight, settings } from "../core/settings";
 import { washerEntities } from "../core/washer";
-import { DEFAULT_COLOR, autoAnimation, isActive, washerOf, type RoomEntityConfig } from "../core/entity-button";
+import { kindColor, type ButtonColors, autoAnimation, isActive, washerOf, type RoomEntityConfig } from "../core/entity-button";
 export type { RoomEntityConfig } from "../core/entity-button";
 import { ROOM_PARTS } from "../core/card-parts";
 import { reducedMotion } from "../core/motion";
@@ -87,10 +88,14 @@ interface RoomConfig extends BaseCardConfig {
   bar?: "full" | "split";
   /** image-full / compact: the bar's material – liquid glass (default), frosted, or none. */
   bar_glass?: "liquid" | "dark-liquid" | "frosted" | "solid" | "none";
+  /** image-full: how round the bar's corners are, px (32: its ends are half-circles – what a new card starts with; left out: concentric with the tile, as cards made before it) */
+  bar_radius?: number;
   /** image-full / compact: the bar's colour, as glass_tint: { color, strength }. */
   bar_tint?: { color: number[] | string; strength?: number };
   /** One colour for every button that is on (unless the button sets its own) – e.g. amber for a calm grid. */
   active_color?: string;
+  /** The colours of the buttons that are on: `kind` – lights yellow, warnings (locks, alarm, sensors) red, the rest blue (default); `accent` – the rest in the dashboard's accent; `theme` – lights, players and the rest in the theme's three colours. A colour of the button's own wins. */
+  button_colors?: ButtonColors;
   button_gap?: number;
   image?: string;
   image_position?: string;
@@ -100,6 +105,8 @@ interface RoomConfig extends BaseCardConfig {
   image_on?: Condition;
   image_color?: "always" | "active";
   image_entities?: string[];
+  /** image-full / compact: the photo takes the light of the room's lamps – its brightness and warmth follow theirs (a scene shows on it). The lamps are those in `image_entities`, else the card's buttons. */
+  image_light?: boolean;
   /** text and icons over the photo: auto (default – dark on a light photo, white on a dark one), light, dark */
   ink?: "auto" | "light" | "dark";
   /** image-background: spread over the full width (default), or packed left / centred / right. */
@@ -214,6 +221,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   /** Contextual buttons per capsule before a render – one more buds off as a drop. */
   private _ctxCount = new Map<HTMLElement, number>();
   private _btnsGlass!: LiquidController;
+  private _barRadius?: number;
 
   override willUpdate(changed: Map<string, unknown>) {
     super.willUpdate?.(changed);
@@ -343,6 +351,11 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
   override updated(changed: Map<string, unknown>) {
     super.updated?.(changed);
     this._animateWidths();
+    // the bar's glass takes its corners when it is drawn
+    if (this._barRadius !== this._config?.bar_radius) {
+      this._barRadius = this._config?.bar_radius;
+      scheduleAll();
+    }
     if (this._inkWant) this.setAttribute("ink", this._inkWant);
     else this.removeAttribute("ink");
     // a compact strip is only as tall as its content
@@ -409,7 +422,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
 
   static getStubConfig(hass: HomeAssistant) {
     const lights = Object.keys(hass.states).filter((e) => e.startsWith("light.")).slice(0, 3);
-    return { name: "Living room", icon: "mdi:sofa", entities: lights.map((entity) => ({ entity })) };
+    return { name: "Living room", icon: "mdi:sofa", entities: lights.map((entity) => ({ entity })), bar_radius: 32 };
   }
 
   protected override validateConfig(c: RoomConfig) {
@@ -459,7 +472,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
     const active = isActive(cfg, st, hass);
     const base: RoomEntityConfig = {
       ...cfg,
-      color: cfg.color ?? (active ? (cfg.active_color ?? this._config?.active_color ?? DEFAULT_COLOR[domain] ?? "blue") : undefined),
+      color: cfg.color ?? (active ? (cfg.active_color ?? this._config?.active_color ?? kindColor(domain, this._config?.button_colors)) : undefined),
       icon: (active && cfg.icon_active) || (st && cfg.state_icons?.[st.state]) || cfg.icon,
       animation: cfg.animation ?? autoAnimation(st),
     };
@@ -566,13 +579,13 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
    * colour the photo fades into (its lightness and how much of it). The photo shows dimmer while
    * greyed (off) and at night.
    */
-  private _ink(c: RoomConfig, where: keyof PicTone | undefined, on: boolean, dark: boolean, veil: [number, number]): "d" | "l" | undefined {
+  private _ink(c: RoomConfig, where: keyof PicTone | undefined, on: boolean, dark: boolean, veil: [number, number], lamps = 1): "d" | "l" | undefined {
     if (!where) return undefined;
     if (c.ink === "light") return "l";
     if (c.ink === "dark") return "d";
     const L = this._tone?.[where];
     if (L === undefined) return undefined;
-    const f = on ? (dark ? 0.82 : 1) : dark ? 0.58 : 0.9;
+    const f = lamps * (on ? (dark ? 0.82 : 1) : dark ? 0.58 : 0.9);
     const [v, k] = veil;
     return L * f * (1 - k) + v * k > 0.6 ? "d" : "l";
   }
@@ -587,8 +600,11 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
     // photos dim after sunset; the editor preview's day / night switch overrides it
     const night = previewNight(this) ?? hass.states["sun.sun"]?.state === "below_horizon";
     this._syncTone(compact ? undefined : img);
+    // the lamps' light on the photo: those that say the room is on, else the buttons' own
+    const lamps = c.image_entities?.some((id) => id.startsWith("light.")) ? c.image_entities : all.map((e) => e.entity);
+    const light = c.image_light && img ? photoLight(hass, lamps) : undefined;
     // the bar's glass over the photo: whitish by day; at night it goes dark – white text there
-    this._inkWant = compact || !img ? undefined : night || this.hasAttribute("dark") ? (c.ink === "dark" ? "d" : "l") : this._ink(c, "bottom", imgOn, false, [1, 0.4]);
+    this._inkWant = compact || !img ? undefined : night || this.hasAttribute("dark") ? (c.ink === "dark" ? "d" : "l") : this._ink(c, "bottom", imgOn, false, [1, 0.4], light && imgOn ? photoBrightness(light, false) : 1);
     const status = this._status(c, all, [...entities, ...(c.contextual ?? [])]);
     const split = c.bar === "split";
     // the bar's material: liquid (WebGL, class liq), frosted (CSS) or none – own, else the panel's /
@@ -607,7 +623,12 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
         ? html`<div class="entities">${ctx.map((e, i) => this._button(e, 100 + i, "ctx"))}${entities.map((e, i) => this._button(e, i))}</div>`
         : undefined;
     const pic = img
-      ? html`<div class="pic ${imgOn ? "" : "off"}" style="background-image:url('${img}');background-position:${c.image_position ?? "center"}"></div>`
+      ? html`<div
+          class="pic ${imgOn ? "" : "off"} ${light ? "lamps" : ""}"
+          data-lg-multiply=${light && imgOn ? light.rgb.join(",") : nothing}
+          style="background-image:url('${img}');background-position:${c.image_position ?? "center"};${light ? `--pic-light:${photoBrightness(light, night)};--pic-lamp:rgb(${light.rgb.join(",")})` : ""}"
+          @transitionend=${light ? scheduleAll : nothing}
+        ></div>`
       : html`<div class="pic none"><ha-icon .icon=${c.icon ?? "mdi:home"}></ha-icon></div>`;
     // compact: one glass capsule on the wallpaper – a round photo, name, status, buttons (as Control Center's rows)
     if (compact)
@@ -629,7 +650,7 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
       </div>`;
     return html`<div
       class="surface tile full ${imgOn ? "lit" : ""} ${night ? "night" : ""} ${c.tap_action ? "clickable" : ""}"
-      style="${c.button_size ? `--btn-fixed:${c.button_size}px;` : ""}"
+      style="${c.button_size ? `--btn-fixed:${c.button_size}px;` : ""}${Number.isFinite(c.bar_radius) ? `--glass-room-strip-radius:${c.bar_radius}px;` : ""}"
       @pointerdown=${own(h.down)}
       @pointermove=${own(h.move)}
       @pointerup=${own(h.up)}
@@ -1251,6 +1272,41 @@ class GlassRoomCard extends GlassElement<RoomConfig> {
       }
       .night .pic.off {
         --pic-filter: var(--glass-room-night-off-filter, grayscale(1) sepia(0.3) hue-rotate(185deg) saturate(1.2) brightness(0.58));
+      }
+      /* image_light: the photo in the light of the lamps. One list of functions in every state, so any change eases */
+      .pic.lamps {
+        --pic-filter: grayscale(0) sepia(0) hue-rotate(0deg) saturate(1) brightness(var(--pic-light, 1));
+        transition: filter 0.9s ease;
+      }
+      .pic.lamps.off {
+        --pic-filter: grayscale(1) sepia(0) hue-rotate(0deg) saturate(1) brightness(0.9);
+      }
+      .night .pic.lamps {
+        --pic-filter: grayscale(0) sepia(0.14) hue-rotate(0deg) saturate(1.08) brightness(calc(var(--pic-light, 1) * 0.95));
+      }
+      .night .pic.lamps.off {
+        --pic-filter: grayscale(1) sepia(0.3) hue-rotate(185deg) saturate(1.2) brightness(0.58);
+      }
+      .pic.lamps::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--pic-lamp, #fff);
+        mix-blend-mode: multiply;
+        transition: background-color 0.9s ease;
+      }
+      .pic.lamps.off::after {
+        background: #fff;
+      }
+      .cmp .pic.lamps {
+        position: relative;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pic.lamps,
+        .pic.lamps::after {
+          transition: none;
+        }
       }
       /* and the glass on the photo goes dark too, as the side panel's */
       .night .strip,

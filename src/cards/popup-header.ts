@@ -11,12 +11,16 @@ import { buildChildren, forward, type ChildEl, type Mode } from "../core/contain
 import { resolveGlass, settings } from "../core/settings";
 import { haptic, runAction } from "../core/actions";
 import { loansFor, registerHeader, type HeaderItem } from "../core/header-lend";
-import { claimDock, dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
+import { claimDock, isDockPage, dockKept, dockLoan, onDockLoan, type DockLoan } from "../core/dock-lend";
 import { onSelected, setOptions, setSelected } from "../core/select";
 import type { ActionConfig } from "../core/types";
+import { periodGroup, type PeriodKind, type PeriodSource } from "../core/period";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { POPUP_HEADER_PARTS } from "../core/card-parts";
 import { sendSearch } from "../core/search-bus";
+
+/** the accent under a touch of light, as its buttons (.act.picked) */
+const ACCENT_BG = "linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)))";
 
 /**
  * Header for a pop-up whose own header is hidden (Bubble Card `show_header: false`):
@@ -62,7 +66,7 @@ interface PopupHeaderConfig extends BaseCardConfig {
   icon_place?: "none" | "apart" | "inline" | "";
   /** the menu in a phone's header: the material of its open item (default: dark) */
   menu_glass?: Material;
-  /** the menu in a phone's header: the colour of its open item */
+  /** the menu in the header: the colour of its open item; accent – the header's drop-downs too */
   menu_color?: string;
   /** a search field: what's typed searches the library of a media player card in the same pop-up */
   search?: boolean;
@@ -82,6 +86,8 @@ interface PopupHeaderConfig extends BaseCardConfig {
 }
 
 const has = (v?: string) => !!v && v !== "none";
+/** A period bar given the kinds of the pop-up's menu to show as its drop-down. */
+type PeriodBarEl = ChildEl & { withKinds?: PeriodKind[] };
 /** class and style of an element with its own material (a colour alone tints the default one) */
 const mat = (m: Material | undefined, color: string | undefined, fallback: Material) => {
   const k = m ?? (has(color) ? fallback : undefined);
@@ -239,6 +245,8 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     this._unreg = undefined;
     this._undock?.();
     this._undock = undefined;
+    this._undockSel?.();
+    this._undockSel = undefined;
     this._dock = undefined;
     this._dockEl = undefined;
     this._unlentSel?.();
@@ -291,7 +299,16 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     });
   }
 
+  /** Beside a main menu (a dock with keep: true): the period bar this header holds, when the menu lent is its kinds – they
+   *  become its drop-down, one row instead of two. */
+  private _periodBar(l: DockLoan): PeriodBarEl | undefined {
+    if (!l.period || this._mode === "mobile") return undefined;
+    const at = (this._config.cards ?? []).find((c) => c.type === "custom:glass-period-bar" && periodGroup(c as PeriodSource) === l.period);
+    return at ? (this._children.find((el) => el.localName === "glass-period-bar") as PeriodBarEl | undefined) : undefined;
+  }
+
   private _undock?: () => void;
+  private _undockSel?: () => void;
   /** a phone: the menu its pop-up lent to the dock (its periods, its pages) – drawn here, as the header's own row */
   private _dock?: DockLoan;
   private _onDock = () => {
@@ -305,20 +322,26 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       if ((!l.studio && n === l.owner) || (n as Node & { glassPopup?: object }).glassPopup === l.owner) inside = true;
       n = n.parentNode ?? (n as ShadowRoot).host ?? null;
     }
-    const next = this._mode === "mobile" && this._config?.dock !== false && l && !l.hidden && l.items.length > 1 && inside ? l : undefined;
+    const mine = (this._mode === "mobile" || dockKept()) && this._config?.dock !== false && l && !l.hidden && l.items.length > 1 && inside ? l : undefined;
+    const bar = mine && this._periodBar(mine);
+    for (const el of this._children) if (el.localName === "glass-period-bar") (el as PeriodBarEl).withKinds = el === bar ? mine!.items.map((i) => i.id as PeriodKind) : undefined;
+    const next = bar ? undefined : mine;
     if (next !== this._dock) {
       this._dock = next;
+      this._undockSel?.();
+      this._undockSel = next?.subscribe(() => this.requestUpdate());
       if (next && !this._dockEl) this._dockEl = this._makeDock();
       if (!next) this._dockEl = undefined;
-      this.toggleAttribute("docked", !!next);
+      this.toggleAttribute("docked", !!next && this._mode === "mobile");
       this.requestUpdate();
     }
-    claimDock(this, !!next);
+    claimDock(this, !!mine);
   };
 
   /** The dock drawn in the header: the dashboard's own (the top one on a phone, else the first) – its glass, colours,
    *  its highlight springing between the choices – showing the pop-up's lent menu. */
   private _dockEl?: HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant };
+  private _srcIndicator?: string;
   private _makeDock() {
     let dash: Element | undefined;
     for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
@@ -337,10 +360,11 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     };
     find(dash?.shadowRoot, 0);
     const src = docks.find((d) => d.hasAttribute("top")) ?? docks.find((d) => !d.hasAttribute("in-header"));
+    this._srcIndicator = src?._config?.indicator as string | undefined;
     const base = src?._config ?? { items: [{ icon: "mdi:circle" }] };
     const el = document.createElement("glass-dock") as NonNullable<typeof this._dockEl>;
     // on the header's glass (its bar's material, set on this element): none of its own
-    el.setConfig?.({ ...base, side: undefined, inline: false, in_header: true, bare: true, scroll: false, fade: false, collapse: undefined, responsive: undefined });
+    el.setConfig?.({ ...base, side: undefined, inline: false, in_header: true, bare: true, scroll: false, fade: false, compact: undefined, collapse: undefined, responsive: undefined });
     if (this._hass) el.hass = this._hass;
     return el;
   }
@@ -356,24 +380,41 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       it.act();
     };
     const btn = (it: HeaderItem & { owner?: HTMLElement }) => {
-      const off = it.tab && !it.on;
+      const off = (it.tab && !it.on) || it.shown !== undefined;
       const own = !off && (it.glass || it.color);
       const m = off ? mat(c.off_glass, c.off_color, "home") : own ? mat(it.glass as Material | undefined, it.color, "dark") : mat(undefined, undefined, "dark");
       return html`<button
-        class="act ${it.name ? "" : "round"} ${off ? "off" : ""} ${off ? "" : "picked"} ${m.cls}"
+        class="act ${it.name ? "" : "round"} ${off ? "off" : ""} ${off ? "" : "picked"} ${it.shown === false ? "hid" : ""} ${m.cls}"
         style=${m.style}
+        aria-pressed=${it.shown ?? nothing}
         title=${it.title ?? ""}
         aria-label=${it.name ?? it.title ?? ""}
         .lentBy=${it.owner}
         @click=${tap(it)}
       >
-        ${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : nothing}${it.name ? html`<span>${it.name}</span>` : nothing}
+        ${it.dot ? html`<i class="dot" style="--c:${it.dot}"></i>` : nothing}${it.icon ? html`<ha-icon .icon=${it.icon}></ha-icon>` : nothing}${it.name
+          ? html`<span>${it.name}</span>`
+          : nothing}
       </button>`;
     };
     const tabs = items.filter((i) => i.tab);
     // a phone: the choices (a schedule's rooms) one drop-down across what the buttons leave – never two lines, never cut
     if (this._mode === "mobile" && tabs.length > 1) return html`${this._lentDrop(tabs)}${items.filter((i) => !i.tab).map(btn)}`;
     return html`${tabs.map(btn)}${tabs.length ? html`<span class="spacer"></span>` : nothing}${items.filter((i) => !i.tab).map(btn)}`;
+  }
+
+  /** The pop-up's own menu (its pages) as the header's buttons, the open one in the accent (menu_glass / menu_color: its own look). */
+  private _menu(l: DockLoan) {
+    const c = this._config;
+    const cur = l.current();
+    const own = !!c.menu_glass || (has(c.menu_color) && c.menu_color !== "accent");
+    return html`${l.items.map((it) => {
+        const on = it.id === cur;
+        const m = !on ? mat(c.off_glass, c.off_color, "home") : own ? mat(c.menu_glass, c.menu_color, "dark") : mat(undefined, undefined, "dark");
+        return html`<button class="act ${on ? "picked" : "off"} ${m.cls}" style=${m.style} aria-pressed=${on ? "true" : "false"} @click=${() => (haptic("selection"), on || l.pick(it.id))}>
+          <span>${it.name}</span>
+        </button>`;
+      })}<span class="spacer"></span>`;
   }
 
   /** The lent choices as a Tabs drop-down: its own group, offered the choices; a pick runs the choice. */
@@ -395,10 +436,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
       });
       const el = document.createElement("glass-tabs") as HTMLElement & { setConfig?(c: unknown): void; hass?: HomeAssistant };
       // the dashboard's accent, as its buttons beside it (.act.picked) – the lending card's own material instead
-      el.style.setProperty(
-        "--glass-tabs-drop-bg",
-        "linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), var(--glass-accent, var(--glass-dock-active, rgba(40, 44, 52, 0.78)))",
-      );
+      el.style.setProperty("--glass-tabs-drop-bg", ACCENT_BG);
       if (this._hass) el.hass = this._hass;
       this._lentEl = el;
       this._lentLook = undefined;
@@ -425,7 +463,9 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     // a card's tabs lent to it (a schedule's rooms): on a phone they take the bar, the title its icon alone
     // … and so do cards inside it (a period bar): the name gives way first
     const tabs = this._children.length > 0 || loansFor(this).some((l) => l.items().some((i) => i.tab));
-    const dock = this._dock;
+    // beside a main menu: its pages are buttons in the bar, as every other header's choices; a phone: its own dock
+    const wide = this._mode !== "mobile" ? this._dock : undefined;
+    const dock = wide ? undefined : this._dock;
     return html`${apart ? this._iconBtn() : nothing}${dock ? this._dockEl : nothing}${dock ? this._closeBtn() : nothing}<div class="bar ${dock ? "sub" : ""} ${dock && !this._subHas() ? "gone" : ""} ${bar.cls || "lbar control"} ${plain || dock ? "plain" : ""} ${c.search ? "searching" : ""} ${tabs ? "tabs" : ""}" style=${bar.style}>
         ${plain
           ? nothing
@@ -441,6 +481,7 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
           ${c.search ? this._searchField() : nothing}
           ${this._buttons(c.buttons?.filter((b) => b.align === "start"))}
           ${c.buttons?.some((b) => b.align === "start") ? html`<span class="spacer"></span>` : nothing}
+          ${wide ? this._menu(wide) : nothing}
           ${this._children}
           ${this._lent()}
           ${this._buttons(c.buttons?.filter((b) => b.align !== "start"))}
@@ -455,7 +496,13 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     this.toggleAttribute("phone", this._mode === "mobile");
     const el = this._dockEl as (HTMLElement & { setConfig?(c: unknown): void; _config?: Record<string, unknown> }) | undefined;
     const c = this._config;
-    const want = { lead_icon: this._dock && this._iconPlace() === "inline" ? c.icon : undefined, pill_glass: c.menu_glass ?? "dark", pill_color: has(c.menu_color) ? c.menu_color : undefined };
+    // menu_color: accent – the accent itself, as the buttons beside it; the header's drop-downs too
+    const accent = c?.menu_color === "accent" && !c.menu_glass;
+    for (const [k, v] of [["--glass-tabs-drop-bg", ACCENT_BG], ["--glass-tabs-menu-on", "var(--glass-accent, #0a84ff)"]]) {
+      if (accent) this.style.setProperty(k, v);
+      else this.style.removeProperty(k);
+    }
+    const want = { lead_icon: this._dock && this._iconPlace() === "inline" ? c.icon : undefined, indicator: accent ? "accent" : this._srcIndicator, pill_glass: accent ? undefined : (c.menu_glass ?? "dark"), pill_color: !accent && has(c.menu_color) ? c.menu_color : undefined };
     if (el?._config && (Object.keys(want) as (keyof typeof want)[]).some((k) => el._config![k] !== want[k])) el.setConfig?.({ ...el._config, ...want });
     // the dock's glass: the header bar's material, on its element (the header's styles reach it)
     if (el) {
@@ -466,11 +513,11 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     }
   }
 
-  /** Where the pop-up's icon goes (the editor's choice, else apart beside a phone's dock, in the bar otherwise). */
+  /** Where the pop-up's icon goes (the editor's choice, else apart beside a phone's dock, in the bar – or the menu's row – otherwise). */
   private _iconPlace(): "none" | "apart" | "inline" {
     const v = this._config.icon_place;
     if (!this._config.icon) return "none";
-    return v === "none" || v === "apart" || v === "inline" ? v : this._dock ? "apart" : "inline";
+    return v === "none" || v === "apart" || v === "inline" ? v : this._dock && this._mode === "mobile" ? "apart" : "inline";
   }
 
   /** Under a header turned dock: a row only for what it holds besides its title (cards, buttons, lent controls, search). */
@@ -487,10 +534,20 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
     return html`<span class="close pico ${m.cls || "lbar control"}" style=${m.style} aria-hidden="true"><ha-icon .icon=${c.icon}></ha-icon></span>`;
   }
 
+  /** On a dashboard with a main menu (a dock with keep: true): no close button – its buttons and a tap beside the pop-up
+   *  lead away from it. On a phone only where the menu has a button for the pop-up. */
+  private _inPage(): boolean {
+    for (let n: Node | null = this; n; n = n.parentNode ?? (n as ShadowRoot).host ?? null) {
+      const p = (n as Node & { glassPopup?: { _config?: { hash?: string } } }).glassPopup;
+      if (p) return dockKept() || isDockPage(p._config?.hash);
+    }
+    return false;
+  }
+
   private _closeBtn() {
     const c = this._config;
     const close = mat(c.close_glass, c.close_color, "frosted");
-    return c.close === false
+    return c.close === false || this._inPage()
       ? nothing
       : html`<button class="close ${close.cls || "lbar control"}" style=${close.style} aria-label=${tr("Close")} @click=${() => this._close()}>
           <ha-icon icon="mdi:close"></ha-icon>
@@ -814,6 +871,13 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         --glass-tabs-drop-width: 100%;
         --glass-tabs-drop-max: none;
       }
+      /* the alarm's modes, a drop-down too: as tall, as wide as its word – the camera's name gets the rest */
+      :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > glass-security {
+        --ctl: calc(var(--h) - 10px);
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 60%;
+      }
       /* …and the buttons beside a drop-down (a schedule's settings, +): as tall, the last one concentric with the bar's end */
       :host([phone]) .bar.tabs .mid:has(> glass-tabs[look="dropdown"]) > .act {
         height: calc(var(--h) - 10px);
@@ -987,6 +1051,22 @@ class GlassPopupHeader extends GlassElement<PopupHeaderConfig> {
         color: var(--glass-home-text-2, rgba(235, 235, 245, 0.62));
         background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
         box-shadow: none;
+      }
+      /* something shown or hidden (a calendar): its colour before its name, a ring while hidden */
+      .act .dot {
+        flex: none;
+        width: 9px;
+        height: 9px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        background: var(--c);
+      }
+      .act.hid .dot {
+        background: none;
+        border: 2px solid var(--c);
+      }
+      .act.hid span {
+        opacity: 0.5;
       }
       .act.round {
         width: var(--ctl);

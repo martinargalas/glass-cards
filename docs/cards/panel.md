@@ -190,6 +190,7 @@ The visibility conditions go on panels inside a panel: a pop-up's own cards alwa
 | `pages_fill` | boolean | pages, grid: all on one page – its rows (the px ones row_heights sets) grow alike down to the screen's bottom; empty rows (another room's) left out |
 | `pages_off` | string[] | pages: picks (a room of the dock, say – ids of a select group) where the panel keeps scrolling |
 | `room_group` | string | only the cards of the room picked in this select group (a card's `room`, else its entity's area; `all`: every one) – the panel hidden while none is left; the rooms of its cards are offered to the group's pickers (glass-tabs, the dock) |
+| `scrim` | "none" \| "frosted" | a page of the dashboard (shown for a dock's button): frosted – the wallpaper behind it turns to milky glass while it is shown, as behind a pop-up |
 | `count` | boolean | after the title: how many cards it shows – and how many of them are on |
 | `empty` | string | a line in its place while none of its cards shows – each hidden, or a panel inside with none in the room picked |
 

@@ -154,6 +154,7 @@ stats:
 | `tap_action` | action | Tap |
 | `hold_action` | action | Hold |
 | `double_tap_action` | action | Double tap |
+| `active` | condition | when the tile is lit (default: by its entity's state) – any condition: a scene that is the last one run, a script by a helper |
 | `image_mode` | "cutout" \| "cover" | the picture: cutout – a transparent PNG of the device on the tile's colour (default); cover – a photo over the whole tile |
 | `image_position` | string | image_mode: cover – the part of the photo kept where the tile cuts it (CSS background-position, default center: "30% 40%", "left") |
 | `bar_style` | "full" \| "split" | the bar whole, or split: its text in one glass capsule, its round button in another (as a room card's) |

@@ -84,7 +84,7 @@ function roomCard(hass: Hass, area: { name: string; icon?: string | null; pictur
     name: area.name,
     icon: area.icon || kind?.icon || "mdi:home-outline",
     entities,
-    ...(image ? { layout: "image-full", image, image_color: "active", ...(kind?.position && !area.picture ? { image_position: kind.position } : {}) } : {}),
+    ...(image ? { layout: "image-full", bar_radius: 32, image, image_color: "active", ...(kind?.position && !area.picture ? { image_position: kind.position } : {}) } : {}),
     show_name: true,
     ...(temp ? { info: [domain(temp) === "climate" ? { entity: temp, attribute: "current_temperature", precision: 1, unit: "°" } : { entity: temp, precision: 1 }] } : {}),
     max_entities: 2,

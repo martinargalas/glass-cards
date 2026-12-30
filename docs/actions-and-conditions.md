@@ -80,6 +80,7 @@ above: 45                       # a number above 45 (or above another sensor: ab
 below: 0
 entity: sensor.washer_job_state # look at another entity
 attribute: current_position     # look at an attribute instead of the state
+last_of: [scene.relax, scene.read]   # of these, the entity (a scene, a button) is the one run last
 ```
 
 Combine them with `and`, `or` and `not`; a plain list means *all of these*:

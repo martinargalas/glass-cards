@@ -10,7 +10,7 @@ import { MATERIALS } from "../core/materials";
 import { knownIntegration, machineOf, sidebarOf, type MachineConfig } from "../core/machines";
 import { autoRound, roundJobs, type RoundJob } from "../core/round-job";
 import { SIDEBAR_TEMPLATES, fillSidebar, refillSidebar } from "../core/sidebar-template";
-import { SCREENSAVER_PARTS, AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, GAS_BOILER_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
+import { ACTIVITY_PARTS, SCREENSAVER_PARTS, AIR_QUALITY_PARTS, ALARM_RING_PARTS, ALARMS_PARTS, AUTOMATION_PARTS, CAMERA_PARTS, SECURITY_PARTS, BLIND_PARTS, CALENDAR_PARTS, CALENDAR_VIEW_PARTS, CLOCK_WEATHER_PARTS, DATE_HEADER_PARTS, DIVIDER_PARTS, GRAPH_PARTS, SCHEDULE_PARTS, DOCK_PARTS, GAS_BOILER_PARTS, HEAT_PUMP_PARTS, LIGHT_PARTS, MEDIA_PARTS, NOTIFICATIONS_PARTS, NOW_PARTS, PANEL_PARTS, PEOPLE_PARTS, CHART_PARTS, PERIOD_PARTS, POPUP_HEADER_PARTS, RADAR_PARTS, ROOM_PARTS, STATUS_PARTS, THERMOSTAT_PARTS, TILE_PARTS, TIMER_PARTS } from "../core/card-parts";
 import { ANIMATION_FIELD, animationsPart, COLOR_FIELD, CONTROL_GLASS_FIELD, ICON_FIELD, TEXT_FIELD, TINT_FIELD, GLASS_FIELD, YAML, actionFields, POPUP_LINK, expandable, grid, part, select, type CardPlace, type Credit, type EditorSpec, type ListSpec, type Schema, foreignCards, hasDock } from "./editor";
 
 const ALIGN: [string, string][] = [
@@ -446,6 +446,39 @@ export const statusBarSpec: EditorSpec = {
   ],
 };
 
+export const activitySpec: EditorSpec = {
+  parts: ACTIVITY_PARTS,
+  defaults: { hours: 48, limit: 100, icon_style: "plain", show_filters: true, show_by: true, controls_in_header: true },
+  form: [
+    grid(
+      { name: "hours", label: "How far back", selector: { number: { min: 1, max: 336, mode: "box", unit_of_measurement: "h" } } },
+      { name: "limit", label: "Lines at most", selector: { number: { min: 5, max: 500, mode: "box" } } },
+    ),
+    grid({ name: "show_filters", label: "Filters", helper: "All and the groups' names", selector: { boolean: {} } }, { name: "show_by", label: "Who did it", selector: { boolean: {} } }),
+    { name: "controls_in_header", label: "Filters in the pop-up's header", selector: { boolean: {} } },
+    { name: "height", selector: { text: {} } },
+    { name: "entities", label: "Entities without a group", selector: { entity: { multiple: true } } },
+    expandable("Look", [
+      { ...select("icon_style", [["plain", "Plain"], ["colored", "Coloured while on"]]), label: "Icon style" },
+      grid({ ...select("filters_glass", [["", "Default"], ...MATERIALS]), label: "Filters" }, { ...COLOR_FIELD("filters_color"), label: "Filters' colour" }),
+      grid({ ...select("icon_glass", [["", "Default"], ...MATERIALS]), label: "Round icons" }, { ...COLOR_FIELD("icon_color"), label: "Round icons' colour" }),
+    ]),
+    expandable("Advanced", [GLASS_FIELD, TINT_FIELD("glass_tint", "Glass color"), YAML("styles")]),
+  ],
+  lists: [
+    {
+      name: "groups",
+      title: "Groups",
+      label: (g) => g.name ?? "Group",
+      create: () => ({ name: "Group", entities: [] }),
+      item: (g) => [
+        grid({ name: "name", selector: { text: {} } }, COLOR_FIELD("color")),
+        ...((g.entities ?? []).some((e: unknown) => typeof e !== "string") ? [YAML("entities")] : [{ name: "entities", selector: { entity: { multiple: true } } }]),
+      ],
+    },
+  ],
+};
+
 export const peopleSpec: EditorSpec = {
   credits: [PERSON_INFO_CARD],
   parts: PEOPLE_PARTS,
@@ -526,7 +559,7 @@ const ROOM_LAYOUTS = [
 export const roomSpec: EditorSpec = {
   credits: [HONEYCOMB_MENU],
   parts: ROOM_PARTS,
-  defaults: { layout: "stacked", show_icon: true, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto", ink: "auto" },
+  defaults: { layout: "stacked", show_icon: true, image_opacity: 1, image_fade: 50, image_position: "center", status: "auto", ink: "auto", button_colors: "kind" },
   form: (c) => {
     const layout = c.layout ?? "stacked";
     const tile = ROOM_TILE.includes(layout);
@@ -608,7 +641,16 @@ export const roomSpec: EditorSpec = {
         schema: [
           { custom: "list", list: "entities" },
           grid(n("max_entities", 1, 8, `${t("At most")} (${t("empty")} = ${maxDefault})`), n("button_size", 24, 80, "Button size (empty = automatic)", "px")),
-          { name: "active_color", label: "Colour when on", helper: "For every button that doesn't set its own.", selector: { ui_color: { include_none: true } } },
+          {
+            ...select("button_colors", [
+              ["kind", "By kind: lights yellow, the rest blue"],
+              ["accent", "Lights yellow, the rest in the accent colour"],
+              ["theme", "All in the theme's colours"],
+            ]),
+            label: "Buttons' colours",
+            helper: "Locks, alarms and sensors stay red as a warning",
+          },
+          { name: "active_color", label: "One colour for all when on", helper: "For every button that doesn't set its own.", selector: { ui_color: { include_none: true } } },
           ...(tile ? [{ custom: "hint", text: "Contextual buttons appear left of the others only while they are on – music, a player." }, { custom: "list", list: "contextual" }] : []),
         ],
       },
@@ -664,6 +706,9 @@ export const roomSpec: EditorSpec = {
                 },
                 ...(c.image_color === "active" || (tile && c.image_color !== "always")
                   ? [{ name: "image_entities", label: "On means", helper: "Empty = any of the buttons", selector: { entity: { multiple: true } } }]
+                  : []),
+                ...(tile
+                  ? [{ name: "image_light", label: "Photo in the lamps' light", helper: "Its brightness and warmth follow the lamps, so a scene shows on it", selector: { boolean: {} } }]
                   : []),
                 YAML("image_on"),
                 ...(layout === "image-bottom" || layout === "compact"
@@ -723,6 +768,7 @@ export const roomSpec: EditorSpec = {
                   label: "Bar material",
                 },
                 TINT_FIELD("bar_tint", "Bar color"),
+                ...(layout === "compact" ? [] : [{ name: "bar_radius", label: "Bar roundness", helper: "Empty: follows the card's corners. 24 and more: fully round ends", selector: { number: { min: 0, max: 32, step: 1, mode: "slider", unit_of_measurement: "px" } } }]),
               ]
             : []),
           { ...CONTROL_GLASS_FIELD, label: "Button material" },
@@ -737,6 +783,8 @@ export const roomSpec: EditorSpec = {
     const out = { ...next };
     const area = out.fill_area;
     delete out.fill_area;
+    // a card given the photo-with-a-bar layout starts with round ends; one that has it already keeps its own
+    if (out.layout === "image-full" && prev.layout !== "image-full" && out.bar_radius === undefined) out.bar_radius = 32;
     if (area && area !== prev.fill_area && hass) return { ...out, ...roomFromArea(hass, area) };
     return out;
   },
@@ -966,6 +1014,7 @@ const PANEL_LAYOUT = (c: Record<string, any>): Schema[] => {
       ...(c.collapsible ? [{ name: "open", label: "Open to start", selector: { boolean: {} } }] : []),
     ),
     ...(c.title ? [{ name: "count", label: "Count", helper: "After the title: how many cards it shows – and how many of them are on", selector: { boolean: {} } }] : []),
+    { ...select("scrim", [["", "None (default)"], ["frosted", "Milky glass"]]), label: "Behind it", helper: "For a panel that is a page of the dashboard: the wallpaper clouds over while it is shown, as behind a pop-up" },
     {
       name: "room_group",
       label: "Room filter",
@@ -1418,7 +1467,7 @@ export const scheduleSpec: EditorSpec = {
             ["vertical", "Vertical: a column a day, the hours down (a phone)"],
           ]),
           label: "Week",
-          helper: "For the phone alone: responsive.mobile in the card's YAML",
+          helper: "For the phone alone: switch the preview to Mobile",
         },
         ...(c.orientation === "vertical"
           ? [
@@ -1800,6 +1849,7 @@ export const tileSpec: EditorSpec = {
               ]
             : []),
           ...(readOnly ? [] : [{ name: "show_toggle", label: "On / off switch", helper: "In the top right corner", selector: { boolean: {} } }]),
+          { name: "active", label: "Lit when", helper: "A condition – empty: by the device's state. A scene lit while it is the last one run: last_of: [scene.relax, scene.read]", selector: { object: {} } },
         ],
         true,
         (inAppliance ? `${t(c.view === "tile" ? "Tile" : "Bar")} · ` : "") + t(large ? "Picture" : "Compact"),
@@ -2127,6 +2177,8 @@ export const calendarViewSpec: EditorSpec = {
         { name: "days_off", label: "Days off", helper: "Calendars whose all-day events tint their day instead of showing as events – public holidays, your vacation", selector: { entity: { domain: "calendar", multiple: true } } },
         { name: "agenda_days", label: "Agenda: days ahead", selector: { number: { min: 7, max: 120, mode: "box" } } },
         { name: "height", label: "Height on the dashboard", helper: "Default 640px", selector: { text: {} } },
+        { name: "controls_in_header", label: "Views in the pop-up's header", helper: "In a pop-up with a glass header: Month, Week, Day and Agenda in the header instead of over the photo", selector: { boolean: {} } },
+        { name: "calendars_in_header", label: "Calendars in the pop-up's header", helper: "Show and hide the calendars from the header; on a phone they stay over the photo", selector: { boolean: {} } },
         { name: "close", label: "Close button in a pop-up", helper: "In a Bubble Card pop-up: ✕ closes the pop-up", selector: { boolean: {} } },
       ],
     },
@@ -2732,6 +2784,7 @@ export const popupSpec: EditorSpec = {
                 { name: "top", label: "From the top", helper: "Its distance from the screen's top (0)", selector: { text: {} } },
               ),
             ]),
+        { name: "phone_fill", label: "Edge to edge on a phone", helper: "One card with height 100% takes the whole screen below the header – a calendar, a map", selector: { boolean: {} } },
       ],
     },
     {
@@ -2745,16 +2798,18 @@ export const popupSpec: EditorSpec = {
       custom: "section",
       key: "behaviour",
       title: "Behaviour",
-      secondary: [t(c.scrim === "none" ? "The page stays usable" : c.scrim === "blur" ? "Blurs the page" : "Dims the page"), c.auto_close ? `${t("closes after")} ${c.auto_close} s` : ""].filter(Boolean).join(" · "),
+      secondary: [t(c.scrim === "none" ? "The page stays usable" : c.scrim === "blur" || c.scrim === "frosted" ? "Blurs the page" : "Dims the page"), c.auto_close ? `${t("closes after")} ${c.auto_close} s` : ""].filter(Boolean).join(" · "),
       schema: [
         {
           ...select("scrim", [
             ["dim", "The page dimmed"],
             ["blur", "The page blurred"],
+            ["frosted", "Milky glass over the page"],
             ["none", "Nothing – the page stays usable"],
           ]),
           label: "Behind it",
         },
+        { ...select("opening", [["slide", "Slides up"], ["fade", "Fades in in its place"]]), label: "Opens", helper: "On a tablet or a computer; a phone's always slides up" },
         { name: "close_outside", label: "A tap beside it closes it", selector: { boolean: {} } },
         { name: "auto_close", label: "Closes by itself after", helper: "Seconds untouched – e.g. on a wall tablet; empty: never", selector: { number: { min: 0, max: 3600, mode: "box", unit_of_measurement: "s" } } },
       ],
@@ -5697,6 +5752,7 @@ export const securitySpec: EditorSpec = {
       { name: "labels", label: "Names on the header's buttons", helper: "Off: round icons only (a phone)", selector: { boolean: {} } },
       { ...select("align", [["start", "At the start"], ["end", "At the end"], ["stretch", "Across the whole width"]]), label: "Header's buttons" },
     ),
+    { name: "dropdown", label: "Header: modes in a drop-down", helper: "One button with the mode in force, the others in its list", selector: { boolean: {} } },
     {
       name: "keypad_popup",
       label: "Keypad in a pop-up",
@@ -5831,6 +5887,8 @@ export const cameraSpec: EditorSpec = {
           { name: "show_switcher", label: "Camera switch", helper: "Default: only when no camera is switched elsewhere (its `active`, e.g. a pop-up header's buttons)", selector: { boolean: {} } },
           { name: "show_controls", label: "Camera's entities", selector: { boolean: {} } },
         ),
+        { name: "switch_group", label: "Cameras picked in a group", helper: "The cameras are offered in this group – a Tabs card with the same group (a drop-down in a pop-up's header) switches them", selector: { text: {} } },
+        { name: "show_all", label: "All cameras at once", helper: "First every camera side by side; a tap shows one alone with its recordings", selector: { boolean: {} } },
         grid({ name: "show_detections", label: "What it sees now", selector: { boolean: {} } }, { name: "show_timeline", label: "Time line", selector: { boolean: {} } }),
         grid(
           { name: "show_severity", label: "Alerts / detections switch", helper: "Above the recordings: All · Alerts · Detections", selector: { boolean: {} } },
@@ -6201,6 +6259,11 @@ export const dockSpec: EditorSpec = {
             ? []
             : [
                 {
+                  name: "offset",
+                  label: "Distance from the screen's edge",
+                  selector: { number: { min: 0, max: 200, mode: "box", unit_of_measurement: "px" } },
+                },
+                {
                   ...select("mobile_side", [
                     ["same", "As here"],
                     ["bottom", "At the bottom"],
@@ -6292,6 +6355,7 @@ export const dockSpec: EditorSpec = {
             ...(where === "inline"
               ? []
               : [
+                  { name: "keep", label: "Stays while a pop-up is open", helper: "The pop-up's pages and periods show in its own header instead (on a phone only a dock at the top stays)", selector: { boolean: {} } },
                   grid(
                     {
                       name: "mobile_compact",
@@ -6329,6 +6393,7 @@ export const dockSpec: EditorSpec = {
                   {
                     ...select("status_glass", [
                       ["", "As the dock"],
+                      ["none", "None"],
                       ...MATERIALS,
                     ]),
                     label: "Status pill material",
@@ -6338,6 +6403,7 @@ export const dockSpec: EditorSpec = {
                     label: "Status pill colour",
                   },
                 ),
+                { ...select("status_place", [["beside", "Beside the buttons"], ["edge", "At the screen's right edge"]]), label: "Status pill place" },
               )
             : []),
         ],

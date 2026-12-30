@@ -200,6 +200,16 @@ export const NOTIFICATIONS_PARTS: PartDef[] = [
 ].map(always);
 NOTIFICATIONS_PARTS.push(text("chips", ".chip", "Filter chips", "Filter", ".chip.on"));
 
+export const ACTIVITY_PARTS: PartDef[] = [
+  text("name", ".main b", "Name", "Text"),
+  text("state", ".what", "State", "Text"),
+  text("time", "time", "Time", "Text"),
+  text("by", ".by", "Who did it", "Text"),
+  text("day", ".day", "Day", "Text"),
+  text("filters", ".chip", "Filters", "Text", ".chip.on"),
+  icon("icon", ".dot ha-icon, .dot ha-state-icon", "Icon", "Icons", ".dot.lit ha-icon, .dot.lit ha-state-icon"),
+];
+
 export const PEOPLE_PARTS: PartDef[] = [
   text("name", ".name", "Name", "Text"),
   text("info", ".info, .loc", "Place", "Text"),

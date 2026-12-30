@@ -56,7 +56,7 @@ lands; drop it onto a panel to put it inside.
 ## 6. Check the phone
 
 Switch the preview to **phone** in the top bar. Cards can hide on phones (**Shown on** in a
-card's *Placement*) or change their layout there – see [Layout](layout.md#phones-tablets-and-computers).
+card's *Placement*), and any setting you change there is for the phone alone – see [Layout](layout.md#phones-tablets-and-computers).
 
 ## 7. Save
 

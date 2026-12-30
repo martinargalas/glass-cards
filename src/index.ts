@@ -49,6 +49,7 @@ import "./cards/room-map";
 import "./cards/tile";
 import "./cards/panel";
 import "./cards/notifications";
+import "./cards/activity";
 import "./cards/screensaver";
 import "./cards/dashboard";
 import "./editor/lazy";

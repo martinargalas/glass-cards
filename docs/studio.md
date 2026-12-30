@@ -93,6 +93,26 @@ Pick **Dashboard** at the top of the structure:
 - **Appearance** – the look, the [theme colours](appearance.md#theme-colours), the wallpaper by day and at night, the materials of the whole dashboard.
 - **Credits** – what the dashboard uses that isn't Glass Cards' own.
 
+## Settings for the phone
+
+Switch the preview to **Mobile** in the top bar. What you change then – a card's settings and look, its size in
+the grid, an edge dragged in the preview, the order of cards – is used **only on the phone**. The tablet stays as
+it was, and the phone keeps following the tablet in everything you haven't changed for it.
+
+Above the settings, **Changes apply to** says so and can be switched:
+
+- **Phone only** – how it starts each time you switch to Mobile. Under it is how many settings the phone has of its
+  own, and *Remove the phone's settings*, which returns the card to the tablet's.
+- **All screens** – the change is made for every screen. A setting the phone has of its own stays.
+
+The same on all screens are the cards themselves (adding, removing, moving one to another panel), card sidebars,
+and on the dashboard its devices, screen layout, motion, bottom bar and pop-ups. The schematic is drawn as
+the phone has it too. The structure on the left lists the cards in the order of the larger screens: arrange a phone's order
+in the preview, in the schematic, or with *Move up* / *Move down* in a card's menu.
+
+In YAML these are the card's [`responsive.mobile`](layout.md#phones-tablets-and-computers) settings. The same switch
+is in Home Assistant's own dialog of the dashboard card, under **Preview as**.
+
 ## Settings of a card
 
 Glass cards have their settings in tabs:

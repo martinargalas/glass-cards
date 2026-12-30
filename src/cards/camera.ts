@@ -17,6 +17,7 @@ import { hour12, isDark, language, resolveGlass, settings } from "../core/settin
 import { screenUnits } from "../core/layout";
 import { assetUrl, webglAvailable } from "../core/liquid-gl";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
+import { getSelected, onSelected, setOptions, setSelected, type SelectOption } from "../core/select";
 import type { ChipConfig } from "./status-bar";
 
 /**
@@ -59,6 +60,8 @@ import type { ChipConfig } from "./status-bar";
  *   show_live / show_events / show_controls / show_detections: true
  *   show_switcher: …        # the cameras' switch in the card – default only when no camera has
  *                           #   `active` (switched elsewhere, e.g. in a pop-up header)
+ *   show_all: true          # first every camera's picture side by side, all their recordings beside them;
+ *                           #   a tap on one shows it alone, "All" in the switch goes back
  *   show_timeline: false    # a time line of the recordings under the picture
  *   controls: below         # below | overlay (the entities on the picture)
  *   return_after: 30        # s after a recording ended / was paused: back to live (0 = stay)
@@ -153,7 +156,11 @@ interface CameraConfig extends BaseCardConfig {
   sticky?: boolean;
   show_live?: boolean;
   show_events?: boolean;
+  /** first every camera's picture side by side (a tap shows one alone, All in the switch goes back) */
+  show_all?: boolean;
   show_switcher?: boolean;
+  /** its cameras offered in this select group – a drop-down elsewhere picks one (glass-tabs with the same `group`, e.g. in a pop-up's header) */
+  switch_group?: string;
   show_controls?: boolean;
   show_detections?: boolean;
   show_timeline?: boolean;
@@ -297,12 +304,14 @@ async function clipBlob(url: string): Promise<string> {
 const isDemo = (h?: HomeAssistant) => !!(h as { demo?: unknown } | undefined)?.demo;
 /** a picture beside the bundle (dist/demo-<file>) */
 const demoFile = (f: string) => assetUrl(`glass:demo/${f}`)!;
-/** which of the demo's two cameras a camera of the card is */
 /** the demo's pictures stand in only for a camera with nothing of its own to show: no stream
  *  (url, streams, live_card) and no Frigate named – a demo dashboard can still show real cameras */
 const demoPics = (h: HomeAssistant | undefined, d: CameraDef | undefined) =>
   isDemo(h) && !!d && !d.url && !d.streams && !d.live_card && !d.frigate_instance;
-const demoCam = (d: CameraDef) => (/garden|zahrad/i.test(`${d.frigate_camera ?? ""} ${d.camera ?? ""} ${d.name ?? ""}`) ? "garden" : "front");
+const demoCam = (d: CameraDef) => {
+  const n = `${d.frigate_camera ?? ""} ${d.camera ?? ""} ${d.name ?? ""}`;
+  return /garage/i.test(n) ? "garage" : /terrace/i.test(n) ? "terrace" : /garden|zahrad/i.test(n) ? "garden" : "front";
+};
 /** the demo's recordings: [picture, minutes ago, length s, labels, alert] */
 const DEMO_RECS: Record<string, [number, number, number, string[], boolean][]> = {
   front: [
@@ -321,6 +330,11 @@ const DEMO_RECS: Record<string, [number, number, number, string[], boolean][]> =
     [6, 1061, 44, ["fox"], false],
     [5, 1127, 39, ["fox"], false],
   ],
+  garage: [
+    [1, 96, 52, ["car"], false],
+    [2, 1290, 48, ["car"], false],
+  ],
+  terrace: [],
 };
 /** a picture as a video (a canvas's stream): the glass on it then works as on a camera's stream */
 const demoStreams = new Map<string, MediaStream>();
@@ -525,6 +539,18 @@ class GlassCamera extends GlassElement<CameraConfig> {
     return 0;
   }
 
+  /** show_all: every camera at once – until one is picked, here or by a camera's `active`. */
+  private _wall(): boolean {
+    const cams = this._cams();
+    const hass = this._hass;
+    return !!this._config?.show_all && cams.length > 1 && this._pick === undefined && !(hass && cams.some((d) => d.active !== undefined && evalCondition(d.active, hass)));
+  }
+
+  /** the recordings of every camera, not only the one shown */
+  private _every(): boolean {
+    return !!this._config?.all_cameras || this._wall();
+  }
+
   /** Frigate's instance and camera name for a camera of the card (none: not a Frigate camera). */
   private _frigate(d: CameraDef): { inst: string; cam: string } | undefined {
     if (demoPics(this._hass, d)) return { inst: "demo", cam: demoCam(d) };
@@ -591,7 +617,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
   private _key(): string | undefined {
     const c = this._config;
     if (!c || c.show_events === false && !c.show_timeline) return undefined;
-    const cams = c.all_cameras ? this._cams() : [this._cams()[this._cur()]];
+    const cams = this._every() ? this._cams() : [this._cams()[this._cur()]];
     const fs = cams.map((d) => d && this._frigate(d)).filter(Boolean) as { inst: string; cam: string }[];
     if (!fs.length) return undefined;
     return JSON.stringify([fs, this._sevNow(), c.hours ?? 48, c.limit ?? 60]);
@@ -622,7 +648,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     if (!Array.isArray(this._recs)) this._recs = "loading";
     const c = this._config;
     const cams = this._cams();
-    const want = c.all_cameras ? cams.map((_, i) => i) : [this._cur()];
+    const want = this._every() ? cams.map((_, i) => i) : [this._cur()];
     const after = Math.floor(Date.now() / 1000 - (c.hours ?? 48) * 3600);
     const byInst = new Map<string, { cam: string; i: number }[]>();
     for (const i of want) {
@@ -775,7 +801,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const hass = this._hass;
     if (!hass) return;
     haptic("selection");
-    if (this._pick === undefined && this._config.all_cameras && r.cam !== this._cur()) this._pick = r.cam;
+    if (this._wall() || (this._pick === undefined && this._config.all_cameras && r.cam !== this._cur())) this._pick = r.cam;
     // the time line follows: the recording in view
     if (this._config.show_timeline) {
       const w = this._win();
@@ -879,6 +905,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   override connectedCallback() {
     super.connectedCallback();
+    if (this.hasUpdated) this._syncGroup();
     this._ro = new ResizeObserver(([e]) => this._layoutBy(e.contentRect.width));
     this._ro.observe(this);
     document.addEventListener("fullscreenchange", this._onFs);
@@ -925,6 +952,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    this._syncGroup();
     if (this._play?.url.startsWith("blob:")) {
       URL.revokeObjectURL(this._play.url);
       this._play = undefined;
@@ -1003,6 +1031,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    this._syncGroup();
     // a clip fetched whole (iOS) freed once it's no longer the one playing
     if (changed.has("_play")) {
       const old = (changed.get("_play") as { url?: string } | undefined)?.url;
@@ -1477,25 +1506,97 @@ class GlassCamera extends GlassElement<CameraConfig> {
     }
   }
 
+  /** switch_group: the cameras offered there, the one shown picked in it – and a pick there shown here. */
+  private _ungroup?: () => void;
+  private _group?: string;
+  private _groupId?: string;
+  private _syncGroup() {
+    const g = this.isConnected ? this._config?.switch_group || undefined : undefined;
+    if (g !== this._group) {
+      if (this._group) setOptions(this._group, undefined, this);
+      this._ungroup?.();
+      this._group = g;
+      this._groupId = undefined;
+      this._ungroup = g
+        ? onSelected(g, (id) => {
+            if (id === this._groupId) return;
+            this._groupId = id;
+            this._pick = id === "all" ? undefined : Number(id);
+            this._play = undefined;
+            this._cover = undefined;
+          })
+        : undefined;
+    }
+    if (!g) return;
+    const cams = this._cams();
+    const list: SelectOption[] = cams.map((d, i) => ({ id: String(i), name: this._camName(d, i) }));
+    if (this._config.show_all) list.unshift({ id: "all", name: tr("All cameras"), short: tr("Cameras") });
+    setOptions(g, list, this);
+    const id = this._wall() ? "all" : String(this._cur());
+    if (id === this._groupId) return;
+    this._groupId = id;
+    if (getSelected(g) !== id) setSelected(g, id, list.map((o) => o.id));
+  }
+  private _camName(d: CameraDef, i: number): string {
+    return d.name ?? ((d.camera ? this._hass?.states[d.camera]?.attributes.friendly_name : undefined) as string | undefined) ?? `${i + 1}`;
+  }
+
+  /** One camera picked, or (undefined) all of them. */
+  private _choose(i: number | undefined) {
+    haptic("selection");
+    this._pick = i;
+    this._play = undefined;
+    this._cover = undefined;
+  }
+
+  /** Every camera's live picture side by side, each with its name and when it last recorded something. */
+  private _wallView() {
+    const c = this._config;
+    const hass = this._hass;
+    const cams = this._cams();
+    const live = c.show_live !== false && !asleep(this);
+    const night = isDark(hass, this);
+    const m = act(matPart(c.badge_glass?.endsWith("-gl") ? undefined : c.badge_glass, c.badge_color, "dark"), c, "badge");
+    const ratio = (c.aspect_ratio ?? "16/9").replace(":", "/");
+    return html`<div class="wall" style="--wall-cols:${Math.ceil(Math.sqrt(cams.length))};--wall-ratio:${ratio}">
+      ${cams.map((d, i) => {
+        const name = d.name ?? (d.camera ? hass?.states[d.camera]?.attributes.friendly_name : undefined) ?? `${i + 1}`;
+        const last = Array.isArray(this._recs) ? this._recs.find((r) => r.cam === i) : undefined;
+        return html`<div class="cell fit-${c.fit ?? "cover"}">
+          ${!live
+            ? nothing
+            : demoPics(hass, d)
+              ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(demoFile(`camera-${demoCam(d)}${night ? "-night" : ""}.jpg`))}></video>`
+              : (this._liveEl(i) ?? nothing)}
+          <button class="over" aria-label=${name} @click=${() => this._choose(i)}>
+            <span class="pill live-dot ${m.cls || "plain"}" style=${m.style}><i></i><span>${name}</span></span>
+            ${last
+              ? html`<span class="pill last ${m.cls || "plain"}" style=${m.style}>${last.labels[0] ? html`<ha-icon .icon=${labelIcon(last.labels[0])}></ha-icon>` : nothing}<span>${this._time(last.start)}</span></span>`
+              : nothing}
+          </button>
+        </div>`;
+      })}
+    </div>`;
+  }
+
   private _switcher(cur: number) {
     const c = this._config;
     const cams = this._cams();
     // by default only when nothing else switches them (a camera's `active`, e.g. a header's buttons)
-    const show = c.show_switcher ?? !cams.some((d) => d.active !== undefined);
+    const show = c.show_switcher ?? (!c.switch_group && (!!c.show_all || !cams.some((d) => d.active !== undefined)));
+    const wall = this._wall();
     if (!show || cams.length < 2) return nothing;
     // no material of its own: the control glass, as the pills under it
     const track = act(matPart(c.switcher_glass, c.switcher_color, "home"), c, "switcher");
-    return html`<div class="tabs ${track.cls || "control still"}" style=${track.style}>
+    return html`<div class="tabs ${track.cls || "control still"} ${(c as { switcher_active_color?: string }).switcher_active_color === "accent" ? "acc" : ""}" style=${track.style}>
+      ${c.show_all
+        ? html`<button class="tab ${wall ? "on" : ""}" @click=${() => this._choose(undefined)}><ha-icon .icon=${"mdi:view-grid-outline"}></ha-icon><span>${tr("All")}</span></button>`
+        : nothing}
       ${cams.map((d, i) => {
         const name = d.name ?? (d.camera ? this._hass?.states[d.camera]?.attributes.friendly_name : undefined) ?? `${i + 1}`;
         return html`<button
-          class="tab ${i === cur ? "on" : ""}"
-          @click=${() => {
-            haptic("selection");
-            this._pick = i;
-            this._play = undefined;
-            this._cover = undefined;
-          }}
+          class="tab ${!wall && i === cur ? "on" : ""}"
+          @click=${() => this._choose(i)}
         >
           ${d.icon ? html`<ha-icon .icon=${d.icon}></ha-icon>` : nothing}<span>${name}</span>
         </button>`;
@@ -1510,7 +1611,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   private _timeline(cur: number) {
     const c = this._config;
-    if (!c.show_timeline) return nothing;
+    if (!c.show_timeline || this._wall()) return nothing;
     const now = Date.now() / 1000;
     const { from, to, span } = this._win();
     const x = (t: number) => `${Math.max(0, Math.min(100, ((t - from) / span) * 100))}%`;
@@ -1605,7 +1706,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
     else if (recs === "loading") body = html`<div class="grid">${[0, 1, 2, 3].map(() => html`<span class="ev skel"></span>`)}</div>`;
     else if (recs === "error") body = html`<div class="hint">${tr("The recordings could not be loaded.")}</div>`;
     else {
-      const mine = c.all_cameras ? recs : recs.filter((r) => r.cam === cur);
+      const mine = this._every() ? recs : recs.filter((r) => r.cam === cur);
       if (!mine.length)
         body = html`<div class="hint">
           ${tr(this._sevNow() === "alert" ? "No alerts in the last {hours} h" : this._sevNow() === "detection" ? "No detections in the last {hours} h" : "Nothing recorded in the last {hours} h", {
@@ -1621,7 +1722,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
           else days.push([k, [r]]);
         }
         const playing = this._play?.rec?.id;
-        const many = c.all_cameras && this._cams().length > 1;
+        const many = this._every() && this._cams().length > 1;
         body = days.map(
           ([day, list]) => html`${c.show_today === false && day === tr("Today") ? nothing : html`<div class="day">${day}</div>`}
             <div class="grid">
@@ -1670,8 +1771,9 @@ class GlassCamera extends GlassElement<CameraConfig> {
     const c = this._config;
     if (!c || !this._hass) return nothing;
     const cur = this._cur();
-    const ctl = c.show_controls !== false && c.controls !== "overlay" ? this._ctl[cur] : undefined;
-    const stage = this._stage(cur);
+    const wall = this._wall();
+    const ctl = !wall && c.show_controls !== false && c.controls !== "overlay" ? this._ctl[cur] : undefined;
+    const stage = wall ? this._wallView() : this._stage(cur);
     const under = this._narrow && this._play ? this._bar(this._play, true) : nothing;
     const main = html`${stage}${under}${this._timeline(cur)}${this._switcher(cur)}${ctl ? html`<div class="ctl">${ctl}</div>` : nothing}`;
     const h = c.height === "fill" ? (this._fillH ? `${this._fillH}px` : "") : c.height ? screenUnits(c.height) : "";
@@ -1835,6 +1937,87 @@ class GlassCamera extends GlassElement<CameraConfig> {
         height: 100%;
         border-radius: inherit;
         box-shadow: none;
+      }
+
+      /* ---- every camera at once ---- */
+      .wall {
+        display: grid;
+        grid-template-columns: repeat(var(--wall-cols, 2), minmax(0, 1fr));
+        gap: 12px;
+      }
+      .cell {
+        position: relative;
+        aspect-ratio: var(--wall-ratio, 16/9);
+        min-height: 0;
+        border-radius: var(--cam-r);
+        overflow: hidden;
+        background: #0b0d10;
+        isolation: isolate;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      }
+      .cell > .live {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cell.fit-contain > .live {
+        object-fit: contain;
+      }
+      .cell .over {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 10px;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: #fff;
+        text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cell .over:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+        border-radius: inherit;
+      }
+      .cell .pill {
+        height: 28px;
+        min-width: 0;
+      }
+      .cell .pill span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cell .last {
+        flex: none;
+      }
+      /* a narrow picture (a phone): the name on top, its last recording at the bottom */
+      .cell {
+        container-type: inline-size;
+      }
+      @container (max-width: 260px) {
+        .cell .over {
+          flex-direction: column;
+        }
+        .cell .over .last {
+          align-self: flex-end;
+        }
+      }
+      .side.stretch .wall {
+        flex: 1 1 0;
+        min-height: 160px;
+        grid-auto-rows: minmax(0, 1fr);
+      }
+      .side.stretch .cell {
+        aspect-ratio: auto;
       }
 
       /* ---- the picture ---- */
@@ -2318,6 +2501,10 @@ class GlassCamera extends GlassElement<CameraConfig> {
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
+      /* on the control glass: its text, not the card's (a card without glass has white) */
+      :host([control-glass]) .control.still .tab:not(.on) {
+        color: var(--gt-tab-color, var(--glass-home-text, #1c1c1e));
+      }
       .tab ha-icon {
         --mdc-icon-size: 18px;
         display: flex;
@@ -2326,6 +2513,12 @@ class GlassCamera extends GlassElement<CameraConfig> {
         color: var(--glass-home-side-text, #fff);
         background: var(--glass-control-bg, rgba(28, 28, 30, 0.85));
         box-shadow: var(--glass-control-shadow);
+      }
+      /* switcher_active_color: accent – as the recordings' filters */
+      .tabs.acc .tab.on {
+        color: #fff;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 60%), var(--glass-accent, var(--accent-color, #0a84ff));
+        box-shadow: none;
       }
 
       /* ---- the time line ---- */
@@ -2578,7 +2771,13 @@ class GlassCamera extends GlassElement<CameraConfig> {
         color: var(--gt-when-color, #fff);
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
       }
+      .foot .when,
+      .foot .dur {
+        flex: none;
+        white-space: nowrap;
+      }
       .which {
+        min-width: 0;
         font-weight: 500;
         opacity: 0.85;
         overflow: hidden;

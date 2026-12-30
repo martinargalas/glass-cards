@@ -147,8 +147,8 @@ const LM_ESPRESSO: Record<string, DemoState> = {
 };
 
 const LIVE: Record<string, DemoState> = {
-  "person.alex": ["home", { friendly_name: "Alex", entity_picture: avatar("A", "#7aa7ff", "#5161d6") }],
-  "person.sam": ["Work", { friendly_name: "Sam", entity_picture: avatar("S", "#ffb37a", "#e0617d") }],
+  "person.alex": ["home", { friendly_name: "Alex", user_id: "demo-alex", entity_picture: avatar("A", "#7aa7ff", "#5161d6") }],
+  "person.sam": ["Work", { friendly_name: "Sam", user_id: "demo-sam", entity_picture: avatar("S", "#ffb37a", "#e0617d") }],
   "zone.work": ["0", { friendly_name: "Work", icon: "mdi:briefcase" }],
   "sensor.alex_phone_battery": ["82", { unit_of_measurement: "%", device_class: "battery" }],
   "sensor.alex_phone_battery_state": "charging",
@@ -189,7 +189,7 @@ const LIVE: Record<string, DemoState> = {
   "binary_sensor.garage_motion": ["off", { friendly_name: "Garage motion", device_class: "motion" }],
   // the kids' room: its lamps are off (its photo is grey), a humidifier running
   "light.kids_ceiling": ["off", { friendly_name: "Kids' ceiling", color_mode: null, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
-  "light.kids_lamp": ["off", { friendly_name: "Moon lamp", color_mode: null, supported_color_modes: ["brightness"] }],
+  "light.kids_lamp": ["on", { friendly_name: "Moon lamp", brightness: 115, color_mode: "brightness", supported_color_modes: ["brightness"] }],
   "sensor.kids_humidity": ["48", { friendly_name: "Kids' room humidity", unit_of_measurement: "%", device_class: "humidity", state_class: "measurement" }],
   "switch.kids_humidifier": ["on", { friendly_name: "Humidifier", icon: "mdi:air-humidifier" }],
   // the bathroom: the mirror lit, the fan after a shower
@@ -201,9 +201,10 @@ const LIVE: Record<string, DemoState> = {
   "binary_sensor.bathroom_window": ["off", { friendly_name: "Bathroom window", device_class: "window" }],
   "binary_sensor.bathroom_leak": ["off", { friendly_name: "Water leak", device_class: "moisture" }],
   // the entrance and the garden
-  "light.porch": ["on", { friendly_name: "Porch", brightness: 140, color_mode: "brightness", supported_color_modes: ["brightness"] }],
+  "light.porch": ["on", { friendly_name: "Porch", brightness: 140, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
   "binary_sensor.front_door": ["off", { friendly_name: "Front door", device_class: "door" }],
   "binary_sensor.doorbell": ["off", { friendly_name: "Doorbell" }],
+  "calendar.house": ["off", { friendly_name: "House", supported_features: 7 }],
   "light.garden_path": ["off", { friendly_name: "Path lights", color_mode: null, supported_color_modes: ["brightness"] }],
   "sensor.soil_moisture": ["34", { friendly_name: "Soil moisture", unit_of_measurement: "%", device_class: "moisture", state_class: "measurement" }],
   "switch.irrigation": ["off", { friendly_name: "Irrigation", icon: "mdi:sprinkler-variant" }],
@@ -239,6 +240,9 @@ const LIVE: Record<string, DemoState> = {
   "sensor.fridge_temperature": ["4", { friendly_name: "Fridge", unit_of_measurement: "°C", device_class: "temperature" }],
   "sensor.freezer_temperature": ["-18", { friendly_name: "Freezer", unit_of_measurement: "°C", device_class: "temperature" }],
   // the living room's lamps: a floor lamp by the armchair, a pair of lamps by the sofa
+  // the scenes the lights show: run last in their rooms
+  "scene.living_room_relax": iso(-180),
+  "scene.hallway_relax": iso(-120),
   "light.floor_lamp": ["on", { friendly_name: "Floor lamp", brightness: 170, color_mode: "color_temp", color_temp_kelvin: 2700, min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500, supported_color_modes: ["color_temp"] }],
   "light.sofa_lamps": ["off", { friendly_name: "Sofa lamps", color_mode: null, supported_color_modes: ["brightness"] }],
   "media_player.living_room_tv": ["on", { friendly_name: "Living room TV", volume_level: 0.18, source: "Netflix", supported_features: 21437 }],
@@ -379,10 +383,19 @@ type Ctx = {
   later: (ms: number, then: () => void) => void;
 };
 
-const lights = (ctx: Ctx, list: [string, number][]) => {
-  for (const [id, b] of list) ctx.set(id, b ? ["on", { brightness: b }] : ["off", { brightness: null }]);
+const lights = (ctx: Ctx, list: [string, number][], kelvin?: number) => {
+  for (const [id, b] of list) {
+    const white = kelvin && (ctx.get(id)?.attributes.supported_color_modes as string[] | undefined)?.includes("color_temp");
+    ctx.set(id, b ? ["on", { brightness: b, ...(white ? { color_mode: "color_temp", color_temp_kelvin: kelvin } : {}) }] : ["off", { brightness: null }]);
+  }
 };
-const scene = (room: string, levels: Record<string, number>) => (ctx: Ctx) => lights(ctx, [[`light.${room}`, levels[room] ?? 0]]);
+/** how warm each scene's light is */
+const SCENE_KELVIN: Record<string, number> = { relax: 2700, read: 3600, concentrate: 5600, natural_light: 4400, nightlight: 2200 };
+const SCENE_LAMPS: Record<string, string[]> = {
+  living_room: ["light.living_room", "light.floor_lamp", "light.sofa_lamps"],
+  kitchen: ["light.kitchen", "light.dining"],
+  hallway: ["light.hallway", "light.porch"],
+};
 const blind = (room: string, cover: string) => ({
   [`script.open_blinds_${room}`]: (ctx: Ctx) => ctx.set(cover, ["open", { current_position: 100 }]),
   [`script.close_blinds_${room}`]: (ctx: Ctx) => ctx.set(cover, ["closed", { current_position: 0 }]),
@@ -418,14 +431,15 @@ export const EFFECTS: Record<string, (ctx: Ctx) => void> = {
     const note = { ...data, time: t, expires, until: data.level === "snooze" ? expires : t + Number(data.keep ?? 604800) };
     set("sensor.glass_notifications", ["1", { notes: [...notes.filter((n) => n.id !== data.id), note] }]);
   },
+  // every lamp of the room: the main light, then the ones the cards show
   ...Object.fromEntries(
-    (["living_room", "kitchen", "hallway"] as const).flatMap((room) => [
-      [`scene.${room}_relax`, scene(room, { [room]: 110 })],
-      [`scene.${room}_read`, scene(room, { [room]: 230 })],
-      [`scene.${room}_concentrate`, scene(room, { [room]: 255 })],
-      [`scene.${room}_natural_light`, scene(room, { [room]: 190 })],
-      [`scene.${room}_nightlight`, scene(room, { [room]: 18 })],
-    ]),
+    Object.entries({
+      living_room: { relax: [110, 110, 90], read: [230, 230, 0], concentrate: [255, 255, 200], natural_light: [190, 190, 190], nightlight: [18, 18, 0] },
+      kitchen: { relax: [110, 110, 0], read: [230, 230, 0], concentrate: [255, 255, 0], natural_light: [190, 190, 0], nightlight: [18, 0, 0] },
+      hallway: { relax: [110, 140, 0], read: [230, 0, 0], concentrate: [255, 255, 0], natural_light: [190, 190, 0], nightlight: [18, 60, 0] },
+    }).flatMap(([room, scenes]) =>
+      Object.entries(scenes).map(([name, [main, a, b]]) => [`scene.${room}_${name}`, (ctx: Ctx) => lights(ctx, SCENE_LAMPS[room].map((id, n) => [id, [main, a, b][n]]), SCENE_KELVIN[name])]),
+    ),
   ),
   ...blind("office", "cover.office"),
   ...blind("kids", "cover.kids_room"),
@@ -761,6 +775,55 @@ function expand(e: CalEv, from: number, to: number): CalEv[] {
   return out;
 }
 
+/** The demo home's logbook: [entity, minutes ago, state, who – a person's or an automation's name]. */
+const LOG: [string, number, string, string?][] = [
+  ["light.floor_lamp", 9, "on", "Alex"],
+  ["binary_sensor.garage_motion", 22, "on"],
+  ["cover.office", 41, "closed", "Blinds at sunset"],
+  ["person.alex", 64, "home"],
+  ["lock.front_door", 65, "unlocked", "Alex"],
+  ["light.garden_path", 82, "on", "Lights at sunset"],
+  ["climate.living_room_ac", 118, "cool", "Sam"],
+  ["switch.car_charger", 147, "on", "Cheap power"],
+  ["lock.front_door", 303, "locked", "Last one out"],
+  ["person.sam", 305, "Work"],
+  ["vacuum.vacuum", 342, "docked"],
+  ["vacuum.vacuum", 431, "cleaning", "Robot vacuum"],
+  ["light.floor_lamp", 540, "off", "Last one out"],
+  ["person.alex", 566, "not_home"],
+  ["cover.office", 742, "open", "Good morning"],
+  ["alarm_control_panel.home_alarm", 748, "disarmed", "Alex"],
+  ["alarm_control_panel.home_alarm", 1230, "armed_night", "Good night"],
+  ["light.floor_lamp", 1236, "on", "Sam"],
+  ["switch.car_charger", 1290, "off"],
+  ["person.sam", 1502, "home"],
+  ["lock.front_door", 1503, "unlocked", "Sam"],
+  ["climate.living_room_ac", 1610, "off", "Window open"],
+  ["binary_sensor.garage_motion", 1655, "on"],
+  ["person.sam", 2040, "not_home"],
+  ["lock.front_door", 2041, "locked", "Last one out"],
+];
+/** what the visitor changed in the demo since it opened */
+const LOGGED: { id: string; at: number; state: string }[] = [];
+export function demoLogged(id: string, state: string) {
+  LOGGED.push({ id, at: Date.now() / 1000, state });
+  if (LOGGED.length > 200) LOGGED.shift();
+}
+const PEOPLE = new Map([["Alex", "demo-alex"], ["Sam", "demo-sam"]]);
+const opened = Date.now() / 1000;
+/** logbook/get_events on the demo's entities */
+export function demoLogbook(ids: string[], from: number) {
+  const row = (entity_id: string, when: number, state: string, who?: string) => ({
+    entity_id,
+    when,
+    state,
+    ...(who && PEOPLE.has(who) ? { context_user_id: PEOPLE.get(who) } : who ? { context_domain: "automation", context_name: who } : {}),
+  });
+  return [...LOG.map(([id, ago, state, who]) => row(id, opened - ago * 60, state, who)), ...LOGGED.map((l) => row(l.id, l.at, l.state, "Alex"))]
+    .filter((r) => ids.includes(r.entity_id) && r.when >= from)
+    .sort((a, b) => a.when - b.when);
+}
+
 /** Calendar events in the asked window, as HA's calendar API returns them. */
 export function demoCalendar(id: string, from: number, to: number) {
   const day = (d: number, h?: number, m = 0) => {
@@ -771,7 +834,14 @@ export function demoCalendar(id: string, from: number, to: number) {
     return { dateTime: t.toISOString() };
   };
   const base: Omit<CalEv, "uid">[] =
-    id === "calendar.utilities"
+    id === "calendar.house"
+      ? [
+          { summary: "Robot vacuum", start: day(0, 10, 0), end: day(0, 11, 30), rrule: "FREQ=DAILY;INTERVAL=2" },
+          { summary: "Lawn mower", start: day(1, 13, 0), end: day(1, 15, 0), rrule: "FREQ=WEEKLY" },
+          { summary: "Cleaner", start: day(2, 13, 0), end: day(2, 16, 0), rrule: "FREQ=WEEKLY" },
+          { summary: "Boiler service", start: day(4, 9, 0), end: day(4, 10, 30) },
+        ]
+      : id === "calendar.utilities"
       ? [
           { summary: "Paper and plastic", start: day(1), end: day(2) },
           { summary: "General waste", start: day(4), end: day(5) },
