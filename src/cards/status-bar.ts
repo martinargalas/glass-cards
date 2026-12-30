@@ -937,6 +937,10 @@ class GlassStatusBar extends GlassElement<StatusBarConfig> {
       }
       /* macOS-style pill: a hairline highlight on the top edge, a fainter one at
          the bottom, a soft fill brighter at the top and a quiet two-layer shadow */
+      /* a material of its own (pill_glass): the control's round ends */
+      .chip.mat {
+        border-radius: 999px;
+      }
       :host([control-glass="liquid"]) .chip:not(.active) {
         background: var(--glass-liquid-pill, linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1)));
         --g-base-shadow: inset 0 0.5px 0 rgba(255, 255, 255, calc(0.55 * var(--glass-edge-k, 1))), inset 0 -0.5px 0 rgba(255, 255, 255, calc(0.15 * var(--glass-edge-k, 1))), 0 1px 2px rgba(0, 0, 0, 0.08),
