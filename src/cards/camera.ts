@@ -491,6 +491,10 @@ class GlassCamera extends GlassElement<CameraConfig> {
     if (wide !== this._wide) this._wide = wide;
     const narrow = w < 520;
     if (narrow !== this._narrow) this._narrow = narrow;
+    // the player's bar keeps only its main buttons where the frame inside is 420 px or less. Measured here, not by a
+    // container query: one on the frame brought the whole page down in Chromium 156 (the House demo on a tablet)
+    const pad = wide && this._config?.glass === "none" ? 0 : 24;
+    this.toggleAttribute("tight", w > 0 && w - pad <= 420);
   }
 
   private _build() {
@@ -2336,6 +2340,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
       /* a phone: under the picture, the picture left whole */
       .bar.under {
         position: static;
+        /* a liquid glass makes it relative: the offsets of the bar on the picture would then push it aside */
+        inset: auto;
         margin-top: -2px;
         border-radius: 999px;
       }
@@ -2446,10 +2452,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
         color: rgba(255, 255, 255, 0.9);
         margin-right: 2px;
       }
-      @container camera (max-width: 420px) {
-        .bar .ib:not(.main):not(:last-child) {
-          display: none;
-        }
+      :host([tight]) .bar .ib:not(.main):not(:last-child) {
+        display: none;
       }
 
       /* ---- cameras ---- */
@@ -2800,7 +2804,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
         min-width: 0;
       }
       .frame {
-        container: camera / inline-size;
+        /* the picture never makes the card wider */
+        contain: inline-size;
       }
     `,
     materials,
