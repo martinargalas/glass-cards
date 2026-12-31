@@ -4,7 +4,7 @@ import { GlassElement } from "../core/glass-element";
 import type { ActionConfig, BaseCardConfig, HassEntity, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
-import { hour12, language } from "../core/settings";
+import { hour12, houseDrawn, isDark, language } from "../core/settings";
 import { isUnavailable } from "../core/format";
 import { surface } from "../core/styles";
 import { pressHandlers, runAction, type ActionKind } from "../core/actions";
@@ -380,6 +380,8 @@ class GlassClockWeather extends GlassElement<ClockWeatherConfig> {
   }
 
   private _isNight(hass: HomeAssistant, at?: Date): boolean {
+    // the made-up home under a house: night when the house has it
+    if (!at && (hass as { demo?: unknown }).demo && houseDrawn(this)) return isDark(hass, this);
     const sun = hass.states["sun.sun"];
     if (!sun) return false;
     if (!at) return sun.state === "below_horizon";

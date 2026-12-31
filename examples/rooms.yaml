@@ -2,6 +2,9 @@
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
 # Taken from the test HA's glass-rooms dashboard by private/rooms-from-ha.mjs.
 title: Glass demo – rooms
+# under the wallpaper, until the cards have loaded: without it Home Assistant shows the theme's own picture first
+# (here and not on a view: Home Assistant's first drawing doesn't know the view yet)
+background: "#1b2133"
 views:
   - title: Home
     path: home

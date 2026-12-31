@@ -12,7 +12,8 @@ import * as Shaders from "./house-shaders";
 export interface SceneHost {
   url(address: string): string;
   look(weather: string): Weather;
-  still(url: string | undefined): void;
+  /** `of`: a full one, of this view (undefined = a small one, on the way to another weather); no `url`: the photo as it is */
+  still(url: string | undefined, blob?: Blob, of?: HouseView): void;
   failed(e: unknown): void;
   resting(): boolean;
   /** remember the drawing's quality on this device */
@@ -367,8 +368,9 @@ export class HouseScene {
     const l = this._layers;
     if (this._dead || !this._ping || !l) return;
     const last = w === STILL_W;
+    const view = this._view;
     // a clear sky over the photo's own garden: the photo itself
-    if (last && l.own && this._view.weather === "clear") return this._host.still(undefined);
+    if (last && l.own && this._view.weather === "clear") return this._host.still(undefined, undefined, view);
     if (document.hidden || this._fresh) return last ? this._stillIn(500) : undefined;
     const gl = this._gl;
     const h = Math.round((w * H) / W);
@@ -394,7 +396,7 @@ export class HouseScene {
     img.src = url;
     await img.decode();
     if (this._dead || (turn && turn !== this._turn)) URL.revokeObjectURL(url);
-    else this._host.still(url);
+    else this._host.still(url, blob, last ? view : undefined);
   }
 
   // ---- drawing

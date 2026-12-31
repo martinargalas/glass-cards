@@ -684,8 +684,69 @@ export function demoStatistics(id: string, now: HassEntity, start: number, end: 
 
 const CONDITIONS = ["partlycloudy", "cloudy", "partlycloudy", "sunny", "rainy", "partlycloudy", "cloudy"];
 
-/** The forecast weather/subscribe_forecast hands the clock & weather card. */
+/** The weather outside as the house behind the cards shows it (core/house WEATHERS): Home Assistant's condition, humidity, clouds, wind. */
+const SKY: Record<string, [string, number, number, number]> = {
+  clear: ["sunny", 48, 5, 8],
+  partly: ["partlycloudy", 64, 45, 14],
+  cloudy: ["cloudy", 72, 95, 16],
+  rain: ["rainy", 88, 100, 18],
+  pouring: ["pouring", 94, 100, 32],
+  storm: ["lightning-rainy", 90, 100, 38],
+  snow: ["snowy", 90, 100, 10],
+  sleet: ["snowy-rainy", 93, 100, 16],
+  fog: ["fog", 98, 100, 4],
+};
+/** The demo's own mild day; the forecast is made for it. */
+const MILD = 14.6;
+const NOW_MM: Record<string, number> = { rainy: 1.2, pouring: 6, "lightning-rainy": 4.5, snowy: 1, "snowy-rainy": 1.4 };
+/** what the house shows now; undefined = no house, the demo's own weather */
+let outside: { condition: string; temperature: number } | undefined;
+
+/** The states of the demo's weather under that house; `weather` undefined: as the demo starts. */
+export function demoWeather(weather: string | undefined, dark: boolean, garden?: string): Record<string, DemoState> {
+  const sky = weather ? SKY[weather] : undefined;
+  const ids = ["weather.home", "sensor.heat_pump_outside_temperature"];
+  if (!sky) {
+    outside = undefined;
+    return Object.fromEntries(ids.map((id) => [id, WORLD[id]]));
+  }
+  const [state, humidity, cloud_coverage, wind_speed] = sky;
+  const condition = state === "sunny" && dark ? "clear-night" : state;
+  // the sun over the summer garden is warm
+  const summer = garden === "summer" && !dark ? ({ clear: 26.1, partly: 24.2 } as Record<string, number>)[weather!] : undefined;
+  const temperature = weather === "snow" ? -1.4 : weather === "sleet" || garden === "snow" ? 1.2 : (summer ?? MILD);
+  outside = { condition, temperature };
+  return {
+    [ids[0]]: [condition, { temperature, apparent_temperature: Math.round((temperature - wind_speed / 10) * 10) / 10, humidity, cloud_coverage, wind_speed }],
+    [ids[1]]: [(temperature + 0.2).toFixed(1), {}],
+  };
+}
+
+/** The forecast weather/subscribe_forecast hands the clock & weather card: it starts with the weather there is now. */
 export function demoForecast(type: string) {
+  const rows = mildForecast(type);
+  if (!outside) return rows;
+  const { condition, temperature } = outside;
+  const cold = temperature < MILD;
+  // the mild day's afternoon is warmer than its now: a hot one adds less to it, and little to its nights and wet hours
+  const shift = cold ? temperature - MILD : (temperature - MILD) * 0.7;
+  const mm = NOW_MM[condition] ?? 0;
+  const moved = (t: number, part = 1) => Math.round((t + shift * (cold ? 1 : part)) * 10) / 10;
+  return rows.map((r, i) => {
+    const now = type === "daily" ? i === 0 : i < 3;
+    const own = now ? condition : r.condition;
+    return {
+      ...r,
+      // the day's own row is a day, the hours after dusk are not sunny
+      condition: type === "daily" ? own.replace("clear-night", "sunny") : own === "sunny" && r.condition === "clear-night" ? "clear-night" : cold && own === "rainy" ? "snowy" : own,
+      temperature: moved(r.temperature, /sunny|partly/.test(own) ? 1 : 0.5),
+      ...("templow" in r ? { templow: moved(r.templow as number, 0.5) } : {}),
+      ...(now ? { precipitation: type === "daily" ? mm * 4 : mm, precipitation_probability: mm ? 90 : 5 } : {}),
+    };
+  });
+}
+
+function mildForecast(type: string) {
   const now = new Date();
   if (type === "daily") {
     return Array.from({ length: 7 }, (_, i) => {

@@ -13,7 +13,7 @@ import { materials, matTint, type Material } from "../core/materials";
 import { cssColor } from "../core/colors";
 import { CAMERA_PARTS } from "../core/card-parts";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
-import { hour12, isDark, language, resolveGlass, settings } from "../core/settings";
+import { hour12, houseOvercast, isDark, language, resolveGlass, settings } from "../core/settings";
 import { screenUnits } from "../core/layout";
 import { assetUrl, webglAvailable } from "../core/liquid-gl";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
@@ -312,6 +312,8 @@ const demoCam = (d: CameraDef) => {
   const n = `${d.frigate_camera ?? ""} ${d.camera ?? ""} ${d.name ?? ""}`;
   return /garage/i.test(n) ? "garage" : /terrace/i.test(n) ? "terrace" : /garden|zahrad/i.test(n) ? "garden" : "front";
 };
+/** the camera's picture now: at night, under a grey sky while the house behind the cards has one, else in the sun */
+const demoView = (d: CameraDef, night: boolean, el: Element) => demoFile(`camera-${demoCam(d)}${night ? "-night" : houseOvercast(el) ? "-grey" : ""}.jpg`);
 /** the demo's recordings: [picture, minutes ago, length s, labels, alert] */
 const DEMO_RECS: Record<string, [number, number, number, string[], boolean][]> = {
   front: [
@@ -327,8 +329,6 @@ const DEMO_RECS: Record<string, [number, number, number, string[], boolean][]> =
     [3, 236, 33, ["cat"], false],
     [2, 494, 27, ["dog"], false],
     [1, 548, 31, ["fox"], false],
-    [6, 1061, 44, ["fox"], false],
-    [5, 1127, 39, ["fox"], false],
   ],
   garage: [
     [1, 96, 52, ["car"], false],
@@ -1160,7 +1160,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
       @dblclick=${this._onDbl}
     >
       ${demoPics(this._hass, d) && (p?.rec || (!p && showLive))
-        ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p?.rec ? p.rec.thumb : demoFile(`camera-${demoCam(d!)}${isDark(this._hass, this) ? "-night" : ""}.jpg`))}></video>`
+        ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p?.rec ? p.rec.thumb : demoView(d!, isDark(this._hass, this), this))}></video>`
         : p
         ? html`<video
             class="clip"
@@ -1566,7 +1566,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
           ${!live
             ? nothing
             : demoPics(hass, d)
-              ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(demoFile(`camera-${demoCam(d)}${night ? "-night" : ""}.jpg`))}></video>`
+              ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(demoView(d, night, this))}></video>`
               : (this._liveEl(i) ?? nothing)}
           <button class="over" aria-label=${name} @click=${() => this._choose(i)}>
             <span class="pill live-dot ${m.cls || "plain"}" style=${m.style}><i></i><span>${name}</span></span>

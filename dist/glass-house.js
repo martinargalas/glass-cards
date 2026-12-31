@@ -179,48 +179,48 @@ class H {
     this._el = t, this._view = i, this._host = s, this._canvas = document.createElement("canvas"), this._wanted = "", this._pass = {}, this._fit = [0, 0, 1, 1], this._level = 2, this._time = 40, this._last = 0, this._raf = 0, this._windX = 0, this._cloudX = 0, this._fogX = 0, this._flash = 0, this._bolt = 0, this._at = [0.7, 0.2], this._strikes = [], this._next = 2, this._strip = 0, this._passes = 0, this._fresh = 12, this._idle = !1, this._dead = !1, this._turn = 0, this._timer = 0, this._count = { n: 0, t: 0, slow: 0 }, this._draw = (a) => {
       if (this._dead) return;
       this._raf = requestAnimationFrame(this._draw);
-      const c = this._layers, n = Math.min((a - this._last) / 1e3, 0.1);
-      if (this._last = a, !c || this._host.resting()) {
+      const h = this._layers, c = Math.min((a - this._last) / 1e3, 0.1);
+      if (this._last = a, !h || this._host.resting()) {
         this._count = { n: 0, t: a, slow: 0 };
         return;
       }
       this._measure(a);
-      const r = this._gl, h = this._cur, u = k[this._level], f = this._view.calm;
-      f || (this._time += n);
-      const l = this._host.look(this._view.weather), _ = 1 - Math.exp(-n * 2.2);
-      let y = 0;
-      for (const v of Object.keys(l))
-        y = Math.max(y, Math.abs(l[v] - h[v])), h[v] += (l[v] - h[v]) * _;
-      if ((f || this._view.weather === "clear") && y < 4e-3 && !this._fresh) {
+      const r = this._gl, n = this._cur, l = k[this._level], _ = this._view.calm;
+      _ || (this._time += c);
+      const u = this._host.look(this._view.weather), y = 1 - Math.exp(-c * 2.2);
+      let v = 0;
+      for (const f of Object.keys(u))
+        v = Math.max(v, Math.abs(u[f] - n[f])), n[f] += (u[f] - n[f]) * y;
+      if ((_ || this._view.weather === "clear") && v < 4e-3 && !this._fresh) {
         if (this._idle) return;
-        this._idle = !0, Object.assign(h, l);
+        this._idle = !0, Object.assign(n, u);
       } else this._idle = !1;
-      const g = this._time, E = h.wind * (0.55 + 0.3 * Math.sin(g * 0.31) + 0.22 * Math.sin(g * 0.83 + 1) + 0.12 * Math.sin(g * 1.9));
-      if (f ? this._flash = this._bolt = 0 : (this._windX += E * n, this._cloudX += (5 + h.wind * 7) * n, this._fogX += (4e-3 + h.wind * 4e-3) * n, this._lightning(n)), r.disable(r.BLEND), h.live > 0.01) {
-        const v = this._fresh > 0 ? 1 : u[3];
-        this._strip >= v && (this._strip = 0), this._strip || (this._pass = {
+      const g = this._time, E = n.wind * (0.55 + 0.3 * Math.sin(g * 0.31) + 0.22 * Math.sin(g * 0.83 + 1) + 0.12 * Math.sin(g * 1.9));
+      if (_ ? this._flash = this._bolt = 0 : (this._windX += E * c, this._cloudX += (5 + n.wind * 7) * c, this._fogX += (4e-3 + n.wind * 4e-3) * c, this._lightning(c)), r.disable(r.BLEND), n.live > 0.01) {
+        const f = this._fresh > 0 ? 1 : l[3];
+        this._strip >= f && (this._strip = 0), this._strip || (this._pass = {
           uNoise: this._noise,
-          uMaps: c.maps,
+          uMaps: h.maps,
           uTime: g,
-          uNight: c.night,
-          uOver: h.over,
-          uDark: h.dark,
+          uNight: h.night,
+          uOver: n.over,
+          uDark: n.dark,
           uPrev: this._ping.t,
           uWind: [-this._cloudX, this._cloudX * 0.25],
-          uCover: h.cover,
-          uDens: h.dens,
-          uBlend: this._fresh === 12 ? 1 : this._fresh > 0 || y > 0.03 ? 0.35 : 0.22,
+          uCover: n.cover,
+          uDens: n.dens,
+          uBlend: this._fresh === 12 ? 1 : this._fresh > 0 || v > 0.03 ? 0.35 : 0.22,
           uFrame: ++this._passes % 1024,
-          uSteps: u[2]
+          uSteps: l[2]
         });
-        const m = this._pong, M = Math.floor(m.w * this._strip / v), N = Math.floor(m.w * (this._strip + 1) / v);
-        r.bindFramebuffer(r.FRAMEBUFFER, m.fb), r.viewport(0, 0, m.w, m.h), r.enable(r.SCISSOR_TEST), r.scissor(M, 0, N - M, m.h), this._use(this._P.clouds, this._pass), this._quad(), r.disable(r.SCISSOR_TEST), ++this._strip >= v && ([this._ping, this._pong] = [this._pong, this._ping], this._strip = 0), this._fresh && this._fresh--;
+        const m = this._pong, M = Math.floor(m.w * this._strip / f), N = Math.floor(m.w * (this._strip + 1) / f);
+        r.bindFramebuffer(r.FRAMEBUFFER, m.fb), r.viewport(0, 0, m.w, m.h), r.enable(r.SCISSOR_TEST), r.scissor(M, 0, N - M, m.h), this._use(this._P.clouds, this._pass), this._quad(), r.disable(r.SCISSOR_TEST), ++this._strip >= f && ([this._ping, this._pong] = [this._pong, this._ping], this._strip = 0), this._fresh && this._fresh--;
       } else this._fresh = 0;
       this._show();
       const R = this._canvas;
       r.enable(r.BLEND), r.blendFunc(r.ONE, r.ONE_MINUS_SRC_ALPHA);
-      const T = { uMaps: c.maps, uFg: c.sun, uTime: g, uNight: c.night, uDark: h.dark, uFlash: this._flash, uFit: this._fit, uRes: [R.width, R.height], uGust: [this._windX, E] }, b = (v) => r.drawArraysInstanced(r.TRIANGLE_STRIP, 0, 4, Math.round(v * u[4]));
-      h.rain > 0.01 && (this._use(this._P.splash, T), b(h.rain * 2600), this._use(this._P.rain, T), b(h.rain * 18e3)), h.snow > 0.01 && (this._use(this._P.snow, { ...T, uGust: [this._windX * 0.8, E * 0.8] }), b(h.snow * 17e3));
+      const T = { uMaps: h.maps, uFg: h.sun, uTime: g, uNight: h.night, uDark: n.dark, uFlash: this._flash, uFit: this._fit, uRes: [R.width, R.height], uGust: [this._windX, E] }, b = (f) => r.drawArraysInstanced(r.TRIANGLE_STRIP, 0, 4, Math.round(f * l[4]));
+      n.rain > 0.01 && (this._use(this._P.splash, T), b(n.rain * 2600), this._use(this._P.rain, T), b(n.rain * 18e3)), n.snow > 0.01 && (this._use(this._P.snow, { ...T, uGust: [this._windX * 0.8, E * 0.8] }), b(n.snow * 17e3));
     };
     const e = this._canvas;
     e.className = "glass-house", e.setAttribute("aria-hidden", "true"), e.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;pointer-events:none";
@@ -235,7 +235,7 @@ class H {
     this._cur = { ...this._host.look(this._view.weather) };
   }
   async start() {
-    const t = this._gl, { horizon: i, focal: s } = this._view.house, e = Object.fromEntries(Object.entries(X).map(([r, h]) => [r, h.replace("@HZ@", i.toFixed(1)).replace("@FOC@", s.toFixed(1))]));
+    const t = this._gl, { horizon: i, focal: s } = this._view.house, e = Object.fromEntries(Object.entries(X).map(([r, n]) => [r, n.replace("@HZ@", i.toFixed(1)).replace("@FOC@", s.toFixed(1))]));
     this._P = {
       clouds: this._program(e.QUAD, e.CLOUDS),
       scene: this._program(e.QUAD, e.SCENE),
@@ -243,13 +243,13 @@ class H {
       rain: this._program(e.RAIN_V, e.RAIN_F),
       splash: this._program(e.SPLASH_V, e.SPLASH_F)
     };
-    const o = 96, a = this._program(e.QUAD, e.NOISE), c = t.createFramebuffer();
-    this._noise = t.createTexture(), t.bindTexture(t.TEXTURE_3D, this._noise), t.texStorage3D(t.TEXTURE_3D, 1, t.RGBA8, o, o, o), t.texParameteri(t.TEXTURE_3D, t.TEXTURE_MIN_FILTER, t.LINEAR), t.texParameteri(t.TEXTURE_3D, t.TEXTURE_MAG_FILTER, t.LINEAR), t.bindFramebuffer(t.FRAMEBUFFER, c), t.viewport(0, 0, o, o);
+    const o = 96, a = this._program(e.QUAD, e.NOISE), h = t.createFramebuffer();
+    this._noise = t.createTexture(), t.bindTexture(t.TEXTURE_3D, this._noise), t.texStorage3D(t.TEXTURE_3D, 1, t.RGBA8, o, o, o), t.texParameteri(t.TEXTURE_3D, t.TEXTURE_MIN_FILTER, t.LINEAR), t.texParameteri(t.TEXTURE_3D, t.TEXTURE_MAG_FILTER, t.LINEAR), t.bindFramebuffer(t.FRAMEBUFFER, h), t.viewport(0, 0, o, o);
     for (let r = 0; r < o; r++)
       t.framebufferTextureLayer(t.FRAMEBUFFER, t.COLOR_ATTACHMENT0, this._noise, 0, r), this._use(a, { uZ: (r + 0.5) / o }), this._quad();
-    t.bindFramebuffer(t.FRAMEBUFFER, null), t.deleteFramebuffer(c);
-    const n = this._view.house.wet ?? [0];
-    this._wet = t.createTexture(), t.bindTexture(t.TEXTURE_2D, this._wet), t.texImage2D(t.TEXTURE_2D, 0, t.R16F, n.length, 1, 0, t.RED, t.FLOAT, Float32Array.from(n)), this._params(!1), await this._garden(), !this._dead && ((this._el.shadowRoot ?? this._el).append(this._canvas), this._resize(), this._ro = new ResizeObserver(() => this._resize()), this._ro.observe(this._el), this._last = this._count.t = performance.now(), this._raf = requestAnimationFrame(this._draw), this._canvas.offsetWidth, this._canvas.style.opacity = "1", this._stillIn(700));
+    t.bindFramebuffer(t.FRAMEBUFFER, null), t.deleteFramebuffer(h);
+    const c = this._view.house.wet ?? [0];
+    this._wet = t.createTexture(), t.bindTexture(t.TEXTURE_2D, this._wet), t.texImage2D(t.TEXTURE_2D, 0, t.R16F, c.length, 1, 0, t.RED, t.FLOAT, Float32Array.from(c)), this._params(!1), await this._garden(), !this._dead && ((this._el.shadowRoot ?? this._el).append(this._canvas), this._resize(), this._ro = new ResizeObserver(() => this._resize()), this._ro.observe(this._el), this._last = this._count.t = performance.now(), this._raf = requestAnimationFrame(this._draw), this._canvas.offsetWidth, this._canvas.style.opacity = "1", this._stillIn(700));
   }
   /** What to show now: the weather runs over into the new one, another garden or day / night fades in. */
   set(t) {
@@ -264,16 +264,16 @@ class H {
   // ---- the graphics card
   _program(t, i) {
     const s = this._gl, e = s.createProgram();
-    for (const [a, c] of [[s.VERTEX_SHADER, t], [s.FRAGMENT_SHADER, i]]) {
-      const n = s.createShader(a);
-      if (s.shaderSource(n, c), s.compileShader(n), !s.getShaderParameter(n, s.COMPILE_STATUS)) throw new Error(s.getShaderInfoLog(n) ?? "shader");
-      s.attachShader(e, n);
+    for (const [a, h] of [[s.VERTEX_SHADER, t], [s.FRAGMENT_SHADER, i]]) {
+      const c = s.createShader(a);
+      if (s.shaderSource(c, h), s.compileShader(c), !s.getShaderParameter(c, s.COMPILE_STATUS)) throw new Error(s.getShaderInfoLog(c) ?? "shader");
+      s.attachShader(e, c);
     }
     if (s.linkProgram(e), !s.getProgramParameter(e, s.LINK_STATUS)) throw new Error(s.getProgramInfoLog(e) ?? "program");
     const o = {};
     for (let a = 0; a < s.getProgramParameter(e, s.ACTIVE_UNIFORMS); a++) {
-      const c = s.getActiveUniform(e, a);
-      o[c.name] = [s.getUniformLocation(e, c.name), c.type];
+      const h = s.getActiveUniform(e, a);
+      o[h.name] = [s.getUniformLocation(e, h.name), h.type];
     }
     return { p: e, u: o };
   }
@@ -282,10 +282,10 @@ class H {
     s.useProgram(t.p);
     let e = 0;
     for (const [o, a] of Object.entries(i)) {
-      const c = t.u[o];
-      if (!c) continue;
-      const [n, r] = c;
-      r === s.SAMPLER_2D || r === s.SAMPLER_3D ? (s.activeTexture(s.TEXTURE0 + e), s.bindTexture(r === s.SAMPLER_3D ? s.TEXTURE_3D : s.TEXTURE_2D, a), s.uniform1i(n, e++)) : r === s.INT ? s.uniform1i(n, a) : r === s.FLOAT ? s.uniform1f(n, a) : r === s.FLOAT_VEC2 ? s.uniform2fv(n, a) : s.uniform4fv(n, a);
+      const h = t.u[o];
+      if (!h) continue;
+      const [c, r] = h;
+      r === s.SAMPLER_2D || r === s.SAMPLER_3D ? (s.activeTexture(s.TEXTURE0 + e), s.bindTexture(r === s.SAMPLER_3D ? s.TEXTURE_3D : s.TEXTURE_2D, a), s.uniform1i(c, e++)) : r === s.INT ? s.uniform1i(c, a) : r === s.FLOAT ? s.uniform1f(c, a) : r === s.FLOAT_VEC2 ? s.uniform2fv(c, a) : s.uniform4fv(c, a);
     }
   }
   _quad() {
@@ -313,16 +313,16 @@ class H {
   async _garden() {
     const { house: t, garden: i, dark: s } = this._view, e = `${i}-${s ? "night" : "day"}`;
     if (this._wanted = e, this._layers?.key === e) return;
-    const o = t.files(i, s), [a, c, n, r, h] = await Promise.all([
+    const o = t.files(i, s), [a, h, c, r, n] = await Promise.all([
       o.photo ? this._image(o.photo) : void 0,
       this._image(o.sun),
       o.grey ? this._image(o.grey) : void 0,
       this._image(o.sky, !1),
       this._image(o.maps)
-    ]), u = [a, c, n, r, h].filter((l) => !!l);
-    if (this._dead || this._wanted !== e) return u.forEach((l) => this._gl.deleteTexture(l));
-    const f = this._layers;
-    f && this._fadeOver(), this._layers = { key: e, garden: i, night: o.night ? 1 : 0, own: a ? 1 : 0, photo: a ?? c, sun: c, grey: n ?? c, sky: r, maps: h, all: u }, f?.all.forEach((l) => this._gl.deleteTexture(l)), this._fresh = 12, this._strip = 0, this._idle = !1, f && this._follow();
+    ]), l = [a, h, c, r, n].filter((u) => !!u);
+    if (this._dead || this._wanted !== e) return l.forEach((u) => this._gl.deleteTexture(u));
+    const _ = this._layers;
+    _ && this._fadeOver(), this._layers = { key: e, garden: i, night: o.night ? 1 : 0, own: a ? 1 : 0, photo: a ?? h, sun: h, grey: c ?? h, sky: r, maps: n, all: l }, _?.all.forEach((u) => this._gl.deleteTexture(u)), this._fresh = 12, this._strip = 0, this._idle = !1, _ && this._follow();
   }
   /** A copy of what is shown fades out over the next picture. */
   _fadeOver() {
@@ -335,13 +335,13 @@ class H {
     this._idle = !1;
     const t = k[this._level], i = this._canvas, s = this._el, e = Math.min(devicePixelRatio || 1, t[0]), o = Math.max(1, Math.round(s.clientWidth * e)), a = Math.max(1, Math.round(s.clientHeight * e));
     (i.width !== o || i.height !== a) && (i.width = o, i.height = a);
-    const c = Math.max(o / w, a / x), n = o / (w * c), r = a / (x * c);
-    this._fit = [(1 - n) / 2, (1 - r) / 2, n, r];
-    const h = Math.round(w * t[1]);
-    if (this._ping?.w === h) return;
+    const h = Math.max(o / w, a / x), c = o / (w * h), r = a / (x * h);
+    this._fit = [(1 - c) / 2, (1 - r) / 2, c, r];
+    const n = Math.round(w * t[1]);
+    if (this._ping?.w === n) return;
     this._drop(this._ping), this._drop(this._pong);
-    const u = this._half ? this._gl.RGBA16F : this._gl.RGBA8;
-    this._ping = this._target(h, Math.round(x * t[1]), u), this._pong = this._target(h, Math.round(x * t[1]), u), this._fresh = 12, this._strip = 0;
+    const l = this._half ? this._gl.RGBA16F : this._gl.RGBA8;
+    this._ping = this._target(n, Math.round(x * t[1]), l), this._pong = this._target(n, Math.round(x * t[1]), l), this._fresh = 12, this._strip = 0;
   }
   // ---- the still for the cards' glass: the whole scene without what falls, laid as the wallpaper
   _stillIn(t) {
@@ -359,19 +359,19 @@ class H {
   async _still(t, i) {
     const s = this._layers;
     if (this._dead || !this._ping || !s) return;
-    const e = t === A;
-    if (e && s.own && this._view.weather === "clear") return this._host.still(void 0);
+    const e = t === A, o = this._view;
+    if (e && s.own && this._view.weather === "clear") return this._host.still(void 0, void 0, o);
     if (document.hidden || this._fresh) return e ? this._stillIn(500) : void 0;
-    const o = this._gl, a = Math.round(t * x / w), c = this._target(t, a, o.RGBA8), n = new Uint8Array(t * a * 4);
-    o.disable(o.BLEND), o.viewport(0, 0, t, a), this._scene([0, 0, 1, 1], 0, 0), o.readPixels(0, 0, t, a, o.RGBA, o.UNSIGNED_BYTE, n), o.bindFramebuffer(o.FRAMEBUFFER, null), this._drop(c);
-    const r = new ImageData(t, a);
-    for (let _ = 0; _ < a; _++) r.data.set(n.subarray((a - 1 - _) * t * 4, (a - _) * t * 4), _ * t * 4);
-    const h = document.createElement("canvas");
-    h.width = t, h.height = a, h.getContext("2d").putImageData(r, 0, 0);
-    const u = await new Promise((_) => h.toBlob(_, "image/jpeg", 0.92));
-    if (!u) return;
-    const f = URL.createObjectURL(u), l = new Image();
-    l.src = f, await l.decode(), this._dead || i && i !== this._turn ? URL.revokeObjectURL(f) : this._host.still(f);
+    const a = this._gl, h = Math.round(t * x / w), c = this._target(t, h, a.RGBA8), r = new Uint8Array(t * h * 4);
+    a.disable(a.BLEND), a.viewport(0, 0, t, h), this._scene([0, 0, 1, 1], 0, 0), a.readPixels(0, 0, t, h, a.RGBA, a.UNSIGNED_BYTE, r), a.bindFramebuffer(a.FRAMEBUFFER, null), this._drop(c);
+    const n = new ImageData(t, h);
+    for (let v = 0; v < h; v++) n.data.set(r.subarray((h - 1 - v) * t * 4, (h - v) * t * 4), v * t * 4);
+    const l = document.createElement("canvas");
+    l.width = t, l.height = h, l.getContext("2d").putImageData(n, 0, 0);
+    const _ = await new Promise((v) => l.toBlob(v, "image/jpeg", 0.92));
+    if (!_) return;
+    const u = URL.createObjectURL(_), y = new Image();
+    y.src = u, await y.decode(), this._dead || i && i !== this._turn ? URL.revokeObjectURL(u) : this._host.still(u, _, e ? o : void 0);
   }
   // ---- drawing
   _scene(t, i, s) {

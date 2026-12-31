@@ -18,6 +18,8 @@ export interface GlassSettings {
   mode: "mobile" | "tablet" | "desktop";
   /** Day / night as glass-dashboard decided it (its `appearance`, e.g. by the sun); undefined = HA's dark mode. */
   dark?: boolean;
+  /** The dashboard's house (`house:`) stands under a grey sky; undefined = no house. */
+  overcast?: boolean;
   /** The dashboard's accent colour (CSS colour), undefined = none. */
   accent?: string;
   /** The theme's two other colours (`palette`): only where a card's setting names them. */
@@ -91,12 +93,22 @@ export function isDark(hass?: HomeAssistant, el?: Element): boolean {
   return fromDashboard(el, "glassNight") ?? settings.dark ?? !!hass?.themes?.darkMode;
 }
 
+/** The house behind the cards has a grey sky now (the demo's cameras show the same weather). */
+export function houseOvercast(el?: Element): boolean {
+  return fromDashboard(el, "glassOvercast") ?? settings.overcast ?? false;
+}
+
+/** A house with weather is drawn behind the cards. */
+export function houseDrawn(el?: Element): boolean {
+  return (fromDashboard(el, "glassOvercast") ?? settings.overcast) !== undefined;
+}
+
 /** Editor preview forced to day / night: true / false; undefined = no override. */
 export function previewNight(el?: Element): boolean | undefined {
   return fromDashboard(el, "glassPreviewNight");
 }
 
-function fromDashboard(el: Element | undefined, fn: "glassNight" | "glassPreviewNight"): boolean | undefined {
+function fromDashboard(el: Element | undefined, fn: "glassNight" | "glassPreviewNight" | "glassOvercast"): boolean | undefined {
   for (let n: Node | null | undefined = el?.parentNode; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
     const v = (n as unknown as { [k: string]: (() => boolean | undefined) | undefined })[fn]?.();
     if (v !== undefined) return v;

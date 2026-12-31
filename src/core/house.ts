@@ -164,6 +164,57 @@ export interface HouseView {
   calm: boolean;
 }
 
+/** The last still of a drawn house on this device: the page starts with it instead of the sunny photo, until the weather is drawn. */
+export interface KeptStill {
+  /** the view it was shown on, the photo (as in the config) it stands for, the weather in it */
+  path: string;
+  photo: string;
+  weather: string;
+  blob: Blob;
+  /** its address while it is on the page and no HouseWeather has taken it over */
+  url?: string;
+}
+const KEPT_KEY = "glass-house-still";
+let kept: KeptStill | undefined | null;
+/** The still kept for this view and photo; read from the device once. */
+export function keptStill(photo: string | undefined): KeptStill | undefined {
+  if (kept === undefined) {
+    kept = null;
+    try {
+      const v = JSON.parse(localStorage.getItem(KEPT_KEY) ?? "null") as (Record<"path" | "photo" | "weather" | "jpeg", string>) | null;
+      if (v && WEATHERS[v.weather]) kept = { path: v.path, photo: v.photo, weather: v.weather, blob: new Blob([Uint8Array.from(atob(v.jpeg), (c) => c.charCodeAt(0))], { type: "image/jpeg" }) };
+    } catch {
+      /* private mode, or not ours: the photo as before */
+    }
+  }
+  return kept && kept.photo === photo && kept.path === location.pathname ? kept : undefined;
+}
+/** Its address, one for as long as it waits to be taken over. */
+export const keptUrl = (k: KeptStill) => (k.url ??= URL.createObjectURL(k.blob));
+/** `blob` undefined: the photo itself is what the weather looks like. */
+function keep(path: string, photo: string, weather: string, blob: Blob | undefined) {
+  kept = blob ? { path, photo, weather, blob } : null;
+  const forget = () => {
+    try {
+      localStorage.removeItem(KEPT_KEY);
+    } catch {
+      /* private mode */
+    }
+  };
+  if (!blob) return forget();
+  const r = new FileReader();
+  r.onload = () => {
+    if (kept?.blob !== blob) return;
+    try {
+      localStorage.setItem(KEPT_KEY, JSON.stringify({ path, photo, weather, jpeg: String(r.result).split(",")[1] }));
+    } catch {
+      // no room: an older one would show another weather
+      forget();
+    }
+  };
+  r.readAsDataURL(blob);
+}
+
 /** previews with a house on: the dashboard behind the editor rests meanwhile */
 let previews = 0;
 /** houses that could not be drawn (no WebGL, a picture gone): their photos stay until the page is loaded again */
@@ -184,6 +235,13 @@ export class HouseWeather {
     private _preview: boolean,
     private _onStill: (url: string | undefined, old: string | undefined, on: HTMLElement) => void,
   ) {}
+
+  /** The page already shows this kept still: it goes as a still of its own would. */
+  adopt(k: KeptStill) {
+    if (this._url || !k.url) return;
+    this._url = k.url;
+    k.url = undefined;
+  }
 
   /** the still shown now, as an address */
   get still() {
@@ -212,7 +270,11 @@ export class HouseWeather {
       const scene = new HouseScene(this._host, this._view, {
         url: (address) => wallpaperUrl(address)!,
         look: (w) => WEATHERS[w].look,
-        still: (url) => turn === this._turn && this._put(url),
+        still: (url, blob, of) => {
+          if (turn !== this._turn) return;
+          this._put(url);
+          if (!this._preview && of) keep(location.pathname, housePhoto(of.house, of.dark, false), of.weather, blob);
+        },
         failed: (e) => this._fail(e, turn),
         resting: () => !this._preview && previews > 0,
         keepLevel: !this._preview,
@@ -227,7 +289,11 @@ export class HouseWeather {
   private _fail(e: unknown, turn: number) {
     if (turn !== this._turn) return;
     console.warn("glass-cards: the house's weather cannot be drawn here, its photo stays", e);
-    if (this._view) broken.add(this._view.house);
+    if (this._view) {
+      broken.add(this._view.house);
+      // the photo stays from now on: the next load starts with it too
+      if (!this._preview) keep("", "", "", undefined);
+    }
     this.stop();
   }
 

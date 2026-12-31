@@ -1,6 +1,6 @@
 import type { ActionConfig, HassEntity, HomeAssistant } from "../core/types";
 import { MOWER_GEO } from "./home.generated";
-import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoLogbook, demoLogged, demoStatistics, type DemoState } from "./world";
+import { EFFECTS, WORLD, demoCalendar, demoCalendarWrite, demoForecast, demoHistory, demoLogbook, demoLogged, demoStatistics, demoWeather, type DemoState } from "./world";
 import { assetUrl } from "../core/liquid-gl";
 import { loadEditor } from "../editor/lazy";
 import { demoScheduleApi, demoScheduleWS } from "./schedules";
@@ -25,13 +25,14 @@ type ServiceData = Record<string, any> | undefined;
 
 const states: Record<string, HassEntity> = {};
 const listeners = new Set<() => void>();
+const forecastSubs = new Set<() => void>();
 const startedAt = new Date().toISOString();
 
-function put(id: string, s: DemoState) {
+function put(id: string, s: DemoState, log = true) {
   const old = states[id];
   const [state, attributes = {}] = typeof s === "string" ? [s, {}] : s;
   const changed = !old || old.state !== state;
-  if (old && changed) demoLogged(id, state);
+  if (old && changed && log) demoLogged(id, state);
   const at = new Date().toISOString();
   states[id] = {
     entity_id: id,
@@ -61,6 +62,16 @@ export function onDemoChange(cb: () => void): () => void {
 /** Change a demo entity from outside (the web demo's "busy home" button…). */
 export function setDemoState(id: string, state: string, attributes: Attrs = {}) {
   put(id, [state, attributes]);
+  changed();
+}
+let weatherKey = "";
+/** The demo's weather is the one over the house behind its cards (glass-dashboard `house:`); undefined = no house, its own again. */
+export function setDemoWeather(weather: string | undefined, dark = false, garden?: string) {
+  const key = weather ? `${weather}|${dark}|${garden}` : "";
+  if (key === weatherKey) return;
+  weatherKey = key;
+  for (const [id, s] of Object.entries(demoWeather(weather, dark, garden))) put(id, s, false);
+  forecastSubs.forEach((push) => push());
   changed();
 }
 // the docs' screenshots set a state the demo can't reach by a service (an open window, an alarm going off)
@@ -539,8 +550,6 @@ function formatter(base: Partial<HomeAssistant> | undefined, lang: string) {
     return unit ? `${v} ${unit}` : v;
   };
 }
-
-const forecastSubs = new Set<() => void>();
 
 /** The demo home's floors: a room card names its own (`floor`), whatever floors Home Assistant has. */
 const FLOORS = {
