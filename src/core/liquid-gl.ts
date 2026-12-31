@@ -1324,6 +1324,8 @@ export function scheduleAll() {
   full = true;
   schedule();
 }
+/** Glass moved with nothing resized (a card on its way elsewhere): as after a scroll. */
+export const scheduleMoved = () => schedule();
 const onScroll = () => schedule();
 export function registerJob(job: (moved: boolean) => void) {
   if (!jobs.size) {

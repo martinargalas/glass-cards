@@ -281,3 +281,11 @@ export function dragResult(px: number[]): string[] {
 export function bubblePopupIn(c: Record<string, any>): boolean {
   return !!findCard(c, (x) => x.type === "custom:bubble-card");
 }
+
+const hasGrid = (c: any): boolean => c?.type === "custom:glass-panel" && ((c.layout === "grid" && (c.cards?.length ?? 0) > 1) || (c.cards ?? []).some(hasGrid));
+/** A panel whose cards fold away by its edge (the dashboard's fold_panels): glass with a grid of cards on it, or a grid
+ *  of cards right on the wallpaper (`bare`) – one that only places other panels doesn't, they do. */
+export function foldsAway(c: any, bare = c?.glass === "none"): boolean {
+  if (!c || c.fold === false) return false;
+  return bare ? c.layout === "grid" && (c.cards?.length ?? 0) > 1 && c.cards.some((x: any) => x.type !== "custom:glass-panel") : hasGrid({ ...c, type: "custom:glass-panel" });
+}

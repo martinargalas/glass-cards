@@ -4356,7 +4356,17 @@ const e = {
   "Unfold the panel": "Expandir o painel",
   "Drag to fold the panel": "Arraste para recolher o painel",
   "Folds away by its edge": "Recolhe pela borda",
-  "On a dashboard with Folding panels on. Off: this panel stays put.": "Em um dashboard com Recolher painéis ativado. Desativado: este painel fica no lugar."
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Em um dashboard com Recolher painéis ativado. Desativado: este painel fica no lugar.",
+  "When the panel is folded away": "Quando o painel está recolhido",
+  "Stays in its place": "Fica no lugar",
+  "Moves to a place": "Vai para um lugar",
+  Hides: "Some",
+  "The card": "O cartão",
+  "Top centre": "Em cima no centro",
+  "In the middle": "No meio",
+  "Bottom centre": "Embaixo no centro",
+  "Moves the card out of the picture's way while all the panels are folded away; it comes back with them. Cards at one place stand under each other.": "Tira o cartão da frente da imagem enquanto todos os painéis estão recolhidos; ele volta com eles. Cartões no mesmo lugar ficam um embaixo do outro.",
+  "The cards beside the panels can make way for the picture too: pick one and open When the panel is folded away.": "Os cartões ao lado dos painéis também podem dar lugar à imagem: escolha um e abra Quando o painel está recolhido."
 };
 export {
   e as ptBR

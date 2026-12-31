@@ -43,8 +43,14 @@ export interface FoldHost extends HTMLElement {
   foldKey(): string;
 }
 
-/** this near a column (px) the edge is pulled to it */
-const MAGNET = 46;
+/** the edge jumps to a column once the finger is this near – a part of the way from the column before it, px at least and at most */
+const MAGNET = 0.36;
+const MAGNET_MIN = 46;
+const MAGNET_MAX = 180;
+/** held by a column until the finger is this far past it (px) */
+const HOLD = 44;
+/** the jump: a spring, a hair over the column and back */
+const SPRING = { k: 620, c: 34 };
 /** as far as a flick carries the edge on (px) */
 const FLICK = 90;
 const STORE = "glass-fold";
@@ -75,7 +81,7 @@ export class PanelFold {
   private _key?: string;
   /** how far each edge is now, layout px */
   private _x: Record<Side, number> = { l: 0, r: 0 };
-  private _drag?: { side: Side; from: number; at: number; want: number; t: number; v: number; scale: number; moved: boolean; id: number };
+  private _drag?: { side: Side; from: number; at: number; want: number; t: number; v: number; scale: number; moved: boolean; id: number; turn: number; dir: number; held?: number; came: number; speed: number; now: number };
   private _raf = 0;
   private _boxes: Box[] = [];
   private _cols: { x0: number; x1: number }[] = [];
@@ -204,7 +210,7 @@ export class PanelFold {
     this._raf = 0;
     this._drag = undefined;
     for (const el of [...this._touched]) this._show(el, 1);
-    for (const a of ["folding", "folded", "foldable"]) this.host.removeAttribute(a);
+    for (const a of ["folding", "folded", "foldable", "fold-away"]) this.host.removeAttribute(a);
     for (const p of ["--fold-l", "--fold-r", "--fold-w", "--fold-a"]) this.host.style.removeProperty(p);
     this._x = { l: 0, r: 0 };
   }
@@ -213,7 +219,10 @@ export class PanelFold {
   updated() {
     const h = this.host;
     if (!this.active) {
-      if (h.hasAttribute("foldable")) this._clear();
+      if (h.hasAttribute("foldable")) {
+        this._clear();
+        this._say(false);
+      }
       this._ro?.disconnect();
       this._ro = undefined;
       return;
@@ -228,6 +237,20 @@ export class PanelFold {
       this._late = window.setTimeout(() => this._again(), 1800);
     }
     this._again();
+    this._tell(false);
+  }
+
+  /** Gone or back: the dashboard's other cards go to their places for it (core/fold-arrange). */
+  private _tell(animate: boolean) {
+    const away = this._is.all === true;
+    const same = away === this.host.hasAttribute("fold-away");
+    // (gone and drawn again: another card may have come or changed)
+    if (same && !away) return;
+    this.host.toggleAttribute("fold-away", away);
+    this._say(animate && !same);
+  }
+  private _say(animate: boolean) {
+    this.host.dispatchEvent(new CustomEvent("glass-fold-away", { detail: { animate }, bubbles: true, composed: true }));
   }
 
   /** What was folded here the last time (another config of the panel: its own). */
@@ -275,6 +298,7 @@ export class PanelFold {
       if (this._key) store(this._key, this._is);
       if (all) this._rest();
       this._paint();
+      this._tell(true);
       this.host.requestUpdate();
     };
     cancelAnimationFrame(this._raf);
@@ -299,6 +323,7 @@ export class PanelFold {
     if (this._is.all) {
       this._rest();
       this._is = { l: 0, r: 0 };
+      this._tell(true);
       this.host.requestUpdate();
       return this._settle(side, 0, 800, ease);
     }
@@ -316,7 +341,7 @@ export class PanelFold {
     const h = this.host;
     const grip = e.currentTarget as HTMLElement;
     const at = this._x[side];
-    this._drag = { side, from: e.clientX, at, want: at, t: e.timeStamp, v: 0, scale: h.getBoundingClientRect().width / h.offsetWidth || 1, moved: false, id: e.pointerId };
+    this._drag = { side, from: e.clientX, at, want: at, t: e.timeStamp, v: 0, scale: h.getBoundingClientRect().width / h.offsetWidth || 1, moved: false, id: e.pointerId, turn: at, dir: 0, came: 1, speed: 0, now: 0 };
     grip.setPointerCapture(e.pointerId);
     const move = (ev: PointerEvent) => {
       const d = this._drag;
@@ -328,6 +353,7 @@ export class PanelFold {
         if (this._is.all) {
           this._is = { l: 0, r: 0 };
           this._pulled = true;
+          this._tell(true);
         }
         this._raf = requestAnimationFrame(this._follow);
       }
@@ -337,6 +363,7 @@ export class PanelFold {
       if (dt > 0) d.v = d.v * 0.6 + ((want - d.want) / dt) * 0.4;
       d.want = want;
       d.t = ev.timeStamp;
+      this._catch(d, stops);
     };
     const up = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
@@ -355,22 +382,70 @@ export class PanelFold {
       // a flick carries on a little; a finger that stopped first does not
       // (only a little: a quick drag to a column stops there, not at the next one)
       const more = ev.timeStamp - d.t > 90 ? 0 : clamp(d.v * 140, -FLICK, FLICK);
-      this._settle(side, this._nearest(this._stops(side), d.want + more));
+      const at = this._stops(side);
+      this._settle(side, more || d.held === undefined ? this._nearest(at, (d.held === undefined ? d.want : at[d.held]) + more) : d.held);
     };
     grip.addEventListener("pointermove", move);
     grip.addEventListener("pointerup", up);
     grip.addEventListener("pointercancel", up);
   };
 
-  /** While dragged: the edge after the finger, pulled to a column it comes near. */
-  private _follow = () => {
+  /** The finger near a column it goes to: caught at once. Past it, it is let go after a little – and is not caught by
+   *  the same one again until it turns back. */
+  private _catch(d: NonNullable<PanelFold["_drag"]>, stops: number[]) {
+    if ((d.want - d.turn) * d.dir > 0) d.turn = d.want;
+    else if (Math.abs(d.want - d.turn) > 5) {
+      d.dir = Math.sign(d.want - d.turn);
+      d.turn = d.want;
+    }
+    if (d.held !== undefined) {
+      // on its way there or not far past it; turned back: only well out of its reach (a hand is never quite still)
+      const past = (d.want - stops[d.held]) * d.came;
+      if (past < HOLD && past > -this._reach(stops, d.held, d.came) - 24) return;
+      d.held = undefined;
+    }
+    if (!d.dir) return;
+    const next = stops.map((_, i) => i).filter((i) => (stops[i] - d.want) * d.dir >= 0);
+    const i = d.dir > 0 ? next[0] : next[next.length - 1];
+    if (i !== undefined && Math.abs(stops[i] - d.want) <= this._reach(stops, i, d.dir)) {
+      d.held = i;
+      d.came = d.dir;
+    }
+  }
+
+  /** How near a column pulls the edge that comes to it in this direction. */
+  private _reach(stops: number[], i: number, dir: number): number {
+    const before = stops[i - dir];
+    return before === undefined ? MAGNET_MIN : clamp(Math.abs(stops[i] - before) * MAGNET, MAGNET_MIN, MAGNET_MAX);
+  }
+
+  /** While dragged: the edge under the finger – or springing to the column that caught it. */
+  private _follow = (now: number) => {
     const d = this._drag;
     if (!d) return;
     const stops = this._stops(d.side);
-    const near = stops[this._nearest(stops, d.want)];
-    const to = Math.abs(near - d.want) < MAGNET ? near : d.want;
     const x = this._x[d.side];
-    this._x[d.side] = Math.abs(to - x) < 0.4 ? to : x + (to - x) * 0.34;
+    const dt = d.now ? Math.min(0.032, (now - d.now) / 1000) : 1 / 60;
+    d.now = now;
+    if (d.held === undefined || reducedMotion()) {
+      const to = d.held === undefined ? d.want : stops[d.held];
+      d.speed = 0;
+      this._x[d.side] = Math.abs(to - x) < 0.4 || reducedMotion() ? to : x + (to - x) * (1 - Math.pow(0.55, dt * 60));
+    } else {
+      const to = stops[d.held];
+      let at = x;
+      // (small steps: a slow tablet's long frames must not throw it about)
+      for (let left = dt; left > 0.0001; left -= 0.008) {
+        const h = Math.min(0.008, left);
+        d.speed += (SPRING.k * (to - at) - SPRING.c * d.speed) * h;
+        at += d.speed * h;
+      }
+      if (Math.abs(to - at) < 0.4 && Math.abs(d.speed) < 12) {
+        at = to;
+        d.speed = 0;
+      }
+      this._x[d.side] = clamp(at, 0, stops[stops.length - 1]);
+    }
     this._paint();
     this._raf = requestAnimationFrame(this._follow);
   };

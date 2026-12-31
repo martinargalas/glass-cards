@@ -3,7 +3,7 @@ import { LitElement, css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
-import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
+import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, foldsAway, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
 import { WEATHERS, houseOf, type HouseConfig } from "../core/house";
 import { language, phoneScope, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
@@ -6923,6 +6923,17 @@ export class GlassStudio extends LitElement {
       el.setConfig(card);
     }
     return html`<div class="pane-title sub">${t("The card's settings")}</div>${el}`;
+  }
+  /** The card picked stands beside the panels that fold away (`fold_panels`): it may have a place for when they are
+   *  gone. Not one in such a panel, in a pop-up or a sidebar; on a phone nothing folds. */
+  standsByFold(): boolean {
+    const p = this._sel;
+    if (!this._config?.fold_panels || phoneScope() || p.includes("overlay") || this._placeOf(p) || p.length < 2) return false;
+    for (let i = 2; i <= p.length; i++) {
+      const c = get(this._config, p.slice(0, i)) as Cfg | undefined;
+      if (typeof p[i - 1] === "number" && c?.type === "custom:glass-panel" && foldsAway(c)) return false;
+    }
+    return true;
   }
   /** Where a card sits for its editor: right on a sidebar's window, deeper in one, or not in one (undefined). */
   private _placeOf(p: Path): CardPlace {

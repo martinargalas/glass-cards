@@ -33,6 +33,7 @@ import { nightConfig, nightDiff } from "../core/night";
 import { phoneView, withPhone } from "../core/phone";
 import { phoneRow, phoneRowStyles } from "./phone-row";
 import { configForMode } from "../core/container";
+import { FOLD_PLACES } from "../core/fold-arrange";
 import "./color-field";
 import "./background-field";
 import "./theme-field";
@@ -2947,7 +2948,7 @@ export class GlassCardEditor extends LitElement {
             ${s.icon ? html`<ha-icon .icon=${s.icon}></ha-icon>` : nothing}${t(s.text)}
           </button>`,
         );
-      else if (s.custom === "size") out.push(this._sizeForm());
+      else if (s.custom === "size") out.push(this._sizeForm(), this._foldedForm());
     }
     flush();
     return out;
@@ -3139,6 +3140,45 @@ export class GlassCardEditor extends LitElement {
     >`;
   }
 
+  /** Where the card goes once the dashboard's panels are folded away (`when_folded`, core/fold-arrange). */
+  private _foldedForm() {
+    let studio: { standsByFold?: () => boolean } | undefined;
+    for (let n: Node | null = this; n && !studio; n = n instanceof ShadowRoot ? n.host : n.parentNode) if ((n as Element).localName === "glass-studio") studio = n as unknown as typeof studio;
+    if (this.inSidebar || !studio?.standsByFold?.()) return nothing;
+    const cur = String(this._config?.when_folded ?? "");
+    const mode = !cur ? "stay" : cur === "hide" ? "hide" : "move";
+    const name = (v: string) => t(v === "top" ? "Top centre" : v === "middle" ? "In the middle" : v === "bottom" ? "Bottom centre" : (SPOT_NAMES[v] ?? v));
+    const put = (v: string | undefined) => this._emit({ ...this._config, when_folded: v });
+    const key = "sec:folded";
+    const open = !!this._open[key];
+    return html`<ha-expansion-panel
+      outlined
+      class="group"
+      .header=${t("When the panel is folded away")}
+      .secondary=${mode === "stay" ? t("Stays in its place") : mode === "hide" ? t("Hides") : name(cur)}
+      .expanded=${open}
+      @expanded-changed=${(e: CustomEvent) => {
+        e.stopPropagation();
+        if (!!e.detail.expanded !== open) this._open = { ...this._open, [key]: e.detail.expanded ? 1 : 0 };
+      }}
+      ><div class="sec">
+        <div class="list-hint">${t("Moves the card out of the picture's way while all the panels are folded away; it comes back with them. Cards at one place stand under each other.")}</div>
+        ${this._form(
+          { when_folded: mode },
+          [{ name: "when_folded", label: "The card", selector: { select: { mode: "dropdown", options: [["stay", "Stays in its place"], ["move", "Moves to a place"], ["hide", "Hides"]].map(([value, label]) => ({ value, label: t(label) })) } } }],
+          (v) => v.when_folded !== mode && put(v.when_folded === "hide" ? "hide" : v.when_folded === "move" ? "top-right" : undefined),
+        )}
+        ${mode === "move"
+          ? html`<div class="spot-pick"><div class="spot-panel" role="radiogroup">
+              ${FOLD_PLACES.map(
+                (v) => html`<button role="radio" aria-checked=${v === cur} aria-label=${name(v)} class="spot side ${v === cur ? "on" : ""}" title=${name(v)} @click=${() => put(v)}>${v === cur ? html`<i></i>` : nothing}</button>`,
+              )}
+            </div></div>`
+          : nothing}
+      </div></ha-expansion-panel
+    >`;
+  }
+
   /** Pictures to pick a value from (as the dashboard's screen layouts). */
   /** Where on a panel (a 3 × 3 grid over a picture of it): the spot picked shows the thing's shape there. */
   private _spot(s: Schema) {
@@ -3240,7 +3280,7 @@ export class GlassCardEditor extends LitElement {
       const settings = html`
         ${topLists.map((l) => this._list(l))} ${(this.spec.cards ?? []).map((l) => this._cardList(l))}
         ${topLists.length || this.spec.cards?.length ? html`<div class="list-title settings-title">${t("Settings")}</div>` : nothing}
-        ${form(content)} ${this._sizeForm()}
+        ${form(content)} ${this._sizeForm()} ${this._foldedForm()}
       `;
       const cardTabs: [string, string, () => unknown][] = [
         ["Settings", "mdi:tune-variant", () => settings],

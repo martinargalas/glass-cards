@@ -1315,7 +1315,7 @@ export const dashboardSpec: EditorSpec = {
               helper: "Drag a panel's edge to see more of the picture behind it: it catches at each column of cards and past the last one the panel is gone. A round button brings it back. On tablets and computers.",
               selector: { boolean: {} },
             },
-            ...(c.fold_panels ? [{ ...select("fold_glass", [["", "As the panel (default)"], ...MATERIALS]), label: "Material of the button that brings it back" }] : []),
+            ...(c.fold_panels ? [{ ...select("fold_glass", [["", "As the panel (default)"], ...MATERIALS]), label: "Material of the button that brings it back" }, { custom: "hint", text: "The cards beside the panels can make way for the picture too: pick one and open When the panel is folded away." }] : []),
           ],
           summary: (c) => t(c.fold_panels ? "On" : "Off"),
         },

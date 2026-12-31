@@ -15,7 +15,7 @@ import { devicesOn, floorOfCard, roomName, roomOf } from "../core/rooms";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn, movers, onPageBack } from "../core/motion";
-import { dragGridLine, dragResult, screenUnits, splitTracks, trackCss as tracks, trackList, trackOne } from "../core/layout";
+import { dragGridLine, dragResult, foldsAway, screenUnits, splitTracks, trackCss as tracks, trackList, trackOne } from "../core/layout";
 import { PANEL_PARTS } from "../core/card-parts";
 import { dragScroll } from "../core/drag-scroll";
 import { pageScrim } from "../core/page-scrim";
@@ -131,7 +131,6 @@ interface PanelConfig extends BaseCardConfig {
 }
 
 /** A grid somewhere in it that lays out its cards: its own, or of a panel inside. */
-const hasGrid = (c: any): boolean => c?.type === "custom:glass-panel" && ((c.layout === "grid" && (c.cards?.length ?? 0) > 1) || (c.cards ?? []).some(hasGrid));
 
 /** one object per offer key: the same panel (by what it holds) offers under the same source, however often it is built */
 const offerKeys = new Map<string, object>();
@@ -352,7 +351,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
   foldable(): boolean {
     const c = this._config;
     if (!c || c.fold === false || this._mode === "mobile") return false;
-    if (!(this._bare ? c.layout === "grid" && c.cards.some((x) => x.type !== "custom:glass-panel") && c.cards.length > 1 : hasGrid({ ...c, type: "custom:glass-panel" }))) return false;
+    if (!foldsAway(c, this._bare)) return false;
     // the outermost one that can, in the dashboard's areas (not in a pop-up)
     for (let n: Node | null = this.parentNode; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
       const el = n as Element;

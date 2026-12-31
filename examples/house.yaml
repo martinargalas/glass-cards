@@ -26,6 +26,8 @@ views:
         time_tint: false
         padding: 20px 24px 20px
         dock_space: 0
+        # the panel folds away by its edge: the clock, the chips and the player then clear the house (their when_folded)
+        fold_panels: true
         # a tablet stood upright: the photo at the top, as on a phone
         breakpoints:
           mobile: 900
@@ -91,6 +93,7 @@ views:
                           margin: 0 6px 0 0
                       # a tablet: the time in round digits on the sky, white by day and night (a phone has its own)
                       - type: custom:glass-screensaver
+                        when_folded: top-right
                         layout: glass
                         background: none
                         fill_height: false
@@ -121,6 +124,7 @@ views:
                           grow: 0
                         cards:
                           - type: custom:glass-status-bar
+                            when_folded: bottom-right
                             # the player's material, right under them
                             pill_glass: frosted
                             dark:
@@ -168,6 +172,7 @@ views:
                           shrink: 0
                         cards:
                           - type: custom:glass-media
+                            when_folded: bottom-right
                             entity: media_player.living_room_speaker
                             show: player
                             layout: tile

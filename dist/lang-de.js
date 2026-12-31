@@ -4358,7 +4358,17 @@ const e = {
   "Unfold the panel": "Panel ausklappen",
   "Drag to fold the panel": "Ziehen, um das Panel einzuklappen",
   "Folds away by its edge": "Lässt sich am Rand einklappen",
-  "On a dashboard with Folding panels on. Off: this panel stays put.": "Auf einem Dashboard mit eingeschaltetem „Panels einklappen“. Aus: Dieses Panel bleibt an seinem Platz."
+  "On a dashboard with Folding panels on. Off: this panel stays put.": "Auf einem Dashboard mit eingeschaltetem „Panels einklappen“. Aus: Dieses Panel bleibt an seinem Platz.",
+  "When the panel is folded away": "Wenn das Panel eingeklappt ist",
+  "Stays in its place": "Bleibt an seinem Platz",
+  "Moves to a place": "Wandert an einen Platz",
+  Hides: "Verschwindet",
+  "The card": "Die Karte",
+  "Top centre": "Oben Mitte",
+  "In the middle": "In der Mitte",
+  "Bottom centre": "Unten Mitte",
+  "Moves the card out of the picture's way while all the panels are folded away; it comes back with them. Cards at one place stand under each other.": "Räumt die Karte aus dem Bild, solange alle Panels eingeklappt sind; sie kommt mit ihnen zurück. Karten am selben Platz stehen untereinander.",
+  "The cards beside the panels can make way for the picture too: pick one and open When the panel is folded away.": "Auch die Karten neben den Panels können dem Bild Platz machen: eine auswählen und „Wenn das Panel eingeklappt ist“ öffnen."
 };
 export {
   e as de

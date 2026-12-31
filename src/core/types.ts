@@ -51,6 +51,8 @@ export interface BaseCardConfig {
   card_background?: CardBackground;
   /** false: the card holds still – none of its animations or transitions (each card's own switches pick some) */
   animations?: boolean;
+  /** where it goes once the dashboard's panels are folded away (`fold_panels`): "top-right", "bottom"… or "hide"; not set: it stays (core/fold-arrange) */
+  when_folded?: string;
   /** a tap on the card (not on its own buttons) goes to this pop-up: "#security" – or a path, "/lovelace/cameras" */
   popup_link?: string;
   /** the gesture for it (default tap) */

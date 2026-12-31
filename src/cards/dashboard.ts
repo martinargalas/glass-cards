@@ -57,6 +57,7 @@ import { expectDocks, type DockPlace } from "../core/dock-tabs";
 import { pagePlaces, placePages, type PagePlace } from "../core/page-popups";
 import { dockClaimed, dockLoan, dockStays, onDockLoan } from "../core/dock-lend";
 import type { FoldSetting } from "../core/fold";
+import { FoldArrange } from "../core/fold-arrange";
 import type { Material } from "../core/materials";
 import { leaveFullscreen, syncFullscreen } from "../core/fullscreen";
 import { holdStill, setMotion, startIntro } from "../core/motion";
@@ -173,7 +174,8 @@ interface DashboardConfig extends BaseCardConfig {
   /** With Home Assistant's header shown, a panel's pages (`pages_fill`) get lower by it, so all stays on one page (default on). */
   fit_header?: boolean;
   /** A panel of cards folds away by its edge, dragged column by column until it is gone – to see more of the picture
-   *  behind it; a round button brings it back. Tablets and computers. A panel's `fold: false` keeps it in place. */
+   *  behind it; a round button brings it back. Tablets and computers. A panel's `fold: false` keeps it in place;
+   *  any other card's `when_folded` moves it out of the picture's way meanwhile. */
   fold_panels?: boolean;
   /** fold_panels: the material of the button that brings a panel back (default: the panel's own glass) */
   fold_glass?: Material;
@@ -588,6 +590,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return { on: c?.fold_panels === true, glass: c?.fold_glass || undefined };
   }
   private _foldSeen = "";
+  /** The cards beside them, once they are gone (each card's when_folded). */
+  private _foldArrange = new FoldArrange(this, () => (this._preview || !this.foldSetting().on ? undefined : this._mode));
+  private _onFoldAway = (e: Event) => !this._preview && this._foldArrange.ask(!!(e as CustomEvent<{ animate: boolean }>).detail?.animate);
 
   /** No dock will float at the bottom here: its own docks stand elsewhere (undefined: not known until its overlay loads). */
   noBottomDock(): boolean | undefined {
@@ -1438,6 +1443,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // visibility with `card-visibility-changed`; HA's <hui-card> wrapper around
     // this dashboard would take it as ours and hide the whole screen.
     this.addEventListener("card-visibility-changed", this._swallowVisibility);
+    this.addEventListener("glass-fold-away", this._onFoldAway);
     this._ro = new ResizeObserver(([e]) => {
       if (!this._config) return;
       if (this._preview) {
@@ -1509,6 +1515,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._demoUnsub = undefined;
     window.removeEventListener("glass-preview-mode", this._onPreviewMode);
     this.removeEventListener("card-visibility-changed", this._swallowVisibility);
+    this.removeEventListener("glass-fold-away", this._onFoldAway);
+    this._foldArrange.stop();
     clearTimeout(this._pending);
     clearTimeout(this._overlayRetry);
     this._ro?.disconnect();
