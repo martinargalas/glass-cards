@@ -70,13 +70,17 @@ interface State {
 }
 const states = new WeakMap<HTMLElement, State>();
 
-/** Lays the element out: one cell at `px` font size, the glass's room round it taken back by margins. */
-export function sizeGlassDigit(el: HTMLElement, ch: string, look: TextLook, px: number) {
+/**
+ * Lays the element out: one cell at `px` font size, the glass's room round it taken back by margins.
+ * `even`: so is what a digit narrower than a zero leaves empty – the same gap beside a 1 as beside an 8.
+ */
+export function sizeGlassDigit(el: HTMLElement, ch: string, look: TextLook, px: number, even = false) {
   const k = px / V;
   const w = digitCell(look, ch) * V;
   el.style.width = `${((w + 2 * PAD) * k).toFixed(2)}px`;
   el.style.height = `${((V * LINE + 2 * PAD) * k).toFixed(2)}px`;
-  el.style.margin = `${(-PAD * k).toFixed(2)}px`;
+  const spare = even && /\d/.test(ch) ? ((digitInk("0", look).w - digitInk(ch, look).w) / 2) * px : 0;
+  el.style.margin = `${(-PAD * k).toFixed(2)}px ${(-PAD * k - spare).toFixed(2)}px`;
   // the light along its edge grows with it (px on the screen), slower than the digit does
   el.style.setProperty("--glass-liquid-rim-width", Math.max(1, Math.sqrt(k)).toFixed(2));
 }

@@ -1086,8 +1086,14 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
       const kind = !canMove(this) || document.hidden || this._music ? "none" : (c.animate_number ?? "melt");
       for (const el of digits) {
         const ch = el.dataset.ch!;
-        sizeGlassDigit(el, ch, look, px);
-        el.style.setProperty("--fs", `${px}`);
+        // a digit that melts into a wider one makes room for it as slowly; anything else is in its place at once
+        const at = `${px}`;
+        if (el.dataset.fs !== at) el.style.transition = "none";
+        else if (el.dataset.was !== ch) el.style.transition = kind !== "none" && el.classList.contains("liq") ? `margin ${kind === "roll" ? 420 : 1400}ms ease-in-out` : "none";
+        el.dataset.fs = at;
+        el.dataset.was = ch;
+        // the seconds keep their cells: they would sway every second
+        sizeGlassDigit(el, ch, look, px, !el.closest(".g-s"));
         if (!el.classList.contains("liq")) {
           const ink = digitInk(ch, look);
           el.style.font = `${this._weight()} ${px}px/1 ${look.family}`;
@@ -1097,7 +1103,6 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
         setGlassDigit(el, ch, look, { kind, ms: kind === "roll" ? 420 : ticking && el.closest(".g-s") ? 700 : 1400, weight: clamp(c.morph_weight, 100, 900, 0) }, () => this._digits.renderOnly([el]));
       }
     }
-    if (digits.length) this._center(stage);
     // the background or the panels moved: every part's glass again
     if (this._paint(stage) && (digits.length || glassParts(this._config))) {
       this._digits.refresh();
@@ -1105,30 +1110,9 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
     }
   }
 
-  /**
-   * What is seen stands in the middle, not the digits' cells: a 1 at one end is narrower than an 8 at
-   * the other. Moves as slowly as a digit changes; the seconds stay put (they would sway every second).
-   */
-  private _center(stage: HTMLElement) {
-    const c = this._config;
-    const look = digitLook(this._weight(), () => this.requestUpdate());
-    const move = (box: HTMLElement | null, first?: HTMLElement, last?: HTMLElement) => {
-      if (!box || !first || !last) return;
-      const w = (el: HTMLElement) => digitInk(el.closest(".g-s") ? "0" : el.dataset.ch!, look).w;
-      const x = ((w(first) - w(last)) / 4) * parseFloat(first.style.getPropertyValue("--fs"));
-      box.style.transform = Math.abs(x) > 0.2 ? `translateX(${x.toFixed(1)}px)` : "";
-    };
-    const ends = (box: Element): [HTMLElement?, HTMLElement?] => {
-      const d = [...box.querySelectorAll<HTMLElement>(".gd")];
-      return [d[0], d[d.length - 1]];
-    };
-    const row = stage.querySelector<HTMLElement>(".row")!;
-    if (c.panel || row.parentElement!.classList.contains("column")) row.querySelectorAll<HTMLElement>(".digits").forEach((d) => d.closest(".g-s") || move(d, ...ends(d)));
-    else move(row, ...ends(row));
-  }
   /** it came to its place: the glass bends what is behind it there */
   private _settled = (e: TransitionEvent) => {
-    if (e.propertyName === "transform") (this._digits.refresh(), this.partsGl.refresh());
+    if (e.propertyName === "transform" || e.propertyName === "margin-left") (this._digits.refresh(), this.partsGl.refresh());
   };
 
   override getCardSize() {
@@ -1205,10 +1189,6 @@ class GlassScreensaver extends GlassElement<ScreensaverConfig> {
         align-items: center;
         justify-content: center;
         gap: var(--gap);
-      }
-      .glass .row,
-      .digits {
-        transition: transform 1.4s ease-in-out;
       }
       .column .row {
         flex-direction: column;
