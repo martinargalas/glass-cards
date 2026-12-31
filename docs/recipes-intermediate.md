@@ -84,6 +84,72 @@ One dashboard serves every screen. You change on the phone only what should diff
 
 More: [Settings for the phone](studio.md#settings-for-the-phone).
 
+## Show a card only sometimes
+
+A dashboard is calmer when it shows what matters now: the washing machine while it runs, a warning while a window is open.
+
+![The status bar has both Secured and Not secured; the dashboard shows the one that holds](images/recipes/sometimes.webp)
+
+### A whole card
+
+1. The card has to be **in a panel**. Pick that panel and open its **Cards** tab.
+2. Click the card in the list.
+3. Under **Visible when** add a condition – they are the same ones as on the **Visibility** tab of Home Assistant's cards: an
+   entity's state, a number above or below, the user, the size of the screen.
+4. Several conditions must all hold. For *either of them* add an **Or** and put them in it.
+
+The space of a hidden card closes up, and a camera that is hidden stops streaming.
+
+```yaml
+type: custom:glass-tile
+entity: sensor.washing_machine_status
+visibility:
+  - condition: state
+    entity: sensor.washing_machine_status
+    state: running
+```
+
+A **whole panel** hides the same way, from the panel around it. A panel can also hide by itself when a **Room filter** or a
+**Floor filter** leaves nothing in it.
+
+### A chip, a button, an item of a menu
+
+Parts of a card have a condition of their own. In the item open **Visibility and rules** and write it under **Show only
+when**:
+
+![Show only when, in a chip of the status bar](images/recipes/sometimes-chip.webp "phone")
+
+| It shows | Write |
+| --- | --- |
+| while its entity is on | `state: "on"` |
+| unless it is off | `state_not: "off"` |
+| above a number | `above: 25` |
+| by another entity | `entity: binary_sensor.kitchen_window`, and `state: "on"` on the next line |
+
+*On* and *off* need their quotes, otherwise YAML reads them as yes and no.
+
+### Always there, but in another colour
+
+Often a card shouldn't disappear, only call for attention. That is what **Rules** in the same place do:
+
+```yaml
+rules:
+  - above: 25
+    color: orange
+  - above: 28
+    color: red
+    animation: pulse
+```
+
+The last rule that holds wins.
+
+### A card has disappeared
+
+It is still in the structure on the left. Pick the panel it is in, open **Cards**, click it and look at **Visible when**, and
+at which devices it is shown on.
+
+More: [Conditions](actions-and-conditions.md#conditions).
+
 ## Filters in a pop-up's header
 
 A Devices pop-up with everything in it, and in its header **All · Lights · Blinds** and a list of rooms. A tap leaves only
@@ -107,15 +173,8 @@ Two things make it work, tied by a name you choose – the **group**:
 
 1. Under the header add one panel without glass, and into it **a panel for each kind**: Lights, Blinds.
 2. Pick the outer panel, open **Cards** and click the *Lights* panel in the list.
-3. Set **Visible when** so that it shows for `lights` and for `all`. Two possibilities at once are written as YAML, in the
-   box under it:
-
-```yaml
-- condition: or
-  conditions:
-    - { condition: select, group: devices, id: all }
-    - { condition: select, group: devices, id: lights }
-```
+3. Under **Visible when** click **+ Picked in a group** and fill in `devices` = `lights, all`. With a comma it shows for
+   either of them.
 
 Do the same for *Blinds* with its own id. Click the chips in the preview: the panels come and go.
 
@@ -262,7 +321,7 @@ from here, and a card's own setting wins over it.
 | **Screen layout** | The areas: a column at the left, at the right, at both sides, or the main area only |
 | **Sizes and spacing** | The width of the columns, the gaps, the space at the edges |
 | **Full screen** | Hides Home Assistant's header and sidebar |
-| **Folding panels** | A panel folds away by its edge, to [see more of the picture](recipes.md#see-more-of-the-picture) |
+| **Folding panels** | A panel folds away by its edge, to [see more of the picture](#see-more-of-the-picture) |
 | **Motion** | How cards arrive, and all animations – turn them off on a weak tablet |
 | **Demo home** | Every card runs on a made-up home, nothing reaches your devices |
 | **Bottom bar (dock)** | A dock for the whole dashboard |
@@ -287,6 +346,27 @@ from here, and a card's own setting wins over it.
 5. Single cards last.
 
 Every setting: [Dashboard](cards/dashboard.md) and [Look and feel](appearance.md).
+
+## See more of the picture
+
+A photo of the house is the wallpaper and the cards cover half of it. Let them fold away: drag the panel's edge, column by
+column, and a round button brings it back.
+
+![The panel folded away, the button that brings it back at the right](images/dashboard/fold-away.webp)
+
+1. Open the dashboard in [Dashboard Studio](studio.md) and pick **Dashboard** at the top of the structure.
+2. **Layout → Folding panels**: turn on **Fold panels away by their edge**.
+3. **Material of the button that brings it back** – leave it as the panel, or pick your own.
+4. A panel that should stay put: pick it and turn off **Folds away by its edge** in its **Layout**.
+5. Save. On the tablet, put a finger on the panel's left or right edge and drag it over the cards.
+
+```yaml
+type: custom:glass-dashboard
+wallpaper: /local/house.jpg
+fold_panels: true
+```
+
+How the columns are counted and what is remembered: [Folding panels](cards/dashboard.md#folding-panels).
 
 ## Messages from an automation
 

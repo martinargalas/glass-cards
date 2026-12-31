@@ -1,40 +1,12 @@
 # A picture of your device
 
 A large [Tile](cards/tile.md) or [Appliance](cards/appliance.md) shows a picture of the device: the
-device alone, cut out, standing on the tile's colour. This page is how to get such a picture,
-clean it up and put it in Home Assistant.
+device alone, cut out, standing on the tile's colour. Find a picture, cut it out, put it in Home Assistant.
 
 ![An air purifier on a large tile](images/cards/tile.webp)
 
-- [What the card does with it](#what-the-card-does-with-it)
-- [What a good picture looks like](#what-a-good-picture-looks-like)
-- [1. Find a picture](#1-find-a-picture)
-- [2. Cut it out and trim it](#2-cut-it-out-and-trim-it)
-- [3. Or let an AI make it](#3-or-let-an-ai-make-it)
-- [4. Put it in Home Assistant](#4-put-it-in-home-assistant)
-- [Troubleshooting](#troubleshooting)
-
 This is for the cut-out picture (`image_mode: cutout`, the default). A photo over the whole tile
 (`image_mode: cover`, see [Photo](cards/tile.md#photo)) can be any photo – none of this is needed.
-
-## What the card does with it
-
-The card **does not cut out or trim** the picture. It takes the file as it is and fits it whole
-(contain) into the room the tile leaves for it – about three quarters of the tile's width, and from
-under the name down to the bar. So:
-
-- **A background stays.** A white or grey background shows as a white or grey box on the tile.
-  The picture needs a real transparent background.
-- **Empty space round the device counts.** Transparent margins are part of the picture, so the
-  device comes out smaller by as much. Trim them off.
-- **The card adds its own shadow** – a soft one close round the device – and turns the picture
-  grey while the device is off. A shadow in the picture itself shows twice and makes the device
-  look as if it floats.
-- **The device's outline is its alpha.** The `edge` effect (a light running round a computer) and
-  the glass of the bar over it follow the picture's transparent edge. A clean edge looks better.
-
-`image_scale` makes the device larger or smaller after that (`1.2` = a fifth larger), if it still
-looks too small or too big on your tile.
 
 ## What a good picture looks like
 
@@ -119,8 +91,8 @@ Files in Home Assistant's `www` folder (inside its configuration folder, next to
 | --- | --- |
 | `config/www/devices/purifier.png` | `/local/devices/purifier.png` |
 
-1. Copy the file there – with the **File editor** or **Studio Code Server** add-on (upload in
-   its file list), the **Samba share**, or SSH. Make the `devices` folder if it isn't there.
+1. Copy the file there – with the **File editor** or **Studio Code Server** app, called an add-on
+   before (upload in its file list), the **Samba share**, or SSH. Make the `devices` folder if it isn't there.
 2. If `www` didn't exist before, **restart Home Assistant** once so `/local/` starts working.
 3. In **Dashboard Studio**, open the tile's (or appliance's) **Photo** section and type the
    path into **Picture**. Or in YAML:
@@ -146,6 +118,25 @@ image: /local/devices/vacuum.png
 A picture from another website (`https://…`) works too, but keep it local: it then shows without
 the internet, and the `edge` effect can only read the outline of a picture from Home Assistant
 itself.
+
+## What the card does with it
+
+The card **does not cut out or trim** the picture. It takes the file as it is and fits it whole
+(contain) into the room the tile leaves for it – about three quarters of the tile's width, and from
+under the name down to the bar. So:
+
+- **A background stays.** A white or grey background shows as a white or grey box on the tile.
+  The picture needs a real transparent background.
+- **Empty space round the device counts.** Transparent margins are part of the picture, so the
+  device comes out smaller by as much. Trim them off.
+- **The card adds its own shadow** – a soft one close round the device – and turns the picture
+  grey while the device is off. A shadow in the picture itself shows twice and makes the device
+  look as if it floats.
+- **The device's outline is its alpha.** The `edge` effect (a light running round a computer) and
+  the glass of the bar over it follow the picture's transparent edge. A clean edge looks better.
+
+`image_scale` makes the device larger or smaller after that (`1.2` = a fifth larger), if it still
+looks too small or too big on your tile.
 
 ## Troubleshooting
 

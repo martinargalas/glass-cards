@@ -20,10 +20,12 @@ Read the reference first, then the page of each card you use: every page ends wi
 - [Actions and conditions](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/actions-and-conditions.md): taps, menus, visibility, rules
 - [Sidebar](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/sidebar.md): the panel a card opens at the side
 - [Periods](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/periods.md): day, week, month and year on energy pages
-- [Recipes](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes.md): short examples – rooms, a wall tablet, a phone, energy – and an index of the guides
-- [Recipes: first steps](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-easy.md): panels, pop-ups and sidebars from a card, dock buttons and pages, calendars, copying, theme colours
-- [Recipes: putting it together](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-intermediate.md): scenes, phone and tablet, filters in a pop-up's header, the radial menu, alarms, the dashboard's settings, messages
-- [Recipes: for the whole house](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-advanced.md): floors in the dock, energy by period with own meters, Frigate cameras, shared pop-ups, a wall tablet
+- [Recipes](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes.md): an index of the guides, and short examples – rooms, a wall tablet, a phone, a quiet night
+- [Recipes: first steps](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-easy.md): panels, pop-ups and sidebars from a card, dock buttons and pages, calendars, copying, theme colours, undoing mistakes
+- [Recipes: putting it together](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-intermediate.md): scenes, phone and tablet, showing cards only sometimes, filters in a pop-up's header, the radial menu, alarms, the dashboard's settings, messages
+- [Recipes: for the whole house](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/recipes-advanced.md): floors in the dock, energy by period with own meters, Frigate cameras, shared pop-ups, moving from Bubble Card, a wall tablet
+- [A picture of your device](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/device-pictures.md): finding, cutting out and adding the picture of a large tile or an appliance
+- [Blinds that follow the sun](https://raw.githubusercontent.com/martinargalas/glass-cards/main/docs/automation-cards.md): helpers, template sensors and automations for the automation switch, sun and shading, and value grid
 
 ## Cards
 

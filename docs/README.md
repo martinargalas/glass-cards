@@ -96,13 +96,13 @@ YAML is there for when you want to copy, share or fine-tune.
 ## Guides
 
 - [Recipes](recipes.md) – step-by-step guides with pictures, and examples to copy:
-  - [First steps](recipes-easy.md) – panels, pop-ups and sidebars from a card, dock buttons and pages, calendars, copying, theme colours
-  - [Putting it together](recipes-intermediate.md) – scenes, phone and tablet, filters in a header, the radial menu, an alarm clock, the Dashboard item, messages
-  - [For the whole house](recipes-advanced.md) – floors in the dock, energy by day to year, cameras with Frigate, shared pop-ups, a wall tablet
-- [Day, Week, Month, Year](periods.md) – values, charts and headings that follow the period picked: energy pages step by step
+  - [First steps](recipes-easy.md) – panels, pop-ups and sidebars from a card, dock buttons and pages, calendars, copying, theme colours, undoing mistakes
+  - [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
+  - [Putting it together](recipes-intermediate.md) – scenes, phone and tablet, showing cards only sometimes, filters in a header, the radial menu, an alarm clock, the Dashboard item, messages
+  - [For the whole house](recipes-advanced.md) – floors in the dock, energy by day to year, cameras with Frigate, shared pop-ups, moving from Bubble Card, a wall tablet
+  - [Blinds that follow the sun](automation-cards.md) – step by step, with the helpers and the automations behind it
+- [Day, Week, Month, Year](periods.md) – every value, chart and heading that can follow the period picked, and its settings
 - [A house that follows the weather](live-weather.md) – clouds, rain, snow and fog over a photo of a house, all four seasons, day and night – with your own house step by step
-- [A picture of your device](device-pictures.md) – a cut-out picture for a tile or an appliance: free tools, an AI prompt, where to put it
-- [Blinds that follow the sun](automation-cards.md) – the automation cards, with the helpers and the automation behind them
 - [Questions and answers](faq.md) – performance, themes, card_mod, other cards inside, troubleshooting
 - [For developers: plugin API](plugin-api.md) – build your own glass cards on the same base
 - [Credits](credits.md) – the work of others Glass Cards build on: Bubble Card, apexcharts-card and more

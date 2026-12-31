@@ -290,3 +290,46 @@ such colours on the whole dashboard.
 
 More: [Theme colours](appearance.md#theme-colours). For scenes – the mood of the lights – see
 [A pop-up with scenes](recipes-intermediate.md#a-pop-up-with-scenes).
+
+## When something goes wrong
+
+You can try things without fear: nothing changes on the dashboard until you save, and a save can be taken back.
+
+### Take back a step
+
+**↶** in the top bar, or ⌘Z (Ctrl+Z), as many times as you need. **↷** brings the step back. It works until you close
+Dashboard Studio, and a removed card or a whole pop-up comes back too.
+
+### Take back a save
+
+1. Open [Dashboard Studio](studio.md#opening-it) with the dashboard.
+2. Click the **clock with an arrow** next to **Close**. It asks which version it puts back, with its time.
+3. Confirm. The dashboard is saved as it was before.
+
+The last five versions of each dashboard are kept, **in the browser you saved from**. Another computer doesn't have them. When
+you opened Dashboard Studio from a card's editor, it has **Done** instead: **Cancel** in Home Assistant's editor drops
+everything.
+
+### Someone else was editing too
+
+Two people can work on one dashboard. When you save, Dashboard Studio puts both sets of changes together by itself. It asks
+only if you both changed the same place:
+
+![Two people changed the same card: Save mine or Load theirs](images/recipes/conflict.webp)
+
+- **Save mine** – your version stays. Theirs is kept in your browser, so it can be put back.
+- **Load theirs** – theirs stays and **your unsaved changes are lost**.
+- **✕** – nothing is saved yet and you go on editing. Good for copying a card out before you decide.
+
+### Common surprises
+
+| What you see | Why, and what to do |
+| --- | --- |
+| **A card is gone** | It may only be hidden: [A card has disappeared](recipes-intermediate.md#a-card-has-disappeared) |
+| **It looks different on the phone** | The phone has settings of its own. Switch to **Mobile**, pick the card and click **Remove the phone's settings** |
+| **An update changed nothing** | The browser keeps the old files: [I updated, but nothing changed](faq.md#i-updated-but-nothing-changed) |
+| **Save can't be clicked** | The dashboard is kept in a YAML file. Dashboard Studio can show it, not save it |
+| **"Custom element doesn't exist"** | [The cards show this](faq.md#the-cards-show-custom-element-doesnt-exist) after an install or an update |
+
+> Before a big rebuild make a backup of Home Assistant: **Settings → System → Backups**. It holds the dashboards, and unlike the
+> versions in the browser it doesn't depend on one computer.

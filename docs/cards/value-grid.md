@@ -28,7 +28,7 @@ rows:
     entities: [input_number.tilt_summer_high, input_number.tilt_winter_high]
 ```
 
-Every cell is an `input_number` (or `number`). How to mark the current season, and how an automation uses the values: [Blinds that follow the sun → Value grid](../automation-cards.md#value-grid--seasons-summer--winter-explained).
+Every cell is an `input_number` (or `number`). How to mark the current season, and how an automation uses the values: [Blinds that follow the sun](../automation-cards.md#2-how-far-the-slats-close).
 
 ## Features
 

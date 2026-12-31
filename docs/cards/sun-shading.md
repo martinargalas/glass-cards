@@ -27,11 +27,11 @@ horizon: 4                                # ° – below this the sun is behind 
 
 ### The compass
 
-The sun at its azimuth and elevation (below the horizon at night), the band where it shines into your windows (`azimuth_from` – `azimuth_to`) and a stronger band where the high sun gets in (`azimuth_high_…`). `horizon` – below this the sun counts as behind the hills.
+The sun at its azimuth and elevation (below the horizon at night), the band where it shines into your windows (`azimuth_from` – `azimuth_to`) and a stronger band where the high sun gets in (`azimuth_high_…`). A high sun only glances off the glass under a roof or a balcony: give the narrower range and the height from which it applies. `horizon` – below this the sun counts as behind the hills.
 
 ### The decision
 
-`shading` – your automation's level (open, light, medium, strong shading) and `target_tilt` – the slats' tilt it wants. `labels` renames the levels. The ring around the compass is the light outside (`light`). The sensors behind it: [Blinds that follow the sun](../automation-cards.md#sun-and-shading).
+`shading` – your automation's level (open, light, medium, strong shading) and `target_tilt` – the slats' tilt it wants. `labels` renames the levels. The ring around the compass is the light outside (`light`). When the shading sensor has an attribute with the lux of each level, e.g. `{min: 20000, mid: 40000, max: 60000}`, name it in `thresholds_attribute` and the ring marks them. The sensors behind it: [Blinds that follow the sun](../automation-cards.md#3-let-home-assistant-decide).
 
 ### Layout and look
 

@@ -13,16 +13,19 @@ click. Start anywhere: each guide says what it needs.
 | [Add an event](recipes-easy.md#add-an-event) | And why the + is sometimes missing |
 | [Name and copy cards](recipes-easy.md#name-and-copy-cards) | Between dashboards, and from dock to dock |
 | [Pick theme colours](recipes-easy.md#pick-theme-colours) | Three colours for the whole dashboard |
+| [A picture of your device](device-pictures.md) | Cut out, on a large tile |
+| [When something goes wrong](recipes-easy.md#when-something-goes-wrong) | Undo, a save taken back, two people editing |
 
 | [Putting it together](recipes-intermediate.md) | |
 | --- | --- |
 | [A pop-up with scenes](recipes-intermediate.md#a-pop-up-with-scenes) | A row of moods for each room |
 | [A different design for phone and tablet](recipes-intermediate.md#a-different-design-for-phone-and-tablet) | One dashboard, two layouts |
+| [Show a card only sometimes](recipes-intermediate.md#show-a-card-only-sometimes) | The washing machine only while it runs |
 | [Filters in a pop-up's header](recipes-intermediate.md#filters-in-a-pop-ups-header) | By kind of device and by room |
 | [A ring of choices](recipes-intermediate.md#a-ring-of-choices) | The radial menu of a room card's button |
 | [An alarm clock](recipes-intermediate.md#an-alarm-clock) | The helpers it makes, and how to clean them up |
 | [What the Dashboard item sets](recipes-intermediate.md#what-the-dashboard-item-sets) | Every section, and in which order |
-| [See more of the picture](#see-more-of-the-picture) | Panels that fold away by their edge |
+| [See more of the picture](recipes-intermediate.md#see-more-of-the-picture) | Panels that fold away by their edge |
 | [Messages from an automation](recipes-intermediate.md#messages-from-an-automation) | The bell in the dock |
 
 | [For the whole house](recipes-advanced.md) | |
@@ -30,13 +33,18 @@ click. Start anywhere: each guide says what it needs.
 | [A house with several floors](recipes-advanced.md#a-house-with-several-floors) | Rooms by floor, the menu in the dock |
 | [Energy by day, week, month and year](recipes-advanced.md#energy-by-day-week-month-and-year) | With meters of your own |
 | [Cameras with Frigate](recipes-advanced.md#cameras-with-frigate) | What to install and how to join it |
+| [Blinds that follow the sun](automation-cards.md) | With the helpers and automations behind it |
+| [A house that follows the weather](live-weather.md) | Rain, snow and seasons over a photo of a house |
 | [One set of pop-ups for several dashboards](recipes-advanced.md#one-set-of-pop-ups-for-several-dashboards) | Change them once |
+| [Moving from Bubble Card](recipes-advanced.md#moving-from-bubble-card) | What to keep, what to swap, in which order |
 | [A tablet on the wall](recipes-advanced.md#a-tablet-on-the-wall) | Full screen, a look it can draw, the night |
 
-The rest of this page are short, complete examples to copy. Each one works in the [demo](demo.md) – put
+## Examples to copy
+
+Short and complete, in YAML. Each one works in the [demo](demo.md) – put
 `demo: true` on the dashboard to try it before swapping in your entities.
 
-## A rooms dashboard
+### A rooms dashboard
 
 For a home with many devices – the [demo's](demo.md) **By room** layout. One room at a time,
 picked from a dock at the bottom; the places (devices, climate, energy, security) open as
@@ -76,7 +84,7 @@ main:
 The pop-ups: [Pop-up](cards/popup.md). The devices as photo tiles: [Tile](cards/tile.md) and
 [Appliance](cards/appliance.md).
 
-## A wall tablet
+### A wall tablet
 
 A side column with the essentials, the rooms in the middle, a dock for the rest. Kiosk apps
 (Fully Kiosk, WallPanel) hide Home Assistant's own bars; the dashboard measures the space
@@ -115,7 +123,7 @@ overlay:
       - { icon: mdi:lightbulb-group-outline, id: lights }
 ```
 
-## A phone dashboard
+### A phone dashboard
 
 On a phone you want to know what's on and switch it off – not a shrunken tablet. Give the
 dashboard a `responsive.mobile` block:
@@ -150,37 +158,7 @@ responsive:
         title: Running now
 ```
 
-## Energy with charts
-
-A [period bar](cards/period-bar.md) and [charts](cards/chart.md) that follow it. Needs
-apexcharts-card.
-
-```yaml
-type: custom:glass-panel
-cards:
-  - type: custom:glass-period-bar
-    periods: [day, week, month, year]
-  - type: custom:glass-divider
-    name: Production and use
-    icon: mdi:home-lightning-bolt-outline
-    line: false
-  - type: custom:glass-chart
-    period: true
-    color: "#ff9f0a"
-    card:
-      type: custom:apexcharts-card
-      series:
-        - entity: sensor.solar_energy
-          name: Solar
-          type: column
-          statistics: { type: change }
-        - entity: sensor.grid_energy
-          name: Grid
-          type: column
-          statistics: { type: change }
-```
-
-## A quiet night
+### A quiet night
 
 At night the dashboard on the wall shouldn't light up the room. On the dashboard:
 
@@ -196,29 +174,3 @@ dark:
 dark:
   image_color: never         # grey photos at night, even with a light on
 ```
-
-## See more of the picture
-
-A photo of the house is the wallpaper and the cards cover half of it. Let them fold away: drag the panel's edge, column by
-column, and a round button brings it back.
-
-![The panel folded away, the button that brings it back at the right](images/dashboard/fold-away.webp)
-
-1. Open the dashboard in [Dashboard Studio](studio.md) and pick **Dashboard** at the top of the structure.
-2. **Layout → Folding panels**: turn on **Fold panels away by their edge**.
-3. **Material of the button that brings it back** – leave it as the panel, or pick your own.
-4. A panel that should stay put: pick it and turn off **Folds away by its edge** in its **Layout**.
-5. Save. On the tablet, put a finger on the panel's left or right edge and drag it over the cards.
-
-```yaml
-type: custom:glass-dashboard
-wallpaper: /local/house.jpg
-fold_panels: true
-```
-
-How the columns are counted and what is remembered: [Folding panels](cards/dashboard.md#folding-panels).
-
-## Blinds that follow the sun
-
-A whole page with the automation switch, the sun over the compass and the season's slat
-tilts: [Blinds that follow the sun](automation-cards.md).

@@ -3,6 +3,9 @@
 On an energy page you pick **Day**, **Week**, **Month** or **Year** (and step back with ‹ ›), and
 the numbers, charts and headings show that period: today's kWh, this week's, last month's…
 
+**Building an energy page?** Follow [Energy by day, week, month and year](recipes-advanced.md#energy-by-day-week-month-and-year),
+step by step with pictures. This page lists everything that can follow a period, and the settings.
+
 Three parts make it work:
 
 1. **Something that picks the period.** Either a [period bar](cards/period-bar.md) (‹ the period ›,
@@ -24,58 +27,6 @@ Three parts make it work:
 Works in a [glass pop-up](cards/popup.md) and in a Bubble Card pop-up alike. Only the dock picking
 the period (the *Bottom menu*) is the glass pop-up's own – with Bubble Card put a period bar into
 the pop-up or its header instead. See [Glass pop-up or Bubble Card's?](cards/popup.md#glass-pop-up-or-bubble-cards)
-
-## Step by step in Dashboard Studio
-
-1. **Add the picker.** In the pop-up (or view) add a *Period bar*. In its settings pick the kinds
-   under *Periods* (Day, Week, Month, Year). Want them in the dock instead? Pick the pop-up, open
-   *Bottom menu* and choose *Periods: Day, Week, Month, Year*.
-2. **Values in a status bar.** Pick the status bar, open an item and expand *Over a period*.
-   - *Period*: **The period bar's** – the value now changes with what is picked.
-   - *Value*: *How much it went up* for meters (kWh used, produced, fed in, costs); *highest*,
-     *lowest*, *average* for e.g. a price or a temperature.
-   - *Period group*: the same as on the bar (or empty, if the bar's is empty).
-   - The same block is under *Second value under it* (a figure under the main one), under the
-     *Other* row (bars) and under the *Ring*.
-3. **A chart.** Pick the chart and switch *Period* on. Its series need no span of their own –
-   the chart sets it for the period picked.
-4. **A heading.** In a divider write `{period}` into the *Second line* – e.g. `Used · {period}`.
-5. Click Day, Week, Month, Year in the preview: everything that follows the period changes.
-
-## The same in YAML
-
-```yaml
-# the pop-up: Day · Week · Month · Year in the dock at the bottom
-type: custom:glass-popup
-hash: "#energy"
-bottom_menu: periods
-period_group: energy
-cards:
-  - type: custom:glass-period-bar          # ‹ the period › and Now
-    group: energy
-  - type: custom:glass-divider
-    name: Energy
-    secondary: "Used · {period}"
-    period: { group: energy }
-  - type: custom:glass-status-bar
-    layout: tiles
-    items:
-      - name: Used
-        entity: sensor.total_load
-        statistic: { period: bar, group: energy }
-      - name: From the grid
-        entity: sensor.grid_import
-        statistic: { period: bar, group: energy }
-  - type: custom:glass-chart
-    period: true
-    group: energy
-    card:
-      type: custom:apexcharts-card
-      series:
-        - entity: sensor.total_load
-          type: column
-          statistics: { type: change }
-```
 
 ## What the entities must have
 

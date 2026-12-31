@@ -167,7 +167,7 @@ cards:
 - **Doesn't change with the period** – the group differs, or the item has a fixed period such as *Today*.
 - **Far too high** – the whole meter is shown: **Over a period** isn't set.
 
-More: [Day, Week, Month, Year](periods.md).
+More: [everything that can follow a period](periods.md), a fixed period, and the period in your automations.
 
 ## Cameras with Frigate
 
@@ -249,6 +249,65 @@ Edit a pop-up from any of them: the change is saved to the one dashboard, so it 
 
 > A pop-up from another dashboard always opens as a window. One that should be
 > [a page](recipes-easy.md#a-pop-up-turned-into-a-page) has to be in the dashboard itself.
+
+## Moving from Bubble Card
+
+You don't have to move everything, or at once. [Bubble Card](https://github.com/Clooos/Bubble-Card) by Clooos works inside a
+glass dashboard, its pop-ups too. Bring what you have first, then swap it piece by piece – or keep it.
+
+### 1. Bring it over
+
+1. **Leave the old dashboard as it is.** Make a new one beside it: **New dashboard** in Dashboard Studio.
+2. Click **+**, open **From another dashboard** and choose the old one.
+3. Tick your cards and pop-ups and click **Add selected cards**.
+4. Keep Bubble Card installed. Its pop-ups appear under **Pop-ups** in the structure and open as before.
+
+![A Bubble Card pop-up in Dashboard Studio](images/recipes/bubble.webp)
+
+### 2. The navigation
+
+Replace the **horizontal buttons stack** first: add a **Dock** and give each button the **Link** of the same pop-up. From then
+on it is a glass dashboard, whatever the pop-ups are made of.
+
+### 3. One pop-up at a time
+
+1. Under **Pop-ups** click **New pop-up** and give it a name that isn't taken yet.
+2. In the old pop-up click its first card, then Shift + click the last one, and copy them: ⌘C (Ctrl+C).
+3. Pick the panel in the new pop-up and click **Paste**.
+4. Compare them. When the new one is right, remove the old one.
+5. Now open the new pop-up's **Window** section and type the old one's link into **Hash**, e.g. `#lights`. Every button that
+   opened the old pop-up opens the new one.
+
+![Naming the new pop-up](images/recipes/new-popup.webp)
+
+Two pop-ups with the same link at once would both answer to it. That is why the link comes last.
+
+### 4. The cards in them
+
+| Bubble Card | Glass Cards |
+| --- | --- |
+| Pop-up | [Pop-up](cards/popup.md) |
+| Horizontal buttons stack | [Dock](cards/dock.md) |
+| Button – a switch or a state | [Tile](cards/tile.md) |
+| Button – a slider for a light | [Lights](cards/light.md) |
+| Cover | [Blind](cards/blind.md) |
+| Climate | [Thermostat](cards/thermostat.md) |
+| Media player | [Media player](cards/media.md) |
+| Calendar | [Calendar](cards/calendar.md) |
+| Separator | [Divider](cards/divider.md) |
+| Sub-buttons | The buttons of a [Room](cards/room-card.md) card, or a [radial menu](recipes-intermediate.md#a-ring-of-choices) |
+| Empty column | Not needed, a [panel](cards/panel.md) arranges its cards |
+
+Styles and templates written for Bubble Card don't carry over. Colours and materials are in each card's **Appearance**, and
+[conditions and rules](actions-and-conditions.md#conditions) do most of what templates did.
+
+### What you gain, and what stays Bubble's
+
+Only a glass pop-up can have pages, a menu in the dock, or be a page of the dashboard. Bubble Card's own header, with its
+buttons and sliders, is only in a Bubble Card pop-up. The full comparison:
+[Glass pop-up or Bubble Card's?](cards/popup.md#glass-pop-up-or-bubble-cards)
+
+When no card or pop-up of Bubble Card is left, on **any** of your dashboards, you can remove it from the Marketplace.
 
 ## A tablet on the wall
 

@@ -21,13 +21,13 @@ pause_for: input_select.blinds_pause          # optional: the choices of how lon
 resume_at: input_datetime.blinds_resume       # optional: when it comes back
 ```
 
-The card only switches the automation and sets the helpers – bringing it back is a small automation of yours. The whole setup, with the helpers and that automation, is in [Blinds that follow the sun](../automation-cards.md#automation-switch--switching-off-for-a-while).
+The card only switches the automation and sets the helpers – bringing it back is a small automation of yours. The whole setup, with the helpers and that automation, is in [Blinds that follow the sun](../automation-cards.md#5-switch-it-off-for-a-while).
 
 ## Features
 
 ### For how long
 
-**When off** picks how long it stays off (`pause_for`, an `input_select`): an hour, until tonight, until a time (`pause_until`). The card writes when it comes back into `resume_at`; a small automation of yours switches it on then – the whole setup: [Blinds that follow the sun](../automation-cards.md#automation-switch--switching-off-for-a-while).
+**When off** picks how long it stays off (`pause_for`, an `input_select`): an hour, until tonight, until a time (`pause_until`). The card writes when it comes back into `resume_at`; a small automation of yours switches it on then – the whole setup: [Blinds that follow the sun](../automation-cards.md#5-switch-it-off-for-a-while).
 
 ### Colour and material
 
