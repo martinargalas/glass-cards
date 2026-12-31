@@ -12,8 +12,8 @@ YAML is there for when you want to copy, share or fine-tune.
 ## Start here
 
 1. [Install Glass Cards](install.md) – from the Marketplace or by hand, in a minute.
-2. [Try the demo dashboard](demo.md) – a made-up home with every card on it, in two layouts (classic or by room). Nothing it does reaches your devices.
-3. [Build your first dashboard](first-dashboard.md) – in Dashboard Studio, step by step.
+2. [Try the demo dashboard](demo.md) – a made-up home with every card on it, in three layouts (by room, house or classic). Nothing it does reaches your devices.
+3. [Make the demo your own](recipes-advanced.md#a-demo-made-your-own), or [build your first dashboard](first-dashboard.md) from scratch – in Dashboard Studio, step by step. Not sure where to start from? [Which dashboard to pick](studio.md#a-new-dashboard).
 4. [Or let an AI build it](build-with-ai.md) – describe your home, finish the details yourself.
 
 ## Dashboard Studio

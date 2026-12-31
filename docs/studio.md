@@ -44,8 +44,30 @@ and saves straight to Home Assistant.
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
 | ↶ ↷ | Undo and redo (⌘Z / Ctrl+Z, ⇧⌘Z) |
-| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room**, **House** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators |
+| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room**, **House** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators. [Which one to pick](#a-new-dashboard) |
 | **Save** | Saves. The clock-arrow button next to it undoes the last save. Opened from the card editor it reads **Done**: the card editor's **Save** saves. |
+
+## A new dashboard
+
+**New dashboard** in the top bar shows what you can start from. **Day** / **Night** shows the pictures at that time; a click
+on **Add** puts the dashboard in your sidebar and opens it here. Your other dashboards stay as they are.
+
+![New dashboard: three demos by their pictures, and one from your own rooms](images/studio/new-dashboard.webp)
+
+| Pick | When you want | What you get |
+| --- | --- | --- |
+| **By room** | One room at a time, with many devices in each | The room picked in a dock at the bottom, devices in pictures |
+| **House** | A picture on the wall first, the controls beside it | A photo of the house, or [the weather outside over it](live-weather.md), and the most used cards; the rest in pages and pop-ups |
+| **Classic** | The whole home at a glance | A photo of every room on one page, the time and weather at the left |
+| **From your rooms** | Your own devices at once | A simple dashboard called **Glass**, a room card for each of your areas – [what it takes](install.md#a-dashboard-from-your-own-rooms) |
+| From scratch | Only what you put there | An empty dashboard – [Your first glass dashboard](first-dashboard.md) |
+
+- **The three demos run on a made-up home.** Nothing you do there reaches your devices, so add all of them and compare. What
+  each has: [The demo dashboard](demo.md#three-layouts).
+- **Keeping one of them?** Put your own devices in: [A demo made your own](recipes-advanced.md#a-demo-made-your-own).
+- **Open it** instead of **Add** means you already have that one. Your changes in it are kept.
+- **A phone needs no dashboard of its own.** Each of them has a layout for the phone too.
+- **No New dashboard button?** Only administrators can add one.
 
 ## The preview
 

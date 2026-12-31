@@ -25,11 +25,12 @@ click. Start anywhere: each guide says what it needs.
 | [A ring of choices](recipes-intermediate.md#a-ring-of-choices) | The radial menu of a room card's button |
 | [An alarm clock](recipes-intermediate.md#an-alarm-clock) | The helpers it makes, and how to clean them up |
 | [What the Dashboard item sets](recipes-intermediate.md#what-the-dashboard-item-sets) | Every section, and in which order |
-| [See more of the picture](recipes-intermediate.md#see-more-of-the-picture) | Panels that fold away by their edge |
+| [See more of the picture](recipes-intermediate.md#see-more-of-the-picture) | Panels that fold away by their edge, and cards that step aside |
 | [Messages from an automation](recipes-intermediate.md#messages-from-an-automation) | The bell in the dock |
 
 | [For the whole house](recipes-advanced.md) | |
 | --- | --- |
+| [A demo made your own](recipes-advanced.md#a-demo-made-your-own) | From a sample dashboard to one with your devices |
 | [A house with several floors](recipes-advanced.md#a-house-with-several-floors) | Rooms by floor, the menu in the dock |
 | [Energy by day, week, month and year](recipes-advanced.md#energy-by-day-week-month-and-year) | With meters of your own |
 | [Cameras with Frigate](recipes-advanced.md#cameras-with-frigate) | What to install and how to join it |

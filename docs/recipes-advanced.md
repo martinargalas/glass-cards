@@ -4,6 +4,92 @@ Bigger builds that need something set up in Home Assistant too: floors, statisti
 
 **Before:** [First steps](recipes-easy.md) · [Putting it together](recipes-intermediate.md)
 
+## A demo made your own
+
+You like one of the [demos](demo.md) and want it with your lights, your rooms and your house. Make a copy, let it use your
+home, then go card by card.
+
+**You need:** an administrator's account and a demo added under [New dashboard](studio.md#a-new-dashboard). For the first
+one take **House**: its pop-ups are inside it, so it is a single dashboard to copy.
+
+### 1. Make a copy
+
+Work in a copy, not in the demo: the demo stays to look at, and new versions of Glass Cards offer to replace it, never
+your copy.
+
+1. Open the demo in Home Assistant and click the pencil (**Edit dashboard**), then **⋮ → Raw configuration editor**.
+2. Select all of the text and copy it. Close the editor without a change.
+3. **Settings → Dashboards → Add dashboard → New dashboard from scratch.** Name it, e.g. *Home*, and open it.
+4. Open its **Raw configuration editor** the same way, replace everything in it with what you copied, and change `title:`
+   to your name.
+5. Delete the `glass_demo:` line with the lines indented under it – it marks the cards' own demos. **Save**.
+
+**By room** and **Classic** keep their pop-ups in a second dashboard, hidden from the sidebar. Copy that one too:
+
+1. Do the same with **Glass demo – rooms – pop-ups** (or **Glass demo – pop-ups**); you find it in *Settings → Dashboards*.
+   Name the copy *Home pop-ups*. Its address is on the same page, e.g. `home-pop-ups`.
+2. In your copy of the dashboard put that address in place of the demo's – everywhere it is:
+
+   ```yaml
+   overlay_source:
+     dashboard: home-pop-ups     # was glass-demo-rooms-popups
+   ```
+
+Without this your copy opens the demo's pop-ups, and what you change in them changes in the demo.
+
+### 2. Switch the made-up home off
+
+1. Open the copy with `?glass-studio` at the end of its address.
+2. Pick **Dashboard** at the top of the structure, then **Layout → Demo home**.
+3. Turn off **Run on the made-up demo home**.
+
+![Demo home in the dashboard's Layout](images/recipes/demo-home.webp)
+
+From now on the cards use your devices – and switch them. Most cards look empty or show the name of a device you don't
+have, such as `climate.living_room_ac?`. That is your list of what to do.
+
+### 3. Put your devices in
+
+Go from the top of the structure down. For each card:
+
+| | |
+| --- | --- |
+| **You have such a device** | Pick the card and choose your device in its **Settings** – every device field has a list to pick from |
+| **You have it more than once** | Set up one card, copy it (⌘C / Ctrl+C, ⌘V / Ctrl+V) and change only the device in the copy |
+| **You don't have it** | Delete the card, or [show it only when it makes sense](recipes-intermediate.md#show-a-card-only-sometimes) |
+
+A good order, so that you soon have something to use:
+
+1. **Weather and people** – the weather tile and the pictures of who is home. People are in the dock's settings or in a
+   People card.
+2. **The first page** – the lights, the thermostat, the player.
+3. **One room** to the end, with its pop-up. Then the others as copies of it.
+4. **Pop-ups** – under **Pop-ups** in the structure. Start with those you open every day.
+5. **Docks** – remove the buttons of what you deleted.
+
+Save after each part. **Undo the last save** takes one back.
+
+> **Many cards with the same device?** Open the **Raw configuration editor**, copy the text to a text editor and use its *Find
+> and replace*: `light.floor_lamp` → your lamp's id. Your ids are in *Settings → Devices & services → Entities*. Paste it back
+> and save.
+
+### 4. Make it look like your home
+
+1. **The background** – in **House** put your own house: [a photo that follows the weather](live-weather.md#your-own-house), or a plain
+   one under **Appearance → Background → Picture**. Set the night one after switching to **At night**.
+2. **Colours** – [three theme colours](recipes-easy.md#pick-theme-colours) that go with the picture.
+3. **Room photos** – pick a room card and change its photo.
+4. **The phone** – switch the preview to **Mobile** and look through it; what you change there is for the phone alone.
+
+### 5. Clean up
+
+- **Hide the demo**: *Settings → Dashboards*, pick it and turn off **Show in sidebar**. Or [remove it](demo.md#remove-it). Your
+  copy doesn't need it – with **By room** and **Classic** only once its pop-ups are copied too.
+- **Open yours first**: *Settings → Dashboards* can make it the default dashboard.
+- **On a wall tablet**: [A tablet on the wall](#a-tablet-on-the-wall).
+
+Rather only a few cards from the demo? [Copy them](recipes-easy.md#name-and-copy-cards) into your dashboard.
+
 ## A house with several floors
 
 A page of room cards, and in the dock a small menu with the floors. Pick one and only its rooms stay.

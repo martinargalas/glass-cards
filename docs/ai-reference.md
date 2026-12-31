@@ -48,7 +48,8 @@ view (type: panel)
   one room at a time? `single`, on a wall tablet too.
 - Cards go in a `glass-panel`, not in Home Assistant's grid or stacks.
 - A photo as the wallpaper, and the user wants to see more of it: `fold_panels: true` on the dashboard lets them drag
-  a panel away by its edge (tablets and computers). Off unless they ask.
+  a panel away by its edge (tablets and computers). Off unless they ask. A card beside the panel gets `when_folded: top-right` (nine places:
+  `top` / `middle` / `bottom`, with `-left` / `-right`) or `hide` to clear the picture while the panel is gone.
 - In a grid a card's size is `view_layout: { span: 2, row_span: 2 }`; the row's height is the panel's
   `row_height`, or `row_heights: 205px 205px 230px` for each row.
 

@@ -52,7 +52,7 @@ Put it in a view of type **Panel (single card)** – it needs the whole screen. 
 
 ### Main area only
 
-`preset: single` – the whole screen is one area; the pages come from [docks](dock.md) at the side and the bottom. The rooms demo dashboard.
+`preset: single` – the whole screen is one area; the pages come from [docks](dock.md) at the side and the bottom. The rooms and the house demo dashboard.
 
 ![A page of the rooms dashboard: big figures](../images/rooms/number.webp)
 
@@ -135,7 +135,7 @@ What the address says stays in it as you move between the dashboard's pages.
 
 ### Folding panels
 
-See more of the picture behind the cards: drag a panel's left or right edge over them and it folds away, column by column. The edge catches at each column, like a magnet; past the last one the panel is gone. A round button brings it back.
+See more of the picture behind the cards: drag a panel's left or right edge over them and it folds away, column by column. Near a column the edge jumps to it, like a magnet, and near the end the panel goes away by itself. A round button brings it back.
 
 ![A panel with one column folded away](../images/dashboard/fold-column.webp)
 
@@ -152,6 +152,7 @@ fold_glass: frosted   # the round button's material; left out: as the panel
 - **A column** is as wide as its widest card. A card across the whole panel makes it one column: it folds away at once.
 - **The edge** has no handle to see: with a mouse the pointer changes over it, on a touch screen put a finger on the edge and drag. With a keyboard, Tab to the edge and use the arrow keys.
 - **The round button** is always at the panel's side nearer the screen's edge, whichever edge you dragged. Tap it, or drag it to open only some of the columns.
+- **The other cards** can make way too: `when_folded` on a card beside the panels sends it to a place while they are all gone – `top-left`, `top`, `top-right`, `middle-left`, `middle`, `middle-right`, `bottom-left`, `bottom`, `bottom-right` – or takes it away with `hide`. In the card's settings: **When the panel is folded away**. Without it the card stays; docks always do. Step by step: [See more of the picture](../recipes-intermediate.md#see-more-of-the-picture).
 - **Remembered on the device** – the panel stays folded after a reload, only on the tablet or computer where you folded it.
 - **Which panels** – those with a grid of cards. One stays put with its own `fold: false` (**Folds away by its edge** in the [panel](panel.md)'s settings). Panels in pop-ups don't fold.
 - **On a phone** nothing folds; in Dashboard Studio's preview the edges can't be dragged.
@@ -199,7 +200,7 @@ fold_glass: frosted   # the round button's material; left out: as the panel
 | `animations` | boolean | false: nothing on the dashboard moves – the entrance, every card's own animations, sliding pop-ups and sidebars. |
 | `fullscreen` | boolean | Home Assistant's header and sidebar hidden while the dashboard is shown, on every device. `?fullscreen=off` in the page's address brings them back on one, `?fullscreen=on` hides them on one without this setting. |
 | `fit_header` | boolean | With Home Assistant's header shown, a panel's pages (`pages_fill`) get lower by it, so all stays on one page (default on). |
-| `fold_panels` | boolean | A panel of cards folds away by its edge, dragged column by column until it is gone – to see more of the picture behind it; a round button brings it back. Tablets and computers. A panel's `fold: false` keeps it in place. |
+| `fold_panels` | boolean | A panel of cards folds away by its edge, dragged column by column until it is gone – to see more of the picture behind it; a round button brings it back. Tablets and computers. A panel's `fold: false` keeps it in place; any other card's `when_folded` moves it out of the picture's way meanwhile. |
 
 ## Look
 

@@ -4,8 +4,8 @@ The fastest way to see what Glass Cards and Dashboard Studio can do: the author'
 the same layout, photos and pop-ups – running on a made-up home. Alex and Sam, nine rooms, a heat
 pump, solar panels with a battery, a washing machine, a robot vacuum, a mop and a lawn mower.
 
-**Try it first in your browser:** the [live demo](https://glass.argalas.org/#demo) runs both layouts
-on the made-up home – pick **Rooms** or **Classic** above it, tablet or phone, day or night.
+**Try it first in your browser:** the [live demo](https://glass.argalas.org/#demo) runs all three layouts
+on the made-up home – pick **Rooms**, **House** or **Classic** above it, tablet or phone, day or night.
 
 **It doesn't touch your home.** Every card on it runs on invented devices. Switch the lights,
 close the blinds, start the vacuum – it all happens in the demo only. Nothing is sent to your
@@ -15,20 +15,22 @@ devices and no entities are added to Home Assistant.
 
 The same made-up home comes laid out three ways – pick one, or add more:
 
-| | **Glass demo** (classic) | **Glass demo – rooms** |
-| --- | --- | --- |
-| | ![The classic demo](images/tablet-day.webp) | ![The rooms demo](images/tablet-rooms.webp) |
-| Pop-ups open from | a dock at the bottom | a dock at the side: Energy, Alerts, Devices, Climate, Security |
-| Rooms | room cards on the page | the dock at the bottom picks the room; the page shows its devices |
-| Pages | one | three: Home, Number (big figures), Climate |
-| Day and night | by the sun | by the sun – its own night wallpaper |
-| Feels like | a wall panel with photos of the rooms | a device dashboard: speakers, purifiers, the coffee machine, the heat pump in pictures |
+| | **By room** | **House** | **Classic** |
+| --- | --- | --- | --- |
+| | ![The rooms demo](images/tablet-rooms.webp) | ![The house demo](images/house/small.webp) | ![The classic demo](images/tablet-day.webp) |
+| In the sidebar | **Glass demo – rooms** | **Glass demo – house** | **Glass demo** |
+| The page | one room at a time, its devices in pictures | a photo of the house, the most used cards beside it | all the rooms, a photo of each, the time and weather beside them |
+| Rooms | the dock at the bottom picks the room | a page of its own: **Rooms** in the dock at the top | room cards on the page |
+| Pop-ups open from | a dock at the side: Energy, Alerts, Devices, Climate, Security | a dock at the side: Alerts, Activity, Calendar, Security, Scenes, Music | a dock at the bottom |
+| Pages | three: Home, Number (big figures), Climate | Home, Rooms, Devices, Climate, Energy | one |
+| Day and night | by the sun – its own night wallpaper | by the sun – the house by day and at night, or [with the weather outside](live-weather.md) | by the sun |
+| Feels like | a device dashboard: speakers, purifiers, the coffee machine, the heat pump in pictures | a picture on the wall with the controls at hand | a wall panel with photos of the rooms |
+
+Which one suits your home: [A new dashboard](studio.md#a-new-dashboard).
 
 ### House
 
 **Glass demo – house** – a large photo of the house, by day and at night, and the home's most used cards on one calm surface beside it.
-
-![The house demo](images/tablet-house.webp)
 
 - **Home, Rooms, Devices, Climate, Energy** are in a dock at the top; what isn't there – Alerts, Activity, Calendar, Security, Scenes and Music – at the side; who is home is in the right corner. The weekly schedule and the air are tabs of Climate. Activity, Calendar, Security, Scenes and Music are its own pop-ups, the others the rooms demo's.
 - **Security** shows four cameras at once, with the recordings of all of them beside; a tap on one shows it alone.
@@ -150,6 +152,14 @@ All the others' work Glass Cards build on: [Credits](credits.md).
 | --- | --- | --- |
 | ![The living room on a phone](images/rooms/phone-home.webp "phone") | ![The Energy pop-up on a phone](images/rooms/phone-energy.webp "phone") | ![The weekly schedule on a phone](images/schedule/phone.webp "phone") |
 
+**In the House layout**
+
+- **Rooms** in the dock at the top opens the nine room cards; pick a floor in the capsule at the left.
+- Drag the left edge of the cards to the right: they [fold away](cards/dashboard.md#folding-panels), the clock and the player
+  step aside and you see the whole house. The round button brings them back.
+- Tap the weather tile: the forecast and the rain radar open in a sidebar.
+- **Climate** has the weekly schedule and the air as its tabs, **Security** four cameras with their recordings.
+
 **In Dashboard Studio**
 
 - Switch the preview between **phone** and **tablet**, and between devices (iPhone, iPad, Galaxy Tab…).
@@ -162,18 +172,19 @@ All the others' work Glass Cards build on: [Credits](credits.md).
 ## Use it as a starting point
 
 Every card on the demo is a regular glass card – only `demo: true` on the dashboard makes it
-run on the made-up home. To build your own from it:
+run on the made-up home.
+
+**The whole demo as your dashboard**, step by step: [A demo made your own](recipes-advanced.md#a-demo-made-your-own).
+
+**Only some of its cards:**
 
 1. Copy a card (⌘C / Ctrl+C in Dashboard Studio) and paste it into your dashboard (⌘V / Ctrl+V).
 2. Replace the entity ids with yours (`light.living_room` → your light) – in the card's settings
    every entity field has a picker.
 
-Or turn the whole demo into yours: open the dashboard's settings, switch **Demo** off and
-replace the entities card by card.
-
 ## A new version of the demo
 
-New versions of Glass Cards often bring a new demo, with the newest cards on it. **A demo you changed is never written over** – not the classic one, not the rooms one, not their pop-ups. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below. What happens to yours depends on whether you changed it:
+New versions of Glass Cards often bring a new demo, with the newest cards on it. **A demo you changed is never written over** – not the classic one, not the rooms one, not the house one, not their pop-ups. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below, the house one the same with **– house**. What happens to yours depends on whether you changed it:
 
 - **You didn't change it:** it's brought up to date the next time an administrator opens it. The old one is kept in the browser, and **Undo the last save** in Dashboard Studio puts it back.
 - **You changed it:** it stays exactly as it is. Dashboard Studio shows *A new demo dashboard is available* with what's new, and offers:
@@ -187,5 +198,6 @@ New versions of Glass Cards often bring a new demo, with the newest cards on it.
 
 In Dashboard Studio, **Delete this demo** on the demo you have open. Or by hand in
 **Settings → Dashboards**: delete **Glass demo** and **Glass demo – pop-ups** (and **Glass demo – newest**
-with its pop-ups, if you have it); for the rooms layout the same with **– rooms** in the names.
+with its pop-ups, if you have it); for the rooms layout the same with **– rooms** in the names. The house layout
+is one dashboard, **Glass demo – house** (an older one also has **Glass demo – house – pop-ups**).
 That's all there is to it.

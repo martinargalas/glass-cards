@@ -350,21 +350,62 @@ Every setting: [Dashboard](cards/dashboard.md) and [Look and feel](appearance.md
 ## See more of the picture
 
 A photo of the house is the wallpaper and the cards cover half of it. Let them fold away: drag the panel's edge, column by
-column, and a round button brings it back.
+column, and a round button brings it back. The cards that are left – a clock, a player – can step out of the house's way.
 
-![The panel folded away, the button that brings it back at the right](images/dashboard/fold-away.webp)
+![The panel folded away: the clock, the chips and the player at the right, the house free](images/dashboard/fold-away.webp)
 
 1. Open the dashboard in [Dashboard Studio](studio.md) and pick **Dashboard** at the top of the structure.
 2. **Layout → Folding panels**: turn on **Fold panels away by their edge**.
 3. **Material of the button that brings it back** – leave it as the panel, or pick your own.
 4. A panel that should stay put: pick it and turn off **Folds away by its edge** in its **Layout**.
-5. Save. On the tablet, put a finger on the panel's left or right edge and drag it over the cards.
+5. Save. On the tablet, put a finger on the panel's left or right edge and drag it over the cards. Near a column, and
+   near the end, the edge jumps there by itself.
+
+### Move the other cards out of the way
+
+Each card beside the panel can have a second place, for the time the panel is gone. The docks stay where they are.
+
+![The player's place while the panel is folded away, picked in its settings](images/recipes/when-folded.webp)
+
+1. Turn on the folding panels as above – the setting shows only with them.
+2. Pick a card beside the panel, the clock for example. In its **Settings** open **When the panel is folded away**.
+3. **The card**: **Moves to a place**, and pick one of the nine places in the picture. **Hides** takes the card away
+   until the panel is back.
+4. Do the same with the others. Look where the house stands in your photo: with the house at the left, the right side is
+   free. Cards at one place stand under each other.
+5. Save, fold the panel away and look. With more panels the cards move once all of them are gone.
 
 ```yaml
 type: custom:glass-dashboard
 wallpaper: /local/house.jpg
 fold_panels: true
+main:
+  - type: custom:glass-panel
+    layout: grid
+    glass: none
+    column_widths: 0.8 1
+    cards:
+      - type: custom:glass-panel        # beside the panel
+        glass: none
+        cards:
+          - type: custom:glass-screensaver
+            layout: glass
+            background: none
+            when_folded: top-right
+          - type: custom:glass-media
+            entity: media_player.living_room_speaker
+            when_folded: bottom-right
+      - type: custom:glass-panel        # the one that folds away
+        layout: grid
+        columns: 2
+        cards:
+          - type: custom:glass-tile
+            entity: light.floor_lamp
+          - type: custom:glass-tile
+            entity: light.dining
 ```
+
+With [a house that follows the weather](live-weather.md) as the background you then see the rain or the snow over all of it.
 
 How the columns are counted and what is remembered: [Folding panels](cards/dashboard.md#folding-panels).
 

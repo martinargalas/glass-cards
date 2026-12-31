@@ -74,3 +74,4 @@ Read the reference first, then the page of each card you use: every page ends wi
 
 - [Rooms demo](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/rooms.yaml): a full home by rooms (long)
 - [Its pop-ups](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/rooms-popups.yaml): devices, climate, energy, security (long)
+- [House demo](https://raw.githubusercontent.com/martinargalas/glass-cards/main/examples/house.yaml): a photo of the house with the most used cards, its pop-ups inside (long)

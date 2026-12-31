@@ -3,6 +3,9 @@
 Ten minutes, no YAML. You'll end up with a full-screen dashboard: a side column with the
 weather and the calendar, your rooms in the middle, and a look that fits your wallpaper.
 
+> Rather start from something finished? Pick a demo or a dashboard built from your areas:
+> [A new dashboard](studio.md#a-new-dashboard).
+
 ## 1. Make a place for it
 
 1. **Settings → Dashboards → Add dashboard → New dashboard from scratch.** Name it, e.g. *Home*.

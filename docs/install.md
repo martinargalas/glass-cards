@@ -59,7 +59,9 @@ Pop-ups need nothing else: Glass Cards have [their own](cards/popup.md).
    **Glass demo – rooms** and opens in Dashboard Studio: every card on a made-up home – a tour of
    everything Glass Cards can do, which never touches your devices. Beside it, hidden from the
    sidebar, comes **Glass demo** (all the rooms together on one page) – Dashboard Studio offers
-   **Show in the sidebar**; it's also in *Settings → Dashboards*. See [the demo dashboard](demo.md).
+   **Show in the sidebar**; it's also in *Settings → Dashboards*. A third layout, **House** – a photo of the house with the
+   most used cards – you add under **New dashboard**. See [the demo dashboard](demo.md).
+5. Like one of them? [Make it your own](recipes-advanced.md#a-demo-made-your-own).
 
 Nothing is created until you click. The notification comes once – closed without a click, it
 doesn't come back (updates included), and not at all while you have a Glass dashboard. To get it

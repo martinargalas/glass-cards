@@ -18,6 +18,9 @@
 ![Glass Cards on a tablet – all the rooms on one page](docs/images/tablet-day.webp)
 <p align="center"><sub>The original dashboard – all the rooms on one page</sub></p>
 
+![Glass Cards on a tablet – a photo of the house with the most used cards beside it](docs/images/tablet-house.webp)
+<p align="center"><sub>The house dashboard – a photo of the house, or <a href="docs/live-weather.md">live weather over it</a>, and the most used cards beside it</sub></p>
+
 | Pop-ups over the dashboard | Dashboard Studio | By night |
 | --- | --- | --- |
 | ![](docs/images/popup-energy.webp) | ![](docs/images/studio.webp) | ![](docs/images/tablet-rooms.night.webp) |
@@ -35,7 +38,8 @@ app – or, for older tablets, the same look at almost no cost.
   in all four seasons – a ready one, or a photo of your own.
 - **Fast on wall tablets** – only panels blur; five looks from *liquid* to *solid*.
 - **A demo home inside** – one click adds a dashboard of a made-up home to try everything on,
-  without touching your devices: one room at a time with a dock, or all the rooms on one page.
+  without touching your devices, in three layouts: one room at a time with a dock, a photo of the house with the
+  most used cards, or all the rooms on one page.
 
 ## The cards
 
@@ -71,8 +75,8 @@ Details: [Install](docs/install.md).
 ## Quick start
 
 1. Open one of your dashboards with `?glass-studio` at the end of the address – Dashboard Studio opens.
-2. Click **New dashboard** and pick a demo by its picture – a made-up home, pop-ups and all, appears in the sidebar.
-3. Look around, then [build your own](docs/first-dashboard.md).
+2. Click **New dashboard** and pick one of three demos by its picture – **By room**, **House** or **Classic**. A made-up home, pop-ups and all, appears in the sidebar. Or **From your rooms**: a dashboard of your own areas. [Which one to pick](docs/studio.md#a-new-dashboard).
+3. Look around, then [make the demo your own](docs/recipes-advanced.md#a-demo-made-your-own) or [build one from scratch](docs/first-dashboard.md).
 
 ```yaml
 type: custom:glass-dashboard
