@@ -296,7 +296,7 @@ You can close the editor at any time: the work stays in this browser, so carry o
 ```yaml
 type: custom:glass-dashboard
 house:
-  scene: classic                             # modern | classic | own (made by the editor)
+  scene: modern                              # modern | classic | own (made by the editor)
   weather: weather.home                      # empty = the first one in Home Assistant
   garden: auto                               # auto | summer | autumn | bare | snow
   snow: binary_sensor.snow_on_the_ground     # on while snow lies
