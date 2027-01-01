@@ -32,6 +32,7 @@ import { LANGS, langReady, syncLang } from "../i18n";
 import { nightConfig, nightDiff } from "../core/night";
 import { phoneView, withPhone } from "../core/phone";
 import { phoneRow, phoneRowStyles } from "./phone-row";
+import { guideLink, guideStyles, type Guide } from "./guides";
 import { configForMode } from "../core/container";
 import { FOLD_PLACES } from "../core/fold-arrange";
 import "./color-field";
@@ -61,6 +62,8 @@ export interface ListSpec {
   short?: string;
   name: string;
   title: string;
+  /** Its guide on the website (editor/guides). */
+  guide?: Guide;
   /** A dock's buttons: copied, cut and pasted between docks (editor/dock-buttons). */
   clip?: boolean;
   /** Schema for one item; may depend on the item (e.g. menu action → YAML). */
@@ -393,6 +396,8 @@ export type SectionBlock = "layout" | "dock" | "popups" | "popupTheme" | "wallpa
 export interface SectionSpec {
   key: string;
   title: string;
+  /** Its guide on the website (editor/guides). */
+  guide?: Guide;
   /** Open until closed once. */
   open?: boolean;
   form?: Schema[] | ((c: Record<string, any>, hass?: HomeAssistant) => Schema[]);
@@ -1412,7 +1417,8 @@ export class GlassCardEditor extends LitElement {
         : nothing}
     </span>`;
     return html`<div class="list ${src ? "nested" : ""}">
-      <div class="list-title">${t(src?.title ?? spec.title)}</div>
+      <div class="list-title ${spec.guide ? "guided" : ""}">${t(src?.title ?? spec.title)}${spec.guide && items.length ? guideLink(spec.guide) : nothing}</div>
+      ${spec.guide && !items.length ? guideLink(spec.guide, "", true) : nothing}
       ${items.map(
         (item, i) => html`<div class="item ${open === i ? "open" : ""} ${menu === i ? "menu-open" : ""}">
           <div class="item-head" @click=${() => (this._open = { ...this._open, [okey]: open === i ? -1 : i })}>
@@ -1636,7 +1642,7 @@ export class GlassCardEditor extends LitElement {
     const ready = !!customElements.get("ha-card-conditions-editor");
     if (!ready) loadConditionsEditor().then(() => this.requestUpdate());
     return html`<div class="visibility">
-      <span class="devices-title">${t("Visible when")}</span>
+      <span class="devices-title guided">${t("Visible when")}${guideLink("sometimes")}</span>
       <span class="vis-hint">${t("Empty = always. A hidden card leaves the page (a camera stops), in the preview too.")}</span>
       <datalist id="${listId}-g">${choices.groups.map((g) => html`<option value=${g}></option>`)}</datalist>
       ${picks.map((k, i) => {
@@ -1807,7 +1813,7 @@ export class GlassCardEditor extends LitElement {
               />
             </div>
             ${inPanel ? this._visibility(card, (v) => set(cards.map((x, k) => (k === i ? withVisibility(x, v) : x)))) : nothing}
-            ${phoneRow(bareCard(card), (c) => set(cards.map((x, k) => (k === i ? withStudioName(c, card.studio_name) : x))))}
+            ${phoneRow(bareCard(card), (c) => set(cards.map((x, k) => (k === i ? withStudioName(c, card.studio_name) : x))), false, true)}
             <hui-card-element-editor
               .hass=${this.hass}
               .lovelace=${this.lovelace}
@@ -2211,6 +2217,7 @@ export class GlassCardEditor extends LitElement {
       .expanded=${sectionOpen(key, !!s.open)}
       @expanded-changed=${(e: CustomEvent) => e.target === e.currentTarget && rememberOpen(key, !!e.detail?.expanded)}
     >
+      ${s.guide ? guideLink(s.guide, "icons") : nothing}
       <div class="grp">${body}</div>
     </ha-expansion-panel>`;
   }
@@ -2930,7 +2937,7 @@ export class GlassCardEditor extends LitElement {
               rememberOpen(remembered, !!e.detail.expanded);
             }
           }}
-          ><div class="sec">${this._blocks(s.schema)}</div></ha-expansion-panel
+          >${s.guide ? guideLink(s.guide as Guide, "icons") : nothing}<div class="sec">${this._blocks(s.schema)}</div></ha-expansion-panel
         >`);
       } else if (s.custom === "theme")
         out.push(html`<glass-theme-field .config=${this._config} .saved=${this._open.night === 1 && this.savedConfig ? nightConfig(this.savedConfig, true) : this.savedConfig} @theme-changed=${(e: CustomEvent) => (e.stopPropagation(), this._emit({ ...this._config, ...e.detail }))}></glass-theme-field>`);
@@ -3385,6 +3392,7 @@ export class GlassCardEditor extends LitElement {
 
   static override styles = [
     phoneRowStyles,
+    guideStyles,
     css`
     :host {
       display: block;

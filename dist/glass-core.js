@@ -554,12 +554,12 @@ const Fy = {
   "cover.opening": "Opening",
   "cover.closing": "Closing"
 }, Gh = {
-  cs: () => import("./lang-cs.js?v=45fe0ae0cd").then((n) => n.cs),
-  de: () => import("./lang-de.js?v=3051a29b77").then((n) => n.de),
-  el: () => import("./lang-el.js?v=16dc285e09").then((n) => n.el),
-  es: () => import("./lang-es.js?v=3bbc9ecdfd").then((n) => n.es),
-  fr: () => import("./lang-fr.js?v=a916a14755").then((n) => n.fr),
-  "pt-BR": () => import("./lang-ptBR.js?v=69f8d6705b").then((n) => n.ptBR)
+  cs: () => import("./lang-cs.js?v=cf49faf5fb").then((n) => n.cs),
+  de: () => import("./lang-de.js?v=d295182ea4").then((n) => n.de),
+  el: () => import("./lang-el.js?v=1100d173dc").then((n) => n.el),
+  es: () => import("./lang-es.js?v=ba8e0724a3").then((n) => n.es),
+  fr: () => import("./lang-fr.js?v=36c8a320cd").then((n) => n.fr),
+  "pt-BR": () => import("./lang-ptBR.js?v=302310a410").then((n) => n.ptBR)
 }, H6 = [
   ["en", "English"],
   ["cs", "Čeština"],
@@ -11646,7 +11646,7 @@ function h2(n) {
 let Ml, dv;
 const hv = () => document.querySelector("home-assistant");
 function ha() {
-  return dv ??= import("./glass-editor.js?v=b6810e10e9").then(
+  return dv ??= import("./glass-editor.js?v=507ea4ac93").then(
     (n) => {
       if (n.loadEditor !== ha) throw vm();
       return Ml = n;
@@ -60289,7 +60289,8 @@ Ko.popupCapable = !1, Ko.parts = x5, Ko.styles = [
         min-height: 0;
       }
       /* pages: the screen's height, the page's rows scrolled into it; the other pages' cards
-         keep their place but are neither drawn nor laid out (they sleep) */
+         keep their place but are not drawn (they sleep). Not by content-visibility: over a card with container
+         queries (weather, camera) it brought the whole page down in Chromium 156 */
       .body.paged {
         position: relative;
         overflow: hidden;
@@ -60305,7 +60306,6 @@ Ko.popupCapable = !1, Ko.parts = x5, Ko.styles = [
       }
       .body.paged > [glass-offpage] {
         visibility: hidden;
-        content-visibility: hidden;
         pointer-events: none;
       }
       .pdots {
@@ -62700,7 +62700,7 @@ ft("glass-screensaver", a0, {
   name: "Glass – screensaver",
   description: "A flip clock, a clock in liquid glass or what plays – across a whole wall tablet, or as a card."
 });
-const J3 = { classic: "9nsylh", rooms: "4wui7f", house: "ipta0n" }, db = {
+const J3 = { classic: "9nsylh", rooms: "4wui7f", house: "1a1bkbb" }, db = {
   classic: { url: "glass-demo", latest: "glass-demo-latest" },
   rooms: { url: "glass-demo-rooms", latest: "glass-demo-rooms-latest" },
   house: { url: "glass-demo-house", latest: "glass-demo-house-latest" }

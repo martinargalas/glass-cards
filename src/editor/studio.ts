@@ -9,6 +9,7 @@ import { WEATHERS, houseOf, type HouseConfig } from "../core/house";
 import { language, phoneScope, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
 import { phoneView, withPhone } from "../core/phone";
 import { phoneRow, phoneRowStyles, phoneSame } from "./phone-row";
+import { guideStyles } from "./guides";
 import { LiquidController } from "../core/liquid";
 import { assetUrl } from "../core/liquid-gl";
 import { addStarterDashboard, STARTER_URL } from "./starter";
@@ -7303,6 +7304,7 @@ export class GlassStudio extends LitElement {
 
   static override styles = [
     phoneRowStyles,
+    guideStyles,
     css`
     /* the studio's own light / dark (studioTheme): Home Assistant's colours set anew for all inside it –
        its panes, the card editors, HA's fields. The dashboard previewed keeps its own day / night. */

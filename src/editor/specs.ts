@@ -1308,6 +1308,7 @@ export const dashboardSpec: EditorSpec = {
         {
           key: "fold",
           title: "Folding panels",
+          guide: "fold",
           form: (c) => [
             {
               name: "fold_panels",
@@ -1383,7 +1384,7 @@ export const dashboardSpec: EditorSpec = {
             return t(c.accent || c.palette === "custom" ? "Custom" : (p ?? "None"));
           },
         },
-        { key: "background", title: "Background", open: true, blocks: ["wallpaper"], summary: (c) => (houseOf(c.house) ? t(houseOf(c.house)!.label) : c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
+        { key: "background", title: "Background", guide: "weather", open: true, blocks: ["wallpaper"], summary: (c) => (houseOf(c.house) ? t(houseOf(c.house)!.label) : c.wallpaper ? String(c.wallpaper).split("/").pop()! : t("HA theme")) },
         { key: "glass", title: "Glass", open: true, blocks: ["looks", "levels"], summary: (c) => t(LOOK_NAMES[c.look ?? "liquid"] ?? c.look) },
         {
           key: "buttons",
@@ -2172,6 +2173,7 @@ export const calendarSpec: EditorSpec = {
     {
       name: "calendars",
       title: "Calendars",
+      guide: "calendar",
       label: (l) => l.name ?? shortId(l.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, COLOR_FIELD()],
@@ -2197,6 +2199,7 @@ export const calendarViewSpec: EditorSpec = {
       open: true,
       schema: [
         { custom: "hint", text: "Your calendars in full: a month, a week, a day or the agenda. Without calendars listed below it shows every calendar of Home Assistant. The Calendar card opens it with a tap." },
+        { custom: "list", list: "calendars" },
         {
           ...select("view", [
             ["", "Default (week; a phone: day)"],
@@ -2314,6 +2317,7 @@ export const calendarViewSpec: EditorSpec = {
     {
       name: "calendars",
       title: "Calendars",
+      guide: "calendar",
       label: (l) => l.name ?? shortId(l.entity) ?? "Calendar",
       create: () => ({ entity: "" }),
       item: () => [{ name: "entity", selector: { entity: { domain: "calendar" } } }, { name: "name", selector: { text: {} } }, COLOR_FIELD()],
@@ -2980,6 +2984,7 @@ export const popupHeaderSpec: EditorSpec = {
       custom: "section",
       key: "header",
       title: "Header",
+      guide: "filters",
       open: true,
       schema: [
         grid({ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }),
@@ -6063,6 +6068,7 @@ export const cameraSpec: EditorSpec = {
       custom: "section",
       key: "frigate",
       title: "Recordings (Frigate)",
+      guide: "frigate",
       schema: [
         { custom: "hint", text: "Recordings come from the Frigate integration (HACS) – Frigate's own cameras find them by themselves." },
         grid(
@@ -6453,7 +6459,7 @@ export const dockSpec: EditorSpec = {
               ],
             },
           ]),
-      { custom: "section", key: "buttons", title: "Buttons", secondary: `${n}`, open: true, schema: [{ custom: "list", list: "items" }] },
+      { custom: "section", key: "buttons", title: "Buttons", guide: "dock", secondary: `${n}`, open: true, schema: [{ custom: "list", list: "items" }] },
       ...(floating
         ? [
             {

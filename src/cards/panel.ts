@@ -1652,7 +1652,8 @@ class GlassPanel extends GlassElement<PanelConfig> {
         min-height: 0;
       }
       /* pages: the screen's height, the page's rows scrolled into it; the other pages' cards
-         keep their place but are neither drawn nor laid out (they sleep) */
+         keep their place but are not drawn (they sleep). Not by content-visibility: over a card with container
+         queries (weather, camera) it brought the whole page down in Chromium 156 */
       .body.paged {
         position: relative;
         overflow: hidden;
@@ -1668,7 +1669,6 @@ class GlassPanel extends GlassElement<PanelConfig> {
       }
       .body.paged > [glass-offpage] {
         visibility: hidden;
-        content-visibility: hidden;
         pointer-events: none;
       }
       .pdots {

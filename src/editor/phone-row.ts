@@ -1,10 +1,12 @@
 import { css, html, nothing } from "lit";
 import { phoneCount, withoutPhone } from "../core/phone";
 import { preview, setPhoneScope } from "../core/settings";
+import { guideLink } from "./guides";
 import { t } from "./i18n";
 
-/** Above a card's settings while the preview shows a phone: is what changes here for the phone alone, or for every screen. */
-export function phoneRow(raw: Record<string, any>, set: (next: Record<string, any>) => void, dashboard = false) {
+/** Above a card's settings while the preview shows a phone: is what changes here for the phone alone, or for every screen.
+ *  `inner`: of a card opened in a list, below the same row of the panel around it – without the guide's "?". */
+export function phoneRow(raw: Record<string, any>, set: (next: Record<string, any>) => void, dashboard = false, inner = false) {
   if (preview.mode !== "mobile") return nothing;
   const all = !!preview.all;
   const n = phoneCount(raw, dashboard);
@@ -13,6 +15,7 @@ export function phoneRow(raw: Record<string, any>, set: (next: Record<string, an
       <span>${t("Changes apply to")}</span>
       <button class=${all ? "" : "on"} aria-pressed=${all ? "false" : "true"} @click=${() => setPhoneScope(false)}><ha-icon .icon=${"mdi:cellphone"}></ha-icon>${t("Phone only")}</button>
       <button class=${all ? "on" : ""} aria-pressed=${all ? "true" : "false"} @click=${() => setPhoneScope(true)}><ha-icon .icon=${"mdi:monitor-cellphone"}></ha-icon>${t("All screens")}</button>
+      ${inner ? nothing : guideLink("phone")}
     </div>
     <div class="phone-hint">
       ${t(all ? "What you change here is used on every screen – except where the phone has a setting of its own." : "What you change here is used only on the phone; the rest stays as on the tablet.")}

@@ -206,6 +206,10 @@ views:
                         gap: 14
                         glass: none
                         tile_glass: home
+                        # corners concentric with the panel around them: its 34 px less the 13 px in from its edge
+                        styles:
+                          --glass-radius: 21px
+                          --glass-radius-large: 21px
                         responsive:
                           mobile:
                             column_widths: 1 1
@@ -1291,6 +1295,10 @@ views:
                     gap: 14
                     glass: none
                     tile_glass: home
+                    # corners concentric with the panel, as on the home page
+                    styles:
+                      --glass-radius: 21px
+                      --glass-radius-large: 21px
                     responsive:
                       mobile:
                         columns: 2
