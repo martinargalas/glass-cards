@@ -169,6 +169,18 @@ const ZOOM_KEY = "glass-studio-zoom";
 const PLACE_KEY = "glass-studio-placement";
 /** Standalone: the dashboard edited last. */
 const LAST_KEY = "glass-studio-dashboard";
+/** The preview's weather button: the picture of the weather picked. */
+const WEATHER_ICONS: Record<string, string> = {
+  clear: "mdi:weather-sunny",
+  partly: "mdi:weather-partly-cloudy",
+  cloudy: "mdi:weather-cloudy",
+  rain: "mdi:weather-rainy",
+  pouring: "mdi:weather-pouring",
+  storm: "mdi:weather-lightning-rainy",
+  snow: "mdi:weather-snowy",
+  sleet: "mdi:weather-snowy-rainy",
+  fog: "mdi:weather-fog",
+};
 const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 2];
 const PANE_DEFAULT = { tree: 280, insp: 420, yaml: 640 };
 const PANE_MIN = { tree: 180, insp: 280, yaml: 360 };
@@ -7676,15 +7688,16 @@ export class GlassStudio extends LitElement {
               <ha-icon .icon=${this._pvDark === undefined ? "mdi:theme-light-dark" : this._pvDark ? "mdi:weather-night" : "mdi:weather-sunny"}></ha-icon>
             </button>
             ${this._pvBg && preview.mode !== "mobile" && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)?.still !== true && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)
-              ? html`<select
-                  class="weather"
-                  aria-label=${t("Weather in the preview")}
-                  title=${t("Try the house in any weather – only here, in the preview")}
-                  @change=${(e: Event) => (this._pvWeather = (e.target as HTMLSelectElement).value || undefined)}
+              ? html`<label
+                  class="icon weather ${this._pvWeather ? "on" : ""}"
+                  title=${this._pvWeather ? `${t("Weather in the preview")}: ${t(WEATHERS[this._pvWeather].label)}` : t("Try the house in any weather – only here, in the preview")}
                 >
-                  <option value="" ?selected=${!this._pvWeather}>${t("Weather as now")}</option>
-                  ${Object.entries(WEATHERS).map(([k, w]) => html`<option value=${k} ?selected=${this._pvWeather === k}>${t(w.label)}</option>`)}
-                </select>`
+                  <ha-icon .icon=${WEATHER_ICONS[this._pvWeather ?? ""] ?? "mdi:weather-partly-cloudy"}></ha-icon>
+                  <select aria-label=${t("Weather in the preview")} @change=${(e: Event) => (this._pvWeather = (e.target as HTMLSelectElement).value || undefined)}>
+                    <option value="" ?selected=${!this._pvWeather}>${t("Weather as now")}</option>
+                    ${Object.entries(WEATHERS).map(([k, w]) => html`<option value=${k} ?selected=${this._pvWeather === k}>${t(w.label)}</option>`)}
+                  </select>
+                </label>`
               : this._pvBg && preview.mode !== "mobile" && this._houseTold && !this._houseTold.tried && this._houseStill()
                 ? html`<button class="icon house-weather" title=${t("Live weather over the house: clouds, rain, snow and the seasons")} @click=${() => void this._showHouses()}>
                     <ha-icon .icon=${"mdi:weather-partly-rainy"}></ha-icon>
@@ -8517,13 +8530,25 @@ export class GlassStudio extends LitElement {
     .stage-bar .fast {
       margin: 0 2px;
     }
+    /* an icon like the ones beside it; the list itself lies over it, unseen */
     .stage-bar .weather {
-      padding: 8px 10px;
-      border: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
-      border-radius: 8px;
-      background: var(--card-background-color, #fff);
-      color: inherit;
+      position: relative;
+      cursor: pointer;
+    }
+    .stage-bar .weather select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
       font: inherit;
+      color: var(--primary-text-color);
+      background: var(--card-background-color, #fff);
+      cursor: pointer;
+    }
+    .stage-bar .weather:has(select:focus-visible) {
+      outline: 2px solid var(--primary-color);
+      outline-offset: -2px;
     }
     .stage-inner {
       max-width: 100%;

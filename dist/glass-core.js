@@ -11662,7 +11662,7 @@ function j2(n) {
 let Dl, Nv;
 const Pv = () => document.querySelector("home-assistant");
 function qs() {
-  return Nv ??= import("./glass-editor.js?v=24d710d7bb").then(
+  return Nv ??= import("./glass-editor.js?v=794c21429c").then(
     (n) => {
       if (n.loadEditor !== qs) throw Om();
       return Dl = n;
