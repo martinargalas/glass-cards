@@ -75,7 +75,7 @@ Details: [Install](docs/install.md).
 ## Quick start
 
 1. Open one of your dashboards with `?glass-studio` at the end of the address – Dashboard Studio opens.
-2. Click **New dashboard** and pick one of three demos by its picture – **By room**, **House** or **Classic**. A made-up home, pop-ups and all, appears in the sidebar. Or **From your rooms**: a dashboard of your own areas. [Which one to pick](docs/studio.md#a-new-dashboard).
+2. Click **New dashboard** and pick one of three demos by its picture – **Rooms**, **House** or **Classic**. A made-up home, pop-ups and all, appears in the sidebar. Or **Glass home**: a dashboard of your own areas. [Which one to pick](docs/studio.md#a-new-dashboard).
 3. Look around, then [make the demo your own](docs/recipes-advanced.md#a-demo-made-your-own) or [build one from scratch](docs/first-dashboard.md).
 
 ```yaml

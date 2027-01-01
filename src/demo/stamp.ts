@@ -17,7 +17,7 @@ export const DEMO_URLS: Record<DemoKind, { url: string; latest: string }> = {
   rooms: { url: "glass-demo-rooms", latest: "glass-demo-rooms-latest" },
   house: { url: "glass-demo-house", latest: "glass-demo-house-latest" },
 };
-/** A demo dashboard's pop-ups: a hidden dashboard beside it (the house demo has them inside; one from before may still point there). */
+/** A demo's pop-ups up to version 1.12: a hidden dashboard beside it. Now they are inside; one from before may still point there. */
 export const popupsOf = (url: string) => `${url}-popups`;
 /** Does the dashboard `url` take its pop-ups from the one beside it? */
 export const usesPopups = (cfg: Cfg | undefined, url: string) => !!cfg && JSON.stringify(cfg).includes(`"${popupsOf(url)}"`);
@@ -31,6 +31,8 @@ export interface Stamp {
   sum: string;
   /** how many lines DEMO_NEWS had then */
   news: number;
+  /** the user gave it a name of theirs: theirs, not written over though nothing in it changed */
+  own?: boolean;
 }
 
 /** The same JSON whatever order its keys come back in. */
@@ -57,7 +59,7 @@ export async function stampState(hass: WS, kind: DemoKind, url: string): Promise
   const pst = pops?.glass_demo as Stamp | undefined;
   return {
     outdated: st?.v !== DEMO_VERSIONS[kind],
-    changed: !st || st.sum !== sumOf(dash) || (usesPopups(dash, url) && !!pops?.views?.length && (!pst || pst.sum !== sumOf(pops))),
+    changed: !st || !!st.own || st.sum !== sumOf(dash) || (usesPopups(dash, url) && !!pops?.views?.length && (!pst || pst.sum !== sumOf(pops))),
     news: st?.news ?? 0,
   };
 }

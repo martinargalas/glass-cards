@@ -13,6 +13,7 @@ export const GUIDES = {
   dock: ["recipes-easy#a-dock-button-pop-up-or-page", "A dock button: pop-up or page"],
   phone: ["recipes-intermediate#a-different-design-for-phone-and-tablet", "A different design for phone and tablet"],
   weather: ["live-weather", "A house that follows the weather"],
+  ownHouse: ["live-weather#your-own-house", "Your own house"],
   fold: ["recipes-intermediate#see-more-of-the-picture", "See more of the picture"],
   filters: ["recipes-intermediate#filters-in-a-pop-ups-header", "Filters in a pop-up's header"],
   frigate: ["recipes-advanced#cameras-with-frigate", "Cameras with Frigate"],
@@ -21,13 +22,13 @@ export const GUIDES = {
 export type Guide = keyof typeof GUIDES;
 
 /** The "?" of a guide, or – `text` – a line of text where there is nothing yet. In a new tab: what is being edited stays. */
-export function guideLink(g: Guide, slot = "", text = false): TemplateResult {
+export function guideLink(g: Guide, slot = "", text: boolean | string = false): TemplateResult {
   const [path, title] = GUIDES[g];
   const name = `${t("Guide")}: ${t(title)}`;
   // in a section's header: a click must not fold the section
   const stop = (e: Event) => e.stopPropagation();
   return html`<a class="guide ${text ? "text" : ""}" slot=${slot} href=${DOCS + path} target="_blank" rel="noopener" title=${name} aria-label=${name} @click=${stop} @keydown=${stop}
-    >${text ? t("How to do it") : html`<ha-icon .icon=${"mdi:help-circle-outline"}></ha-icon>`}</a
+    >${text ? t(text === true ? "How to do it" : text) : html`<ha-icon .icon=${"mdi:help-circle-outline"}></ha-icon>`}</a
   >`;
 }
 

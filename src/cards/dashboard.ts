@@ -1,5 +1,6 @@
 import { checkDemosOnce } from "../demo/stamp";
 import { onPageScrim, scrimIn } from "../core/page-scrim";
+import { sourceOf } from "../core/weather-pictures";
 import { HouseWeather, WEATHERS, gardenNow, houseOf, housePhoto, keptStill, keptUrl, weatherNow, type HouseConfig } from "../core/house";
 import { scheduleAll, setWallpaper, swapWallpaper, wallpaperElement, wallpaperUrl } from "../core/liquid-gl";
 
@@ -50,7 +51,7 @@ import { dayVars, gridGrips, nightVars, selectable, sideDayVars, sideFrostedVars
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
 import { cardEditor } from "../editor/lazy";
-import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type Look } from "../core/settings";
+import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type HouseSky, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { dockReserve, findSideDocks } from "../core/dock-space";
 import { expectDocks, type DockPlace } from "../core/dock-tabs";
@@ -609,7 +610,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     if (!job || this._overlayBusy || (this._preview && !this.studioOverlay) || !this.isConnected || !this._hass) return;
     this._overlayBusy = true;
     try {
-      const lists = await Promise.all(job.srcs.map((s) => overlayCards(this._hass!, s).then((l) => l, () => undefined)));
+      const lists = await Promise.all(job.srcs.map((s) => overlayCards(this._hass!, s, job.mode).then((l) => l, () => undefined)));
       if (this._overlayJob !== job) return;
       if (lists.some((l) => l === undefined) && job.tries < 5) {
         job.tries++;
@@ -1147,13 +1148,13 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   }
   private _house?: HouseWeather;
   private _houseWeather = "clear";
-  private _overcast?: boolean;
+  private _sky?: HouseSky;
   /** The weather over the house, on the page's background or in the editor's preview; a phone keeps the photo. */
   private _applyHouse(dark: boolean) {
     const cfg = this._rawConfig?.house;
     const house = this.isConnected && this._mode !== "mobile" && !(this._preview && (!this.previewBackground || this._hiddenPreview())) ? this._houseNow() : undefined;
-    if (!house || !cfg) {
-      this._setOvercast(undefined);
+    if (!house || !cfg || house.still) {
+      this._setSky(undefined);
       if (this._demoPage) setDemoWeather(undefined);
       return this._house?.stop();
     }
@@ -1168,7 +1169,6 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     const still = !this._preview && !this._house ? keptStill(this._wallpaper) : undefined;
     if (w) this._houseWeather = w;
     else if (still) this._houseWeather = still.weather;
-    this._setOvercast(WEATHERS[this._houseWeather].look.over > 0);
     this._house ??= new HouseWeather(this._preview, (url, old, on) => {
       if (this._preview) this.requestUpdate();
       else if (url) swapWallpaper(on, url);
@@ -1176,6 +1176,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     });
     if (still) this._house.adopt(still);
     const garden = gardenNow(house, { ...cfg, garden: q?.get("garden") ?? cfg.garden }, this._houseWeather, this._hass);
+    const calm = this._rawConfig?.animations === false || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this._setSky({ weather: this._houseWeather, garden, calm, cameras: sourceOf(cfg.pictures, "cameras") });
     // the made-up home stands under the same sky: its weather and forecast say what the house shows
     if (this._demoPage) setDemoWeather(this._houseWeather, dark, garden);
     this._house.set(host, {
@@ -1183,7 +1185,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
       dark,
       weather: this._houseWeather,
       garden,
-      calm: this._rawConfig?.animations === false || matchMedia("(prefers-reduced-motion: reduce)").matches,
+      calm,
     });
   }
 
@@ -1192,13 +1194,14 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return !!this._rawConfig?.demo && this.isConnected && !this._preview;
   }
 
-  /** The sky turned grey or cleared: the demo's cameras show it too. */
-  private _setOvercast(on: boolean | undefined) {
+  /** Another weather or garden: the demo's cameras show it too. */
+  private _setSky(sky: HouseSky | undefined) {
     // the page's one: a dashboard opened after a house's must not keep that house's sky
     const page = !this._preview && this.isConnected;
-    if (on === this._overcast && (!page || settings.overcast === on)) return;
-    this._overcast = on;
-    if (page) settings.overcast = on;
+    const same = (a?: HouseSky) => a?.weather === sky?.weather && a?.garden === sky?.garden && a?.calm === sky?.calm && a?.cameras === sky?.cameras;
+    if (same(this._sky) && (!page || same(settings.sky))) return;
+    this._sky = sky;
+    if (page) settings.sky = sky;
     if ((this._hass as { demo?: unknown } | undefined)?.demo) rerenderAll(this.renderRoot);
   }
 
@@ -1209,7 +1212,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     // from the config as set: this one may still be the other time of day's
     const url = this._wallpaperNow(dark);
     if (url === this._wallpaper) return;
-    const still = this._mode !== "mobile" && !this._house && this._houseNow() ? keptStill(url) : undefined;
+    const still = this._mode !== "mobile" && !this._house && this._houseNow() && !this._houseNow()!.still ? keptStill(url) : undefined;
     if (setWallpaper(still ? keptUrl(still) : url, this._wallpaperTop)) {
       this._wallpaper = url;
       try {
@@ -1329,9 +1332,9 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     return this._config ? this._night(this._hass) : undefined;
   }
 
-  /** A grey sky over the drawn house (read by houseOvercast); undefined = no house drawn. */
-  glassOvercast(): boolean | undefined {
-    return this._overcast;
+  /** The drawn house's weather and garden (read by houseSky); undefined = no house drawn. */
+  glassSky(): HouseSky | undefined {
+    return this._sky;
   }
 
   /** Editor preview's day / night switch (read by previewNight); undefined = not forced. */

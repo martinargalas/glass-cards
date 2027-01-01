@@ -3,18 +3,18 @@ import { LitElement, css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
 import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
-import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, foldsAway, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
+import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, foldsAway, forgetSources, overlayOf, setEditedDashboard, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
 import { popupBody, popupMenu } from "../cards/popup";
 import { WEATHERS, houseOf, type HouseConfig } from "../core/house";
 import { language, phoneScope, preview, previewSize, setPreviewMode, THEME_COLORS } from "../core/settings";
 import { phoneView, withPhone } from "../core/phone";
 import { phoneRow, phoneRowStyles, phoneSame } from "./phone-row";
-import { guideStyles } from "./guides";
+import { guideLink, guideStyles } from "./guides";
 import { LiquidController } from "../core/liquid";
 import { assetUrl } from "../core/liquid-gl";
-import { addStarterDashboard, STARTER_URL } from "./starter";
-import { ALSO_KEY } from "./offer";
-import { addDemoDashboard, addDemos, backup, offerRooms, roomsForClassic, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, type DemoKind, dropBackup, dropOldBackups, findGlass, keepDemoAsOwn, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
+import { askName } from "./rename-dashboard";
+import { addStarterDashboard, STARTER_TITLE, STARTER_URL } from "./starter";
+import { addDemoDashboard, backup, offerRooms, roomsLater, showInSidebar, checkDemos, demoOf, demoTitle, DEMOS, deleteDemo, deletePopups, isDemoPopups, movePopupsInside, popupHomes, popupsOf, type PopupHomes, type DemoKind, dropBackup, dropOldBackups, findGlass, keepDemoAsOwn, demoWritten, renameDashboard, lastBackup, listDashboards, loadConfig, putAt, replaceDemo, saveConfig, untouchedSince, writeLatestDemo, type DashInfo, type DemoState } from "./store";
 import { merge, same as equal } from "./merge";
 import { AREA_TITLES, DEVICE_MODES, MODE_NAMES, NEW_CARDS, SUPPORT_BUTTON, SUPPORT_URL, bubbleNotice, missingFor,
   foreignNotice, describeCard, bareCard, withStudioName, clipTitle, cardTypeName, focusSections, dockPlace, getClip, lookSchemaFor, makeEditor, pasteCardLook, move, orderOn, setClip, shownOn, stubFor, withOrder, withShown, withVisibility, type CardPlace } from "./editor";
@@ -154,6 +154,8 @@ function rowText(c: Cfg, d = describeCard(c)): [string, string] {
 const SIZE_KEY = "glass-studio-size";
 /** HA user data: the studio's welcome was read */
 const WELCOME_KEY = "glass-studio-welcome";
+/** live weather over a house's photo: `at` = it was offered (once per person), `tried` = they have had it on (nothing points to it any more) */
+const HOUSE_KEY = "glass-studio-house-weather";
 /** the website's pages on the studio: guides, training, videos */
 const STUDIO_DOCS = "https://glass.argalas.org/docs/studio";
 /** The YouTube playlist of Glass Cards videos – the install, Dashboard Studio, the cards. */
@@ -235,8 +237,10 @@ export class GlassStudio extends LitElement {
     _busy: { state: true },
     _demoOffer: { state: true },
     _roomsOffer: { state: true },
-    _hiddenDemo: { state: true },
+    _popHomes: { state: true },
     _welcome: { state: true },
+    _houseOffer: { state: true },
+    _houseTold: { state: true },
     _resizing: { state: true },
     _popOpen: { state: true },
     _popTop: { state: true },
@@ -327,10 +331,13 @@ export class GlassStudio extends LitElement {
   declare _demoOffer?: DemoState[];
   /** the rooms layout of the demo, offered once to an administrator who hasn't added it */
   declare _roomsOffer?: boolean;
-  /** a demo the cards added hidden from the sidebar: told once (beside the classic demo, or along with the rooms one) */
   /** the first time someone opens the studio: what it is, and where to learn it */
   declare _welcome?: boolean;
-  declare _hiddenDemo?: { url: string; why: "added" | "also" };
+  declare _houseOffer?: boolean;
+  /** HOUSE_KEY of this person; undefined = not read (yet) */
+  declare _houseTold?: { at?: string; tried?: boolean };
+  /** the dashboards that hold only pop-ups; undefined = not looked for (yet) */
+  declare _popHomes?: PopupHomes;
   private _demoChecked = false;
   /** A message over the preview: saved, a conflict, an error. */
   declare _notice?: { text: string; kind: "ok" | "warn" | "error" };
@@ -2101,6 +2108,7 @@ export class GlassStudio extends LitElement {
   }
 
   protected override updated() {
+    this._noteHouse();
     this._fitBar();
     this._syncDemo();
     this._panCheck();
@@ -3300,16 +3308,21 @@ export class GlassStudio extends LitElement {
   declare _newPop: string;
   private _srcKey?: string;
 
-  private _sources(): OverlaySource[] {
+  private _sources(): (OverlaySource & { dashboard: string })[] {
     const c = this._config;
     const own = c.responsive?.[preview.mode]?.overlay_source;
     const src = own === null ? undefined : (own ?? c.overlay_source);
-    return src ? (Array.isArray(src) ? src : [src]) : [];
+    // (another page of this dashboard: by its own address)
+    return (src ? (Array.isArray(src) ? src : [src]) : []).flatMap((s: OverlaySource) => {
+      const dashboard = s.dashboard ?? this._editedUrl();
+      return dashboard ? [{ ...s, dashboard }] : [];
+    });
   }
 
   private async _loadSources() {
     const srcs = this._sources();
-    const key = JSON.stringify(srcs);
+    // (a page may have other pop-ups for a phone)
+    const key = JSON.stringify([srcs, preview.mode]);
     if (key === this._srcKey || !this.hass) return;
     this._srcKey = key;
     const out: GlassStudio["_srcPops"] = [];
@@ -3319,7 +3332,7 @@ export class GlassStudio extends LitElement {
     this._dashList ??= await listDashboards(this.hass as any).catch(() => []);
     const open: Record<string, Cfg> = {};
     for (const src of srcs) {
-      const cards = (await overlayCards(this.hass as any, src).catch(() => undefined)) ?? [];
+      const cards = (await overlayCards(this.hass as any, src, preview.mode).catch(() => undefined)) ?? [];
       const ui = this._dashList.find((d) => d.url === src.dashboard)?.mode === "storage" && src.dashboard !== here;
       if (ui && !this._config.__sources?.[src.dashboard]) {
         const full = await loadConfig(this.hass as any, src.dashboard).catch(() => undefined);
@@ -3329,7 +3342,7 @@ export class GlassStudio extends LitElement {
         }
       }
       out.push({
-        label: `${src.dashboard}${src.view !== undefined ? ` / ${src.view}` : ""}`,
+        label: src.dashboard === this._editedUrl() ? `${src.view ?? src.dashboard}` : `${this._titleOf(src.dashboard)}${src.view !== undefined ? ` / ${src.view}` : ""}`,
         url: `/${src.dashboard}/${src.view ?? ""}`,
         dashboard: src.dashboard,
         src,
@@ -3359,7 +3372,15 @@ export class GlassStudio extends LitElement {
       const wanted = only && (only.views ?? (only.view !== undefined ? [only.view] : undefined));
       (cfg.views ?? []).forEach((v: Cfg, vi: number) => {
         if (wanted && !wanted.some((w) => w === vi || w === v.path || w === v.title || String(w) === String(vi))) return;
-        if (Array.isArray(v.cards)) out.push({ url, list: v.cards, path: ["__sources", url, "views", vi, "cards"] });
+        const at: Path = ["__sources", url, "views", vi, "cards"];
+        if (Array.isArray(v.cards)) out.push({ url, list: v.cards, path: at });
+        // a page with a glass dashboard: the pop-ups in its overlay
+        (v.cards ?? []).forEach((c: Cfg, i: number) => {
+          if (c?.type !== "custom:glass-dashboard") return;
+          const own = Array.isArray(c.responsive?.[preview.mode]?.overlay);
+          const list = overlayOf(c, preview.mode);
+          if (list.length) out.push({ url, list, path: [...at, i, ...(own ? ["responsive", preview.mode] : []), "overlay"] });
+        });
         if (Array.isArray(v.sections)) out.push({ url, list: v.sections, path: ["__sources", url, "views", vi, "sections"] });
       });
     }
@@ -3529,7 +3550,7 @@ export class GlassStudio extends LitElement {
   private _reopen(hash: string, moveSel: boolean, tries = 0) {
     requestAnimationFrame(() => {
       const at = this._popPath(hash);
-      const loading = this._srcKey !== JSON.stringify(this._sources()) || this._sources().some((s) => !this._srcPops?.some((p) => p.dashboard === s.dashboard));
+      const loading = this._srcKey !== JSON.stringify([this._sources(), preview.mode]) || this._sources().some((s) => !this._srcPops?.some((p) => p.dashboard === s.dashboard));
       if (!at && loading && tries < 40) return void setTimeout(() => this._reopen(hash, moveSel, tries + 1), 150);
       this._closePopup();
       if (!at && !this._srcPops?.some((s) => s.items.some((p) => p.hash === hash))) {
@@ -3613,7 +3634,8 @@ export class GlassStudio extends LitElement {
     const inSource = sel[0] === "__sources";
     if (!inOverlay && !inSource) return undefined;
     // the item in its list: one past the overlay, or a view's cards / sections entry
-    const n = inOverlay ? ov!.path.length + 1 : 6;
+    const over = sel.indexOf("overlay");
+    const n = inOverlay ? ov!.path.length + 1 : over === 6 || (over === 8 && sel[6] === "responsive") ? over + 2 : 6;
     if (sel.length < n) return undefined;
     return popupOf((get(this._config, sel.slice(0, n)) ?? {}) as Cfg)?.hash;
   }
@@ -4919,7 +4941,10 @@ export class GlassStudio extends LitElement {
             ? html`<div class="node static" style="--depth:1">
                   ${this._twisty()}
                   <ha-icon .icon=${"mdi:link-variant"}></ha-icon>
-                  <span class="label"><b>${src.label}</b><small>${t("Pop-ups from another dashboard")} · ${t("saved there with Save")}</small></span>
+                  <span class="label"><b>${src.label}</b><small>${src.dashboard === this._editedUrl() ? t("Pop-ups from another page of this dashboard") : `${t("Pop-ups from another dashboard")} · ${t("saved there with Save")}`}</small></span>
+                  ${src.dashboard !== this._editedUrl() && this._movable()
+                    ? html`<button class="link" ?disabled=${this._busy || this._dirty} title=${t(this._dirty ? "Save first" : "Move the pop-ups into this dashboard: one dashboard instead of two")} @click=${() => void this._moveInside()}>${t("Move inside")}</button>`
+                    : nothing}
                   <a class="ext" href=${`${src.url}?edit=1`} target="_blank" title=${t("Edit there")}><ha-icon .icon=${"mdi:open-in-new"}></ha-icon></a>
                 </div>
                 ${this._srcLists(src.src).map((l) => nodes(l.list, l.path, 2, (c) => !!popupOf(c)))}`
@@ -6053,6 +6078,15 @@ export class GlassStudio extends LitElement {
     return this._past.length > 0;
   }
 
+  /** Is there anything to save? Also what waits from before: a view the save adds, a card changed in HA's own dialog. */
+  private get _toSave() {
+    if (this._dirty || this._host?.newView) return true;
+    const d = this.haDialog;
+    if (!d) return false;
+    const was = d._params?.cardConfig;
+    return !was || !equal(d._cardConfig ?? this._main(), was);
+  }
+
   declare _confirmCancel: boolean;
 
   /** Pop-up dashboards changed here: what to write to each (merged with what was saved there meanwhile). */
@@ -6234,12 +6268,34 @@ export class GlassStudio extends LitElement {
     try {
       this._dashList ??= await listDashboards(this.hass as any);
       const info = this._dashList.find((d) => d.url === url) ?? { url, title: url ?? "Overview", mode: "storage" as const };
+      forgetSources();
       const full = await loadConfig(this.hass as any, url);
       const hits = findGlass(full);
+      // one there only for the pop-ups of another: they are edited with that one
+      if (url !== null && !hits.length && JSON.stringify(full).match(/custom:glass-popup|"pop-up"/)) {
+        if (!this._popHomes) await this._findPops();
+        const by = this._popHomes?.only[url];
+        const list = this._dashList ?? [];
+        // (a demo's: the demo they are of, else the first one in the sidebar)
+        const to = by?.find((u) => popupsOf(u) === url) ?? by?.find((u) => !list.find((d) => d.url === u)?.hidden) ?? by?.[0];
+        if (to) {
+          const open = new Set(this._collapsed ?? []);
+          open.delete("pops");
+          this._collapsed = open;
+          this._busy = false;
+          await this.openDashboard(to);
+          // (its row in the structure picked, so it scrolls there)
+          const pops = this._areas().find((a) => a.name === "overlay");
+          if (pops) this._sel = pops.path;
+          this._notice = { kind: "ok", text: t("“{pops}” holds only the pop-ups of “{name}”. You edit them here, under Pop-ups in the structure – Save keeps them there.", { pops: this._titleOf(url), name: this._titleOf(to) }) };
+          return;
+        }
+      }
       const hit = hits[which] ?? hits[0];
       const card = hit ? (get(full, hit.path) as Cfg) : { type: "custom:glass-dashboard", ...structuredClone(DEFAULT_WALLPAPER), time_tint: false };
       this._host = { url, mode: info.mode, full, base: JSON.stringify(full), path: hit?.path ?? [], card: hit ? JSON.stringify(card) : "", newView: !hit, hits, which: hit ? hits.indexOf(hit) : 0 };
       this.lovelace = { config: full, urlPath: url, mode: info.mode, editMode: true, locale: (this.hass as any)?.locale };
+      setEditedDashboard(url);
       this._closePopup();
       this._conflict = undefined;
       this._srcKey = undefined;
@@ -6254,7 +6310,9 @@ export class GlassStudio extends LitElement {
           ? { kind: "warn", text: t("This dashboard is kept in YAML files – the editor shows it but cannot save it.") }
           : hit
             ? undefined
-            : { kind: "warn", text: t("This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.") };
+            : this._popHomes?.unused.includes(url ?? "")
+              ? { kind: "warn", text: t("This dashboard holds only old pop-ups of a demo and nothing uses them. You don't need it.") }
+              : { kind: "warn", text: t("This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.") };
       try {
         localStorage.setItem(LAST_KEY, JSON.stringify(url));
       } catch {
@@ -6264,13 +6322,15 @@ export class GlassStudio extends LitElement {
       this._notice = { kind: "error", text: `${t("The dashboard could not be loaded:")} ${e?.message ?? e}` };
     } finally {
       this._busy = false;
+      this._noteHouse();
+      this._offerHouse();
     }
   }
 
   /** Standalone: which dashboard (and which of its glass dashboards) is edited. */
   private _hostBar() {
     const h = this._host;
-    const list = this._dashList ?? [];
+    const list = this._pickable(h?.url);
     return html`<span class="host">
       <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
       <select
@@ -6283,6 +6343,9 @@ export class GlassStudio extends LitElement {
       >
         ${list.map((d) => html`<option value=${d.url ?? ""} ?selected=${h?.url === d.url}>${d.url === null ? t("Overview") : d.title}${d.mode === "yaml" ? " (YAML)" : ""}</option>`)}
       </select>
+      ${h?.url && h.mode === "storage" && (this.hass as any)?.user?.is_admin
+        ? html`<button class="icon" title=${t("Rename the dashboard")} aria-label=${t("Rename the dashboard")} ?disabled=${this._busy} @click=${() => void this._renameDash()}><ha-icon .icon=${"mdi:rename-outline"}></ha-icon></button>`
+        : nothing}
       ${h && h.hits.length > 1
         ? html`<select title=${t("Glass dashboard in it")} @change=${(e: Event) => void this.openDashboard(h.url, Number((e.target as HTMLSelectElement).value))}>
             ${h.hits.map((x, i) => html`<option value=${i} ?selected=${i === h.which}>${x.label}</option>`)}
@@ -6292,11 +6355,54 @@ export class GlassStudio extends LitElement {
     </span>`;
   }
 
+  /** The dashboard's name in the sidebar; for the newest demo, which the cards write over, a copy under that name. */
+  private async _renameDash() {
+    const url = this._host?.url;
+    if (!url) return;
+    const kind = (await demoWritten(this.hass as any, url).catch(() => undefined)) ?? "plain";
+    if (kind === "newest" && this._dirty) {
+      this._notice = { kind: "warn", text: t("Save first") };
+      return;
+    }
+    askName({
+      now: this._titleOf(url),
+      // (changed here and not saved yet: theirs with the save anyway)
+      kind: kind === "demo" && this._dirty ? "plain" : kind,
+      ready: (name) => void this._renameTo(url, name, kind === "newest"),
+    });
+  }
+  private async _renameTo(url: string, name: string, copy: boolean) {
+    if (this._busy) return;
+    this._busy = true;
+    try {
+      if (copy) {
+        const mine = await keepDemoAsOwn(this.hass as any, url, name);
+        this._busy = false;
+        await this._showDemo(mine.url, t("“{name}” is in the sidebar. This one is yours, the cards never write over it.", { name }));
+        return;
+      }
+      const cfg = await renameDashboard(this.hass as any, url, name);
+      const h = this._host;
+      // the demo's mark changed with it: the next save starts from there
+      if (cfg && h?.url === url) {
+        const { glass_demo: a, ...now } = cfg;
+        const { glass_demo: b, ...was } = JSON.parse(h.base) as Cfg;
+        if (equal(now, was)) this._host = { ...h, full: { ...h.full, glass_demo: a }, base: JSON.stringify(cfg) };
+      }
+      this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
+      this._notice = { kind: "ok", text: t("The dashboard is called “{name}” now.", { name }) };
+    } catch (e: any) {
+      this._notice = { kind: "error", text: `${t("The dashboard could not be renamed:")} ${e?.message ?? e}` };
+    } finally {
+      this._busy = false;
+    }
+  }
+
   /** Over HA's card dialog: the same picker of dashboards; another one opens at its own address, in the studio. */
   private _dialogBar() {
     const here = (this.lovelace as any)?.urlPath ?? this._panel()?.lovelace?.urlPath ?? null;
     // the Overview only when it is the one edited: its address differs between versions of HA
-    const list = (this._dashList ?? []).filter((d) => d.url === here || d.url !== null);
+    const list = this._pickable(here).filter((d) => d.url === here || d.url !== null);
     return html`<span class="host">
       <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
       ${list.some((d) => d.url === here)
@@ -6352,9 +6458,9 @@ export class GlassStudio extends LitElement {
             const mine = have(d.url);
             const pic = (n: boolean) => html`<img class=${n === night ? "on" : ""} src=${assetUrl(`glass:demo/preview-${d.kind}${n ? "-night" : ""}.webp`)!} alt="" draggable="false" />`;
             return html`<article>
-              <button class="shot" aria-label=${`${t(mine ? "Open it" : "Add")}: ${t(d.name)}`} ?disabled=${this._busy} @click=${() => void this._addDemo(d.kind)}>${pic(false)}${pic(true)}</button>
+              <button class="shot" aria-label=${`${t(mine ? "Open it" : "Add")}: ${d.name}`} ?disabled=${this._busy} @click=${() => void this._addDemo(d.kind)}>${pic(false)}${pic(true)}</button>
               <div class="about">
-                <div><h3>${t(d.name)}</h3><p>${t(d.text)}</p></div>
+                <div><h3>${d.name}</h3><p>${t(d.text)}</p></div>
                 <button class="done" ?disabled=${this._busy} @click=${() => void this._addDemo(d.kind)}>${t(mine ? "Open it" : "Add")}</button>
               </div>
               ${mine?.hidden ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._showHidden(d.url)}>${t("Show in the sidebar")}</button>` : nothing}
@@ -6363,7 +6469,7 @@ export class GlassStudio extends LitElement {
         </div>
         <section class="own">
           <ha-icon .icon=${"mdi:home-variant-outline"}></ha-icon>
-          <div><h3>${t("From your rooms")}</h3><p>${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")}</p></div>
+          <div><h3>${STARTER_TITLE}</h3><p>${t("A Glass dashboard from your own areas: their lights, blinds and temperatures")}</p></div>
           <button class="quiet" ?disabled=${this._busy} @click=${() => void this._addStarter()}>${t(have(STARTER_URL) ? "Open it" : "Add")}</button>
         </section>
       </div>
@@ -6393,7 +6499,7 @@ export class GlassStudio extends LitElement {
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
-      this._notice = { kind: "ok", text: t("The dashboard is in the sidebar as “Glass”. Rooms without lights, blinds or a temperature were left out.") };
+      this._notice = { kind: "ok", text: t("The dashboard is in the sidebar as “{name}”. Rooms without lights, blinds or a temperature were left out.", { name: this._titleOf(url) }) };
     } catch (e: any) {
       this._busy = false;
       this._notice = { kind: "error", text: `${t("The dashboard could not be created:")} ${e?.message ?? e}` };
@@ -6412,31 +6518,17 @@ export class GlassStudio extends LitElement {
     const res = await checkDemos(this.hass as any, this._editedUrl()).catch(() => undefined);
     if (!res) return;
     // the first time here: a welcome (kept in HA's user data – once per person, not per device)
-    void this.hass
+    await this.hass
       ?.callWS<{ value?: unknown }>({ type: "frontend/get_user_data", key: WELCOME_KEY })
       .then((r) => (this._welcome = !r?.value))
       .catch(() => undefined);
-    // installed from the notification's link: the hidden one added along is told about here
-    const also = (() => {
-      try {
-        const v = sessionStorage.getItem(ALSO_KEY);
-        sessionStorage.removeItem(ALSO_KEY);
-        return v;
-      } catch {
-        return null;
-      }
-    })();
-    if (also) this._hiddenDemo = { url: also, why: "also" };
-    // the rooms layout came later: beside a classic demo it is added (hidden) once; with no demo, offered
-    const h = this.hass as any;
-    if (await roomsForClassic(h).catch(() => false)) {
-      this._dashList = await listDashboards(h).catch(() => this._dashList);
-      this._hiddenDemo = { url: DEMOS.rooms.url, why: "added" };
-    } else this._roomsOffer = await offerRooms(h).catch(() => false);
+    this._roomsOffer = await offerRooms(this.hass as any).catch(() => false);
     if (res.updated.length) {
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       if (this.standalone && res.updated.includes(this._host?.url ?? "") && !this._dirty) await this.openDashboard(this._host!.url);
-      this._notice = { kind: "ok", text: t("The demo dashboard was brought up to the newest demo.") };
+      // (after what the opening has to say, e.g. that the pop-ups are edited here)
+      const said = this._notice?.kind === "ok" ? `${this._notice.text} ` : "";
+      this._notice = { kind: "ok", text: said + t("The demo dashboard was brought up to the newest demo.") };
     }
     this._demoOffer = res.outdated.filter((d) => {
       try {
@@ -6445,11 +6537,157 @@ export class GlassStudio extends LitElement {
         return true;
       }
     });
+    await this._findPops();
+    this._demoTold = true;
+    await this.hass
+      ?.callWS<{ value?: { at?: string; tried?: boolean } | null }>({ type: "frontend/get_user_data", key: HOUSE_KEY })
+      .then((r) => (this._houseTold = r?.value ?? {}))
+      .catch(() => undefined);
+    this._noteHouse();
+    this._offerHouse();
+  }
+
+  /* ── dashboards that hold only pop-ups ── */
+
+  /** A dashboard's title as the sidebar has it. */
+  private _titleOf(url: string): string {
+    return this._dashList?.find((d) => d.url === url)?.title ?? demoTitle(url);
+  }
+
+  /** Looks for them in every dashboard: once the studio is up, and after something changed in them. */
+  private async _findPops() {
+    const list = await listDashboards(this.hass as any).catch(() => undefined);
+    if (!list) return;
+    this._dashList = list;
+    this._popHomes = await popupHomes(this.hass as any, list).catch(() => this._popHomes);
+  }
+
+  /** The dashboards to pick from: not those there only for the pop-ups of another (edited with it), but for the one open. */
+  private _pickable(here: string | null | undefined): DashInfo[] {
+    return (this._dashList ?? []).filter((d) => d.url === here || d.url === null || !(this._popHomes ? d.url in this._popHomes.only || this._popHomes.unused.includes(d.url) : isDemoPopups(d.url)));
+  }
+
+  /** "Not now", "Keep it": not asked about again in this browser. */
+  private _kept(url: string): boolean {
+    try {
+      return localStorage.getItem(`glass-pops-kept:${url}`) === "1";
+    } catch {
+      return false;
+    }
+  }
+  private _keep(url: string) {
+    try {
+      localStorage.setItem(`glass-pops-kept:${url}`, "1");
+    } catch {
+      /* private mode */
+    }
+    this.requestUpdate();
+  }
+
+  /** The dashboards this one takes pop-ups from, if they can be moved in: none of them shared with another. */
+  private _movable(): boolean {
+    const url = this._host?.url;
+    if (!this.standalone || !url || this._host?.mode !== "storage" || !this._popHomes) return false;
+    const from = this._sources().filter((s) => s.dashboard && s.dashboard !== url);
+    // (pop-ups kept in YAML files stay there: a copy wouldn't follow them)
+    const yaml = (u: string) => this._dashList?.find((d) => d.url === u)?.mode === "yaml";
+    return from.length > 0 && !from.some((s) => yaml(s.dashboard)) && from.every((s) => this._popHomes!.only[s.dashboard!]?.every((u) => u === url));
+  }
+  /** Offered above the preview for a demo (its owner didn't choose two dashboards); any other has the button in the tree. */
+  private _offerMove(): boolean {
+    const url = this._host?.url;
+    return !!url && !this._demoOffer?.length && this._movable() && !this._kept(url) && this._sources().some((s) => isDemoPopups(s.dashboard));
+  }
+
+  private async _moveInside() {
+    const url = this._host?.url;
+    if (!url || this._busy || this._dirty) return;
+    this._busy = true;
+    try {
+      const moved = await movePopupsInside(this.hass as any, url);
+      this._busy = false;
+      const which = this._host?.which ?? 0;
+      await this.openDashboard(url, which);
+      await this._findPops();
+      if (moved) this._notice = { kind: "ok", text: t("The pop-ups are inside this dashboard now – under Pop-ups in the structure.") };
+    } catch (e: any) {
+      this._busy = false;
+      this._notice = { kind: "error", text: `${t("The pop-ups could not be moved:")} ${e?.message ?? e}` };
+    }
+  }
+
+  private async _deletePops(url: string) {
+    const name = this._titleOf(url);
+    if (!confirm(t("Delete “{name}” from Home Assistant?", { name }))) return;
+    this._busy = true;
+    try {
+      // something may use it since it was looked for
+      await this._findPops();
+      if (this._popHomes?.unused.includes(url)) {
+        await deletePopups(this.hass as any, url);
+        await this._findPops();
+        this._notice = { kind: "ok", text: t("“{name}” was removed. Your own dashboards weren't touched.", { name }) };
+      }
+    } catch (e: any) {
+      this._notice = { kind: "error", text: `${e?.message ?? e}` };
+    } finally {
+      this._busy = false;
+    }
+  }
+
+  /** the demos are checked: what there is to say about them is known */
+  private _demoTold = false;
+
+  /** The background is the photo of a ready house, its live weather off. */
+  private _houseStill(): boolean {
+    const c = this._main() as { house?: HouseConfig; wallpaper?: string };
+    const h = houseOf(c.house);
+    return h ? !!h.still : /^glass:house-/.test(String(c.wallpaper ?? ""));
+  }
+
+  /**
+   * Live weather offered over such a photo: one message, once per person – and only when there is no other.
+   * Whatever they do with it, it does not come back; a button above the preview stays until they have tried the weather (_noteHouse).
+   */
+  private _offerHouse() {
+    const quiet = () => this._demoTold && !this._notice && !this._welcome && !this._demoOffer?.length && !this._roomsOffer && !this._offerMove() && !this._popHomes?.unused.some((u) => !this._kept(u)) && this._houseStill() && !phoneScope();
+    const told = this._houseTold;
+    if (!told || told.at || told.tried || !quiet()) return;
+    this._houseOffer = true;
+    this._tellHouse({ at: new Date().toISOString() });
+  }
+  private _tellHouse(more: { at?: string; tried?: boolean }) {
+    this._houseTold = { ...this._houseTold, ...more };
+    void this.hass?.callWS({ type: "frontend/set_user_data", key: HOUSE_KEY, value: this._houseTold }).catch(() => undefined);
+  }
+  /** Whoever has had a house with weather knows of it: back on a picture, neither the message nor the button comes again. */
+  private _noteHouse() {
+    if (!this._houseTold || this._houseTold.tried) return;
+    const cfg = (this._main() as { house?: HouseConfig }).house;
+    const h = houseOf(cfg);
+    if (!cfg?.own && (!h || h.still)) return;
+    this._houseOffer = false;
+    this._tellHouse({ tried: true });
+  }
+
+  /** Appearance → Background of the dashboard, the houses to pick from. */
+  private async _showHouses() {
+    this._houseOffer = false;
+    this._sel = [];
+    // from a card's settings, or the whole dashboard's code: its own settings come with the next drawing
+    this._wide = undefined;
+    this._hideInspector = false;
+    for (let i = 0; i < 10; i++) {
+      await this.updateComplete;
+      const ed = this._dashEditor as (EditorEl & { showHouses?(): Promise<void> }) | undefined;
+      if (ed?.isConnected) return void ed.showHouses?.();
+      await new Promise((r) => setTimeout(r, 50));
+    }
   }
 
   /** A demo dashboard written or kept: opened here (in HA's dialog: where it is told). */
   private async _showDemo(url: string, text: string) {
-    this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
+    await this._findPops();
     if (this.standalone) await this.openDashboard(url);
     this._notice = { kind: "ok", text };
   }
@@ -6470,7 +6708,7 @@ export class GlassStudio extends LitElement {
       if (act === "newest") {
         const url = await writeLatestDemo(this.hass as any, d.url);
         this._busy = false;
-        await this._showDemo(url, t("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: demoTitle(url) }));
+        await this._showDemo(url, t("The newest demo is in the sidebar as “{name}”. Yours stays as it is.", { name: this._titleOf(url) }));
       } else if (act === "replace") {
         const url = await replaceDemo(this.hass as any, d.url);
         this._busy = false;
@@ -6490,12 +6728,12 @@ export class GlassStudio extends LitElement {
   private async _deleteLatest() {
     const d = demoOf(this._editedUrl());
     if (!d) return;
-    const name = demoTitle(d.latest);
-    if (!confirm(t("Delete “{name}” and its pop-ups from Home Assistant?", { name }))) return;
+    const name = this._titleOf(d.latest);
+    if (!confirm(t("Delete “{name}” from Home Assistant?", { name }))) return;
     this._busy = true;
     try {
       await deleteDemo(this.hass as any, d.latest);
-      this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
+      await this._findPops();
       this._busy = false;
       await this.openDashboard(this._dashList?.some((x) => x.url === d.url) ? d.url : null);
       this._notice = { kind: "ok", text: t("“{name}” was removed. Your own dashboards weren't touched.", { name }) };
@@ -6522,9 +6760,8 @@ export class GlassStudio extends LitElement {
     this._busy = true;
     try {
       await showInSidebar(this.hass as any, url);
-      this._hiddenDemo = undefined;
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
-      this._notice = { kind: "ok", text: t("“{name}” is in the sidebar now.", { name: demoTitle(url) }) };
+      this._notice = { kind: "ok", text: t("“{name}” is in the sidebar now.", { name: this._titleOf(url) }) };
     } catch (e: any) {
       this._notice = { kind: "error", text: `${e?.message ?? e}` };
     } finally {
@@ -6541,8 +6778,8 @@ export class GlassStudio extends LitElement {
         <ha-icon .icon=${"mdi:creation-outline"}></ha-icon>
         <span
           >${latest
-            ? t("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: demoTitle(d.url) })
-            : t("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: demoTitle(d.url) })}${news ? html`<small>${t("New:")} ${news}</small>` : nothing}</span
+            ? t("A new demo dashboard is available. “{name}” has changes of yours – keep them as your own dashboard, or replace them.", { name: this._titleOf(d.url) })
+            : t("A new demo dashboard is available. Your “{name}” stays as you changed it – the new one opens beside it.", { name: this._titleOf(d.url) })}${news ? html`<small>${t("New:")} ${news}</small>` : nothing}</span
         >
         ${latest
           ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => void this._demoAct(d, "keep")}>${t("Keep mine as my own")}</button>
@@ -6576,20 +6813,29 @@ export class GlassStudio extends LitElement {
             <button class="quiet" @click=${() => this._roomsNotNow()}>${t("Not now")}</button>
           </div>`
         : nothing;
-    const hd = this._hiddenDemo;
-    const hidden = hd
+    // one thing at a time: the move first, what it leaves behind after it
+    const old = this._offerMove() ? undefined : this._popHomes?.unused.find((u) => !this._kept(u));
+    const pops = this._offerMove()
       ? html`<div class="notice demo">
-          <ha-icon .icon=${hd.url === DEMOS.rooms.url ? "mdi:view-dashboard-variant-outline" : "mdi:creation-outline"}></ha-icon>
+          <ha-icon .icon=${"mdi:window-restore"}></ha-icon>
           <span
-            >${hd.why === "added" ? t("New: the demo home by room, added beside your demo.") : t("Also added: “{name}” – all the rooms together on one page.", { name: demoTitle(hd.url) })}<small
-              >${t("It's hidden from the sidebar – you find it in Settings → Dashboards.")}</small
+            >${t("The pop-ups of “{name}” are in another dashboard, hidden from the sidebar.", { name: this._titleOf(edited ?? "") })}<small
+              >${t("Move them inside and it's all one dashboard. Nothing changes in how they look or work.")}</small
             ></span
           >
-          ${this.standalone ? html`<button class="quiet" ?disabled=${this._busy} @click=${() => ((this._hiddenDemo = undefined), void this.openDashboard(hd.url))}>${t("Open it")}</button>` : nothing}
-          <button class="done" ?disabled=${this._busy} @click=${() => void this._showHidden(hd.url)}>${t("Show in the sidebar")}</button>
-          <button class="quiet" @click=${() => (this._hiddenDemo = undefined)}>${t("OK")}</button>
+          <button class="done" ?disabled=${this._busy || this._dirty} title=${this._dirty ? t("Save first") : ""} @click=${() => void this._moveInside()}>${t("Move them inside")}</button>
+          <button class="quiet" @click=${() => this._keep(edited!)}>${t("Not now")}</button>
         </div>`
-      : nothing;
+      : old
+        ? html`<div class="notice demo">
+            <ha-icon .icon=${"mdi:window-restore"}></ha-icon>
+            <span
+              >${t("No dashboard uses “{name}” any more.", { name: this._titleOf(old) })}<small>${t("The demo's pop-ups are inside the demo now, so you can delete the old dashboard with them.")}</small></span
+            >
+            <button class="done" ?disabled=${this._busy} @click=${() => void this._deletePops(old)}>${t("Delete it")}</button>
+            <button class="quiet" @click=${() => this._keep(old)}>${t("Keep it")}</button>
+          </div>`
+        : nothing;
     const welcome = this._welcome
       ? html`<div class="notice demo">
           <ha-icon .icon=${"mdi:hand-wave-outline"}></ha-icon>
@@ -6603,7 +6849,19 @@ export class GlassStudio extends LitElement {
           <button class="done" @click=${() => this._welcomeSeen()}>${t("OK")}</button>
         </div>`
       : nothing;
-    return html`${welcome}${offers}${hidden}${rooms}${onLatest}`;
+    const house =
+      this._houseOffer && this._houseStill()
+        ? html`<div class="notice demo">
+            <ha-icon .icon=${"mdi:weather-partly-rainy"}></ha-icon>
+            <span
+              >${t("The house in the picture can change with the season and the weather outside.")}<small>${t("Its garden turns yellow in autumn and white when it snows, and when it rains outside, it rains here too. It works with a photo of your own house as well.")}</small></span
+            >
+            <button class="done" @click=${() => void this._showHouses()}>${t("Try it")}</button>
+            ${guideLink("ownHouse", "", "With your own house")}
+            <button class="quiet" @click=${() => (this._houseOffer = false)}>${t("Not now")}</button>
+          </div>`
+        : nothing;
+    return html`${welcome}${offers}${rooms}${pops}${onLatest}${house}`;
   }
 
   /** Adds the demo dashboard to HA (once) and opens it here. */
@@ -6612,23 +6870,15 @@ export class GlassStudio extends LitElement {
     this._gallery = false;
     this._busy = true;
     try {
-      // the classic and the rooms demo come together: with neither yet, the other one beside it, hidden;
-      // any other demo by itself, once picked
-      const list = (this._dashList ??= await listDashboards(this.hass as any));
-      const pair = (kind === "classic" || kind === "rooms") && !list.some((x) => x.url === DEMOS.classic.url || x.url === DEMOS.rooms.url);
-      const { url, also } = pair ? await addDemos(this.hass as any, kind) : { url: await addDemoDashboard(this.hass as any, kind), also: undefined };
-      if (!this.standalone) {
-        if (also) sessionStorage.setItem(ALSO_KEY, also.url);
-        return this._goTo(url);
-      }
+      const url = await addDemoDashboard(this.hass as any, kind);
+      if (!this.standalone) return this._goTo(url);
       this._dashList = await listDashboards(this.hass as any).catch(() => this._dashList);
       this._busy = false;
       await this.openDashboard(url);
       this._roomsOffer = false;
-      if (also) this._hiddenDemo = { url: also.url, why: "also" };
       this._notice = {
         kind: "ok",
-        text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home. Its pop-ups are in “{name} – pop-ups” (hidden from the sidebar): keep it.", { name: DEMOS[kind].title }),
+        text: t("The demo dashboard is in the sidebar as “{name}”. Change anything – it runs on a made-up home.", { name: this._titleOf(url) }),
       };
     } catch (e: any) {
       this._busy = false;
@@ -6814,6 +7064,7 @@ export class GlassStudio extends LitElement {
 
   override disconnectedCallback() {
     super.disconnectedCallback();
+    setEditedDashboard(undefined);
     this._barSize?.disconnect();
     this._barSize = undefined;
     this._applyAnim();
@@ -7038,13 +7289,13 @@ export class GlassStudio extends LitElement {
                 <ha-icon .icon=${"mdi:dock-window"}></ha-icon><span class="lbl">${t("Classic editor")}</span>
               </button>
               <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Cancel")}</button>
-              <button class="done" ?disabled=${this._busy} @click=${() => this._save()}>${t(this._busy ? "Saving…" : "Save")}</button>`
+              <button class="done ${this._toSave || this._busy ? "" : "idle"}" ?disabled=${this._busy} @click=${() => this._save()}>${t(this._busy ? "Saving…" : "Save")}</button>`
           : this.standalone
             ? html`<button class="icon" title=${t("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
                   <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
                 </button>
                 <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Close")}</button>
-                <button class="done" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${t(this._busy ? "Saving…" : "Save")}</button>`
+                <button class="done ${this._toSave || this._busy ? "" : "idle"}" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${t(this._busy ? "Saving…" : "Save")}</button>`
             : html`<button class="done" @click=${() => this._close()}>${t("Done")}</button>`}
         ${this._confirmCancel
           ? html`<div class="bar-confirm">
@@ -7191,7 +7442,7 @@ export class GlassStudio extends LitElement {
             >
               <ha-icon .icon=${this._pvDark === undefined ? "mdi:theme-light-dark" : this._pvDark ? "mdi:weather-night" : "mdi:weather-sunny"}></ha-icon>
             </button>
-            ${this._pvBg && preview.mode !== "mobile" && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)
+            ${this._pvBg && preview.mode !== "mobile" && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)?.still !== true && houseOf((this._main() as { house?: HouseConfig } | undefined)?.house)
               ? html`<select
                   class="weather"
                   aria-label=${t("Weather in the preview")}
@@ -7201,7 +7452,11 @@ export class GlassStudio extends LitElement {
                   <option value="" ?selected=${!this._pvWeather}>${t("Weather as now")}</option>
                   ${Object.entries(WEATHERS).map(([k, w]) => html`<option value=${k} ?selected=${this._pvWeather === k}>${t(w.label)}</option>`)}
                 </select>`
-              : nothing}
+              : this._pvBg && preview.mode !== "mobile" && this._houseTold && !this._houseTold.tried && this._houseStill()
+                ? html`<button class="icon house-weather" title=${t("Live weather over the house: clouds, rain, snow and the seasons")} @click=${() => void this._showHouses()}>
+                    <ha-icon .icon=${"mdi:weather-partly-rainy"}></ha-icon>
+                  </button>`
+                : nothing}
           </div>`}
           <div class="stage-inner"></div>
           ${this._wire ? this._wireView() : nothing}
@@ -7716,6 +7971,11 @@ export class GlassStudio extends LitElement {
       padding: 8px 20px;
       border-radius: 999px;
       font-weight: 500;
+    }
+    /* nothing to save yet */
+    .done.idle {
+      background: var(--secondary-background-color);
+      color: var(--secondary-text-color);
     }
     .grow {
       flex: 1;

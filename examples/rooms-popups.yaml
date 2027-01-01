@@ -1,6 +1,6 @@
-# The rooms demo's pop-ups (glass-popup), one section each; rooms.yaml loads them with overlay_source.
+# The rooms demo's pop-ups (glass-popup), one section each; the build puts them in the overlay of rooms.yaml.
 # Taken from the test HA's glass-demo-rooms-popups dashboard by private/rooms-from-ha.mjs.
-title: Glass demo – rooms – pop-ups
+title: Glass demo – Rooms – pop-ups
 views:
   - title: Tablet
     path: tablet

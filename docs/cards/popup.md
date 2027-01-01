@@ -165,7 +165,26 @@ pop-up:
 
 With Bubble Card the period bar still drives the cards – it just sits in the header or in the
 pop-up itself instead of the dock. Moving to a glass pop-up: Dashboard Studio's **New pop-up** makes one;
-copy the cards into its `cards`.
+copy the cards into its `cards` ([step by step](../recipes-advanced.md#moving-from-bubble-card)).
+
+### Where Bubble Card's pop-ups can be
+
+Bubble Card has to stay installed. Its pop-ups work in all the places the glass ones do, a separate dashboard included –
+you don't have to move anything:
+
+| Where the pop-ups are | Glass pop-up | Bubble Card pop-up |
+| --- | :---: | :---: |
+| Inside the dashboard (`overlay`) | ✓ | ✓ |
+| In a separate dashboard (`overlay_source: { dashboard: … }`), also shared by several | ✓ | ✓ |
+| In a separate dashboard kept in YAML files | ✓, shown only | ✓, shown only |
+| On another page of the same dashboard (`overlay_source: { view: … }`) | ✓ | ✓, without its *horizontal buttons stack* – each page needs its own |
+| **Move inside** in Dashboard Studio (separate dashboard → this one) | ✓ | ✓, its *horizontal buttons stack* too |
+| Both kinds side by side | ✓ | ✓ |
+
+**Bubble Card's older format** – a pop-up in a vertical stack, or one followed by its cards in a section – works as well.
+Since version 3.2 Bubble Card itself asks you to migrate such pop-ups to its standalone format, and shows that message
+over the dashboard. Migrate them in Home Assistant's own editor, where Bubble Card's button for it is: with the pop-ups in
+a separate dashboard, do it there, before you click **Move inside**.
 
 ### Costs nothing until it opens
 

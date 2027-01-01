@@ -24,6 +24,8 @@ function viewsOf(hass: HomeAssistant, url: string) {
   return p;
 }
 import { editHouse } from "./house-editor";
+import { BESIDE, sourceOf, type HousePictures, type PictureSet } from "../core/weather-pictures";
+import { askPictures, picturesOld } from "./house-pictures";
 import { GARDENS, HOUSES, houseOf, ownHouse, type House, type HouseConfig } from "../core/house";
 import { wallpaperUrl } from "../core/liquid-gl";
 import { lookOf, phoneScope, preview, resolveGlass, setPreviewMode, settings, THEME_COLORS, type Look } from "../core/settings";
@@ -1933,11 +1935,11 @@ export class GlassCardEditor extends LitElement {
       for (const v of Object.values(m.areas ?? {})) out.push(...deepCards(v));
       out.push(...deepCards(m.overlay));
       const src = m.overlay_source;
-      if (src?.dashboard && this.hass) {
-        const key = JSON.stringify(src);
+      if ((src?.dashboard || src?.view !== undefined) && this.hass) {
+        const key = JSON.stringify([src, mode]);
         if (!(key in this._popupCards)) {
           this._popupCards[key] = [];
-          overlayCards(this.hass as any, src).then((l) => ((this._popupCards = { ...this._popupCards, [key]: deepCards(l ?? []) }), this.requestUpdate()));
+          overlayCards(this.hass as any, src, mode).then((l) => ((this._popupCards = { ...this._popupCards, [key]: deepCards(l ?? []) }), this.requestUpdate()));
         }
         out.push(...this._popupCards[key]);
       }
@@ -2028,8 +2030,9 @@ export class GlassCardEditor extends LitElement {
         night || phone
           ? nothing
           : html`<div class="look-row" role="radiogroup" aria-label=${t("Background")}>
-              <button role="radio" aria-checked=${house ? "false" : "true"} class="look ${house ? "" : "on"}" @click=${() => {
-                if (!house) return;
+              <button role="radio" aria-checked=${house || this._pickHouse ? "false" : "true"} class="look ${house || this._pickHouse ? "" : "on"}" @click=${() => {
+                this._pickHouse = false;
+                if (!house) return this.requestUpdate();
                 const next = { ...c };
                 this._lastHouse = next.house;
                 // the person's own house stays in the config, for the way back
@@ -2037,9 +2040,17 @@ export class GlassCardEditor extends LitElement {
                 else delete next.house;
                 this._emit(next);
               }}>${t("Picture")}</button>
-              <button role="radio" aria-checked=${house ? "true" : "false"} class="look ${house ? "on" : ""}" @click=${() => !house && this._emit({ ...c, house: this._lastHouse ?? { ...c.house, scene: c.house?.own ? "own" : HOUSES[0].id } })}>${t("House with weather")}</button>
+              <button role="radio" aria-checked=${house || this._pickHouse ? "true" : "false"} class="look ${house || this._pickHouse ? "on" : ""}" @click=${() => {
+                if (house) return;
+                const was = this._lastHouse ?? (c.house?.own ? { ...c.house, scene: "own" } : undefined);
+                if (was) return this._emit({ ...c, house: was });
+                // none yet: the houses to pick from, the background stays until one is
+                this._pickHouse = true;
+                this.requestUpdate();
+              }}>${t("House with weather")}</button>
             </div>`;
-      if (house && !phone) return html`${kinds}${this._houseForm(house)}`;
+      if (house) this._pickHouse = false;
+      if ((house || (this._pickHouse && !night)) && !phone) return html`${kinds}${this._houseForm(house)}`;
       return html`${kinds}${house ? html`<div class="list-hint">${t("A phone shows the house as a still photo, by day and at night. A picture of its own goes here.")}</div>` : nothing}<div class="list-hint">${t("Behind every card, glass or not. An image URL, e.g. /local/wallpapers/day.jpg, or one that comes with the cards, e.g. glass:room-brown-day; empty = the HA theme's.")}</div>
         ${this._form({ wallpaper: c.wallpaper ?? "" }, [{ name: "wallpaper", selector: { text: {} } }], (v) => this._emit({ ...c, wallpaper: v.wallpaper || undefined }))}`;
     }
@@ -2148,6 +2159,56 @@ export class GlassCardEditor extends LitElement {
 
   /** the house left for a picture: back as it was set */
   private _lastHouse?: HouseConfig;
+  /** House with weather was clicked, no house picked yet */
+  private _pickHouse = false;
+
+  /** From outside (the Studio's offer of live weather): Appearance → Background with the houses to pick from. */
+  async showHouses() {
+    const i = this.spec.tabs?.findIndex((tb) => tb.sections?.some((s) => s.key === "background")) ?? -1;
+    if (i < 0) return;
+    rememberOpen("dashboard.background", true);
+    this._tab(i);
+    if (!houseOf(this._config?.house)) this._pickHouse = true;
+    this.requestUpdate();
+    await this.updateComplete;
+    // the sections fold open first
+    await new Promise((r) => setTimeout(r, 250));
+    this.renderRoot.querySelector(".houses")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  /** A ready house is picked: at once when it is known where its pictures come from, else asked. `again`: asked anyway. */
+  private _readyHouse(h: House, again = false) {
+    const set = h.id as PictureSet;
+    const cfg: HouseConfig = this._config?.house ?? {};
+    const use = (pictures?: HousePictures) => {
+      const c = this._config ?? {};
+      this._emit({ ...c, house: { ...c.house, scene: h.id, ...(pictures ? { pictures } : {}) } });
+    };
+    if (BESIDE || (!again && sourceOf(cfg.pictures, set))) return use();
+    const all: PictureSet[] = ["modern", "classic", "cameras"];
+    // the demo's cameras show the same weather; picked with one house, they stay so with the other
+    const sets: PictureSet[] = this._config?.demo && (again || !sourceOf(cfg.pictures, "cameras")) ? [set, "cameras"] : [set];
+    askPictures({
+      hass: this.hass,
+      name: t(h.label),
+      image: wallpaperUrl(`glass:house/${h.id}-preview.webp`)!,
+      sets,
+      now: sourceOf(cfg.pictures, set),
+      ready: ({ source }) => {
+        const was = this._config?.house?.pictures as HousePictures | undefined;
+        use(Object.fromEntries(all.map((s) => [s, source[s] ?? sourceOf(was, s)]).filter(([, v]) => v)) as HousePictures);
+      },
+    });
+  }
+
+  /** Above the houses (under them it would be off the screen): where the pictures of the one picked come from, and the way to change it. */
+  private _housePictures(h: House) {
+    if (BESIDE || h.id === "own") return nothing;
+    const from = sourceOf(this._config?.house?.pictures, h.id as PictureSet);
+    const old = picturesOld(h.id as PictureSet, from);
+    const text = !from ? "Only the photo is shown: pick where the pictures of the weather come from." : old ? "An update brought newer pictures of the weather. The saved ones still work." : from === "online" ? "The pictures come from GitHub (online)." : "The pictures are saved in Home Assistant (local).";
+    return html`<div class="pictures"><span>${t(text)}</span><button class="link" @click=${() => this._readyHouse(h, true)}>${t(from ? (old ? "Save again" : "Change") : "Pick")}</button></div>`;
+  }
 
   /** The person's own house: made or changed over the whole screen, then shown here. */
   private _ownHouse() {
@@ -2158,7 +2219,7 @@ export class GlassCardEditor extends LitElement {
   }
 
   /** Background: a house that follows the weather (core/house) – which one, by what, and its garden. */
-  private _houseForm(house: House) {
+  private _houseForm(house?: House) {
     const c = this._config ?? {};
     const cfg: HouseConfig = c.house ?? {};
     const set = (patch: HouseConfig) => {
@@ -2166,24 +2227,26 @@ export class GlassCardEditor extends LitElement {
       if (next.garden === "auto") delete next.garden;
       this._emit({ ...c, house: next });
     };
-    const seasons = house.gardens.length > 1;
+    const seasons = !!house && house.gardens.length > 1;
     const mine = ownHouse(cfg.own);
     const auto = !cfg.garden || cfg.garden === "auto";
     return html`<div class="list-hint">${t("A photo of a house with live clouds, rain, snow, fog and storms, by day and at night. On a phone it is a still photo.")}</div>
+      ${house ? this._housePictures(house) : nothing}
       <div class="houses" role="radiogroup" aria-label=${t("House")}>
         ${HOUSES.map(
-          (h) => html`<button role="radio" aria-checked=${h === house ? "true" : "false"} class="house ${h === house ? "on" : ""}" @click=${() => h !== house && set({ scene: h.id })}>
+          (h) => html`<button role="radio" aria-checked=${h.id === house?.id ? "true" : "false"} class="house ${h.id === house?.id ? "on" : ""}" @click=${() => h.id !== house?.id && this._readyHouse(h)}>
             <img src=${wallpaperUrl(`glass:house/${h.id}-preview.webp`)!} alt="" loading="lazy" />
             <span>${t(h.label)}</span>
           </button>`,
         )}
-        <button role="radio" aria-checked=${house.id === "own" ? "true" : "false"} class="house ${house.id === "own" ? "on" : ""}" @click=${() => (mine ? house !== mine && set({ scene: "own" }) : this._ownHouse())}>
+        <button role="radio" aria-checked=${house?.id === "own" ? "true" : "false"} class="house ${house?.id === "own" ? "on" : ""}" @click=${() => (mine ? house !== mine && set({ scene: "own" }) : this._ownHouse())}>
           ${mine ? html`<img src=${mine.day.replace(/\/original$/, "/512x512")} alt="" loading="lazy" />` : html`<span class="add-photo"><ha-icon .icon=${"mdi:image-plus-outline"}></ha-icon></span>`}
           <span>${t(mine ? "Your house" : "Your own photo")}</span>
         </button>
       </div>
-      ${house.id === "own" ? html`<button class="add act" @click=${() => this._ownHouse()}><ha-icon .icon=${"mdi:image-edit-outline"}></ha-icon>${t("Edit your house")}</button>` : nothing}
-      ${this._form(
+      ${mine ? nothing : html`<div class="pictures"><span>${t("Your own house: from one photo of it and an image generator.")}</span>${guideLink("ownHouse", "", "Step by step")}</div>`}
+      ${house?.id === "own" ? html`<button class="add act" @click=${() => this._ownHouse()}><ha-icon .icon=${"mdi:image-edit-outline"}></ha-icon>${t("Edit your house")}</button>` : nothing}
+      ${!house ? nothing : this._form(
         { weather: cfg.weather, garden: cfg.garden ?? "auto", snow: cfg.snow },
         [
           { name: "weather", label: "Weather by", helper: "Empty = the first weather in Home Assistant", selector: { entity: { domain: "weather" } } },
@@ -2355,6 +2418,10 @@ export class GlassCardEditor extends LitElement {
       if (!Object.keys(mobile).length) delete responsive.mobile;
       this._emit({ ...c, responsive: Object.keys(responsive).length ? responsive : undefined });
     };
+    // another page of this dashboard
+    if (c.overlay_source && !Array.isArray(c.overlay_source) && !c.overlay_source.dashboard)
+      return html`<div class="list-hint">${t("The pop-ups come from the page “{name}” of this dashboard.", { name: String(c.overlay_source.view ?? "") })}</div>
+        <button class="link" @click=${() => this._emit({ ...c, overlay_source: undefined })}>${t("Don't take them")}</button>`;
     return html`${bubblePopupIn({ cards: c.overlay ?? [] }) ? bubbleNotice() : nothing}
       <div class="list-hint">
         ${t("New pop-ups live in this dashboard (Pop-ups in the tree); they can also come from another dashboard and are saved back there. Pop-ups from YAML dashboards can only be shown.")}
@@ -4130,6 +4197,15 @@ export class GlassCardEditor extends LitElement {
     .house.on {
       border-color: var(--primary-color);
       box-shadow: 0 0 0 1px var(--primary-color);
+    }
+    .pictures {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: -2px 0 14px;
+      font-size: 13px;
+      color: var(--secondary-text-color);
     }
     .house:focus-visible {
       outline: 2px solid var(--primary-color);

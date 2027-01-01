@@ -4,7 +4,7 @@
  * left column from what the home has (people, weather, calendars). One
  * pop-up as an example: the weather.
  *
- * Dashboard Studio adds it on request ("From your rooms"). After an install an admin is offered
+ * Dashboard Studio adds it on request (Glass home under New dashboard). After an install an admin is offered
  * the demo home instead, once, in a Home Assistant notification – it always shows the cards at
  * their best, whatever state the home's areas are in. Nothing is created without a click.
  */
@@ -25,6 +25,8 @@ type Cfg = Record<string, any>;
 
 /** Where the starter dashboard lives once added. */
 export const STARTER_URL = "glass-home";
+/** Its title – called "Glass" up to version 1.12: one added then keeps it. */
+export const STARTER_TITLE = "Glass home";
 
 /** Room photos of the demo, by the kind of room an area's name suggests (English, Czech and German). */
 const KINDS: { name: string; re: RegExp; icon: string; image?: string; position?: string }[] = [
@@ -257,7 +259,7 @@ export function starterConfig(hass: Hass): Cfg {
   const noRooms = { type: "markdown", content: tr("No lights, blinds or thermostats found yet. Add some to Home Assistant, then add this dashboard again in Dashboard Studio.") };
 
   return {
-    title: "Glass",
+    title: STARTER_TITLE,
     views: [
       {
         title: tr("Home"),
@@ -336,7 +338,7 @@ export async function addStarterDashboard(hass: Hass): Promise<string> {
   const list = await hass.callWS<any[]>({ type: "lovelace/dashboards/list" });
   if (list.some((d) => d.url_path === STARTER_URL)) return STARTER_URL;
   const config = starterConfig(hass);
-  await hass.callWS({ type: "lovelace/dashboards/create", url_path: STARTER_URL, title: "Glass", icon: "mdi:home-variant-outline", show_in_sidebar: true, require_admin: false, mode: "storage" });
+  await hass.callWS({ type: "lovelace/dashboards/create", url_path: STARTER_URL, title: STARTER_TITLE, icon: "mdi:home-variant-outline", show_in_sidebar: true, require_admin: false, mode: "storage" });
   await saveConfig(hass, STARTER_URL, config);
   return STARTER_URL;
 }

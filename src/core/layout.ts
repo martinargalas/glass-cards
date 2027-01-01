@@ -54,8 +54,8 @@ export function areaOrder(rows: string[][]): string[] {
  * editable with HA's editor); nothing is copied into this config. */
 
 export interface OverlaySource {
-  /** url_path of the dashboard, e.g. adaptive-dash or glass-popups */
-  dashboard: string;
+  /** url_path of the dashboard, e.g. adaptive-dash or glass-popups; none: this one, another page of it (`view`) */
+  dashboard?: string;
   /** view path / index / title; default: every view */
   view?: string | number;
   views?: (string | number)[];
@@ -106,12 +106,21 @@ export function cardKind(c: Record<string, any>): "nav" | "popup" | "other" {
 }
 
 const sources = new Map<string, Promise<Record<string, any> | undefined>>();
+/** The loaded dashboards are read again the next time (one of them was changed). */
+export const forgetSources = () => sources.clear();
+
+let edited: string | null | undefined;
+/** The dashboard Dashboard Studio edits: what a source without `dashboard` means there (undefined: the one on screen). */
+export const setEditedDashboard = (url: string | null | undefined) => void (edited = url);
+/** The dashboard a source without `dashboard` is in: its own. */
+const ownDashboard = () => (edited !== undefined ? edited : location.pathname.split("/")[1] || null);
 
 /** Loads (once per page) a dashboard's resolved config through HA's own API. */
-function loadDashboard(hass: { callWS<T>(m: Record<string, unknown>): Promise<T> }, url: string) {
+function loadDashboard(hass: { callWS<T>(m: Record<string, unknown>): Promise<T> }, at: string | null) {
+  const url = at ?? "lovelace";
   let p = sources.get(url);
   if (!p) {
-    p = hass.callWS<Record<string, any>>({ type: "lovelace/config", url_path: url }).catch((e) => {
+    p = hass.callWS<Record<string, any>>({ type: "lovelace/config", url_path: url === "lovelace" ? null : url }).catch((e) => {
       console.warn(`glass-cards: overlay_source ${url} could not be loaded`, e);
       sources.delete(url);
       return undefined;
@@ -167,12 +176,19 @@ function sectionCards(sec: any): any[] {
   return [...cards.slice(0, i), { type: "vertical-stack", cards: cards.slice(i) }];
 }
 
-/** Cards for the overlay from another dashboard (see OverlaySource). */
+/** A glass dashboard's own overlay on a device: a phone may have one of its own. */
+export const overlayOf = (c: Record<string, any>, mode?: string): Record<string, any>[] => {
+  const own = mode ? c.responsive?.[mode]?.overlay : undefined;
+  return (Array.isArray(own) ? own : c.overlay) ?? [];
+};
+
+/** Cards for the overlay from another dashboard, or another page of this one (see OverlaySource). */
 export async function overlayCards(
   hass: { callWS<T>(m: Record<string, unknown>): Promise<T> },
   src: OverlaySource,
+  mode?: string,
 ): Promise<Record<string, any>[] | undefined> {
-  const cfg = await loadDashboard(hass, src.dashboard);
+  const cfg = await loadDashboard(hass, src.dashboard ?? ownDashboard());
   // undefined: not loaded (yet) – the caller tries again
   if (!cfg) return undefined;
   shareTemplates(cfg.button_card_templates);
@@ -180,9 +196,11 @@ export async function overlayCards(
   const views = (cfg.views ?? []).filter(
     (v: any, i: number) => !wanted || wanted.some((w) => w === i || w === v.path || w === v.title || String(w) === String(i)),
   );
-  const cards = views.flatMap((v: any) => [...(v.cards ?? []), ...(v.sections ?? []).flatMap(sectionCards)]);
+  // a page with a glass dashboard: the pop-ups in its overlay (its docks are its own)
+  const inside = (c: any) => (c?.type === "custom:glass-dashboard" ? overlayOf(c, mode).filter((x) => cardKind(x) === "popup") : [c]);
+  const cards = views.flatMap((v: any) => [...(v.cards ?? []), ...(v.sections ?? []).flatMap(sectionCards)].flatMap(inside));
   const kept = src.filter === "all" ? cards : cards.filter((c: any) => cardKind(c) !== "other");
-  rememberPopups(kept, src.dashboard);
+  rememberPopups(kept, src.dashboard ?? "overlay");
   return src.nav === false ? kept.filter((c: any) => cardKind(c) !== "nav") : kept;
 }
 

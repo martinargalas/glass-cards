@@ -24,18 +24,8 @@ your copy.
    to your name.
 5. Delete the `glass_demo:` line with the lines indented under it – it marks the cards' own demos. **Save**.
 
-**By room** and **Classic** keep their pop-ups in a second dashboard, hidden from the sidebar. Copy that one too:
-
-1. Do the same with **Glass demo – rooms – pop-ups** (or **Glass demo – pop-ups**); you find it in *Settings → Dashboards*.
-   Name the copy *Home pop-ups*. Its address is on the same page, e.g. `home-pop-ups`.
-2. In your copy of the dashboard put that address in place of the demo's – everywhere it is:
-
-   ```yaml
-   overlay_source:
-     dashboard: home-pop-ups     # was glass-demo-rooms-popups
-   ```
-
-Without this your copy opens the demo's pop-ups, and what you change in them changes in the demo.
+The pop-ups are inside the demo, so they are in your copy too. A demo from version 1.12 or older may still have them in a
+second dashboard: open that demo in Dashboard Studio first and click **Move them inside**, then copy it.
 
 ### 2. Switch the made-up home off
 
@@ -84,7 +74,7 @@ Save after each part. **Undo the last save** takes one back.
 ### 5. Clean up
 
 - **Hide the demo**: *Settings → Dashboards*, pick it and turn off **Show in sidebar**. Or [remove it](demo.md#remove-it). Your
-  copy doesn't need it – with **By room** and **Classic** only once its pop-ups are copied too.
+  copy doesn't need it.
 - **Open yours first**: *Settings → Dashboards* can make it the default dashboard.
 - **On a wall tablet**: [A tablet on the wall](#a-tablet-on-the-wall).
 
@@ -346,7 +336,8 @@ glass dashboard, its pop-ups too. Bring what you have first, then swap it piece 
 1. **Leave the old dashboard as it is.** Make a new one beside it: **New dashboard** in Dashboard Studio.
 2. Click **+**, open **From another dashboard** and choose the old one.
 3. Tick your cards and pop-ups and click **Add selected cards**.
-4. Keep Bubble Card installed. Its pop-ups appear under **Pop-ups** in the structure and open as before.
+4. Keep Bubble Card installed. Its pop-ups appear under **Pop-ups** in the structure and open as before. They can also stay
+   in a dashboard of their own: [where they can be](cards/popup.md#where-bubble-cards-pop-ups-can-be).
 
 ![A Bubble Card pop-up in Dashboard Studio](images/recipes/bubble.webp)
 

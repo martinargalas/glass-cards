@@ -11,7 +11,7 @@ editor, in the **Credits** tab; the ideas taken from other cards are listed here
 
 | Project | Author | Used for |
 | --- | --- | --- |
-| [Bubble Card](https://github.com/Clooos/Bubble-Card) | [Clooos](https://github.com/Clooos) | **Pop-ups, if you prefer its own** – the classic demo's pop-ups are Bubble Card's. Glass Cards place them, open them from the dock and give them the glass header and look. Glass Cards have [pop-ups of their own](cards/popup.md) too; Bubble Card's stay supported. Install it from the Marketplace. |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | [Clooos](https://github.com/Clooos) | **Pop-ups, if you prefer its own**. Glass Cards place them, open them from the dock and give them the glass header and look. Glass Cards have [pop-ups of their own](cards/popup.md) too; Bubble Card's stay supported. Install it from the Marketplace. |
 | [apexcharts-card](https://github.com/RomRider/apexcharts-card) | [RomRider](https://github.com/RomRider) | **The charts.** The [Chart](cards/chart.md) card wraps apexcharts-card: apexcharts-card draws the chart, the glass card sets its span for the period bar and its look. Install it from the Marketplace. |
 
 ### Used in the demo dashboard

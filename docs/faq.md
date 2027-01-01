@@ -33,8 +33,8 @@ still applies to the rest of Home Assistant.
 ## Do I need Bubble Card?
 
 No. Glass Cards have [pop-ups of their own](cards/popup.md): they slide in from the dock, lend it
-their periods and share one header. Bubble Card's pop-ups are still supported – the classic demo
-uses them. Or, without pop-ups at all, [pages](layout.md#pages-without-pop-ups): a dock or tabs
+their periods and share one header. Bubble Card's pop-ups are still supported, in the dashboard or in a
+separate one – [what works with them](cards/popup.md#where-bubble-cards-pop-ups-can-be). Or, without pop-ups at all, [pages](layout.md#pages-without-pop-ups): a dock or tabs
 switch parts of one dashboard.
 
 ## The cards show "Custom element doesn't exist"

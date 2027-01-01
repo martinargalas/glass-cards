@@ -256,7 +256,7 @@ class H {
     const i = this._view;
     this._view = t, t.calm !== i.calm && (this._idle = !1);
     const s = t.garden !== i.garden || t.dark !== i.dark;
-    s && this._garden().catch((e) => console.warn("glass-cards: a garden of the house", e)), t.weather !== i.weather && !s && this._follow();
+    s && this._garden().catch((e) => this._dead || this._host.failed(e)), t.weather !== i.weather && !s && this._follow();
   }
   stop() {
     this._dead = !0, cancelAnimationFrame(this._raf), clearTimeout(this._timer), this._ro?.disconnect(), this._canvas.remove(), this._gl.getExtension("WEBGL_lose_context")?.loseContext();
@@ -297,7 +297,9 @@ class H {
   }
   async _image(t, i = !0) {
     const s = new Image();
-    s.crossOrigin = "anonymous", s.src = this._host.url(t), await s.decode();
+    s.crossOrigin = "anonymous", s.src = await this._host.url(t), await s.decode().catch((a) => {
+      throw this._host.missing(`${t}: ${a}`);
+    });
     const e = this._gl, o = e.createTexture();
     return e.bindTexture(e.TEXTURE_2D, o), e.texImage2D(e.TEXTURE_2D, 0, e.RGBA8, e.RGBA, e.UNSIGNED_BYTE, s), i && e.generateMipmap(e.TEXTURE_2D), this._params(i), o;
   }

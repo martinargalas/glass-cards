@@ -1,7 +1,7 @@
 # The demo home, rooms layout: a dock at the side opens the pop-ups, a dock at the bottom picks the room (`demo: true`).
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
 # Taken from the test HA's glass-rooms dashboard by private/rooms-from-ha.mjs.
-title: Glass demo – rooms
+title: Glass demo – Rooms
 # under the wallpaper, until the cards have loaded: without it Home Assistant shows the theme's own picture first
 # (here and not on a view: Home Assistant's first drawing doesn't know the view yet)
 background: "#1b2133"
@@ -1548,9 +1548,7 @@ views:
           wallpaper: glass:room-brown-night
         palette: lagoon
         overlay_source:
-          dashboard: glass-demo-rooms-popups
-          view: tablet
-          nav: false
+          view: home
         overlay:
           - type: custom:glass-alarm-ring
             display: popup
@@ -1578,13 +1576,14 @@ views:
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
+            responsive:
+              mobile:
+                side: bottom
+                compact: true
+                labels: true
         responsive:
           mobile:
             padding: 12px 14px 16px
-            overlay_source:
-              dashboard: glass-demo-rooms-popups
-              view: mobile
-              nav: false
         padding: 12px 24px 8px
         main:
           - type: custom:glass-panel
@@ -1638,9 +1637,7 @@ views:
           wallpaper: glass:room-brown-night
         palette: lagoon
         overlay_source:
-          dashboard: glass-demo-rooms-popups
-          view: tablet
-          nav: false
+          view: home
         overlay:
           - type: custom:glass-alarm-ring
             display: popup
@@ -1668,13 +1665,14 @@ views:
               - icon: mdi:cctv
                 name: Security
                 link: "#security"
+            responsive:
+              mobile:
+                side: bottom
+                compact: true
+                labels: true
         responsive:
           mobile:
             padding: 12px 14px 16px
-            overlay_source:
-              dashboard: glass-demo-rooms-popups
-              view: mobile
-              nav: false
         padding: 12px 24px 8px
         main:
           - type: custom:glass-panel

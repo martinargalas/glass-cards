@@ -1,6 +1,6 @@
 # Glass Cards – the demo dashboard's pop-ups (glass-popup, no Bubble Card needed), one section each.
 # The demo dashboard loads them with overlay_source.
-title: Glass demo – pop-ups
+title: Glass demo – Classic – pop-ups
 views:
   - title: Tablet
     path: tablet

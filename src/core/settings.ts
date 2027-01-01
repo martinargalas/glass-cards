@@ -1,4 +1,14 @@
+import type { PictureSource } from "./weather-pictures";
 import type { GlassMode, HomeAssistant } from "./types";
+
+/** What the house drawn behind the cards shows: its weather and garden (core/house); `calm`: nothing moves. */
+export interface HouseSky {
+  weather: string;
+  garden: string;
+  calm?: boolean;
+  /** where the cameras' pictures of this weather come from (core/weather-pictures); none = their sunny ones */
+  cameras?: PictureSource;
+}
 
 /**
  * Dashboard-wide defaults. `glass-dashboard` writes them from its config,
@@ -18,8 +28,8 @@ export interface GlassSettings {
   mode: "mobile" | "tablet" | "desktop";
   /** Day / night as glass-dashboard decided it (its `appearance`, e.g. by the sun); undefined = HA's dark mode. */
   dark?: boolean;
-  /** The dashboard's house (`house:`) stands under a grey sky; undefined = no house. */
-  overcast?: boolean;
+  /** The weather and garden of the dashboard's house (`house:`); undefined = no house. */
+  sky?: HouseSky;
   /** The dashboard's accent colour (CSS colour), undefined = none. */
   accent?: string;
   /** The theme's two other colours (`palette`): only where a card's setting names them. */
@@ -93,14 +103,14 @@ export function isDark(hass?: HomeAssistant, el?: Element): boolean {
   return fromDashboard(el, "glassNight") ?? settings.dark ?? !!hass?.themes?.darkMode;
 }
 
-/** The house behind the cards has a grey sky now (the demo's cameras show the same weather). */
-export function houseOvercast(el?: Element): boolean {
-  return fromDashboard(el, "glassOvercast") ?? settings.overcast ?? false;
+/** The weather and garden of the house behind the cards (the demo's cameras show the same); undefined = no house. */
+export function houseSky(el?: Element): HouseSky | undefined {
+  return fromDashboard<HouseSky>(el, "glassSky") ?? settings.sky;
 }
 
 /** A house with weather is drawn behind the cards. */
 export function houseDrawn(el?: Element): boolean {
-  return (fromDashboard(el, "glassOvercast") ?? settings.overcast) !== undefined;
+  return houseSky(el) !== undefined;
 }
 
 /** Editor preview forced to day / night: true / false; undefined = no override. */
@@ -108,9 +118,9 @@ export function previewNight(el?: Element): boolean | undefined {
   return fromDashboard(el, "glassPreviewNight");
 }
 
-function fromDashboard(el: Element | undefined, fn: "glassNight" | "glassPreviewNight" | "glassOvercast"): boolean | undefined {
+function fromDashboard<T = boolean>(el: Element | undefined, fn: "glassNight" | "glassPreviewNight" | "glassSky"): T | undefined {
   for (let n: Node | null | undefined = el?.parentNode; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
-    const v = (n as unknown as { [k: string]: (() => boolean | undefined) | undefined })[fn]?.();
+    const v = (n as unknown as { [k: string]: (() => T | undefined) | undefined })[fn]?.();
     if (v !== undefined) return v;
     if ((n as Element).tagName === "GLASS-DASHBOARD") return undefined;
   }

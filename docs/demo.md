@@ -15,10 +15,10 @@ devices and no entities are added to Home Assistant.
 
 The same made-up home comes laid out three ways – pick one, or add more:
 
-| | **By room** | **House** | **Classic** |
+| | **Rooms** | **House** | **Classic** |
 | --- | --- | --- | --- |
 | | ![The rooms demo](images/tablet-rooms.webp) | ![The house demo](images/house/small.webp) | ![The classic demo](images/tablet-day.webp) |
-| In the sidebar | **Glass demo – rooms** | **Glass demo – house** | **Glass demo** |
+| In the sidebar | **Glass demo – Rooms** | **Glass demo – House** | **Glass demo – Classic** |
 | The page | one room at a time, its devices in pictures | a photo of the house, the most used cards beside it | all the rooms, a photo of each, the time and weather beside them |
 | Rooms | the dock at the bottom picks the room | a page of its own: **Rooms** in the dock at the top | room cards on the page |
 | Pop-ups open from | a dock at the side: Energy, Alerts, Devices, Climate, Security | a dock at the side: Alerts, Activity, Calendar, Security, Scenes, Music | a dock at the bottom |
@@ -30,7 +30,7 @@ Which one suits your home: [A new dashboard](studio.md#a-new-dashboard).
 
 ### House
 
-**Glass demo – house** – a large photo of the house, by day and at night, and the home's most used cards on one calm surface beside it.
+**Glass demo – House** – a large photo of the house, by day and at night, and the home's most used cards on one calm surface beside it.
 
 - **Home, Rooms, Devices, Climate, Energy** are in a dock at the top; what isn't there – Alerts, Activity, Calendar, Security, Scenes and Music – at the side; who is home is in the right corner. The weekly schedule and the air are tabs of Climate. Activity, Calendar, Security, Scenes and Music are its own pop-ups, the others the rooms demo's.
 - **Security** shows four cameras at once, with the recordings of all of them beside; a tap on one shows it alone.
@@ -55,32 +55,29 @@ never touches the others.
    `http://homeassistant.local:8123/lovelace/0?glass-studio`.
 2. Click **New dashboard** in the top bar and pick a layout by its picture – **Day** / **Night** shows it at that time.
 
-**House** is added only when you pick it. With **By room** or **Classic**, the first time adds both of them: the one you picked in the sidebar (it opens in Dashboard
-Studio) and the other one beside it, hidden from the sidebar.
-Dashboard Studio says so and offers **Show in the sidebar**; you also find it in
-*Settings → Dashboards*. Later **Open it** under a picture just opens that layout – your changes are kept.
+It appears in the sidebar and opens in Dashboard Studio. Each layout is one dashboard, with its pop-ups inside. Later
+**Open it** under a picture just opens that layout – your changes are kept.
 
 After an install, the bell gets a notification **Glass Cards are installed** with
-**Install the demo dashboard →** – the same, without Dashboard Studio ([Install → Your first Glass dashboard](install.md#your-first-glass-dashboard)).
+**Install the demo dashboard →** – it adds **Glass demo – Rooms**; the other two are under **New dashboard** ([Install → Your first Glass dashboard](install.md#your-first-glass-dashboard)).
 An administrator without a demo who opens Dashboard Studio is offered the rooms layout above the
 preview (**Show it** / **Not now** – *Not now* asks again with a newer demo).
 
-**Already have the classic demo?** The rooms layout is added beside it once, hidden from the
-sidebar, and Dashboard Studio tells you (**Show in the sidebar**). Delete it and it stays deleted.
-
 > You need to be an administrator to add a dashboard.
 
-The classic and the rooms layout add two dashboards each: **Glass demo** and, hidden from the sidebar, **Glass demo – pop-ups**
-(the pop-up windows live there, as Glass Cards keeps them – see [Layout → Pop-ups](layout.md#pop-ups)).
-The rooms layout: **Glass demo – rooms** and **Glass demo – rooms – pop-ups**.
-The house layout is one dashboard, **Glass demo – house**: its pop-ups are inside it.
+### A demo from version 1.12 or older
 
-> A house demo you added earlier and changed keeps its pop-ups in **Glass demo – house – pop-ups**. Keep
-> that dashboard too; the newest house demo doesn't use it.
+Up to version 1.12 the demos kept their pop-ups in a second dashboard, hidden from the sidebar (**Glass demo – pop-ups**,
+**Glass demo – rooms – pop-ups**). Now they are inside the demo. What happens to yours:
 
-> **Keep the pop-ups dashboard.** It is hidden from the sidebar but listed in *Settings → Dashboards*.
-> The demo's pop-ups – and what you change in them – live there. Deleted by mistake? Pick the same
-> layout under **New dashboard** again: it comes back.
+- **You didn't change the demo:** the update brings the pop-ups inside and gives it its new name – **Glass demo** is now
+  **Glass demo – Classic**, **Glass demo – rooms** is **Glass demo – Rooms**. A name you gave it stays. Dashboard Studio then
+  offers to delete the old pop-ups dashboard, if no other dashboard uses it.
+- **You changed it:** nothing changes by itself, not even the name. Dashboard Studio offers **Move them inside**: the
+  pop-ups, with your changes, move into the demo. Until you do that, keep the pop-ups dashboard.
+
+Dashboard Studio leaves such a dashboard out of its list. Open it anyway, and you get the dashboard that uses it, with its
+pop-ups in the structure. The same goes for [pop-ups of your own in a separate dashboard](layout.md#pop-ups).
 
 **What it adds to your Home Assistant's files:** nothing beyond the Glass Cards download itself.
 The demo's pictures – the rooms, cameras, wallpapers and the small device pictures of the rooms
@@ -184,20 +181,19 @@ run on the made-up home.
 
 ## A new version of the demo
 
-New versions of Glass Cards often bring a new demo, with the newest cards on it. **A demo you changed is never written over** – not the classic one, not the rooms one, not the house one, not their pop-ups. Each layout gets its own updates – the rooms one is **Glass demo – rooms – newest** and **Glass demo – rooms – mine** below, the house one the same with **– house**. What happens to yours depends on whether you changed it:
+New versions of Glass Cards often bring a new demo, with the newest cards on it. **A demo you changed is never written over** – not the classic one, not the rooms one, not the house one. Each layout gets its own updates – the rooms one is **Glass demo – Rooms – newest** and **Glass demo – Rooms – mine** below, the others the same with **– House** and **– Classic**. What happens to yours depends on whether you changed it:
 
 - **You didn't change it:** it's brought up to date the next time an administrator opens it. The old one is kept in the browser, and **Undo the last save** in Dashboard Studio puts it back.
 - **You changed it:** it stays exactly as it is. Dashboard Studio shows *A new demo dashboard is available* with what's new, and offers:
-  - **Open the newest demo**: adds a second demo beside yours, **Glass demo – newest**, with its own pop-ups. From then on it's the one that gets the new demos.
+  - **Open the newest demo**: adds a second demo beside yours, **Glass demo – Classic – newest**. From then on it's the one that gets the new demos.
   - **Replace mine**: your demo becomes the newest one. Your version is kept in the browser for **Undo the last save**.
   - **Not now**: it asks again with the next new demo.
 
-**Glass demo – newest** belongs to the cards: the next new demo is written over it. If you changed it, Dashboard Studio asks first and offers **Keep mine as my own**: your version is copied to **Glass demo – mine** (it never gets updates), and the newest demo takes its place. In Dashboard Studio, **Delete this demo** removes it with its pop-ups – your own dashboards aren't touched.
+**Glass demo – Classic – newest** belongs to the cards: the next new demo is written over it. If you changed it, Dashboard Studio asks first and offers **Keep mine as my own**: your version is copied to **Glass demo – Classic – mine** (it never gets updates), and the newest demo takes its place. In Dashboard Studio, **Delete this demo** removes it – your own dashboards aren't touched.
 
 ## Remove it
 
 In Dashboard Studio, **Delete this demo** on the demo you have open. Or by hand in
-**Settings → Dashboards**: delete **Glass demo** and **Glass demo – pop-ups** (and **Glass demo – newest**
-with its pop-ups, if you have it); for the rooms layout the same with **– rooms** in the names. The house layout
-is one dashboard, **Glass demo – house** (an older one also has **Glass demo – house – pop-ups**).
+**Settings → Dashboards**: delete the one with its name. A demo from version 1.12 or older may also have a dashboard
+with **– pop-ups** in its name – delete that one too, if no other dashboard of yours uses it.
 That's all there is to it.

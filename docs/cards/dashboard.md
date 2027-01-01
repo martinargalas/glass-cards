@@ -193,7 +193,7 @@ fold_glass: frosted   # the round button's material; left out: as the panel
 | `left` | BaseCardConfig[] | Left panel (YAML) |
 | `main` | BaseCardConfig[] | Main panel (YAML) |
 | `overlay` | BaseCardConfig[] | Overlay – pop-ups (YAML) |
-| `overlay_source` | OverlaySource \| OverlaySource[] | Load pop-ups / navigation from another dashboard instead of listing them here. |
+| `overlay_source` | OverlaySource \| OverlaySource[] | Load pop-ups / navigation from another dashboard, or another page of this one (`view` without `dashboard`), instead of listing them here. |
 | `overlay_theme` | string | HA theme whose variables the pop-ups get (their card_mod styles usually read theme variables), independent of the theme the user has selected. A name, or { light, dark } following the dashboard's appearance. |
 | `demo` | boolean | Run every card on the made-up demo home instead of this Home Assistant's devices (src/demo). |
 | `motion` | boolean | Cards rise into place when the dashboard shows and when a page changes (default on). |

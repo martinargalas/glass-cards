@@ -60,8 +60,6 @@ const NOTE = "glass_cards_demo";
 /** The YouTube playlist of Glass Cards videos. */
 const VIDEOS = "https://www.youtube.com/playlist?list=PLIpSbG71Ky3o";
 const INSTALL = "glass-demo=install";
-/** The hidden demo added along (the studio tells about it once it's open). */
-export const ALSO_KEY = "glass-demo-also";
 
 /** The notification's link: the demo home installed, then opened in Dashboard Studio. */
 async function installFromUrl() {
@@ -75,9 +73,8 @@ async function installFromUrl() {
   syncLang(hass as any);
   await loadLang();
   try {
-    const { url, also } = await (await loadEditor()).addDemos(hass, "rooms");
+    const url = await (await loadEditor()).addDemoDashboard(hass, "rooms");
     await (hass as any).callService?.("persistent_notification", "dismiss", { notification_id: NOTE }).catch(() => undefined);
-    if (also) sessionStorage.setItem(ALSO_KEY, also.url);
     navigate(`/${url}/0?glass-studio=${url}`);
   } catch (e: any) {
     await (hass as any).callService?.("persistent_notification", "create", {

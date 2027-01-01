@@ -8,6 +8,7 @@ with the time of year and turns white when snow lies. Take one of two ready hous
 
 - [What you need](#what-you-need)
 - [Turn it on](#turn-it-on)
+- [Where the pictures come from](#where-the-pictures-come-from)
 - [How the weather, the seasons and the night change](#how-the-weather-the-seasons-and-the-night-change)
 - [Snow that stays on the ground](#snow-that-stays-on-the-ground)
 - [Try every weather now](#try-every-weather-now)
@@ -37,13 +38,36 @@ with the time of year and turns white when snow lies. Take one of two ready hous
 1. Open your dashboard in [Dashboard Studio](studio.md) and click **Dashboard** at the top of the list on the left.
 2. On the right pick **Appearance**, stay on **By day**, and open **Background**.
 3. Click **House with weather**.
+   With a photo of a house already behind the cards, the weather icon above the preview takes you straight here – until you have tried it once.
 4. Pick **Modern house** or **Classic house** – or [**Your own photo**](#your-own-house).
+   For a ready house, say [where its pictures come from](#where-the-pictures-come-from).
 5. **Weather by** – your weather entity. Empty = the first one in Home Assistant.
 6. **Garden** – leave **By the date and snow** and the seasons change by themselves.
 7. **Snow lying** – a sensor that says snow lies outside. Optional, see [below](#snow-that-stays-on-the-ground).
 8. Save.
 
 ![Background in Dashboard Studio](images/live-weather/background.webp)
+
+## Where the pictures come from
+
+The two ready houses have a picture of every season in the sun, under clouds and at night. They would double the
+installation, so they are not in it: when you pick a house, a window tells you how large they are, and asks.
+
+| | Save to Home Assistant (local) | Show from GitHub (online) |
+| --- | --- | --- |
+| Downloaded | once, by the Studio | by each device into its browser's cache, once for the pictures it shows |
+| Without the internet | works | only the photo of the house |
+| Who sees it | nobody | GitHub sees the IP address of the device |
+
+- **Modern house** – 21 pictures, 6.5 MB. **Classic house** – 21 pictures, 8.8 MB. In a demo dashboard also its cameras in the same weather, 37 pictures, 4.5 MB.
+- Saved in Home Assistant they take about half as much again, as it doesn't store the WebP format.
+- Saved once, they serve every dashboard and every device, and stay through updates of the cards.
+- **Changed your mind?** Above the houses it says where the pictures come from; click **Change** and pick the other way.
+  From GitHub to Home Assistant they are saved then; from Home Assistant to GitHub the saved ones stay until you click
+  **Delete from Home Assistant** in the same window.
+- The choice is per dashboard and house.
+
+Until you answer, the house is a still photo and nothing is downloaded.
 
 ## How the weather, the seasons and the night change
 
@@ -287,6 +311,7 @@ You can close the editor at any time: the work stays in this browser, so carry o
 
 ## Privacy
 
+- **The pictures of a ready house** come from GitHub only if you say so, or once while the Studio saves them ([more](#where-the-pictures-come-from)).
 - **The editor measures the photo in your browser** and sends it nowhere for it. It only downloads the measuring model, from Hugging Face and jsDelivr.
 - **An image generator does get your photo.** Before you upload it, cover the house number, number plates and anything else that says where you live, and read how the service uses pictures.
 - **In Home Assistant** the pictures have long random addresses. Anyone who knows an address can open that picture, also without signing in.
@@ -297,6 +322,7 @@ You can close the editor at any time: the work stays in this browser, so carry o
 type: custom:glass-dashboard
 house:
   scene: modern                              # modern | classic | own (made by the editor)
+  pictures: online                           # a ready house: from GitHub; the Studio writes here the saved ones. None = only the photo
   weather: weather.home                      # empty = the first one in Home Assistant
   garden: auto                               # auto | summer | autumn | bare | snow
   snow: binary_sensor.snow_on_the_ground     # on while snow lies
@@ -307,7 +333,8 @@ The house takes the wallpaper's place. On a phone it is a still photo, by day an
 
 ## Troubleshooting
 
-- **The house doesn't move.** Animations are off on the dashboard, or the device asks for less motion. Without WebGL in the browser the photo stays, too.
+- **The house doesn't move.** Under the houses it says **Only the photo is shown**: pick where the pictures come from. Or the device has no internet, or a saved picture was deleted from Home Assistant.
+- **It still doesn't move.** Animations are off on the dashboard, or the device asks for less motion. Without WebGL in the browser the photo stays, too.
 - **The garden is green although snow lies.** It has stopped snowing and **Snow lying** is empty, or its sensor is off.
 - **The garden is always summer.** A season without its picture shows summer. For your own house add at least the overcast picture of each season; also check that **Garden** says **By the date and snow**.
 - **The sky is grey on a clear day.** Your photo is an overcast one and **Summer – Sun** is missing.

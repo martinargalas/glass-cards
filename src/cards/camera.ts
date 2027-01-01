@@ -13,9 +13,12 @@ import { materials, matTint, type Material } from "../core/materials";
 import { cssColor } from "../core/colors";
 import { CAMERA_PARTS } from "../core/card-parts";
 import { buildChildren, forward, type ChildEl, type Mode } from "../core/container";
-import { hour12, houseOvercast, isDark, language, resolveGlass, settings } from "../core/settings";
+import { WEATHERS } from "../core/house";
+import { skyFalls, watchSky, type CameraSky, type SkyCanvas } from "./camera-weather";
+import { hour12, houseSky, isDark, language, resolveGlass, settings } from "../core/settings";
 import { screenUnits } from "../core/layout";
 import { assetUrl, webglAvailable } from "../core/liquid-gl";
+import { BESIDE, onlineAddress, pictureNow, savedUrl } from "../core/weather-pictures";
 import { conditionEntities, evalCondition, type Condition } from "../core/conditions";
 import { getSelected, onSelected, setOptions, setSelected, type SelectOption } from "../core/select";
 import type { ChipConfig } from "./status-bar";
@@ -312,8 +315,21 @@ const demoCam = (d: CameraDef) => {
   const n = `${d.frigate_camera ?? ""} ${d.camera ?? ""} ${d.name ?? ""}`;
   return /garage/i.test(n) ? "garage" : /terrace/i.test(n) ? "terrace" : /garden|zahrad/i.test(n) ? "garden" : "front";
 };
-/** the camera's picture now: at night, under a grey sky while the house behind the cards has one, else in the sun */
-const demoView = (d: CameraDef, night: boolean, el: Element) => demoFile(`camera-${demoCam(d)}${night ? "-night" : houseOvercast(el) ? "-grey" : ""}.jpg`);
+/** the camera's picture now: the garden of the house behind the cards, at night, under a grey sky or in the sun – with its weather falling over it */
+function demoView(d: CameraDef, night: boolean, el: Element & { requestUpdate(): void }) {
+  const cam = demoCam(d);
+  const sky = houseSky(el);
+  const light = night ? "-night" : sky && WEATHERS[sky.weather]?.look.over ? "-grey" : "";
+  // the garage at night: its window is dark, the same all year
+  const garden = sky && ["autumn", "bare", "snow"].includes(sky.garden) && !(cam === "garage" && night) ? sky.garden : undefined;
+  const plain = demoFile(`camera-${cam}${night ? "-night" : ""}.jpg`);
+  // the pictures of a season or an overcast day are not in the installation: the plain one until they are here
+  const name = garden ? `${cam}-${garden}${light}.webp` : light === "-grey" ? `${cam}-grey.jpg` : undefined;
+  const from = sky?.cameras;
+  const url = !name ? plain : BESIDE ? demoFile(`camera-${name}`) : from ? (pictureNow(from === "online" ? onlineAddress("cameras", name) : savedUrl(from, name.replace(/\.\w+$/, "")), () => el.requestUpdate()) ?? plain) : plain;
+  const over: CameraSky | undefined = sky && skyFalls(sky.weather) ? { url, cam, weather: sky.weather, night, calm: !!sky.calm } : undefined;
+  return html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(url)}></video>${over ? html`<canvas class="sky" .sky=${over}></canvas>` : nothing}`;
+}
 /** the demo's recordings: [picture, minutes ago, length s, labels, alert] */
 const DEMO_RECS: Record<string, [number, number, number, string[], boolean][]> = {
   front: [
@@ -910,6 +926,8 @@ class GlassCamera extends GlassElement<CameraConfig> {
   override connectedCallback() {
     super.connectedCallback();
     if (this.hasUpdated) this._syncGroup();
+    // back on its page: the demo's weather goes on
+    if (this.hasUpdated && isDemo(this._hass)) watchSky(this.renderRoot.querySelectorAll<SkyCanvas>("canvas.sky"));
     this._ro = new ResizeObserver(([e]) => this._layoutBy(e.contentRect.width));
     this._ro.observe(this);
     document.addEventListener("fullscreenchange", this._onFs);
@@ -1035,6 +1053,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
 
   protected override updated(changed: PropertyValues) {
     super.updated(changed);
+    if (isDemo(this._hass)) watchSky(this.renderRoot.querySelectorAll<SkyCanvas>("canvas.sky"));
     this._syncGroup();
     // a clip fetched whole (iOS) freed once it's no longer the one playing
     if (changed.has("_play")) {
@@ -1164,7 +1183,9 @@ class GlassCamera extends GlassElement<CameraConfig> {
       @dblclick=${this._onDbl}
     >
       ${demoPics(this._hass, d) && (p?.rec || (!p && showLive))
-        ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p?.rec ? p.rec.thumb : demoView(d!, isDark(this._hass, this), this))}></video>`
+        ? p?.rec
+          ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(p.rec.thumb)}></video>`
+          : demoView(d!, isDark(this._hass, this), this)
         : p
         ? html`<video
             class="clip"
@@ -1317,6 +1338,9 @@ class GlassCamera extends GlassElement<CameraConfig> {
     this._z.y = Math.min(0, Math.max(h * (1 - s), this._z.y));
     el.style.transformOrigin = "0 0";
     el.style.transform = s > 1.001 ? `translate(${this._z.x}px, ${this._z.y}px) scale(${s})` : "";
+    // the demo's weather goes with its picture
+    const sky = this.renderRoot.querySelector<HTMLElement>(".stage > canvas.sky");
+    if (sky) Object.assign(sky.style, { transformOrigin: "0 0", transform: el.style.transform });
     stage.classList.toggle("zoomed", s > 1.001);
     // the glass over it shows the new spot
     cancelAnimationFrame(this._zRaf);
@@ -1570,7 +1594,7 @@ class GlassCamera extends GlassElement<CameraConfig> {
           ${!live
             ? nothing
             : demoPics(hass, d)
-              ? html`<video class="live demo" muted autoplay playsinline .srcObject=${demoStream(demoView(d, night, this))}></video>`
+              ? demoView(d, night, this)
               : (this._liveEl(i) ?? nothing)}
           <button class="over" aria-label=${name} @click=${() => this._choose(i)}>
             <span class="pill live-dot ${m.cls || "plain"}" style=${m.style}><i></i><span>${name}</span></span>
@@ -2290,6 +2314,17 @@ class GlassCamera extends GlassElement<CameraConfig> {
       }
       .stage > video.live {
         object-fit: cover;
+      }
+      canvas.sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+      .fit-contain > canvas.sky {
+        object-fit: contain;
       }
       .live-dot .cam {
         font-weight: 500;

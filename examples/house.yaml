@@ -1,7 +1,7 @@
 # The demo home, house layout: a photo of the house, a big clock on it (a tablet) and the home's cards at the side (`demo: true`).
 # Source of src/demo/dashboard.ts (scripts/demo-dashboard.mjs) – edit here; the build regenerates it.
 # Its own pop-ups are here; those of the rooms demo it doesn't have (rooms-popups.yaml, tablet) the build puts in its overlay.
-title: Glass demo – house
+title: Glass demo – House
 # under the wallpaper, until the cards have loaded: without it Home Assistant shows the theme's own picture first
 # (here and not on a view: Home Assistant's first drawing doesn't know the view yet)
 background: "#1b2133"

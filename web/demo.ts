@@ -43,6 +43,12 @@ const q = new URLSearchParams(location.search);
 const DASHES: Record<string, typeof DEMO_DASHBOARD> = { rooms: ROOMS_DASHBOARD, house: HOUSE_DASHBOARD };
 const views = (DASHES[q.get("dash") ?? ""] ?? DEMO_DASHBOARD).views;
 const base = structuredClone((views.find((v: { path?: string }) => v.path === q.get("view")) ?? views[0]).cards[0]);
+// a page that takes its pop-ups from another one: there is no Home Assistant to ask for it here
+if (base.overlay_source?.view) {
+  const from = views.find((v: { path?: string }) => v.path === base.overlay_source.view)?.cards[0];
+  base.overlay = [...structuredClone(from?.overlay ?? []).filter((c: { type: string }) => c.type === "custom:glass-popup"), ...(base.overlay ?? [])];
+  delete base.overlay_source;
+}
 // trying a pop-up out: cards kept in sessionStorage (glass-demo-overlay, a JSON list) join the overlay
 try {
   const extra = JSON.parse(sessionStorage.getItem("glass-demo-overlay") ?? "[]");

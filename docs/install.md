@@ -56,11 +56,10 @@ Pop-ups need nothing else: Glass Cards have [their own](cards/popup.md).
 3. If you're an administrator, the **bell** (notifications) gets **Glass Cards are installed**.
    It stays there, on every page, until you close it.
 4. Click **Install the demo dashboard →**. The demo home appears in the sidebar as
-   **Glass demo – rooms** and opens in Dashboard Studio: every card on a made-up home – a tour of
-   everything Glass Cards can do, which never touches your devices. Beside it, hidden from the
-   sidebar, comes **Glass demo** (all the rooms together on one page) – Dashboard Studio offers
-   **Show in the sidebar**; it's also in *Settings → Dashboards*. A third layout, **House** – a photo of the house with the
-   most used cards – you add under **New dashboard**. See [the demo dashboard](demo.md).
+   **Glass demo – Rooms** and opens in Dashboard Studio: every card on a made-up home – a tour of
+   everything Glass Cards can do, which never touches your devices. Two more layouts are
+   under **New dashboard** in Dashboard Studio: **House** – a photo of the house with the most used cards – and **Classic** –
+   all the rooms together on one page. See [the demo dashboard](demo.md).
 5. Like one of them? [Make it your own](recipes-advanced.md#a-demo-made-your-own).
 
 Nothing is created until you click. The notification comes once – closed without a click, it
@@ -75,8 +74,8 @@ also [on YouTube](https://www.youtube.com/playlist?list=PLIpSbG71Ky3o), the inst
 
 ### A dashboard from your own rooms
 
-Dashboard Studio (`?glass-studio`) builds one more: **New dashboard → From your rooms** – the demo's layout on
-your own home, as **Glass** in the sidebar:
+Dashboard Studio (`?glass-studio`) builds one more: **New dashboard → Glass home** – the demo's layout on
+your own home, as **Glass home** in the sidebar:
 
 - **Rooms are your areas.** Each area with lights, blinds, a thermostat, a TV or speaker or a
   temperature sensor gets a room card with them (devices count too: an entity is in its

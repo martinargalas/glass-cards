@@ -1,6 +1,7 @@
 import type { HomeAssistant } from "./types";
 import { forgetPicture, scheduleAll, wallpaperUrl } from "./liquid-gl";
 import type { HouseScene } from "./house-scene";
+import { BESIDE, PictureMissing, onlineAddress, pictureUrl, savedUrl, sourceOf, type HousePictures, type PictureSet, type PictureSource } from "./weather-pictures";
 
 /**
  * A house behind the dashboard that follows the weather (`house:` of glass-dashboard): a photo in layers,
@@ -18,6 +19,8 @@ export interface HouseConfig {
   garden?: string;
   /** on while snow lies (binary_sensor, input_boolean); none = the garden is white only while it snows. */
   snow?: string;
+  /** Where a ready house's weather pictures come from: `online` (GitHub) or saved in Home Assistant by the editor; none = not picked, only the photo. */
+  pictures?: HousePictures;
 }
 /** One garden of an own house: addresses of its pictures. */
 export interface OwnGarden {
@@ -60,10 +63,12 @@ export interface House {
   /** a phone's own photo (tall) */
   phoneDay?: string;
   phoneNight?: string;
+  /** where its pictures come from is not picked yet: only its photo is shown */
+  still?: boolean;
 }
-/** A sample house's layers beside the bundle; `photo`: the garden its photo shows, where a clear day is the photo as it is. */
-const sample = (id: string, photo?: string) => (garden: string, dark: boolean): HouseFiles => {
-  const f = (name: string) => `glass:house/${id}-${name}.webp`;
+/** A sample house's layers, from where `source` says; `photo`: the garden its photo shows, where a clear day is the photo as it is. */
+const sample = (id: PictureSet, photo?: string, source?: PictureSource) => (garden: string, dark: boolean): HouseFiles => {
+  const f = (name: string) => (BESIDE ? `glass:house/${id}-${name}.webp` : source && source !== "online" ? savedUrl(source, name) : onlineAddress(id, name));
   return {
     night: dark,
     photo: garden === photo ? `glass:house-${dark ? "night" : "day"}` : undefined,
@@ -84,8 +89,20 @@ export const GARDENS: [string, string][] = [
   ["snow", "Snow lying"],
 ];
 
+/** the ready houses met so far with a source of their pictures: the same one stays the same object */
+const samples = new Map<string, House>();
 /** The house of a dashboard's config; undefined = none (or one this version does not know). */
-export const houseOf = (cfg: HouseConfig | undefined): House | undefined => (cfg?.scene === "own" ? ownHouse(cfg.own) : cfg?.scene ? HOUSES.find((h) => h.id === cfg.scene) : undefined);
+export function houseOf(cfg: HouseConfig | undefined): House | undefined {
+  if (cfg?.scene === "own") return ownHouse(cfg.own);
+  const h = cfg?.scene ? HOUSES.find((x) => x.id === cfg.scene) : undefined;
+  if (!h || BESIDE) return h;
+  const source = sourceOf(cfg!.pictures, h.id as PictureSet);
+  const key = `${h.id} ${JSON.stringify(source)}`;
+  let out = samples.get(key);
+  if (!out && samples.size > 8) samples.clear();
+  if (!out) samples.set(key, (out = { ...h, files: sample(h.id as PictureSet, h.id === "modern" ? "summer" : undefined, source), still: !source }));
+  return out;
+}
 
 /** the own houses met so far, by what they are made of: the same one stays the same object */
 const owns = new Map<string, House>();
@@ -230,6 +247,8 @@ export class HouseWeather {
   private _view?: HouseView;
   private _url?: string;
   private _turn = 0;
+  private _again?: number;
+  private _wait = 60000;
 
   constructor(
     private _preview: boolean,
@@ -268,7 +287,8 @@ export class HouseWeather {
       const { HouseScene } = await import("./house-scene");
       if (turn !== this._turn || !this._host || !this._view) return;
       const scene = new HouseScene(this._host, this._view, {
-        url: (address) => wallpaperUrl(address)!,
+        url: (address) => pictureUrl(wallpaperUrl(address) ?? ""),
+        missing: (why) => new PictureMissing(why),
         look: (w) => WEATHERS[w].look,
         still: (url, blob, of) => {
           if (turn !== this._turn) return;
@@ -281,6 +301,7 @@ export class HouseWeather {
       });
       this._scene = scene;
       await scene.start();
+      this._wait = 60000;
     } catch (e) {
       this._fail(e, turn);
     }
@@ -288,6 +309,17 @@ export class HouseWeather {
 
   private _fail(e: unknown, turn: number) {
     if (turn !== this._turn) return;
+    // a picture did not come (no internet, Home Assistant starting): the photo for now, tried again later
+    if (e instanceof PictureMissing) {
+      console.info("glass-cards: the house's weather waits for its pictures", e.message);
+      const next = ++this._turn;
+      this._scene?.stop();
+      this._scene = undefined;
+      this._put(undefined);
+      this._again = window.setTimeout(() => void this._start(next), this._wait);
+      this._wait = Math.min(this._wait * 2, 900000);
+      return;
+    }
     console.warn("glass-cards: the house's weather cannot be drawn here, its photo stays", e);
     if (this._view) {
       broken.add(this._view.house);
@@ -315,6 +347,7 @@ export class HouseWeather {
   stop() {
     if (!this._host) return;
     this._turn++;
+    clearTimeout(this._again);
     if (this._preview) previews--;
     this._scene?.stop();
     this._scene = undefined;

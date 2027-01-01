@@ -1,6 +1,8 @@
 import { defineConfig, type Plugin } from "vite";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
+// @ts-ignore – plain JavaScript, shared with the scripts
+import { EDITIONS, SETS } from "./scripts/weather-pictures.mjs";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -74,7 +76,7 @@ const fileHashes = (): Plugin => ({
 
 export default defineConfig({
   plugins: [fileHashes()],
-  define: { __VERSION__: JSON.stringify(pkg.version) },
+  define: { __VERSION__: JSON.stringify(pkg.version), __WEATHER_EDITIONS__: JSON.stringify(EDITIONS), __WEATHER_SETS__: JSON.stringify(SETS) },
   build: {
     target: "es2021",
     outDir: "dist",

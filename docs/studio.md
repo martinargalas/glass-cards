@@ -44,7 +44,8 @@ and saves straight to Home Assistant.
 | Structure / Settings | Show or hide the side panels |
 | `{ }` | A wide YAML editor next to the preview |
 | ↶ ↷ | Undo and redo (⌘Z / Ctrl+Z, ⇧⌘Z) |
-| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **By room**, **House** and **Classic** – and **From your rooms**, a glass dashboard built from your own areas; administrators. [Which one to pick](#a-new-dashboard) |
+| Rename (the pencil beside the dashboard's name) | The name in the sidebar; administrators, dashboards not in YAML. The address stays, so links keep working. A demo the cards keep up to date becomes your own with your name; the demo called *newest* keeps its name, as the next version writes over it – you get a copy under your name instead. |
+| **New dashboard** | The dashboards you can add, by their pictures, by day and at night: the [demos](demo.md) – **Rooms**, **House** and **Classic** – and **Glass home**, a glass dashboard built from your own areas; administrators. [Which one to pick](#a-new-dashboard) |
 | **Save** | Saves. The clock-arrow button next to it undoes the last save. Opened from the card editor it reads **Done**: the card editor's **Save** saves. |
 
 ## A new dashboard
@@ -56,10 +57,10 @@ on **Add** puts the dashboard in your sidebar and opens it here. Your other dash
 
 | Pick | When you want | What you get |
 | --- | --- | --- |
-| **By room** | One room at a time, with many devices in each | The room picked in a dock at the bottom, devices in pictures |
+| **Rooms** | One room at a time, with many devices in each | The room picked in a dock at the bottom, devices in pictures |
 | **House** | A picture on the wall first, the controls beside it | A photo of the house, or [the weather outside over it](live-weather.md), and the most used cards; the rest in pages and pop-ups |
 | **Classic** | The whole home at a glance | A photo of every room on one page, the time and weather at the left |
-| **From your rooms** | Your own devices at once | A simple dashboard called **Glass**, a room card for each of your areas – [what it takes](install.md#a-dashboard-from-your-own-rooms) |
+| **Glass home** | Your own devices at once | A simple dashboard, a room card for each of your areas – [what it takes](install.md#a-dashboard-from-your-own-rooms) |
 | From scratch | Only what you put there | An empty dashboard – [Your first glass dashboard](first-dashboard.md) |
 
 - **The three demos run on a made-up home.** Nothing you do there reaches your devices, so add all of them and compare. What

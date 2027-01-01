@@ -10,7 +10,10 @@ import * as Shaders from "./house-shaders";
  * behind what stands nearer. On a slow device it draws less, on a clear sky nothing at all.
  */
 export interface SceneHost {
-  url(address: string): string;
+  /** an address to load; rejects when it cannot be had */
+  url(address: string): string | Promise<string>;
+  /** the error of a picture that did not load */
+  missing(why: string): Error;
   look(weather: string): Weather;
   /** `of`: a full one, of this view (undefined = a small one, on the way to another weather); no `url`: the photo as it is */
   still(url: string | undefined, blob?: Blob, of?: HouseView): void;
@@ -167,7 +170,7 @@ export class HouseScene {
     this._view = view;
     if (view.calm !== old.calm) this._idle = false;
     const other = view.garden !== old.garden || view.dark !== old.dark;
-    if (other) this._garden().catch((e) => console.warn("glass-cards: a garden of the house", e));
+    if (other) this._garden().catch((e) => this._dead || this._host.failed(e));
     // the glass follows once the other layers are in (see _garden)
     if (view.weather !== old.weather && !other) void this._follow();
   }
@@ -237,8 +240,10 @@ export class HouseScene {
   private async _image(name: string, mips = true): Promise<WebGLTexture> {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = this._host.url(name);
-    await img.decode();
+    img.src = await this._host.url(name);
+    await img.decode().catch((e) => {
+      throw this._host.missing(`${name}: ${e}`);
+    });
     const gl = this._gl;
     const t = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, t);

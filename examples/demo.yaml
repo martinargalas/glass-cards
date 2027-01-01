@@ -1,9 +1,9 @@
 # Glass Cards – the demo dashboard
 #
 # A made-up home (`demo: true`): every card runs on invented entities, so it works in any
-# Home Assistant without touching a real device. Its pop-ups (Bubble Card) are in
-# examples/demo-popups.yaml – Glass Studio's "Demo dashboard" button adds both.
-title: Glass demo
+# Home Assistant without touching a real device. Its pop-ups are in examples/demo-popups.yaml;
+# the build puts them in its overlay (a phone's in the phone's) – one dashboard in Home Assistant.
+title: Glass demo – Classic
 # under the wallpaper, until the cards have loaded: without it Home Assistant shows the theme's own picture first
 # (here and not on a view: Home Assistant's first drawing doesn't know the view yet)
 background: "#1b2133"

@@ -47,7 +47,7 @@ Short and complete, in YAML. Each one works in the [demo](demo.md) – put
 
 ### A rooms dashboard
 
-For a home with many devices – the [demo's](demo.md) **By room** layout. One room at a time,
+For a home with many devices – the [demo's](demo.md) **Rooms** layout. One room at a time,
 picked from a dock at the bottom; the places (devices, climate, energy, security) open as
 [glass pop-ups](cards/popup.md) from a dock at the side.
 

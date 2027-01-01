@@ -5,5 +5,5 @@
 export * as specs from "./specs";
 export { makeEditor } from "./editor";
 export { openStudio, openStandaloneStudio } from "./studio";
-export { addDemos, bundledPopups, checkDemos } from "./store";
+export { addDemoDashboard, bundledPopups, checkDemos } from "./store";
 export { loadEditor } from "./lazy";

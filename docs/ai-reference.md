@@ -160,7 +160,7 @@ All of them: [the cards](README.md#the-cards).
   coloured devices `color: accent-2` and `color: accent-3` instead of a hex, so the whole dashboard follows when the user picks
   another theme. The user's own three: `palette: custom` with `custom_palette`. See [Theme colours](appearance.md#theme-colours).
 - **Gradients** (`card_background`, after version 1.12.4) only when the user asks, and on one card a screen: see [Card backgrounds](appearance.md#card-backgrounds).
-- A house that follows the weather behind the cards is one block, `house: { scene: modern }` – [how](live-weather.md#in-yaml). The user's own photo is
+- A house that follows the weather behind the cards is one block, `house: { scene: modern, pictures: online }` (`online` = its pictures from GitHub: ask the user first; without it only a photo) – [how](live-weather.md#in-yaml). The user's own photo is
   made in Dashboard Studio only: point them to [the steps](live-weather.md#your-own-house), don't write `own` yourself.
 - Leave materials alone at first: `look` sets them all. `apple-home` for tiles on the wallpaper,
   `light` for a weak tablet. Which part takes which material: [Where liquid glass belongs](ai-changes.md#where-liquid-glass-belongs).
