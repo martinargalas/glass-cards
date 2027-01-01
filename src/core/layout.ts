@@ -248,8 +248,43 @@ export function trackList(v: string | (string | number)[] | undefined): string[]
 }
 
 /**
- * Drag on a line between two grid tracks (a `.grid-grip` inside the grid): both tracks
- * follow the pointer, at least 40 px each. `done` gets every track's size in layout px
+ * A dragged line in the large editor: it follows the pointer on its own (a transform, nothing laid out), and the
+ * cards take their new places once the pointer rests – laying them out and drawing their glass for every pixel is
+ * far too slow. `apply` puts the cards where the line is.
+ */
+export function towLine(grip: HTMLElement, axis: "x" | "y", apply: () => void) {
+  const REST = 150;
+  let want = 0;
+  let laid = 0;
+  let timer: number | undefined;
+  const rest = () => {
+    clearTimeout(timer);
+    timer = undefined;
+    if (want === laid) return;
+    laid = want;
+    apply();
+    grip.style.transform = "";
+  };
+  grip.style.willChange = "transform";
+  return {
+    /** The line's way from where it was grabbed, in layout px. */
+    to(px: number) {
+      want = px;
+      grip.style.transform = `translate${axis.toUpperCase()}(${want - laid}px)`;
+      clearTimeout(timer);
+      timer = window.setTimeout(rest, REST);
+    },
+    /** Let go: the cards to the line at once. */
+    end() {
+      rest();
+      grip.style.transform = grip.style.willChange = "";
+    },
+  };
+}
+
+/**
+ * Drag on a line between two grid tracks (a `.grid-grip` inside the grid): the line
+ * follows the pointer, both tracks once it rests (towLine), at least 40 px each. `done` gets every track's size in layout px
  * (the preview's scale taken out). Grips sit in the grid as absolutely placed items.
  */
 export function dragGridLine(e: PointerEvent, axis: "columns" | "rows", k: number, done: (px: number[]) => void) {
@@ -271,17 +306,21 @@ export function dragGridLine(e: PointerEvent, axis: "columns" | "rows", k: numbe
   const [a0, b0] = [sizes[k], sizes[k + 1]];
   const MIN = 40;
   let cur = sizes;
+  const tow = towLine(grip, axis === "columns" ? "x" : "y", () =>
+    box.style.setProperty(axis === "columns" ? "grid-template-columns" : "grid-template-rows", cur.map((v) => `${v.toFixed(1)}px`).join(" ")),
+  );
   const move = (ev: PointerEvent) => {
     const d = ((axis === "columns" ? ev.clientX : ev.clientY) - p0) / scale;
     const dd = Math.max(MIN - a0, Math.min(b0 - MIN, d));
     cur = sizes.map((v, i) => (i === k ? a0 + dd : i === k + 1 ? b0 - dd : v));
-    box.style.setProperty(axis === "columns" ? "grid-template-columns" : "grid-template-rows", cur.map((v) => `${v.toFixed(1)}px`).join(" "));
+    tow.to(dd);
   };
   const up = () => {
     grip.removeEventListener("pointermove", move);
     grip.removeEventListener("pointerup", up);
     grip.removeEventListener("pointercancel", up);
     grip.classList.remove("on");
+    tow.end();
     if (cur !== sizes) done(cur);
   };
   grip.addEventListener("pointermove", move);

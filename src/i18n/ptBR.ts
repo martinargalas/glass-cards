@@ -817,6 +817,7 @@ export const ptBR: Dict = {
   "This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.": "Este dashboard ainda não tem um dashboard Glass – Salvar adiciona uma visualização “Glass” com um.",
   "The dashboard could not be loaded:": "Não foi possível carregar o dashboard:",
   "Dashboard to edit": "Dashboard a editar",
+  "Open a dashboard": "Abrir um dashboard",
   "Overview": "Visão geral",
   "Glass dashboard in it": "Dashboard Glass dentro dele",
   "Undo the last save (the version kept in this browser)": "Desfazer o último salvamento (a versão guardada neste navegador)",

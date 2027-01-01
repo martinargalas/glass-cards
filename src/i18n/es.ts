@@ -817,6 +817,7 @@ export const es: Dict = {
   "This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.": "Este dashboard aún no tiene un dashboard Glass – Guardar añade una vista «Glass» con uno.",
   "The dashboard could not be loaded:": "No se pudo cargar el dashboard:",
   "Dashboard to edit": "Dashboard que editar",
+  "Open a dashboard": "Abrir un dashboard",
   "Overview": "Resumen",
   "Glass dashboard in it": "El dashboard Glass que contiene",
   "Undo the last save (the version kept in this browser)": "Deshacer el último guardado (la versión conservada en este navegador)",

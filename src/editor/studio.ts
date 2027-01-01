@@ -1,6 +1,7 @@
 import { scrollingStrip } from "../core/dock-strip";
 import { LitElement, css, html, nothing } from "lit";
 import { keyed } from "lit/directives/keyed.js";
+import { mdiArrowDown, mdiArrowUp, mdiCardOutline, mdiChevronDown, mdiChevronRight, mdiDeleteOutline, mdiDockRight } from "@mdi/js";
 import type { HomeAssistant } from "../core/types";
 import { buildChildren, cardSource, configForMode, forward, type ChildEl } from "../core/container";
 import { DEFAULT_WALLPAPER, PRESETS, areaOrder, bubblePopupIn, foldsAway, forgetSources, overlayOf, setEditedDashboard, overlayCards, parseAreas, popupOf, trackList, type OverlaySource, type Preset } from "../core/layout";
@@ -37,7 +38,7 @@ import { buttonFits, buttonName, dockShown, editButtons, getButtonClip, setButto
 import { lendDock, pickNext, returnDock, type DockLoan } from "../core/dock-lend";
 import { kindName, periodGroup, readPeriod, writePeriod, type PeriodKind } from "../core/period";
 import { getOptions, onAnyOptions, onOptions, onSelected } from "../core/select";
-import { setStill, stillTree } from "../core/motion";
+import { setStill, stillTree, unblurTree } from "../core/motion";
 import { onDockTabs } from "../core/dock-tabs";
 import { cardOrigin, pagePlaces, type PagePlace } from "../core/page-popups";
 
@@ -196,6 +197,20 @@ function savedSizes(): Partial<Record<"mobile" | "tablet", { w: number; h: numbe
   return saved;
 }
 
+/** The tree's small icons, three or four a row and mostly hidden: plain pictures. A hundred rows of <ha-icon> take long
+ *  to come up – and card-mod, where it is installed, reads the styles of every one of them, several times over. */
+const GLYPHS: Record<string, string> = {
+  "mdi:arrow-up": mdiArrowUp,
+  "mdi:arrow-down": mdiArrowDown,
+  "mdi:delete-outline": mdiDeleteOutline,
+  "mdi:chevron-down": mdiChevronDown,
+  "mdi:chevron-right": mdiChevronRight,
+  "mdi:card-outline": mdiCardOutline,
+  "mdi:dock-right": mdiDockRight,
+};
+const glyph = (icon: string) =>
+  GLYPHS[icon] ? html`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d=${GLYPHS[icon]}></path></svg>` : html`<ha-icon .icon=${icon}></ha-icon>`;
+
 export class GlassStudio extends LitElement {
   static override properties = {
     studioTheme: { type: String, reflect: true, attribute: "studio-theme" },
@@ -243,7 +258,7 @@ export class GlassStudio extends LitElement {
     _houseTold: { state: true },
     _resizing: { state: true },
     _popOpen: { state: true },
-    _popTop: { state: true },
+    _popX: { state: true },
     _newPop: { state: true },
     _gallery: { state: true },
     _galleryNight: { state: true },
@@ -256,6 +271,7 @@ export class GlassStudio extends LitElement {
     _selBox: { state: true },
     _cover: { state: true },
     _menu: { state: true },
+    _opening: { state: true },
     _hideInspector: { state: true },
     _wide: { state: true },
     _yamlErr: { state: true },
@@ -1081,9 +1097,57 @@ export class GlassStudio extends LitElement {
     return el && path ? { el, path } : undefined;
   }
 
-  /** What a click picks: the innermost card under the pointer. */
+  /** What a click picks: the innermost card under the pointer – none on the background seen through the cards. */
   private _hit(e: Event) {
-    return this._dockTabsAt(e) ?? this._cards(e)[0];
+    return this._dockTabsAt(e) ?? this._cards(e).find(({ el }) => !this._seenThrough(el, e));
+  }
+
+  /**
+   * The dashboard's background under the pointer, though a card lies over it: an empty place of a panel
+   * without glass, of a clock without a background, beside a dock's capsules. In the gap between two
+   * cards of a panel it is still the panel.
+   */
+  private _seenThrough(el: Element, e: Event): boolean {
+    const boxes = this._drawn(el);
+    if (!boxes?.length) return false;
+    const { clientX: x, clientY: y } = e as MouseEvent;
+    const inside = (by: number) => boxes.some((r) => x >= r.left - by && x <= r.right + by && y >= r.top - by && y <= r.bottom + by);
+    if (el.localName !== "glass-panel") return !inside(6);
+    // its title, a line to drag: the panel's own
+    const first = e.composedPath()[0];
+    if (first instanceof Element && first.getRootNode() === el.shadowRoot && !first.matches(".body, .panel")) return false;
+    if (inside(0)) return false;
+    const GAP = 30;
+    const row = boxes.filter((r) => y > r.top - GAP && y < r.bottom + GAP);
+    const col = boxes.filter((r) => x > r.left - GAP && x < r.right + GAP);
+    const between =
+      (row.some((r) => r.right <= x && x - r.right < GAP) && row.some((r) => r.left >= x && r.left - x < GAP)) ||
+      (col.some((r) => r.bottom <= y && y - r.bottom < GAP) && col.some((r) => r.top >= y && r.top - y < GAP));
+    return !between;
+  }
+
+  /** What a see-through card draws (viewport boxes); undefined: a card with a surface, all of it its own. */
+  private _drawn(el: Element): DOMRect[] | undefined {
+    const shown = (r: DOMRect) => r.width > 0 && r.height > 0;
+    if (el.localName === "glass-panel" && (el as any)._bare && !(el as any)._config?.card_background)
+      return ((el as any)._children as Element[]).flatMap((c) => this._drawn(c) ?? [this._rect(c)]).filter(shown);
+    if (el.localName === "glass-dock") return [...(el.shadowRoot?.children ?? [])].filter((n) => !n.matches("style, svg, .fade")).map((n) => n.getBoundingClientRect()).filter(shown);
+    if (el.localName === "glass-screensaver" && (el as any)._bgKind() === "none")
+      return [...el.shadowRoot!.querySelectorAll(".clock, .pick, .player:not(.over-clock), .player.shown, .sensors-at, .full-btn")].map((n) => n.getBoundingClientRect()).filter(shown);
+    return undefined;
+  }
+
+  /** A click that hit no card: the shown pop-up on its own background, else the dashboard itself. */
+  private _pickBehind(e: Event) {
+    const at = (c: string) => e.composedPath().some((n) => (n as Element).classList?.contains(c));
+    const me = e as MouseEvent;
+    if (at("glass-studio-pop")) {
+      if (this._popAt) this._sel = this._popAt;
+    } else if (!at("glass-studio-side") && !this._marking && !me.metaKey && !me.ctrlKey && !me.shiftKey) {
+      // beside the shown pop-up: it closes, as on the device
+      if (this._popOpen) this._closePopup();
+      this._sel = [];
+    }
   }
 
   /** The dashboard area under the pointer (its `section.area`), if any. */
@@ -1106,7 +1170,7 @@ export class GlassStudio extends LitElement {
       const nav = this._docks().flatMap((d) => [...d.shadowRoot!.querySelectorAll<HTMLElement & { lentBy?: Element }>("nav.dock.tabs")]).find((n) => n.lentBy === el);
       if (nav) return nav.getBoundingClientRect();
     }
-    if (el.localName === "glass-dock" && el.shadowRoot?.querySelector("nav.dock.tabs")) {
+    if (el.localName === "glass-dock") {
       const own = this._ownCaps(el);
       if (own) return own;
     }
@@ -1131,6 +1195,21 @@ export class GlassStudio extends LitElement {
     const stage = this.renderRoot.querySelector(".stage") as HTMLElement;
     const w = stage.getBoundingClientRect();
     return { x: r.left - w.left + stage.scrollLeft, y: r.top - w.top + stage.scrollTop, w: r.width, h: r.height };
+  }
+
+  /**
+   * An outline's box: only the part of it the previewed device shows. A panel longer than the phone goes on
+   * below it – outlined whole it would overflow the stage, whose scrollbar then moves the preview aside from
+   * under the pointer, which ends the hover, and back again, over and over.
+   */
+  private _seenBox(r: DOMRect | undefined) {
+    const f = this._dash?.shadowRoot?.querySelector(".pv-frame")?.getBoundingClientRect();
+    if (!r || !f?.width) return this._box(r);
+    const x = Math.max(r.left, f.left);
+    const y = Math.max(r.top, f.top);
+    const w = Math.min(r.right, f.right) - x;
+    const h = Math.min(r.bottom, f.bottom) - y;
+    return w > 0 && h > 0 ? this._box(new DOMRect(x, y, w, h)) : undefined;
   }
 
   /* drag in the preview: the card under the pointer moves like a card in HA's sections editor */
@@ -1173,7 +1252,7 @@ export class GlassStudio extends LitElement {
       const k = kids(node);
       const inner = e.clientX > r.left + EDGE && e.clientX < r.right - EDGE && e.clientY > r.top + EDGE && e.clientY < r.bottom - EDGE;
       // a panel's inside (between its cards): into the panel, at the end
-      if (k && inner) return { list: [...path, ...k.at], i: k.list.length, into: this._box(r), label: `${t("Into")} ${title(path)}` };
+      if (k && inner) return { list: [...path, ...k.at], i: k.list.length, into: this._seenBox(r), label: `${t("Into")} ${title(path)}` };
       // next to this card, in its own list: the axis its container lays cards out on
       const list = path.slice(0, -1);
       const i = path[path.length - 1] as number;
@@ -1188,8 +1267,8 @@ export class GlassStudio extends LitElement {
         if (side) {
           const after = side === "after";
           const line = across
-            ? this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4))
-            : this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height));
+            ? this._seenBox(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4))
+            : this._seenBox(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height));
           return {
             list,
             i,
@@ -1201,8 +1280,8 @@ export class GlassStudio extends LitElement {
       }
       const after = across ? fx > 0.5 : fy > 0.5;
       const line = across
-        ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
-        : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+        ? this._seenBox(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
+        : this._seenBox(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
       return { list, i: after ? i + 1 : i, line, anchor: node, after, label: `${t(after ? "After" : "Before")} ${title(path)}` };
     }
     if (this._sbCardOf(from)) return undefined;
@@ -1210,7 +1289,7 @@ export class GlassStudio extends LitElement {
     const a = this._areaAt(e);
     if (a) {
       const list = (get(this._config, a.path) ?? []) as Cfg[];
-      return { list: a.path, i: list.length, into: this._box(this._rect(a.el)), label: `${t("At the end of")} ${t(AREA_TITLES[a.path[a.path.length - 1] as string]?.[0] ?? String(a.path[a.path.length - 1]))}` };
+      return { list: a.path, i: list.length, into: this._seenBox(this._rect(a.el)), label: `${t("At the end of")} ${t(AREA_TITLES[a.path[a.path.length - 1] as string]?.[0] ?? String(a.path[a.path.length - 1]))}` };
     }
     return undefined;
   }
@@ -1270,7 +1349,7 @@ export class GlassStudio extends LitElement {
           e.stopPropagation();
           e.preventDefault();
           this._panned = false;
-        }
+        } else if ((e.composedPath()[0] as Element).matches?.("main.stage") && !this._addAt && !this._del) this._pickBehind(e);
         return;
       }
       if (e.type === "mousedown") {
@@ -1313,6 +1392,13 @@ export class GlassStudio extends LitElement {
   private _onPreviewClick = (e: Event) => {
     // a card's sidebar open over the preview: a click picks its row (its close, its add)
     const cp = e.composedPath() as HTMLElement[];
+    // the shown pop-up's own ×: closes it here too (the card would change Home Assistant's address)
+    if (e.type === "click" && !this._dragged && cp.some((n) => n.matches?.("button.close")) && cp.some((n) => n.localName === "glass-popup-header") && cp.some((n) => n.classList?.contains("glass-studio-pop"))) {
+      e.stopPropagation();
+      e.preventDefault();
+      this._closePopup();
+      return;
+    }
     const card = this._sideOpen;
     if (card && cp.some((n) => n.classList?.contains("glass-studio-side")) && !this._sbHits(e).length) {
       e.stopPropagation();
@@ -1345,6 +1431,7 @@ export class GlassStudio extends LitElement {
       if (e.type === "click" && !this._dragged) {
         const hit = this._hit(e);
         if (hit) this._sel = hit.path;
+        else this._pickBehind(e);
         // (one button opens into all the tabs, a tab picked folds them again)
         if (this._dockTabsAt(e)) this._settleBox();
       }
@@ -1380,7 +1467,10 @@ export class GlassStudio extends LitElement {
         this._dragged = false;
         return;
       }
-      const hit = this._cards(e)[0];
+      const hit = this._hit(e);
+      // (nothing to drag: the click that follows picks the dashboard)
+      this._press = undefined;
+      this._dragged = false;
       if (!hit) return;
       const r = this._rect(hit.el);
       this._press = { path: hit.path, x: pe.clientX, y: pe.clientY, w: r.width, h: r.height, dx: pe.clientX - r.left, dy: pe.clientY - r.top };
@@ -1439,8 +1529,7 @@ export class GlassStudio extends LitElement {
       return;
     }
     if (hit) this._sel = hit.path;
-    // the pop-up's own background: the pop-up itself
-    else if (this._popAt && e.composedPath().some((n) => (n as Element).classList?.contains("glass-studio-pop"))) this._sel = this._popAt;
+    else this._pickBehind(e);
     // a button of a dock (the left one, the bottom bar): picked, and where it leads shown too
     this._dockNav(e);
   };
@@ -1945,8 +2034,10 @@ export class GlassStudio extends LitElement {
       if (at.x >= Math.min(right - 80, hv.x + hv.w) && at.x <= Math.max(right, hv.x) && at.y >= top - 4 && at.y <= top + 36) return;
     }
     const hit = this._hit(e);
-    this._hover = hit ? this._box(this._rect(hit.el)) : undefined;
-    this._hoverPath = hit?.path;
+    // the background: the whole screen outlined – a click picks the dashboard
+    const back = !hit && !e.composedPath().some((n) => (n as Element).matches?.(".glass-studio-pop, .glass-studio-side"));
+    this._hover = hit ? this._seenBox(this._rect(hit.el)) : back ? this._box(this._dash?.shadowRoot?.querySelector(".pv-frame")?.getBoundingClientRect()) : undefined;
+    this._hoverPath = hit?.path ?? (back ? [] : undefined);
     // the "+": at most once a frame (it measures the cards around the pointer)
     // composedPath() is empty once the event is over: keep it for the frame
     const path = e.composedPath();
@@ -2027,19 +2118,27 @@ export class GlassStudio extends LitElement {
           this._gallery = false;
           return;
         }
-        if (e.key === "Escape" && (this._addAt || this._del || this._menu)) {
+        if (e.key === "Escape" && (this._addAt || this._del || this._menu || this._opening)) {
           // only the pop-over closes: the dialog's own Escape (closing the editor) must not follow
           e.preventDefault();
           e.stopPropagation();
           this._addAt = undefined;
           this._del = undefined;
           this._menu = undefined;
+          this._opening = false;
           return;
         }
         if (e.key === "Escape" && (this._marks?.length > 1 || this._marking) && !this._pdrag && !typing && this.isConnected) {
           e.preventDefault();
           e.stopPropagation();
           this._endMarks();
+          return;
+        }
+        // the shown pop-up, not the studio around it
+        if (e.key === "Escape" && this._popOpen && !this._sideOpen && !this._pdrag && !typing && this.isConnected) {
+          e.preventDefault();
+          e.stopPropagation();
+          this._closePopup();
           return;
         }
         // several cards picked: the same keys for all of them
@@ -2098,6 +2197,7 @@ export class GlassStudio extends LitElement {
       this._dash!.toggleAttribute("glass-fast", this._fast);
       // only when fast mode flips: it re-renders every room card (photo bars), not just the changed one
       if (flipped) LiquidController.refreshPreview();
+      this._applyGlass();
       this._dash!.setConfig(this._main());
       if (reopen) requestAnimationFrame(() => this._popOpen === reopen && this._showPopup(reopen));
       const side = this._sideOpen;
@@ -2110,6 +2210,7 @@ export class GlassStudio extends LitElement {
   protected override updated() {
     this._noteHouse();
     this._fitBar();
+    this._tipRenew();
     this._syncDemo();
     this._panCheck();
     if (!this._demoChecked && this.hass?.user?.is_admin && typeof (this.hass as any).callWS === "function") {
@@ -2327,6 +2428,8 @@ export class GlassStudio extends LitElement {
   /* ── card actions: one menu for the tree, the schematic and the preview ─── */
 
   /** The "⋮" menu of a card, at a viewport point (the button that opened it). */
+  /** The list of dashboards under the folder is open. */
+  declare _opening?: boolean;
   declare _menu?: { path: Path; x: number; y: number; button?: number };
 
   /** What one can do with the card at `path` (also the keyboard shortcuts). */
@@ -2612,13 +2715,23 @@ export class GlassStudio extends LitElement {
     // (tabs flow out of their dock and may fold into one button: the longest way)
     this._settle = [150, 450, 900, 1600, 2600].map((ms) => window.setTimeout(() => this.isConnected && this._placeSelBox(), ms));
   };
+  /** The studio's × of the shown pop-up: beside its top right corner, over nothing of the pop-up or the docks. */
+  private _placePopX() {
+    const stage = this.renderRoot.querySelector<HTMLElement>("main.stage");
+    const sheet = this._popOpen && !this._wire ? this._dash?.shadowRoot?.querySelector(".glass-studio-pop") : undefined;
+    const b = sheet ? this._box(sheet.getBoundingClientRect()) : undefined;
+    // (a pop-up as wide as the stage: on its edge, still in view)
+    const at = b && stage && b.w ? { x: Math.round(Math.min(b.x + b.w + 8, stage.scrollLeft + stage.clientWidth - 32)), y: Math.round(b.y + 2) } : undefined;
+    if (at?.x !== this._popX?.x || at?.y !== this._popX?.y) this._popX = at;
+  }
   private _placeSelBox() {
+    this._placePopX();
     const el = this._wire ? undefined : this._selEl();
-    const b = el ? this._box(this._rect(el)) : undefined;
+    const b = el ? this._seenBox(this._rect(el)) : undefined;
     const cur = this._selBox;
     if (!b ? cur : !cur || Math.abs(b.x - cur.x) > 0.5 || Math.abs(b.y - cur.y) > 0.5 || Math.abs(b.w - cur.w) > 0.5 || Math.abs(b.h - cur.h) > 0.5) this._selBox = b;
     // the other cards picked with it
-    const more = this._wire || !(this._marks?.length > 1) ? [] : this._marks.filter((p) => !same(p, this._sel)).flatMap((p) => this._box(((x) => x && this._rect(x))(this._elOf(p))) ?? []);
+    const more = this._wire || !(this._marks?.length > 1) ? [] : this._marks.filter((p) => !same(p, this._sel)).flatMap((p) => this._seenBox(((x) => x && this._rect(x))(this._elOf(p))) ?? []);
     if (JSON.stringify(more) !== JSON.stringify(this._markBoxes ?? [])) this._markBoxes = more;
     this._placeCover();
   }
@@ -2665,21 +2778,37 @@ export class GlassStudio extends LitElement {
     grip.classList.add("on");
     const x0 = e.clientX;
     const w0 = this._panes[side];
+    // the preview keeps at least 360 px between the panels
+    const other = side === "tree" ? (this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"]) : this._hideTree ? 0 : this._panes.tree;
+    const max = Math.max(PANE_MIN[side], body.clientWidth - other - 360);
+    // the preview is only scaled meanwhile, and drawn anew once at the end; its outlines wait for that
+    const dash = this._dash as any;
+    dash?.holdPreview(true);
+    body.classList.add("sizing");
     const move = (ev: PointerEvent) => {
-      // the preview keeps at least 360 px between the panels
-      const other = side === "tree" ? (this._hideInspector ? 0 : this._panes[this._wide ? "yaml" : "insp"]) : this._hideTree ? 0 : this._panes.tree;
-      const max = Math.max(PANE_MIN[side], body.clientWidth - other - 360);
       const dx = ev.clientX - x0;
       const w = Math.round(Math.min(max, Math.max(PANE_MIN[side], w0 + (side === "tree" ? dx : -dx))));
       this._panes[side] = w;
-      body.style.setProperty(side === "tree" ? "--tree-w" : "--insp-w", `${w}px`);
+      // right on the columns and the edge: a variable on the body is inherited by every card in the
+      // preview, and a new value restyles them all
+      const tree = this._hideTree ? "" : `${this._panes.tree}px `;
+      const insp = this._hideInspector ? "" : ` ${this._panes[this._wide ? "yaml" : "insp"]}px`;
+      body.style.gridTemplateColumns = `${tree}minmax(0, 1fr)${insp}`;
+      if (side === "tree") grip.style.left = `${w - 5}px`;
+      else grip.style.right = `${w - 4}px`;
     };
     const up = () => {
       grip.removeEventListener("pointermove", move);
       grip.removeEventListener("pointerup", up);
       grip.removeEventListener("pointercancel", up);
       grip.classList.remove("on");
+      body.classList.remove("sizing");
+      body.style.setProperty(side === "tree" ? "--tree-w" : "--insp-w", `${this._panes[side]}px`);
+      body.style.gridTemplateColumns = grip.style.left = grip.style.right = "";
+      dash?.holdPreview(false);
       this._savePanes();
+      this._settleBox();
+      requestAnimationFrame(() => this._placeSelBox());
     };
     grip.addEventListener("pointermove", move);
     grip.addEventListener("pointerup", up);
@@ -2926,7 +3055,7 @@ export class GlassStudio extends LitElement {
         this._toggle(key);
       }}
     >
-      <ha-icon .icon=${open ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
+      ${glyph(open ? "mdi:chevron-down" : "mdi:chevron-right")}
     </button>`;
   }
 
@@ -2956,7 +3085,7 @@ export class GlassStudio extends LitElement {
       }}
     >
       ${this._twisty(extra?.fold)}
-      <ha-icon .icon=${card && this._marking ? (marked ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline") : icon}></ha-icon>
+      ${glyph(card && this._marking ? (marked ? "mdi:checkbox-marked" : "mdi:checkbox-blank-outline") : icon)}
       <span class="label"><b>${label}</b>${sub ? html`<small>${sub}</small>` : nothing}</span>
       ${(extra?.badges ?? []).map((b) => html`<span class="badge">${b}</span>`)}
       ${card && !this._marking && !(marked && this._marks.length > 1)
@@ -2974,7 +3103,7 @@ export class GlassStudio extends LitElement {
                     a.run();
                   }}
                 >
-                  <ha-icon .icon=${a.icon}></ha-icon>
+                  ${glyph(a.icon)}
                 </button>`,
               )}
           </span>`
@@ -3304,7 +3433,7 @@ export class GlassStudio extends LitElement {
   /** The "add a row" choices shown in the sidebar's settings. */
   declare _sbAdd?: boolean;
   /** The "close the pop-up preview" button: just above the pop-up's top edge. */
-  declare _popTop?: number;
+  declare _popX?: { x: number; y: number };
   declare _newPop: string;
   private _srcKey?: string;
 
@@ -3539,7 +3668,7 @@ export class GlassStudio extends LitElement {
     this._popEls = els;
     this._popOpen = hash;
     this._lendPop(hash, p);
-    requestAnimationFrame(() => sheet!.isConnected && (this._popTop = Math.max(8, sheet!.getBoundingClientRect().top - 44)));
+    requestAnimationFrame(() => this._placePopX());
     this._popAt = at;
   }
 
@@ -3744,6 +3873,7 @@ export class GlassStudio extends LitElement {
           d.requestUpdate?.();
         }
     this._popOpen = undefined;
+    this._popX = undefined;
     this._popAt = undefined;
     this._popEls = [];
     this._dash?.style.removeProperty("--glass-grips");
@@ -4109,7 +4239,7 @@ export class GlassStudio extends LitElement {
     const r = this._rect(el);
     const across = this._parentLayout(path) === "row";
     const after = across ? (e.clientX - r.left) / r.width > 0.5 : (e.clientY - r.top) / r.height > 0.5;
-    const line = across ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+    const line = across ? this._seenBox(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._seenBox(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
     return { list, i: after ? last + 1 : last, line, label: `${t(after ? "After" : "Before")} ${this._sbLabel(path)}` };
   }
 
@@ -4356,7 +4486,7 @@ export class GlassStudio extends LitElement {
       write(next);
     };
     const tool = (icon: string, title: string, run: () => void, disabled = false, warn = false) =>
-      html`<button class="menubtn ${warn ? "warn" : ""}" title=${t(title)} ?disabled=${disabled} @click=${(e: Event) => (e.stopPropagation(), run())}><ha-icon .icon=${icon}></ha-icon></button>`;
+      html`<button class="menubtn ${warn ? "warn" : ""}" title=${t(title)} ?disabled=${disabled} @click=${(e: Event) => (e.stopPropagation(), run())}>${glyph(icon)}</button>`;
     return tabs.map(
       (x, i) => html`<div
         class="node sbrow tabrow"
@@ -4406,9 +4536,9 @@ export class GlassStudio extends LitElement {
             this._toggle(key);
           }}
         >
-          <ha-icon .icon=${open ? "mdi:chevron-down" : "mdi:chevron-right"}></ha-icon>
+          ${glyph(open ? "mdi:chevron-down" : "mdi:chevron-right")}
         </button>
-        <ha-icon .icon=${"mdi:dock-right"}></ha-icon>
+        ${glyph("mdi:dock-right")}
         <span class="label"><b>${t("Sidebar")}</b><small>${top && !rows.length ? this._sbLabel([...p, "__panel"]) : `${rows.length} ${t(rows.length === 1 ? "row" : "rows")}`}</small></span>
         ${missing ? html`<span class="badge warn">${missing} ${t("not found")}</span>` : nothing}
       </div>
@@ -4453,9 +4583,9 @@ export class GlassStudio extends LitElement {
               <span class="label"><b>${this._sbLabel(rp)}</b><small>${t(spec?.title ?? (SB_CARDS.includes(list) ? "Card" : list))}</small></span>
               ${miss ? html`<span class="badge warn">${t("Not found")}</span>` : nothing}
               <span class="rowtools">
-                <button class="menubtn" title=${t("Up")} ?disabled=${i === 0} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, -1))}><ha-icon .icon=${"mdi:arrow-up"}></ha-icon></button>
-                <button class="menubtn" title=${t("Down")} ?disabled=${i === (c[list] ?? []).length - 1} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, 1))}><ha-icon .icon=${"mdi:arrow-down"}></ha-icon></button>
-                <button class="menubtn warn" title=${t("Remove")} @click=${(e: Event) => (e.stopPropagation(), this._sbRemove(p, list, i))}><ha-icon .icon=${"mdi:delete-outline"}></ha-icon></button>
+                <button class="menubtn" title=${t("Up")} ?disabled=${i === 0} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, -1))}>${glyph("mdi:arrow-up")}</button>
+                <button class="menubtn" title=${t("Down")} ?disabled=${i === (c[list] ?? []).length - 1} @click=${(e: Event) => (e.stopPropagation(), this._sbMove(p, list, i, 1))}>${glyph("mdi:arrow-down")}</button>
+                <button class="menubtn warn" title=${t("Remove")} @click=${(e: Event) => (e.stopPropagation(), this._sbRemove(p, list, i))}>${glyph("mdi:delete-outline")}</button>
               </span>
             </div>`;
           })
@@ -5254,6 +5384,12 @@ export class GlassStudio extends LitElement {
     </button>`;
   }
 
+  private _popClose(style = "") {
+    return html`<button class="popclose" style=${style} title=${`${t("Close the pop-up preview")} (Esc)`} aria-label=${t("Close the pop-up preview")} @click=${() => this._closePopup()}>
+      <ha-icon .icon=${"mdi:close"}></ha-icon>
+    </button>`;
+  }
+
   private _wireView() {
     // a card's sidebar picked (or one of its rows): its rows and groups, as a pop-up's cards are drawn
     const side = this._sbCardOf(this._sel);
@@ -5261,13 +5397,13 @@ export class GlassStudio extends LitElement {
     // an open pop-up: its cards, as the dashboard's areas are drawn
     if (this._popOpen) {
       const at = this._popAt;
-      if (!at) return html`<div class="hint">${t("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")}</div>`;
+      if (!at) return html`<div class="hint">${t("This pop-up is in a YAML dashboard – it can only be shown here, not edited.")} ${this._popClose()}</div>`;
       const list = this._popList(at);
       const cards = (get(this._config, list) ?? []) as Cfg[];
       const info = popupOf((get(this._config, at) ?? {}) as Cfg);
       return html`<div class="wire" style="grid-template-columns:minmax(0, 1fr)" @pointermove=${this._onWireMove} @pointerleave=${this._onWireLeave}>
         <section class="warea" data-path=${JSON.stringify(list)} data-layout="column">
-          <div class="wlabel">${t("Pop-up")}: ${info?.name ?? this._popOpen}</div>
+          <div class="wlabel">${t("Pop-up")}: ${info?.name ?? this._popOpen} ${this._popClose()}</div>
           ${this._wireList(cards, list, "column")}
           ${this._wireAdd(list, cards.length)}
         </section>
@@ -5494,12 +5630,12 @@ export class GlassStudio extends LitElement {
         const name = String(list[list.length - 1]);
         const group = name === "numbers" && ((get(this._config, [...card, "selects"]) ?? []) as unknown[]).length ? "selects" : name;
         if (!same(path, [...card, group])) return undefined;
-        return { list, i: ((get(this._config, list) ?? []) as unknown[]).length, into: this._box(r), label: `${t("Into")} ${this._sbLabel(path)}` };
+        return { list, i: ((get(this._config, list) ?? []) as unknown[]).length, into: this._seenBox(r), label: `${t("Into")} ${this._sbLabel(path)}` };
       }
       if (!same(path.slice(0, -1), list)) return undefined;
       const across = this._parentLayout(path) === "row";
       const after = across ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
-      const line = across ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+      const line = across ? this._seenBox(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height)) : this._seenBox(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
       return { list, i: after ? last + 1 : last, line, label: `${t(after ? "After" : "Before")} ${this._sbLabel(path)}` };
     }
     const isArea = el.classList.contains("warea");
@@ -5510,15 +5646,15 @@ export class GlassStudio extends LitElement {
       const list = isArea ? path : [...path, ...k!.at];
       const cards = (get(this._config, list) as Cfg[] | undefined) ?? [];
       const last = this._inOrder(cards.filter((c) => c !== get(this._config, from))).pop();
-      return { list, i: cards.length, ...(last ? { anchor: last, after: true } : {}), into: this._box(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : rowText(node!)[0]}` };
+      return { list, i: cards.length, ...(last ? { anchor: last, after: true } : {}), into: this._seenBox(r), label: `${t("Into")} ${isArea ? t(AREA_TITLES[String(path[path.length - 1])]?.[0] ?? "") : rowText(node!)[0]}` };
     }
     const list = path.slice(0, -1);
     const i = path[path.length - 1] as number;
     const across = this._parentLayout(path) !== "column";
     const after = across ? e.clientX > r.left + r.width / 2 : e.clientY > r.top + r.height / 2;
     const line = across
-      ? this._box(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
-      : this._box(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
+      ? this._seenBox(new DOMRect((after ? r.right : r.left) - 2, r.top, 4, r.height))
+      : this._seenBox(new DOMRect(r.left, (after ? r.bottom : r.top) - 2, r.width, 4));
     const nm = node ? rowText(node)[0] : "";
     return { list, i: after ? i + 1 : i, line, anchor: node, after, label: `${t(after ? "After" : "Before")} ${nm}` };
   }
@@ -6332,17 +6468,8 @@ export class GlassStudio extends LitElement {
     const h = this._host;
     const list = this._pickable(h?.url);
     return html`<span class="host">
-      <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
-      <select
-        title=${t("Dashboard to edit")}
-        ?disabled=${this._busy}
-        @change=${(e: Event) => {
-          const v = (e.target as HTMLSelectElement).value;
-          void this.openDashboard(v === "" ? null : v);
-        }}
-      >
-        ${list.map((d) => html`<option value=${d.url ?? ""} ?selected=${h?.url === d.url}>${d.url === null ? t("Overview") : d.title}${d.mode === "yaml" ? " (YAML)" : ""}</option>`)}
-      </select>
+      ${this._galleryButton()}
+      ${this._openMenu(list, h?.url, (url) => void this.openDashboard(url))}
       ${h?.url && h.mode === "storage" && (this.hass as any)?.user?.is_admin
         ? html`<button class="icon" title=${t("Rename the dashboard")} aria-label=${t("Rename the dashboard")} ?disabled=${this._busy} @click=${() => void this._renameDash()}><ha-icon .icon=${"mdi:rename-outline"}></ha-icon></button>`
         : nothing}
@@ -6351,7 +6478,6 @@ export class GlassStudio extends LitElement {
             ${h.hits.map((x, i) => html`<option value=${i} ?selected=${i === h.which}>${x.label}</option>`)}
           </select>`
         : nothing}
-      ${this._galleryButton()}
     </span>`;
   }
 
@@ -6404,29 +6530,112 @@ export class GlassStudio extends LitElement {
     // the Overview only when it is the one edited: its address differs between versions of HA
     const list = this._pickable(here).filter((d) => d.url === here || d.url !== null);
     return html`<span class="host">
-      <ha-icon .icon=${"mdi:view-dashboard-edit-outline"}></ha-icon>
-      ${list.some((d) => d.url === here)
-        ? html`<select
-            title=${t("Dashboard to edit")}
-            ?disabled=${this._busy}
-            @change=${(e: Event) => {
-              const el = e.target as HTMLSelectElement;
-              if (this._mayLeave()) this._goTo(el.value);
-              else el.value = here ?? "";
-            }}
-          >
-            ${list.map((d) => html`<option value=${d.url ?? ""} ?selected=${d.url === here}>${d.url === null ? t("Overview") : d.title}${d.mode === "yaml" ? " (YAML)" : ""}</option>`)}
-          </select>`
-        : html`<span class="title">Dashboard Studio</span>`}
       ${this._galleryButton()}
+      ${list.some((d) => d.url === here)
+        ? this._openMenu(list, here, (url) => this._mayLeave() && this._goTo(url ?? ""))
+        : html`<span class="title">Dashboard Studio</span>`}
     </span>`;
+  }
+
+  /** Open, as in any program: the folder opens the list of dashboards; beside it the name of the one open now. */
+  private _openMenu(list: DashInfo[], here: string | null | undefined, pick: (url: string | null) => void) {
+    const name = (d: DashInfo) => `${d.url === null ? t("Overview") : d.title}${d.mode === "yaml" ? " (YAML)" : ""}`;
+    const now = list.find((d) => d.url === here);
+    const toggle = async () => {
+      this._opening = !this._opening;
+      await this.updateComplete;
+      if (this._opening) (this.renderRoot.querySelector(".openmenu .on") ?? this.renderRoot.querySelector(".openmenu button"))?.scrollIntoView({ block: "nearest" });
+      (this.renderRoot.querySelector(".openmenu .on") as HTMLElement | null)?.focus();
+    };
+    const keys = (e: KeyboardEvent) => {
+      const by = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (!by) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const all = [...(e.currentTarget as HTMLElement).querySelectorAll("button")];
+      all[(all.indexOf(e.target as HTMLButtonElement) + by + all.length) % all.length]?.focus();
+    };
+    return html`<span class="opener">
+        <button class="icon ${this._opening ? "on" : ""}" title=${t("Open a dashboard")} aria-label=${t("Open a dashboard")} aria-haspopup="menu" aria-expanded=${this._opening ? "true" : "false"} ?disabled=${this._busy} @click=${toggle}>
+          <ha-icon .icon=${"mdi:folder-open-outline"}></ha-icon>
+        </button>
+        ${this._opening
+          ? html`<div class="openmenu" role="menu" aria-label=${t("Open a dashboard")} @keydown=${keys}>
+              ${list.map(
+                (d) => html`<button
+                  role="menuitemradio"
+                  class=${d.url === here ? "on" : ""}
+                  aria-checked=${d.url === here ? "true" : "false"}
+                  @click=${() => {
+                    this._opening = false;
+                    if (d.url !== here) pick(d.url);
+                  }}
+                >
+                  <ha-icon .icon=${d.url === here ? "mdi:check" : "mdi:view-dashboard-outline"}></ha-icon><span>${name(d)}</span>
+                </button>`,
+              )}
+            </div>`
+          : nothing}
+      </span>
+      ${now ? html`<b class="dashname" title=${`${t("Dashboard to edit")}: ${name(now)}`}>${name(now)}</b>` : nothing}`;
+  }
+
+  /* The labels of the bar and of the row over the preview: what a button does, at once under it – the browser's `title` comes late and small. */
+  private _tipOf?: HTMLElement;
+  private _tipText = "";
+  private _tipTimer = 0;
+  private _tipOver = (e: Event) => {
+    if ((e as PointerEvent).pointerType === "touch") return;
+    const el = (e.target as Element).closest<HTMLElement>("[title], [data-tipped]");
+    if (el === this._tipOf) return;
+    // from one icon to the next: no wait
+    const shown = !!this.renderRoot.querySelector(".bartip.on");
+    this._tipEnd();
+    if (!el) return;
+    this._tipOf = el;
+    this._tipText = el.title;
+    el.dataset.tipped = "";
+    el.removeAttribute("title");
+    this._tipTimer = window.setTimeout(() => this._tipShow(), shown ? 0 : 250);
+  };
+  private _tipFocus = (e: Event) => void ((e.target as Element).matches(":focus-visible") && this._tipOver(e));
+  private _tipShow() {
+    const el = this._tipOf;
+    const tip = this.renderRoot.querySelector<HTMLElement>(".bartip");
+    if (!el || !tip || !this._tipText) return;
+    // its word is on the button already, or its list is open
+    const word = el.querySelector<HTMLElement>(".lbl");
+    if ((word?.offsetWidth && word.textContent === this._tipText) || el.getAttribute("aria-expanded") === "true") return;
+    tip.textContent = this._tipText;
+    const at = el.getBoundingClientRect();
+    const half = tip.offsetWidth / 2;
+    tip.style.left = `${Math.max(8, Math.min(window.innerWidth - 2 * half - 8, at.x + at.width / 2 - half))}px`;
+    tip.style.top = `${at.bottom + 6}px`;
+    tip.classList.add("on");
+  }
+  private _tipEnd = () => {
+    clearTimeout(this._tipTimer);
+    this.renderRoot.querySelector(".bartip")?.classList.remove("on");
+    const el = this._tipOf;
+    this._tipOf = undefined;
+    if (!el) return;
+    delete el.dataset.tipped;
+    // (a title drawn meanwhile is the newer one)
+    if (!el.title) el.title = this._tipText;
+  };
+  /** The icon under the pointer got another label (a click changed what it does). */
+  private _tipRenew() {
+    if (!this._tipOf?.title) return;
+    this._tipText = this._tipOf.title;
+    this._tipOf.removeAttribute("title");
+    if (this.renderRoot.querySelector(".bartip.on")) this._tipShow();
   }
 
   /** New dashboard, in the bar: an administrator's, in the studio on its own and over HA's card dialog. */
   private _galleryButton() {
     if (!this.hass?.user?.is_admin) return nothing;
-    return html`<button class="quiet" title=${t("Pick a dashboard by its picture and add it")} ?disabled=${this._busy} @click=${() => void this._openGallery()}>
-      <ha-icon .icon=${"mdi:view-gallery-outline"}></ha-icon><span class="lbl">${t("New dashboard")}</span>
+    return html`<button class="icon" title=${t("New dashboard")} aria-label=${t("New dashboard")} ?disabled=${this._busy} @click=${() => void this._openGallery()}>
+      <ha-icon .icon=${"mdi:file-plus-outline"}></ha-icon>
     </button>`;
   }
 
@@ -6991,7 +7200,7 @@ export class GlassStudio extends LitElement {
     if (!bar?.clientWidth) return;
     if (!this._barSize) (this._barSize = new ResizeObserver(this._fitBar)).observe(bar);
     // its width or its words changed: measured again
-    const key = `${bar.clientWidth}|${bar.childElementCount}|${bar.textContent!.length}|${editorLang()}|${bar.querySelectorAll("select").length}`;
+    const key = `${bar.clientWidth}|${bar.childElementCount}|${bar.textContent}|${editorLang()}|${bar.querySelectorAll("select").length}`;
     if (key === this._barKey) return;
     const steps = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `f${n}`);
     const last = [...bar.children].filter((n) => !n.classList.contains("bar-confirm")).pop()!;
@@ -7062,8 +7271,21 @@ export class GlassStudio extends LitElement {
     if (off) this._stillTimer = window.setInterval(() => this._dash && stillTree(this._dash, true), 1000);
   }
 
+  private _clearTimer?: number;
+  /** Glass off in the preview: no backdrop filter anywhere in it – swept again every second for cards drawn since. */
+  private _applyGlass() {
+    const off = this.isConnected && this._fast;
+    clearInterval(this._clearTimer);
+    this._clearTimer = undefined;
+    if (!this._dash) return;
+    unblurTree(this._dash, off);
+    if (off) this._clearTimer = window.setInterval(() => this._dash && unblurTree(this._dash, true), 1000);
+  }
+
   override disconnectedCallback() {
     super.disconnectedCallback();
+    clearInterval(this._clearTimer);
+    this._clearTimer = undefined;
     setEditedDashboard(undefined);
     this._barSize?.disconnect();
     this._barSize = undefined;
@@ -7114,6 +7336,7 @@ export class GlassStudio extends LitElement {
 
   /** "Add a card here" closes on any press outside it (tree, inspector, top bar too). */
   private _onWinDown = (e: PointerEvent) => {
+    if (this._opening && !e.composedPath().some((n) => n instanceof Element && n.classList.contains("opener"))) this._opening = false;
     if (this._menu && !e.composedPath().some((n) => n instanceof Element && (n.classList.contains("ctxmenu") || n.classList.contains("menubtn")))) this._menu = undefined;
     if (!this._addAt) return;
     const path = e.composedPath();
@@ -7237,11 +7460,9 @@ export class GlassStudio extends LitElement {
       ["mobile", "mdi:cellphone"],
       ["tablet", "mdi:tablet"],
     ] as const;
-    return html`<div class="bar">
-        <button class="icon" title=${t(this.haDialog ? "Cancel" : "Close")} @click=${() => (this.haDialog || this.standalone ? this._cancel() : this._close())}>
-          <ha-icon .icon=${"mdi:close"}></ha-icon>
-        </button>
+    return html`<div class="bar" @pointerover=${this._tipOver} @pointerleave=${this._tipEnd} @pointerdown=${this._tipEnd} @focusin=${this._tipFocus} @focusout=${this._tipEnd}>
         ${this.standalone ? this._hostBar() : this.haDialog && this.hass?.user?.is_admin ? this._dialogBar() : html`<span class="title">Dashboard Studio</span>`}
+        <span class="grp views">
         <span class="seg">
           ${modes.map(
             ([m, icon]) => html`<button class=${preview.mode === m ? "on" : ""} title=${t(MODE_NAMES[m])} @click=${() => this._device(m)}>
@@ -7253,7 +7474,33 @@ export class GlassStudio extends LitElement {
           <button class=${this._wire ? "" : "on"} title=${t("Preview")} @click=${() => this._setWire(false)}><ha-icon .icon=${"mdi:eye-outline"}></ha-icon><span class="lbl">${t("Preview")}</span></button>
           <button class=${this._wire ? "on" : ""} title=${t("Schematic")} @click=${() => this._setWire(true)}><ha-icon .icon=${"mdi:view-quilt-outline"}></ha-icon><span class="lbl">${t("Schematic")}</span></button>
         </span>
-        <span class="grow"></span>
+        </span>
+        ${(this.hass as any)?.demo
+          ? nothing
+          : html`<a class="coffee" href=${SUPPORT_URL} target="_blank" rel="noreferrer" title=${t("Support glass cards")}>
+              <img src=${SUPPORT_BUTTON} alt="Buy Me a Coffee" />
+            </a>`}
+        <span class="grp">
+        <button class="icon" title=${t("Undo")} ?disabled=${!this._past.length} @click=${() => this._undo()}><ha-icon .icon=${"mdi:undo"}></ha-icon></button>
+        <button class="icon" title=${t("Redo")} ?disabled=${!this._future.length} @click=${() => this._redo()}><ha-icon .icon=${"mdi:redo"}></ha-icon></button>
+        ${this.standalone
+          ? html`<button class="icon" title=${t("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
+                  <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
+                </button>`
+          : nothing}
+        </span>
+        <span class="grp">
+        <button class="icon ${this._hideTree ? "" : "on"}" title=${t("Structure panel")} @click=${() => (this._hideTree = !this._hideTree)}>
+          <ha-icon .icon=${"mdi:file-tree-outline"}></ha-icon>
+        </button>
+        <button class="icon ${this._hideInspector ? "" : "on"}" title=${t("Settings panel")} @click=${() => (this._hideInspector = !this._hideInspector)}>
+          <ha-icon .icon=${"mdi:tune-vertical"}></ha-icon>
+        </button>
+        <button class="icon ${this._wide ? "on" : ""}" title=${t("Wide YAML editor, the preview next to it")} @click=${() => this._toggleWide()}>
+          <ha-icon .icon=${"mdi:code-json"}></ha-icon>
+        </button>
+        </span>
+        <span class="grp">
         <button
           class="icon"
           title=${t(this.studioTheme === "dark" ? "Studio: dark" : this.studioTheme === "light" ? "Studio: light" : "Studio: as Home Assistant")}
@@ -7268,35 +7515,20 @@ export class GlassStudio extends LitElement {
             ${LANGS.map(([v, l]) => html`<option value=${v} ?selected=${editorLangPref() === v}>${l}</option>`)}
           </select>
         </label>
-        ${(this.hass as any)?.demo
-          ? nothing
-          : html`<a class="coffee" href=${SUPPORT_URL} target="_blank" rel="noreferrer" title=${t("Support glass cards")}>
-              <img src=${SUPPORT_BUTTON} alt="Buy Me a Coffee" />
-            </a>`}
-        <button class="icon ${this._hideTree ? "" : "on"}" title=${t("Structure panel")} @click=${() => (this._hideTree = !this._hideTree)}>
-          <ha-icon .icon=${"mdi:file-tree-outline"}></ha-icon>
-        </button>
-        <button class="icon ${this._hideInspector ? "" : "on"}" title=${t("Settings panel")} @click=${() => (this._hideInspector = !this._hideInspector)}>
-          <ha-icon .icon=${"mdi:tune-vertical"}></ha-icon>
-        </button>
-        <button class="icon ${this._wide ? "on" : ""}" title=${t("Wide YAML editor, the preview next to it")} @click=${() => this._toggleWide()}>
-          <ha-icon .icon=${"mdi:code-json"}></ha-icon>
-        </button>
-        <button class="icon" title=${t("Undo")} ?disabled=${!this._past.length} @click=${() => this._undo()}><ha-icon .icon=${"mdi:undo"}></ha-icon></button>
-        <button class="icon" title=${t("Redo")} ?disabled=${!this._future.length} @click=${() => this._redo()}><ha-icon .icon=${"mdi:redo"}></ha-icon></button>
+        </span>
+        <span class="grp end">
         ${this.haDialog
           ? html`<button class="quiet classic" title=${`${t("Classic editor")} – ${t("The small editor of Home Assistant (YAML of the whole card)")}`} @click=${() => this._quick()}>
                 <ha-icon .icon=${"mdi:dock-window"}></ha-icon><span class="lbl">${t("Classic editor")}</span>
               </button>
-              <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Cancel")}</button>
               <button class="done ${this._toSave || this._busy ? "" : "idle"}" ?disabled=${this._busy} @click=${() => this._save()}>${t(this._busy ? "Saving…" : "Save")}</button>`
           : this.standalone
-            ? html`<button class="icon" title=${t("Undo the last save (the version kept in this browser)")} ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._restore()}>
-                  <ha-icon .icon=${"mdi:backup-restore"}></ha-icon>
-                </button>
-                <button class="quiet dismiss" @click=${() => this._cancel()}>${t("Close")}</button>
-                <button class="done ${this._toSave || this._busy ? "" : "idle"}" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${t(this._busy ? "Saving…" : "Save")}</button>`
+            ? html`<button class="done ${this._toSave || this._busy ? "" : "idle"}" ?disabled=${this._busy || this._host?.mode !== "storage"} @click=${() => this._saveDirect()}>${t(this._busy ? "Saving…" : "Save")}</button>`
             : html`<button class="done" @click=${() => this._close()}>${t("Done")}</button>`}
+        <button class="icon" title=${t("Close")} aria-label=${t("Close")} @click=${() => (this.haDialog || this.standalone ? this._cancel() : this._close())}>
+          <ha-icon .icon=${"mdi:close"}></ha-icon>
+        </button>
+        </span>
         ${this._confirmCancel
           ? html`<div class="bar-confirm">
               ${t("Discard the changes?")}
@@ -7305,6 +7537,7 @@ export class GlassStudio extends LitElement {
             </div>`
           : nothing}
       </div>
+      <div class="bartip" role="tooltip"></div>
       ${this._notice
         ? html`<div class="notice ${this._notice.kind}">
             <ha-icon .icon=${this._notice.kind === "ok" ? "mdi:check-circle-outline" : this._notice.kind === "warn" ? "mdi:information-outline" : "mdi:alert-circle-outline"}></ha-icon>
@@ -7376,7 +7609,7 @@ export class GlassStudio extends LitElement {
           @scroll=${() => this._panCheck()}
           @wheel=${this._wheelSideways}
         >
-          ${this._wire ? nothing : html`<div class="stage-bar">
+          ${this._wire ? nothing : html`<div class="stage-bar" @pointerover=${this._tipOver} @pointerleave=${this._tipEnd} @pointerdown=${this._tipEnd} @focusin=${this._tipFocus} @focusout=${this._tipEnd}>
           ${this._sizeBar()}
                 <label class="fast" title=${t("On: the preview with glass as on the device – slower to redraw")}>
               <input
@@ -7464,7 +7697,8 @@ export class GlassStudio extends LitElement {
           ${this._selBox && !this._wire
             ? html`<div class="selbox" style="left:${this._selBox.x}px;top:${this._selBox.y}px;width:${this._selBox.w}px;height:${this._selBox.h}px;${this._underCover(this._selBox, this._sel)}"></div>`
             : nothing}
-          ${this._hover ? html`<div class="hover" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px;${this._underCover(this._hover, this._hoverPath)}"></div>` : nothing}
+          ${this._hover ? html`<div class="hover ${this._hoverPath?.length ? "" : "all"}" style="left:${this._hover.x}px;top:${this._hover.y}px;width:${this._hover.w}px;height:${this._hover.h}px;${this._underCover(this._hover, this._hoverPath)}"></div>` : nothing}
+          ${this._popX && !this._wire ? this._popClose(`left:${this._popX.x}px;top:${this._popX.y}px`) : nothing}
           ${this._target?.into ? html`<div class="into" style="left:${this._target.into.x}px;top:${this._target.into.y}px;width:${this._target.into.w}px;height:${this._target.into.h}px"></div>` : nothing}
           ${this._target?.line ? html`<div class="line" style="left:${this._target.line.x}px;top:${this._target.line.y}px;width:${this._target.line.w}px;height:${this._target.line.h}px"></div>` : nothing}
           ${this._hover && this._hoverPath && !this._pdrag && !this._del && this._toolsRight(this._hover, this._hoverPath) !== undefined && this._actions(this._hoverPath).some((a) => a.danger)
@@ -7537,11 +7771,6 @@ export class GlassStudio extends LitElement {
         </main>
         ${this._hideInspector ? nothing : html`<aside class="right ${this._wide ? "yaml" : ""}">${this._wide ? this._yamlPane() : this._inspector()}</aside>`}
       </div>
-      ${this._popOpen
-        ? html`<button class="popclose" style=${this._popTop !== undefined ? `top:${this._popTop}px` : ""} @click=${() => this._closePopup()}>
-            <ha-icon .icon=${"mdi:close"}></ha-icon>${t("Close the pop-up preview")} <code>${this._popOpen}</code>
-          </button>`
-        : nothing}
       ${this._menuView()}
       <div class="toast ${this._toast ? "on" : ""}" role="status">${this._toast ? html`<ha-icon .icon=${"mdi:check"}></ha-icon><span>${this._toast}</span>` : nothing}</div>
       ${this._wdrag
@@ -7759,13 +7988,27 @@ export class GlassStudio extends LitElement {
     .bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      /* between its groups; inside one the buttons stand close */
+      gap: 24px;
       height: 56px;
       padding: 0 12px;
       background: var(--app-header-background-color, var(--card-background-color, #fff));
       color: var(--app-header-text-color, var(--primary-text-color));
       border-bottom: 1px solid var(--divider-color, rgba(0, 0, 0, 0.12));
       flex: none;
+    }
+    .bar .grp {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .bar .grp.views,
+    .bar .grp.end {
+      gap: 8px;
+    }
+    /* in the middle of the room between the dashboard's name and the buttons */
+    .bar .grp.views {
+      margin: 0 auto;
     }
     .bar .title {
       font-size: 20px;
@@ -7825,7 +8068,7 @@ export class GlassStudio extends LitElement {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-right: 8px;
+      margin: 0 4px 0 8px;
       color: var(--secondary-text-color);
       --mdc-icon-size: 18px;
     }
@@ -7843,12 +8086,9 @@ export class GlassStudio extends LitElement {
       flex: none;
       white-space: nowrap;
     }
-    .bar > .grow {
-      flex: 1;
-    }
     .bar.f1 .lang {
       position: relative;
-      margin-right: 0;
+      margin: 0;
       padding: 8px;
     }
     .bar.f1 .lang select {
@@ -7859,25 +8099,29 @@ export class GlassStudio extends LitElement {
     }
     .bar.f2 .classic .lbl,
     .bar.f3 .seg .lbl,
-    .bar.f5 .host .lbl,
-    .bar.f4 .coffee,
-    .bar.f6 .dismiss {
+    .bar.f4 .coffee {
       display: none;
     }
-    .bar.f2 .classic,
-    .bar.f5 .host .quiet {
+    .bar.f2 .classic {
       padding: 8px;
     }
     .bar.f3 .seg button {
       padding: 6px 10px;
     }
-    .bar.f7 {
-      gap: 2px;
+    .bar.f5 {
+      gap: 12px;
     }
-    .bar.f7 .host {
+    .bar.f5 .dashname {
+      margin-left: 8px;
+    }
+    .bar.f7 {
       gap: 4px;
     }
-    .bar.f7 .host select {
+    .bar.f7 .grp {
+      gap: 0;
+    }
+    .bar.f7 .host select,
+    .bar.f7 .dashname {
       min-width: 0;
       max-width: 120px;
     }
@@ -8048,7 +8292,7 @@ export class GlassStudio extends LitElement {
     .host {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 2px;
       /* its own width: squeezed, its buttons would slide under the ones beside it */
       flex: none;
       --mdc-icon-size: 20px;
@@ -8057,6 +8301,85 @@ export class GlassStudio extends LitElement {
     .host .quiet {
       flex: none;
       white-space: nowrap;
+    }
+    .opener {
+      position: relative;
+      display: inline-flex;
+    }
+    .opener .icon.on {
+      background: rgba(127, 127, 127, 0.14);
+    }
+    .dashname {
+      margin-left: 22px;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .openmenu {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      min-width: 240px;
+      max-width: 360px;
+      max-height: min(60vh, 480px);
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--card-background-color, #fff);
+      color: var(--primary-text-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .openmenu button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      text-align: left;
+      font: inherit;
+      font-size: 14px;
+      --mdc-icon-size: 18px;
+    }
+    .openmenu button span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .openmenu button:hover,
+    .openmenu button:focus-visible {
+      background: rgba(127, 127, 127, 0.14);
+    }
+    .openmenu button.on {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    /* what a button of the bar does, under it */
+    .bartip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 50;
+      width: max-content;
+      max-width: 280px;
+      box-sizing: border-box;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--primary-text-color, #212121);
+      color: var(--card-background-color, #fff);
+      font-size: 13px;
+      line-height: 1.35;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .bartip.on {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.12s;
     }
     .host select {
       min-width: 120px;
@@ -8220,8 +8543,17 @@ export class GlassStudio extends LitElement {
       border-radius: 14px;
       box-shadow: 0 0 0 4px rgba(3, 169, 244, 0.15);
     }
+    /* the dashboard itself: round its screen, as round as that */
+    .hover.all {
+      margin: -2px;
+      border-radius: 20px;
+    }
     .stage {
       user-select: none;
+    }
+    /* a side panel being dragged: the outlines come back where the cards end up */
+    .body.sizing :is(.selbox, .hover, .plus, .trash, .pvmenu, .popclose) {
+      visibility: hidden;
     }
     /* it doesn't fit: the empty area around the dashboard moves it (a hand); Space – anywhere */
     .stage.can-pan {
@@ -8529,6 +8861,14 @@ export class GlassStudio extends LitElement {
       color: var(--secondary-text-color);
       --mdc-icon-size: 18px;
       flex: none;
+    }
+    .glyph {
+      display: block;
+      flex: none;
+      width: var(--mdc-icon-size, 24px);
+      height: var(--mdc-icon-size, 24px);
+      fill: currentColor;
+      pointer-events: none;
     }
     .menubtn:hover {
       background: rgba(127, 127, 127, 0.16);
@@ -9180,21 +9520,22 @@ export class GlassStudio extends LitElement {
       align-items: center;
       gap: 4px;
     }
+    /* the studio's own, as its "+": closes the shown pop-up */
     .popclose {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-items: center;
+      vertical-align: middle;
+      border-radius: 50%;
       background: var(--primary-color);
       color: var(--text-primary-color, #fff);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       --mdc-icon-size: 18px;
+    }
+    .stage > .popclose {
+      position: absolute;
+      z-index: 3;
     }
     .node.dragging {
       opacity: 0.4;

@@ -814,6 +814,7 @@ const e = {
   "This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.": "Tento dashboard zatím nemá glass dashboard – Uložit do něj přidá pohled „Glass“.",
   "The dashboard could not be loaded:": "Dashboard se nepodařilo načíst:",
   "Dashboard to edit": "Upravovaný dashboard",
+  "Open a dashboard": "Otevřít dashboard",
   Overview: "Přehled",
   "Glass dashboard in it": "Glass dashboard v něm",
   "Undo the last save (the version kept in this browser)": "Vrátit poslední uložení (verze uchovaná v tomto prohlížeči)",

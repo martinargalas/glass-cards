@@ -814,6 +814,7 @@ const e = {
   "This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.": "Dieses Dashboard hat noch kein Glass-Dashboard – Speichern fügt eine Ansicht „Glass“ damit hinzu.",
   "The dashboard could not be loaded:": "Das Dashboard konnte nicht geladen werden:",
   "Dashboard to edit": "Zu bearbeitendes Dashboard",
+  "Open a dashboard": "Dashboard öffnen",
   Overview: "Übersicht",
   "Glass dashboard in it": "Glass-Dashboard darin",
   "Undo the last save (the version kept in this browser)": "Letztes Speichern rückgängig machen (die in diesem Browser gespeicherte Version)",

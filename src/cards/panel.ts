@@ -15,7 +15,7 @@ import { devicesOn, floorOfCard, roomName, roomOf } from "../core/rooms";
 import { resolveGlass, settings } from "../core/settings";
 import { LiquidController } from "../core/liquid";
 import { enter, inIntro, inStudio, leave, motionOn, movers, onPageBack } from "../core/motion";
-import { dragGridLine, dragResult, foldsAway, screenUnits, splitTracks, trackCss as tracks, trackList, trackOne } from "../core/layout";
+import { dragGridLine, dragResult, foldsAway, screenUnits, splitTracks, towLine, trackCss as tracks, trackList, trackOne } from "../core/layout";
 import { PANEL_PARTS } from "../core/card-parts";
 import { dragScroll } from "../core/drag-scroll";
 import { pageScrim } from "../core/page-scrim";
@@ -1144,7 +1144,7 @@ class GlassPanel extends GlassElement<PanelConfig> {
     }
   };
 
-  /** Drag on a card's edge: its width (line) / height (column) follows the pointer, in layout px. */
+  /** Drag on a card's edge: the edge follows the pointer, its width (line) / height (column) once that rests, in layout px. */
   private _flexDown(i: number, e: PointerEvent) {
     if (e.button !== 0) return;
     e.preventDefault();
@@ -1160,20 +1160,24 @@ class GlassPanel extends GlassElement<PanelConfig> {
     let size = s0;
     grip.setPointerCapture(e.pointerId);
     grip.classList.add("on");
-    const move = (ev: PointerEvent) => {
-      size = Math.max(40, s0 + ((row ? ev.clientX : ev.clientY) - p0) / scale);
+    const tow = towLine(grip, row ? "x" : "y", () => {
       el.style.flexGrow = "0";
       if (row) {
         el.style.flexBasis = "auto";
         el.style.width = `${size}px`;
       } else el.style.height = `${size}px`;
       this._placeFlex();
+    });
+    const move = (ev: PointerEvent) => {
+      size = Math.max(40, s0 + ((row ? ev.clientX : ev.clientY) - p0) / scale);
+      tow.to(size - s0);
     };
     const up = () => {
       grip.removeEventListener("pointermove", move);
       grip.removeEventListener("pointerup", up);
       grip.removeEventListener("pointercancel", up);
       grip.classList.remove("on");
+      tow.end();
       if (size !== s0) this._emitCardSize(el, Math.round(size));
     };
     grip.addEventListener("pointermove", move);

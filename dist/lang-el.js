@@ -814,6 +814,7 @@ const e = {
   "This dashboard has no glass dashboard yet – Save adds a view “Glass” with one.": "Αυτός ο πίνακας δεν έχει ακόμη glass dashboard – η Αποθήκευση προσθέτει μια προβολή «Glass» με ένα.",
   "The dashboard could not be loaded:": "Δεν ήταν δυνατή η φόρτωση του πίνακα:",
   "Dashboard to edit": "Πίνακας προς επεξεργασία",
+  "Open a dashboard": "Άνοιγμα πίνακα",
   Overview: "Επισκόπηση",
   "Glass dashboard in it": "Περιέχει glass dashboard",
   "Undo the last save (the version kept in this browser)": "Αναίρεση της τελευταίας αποθήκευσης (η έκδοση που κρατιέται σε αυτό το πρόγραμμα περιήγησης)",

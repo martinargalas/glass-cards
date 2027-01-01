@@ -50,7 +50,7 @@ import { GlassElement, requestAll } from "../core/glass-element";
 import { dayVars, gridGrips, nightVars, selectable, sideDayVars, sideFrostedVars, sideMonoVars, sideVars } from "../core/styles";
 import type { BaseCardConfig, GlassMode, HomeAssistant } from "../core/types";
 import { registerCard } from "../core/registry";
-import { cardEditor } from "../editor/lazy";
+import { cardEditor, loadEditor } from "../editor/lazy";
 import { GLASS_TONES, themeOf, preview, previewSize, resolveGlass, settings, lookOf, type HouseSky, type Look } from "../core/settings";
 import { nightConfig } from "../core/night";
 import { dockReserve, findSideDocks } from "../core/dock-space";
@@ -304,6 +304,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   private _onPreviewMode = () => {
     if (!this._preview || !this._config) return;
     // a preview nobody sees (schematic view, HA's dialog behind the large editor) waits until shown
+    this._studioBy = 0;
     if (this._hiddenPreview()) {
       this._stale = true;
       return;
@@ -314,8 +315,27 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   };
   /** Preview: the device changed while this one was hidden – rebuild once it shows. */
   private _stale = false;
+  /** HA's card dialog just opened on this dashboard: Dashboard Studio covers it in a moment (until when it may take). */
+  private _studioBy = 0;
+  private _awaitStudio() {
+    // (as the editor decides it, editor.ts _openStudio)
+    if (window.innerWidth < 900) return;
+    for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) {
+      const el = n as Element & { _cardConfig?: { type?: string } };
+      if (el.localName === "glass-studio") return;
+      if (el.localName !== "hui-dialog-edit-card") continue;
+      if (el._cardConfig?.type !== "custom:glass-dashboard") return;
+      this._studioBy = performance.now() + 4000;
+      // (what was built before it knew where it is: not drawn either)
+      this._stale = true;
+      this._areas = {};
+      // it never came (its file can't be had): the preview after all
+      window.setTimeout(() => this._studioBy && this._stale && this.isConnected && this._onPreviewMode(), 4000);
+      return;
+    }
+  }
   private _hiddenPreview(): boolean {
-    if (!this.offsetWidth) return true;
+    if (!this.offsetWidth || performance.now() < this._studioBy) return true;
     let inStudio = false;
     for (let n: Node | null = this; n; n = n instanceof ShadowRoot ? n.host : n.parentNode) if ((n as Element).localName === "glass-studio") inStudio = true;
     return !inStudio && !!document.querySelector("home-assistant")?.shadowRoot?.querySelector("dialog.glass-studio-dialog");
@@ -331,13 +351,44 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
   /** Preview: scale the device-sized layout down to the width it has. */
   private _fitZoom() {
     if (!this._fitWidth) return;
-    const z = this._fixedZoom ?? Math.min(1, this._fitWidth / previewSize(this._mode).w);
+    const z = this._wantedZoom();
+    if (this._held) {
+      // the frame as it was drawn, only scaled (and centred, as its margins do): nothing inside it is laid out or drawn anew
+      const x = Math.max(0, (this._fitWidth - previewSize(this._mode).w * z) / 2);
+      // (its own zoom applies to the lengths in its transform too)
+      this._held.style.transform = `translateX(${x / this._zoom}px) scale(${z / this._zoom})`;
+      return;
+    }
     if (Math.abs(z - this._zoom) > 0.005) {
       this._zoom = z;
       this.requestUpdate();
     }
     // the large editor shows the scale the preview is drawn at
     this.dispatchEvent(new CustomEvent("glass-preview-zoom", { detail: { zoom: this._zoom, fixed: this._fixedZoom !== undefined } }));
+  }
+  private _wantedZoom(): number {
+    return this._fixedZoom ?? Math.min(1, this._fitWidth / previewSize(this._mode).w);
+  }
+  /** Preview: its frame while the room around it is being resized (see holdPreview). */
+  private _held?: HTMLElement;
+  /**
+   * Preview: a side panel of the editor is being dragged. Every new zoom lays the whole dashboard out and
+   * draws all its glass anew – far too slow for each frame. Held, the frame is only scaled as a picture;
+   * let go, it is drawn once at its new size.
+   */
+  holdPreview(on: boolean) {
+    const frame = on ? this.shadowRoot?.querySelector<HTMLElement>(".pv-frame") : undefined;
+    if (!on === !this._held || (on && !frame)) return;
+    if (frame) {
+      this._held = frame;
+      Object.assign(frame.style, { willChange: "transform", transformOrigin: "0 0", marginLeft: "0" });
+      this._fitZoom();
+      return;
+    }
+    for (const k of ["transform", "transform-origin", "will-change", "margin-left"]) this._held!.style.removeProperty(k);
+    this._held = undefined;
+    this._fitZoom();
+    scheduleAll();
   }
   /** Preview: a scale picked in the editor (1 = the device's real size); undefined = fit the width. */
   private _fixedZoom?: number;
@@ -360,10 +411,19 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
    */
   set preview(v: boolean) {
     const want = !!v && this._inDialog();
+    // edit mode: the editor's file now, so that it is here when its button is pressed
+    if (v && !want && !this._editorAsked) {
+      this._editorAsked = true;
+      window.setTimeout(() => void loadEditor().catch(() => undefined), 300);
+    }
     if (want === this._preview) return;
     this._preview = want;
+    if (want) this._awaitStudio();
+    if (want && this._studioBy) return;
     if (this._config) this._build(want ? preview.mode : this._modeFor(this.offsetWidth || window.innerWidth));
   }
+
+  private _editorAsked = false;
 
   private _inEditor(): boolean {
     return this._preview || this._inDialog();
@@ -1301,6 +1361,7 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._syncDemo();
     // Editor typing sends a config per keystroke: rebuild once it settles.
     if (this._preview || (this.isConnected && this._inEditor())) {
+      if (!this._preview) this._awaitStudio();
       this._preview = true;
       clearTimeout(this._pending);
       // a preview nobody sees (HA's dialog behind the large editor, the schematic) builds once shown
@@ -1435,7 +1496,8 @@ class GlassDashboard extends GlassElement<DashboardConfig> {
     this._syncDemo();
     if (!this._preview && this._inEditor()) {
       this._preview = true;
-      if (this._config) this._build(preview.mode);
+      this._awaitStudio();
+      if (this._config && !this._studioBy) this._build(preview.mode);
     }
     window.addEventListener("glass-preview-mode", this._onPreviewMode);
     if (this._overlayJob) {

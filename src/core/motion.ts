@@ -76,6 +76,32 @@ export function stillTree(root: Element | ShadowRoot, on: boolean) {
   } else walk(root);
 }
 
+let clearSheet: CSSStyleSheet | undefined;
+/**
+ * Studio's "Glass" switch off: nothing in the tree reads what lies behind it, shadow roots included – the fixed
+ * blurs of switches and pills too, and a blur of 0 with a saturation, which costs as much as a real one. The
+ * see-through colours stay. Shadow roots born later need another call.
+ */
+export function unblurTree(root: Element, on: boolean) {
+  if (!clearSheet) {
+    clearSheet = new CSSStyleSheet();
+    // (:not(#_) – above the cards' own !important rules)
+    const all = "*:not(#_):not(#_)";
+    clearSheet.replaceSync(`${all}, ${all}::before, ${all}::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }`);
+  }
+  const sheet = clearSheet;
+  const walk = (n: Element | ShadowRoot) => {
+    if (n instanceof ShadowRoot) {
+      const has = n.adoptedStyleSheets.includes(sheet);
+      if (on && !has) n.adoptedStyleSheets = [...n.adoptedStyleSheets, sheet];
+      else if (!on && has) n.adoptedStyleSheets = n.adoptedStyleSheets.filter((x) => x !== sheet);
+    }
+    for (const el of n.querySelectorAll("*")) if (el.shadowRoot) walk(el.shadowRoot);
+  };
+  if (root.shadowRoot) walk(root.shadowRoot);
+  walk(root);
+}
+
 /** The dashboard's `animations: false`: the whole page holds still – every card, pop-up and sidebar,
  *  shown now or later. New shadow roots get the stopping sheet every 1.5 s; whatever runs is finished. */
 let holdTimer: number | undefined;
