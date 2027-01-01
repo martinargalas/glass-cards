@@ -3,7 +3,8 @@
 //   ?look=liquid|frosted|apple-home|light|solid  &night=1  &open=lights (a pop-up)
 //   ?dash=house  the house dashboard, ?dash=rooms  the rooms dashboard (&view=number|climate its other pages) instead of the classic one
 //   ?studio=1  Dashboard Studio over it, editing this very dashboard
-//   postMessage({ glass: { look, night, open } })
+//   ?weather=rain|snow|…  &garden=summer|autumn|bare|snow  &scene=modern|classic  the house dashboard in live weather
+//   postMessage({ glass: { look, night, open, weather, garden, scene } })
 // Phone or tablet is the frame's width, as on a real screen (under 700 px: phone).
 import "./icons";
 import "./ha-runtime";
@@ -12,6 +13,7 @@ import "../src/index";
 import { DEMO_DASHBOARD, HOUSE_DASHBOARD, ROOMS_DASHBOARD } from "../src/demo/dashboard";
 import { demoHass, onDemoChange } from "../src/demo/hass";
 import { loadEditor } from "../src/editor/lazy";
+import { setSelected } from "../src/core/select";
 
 type Dash = HTMLElement & { setConfig(c: unknown): void; hass: unknown };
 
@@ -56,9 +58,34 @@ try {
 } catch {
   /* nothing to add */
 }
+// the house in live weather: the pictures are beside the demo; what is asked for stays in the address (the dashboard reads it there)
+if (q.get("dash") === "house" && (q.get("weather") || q.get("garden") || q.get("scene"))) base.house = { scene: q.get("scene") ?? "modern" };
+function outside(m: { weather?: string; garden?: string; scene?: string }) {
+  const u = new URL(location.href);
+  for (const k of ["weather", "garden"] as const) if (m[k] !== undefined) m[k] ? u.searchParams.set(k, m[k]!) : u.searchParams.delete(k);
+  history.replaceState(history.state, "", u);
+  const house = { ...(base.house ?? { scene: "modern" }), ...(m.scene ? { scene: m.scene } : {}) };
+  base.house = house;
+  if (edited) edited = { ...edited, house };
+  apply();
+}
 const state = { look: q.get("look") ?? base.look, night: q.get("night") === "1" };
 // what Dashboard Studio changed: the dashboard keeps it while the page is open
 let edited: Record<string, any> | undefined;
+
+// part of a page that scrolls: the wheel is the page's (or a pop-up's), never a dial's or a slider's
+if (window.parent !== window && q.get("studio") !== "1") {
+  window.addEventListener("wheel", (e) => e.stopImmediatePropagation(), { capture: true, passive: true });
+  // a panel in pages keeps the wheel to itself (overscroll-behavior: contain): here it lets it through to the page.
+  // In the card's own styles, before the first panel is made: it writes its style attribute anew with every change
+  const through = new CSSStyleSheet();
+  through.replaceSync(".body.paged { overscroll-behavior: auto !important; }");
+  (customElements.get("glass-panel") as unknown as { elementStyles?: unknown[] } | undefined)?.elementStyles?.push(through);
+  // on a tablet the dashboard is the whole screen: no few pixels of the document to scroll first
+  const still = document.createElement("style");
+  still.textContent = "@media (min-width: 700px) { html, body { overflow: clip; } }";
+  document.head.append(still);
+}
 
 const root = document.getElementById("root")!;
 const dash = document.createElement("glass-dashboard") as Dash;
@@ -87,7 +114,7 @@ window.addEventListener("hass-action", (e) => {
   else if (a?.action === "url" && a.url_path) window.open(a.url_path, "_blank", "noopener");
 });
 // Bubble Card's own navigation event
-window.addEventListener("location-changed", () => parent.postMessage({ glassDemo: { hash: location.hash } }, "*"));
+window.addEventListener("location-changed", () => parent.postMessage({ glassDemo: { from: window.name, hash: location.hash } }, "*"));
 
 apply();
 root.appendChild(dash);
@@ -111,11 +138,14 @@ if (q.get("studio") === "1") setTimeout(studio, 300);
 if (q.get("open")) setTimeout(() => go(`#${q.get("open")}`), 1500);
 
 window.addEventListener("message", (e) => {
-  const m = (e.data as { glass?: { look?: string; night?: boolean; open?: string; studio?: boolean } })?.glass;
+  const m = (e.data as { glass?: { look?: string; night?: boolean; open?: string; studio?: boolean; weather?: string; garden?: string; scene?: string } })?.glass;
   if (!m) return;
   if (m.look) state.look = m.look;
   if (m.night !== undefined) state.night = m.night;
   if (m.look || m.night !== undefined) apply();
+  if (m.weather !== undefined || m.garden !== undefined || m.scene !== undefined) outside(m);
+  // nothing open: the house dashboard's first page too (Rooms is a page of its menu, not in the address)
+  if (m.open === "" && q.get("dash") === "house") setSelected("page", "home");
   if (m.open !== undefined) go(m.open ? `#${m.open}` : location.pathname + location.search);
   if (m.studio) studio();
 });
@@ -207,3 +237,7 @@ const onHash = () => screensaver(location.hash === "#screensaver");
 window.addEventListener("location-changed", onHash);
 window.addEventListener("popstate", onHash);
 window.addEventListener("keydown", (e) => e.key === "Escape" && saver && go(location.pathname + location.search));
+
+// drawn: the page around it can show it. Its frame's load event may never come – on a phone
+// something in the Classic dashboard never stops loading.
+setTimeout(() => parent !== window && parent.postMessage({ glassDemo: { from: window.name, ready: true } }, "*"), 300);

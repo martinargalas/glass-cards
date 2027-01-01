@@ -5,7 +5,7 @@ the same layout, photos and pop-ups – running on a made-up home. Alex and Sam,
 pump, solar panels with a battery, a washing machine, a robot vacuum, a mop and a lawn mower.
 
 **Try it first in your browser:** the [live demo](https://glass.argalas.org/#demo) runs all three layouts
-on the made-up home – pick **Rooms**, **House** or **Classic** above it, tablet or phone, day or night.
+on the made-up home – **House**, **Rooms** and **Classic** one under another, tablet or phone, day or night.
 
 **It doesn't touch your home.** Every card on it runs on invented devices. Switch the lights,
 close the blinds, start the vacuum – it all happens in the demo only. Nothing is sent to your
